@@ -51,7 +51,12 @@ export interface UpsellDialogProps {
   interpolation?: InterpolationProp
 }
 
-/** @internal */
+/**
+ * The dialog every upsell renders its `/journey/<feature>` content in: the image, the description
+ * and the CTA and secondary buttons the content names. Renders nothing without `data`.
+ *
+ * @internal
+ */
 export function UpsellDialog(props: UpsellDialogProps) {
   const {data, open = true, onClose, onPrimaryClick, onSecondaryClick, interpolation} = props
 

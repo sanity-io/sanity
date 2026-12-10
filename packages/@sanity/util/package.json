@@ -1,6 +1,6 @@
 {
   "name": "@sanity/util",
-  "version": "6.27.0",
+  "version": "7.0.0",
   "description": "Utilities shared across projects of Sanity",
   "keywords": [
     "cms",
@@ -134,10 +134,10 @@
     "vitest": "catalog:"
   },
   "browserslist": [
-    "node >=22.12",
-    "baseline 2024"
+    "node >=22.21",
+    "baseline 2025 with downstream"
   ],
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.21"
   }
 }

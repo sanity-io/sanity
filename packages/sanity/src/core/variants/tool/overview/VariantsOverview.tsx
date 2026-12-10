@@ -57,6 +57,8 @@ export function VariantsOverview(): React.JSX.Element {
   const {data: variants, error, loading} = useAllVariants()
   const [isCreateVariantDialogOpen, setIsCreateVariantDialogOpen] = useState(false)
   const [conditionFilters, setConditionFilters] = useState<Record<string, string[]>>({})
+  // Open beta: a banner invites feedback until dismissed, then an icon in the header takes over
+  const betaFeedback = useVariantsBetaFeedback()
 
   const handleConditionFiltersChange = useCallback(
     (nextFilters: Record<string, string[]>) => {
@@ -71,8 +73,6 @@ export function VariantsOverview(): React.JSX.Element {
     },
     [telemetry],
   )
-  // Open beta: a banner invites feedback until dismissed, then an icon in the header takes over
-  const betaFeedback = useVariantsBetaFeedback()
 
   const handleCreateVariant = useCallback(() => {
     if (mode === null) {
@@ -148,6 +148,7 @@ export function VariantsOverview(): React.JSX.Element {
   const createVariantButton = useMemo(
     () => (
       <Button
+        data-tour-anchor="variants-create-definition"
         disabled={isCreateVariantDialogOpen || upsellDialogOpen}
         icon={AddIcon}
         onClick={handleCreateVariant}
@@ -258,37 +259,35 @@ export function VariantsOverview(): React.JSX.Element {
       {/* Shared DocumentTable — the same table the release and variant detail surfaces use: search in
           the command lane and per-row actions. (Multi-select is supported by the component but not
           wired here yet — bulk operations ship separately once transactional batching lands.) */}
-      <Flex flexBasis="0%" flexDirection="column" flexGrow={1} style={{minHeight: 0}}>
-        <DocumentTable<TableVariant>
-          alwaysShowCommandLane
-          columnDefs={columnDefs}
-          // Reserve the bordered filter group's height so selecting rows (which swaps in the shorter
-          // bulk toolbar) never shifts the table.
-          commandLaneMinHeight={47}
-          emptyState={tableEmptyState}
-          filterTabs={
-            // VariantConditionFilters renders nothing when there are no condition facets; passing the
-            // element unconditionally would still read as "tabs present" to DocumentTable and strand a
-            // fixed-width search with an empty gutter. Omit it so the search lane fills the row.
-            facets.length > 0 ? (
-              <VariantConditionFilters
-                facets={facets}
-                onChange={handleConditionFiltersChange}
-                value={conditionFilters}
-              />
-            ) : undefined
-          }
-          filterTabsScroll={false}
-          getRowKey={getRowKey}
-          id="variant-definitions-table"
-          loading={loading}
-          rowActions={renderRowActions}
-          rowId={VARIANT_TABLE_ROW_ID}
-          rows={rows}
-          searchPlaceholder={tStudio('variants.definitions.search.placeholder')}
-          searchPredicate={searchPredicate}
-        />
-      </Flex>
+      <DocumentTable<TableVariant>
+        alwaysShowCommandLane
+        columnDefs={columnDefs}
+        // Reserve the bordered filter group's height so selecting rows (which swaps in the shorter
+        // bulk toolbar) never shifts the table.
+        commandLaneMinHeight={47}
+        emptyState={tableEmptyState}
+        filterTabs={
+          // VariantConditionFilters renders nothing when there are no condition facets; passing the
+          // element unconditionally would still read as "tabs present" to DocumentTable and strand a
+          // fixed-width search with an empty gutter. Omit it so the search lane fills the row.
+          facets.length > 0 ? (
+            <VariantConditionFilters
+              facets={facets}
+              onChange={handleConditionFiltersChange}
+              value={conditionFilters}
+            />
+          ) : undefined
+        }
+        filterTabsScroll={false}
+        getRowKey={getRowKey}
+        id="variant-definitions-table"
+        loading={loading}
+        rowActions={renderRowActions}
+        rowId={VARIANT_TABLE_ROW_ID}
+        rows={rows}
+        searchPlaceholder={tStudio('variants.definitions.search.placeholder')}
+        searchPredicate={searchPredicate}
+      />
 
       {isCreateVariantDialogOpen && (
         <CreateVariantDialog

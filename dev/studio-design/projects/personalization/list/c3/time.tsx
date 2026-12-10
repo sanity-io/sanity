@@ -1,5 +1,6 @@
 import {type ReactNode} from 'react'
-import {useRelativeTime, useTranslation} from 'sanity'
+import {useRelativeTime} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useTranslation} from 'sanity/i18n'
 
 import {type AudienceVersion} from './types'
 

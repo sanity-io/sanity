@@ -5,7 +5,7 @@ import omit from 'lodash-es/omit.js'
 import {asyncScheduler, BehaviorSubject, combineLatest, merge, Observable, of} from 'rxjs'
 import {distinctUntilChanged, map, share, shareReplay, throttleTime} from 'rxjs/operators'
 
-import {type SourceClientOptions} from '../../../config/types'
+import {type WorkspaceClientOptions} from '../../../config/types'
 import {type LocaleSource} from '../../../i18n/types'
 import {type DraftsModelDocumentAvailability} from '../../../preview/types'
 import {type DocumentVariantType} from '../../../util/getDocumentVariantType'
@@ -35,7 +35,7 @@ const validationStreams = memoize(
   (
     ctx: {
       client: SanityClient
-      getClient: (options: SourceClientOptions) => SanityClient
+      getClient: (options: WorkspaceClientOptions) => SanityClient
       observeDocumentPairAvailability: (id: string) => Observable<DraftsModelDocumentAvailability>
       observeDocument: (id: string) => Observable<SanityDocument | undefined>
       schema: Schema
@@ -160,7 +160,7 @@ export function validation(
    */
   _validatePublishedReferences?: boolean,
   scheduling?: ValidationScheduling,
-  listener: DocumentPairPermissionsListener = 'document',
+  listener: DocumentPairPermissionsListener = 'global',
 ): Observable<ValidationStatus> {
   const {status$, immediate$} = validationStreams(ctx, idPair, typeName, validationTarget, listener)
   return scheduling === 'immediate' ? immediate$ : status$

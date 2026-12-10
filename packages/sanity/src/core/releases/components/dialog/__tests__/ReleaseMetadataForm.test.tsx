@@ -179,8 +179,8 @@ describe('ReleaseMetadataForm', () => {
     expect(cssText).not.toContain(
       'margin-inline:calc((var(--formGutterSize)+var(--formGutterGap))*-1)',
     )
-    expect(cssText).toContain('margin-block-start:calc(var(--space-2)*-1)')
-    expect(cssText).toContain('gap:calc(var(--space-5)-var(--space-2))')
+    expect(cssText).toContain('margin-block-start:calc(var(--sui-space-2)*-1)')
+    expect(cssText).toContain('gap:calc(var(--sui-space-5)-var(--sui-space-2))')
   })
 
   it('defaults a missing key once on create, then leaves a cleared value omitted', async () => {

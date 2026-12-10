@@ -27,7 +27,10 @@ import {
   useRef,
   useState,
 } from 'react'
-import {useColorSchemeInternalValue, useColorSchemeSetValue} from 'sanity'
+import {
+  useColorSchemeInternalValue,
+  useColorSchemeSetValue,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {CATALOG, catalogCounts} from '../catalog/catalog'
 import {PROJECT_ORDER, PROJECTS, type ProjectKey} from '../options/define'

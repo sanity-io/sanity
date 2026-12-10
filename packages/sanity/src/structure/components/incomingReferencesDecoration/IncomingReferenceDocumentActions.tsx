@@ -1,13 +1,11 @@
 import {type Dispatch, type SetStateAction, useCallback, useState} from 'react'
-import {
-  ContextMenuButton,
-  GetHookCollectionState,
-  LegacyLayerProvider,
-  type SanityDocument,
-  useSource,
-} from 'sanity'
+import {type SanityDocument} from 'sanity'
 import {Box} from 'ui5'
 
+import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
+import {GetHookCollectionState} from '../../../core/components/hookCollection/GetHookCollectionState'
+import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
+import {useWorkspace} from '../../../core/studio/workspace'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
@@ -78,8 +76,7 @@ export const IncomingReferenceDocumentActions = (props: {
   setIsExecutingAction: Dispatch<SetStateAction<boolean>>
 }) => {
   const {document, actions, setIsExecutingAction, isExecutingAction} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {getClient} = useSource()
+  const {getClient} = useWorkspace()
 
   const renderActions = useCallback<
     (props: {states: IncomingReferenceActionDescription[]}) => React.ReactNode

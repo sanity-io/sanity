@@ -1,5 +1,5 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useDocumentGroupInspectorState} from '../../inspectors/documentGroup/useDocumentGroupInspectorState'
@@ -26,6 +26,7 @@ export function DocumentGroupInventoryButton() {
   return (
     <Button
       data-testid="action-document-group-inventory"
+      data-tour-anchor="document-group-inventory-button"
       icon={DocumentsIcon}
       mode="bleed"
       onClick={() => setIsDocumentGroupInventoryActive(!isDocumentGroupInventoryActive)}

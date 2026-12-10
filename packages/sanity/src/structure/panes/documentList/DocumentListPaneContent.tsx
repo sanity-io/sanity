@@ -2,22 +2,19 @@ import {type SanityDocument} from '@sanity/types'
 import {Container} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {useCallback, useEffect, useMemo, useState} from 'react'
-import {
-  CommandList,
-  type CommandListRenderItemCallback,
-  Delay,
-  ErrorActions,
-  type GeneralPreviewLayoutKey,
-  getPublishedId,
-  isDev,
-  LoadingBlock,
-  SanityDefaultPreview,
-  Translate,
-  useSchema,
-  useTranslation,
-} from 'sanity'
+import {type GeneralPreviewLayoutKey} from 'sanity'
+import {Translate, useTranslation} from 'sanity/i18n'
 import {Heading, Text, Flex, Box} from 'ui5'
 
+import {CommandList} from '../../../core/components/commandList/CommandList'
+import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'
+import {Delay} from '../../../core/components/Delay'
+import {ErrorActions} from '../../../core/components/errorActions/ErrorActions'
+import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
+import {isDev} from '../../../core/environment'
+import {useSchema} from '../../../core/hooks/useSchema'
+import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
+import {getPublishedId} from '../../../core/util/draftUtils'
 import {paneCommandList} from '../../components/pane/PaneCommandList.css'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {usePane} from '../../components/pane/usePane'
@@ -30,9 +27,14 @@ import {PaneItem} from '../../components/paneItem/PaneItem'
 import {structureLocaleNamespace} from '../../i18n'
 import {FULL_LIST_LIMIT} from './constants'
 import {commandListBox, rootBox, rootBoxMuted} from './DocumentListPaneContent.css'
+import {DocumentListSectionHeading} from './DocumentListSectionHeading'
 import {type DocumentListPaneItem, type LoadingVariant, type SortOrder} from './types'
+import {useVariantSplit} from './useVariantSplit'
+import {type DocumentListSectionItem, isDocumentListSectionItem} from './variantSplit'
 
 interface DocumentListPaneContentProps {
+  /** The selected variant's document id: the list splits into documents with and without it. */
+  splitVariantDocumentId?: string
   childItemId?: string
   error: {message: string} | null
   filterIsSimpleTypeConstraint: boolean
@@ -88,7 +90,6 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     isConnected,
     retryCount,
     canRetry,
-    items,
     layout,
     loadingVariant,
     onEndReached,
@@ -97,7 +98,12 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     searchInputElement,
     showIcons,
     sortOrder,
+    splitVariantDocumentId,
   } = props
+  const {items, withoutVariantCollapsed, onToggleSection} = useVariantSplit(
+    props.items,
+    splitVariantDocumentId,
+  )
 
   const schema = useSchema()
   // A host may reorder the rows and add section rows (DocumentListArrange). With no host, the list
@@ -133,6 +139,15 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     (item, {activeIndex}) => {
       if (arranged && item._type === DOCUMENT_LIST_SECTION_TYPE) {
         return arranged.renderSection(item as DocumentListPaneItem)
+      }
+      if (isDocumentListSectionItem(item as DocumentListPaneItem)) {
+        return (
+          <DocumentListSectionHeading
+            collapsed={withoutVariantCollapsed}
+            item={item as DocumentListSectionItem}
+            onToggle={onToggleSection}
+          />
+        )
       }
       const publishedId = getPublishedId(item._id)
       const isSelected = childItemId === publishedId
@@ -180,7 +195,18 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
       hasMaxItems,
       isLazyLoading,
       t,
+      withoutVariantCollapsed,
+      onToggleSection,
     ],
+  )
+
+  // The section headings of the variant split are not rows to move to or open
+  const getItemDisabled = useCallback(
+    (index: number) => {
+      const item = items[index]
+      return item ? isDocumentListSectionItem(item) : false
+    },
+    [items],
   )
 
   const noDocumentsContent = useMemo(() => {
@@ -303,6 +329,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
             paddingBottom={1}
             paddingLeft={3}
             renderItem={renderItem}
+            getItemDisabled={getItemDisabled}
             wrapAround={false}
           />
         </Box>
@@ -327,6 +354,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     onRetry,
     paneTitle,
     renderItem,
+    getItemDisabled,
     retryCount,
     searchInputElement,
     shouldRender,

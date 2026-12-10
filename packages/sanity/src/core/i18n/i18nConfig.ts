@@ -4,7 +4,7 @@ import {initReactI18next} from 'react-i18next'
 
 import {localeBundlesReducer, localeDefReducer} from '../config/configPropertyReducers'
 import {resolveConfigProperty} from '../config/resolveConfigProperty'
-import {type SourceOptions} from '../config/types'
+import {type PluginOptions, type WorkspaceOptions} from '../config/types'
 import {createSanityI18nBackend} from './backend'
 import {DEBUG_I18N, maybeWrapT} from './debug'
 import {studioLocaleNamespace} from './localeNamespaces'
@@ -21,12 +21,14 @@ import {
  * @internal
  * @hidden
  */
-export function prepareI18n(source: SourceOptions): {source: LocaleSource; i18next: i18n} {
-  const {projectId, dataset, name: sourceName} = source
+export function prepareI18n(
+  config: PluginOptions & Pick<WorkspaceOptions, 'projectId' | 'dataset'>,
+): {source: LocaleSource; i18next: i18n} {
+  const {projectId, dataset, name: workspaceName} = config
   const context = {projectId: projectId, dataset}
 
   const locales = resolveConfigProperty({
-    config: source,
+    config,
     context,
     propertyName: 'i18n.locales',
     reducer: localeDefReducer,
@@ -34,7 +36,7 @@ export function prepareI18n(source: SourceOptions): {source: LocaleSource; i18ne
   })
 
   const bundles = resolveConfigProperty({
-    config: source,
+    config,
     context,
     propertyName: 'i18n.bundles',
     reducer: localeBundlesReducer,
@@ -45,7 +47,7 @@ export function prepareI18n(source: SourceOptions): {source: LocaleSource; i18ne
     locales,
     bundles,
     projectId,
-    sourceName,
+    workspaceName,
   })
 }
 
@@ -53,15 +55,15 @@ function createI18nApi({
   locales,
   bundles,
   projectId,
-  sourceName,
+  workspaceName,
 }: {
   locales: LocaleDefinition[]
   bundles: LocaleResourceBundle[]
   projectId: string
-  sourceName: string
+  workspaceName: string
 }): {source: LocaleSource; i18next: i18n} {
   const namespaceNames = new Set(bundles.map((bundle) => bundle.namespace))
-  const options = getI18NextOptions(projectId, sourceName, locales, namespaceNames)
+  const options = getI18NextOptions(projectId, workspaceName, locales, namespaceNames)
   const i18nInstance = createI18nInstance()
     .use(createSanityI18nBackend({bundles}))
     .use(initReactI18next)
@@ -170,11 +172,11 @@ const defaultOptions: InitOptions = {
 
 function getI18NextOptions(
   projectId: string,
-  sourceName: string,
+  workspaceName: string,
   locales: LocaleDefinition[],
   namespaces: Set<string>,
 ): InitOptions & {lng: string} {
-  const preferredLocaleId = getPreferredLocale(projectId, sourceName)
+  const preferredLocaleId = getPreferredLocale(projectId, workspaceName)
   const preferredLocale = locales.find((l) => l.id === preferredLocaleId)
   const lastLocale = locales[locales.length - 1]
   const locale = preferredLocale?.id ?? lastLocale.id ?? defaultOptions.lng

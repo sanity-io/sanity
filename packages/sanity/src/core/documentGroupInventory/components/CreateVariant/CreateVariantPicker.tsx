@@ -9,7 +9,7 @@ import {
   type CSSProperties,
   type ReactNode,
   useCallback,
-  useContext,
+  use,
   useEffect,
   useId,
   useLayoutEffect,
@@ -295,7 +295,7 @@ export const CreateVariantPicker: ComponentType<{
             data-testid={testId}
             padding={1}
             style={{
-              minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--space-3)))`,
+              minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--sui-space-3)))`,
               width: menuWidth,
             }}
           >
@@ -395,7 +395,7 @@ export const CreateVariantPicker: ComponentType<{
  * the height of the title line.
  */
 function InfoButton({info, testId}: {info: {text: string; label: string}; testId: string}) {
-  const reportShown = useContext(CreateVariantInfoTooltipContext)
+  const reportShown = use(CreateVariantInfoTooltipContext)
   const id = useId()
   // The tooltip shows while the button is hovered or focused
   const hovered = useRef(false)

@@ -171,13 +171,13 @@ describe('collectRunMetadata', () => {
 
   // Backfills default to main so a feature-branch dispatch of a main-history
   // sha cannot file main under that branch. BENCH_GIT_BRANCH overrides when
-  // the workflow resolves a next-major-only sha.
+  // the workflow resolves a v6-only sha.
   it('files a backfill on main by default, or on BENCH_GIT_BRANCH when set', () => {
     process.env.BENCH_TRIGGER = 'backfill'
     process.env.GITHUB_REF_NAME = 'some-harness-branch'
     expect(absoluteMetadata().git.branch).toBe('main')
-    process.env.BENCH_GIT_BRANCH = 'next-major'
-    expect(absoluteMetadata().git.branch).toBe('next-major')
+    process.env.BENCH_GIT_BRANCH = 'v6'
+    expect(absoluteMetadata().git.branch).toBe('v6')
   })
 
   // ...but nothing else is rewritten: a PR or cron run keeps the ref it ran on

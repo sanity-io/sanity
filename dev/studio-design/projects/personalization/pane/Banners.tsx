@@ -10,7 +10,8 @@
 import {Box, Button, Card, Flex, Text} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {useState} from 'react'
-import {isReleaseDocument, type SanityClient, useClient, useDataset, usePerspective} from 'sanity'
+import {type SanityClient, useClient, useDataset, usePerspective} from 'sanity'
+import {isReleaseDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {STOPGAP_DATASET} from '../../../kit/workspaces'
 import {hasVersionHere, useVariantBundles} from './useVariantBundles'

@@ -54,7 +54,10 @@ interface SystemVariantBase extends SanityDocument {
   }
 }
 
-/** @internal */
+/**
+ * @hidden
+ * @beta
+ */
 export interface SystemVariant extends SystemVariantBase {
   conditions: VariantCondition[]
   /**

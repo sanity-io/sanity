@@ -29,16 +29,24 @@ export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
  * - The document inventory reads it: it opens the Create variant form pre-filled (Variant = the param,
  *   Add to = the current release, Start from = the nearest version) with focus on Create. Creating
  *   or cancelling removes the param, replacing the history entry.
+ * - The form view reads it: while it is set, focus belongs to the form's Create button.
  * - The variant banner reads it: while it is set and the document inventory is open, the banner
  *   keeps its sentence but drops its Create action, and points to the form instead.
- * - The form view reads it: while it is set, focus belongs to the form's Create button.
  *
  * Without the param, all four behave as before.
  */
 export const CREATE_VARIANT_PARAM = 'createVariant'
 
+/**
+ * The `createVariant` value that opens the Create variant form with no variant picked yet, for a
+ * request made without one (the document menu's Create variant while Default is selected). Variant
+ * ids are never this word.
+ */
+export const CREATE_VARIANT_UNPICKED = 'new'
+
 // timeline
 export const TIMELINE_LIST_WRAPPER_ID = 'timeline-list-wrapper'
+export const TIMELINE_MENU_PORTAL = 'timeline-menu'
 
 // history / review changes inspector tabs
 const CHANGES_INSPECTOR_TABS = ['history', 'review'] as const

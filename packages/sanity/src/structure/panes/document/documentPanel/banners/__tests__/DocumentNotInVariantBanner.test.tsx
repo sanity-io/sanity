@@ -1,23 +1,21 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {
-  defineLocaleResourceBundle,
-  type SystemVariant,
-  useDocumentVersions,
-  useGetDefaultPerspective,
-  usePerspective,
-  useSetPerspective,
-  useVariantDocumentOperations,
-  type VersionInfoDocumentStub,
-} from 'sanity'
+import {type SystemVariant, usePerspective} from 'sanity'
+import {defineLocaleResourceBundle} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {PaneRouterContext, type PaneRouterContextValue} from 'sanity/structure'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {useGetDefaultPerspective} from '../../../../../../core/perspective/useGetDefaultPerspective'
+import {useSetPerspective} from '../../../../../../core/perspective/useSetPerspective'
+import {useDocumentVersions} from '../../../../../../core/releases/hooks/useDocumentVersions'
+import {type VersionInfoDocumentStub} from '../../../../../../core/releases/store/types'
+import {useVariantDocumentOperations} from '../../../../../../core/variants/hooks/useVariantDocumentOperations'
+import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
+import {PaneRouterContext} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace, structureUsEnglishLocaleBundle} from '../../../../../i18n'
-import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
+import {CREATE_VARIANT_PARAM, DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../constants'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {
   DocumentNotInVariantBanner,
@@ -33,12 +31,30 @@ vi.mock('sanity', async () => {
   return {
     ...sanity,
     usePerspective: vi.fn(),
-    useDocumentVersions: vi.fn(),
-    useVariantDocumentOperations: vi.fn(),
-    useGetDefaultPerspective: vi.fn(),
-    useSetPerspective: vi.fn(),
   }
 })
+
+vi.mock('../../../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useDocumentVersions: vi.fn(),
+}))
+
+vi.mock('../../../../../../core/perspective/useGetDefaultPerspective', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useGetDefaultPerspective: vi.fn(),
+}))
+vi.mock(
+  '../../../../../../core/variants/hooks/useVariantDocumentOperations',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    useVariantDocumentOperations: vi.fn(),
+  }),
+)
+
+vi.mock('../../../../../../core/perspective/useSetPerspective', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useSetPerspective: vi.fn(),
+}))
 
 vi.mock('sanity/router', async () => {
   const router = await vi.importActual('sanity/router')
@@ -61,6 +77,7 @@ const mockUseRouter = useRouter as Mock<typeof useRouter>
 const createVariantDocument = vi.fn()
 const setPerspective = vi.fn()
 const navigateIntent = vi.fn()
+const setParams = vi.fn()
 
 const DOCUMENT_ID = 'article-1'
 const VARIANT_TITLE = 'Alpha audience'
@@ -208,7 +225,9 @@ async function renderBanner(
   })
 
   return render(
-    <PaneRouterContext.Provider value={{params: paneParams} as unknown as PaneRouterContextValue}>
+    <PaneRouterContext.Provider
+      value={{params: paneParams, setParams} as unknown as PaneRouterContextValue}
+    >
       <DocumentNotInVariantBanner bannerCase={bannerCase} />
     </PaneRouterContext.Provider>,
     {wrapper},
@@ -636,54 +655,127 @@ describe('DocumentNotInVariantBanner', () => {
     })
   })
 
-  describe('while the document inventory is open', () => {
-    const INVENTORY_OPEN = {inspect: DOCUMENT_GROUP_INSPECTOR_NAME}
+  describe('while the document inventory creates the variant', () => {
+    const CREATE_IN_RELEASE: NotInVariantBannerCase = {kind: 'create', perspective: 'release'}
+    const CREATING = {
+      inspect: DOCUMENT_GROUP_INSPECTOR_NAME,
+      [CREATE_VARIANT_PARAM]: variantAlphaAudience._id,
+    }
 
     beforeEach(() => {
       mockUsePerspective.mockReturnValue(perspectiveState('drafts', undefined))
     })
 
-    it('drops Create variant and points to the document inventory instead', async () => {
-      await renderBanner(CREATE_IN_DRAFTS, INVENTORY_OPEN)
+    it('states what is missing, drops Create variant and points to the form in the document inventory', async () => {
+      await renderBanner(CREATE_IN_DRAFTS, CREATING)
 
       await expectBannerMessage(
         'This document has no draft for the variant Alpha audience yet. Finish creating it in the document inventory.',
       )
       expect(screen.getByTestId('document-not-in-variant-banner-hand-off')).toBeInTheDocument()
       expect(screen.queryByRole('button', {name: 'Create variant'})).not.toBeInTheDocument()
+      expect(screen.queryByRole('button', {name: /document inventory/})).not.toBeInTheDocument()
     })
 
-    it('in Published, the pointer replaces the create in Drafts action', async () => {
-      mockUsePerspective.mockReturnValue(perspectiveState('published', 'published'))
-      await renderBanner({kind: 'create-in-drafts'}, INVENTORY_OPEN)
+    it('offers the link again when the form is for another variant', async () => {
+      await renderBanner(CREATE_IN_DRAFTS, {
+        ...CREATING,
+        [CREATE_VARIANT_PARAM]: '_.variants.another-variant',
+      })
 
       await expectBannerMessage(
-        'This document has no published version for the variant Alpha audience yet. Finish creating it in the document inventory.',
+        'This document has no draft for the variant Alpha audience yet. Create it in the document inventory.',
       )
-      expect(screen.queryByRole('button', {name: 'Create variant'})).not.toBeInTheDocument()
-    })
-
-    it('in an open release, keeps Add to release, enabled, as the filled button', async () => {
-      mockUsePerspective.mockReturnValue(perspectiveState(titledRelease, 'rSummer'))
-      await renderBanner({kind: 'create', perspective: 'release'}, INVENTORY_OPEN)
-
-      await expectBannerMessage(
-        'This document has no version for the variant Alpha audience in the ASAP release Summer release yet.',
-      )
-      const button = screen.getByRole('button', {name: 'Add to release'})
-      expect(button).toBeEnabled()
-      // Add to release is the view's one filled button; the inventory's Create variant steps down
-      expect(button).toHaveAttribute('data-mode', 'default')
       expect(
         screen.queryByTestId('document-not-in-variant-banner-hand-off'),
       ).not.toBeInTheDocument()
     })
 
+    it('in an open release, keeps Add to release, enabled, as the filled button', async () => {
+      mockUsePerspective.mockReturnValue(perspectiveState(titledRelease, 'rSummer'))
+      for (const params of [CREATING, {inspect: DOCUMENT_GROUP_INSPECTOR_NAME}]) {
+        const {unmount} = await renderBanner(CREATE_IN_RELEASE, params)
+
+        await expectBannerMessage(
+          'This document has no version for the variant Alpha audience in the ASAP release Summer release yet.',
+        )
+        const button = screen.getByRole('button', {name: 'Add to release'})
+        expect(button).toBeEnabled()
+        // Add to release is the view's one filled button; the inventory's Create variant steps down
+        expect(button).toHaveAttribute('data-mode', 'default')
+        expect(
+          screen.queryByTestId('document-not-in-variant-banner-hand-off'),
+        ).not.toBeInTheDocument()
+        expect(
+          screen.queryByRole('button', {name: 'Create it in the document inventory.'}),
+        ).not.toBeInTheDocument()
+        unmount()
+      }
+    })
+
+    it('with the inventory open, ends its sentence with a link into the inventory instead of the filled button', async () => {
+      await renderBanner(CREATE_IN_DRAFTS, {inspect: DOCUMENT_GROUP_INSPECTOR_NAME})
+
+      await expectBannerMessage(
+        'This document has no draft for the variant Alpha audience yet. Create it in the document inventory.',
+      )
+      expect(screen.queryByRole('button', {name: 'Create variant'})).not.toBeInTheDocument()
+      const link = screen.getByRole('button', {name: 'Create it in the document inventory.'})
+      expect(link.tagName).toBe('BUTTON')
+      expect(
+        screen.queryByTestId('document-not-in-variant-banner-hand-off'),
+      ).not.toBeInTheDocument()
+    })
+
+    it('the link opens the Create variant form for the variant, from the keyboard too', async () => {
+      const user = userEvent.setup()
+      const params = {inspect: DOCUMENT_GROUP_INSPECTOR_NAME, view: 'editor'}
+      await renderBanner(CREATE_IN_DRAFTS, params)
+
+      await user.tab()
+      expect(
+        screen.getByRole('button', {name: 'Create it in the document inventory.'}),
+      ).toHaveFocus()
+      await user.keyboard('{Enter}')
+
+      expect(setParams).toHaveBeenCalledTimes(1)
+      expect(setParams).toHaveBeenCalledWith({
+        ...params,
+        [CREATE_VARIANT_PARAM]: variantAlphaAudience._id,
+      })
+      expect(createVariantDocument).not.toHaveBeenCalled()
+    })
+
+    it('in Published, the link replaces the create in Drafts action', async () => {
+      mockUsePerspective.mockReturnValue(perspectiveState('published', 'published'))
+      await renderBanner({kind: 'create-in-drafts'}, {inspect: DOCUMENT_GROUP_INSPECTOR_NAME})
+
+      await expectBannerMessage(
+        'This document has no published version for the variant Alpha audience yet. Create it in the document inventory.',
+      )
+      expect(screen.queryByRole('button', {name: 'Create variant'})).not.toBeInTheDocument()
+    })
+
+    it('keeps the filled Create variant while the document inventory is closed, even with the param', async () => {
+      await renderBanner(CREATE_IN_DRAFTS, {[CREATE_VARIANT_PARAM]: variantAlphaAudience._id})
+
+      expect(screen.getByRole('button', {name: 'Create variant'})).toBeInTheDocument()
+      expect(
+        screen.queryByTestId('document-not-in-variant-banner-hand-off'),
+      ).not.toBeInTheDocument()
+      expect(
+        screen.queryByRole('button', {name: 'Create it in the document inventory.'}),
+      ).not.toBeInTheDocument()
+    })
+
     it('keeps actions that do not create, such as Open release', async () => {
       mockUsePerspective.mockReturnValue(perspectiveState(scheduledRelease, 'rScheduled'))
-      await renderBanner({kind: 'locked-release'}, INVENTORY_OPEN)
+      await renderBanner({kind: 'locked-release'}, CREATING)
 
       expect(screen.getByRole('button', {name: 'Open release'})).toBeInTheDocument()
+      expect(
+        screen.queryByRole('button', {name: 'Create it in the document inventory.'}),
+      ).not.toBeInTheDocument()
       expect(
         screen.queryByTestId('document-not-in-variant-banner-hand-off'),
       ).not.toBeInTheDocument()

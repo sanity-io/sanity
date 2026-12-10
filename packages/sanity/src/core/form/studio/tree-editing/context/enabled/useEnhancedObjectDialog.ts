@@ -1,4 +1,4 @@
-import {useContext} from 'react'
+import {use} from 'react'
 import {EnhancedObjectDialogContext} from 'sanity/_singletons'
 
 /**
@@ -17,9 +17,9 @@ export interface EnhancedObjectDialogContextValue {
 
 /**
  * @internal
- * @deprecated This hook is no longer used and will be removed in a future release as we make the enhanced object dialog the default. Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`.
+ * @deprecated This hook is no longer used and will be removed in a future release as we make the enhanced object dialog the default.
  */
 export function useEnhancedObjectDialog(): EnhancedObjectDialogContextValue {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  return useContext(EnhancedObjectDialogContext)
+  return use(EnhancedObjectDialogContext)
 }

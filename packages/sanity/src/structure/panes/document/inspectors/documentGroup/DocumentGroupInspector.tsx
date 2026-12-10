@@ -1,32 +1,34 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {
-  DEFAULT_STUDIO_CLIENT_OPTIONS,
-  DocumentGroupInventory,
-  type DocumentGroupInventoryComponents,
-  DocumentGroupInventoryFeedbackAction,
-  type DocumentGroupInventoryHandle,
   type DocumentInspectorProps,
   type EditStateFor,
-  getDefaultVariant,
   getDraftId,
-  getDocumentVersionVariantId,
   getPublishedId,
-  getReleaseIdFromReleaseDocumentId,
-  isGoingToUnpublish,
-  readVersionType,
   type TargetDocumentState,
   useClient,
-  useDocumentStore,
   usePerspective,
-  useSetVariant,
-  useTranslation,
-  type VersionInfoDocumentStub,
   useWorkspace,
 } from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 import {Flex} from 'ui5'
 
+import {
+  DocumentGroupInventory,
+  type DocumentGroupInventoryHandle,
+} from '../../../../../core/documentGroupInventory/components/DocumentGroupInventory'
+import {DocumentGroupInventoryFeedbackAction} from '../../../../../core/documentGroupInventory/components/DocumentGroupInventoryFeedbackAction'
+import {type DocumentGroupInventoryComponents} from '../../../../../core/documentGroupInventory/types'
+import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
+import {useSetVariant} from '../../../../../core/perspective/useSetVariant'
+import {type VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
+import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
+import {useDocumentStore} from '../../../../../core/store/datastores'
+import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../core/studioClient'
+import {getDocumentVersionVariantId} from '../../../../../core/util/getDocumentVersionVariant'
+import {readVersionType} from '../../../../../core/util/versionsUtils'
 import {ReferencePreviewLink} from '../../../../components/confirmDeleteDialog/ReferencePreviewLink'
 import {referringDocuments} from '../../../../components/confirmDeleteDialog/useReferringDocuments'
 import {VersionsPreviewList} from '../../../../components/confirmDeleteDialog/VersionsPreviewList'
@@ -37,7 +39,7 @@ import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../../constants'
 import {useDocumentPerspectiveList} from '../../../../hooks/useDocumentPerspectiveList'
 import {usePerspectiveNavigator} from '../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../i18n'
-import {CREATE_VARIANT_PARAM, EMPTY_PARAMS} from '../../constants'
+import {CREATE_VARIANT_PARAM, CREATE_VARIANT_UNPICKED, EMPTY_PARAMS} from '../../constants'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {CompareVersionsAction} from './CompareVersionsAction'
@@ -83,23 +85,35 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
   // one, so Back does not open the form again.
   const {params = EMPTY_PARAMS, createPathWithParams} = usePaneRouter()
   const {navigateUrl} = useRouter()
-  const createVariantId = params[CREATE_VARIANT_PARAM] || undefined
+  const createVariantParam = params[CREATE_VARIANT_PARAM] || undefined
+  // `new` asks for the form with no variant picked: an empty variant id opens it that way
+  const createVariantId = createVariantParam === CREATE_VARIANT_UNPICKED ? '' : createVariantParam
   const latestPaneRouter = useRef({params, createPathWithParams, navigateUrl})
   useEffect(() => {
     latestPaneRouter.current = {params, createPathWithParams, navigateUrl}
   })
-  // Deferred a tick, so the param is cleared from the router state that creating the variant
-  // navigated to (it switches the pane to the new variant), not from the one before it.
-  const handleCreateVariantClose = () => {
-    setTimeout(() => {
-      const latest = latestPaneRouter.current
-      if (!latest.params[CREATE_VARIANT_PARAM]) return
-      latest.navigateUrl({
-        path: latest.createPathWithParams({...latest.params, [CREATE_VARIANT_PARAM]: undefined}),
-        replace: true,
-      })
-    }, 0)
+  const clearCreateVariantParam = () => {
+    const latest = latestPaneRouter.current
+    if (!latest.params[CREATE_VARIANT_PARAM]) return
+    latest.navigateUrl({
+      path: latest.createPathWithParams({...latest.params, [CREATE_VARIANT_PARAM]: undefined}),
+      replace: true,
+    })
   }
+  // A closed form clears the param in an effect, after React has committed the update the close
+  // came with. Creating a variant switches the pane to it in the same update, so the param is
+  // cleared from the router state after that switch, never from the one before it.
+  const [createVariantCloses, setCreateVariantCloses] = useState(0)
+  const handledCreateVariantCloses = useRef(0)
+  const handleCreateVariantClose = () => setCreateVariantCloses((count) => count + 1)
+  useEffect(() => {
+    if (createVariantCloses === handledCreateVariantCloses.current) return
+    handledCreateVariantCloses.current = createVariantCloses
+    clearCreateVariantParam()
+  })
+  // Manage versions closed while the form was open: no variant switch to wait for, so the param
+  // goes straight away (the inspector is unmounting, and its effects will not run again).
+  const handleCreateVariantAbandon = clearCreateVariantParam
 
   // One filled button per view: while the pane's banner shows Add to release, that is the filled
   // button, and the inventory's Create variant steps down to a secondary one.
@@ -201,6 +215,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
             onSelect={selectDocumentGroupVariant}
             createVariantId={createVariantId}
             onCreateVariantClose={handleCreateVariantClose}
+            onCreateVariantAbandon={handleCreateVariantAbandon}
             createVariantSecondary={createVariantSecondary}
             onAllVersionsDeleted={handleAllVersionsDeleted}
           />

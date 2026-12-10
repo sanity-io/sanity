@@ -6,7 +6,7 @@
 
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {Button} from '@sanity/ui'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 /** Core's document group inspector, which holds the version inventory. */
 const INVENTORY = 'sanity/structure/document-group'

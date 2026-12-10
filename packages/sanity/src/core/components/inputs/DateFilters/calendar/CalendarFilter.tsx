@@ -24,6 +24,9 @@ import {ARROW_KEYS, DEFAULT_MONTH_NAMES} from '../../DateInputs/calendar/constan
 import {type CalendarDayProps} from './CalendarDay'
 import {CalendarMonth} from './CalendarMonth'
 
+/**
+ * @internal
+ */
 export type CalendarProps = Omit<ComponentProps<'div'>, 'onSelect'> & {
   focusedDate?: Date
   onSelect: (date?: Date) => void
@@ -49,7 +52,12 @@ const PRESERVE_FOCUS_ELEMENT = (
   />
 )
 
-/** @internal */
+/**
+ * A month calendar for picking a day, with dates interpreted in the time zone of
+ * `timeZoneScope`.
+ *
+ * @internal
+ */
 export function CalendarFilter(props: CalendarProps & RefAttributes<HTMLDivElement>) {
   const {
     ref: forwardedRef,

@@ -18,10 +18,10 @@ import {
   type GlobalPerspectiveNavParts,
   type NavbarProps,
   type PerspectiveNavExtension,
-  ReleaseAvatarIcon,
-  ReleasesNav,
   usePerspective,
 } from 'sanity'
+import {ReleaseAvatarIcon} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {ReleasesNav} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useStateLink} from 'sanity/router'
 
 import {useNavLayout, useRowMaxWidth} from '../../shell-nav/choices'

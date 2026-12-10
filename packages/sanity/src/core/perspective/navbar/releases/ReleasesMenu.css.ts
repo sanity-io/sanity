@@ -41,6 +41,18 @@ export const releasesMenuVariantsLayout = css({
 })
 
 /**
+ * The variants beta's list scrolls as one: Published, Drafts, the releases and the footer actions
+ * are rows of a single scroll, none pinned. It grows past the shared 400px menu cap (two classes
+ * beat `menuOverflowScroller`'s one) so more than a few releases show at once; the popover's
+ * `constrainSize` still fits it to the window.
+ */
+export const releasesMenuScroller = css({
+  '&&': {
+    maxHeight: 'min(720px, 75vh)',
+  },
+})
+
+/**
  * The lock of a scheduled release in the variants beta's menu. At rest it is muted; on the
  * selected fill the muted grey almost vanishes into the accent colour, so it takes the row's text
  * colour.

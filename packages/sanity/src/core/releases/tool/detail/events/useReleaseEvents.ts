@@ -3,7 +3,7 @@ import {useObservable} from 'react-rx'
 
 import {useClient} from '../../../../hooks/useClient'
 import {useDocumentPreviewStore} from '../../../../store/datastores'
-import {useSource} from '../../../../studio/source'
+import {useWorkspace} from '../../../../studio/workspace'
 import {useReleasesStore} from '../../../store/useReleasesStore'
 import {getReleaseDocumentIdFromReleaseId} from '../../../util/getReleaseDocumentIdFromReleaseId'
 import {RELEASES_STUDIO_CLIENT_OPTIONS} from '../../../util/releasesClient'
@@ -22,9 +22,8 @@ export function useReleaseEvents(releaseId: string): ReleaseEvents {
   const client = useClient(RELEASES_STUDIO_CLIENT_OPTIONS)
   const documentPreviewStore = useDocumentPreviewStore()
   const {state$: releasesState$} = useReleasesStore()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
-  const eventsAPIEnabled = Boolean(source.beta?.eventsAPI?.releases)
+  const workspace = useWorkspace()
+  const eventsAPIEnabled = Boolean(workspace.beta?.eventsAPI?.releases)
 
   const releaseEvents = useMemo(
     () =>

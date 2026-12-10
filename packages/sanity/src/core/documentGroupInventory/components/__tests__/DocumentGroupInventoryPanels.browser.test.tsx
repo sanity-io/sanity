@@ -22,7 +22,6 @@ import {
 
 import {isShown, testHelpers} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {type PerspectiveContextValue} from '../../../perspective/types'
 import {
   STATUS_MARKS,
   type StatusMarkName,
@@ -31,6 +30,7 @@ import {
 import {type WorkspaceOptions} from '../../../config/types'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
+import {type PerspectiveContextValue} from '../../../perspective/types'
 import {
   activeASAPRelease,
   activeScheduledRelease,
@@ -331,20 +331,10 @@ let deletedIds: string[][] = []
 /** While set, a confirmed delete stays in flight until it settles. */
 let deleteGate: Promise<void> | undefined
 
-/** Keeps confirmed deletes in flight; call the returned function to let them settle. */
-function holdDeletes(): () => void {
-  let settle: (() => void) | undefined
-  deleteGate = new Promise<void>((resolve) => {
-    settle = resolve
-  })
-  return () => settle?.()
-}
+const VARIANTS_ON: WorkspaceOptions['beta'] = {variants: {enabled: true}}
 
-function startHarness(
-  referringDocuments: ReferringDocuments = REFERRING_DOCUMENTS,
-  variants: Variant[] = VARIANTS,
-) {
-  harness = createActor(harnessMachine, {input: {referringDocuments}}).start()
+function startHarness() {
+  harness = createActor(harnessMachine).start()
   const {selectionRef, deletionRef, variantCreationRef} = harness.getSnapshot().context
   selectionRef.send({type: 'variants.changed', variants, loaded: true})
   // What `documentGroupInventoryMachine` tells the deletion machine about the document group.
@@ -1516,10 +1506,10 @@ describe('InventoryHeader', () => {
     const idle = header.getBoundingClientRect().height
 
     selectionRef.send({type: 'selection.add', variantId: DRAFT.id})
-    await expect.element(page.getByRole('button', {name: 'Deselect all'})).toBeVisible()
+    await expect.element(page.getByRole('button', {name: 'Clear'})).toBeVisible()
     expect(header.getBoundingClientRect().height).toBe(idle)
 
-    // The sizer is never reached: the only buttons are the visible ones, Delete and Deselect all
+    // The sizer is never reached: the only buttons are the visible ones, Clear and Delete
     expect(page.getByRole('button').elements()).toHaveLength(2)
   })
 
@@ -2097,7 +2087,7 @@ describe('Inventory selection', () => {
     const refs = startSelectionHarness()
     void render(<SelectionPanel refs={refs} />)
 
-    const $create = page.getByRole('button', {name: 'Create version'})
+    const $create = page.getByRole('button', {name: 'Create variant'})
     await expect.element($create).toBeVisible()
     const group = groupCheckbox('Published')
     const restShadow = getComputedStyle(group.nextElementSibling!).boxShadow
@@ -2205,7 +2195,7 @@ describe('Inventory selection', () => {
     const refs = startSelectionHarness()
     void render(<SelectionPanel refs={refs} />)
 
-    const $create = page.getByRole('button', {name: 'Create version'})
+    const $create = page.getByRole('button', {name: 'Create variant'})
     await expect.element($create).toBeVisible()
     await expect.element(page.getByText(/selected$/)).not.toBeInTheDocument()
 
@@ -2382,7 +2372,7 @@ describe('Inventory selection', () => {
     const refs = startSelectionHarness()
     void render(<SelectionPanel refs={refs} />)
 
-    const $create = page.getByRole('button', {name: 'Create version'})
+    const $create = page.getByRole('button', {name: 'Create variant'})
     await expect.element($create).toBeVisible()
     ;($create.element() as HTMLButtonElement).focus()
 

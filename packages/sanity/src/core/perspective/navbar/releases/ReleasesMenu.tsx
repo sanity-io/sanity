@@ -3,32 +3,36 @@ import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type ChangeEvent, useCallback, useState} from 'react'
+import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
 import {Box, Flex} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
-import {CreateReleaseDialog} from '../../../releases/components/dialog/CreateReleaseDialog'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
+import {isVariantId} from '../../../variants/types'
+import {DEFAULT_VARIANT_TYPE_KEY} from '../../../variants/util/variantType'
 import {oversizedButtonStyle} from '../../styles'
 import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {useGetDefaultPerspective} from '../../useGetDefaultPerspective'
 import {useSetPerspective} from '../../useSetPerspective'
+import {useSetVariant} from '../../useSetVariant'
 import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
-import {ReleasesList} from './ReleasesList'
+import {ReleasesList, ReleasesMenuFooter} from './ReleasesList'
 import {
   globalPerspectiveMenu,
   releasesMenuItemIcon,
+  releasesMenuScroller,
   releasesMenuVariantsLayout,
 } from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
@@ -37,6 +41,23 @@ import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
 const OversizedButton = styled(Button)`
   ${oversizedButtonStyle}
 `
+
+// Opened from the menu, so the dialog (form, date handling) is fetched on first use rather
+// than with the navbar. Opening the menu starts the fetch, so the chunk is normally there by
+// the time the item is clicked and the dialog opens without a wait.
+const importCreateReleaseDialog = () =>
+  import('../../../releases/components/dialog/CreateReleaseDialog.lazy')
+
+const CreateReleaseDialog = lazy(importCreateReleaseDialog)
+const CreateVariantDialog = lazy(
+  () => import('../../../variants/components/dialog/CreateVariantDialog.lazy'),
+)
+
+function preloadCreateReleaseDialog() {
+  importCreateReleaseDialog().catch(() => {
+    // Ignored: rendering the lazy dialog surfaces load failures through the error boundary.
+  })
+}
 
 /**
  * Labelled chip used when variants are on. The classic pill keeps its own
@@ -66,6 +87,7 @@ function ReleasesMenuChip({
   return (
     <GlobalPerspectiveButton
       data-testid="global-perspective-menu-button"
+      data-tour-anchor="navbar-releases-menu"
       fullText={fullTitle}
       fullWidth={fullWidth}
       handleClearPerspective={canClearPerspective ? handleClearPerspective : undefined}
@@ -121,7 +143,10 @@ export function ReleasesMenu({
     useReleasesUpsell()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
   const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
-  // The list pins Published and Drafts to its top and the actions to its bottom. Its scroll padding
+  // The same focus-on-open as every searchable perspective menu (the document header's too)
+  const focusSearchField = useFocusSearchOnOpen()
+  // Without variants, the list pins Published and Drafts to its top and the actions to its bottom
+  // (with variants, nothing is pinned and the actions sit below the list). Its scroll padding
   // is their height plus the list's 4px, so a row scrolled into view (the selected release when
   // the menu opens, or by the keyboard) stops clear of them instead of under them.
   const menuScrollerRef = useCallback(
@@ -147,6 +172,7 @@ export function ReleasesMenu({
   )
   const handleOpen = useCallback(() => {
     lockMenuWidth()
+    preloadCreateReleaseDialog()
     if (variantsEnabled) scrollListToSelection()
   }, [lockMenuWidth, scrollListToSelection, variantsEnabled])
 
@@ -163,6 +189,22 @@ export function ReleasesMenu({
   const handleClose = useCallback(() => {
     setCreateBundleDialogOpen(false)
   }, [])
+
+  // New variant definition, at the foot of the menu while the navbar has no variants menu: a
+  // created variant is selected, as the variants menu's New audience does
+  const [creatingVariantDefinition, setCreatingVariantDefinition] = useState(false)
+  const setVariant = useSetVariant()
+  const handleCreateVariantDefinition = useCallback(() => setCreatingVariantDefinition(true), [])
+  const handleCancelVariantDefinition = useCallback(() => setCreatingVariantDefinition(false), [])
+  const handleVariantDefinitionCreated = useCallback(
+    (createdVariantId: string, createdType: string) => {
+      setCreatingVariantDefinition(false)
+      if (isVariantId(createdVariantId)) {
+        setVariant({type: createdType, variantId: createdVariantId})
+      }
+    },
+    [setVariant],
+  )
 
   const handleFilterChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
     setFilterQuery(event.currentTarget.value)
@@ -226,12 +268,15 @@ export function ReleasesMenu({
                 onChange={handleFilterChange}
                 placeholder={filterPlaceholder}
                 radius={2}
+                ref={focusSearchField}
                 value={filterQuery}
               />
               {variantsEnabled && <MenuSectionDivider placement="end" />}
             </Box>
             <Flex
-              className={variantsEnabled ? menuOverflowScroller : undefined}
+              className={
+                variantsEnabled ? clsx(menuOverflowScroller, releasesMenuScroller) : undefined
+              }
               flexDirection="column"
               overflowY="auto"
               ref={variantsEnabled ? menuScrollerRef : undefined}
@@ -249,6 +294,13 @@ export function ReleasesMenu({
                 variantsEnabled={variantsEnabled}
               />
             </Flex>
+            {variantsEnabled && filterQuery.trim().length === 0 && (
+              <ReleasesMenuFooter
+                areReleasesEnabled={areReleasesEnabled}
+                handleOpenBundleDialog={handleOpenBundleDialog}
+                onCreateVariantDefinition={handleCreateVariantDefinition}
+              />
+            )}
           </Menu>
         }
         popover={{
@@ -264,7 +316,19 @@ export function ReleasesMenu({
         }}
       />
       {createBundleDialogOpen && (
-        <CreateReleaseDialog onCancel={handleClose} onSubmit={handleClose} origin="structure" />
+        <Suspense fallback={null}>
+          <CreateReleaseDialog onCancel={handleClose} onSubmit={handleClose} origin="structure" />
+        </Suspense>
+      )}
+      {creatingVariantDefinition && (
+        <Suspense fallback={null}>
+          <CreateVariantDialog
+            location="navbar_menu"
+            onCancel={handleCancelVariantDefinition}
+            onSubmit={handleVariantDefinitionCreated}
+            type={DEFAULT_VARIANT_TYPE_KEY}
+          />
+        </Suspense>
       )}
     </>
   )

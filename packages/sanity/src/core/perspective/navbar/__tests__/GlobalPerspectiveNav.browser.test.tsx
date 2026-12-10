@@ -84,6 +84,62 @@ describe('GlobalPerspectiveNav', () => {
     expect(drafts.getBoundingClientRect().height).toBeGreaterThan(0)
   })
 
+  // A document's variant is picked in its own header, so the navbar shows no variant picker,
+  // not even while the picker's chunk would load
+  it('shows no variant picker when variants are enabled', async () => {
+    void render(
+      <TestWrapper schemaTypes={[]} betaFeatures={{variants: {enabled: true}}}>
+        <RouterProvider router={router} state={{}} onNavigate={noop}>
+          <GlobalPerspectiveNav />
+        </RouterProvider>
+      </TestWrapper>,
+    )
+
+    await expect.element(page.getByTestId('global-perspective-menu-button')).toBeVisible()
+    expect(document.querySelector('[data-testid^="variants-nav-"]')).toBeNull()
+  })
+
+  it.each([
+    {name: 'with variants', betaFeatures: {variants: {enabled: true}}, listed: true},
+    {name: 'with releases only', betaFeatures: undefined, listed: false},
+  ])(
+    'lists the variant definition links at the foot of the releases menu $name',
+    async ({betaFeatures, listed}) => {
+      void render(
+        <TestWrapper schemaTypes={[]} betaFeatures={betaFeatures}>
+          <RouterProvider router={router} state={{}} onNavigate={noop}>
+            <GlobalPerspectiveNav />
+          </RouterProvider>
+        </TestWrapper>,
+      )
+
+      const popover = await openReleasesMenu()
+      const viewAll = popover.querySelector('[data-testid="view-variant-definitions-menu-item"]')
+      if (listed) {
+        expect(viewAll).toHaveTextContent('View variant definitions')
+        await expect
+          .poll(() => popover.querySelector('[data-testid="new-variant-definition-menu-item"]'))
+          .toHaveTextContent('New variant definition')
+        // The links first, then the two actions that create something, side by side
+        const order = [
+          'scheduled-drafts-menu-item',
+          'view-content-releases-menu-item',
+          'view-variant-definitions-menu-item',
+          'create-new-release-button',
+          'new-variant-definition-menu-item',
+        ].map((testId) => popover.querySelector(`[data-testid="${testId}"]`))
+        for (let index = 1; index < order.length; index++) {
+          expect(
+            order[index - 1]!.compareDocumentPosition(order[index]!) &
+              Node.DOCUMENT_POSITION_FOLLOWING,
+          ).toBeTruthy()
+        }
+      } else {
+        expect(viewAll).toBeNull()
+      }
+    },
+  )
+
   // The navbar's padded card and right cluster, with a bleed icon button like its other items.
   // The pickers must fit the row those buttons set, so enabling variants keeps the navbar height.
   function NavbarRow(props: {children?: ReactNode; testId: string}) {
@@ -101,7 +157,7 @@ describe('GlobalPerspectiveNav', () => {
     {
       name: 'with variants',
       betaFeatures: {variants: {enabled: true}},
-      ready: 'variants-nav-menu-button',
+      ready: 'global-perspective-menu-button',
       pickers: <GlobalPerspectiveNav />,
     },
     {
@@ -110,7 +166,7 @@ describe('GlobalPerspectiveNav', () => {
       ready: 'variants-nav-fallback',
       pickers: (
         <>
-          <VariantsStudioNavbarFallback />
+          <VariantsStudioNavbarFallback variantSelections={[]} />
           <ReleasesNav showDetailLinks withReleasesToolButton />
         </>
       ),

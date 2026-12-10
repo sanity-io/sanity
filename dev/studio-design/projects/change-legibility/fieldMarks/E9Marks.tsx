@@ -16,8 +16,8 @@ import {
   type ItemProps,
   useClient,
   useSchema,
-  useUser,
 } from 'sanity'
+import {useUser} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useFieldMarksOption as useOptionFM} from '../choices'
 import {BlockWithMark, FieldWithRemovedNote} from './FieldMarkCandidates'

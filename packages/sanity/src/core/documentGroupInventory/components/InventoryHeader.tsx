@@ -71,12 +71,18 @@ export function InventoryHeader({
             level="tertiary"
             text={SIZER_TEXT}
           />
+          <Ui5Button
+            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
+            level="secondary"
+            text={SIZER_TEXT}
+          />
         </div>
         {selectedCount === 0 ? (
           <div className="atom">
             {components && <components.CompareVersionsAction />}
             {canCreateVariant && (
               <Button
+                data-tour-anchor="document-group-create-variant"
                 // One filled button per view: filled, unless the banner's Add to release is the
                 // filled one, when Create variant is a secondary (ghost) button.
                 mode={createVariantSecondary ? 'ghost' : 'default'}

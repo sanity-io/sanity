@@ -44,7 +44,7 @@ const SUMMER_SALE: SystemVariant = {
   _rev: 'rev',
   _createdAt: '2026-01-01T00:00:00.000Z',
   _updatedAt: '2026-01-01T00:00:00.000Z',
-  conditions: {},
+  conditions: [],
   priority: 0,
   metadata: {title: 'Summer sale'},
 }
@@ -236,6 +236,26 @@ describe('useCreateVariantRequest', () => {
     await userEvent.click(page.getByTestId('create-variant-cancel'))
 
     await expect.element(page.getByTestId('inventory-header')).toBeVisible()
+    await expect.poll(() => onClose.mock.calls.length).toBe(1)
+  })
+
+  it('answers an open request when the inventory unmounts, but not when it remounts at once', async () => {
+    const onClose = vi.fn()
+    const variantCreationRef = startCreation({createVariant: vi.fn()})
+
+    const {rerender} = await render(
+      <RequestHarness
+        variantCreationRef={variantCreationRef}
+        variantId={SUMMER_SALE._id}
+        onClose={onClose}
+      />,
+    )
+    await expect.element($create).toHaveFocus()
+    // StrictMode runs the effects twice when they mount: the request must survive that
+    expect(onClose).not.toHaveBeenCalled()
+
+    // Manage versions closes with the form still open
+    await rerender(<div data-testid="inventory-closed" />)
     await expect.poll(() => onClose.mock.calls.length).toBe(1)
   })
 

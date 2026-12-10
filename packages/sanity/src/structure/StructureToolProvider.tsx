@@ -1,13 +1,11 @@
 import {type ReactNode, useMemo, useState} from 'react'
-import {
-  getDefaultVariant,
-  useConfigContextFromSource,
-  useDocumentStore,
-  usePerspective,
-  useSource,
-} from 'sanity'
+import {usePerspective} from 'sanity'
 import {StructureToolContext} from 'sanity/_singletons'
 
+import {useConfigContextFromWorkspace} from '../core/config/useConfigContextFromWorkspace'
+import {getDefaultVariant} from '../core/perspective/getDefaultVariant'
+import {useDocumentStore} from '../core/store/datastores'
+import {useWorkspace} from '../core/studio/workspace'
 import {createStructureBuilder} from './structureBuilder/createStructureBuilder'
 import {type DefaultDocumentNodeResolver} from './structureBuilder/types'
 import {
@@ -16,7 +14,7 @@ import {
   type UnresolvedPaneNode,
 } from './types'
 
-/** @internal */
+/** @hidden @alpha */
 export interface StructureToolProviderProps {
   structure?: StructureResolver
   defaultDocumentNode?: DefaultDocumentNodeResolver
@@ -30,9 +28,8 @@ export function StructureToolProvider({
   children,
 }: StructureToolProviderProps): React.JSX.Element {
   const [layoutCollapsed, setLayoutCollapsed] = useState(false)
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const source = useSource()
-  const configContext = useConfigContextFromSource(source)
+  const workspace = useWorkspace()
+  const configContext = useConfigContextFromWorkspace(workspace)
   const documentStore = useDocumentStore()
 
   const {perspectiveStack, selectedVariantNames} = usePerspective()
@@ -41,11 +38,11 @@ export function StructureToolProvider({
   const S = useMemo(() => {
     return createStructureBuilder({
       defaultDocumentNode,
-      source,
+      workspace,
       perspectiveStack,
       selectedVariantName,
     })
-  }, [defaultDocumentNode, source, perspectiveStack, selectedVariantName])
+  }, [defaultDocumentNode, workspace, perspectiveStack, selectedVariantName])
 
   const rootPaneNode = useMemo(() => {
     // TODO: unify types and remove cast

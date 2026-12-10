@@ -19,7 +19,6 @@ const StyledTextArea = styled(TextArea)`
 `
 
 /**
- *
  * @hidden
  * @beta
  */

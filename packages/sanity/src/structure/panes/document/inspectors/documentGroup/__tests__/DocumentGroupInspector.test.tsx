@@ -9,9 +9,6 @@ import {
 } from 'react'
 import {EMPTY} from 'rxjs'
 import {
-  DocumentGroupInventory,
-  type DocumentGroupInventoryHandle,
-  type DocumentGroupInventoryProps,
   type SanityDocument,
   type SystemVariant,
   type TargetDocumentState,
@@ -23,6 +20,11 @@ import {test as baseTest, describe, expect, type MockedFunction, vi} from 'vites
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useTestDocumentGroupInventoryHandle} from '../../../../../../../test/testUtils/useTestDocumentGroupInventoryHandle'
+import {
+  DocumentGroupInventory,
+  type DocumentGroupInventoryHandle,
+  type DocumentGroupInventoryProps,
+} from '../../../../../../core/documentGroupInventory/components/DocumentGroupInventory'
 import {type PaneLayoutContextValue} from '../../../../../components/pane/types'
 import {useDocumentPerspectiveList} from '../../../../../hooks/useDocumentPerspectiveList'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
@@ -33,9 +35,16 @@ import {DocumentGroupInspector} from '../DocumentGroupInspector'
 
 vi.mock('sanity', async (importOriginal) => ({
   ...(await importOriginal()),
-  DocumentGroupInventory: vi.fn(() => <div data-testid="document-group-inventory" />),
   usePerspective: vi.fn(),
 }))
+// The inspector imports the inventory relatively (it is an internal), so the source module is mocked
+vi.mock(
+  '../../../../../../core/documentGroupInventory/components/DocumentGroupInventory',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    DocumentGroupInventory: vi.fn(() => <div data-testid="document-group-inventory" />),
+  }),
+)
 
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
@@ -206,25 +215,11 @@ const test = baseTest
 
       const paneLayout = layoutCollapsed ? COLLAPSED_PANE_LAYOUT : PANE_LAYOUT
 
-      const closeCurrentAndAfter = vi.fn()
-
-      // The default pane router, with the one method the inspector calls observed.
-      function PaneRouter({children}: {children: ReactNode}) {
-        const paneRouter = use(PaneRouterContext)
-        return (
-          <PaneRouterContext value={{...paneRouter, closeCurrentAndAfter}}>
-            {children}
-          </PaneRouterContext>
-        )
-      }
-
       const Provider = variantsEnabled ? VariantsTestProvider : TestProvider
       const Wrapper: ComponentType<{children: ReactNode}> = ({children}) => {
         return (
           <Provider>
-            <PaneRouter>
-              <PaneLayoutContext.Provider value={paneLayout}>{children}</PaneLayoutContext.Provider>
-            </PaneRouter>
+            <PaneLayoutContext.Provider value={paneLayout}>{children}</PaneLayoutContext.Provider>
           </Provider>
         )
       }
@@ -240,7 +235,7 @@ const test = baseTest
 
         await screen.findByRole('heading', {name: 'Document inventory'})
 
-        return {onClose, lastInventoryHandle, closeCurrentAndAfter}
+        return {onClose, lastInventoryHandle}
       }
     },
   )

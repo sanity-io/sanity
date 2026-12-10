@@ -1,9 +1,14 @@
 import {Card, Text, type BadgeTone} from '@sanity/ui'
-import {createContext, useContext} from 'react'
+import {createContext, use} from 'react'
+import {ReleaseAvatarIcon} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 // Ported from the Storybook Variants 2.0 exploration (sanity-labs/sanity-studio-storybook, branch
 // explorations/variants-2-0, commit 9748ea43e0, lib/explorations/variants-2-0/mark/StatePill.tsx).
 // Only the imports differ from the original (they point at this monorepo and ./types).
-import {Chip, ReleaseAvatarIcon, LATEST, PUBLISHED} from 'sanity'
+import {
+  Chip,
+  LATEST,
+  PUBLISHED,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {useBaseNames} from '../c15/baseName'
 import {type State} from './types'
@@ -69,7 +74,7 @@ export function StatePill({
   release?: string
 }) {
   const {label, tone, glyph} = PILLS[state]
-  const {look, onPick} = useContext(PillModeContext)
+  const {look, onPick} = use(PillModeContext)
   const basePill = useBaseNames().pill
   const icon = <ReleaseAvatarIcon {...(glyph as {release: 'drafts'})} />
   if (look === 'label') {
@@ -141,7 +146,7 @@ export function MorePill({
   hidden: readonly string[]
   audience?: string | null
 }) {
-  const {look, onPick} = useContext(PillModeContext)
+  const {look, onPick} = use(PillModeContext)
   const basePill = useBaseNames().pill
   if (look === 'label') {
     return (

@@ -1,35 +1,25 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {DotIcon} from '@sanity/icons/Dot'
-import {useCallback, useMemo, useState} from 'react'
+import {useCallback, useState} from 'react'
+import {useTranslation} from 'sanity/i18n'
+
+import {useGetDefaultPerspective} from '../../../../../../../core/perspective/useGetDefaultPerspective'
 import {
-  DEFAULT_VARIANT_TYPE_KEY,
-  getPublishedId,
-  getReleaseIdFromReleaseDocumentId,
-  getReleaseTone,
-  isCardinalityOneRelease,
-  isReleaseDocument,
   ReleaseAvatar,
   ReleaseAvatarIcon,
-  useActiveReleases,
-  useDocumentVersions,
-  useFormatRelativeLocalePublishDate,
-  useGetDefaultPerspective,
-  usePerspective,
-  useReleasesToolAvailable,
-  useTranslation,
-  useWorkspace,
-} from 'sanity'
-
+} from '../../../../../../../core/releases/components/ReleaseAvatar'
+import {useFormatRelativeLocalePublishDate} from '../../../../../../../core/releases/hooks/useFormatRelativeLocalePublishDate'
+import {getReleaseIdFromReleaseDocumentId} from '../../../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {getReleaseTone} from '../../../../../../../core/releases/util/getReleaseTone'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../../../i18n'
-import {useDocumentPane} from '../../../../useDocumentPane'
-import {getNavigationBadges} from '../badges/getNavigationBadges'
 import {DropdownButton} from '../DropdownButton'
 import {DocumentNavigationMenu} from '../menu/DocumentNavigationMenu'
-import {useSelectedVariant} from '../variants/useSelectedVariant'
+import {useDocumentReleases} from './useDocumentReleases'
 
-function ReleaseMenuItem(props: {
+/** @internal */
+export function ReleaseMenuItem(props: {
   isSelected: boolean
   onSelect: (release: ReleaseDocument) => void
   release: ReleaseDocument
@@ -74,51 +64,17 @@ function ReleaseMenuItem(props: {
 export function DocumentReleasesMenu() {
   const {t} = useTranslation(structureLocaleNamespace)
   const {t: tStudio} = useTranslation()
-  const isReleasesEnabled = Boolean(useWorkspace().releases?.enabled)
-  const isReleasesToolAvailable = useReleasesToolAvailable()
-  const {documentId} = useDocumentPane()
-  const {versions} = useDocumentVersions({documentId: getPublishedId(documentId)})
-  const {data: activeReleases} = useActiveReleases()
-  const {selectedPerspective, selectedReleaseId} = usePerspective()
-  const selectedVariant = useSelectedVariant(DEFAULT_VARIANT_TYPE_KEY)
   const defaultPerspective = useGetDefaultPerspective()
   const {navigate} = usePerspectiveNavigator()
   const [filterQuery, setFilterQuery] = useState('')
-
-  // Scheduled drafts have their own flow, and the navbar releases menu leaves them out too.
-  const releases = useMemo(
-    () => activeReleases.filter((release) => !isCardinalityOneRelease(release)),
-    [activeReleases],
-  )
-  const variantId = selectedVariant?._id
-  const documentReleaseIds = useMemo(
-    () => new Set(getNavigationBadges({versions, variantId}).releaseIds),
-    [variantId, versions],
-  )
-  const documentReleaseCount = useMemo(
-    () =>
-      releases.filter((release) =>
-        documentReleaseIds.has(getReleaseIdFromReleaseDocumentId(release._id)),
-      ).length,
-    [documentReleaseIds, releases],
-  )
-
-  const untitledRelease = tStudio('release.placeholder-untitled-release')
-  const {documentReleases, otherReleases} = useMemo(() => {
-    const query = filterQuery.trim().toLowerCase()
-    const inDocument: ReleaseDocument[] = []
-    const others: ReleaseDocument[] = []
-    for (const release of releases) {
-      const title = release.metadata.title || untitledRelease
-      if (query && !title.toLowerCase().includes(query)) continue
-      if (documentReleaseIds.has(getReleaseIdFromReleaseDocumentId(release._id))) {
-        inDocument.push(release)
-      } else {
-        others.push(release)
-      }
-    }
-    return {documentReleases: inDocument, otherReleases: others}
-  }, [documentReleaseIds, filterQuery, releases, untitledRelease])
+  const {
+    available,
+    documentReleaseCount,
+    documentReleases,
+    otherReleases,
+    selectedRelease,
+    selectedReleaseId,
+  } = useDocumentReleases(filterQuery)
 
   const handleSelectRelease = useCallback(
     (release: ReleaseDocument) => {
@@ -132,14 +88,11 @@ export function DocumentReleasesMenu() {
     [defaultPerspective, navigate],
   )
 
-  if (!isReleasesEnabled || !isReleasesToolAvailable || releases.length === 0) {
+  if (!available) {
     return null
   }
 
-  const selectedRelease =
-    isReleaseDocument(selectedPerspective) && !isCardinalityOneRelease(selectedPerspective)
-      ? selectedPerspective
-      : undefined
+  const untitledRelease = tStudio('release.placeholder-untitled-release')
   const renderReleaseItem = (release: ReleaseDocument) => (
     <ReleaseMenuItem
       isSelected={getReleaseIdFromReleaseDocumentId(release._id) === selectedReleaseId}
@@ -155,6 +108,7 @@ export function DocumentReleasesMenu() {
       button={
         <DropdownButton
           data-testid="document-releases-menu-button"
+          data-tour-anchor="document-releases-menu"
           icon={
             selectedRelease ? <ReleaseAvatarIcon release={selectedRelease} size="small" /> : DotIcon
           }

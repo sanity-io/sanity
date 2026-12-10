@@ -81,11 +81,12 @@ export const CreateVariant: ComponentType<Props> = ({
   }, [])
 
   useEffect(() => {
-    if (focusCreate) return
     // The header button that opened the form is gone, so focus would fall to the page and Escape
-    // would not reach the form. Focus moves to the first select instead.
+    // would not reach the form. Focus moves to the first select instead. A form opened filled in
+    // (focusCreate) starts there too, and moves on to Create once Create can be pressed: until
+    // then focus stays in the form, so Escape still closes it.
     document.getElementById(variantSelectId)?.focus({preventScroll: true})
-  }, [focusCreate, variantSelectId])
+  }, [variantSelectId])
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

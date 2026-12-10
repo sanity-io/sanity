@@ -58,7 +58,10 @@ export const SelectBundle: ComponentType<Props> = ({
           },
         ]
       : []),
-    ...bundles.map((bundle) => toOption(bundle, t, targetsPublished)),
+    // With releases off the menu lists no releases, so it matches the help text above
+    ...bundles
+      .filter((bundle) => releasesEnabled || bundle.type !== 'release')
+      .map((bundle) => toOption(bundle, t, targetsPublished)),
   ]
 
   return (

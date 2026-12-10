@@ -1,4 +1,4 @@
-import {type MultipleActionResult, type SingleActionResult} from '@sanity/client'
+import {type SingleActionResult} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useCallback} from 'react'
 
@@ -11,11 +11,8 @@ import {
   createVariantScopedDocument,
   type CreateVariantScopedDocumentOptions,
 } from '../documents/createVariantScopedDocument'
-import {duplicateVariantDocuments as duplicateVariantDocumentsWithClient} from '../documents/duplicateVariantDocuments'
 import {getBundleIdFromPerspective} from '../documents/getBundleIdFromPerspective'
-import {type VariantDocumentDuplicate} from '../documents/getVariantDocumentDuplicationPlan'
 import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../store/constants'
-import {type SystemVariant} from '../types'
 
 type DistributiveOmit<Type, Key extends PropertyKey> = Type extends unknown
   ? Omit<Type, Key>
@@ -52,14 +49,5 @@ export function useVariantDocumentOperations() {
     [client, telemetry],
   )
 
-  const duplicateVariantDocuments = useCallback(
-    (options: {
-      variant: Pick<SystemVariant, '_id'>
-      documents: VariantDocumentDuplicate[]
-    }): Promise<MultipleActionResult | undefined> =>
-      duplicateVariantDocumentsWithClient({client, ...options}),
-    [client],
-  )
-
-  return {createVariantDocument, duplicateVariantDocuments}
+  return {createVariantDocument}
 }

@@ -1,22 +1,19 @@
 import {Card} from '@sanity/ui'
-import {motion} from 'motion/react'
 import {type Ref, useCallback, useMemo, useState} from 'react'
-import {
-  getCreatableVariantTarget,
-  getDefaultVariant,
-  isPublishedPerspective,
-  isReleaseDocument,
-  usePerspective,
-  useWorkspace,
-} from 'sanity'
+import {usePerspective, useWorkspace} from 'sanity'
 import {Flex} from 'ui5'
 
+import {getCreatableVariantTarget} from '../../../../core/hooks/useTargetDocumentState'
+import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
+import {isReleaseDocument} from '../../../../core/releases/store/types'
+import {isPublishedPerspective} from '../../../../core/releases/util/util'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {SpacerButton} from '../../../components/spacerButton/SpacerButton'
 import {EMPTY_PARAMS} from '../constants'
 import {DocumentGroupInventoryButton} from '../documentPanel/header/DocumentGroupInventoryButton'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentBadges} from './DocumentBadges'
+import {root} from './DocumentStatusBar.css'
 import {DocumentStatusBarActions, HistoryStatusBarActions} from './DocumentStatusBarActions'
 import {DocumentStatusLine} from './DocumentStatusLine'
 import {RevisionStatusLine} from './RevisionStatusLine'
@@ -27,8 +24,6 @@ export interface DocumentStatusBarProps {
 }
 
 const CONTAINER_BREAKPOINT = 480 // px
-
-const AnimatedCard = motion.create(Card)
 
 export function DocumentStatusBar(props: DocumentStatusBarProps) {
   const {actionsBoxRef} = props
@@ -110,10 +105,9 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
   }
 
   return (
-    <AnimatedCard
+    <Card
+      className={root}
       key={showingRevision ? 'revision' : 'published'}
-      initial={{opacity: 0.2}}
-      animate={{opacity: 1, transition: {duration: 0.3}}}
       tone={showingRevision ? 'caution' : undefined}
       radius={3}
       ref={setRootElement}
@@ -181,6 +175,6 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
           </Flex>
         </Flex>
       ) : null}
-    </AnimatedCard>
+    </Card>
   )
 }

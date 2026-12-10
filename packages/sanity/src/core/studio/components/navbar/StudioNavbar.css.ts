@@ -45,6 +45,18 @@ export const navGrid = css({
 })
 
 /**
+ * With variants on, the tools sit at the start, right after the workspace, at every width: the
+ * navbar reads workspace and tools on the left, things to do (search, new document, the
+ * perspective) on the right, and the space in between stays clear. Two classes beat `navGrid`'s
+ * container query.
+ */
+export const navGridToolsStart = css({
+  '&&': {
+    gridTemplateColumns: 'auto minmax(0, 1fr) auto',
+  },
+})
+
+/**
  * The tools column. `min-width: 0` lets its grid track shrink below the tools' natural width, and
  * `overflow: hidden` keeps tools that have not yet moved into the overflow menu from spilling over
  * the side clusters.

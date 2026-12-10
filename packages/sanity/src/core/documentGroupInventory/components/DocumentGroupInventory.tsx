@@ -7,6 +7,7 @@ import {
   type ReactNode,
   type RefAttributes,
   useEffect,
+  useEffectEvent,
   useImperativeHandle,
   useMemo,
   useRef,
@@ -24,7 +25,6 @@ import {
   timeout,
 } from 'rxjs'
 import {InventoryStatusBadgesContext} from 'sanity/_singletons'
-import {useEffectEvent} from 'use-effect-event'
 import {type ActorRefFromLogic, fromObservable, fromPromise} from 'xstate'
 
 import {useFeedbackTelemetry} from '../../feedback/hooks/useFeedbackTelemetry'
@@ -169,6 +169,8 @@ export interface DocumentGroupInventoryManageProps extends DocumentGroupInventor
    * cancelling, or straight away when the form cannot open. The consumer clears its request here.
    */
   onCreateVariantClose?: () => void
+  /** Answers a Create variant request still open when the inventory unmounts. */
+  onCreateVariantAbandon?: () => void
   /**
    * Whether another action in the view is its one filled button, so the inventory's Create variant
    * steps down to a secondary button. The structure tool sets it while the document pane's banner
@@ -272,6 +274,8 @@ function StockDocumentGroupInventory(
   const components = props.mode === 'readOnly' ? undefined : props.components
   const createVariantId = props.mode === 'readOnly' ? undefined : props.createVariantId
   const onCreateVariantClose = props.mode === 'readOnly' ? undefined : props.onCreateVariantClose
+  const onCreateVariantAbandon =
+    props.mode === 'readOnly' ? undefined : props.onCreateVariantAbandon
   const createVariantSecondary =
     props.mode === 'readOnly' ? false : Boolean(props.createVariantSecondary)
   const onAllVersionsDeleted = props.mode === 'readOnly' ? undefined : props.onAllVersionsDeleted
@@ -498,7 +502,6 @@ function StockDocumentGroupInventory(
   useEffect(() => {
     const subscription = deletionRef.on('allVersionsDeleted', () => handleAllVersionsDeleted())
     return () => subscription.unsubscribe()
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- handleAllVersionsDeleted is a useEffectEvent and must stay out of the dependency array
   }, [deletionRef])
 
   const isDeletionActive = useSelector(deletionRef, (snapshot) => snapshot.matches('active'))
@@ -518,6 +521,7 @@ function StockDocumentGroupInventory(
     variantCreationRef,
     variantId: createVariantId,
     onClose: onCreateVariantClose,
+    onAbandon: onCreateVariantAbandon,
   })
 
   const titleDocument = useMemo(

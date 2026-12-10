@@ -1,24 +1,16 @@
-/**
- * Private internals of `sanity/structure`, at the path Studio v7 exports them from, so one plugin
- * version can import them on v6 and v7. Each export re-exports the module that implements it on v6,
- * never a copy of it.
- *
- * Every export can change or disappear in any release, including patch releases, without notice,
- * without a deprecation period and without being mentioned in the changelog. The contract of
- * `sanity/_dangerously_use_private_internals_that_do_not_follow_semver` applies here too.
- */
-
-export {ConfirmDeleteDialog} from '../../structure/components/confirmDeleteDialog'
 export {Pane} from '../../structure/components/pane/Pane'
 export {PaneContent} from '../../structure/components/pane/PaneContent'
 export {DocumentInspectorHeader} from '../../structure/panes/document/documentInspector/DocumentInspectorHeader'
-export {DocumentPane} from '../../structure/panes/document/DocumentPane'
-export {DocumentPaneProviderWrapper as DocumentPaneProvider} from '../../structure/panes/document/DocumentPaneProviderWrapper'
 export {useDocumentPane} from '../../structure/panes/document/useDocumentPane'
 export {useDocumentTitle} from '../../structure/panes/document/useDocumentTitle'
 export {usePaneOptions} from '../../structure/panes/document/usePaneOptions'
 export {ORDER_BY_IDS_PARAM_FIELD} from '../../structure/panes/documentList/orderByIdsParam'
-export {PaneContainer as DocumentListPane} from '../../structure/panes/documentList/PaneContainer'
+export {
+  ConfirmDeleteDialog,
+  DocumentListPane,
+  DocumentPane,
+  DocumentPaneProvider,
+} from '../../structure/publicLazy'
 export {createStructureBuilder} from '../../structure/structureBuilder/createStructureBuilder'
 export {
   documentFromEditor,

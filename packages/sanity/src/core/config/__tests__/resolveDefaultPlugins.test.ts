@@ -1,8 +1,13 @@
 import {describe, expect, it} from 'vitest'
 
+import {commentsInspector} from '../../comments-v2/plugin/inspector'
+import {commentsInspector as commentsLegacyInspector} from '../../comments/plugin/inspector'
+import {localeBundlesReducer} from '../configPropertyReducers'
+import {getDefaultPluginsLocalePlugins, getDefaultPluginsOptions} from '../defaultPluginsOptions'
 import {definePlugin} from '../definePlugin'
-import {getDefaultPlugins, getDefaultPluginsOptions} from '../resolveDefaultPlugins'
-import {type WorkspaceOptions} from '../types'
+import {resolveConfigProperty} from '../resolveConfigProperty'
+import {getDefaultPlugins} from '../resolveDefaultPlugins'
+import {type PluginOptions, type WorkspaceOptions} from '../types'
 
 const workspace = (overrides: Partial<WorkspaceOptions> = {}): WorkspaceOptions => ({
   name: 'default',
@@ -14,9 +19,27 @@ const workspace = (overrides: Partial<WorkspaceOptions> = {}): WorkspaceOptions 
 })
 
 const pluginNames = (config: WorkspaceOptions) =>
-  getDefaultPlugins(getDefaultPluginsOptions(config), config.plugins).map((plugin) => plugin.name)
+  getDefaultPlugins(getDefaultPluginsOptions(config)).map((plugin) => plugin.name)
+
+function commentsPluginInspector(config: WorkspaceOptions) {
+  const plugins = getDefaultPlugins(getDefaultPluginsOptions(config))
+  const inspectors = plugins.find((plugin) => plugin.name === 'sanity/comments')?.document
+    ?.inspectors
+
+  return Array.isArray(inspectors) ? inspectors[0] : undefined
+}
 
 describe('getDefaultPlugins', () => {
+  it('registers the comments plugin by default', () => {
+    expect(commentsPluginInspector(workspace())).toBe(commentsInspector)
+  })
+
+  it('registers the legacy addon comments plugin when comments.legacy is true', () => {
+    expect(commentsPluginInspector(workspace({comments: {legacy: true}}))).toBe(
+      commentsLegacyInspector,
+    )
+  })
+
   it('includes the single-doc release plugin by default', () => {
     expect(pluginNames(workspace())).toContain('sanity/singleDocRelease')
   })
@@ -47,36 +70,6 @@ describe('getDefaultPlugins', () => {
     expect(names).toContain('sanity/singleDocRelease')
   })
 
-  it('includes the built-in scheduled publishing plugin when the user declares other plugins', () => {
-    const other = definePlugin({name: 'other'})
-
-    expect(pluginNames(workspace({plugins: [other()]}))).toContain('sanity/scheduled-publishing')
-  })
-
-  it('leaves the built-in scheduled publishing plugin out next to @sanity/scheduled-publishing', () => {
-    const scheduledPublishing = definePlugin({name: '@sanity/scheduled-publishing'})
-
-    expect(pluginNames(workspace({plugins: [scheduledPublishing()]}))).not.toContain(
-      'sanity/scheduled-publishing',
-    )
-  })
-
-  it('leaves the built-in scheduled publishing plugin out when another plugin nests @sanity/scheduled-publishing', () => {
-    const scheduledPublishing = definePlugin({name: '@sanity/scheduled-publishing'})
-    const bundle = definePlugin({name: 'bundle', plugins: [scheduledPublishing()]})
-
-    expect(pluginNames(workspace({plugins: [bundle()]}))).not.toContain(
-      'sanity/scheduled-publishing',
-    )
-  })
-
-  it('keeps the built-in scheduled publishing plugin next to the deprecated 1.x plugin', () => {
-    // flattenConfig strips the 1.x plugin, named `scheduled-publishing`, and reports it as deprecated
-    const legacy = definePlugin({name: 'scheduled-publishing'})
-
-    expect(pluginNames(workspace({plugins: [legacy()]}))).toContain('sanity/scheduled-publishing')
-  })
-
   it('leaves the schedules tool out when neither releases nor scheduled drafts are enabled', () => {
     const names = pluginNames(
       workspace({releases: {enabled: false}, scheduledDrafts: {enabled: false}}),
@@ -84,5 +77,50 @@ describe('getDefaultPlugins', () => {
 
     expect(names).not.toContain('sanity/schedules')
     expect(names).not.toContain('sanity/singleDocRelease')
+  })
+
+  it('leaves the tasks plugin out when tasks.enabled is false', () => {
+    expect(pluginNames(workspace())).toContain('sanity/tasks')
+    expect(pluginNames(workspace({tasks: {enabled: false}}))).not.toContain('sanity/tasks')
+  })
+})
+
+function localeBundles(config: WorkspaceOptions, plugins: PluginOptions[]) {
+  return resolveConfigProperty({
+    config: {...config, plugins},
+    context: {projectId: config.projectId, dataset: config.dataset},
+    propertyName: 'i18n.bundles',
+    reducer: localeBundlesReducer,
+    initialValue: [],
+  })
+}
+
+describe('getDefaultPluginsLocalePlugins', () => {
+  const userPlugin = definePlugin({name: 'user-plugin'})
+
+  it.each([
+    ['the default options', workspace()],
+    ['user plugins', workspace({plugins: [userPlugin()]})],
+    ['legacy comments', workspace({comments: {legacy: true}})],
+    [
+      'variants and the media library',
+      workspace({beta: {variants: {enabled: true}}, mediaLibrary: {enabled: true}}),
+    ],
+    [
+      'every optional default plugin turned off',
+      workspace({
+        tasks: {enabled: false},
+        releases: {enabled: false},
+        scheduledDrafts: {enabled: false},
+        apps: {canvas: {enabled: false}},
+      }),
+    ],
+  ])('adds the locale bundles of the default plugins included with %s', (_, config) => {
+    const options = getDefaultPluginsOptions(config)
+    const plugins = getDefaultPlugins(options)
+    const localePlugins = getDefaultPluginsLocalePlugins(options)
+
+    expect(localePlugins.map((plugin) => plugin.name)).toEqual(plugins.map((plugin) => plugin.name))
+    expect(localeBundles(config, localePlugins)).toEqual(localeBundles(config, plugins))
   })
 })

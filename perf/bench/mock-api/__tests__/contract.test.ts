@@ -221,8 +221,8 @@ describe('mock Content Lake contract (real @sanity/client)', () => {
   })
 
   it('lists the datasets on the project host', async () => {
-    const datasets = await client.request<{name: string}[]>({url: '/datasets'})
-    expect(datasets.map((dataset) => dataset.name)).toEqual(['bench'])
+    await expect(client.datasets.list()).resolves.toEqual([{name: 'bench', aclMode: 'public'}])
+    expect(mock.ledger.snapshot().unexpected).toHaveLength(0)
   })
 
   it('serves the global catch-all listener (preview store)', async () => {

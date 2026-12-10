@@ -2,7 +2,7 @@
 // so each option overrides the two strings that name the base document. Core reads its strings
 // once, when the namespace loads, so the studio reloads itself when this row's choice changes.
 
-import {defineLocaleResourceBundle} from 'sanity'
+import {defineLocaleResourceBundle} from 'sanity/i18n'
 
 import {type Choice} from '../../kit/options/selection'
 import {getChoice, subscribe} from '../../kit/options/store'

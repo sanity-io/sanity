@@ -70,7 +70,7 @@ export function ObjectInputMembers(props: ObjectMembersProps) {
 }
 
 /**
- * @deprecated Use ObjectInputMembers instead. Studio v7 moves this to `sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy`.
+ * @deprecated Use ObjectInputMembers instead
  * @internal
  * @alias
  */

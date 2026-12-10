@@ -3,7 +3,7 @@ import {type ReactNode, useMemo} from 'react'
 import {FormBuilderContext} from 'sanity/_singletons'
 
 import {type DocumentFieldAction} from '../config/document/fieldActions/types'
-import {type Source} from '../config/types'
+import {type Workspace} from '../config/types'
 import {type FormNodePresence} from '../presence/types'
 import {EMPTY_ARRAY} from '../util/empty'
 import {DocumentIdProvider} from './contexts/DocumentIdProvider'
@@ -43,13 +43,13 @@ export interface FormBuilderProviderProps {
   collapsedFieldSets: StateTree<boolean> | undefined
   collapsedPaths: StateTree<boolean> | undefined
   documentId?: string
-  file: Source['form']['file']
+  file: Workspace['form']['file']
   filterField?: FormBuilderFilterFieldFn
   focusPath: Path
   focused?: boolean
   groups: FormFieldGroup[]
   id: string
-  image: Source['form']['image']
+  image: Workspace['form']['image']
   onChange: (event: PatchEvent) => void
   onFieldGroupSelect: (path: Path, groupName: string) => void
   onPathBlur: (path: Path) => void
@@ -67,7 +67,7 @@ export interface FormBuilderProviderProps {
   renderItem: RenderItemCallback
   renderPreview: RenderPreviewCallback
   schemaType: ObjectSchemaType
-  unstable?: Source['form']['unstable']
+  unstable?: Workspace['form']['unstable']
   validation: ValidationMarker[]
 }
 

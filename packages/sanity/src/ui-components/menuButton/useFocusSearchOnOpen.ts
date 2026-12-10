@@ -17,11 +17,11 @@ function canFocusSearchField(): boolean {
  * The menu focuses its selected item one animation frame after it mounts (`useMenuController`), so
  * the field waits two frames to take the focus after that.
  *
- * Arrow keys typed in the field move into the list from its ends: ArrowDown to the first row,
- * ArrowUp to the last. The menu moves from its active item, which is still the item it focused on
- * open (the first or the selected row) after the field took the focus, so ArrowDown would skip
- * a row. The field hands the menu End then ArrowDown (or Home then ArrowUp), which wrap to the end
- * of the list it should start from.
+ * Arrow keys typed in the field move into the list from its ends: ArrowDown to the first visible
+ * row, ArrowUp to the last. Rows in a hidden section (a footer hidden while filtering) are skipped.
+ * The menu keeps its active row as an index that only its own keys move, so the field steers it
+ * with keys: Home, then ArrowDown once per row before the target. The menu updates its index
+ * synchronously, so the sequence lands on the target, and the menu then focuses it.
  *
  * `@sanity/ui` keeps a menu mounted, hidden with `display: none`, after its first open, so the ref
  * callback does not run again when the menu reopens. An `IntersectionObserver` covers that: each
@@ -56,25 +56,33 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
       event.preventDefault()
       event.stopPropagation()
+      // The rows the menu moves between, in its order (DOM order, enabled), and which of them show
+      const menu = element.closest('[data-ui="Menu"]')
+      const rows = [
+        ...(menu?.querySelectorAll<HTMLElement>(
+          '[data-ui="MenuItem"]:not([disabled]):not([data-disabled="true"])',
+        ) ?? []),
+      ]
+      // A section the menu hides (a footer hidden while filtering), not a wrapper of the menu
+      const unhidden = rows.filter((row) => {
+        const hiddenAncestor = row.closest('[hidden]')
+        return !hiddenAncestor || !menu?.contains(hiddenAncestor)
+      })
+      const laidOut = unhidden.filter((row) => row.getClientRects().length > 0)
+      // Without layout (no row has a box, as in a test DOM), only the `hidden` attribute can say
+      // which rows show
+      const visible = laidOut.length > 0 ? laidOut : unhidden
+      const target = event.key === 'ArrowDown' ? visible[0] : visible[visible.length - 1]
+      if (!target) return
       forwarding = true
-      forward(event.key === 'ArrowDown' ? 'End' : 'Home')
-      forward(event.key)
+      forward('Home')
+      for (let step = rows.indexOf(target); step > 0; step--) forward('ArrowDown')
       forwarding = false
-      // When the menu's active item already was that end row, the two keys leave its state
-      // unchanged and the menu does not move the focus: the field then hands it over itself, once
-      // the menu has had its frame to focus.
-      const toFirst = event.key === 'ArrowDown'
+      // When the target already was the menu's active row, its index does not change and the menu
+      // does not move the focus: the field hands it over itself, once the menu has had its frame.
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          if (element.ownerDocument.activeElement !== element) return
-          const items = [
-            ...(element
-              .closest('[data-ui="Menu"]')
-              ?.querySelectorAll<HTMLElement>(
-                '[data-ui="MenuItem"]:not([disabled]):not([data-disabled="true"])',
-              ) ?? []),
-          ]
-          items[toFirst ? 0 : items.length - 1]?.focus()
+          if (element.ownerDocument.activeElement === element) target.focus()
         })
       })
     }
@@ -83,20 +91,17 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
     // Only a change from hidden to visible is an open. The observer also reports the starting state
     // and repeated visible states, and a focus scheduled by those could land after the menu closed.
     let wasVisible = false
-    const observer =
-      typeof IntersectionObserver === 'function'
-        ? new IntersectionObserver((entries) => {
-            const visible = entries.some((entry) => entry.isIntersecting)
-            if (visible && !wasVisible) focusAfterMenuSettles()
-            if (!visible) cancelPending()
-            wasVisible = visible
-          })
-        : undefined
-    observer?.observe(element)
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.some((entry) => entry.isIntersecting)
+      if (visible && !wasVisible) focusAfterMenuSettles()
+      if (!visible) cancelPending()
+      wasVisible = visible
+    })
+    observer.observe(element)
 
     return () => {
       element.removeEventListener('keydown', handleKeyDown)
-      observer?.disconnect()
+      observer.disconnect()
       cancelPending()
     }
   }, [])

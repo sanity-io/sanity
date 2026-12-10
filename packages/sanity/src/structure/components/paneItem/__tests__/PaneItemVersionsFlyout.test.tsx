@@ -1,13 +1,14 @@
 import {act, fireEvent, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
+import {PaneRouterContext} from 'sanity/_singletons'
 import {RouterProvider} from 'sanity/router'
-import {PaneRouterContext, type PaneRouterContextValue} from 'sanity/structure'
 import {describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../../panes/document/constants'
 import {router} from '../../../router'
 import {type RouterPanes} from '../../../types'
+import {type PaneRouterContextValue} from '../../paneRouter/types'
 import {
   CLOSE_DELAY,
   OPEN_DELAY,

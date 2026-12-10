@@ -4,14 +4,14 @@ import {css} from '#styled-system/css'
 export const createVariantPickerField = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--space-2)',
+  gap: 'var(--sui-space-2)',
 })
 
 /** The title and its info button, on the title's text line. */
 export const createVariantPickerTitleRow = css({
   display: 'flex',
   alignItems: 'center',
-  gap: 'var(--space-1)',
+  gap: 'var(--sui-space-1)',
 })
 
 /**
@@ -102,7 +102,7 @@ export const createVariantPickerMutedGlyph = css(glyphBox, {
  */
 export const createVariantPickerMenu = css({
   '&&&': {
-    maxWidth: 'calc(100vw - 2 * var(--space-3))',
+    maxWidth: 'calc(100vw - 2 * var(--sui-space-3))',
     display: 'flex',
     flexDirection: 'column',
     flex: 1,

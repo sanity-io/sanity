@@ -6,7 +6,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {type Tool, useDocumentValues, useSchema} from 'sanity'
+import {type Tool, useSchema} from 'sanity'
+import {useDocumentValues} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useRouter, useRouterState} from 'sanity/router'
 
 import {useDocTabsMode} from '../choices'

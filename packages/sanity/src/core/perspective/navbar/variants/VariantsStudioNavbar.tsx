@@ -44,6 +44,7 @@ function VariantTypeFilter(props: {
               ? 'variants-nav-menu-button'
               : `variants-nav-menu-button-${typeKey}`
           }
+          data-tour-anchor="navbar-variants-menu"
           fullWidth={fullWidth}
           handleClearPerspective={selectedId ? handleClear : undefined}
           icon={<VariantMark size="inline" />}

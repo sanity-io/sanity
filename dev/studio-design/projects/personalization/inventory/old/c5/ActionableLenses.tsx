@@ -11,7 +11,7 @@ import {
 } from '@sanity/ui'
 import {Menu, MenuDivider} from '@sanity/ui/menu'
 import {type ReactNode, useMemo, useState} from 'react'
-import {useSetVariant} from 'sanity'
+import {useSetVariant} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {Button, Dialog, MenuButton, MenuItem} from '../../ui'
 import {type SystemVariant} from '../c1/model'

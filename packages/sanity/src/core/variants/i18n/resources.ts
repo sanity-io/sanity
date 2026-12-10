@@ -26,8 +26,6 @@ const variantsLocaleStrings = {
   'overview.action.new-variant': 'New variant definition',
   /** Label for the Variants overview row edit action. */
   'overview.action.edit-variant': 'Edit variant definition',
-  /** Label for the duplicate action in the Variants overview row menu and the Variant detail menu. */
-  'overview.action.duplicate-variant': 'Duplicate variant definition',
   /** Label for the Variants overview delete action. */
   'overview.action.delete-variant': 'Delete variant definition',
   /** Tooltip when delete is disabled because the variant contains one document. */
@@ -125,43 +123,6 @@ const variantsLocaleStrings = {
   /** Tooltip on the overview row icon of a variant definition that needs to be migrated. */
   'overview.table.needs-migration':
     'This variant definition uses an outdated conditions format and needs to be migrated',
-  /** Overview tab listing the variant definitions. */
-  'overview.view.definitions': 'Definitions',
-  /** Overview tab listing every stored version across documents. */
-  'overview.view.versions': 'Versions',
-  /** Version table column: the variant definition a version belongs to. */
-  'versions.table.definition': 'Definition',
-  /** Version table column: the version (published, draft or release). */
-  'versions.table.version': 'Version',
-  /** Label for versions that belong to no variant definition. */
-  'versions.definition.default': 'Default',
-  /** Version state: published. */
-  'versions.state.published': 'Published',
-  /** Version state: draft. */
-  'versions.state.draft': 'Draft',
-  /** Version state: in a release (shown when the release title is unknown). */
-  'versions.state.release': 'In a release',
-  /** Type filter option that shows every document type. */
-  'versions.filter.type.all': 'All types',
-  /** Definition filter option that shows every definition, including Default. */
-  'versions.filter.definition.all': 'All definitions',
-  /** Release filter option that shows every release. */
-  'versions.filter.release.all': 'All releases',
-  /** State filter option that shows every state. */
-  'versions.filter.state.all': 'All states',
-  /** Sort option: most recently edited first. */
-  'versions.sort.last-edited': 'Last edited',
-  /** Sort option: Published, Drafts, then releases. */
-  'versions.sort.version-order': 'Version order',
-  /** Hint shown with the Last edited sort: documents keep a fixed order, versions are sorted within each one. */
-  'versions.sort.last-edited.hint':
-    'Documents are listed in a fixed order. Versions in each document are sorted by last edit.',
-  /** Search placeholder in the versions table. */
-  'versions.search.placeholder': 'Search versions',
-  /** Empty state of the versions table. */
-  'versions.no-versions': 'No versions match these filters',
-  /** Shown when the versions could not be loaded. */
-  'versions.error': 'Unable to load versions',
   /** Primary action label on the Variant detail action rail. */
   'detail.action.edit-definition': 'Edit definition',
   /** Accessible label / tooltip for the Variant detail overflow menu button. */
@@ -239,34 +200,6 @@ const variantsLocaleStrings = {
   'detail.documents.table.validation.validating': 'Validating',
   /** Error message when variant documents fail to load. */
   'detail.documents.error': 'Unable to load documents for this variant definition',
-  /** Tab for the documents that have a version for the variant definition, with their count. */
-  'detail.half.present': 'Has a version ({{total}})',
-  /** Tab for the documents of the chosen type that have no version for the variant definition yet, with their count. */
-  'detail.half.missing': 'Missing ({{total}})',
-  /** Type picker option: compare against the document types that already have a version for the variant definition. */
-  'detail.missing.type-picker.default': 'Types with a version',
-  /** Row action that creates the missing version of a document for the variant definition, naming where it goes: a release title, Drafts or Published. */
-  'detail.missing.create-in': 'Create in {{destination}}',
-  /** Destination of a new version: Drafts. */
-  'detail.missing.destination.drafts': 'Drafts',
-  /** Destination of a new version for live-edit types: Published. */
-  'detail.missing.destination.published': 'Published',
-  /** Tooltip when the selected release is scheduled, so the version goes elsewhere. */
-  'detail.missing.fallback.scheduled':
-    '{{release}} is scheduled, so this creates in {{destination}}',
-  /** Tooltip when the selected release can no longer change (archived or published), so the version goes elsewhere. */
-  'detail.missing.fallback.locked':
-    '{{release}} can no longer change, so this creates in {{destination}}',
-  /** Fallback name for a release without a title. */
-  'detail.missing.untitled-release': 'Untitled release',
-  /** Error toast title when creating a missing version fails. */
-  'detail.missing.create.error': 'Unable to create version',
-  /** Shown in the Missing tab when every document of the chosen type has a version. */
-  'detail.missing.no-documents': 'Every document of this type has a version',
-  /** Shown in the Missing tab when no type is chosen and no document has a version yet. */
-  'detail.missing.no-types': 'Pick a document type to see which documents are missing a version',
-  /** Shown in the Missing tab when the documents could not be loaded. */
-  'detail.missing.error': 'Unable to load the documents missing a version',
   /** Description for the missing Variant detail page. */
   'detail.not-found.description': 'The requested variant definition could not be found.',
   /** Title for the missing Variant detail page. */
@@ -369,50 +302,6 @@ const variantsLocaleStrings = {
     'This will permanently delete "{{title}}". This action cannot be undone.',
   /** Confirm action for the delete variant confirmation dialog. */
   'dialog.delete.action.confirm': 'Yes, delete variant definition',
-  /** Title for the duplicate variant dialog. */
-  'dialog.duplicate.title': 'Duplicate variant definition',
-  /** Confirm action for the duplicate variant dialog. */
-  'dialog.duplicate.action.confirm': 'Duplicate',
-  /** Initial title of a duplicated variant definition; `title` is the original's title. */
-  'dialog.duplicate.variant-title': '{{title}} (duplicated)',
-  /** Error toast title when creating the duplicated variant definition fails. */
-  'dialog.duplicate.error.title': 'Unable to duplicate variant definition',
-  /** Title of the dialog asking whether to also copy the original variant's documents. */
-  'dialog.duplicate-documents.title': 'Duplicate also the variant documents?',
-  /** Description of the duplicate documents dialog when one document version will be copied. */
-  'dialog.duplicate-documents.description_one':
-    '{{count}} document version from "{{title}}" will be copied into the new variant definition. Drafts and published versions are copied as drafts, and release versions are added to the same release.',
-  /** Description of the duplicate documents dialog when several document versions will be copied. */
-  'dialog.duplicate-documents.description_other':
-    '{{count}} document versions from "{{title}}" will be copied into the new variant definition. Drafts and published versions are copied as drafts, and release versions are added to the same release.',
-  /** Shown in the duplicate documents dialog when none of the original's document versions can be copied. */
-  'dialog.duplicate-documents.nothing-to-copy':
-    'None of the document versions in "{{title}}" can be copied.',
-  /** Shown in the duplicate documents dialog while the original variant's documents are loading. */
-  'dialog.duplicate-documents.loading': 'Loading documents',
-  /** Heading of the list of document versions the duplicate will not copy. */
-  'dialog.duplicate-documents.skipped.title': 'These document versions will not be copied:',
-  /** Why a document version is not copied: its release is scheduled; `release` is the release title. */
-  'dialog.duplicate-documents.skipped.scheduled-release': 'In the scheduled release "{{release}}"',
-  /** Why a document version is not copied: it is set to be unpublished when its release is published. */
-  'dialog.duplicate-documents.skipped.going-to-unpublish': 'Set to unpublish in "{{release}}"',
-  /** Confirm action of the duplicate documents dialog: duplicate the definition and its documents. */
-  'dialog.duplicate-documents.action.confirm': 'Yes, duplicate documents',
-  /** Cancel action of the duplicate documents dialog: duplicate only the definition. */
-  'dialog.duplicate-documents.action.definition-only': 'No, only the definition',
-  /** Success toast title after a variant definition is duplicated. */
-  'toast.duplicate.success': 'Variant definition duplicated',
-  /** Success toast description when one document version was copied into the duplicate. */
-  'toast.duplicate.documents-copied_one': '{{count}} document version was copied.',
-  /** Success toast description when several document versions were copied into the duplicate. */
-  'toast.duplicate.documents-copied_other': '{{count}} document versions were copied.',
-  /** Success toast description when one document version was not copied into the duplicate. */
-  'toast.duplicate.documents-skipped_one': '{{count}} document version was not copied.',
-  /** Success toast description when several document versions were not copied into the duplicate. */
-  'toast.duplicate.documents-skipped_other': '{{count}} document versions were not copied.',
-  /** Error toast title when the duplicate was created but copying its documents failed. */
-  'toast.duplicate.documents-error.title':
-    'The variant definition was duplicated, but its documents could not be copied',
   /** Shown in place of the Variants tool content when the content variants feature check failed. */
   'unavailable.text': 'Variants are unavailable right now. Try again later.',
 }

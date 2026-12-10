@@ -23,25 +23,11 @@ function getSupportedBundleId(
   return bundleId
 }
 
-/**
- * @internal
- */
-export type BuildCreateVariantDocumentActionOptions = {
+type BaseOptions = {
+  client: SanityClient
   variant: Pick<SystemVariant, '_id'>
   selectedPerspective: TargetPerspective
   documentGroupId: string
-} & (
-  | {
-      document: SanityDocumentStub
-    }
-  | {
-      baseId: string
-      ifBaseRevisionId?: string
-    }
-)
-
-type BaseOptions = {
-  client: SanityClient
   signal?: AbortSignal
 }
 
@@ -49,20 +35,29 @@ type BaseOptions = {
  * @internal
  */
 export type CreateVariantScopedDocumentOptions = BaseOptions &
-  BuildCreateVariantDocumentActionOptions
+  (
+    | {
+        document: SanityDocumentStub
+      }
+    | {
+        baseId: string
+        ifBaseRevisionId?: string
+      }
+  )
 
 /**
- * Builds the variants document create action that creates a variant-scoped version document in the
- * bundle of `selectedPerspective`, either from `document` or by copying `baseId`.
+ * Creates a variant-scoped version document via the variants document create action.
  *
  * @internal
  */
-export function buildCreateVariantDocumentAction({
+export async function createVariantScopedDocument({
+  client,
   variant,
   selectedPerspective,
   documentGroupId,
+  signal,
   ...options
-}: BuildCreateVariantDocumentActionOptions): CreateVariantAction {
+}: CreateVariantScopedDocumentOptions): Promise<SingleActionResult> {
   const bundleId = getSupportedBundleId(selectedPerspective)
 
   const action: Pick<CreateVariantAction, 'actionType' | 'variantId' | 'publishedId' | 'bundleId'> =
@@ -74,37 +69,33 @@ export function buildCreateVariantDocumentAction({
     }
 
   if ('baseId' in options) {
-    return {
-      baseId: options.baseId,
-      ...(typeof options.ifBaseRevisionId === 'string'
-        ? {ifBaseRevisionId: options.ifBaseRevisionId}
-        : {}),
-      ...action,
-    }
+    return variantsApiClient(client).action(
+      {
+        baseId: options.baseId,
+        ...(typeof options.ifBaseRevisionId === 'string'
+          ? {ifBaseRevisionId: options.ifBaseRevisionId}
+          : {}),
+        ...action,
+      },
+      {
+        tag: 'variants.document.create',
+        signal,
+      },
+    )
   }
 
   if ('document' in options) {
-    return {
-      document: options.document,
-      ...action,
-    }
+    return variantsApiClient(client).action(
+      {
+        document: options.document,
+        ...action,
+      },
+      {
+        tag: 'variants.document.create',
+        signal,
+      },
+    )
   }
 
-  throw new Error('`buildCreateVariantDocumentAction`: `baseId` or `document` must be provided.')
-}
-
-/**
- * Creates a variant-scoped version document via the variants document create action.
- *
- * @internal
- */
-export async function createVariantScopedDocument({
-  client,
-  signal,
-  ...options
-}: CreateVariantScopedDocumentOptions): Promise<SingleActionResult> {
-  return variantsApiClient(client).action(buildCreateVariantDocumentAction(options), {
-    tag: 'variants.document.create',
-    signal,
-  })
+  throw new Error('`createVariantScopedDocument`: `baseId` or `document` must be provided.')
 }

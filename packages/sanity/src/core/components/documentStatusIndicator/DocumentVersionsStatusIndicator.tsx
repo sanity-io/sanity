@@ -39,19 +39,19 @@ const IconSlotRoot = styled.div`
     --card-icon-color: var(--card-badge-positive-dot-color);
   }
   &[data-status='published'] svg {
-    --icon-color: var(--card-badge-positive-dot-color);
+    --sui-icon-color: var(--card-badge-positive-dot-color);
   }
   &[data-status='draft'] {
     --card-icon-color: var(--card-badge-caution-dot-color);
   }
   &[data-status='draft'] svg {
-    --icon-color: var(--card-badge-caution-dot-color);
+    --sui-icon-color: var(--card-badge-caution-dot-color);
   }
   &[data-status='variant'] {
     --card-icon-color: var(--card-badge-suggest-dot-color);
   }
   &[data-status='variant'] svg {
-    --icon-color: var(--card-badge-suggest-dot-color);
+    --sui-icon-color: var(--card-badge-suggest-dot-color);
   }
 
   & svg {
@@ -74,7 +74,7 @@ const VariantClusterRoot = styled.div`
 
 /**
  * Centers a status glyph in a fixed 15px column. Draft, published, and variant slots set
- * `--icon-color` on the svg (ui5 `Icon` re-declares that variable on the element, shadowing an
+ * `--sui-icon-color` on the svg (ui5 `Icon` re-declares that variable on the element, shadowing an
  * ancestor) and `--card-icon-color` on the root for v4 call sites. Release uses
  * `ReleaseAvatarIcon`, which sets both variables inline on its `Icon`. Glyphs use ui5
  * `Icon size={2}` (or `ReleaseAvatarIcon` with `fontSize={2}`), not v4 `Text` descendant rules.

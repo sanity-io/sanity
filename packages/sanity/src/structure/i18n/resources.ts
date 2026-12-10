@@ -1,5 +1,5 @@
 /* eslint sort-keys: "error" */
-import {defineLocalesResources} from 'sanity'
+import {defineLocalesResources} from '../../core/i18n/helpers'
 
 /**
  * Defined locale strings for the structure tool, in US English.
@@ -277,6 +277,11 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'banners.variant.action.add-to-variant': 'Create variant',
   /** The action on the variant-not-found banner: clears the selected variant, back to the Default content */
   'banners.variant.action.back-to-default': 'Back to Default',
+  /**
+   * The variant banner's action while the document inventory is open: a link at the end of the
+   * banner's sentence that opens the inventory's Create variant form, filled in for the variant
+   */
+  'banners.variant.action.create-in-document-inventory': 'Create it in the document inventory.',
   /** The action on the banner of a scheduled (locked) release: opens the release in the Releases tool */
   'banners.variant.action.open-release': 'Open release',
   /** The action on the Published banner when the selected variant has a draft: switches to Drafts, keeping the variant */
@@ -296,8 +301,9 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** Toast title in case an error occurs when adding a document to a variant */
   'banners.variant.error.title': 'Error adding document to variant',
   /**
-   * Added after the variant banner's sentence while the document inventory is open: the banner
-   * drops its own Create variant action and points to the inventory's instead
+   * Added after the variant banner's sentence while the Create variant form in the document
+   * inventory is open for the variant: the banner drops its own Create action and points to the
+   * form instead
    */
   'banners.variant.finish-in-document-inventory': 'Finish creating it in the document inventory.',
   /** The word before a variant's chip in the variant banners ("the variant [Alpha]"), kept on one line with the chip */
@@ -328,22 +334,31 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The variant banner in Published when the variant has a draft: the action switches to Drafts */
   'banners.variant.not-in-variant-published-switch-to-drafts':
     'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet. Its draft is in <DraftsBadge>{{draftsTitle}}</DraftsBadge>.',
+  /** The variant banner in an open release (at a time, not yet scheduled) when the document has no version for the variant in it */
+  'banners.variant.not-in-variant-release':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.',
+  /** The variant banner in an ASAP release */
+  'banners.variant.not-in-variant-release-asap':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.',
+  /** The variant banner in an undecided release */
+  'banners.variant.not-in-variant-release-undecided':
+    'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet. Create one to start editing.',
   /**
-   * The variant banner's sentence in Drafts without its instruction, followed by the pointer to the
+   * The variant banner's sentence in Drafts without its instruction, followed by the link into the
    * document inventory while the inventory is open
    */
   'banners.variant.statement.no-draft':
     'This document has no draft for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.',
-  /** The variant banner's sentence in Published without its instruction, followed by the pointer to the document inventory while the inventory is open */
+  /** The variant banner's sentence in Published without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-published-version':
     'This document has no published version for the <VariantBadge>{{variantTitle}}</VariantBadge> yet.',
-  /** The variant banner in an open release (at a time, not yet scheduled): its Add to release button is the instruction */
+  /** The variant banner's sentence in an open release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version':
     'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
-  /** The variant banner in an ASAP release: its Add to release button is the instruction */
+  /** The variant banner's sentence in an ASAP release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version-asap':
     'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the ASAP <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
-  /** The variant banner in an undecided release: its Add to release button is the instruction */
+  /** The variant banner's sentence in an undecided release without its instruction, followed by the link into the document inventory */
   'banners.variant.statement.no-release-version-undecided':
     'This document has no version for the <VariantBadge>{{variantTitle}}</VariantBadge> in the undecided <ReleaseBadge>{{releaseTitle}}</ReleaseBadge> yet.',
   /** Description of toast that will appear while the document is added to the variant */
@@ -592,6 +607,10 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The "raw" view mode, meaning the JSON is presented syntax-highlighted, but with no other features - optimal for copying */
   'document-inspector.view-mode.raw-json': 'Raw JSON',
 
+  /** Label before the variants menu in the document header: the menu picks the variant */
+  'document-panel-navigation.label.variant': 'Variant',
+  /** Label before the versions menu in the document header: the menu picks Published, Draft or a release */
+  'document-panel-navigation.label.version': 'Version',
   /** Placeholder of the filter input in the variants and releases menus of the document header */
   'document-panel-navigation.filter-placeholder': 'Find',
   /** Placeholder of the search field in the releases menu of the document header */
@@ -632,6 +651,10 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'document-panel-navigation.releases.section.add-to': 'Add this document to',
   /** Section header listing the releases the document can be added to, below the ones it is already in */
   'document-panel-navigation.releases.section.add-to-more': 'Add to more releases',
+  /** Label of the versions menu trigger in the document header when another bundle is in view */
+  'document-panel-navigation.versions.button.text': 'Versions',
+  /** Placeholder of the search field in the versions menu of the document header */
+  'document-panel-navigation.versions.filter-placeholder': 'Search versions…',
   /** Placeholder of the search field in the scheduled drafts menu of the document header */
   'document-panel-navigation.scheduled-drafts.filter-placeholder': 'Search scheduled drafts…',
   /** Label of the scheduled drafts menu trigger in the document header when none is open */
@@ -754,6 +777,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'menu-item-groups.actions-group': 'Actions',
   /** The menu item group title to use for the Layout menu items */
   'menu-item-groups.layout-group': 'Layout',
+  /** Menu item group title, for the grouping of a document list's items (variants beta) */
+  'menu-item-groups.grouping-group': 'Group',
   /** The menu item group title to use for the Sort menu items */
   'menu-item-groups.sorting-group': 'Sort',
 
@@ -762,6 +787,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The menu item title to use the detailed view */
   'menu-items.layout.detailed-view': 'Detailed view',
   /** The menu item title that restores the structure-configured default layout */
+  /** Menu item that groups a document list by whether each document has a version for the selected variant */
+  'menu-items.group-by-variant': 'Group by variant',
   'menu-items.layout.restore-default': 'Default view',
   /** Tooltip shown when the restore-default layout item is disabled (default already in use) */
   'menu-items.layout.restore-default.disabled-reason': 'Already using the default view',
@@ -826,6 +853,10 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Retrying…',
   'panes.document-list-pane.error.will-retry-automatically_other': 'Retrying… (#{{count}}).',
+  /** Heading over the documents in the list that have a version for the selected variant */
+  'panes.document-list-pane.variant-split.with-variant': 'With this variant',
+  /** Heading over the documents in the list that have no version for the selected variant, and show their Default version */
+  'panes.document-list-pane.variant-split.without-variant': 'Without this variant',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': 'Displaying a maximum of {{limit}} documents',
   /** The text of the document list pane if no documents are found for a specified type */

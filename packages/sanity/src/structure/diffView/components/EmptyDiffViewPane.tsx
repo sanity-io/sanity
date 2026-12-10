@@ -1,5 +1,5 @@
 import {TransferIcon} from '@sanity/icons/Transfer'
-import {useTranslation} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 import {Icon, Text} from 'ui5'
 
 import {structureLocaleNamespace} from '../../i18n'

@@ -204,10 +204,12 @@ export const VariantSetEntry = styled.div(({theme}) => {
 
     /*
      * One line each, ending in an ellipsis. A name is never broken inside a word. The clip is on
-     * the block wrapper, since a ui5 Text can be an inline span, and only on the inline axis, so
-     * the trimmed text keeps its descenders.
+     * the block wrapper, since a ui5 Text can be an inline span, and on the Text too, since an
+     * ellipsis shows only on the box whose own text overflows (a set name's Text is a block). The
+     * clip is only on the inline axis, so the trimmed text keeps its descenders.
      */
     .version-title,
+    .version-title [data-ui='Text'],
     .version-secondary,
     .version-secondary [data-ui='Text'] {
       min-inline-size: 0;

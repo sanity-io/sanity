@@ -1,5 +1,7 @@
-import {useTranslation, useWorkspace} from 'sanity'
+import {useWorkspace} from 'sanity'
+import {useTranslation} from 'sanity/i18n'
 
+import {useDocumentIdStack} from '../../../../../core/hooks/useDocumentIdStack'
 import {Button} from '../../../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {getCompareVersionsItem} from '../../menuItems'
@@ -25,6 +27,7 @@ export function CompareVersionsAction() {
     <Button
       aria-label={item.title}
       data-testid="document-group-inventory-compare-versions"
+      data-tour-anchor="document-compare-versions"
       disabled={Boolean(item.disabled)}
       icon={item.icon}
       mode="bleed"

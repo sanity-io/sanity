@@ -1,10 +1,11 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Box, Card, Flex, Stack, Text} from '@sanity/ui'
 import {type ReactNode} from 'react'
+import {ReleaseAvatarIcon} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 // Ported from the Storybook Variants 2.0 exploration (sanity-labs/sanity-studio-storybook, branch
 // explorations/variants-2-0, commit 9748ea43e0, lib/explorations/variants-2-0/mark/PopoverAsList.tsx).
 // Only the imports differ from the original (they point at this monorepo and ./types).
-import {PreviewCard, ReleaseAvatarIcon} from 'sanity'
+import {PreviewCard} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {type PopoverGroup} from './PopoverContents'
 import {PILL_GLYPHS} from './StatePill'

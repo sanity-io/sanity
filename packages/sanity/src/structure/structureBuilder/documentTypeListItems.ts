@@ -1,9 +1,9 @@
 import {StackIcon} from '@sanity/icons/Stack'
 import {StackCompactIcon} from '@sanity/icons/StackCompact'
-import {type SchemaType} from '@sanity/types'
+import {type SchemaType, type SortOrdering} from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
-import {RELEASE_DOCUMENT_TYPE} from 'sanity'
 
+import {RELEASE_DOCUMENT_TYPE} from '../../core/releases/store/constants'
 import {VARIANT_DOCUMENT_TYPE} from '../../core/variants/store/constants'
 import {structureLocaleNamespace} from '../i18n'
 import {type DocumentListBuilder} from './DocumentList'
@@ -130,7 +130,10 @@ export function getDocumentTypeList(
     .filter('_type == $type')
     .params({type: typeName})
     .schemaType(type)
-    .defaultOrdering(DEFAULT_SELECTED_ORDERING_OPTION.by)
+    // The type's own first ordering (e.g. by title) when its schema defines one: a stable order
+    // that does not reshuffle the list whenever a document, or the version shown of it, is edited.
+    // Types without orderings keep the last-edited order.
+    .defaultOrdering(getDefaultOrdering(type).by)
     .menuItemGroups(
       spec.menuItemGroups || [
         {
@@ -194,4 +197,24 @@ export function getDocumentTypeList(
   }
 
   return list
+}
+
+/** Fields that name a document: an ordering by one of them keeps a list in a stable, readable order. */
+const TITLE_LIKE_FIELDS = new Set(['title', 'name', 'label', 'heading', 'header'])
+
+/**
+ * The default ordering of a document type list: the type's first ordering by a title-like field
+ * (its own, or the one the schema guesses from a `title` or `name` field), else last edited. A
+ * title order does not reshuffle the list whenever a document, or the version shown of it, is
+ * edited; a type without a title-like field keeps the last-edited order rather than an arbitrary
+ * one.
+ *
+ * @internal
+ */
+export function getDefaultOrdering(type: SchemaType): SortOrdering {
+  const orderings = 'orderings' in type ? (type.orderings as SortOrdering[] | undefined) : undefined
+  const byTitle = orderings?.find(
+    (ordering) => ordering.by.length > 0 && TITLE_LIKE_FIELDS.has(ordering.by[0].field),
+  )
+  return byTitle ?? DEFAULT_SELECTED_ORDERING_OPTION
 }

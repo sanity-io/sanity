@@ -1,20 +1,17 @@
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {
-  getVersionFromId,
-  type ObjectSchemaType,
-  useActiveReleases,
-  useAgentVersionDisplay,
-  useAllVariants,
-  useDocumentVersions,
-  usePerspective,
-  useReleasesToolAvailable,
-  useScheduledDraftsEnabled,
-  useSingleDocRelease,
-} from 'sanity'
+import {type ObjectSchemaType, usePerspective} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../../test/testUtils/TestProvider'
+import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
+import {useActiveReleases} from '../../../../../../../core/releases/store/useActiveReleases'
+import {useReleasesToolAvailable} from '../../../../../../../core/schedules/hooks/useReleasesToolAvailable'
+import {useSingleDocRelease} from '../../../../../../../core/singleDocRelease/context/SingleDocReleaseProvider'
+import {useScheduledDraftsEnabled} from '../../../../../../../core/singleDocRelease/hooks/useScheduledDraftsEnabled'
+import {useAgentVersionDisplay} from '../../../../../../../core/store/agent/useAgentVersionDisplay'
+import {getVersionFromId} from '../../../../../../../core/util/draftUtils'
+import {useAllVariants} from '../../../../../../../core/variants/store/useAllVariants'
 import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureUsEnglishLocaleBundle} from '../../../../../../i18n'
 import {type DocumentPaneContextValue} from '../../../../DocumentPaneContext'
@@ -24,14 +21,35 @@ import {createPerspective, createRelease, createVariant, createVersion, GROUP_ID
 
 vi.mock('sanity', async (importOriginal) => ({
   ...(await importOriginal()),
-  useActiveReleases: vi.fn(),
-  useAgentVersionDisplay: vi.fn(),
-  useAllVariants: vi.fn(),
-  useDocumentVersions: vi.fn(),
   usePerspective: vi.fn(),
-  useReleasesToolAvailable: vi.fn(),
+}))
+
+vi.mock('../../../../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
+  ...(await importOriginal()),
+  useDocumentVersions: vi.fn(),
+}))
+vi.mock('../../../../../../../core/releases/store/useActiveReleases', () => ({
+  useActiveReleases: vi.fn(),
+}))
+vi.mock('../../../../../../../core/singleDocRelease/hooks/useScheduledDraftsEnabled', () => ({
   useScheduledDraftsEnabled: vi.fn(),
-  useSingleDocRelease: vi.fn(),
+}))
+
+vi.mock('../../../../../../../core/schedules/hooks/useReleasesToolAvailable', () => ({
+  useReleasesToolAvailable: vi.fn(),
+}))
+vi.mock(
+  '../../../../../../../core/singleDocRelease/context/SingleDocReleaseProvider',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    useSingleDocRelease: vi.fn(),
+  }),
+)
+vi.mock('../../../../../../../core/store/agent/useAgentVersionDisplay', () => ({
+  useAgentVersionDisplay: vi.fn(),
+}))
+vi.mock('../../../../../../../core/variants/store/useAllVariants', () => ({
+  useAllVariants: vi.fn(),
 }))
 
 vi.mock('../../../../useDocumentPane')
@@ -80,7 +98,13 @@ async function renderNavigation(options: {variants: boolean}) {
     },
   })
   render(<DocumentPanelNavigation />, {wrapper})
-  return screen.findByTestId('document-panel-navigation-badge-published')
+  return screen.findByTestId('document-version-menu-button')
+}
+
+/** Opens the versions menu and returns its item with the test id. */
+async function openVersionMenuItem(testId: string) {
+  await userEvent.click(screen.getByTestId('document-version-menu-button'))
+  return screen.findByTestId(testId)
 }
 
 function expectInOrder(elements: HTMLElement[]) {
@@ -134,51 +158,94 @@ describe('DocumentPanelNavigation', () => {
     vi.clearAllMocks()
   })
 
-  it('renders the variants menu, the Published and Draft badges, the releases and scheduled drafts menus and the agent badge in order', async () => {
-    const published = await renderNavigation({variants: true})
+  it('renders the variants menu, the versions menu, the scheduled drafts menu and the agent badge in order', async () => {
+    await renderNavigation({variants: true})
 
     expectInOrder([
       screen.getByTestId('document-variants-menu-button'),
       screen.getByTestId('document-variants-menu-divider'),
-      published,
-      screen.getByTestId('document-panel-navigation-badge-draft'),
-      screen.getByTestId('document-releases-menu-button'),
+      screen.getByTestId('document-version-menu-button'),
       screen.getByTestId('document-scheduled-drafts-menu-button'),
       screen.getByTestId('document-panel-navigation-badge-agent'),
     ])
   })
 
-  it('lists releases in the releases menu instead of a badge per release', async () => {
+  it('labels each picker with what it picks', async () => {
     await renderNavigation({variants: true})
 
-    expect(screen.queryByTestId('document-panel-navigation-badge-release-rA')).toBeNull()
+    expectInOrder([
+      screen.getByTestId('document-panel-navigation-label-variant'),
+      screen.getByTestId('document-variants-menu-button'),
+      screen.getByTestId('document-panel-navigation-label-version'),
+      screen.getByTestId('document-version-menu-button'),
+    ])
+    expect(screen.getByTestId('document-panel-navigation-label-variant')).toHaveTextContent(
+      'Variant',
+    )
+    expect(screen.getByTestId('document-panel-navigation-label-version')).toHaveTextContent(
+      'Version',
+    )
   })
 
-  it('renders the badges and the releases menu without the variants menu with the document group inventory alone', async () => {
+  it('names Default on the labelled variants picker while no variant is selected', async () => {
+    await renderNavigation({variants: true})
+
+    expect(screen.getByTestId('document-variants-menu-button')).toHaveTextContent('Default')
+  })
+
+  it('labels only the versions picker without variants', async () => {
+    await renderNavigation({variants: false})
+
+    expect(screen.queryByTestId('document-panel-navigation-label-variant')).toBeNull()
+    expect(screen.getByTestId('document-panel-navigation-label-version')).toBeInTheDocument()
+  })
+
+  it('shows Published, Draft and the releases in the versions menu instead of separate pills', async () => {
+    await renderNavigation({variants: true})
+
+    expect(screen.queryByTestId('document-panel-navigation-badge-published')).toBeNull()
+    expect(screen.queryByTestId('document-panel-navigation-badge-draft')).toBeNull()
+    expect(screen.queryByTestId('document-releases-menu-button')).toBeNull()
+
+    await openVersionMenuItem('document-version-published')
+    expect(screen.getByTestId('document-version-draft')).toBeInTheDocument()
+    expect(screen.getByTestId('document-release-rA')).toBeInTheDocument()
+    // Scheduled drafts keep their own menu
+    expect(screen.queryByTestId('document-release-rScheduled')).toBeNull()
+  })
+
+  it('renders the versions menu without the variants menu with the document group inventory alone', async () => {
     await renderNavigation({variants: false})
 
     expect(screen.queryByTestId('document-variants-menu-button')).toBeNull()
     expect(screen.queryByTestId('document-variants-menu-divider')).toBeNull()
-    expect(screen.getByTestId('document-panel-navigation-badge-draft')).toBeInTheDocument()
-    expect(screen.getByTestId('document-releases-menu-button')).toBeInTheDocument()
+    expect(await openVersionMenuItem('document-version-draft')).toBeInTheDocument()
+  })
+
+  it('names the version in view on the trigger', async () => {
+    await renderNavigation({variants: true})
+
+    // The default perspective in these tests is Drafts
+    expect(screen.getByTestId('document-version-menu-button')).toHaveTextContent('Draft')
   })
 
   it('marks the bundles the selected variant has no version in as inactive', async () => {
-    const published = await renderNavigation({variants: true})
-
-    expect(published).toHaveAttribute('data-active')
-    expect(screen.getByTestId('document-panel-navigation-badge-draft')).not.toHaveAttribute(
-      'data-active',
-    )
-  })
-
-  it('changes the global perspective when a badge is clicked, inactive ones included', async () => {
     await renderNavigation({variants: true})
 
-    await userEvent.click(screen.getByTestId('document-panel-navigation-badge-draft'))
+    expect(await openVersionMenuItem('document-version-published')).toHaveAttribute('data-active')
+    expect(screen.getByTestId('document-version-draft')).not.toHaveAttribute('data-active')
+  })
+
+  it('changes the global perspective when a version is picked, inactive ones included', async () => {
+    await renderNavigation({variants: true})
+
+    await userEvent.click(await openVersionMenuItem('document-version-draft'))
     expect(navigate).toHaveBeenLastCalledWith('drafts')
 
-    await userEvent.click(screen.getByTestId('document-panel-navigation-badge-published'))
+    await userEvent.click(await openVersionMenuItem('document-version-published'))
     expect(navigate).toHaveBeenLastCalledWith('published')
+
+    await userEvent.click(await openVersionMenuItem('document-release-rA'))
+    expect(navigate).toHaveBeenLastCalledWith(releaseA)
   })
 })

@@ -66,7 +66,7 @@ export function FileListView(props: Props) {
             <Flex justifyContent="center">
               <Spinner
                 style={{
-                  color: 'var(--foreground-low)',
+                  color: 'var(--sui-foreground-low)',
                 }}
               />
             </Flex>

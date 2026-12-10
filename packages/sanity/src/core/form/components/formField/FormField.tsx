@@ -1,5 +1,5 @@
 import {type Path, type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
-import {type HTMLProps, memo, type ReactNode, useContext} from 'react'
+import {type HTMLProps, memo, type ReactNode, use} from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
 import {Box, VStack} from 'ui5'
 
@@ -56,7 +56,9 @@ export interface FormFieldProps {
   changedFromBaseVariant?: boolean
 }
 
-/** @internal */
+/**
+ * @hidden
+ * @beta */
 export const FormField = memo(function FormField(
   props: FormFieldProps & Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'>,
 ) {
@@ -81,7 +83,7 @@ export const FormField = memo(function FormField(
   } = props
   // Only a form that compares with a base variant (Variants) needs the title row as an anchor for
   // the field mark. Everywhere else the field renders as on main.
-  const comparesWithBaseVariant = useContext(BaseVariantComparisonContext) !== undefined
+  const comparesWithBaseVariant = use(BaseVariantComparisonContext) !== undefined
   const {focused, hovered, onMouseEnter, onMouseLeave} = useFieldActions()
 
   return (

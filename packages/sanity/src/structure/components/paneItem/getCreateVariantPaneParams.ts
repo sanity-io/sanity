@@ -1,12 +1,8 @@
-import {
-  getReleaseIdFromReleaseDocumentId,
-  getTargetDocument,
-  isReleaseDocument,
-  isReleaseScheduledOrScheduling,
-  isVariantId,
-  type VersionInfoDocumentStub,
-} from 'sanity'
-
+import {isReleaseDocument, type VersionInfoDocumentStub} from '../../../core/releases/store/types'
+import {getReleaseIdFromReleaseDocumentId} from '../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
+import {isReleaseScheduledOrScheduling} from '../../../core/releases/util/util'
+import {getTargetDocument} from '../../../core/util/getTargetDocument'
+import {isVariantId} from '../../../core/variants/types'
 import {CREATE_VARIANT_PARAM} from '../../panes/document/constants'
 
 /**

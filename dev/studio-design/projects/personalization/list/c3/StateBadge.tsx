@@ -1,7 +1,8 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {Button as UIButton, Card, Text} from '@sanity/ui'
 import {type CSSProperties, type ReactNode, useState} from 'react'
-import {ReleaseAvatarIcon, useColorSchemeValue} from 'sanity'
+import {useColorSchemeValue} from 'sanity'
+import {ReleaseAvatarIcon} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {styled} from 'styled-components'
 
 // Ported from the Storybook Variants 2.0 exploration (sanity-labs/sanity-studio-storybook, branch

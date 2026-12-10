@@ -3,7 +3,7 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {Box, Text, TextInput} from '@sanity/ui'
 import {Menu} from '@sanity/ui/menu'
 import {type CSSProperties, type ReactElement, useState} from 'react'
-import {Chip} from 'sanity'
+import {Chip} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {MenuButton, MenuItem} from '../ui'
 
