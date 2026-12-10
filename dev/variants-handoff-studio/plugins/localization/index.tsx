@@ -1,20 +1,23 @@
-// The Localization tool, owned by the Localisation agent. One plugin for both workspaces: `plan` gates only what
-// differs between Growth and Enterprise (locale limit, AI bulk, translation services). The screens are the same code,
-// so a Growth project that upgrades sees the same tool with more in it. Views follow the L-T tracks in
-// docs/initiatives/variants-tooling/PLAN.md §4. Build plan: localisation/TOOL-BUILD-PLAN.md.
+// The Localization tool, owned by the Localisation agent. One plugin for every workspace: the plan gates only what
+// differs (locale limit, AI bulk, translation services). The screens are the same code, so a project that upgrades
+// sees the same tool with more in it. Views follow the L-T tracks in docs/initiatives/variants-tooling/PLAN.md §4.
+// Build plan: localisation/TOOL-BUILD-PLAN.md.
 import {TranslateIcon} from '@sanity/icons/Translate'
+import {Button, Flex, Stack, Text} from '@sanity/ui'
+import {useMemo, useState} from 'react'
 import {definePlugin} from 'sanity'
 
 import {type ToolSection, type ToolView, ToolShell, toolShellRouter} from '../shell/ToolShell'
+import {
+  canTranslateInBulk,
+  localeLimit,
+  type LocalizationPlan,
+  LocalizationPlanContext,
+  planLabel,
+} from './plan'
+import {CoverageView} from './views/CoverageView'
 
-export type LocalizationPlan = 'growth' | 'enterprise'
-
-/** What each plan gets. Only the differences live here; every other view is shared. */
-const PLAN_GATES: Record<LocalizationPlan, {translate: boolean; localeLimitNote: string}> = {
-  // The Growth locale limit waits on Faheem (TOOL-BUILD-PLAN §6 Q1). The mock shows the Free figure, labelled new.
-  growth: {translate: false, localeLimitNote: 'Growth · 3 locales (new: limit not decided)'},
-  enterprise: {translate: true, localeLimitNote: 'Enterprise · no locale limit'},
-}
+export type {LocalizationPlan, LocalizationTier} from './plan'
 
 const coverage: ToolView = {
   id: 'coverage',
@@ -22,6 +25,7 @@ const coverage: ToolView = {
   track: 'L-T1',
   horizon: '21 May',
   question: 'What is translated, what is missing, per locale?',
+  component: CoverageView,
 }
 
 // "Out of date", not "Source changed": one label per meaning (red-team C9). Field states inside it use the
@@ -69,11 +73,10 @@ const migrate: ToolView = {
 }
 
 export function localizationSections(plan: LocalizationPlan): ToolSection[] {
-  const gates = PLAN_GATES[plan]
   return [
     {
       title: 'Work',
-      views: [coverage, outOfDate, preview, ...(gates.translate ? [translate] : [])],
+      views: [coverage, outOfDate, preview, ...(canTranslateInBulk(plan) ? [translate] : [])],
     },
     {
       title: 'Set up',
@@ -82,13 +85,66 @@ export function localizationSections(plan: LocalizationPlan): ToolSection[] {
   ]
 }
 
-export const localization = definePlugin<{plan: LocalizationPlan}>((options) => {
-  const plan = options?.plan ?? 'enterprise'
-  const sections = localizationSections(plan)
-  const subtitle = PLAN_GATES[plan].localeLimitNote
+function subtitleFor(plan: LocalizationPlan) {
+  const limit = localeLimit(plan)
+  return `${planLabel(plan)} · ${limit === null ? 'no locale limit' : `${limit} locales`}`
+}
+
+/**
+ * Options. `plan: 'growth' | 'enterprise'` is the first form the workspaces used: it maps to Growth with the
+ * Locale add-on, or Enterprise. `previewUpsell` adds a "Viewing as Free / Growth" switch, for the workspace
+ * that shows the plans without the add-on.
+ */
+export type LocalizationOptions =
+  | {plan: 'growth' | 'enterprise'}
+  | (LocalizationPlan & {previewUpsell?: boolean})
+
+function toPlan(options: LocalizationOptions | undefined): LocalizationPlan {
+  if (!options) return {tier: 'enterprise', localeAddOn: false}
+  if ('plan' in options) {
+    return options.plan === 'growth'
+      ? {tier: 'growth', localeAddOn: true}
+      : {tier: 'enterprise', localeAddOn: false}
+  }
+  return {tier: options.tier, localeAddOn: options.localeAddOn}
+}
+
+export const localization = definePlugin<LocalizationOptions | undefined>((options) => {
+  const initial = toPlan(options)
+  const previewUpsell = Boolean(options && 'tier' in options && options.previewUpsell)
 
   function LocalizationTool() {
-    return <ToolShell title="Localization" subtitle={subtitle} sections={sections} />
+    const [plan, setPlan] = useState(initial)
+    const sections = useMemo(() => localizationSections(plan), [plan])
+    const context = useMemo(() => ({plan, setPlan: previewUpsell ? setPlan : undefined}), [plan])
+
+    const subtitle = previewUpsell ? (
+      <Stack gap={2}>
+        <Text muted size={1}>
+          {subtitleFor(plan)}
+        </Text>
+        <Flex gap={1}>
+          {(['free', 'growth'] as const).map((tier) => (
+            <Button
+              key={tier}
+              fontSize={0}
+              padding={2}
+              mode={plan.tier === tier && !plan.localeAddOn ? 'default' : 'ghost'}
+              text={`Viewing as ${tier === 'free' ? 'Free' : 'Growth'}`}
+              onClick={() => setPlan({tier, localeAddOn: false})}
+            />
+          ))}
+        </Flex>
+      </Stack>
+    ) : (
+      subtitleFor(plan)
+    )
+
+    return (
+      <LocalizationPlanContext.Provider value={context}>
+        <ToolShell title="Localization" subtitle={subtitle} sections={sections} />
+      </LocalizationPlanContext.Provider>
+    )
   }
 
   return {

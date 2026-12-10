@@ -64,9 +64,22 @@ export const reviewVariantTypes: VariantTypesConfig = {variant: {conditions: rev
  * Tooling studio, Growth workspace: Growth has Localization but no Personalization, so the definition dialog
  * offers the locale dimension only (guardrail G6: no new non-locale definitions without Personalization).
  */
-export const growthVariantTypes: VariantTypesConfig = {
-  variant: {
-    conditions: async (context) =>
-      (await reviewConditions(context)).filter((condition) => condition.name === 'locale'),
-  },
+export function localeVariantTypes(options: {maxLocales?: number} = {}): VariantTypesConfig {
+  return {
+    variant: {
+      conditions: async (context) =>
+        (await reviewConditions(context))
+          .filter((condition) => condition.name === 'locale')
+          // UI-ONLY CAP for the plan without the Locale add-on: the dialog offers no locale beyond the cap. This is
+          // not the guardrail. Real enforcement is server-side (Content Lake), so never read this as the limit.
+          .map((condition) =>
+            options.maxLocales === undefined
+              ? condition
+              : {...condition, values: condition.values?.slice(0, options.maxLocales)},
+          ),
+    },
+  }
 }
+
+/** Growth with the Locale add-on: locale only, no cap. */
+export const growthVariantTypes: VariantTypesConfig = localeVariantTypes()

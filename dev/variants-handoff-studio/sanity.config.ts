@@ -15,7 +15,7 @@ import {localization} from './plugins/localization'
 import {personalization} from './plugins/personalization'
 import {schemaTypesFor} from './schemas'
 import {structure} from './structure'
-import {growthVariantTypes, reviewVariantTypes} from './variantConditionsConfig'
+import {growthVariantTypes, localeVariantTypes, reviewVariantTypes} from './variantConditionsConfig'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 // Studio v7 UX Review reads a copy of variants-2-0 with every variant version removed (v7-ux-review).
@@ -312,6 +312,19 @@ const toolingWorkspaces = [
     drafts: true,
     extraPlugins: [localization({plan: 'growth'})],
     variantTypes: growthVariantTypes,
+  }),
+  // Free and Growth WITHOUT the Locale add-on (Faheem, 10 Dec): 3 locales, and the upsell path to unlock more. Shares
+  // tooling-growth with /growth on purpose: when /growth adds a 4th locale, this workspace shows "4 of 3" honestly.
+  reviewWorkspace({
+    name: 'growth-base',
+    title: 'Free / Growth · without the Locale add-on',
+    basePath: '/growth-base',
+    dataset: process.env.SANITY_STUDIO_DATASET || 'tooling-growth',
+    variants: true,
+    releases: false,
+    drafts: true,
+    extraPlugins: [localization({tier: 'growth', localeAddOn: false, previewUpsell: true})],
+    variantTypes: localeVariantTypes({maxLocales: 3}),
   }),
 ]
 
