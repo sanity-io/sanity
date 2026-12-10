@@ -48,6 +48,7 @@ const TONE: Record<
   emptyOnPurpose: 'suggest',
   conflict: 'critical',
   resynced: 'positive',
+  behind: 'primary',
   onlyHere: 'suggest',
   newInBase: 'primary',
 }
@@ -129,6 +130,11 @@ export function InVariantItems(
 
   // Editing unsyncs, per item: an item that now differs from the base's gets its record.
   const known = Boolean(lake.variantData(variant.id))
+  // A block that still equals the base's block at the last sync is not an edit: the base moved.
+  const snapshot = lake.syncedBaseValue(syncSet.baseId, name)
+  const snapItems = new Map(
+    (isKeyedArray(snapshot?.value) ? snapshot.value : []).map((b) => [b._key, b]),
+  )
   const toRecord = rows.filter(
     (r) =>
       known &&
@@ -136,6 +142,7 @@ export function InVariantItems(
       r.baseValue !== undefined &&
       r.value !== undefined &&
       JSON.stringify(r.value) !== JSON.stringify(r.baseValue) &&
+      (!snapshot || JSON.stringify(r.value) !== JSON.stringify(snapItems.get(r.key))) &&
       !lake.unsyncedOf(variant.id, itemPath(name, r.key)),
   )
   const recordKey = toRecord.map((r) => r.key).join(',')

@@ -8,6 +8,7 @@ import {
   itemStates,
   onVariantWrite,
   parseItemPath,
+  propagationPlan,
   ruleFor,
   type UnsyncedField,
 } from './contract'
@@ -249,5 +250,78 @@ describe('variation inside a field (DS-FLI)', () => {
     expect(lake.unsyncedOf('v', 'body')).toBeUndefined()
     expect(lake.unsyncedOf('v', itemPath('body', 'b2'))?.baseValue).toEqual(base[1])
     expect(lake.unsyncedOf('v', itemPath('body', 'b1'))).toBeUndefined()
+  })
+})
+
+describe('propagation (on publish, or when someone syncs)', () => {
+  const block = (key: string, text: string) => ({_type: 'block', _key: key, text})
+  const rec = (path: string): UnsyncedField => ({
+    path,
+    baseRev: 'r1',
+    baseValue: null,
+    at: '',
+    by: {kind: 'user', id: 'u'},
+  })
+
+  test('explicit: a synced field the base moved past reads Base updated', () => {
+    const input = {
+      path: 'price',
+      rule: 'sync' as const,
+      unsynced: undefined,
+      basePublished: 299,
+      baseCurrent: 299,
+      variantValue: 349,
+    }
+    expect(fieldState({...input, propagation: 'explicit'})).toBe('behind')
+    expect(fieldState({...input, propagation: 'onPublish'})).toBe('synced')
+  })
+
+  test('the plan writes synced fields only, and skips fields that need their own value', () => {
+    const plan = propagationPlan({
+      paths: ['price', 'promo', 'title'],
+      base: {price: 299, promo: 'Base promo', title: 'Base'},
+      policy: [{path: 'title', rule: 'needsValue', scope: {kind: 'all'}}],
+      variants: [
+        {
+          id: 'v1',
+          doc: {price: 349, promo: 'Mine', title: ''},
+          dimensions: {},
+          unsynced: [rec('promo')],
+        },
+        {
+          id: 'v2',
+          doc: {price: 299, promo: 'Base promo', title: 'x'},
+          dimensions: {},
+          unsynced: [],
+        },
+      ],
+    })
+    expect(plan).toEqual([{variantId: 'v1', set: {price: 299}}])
+  })
+
+  test('a block added to the base arrives; the variant keeps its own block and its added one', () => {
+    const base = [block('b1', 'One'), block('b2', 'Two'), block('b0', 'New'), block('b3', 'Three')]
+    const variant = [
+      block('b1', 'One'),
+      block('b2', 'Mine'),
+      block('v1', 'Only here'),
+      block('b3', 'Three'),
+    ]
+    const plan = propagationPlan({
+      paths: ['body'],
+      base: {body: base},
+      policy: [],
+      variants: [
+        {id: 'v', doc: {body: variant}, dimensions: {}, unsynced: [rec(itemPath('body', 'b2'))]},
+      ],
+    })
+    expect((plan[0].set.body as {_key: string}[]).map((b) => b._key)).toEqual([
+      'b1',
+      'b2',
+      'v1',
+      'b0',
+      'b3',
+    ])
+    expect((plan[0].set.body as {text: string}[])[1].text).toBe('Mine')
   })
 })

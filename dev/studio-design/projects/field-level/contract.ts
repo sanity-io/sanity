@@ -46,6 +46,21 @@ export interface BaseSyncData {
   variants: string[]
   /** The rules, per field and per scope. A field with no rule is `sync`. */
   policy: FieldPolicy[]
+  /**
+   * How base changes reach synced fields, chosen by the base's owner:
+   *  - `onPublish` (the default): automatically, when the base publishes.
+   *  - `explicit`: only when someone syncs, from the base (every variant) or in one variant.
+   */
+  propagation?: Propagation
+  /** The base revision last pushed into the variants. */
+  syncedRev?: string
+}
+
+export type Propagation = 'onPublish' | 'explicit'
+
+export const PROPAGATION_WORDS: Record<Propagation, string> = {
+  onPublish: 'On publish',
+  explicit: 'When I sync',
 }
 
 /** One field a variant no longer follows. */
@@ -91,6 +106,7 @@ export type FieldState =
   | 'syncsOnPublish'
   | 'conflict'
   | 'resynced'
+  | 'behind'
 
 export const FIELD_STATE_WORDS: Record<FieldState, string> = {
   synced: 'Synced',
@@ -102,6 +118,7 @@ export const FIELD_STATE_WORDS: Record<FieldState, string> = {
   emptyOnPurpose: 'Empty on purpose',
   conflict: 'Conflict',
   resynced: 'Re-synced',
+  behind: 'Base updated',
 }
 
 export const FIELD_STATE_HINTS: Record<FieldState, string> = {
@@ -116,6 +133,8 @@ export const FIELD_STATE_HINTS: Record<FieldState, string> = {
   conflict:
     'The base and this variant both changed this field since the last sync. Choose which to keep.',
   resynced: 'Back to following the base.',
+  behind:
+    'Follows the base, and the base has a newer published value. It arrives when someone syncs.',
 }
 
 // --- The actions ------------------------------------------------------------------------------
@@ -194,6 +213,8 @@ export interface StateInput {
   variantValue: unknown
   /** When the field was last re-synced (ms), for the passing Re-synced state. */
   resyncedAt?: number
+  /** The base's propagation. Under `explicit` a synced field can fall behind the base. */
+  propagation?: Propagation
   now?: number
 }
 
@@ -213,6 +234,7 @@ export function fieldState(input: StateInput): FieldState {
     return same(unsynced.baseValue, basePublished) ? 'changed' : 'baseChanged'
   }
   if (rule === 'needsValue') return 'needsValue'
+  if (input.propagation === 'explicit' && !same(variantValue, basePublished)) return 'behind'
   if (!same(baseCurrent, basePublished) && same(variantValue, basePublished))
     return 'syncsOnPublish'
   if (input.resyncedAt && (input.now ?? Date.now()) - input.resyncedAt < RESYNCED_MS)
@@ -383,3 +405,74 @@ export const isOwnItem = (state: ItemState) =>
   state === 'conflict' ||
   state === 'emptyOnPurpose' ||
   state === 'onlyHere'
+
+// --- Propagation ------------------------------------------------------------------------------
+
+/**
+ * What `sanity.action.variant.propagate` writes: for each variant, the base's published value in
+ * every field that follows the base, where it differs. Fields with their own value, and fields
+ * that need a value of their own, are left alone. A keyed list with item records is merged per
+ * item: the base's items in the base's order, the variant's own items kept, its removed ones left
+ * out, and items only the variant has placed after the item they followed. So a block added to
+ * the base arrives in every variant.
+ */
+export function propagationPlan(args: {
+  paths: SyncPath[]
+  base: Record<string, unknown>
+  policy: FieldPolicy[]
+  variants: {
+    id: string
+    doc: Record<string, unknown>
+    dimensions: Record<string, string>
+    unsynced: UnsyncedField[]
+  }[]
+}): {variantId: string; set: Record<SyncPath, unknown>}[] {
+  const plan: {variantId: string; set: Record<SyncPath, unknown>}[] = []
+  for (const v of args.variants) {
+    const set: Record<SyncPath, unknown> = {}
+    const recorded = new Set(v.unsynced.map((u) => u.path))
+    for (const path of args.paths) {
+      if (recorded.has(path)) continue
+      if (ruleFor(args.policy, path, v.dimensions, v.id) === 'needsValue') continue
+      const baseValue = args.base[path]
+      const itemRecords = v.unsynced.filter((u) => parseItemPath(u.path)?.field === path)
+      const next =
+        itemRecords.length && isKeyedArray(baseValue) && isKeyedArray(v.doc[path])
+          ? mergeItems(
+              path,
+              baseValue,
+              v.doc[path] as Keyed[],
+              new Set(itemRecords.map((u) => u.path)),
+            )
+          : baseValue
+      if (!same(next, v.doc[path])) set[path] = next
+    }
+    if (Object.keys(set).length) plan.push({variantId: v.id, set})
+  }
+  return plan
+}
+
+function mergeItems(
+  field: string,
+  base: Keyed[],
+  variant: Keyed[],
+  recorded: Set<SyncPath>,
+): Keyed[] {
+  const variantByKey = new Map(variant.map((item) => [item._key, item]))
+  const baseKeys = new Set(base.map((item) => item._key))
+  const out: Keyed[] = []
+  for (const item of base) {
+    const own = recorded.has(itemPath(field, item._key))
+    if (!own) out.push(item)
+    else if (variantByKey.has(item._key)) out.push(variantByKey.get(item._key)!)
+    // Recorded and gone from the variant: removed on purpose, stays out.
+  }
+  // Items only the variant has go after the item they followed in the variant.
+  variant.forEach((item, i) => {
+    if (baseKeys.has(item._key)) return
+    const prev = variant[i - 1]?._key
+    const at = prev ? out.findIndex((o) => o._key === prev) : -1
+    out.splice(at + 1, 0, item)
+  })
+  return out
+}

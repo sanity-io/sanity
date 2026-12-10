@@ -5,7 +5,14 @@ import {UnlinkIcon} from '@sanity/icons/Unlink'
 import {Badge, Box, Button, Card, Dialog, Flex, Stack, Text} from '@sanity/ui'
 import {Menu, MenuButton, MenuDivider, MenuItem} from '@sanity/ui/menu'
 import {Popover} from '@sanity/ui/popover'
-import {type ReactNode, useEffect, useMemo, useState, useSyncExternalStore} from 'react'
+import {
+  type ReactNode,
+  useEffect,
+  useEffectEvent,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from 'react'
 import {
   type FieldProps,
   type PatchEvent,
@@ -31,6 +38,8 @@ import {
   fieldState,
   parseItemPath,
   type PolicyScope,
+  PROPAGATION_WORDS,
+  propagationPlan,
   ruleFor,
 } from './contract'
 import {InVariantItems, syncsPerItem} from './Items'
@@ -57,6 +66,7 @@ const TONE: Record<FieldState, Tone> = {
   emptyOnPurpose: 'suggest',
   conflict: 'critical',
   resynced: 'positive',
+  behind: 'primary',
 }
 const BAR: Record<FieldState, string | null> = {
   synced: null,
@@ -68,6 +78,7 @@ const BAR: Record<FieldState, string | null> = {
   emptyOnPurpose: 'var(--card-badge-suggest-dot-color)',
   conflict: 'var(--card-badge-critical-dot-color)',
   resynced: 'var(--card-badge-positive-dot-color)',
+  behind: 'var(--card-badge-primary-dot-color)',
 }
 const OWN = (s: FieldState) =>
   s === 'changed' || s === 'baseChanged' || s === 'conflict' || s === 'emptyOnPurpose'
@@ -129,6 +140,7 @@ function FieldSyncOn(
 ) {
   const id = useFormValue(['_id']) as string | undefined
   const value = useFormValue([props.name])
+  const fields = useFieldNames()
   useLake()
   const syncSet = useSyncSet(id)
   const router = useRouter()
@@ -156,7 +168,12 @@ function FieldSyncOn(
   if (inVariant && variant && props.variantOption !== 'baseline')
     return <InVariant {...props} option={props.variantOption} set={syncSet} variant={variant} />
   if (!id.startsWith('versions.') && props.baseOption !== 'baseline' && syncSet.variants.length)
-    return <OnBase {...props} option={props.baseOption} set={syncSet} />
+    return (
+      <Stack gap={4}>
+        {props.name === fields[0] ? <BaseSyncBanner fields={fields} set={syncSet} /> : null}
+        <OnBase {...props} option={props.baseOption} set={syncSet} />
+      </Stack>
+    )
   return props.renderDefault(props)
 }
 
@@ -215,6 +232,7 @@ function stateOf(syncSet: SyncSet, variant: VariantDoc, path: string, value: unk
     baseCurrent: (syncSet.baseDraft ?? syncSet.basePublished)?.[path],
     variantValue: value,
     resyncedAt: lake.resyncedAtOf(variant.id, path),
+    propagation: lake.baseData(syncSet.baseId).propagation,
   })
 }
 
@@ -256,9 +274,14 @@ function InVariant(
   const differs = JSON.stringify(value ?? null) !== JSON.stringify(basePublished ?? null)
   const known = Boolean(lake.variantData(variant.id))
   const unsynced = Boolean(lake.unsyncedOf(variant.id, name))
-  // Editing unsyncs: the Content Lake does it on the write, the prototype on the value.
+  // Editing unsyncs: the Content Lake does it on the write, the prototype on the value. A value
+  // that still equals the base at the last sync is not an edit: the base moved (When I sync).
+  const snapshot = lake.syncedBaseValue(syncSet.baseId, name)
+  const edited =
+    differs &&
+    (!snapshot || JSON.stringify(value ?? null) !== JSON.stringify(snapshot.value ?? null))
   useEffect(() => {
-    if (known && differs && !unsynced)
+    if (known && edited && !unsynced)
       lake.recordWrite({
         variantId: variant.id,
         path: name,
@@ -266,7 +289,7 @@ function InVariant(
         baseValue: basePublished,
         userId,
       })
-  }, [known, differs, unsynced, variant.id, name, baseRev, basePublished, userId])
+  }, [known, edited, unsynced, variant.id, name, baseRev, basePublished, userId])
 
   const onChange =
     'inputProps' in props ? (props.inputProps.onChange as (p: PatchEvent | unknown) => void) : null
@@ -298,6 +321,7 @@ function InVariant(
     emptyOnPurpose: `No value for ${variant.title}, on purpose. ${BASE_NAME}: “${preview(basePublished)}”`,
     conflict: `${BASE_NAME} and ${variant.title} both changed this since the last sync. ${BASE_NAME} is bringing: “${preview((syncSet.baseDraft ?? syncSet.basePublished)?.[name])}”`,
     resynced: `Back to following ${BASE_NAME}.`,
+    behind: `${BASE_NAME} has a newer value: “${preview(basePublished)}”. It arrives when someone syncs.`,
   }
 
   // The hint goes in the field's own description slot (options A and B), so Studio lines it up.
@@ -322,6 +346,9 @@ function InVariant(
     <Menu>
       {OWN(state) ? (
         <MenuItem fontSize={1} onClick={act.reset} text={`Reset to ${BASE_NAME}`} />
+      ) : null}
+      {state === 'behind' ? (
+        <MenuItem fontSize={1} onClick={act.reset} text={`Take ${BASE_NAME}'s new value now`} />
       ) : null}
       {state === 'synced' || state === 'syncsOnPublish' ? (
         <MenuItem
@@ -422,6 +449,15 @@ function InVariant(
                     text="Keep mine"
                   />
                 </>
+              ) : null}
+              {state === 'behind' ? (
+                <Button
+                  fontSize={1}
+                  mode="bleed"
+                  onClick={act.reset}
+                  padding={2}
+                  text="Take it now"
+                />
               ) : null}
               {state === 'conflict' ? (
                 <>
@@ -919,6 +955,126 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
         </Dialog>
       ) : null}
     </>,
+  )
+}
+
+/**
+ * On the base, above its first field: how base changes reach the variants, as the owner chose it.
+ * On publish pushes the synced fields as soon as the base's published revision moves; When I sync
+ * waits for Sync now. Both run the same plan (propagationPlan in contract.ts).
+ */
+function BaseSyncBanner(props: {set: SyncSet; fields: string[]}) {
+  const {set: syncSet, fields} = props
+  const client0 = useClient({apiVersion: 'X'})
+  const client = useMemo(
+    () => client0.withConfig({apiVersion: 'X', perspective: 'raw', useCdn: false}),
+    [client0],
+  )
+  const [busy, setBusy] = useState(false)
+  const [note, setNote] = useState<string | null>(null)
+  const baseId = syncSet.baseId
+  const data = lake.baseData(baseId)
+  const mode = data.propagation ?? 'onPublish'
+  const rev = syncSet.basePublished?._rev
+  const plan = syncSet.basePublished
+    ? propagationPlan({
+        paths: fields,
+        base: syncSet.basePublished,
+        policy: data.policy,
+        variants: syncSet.variants.map((v) => ({
+          id: v.id,
+          doc: v.doc,
+          dimensions: v.dimensions,
+          unsynced: lake.variantData(v.id)?.unsynced ?? [],
+        })),
+      })
+    : []
+  const changes = plan.reduce((n, p) => n + Object.keys(p.set).length, 0)
+
+  /** The writes themselves. Resolves to a note when they were refused. */
+  const push = async (): Promise<string | null> => {
+    if (!rev) return null
+    // Marked first, so a publish is pushed once even while the writes are on their way.
+    lake.markPropagated(baseId, rev, syncSet.basePublished ?? undefined)
+    if (!plan.length) return null
+    const refused = await Promise.all(
+      plan.map((p) => client.patch(p.variantId).set(p.set).commit()),
+    ).then(
+      () => false,
+      () => true,
+    )
+    refreshSyncSet(baseId)
+    return refused ? 'The writes were refused here, so the variants keep their values.' : null
+  }
+  const run = async () => {
+    setBusy(true)
+    setNote(await push())
+    setBusy(false)
+  }
+
+  // On publish: the base's published revision moved since the last push.
+  const dueRev = mode === 'onPublish' && rev && rev !== data.syncedRev ? rev : null
+  const pushOnPublish = useEffectEvent(() => void push().then(setNote))
+  useEffect(() => {
+    if (dueRev) pushOnPublish()
+  }, [dueRev])
+
+  const n = syncSet.variants.length
+  return (
+    <Card padding={3} radius={2} tone="primary">
+      <Stack gap={3}>
+        <Flex align="center" gap={3} wrap="wrap">
+          <Box flex={1}>
+            <Text size={1}>
+              {`${n} variant${n === 1 ? ' follows' : 's follow'} this document. ${BASE_NAME}'s changes reach their synced fields:`}
+            </Text>
+          </Box>
+          <Flex gap={1}>
+            {(['onPublish', 'explicit'] as const).map((m) => (
+              <Button
+                fontSize={1}
+                key={m}
+                mode={mode === m ? 'default' : 'ghost'}
+                onClick={() => lake.setPropagation(baseId, m)}
+                padding={2}
+                selected={mode === m}
+                text={PROPAGATION_WORDS[m]}
+                tone={mode === m ? 'primary' : 'default'}
+              />
+            ))}
+          </Flex>
+        </Flex>
+        <Flex align="center" gap={3}>
+          <Box flex={1}>
+            <Text muted size={1}>
+              {mode === 'onPublish'
+                ? changes
+                  ? `${changes} change${changes === 1 ? '' : 's'} reach the variants when ${BASE_NAME} publishes next.`
+                  : `Every variant has ${BASE_NAME}'s published values. The next publish reaches them on its own.`
+                : changes
+                  ? `${changes} change${changes === 1 ? '' : 's'} wait in ${plan.length} variant${plan.length === 1 ? '' : 's'}. Nothing moves until you sync.`
+                  : 'Every variant is up to date with the published base.'}
+            </Text>
+          </Box>
+          {mode === 'explicit' ? (
+            <Button
+              disabled={!changes || busy}
+              fontSize={1}
+              mode="ghost"
+              onClick={() => void run()}
+              padding={2}
+              text={busy ? 'Syncing…' : 'Sync now'}
+              tone="primary"
+            />
+          ) : null}
+        </Flex>
+        {note ? (
+          <Text muted size={1}>
+            {note}
+          </Text>
+        ) : null}
+      </Stack>
+    </Card>
   )
 }
 

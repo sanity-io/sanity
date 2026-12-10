@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useSyncExternalStore} from 'react'
-import {useClient} from 'sanity'
+import {type SanityClient, useClient} from 'sanity'
 
 // One document set: the base (published and draft) and every variant of it, fetched once per base
 // and shared by every field of the form. Raw perspective, like the field marks.
@@ -68,6 +68,9 @@ export function useSyncSet(id: string | undefined): SyncSet | null {
   const baseId = id ? baseIdOf(id) : ''
   const entry = useSyncExternalStore(subscribe, () => cache.get(baseId) ?? null)
 
+  // A publish, a sync or an edit elsewhere changes the set: listen, once per base for all fields.
+  useEffect(() => (baseId ? listenTo(client, baseId) : undefined), [client, baseId])
+
   useEffect(() => {
     if (!baseId) return
     const known = cache.get(baseId)
@@ -98,9 +101,46 @@ export function useSyncSet(id: string | undefined): SyncSet | null {
   return entry
 }
 
+const LISTEN = `*[_id == $id || _id == "drafts." + $id || _system.group._ref == $id]`
+const listening = new Map<string, {count: number; stop: () => void}>()
+
+/** One listener per base, shared by every field that reads the set; stops with the last one. */
+function listenTo(client: SanityClient, baseId: string): () => void {
+  const known = listening.get(baseId)
+  if (known) known.count++
+  else {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const sub = client
+      .listen(LISTEN, {id: baseId}, {includeResult: false, visibility: 'query'})
+      .subscribe(() => {
+        // A publish arrives as several events: read the set once they settle.
+        clearTimeout(timer)
+        timer = setTimeout(() => refreshSyncSet(baseId), 400)
+      })
+    listening.set(baseId, {
+      count: 1,
+      stop: () => {
+        clearTimeout(timer)
+        sub.unsubscribe()
+      },
+    })
+  }
+  return () => {
+    const entry = listening.get(baseId)
+    if (!entry) return
+    entry.count--
+    if (entry.count === 0) {
+      entry.stop()
+      listening.delete(baseId)
+    }
+  }
+}
+
 /** Forget the fetched set, after a write, so the next render reads it again. */
 export function refreshSyncSet(baseId: string) {
-  cache.delete(baseId)
+  // Stale, not gone: the fields keep their marks while the set reloads.
+  const known = cache.get(baseId)
+  if (known) cache.set(baseId, {...known, at: 0, loading: false})
   emit()
 }
 

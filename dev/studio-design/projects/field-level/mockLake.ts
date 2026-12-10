@@ -14,6 +14,7 @@
 import {
   type BaseSyncData,
   type FieldPolicy,
+  type Propagation,
   isSyncError,
   itemPath,
   onVariantWrite,
@@ -29,9 +30,22 @@ const KEY = 'studio-design:field-level:v1'
 interface Store {
   bases: Record<string, BaseSyncData>
   variants: Record<string, VariantSyncData>
+  /**
+   * Mock only: the base's values at the last sync. The prototype infers "editing unsyncs" from the
+   * value, and under When I sync a synced field can differ from the base just because the base
+   * moved; only a value that differs from this snapshot too is an edit. The Content Lake sees the
+   * write itself and needs none of this.
+   */
+  snapshots?: Record<string, Record<string, unknown>>
 }
 
-const empty = (): Store => ({bases: {}, variants: {}})
+const empty = (): Store => ({bases: {}, variants: {}, snapshots: {}})
+
+/** The base's value at the last sync, for the edit guess; undefined when none was kept. */
+export function syncedBaseValue(baseId: string, path: SyncPath): {value: unknown} | undefined {
+  const snap = store.snapshots?.[baseId]
+  return snap ? {value: snap[path]} : undefined
+}
 
 /** Storage is injectable so the tests run in Node. */
 export interface Storage {
@@ -247,6 +261,10 @@ export function seedScenario(args: {
   if (!store.bases[args.baseId]?.policy.length) {
     store.bases[args.baseId] = {...baseData(args.baseId), policy: args.policy}
   }
+  if (!store.bases[args.baseId].syncedRev)
+    store.bases[args.baseId] = {...store.bases[args.baseId], syncedRev: args.baseRev}
+  if (!store.snapshots?.[args.baseId])
+    store.snapshots = {...store.snapshots, [args.baseId]: args.base}
   for (const v of args.variants) {
     const added = ensureVariant({
       baseId: args.baseId,
@@ -295,6 +313,19 @@ export function splitIntoItems(
       baseValue: baseByKey.get(item._key),
     }))
   variant.unsynced = [...variant.unsynced.filter((u) => u !== whole), ...items]
+  save()
+}
+
+/** The base owner's choice: base changes reach synced fields on publish, or when someone syncs. */
+export function setPropagation(baseId: string, propagation: Propagation) {
+  store.bases[baseId] = {...baseData(baseId), propagation}
+  save()
+}
+
+/** `sanity.action.variant.propagate` ran: the variants hold this base revision's synced values. */
+export function markPropagated(baseId: string, rev: string, base?: Record<string, unknown>) {
+  store.bases[baseId] = {...baseData(baseId), syncedRev: rev}
+  if (base) store.snapshots = {...store.snapshots, [baseId]: base}
   save()
 }
 
