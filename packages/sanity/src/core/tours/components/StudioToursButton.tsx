@@ -8,6 +8,7 @@ import {StatusButton} from '../../components/StatusButton'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../studio/workspace'
 import {findTourAnchor} from '../anchors'
+import {readOpenGuideId, writeOpenGuideId} from '../guideProgress'
 import {
   claimAutoStart,
   getAvailableTours,
@@ -74,7 +75,13 @@ export function StudioToursButton() {
   const ctx = useMemo((): StudioTourContext => ({variantsEnabled}), [variantsEnabled])
   const tours = useMemo(() => sortGuidesFirst(getAvailableTours(ctx)), [ctx])
 
-  const [activeTourId, setActiveTourId] = useState<string | null>(null)
+  // A guide left open (the person reloaded or followed a link mid-guide) opens again
+  const [activeTourId, setActiveTourId] = useState<string | null>(() => {
+    const openGuideId = readOpenGuideId()
+    return openGuideId && tours.some((tour) => tour.id === openGuideId && isStudioGuide(tour))
+      ? openGuideId
+      : null
+  })
   const [unseenTourIds, setUnseenTourIds] = useState(() => getUnseenTourIds(tours))
   const activeTour = activeTourId ? getTourById(activeTourId, tours) : undefined
 
@@ -105,13 +112,18 @@ export function StudioToursButton() {
     return () => clearInterval(timer)
   }, [activeTourId, ctx, tours])
 
-  const handleStart = useCallback((tourId: string) => {
-    // A tour started by hand counts as this page load's tour, so none starts on its own after it
-    claimAutoStart()
-    setActiveTourId(tourId)
-  }, [])
+  const handleStart = useCallback(
+    (tourId: string) => {
+      // A tour started by hand counts as this page load's tour, so none starts on its own after it
+      claimAutoStart()
+      if (tours.some((tour) => tour.id === tourId && isStudioGuide(tour))) writeOpenGuideId(tourId)
+      setActiveTourId(tourId)
+    },
+    [tours],
+  )
 
   const handleGuideClose = useCallback(() => {
+    writeOpenGuideId(null)
     setActiveTourId(null)
     setUnseenTourIds(getUnseenTourIds(tours))
   }, [tours])

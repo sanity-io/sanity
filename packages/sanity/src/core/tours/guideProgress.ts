@@ -178,3 +178,37 @@ export function summarizeGuide(guide: StudioGuide, progress: GuideProgress): Gui
     complete: core.every((step) => isResolved(progress, step.id)),
   }
 }
+
+/** Where the guide left open in this browser is kept, so a reload or a followed link reopens it. */
+export const OPEN_GUIDE_KEY = 'sanity-studio:tours:open-guide'
+
+/**
+ * The guide that was open when the page was left, if any. A guide stays open while the person
+ * works, across reloads and links, until they close it.
+ *
+ * @internal
+ */
+export function readOpenGuideId(
+  storage: TourSeenStorage | null = getDefaultStorage(),
+): string | null {
+  if (!storage) return null
+  try {
+    return storage.getItem(OPEN_GUIDE_KEY)
+  } catch {
+    return null
+  }
+}
+
+/** Remembers the open guide, or forgets it with `null`. @internal */
+export function writeOpenGuideId(
+  guideId: string | null,
+  storage: TourSeenStorage | null = getDefaultStorage(),
+): void {
+  if (!storage) return
+  try {
+    if (guideId) storage.setItem(OPEN_GUIDE_KEY, guideId)
+    else storage.removeItem(OPEN_GUIDE_KEY)
+  } catch {
+    // Storage full or blocked: the guide then stays open for this page load only
+  }
+}

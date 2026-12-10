@@ -11,6 +11,8 @@ import {
   skipGuideStep,
   summarizeGuide,
   writeGuideProgress,
+  readOpenGuideId,
+  writeOpenGuideId,
 } from '../guideProgress'
 import {type TourSeenStorage} from '../seenState'
 import {type StudioGuide, type StudioGuideCheckContext} from '../types'
@@ -153,5 +155,25 @@ describe('summarizeGuide', () => {
     expect(summary.currentStep?.id).toBe('optional')
     progress = markGuideStepDone(progress, 'optional')
     expect(summarizeGuide(guide, progress).currentStep).toBeUndefined()
+  })
+})
+
+describe('open guide', () => {
+  function memoryStorage() {
+    const items = new Map<string, string>()
+    return {
+      getItem: (key: string) => items.get(key) ?? null,
+      setItem: (key: string, value: string) => void items.set(key, value),
+      removeItem: (key: string) => void items.delete(key),
+    }
+  }
+
+  it('remembers the open guide until it is closed', () => {
+    const storage = memoryStorage()
+    expect(readOpenGuideId(storage)).toBeNull()
+    writeOpenGuideId('getting-started-variants', storage)
+    expect(readOpenGuideId(storage)).toBe('getting-started-variants')
+    writeOpenGuideId(null, storage)
+    expect(readOpenGuideId(storage)).toBeNull()
   })
 })
