@@ -8,7 +8,7 @@
 import {useEffect, useState, useSyncExternalStore} from 'react'
 import {useClient} from 'sanity'
 
-import {type Release} from '../../_mock-lake/releases/contract'
+import {entryHas, type Release} from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
 import {
   getVersion,
@@ -132,7 +132,7 @@ function releaseItems(workspace: Workspace): Item[] {
         })
       }
     }
-    const unpublished = index.filter((e) => e.conditions.campaign === campaign && !e.hasPublished)
+    const unpublished = index.filter((e) => entryHas(e, 'campaign', campaign) && !e.hasPublished)
     if (unpublished.length > 0) {
       items.push({
         id: `${campaign}:unpublished`,
@@ -149,7 +149,7 @@ function releaseItems(workspace: Workspace): Item[] {
     const running = windowsFor(workspace, campaign).some(
       (w) => w.state === 'live' || w.state === 'armed',
     )
-    const gaps = running ? localeGaps(index, (e) => e.conditions.campaign === campaign) : []
+    const gaps = running ? localeGaps(index, (e) => entryHas(e, 'campaign', campaign)) : []
     if (gaps.length > 0) {
       items.push({
         id: `${campaign}:locale-gap`,
@@ -164,7 +164,7 @@ function releaseItems(workspace: Workspace): Item[] {
   }
   for (const {release, arms} of listTests(workspace)) {
     if (release.state !== 'live' && release.state !== 'armed') continue
-    const gaps = localeGaps(index, (e) => arms.includes(e.lane))
+    const gaps = localeGaps(index, (e) => e.definitions.some((id) => arms.includes(id)))
     if (gaps.length > 0)
       items.push({
         id: `${release._id}:locale-gap`,

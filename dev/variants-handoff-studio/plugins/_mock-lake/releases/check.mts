@@ -123,7 +123,9 @@ await check(
       definitions: definitionsFor(E),
     }
     const de = servedLane({...args, group: 'book-salt', request: {locale: 'de-DE'}})
-    assert.equal(de.lane, 'default') // its de-DE version is a draft, so nothing published matches
+    // Kim's matrix C6 publishes book-salt in de-DE: the locale version is served, and no live release explains it.
+    assert.equal(de.lane, 'loc-de-de')
+    assert.doesNotMatch(de.why, /is live/)
     const gb = servedLane({...args, group: 'book-salt', request: {locale: 'en-GB'}})
     assert.equal(gb.lane, 'loc-en-gb')
     assert.doesNotMatch(gb.why, /is live/)
@@ -239,12 +241,16 @@ await check(
     const gate = evaluateGates(winter, indexFor(E)).find((g) => g.kind === 'localeCoverage')!
     assert.equal(gate.result, 'warns')
     assert.equal(gate.required, false)
+    // With Kim's matrix, Lighthouse, Harvest and Winterhold are published in de-DE (C5, C7, C8), so a source-language
+    // campaign version misses those readers. The composed de-DE and fr-FR members (C1, C9) cover their own locale.
     assert.deepEqual(gate.missingLocales, [
-      {group: 'book-lighthouse', lane: 'cmp-winter-gifts', locales: ['en-GB']},
+      {group: 'book-lighthouse', lane: 'cmp-winter-gifts', locales: ['de-DE', 'en-GB']},
+      {group: 'book-harvest', lane: 'cmp-winter-gifts', locales: ['de-DE', 'fr-FR']},
+      {group: 'book-winterhold', lane: 'cmp-winter-gifts', locales: ['de-DE']},
       {
         group: 'book-lighthouse',
         lane: keyOf(['cmp-winter-gifts', 'aud-loyal-customers']),
-        locales: ['en-GB'],
+        locales: ['de-DE', 'en-GB'],
       },
     ])
     // A bundle has no coverage gate; a warning never stops Schedule.
@@ -299,10 +305,11 @@ await check('no Paused state: pause = end, then run again', () => {
 
 await check('membership frozen at schedule; later matches show as joined after scheduling', () => {
   const r = lake.getRelease(E, 'rWinterGifts')!
-  // MV: the de-DE · Winter gifts version of book-harvest matches the campaign criteria too, so it also joined later.
+  // MV (matrix C6): Salt & Ember's de-DE · Winter gifts · Loyal version belongs to Loyal early access, and it also
+  // matches the Winter gifts criteria, so it shows here as joined later. One version, two releases' criteria.
   assert.deepEqual(
     joinedAfterSchedule(r, indexFor(E)).map((m) => m.group),
-    ['book-rail', 'book-harvest'],
+    ['book-rail', 'book-salt'],
   )
 })
 
@@ -543,5 +550,21 @@ await check('MV4: criteria match a version when any definition in its set matche
   const keys = byAudience.map((m) => `${m.group}::${m.lane}`)
   assert.equal(new Set(keys).size, keys.length)
 })
+
+await check(
+  'MV5 (matrix C2): two 2-sets tie on specificity and priority; the lane key decides, and why says so',
+  () => {
+    const s2 = servedLane({
+      group: 'book-cartographer',
+      request: {audience: 'loyal-customers'},
+      localeChain: ['de-DE'],
+      releases: lake.listReleases(E),
+      index: indexFor(E),
+      definitions: definitionsFor(E),
+    })
+    assert.equal(s2.lane, keyOf(['loc-de-de', 'aud-loyal-customers']))
+    assert.match(s2.why, /ties on specificity and priority/)
+  },
+)
 
 console.log(`\n${n} checks passed`)

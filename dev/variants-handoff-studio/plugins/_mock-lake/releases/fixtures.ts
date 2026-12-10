@@ -1,3 +1,4 @@
+import * as matrix from '../../../seed/mv-matrix'
 import {CLOCK_START} from '../clock'
 // Releases mock: fixtures per workspace. The books are the review studio's Nordic Books (seed/nordic-books.json);
 // the variant ids are the seed's definitions (seed/seed.mts) where they exist. `mockOnly` marks the few that do not.
@@ -139,10 +140,26 @@ const GROWTH_EXTRA_LOCALES: VariantDefinition[] = [
   }),
 ]
 
+/** Kim's multi-variant matrix (seed/mv-matrix.ts) is the source for definitions it holds; the rest stay here. */
+const fromMatrix = (ws: Workspace): VariantDefinition[] =>
+  matrix.definitionsFor(ws).map((d) =>
+    defineVariant({
+      id: d.id,
+      title: d.title,
+      dimension: d.dimension,
+      value: d.value,
+      priority: d.priority,
+      ...(d.mockOnly ? {mockOnly: true} : {}),
+    }),
+  )
+
 export function definitionsFor(ws: Workspace): VariantDefinition[] {
-  return ws === 'growth'
-    ? [...LOCALES, ...GROWTH_EXTRA_LOCALES]
-    : [...LOCALES, ...CAMPAIGNS, ...ENTERPRISE_ONLY]
+  const local =
+    ws === 'growth'
+      ? [...LOCALES, ...GROWTH_EXTRA_LOCALES]
+      : [...LOCALES, ...CAMPAIGNS, ...ENTERPRISE_ONLY]
+  const shared = fromMatrix(ws)
+  return [...shared, ...local.filter((d) => !shared.some((m) => m.id === d.id))]
 }
 
 type LaneSpec = Partial<
@@ -214,11 +231,34 @@ export function indexFor(ws: Workspace): LaneEntry[] {
     out.push(lane(8, [d('aud-students')]))
     for (const i of [0, 1]) out.push(lane(i, [d('exp-blurb-a')]), lane(i, [d('exp-blurb-b')]))
     out.push(lane(5, [d('exp-cta-a')]))
-    // Multi-variant (MV) versions: one version carries several definitions. Kim's DATASET-STORY matrix replaces these.
-    out.push(lane(0, [d('cmp-winter-gifts'), d('aud-loyal-customers')])) // campaign × audience, wins by specificity
-    out.push(lane(8, [d('loc-de-de'), d('aud-loyal-customers')])) // locale × audience, no de-DE parent on this book
-    out.push(lane(5, [d('loc-de-de'), d('cmp-winter-gifts')])) // locale × campaign
-    out.push(lane(0, [d('loc-fr-fr'), d('exp-blurb-a')], {hasPublished: false, hasDraft: true})) // a test arm in French
+    // Campaign × audience on the first book: a member of Winter gifts by hand (joined before scheduling).
+    out.push(lane(0, [d('cmp-winter-gifts'), d('aud-loyal-customers')]))
+  }
+  // Multi-variant versions from Kim's matrix (C1 to C11): they replace a hand-made lane with the same key.
+  const flipping = new Set(
+    releasesFor(ws)
+      .filter((r) => r.metadata.behaviour === 'flip' && (r.state === 'live' || r.state === 'armed'))
+      .map((r) => r._id.split('.').pop() ?? r._id),
+  )
+  for (const v of matrix.seededVersions(ws)) {
+    const book = BOOKS.findIndex(([group]) => group === v.book)
+    if (book === -1) throw new Error(`fixture: matrix book ${v.book} is not in BOOKS`)
+    const state = matrix.laneStateOf(v)
+    // A flip release serves published versions: a matrix version inside a live or scheduled flip is published.
+    const served = state.release !== undefined && flipping.has(state.release)
+    const entry = lane(
+      book,
+      v.set.map((id) => d(id)),
+      {
+        hasPublished: state.hasPublished || served,
+        // A version inside a release has content prepared, so it counts as a draft here.
+        hasDraft: state.hasDraft || state.release !== undefined,
+        validation: state.validation === 'error' ? 'error' : 'ok',
+      },
+    )
+    const at = out.findIndex((e) => e.group === entry.group && e.lane === entry.lane)
+    if (at === -1) out.push(entry)
+    else out[at] = entry
   }
   return out
 }
@@ -541,5 +581,25 @@ function growthOnly(): Release[] {
 }
 
 export function releasesFor(ws: Workspace): Release[] {
-  return ws === 'growth' ? growthOnly() : [...shared(), ...campaignsAndTests(ws)]
+  const releases = ws === 'growth' ? growthOnly() : [...shared(), ...campaignsAndTests(ws)]
+  // Kim's matrix puts some versions inside a release (C1, C6, C9): they are explicit members, and part of the frozen
+  // snapshot when the release is already scheduled, so they never show as "joined after scheduling".
+  const inRelease = matrix.seededVersions(ws).flatMap((v) => {
+    const state = matrix.laneStateOf(v)
+    return state.release ? [{release: state.release, group: v.book, lane: keyOf(v.set)}] : []
+  })
+  return releases.map((r) => {
+    const add = inRelease
+      .filter((m) => r._id.endsWith(`.${m.release}`))
+      .map(({group, lane}) => ({group, lane}))
+    if (!add.length) return r
+    return {
+      ...r,
+      membership: {
+        ...r.membership,
+        explicit: [...r.membership.explicit, ...add],
+        ...(r.membership.frozen ? {frozen: [...r.membership.frozen, ...add]} : {}),
+      },
+    }
+  })
 }

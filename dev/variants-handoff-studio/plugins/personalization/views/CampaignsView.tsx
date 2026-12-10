@@ -6,9 +6,11 @@ import {Badge, Button, Text} from '@sanity/ui'
 import {useSyncExternalStore} from 'react'
 
 import {
+  entryHas,
   type ReleaseState,
   STATE_WORDS,
   type VariantDefinition,
+  versionTitle,
 } from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
 import {
@@ -63,8 +65,8 @@ const STATE_TONE: Partial<Record<ReleaseState, 'positive' | 'primary' | 'caution
 interface CampaignRow {
   value: string
   definition: VariantDefinition
-  /** Composed versions inside this campaign, e.g. Winter gifts × Loyal customers. */
-  composed: VariantDefinition[]
+  /** Multi-variant versions inside this campaign, by title, e.g. "de-DE · Winter gifts". */
+  composed: string[]
   pages: number
   unpublished: number
   windows: Window[]
@@ -73,22 +75,27 @@ interface CampaignRow {
 }
 
 function campaignRows(workspace: Workspace): CampaignRow[] {
-  const defs = definitions(workspace).filter((d) => d.conditions.campaign !== undefined)
+  const all = definitions(workspace)
   const index = laneIndex(workspace)
-  const plain = defs.filter((d) => Object.keys(d.conditions).length === 1)
-  return plain.map((definition) => {
-    const value = definition.conditions.campaign
-    const lanes = index.filter((e) => e.conditions.campaign === value)
-    return {
-      value,
-      definition,
-      composed: defs.filter((d) => d !== definition && d.conditions.campaign === value),
-      pages: new Set(lanes.map((e) => e.group)).size,
-      unpublished: lanes.filter((e) => !e.hasPublished).length,
-      windows: windowsFor(workspace, value),
-      gaps: localeGaps(index, (e) => e.conditions.campaign === value),
-    }
-  })
+  return all
+    .filter((d) => d.dimension === 'campaign')
+    .map((definition) => {
+      const value = definition.value
+      // Multi-variant: every version whose set holds this campaign, alone or with a locale or audience.
+      const lanes = index.filter((e) => entryHas(e, 'campaign', value))
+      const composed = [
+        ...new Set(lanes.filter((e) => e.definitions.length > 1).map((e) => versionTitle(e, all))),
+      ].toSorted()
+      return {
+        value,
+        definition,
+        composed,
+        pages: new Set(lanes.map((e) => e.group)).size,
+        unpublished: lanes.filter((e) => !e.hasPublished).length,
+        windows: windowsFor(workspace, value),
+        gaps: localeGaps(index, (e) => entryHas(e, 'campaign', value)),
+      }
+    })
 }
 
 export function CampaignsView({workspace}: {workspace: Workspace}) {
@@ -131,7 +138,7 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
                   }
                   subtitle={
                     row.composed.length > 0
-                      ? row.composed.map((c) => c.title).join(' · ')
+                      ? `campaign: ${row.value} · also as ${row.composed.join(', ')}`
                       : `campaign: ${row.value}`
                   }
                   extra={

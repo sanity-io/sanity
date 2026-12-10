@@ -284,14 +284,24 @@ export function setClash(ids: string[], definitions: VariantDefinition[]): strin
   return undefined
 }
 
-/** A version's title: its definitions' titles, locale first, joined with ' · '. "Default" for none. */
+/** One reading order for a set everywhere it is named: titles, badges and sentences. Unknown dimensions go last. */
+export const DIMENSION_ORDER = ['locale', 'market', 'campaign', 'audience', 'experiment']
+
+/** Sort by DIMENSION_ORDER, then by id, so a set always reads the same way. */
+export const byDimension = <T extends {dimension: string; id?: string}>(a: T, b: T) => {
+  const rank = (d: string) => {
+    const i = DIMENSION_ORDER.indexOf(d)
+    return i === -1 ? DIMENSION_ORDER.length : i
+  }
+  return rank(a.dimension) - rank(b.dimension) || (a.id ?? '').localeCompare(b.id ?? '')
+}
+
+/** A version's title: its definitions' titles in DIMENSION_ORDER, joined with ' · '. "Default" for none. */
 export function versionTitle(
   entry: Pick<LaneEntry, 'definitions'>,
   definitions: VariantDefinition[],
 ) {
-  const defs = definitionsOf(entry.definitions, definitions).sort(
-    (a, b) => Number(b.dimension === 'locale') - Number(a.dimension === 'locale'),
-  )
+  const defs = definitionsOf(entry.definitions, definitions).sort(byDimension)
   return defs.length ? defs.map((d) => d.title).join(' · ') : 'Default'
 }
 
@@ -1301,7 +1311,12 @@ export function plainSentence(
   const dim = r.membership.criteria?.dimension
   const name = dim
     ? Object.entries(dim)
-        .map(([k, v]) => definitions.find((d) => d.dimension === k && d.value === v)?.title ?? v)
+        .map(([dimension, value]) => ({dimension, value}))
+        .sort(byDimension)
+        .map(
+          ({dimension, value}) =>
+            definitions.find((d) => d.dimension === dimension && d.value === value)?.title ?? value,
+        )
         .join(' · ')
     : 'the prepared content'
   const s = w.start ? day(w.start) : 'a date to set'

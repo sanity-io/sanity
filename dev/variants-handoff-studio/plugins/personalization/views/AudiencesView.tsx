@@ -1,13 +1,14 @@
 // P-T1 · Audiences (Personalization › Set up). A live read of the workspace's variant definitions, grouped by sub use
 // case (Variants Product Areas ch. 03: P-a audience or segment, P-b lifecycle, P-c geo or market, P-f campaign, custom).
-// Locale-only definitions belong to Localization and are left out; test arms belong to Tests. A composed definition
-// (audience × locale) is listed with its audience and marked. Every audience is decided in Studio today: the Source
+// Locale-only definitions belong to Localization and are left out; test arms belong to Tests. Multi-variant: only
+// one-attribute definitions are listed; a version with a set (audience + locale) counts toward each of its parts. Every audience is decided in Studio today: the Source
 // column reads "Studio" until CDP and CRM sync arrive (P-T5, 9 Jul).
 import {Badge, Card, Text} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
 import {useClient} from 'sanity'
 
 import {Callout, type Column, ToneText, ToolPage, ToolTable, TwoLine} from '../../shell/ui'
+import {versionDefinitions} from '../../shell/versions'
 
 interface Condition {
   name: string
@@ -108,18 +109,27 @@ export function AudiencesView() {
   }, [client])
 
   const {grouped, tests} = useMemo(() => {
+    // Multi-variant: a version counts toward every definition in its set (a carrier is split into its parts).
+    const stored = (data?.definitions ?? []).map((d) => ({
+      _id: d._id,
+      conditions: d.conditions ?? undefined,
+    }))
     const pagesByDef = new Map<string, Set<string>>()
     for (const v of data?.versions ?? []) {
       if (!v.group) continue
-      const set = pagesByDef.get(v.def) ?? new Set<string>()
-      set.add(v.group)
-      pagesByDef.set(v.def, set)
+      for (const id of versionDefinitions({variant: {_ref: v.def}}, stored).ids) {
+        const set = pagesByDef.get(id) ?? new Set<string>()
+        set.add(v.group)
+        pagesByDef.set(id, set)
+      }
     }
     const byGroup = new Map<GroupId, Row[]>()
     let testCount = 0
     for (const def of data?.definitions ?? []) {
       if (def.title?.startsWith('ZZ')) continue
       const conditions = conditionsOf(def)
+      // A set (carrier or older permutation) is not an audience of its own: its pages count toward its parts above.
+      if (conditions.length > 1) continue
       const group = groupOf(conditions)
       if (group === 'test') {
         testCount++

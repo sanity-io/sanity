@@ -60,7 +60,7 @@ export function TestsView({workspace}: {workspace: Workspace}) {
   const rows = tests.map((test) => ({
     ...test,
     id: test.release._id.split('.').pop() ?? test.release._id,
-    gaps: localeGaps(index, (e) => test.arms.includes(e.lane)),
+    gaps: localeGaps(index, (e) => e.definitions.some((id) => test.arms.includes(id))),
   }))
 
   return (
