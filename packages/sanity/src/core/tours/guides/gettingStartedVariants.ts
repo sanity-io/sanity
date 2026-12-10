@@ -183,7 +183,8 @@ export const gettingStartedVariantsGuide: StudioGuide = {
           callouts: [
             {
               target: {
-                selector: '[data-testid="variant-definitions-table"] [data-testid="table-row"]',
+                selector:
+                  '[data-testid="variant-definitions-table"] [data-testid="table-row"] td:first-child > *',
               },
               label: 'tours.getting-started-variants.step.meet-definitions.show-me.2.callout.row',
             },
