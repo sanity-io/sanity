@@ -129,7 +129,9 @@ export function InVariantItems(
   }, [whole, baseItems, value, variant.id, name, baseRev])
 
   // Editing unsyncs, per item: an item that now differs from the base's gets its record.
-  const known = Boolean(lake.variantData(variant.id))
+  // A form still loading has no revision yet, and its empty values are not edits.
+  const loaded = typeof useFormValue(['_rev']) === 'string'
+  const known = loaded && Boolean(lake.variantData(variant.id))
   // A block that still equals the base's block at the last sync is not an edit: the base moved.
   const snapshot = lake.syncedBaseValue(syncSet.baseId, name)
   const snapItems = new Map(

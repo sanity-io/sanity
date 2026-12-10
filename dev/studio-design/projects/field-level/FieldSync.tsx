@@ -2,7 +2,7 @@ import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {LinkIcon} from '@sanity/icons/Link'
 import {LockIcon} from '@sanity/icons/Lock'
 import {UnlinkIcon} from '@sanity/icons/Unlink'
-import {Badge, Box, Button, Card, Dialog, Flex, Stack, Text} from '@sanity/ui'
+import {Badge, Box, Button, Card, Dialog, Flex, Stack, Text, TextInput} from '@sanity/ui'
 import {Menu, MenuButton, MenuDivider, MenuItem} from '@sanity/ui/menu'
 import {Popover} from '@sanity/ui/popover'
 import {
@@ -277,7 +277,10 @@ function InVariant(
   // Editing unsyncs: the Content Lake does it on the write, the prototype on the value. A value
   // that still equals the base at the last sync is not an edit: the base moved (When I sync).
   const snapshot = lake.syncedBaseValue(syncSet.baseId, name)
+  // A form still loading has no revision yet, and its empty values are not edits.
+  const loaded = typeof doc?._rev === 'string'
   const edited =
+    loaded &&
     differs &&
     (!snapshot || JSON.stringify(value ?? null) !== JSON.stringify(snapshot.value ?? null))
   useEffect(() => {
@@ -699,6 +702,33 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
   const dims = [...new Set(syncSet.variants.flatMap((v) => Object.keys(v.dimensions)))]
   const title = props.title || name
 
+  // Editing a variant's value from the base: text and numbers, in place. Saving gives the variant
+  // its own value, the same as typing in the variant (editing unsyncs).
+  const [editing, setEditing] = useState<string | null>(null)
+  const user = useCurrentUser()
+  const editable = typeof basePublished === 'string' || typeof basePublished === 'number'
+  const saveFor = async (r: Row, raw: string) => {
+    const next = typeof basePublished === 'number' ? Number(raw) : raw
+    setEditing(null)
+    lake.recordWrite({
+      variantId: r.v.id,
+      path: name,
+      baseRev: syncSet.basePublished?._rev ?? 'unpublished',
+      baseValue: basePublished,
+      userId: user?.id ?? 'unknown',
+    })
+    const refused = await client
+      .patch(r.v.id)
+      .set({[name]: next})
+      .commit()
+      .then(
+        () => false,
+        () => true,
+      )
+    setNote(refused ? 'The write was refused here, so the value stays as it is.' : null)
+    refreshSyncSet(baseId)
+  }
+
   const reset = async (targets: Row[]) => {
     for (const r of targets) lake.resync(r.v.id, [name])
     try {
@@ -775,14 +805,32 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
             </Text>
           </Box>
           <Box flex={1}>
-            <Text muted={!OWN(r.state)} size={1} textOverflow="ellipsis">
-              {OWN(r.state)
-                ? preview(r.value)
-                : r.state === 'needsValue'
-                  ? 'No value yet'
-                  : `Follows ${BASE_NAME}`}
-            </Text>
+            {editing === r.v.id ? (
+              <InlineEdit
+                initial={OWN(r.state) || r.state === 'needsValue' ? r.value : basePublished}
+                onCancel={() => setEditing(null)}
+                onSave={(next) => void saveFor(r, next)}
+              />
+            ) : (
+              <Text muted={!OWN(r.state)} size={1} textOverflow="ellipsis">
+                {OWN(r.state)
+                  ? preview(r.value)
+                  : r.state === 'needsValue'
+                    ? 'No value yet'
+                    : `Follows ${BASE_NAME}`}
+              </Text>
+            )}
           </Box>
+          {editable && r.state !== 'locked' && editing !== r.v.id ? (
+            <Button
+              fontSize={1}
+              mode="bleed"
+              onClick={() => setEditing(r.v.id)}
+              padding={2}
+              text="Edit"
+              title={`Give ${r.v.title} its own value, from here`}
+            />
+          ) : null}
           {OWN(r.state) ? (
             <Button
               fontSize={1}
@@ -1075,6 +1123,41 @@ function BaseSyncBanner(props: {set: SyncSet; fields: string[]}) {
         ) : null}
       </Stack>
     </Card>
+  )
+}
+
+/** One value, edited in place from the base: Enter saves, Escape cancels. */
+function InlineEdit(props: {
+  initial: unknown
+  onSave: (value: string) => void
+  onCancel: () => void
+}) {
+  const [text, setText] = useState(String(props.initial ?? ''))
+  return (
+    <Flex align="center" gap={1}>
+      <Box flex={1}>
+        <TextInput
+          autoFocus
+          fontSize={1}
+          onChange={(event) => setText(event.currentTarget.value)}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter') props.onSave(text)
+            if (event.key === 'Escape') props.onCancel()
+          }}
+          padding={2}
+          value={text}
+        />
+      </Box>
+      <Button
+        fontSize={1}
+        mode="ghost"
+        onClick={() => props.onSave(text)}
+        padding={2}
+        text="Save"
+        tone="primary"
+      />
+      <Button fontSize={1} mode="bleed" onClick={props.onCancel} padding={2} text="Cancel" />
+    </Flex>
   )
 }
 
