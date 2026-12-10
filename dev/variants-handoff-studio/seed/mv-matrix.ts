@@ -448,7 +448,8 @@ export const CASES: MatrixCase[] = [
       },
       {
         view: 'Localization › Translation coverage',
-        expect: 'de-AT counts the book once (via the composed version), de-DE counts it once.',
+        expect:
+          'de-DE counts the book once. de-AT does not: an audience-only de-AT version is not coverage (spec L5), so de-AT shows Missing with a Needs attention item.',
       },
     ],
   },
@@ -613,19 +614,19 @@ export const CASES: MatrixCase[] = [
   },
   {
     id: 'C10',
-    title: 'Invalid sets (checks only, never seeded)',
-    why: 'What the guardrails must refuse. D4 guardrails are still open (seam S2); these rows are the proposal.',
+    title: 'An invalid set and a warned pair (checks only, never seeded)',
+    why: 'Two locales in one set are invalid (MV1). A market with a locale it does not usually read is allowed with a warning (DIMENSION-TYPES-SPEC L2).',
     plan: 'enterprise',
     seed: false,
     versions: [
       {book: 'book-glass', set: ['loc-de-de', 'loc-fr-fr'], state: draft}, // MV1: two values in one dimension.
-      {book: 'book-glass', set: ['mkt-france', 'loc-de-de'], state: draft}, // D4 proposal: France does not list de-DE.
+      {book: 'book-glass', set: ['mkt-france', 'loc-de-de'], state: draft}, // L2: allowed, warns: de-DE is not a usual locale of France.
     ],
     observe: [
       {
         view: 'Checks (_mock-lake/releases check)',
         expect:
-          'MV1 fails the first set; the D4 rule fails the second. Neither appears in any view.',
+          'MV1 fails the first set. The second passes with an L2 warning: "de-DE is not a usual language for France".',
       },
     ],
   },
