@@ -16,6 +16,10 @@
 //          conflicted. Anything else slipped into a merge is a hand edit and fails.
 //       4. Uncommitted changes outside the folder fail (pnpm's local @pnpm/exe lockfile churn only
 //          warns).
+//       5. A base (baseline.json `base`, e.g. Open Beta Next) is a studio this branch stands on:
+//          its commits are not ours. Our merge of it may differ from git's own merge, outside the
+//          folder, only where a file was conflicted, now equals the base's file (the base's newer
+//          PR heads replace older ones), or belongs to a listed seam (re-applied on top).
 //   Rule 3, a hook in core is a PR: every seam an option names is in baseline.json; a seam that
 //     lists core files has a PR, or (status `local branch`) a local branch off origin/main that
 //     becomes its PR. Deploys refuse local-branch seams until they have a PR.
@@ -66,6 +70,7 @@ interface PrEntry {
   status: string
 }
 const baseline = JSON.parse(readFileSync(join(FOLDER, 'baseline.json'), 'utf8')) as {
+  base?: {name: string; branch: string; head: string}
   prs: PrEntry[]
   fixups: {from: string; patchId: string; why: string}[]
   seams: SeamEntry[]
@@ -103,6 +108,26 @@ function boundary() {
     ...seams.filter((s) => s.pr && s.status !== 'merged').map((s) => s.pr!.split('/').pop()!),
   ]
   const allowed = ['origin/main']
+  // 5. The base this branch stands on: its own commits are not ours.
+  let baseCommit: string | null = null
+  if (baseline.base) {
+    if (refExists(`${baseline.base.head}^{commit}`)) {
+      baseCommit = git('rev-parse', `${baseline.base.head}^{commit}`).trim()
+      allowed.push(baseCommit)
+    } else
+      fail(
+        'Rule 2',
+        `base ${baseline.base.name} head ${baseline.base.head} is not here; fetch ${baseline.base.branch}`,
+      )
+  }
+  const seamFiles = new Set(seams.flatMap((s) => s.files))
+  const blob = (rev: string, file: string) => {
+    try {
+      return git('rev-parse', '--verify', '--quiet', `${rev}:${file}`).trim()
+    } catch {
+      return 'missing'
+    }
+  }
   // A seam built on a local branch, before its PR: its own commits are not ours either.
   for (const seam of seams.filter((s) => s.status === 'local branch' && s.head)) {
     // Here, or on origin once land.mts has pushed it.
@@ -177,7 +202,15 @@ function boundary() {
     const [autoTree, ...conflicted] = out.split('\n').filter(Boolean)
     const conflictedSet = new Set(conflicted)
     const differs = git('diff', '--name-only', autoTree, commit).split('\n').filter(outside)
+    const mergesBase = baseCommit !== null && parents[1] === baseCommit
     for (const file of differs) {
+      if (
+        mergesBase &&
+        (blob(commit, file) === blob(baseCommit!, file) || seamFiles.has(file) || file === 'pnpm-lock.yaml')
+      ) {
+        if (verbose) console.log(`  ${short}: ${file} taken from the base or a seam`)
+        continue
+      }
       if (conflictedSet.has(file)) {
         resolvedByHand += 1
         if (verbose) console.log(`  ${short}: ${file} conflicted, resolved in the merge`)
