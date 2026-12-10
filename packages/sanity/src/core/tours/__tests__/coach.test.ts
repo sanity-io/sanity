@@ -13,6 +13,7 @@ import {
 import {
   gettingStartedVariantsGuide,
   isDefinitionNamed,
+  isOnVariantsOverview,
   isOnVariantsTool,
   isPracticeCopyOpen,
 } from '../guides/gettingStartedVariants'
@@ -65,6 +66,13 @@ describe('getCoachCardPosition', () => {
     expect(
       getCoachCardPosition({top: 50, left: 0, width: 400, height: 740}, card, viewport),
     ).toEqual({top: 50, left: 412})
+  })
+
+  it('skips a side that would cover a labelled part of the surface', () => {
+    // A box near the top with a labelled heading just below it: the card goes to the right
+    const lit = {top: 100, left: 100, width: 400, height: 100}
+    const heading = {top: 210, left: 100, width: 300, height: 20}
+    expect(getCoachCardPosition(lit, card, viewport, [heading])).toEqual({top: 100, left: 512})
   })
 
   it('places the card at the bottom centre over a surface that fills the screen', () => {
@@ -124,6 +132,11 @@ describe('Show me checks', () => {
     expect(isOnVariantsTool(ctxAt('/test/variants'))).toBe(true)
     expect(isOnVariantsTool(ctxAt('/test/variants/abc'))).toBe(true)
     expect(isOnVariantsTool(ctxAt('/test/structure'))).toBe(false)
+  })
+
+  it('the list of definitions is the Variants tool without a definition open', () => {
+    expect(isOnVariantsOverview(ctxAt('/test/variants'))).toBe(true)
+    expect(isOnVariantsOverview(ctxAt('/test/variants/abc'))).toBe(false)
   })
 
   it('a definition is named once its title field has text', () => {
