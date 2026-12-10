@@ -13,6 +13,7 @@ import {
   getCalloutLabelPosition,
   getCoachCardPosition,
   padRect,
+  unionRects,
 } from '../coach'
 import {GuidePicture, isGuidePictureId} from '../pictures'
 import {type StudioGuideCheckContext, type StudioGuideStep} from '../types'
@@ -182,11 +183,12 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
             callouts.push({rect: toContentRect(calloutElement), label: callout.label})
           }
         }
-        next = {
-          hole: padRect(toRect(element), HOLE_PADDING),
-          callouts,
-          overlays: findOpenOverlays(),
-        }
+        // A surface is lit together with its labelled parts, so every part named is in the light
+        const area =
+          beat.kind === 'surface' && callouts.length > 0
+            ? unionRects([toRect(element), ...callouts.map((callout) => callout.rect)])
+            : toRect(element)
+        next = {hole: padRect(area, HOLE_PADDING), callouts, overlays: findOpenOverlays()}
       }
       if (previous === undefined || !sameLit(previous, next)) {
         previous = next
@@ -369,7 +371,11 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
           shadow={2}
           style={{
             position: 'fixed',
-            ...getCalloutLabelPosition(callout.rect, viewport),
+            ...getCalloutLabelPosition(
+              callout.rect,
+              viewport,
+              lit.callouts.filter((other) => other !== callout).map((other) => other.rect),
+            ),
             zIndex: COACH_Z_INDEX + 1,
             pointerEvents: 'none',
             whiteSpace: 'nowrap',
