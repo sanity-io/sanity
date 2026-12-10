@@ -3,6 +3,7 @@ import {use, useCallback, useEffect, useMemo, useRef, useState, useEffectEvent} 
 import {ScrollContext} from 'sanity/_singletons'
 
 import {type Reported} from '../../components/react-track-elements/types'
+import {useReviewChanges} from '../../hooks/useReviewChanges'
 import {DEBUG_LAYER_BOUNDS} from '../constants'
 import {findMostSpecificTarget} from '../helpers/findMostSpecificTarget'
 import {getOffsetsTo} from '../helpers/getOffsetsTo'
@@ -33,7 +34,6 @@ interface ConnectorPair {
 interface ConnectorsOverlayProps {
   rootElement: HTMLDivElement
   onSetFocus: (nextFocusPath: Path) => void
-  showConnectors: boolean
 }
 
 const EMPTY_CONNECTORS: ConnectorPair[] = []
@@ -116,9 +116,8 @@ function getConnectors(
       return {field: {id, ...field}, change: {id, ...change}}
     })
     .filter(
-      // An element can leave the page before its reporter stops reporting it
       (value): value is NonNullable<typeof value> =>
-        Boolean(value?.field.element?.isConnected) && Boolean(value?.change.element?.isConnected),
+        Boolean(value?.field.element) && Boolean(value?.change.element),
     )
     .map(({field, change}) => ({
       hasHover: field.hasHover || change.hasHover,
@@ -130,9 +129,10 @@ function getConnectors(
 }
 
 export function ConnectorsOverlay(props: ConnectorsOverlayProps) {
-  const {rootElement, onSetFocus, showConnectors} = props
+  const {rootElement, onSetFocus} = props
   const [hovered, setHovered] = useState<string | null>(null)
   const allReportedValues = useChangeIndicatorsReportedValues()
+  const {isReviewChangesOpen} = useReviewChanges()
   const byId: Map<string, TrackedChange | TrackedArea> = useMemo(
     () => new Map(allReportedValues),
     [allReportedValues],
@@ -141,9 +141,9 @@ export function ConnectorsOverlay(props: ConnectorsOverlayProps) {
   const [connectors, setConnectors] = useState<ConnectorPair[]>(EMPTY_CONNECTORS)
 
   const updateConnectors = useEffectEvent(() => {
-    // Connectors are only shown while a panel that pairs with the form, like review changes, is
-    // open. Clearing them when it closes ensures no stale connector lines linger on screen.
-    const next = showConnectors
+    // Connectors are only shown while the review changes panel is open. Clearing them when
+    // it closes ensures no stale connector lines linger on screen.
+    const next = isReviewChangesOpen
       ? getConnectors(allReportedValues, hovered, byId, rootElement)
       : EMPTY_CONNECTORS
     // Reuse EMPTY_CONNECTORS so React can bail out of re-rendering while there are no
@@ -171,7 +171,7 @@ export function ConnectorsOverlay(props: ConnectorsOverlayProps) {
   useEffect(() => {
     scheduleUpdate()
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- the dependencies are the inputs that move connectors; any change to them re-measures
-  }, [allReportedValues, hovered, showConnectors, rootElement])
+  }, [allReportedValues, hovered, isReviewChangesOpen, rootElement])
 
   useEffect(() => {
     return () => {
@@ -205,24 +205,12 @@ export function ConnectorsOverlay(props: ConnectorsOverlayProps) {
     return mostSpecific
   }, [connectors])
 
-  // The ends of a connector can change size while the root keeps its own and nothing scrolls,
-  // like a line of the inspect inspector that expands
-  const fieldElement = visibleConnector?.field.element
-  const changeElement = visibleConnector?.change.element
-  useEffect(() => {
-    if (!fieldElement || !changeElement) return undefined
-    const observer = new ResizeObserver(() => scheduleUpdate())
-    observer.observe(fieldElement)
-    observer.observe(changeElement)
-    return () => observer.disconnect()
-  }, [fieldElement, changeElement])
-
   return (
     <SvgWrapper
       data-testid="change-connectors-overlay"
       style={{zIndex: visibleConnector && visibleConnector.field.zIndex}}
     >
-      {showConnectors && visibleConnector?.change && (
+      {isReviewChangesOpen && visibleConnector?.change && (
         <ConnectorGroup
           key={visibleConnector.field.id}
           field={visibleConnector.field}
