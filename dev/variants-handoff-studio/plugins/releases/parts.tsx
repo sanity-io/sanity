@@ -1,10 +1,10 @@
 // Small pieces every Releases view shares: state badges, status labels, the prototype clock.
-import {LockIcon} from '@sanity/icons/Lock'
-import {Badge, Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
+import {Badge, Box, Button, Card, Flex, Text} from '@sanity/ui'
 
 import {type ReleaseState, type Status, STATE_WORDS} from '../_mock-lake/releases/contract'
 import {type Workspace} from '../_mock-lake/releases/fixtures'
 import {reset, setNow} from '../_mock-lake/releases/mockLake'
+import {Callout, ToolCard} from '../shell/ui'
 import {formatTime} from './useReleases'
 
 const STATE_TONE: Record<ReleaseState, 'positive' | 'primary' | 'caution' | 'default'> = {
@@ -37,77 +37,60 @@ const DAY = 86_400_000
 const shift = (iso: string, days: number) =>
   new Date(new Date(iso).getTime() + days * DAY).toISOString()
 
-/** Prototype control: the server's timers only move when this clock moves. Labelled so nobody reads it as product. */
+/**
+ * Prototype control: the server's timers only move when this clock moves. A small card at the end of each page, labelled
+ * so nobody reads it as product (Figma 41:2 leaves it out of the screens).
+ */
 export function PrototypeClock({workspace, now}: {workspace: Workspace; now: string}) {
+  const step = (days: number, text: string) => (
+    <Button
+      mode="ghost"
+      fontSize={1}
+      padding={2}
+      text={text}
+      onClick={() => setNow(workspace, shift(now, days))}
+    />
+  )
   return (
-    <Card padding={2} radius={2} tone="caution" border>
-      <Flex align="center" gap={2} wrap="wrap">
-        <Text size={1} weight="medium">
-          Prototype clock
-        </Text>
-        <Text size={1} muted>
-          {formatTime(now)} UTC
-        </Text>
-        <Button
-          mode="ghost"
-          fontSize={1}
-          padding={2}
-          text="+1 day"
-          onClick={() => setNow(workspace, shift(now, 1))}
-        />
-        <Button
-          mode="ghost"
-          fontSize={1}
-          padding={2}
-          text="+1 week"
-          onClick={() => setNow(workspace, shift(now, 7))}
-        />
-        <Button
-          mode="ghost"
-          fontSize={1}
-          padding={2}
-          text="+1 month"
-          onClick={() => setNow(workspace, shift(now, 30))}
-        />
-        <Button
-          mode="bleed"
-          fontSize={1}
-          padding={2}
-          text="Reset"
-          onClick={() => reset(workspace)}
-        />
-      </Flex>
-    </Card>
+    <ToolCard>
+      <Card tone="caution" paddingX={4} paddingY={3}>
+        <Flex align="center" gap={2} wrap="wrap">
+          <Text size={1} weight="semibold">
+            Prototype clock
+          </Text>
+          <Text size={1} muted>
+            {formatTime(now)} UTC
+          </Text>
+          <Box flex={1} />
+          {step(1, '+1 day')}
+          {step(7, '+1 week')}
+          {step(30, '+1 month')}
+          <Button
+            mode="bleed"
+            fontSize={1}
+            padding={2}
+            text="Reset"
+            onClick={() => reset(workspace)}
+          />
+        </Flex>
+      </Card>
+    </ToolCard>
   )
 }
 
 /**
  * D12: Releases on Growth is a preview, 3 open at a time. Shown on the overview and on New release; when the plan is
- * full it is the upsell (same look as Localization's UpsellCard). The limit itself is enforced by the rules.
+ * full it is the upsell. The limit itself is enforced by the rules.
  */
 export function PlanCard({open, limit, full}: {open: number; limit: number; full: boolean}) {
   return (
-    <Card padding={3} radius={2} border tone={full ? 'primary' : 'transparent'}>
-      <Flex gap={3} align="flex-start">
-        <Box paddingTop={1}>
-          <Text size={1}>
-            <LockIcon />
-          </Text>
-        </Box>
-        <Stack gap={2} flex={1}>
-          <Flex gap={2} align="center">
-            <Text size={1} weight="semibold">
-              {full ? 'All open releases are in use' : `${open} of ${limit} open releases`}
-            </Text>
-            <Badge>new</Badge>
-          </Flex>
-          <Text size={1} muted>
-            {full
-              ? `Releases on Growth is a preview: ${limit} open at a time. Publish, finish or archive one to start another. Enterprise has no limit, and adds campaigns and tests.`
-              : `Releases on Growth is a preview: ${limit} open at a time, to publish together (a new language, a scheduled publish). Enterprise has no limit.`}
-          </Text>
-        </Stack>
-      </Flex>
-    </Card>
+    <Callout
+      title={full ? 'All open releases are in use' : `${open} of ${limit} open releases`}
+      badge={<Badge tone={full ? 'caution' : 'default'}>Growth preview</Badge>}
+    >
+      {full
+        ? `Releases on Growth is a preview: ${limit} open at a time. Publish, finish or archive one to start another. Enterprise has no limit, and adds campaigns and tests.`
+        : `Releases on Growth is a preview: ${limit} open at a time, to publish together (a new language, a scheduled publish). Enterprise has no limit.`}
+    </Callout>
   )
 }

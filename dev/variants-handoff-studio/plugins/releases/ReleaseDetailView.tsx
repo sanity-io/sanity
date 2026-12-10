@@ -1,7 +1,7 @@
 // R-T2 · The release object, R-T6 · Can it go?, R-T7 · Beyond the Studio UI. One release: the sentence, the window, what
 // you can do now (the state machine's edges), the checks, the members with their language reach, the API surfaces,
 // and the log. Opened as /releases-new/detail/<id>.
-import {Badge, Box, Button, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {Badge, Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
 import {Code} from '@sanity/ui/code'
 import {useState} from 'react'
 import {useRouter} from 'sanity/router'
@@ -24,11 +24,40 @@ import {type Workspace} from '../_mock-lake/releases/fixtures'
 import {dispatch} from '../_mock-lake/releases/mockLake'
 import {surfacesFor} from '../_mock-lake/releases/surfaces'
 import {useOpenInTool, useToolItem} from '../shell/ToolShell'
+import {
+  type Column,
+  DocumentCell,
+  ToneText,
+  ToolCard,
+  ToolPage,
+  ToolTable,
+  TwoLine,
+} from '../shell/ui'
 import {PrototypeClock, StateBadge, StatusLabel} from './parts'
 import {formatDate, formatTime, useReleases} from './useReleases'
 
 const RESULT_TONE = {pass: 'positive', warns: 'caution', blocks: 'critical'} as const
 const RESULT_WORD = {pass: 'Pass', warns: 'Warns', blocks: 'Blocks'} as const
+
+const GATE_COLUMNS: Column[] = [
+  {key: 'check', title: 'Check'},
+  {key: 'kind', title: 'Kind', width: 140},
+  {key: 'result', title: 'Result', width: 110, align: 'end'},
+]
+const MEMBER_COLUMNS: Column[] = [
+  {key: 'document', title: 'Document'},
+  {key: 'version', title: 'Version', width: 280},
+  {key: 'status', title: 'Status', width: 130},
+  {key: 'stage', title: 'Stage', width: 130},
+]
+
+/** Archive is tertiary, a reversible move is ghost, a move that can't be undone is the filled primary (Figma 41:2). */
+const modeFor = (action: string, reversible: boolean) =>
+  action.endsWith('.archive') || action.endsWith('.unarchive')
+    ? ({mode: 'bleed', tone: 'default'} as const)
+    : reversible
+      ? ({mode: 'ghost', tone: 'default'} as const)
+      : ({mode: 'default', tone: 'primary'} as const)
 
 function errorSentence(e: ReleaseError): string {
   switch (e.code) {
@@ -56,8 +85,14 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
   const router = useRouter()
   const openInTool = useOpenInTool()
   const [error, setError] = useState<string>()
+  const [showApi, setShowApi] = useState(false)
   const release = releases.find((r) => r._id === `_.releases.${id}` || r._id === id) ?? releases[0]
-  if (!release) return <Text muted>No releases.</Text>
+  if (!release)
+    return (
+      <ToolPage title="Release">
+        <Text muted>No releases.</Text>
+      </ToolPage>
+    )
 
   const rid = release._id.replace('_.releases.', '')
   const w = windowOf(release)
@@ -86,230 +121,286 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
   }
   const userEdges = transitionsFor(release).filter((t) => t.who === 'owner')
 
-  return (
-    <Stack gap={5}>
-      <PrototypeClock workspace={workspace} now={now} />
-      <Box>
-        <Button
-          mode="bleed"
-          fontSize={1}
-          padding={2}
-          text="← All releases"
-          onClick={() => router.navigate({view: 'overview'})}
-        />
-      </Box>
+  const surfaces = surfacesFor(release)
+  const actions = (
+    <>
+      {userEdges.map((t) => {
+        const action = actionFor(t.action)
+        return action ? (
+          <Button
+            key={t.action}
+            text={t.label}
+            {...modeFor(t.action, t.reversible)}
+            onClick={() => run(action)}
+          />
+        ) : null
+      })}
+      {release.state === 'ended' &&
+        release.metadata.experiment &&
+        ['default', ...release.metadata.experiment.arms].map((arm) => (
+          <Button
+            key={arm}
+            text={`Pick ${arm === 'default' ? 'Default' : titleOf(arm)}`}
+            tone="primary"
+            onClick={() => run({type: 'sanity.action.release.pickWinner', releaseId: rid, arm})}
+          />
+        ))}
+    </>
+  )
+  const nothingToDo =
+    !userEdges.length && !(release.state === 'ended' && release.metadata.experiment)
 
-      <Stack gap={3}>
-        <Flex gap={2} align="center" wrap="wrap">
-          <Heading size={2}>{release.metadata.title}</Heading>
+  return (
+    <ToolPage
+      before={
+        <Box>
+          <Button
+            mode="bleed"
+            fontSize={1}
+            padding={2}
+            text="← All releases"
+            onClick={() => router.navigate({view: 'overview'})}
+          />
+        </Box>
+      }
+      title={release.metadata.title}
+      badges={
+        <>
           <StateBadge state={release.state} />
           <Badge>
             {release.model === 'legacy'
               ? 'Today’s model'
               : KIND_WORDS[release.metadata.releaseKind].label}
           </Badge>
-        </Flex>
-        <Text size={2}>{plainSentence(release, index, definitions)}</Text>
-        <Text size={1} muted>
-          Owner: {release.metadata.owner.name} · Window: {formatDate(w.start)} – {formatDate(w.end)}{' '}
-          ({w.source === 'armed' ? 'scheduled' : 'intended, not scheduled'}) · State in gradient
-          today: {GRADIENT_STATE[release.state] ?? 'new state'}
-        </Text>
-        {workspace === 'enterprise' &&
-          release.model === 'object' &&
-          (release.metadata.behaviour === 'experiment' ||
-            release.metadata.behaviour === 'flip') && (
-            <Flex>
-              <Button
-                mode="ghost"
-                fontSize={1}
-                padding={2}
-                text={
-                  release.metadata.behaviour === 'experiment'
-                    ? 'Open the test in Personalization'
-                    : 'Open in Campaigns'
-                }
-                onClick={() =>
-                  release.metadata.behaviour === 'experiment'
-                    ? openInTool('personalization', 'tests', rid)
-                    : openInTool('personalization', 'campaigns')
-                }
-              />
-            </Flex>
-          )}
-        {end && (
-          <Card padding={3} radius={2} tone="primary" border>
-            <Text size={1}>
-              This release runs a test. The test ends {formatTime(end.at)} UTC. The Tests view shows
-              this date read only (decided 12 Nov).
-            </Text>
-          </Card>
-        )}
-      </Stack>
+        </>
+      }
+      subtitle={plainSentence(release, index, definitions)}
+      actions={nothingToDo ? undefined : actions}
+      note={`R-T2 · R-T6 · R-T7 · mock data from the releases mock · ${
+        release.metadata.behaviour === 'flip'
+          ? 'no Pause: to pause a campaign, end it now and run it again later · '
+          : ''
+      }moves that can't be undone are filled buttons`}
+    >
+      {error && (
+        <Card padding={3} radius={3} tone="critical" border>
+          <Text size={1}>{error}</Text>
+        </Card>
+      )}
 
-      <Stack gap={2}>
-        <Heading as="h3" size={0}>
-          What you can do now
-        </Heading>
-        <Flex gap={2} wrap="wrap">
-          {userEdges.map((t) => {
-            const action = actionFor(t.action)
-            return action ? (
-              <Button
-                key={t.action}
-                text={t.label}
-                mode={t.reversible ? 'ghost' : 'default'}
-                tone={t.reversible ? 'default' : 'primary'}
-                onClick={() => run(action)}
-              />
-            ) : null
-          })}
-          {release.state === 'ended' &&
-            release.metadata.experiment &&
-            ['default', ...release.metadata.experiment.arms].map((arm) => (
-              <Button
-                key={arm}
-                text={`Pick ${arm === 'default' ? 'Default' : titleOf(arm)}`}
-                tone="primary"
-                onClick={() => run({type: 'sanity.action.release.pickWinner', releaseId: rid, arm})}
-              />
-            ))}
-          {!userEdges.length && !release.metadata.experiment && (
-            <Text size={1} muted>
-              Nothing to do.{' '}
-              {release.state === 'armed' ? 'The server starts it at the start time.' : ''}
-            </Text>
+      <ToolCard
+        footer={
+          nothingToDo
+            ? `Nothing to do now.${release.state === 'armed' ? ' The server starts it at the start time.' : ''}`
+            : undefined
+        }
+      >
+        <Flex gap={5} padding={4} wrap="wrap" align="flex-start">
+          <TwoLine title="Owner" subtitle={release.metadata.owner.name} />
+          <TwoLine
+            title="Window"
+            subtitle={`${formatDate(w.start)} – ${formatDate(w.end)} · ${
+              w.source === 'armed' ? 'scheduled' : 'intended, not scheduled'
+            }`}
+          />
+          <TwoLine title="State today" subtitle={GRADIENT_STATE[release.state] ?? 'a new state'} />
+          {end && (
+            <TwoLine
+              title="Test ends"
+              subtitle={`${formatTime(end.at)} UTC · shown read only in Tests`}
+            />
           )}
+          {workspace === 'enterprise' &&
+            release.model === 'object' &&
+            (release.metadata.behaviour === 'experiment' ||
+              release.metadata.behaviour === 'flip') && (
+              <Box flex={1} style={{textAlign: 'right'}}>
+                <Button
+                  mode="ghost"
+                  fontSize={1}
+                  padding={2}
+                  text={
+                    release.metadata.behaviour === 'experiment'
+                      ? 'Open the test in Personalization'
+                      : 'Open in Campaigns'
+                  }
+                  onClick={() =>
+                    release.metadata.behaviour === 'experiment'
+                      ? openInTool('personalization', 'tests', rid)
+                      : openInTool('personalization', 'campaigns')
+                  }
+                />
+              </Box>
+            )}
         </Flex>
-        {error && (
-          <Card padding={3} radius={2} tone="critical" border>
-            <Text size={1}>{error}</Text>
-          </Card>
-        )}
-        <Text size={1} muted>
-          {release.metadata.behaviour === 'flip'
-            ? 'No Pause: to pause a campaign, end it now and run it again later. '
-            : ''}
-          Moves that can't be undone are filled buttons.
-        </Text>
-      </Stack>
+      </ToolCard>
 
-      <Stack gap={2}>
-        <Heading as="h3" size={0}>
-          Can it go?
-        </Heading>
-        {gates.map((g) => (
-          <Card key={g.kind} padding={3} radius={2} border tone={RESULT_TONE[g.result]}>
-            <Stack gap={2}>
-              <Flex gap={2} align="center">
-                <Badge tone={RESULT_TONE[g.result]}>{RESULT_WORD[g.result]}</Badge>
-                <Text size={1} weight="medium">
-                  {GATE_WORDS[g.kind]}
-                </Text>
+      <ToolTable
+        title="Can it go?"
+        count={gates.filter((g) => g.result !== 'pass').length || undefined}
+        columns={GATE_COLUMNS}
+        rows={gates}
+        rowKey={(g) => g.kind}
+        empty="No checks on this release."
+        footer={
+          coverage?.result === 'warns'
+            ? 'The reader’s language comes first (decided 10 Dec). Add a version in those languages to reach their readers.'
+            : undefined
+        }
+        renderCell={(g, column) => {
+          switch (column.key) {
+            case 'check':
+              return (
+                <TwoLine
+                  title={GATE_WORDS[g.kind]}
+                  extra={
+                    <>
+                      {g.kind === 'localeCoverage' &&
+                        g.missingLocales?.map((m) => (
+                          <ToneText key={`${m.group}${m.lane}`} tone="caution">
+                            {docTitle(m.group)} · {titleOf(m.lane)}: readers in{' '}
+                            {m.locales.join(', ')} get their language version instead
+                          </ToneText>
+                        ))}
+                      {g.kind !== 'localeCoverage' &&
+                        g.failing.map((m) => (
+                          <ToneText
+                            key={`${m.group}${m.lane}`}
+                            tone={g.result === 'blocks' ? 'critical' : 'caution'}
+                          >
+                            {docTitle(m.group)} · {titleOf(m.lane)}
+                          </ToneText>
+                        ))}
+                    </>
+                  }
+                />
+              )
+            case 'kind':
+              return (
                 <Text size={1} muted>
-                  {g.required ? 'required' : 'warns only'}
+                  {g.required ? 'Required' : 'Warns only'}
                 </Text>
-              </Flex>
-              {g.kind === 'localeCoverage' &&
-                g.missingLocales?.map((m) => (
-                  <Text key={`${m.group}${m.lane}`} size={1} muted>
-                    {docTitle(m.group)} · {titleOf(m.lane)}: readers in {m.locales.join(', ')} get
-                    their language version instead.
-                  </Text>
-                ))}
-              {g.kind !== 'localeCoverage' &&
-                g.failing.map((m) => (
-                  <Text key={`${m.group}${m.lane}`} size={1} muted>
-                    {docTitle(m.group)} · {titleOf(m.lane)}
-                  </Text>
-                ))}
-            </Stack>
-          </Card>
-        ))}
-        {coverage?.result === 'warns' && (
-          <Text size={1} muted>
-            The reader’s language comes first (decided 10 Dec). Add a version in those languages to
-            reach their readers.
-          </Text>
-        )}
-      </Stack>
+              )
+            case 'result':
+              return <Badge tone={RESULT_TONE[g.result]}>{RESULT_WORD[g.result]}</Badge>
+            default:
+              return null
+          }
+        }}
+      />
 
-      <Stack gap={2}>
-        <Heading as="h3" size={0}>
-          Members · {members.length}
-          {release.membership.criteria?.dimension &&
-            ` · ${release.membership.frozen ? 'frozen when scheduled' : 'live count'} from ${Object.entries(
+      <ToolTable
+        title="Members"
+        count={members.length}
+        columns={
+          members.some((m) => index.find((x) => x.group === m.group && x.lane === m.lane)?.stage)
+            ? MEMBER_COLUMNS
+            : MEMBER_COLUMNS.filter((c) => c.key !== 'stage')
+        }
+        rows={members}
+        rowKey={(m) => `${m.group}${m.lane}`}
+        empty="No members yet."
+        footer={
+          joined.length > 0 ? (
+            <ToneText tone="caution">
+              {joined.length === 1 ? '1 version joined' : `${joined.length} versions joined`} after
+              scheduling and {joined.length === 1 ? 'is' : 'are'} not in:{' '}
+              {joined.map((m) => docTitle(m.group)).join(', ')}. Unschedule to add them.
+            </ToneText>
+          ) : release.membership.criteria?.dimension ? (
+            `${release.membership.frozen ? 'Fixed when scheduled' : 'Live count'} from ${Object.entries(
               release.membership.criteria.dimension,
             )
               .map(([k, v]) => `${k}: ${v}`)
-              .join(' × ')}`}
-        </Heading>
-        {joined.length > 0 && (
-          <Card padding={3} radius={2} tone="caution" border>
-            <Text size={1}>
-              {joined.length} joined after scheduling and are not in:{' '}
-              {joined.map((m) => docTitle(m.group)).join(', ')}. Unschedule to add them.
-            </Text>
-          </Card>
-        )}
-        {members.map((m) => {
+              .join(' × ')}`
+          ) : undefined
+        }
+        renderCell={(m, column) => {
           const e = index.find((x) => x.group === m.group && x.lane === m.lane)
-          return (
-            <Card key={`${m.group}${m.lane}`} padding={2} radius={2} border>
-              <Flex gap={3} align="center">
-                <Text size={1} style={{flex: 2}}>
-                  {docTitle(m.group)}
-                </Text>
-                <Text size={1} muted style={{flex: 2}}>
-                  {titleOf(m.lane)}
-                  {m.mode
-                    ? ` · ${m.mode === 'reference' ? 'current draft' : 'prepared separately'}`
-                    : ''}
-                </Text>
-                <Text size={1} muted style={{flex: 1}}>
+          switch (column.key) {
+            case 'document':
+              return <DocumentCell title={docTitle(m.group)} subtitle={m.group} />
+            case 'version':
+              return (
+                <TwoLine
+                  title={titleOf(m.lane)}
+                  badges={e?.mockOnly ? <StatusLabel status="new" /> : undefined}
+                  subtitle={
+                    m.mode
+                      ? m.mode === 'reference'
+                        ? 'Current draft'
+                        : 'Prepared separately'
+                      : undefined
+                  }
+                />
+              )
+            case 'status':
+              return (
+                <Text size={1} muted>
                   {e?.hasPublished ? 'Published' : 'Draft only'}
                 </Text>
-                <Text size={1} muted style={{flex: 1}}>
+              )
+            case 'stage':
+              return (
+                <Text size={1} muted>
                   {e?.stage ?? ''}
                 </Text>
-                {e?.mockOnly && <StatusLabel status="new" />}
-              </Flex>
+              )
+            default:
+              return null
+          }
+        }}
+      />
+
+      <ToolCard
+        title="The same release outside Studio"
+        count={surfaces.length}
+        headerActions={
+          <Button
+            mode="bleed"
+            fontSize={1}
+            padding={2}
+            text={showApi ? 'Hide the API calls' : `Show the API calls (${surfaces.length})`}
+            onClick={() => setShowApi((v) => !v)}
+          />
+        }
+      >
+        {showApi ? (
+          surfaces.map((line, i) => (
+            <Card key={line.surface} borderTop={i > 0} paddingX={4} paddingY={3}>
+              <Stack gap={3}>
+                <Flex gap={2} align="center">
+                  <Text size={1} weight="medium">
+                    {line.surface}
+                  </Text>
+                  <StatusLabel status={line.status} />
+                </Flex>
+                <Code size={1} style={{whiteSpace: 'pre-wrap'}}>
+                  {line.code}
+                </Code>
+              </Stack>
             </Card>
-          )
-        })}
-      </Stack>
+          ))
+        ) : (
+          <Box paddingX={4} paddingY={3}>
+            <Text muted size={1}>
+              {surfaces.map((l) => l.surface).join(' · ')}
+            </Text>
+          </Box>
+        )}
+      </ToolCard>
 
-      <Stack gap={2}>
-        <Heading as="h3" size={0}>
-          The same release outside Studio
-        </Heading>
-        {surfacesFor(release).map((line) => (
-          <Card key={line.surface} padding={3} radius={2} border>
-            <Stack gap={2}>
-              <Flex gap={2} align="center">
-                <Text size={1} weight="medium">
-                  {line.surface}
-                </Text>
-                <StatusLabel status={line.status} />
-              </Flex>
-              <Code size={1} style={{whiteSpace: 'pre-wrap'}}>
-                {line.code}
-              </Code>
-            </Stack>
-          </Card>
-        ))}
-      </Stack>
+      <ToolCard title="Log" count={release.log.length} padded>
+        <Stack gap={3}>
+          {release.log.toReversed().map((l) => (
+            <Text key={`${l.at}${l.text}`} size={1} muted>
+              {formatTime(l.at)} · {l.by.kind === 'system' ? 'Server' : l.by.id} · {l.text}
+            </Text>
+          ))}
+        </Stack>
+      </ToolCard>
 
-      <Stack gap={2}>
-        <Heading as="h3" size={0}>
-          Log
-        </Heading>
-        {release.log.toReversed().map((l, i) => (
-          <Text key={i} size={1} muted>
-            {formatTime(l.at)} · {l.by.kind === 'system' ? 'Server' : l.by.id} · {l.text}
-          </Text>
-        ))}
-      </Stack>
-    </Stack>
+      <PrototypeClock workspace={workspace} now={now} />
+    </ToolPage>
   )
 }

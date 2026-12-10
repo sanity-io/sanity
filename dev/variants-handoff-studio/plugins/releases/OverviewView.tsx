@@ -1,6 +1,8 @@
-// R-T5 · Overview and planning: "What's happening across all releases?" One row per release, grouped live → scheduled
-// → planning → done, with a window bar on a shared time axis. Old-model releases list in the same table (one id space).
-import {Box, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+// R-T5 · Overview and planning: "What's happening across all releases?" One table grouped live → scheduled → planning →
+// done, with a Window column that draws each release on a shared time axis (Figma JtIyOV 41:2). Old-model releases list
+// in the same table (one id space).
+import {Box, Button, Card, Flex, Text} from '@sanity/ui'
+import {type CSSProperties, type KeyboardEvent} from 'react'
 import {useRouter} from 'sanity/router'
 
 import {
@@ -15,6 +17,7 @@ import {
   windowOf,
 } from '../_mock-lake/releases/contract'
 import {type Workspace} from '../_mock-lake/releases/fixtures'
+import {type Column, ToolPage, ToolTable, TwoLine} from '../shell/ui'
 import {PlanCard, PrototypeClock, StateBadge} from './parts'
 import {formatDate, useReleases} from './useReleases'
 
@@ -26,48 +29,110 @@ const GROUPS: {title: string; states: ReleaseState[]}[] = [
 ]
 
 const DAY = 86_400_000
+const BACK = 45
+const AHEAD = 120
 
-function WindowBar(props: {release: Release; from: number; to: number; now: number}) {
+const COLUMNS: Column[] = [
+  {key: 'release', title: 'Release'},
+  {key: 'members', title: 'Members', width: 110, align: 'end'},
+  {key: 'window', title: `Window · ${BACK} days back to 4 months ahead`, width: 400},
+]
+
+/** Bar colours: green for live, the accent for planned, muted for done. An intent (no schedule yet) is a dot. */
+const BAR = {
+  live: 'var(--card-badge-positive-dot-color, var(--card-badge-positive-fg-color))',
+  planned: 'var(--card-focus-ring-color)',
+  done: 'var(--card-muted-fg-color)',
+} as const
+const barKind = (state: ReleaseState): keyof typeof BAR =>
+  state === 'live' ? 'live' : ['ended', 'settled', 'archived'].includes(state) ? 'done' : 'planned'
+
+const swatch = (background: string, round = false): CSSProperties => ({
+  display: 'inline-block',
+  width: round ? 8 : 14,
+  height: 8,
+  borderRadius: round ? 4 : 2,
+  background,
+})
+
+/** The timeline cell: a track line, the window as a bar (or a dot for an intent), and a line for today. */
+function WindowCell(props: {release: Release; from: number; to: number; now: number}) {
   const w = windowOf(props.release)
-  const span = props.to - props.from
+  const pct = (t: number) => ((t - props.from) / (props.to - props.from)) * 100
   const start = w.start ? new Date(w.start).getTime() : undefined
-  if (start === undefined)
-    return (
-      <Text size={1} muted>
-        No date yet
-      </Text>
-    )
-  const end = w.end ? new Date(w.end).getTime() : start + DAY
-  const left = Math.max(0, ((start - props.from) / span) * 100)
-  const right = Math.min(100, ((end - props.from) / span) * 100)
-  const nowAt = ((props.now - props.from) / span) * 100
+  const end = w.end ? new Date(w.end).getTime() : undefined
+  const intent = w.source === 'intended'
+  const kind = barKind(props.release.state)
+  const left = start === undefined ? 0 : Math.max(0, pct(start))
+  const right = start === undefined ? 0 : Math.min(100, pct(end ?? start + DAY))
+  const visible = start !== undefined && right > 0 && left < 100
   return (
     <Box
-      style={{position: 'relative', height: 16}}
-      title={`${formatDate(w.start)} – ${formatDate(w.end)}`}
+      style={{position: 'relative', height: 20, width: '100%'}}
+      title={
+        start === undefined
+          ? 'No date yet'
+          : `${intent ? 'Intended' : 'Scheduled'}: ${formatDate(w.start)} – ${formatDate(w.end)}`
+      }
     >
-      <Box style={{position: 'absolute', inset: '7px 0', background: 'var(--card-border-color)'}} />
-      {right > 0 && left < 100 && (
+      <Box
+        style={{
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          top: 9,
+          height: 2,
+          borderRadius: 1,
+          background: 'var(--card-border-color)',
+        }}
+      />
+      {visible && intent && (
         <Box
           style={{
             position: 'absolute',
-            top: 3,
-            bottom: 3,
+            top: 6,
+            left: `calc(${left}% - 4px)`,
+            width: 8,
+            height: 8,
+            borderRadius: 4,
+            background: BAR.planned,
+          }}
+        />
+      )}
+      {visible && !intent && (
+        <Box
+          style={{
+            position: 'absolute',
+            top: 5,
+            height: 10,
             left: `${left}%`,
             width: `${Math.max(1, right - left)}%`,
             borderRadius: 3,
-            background: w.end ? 'var(--card-focus-ring-color)' : 'var(--card-muted-fg-color)',
-            opacity: w.source === 'intended' ? 0.45 : 1,
+            background: BAR[kind],
+            opacity: kind === 'done' ? 0.55 : 1,
           }}
         />
+      )}
+      {!visible && (
+        <Box style={{position: 'absolute', right: 0, top: 0, paddingLeft: 6}}>
+          <Card tone="transparent" paddingX={1}>
+            <Text muted size={0}>
+              {start === undefined
+                ? 'No date yet'
+                : left >= 100
+                  ? `From ${formatDate(w.start)} →`
+                  : `← Ended ${formatDate(w.end ?? w.start)}`}
+            </Text>
+          </Card>
+        </Box>
       )}
       <Box
         style={{
           position: 'absolute',
           top: 0,
           bottom: 0,
-          left: `${nowAt}%`,
-          width: 2,
+          left: `${pct(props.now)}%`,
+          width: 1,
           background: 'var(--card-fg-color)',
         }}
       />
@@ -75,76 +140,114 @@ function WindowBar(props: {release: Release; from: number; to: number; now: numb
   )
 }
 
+function LegendItem({style, label}: {style: CSSProperties; label: string}) {
+  return (
+    <Flex gap={2} align="center">
+      <span style={style} />
+      <Text muted size={1}>
+        {label}
+      </Text>
+    </Flex>
+  )
+}
+const item = (style: CSSProperties, label: string) => <LegendItem style={style} label={label} />
+
+function Legend() {
+  return (
+    <Flex gap={4} wrap="wrap" align="center">
+      {item(swatch(BAR.live), 'Live')}
+      {item(swatch(BAR.planned), 'Scheduled')}
+      {item({...swatch(BAR.done), opacity: 0.55}, 'Done')}
+      {item(swatch(BAR.planned, true), 'Intent, not scheduled')}
+      {item(
+        {display: 'inline-block', width: 1, height: 12, background: 'var(--card-fg-color)'},
+        'Today',
+      )}
+    </Flex>
+  )
+}
+
 export function OverviewView({workspace}: {workspace: Workspace}) {
   const {releases, now, index, definitions} = useReleases(workspace)
   const router = useRouter()
   const nowMs = new Date(now).getTime()
-  const from = nowMs - 45 * DAY
-  const to = nowMs + 120 * DAY
+  const from = nowMs - BACK * DAY
+  const to = nowMs + AHEAD * DAY
+  const limits = PLAN_LIMITS[workspace]
+  const groups = GROUPS.map((g) => {
+    const rows = releases.filter((r) => g.states.includes(r.state))
+    return {title: `${g.title} · ${rows.length}`, rows}
+  })
+  const open = (r: Release) =>
+    router.navigate({view: 'detail', item: r._id.replace('_.releases.', '')})
 
   return (
-    <Stack gap={4}>
-      <PrototypeClock workspace={workspace} now={now} />
-      {PLAN_LIMITS[workspace].openReleases !== undefined && (
+    <ToolPage
+      title="All releases"
+      subtitle="Every release and when it runs: campaigns, tests and launches in one list."
+      actions={
+        <Button
+          tone="primary"
+          text="New release"
+          disabled={!canOpenAnother(releases, limits)}
+          onClick={() => router.navigate({view: 'new'})}
+        />
+      }
+      note={`R-T5 · mock data from the releases mock · prototype clock ${formatDate(now)}`}
+    >
+      {limits.openReleases !== undefined && (
         <PlanCard
           open={openCount(releases)}
-          limit={PLAN_LIMITS[workspace].openReleases!}
-          full={!canOpenAnother(releases, PLAN_LIMITS[workspace])}
+          limit={limits.openReleases}
+          full={!canOpenAnother(releases, limits)}
         />
       )}
-      <Text size={1} muted>
-        The bar shows each window from 45 days ago to 4 months ahead. A faded bar is still an
-        intent; a solid one is scheduled. The line is now.
-      </Text>
-      {GROUPS.map((group) => {
-        const rows = releases.filter((r) => group.states.includes(r.state))
-        if (!rows.length) return null
-        return (
-          <Stack key={group.title} gap={2}>
-            <Heading as="h3" size={0}>
-              {group.title} · {rows.length}
-            </Heading>
-            {rows.map((r) => (
-              <Card
-                key={r._id}
-                as="button"
-                padding={3}
-                radius={2}
-                border
-                onClick={() =>
-                  router.navigate({view: 'detail', item: r._id.replace('_.releases.', '')})
-                }
-                style={{textAlign: 'left', cursor: 'pointer'}}
-              >
-                <Flex gap={3} align="center">
-                  <Stack gap={2} flex={2} style={{minWidth: 0}}>
-                    <Flex gap={2} align="center">
-                      <Text weight="medium" textOverflow="ellipsis">
-                        {r.metadata.title}
-                      </Text>
-                      <StateBadge state={r.state} />
-                    </Flex>
-                    <Text size={1} muted textOverflow="ellipsis">
-                      {r.model === 'legacy'
-                        ? `Today’s model · ${r.releaseType}`
-                        : `${KIND_WORDS[r.metadata.releaseKind].label} · ${plainSentence(r, index, definitions)}`}
-                    </Text>
-                  </Stack>
-                  <Box flex={1}>
-                    <Text size={1} muted align="right">
-                      {resolveMembers(r, index).length} member
-                      {resolveMembers(r, index).length === 1 ? '' : 's'}
-                    </Text>
-                  </Box>
-                  <Box flex={2}>
-                    <WindowBar release={r} from={from} to={to} now={nowMs} />
-                  </Box>
-                </Flex>
-              </Card>
-            ))}
-          </Stack>
-        )
-      })}
-    </Stack>
+      <ToolTable
+        columns={COLUMNS}
+        groups={groups}
+        rowKey={(r) => r._id}
+        empty="No releases in this workspace."
+        footer={<Legend />}
+        rowProps={(r) => ({
+          'role': 'button',
+          'tabIndex': 0,
+          'data-release-row': r._id,
+          'onClick': () => open(r),
+          'onKeyDown': (e: KeyboardEvent) => {
+            if (e.key === 'Enter') open(r)
+          },
+          'style': {cursor: 'pointer'},
+        })}
+        renderCell={(r, column) => {
+          switch (column.key) {
+            case 'release':
+              return (
+                <TwoLine
+                  title={r.metadata.title}
+                  badges={<StateBadge state={r.state} />}
+                  subtitle={
+                    r.model === 'legacy'
+                      ? `Today’s model · ${r.releaseType}`
+                      : `${KIND_WORDS[r.metadata.releaseKind].label} · ${plainSentence(r, index, definitions)}`
+                  }
+                />
+              )
+            case 'members': {
+              const n = resolveMembers(r, index).length
+              return (
+                <Text size={1} muted>
+                  {n} member{n === 1 ? '' : 's'}
+                </Text>
+              )
+            }
+            case 'window':
+              return <WindowCell release={r} from={from} to={to} now={nowMs} />
+            default:
+              return null
+          }
+        }}
+      />
+      <PrototypeClock workspace={workspace} now={now} />
+    </ToolPage>
   )
 }
