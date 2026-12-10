@@ -44,6 +44,19 @@ export function localeLimit(plan: LocalizationPlan): number | null {
   return BASE_LOCALE_LIMIT
 }
 
+/**
+ * Field-level sync between languages (source changes reach translations, field marks, locked fields, Out of date):
+ * Enterprise only (Faheem, 10 Dec 2026). Free and Growth translations are independent copies.
+ */
+export function canSync(plan: LocalizationPlan): boolean {
+  return plan.tier === 'enterprise'
+}
+
+/** The shared prototype clock has one time per workspace kind. */
+export function clockFor(plan: LocalizationPlan): 'growth' | 'enterprise' {
+  return plan.tier === 'enterprise' ? 'enterprise' : 'growth'
+}
+
 export function canTranslateInBulk(plan: LocalizationPlan): boolean {
   return plan.tier === 'enterprise'
 }

@@ -70,14 +70,22 @@ export function localizationAttention(input: {
   return items
 }
 
-export function NeedsAttention({items}: {items: AttentionItem<AttentionKind>[]}) {
+export function NeedsAttention({
+  items,
+  sync,
+}: {
+  items: AttentionItem<AttentionKind>[]
+  sync: boolean
+}) {
   return (
     <AttentionList
       items={items}
       kindWords={KIND_WORDS}
       limit={5}
       heading="Needs attention"
-      footer="Coming: “Out of date” when field-level sync lands (21 May)."
+      footer={
+        sync ? 'Coming: “Out of date” items here when field-level sync lands (21 May).' : undefined
+      }
     />
   )
 }

@@ -7,7 +7,13 @@ import {type ReactNode, useEffect, useMemo, useState} from 'react'
 import {useClient} from 'sanity'
 import {IntentLink} from 'sanity/router'
 
-import {LOCALE_DEFINITIONS_GROQ, localeLimit, planLabel, useLocalizationPlan} from '../plan'
+import {
+  canSync,
+  LOCALE_DEFINITIONS_GROQ,
+  localeLimit,
+  planLabel,
+  useLocalizationPlan,
+} from '../plan'
 import {UpsellCard} from '../UpsellCard'
 import {localizationAttention, NeedsAttention} from './NeedsAttention'
 
@@ -175,7 +181,7 @@ export function CoverageView() {
         )}
         {limit !== null && <UpsellCard />}
 
-        <NeedsAttention items={attention} />
+        <NeedsAttention items={attention} sync={canSync(plan)} />
 
         <Card border radius={2} overflow="auto">
           <table style={{borderCollapse: 'collapse', width: '100%'}}>

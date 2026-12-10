@@ -18,6 +18,7 @@ import {
 import {CoverageView} from './views/CoverageView'
 import {LocalesView} from './views/LocalesView'
 import {MigrateView} from './views/MigrateView'
+import {OutOfDateView} from './views/OutOfDateView'
 import {PreviewView} from './views/PreviewView'
 
 export type {LocalizationPlan, LocalizationTier} from './plan'
@@ -39,6 +40,7 @@ const outOfDate: ToolView = {
   track: 'L-T5',
   horizon: '21 May',
   question: 'Which translations are behind their source?',
+  component: OutOfDateView,
 }
 
 // GA: preview works through the language perspective, before the tool itself arrives.

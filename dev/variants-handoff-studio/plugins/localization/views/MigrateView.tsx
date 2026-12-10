@@ -6,7 +6,13 @@ import {Badge, Box, Card, Flex, Heading, Spinner, Stack, Text} from '@sanity/ui'
 import {type ReactNode, useEffect, useState} from 'react'
 import {useClient} from 'sanity'
 
-import {LOCALE_DEFINITIONS_GROQ, localeLimit, SOURCE_LOCALE, useLocalizationPlan} from '../plan'
+import {
+  canSync,
+  LOCALE_DEFINITIONS_GROQ,
+  localeLimit,
+  SOURCE_LOCALE,
+  useLocalizationPlan,
+} from '../plan'
 import {UpsellCard} from '../UpsellCard'
 import {mapLanguages, type MetadataDoc, type PluginScan, scanPlugins} from './scanPlugins'
 
@@ -186,8 +192,10 @@ export function MigrateView() {
         </Stack>
 
         <Text size={1} muted>
-          Projects on the field-level plugin are not forced to move. Their arrays keep working;
-          moving them brings sync between languages (21 May).
+          Projects on the field-level plugin are not forced to move: their arrays keep working.{' '}
+          {canSync(plan)
+            ? 'Moving them brings sync between languages (21 May).'
+            : 'Moving them gives each language its own document. Sync between languages is on Enterprise.'}
         </Text>
       </Stack>
     </Box>
