@@ -13,6 +13,11 @@ export interface ChangeConnectorRootProps {
   isReviewChangesOpen: boolean
   onOpenReviewChanges: () => void
   onSetFocus: (path: Path) => void
+  /**
+   * Whether connectors are drawn from the form to the panel beside it. Defaults to
+   * `isReviewChangesOpen`; set it when another panel reports change targets.
+   */
+  showConnectors?: boolean
 }
 
 /** @internal */
@@ -22,6 +27,7 @@ export function ChangeConnectorRoot({
   isReviewChangesOpen,
   onOpenReviewChanges,
   onSetFocus,
+  showConnectors = isReviewChangesOpen,
   ...restProps
 }: ChangeConnectorRootProps) {
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>()
@@ -40,7 +46,13 @@ export function ChangeConnectorRoot({
       <ChangeIndicatorsTracker>
         <ScrollContainer {...restProps} ref={setRootElement} className={className}>
           {children}
-          {rootElement && <ConnectorsOverlay rootElement={rootElement} onSetFocus={onSetFocus} />}
+          {rootElement && (
+            <ConnectorsOverlay
+              rootElement={rootElement}
+              onSetFocus={onSetFocus}
+              showConnectors={showConnectors}
+            />
+          )}
         </ScrollContainer>
       </ChangeIndicatorsTracker>
     </ReviewChangesContext.Provider>

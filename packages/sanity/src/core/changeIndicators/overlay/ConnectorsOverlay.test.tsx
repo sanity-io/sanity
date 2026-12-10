@@ -179,6 +179,35 @@ describe('ConnectorsOverlay', () => {
     expect(overlay.querySelector('path')).toBeNull()
   })
 
+  it('draws connectors from a hovered change to an unchanged field while connectors are shown with review changes closed', async () => {
+    // The inspect inspector reports its hovered line as a change, and any field can be inspected
+    const TestProvider = await createTestProvider()
+
+    render(
+      <ChangeConnectorRoot
+        isReviewChangesOpen={false}
+        onOpenReviewChanges={() => {}}
+        onSetFocus={() => {}}
+        showConnectors
+      >
+        <ChangeIndicator hasFocus={false} isChanged={false} path={['title']}>
+          <div>field</div>
+        </ChangeIndicator>
+        <ChangeFieldWrapper hasRevertHover={false} path={['title']}>
+          <div>change</div>
+        </ChangeFieldWrapper>
+      </ChangeConnectorRoot>,
+      {wrapper: TestProvider},
+    )
+
+    const overlay = screen.getByTestId('change-connectors-overlay')
+
+    await userEvent.hover(screen.getByText('change'))
+
+    await waitForOverlayToSettle()
+    expect(overlay.querySelector('path')).not.toBeNull()
+  })
+
   it('draws a connector when hovering a diff whose form field is registered at a deeper path', async () => {
     // Image and file inputs register their change indicator at `<field>.asset` while the
     // changes panel registers the diff at `<field>`.
