@@ -4,7 +4,7 @@
 // Nothing here knows about a specific tool, so both tools look and move the same way.
 import {Badge, Box, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
 import {type ComponentType, type ReactNode} from 'react'
-import {route, useRouter, useRouterState} from 'sanity/router'
+import {route, useRouter} from 'sanity/router'
 
 /** When a view is planned to arrive (PLAN.md §2 horizons). */
 export type Horizon = 'Open beta' | 'GA · 19 Mar' | '21 May' | '9 Jul'
@@ -32,9 +32,9 @@ export const toolShellRouter = route.create('/', [route.create('/:view')])
 
 export function ToolShell(props: {title: string; subtitle?: ReactNode; sections: ToolSection[]}) {
   const {title, subtitle, sections} = props
+  // Inside a tool, the router is scoped to the tool: its state is this tool's own `{view}`.
   const router = useRouter()
-  const state = useRouterState((s) => s) as {tool?: string; [key: string]: unknown}
-  const toolState = (state[state.tool ?? ''] ?? {}) as {view?: string}
+  const toolState = router.state as {view?: string}
   const all = sections.flatMap((section) => section.views)
   const current = all.find((view) => view.id === toolState.view) ?? all[0]
 
