@@ -44,6 +44,8 @@ const DIM_COLOR = 'rgba(0, 0, 0, 0.5)'
 interface Lit {
   hole: TourRect
   callouts: {rect: TourRect; label: string}[]
+  /** Open menus, popovers and dialogs: the card keeps clear of them too. */
+  overlays: TourRect[]
 }
 
 function sameRect(a: TourRect, b: TourRect): boolean {
@@ -54,6 +56,8 @@ function sameLit(a: Lit | null, b: Lit | null): boolean {
   if (a === b) return true
   if (!a || !b) return false
   if (!sameRect(a.hole, b.hole) || a.callouts.length !== b.callouts.length) return false
+  if (a.overlays.length !== b.overlays.length) return false
+  if (!a.overlays.every((rect, index) => sameRect(rect, b.overlays[index]))) return false
   return a.callouts.every(
     (callout, index) =>
       callout.label === b.callouts[index].label && sameRect(callout.rect, b.callouts[index].rect),
@@ -94,13 +98,19 @@ function toContentRect(element: Element): TourRect {
 /** Studio's open menus, popovers and dialogs. Closed ones stay mounted, but measure 0 x 0. */
 const OVERLAY_SELECTOR = '[role="menu"], [role="listbox"], [role="dialog"], [data-ui="Popover"]'
 
-function isOverlayOpen(): boolean {
+/** The open menus, popovers and dialogs on screen, other than the coach's own parts. */
+function findOpenOverlays(): TourRect[] {
+  const rects: TourRect[] = []
   for (const element of document.querySelectorAll(OVERLAY_SELECTOR)) {
     if (element.closest('[data-testid="studio-guide-coach"]')) continue
-    const {width, height} = element.getBoundingClientRect()
-    if (width > 0 && height > 0) return true
+    const rect = toRect(element)
+    if (rect.width > 0 && rect.height > 0) rects.push(rect)
   }
-  return false
+  return rects
+}
+
+function isOverlayOpen(): boolean {
+  return findOpenOverlays().length > 0
 }
 
 function checkContext(): StudioGuideCheckContext {
@@ -172,7 +182,11 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
             callouts.push({rect: toContentRect(calloutElement), label: callout.label})
           }
         }
-        next = {hole: padRect(toRect(element), HOLE_PADDING), callouts}
+        next = {
+          hole: padRect(toRect(element), HOLE_PADDING),
+          callouts,
+          overlays: findOpenOverlays(),
+        }
       }
       if (previous === undefined || !sameLit(previous, next)) {
         previous = next
@@ -256,12 +270,10 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
 
   const card = {width: COACH_CARD_WIDTH, height: cardHeight}
   const cardPosition: CSSProperties = lit
-    ? getCoachCardPosition(
-        lit.hole,
-        card,
-        viewport,
-        lit.callouts.map((callout) => padRect(callout.rect, 40)),
-      )
+    ? getCoachCardPosition(lit.hole, card, viewport, [
+        ...lit.callouts.map((callout) => padRect(callout.rect, 40)),
+        ...lit.overlays,
+      ])
     : {bottom: 16, right: 16}
   const holes = lit ? [lit.hole, ...lit.callouts.map((callout) => padRect(callout.rect, 2))] : []
   const blockers = lit
