@@ -17,6 +17,7 @@ import {
 } from './plan'
 import {CoverageView} from './views/CoverageView'
 import {LocalesView} from './views/LocalesView'
+import {PreviewView} from './views/PreviewView'
 
 export type {LocalizationPlan, LocalizationTier} from './plan'
 
@@ -46,6 +47,7 @@ const preview: ToolView = {
   track: 'L-T4',
   horizon: 'GA · 19 Mar',
   question: 'What will a reader in this locale see?',
+  component: PreviewView,
 }
 
 const translate: ToolView = {
