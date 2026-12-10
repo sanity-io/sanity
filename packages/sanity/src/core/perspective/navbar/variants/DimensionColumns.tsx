@@ -7,8 +7,9 @@
 // The address is stored the way Content Lake stores a version: ONE definition. A single pick is its definition. Two or
 // more picks are the carrier definition whose conditions are exactly the union (metadata.type 'set', or an older
 // permutation with the same conditions). Document editing reads the first sticky selection (getDefaultVariant), so the
-// pane opens exactly that version with no change. When no carrier exists for a combination, Apply is off and the
-// footer says so. "Save as preset" is inert: presets have no storage yet (Figma Presets 4, open).
+// pane opens exactly that version with no change. A pick applies at once (no Apply). A value that has no carrier with
+// the other picks is dimmed, and picking it drops the other picks: the address resets to that value alone. Presets are
+// not built (no storage; Figma Presets 4, open).
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {Box, Card, Flex, Text} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
