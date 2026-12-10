@@ -9,6 +9,7 @@ import {useClient} from 'sanity'
 
 import {LOCALE_DEFINITIONS_GROQ, localeLimit, planLabel, useLocalizationPlan} from '../plan'
 import {UpsellCard} from '../UpsellCard'
+import {AddLocaleForm} from './AddLocaleForm'
 
 /** The base document's language. Not stored anywhere yet: proposed as a project setting (new). */
 const SOURCE_LOCALE = 'en-US'
@@ -48,13 +49,15 @@ export function LocalesView() {
   const [data, setData] = useState<{locales: LocaleDef[]; counts: Map<string, number>} | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [asking, setAsking] = useState(false)
+  const [reload, setReload] = useState(0)
 
   useEffect(() => {
     const raw = client.withConfig({perspective: 'raw', useCdn: false})
     let cancelled = false
     Promise.all([
-      raw.fetch<LocaleDef[]>(LOCALE_DEFINITIONS_GROQ),
-      raw.fetch<{_id: string; documents: number}[]>(LOCALES_GROQ),
+      // The tag changes after a locale is added, so the lists are read again.
+      raw.fetch<LocaleDef[]>(LOCALE_DEFINITIONS_GROQ, {}, {tag: `locales-${reload}`}),
+      raw.fetch<{_id: string; documents: number}[]>(LOCALES_GROQ, {}, {tag: `counts-${reload}`}),
     ])
       .then(([locales, counts]) => {
         if (cancelled) return
@@ -69,7 +72,7 @@ export function LocalesView() {
     return () => {
       cancelled = true
     }
-  }, [client])
+  }, [client, reload])
 
   if (error) {
     return (
@@ -124,12 +127,13 @@ export function LocalesView() {
           (atLimit ? (
             <UpsellCard />
           ) : (
-            <Card padding={3} radius={2} border tone="transparent">
-              <Text size={1} muted>
-                Create the locale in Variants › New definition, with the condition Locale. It
-                appears here with its fallback to {SOURCE_LOCALE}.
-              </Text>
-            </Card>
+            <AddLocaleForm
+              existing={data.locales.map((l) => l.locale)}
+              onCreated={() => {
+                setAsking(false)
+                setReload((n) => n + 1)
+              }}
+            />
           ))}
 
         <Card border radius={2} overflow="auto">

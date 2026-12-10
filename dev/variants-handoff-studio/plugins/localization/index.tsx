@@ -125,14 +125,17 @@ export const localization = definePlugin<LocalizationOptions | undefined>((optio
         <Text muted size={1}>
           {subtitleFor(plan)}
         </Text>
-        <Flex gap={1}>
+        <Flex gap={1} align="center" wrap="wrap">
+          <Text muted size={1}>
+            Viewing as
+          </Text>
           {(['free', 'growth'] as const).map((tier) => (
             <Button
               key={tier}
               fontSize={1}
               padding={2}
               mode={plan.tier === tier && !plan.localeAddOn ? 'default' : 'ghost'}
-              text={`Viewing as ${tier === 'free' ? 'Free' : 'Growth'}`}
+              text={tier === 'free' ? 'Free' : 'Growth'}
               onClick={() => setPlan({tier, localeAddOn: false})}
             />
           ))}

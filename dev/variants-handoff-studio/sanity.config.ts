@@ -177,6 +177,11 @@ function reviewWorkspace(options: {
   extraPlugins?: WorkspaceOptions['plugins']
   /** Tooling studio: variant types that replace the review studio's configured conditions. */
   variantTypes?: VariantTypesConfig
+  /**
+   * Tooling studio: navbar tools to remove. Free and Growth never see a Variants item (12 Nov): their Localization
+   * tool creates locales itself. Variants stays enabled underneath, so the document pane keeps working.
+   */
+  hideTools?: string[]
 }): WorkspaceOptions {
   return {
     name: options.name,
@@ -195,6 +200,9 @@ function reviewWorkspace(options: {
       ...((options.extraPlugins as unknown[] | undefined) ?? []),
     ] as WorkspaceOptions['plugins'],
     theme: primaryButtonTheme,
+    ...(options.hideTools?.length
+      ? {tools: (prev) => prev.filter((tool) => !options.hideTools?.includes(tool.name))}
+      : {}),
     schema: {types: schemaTypesFor(options.dataset)},
     scheduledDrafts: {enabled: true},
     ...(options.releases ? {} : {releases: {enabled: false}}),
@@ -312,6 +320,7 @@ const toolingWorkspaces = [
     drafts: true,
     extraPlugins: [localization({plan: 'growth'})],
     variantTypes: growthVariantTypes,
+    hideTools: ['variants'],
   }),
   // Free and Growth WITHOUT the Locale add-on (Faheem, 10 Dec): 3 locales, and the upsell path to unlock more. Shares
   // tooling-growth with /growth on purpose: when /growth adds a 4th locale, this workspace shows "4 of 3" honestly.
@@ -325,6 +334,7 @@ const toolingWorkspaces = [
     drafts: true,
     extraPlugins: [localization({tier: 'growth', localeAddOn: false, previewUpsell: true})],
     variantTypes: localeVariantTypes({maxLocales: 3}),
+    hideTools: ['variants'],
   }),
 ]
 
