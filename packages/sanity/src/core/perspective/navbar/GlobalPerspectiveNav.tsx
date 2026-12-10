@@ -1,8 +1,6 @@
 import {BoundaryElementProvider} from '@sanity/ui'
 
-import {useWorkspace} from '../../studio/workspace'
 import {ReleasesNav} from './releases/ReleasesNav'
-import {VariantsComposeMenu} from './variants/VariantsComposeMenu'
 
 /**
  * The global perspective picker: the releases picker. Renders a fragment, so the parent lays it
@@ -23,12 +21,9 @@ export function GlobalPerspectiveNav(props: {
   fullWidth?: boolean
 }) {
   const {fullWidth} = props
-  const variantsEnabled = useWorkspace().beta?.variants?.enabled === true
 
   return (
     <BoundaryElementProvider element={typeof document === 'undefined' ? null : document.body}>
-      {/* Tooling branch only: the compose mega menu replaces the single variant dropdown. */}
-      {variantsEnabled && <VariantsComposeMenu />}
       <ReleasesNav fullWidth={fullWidth} showDetailLinks withReleasesToolButton />
     </BoundaryElementProvider>
   )
