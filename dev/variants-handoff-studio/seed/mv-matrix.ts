@@ -1,0 +1,680 @@
+// MV-D · the multi-variant dataset story for the tooling studio, as data (Kim, 10 Dec 2026).
+//
+// One source for three readers, so they cannot drift:
+//  - the reseed of tooling-enterprise / tooling-growth (seed/seed-mv.mts, after Faheem's go on the deletion list),
+//  - the Releases mock fixtures (plugins/_mock-lake/releases/fixtures.ts, Neelix switches them after M1),
+//  - the review pathway J8 (docs/initiatives/variants-tooling/DATASET-STORY.md is written from the same rows).
+//
+// Model (MULTI-VARIANT-PLAN.md): a definition holds ONE attribute. A version references a SET of definitions.
+//
+// How a set lives in Content Lake TODAY (test write, 10 Dec, logged): the Lake keeps one variant per document. It
+// rejects `_system.variant._dimensions` ("not allowed in ref") and a 2nd `_system.variants[]` entry ("at most one
+// variant"). So a set of 2+ definitions is seeded as ONE carrier definition whose conditions are the set's attributes,
+// id `set.<keyOf(ids)>`. The document pane sees a normal single-variant version. Tools decompose the carrier back into
+// its one-attribute definitions (versionDefinitions in shell/).
+//
+// Dependency-free on purpose: the seed (node) and the studio (browser) both import it.
+
+export type Dimension = 'locale' | 'market' | 'audience' | 'campaign' | 'experiment'
+export type Plan = 'enterprise' | 'growth'
+
+export interface MatrixDefinition {
+  /** Short id, as in the mock (`loc-de-de`). The Lake id is `_.variants.<id>`. */
+  id: string
+  title: string
+  dimension: Dimension
+  value: string
+  /** Ranking after specificity: a set's priority is the MAX of its definitions (MULTI-VARIANT-PLAN, open question 1). */
+  priority: number
+  /** Locales only: the locale a reader falls back to before the source (de-AT → de-DE). */
+  fallback?: string
+  /** Workspaces whose dataset holds this definition. */
+  plans: Plan[]
+  /** Not in the Lake yet (mock only until the MV-D reseed writes it). Same meaning as the mock contract's mockOnly. */
+  mockOnly?: boolean
+}
+
+/** Source locale of every book. Not a definition: the base document is the source. */
+export const SOURCE_LOCALE = 'en-US'
+
+export const DEFINITIONS: MatrixDefinition[] = [
+  // Locales (Localization). Priority 100 on every locale: locales never compete with each other inside one set (MV1).
+  {
+    id: 'loc-en-gb',
+    title: 'en-GB',
+    dimension: 'locale',
+    value: 'en-GB',
+    priority: 100,
+    plans: ['enterprise', 'growth'],
+  },
+  {
+    id: 'loc-de-de',
+    title: 'de-DE',
+    dimension: 'locale',
+    value: 'de-DE',
+    priority: 100,
+    plans: ['enterprise', 'growth'],
+  },
+  {
+    id: 'loc-de-at',
+    title: 'de-AT',
+    dimension: 'locale',
+    value: 'de-AT',
+    priority: 100,
+    fallback: 'loc-de-de',
+    plans: ['enterprise', 'growth'],
+  },
+  {
+    id: 'loc-fr-fr',
+    title: 'fr-FR',
+    dimension: 'locale',
+    value: 'fr-FR',
+    priority: 100,
+    plans: ['enterprise', 'growth'],
+  },
+  {
+    id: 'loc-da-dk',
+    title: 'da-DK',
+    dimension: 'locale',
+    value: 'da-DK',
+    priority: 100,
+    plans: ['enterprise', 'growth'],
+  },
+  // Markets (D4: a market is where you sell, a locale is the language you read). Enterprise only.
+  {
+    id: 'mkt-germany',
+    title: 'Germany',
+    dimension: 'market',
+    value: 'germany',
+    priority: 90,
+    plans: ['enterprise'],
+  },
+  {
+    id: 'mkt-austria',
+    title: 'Austria',
+    dimension: 'market',
+    value: 'austria',
+    priority: 90,
+    plans: ['enterprise'],
+    mockOnly: true,
+  },
+  {
+    id: 'mkt-france',
+    title: 'France',
+    dimension: 'market',
+    value: 'france',
+    priority: 90,
+    plans: ['enterprise'],
+  },
+  {
+    id: 'mkt-united-kingdom',
+    title: 'United Kingdom',
+    dimension: 'market',
+    value: 'united-kingdom',
+    priority: 90,
+    plans: ['enterprise'],
+  },
+  // Campaigns.
+  {
+    id: 'cmp-winter-gifts',
+    title: 'Winter gifts',
+    dimension: 'campaign',
+    value: 'winter-gifts',
+    priority: 60,
+    plans: ['enterprise'],
+    mockOnly: true,
+  },
+  {
+    id: 'cmp-black-friday',
+    title: 'Black Friday',
+    dimension: 'campaign',
+    value: 'black-friday',
+    priority: 60,
+    plans: ['enterprise'],
+  },
+  {
+    id: 'cmp-halloween',
+    title: 'Halloween',
+    dimension: 'campaign',
+    value: 'halloween',
+    priority: 60,
+    plans: ['enterprise'],
+  },
+  // Test arms (experiment dimension).
+  {
+    id: 'exp-blurb-a',
+    title: 'Blurb test · A',
+    dimension: 'experiment',
+    value: 'blurb-a',
+    priority: 50,
+    plans: ['enterprise'],
+    mockOnly: true,
+  },
+  {
+    id: 'exp-blurb-b',
+    title: 'Blurb test · B',
+    dimension: 'experiment',
+    value: 'blurb-b',
+    priority: 50,
+    plans: ['enterprise'],
+    mockOnly: true,
+  },
+  // Audiences (Personalization). Equal priority on purpose: ties between audiences are decided by the lane key (C11).
+  {
+    id: 'aud-loyal-customers',
+    title: 'Loyal customers',
+    dimension: 'audience',
+    value: 'loyal-customers',
+    priority: 20,
+    plans: ['enterprise'],
+  },
+  {
+    id: 'aud-members',
+    title: 'Members',
+    dimension: 'audience',
+    value: 'members',
+    priority: 20,
+    plans: ['enterprise'],
+  },
+  {
+    id: 'aud-students',
+    title: 'Students',
+    dimension: 'audience',
+    value: 'students',
+    priority: 20,
+    plans: ['enterprise'],
+  },
+  {
+    id: 'aud-first-time-visitors',
+    title: 'First-time visitors',
+    dimension: 'audience',
+    value: 'first-time-visitors',
+    priority: 20,
+    plans: ['enterprise'],
+  },
+  // Kept from the copied review data: Personalization's lists use them, and their versions are single-attribute already.
+  {
+    id: 'aud-lapsed-customers',
+    title: 'Lapsed customers',
+    dimension: 'audience',
+    value: 'lapsed-customers',
+    priority: 20,
+    plans: ['enterprise'],
+  },
+  {
+    id: 'aud-returning-visitors',
+    title: 'Returning visitors',
+    dimension: 'audience',
+    value: 'returning-visitors',
+    priority: 20,
+    plans: ['enterprise'],
+  },
+  {
+    id: 'aud-nordic-region',
+    title: 'Nordic region',
+    dimension: 'audience',
+    value: 'nordic-region',
+    priority: 20,
+    plans: ['enterprise'],
+  },
+]
+
+/** Same rule as the mock contract: sorted ids joined with '+'. Opaque: never split it, read `definitions` instead. */
+export const keyOf = (ids: readonly string[]): string => [...ids].sort().join('+')
+
+/** The Lake definition a version references: the one definition itself, or the set's carrier (2+ definitions). */
+export const lakeVariantId = (ids: readonly string[]): string =>
+  ids.length === 1 ? `_.variants.${ids[0]}` : `_.variants.set.${keyOf(ids)}`
+
+export type VersionState =
+  | {kind: 'published'}
+  | {kind: 'draft'}
+  /** In a release, never published. The release id is shared with the Releases mock. */
+  | {kind: 'release'; release: string}
+
+export interface MatrixVersion {
+  book: string
+  /** One-attribute definition ids. Order does not matter: keyOf sorts. */
+  set: string[]
+  state: VersionState
+  /** Fields that differ from the base document, so the version reads as its set. */
+  content?: Partial<Record<'title' | 'subtitle' | 'blurb' | 'promo' | 'cta', string>>
+  /** Mock validation state (contract LaneEntry.validation). Default 'ok'. */
+  validation?: 'ok' | 'warning' | 'error'
+  /** Edited before the base's latest edit, so Out of date lists it (C8). The seed writes the version first. */
+  stale?: boolean
+}
+
+export interface MatrixCase {
+  id: string
+  title: string
+  /** Why the set exists, in the shop's words. */
+  why: string
+  plan: Plan
+  versions: MatrixVersion[]
+  /** false = for checks only (MV1 to MV4), never seeded. */
+  seed: boolean
+  /** Which tool view should show it and what a reviewer should see there (review pathway J8). */
+  observe: Array<{view: string; expect: string}>
+}
+
+const pub = {kind: 'published'} as const
+const draft = {kind: 'draft'} as const
+const inRelease = (release: string): VersionState => ({kind: 'release', release})
+
+export const CASES: MatrixCase[] = [
+  {
+    id: 'C1',
+    title: 'One book, three German versions',
+    why: 'The German edition sells to everyone; loyal customers get a members price line; the winter gifts campaign gets a gift-wrap line.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {
+        book: 'book-cartographer',
+        set: ['loc-de-de'],
+        state: pub,
+        content: {title: 'Der stille Kartograf', cta: 'In den Warenkorb'},
+      },
+      {
+        book: 'book-cartographer',
+        set: ['loc-de-de', 'aud-loyal-customers'],
+        state: pub,
+        content: {title: 'Der stille Kartograf', promo: 'Für Stammkunden: 10 % Rabatt.'},
+      },
+      {
+        book: 'book-cartographer',
+        set: ['loc-de-de', 'cmp-winter-gifts'],
+        state: inRelease('rWinterGifts'),
+        content: {title: 'Der stille Kartograf', promo: 'Kostenlose Geschenkverpackung bis 24.12.'},
+      },
+    ],
+    observe: [
+      {
+        view: 'Localization › Translation coverage',
+        expect: 'The Quiet Cartographer counts once toward de-DE (Published), not three times.',
+      },
+      {
+        view: 'Localization › Preview a locale (de-DE)',
+        expect: 'A reader with no audience sees the plain de-DE version.',
+      },
+      {
+        view: 'Personalization › What an audience sees (Loyal customers, de-DE)',
+        expect: 'de-DE + Loyal customers is served: 2 definitions beat 1.',
+      },
+      {
+        view: 'Releases › Winter gifts',
+        expect: 'The member row shows two badges: de-DE and Winter gifts.',
+      },
+    ],
+  },
+  {
+    id: 'C2',
+    title: 'Two sets of the same size match one reader',
+    why: 'A loyal customer reading German during the winter gifts campaign matches both de-DE + Loyal and de-DE + Winter gifts.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [], // Uses the C1 versions.
+    observe: [
+      {
+        view: 'Personalization › What an audience sees (Loyal customers, de-DE, Winter gifts live)',
+        expect:
+          'Same specificity (2) and same max priority (100). The lane key decides: aud-loyal-customers+loc-de-de wins. The why line names the lane key as the deciding rule.',
+      },
+    ],
+  },
+  {
+    id: 'C3',
+    title: 'Market and locale are different things (D4)',
+    why: 'Germany and Austria both read German, but prices and shipping differ. Austria has no de-AT text of its own for this book.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {
+        book: 'book-field-guide',
+        set: ['mkt-germany', 'loc-de-de'],
+        state: pub,
+        content: {
+          title: 'Ein Feldführer für die kleinen Stunden',
+          promo: 'Versandkostenfrei ab 30 €.',
+        },
+      },
+      {
+        book: 'book-field-guide',
+        set: ['mkt-austria', 'loc-de-de'],
+        state: pub,
+        content: {
+          title: 'Ein Feldführer für die kleinen Stunden',
+          promo: 'Versand nach Österreich: 4,90 €.',
+        },
+      },
+    ],
+    observe: [
+      {
+        view: 'Localization › Locales and fallbacks',
+        expect: 'Germany and Austria are not listed: they are markets, not locales.',
+      },
+      {
+        view: 'Localization › Translation coverage',
+        expect: 'A Field Guide counts once toward de-DE, although no version is de-DE alone.',
+      },
+      {
+        view: 'Localization › Preview a locale (de-DE)',
+        expect:
+          'A reader with no market sees the source (en-US): a market version is never served without its market.',
+      },
+    ],
+  },
+  {
+    id: 'C4',
+    title: 'A composed version whose locale parent is missing',
+    why: 'The student offer was translated to French first; the plain French edition is not written yet.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {
+        book: 'book-gardener',
+        set: ['loc-fr-fr', 'aud-students'],
+        state: draft,
+        content: {title: 'Lettres à un jeune jardinier', promo: 'Étudiants : -15 %.'},
+      },
+    ],
+    observe: [
+      {
+        view: 'Localization › Translation coverage',
+        expect:
+          'Letters to a Young Gardener is Missing in fr-FR, and Needs attention says fr-FR exists only for Students.',
+      },
+      {
+        view: 'Localization › Preview a locale (fr-FR)',
+        expect: 'A reader with no audience sees the source.',
+      },
+      {
+        view: 'Personalization › Needs attention',
+        expect: 'Students in fr-FR has no fr-FR version to fall back to.',
+      },
+    ],
+  },
+  {
+    id: 'C5',
+    title: 'An audience version on a fallback locale',
+    why: 'Austrian loyal customers get a local thank-you line; everyone else in Austria reads the German edition.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {
+        book: 'book-lighthouse',
+        set: ['loc-de-de'],
+        state: pub,
+        content: {title: 'Der Almanach des Leuchtturmwärters'},
+      },
+      {
+        book: 'book-lighthouse',
+        set: ['loc-de-at', 'aud-loyal-customers'],
+        state: pub,
+        content: {
+          title: 'Der Almanach des Leuchtturmwärters',
+          promo: 'Danke für Ihre Treue, liebe Stammkundschaft.',
+        },
+      },
+    ],
+    observe: [
+      {
+        view: 'Localization › Preview a locale (de-AT)',
+        expect:
+          "The Lighthouse Keeper's Almanac comes from the fallback de-DE for a reader with no audience.",
+      },
+      {
+        view: 'Personalization › What an audience sees (Loyal customers, de-AT)',
+        expect: 'de-AT + Loyal customers is served.',
+      },
+      {
+        view: 'Localization › Translation coverage',
+        expect: 'de-AT counts the book once (via the composed version), de-DE counts it once.',
+      },
+    ],
+  },
+  {
+    id: 'C6',
+    title: 'A campaign × audience × locale triple',
+    why: 'Early access to the winter gifts campaign for loyal customers in Germany.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {book: 'book-salt', set: ['loc-de-de'], state: pub, content: {title: 'Salz & Glut'}},
+      {
+        book: 'book-salt',
+        set: ['cmp-winter-gifts', 'aud-loyal-customers', 'loc-de-de'],
+        state: inRelease('rLoyalEarly'),
+        content: {
+          title: 'Salz & Glut',
+          promo: 'Für Stammkunden schon heute: Geschenkverpackung gratis.',
+        },
+      },
+    ],
+    observe: [
+      {
+        view: 'Personalization › What an audience sees (Loyal customers, de-DE, Winter gifts live)',
+        expect: 'The triple wins over every pair: specificity 3.',
+      },
+      {
+        view: 'Releases › Winter gifts · early access for loyal customers',
+        expect: 'One member row with three badges.',
+      },
+      {
+        view: 'Localization › Translation coverage',
+        expect: 'Salt & Ember counts once toward de-DE.',
+      },
+    ],
+  },
+  {
+    id: 'C7',
+    title: 'A test arm in two locales',
+    why: 'The blurb test runs in Germany and France. Arm B has no French text yet.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {
+        book: 'book-harvest',
+        set: ['loc-de-de'],
+        state: pub,
+        content: {title: 'Erntemond-Kochbuch'},
+      },
+      {
+        book: 'book-harvest',
+        set: ['loc-fr-fr'],
+        state: pub,
+        content: {title: 'Le livre de cuisine de la lune des moissons'},
+      },
+      {
+        book: 'book-harvest',
+        set: ['exp-blurb-a', 'loc-de-de'],
+        state: pub,
+        content: {
+          title: 'Erntemond-Kochbuch',
+          blurb: 'Rezepte aus den Fjorddörfern, Saison für Saison.',
+        },
+      },
+      {
+        book: 'book-harvest',
+        set: ['exp-blurb-a', 'loc-fr-fr'],
+        state: pub,
+        content: {
+          title: 'Le livre de cuisine de la lune des moissons',
+          blurb: 'Des recettes des villages des fjords, saison après saison.',
+        },
+      },
+      {
+        book: 'book-harvest',
+        set: ['exp-blurb-b', 'loc-de-de'],
+        state: pub,
+        content: {title: 'Erntemond-Kochbuch', blurb: 'Kochen wie an der norwegischen Westküste.'},
+      },
+    ],
+    observe: [
+      {
+        view: 'Personalization › Tests (Blurb test)',
+        expect: 'Arm A covers de-DE and fr-FR; arm B covers de-DE only, flagged.',
+      },
+      {
+        view: 'Localization › Translation coverage',
+        expect: 'Harvest Moon counts once in de-DE and once in fr-FR (5 versions, 2 counts).',
+      },
+    ],
+  },
+  {
+    id: 'C8',
+    title: 'A stale translation under a composed version (Winterhold demo)',
+    why: 'Winterhold’s English blurb changed today. The German edition and the German loyal-customer line were written before that.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {book: 'book-winterhold', set: ['loc-de-de'], state: pub, stale: true}, // Exists today (Winterfeste). Kept as it is.
+      {
+        book: 'book-winterhold',
+        set: ['loc-de-de', 'aud-loyal-customers'],
+        state: pub,
+        stale: true,
+        content: {title: 'Winterfeste', promo: 'Für Stammkunden: signierte Ausgabe.'},
+      },
+    ],
+    observe: [
+      {
+        view: 'Localization › Out of date',
+        expect:
+          'Two Winterhold rows: de-DE and de-DE + Loyal customers, both behind since today. The demo row stays first.',
+      },
+    ],
+  },
+  {
+    id: 'C9',
+    title: 'An unpublished composed draft inside a release',
+    why: 'The French winter gifts line is planned in the campaign release; the French edition itself is live.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {book: 'book-tidewater', set: ['loc-fr-fr'], state: pub, content: {title: 'Marée haute'}},
+      {
+        book: 'book-tidewater',
+        set: ['loc-fr-fr', 'cmp-winter-gifts'],
+        state: inRelease('rWinterGifts'),
+        content: {title: 'Marée haute', promo: 'Emballage cadeau offert.'},
+      },
+    ],
+    observe: [
+      {
+        view: 'Localization › Translation coverage',
+        expect: 'Tidewater is Published in fr-FR (the plain version), not In release.',
+      },
+      {
+        view: 'Releases › Winter gifts',
+        expect: 'Tidewater appears with fr-FR and Winter gifts badges, state Unpublished.',
+      },
+    ],
+  },
+  {
+    id: 'C10',
+    title: 'Invalid sets (checks only, never seeded)',
+    why: 'What the guardrails must refuse. D4 guardrails are still open (seam S2); these rows are the proposal.',
+    plan: 'enterprise',
+    seed: false,
+    versions: [
+      {book: 'book-glass', set: ['loc-de-de', 'loc-fr-fr'], state: draft}, // MV1: two values in one dimension.
+      {book: 'book-glass', set: ['mkt-france', 'loc-de-de'], state: draft}, // D4 proposal: France does not list de-DE.
+    ],
+    observe: [
+      {
+        view: 'Checks (_mock-lake/releases check)',
+        expect:
+          'MV1 fails the first set; the D4 rule fails the second. Neither appears in any view.',
+      },
+    ],
+  },
+  {
+    id: 'C11',
+    title: 'Equal audiences on one book',
+    why: 'A reader can be both a loyal customer and a member; both versions have priority 20.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {
+        book: 'book-glass',
+        set: ['aud-loyal-customers'],
+        state: pub,
+        content: {promo: 'Loyal customers: free bookmark.'},
+      },
+      {
+        book: 'book-glass',
+        set: ['aud-members'],
+        state: pub,
+        content: {promo: 'Members: early delivery.'},
+      },
+    ],
+    observe: [
+      {
+        view: 'Personalization › What an audience sees (Loyal customers + Members)',
+        expect:
+          'Specificity 1 each, priority 20 each: the lane key decides (aud-loyal-customers). The why line says so.',
+      },
+    ],
+  },
+  {
+    id: 'G1',
+    title: 'Growth: locales only, and over the limit',
+    why: 'Growth has 5 locales and no other dimension, so no sets exist. /growth-base shares the dataset with a 3-locale limit.',
+    plan: 'growth',
+    seed: false, // tooling-growth stays as reseeded on 10 Dec (SEED-RESULT.md). The matrix asserts its invariants.
+    versions: [],
+    observe: [
+      {
+        view: 'Localization › Translation coverage (/growth)',
+        expect: '5 locales, no carrier definitions, nothing composed.',
+      },
+      {
+        view: 'Localization › Translation coverage (/growth-base)',
+        expect: '5 of 3: 2 locales hidden (oldest kept), upsell.',
+      },
+      {
+        view: 'Localization › Out of date (/growth)',
+        expect: 'Enterprise upsell: sync is not on Growth (D13).',
+      },
+    ],
+  },
+]
+
+/** The carrier definitions the seed writes: one per distinct set of 2+ definitions in seeded cases. */
+export function carrierDefinitions(
+  plan: Plan = 'enterprise',
+): Array<{id: string; definitions: string[]}> {
+  const sets = new Map<string, string[]>()
+  for (const c of CASES) {
+    if (!c.seed || c.plan !== plan) continue
+    for (const v of c.versions) if (v.set.length > 1) sets.set(keyOf(v.set), [...v.set].sort())
+  }
+  return [...sets.entries()].map(([key, definitions]) => ({id: `set.${key}`, definitions}))
+}
+
+/** Every seeded version, flattened. */
+export const seededVersions = (plan: Plan = 'enterprise'): Array<MatrixVersion & {case: string}> =>
+  CASES.filter((c) => c.seed && c.plan === plan).flatMap((c) =>
+    c.versions.map((v) => ({...v, case: c.id})),
+  )
+
+/** Definitions a workspace's dataset (and mock) holds. de-AT is mock-only on Enterprise until the reseed. */
+export const definitionsFor = (plan: Plan): MatrixDefinition[] =>
+  DEFINITIONS.filter((d) => d.plans.includes(plan)).map((d) =>
+    plan === 'enterprise' && d.id === 'loc-de-at' ? {...d, mockOnly: true} : d,
+  )
+
+/** A version in the mock contract's terms: hasPublished / hasDraft / release, from the matrix state. */
+export function laneStateOf(v: MatrixVersion): {
+  hasPublished: boolean
+  hasDraft: boolean
+  release?: string
+  validation: 'ok' | 'warning' | 'error'
+} {
+  const validation = v.validation ?? 'ok'
+  if (v.state.kind === 'published') return {hasPublished: true, hasDraft: false, validation}
+  if (v.state.kind === 'draft') return {hasPublished: false, hasDraft: true, validation}
+  return {hasPublished: false, hasDraft: false, release: v.state.release, validation}
+}
