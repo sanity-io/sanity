@@ -21,6 +21,11 @@ export interface ToolView {
   horizon: Horizon
   /** The view itself. Omit while it is only planned; the shell then shows a planned card. */
   component?: ComponentType
+  /**
+   * A badge beside the view in the sidebar, e.g. the plan that unlocks it ("Enterprise") when this plan only shows an
+   * explanation. Planned views show their horizon instead when this is unset.
+   */
+  badge?: string
 }
 
 export interface ToolSection {
@@ -116,10 +121,8 @@ export function ToolShell(props: {title: string; subtitle?: ReactNode; sections:
                           {view.title}
                         </Text>
                       </Box>
-                      {!view.component && (
-                        <Text muted size={0}>
-                          {view.horizon}
-                        </Text>
+                      {(view.badge ?? (view.component ? undefined : view.horizon)) && (
+                        <Badge fontSize={0}>{view.badge ?? view.horizon}</Badge>
                       )}
                     </Flex>
                   </Card>
