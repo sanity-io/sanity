@@ -375,22 +375,34 @@ export const gettingStartedVariantsGuide: StudioGuide = {
         },
         {
           kind: 'action',
-          targets: [{anchor: 'create-variant-variant'}],
+          targets: [
+            {anchor: 'create-variant-variant'},
+            {selector: '[data-testid="create-variant-variant-menu-field"]'},
+          ],
           text: 'tours.getting-started-variants.step.create-variant.show-me.5',
         },
         {
           kind: 'action',
-          targets: [{anchor: 'create-variant-add-to'}],
+          targets: [
+            {anchor: 'create-variant-add-to'},
+            {selector: '[data-testid="create-variant-target-menu-field"]'},
+          ],
           text: 'tours.getting-started-variants.step.create-variant.show-me.6',
         },
         {
           kind: 'action',
-          targets: [{anchor: 'create-variant-start-from'}],
+          targets: [
+            {anchor: 'create-variant-start-from'},
+            {selector: '[data-testid="create-variant-base-menu-field"]'},
+          ],
           text: 'tours.getting-started-variants.step.create-variant.show-me.7',
         },
         {
           kind: 'action',
-          targets: [{anchor: 'create-variant-confirm'}],
+          targets: [
+            {anchor: 'create-variant-confirm'},
+            {selector: '[data-testid="create-variant-confirm"]'},
+          ],
           text: 'tours.getting-started-variants.step.create-variant.show-me.8',
         },
       ],
