@@ -51,11 +51,11 @@ export function TestsView({workspace}: {workspace: Workspace}) {
 
   const columns: Column[] = [
     {key: 'test', title: 'Test'},
-    {key: 'arms', title: 'Arms', width: 280},
-    {key: 'status', title: 'Status', width: 130},
-    {key: 'ends', title: 'Ends', width: 170},
-    {key: 'results', title: 'Results', width: 150},
-    {key: 'open', title: '', width: 160, align: 'end'},
+    {key: 'arms', title: 'Arms', width: 230},
+    {key: 'status', title: 'Status', width: 140},
+    {key: 'ends', title: 'Ends', width: 140},
+    {key: 'results', title: 'Results', width: 140},
+    {key: 'open', title: '', width: 150, align: 'end'},
   ]
   const rows = tests.map((test) => ({
     ...test,
