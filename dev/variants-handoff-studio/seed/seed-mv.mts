@@ -15,6 +15,7 @@
 import {readFileSync} from 'node:fs'
 import {homedir} from 'node:os'
 import {join} from 'node:path'
+
 import {createClient, type SanityClient} from '@sanity/client'
 
 import {
@@ -27,7 +28,8 @@ import {
 
 const projectId = 'ppsg7ml5'
 const dataset = 'tooling-enterprise'
-if (dataset !== 'tooling-enterprise') throw new Error('refusing to write outside tooling-enterprise')
+if (dataset !== 'tooling-enterprise')
+  throw new Error('refusing to write outside tooling-enterprise')
 
 const execute = process.argv.includes('--execute')
 const withReleases = process.argv.includes('--releases')
@@ -38,9 +40,19 @@ console.warn = (...args: unknown[]) => {
   warn(...args)
 }
 
-const token = JSON.parse(readFileSync(join(homedir(), '.config', 'sanity', 'config.json'), 'utf8')).authToken
-if (typeof token !== 'string' || !token) throw new Error('No Sanity CLI authToken; run `sanity login`')
-const x: SanityClient = createClient({projectId, dataset, apiVersion: 'X', useCdn: false, token, perspective: 'raw'})
+const token = JSON.parse(
+  readFileSync(join(homedir(), '.config', 'sanity', 'config.json'), 'utf8'),
+).authToken
+if (typeof token !== 'string' || !token)
+  throw new Error('No Sanity CLI authToken; run `sanity login`')
+const x: SanityClient = createClient({
+  projectId,
+  dataset,
+  apiVersion: 'X',
+  useCdn: false,
+  token,
+  perspective: 'raw',
+})
 
 const log = (...a: unknown[]) => console.log(execute ? '' : '[dry]', ...a)
 const errBody = (e: unknown) => {
@@ -57,15 +69,19 @@ const act = async (action: Record<string, unknown> | Record<string, unknown>[], 
 // published by this seed, and a description saying they only mirror membership.
 const MIRROR = 'Mirror of the Releases mock (tooling studio); membership only.'
 const RELEASES: Record<string, {title: string; releaseType: 'undecided'; description: string}> = {
-  rLoyalEarly: {title: 'Winter gifts · early access for loyal customers', releaseType: 'undecided', description: MIRROR},
+  rLoyalEarly: {
+    title: 'Winter gifts · early access for loyal customers',
+    releaseType: 'undecided',
+    description: MIRROR,
+  },
   rGermanLaunch: {title: 'German launch', releaseType: 'undecided', description: MIRROR},
 }
 
 // ------------------------------------------------------------------ 1 + 2 · definitions
 async function seedDefinitions() {
-  const stored = await x.fetch<{_id: string; priority?: number; metadata?: {title?: string; type?: string}}[]>(
-    `*[_type == "system.variant"]{_id, priority, metadata}`,
-  )
+  const stored = await x.fetch<
+    {_id: string; priority?: number; metadata?: {title?: string; type?: string}}[]
+  >(`*[_type == "system.variant"]{_id, priority, metadata}`)
   const have = new Map(stored.map((d) => [bare(d._id), d]))
   const wanted = [
     ...definitionsFor('enterprise').map((d) => ({
@@ -74,6 +90,12 @@ async function seedDefinitions() {
       type: d.dimension as string,
       conditions: {[d.dimension]: d.value},
       priority: d.priority,
+      // Markets (spec v0.4): a country carries its ISO code; a group (M2b) carries its member countries.
+      extra: d.members
+        ? {level: 'group', members: d.members}
+        : d.dimension === 'market'
+          ? {level: 'country', iso: d.iso}
+          : {},
     })),
     ...carrierDefinitions('enterprise'),
   ]
@@ -81,8 +103,12 @@ async function seedDefinitions() {
   // 'de-AT'}) is accepted by the action but stored as an object, which core and the tools' GROQ do not read (10 Dec).
   const conditionList = (c: Record<string, string>) =>
     Object.entries(c).map(([name, value]) => ({_type: 'condition', name, value}))
-  const stored2 = await x.fetch<{_id: string; conditions?: unknown}[]>(`*[_type == "system.variant"]{_id, conditions}`)
-  const asObject = new Set(stored2.filter((d) => d.conditions && !Array.isArray(d.conditions)).map((d) => bare(d._id)))
+  const stored2 = await x.fetch<{_id: string; conditions?: unknown}[]>(
+    `*[_type == "system.variant"]{_id, conditions}`,
+  )
+  const asObject = new Set(
+    stored2.filter((d) => d.conditions && !Array.isArray(d.conditions)).map((d) => bare(d._id)),
+  )
   let created = 0
   let edited = 0
   for (const d of wanted) {
@@ -95,7 +121,7 @@ async function seedDefinitions() {
           variantId: d.id,
           conditions: conditionList(d.conditions),
           priority: d.priority,
-          metadata: {title: d.title, type: d.type},
+          metadata: {title: d.title, type: d.type, ...('extra' in d ? d.extra : {})},
         },
         'definition',
       )
@@ -111,13 +137,43 @@ async function seedDefinitions() {
         'definition',
       )
       edited++
-    } else if (current.metadata?.type !== d.type || current.metadata?.title !== d.title || current.priority !== d.priority) {
+    } else if (
+      'extra' in d &&
+      Object.keys(d.extra).length &&
+      JSON.stringify(
+        Object.fromEntries(
+          Object.keys(d.extra).map((k) => [
+            k,
+            (current.metadata as Record<string, unknown> | undefined)?.[k],
+          ]),
+        ),
+      ) !== JSON.stringify(d.extra)
+    ) {
+      log('set market level', d.id, JSON.stringify(d.extra))
+      await act(
+        {
+          actionType: 'sanity.action.variant.definition.edit',
+          variantId: d.id,
+          patch: {
+            set: Object.fromEntries(Object.entries(d.extra).map(([k, v]) => [`metadata.${k}`, v])),
+          },
+        },
+        'definition',
+      )
+      edited++
+    } else if (
+      current.metadata?.type !== d.type ||
+      current.metadata?.title !== d.title ||
+      current.priority !== d.priority
+    ) {
       log('edit definition', d.id, `type ${current.metadata?.type ?? '(none)'} → ${d.type}`)
       await act(
         {
           actionType: 'sanity.action.variant.definition.edit',
           variantId: d.id,
-          patch: {set: {'metadata.type': d.type, 'metadata.title': d.title, priority: d.priority}},
+          patch: {
+            set: {'metadata.type': d.type, 'metadata.title': d.title, 'priority': d.priority},
+          },
         },
         'definition',
       )
@@ -128,7 +184,8 @@ async function seedDefinitions() {
 }
 
 // ------------------------------------------------------------------ 3 · versions
-const releaseExists = async (id: string) => Boolean(await x.fetch(`count(*[_id == $id]) > 0`, {id: `_.releases.${id}`}))
+const releaseExists = async (id: string) =>
+  Boolean(await x.fetch(`count(*[_id == $id]) > 0`, {id: `_.releases.${id}`}))
 
 async function ensureRelease(id: string) {
   if (await releaseExists(id)) return true
@@ -173,15 +230,28 @@ async function seedVersions() {
       continue
     }
     if (bundleId !== 'drafts' && !(await ensureRelease(bundleId))) {
-      skipped.push(`${label}: release ${bundleId} is not in the Lake (pass --releases after Seven's OK)`)
+      skipped.push(
+        `${label}: release ${bundleId} is not in the Lake (pass --releases after Seven's OK)`,
+      )
       continue
     }
     const document = {...(await baseOf(v.book)), ...v.content}
     const actions: Record<string, unknown>[] = [
-      {actionType: 'sanity.action.document.variant.create', publishedId: v.book, variantId, bundleId, document},
+      {
+        actionType: 'sanity.action.document.variant.create',
+        publishedId: v.book,
+        variantId,
+        bundleId,
+        document,
+      },
     ]
     if (v.state.kind === 'published') {
-      actions.push({actionType: 'sanity.action.document.variant.publish', publishedId: v.book, variantId, bundleId})
+      actions.push({
+        actionType: 'sanity.action.document.variant.publish',
+        publishedId: v.book,
+        variantId,
+        bundleId,
+      })
     }
     log('create', label)
     try {

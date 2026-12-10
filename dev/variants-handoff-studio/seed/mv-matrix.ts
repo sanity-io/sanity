@@ -32,6 +32,10 @@ export interface MatrixDefinition {
   plans: Plan[]
   /** Not in the Lake yet (mock only until the MV-D reseed writes it). Same meaning as the mock contract's mockOnly. */
   mockOnly?: boolean
+  /** Markets only: the country's ISO 3166-1 code (spec v0.4 M3: a reader arrives with a country code). */
+  iso?: string
+  /** Market groups only (spec v0.4 M2b): the member countries' ISO codes. A group is its own value, e.g. 'dach'. */
+  members?: string[]
 }
 
 /** Source locale of every book. Not a definition: the base document is the source. */
@@ -86,6 +90,7 @@ export const DEFINITIONS: MatrixDefinition[] = [
     title: 'Germany',
     dimension: 'market',
     value: 'germany',
+    iso: 'DE',
     priority: 90,
     plans: ['enterprise'],
   },
@@ -94,15 +99,16 @@ export const DEFINITIONS: MatrixDefinition[] = [
     title: 'Austria',
     dimension: 'market',
     value: 'austria',
+    iso: 'AT',
     priority: 90,
     plans: ['enterprise'],
-    mockOnly: true,
   },
   {
     id: 'mkt-france',
     title: 'France',
     dimension: 'market',
     value: 'france',
+    iso: 'FR',
     priority: 90,
     plans: ['enterprise'],
   },
@@ -111,6 +117,18 @@ export const DEFINITIONS: MatrixDefinition[] = [
     title: 'United Kingdom',
     dimension: 'market',
     value: 'united-kingdom',
+    iso: 'GB',
+    priority: 90,
+    plans: ['enterprise'],
+  },
+  // A market group (spec v0.4 M2b): its own value with member countries. Narrowest market is a tiebreak after
+  // specificity (M4, Faheem 10 Dec): Germany beats DACH only when the sets are equally specific.
+  {
+    id: 'mkt-dach',
+    title: 'DACH',
+    dimension: 'market',
+    value: 'dach',
+    members: ['AT', 'CH', 'DE'],
     priority: 90,
     plans: ['enterprise'],
   },
@@ -122,7 +140,6 @@ export const DEFINITIONS: MatrixDefinition[] = [
     value: 'winter-gifts',
     priority: 60,
     plans: ['enterprise'],
-    mockOnly: true,
   },
   {
     id: 'cmp-black-friday',
@@ -148,7 +165,6 @@ export const DEFINITIONS: MatrixDefinition[] = [
     value: 'blurb-a',
     priority: 50,
     plans: ['enterprise'],
-    mockOnly: true,
   },
   {
     id: 'exp-blurb-b',
@@ -157,7 +173,6 @@ export const DEFINITIONS: MatrixDefinition[] = [
     value: 'blurb-b',
     priority: 50,
     plans: ['enterprise'],
-    mockOnly: true,
   },
   // Audiences (Personalization). Equal priority on purpose: ties between audiences are decided by the lane key (C11).
   {
@@ -659,6 +674,54 @@ export const CASES: MatrixCase[] = [
     ],
   },
   {
+    id: 'C12',
+    title: 'A market group beside a country (narrowest market as a tiebreak)',
+    why: 'The German edition has a DACH-wide shipping line, a Germany line from C3, and a DACH line for loyal customers.',
+    plan: 'enterprise',
+    seed: true,
+    versions: [
+      {
+        book: 'book-field-guide',
+        set: ['mkt-dach', 'loc-de-de'],
+        state: pub,
+        content: {
+          title: 'Ein Feldführer für die kleinen Stunden',
+          promo: 'Versand in Deutschland, Österreich und der Schweiz.',
+        },
+      },
+      {
+        book: 'book-field-guide',
+        set: ['mkt-dach', 'loc-de-de', 'aud-loyal-customers'],
+        state: pub,
+        content: {
+          title: 'Ein Feldführer für die kleinen Stunden',
+          promo: 'Für Stammkunden in DACH: Lesezeichen gratis.',
+        },
+      },
+    ],
+    observe: [
+      {
+        view: 'Personalization › What an audience sees (de-DE, a reader in Germany)',
+        expect:
+          'Germany + de-DE (C3) beats DACH + de-DE: equally specific, and Germany is the narrower market. The why line says "It is in a narrower market (Germany, not DACH)."',
+      },
+      {
+        view: 'Personalization › What an audience sees (Loyal customers, de-DE, a reader in Germany)',
+        expect:
+          'DACH + de-DE + Loyal customers beats Germany + de-DE: more specific (3 against 2). Specificity comes first.',
+      },
+      {
+        view: 'Personalization › What an audience sees (de-DE, a reader in Switzerland)',
+        expect:
+          'DACH + de-DE is served: Switzerland is a member of DACH and has no country version.',
+      },
+      {
+        view: 'Localization › Translation coverage',
+        expect: 'A Field Guide still counts once toward de-DE (a market set is coverage, L5).',
+      },
+    ],
+  },
+  {
     id: 'G1',
     title: 'Growth: locales only, and over the limit',
     why: 'Growth has 5 locales and no other dimension, so no sets exist. /growth-base shares the dataset with a 3-locale limit.',
@@ -725,10 +788,9 @@ export const seededVersions = (plan: Plan = 'enterprise'): Array<MatrixVersion &
   )
 
 /** Definitions a workspace's dataset (and mock) holds. de-AT is mock-only on Enterprise until the reseed. */
+// Every definition is in the Lake since the MV-D reseed (e67352f08a), so none is mock only. mkt-dach waits for the next run.
 export const definitionsFor = (plan: Plan): MatrixDefinition[] =>
-  DEFINITIONS.filter((d) => d.plans.includes(plan)).map((d) =>
-    plan === 'enterprise' && d.id === 'loc-de-at' ? {...d, mockOnly: true} : d,
-  )
+  DEFINITIONS.filter((d) => d.plans.includes(plan))
 
 /** A version in the mock contract's terms: hasPublished / hasDraft / release, from the matrix state. */
 export function laneStateOf(v: MatrixVersion): {
