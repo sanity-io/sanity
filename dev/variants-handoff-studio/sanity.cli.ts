@@ -18,7 +18,7 @@ export default defineCliConfig({
   // SANITY_STUDIO_REVIEW_SIDE=before with REVIEW_DEPLOY=1 deploys the before build, main only (variants-open-beta-before.sanity.studio).
   deployment: process.env.REVIEW_DEPLOY
     ? process.env.SANITY_STUDIO_REVIEW_SIDE === 'before'
-      ? {appId: 'riy9xe7cnzuc2mp26w0lx9gq', autoUpdates: false}
+      ? {appId: process.env.REVIEW_BEFORE_APP_ID, autoUpdates: false}
       : process.env.SANITY_STUDIO_REVIEW_KIND === 'v7'
         ? {appId: 'nwnh4iv4emmhxp97hnog7njq', autoUpdates: false}
         : {appId: 'cliqa8w9wb51jkhh40brwfzw', autoUpdates: false}
