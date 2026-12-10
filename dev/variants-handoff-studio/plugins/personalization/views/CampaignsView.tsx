@@ -30,7 +30,13 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
 })
 const formatDate = (iso?: string) => (iso ? dateFormat.format(new Date(iso)) : '—')
 const shortFormat = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short'})
-const formatShort = (iso?: string) => (iso ? shortFormat.format(new Date(iso)) : '—')
+/** Day and month; the year too when it is not the clock's year, so a date a year out can't read as this one. */
+const formatShort = (iso: string | undefined, clockIso: string) =>
+  iso
+    ? new Date(iso).getUTCFullYear() === new Date(clockIso).getUTCFullYear()
+      ? shortFormat.format(new Date(iso))
+      : dateFormat.format(new Date(iso))
+    : '—'
 
 type Window = ReturnType<typeof windowsFor>[number]
 
@@ -146,7 +152,7 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
             case 'window':
               return lead ? (
                 <TwoLine
-                  title={`${formatShort(lead.start)} – ${lead.end ? formatShort(lead.end) : 'no end set'}`}
+                  title={`${formatShort(lead.start, clock)} – ${lead.end ? formatShort(lead.end, clock) : 'no end set'}`}
                   subtitle={
                     others.length > 0
                       ? others
