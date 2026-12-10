@@ -1,0 +1,135 @@
+// The mock Content Lake for releases: it keeps release objects in this browser (localStorage), per workspace,
+// because the new fields and states do not exist in Content Lake yet. Same shape as ../fieldSync/mockLake.ts:
+// injectable storage, subscribe + getVersion for useSyncExternalStore. Swap it for the real actions later; the
+// callers only use the functions below.
+//
+// Faked here, and how:
+//  - The server's timers. A simulated clock (`setNow`) runs `tick`, which moves armed → live → ended (and
+//    recurring campaigns to next year). The UI labels the clock as a prototype control.
+//  - Content. Releases point at lanes from a fixture index (fixtures.ts), not at the dataset's documents.
+//  - Gates read the index's validation and stage fields; the real gates query validation and Workflows.
+import {
+  type Actor,
+  apply,
+  campaignWindows,
+  isReleaseError,
+  type LaneEntry,
+  type Release,
+  type ReleaseAction,
+  type ReleaseError,
+  testEndDate,
+  tick,
+  type VariantDefinition,
+  type World,
+} from './contract'
+import {definitionsFor, indexFor, MOCK_NOW, releasesFor, type Workspace} from './fixtures'
+
+const KEY = (ws: Workspace) => `variants-tooling:releases:v1:${ws}`
+
+interface Store {
+  now: string
+  releases: Release[]
+}
+
+/** Storage is injectable so check.mts runs in Node. */
+export interface Storage {
+  getItem(key: string): string | null
+  setItem(key: string, value: string): void
+}
+
+const memory = (): Storage => {
+  const map = new Map<string, string>()
+  return {getItem: (k) => map.get(k) ?? null, setItem: (k, v) => void map.set(k, v)}
+}
+
+let storage: Storage = typeof localStorage === 'undefined' ? memory() : localStorage
+const stores = new Map<Workspace, Store>()
+const listeners = new Set<() => void>()
+let version = 0
+
+function seed(ws: Workspace): Store {
+  return {now: MOCK_NOW, releases: releasesFor(ws)}
+}
+
+function store(ws: Workspace): Store {
+  let s = stores.get(ws)
+  if (!s) {
+    try {
+      const raw = storage.getItem(KEY(ws))
+      s = raw ? (JSON.parse(raw) as Store) : seed(ws)
+    } catch {
+      s = seed(ws)
+    }
+    stores.set(ws, s)
+  }
+  return s
+}
+
+function save(ws: Workspace, s: Store) {
+  stores.set(ws, s)
+  storage.setItem(KEY(ws), JSON.stringify(s))
+  version++
+  listeners.forEach((l) => l())
+}
+
+export function setStorage(next: Storage) {
+  storage = next
+  stores.clear()
+}
+
+export const subscribe = (listener: () => void) => {
+  listeners.add(listener)
+  return () => void listeners.delete(listener)
+}
+/** Changes on every write: a snapshot key for useSyncExternalStore. */
+export const getVersion = () => version
+
+// --- Reads ----------------------------------------------------------------------------------------------------
+
+export const now = (ws: Workspace) => store(ws).now
+export const listReleases = (ws: Workspace): Release[] => store(ws).releases
+export const getRelease = (ws: Workspace, id: string): Release | undefined =>
+  store(ws).releases.find((r) => r._id === id || r._id === `_.releases.${id}`)
+export const laneIndex = (ws: Workspace): LaneEntry[] => indexFor(ws)
+export const definitions = (ws: Workspace): VariantDefinition[] => definitionsFor(ws)
+export const world = (ws: Workspace): World => ({releases: store(ws).releases, index: indexFor(ws)})
+
+/** X-T1/X-T3: every test, with its end date read from its release (D2). */
+export function listTests(ws: Workspace) {
+  return store(ws)
+    .releases.filter((r) => r.metadata.behaviour === 'experiment')
+    .map((r) => ({release: r, end: testEndDate(r), arms: r.metadata.experiment?.arms ?? []}))
+}
+
+/** P-T3: campaign windows for a campaign value. */
+export const windowsFor = (ws: Workspace, campaign: string) =>
+  campaignWindows(store(ws).releases, campaign)
+
+// --- Writes ---------------------------------------------------------------------------------------------------
+
+const studioUser: Actor = {kind: 'user', id: 'me'}
+
+/** Run one action. Returns the error when the rules refuse it; nothing is written then. */
+export function dispatch(
+  ws: Workspace,
+  action: ReleaseAction,
+  by: Actor = studioUser,
+): ReleaseError | undefined {
+  const s = store(ws)
+  const result = apply({releases: s.releases, index: indexFor(ws)}, action, {now: s.now, by})
+  if (isReleaseError(result)) return result
+  save(ws, {...s, releases: result.releases})
+  return undefined
+}
+
+/** Prototype control: move the simulated clock. The server timers run on the way. */
+export function setNow(ws: Workspace, iso: string) {
+  const s = store(ws)
+  const moved = tick({releases: s.releases, index: indexFor(ws)}, iso)
+  save(ws, {now: iso, releases: moved.releases})
+}
+
+/** Prototype control: back to the fixtures. */
+export function reset(ws: Workspace) {
+  save(ws, seed(ws))
+}

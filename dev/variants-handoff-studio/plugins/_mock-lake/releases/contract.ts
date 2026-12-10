@@ -1,0 +1,1064 @@
+// Releases: the mock API contract for the tooling branch. Owned by the Content Releases agent; read by the
+// Localization and Personalization tools. Pure types and pure functions, no React and no `sanity` import, so
+// check.mts can load it in Node.
+//
+// The model is docs/initiatives/content-releases/RELEASE-OBJECT-MODEL.md, option R-D (Faheem, 10 Dec 2026:
+// "A, go ahead"). Releases are "one more dimension" in this sense:
+//  - The CONTENT of a campaign is a variant on the `campaign` dimension (`{campaign: 'halloween'}`). It is an
+//    ordinary variant: same definitions, inventory, compare and field sync as locale or audience.
+//  - The release is its own object. It holds no content. It says WHEN a lane is served (window), HOW
+//    (behaviour: flip, merge, publishNow, experiment), WHAT must pass first (gates) and WHO runs it (owner).
+//  - A test is a release with kind `experiment`. Its end date is stored on the release and shown, read only,
+//    on the test (D2, 12 Nov).
+//
+// Everything here is a PROPOSAL. Nothing past `today` exists in Content Lake. FIELD_STATUS says, per field,
+// what is shipped and what needs new work, so no screen presents mock behaviour as shipped.
+
+// --- Status labels (RELEASE-OBJECT-MODEL.md, "Labels used throughout") -------------------------------------
+
+/** today: shipped. OB: open-beta Variants. GA: Variants GA (multivariate, typed). new: this initiative. CL: needs Content Lake. */
+export type Status = 'today' | 'OB' | 'GA' | 'new' | 'CL' | 'new · CL'
+
+// --- Kinds and behaviours (§2.2, §2.3) ---------------------------------------------------------------------
+
+export type ReleaseKind = 'campaign' | 'recurring' | 'launch' | 'bundle' | 'experiment'
+export type Behaviour = 'flip' | 'merge' | 'publishNow' | 'experiment'
+
+/** The kind sets the behaviour. Only a developer can override it (§2.1), so the mock never does. */
+export const KIND_BEHAVIOUR: Record<ReleaseKind, Behaviour> = {
+  campaign: 'flip',
+  recurring: 'flip',
+  launch: 'merge',
+  bundle: 'publishNow',
+  experiment: 'experiment',
+}
+
+export const KIND_WORDS: Record<ReleaseKind, {label: string; help: string}> = {
+  campaign: {
+    label: 'Campaign',
+    help: 'Show a variant for a while, then go back to Default. Default keeps moving.',
+  },
+  recurring: {label: 'Recurring campaign', help: 'A campaign that runs again every year.'},
+  launch: {label: 'Launch', help: 'At a time, the prepared content becomes the new Default.'},
+  bundle: {label: 'Bundle', help: 'Publish a set of drafts together, now or at a time.'},
+  experiment: {
+    label: 'Test',
+    help: 'Serve the arms for a while. Default is the control. Then pick a winner.',
+  },
+}
+
+/** Today's `metadata.releaseType` read as a kind (§6). No data is rewritten. Old releases never get flip. */
+export const LEGACY_KIND: Record<'asap' | 'scheduled' | 'undecided', ReleaseKind> = {
+  asap: 'bundle',
+  scheduled: 'bundle',
+  undecided: 'bundle',
+}
+
+// --- States (§2.5) ------------------------------------------------------------------------------------------
+
+/** Editor names. GRADIENT_STATE gives the name gradient uses today; `null` means a new state [CL]. */
+export type ReleaseState =
+  | 'planning'
+  | 'armed'
+  | 'live'
+  | 'ended'
+  | 'settling'
+  | 'settled'
+  | 'archived'
+
+export const GRADIENT_STATE: Record<ReleaseState, string | null> = {
+  planning: 'active',
+  armed: 'scheduled',
+  live: null,
+  ended: null,
+  settling: 'publishing',
+  settled: 'published',
+  archived: 'archived',
+}
+
+export const STATE_WORDS: Record<ReleaseState, string> = {
+  planning: 'Planning',
+  armed: 'Scheduled',
+  live: 'Live',
+  ended: 'Ended',
+  settling: 'Publishing',
+  settled: 'Done',
+  archived: 'Archived',
+}
+
+// --- The release object (§2.1) -------------------------------------------------------------------------------
+
+/** A lane is Default's draft (`default`) or a variant, by variant id (`cmp-halloween`, `loc-de-de`). */
+export type Lane = 'default' | string
+
+/**
+ * A member points at a lane of one document group. It holds no content.
+ * `mode` is for `default` lanes only: `reference` includes the current draft (B-1), `isolated` prepares a
+ * separate copy (B-2, today's `versions.<rId>.<id>`). Isolation is the editor's choice per member (§3 #2).
+ */
+export interface Member {
+  group: string
+  lane: Lane
+  mode?: 'reference' | 'isolated'
+}
+
+export interface Criteria {
+  /** Every dimension value must match, e.g. `{campaign: 'halloween'}` or `{campaign: 'christmas', audience: 'loyal-customers'}` [GA]. */
+  dimension?: Record<string, string>
+  schemaTypes?: string[]
+}
+
+export type GateKind =
+  | 'validation'
+  | 'workflowStage'
+  | 'approval'
+  | 'refIntegrity'
+  | 'publishedVariant'
+
+/** A gate queries its state; it stores none (I8). `required` gates block Schedule; the rest warn. */
+export interface Gate {
+  kind: GateKind
+  required: boolean
+}
+
+export const GATE_WORDS: Record<GateKind, string> = {
+  validation: 'Validation passes',
+  workflowStage: 'Every member is Approved (read from Workflows)',
+  approval: 'The owner approved',
+  refIntegrity: 'References stay inside this release or Default',
+  publishedVariant: 'Every member has a published version in its lane',
+}
+
+export interface Experiment {
+  /** The platform that assigns visitors to arms. Results come from it, as a link-out until partners confirm. */
+  provider: 'vercel-flags' | 'launchdarkly' | 'statsig' | 'growthbook' | 'posthog' | 'amplitude'
+  testKey: string
+  /** Variant ids. Default is the control: given, not chosen, so it is never listed here. */
+  arms: string[]
+  winnerRule: 'manual' | 'fromPlatform'
+  /** Set by Pick winner. `default` means the control won and nothing merges. */
+  winner?: string
+}
+
+export interface Release {
+  /** `_.releases.<rId>`, one id space for old and new releases. */
+  _id: string
+  /** Old-model releases (`versions.<rId>.*`) keep working; they list next to new ones and never get flip. */
+  model: 'object' | 'legacy'
+  /** Present on legacy releases only: today's field, read into `kind` by LEGACY_KIND. */
+  releaseType?: 'asap' | 'scheduled' | 'undecided'
+  state: ReleaseState
+  /** Server-set when armed. Never sent by a client. */
+  startAt?: string
+  /** Server-set when armed, from `intendedEndAt`. The second timer [CL]. */
+  endAt?: string
+  metadata: {
+    title: string
+    description?: string
+    releaseKind: ReleaseKind
+    behaviour: Behaviour
+    /** Whoever runs the campaign owns the release. Editors own their documents. */
+    owner: {kind: 'user' | 'team'; id: string; name: string}
+    /** The editor's intent, edited freely while planning. */
+    intendedStartAt?: string
+    intendedEndAt?: string
+    recurrence?: {every: 'year'; until?: string}
+    /** Merge-based windows only. A flip needs no revert. */
+    onEnd?: 'restore' | 'retract' | 'keep'
+    experiment?: Experiment
+    gates: Gate[]
+    windowLock?: 'open' | 'lock'
+    /** Jordan's custom metadata for the v6 drop, carried as is. */
+    custom?: Record<string, unknown>
+  }
+  membership: {
+    explicit: Member[]
+    criteria?: Criteria
+    /** The criteria result frozen at arm (I5). Members that match later show as "joined after scheduling". */
+    frozen?: Member[]
+  }
+  /** Audit trail, newest last. Every action writes one line, with who or what did it. */
+  log: {at: string; by: Actor; text: string}[]
+}
+
+export type Actor = {kind: 'user' | 'agent' | 'api' | 'system'; id: string}
+
+/** Where each field stands today. Screens that show a field can show its status next to it. */
+export const FIELD_STATUS: Record<string, Status> = {
+  '_id': 'today',
+  'metadata.title': 'today',
+  'metadata.description': 'today',
+  'metadata.releaseKind': 'new',
+  'metadata.behaviour': 'new',
+  'metadata.owner': 'new',
+  'metadata.intendedStartAt': 'today',
+  'startAt': 'today',
+  'metadata.intendedEndAt': 'new',
+  'endAt': 'new · CL',
+  'metadata.recurrence': 'new',
+  'metadata.onEnd': 'new',
+  'metadata.experiment': 'new',
+  'metadata.gates': 'new',
+  'metadata.windowLock': 'new · CL',
+  'metadata.custom': 'OB',
+  'membership.explicit': 'today',
+  'membership.criteria': 'new',
+  'membership.frozen': 'new',
+  'state': 'today',
+  'state.live': 'new · CL',
+  'state.ended': 'new · CL',
+  'lane.campaign': 'GA',
+  'criteria.composed': 'GA',
+}
+
+// --- What a release needs to know about content --------------------------------------------------------------
+
+/**
+ * One version a release can point at: a variant lane of one document group, or a group's Default draft.
+ * The mock Lake keeps a fixture index of these; in the real studio they come from the variant documents.
+ */
+export interface LaneEntry {
+  group: string
+  title: string
+  schemaType: string
+  lane: Lane
+  /** The variant's conditions, `{}` for Default. */
+  conditions: Record<string, string>
+  hasPublished: boolean
+  hasDraft: boolean
+  validation: 'ok' | 'error'
+  stage?: 'Drafting' | 'In review' | 'Legal' | 'Approved'
+  /** True when the variant definition is not in the dataset yet and only exists in this mock. */
+  mockOnly?: boolean
+}
+
+export interface VariantDefinition {
+  id: string
+  title: string
+  conditions: Record<string, string>
+  priority: number
+  mockOnly?: boolean
+}
+
+// --- The actions ----------------------------------------------------------------------------------------------
+
+/**
+ * Named the way Content Lake names actions. Everything the Studio UI can do, the API can do (I9).
+ * `create` and `edit` take metadata only; `startAt`, `endAt` and `state` are never client-set.
+ */
+export type ReleaseAction =
+  | {
+      type: 'sanity.action.release.create'
+      releaseId: string
+      metadata: Release['metadata']
+      criteria?: Criteria
+    }
+  | {
+      type: 'sanity.action.release.edit'
+      releaseId: string
+      patch: Partial<Release['metadata']>
+      criteria?: Criteria | null
+    }
+  | {type: 'sanity.action.release.member.add'; releaseId: string; members: Member[]}
+  | {
+      type: 'sanity.action.release.member.remove'
+      releaseId: string
+      members: Pick<Member, 'group' | 'lane'>[]
+    }
+  /** Schedule. Required gates must pass. Freezes membership and sets the timers. */
+  | {type: 'sanity.action.release.schedule'; releaseId: string}
+  | {type: 'sanity.action.release.unschedule'; releaseId: string}
+  /** Publish now: planning → settling → settled, for merge and publishNow. */
+  | {type: 'sanity.action.release.publish'; releaseId: string}
+  /** End now (flip, experiment). There is no Pause: pause = end now, then schedule again. */
+  | {type: 'sanity.action.release.end'; releaseId: string}
+  /** Flip → merge: the campaign content becomes Default. Not reversible. */
+  | {type: 'sanity.action.release.makePermanent'; releaseId: string}
+  /** Experiment, after it ended. `arm: 'default'` keeps Default and merges nothing. */
+  | {type: 'sanity.action.release.pickWinner'; releaseId: string; arm: string}
+  /** Ended → scheduled again with a new window (recurring, or a paused campaign). */
+  | {
+      type: 'sanity.action.release.runAgain'
+      releaseId: string
+      intendedStartAt: string
+      intendedEndAt?: string
+    }
+  | {type: 'sanity.action.release.archive'; releaseId: string}
+  | {type: 'sanity.action.release.unarchive'; releaseId: string}
+
+export type ReleaseError =
+  | {code: 'notFound'; releaseId: string}
+  | {code: 'exists'; releaseId: string}
+  | {
+      code: 'notAllowed'
+      releaseId: string
+      from: ReleaseState
+      action: ReleaseAction['type']
+      hint: string
+    }
+  | {
+      code: 'legacyRelease'
+      releaseId: string
+      hint: 'old-model releases keep today’s actions; flip, end and pick winner are new-model only'
+    }
+  | {code: 'gatesBlock'; releaseId: string; failing: GateResult[]}
+  | {code: 'windowInvalid'; releaseId: string; hint: string}
+  | {code: 'doubleLive'; releaseId: string; other: string; group: string; lane: Lane}
+  | {
+      code: 'armsLocked'
+      releaseId: string
+      hint: 'a scheduled or live test cannot change its arms; end it first'
+    }
+  | {code: 'membershipFrozen'; releaseId: string; hint: 'unschedule to change members'}
+  | {code: 'notAnArm'; releaseId: string; arm: string}
+  | {code: 'kindLocked'; releaseId: string; hint: 'the kind is fixed once the release is scheduled'}
+
+export const isReleaseError = (x: unknown): x is ReleaseError =>
+  typeof x === 'object' && x !== null && 'code' in x
+
+// --- Transitions (§2.5) -----------------------------------------------------------------------------------------
+
+export interface Transition {
+  action: ReleaseAction['type'] | 'timer.start' | 'timer.end' | 'system.settled'
+  from: ReleaseState[]
+  to: ReleaseState
+  label: string
+  who: 'owner' | 'system'
+  behaviours: Behaviour[]
+  reversible: boolean
+  status: Status
+}
+
+const ALL: Behaviour[] = ['flip', 'merge', 'publishNow', 'experiment']
+
+export const TRANSITIONS: Transition[] = [
+  {
+    action: 'sanity.action.release.schedule',
+    from: ['planning'],
+    to: 'armed',
+    label: 'Schedule',
+    who: 'owner',
+    behaviours: ALL,
+    reversible: true,
+    status: 'today',
+  },
+  {
+    action: 'sanity.action.release.unschedule',
+    from: ['armed'],
+    to: 'planning',
+    label: 'Unschedule',
+    who: 'owner',
+    behaviours: ALL,
+    reversible: true,
+    status: 'today',
+  },
+  {
+    action: 'timer.start',
+    from: ['armed'],
+    to: 'live',
+    label: 'Start time reached',
+    who: 'system',
+    behaviours: ['flip', 'experiment'],
+    reversible: true,
+    status: 'new · CL',
+  },
+  {
+    action: 'timer.start',
+    from: ['armed'],
+    to: 'settling',
+    label: 'Start time reached',
+    who: 'system',
+    behaviours: ['merge', 'publishNow'],
+    reversible: false,
+    status: 'today',
+  },
+  {
+    action: 'sanity.action.release.publish',
+    from: ['planning'],
+    to: 'settling',
+    label: 'Publish now',
+    who: 'owner',
+    behaviours: ['merge', 'publishNow'],
+    reversible: false,
+    status: 'today',
+  },
+  {
+    action: 'sanity.action.release.end',
+    from: ['live'],
+    to: 'ended',
+    label: 'End now',
+    who: 'owner',
+    behaviours: ['flip', 'experiment'],
+    reversible: true,
+    status: 'new · CL',
+  },
+  {
+    action: 'timer.end',
+    from: ['live'],
+    to: 'ended',
+    label: 'End time reached',
+    who: 'system',
+    behaviours: ['flip', 'experiment'],
+    reversible: true,
+    status: 'new · CL',
+  },
+  {
+    action: 'sanity.action.release.makePermanent',
+    from: ['live', 'ended'],
+    to: 'settling',
+    label: 'Make permanent',
+    who: 'owner',
+    behaviours: ['flip'],
+    reversible: false,
+    status: 'new',
+  },
+  {
+    action: 'sanity.action.release.pickWinner',
+    from: ['ended'],
+    to: 'settling',
+    label: 'Pick winner',
+    who: 'owner',
+    behaviours: ['experiment'],
+    reversible: false,
+    status: 'new',
+  },
+  {
+    action: 'system.settled',
+    from: ['settling'],
+    to: 'settled',
+    label: 'Done',
+    who: 'system',
+    behaviours: ALL,
+    reversible: false,
+    status: 'today',
+  },
+  {
+    action: 'sanity.action.release.runAgain',
+    from: ['ended'],
+    to: 'armed',
+    label: 'Run again',
+    who: 'owner',
+    behaviours: ['flip'],
+    reversible: true,
+    status: 'new',
+  },
+  {
+    action: 'sanity.action.release.archive',
+    from: ['planning', 'ended', 'settled'],
+    to: 'archived',
+    label: 'Archive',
+    who: 'owner',
+    behaviours: ALL,
+    reversible: true,
+    status: 'today',
+  },
+  {
+    action: 'sanity.action.release.unarchive',
+    from: ['archived'],
+    to: 'planning',
+    label: 'Unarchive',
+    who: 'owner',
+    behaviours: ALL,
+    reversible: true,
+    status: 'today',
+  },
+]
+
+/** Old-model releases only get today's transitions. */
+export function transitionsFor(release: Release): Transition[] {
+  return TRANSITIONS.filter(
+    (t) =>
+      t.from.includes(release.state) &&
+      t.behaviours.includes(release.metadata.behaviour) &&
+      (release.model === 'object' || t.status === 'today'),
+  )
+}
+
+// --- Membership (§2.4) ------------------------------------------------------------------------------------------
+
+const matches = (have: Record<string, string>, want: Record<string, string>) =>
+  Object.entries(want).every(([k, v]) => have[k] === v)
+
+/** Live while planning; the frozen snapshot from Schedule on. Explicit ∪ criteria, de-duplicated by {group, lane}. */
+export function resolveMembers(release: Release, index: LaneEntry[]): Member[] {
+  const fromCriteria =
+    release.membership.frozen ?? criteriaMembers(release.membership.criteria, index)
+  const seen = new Set<string>()
+  return [...release.membership.explicit, ...fromCriteria].filter((m) => {
+    const k = `${m.group}::${m.lane}`
+    if (seen.has(k)) return false
+    seen.add(k)
+    return true
+  })
+}
+
+export function criteriaMembers(criteria: Criteria | undefined, index: LaneEntry[]): Member[] {
+  if (!criteria?.dimension && !criteria?.schemaTypes) return []
+  return index
+    .filter((e) => e.lane !== 'default')
+    .filter((e) => !criteria.dimension || matches(e.conditions, criteria.dimension))
+    .filter((e) => !criteria.schemaTypes || criteria.schemaTypes.includes(e.schemaType))
+    .map((e) => ({group: e.group, lane: e.lane}))
+}
+
+/** "3 documents joined after scheduling: add?" Members the criteria match now that the frozen snapshot lacks. */
+export function joinedAfterSchedule(release: Release, index: LaneEntry[]): Member[] {
+  if (!release.membership.frozen) return []
+  const frozen = new Set(release.membership.frozen.map((m) => `${m.group}::${m.lane}`))
+  return criteriaMembers(release.membership.criteria, index).filter(
+    (m) => !frozen.has(`${m.group}::${m.lane}`),
+  )
+}
+
+// --- Gates ------------------------------------------------------------------------------------------------------
+
+export interface GateResult {
+  kind: GateKind
+  required: boolean
+  result: 'pass' | 'blocks' | 'warns'
+  /** The members that fail it, so the UI can link each one. */
+  failing: Member[]
+}
+
+const entryFor = (m: Member, index: LaneEntry[]) =>
+  index.find((e) => e.group === m.group && e.lane === m.lane)
+
+export function evaluateGates(release: Release, index: LaneEntry[]): GateResult[] {
+  const members = resolveMembers(release, index)
+  return release.metadata.gates.map((gate) => {
+    const failing = members.filter((m) => {
+      const e = entryFor(m, index)
+      if (!e) return true
+      switch (gate.kind) {
+        case 'validation':
+          return e.validation !== 'ok'
+        case 'workflowStage':
+          return e.stage !== undefined && e.stage !== 'Approved'
+        case 'publishedVariant':
+          return m.lane !== 'default' && !e.hasPublished && release.metadata.behaviour === 'flip'
+        case 'refIntegrity':
+        case 'approval':
+          return false
+      }
+    })
+    const result = failing.length === 0 ? 'pass' : gate.required ? 'blocks' : 'warns'
+    return {kind: gate.kind, required: gate.required, result, failing}
+  })
+}
+
+// --- Reading releases for other tools ----------------------------------------------------------------------------
+
+/** The window as other tools should show it: the armed timers once scheduled, the intent before. */
+export function windowOf(release: Release): {
+  start?: string
+  end?: string
+  source: 'armed' | 'intended'
+} {
+  const armed = release.state !== 'planning' && release.startAt !== undefined
+  return armed
+    ? {start: release.startAt, end: release.endAt, source: 'armed'}
+    : {
+        start: release.metadata.intendedStartAt,
+        end: release.metadata.intendedEndAt,
+        source: 'intended',
+      }
+}
+
+/**
+ * D2: a test's end date lives on its release and is shown on the test, read only.
+ * Returns undefined when the release is not an experiment or has no end yet (X2 then shows "No end date").
+ */
+export function testEndDate(
+  release: Release,
+): {at: string; source: 'armed' | 'intended'; readOnly: true} | undefined {
+  if (release.metadata.behaviour !== 'experiment') return undefined
+  const w = windowOf(release)
+  return w.end ? {at: w.end, source: w.source, readOnly: true} : undefined
+}
+
+/** X2: arms lock once a test is scheduled, and stay locked while it runs. */
+export const armsLocked = (release: Release) =>
+  release.metadata.behaviour === 'experiment' &&
+  (release.state === 'armed' || release.state === 'live')
+
+/** P3: the campaign windows for one campaign value, read from releases. There is no second clock on the variant. */
+export function campaignWindows(releases: Release[], campaign: string) {
+  return releases
+    .filter(
+      (r) =>
+        r.metadata.behaviour === 'flip' && r.membership.criteria?.dimension?.campaign === campaign,
+    )
+    .map((r) => ({releaseId: r._id, title: r.metadata.title, state: r.state, ...windowOf(r)}))
+}
+
+/** A locale launch: a bundle or launch whose members are all locale lanes ("publish these languages together"). */
+export function isLocaleLaunch(release: Release, index: LaneEntry[]): boolean {
+  const members = resolveMembers(release, index)
+  return (
+    members.length > 0 &&
+    (release.metadata.behaviour === 'publishNow' || release.metadata.behaviour === 'merge') &&
+    members.every((m) => entryFor(m, index)?.conditions.locale !== undefined)
+  )
+}
+
+// --- Serving (what a visitor gets) --------------------------------------------------------------------------------
+
+/**
+ * The conditions a live release adds to every request while it is live (ambient conditions, CL4 stepping stone).
+ * A flip on `{campaign: 'halloween'}` adds `campaign: 'halloween'`. Experiments add nothing: the platform assigns
+ * arms and the frontend sends the arm's condition.
+ */
+export function ambientConditions(releases: Release[]): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const r of releases) {
+    if (r.state !== 'live' || r.metadata.behaviour !== 'flip') continue
+    const campaign = r.membership.criteria?.dimension?.campaign
+    if (campaign) out.campaign = campaign
+  }
+  return out
+}
+
+/**
+ * Which lane of one group a request gets: the most specific matching variant, then the highest priority, else
+ * Default. A campaign lane only matches while its release is live (ambient). Mock of the resolver; the real one
+ * is in Content Lake (and data/matchCore.ts in this studio).
+ */
+export function servedLane(args: {
+  group: string
+  request: Record<string, string>
+  releases: Release[]
+  index: LaneEntry[]
+  definitions: VariantDefinition[]
+}): {lane: Lane; why: string} {
+  const conditions = {...ambientConditions(args.releases), ...args.request}
+  const candidates = args.index
+    .filter((e) => e.group === args.group && e.lane !== 'default' && e.hasPublished)
+    .filter((e) => matches(conditions, e.conditions))
+    .map((e) => ({e, def: args.definitions.find((d) => d.id === e.lane)}))
+    .sort(
+      (a, b) =>
+        Object.keys(b.e.conditions).length - Object.keys(a.e.conditions).length ||
+        (b.def?.priority ?? 0) - (a.def?.priority ?? 0),
+    )
+  const best = candidates[0]
+  if (!best) return {lane: 'default', why: 'No version matches this visitor, so Default is served.'}
+  const live = args.releases.find(
+    (r) =>
+      r.state === 'live' &&
+      r.membership.criteria?.dimension?.campaign === best.e.conditions.campaign,
+  )
+  const why = live
+    ? `${best.def?.title ?? best.e.lane} is served because "${live.metadata.title}" is live.`
+    : `${best.def?.title ?? best.e.lane} matches ${Object.entries(best.e.conditions)
+        .map(([k, v]) => `${k}: ${v}`)
+        .join(', ')}.`
+  return {lane: best.e.lane, why}
+}
+
+// --- The rules, as one pure reducer ------------------------------------------------------------------------------
+
+export interface World {
+  releases: Release[]
+  index: LaneEntry[]
+}
+
+const find = (w: World, id: string) =>
+  w.releases.find((r) => r._id === id || r._id === `_.releases.${id}`)
+
+const notAllowed = (r: Release, action: ReleaseAction['type'], hint: string): ReleaseError => ({
+  code: 'notAllowed',
+  releaseId: r._id,
+  from: r.state,
+  action,
+  hint,
+})
+
+function canTransition(r: Release, action: ReleaseAction['type']): Transition | undefined {
+  return transitionsFor(r).find((t) => t.action === action)
+}
+
+/** I7: end after start; an end with no start is invalid. */
+function checkWindow(meta: Release['metadata']): string | undefined {
+  if (meta.intendedEndAt && !meta.intendedStartAt) return 'an end with no start is invalid'
+  if (meta.intendedEndAt && meta.intendedStartAt && meta.intendedEndAt <= meta.intendedStartAt)
+    return 'the end must be after the start'
+  if ((meta.releaseKind === 'campaign' || meta.releaseKind === 'experiment') && !meta.intendedEndAt)
+    return undefined // allowed while planning; Schedule asks for it
+  return undefined
+}
+
+/** I6: two releases may not be live with the same behaviour on the same {group, lane}. */
+function doubleLive(w: World, r: Release): ReleaseError | undefined {
+  const mine = resolveMembers(r, w.index)
+  for (const other of w.releases) {
+    if (other._id === r._id || other.metadata.behaviour !== r.metadata.behaviour) continue
+    if (other.state !== 'live' && other.state !== 'armed') continue
+    const theirs = new Set(resolveMembers(other, w.index).map((m) => `${m.group}::${m.lane}`))
+    const clash = mine.find((m) => theirs.has(`${m.group}::${m.lane}`))
+    if (clash)
+      return {
+        code: 'doubleLive',
+        releaseId: r._id,
+        other: other._id,
+        group: clash.group,
+        lane: clash.lane,
+      }
+  }
+  return undefined
+}
+
+const set = (w: World, r: Release): World => ({
+  ...w,
+  releases: w.releases.map((x) => (x._id === r._id ? r : x)),
+})
+const log = (r: Release, at: string, by: Actor, text: string): Release => ({
+  ...r,
+  log: [...r.log, {at, by, text}],
+})
+
+/** Apply one action. Returns the new world, or an error and the world unchanged. */
+export function apply(
+  w: World,
+  action: ReleaseAction,
+  ctx: {now: string; by: Actor},
+): World | ReleaseError {
+  if (action.type === 'sanity.action.release.create') {
+    const id = action.releaseId.startsWith('_.releases.')
+      ? action.releaseId
+      : `_.releases.${action.releaseId}`
+    if (find(w, id)) return {code: 'exists', releaseId: id}
+    const bad = checkWindow(action.metadata)
+    if (bad) return {code: 'windowInvalid', releaseId: id, hint: bad}
+    const metadata = {...action.metadata, behaviour: KIND_BEHAVIOUR[action.metadata.releaseKind]}
+    const r: Release = {
+      _id: id,
+      model: 'object',
+      state: 'planning',
+      metadata,
+      membership: {explicit: [], criteria: action.criteria},
+      log: [
+        {at: ctx.now, by: ctx.by, text: `Created · kind ${KIND_WORDS[metadata.releaseKind].label}`},
+      ],
+    }
+    return {...w, releases: [...w.releases, r]}
+  }
+
+  const r = find(w, action.releaseId)
+  if (!r) return {code: 'notFound', releaseId: action.releaseId}
+  const at = ctx.now
+
+  switch (action.type) {
+    case 'sanity.action.release.edit': {
+      if (r.state !== 'planning' && (action.patch.releaseKind || action.patch.behaviour))
+        return {
+          code: 'kindLocked',
+          releaseId: r._id,
+          hint: 'the kind is fixed once the release is scheduled',
+        }
+      if (armsLocked(r) && action.patch.experiment)
+        return {
+          code: 'armsLocked',
+          releaseId: r._id,
+          hint: 'a scheduled or live test cannot change its arms; end it first',
+        }
+      if (r.state !== 'planning' && action.criteria !== undefined)
+        return {code: 'membershipFrozen', releaseId: r._id, hint: 'unschedule to change members'}
+      const metadata = {...r.metadata, ...action.patch}
+      metadata.behaviour = KIND_BEHAVIOUR[metadata.releaseKind]
+      const bad = checkWindow(metadata)
+      if (bad) return {code: 'windowInvalid', releaseId: r._id, hint: bad}
+      const criteria =
+        action.criteria === null ? undefined : (action.criteria ?? r.membership.criteria)
+      return set(
+        w,
+        log({...r, metadata, membership: {...r.membership, criteria}}, at, ctx.by, 'Edited'),
+      )
+    }
+
+    case 'sanity.action.release.member.add':
+    case 'sanity.action.release.member.remove': {
+      if (r.state !== 'planning' && !(r.state === 'live' && r.metadata.behaviour === 'flip'))
+        return {code: 'membershipFrozen', releaseId: r._id, hint: 'unschedule to change members'}
+      const key = (m: Pick<Member, 'group' | 'lane'>) => `${m.group}::${m.lane}`
+      const explicit =
+        action.type === 'sanity.action.release.member.add'
+          ? [
+              ...r.membership.explicit.filter(
+                (m) => !action.members.some((n) => key(n) === key(m)),
+              ),
+              ...action.members,
+            ]
+          : r.membership.explicit.filter((m) => !action.members.some((n) => key(n) === key(m)))
+      const n = action.members.length
+      return set(
+        w,
+        log(
+          {...r, membership: {...r.membership, explicit}},
+          at,
+          ctx.by,
+          `${action.type.endsWith('add') ? 'Added' : 'Removed'} ${n} member${n === 1 ? '' : 's'}`,
+        ),
+      )
+    }
+
+    case 'sanity.action.release.schedule': {
+      if (!canTransition(r, action.type))
+        return notAllowed(r, action.type, 'only a release in planning can be scheduled')
+      const m = r.metadata
+      if (!m.intendedStartAt)
+        return {code: 'windowInvalid', releaseId: r._id, hint: 'set a start time to schedule'}
+      if (
+        (m.behaviour === 'flip' || m.behaviour === 'experiment') &&
+        !m.intendedEndAt &&
+        m.releaseKind !== 'recurring'
+      )
+        return {
+          code: 'windowInvalid',
+          releaseId: r._id,
+          hint: 'a campaign or test needs an end time to schedule',
+        }
+      const failing = evaluateGates(r, w.index).filter((g) => g.result === 'blocks')
+      if (failing.length) return {code: 'gatesBlock', releaseId: r._id, failing}
+      const frozen = criteriaMembers(r.membership.criteria, w.index)
+      const armed: Release = {
+        ...r,
+        state: 'armed',
+        startAt: m.intendedStartAt,
+        endAt: m.intendedEndAt,
+        membership: {...r.membership, frozen},
+      }
+      const clash = doubleLive(w, armed)
+      if (clash) return clash
+      return set(
+        w,
+        log(
+          armed,
+          at,
+          ctx.by,
+          `Scheduled · ${resolveMembers(armed, w.index).length} members frozen`,
+        ),
+      )
+    }
+
+    case 'sanity.action.release.unschedule': {
+      if (!canTransition(r, action.type))
+        return notAllowed(r, action.type, 'only a scheduled release can be unscheduled')
+      const {startAt: _s, endAt: _e, ...rest} = r
+      return set(
+        w,
+        log(
+          {...rest, state: 'planning', membership: {...r.membership, frozen: undefined}},
+          at,
+          ctx.by,
+          'Unscheduled',
+        ),
+      )
+    }
+
+    case 'sanity.action.release.publish': {
+      if (!canTransition(r, action.type))
+        return notAllowed(r, action.type, 'publish now is for bundles and launches in planning')
+      const failing = evaluateGates(r, w.index).filter((g) => g.result === 'blocks')
+      if (failing.length) return {code: 'gatesBlock', releaseId: r._id, failing}
+      return set(
+        w,
+        log(
+          {...r, state: 'settled', startAt: at},
+          at,
+          ctx.by,
+          `Published · ${resolveMembers(r, w.index).length} documents`,
+        ),
+      )
+    }
+
+    case 'sanity.action.release.end': {
+      if (r.model === 'legacy')
+        return {
+          code: 'legacyRelease',
+          releaseId: r._id,
+          hint: 'old-model releases keep today’s actions; flip, end and pick winner are new-model only',
+        }
+      if (!canTransition(r, action.type))
+        return notAllowed(r, action.type, 'only a live campaign or test can end')
+      return set(
+        w,
+        log(
+          {...r, state: 'ended', endAt: at},
+          at,
+          ctx.by,
+          'Ended now. The site shows Default as it is now.',
+        ),
+      )
+    }
+
+    case 'sanity.action.release.makePermanent': {
+      if (!canTransition(r, action.type))
+        return notAllowed(r, action.type, 'only a live or ended campaign can be made permanent')
+      return set(
+        w,
+        log(
+          {...r, state: 'settled'},
+          at,
+          ctx.by,
+          'Made permanent: the campaign content is now Default (a major version)',
+        ),
+      )
+    }
+
+    case 'sanity.action.release.pickWinner': {
+      if (!canTransition(r, action.type))
+        return notAllowed(r, action.type, 'pick a winner after the test ends')
+      const exp = r.metadata.experiment
+      if (!exp || (action.arm !== 'default' && !exp.arms.includes(action.arm)))
+        return {code: 'notAnArm', releaseId: r._id, arm: action.arm}
+      const text =
+        action.arm === 'default'
+          ? 'Winner: Default (the control). Nothing merges. The arms are archived.'
+          : `Winner: ${action.arm}. It merges into Default (a major version). The other arms are archived.`
+      return set(
+        w,
+        log(
+          {
+            ...r,
+            state: 'settled',
+            metadata: {...r.metadata, experiment: {...exp, winner: action.arm}},
+          },
+          at,
+          ctx.by,
+          text,
+        ),
+      )
+    }
+
+    case 'sanity.action.release.runAgain': {
+      if (!canTransition(r, action.type))
+        return notAllowed(r, action.type, 'only an ended campaign can run again')
+      const metadata = {
+        ...r.metadata,
+        intendedStartAt: action.intendedStartAt,
+        intendedEndAt: action.intendedEndAt,
+      }
+      const bad = checkWindow(metadata)
+      if (bad) return {code: 'windowInvalid', releaseId: r._id, hint: bad}
+      const again: Release = {
+        ...r,
+        metadata,
+        state: 'armed',
+        startAt: action.intendedStartAt,
+        endAt: action.intendedEndAt,
+      }
+      const clash = doubleLive(w, again)
+      if (clash) return clash
+      return set(w, log(again, at, ctx.by, 'Scheduled again with a new window'))
+    }
+
+    case 'sanity.action.release.archive':
+    case 'sanity.action.release.unarchive': {
+      if (!canTransition(r, action.type))
+        return notAllowed(
+          r,
+          action.type,
+          action.type.endsWith('unarchive')
+            ? 'only an archived release can be unarchived'
+            : 'a scheduled or live release cannot be archived',
+        )
+      const state = action.type.endsWith('unarchive') ? 'planning' : 'archived'
+      return set(
+        w,
+        log({...r, state}, at, ctx.by, state === 'archived' ? 'Archived' : 'Unarchived'),
+      )
+    }
+  }
+}
+
+/**
+ * The server's timers, run when the clock moves (Temporal's AdvanceReleaseWorkflow in the real Lake).
+ * armed → live (flip, experiment) or → settled (merge, publishNow) at startAt; live → ended at endAt.
+ * Recurring campaigns re-arm a year later when they end.
+ */
+export function tick(w: World, now: string): World {
+  const system: Actor = {kind: 'system', id: 'timer'}
+  let next = w
+  for (const r of w.releases) {
+    let cur = r
+    if (cur.state === 'armed' && cur.startAt && cur.startAt <= now) {
+      const live = cur.metadata.behaviour === 'flip' || cur.metadata.behaviour === 'experiment'
+      cur = log(
+        {...cur, state: live ? 'live' : 'settled'},
+        cur.startAt,
+        system,
+        live
+          ? 'Live (start time reached)'
+          : `Published (start time reached) · ${resolveMembers(cur, w.index).length} documents`,
+      )
+    }
+    if (cur.state === 'live' && cur.endAt && cur.endAt <= now) {
+      cur = log(
+        {...cur, state: 'ended'},
+        cur.endAt,
+        system,
+        'Ended (end time reached). The site shows Default as it is now.',
+      )
+      const rec = cur.metadata.recurrence
+      if (rec && cur.startAt && cur.endAt) {
+        const plusYear = (iso: string) => {
+          const d = new Date(iso)
+          d.setUTCFullYear(d.getUTCFullYear() + 1)
+          return d.toISOString()
+        }
+        const start = plusYear(cur.startAt)
+        if (!rec.until || start <= rec.until) {
+          const end = plusYear(cur.endAt)
+          cur = log(
+            {
+              ...cur,
+              state: 'armed',
+              startAt: start,
+              endAt: end,
+              metadata: {...cur.metadata, intendedStartAt: start, intendedEndAt: end},
+            },
+            cur.endAt,
+            system,
+            'Scheduled again for next year (recurring)',
+          )
+        }
+      }
+    }
+    if (cur !== r) next = set(next, cur)
+  }
+  return next
+}
+
+// --- Words ----------------------------------------------------------------------------------------------------------
+
+const day = (iso: string) =>
+  new Date(iso).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'})
+
+/** The sentence an editor reads. Git words stay in the API and CLI docs. */
+export function plainSentence(
+  r: Release,
+  index: LaneEntry[],
+  definitions: VariantDefinition[],
+): string {
+  const w = windowOf(r)
+  const n = resolveMembers(r, index).length
+  const dim = r.membership.criteria?.dimension
+  const name = dim
+    ? (definitions.find((d) => matches(d.conditions, dim) && matches(dim, d.conditions))?.title ??
+      Object.values(dim).join(' × '))
+    : 'the prepared content'
+  const s = w.start ? day(w.start) : 'a date to set'
+  const e = w.end ? day(w.end) : 'an end to set'
+  switch (r.metadata.behaviour) {
+    case 'flip':
+      return `Show ${name} ${s}–${e}, then go back to Default.`
+    case 'merge':
+      return `On ${s}, ${name} becomes the new Default for ${n} document${n === 1 ? '' : 's'}.`
+    case 'publishNow':
+      return isLocaleLaunch(r, index)
+        ? `Publish ${n} language version${n === 1 ? '' : 's'} together on ${s}.`
+        : `Publish ${n} draft${n === 1 ? '' : 's'} together on ${s}, as they are then.`
+    case 'experiment':
+      return `Test ${r.metadata.experiment?.arms.length ?? 0} arm${r.metadata.experiment?.arms.length === 1 ? '' : 's'} against Default ${s}–${e}. Default is the control.`
+  }
+}

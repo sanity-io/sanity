@@ -1,5 +1,5 @@
 import {buildTheme, type ThemeColorTokenValue} from '@sanity/ui/theme'
-import {defineConfig, definePlugin, type WorkspaceOptions} from 'sanity'
+import {defineConfig, definePlugin, type VariantTypesConfig, type WorkspaceOptions} from 'sanity'
 import {presentationTool} from 'sanity/presentation'
 import {structureTool} from 'sanity/structure'
 
@@ -11,9 +11,11 @@ import {structureTool} from 'sanity/structure'
 // prototype UI, so they are off by default: set SANITY_STUDIO_HANDOFF_EXTRAS=1 to add them back. Datasets, schema and structure are unchanged.
 import {AddVariantAction} from './c4/AddVariantAction'
 import {inventoryInspector} from './c4/InventoryInspector'
+import {localization} from './plugins/localization'
+import {personalization} from './plugins/personalization'
 import {schemaTypesFor} from './schemas'
 import {structure} from './structure'
-import {reviewVariantTypes} from './variantConditionsConfig'
+import {growthVariantTypes, reviewVariantTypes} from './variantConditionsConfig'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 // Studio v7 UX Review reads a copy of variants-2-0 with every variant version removed (v7-ux-review).
@@ -171,6 +173,10 @@ function reviewWorkspace(options: {
   drafts: boolean
   /** Leave the conditions unconfigured, so the definition dialog uses free-text conditions. */
   freeTextConditions?: boolean
+  /** Tooling studio: the use-case tools this workspace adds (Localization, Personalization). */
+  extraPlugins?: WorkspaceOptions['plugins']
+  /** Tooling studio: variant types that replace the review studio's configured conditions. */
+  variantTypes?: VariantTypesConfig
 }): WorkspaceOptions {
   return {
     name: options.name,
@@ -186,7 +192,8 @@ function reviewWorkspace(options: {
         previewUrl: {origin: previewOrigin, preview: previewPath},
       }),
       variantsHandoffOptions(),
-    ],
+      ...((options.extraPlugins as unknown[] | undefined) ?? []),
+    ] as WorkspaceOptions['plugins'],
     theme: primaryButtonTheme,
     schema: {types: schemaTypesFor(options.dataset)},
     scheduledDrafts: {enabled: true},
@@ -197,7 +204,9 @@ function reviewWorkspace(options: {
       ? {
           variants: {
             enabled: true,
-            ...(options.freeTextConditions ? {} : {types: reviewVariantTypes}),
+            ...(options.freeTextConditions
+              ? {}
+              : {types: options.variantTypes ?? reviewVariantTypes}),
           },
         }
       : {variants: {enabled: false}, documentGroupInventory: {enabled: true}},
@@ -276,15 +285,47 @@ const openBetaWorkspaces = [
   }),
 ]
 
+// VARIANTS TOOLING STUDIO (10 Dec, Faheem): the branch where the Localization and Personalization tools are built, on top of
+// everything Open Beta Next ships. Localization is a Growth feature, so it is built in a Growth workspace; the Enterprise
+// workspace runs the same Localization plugin next to Personalization (Tests inside). Each workspace reads its own copy
+// of variants-2-0, so tooling work never changes the review studios' data. Deployed with REVIEW_DEPLOY=tooling.
+const isTooling = process.env.SANITY_STUDIO_TOOLING === '1'
+
+const toolingWorkspaces = [
+  reviewWorkspace({
+    name: 'enterprise',
+    title: 'Enterprise · Localization + Personalization',
+    basePath: '/enterprise',
+    dataset: process.env.SANITY_STUDIO_DATASET || 'tooling-enterprise',
+    variants: true,
+    releases: true,
+    drafts: true,
+    extraPlugins: [localization({plan: 'enterprise'}), personalization()],
+  }),
+  reviewWorkspace({
+    name: 'growth',
+    title: 'Growth · Localization',
+    basePath: '/growth',
+    dataset: process.env.SANITY_STUDIO_DATASET || 'tooling-growth',
+    variants: true,
+    releases: false,
+    drafts: true,
+    extraPlugins: [localization({plan: 'growth'})],
+    variantTypes: growthVariantTypes,
+  }),
+]
+
 export default defineConfig(
-  isV7UxReview
-    ? reviewWorkspace({
-        name: 'default',
-        title: 'Studio v7 UX Review',
-        dataset,
-        variants: false,
-        releases: true,
-        drafts: true,
-      })
-    : openBetaWorkspaces,
+  isTooling
+    ? toolingWorkspaces
+    : isV7UxReview
+      ? reviewWorkspace({
+          name: 'default',
+          title: 'Studio v7 UX Review',
+          dataset,
+          variants: false,
+          releases: true,
+          drafts: true,
+        })
+      : openBetaWorkspaces,
 )

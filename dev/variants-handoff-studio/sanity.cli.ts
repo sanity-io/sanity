@@ -17,12 +17,16 @@ export default defineCliConfig({
   // SANITY_STUDIO_REVIEW_KIND=v7 with REVIEW_DEPLOY=1 deploys Studio v7 UX Review (studio-v7-ux-review.sanity.studio).
   // REVIEW_DEPLOY=next deploys the next review studio (variants-open-beta-next.sanity.studio): this build, from 9 Dec on.
   // variants-open-beta-review keeps the 2 Dec build that the test plan links to.
+  // REVIEW_DEPLOY=tooling deploys the Variants tooling studio (variants-tooling.sanity.studio, 10 Dec): the
+  // Localization and Personalization tools, built on Open Beta Next. Build it with SANITY_STUDIO_TOOLING=1.
   deployment: process.env.REVIEW_DEPLOY
-    ? process.env.REVIEW_DEPLOY === 'next'
-      ? {appId: 'd9yamof2upi0kcgl9ng26dfc', autoUpdates: false}
-      : process.env.SANITY_STUDIO_REVIEW_KIND === 'v7'
-        ? {appId: 'nwnh4iv4emmhxp97hnog7njq', autoUpdates: false}
-        : {appId: 'cliqa8w9wb51jkhh40brwfzw', autoUpdates: false}
+    ? process.env.REVIEW_DEPLOY === 'tooling'
+      ? {appId: 'txurbw4qe1e78uoq9ulranum', autoUpdates: false}
+      : process.env.REVIEW_DEPLOY === 'next'
+        ? {appId: 'd9yamof2upi0kcgl9ng26dfc', autoUpdates: false}
+        : process.env.SANITY_STUDIO_REVIEW_KIND === 'v7'
+          ? {appId: 'nwnh4iv4emmhxp97hnog7njq', autoUpdates: false}
+          : {appId: 'cliqa8w9wb51jkhh40brwfzw', autoUpdates: false}
     : {appId: 'tf6sfb2f5tuw6jtt3qysvelr'},
   reactStrictMode: true,
   unstable_bundledDev: false,

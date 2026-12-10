@@ -1,0 +1,413 @@
+// Releases mock: fixtures per workspace. The books are the review studio's Nordic Books (seed/nordic-books.json);
+// the variant ids are the seed's definitions (seed/seed.mts) where they exist. `mockOnly` marks the few that do not.
+// The mock clock starts at MOCK_NOW, so every scenario below is in a useful state on first load.
+import {type LaneEntry, type Release, type VariantDefinition} from './contract'
+
+export const MOCK_NOW = '2026-12-10T12:00:00.000Z'
+
+export type Workspace = 'growth' | 'enterprise'
+
+const BOOKS: [group: string, title: string][] = [
+  ['book-lighthouse', "The Lighthouse Keeper's Almanac"],
+  ['book-salt', 'Salt & Ember'],
+  ['book-field-guide', 'A Field Guide to Small Hours'],
+  ['book-rail', 'Notes from the Northern Rail'],
+  ['book-cartographer', 'The Quiet Cartographer'],
+  ['book-harvest', 'Harvest Moon Cookbook'],
+  ['book-tidewater', 'Tidewater'],
+  ['book-gardener', 'Letters to a Young Gardener'],
+  ['book-winterhold', 'Winterhold'],
+  ['book-glass', 'Glass Houses'],
+]
+
+const LOCALES: VariantDefinition[] = [
+  {id: 'loc-en-gb', title: 'en-GB', conditions: {locale: 'en-GB'}, priority: 100},
+  {id: 'loc-de-de', title: 'de-DE', conditions: {locale: 'de-DE'}, priority: 100},
+  {id: 'loc-fr-fr', title: 'fr-FR', conditions: {locale: 'fr-FR'}, priority: 100},
+]
+
+/** Campaign content lanes: the `campaign` dimension. A campaign for everyone stays on every plan (PLAN PQ1, rec). */
+const CAMPAIGNS: VariantDefinition[] = [
+  {
+    id: 'cmp-black-friday',
+    title: 'Black Friday',
+    conditions: {campaign: 'black-friday'},
+    priority: 60,
+  },
+  {id: 'cmp-halloween', title: 'Halloween', conditions: {campaign: 'halloween'}, priority: 60},
+  {
+    id: 'cmp-winter-gifts',
+    title: 'Winter gifts',
+    conditions: {campaign: 'winter-gifts'},
+    priority: 60,
+    mockOnly: true,
+  },
+]
+
+/** Enterprise only: audiences (Personalization) and test arms. Arms use the `experiment` dimension. */
+const ENTERPRISE_ONLY: VariantDefinition[] = [
+  {
+    id: 'aud-loyal-customers',
+    title: 'Loyal customers',
+    conditions: {audience: 'loyal-customers'},
+    priority: 20,
+  },
+  {id: 'aud-students', title: 'Students', conditions: {audience: 'students'}, priority: 20},
+  {
+    id: 'exp-blurb-a',
+    title: 'Blurb test · A',
+    conditions: {experiment: 'blurb-a'},
+    priority: 50,
+    mockOnly: true,
+  },
+  {
+    id: 'exp-blurb-b',
+    title: 'Blurb test · B',
+    conditions: {experiment: 'blurb-b'},
+    priority: 50,
+    mockOnly: true,
+  },
+  {
+    id: 'exp-cta-a',
+    title: 'Button test · A',
+    conditions: {experiment: 'cta-a'},
+    priority: 50,
+    mockOnly: true,
+  },
+  // Composed address [GA]: Winter gifts × Loyal customers.
+  {
+    id: 'cmp-winter-gifts--aud-loyal',
+    title: 'Winter gifts × Loyal customers',
+    conditions: {campaign: 'winter-gifts', audience: 'loyal-customers'},
+    priority: 70,
+    mockOnly: true,
+  },
+]
+
+export function definitionsFor(ws: Workspace): VariantDefinition[] {
+  return ws === 'growth'
+    ? [...LOCALES, ...CAMPAIGNS]
+    : [...LOCALES, ...CAMPAIGNS, ...ENTERPRISE_ONLY]
+}
+
+type LaneSpec = Partial<Omit<LaneEntry, 'group' | 'title' | 'schemaType' | 'lane' | 'conditions'>>
+
+function lane(
+  bookIndex: number,
+  def: VariantDefinition | 'default',
+  spec: LaneSpec = {},
+): LaneEntry {
+  const [group, title] = BOOKS[bookIndex]
+  return {
+    group,
+    title,
+    schemaType: 'book',
+    lane: def === 'default' ? 'default' : def.id,
+    conditions: def === 'default' ? {} : def.conditions,
+    hasPublished: true,
+    hasDraft: false,
+    validation: 'ok',
+    ...(def !== 'default' && def.mockOnly ? {mockOnly: true} : {}),
+    ...spec,
+  }
+}
+
+const byId = (ws: Workspace, id: string) => {
+  const d = definitionsFor(ws).find((x) => x.id === id)
+  if (!d) throw new Error(`fixture: no definition ${id} in ${ws}`)
+  return d
+}
+
+export function indexFor(ws: Workspace): LaneEntry[] {
+  const d = (id: string) => byId(ws, id)
+  const out: LaneEntry[] = BOOKS.map((_, i) =>
+    lane(i, 'default', {hasDraft: i % 3 === 0, stage: i % 3 === 0 ? 'Approved' : undefined}),
+  )
+  // Locale lanes. de-DE drafts are waiting for the January launch; one fails validation, one is still in review.
+  for (const i of [0, 1, 2, 3])
+    out.push(
+      lane(i, d('loc-de-de'), {
+        hasPublished: false,
+        hasDraft: true,
+        stage: 'Approved',
+        validation: i === 2 ? 'error' : 'ok',
+      }),
+    )
+  for (const i of [0, 1])
+    out.push(
+      lane(i, d('loc-fr-fr'), {
+        hasPublished: false,
+        hasDraft: true,
+        stage: i === 1 ? 'In review' : 'Approved',
+      }),
+    )
+  for (const i of [0, 1, 2]) out.push(lane(i, d('loc-en-gb')))
+  // Campaign lanes.
+  for (const i of [0, 5, 8]) out.push(lane(i, d('cmp-black-friday')))
+  for (const i of [0, 6]) out.push(lane(i, d('cmp-halloween')))
+  for (const i of [0, 5, 8, 9]) out.push(lane(i, d('cmp-winter-gifts')))
+  // A book whose Winter gifts version is still a draft: it "joined after scheduling" and has nothing published.
+  out.push(lane(3, d('cmp-winter-gifts'), {hasPublished: false, hasDraft: true}))
+  if (ws === 'enterprise') {
+    for (const i of [0, 5, 8]) out.push(lane(i, d('aud-loyal-customers')))
+    out.push(lane(8, d('aud-students')))
+    for (const i of [0, 1]) out.push(lane(i, d('exp-blurb-a')), lane(i, d('exp-blurb-b')))
+    out.push(lane(5, d('exp-cta-a')))
+    out.push(lane(0, d('cmp-winter-gifts--aud-loyal')))
+  }
+  return out
+}
+
+const team = (name: string) => ({
+  kind: 'team' as const,
+  id: name.toLowerCase().replace(/\W+/g, '-'),
+  name,
+})
+const sys = {kind: 'system' as const, id: 'seed'}
+const user = (id: string) => ({kind: 'user' as const, id})
+
+/** Releases every workspace has: a locale launch, a campaign for everyone, a recurring one, and an old-model release. */
+function shared(): Release[] {
+  return [
+    {
+      _id: '_.releases.rGermanLaunch',
+      model: 'object',
+      state: 'planning',
+      metadata: {
+        title: 'German launch',
+        description: 'The first four books in German, published together.',
+        releaseKind: 'bundle',
+        behaviour: 'publishNow',
+        owner: team('Localisation'),
+        intendedStartAt: '2027-01-15T08:00:00.000Z',
+        gates: [
+          {kind: 'validation', required: true},
+          {kind: 'workflowStage', required: false},
+        ],
+      },
+      membership: {explicit: [], criteria: {dimension: {locale: 'de-DE'}}},
+      log: [
+        {
+          at: '2026-12-02T09:00:00.000Z',
+          by: user('localisation-lead'),
+          text: 'Created · kind Bundle',
+        },
+      ],
+    },
+    {
+      _id: '_.releases.rBlackFriday26',
+      model: 'object',
+      state: 'ended',
+      startAt: '2026-11-27T00:00:00.000Z',
+      endAt: '2026-11-30T23:59:00.000Z',
+      metadata: {
+        title: 'Black Friday 2026',
+        releaseKind: 'campaign',
+        behaviour: 'flip',
+        owner: team('Marketing'),
+        intendedStartAt: '2026-11-27T00:00:00.000Z',
+        intendedEndAt: '2026-11-30T23:59:00.000Z',
+        gates: [
+          {kind: 'publishedVariant', required: true},
+          {kind: 'validation', required: true},
+        ],
+      },
+      membership: {
+        explicit: [],
+        criteria: {dimension: {campaign: 'black-friday'}},
+        frozen: [0, 5, 8].map((i) => ({group: BOOKS[i][0], lane: 'cmp-black-friday'})),
+      },
+      log: [
+        {
+          at: '2026-11-20T10:00:00.000Z',
+          by: user('marketing-lead'),
+          text: 'Scheduled · 3 members frozen',
+        },
+        {at: '2026-11-27T00:00:00.000Z', by: sys, text: 'Live (start time reached)'},
+        {
+          at: '2026-11-30T23:59:00.000Z',
+          by: sys,
+          text: 'Ended (end time reached). The site shows Default as it is now.',
+        },
+      ],
+    },
+    {
+      _id: '_.releases.rHalloween',
+      model: 'object',
+      state: 'armed',
+      startAt: '2027-10-01T00:00:00.000Z',
+      endAt: '2027-10-31T23:59:00.000Z',
+      metadata: {
+        title: 'Halloween',
+        releaseKind: 'recurring',
+        behaviour: 'flip',
+        owner: team('Marketing'),
+        intendedStartAt: '2027-10-01T00:00:00.000Z',
+        intendedEndAt: '2027-10-31T23:59:00.000Z',
+        recurrence: {every: 'year'},
+        gates: [{kind: 'publishedVariant', required: true}],
+      },
+      membership: {
+        explicit: [],
+        criteria: {dimension: {campaign: 'halloween'}},
+        frozen: [0, 6].map((i) => ({group: BOOKS[i][0], lane: 'cmp-halloween'})),
+      },
+      log: [
+        {
+          at: '2026-10-31T23:59:00.000Z',
+          by: sys,
+          text: 'Scheduled again for next year (recurring)',
+        },
+      ],
+    },
+    {
+      // Today's model, untouched: a bundle of isolated versions (`versions.rE9m3.*`). Lists with the rest, never gets flip.
+      _id: '_.releases.rE9m3',
+      model: 'legacy',
+      releaseType: 'undecided',
+      state: 'planning',
+      metadata: {
+        title: 'E9 base release',
+        releaseKind: 'bundle',
+        behaviour: 'publishNow',
+        owner: team('Editorial'),
+        gates: [{kind: 'validation', required: true}],
+      },
+      membership: {
+        explicit: [3, 4].map((i) => ({
+          group: BOOKS[i][0],
+          lane: 'default',
+          mode: 'isolated' as const,
+        })),
+      },
+      log: [{at: '2026-12-09T15:00:00.000Z', by: user('editor'), text: 'Created (today’s model)'}],
+    },
+  ]
+}
+
+/** Live campaigns and tests: what Personalization reads (P-T3 campaigns, X-T1 tests). */
+function campaignsAndTests(ws: Workspace): Release[] {
+  const winter: Release = {
+    _id: '_.releases.rWinterGifts',
+    model: 'object',
+    state: 'live',
+    startAt: '2026-12-01T00:00:00.000Z',
+    endAt: '2026-12-26T23:59:00.000Z',
+    metadata: {
+      title: 'Winter gifts',
+      releaseKind: 'campaign',
+      behaviour: 'flip',
+      owner: team('Marketing'),
+      intendedStartAt: '2026-12-01T00:00:00.000Z',
+      intendedEndAt: '2026-12-26T23:59:00.000Z',
+      gates: [
+        {kind: 'publishedVariant', required: true},
+        {kind: 'refIntegrity', required: false},
+      ],
+    },
+    membership: {
+      explicit: [],
+      criteria: {dimension: {campaign: 'winter-gifts'}},
+      frozen: [0, 5, 8, 9].map((i) => ({group: BOOKS[i][0], lane: 'cmp-winter-gifts'})),
+    },
+    log: [
+      {
+        at: '2026-11-25T10:00:00.000Z',
+        by: user('marketing-lead'),
+        text: 'Scheduled · 4 members frozen',
+      },
+      {at: '2026-12-01T00:00:00.000Z', by: sys, text: 'Live (start time reached)'},
+    ],
+  }
+  if (ws === 'growth') return [winter]
+  return [
+    winter,
+    {
+      _id: '_.releases.rBlurbTest',
+      model: 'object',
+      state: 'live',
+      startAt: '2026-12-07T00:00:00.000Z',
+      endAt: '2027-01-04T00:00:00.000Z',
+      metadata: {
+        title: 'Blurb test',
+        releaseKind: 'experiment',
+        behaviour: 'experiment',
+        owner: team('Growth'),
+        intendedStartAt: '2026-12-07T00:00:00.000Z',
+        intendedEndAt: '2027-01-04T00:00:00.000Z',
+        experiment: {
+          provider: 'vercel-flags',
+          testKey: 'blurb',
+          arms: ['exp-blurb-a', 'exp-blurb-b'],
+          winnerRule: 'manual',
+        },
+        gates: [{kind: 'publishedVariant', required: true}],
+      },
+      membership: {
+        explicit: [],
+        criteria: {dimension: {experiment: 'blurb-a'}},
+        frozen: [0, 1].flatMap((i) => [
+          {group: BOOKS[i][0], lane: 'exp-blurb-a'},
+          {group: BOOKS[i][0], lane: 'exp-blurb-b'},
+        ]),
+      },
+      log: [{at: '2026-12-07T00:00:00.000Z', by: sys, text: 'Live (start time reached)'}],
+    },
+    {
+      _id: '_.releases.rCtaTest',
+      model: 'object',
+      state: 'ended',
+      startAt: '2026-11-10T00:00:00.000Z',
+      endAt: '2026-12-01T00:00:00.000Z',
+      metadata: {
+        title: 'Button test',
+        releaseKind: 'experiment',
+        behaviour: 'experiment',
+        owner: team('Growth'),
+        intendedStartAt: '2026-11-10T00:00:00.000Z',
+        intendedEndAt: '2026-12-01T00:00:00.000Z',
+        experiment: {
+          provider: 'vercel-flags',
+          testKey: 'cta',
+          arms: ['exp-cta-a'],
+          winnerRule: 'manual',
+        },
+        gates: [{kind: 'publishedVariant', required: true}],
+      },
+      membership: {explicit: [{group: BOOKS[5][0], lane: 'exp-cta-a'}], frozen: []},
+      log: [
+        {at: '2026-12-01T00:00:00.000Z', by: sys, text: 'Ended (end time reached). Pick a winner.'},
+      ],
+    },
+    {
+      // Composed address [GA]: an audience campaign inside Winter gifts. Planning, no end yet, so it cannot be scheduled.
+      _id: '_.releases.rLoyalEarly',
+      model: 'object',
+      state: 'planning',
+      metadata: {
+        title: 'Winter gifts · early access for loyal customers',
+        releaseKind: 'campaign',
+        behaviour: 'flip',
+        owner: team('Marketing'),
+        intendedStartAt: '2027-12-01T00:00:00.000Z',
+        gates: [{kind: 'publishedVariant', required: true}],
+      },
+      membership: {
+        explicit: [],
+        criteria: {dimension: {campaign: 'winter-gifts', audience: 'loyal-customers'}},
+      },
+      log: [
+        {
+          at: '2026-12-09T11:00:00.000Z',
+          by: user('marketing-lead'),
+          text: 'Created · kind Campaign',
+        },
+      ],
+    },
+  ]
+}
+
+/** Growth has Releases off in the tool list (plugins/README.md), but Localization still reads locale launches. */
+export function releasesFor(ws: Workspace): Release[] {
+  return [...shared(), ...campaignsAndTests(ws)]
+}
