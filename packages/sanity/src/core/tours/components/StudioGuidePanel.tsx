@@ -5,7 +5,9 @@ import {type CSSProperties, type RefObject, useEffect, useId, useRef, useState} 
 import {createPortal} from 'react-dom'
 
 import {Button} from '../../../ui-components/button/Button'
+import {useClient} from '../../hooks/useClient'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
+import {VARIANTS_STUDIO_CLIENT_OPTIONS} from '../../variants/store/constants'
 import {findTourAnchor} from '../anchors'
 import {
   GUIDE_PANEL_MARGIN,
@@ -16,6 +18,7 @@ import {
 import {
   applyGuideChecks,
   clearGuideProgress,
+  confirmGuideSteps,
   EMPTY_GUIDE_PROGRESS,
   type GuideProgress,
   markGuideStepDone,
@@ -29,6 +32,9 @@ import {type StudioGuide, type StudioGuideStep} from '../types'
 
 /** How often the guide runs its steps' checks while the panel is open, in milliseconds. */
 export const GUIDE_POLL_INTERVAL_MS = 1000
+
+/** How often a step's dataset check runs, while its screen check passes. It queries the dataset. */
+export const GUIDE_CONFIRM_INTERVAL_MS = 3000
 
 /** Above Studio's own layers, like the tour overlay, but the panel covers only its own corner. */
 const GUIDE_Z_INDEX = 100_000
@@ -250,6 +256,31 @@ export function StudioGuidePanel(props: StudioGuidePanelProps) {
     const timer = setInterval(check, GUIDE_POLL_INTERVAL_MS)
     return () => clearInterval(timer)
   }, [guide.steps])
+
+  // Steps whose screen check cannot prove them alone also check the dataset, less often
+  const client = useClient(VARIANTS_STUDIO_CLIENT_OPTIONS)
+  useEffect(() => {
+    let cancelled = false
+    let running = false
+    const confirm = async () => {
+      if (running) return
+      running = true
+      const confirmed = await confirmGuideSteps(guide.steps, progress, {
+        client,
+        location: window.location,
+        document,
+      })
+      running = false
+      if (cancelled || confirmed.length === 0) return
+      setProgress((current) => confirmed.reduce(markGuideStepDone, current))
+    }
+    void confirm()
+    const timer = setInterval(() => void confirm(), GUIDE_CONFIRM_INTERVAL_MS)
+    return () => {
+      cancelled = true
+      clearInterval(timer)
+    }
+  }, [client, guide.steps, progress])
 
   useEffect(() => {
     if (progress !== EMPTY_GUIDE_PROGRESS) writeGuideProgress(guide.id, progress)

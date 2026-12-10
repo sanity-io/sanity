@@ -1,5 +1,11 @@
+import {VARIANT_DOCUMENTS_PATH} from '../../variants/store/constants'
+import {parseVariantStickyParam} from '../../variants/util/variantSelection'
 import {TOUR_ANCHOR_ATTRIBUTE} from '../anchors'
-import {type StudioGuide, type StudioGuideCheckContext} from '../types'
+import {
+  type StudioGuide,
+  type StudioGuideCheckContext,
+  type StudioGuideConfirmContext,
+} from '../types'
 
 // Every check here reads the URL or what is on screen. None queries the dataset, so a check can be
 // fooled by a page that looks the same, and can miss a step done in another tab. Each check says
@@ -123,6 +129,45 @@ export function isReleasePerspective(ctx: StudioGuideCheckContext): boolean {
   return perspective !== null && perspective !== '' && !NON_RELEASE_PERSPECTIVES.has(perspective)
 }
 
+/** How far the dataset's clock may run behind the browser's when comparing times. */
+const CLOCK_SKEW_MS = 60_000
+
+/**
+ * Dataset check for the create step: the definition on screen was created after the step started,
+ * so opening a definition that already existed does not count. Progress stored before start times
+ * were kept has none: then any definition that exists counts.
+ */
+export async function isDefinitionCreatedSinceStart(
+  ctx: StudioGuideConfirmContext,
+): Promise<boolean> {
+  const shortId = /\/variants\/([^/;,]+)\/?$/.exec(ctx.location.pathname)?.[1]
+  if (!shortId) return false
+  const createdAt = await ctx.client.fetch<string | null>(
+    '*[_id == $id][0]._createdAt',
+    {id: `${VARIANT_DOCUMENTS_PATH}.${decodeURIComponent(shortId)}`},
+    {perspective: 'raw'},
+  )
+  if (!createdAt) return false
+  if (!ctx.startedAt) return true
+  return Date.parse(createdAt) >= Date.parse(ctx.startedAt) - CLOCK_SKEW_MS
+}
+
+/**
+ * Dataset check for the release step: the selected release holds a version for the selected
+ * variant, so selecting a release is not enough on its own.
+ */
+export async function isVariantVersionInRelease(ctx: StudioGuideConfirmContext): Promise<boolean> {
+  const release = getSearchParam(ctx, 'perspective')
+  const [variant] = parseVariantStickyParam(getSearchParam(ctx, 'variant') ?? undefined)
+  if (!release || NON_RELEASE_PERSPECTIVES.has(release) || !variant) return false
+  const count = await ctx.client.fetch<number>(
+    'count(*[sanity::partOfRelease($release) && sanity::partOfVariant($variantId)])',
+    {release, variantId: variant.name},
+    {perspective: 'raw'},
+  )
+  return count > 0
+}
+
 /**
  * Getting started with Content Variants: a checklist from a first variant definition to a
  * published variant of a document.
@@ -153,6 +198,7 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       // The dialog was opened, then a definition page showed: the page of the new definition
       startedWhen: isCreateVariantDialogOpen,
       doneWhen: isOnVariantDefinitionPage,
+      confirmWhen: isDefinitionCreatedSinceStart,
     },
     {
       id: 'select-variant',
@@ -210,6 +256,7 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       body: 'tours.getting-started-variants.step.add-to-release.body',
       where: 'tours.getting-started-variants.step.add-to-release.where',
       doneWhen: isReleasePerspective,
+      confirmWhen: isVariantVersionInRelease,
     },
     {
       id: 'clean-up',
