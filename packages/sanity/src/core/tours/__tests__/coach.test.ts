@@ -102,6 +102,16 @@ describe('finding targets', () => {
     )
   })
 
+  it('skips a copy that is mounted out of view, for the one on screen', () => {
+    document.body.innerHTML =
+      '<button data-testid="m" id="below"></button><button data-testid="m" id="here"></button>'
+    const below = document.getElementById('below')!
+    const here = document.getElementById('here')!
+    below.getBoundingClientRect = () => ({top: 5000, left: 10, width: 20, height: 20}) as DOMRect
+    here.getBoundingClientRect = () => ({top: 100, left: 10, width: 20, height: 20}) as DOMRect
+    expect(findGuideTarget({selector: '[data-testid="m"]'})).toBe(here)
+  })
+
   it('grows a rect by its padding', () => {
     expect(padRect({top: 10, left: 10, width: 20, height: 20}, 4)).toEqual({
       top: 6,
