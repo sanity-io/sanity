@@ -148,6 +148,7 @@ export function VariantsOverview(): React.JSX.Element {
   const createVariantButton = useMemo(
     () => (
       <Button
+        data-tour-anchor="variants-create-definition"
         disabled={isCreateVariantDialogOpen || upsellDialogOpen}
         icon={AddIcon}
         onClick={handleCreateVariant}

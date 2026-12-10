@@ -126,6 +126,9 @@ const DocumentStatusBarActionsInner = memo(function DocumentStatusBarActionsInne
             <VStack>
               <Button
                 data-testid={`action-${toLowerCaseNoSpaces(firstActionState.label)}`}
+                data-tour-anchor={
+                  firstActionState.action === 'publish' ? 'document-publish-action' : undefined
+                }
                 disabled={disabled || Boolean(firstActionState.disabled)}
                 icon={firstActionState.icon}
                 onClick={firstActionState.onHandle}

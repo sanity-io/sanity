@@ -76,6 +76,7 @@ export function InventoryHeader({
             {components && <components.CompareVersionsAction />}
             {canCreateVariant && (
               <Button
+                data-tour-anchor="document-group-create-variant"
                 text={t('document-group.create-variant')}
                 onClick={() => variantCreationRef.send({type: 'createVariant.request'})}
               />

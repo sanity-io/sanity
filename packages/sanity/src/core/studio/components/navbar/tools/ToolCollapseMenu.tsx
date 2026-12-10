@@ -52,6 +52,7 @@ export function ToolCollapseMenu(props: ToolCollapseMenuProps) {
             key={`${tool.name}-${index}`}
             as={ToolLink}
             data-as="a"
+            data-tour-anchor={`navbar-tool-${tool.name}`}
             mode="bleed"
             name={tool.name}
             selected={activeToolName === tool.name}

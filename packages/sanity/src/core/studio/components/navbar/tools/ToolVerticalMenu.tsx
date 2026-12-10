@@ -25,6 +25,7 @@ export function ToolVerticalMenu(props: ToolVerticalMenuProps) {
             <VStack key={tool.name} as="li">
               <Button
                 as={ToolLink}
+                data-tour-anchor={`navbar-tool-${tool.name}`}
                 name={tool.name}
                 justify="flex-start"
                 mode="bleed"

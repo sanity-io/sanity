@@ -26,6 +26,7 @@ export function DocumentGroupInventoryButton() {
   return (
     <Button
       data-testid="action-document-group-inventory"
+      data-tour-anchor="document-group-inventory-button"
       icon={DocumentsIcon}
       mode="bleed"
       onClick={() => setIsDocumentGroupInventoryActive(!isDocumentGroupInventoryActive)}
