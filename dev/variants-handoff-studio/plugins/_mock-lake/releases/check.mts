@@ -198,6 +198,11 @@ check('D12: Growth previews Releases, 3 open at a time, publish-together only', 
   assert.equal(canOpenAnother(lake.listReleases(E), PLAN_LIMITS.enterprise), true)
 })
 
+check('growth matches the reseed: five locales, nothing else, so every lane is a locale lane', () => {
+  assert.deepEqual(definitionsFor(G).map((d) => d.conditions.locale).sort(), ['da-DK', 'de-AT', 'de-DE', 'en-GB', 'fr-FR'])
+  assert.ok(indexFor(G).every((e) => e.lane === 'default' || Object.keys(e.conditions).join() === 'locale'))
+})
+
 check('every surface line has a status; tests get end and pick-winner', () => {
   lake.reset(E)
   const lines = surfacesFor(lake.getRelease(E, 'rBlurbTest')!)

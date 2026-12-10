@@ -84,9 +84,15 @@ const ENTERPRISE_ONLY: VariantDefinition[] = [
   },
 ]
 
+/** Growth after Kim's reseed (10 Dec, RESEED-DELETION-LIST-growth.md): five locales and nothing else. */
+const GROWTH_EXTRA_LOCALES: VariantDefinition[] = [
+  {id: 'loc-da-dk', title: 'da-DK', conditions: {locale: 'da-DK'}, priority: 100},
+  {id: 'loc-de-at', title: 'de-AT', conditions: {locale: 'de-AT'}, priority: 100},
+]
+
 export function definitionsFor(ws: Workspace): VariantDefinition[] {
   return ws === 'growth'
-    ? [...LOCALES, ...CAMPAIGNS]
+    ? [...LOCALES, ...GROWTH_EXTRA_LOCALES]
     : [...LOCALES, ...CAMPAIGNS, ...ENTERPRISE_ONLY]
 }
 
@@ -142,7 +148,12 @@ export function indexFor(ws: Workspace): LaneEntry[] {
       }),
     )
   for (const i of [0, 1, 2]) out.push(lane(i, d('loc-en-gb')))
-  // Campaign lanes.
+  if (ws === 'growth') {
+    // da-DK: two published versions; de-AT has none yet (as in tooling-growth after the reseed).
+    for (const i of [0, 1]) out.push(lane(i, d('loc-da-dk')))
+    return out
+  }
+  // Campaign lanes (Enterprise only: a campaign is a non-locale definition, G6).
   for (const i of [0, 5, 8]) out.push(lane(i, d('cmp-black-friday')))
   for (const i of [0, 6]) out.push(lane(i, d('cmp-halloween')))
   for (const i of [0, 5, 8, 9]) out.push(lane(i, d('cmp-winter-gifts')))
