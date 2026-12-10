@@ -567,4 +567,38 @@ await check(
   },
 )
 
+await check(
+  'MV6: a scoped flip (early access for loyal customers) makes its campaign ambient for loyal readers only',
+  () => {
+    // Only the early-access flip is live: Winter gifts' own flip has ended, so nothing else makes it ambient.
+    const rs = lake
+      .listReleases(E)
+      .map((r) =>
+        r._id === '_.releases.rLoyalEarly'
+          ? {...r, state: 'live' as const}
+          : r._id === '_.releases.rWinterGifts'
+            ? {...r, state: 'ended' as const}
+            : r,
+      )
+    assert.deepEqual(ambientConditions(rs), {}, 'no reader: a scoped flip adds nothing')
+    assert.deepEqual(ambientConditions(rs, {conditions: {audience: 'loyal-customers'}}), {
+      campaign: 'winter-gifts',
+    })
+    assert.deepEqual(ambientConditions(rs, {conditions: {audience: 'students'}}), {})
+    const serve = (request: Record<string, string>) =>
+      servedLane({
+        group: 'book-lighthouse',
+        request,
+        releases: rs,
+        index: indexFor(E),
+        definitions: definitionsFor(E),
+      })
+    const loyal = serve({audience: 'loyal-customers'})
+    const entry = indexFor(E).find((e) => e.group === 'book-lighthouse' && e.lane === loyal.lane)
+    assert.ok(entry?.definitions.includes('cmp-winter-gifts'), `loyal reader got ${loyal.lane}`)
+    assert.equal(serve({audience: 'students'}).lane, 'default')
+    assert.equal(serve({}).lane, 'default')
+  },
+)
+
 console.log(`\n${n} checks passed`)

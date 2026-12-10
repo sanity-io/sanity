@@ -741,17 +741,38 @@ export function isLocaleLaunch(release: Release, index: LaneEntry[]): boolean {
 
 // --- Serving (what a visitor gets) --------------------------------------------------------------------------------
 
+/** Who is asking: the reader's own conditions and locale chain, as `servedLane` receives them. */
+export interface AmbientReader {
+  conditions: Record<string, string>
+  localeChain?: string[]
+}
+
 /**
- * The conditions a live release adds to every request while it is live (ambient conditions, CL4 stepping stone).
+ * The conditions a live release adds to a request while it is live (ambient conditions, CL4 stepping stone).
  * A flip on `{campaign: 'halloween'}` adds `campaign: 'halloween'`. Experiments add nothing: the platform assigns
  * arms and the frontend sends the arm's condition.
+ *
+ * Scoped flips: the flip's other criteria are a scope. Early access on `{campaign: 'winter-gifts', audience:
+ * 'loyal-customers'}` makes Winter gifts ambient only for a loyal reader. A `locale` key matches the reader's locale
+ * chain. Without a reader, scoped flips add nothing, because nobody can say the scope holds.
  */
-export function ambientConditions(releases: Release[]): Record<string, string> {
+export function ambientConditions(
+  releases: Release[],
+  reader?: AmbientReader,
+): Record<string, string> {
   const out: Record<string, string> = {}
   for (const r of releases) {
     if (r.state !== 'live' || r.metadata.behaviour !== 'flip') continue
-    const campaign = r.membership.criteria?.dimension?.campaign
-    if (campaign) out.campaign = campaign
+    const {campaign, ...scope} = r.membership.criteria?.dimension ?? {}
+    if (!campaign) continue
+    const inScope = Object.entries(scope).every(([key, value]) =>
+      !reader
+        ? false
+        : key === 'locale'
+          ? (reader.localeChain ?? []).includes(value) || reader.conditions.locale === value
+          : reader.conditions[key] === value,
+    )
+    if (inScope) out.campaign = campaign
   }
   return out
 }
@@ -787,7 +808,10 @@ export function servedLane(args: {
 }): ServedLane {
   const {locale: requestLocale, ...rest} = args.request
   const chain = args.localeChain ?? (requestLocale ? [requestLocale] : [])
-  const conditions = {...ambientConditions(args.releases), ...rest}
+  const conditions = {
+    ...ambientConditions(args.releases, {conditions: rest, localeChain: chain}),
+    ...rest,
+  }
   const published = args.index.filter(
     (e) => e.group === args.group && e.lane !== 'default' && e.hasPublished,
   )
