@@ -2,7 +2,7 @@
 // is a variant on the `campaign` dimension, and its timing comes from the release that flips it on. So this view keeps
 // no clock of its own: every window shown here is read from a release. A campaign stays listed after it ends, and a
 // recurring one shows its next window.
-import {Badge, Box, Button, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {Badge, Button, Text} from '@sanity/ui'
 import {useSyncExternalStore} from 'react'
 
 import {
@@ -20,6 +20,7 @@ import {
   windowsFor,
 } from '../../_mock-lake/releases/mockLake'
 import {useOpenInTool} from '../../shell/ToolShell'
+import {Callout, type Column, ToneText, ToolPage, ToolTable, TwoLine} from '../../shell/ui'
 import {gapSentence, type LocaleGap, localeGaps} from '../localeReach'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
@@ -28,6 +29,8 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', {
   year: 'numeric',
 })
 const formatDate = (iso?: string) => (iso ? dateFormat.format(new Date(iso)) : '—')
+const shortFormat = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short'})
+const formatShort = (iso?: string) => (iso ? shortFormat.format(new Date(iso)) : '—')
 
 type Window = ReturnType<typeof windowsFor>[number]
 
@@ -88,144 +91,107 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
   const clock = now(workspace)
   const openInTool = useOpenInTool()
 
-  return (
-    <Box padding={5}>
-      <Stack gap={5}>
-        <Stack gap={3}>
-          <Flex gap={2}>
-            <Badge>P-T3</Badge>
-            <Badge tone="caution">Mock data · releases mock</Badge>
-          </Flex>
-          <Heading as="h2" size={3}>
-            Campaigns
-          </Heading>
-          <Text muted size={1}>
-            A campaign&apos;s content is a version for that campaign. When it runs comes from its
-            release, so there is no second clock to keep in step. Campaigns stay listed after they
-            end.
-          </Text>
-          <Text muted size={0}>
-            Prototype clock: {formatDate(clock)}
-          </Text>
-        </Stack>
+  const columns: Column[] = [
+    {key: 'campaign', title: 'Campaign'},
+    {key: 'status', title: 'Status', width: 130},
+    {key: 'window', title: 'Window', width: 240},
+    {key: 'pages', title: 'Pages', width: 150},
+    {key: 'open', title: '', width: 160, align: 'end'},
+  ]
 
-        <Card radius={2} border>
-          <Stack>
-            <Flex paddingX={3} paddingY={2} gap={3}>
-              <ColumnHead flex={2}>Campaign</ColumnHead>
-              <ColumnHead flex={1}>Pages</ColumnHead>
-              <ColumnHead flex={2}>Window (from the release)</ColumnHead>
-              <ColumnHead flex={1}>Status</ColumnHead>
-            </Flex>
-            {rows.map((row) => {
-              const lead = leadWindow(row.windows)
-              const others = row.windows.filter((w) => w !== lead)
+  return (
+    <ToolPage
+      title="Campaigns"
+      subtitle="Each campaign runs in a release. Its dates come from the release, and it stays listed after it ends."
+      note={`P-T3 · mock data from the releases mock · prototype clock ${formatDate(clock)}`}
+    >
+      <ToolTable
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => row.value}
+        rowProps={(row) => ({'data-campaign-row': row.value})}
+        footer={`${rows.length} campaigns · dates are read from each release`}
+        empty="No campaigns in this workspace."
+        renderCell={(row, column) => {
+          const lead = leadWindow(row.windows)
+          const others = row.windows.filter((w) => w !== lead)
+          switch (column.key) {
+            case 'campaign':
               return (
-                <Card
-                  key={row.value}
-                  borderTop
-                  paddingX={3}
-                  paddingY={3}
-                  data-campaign-row={row.value}
-                >
-                  <Flex gap={3} align="flex-start">
-                    <Stack flex={2} gap={2}>
-                      <Flex gap={2} align="center">
-                        <Text size={1} weight="medium">
-                          {row.definition.title}
-                        </Text>
-                        {row.definition.mockOnly && (
-                          <Badge fontSize={0} tone="caution">
-                            mock only
-                          </Badge>
-                        )}
-                      </Flex>
-                      <Text muted size={0}>
-                        campaign: {row.value}
-                      </Text>
-                      {row.composed.map((c) => (
-                        <Text key={c.id} muted size={0}>
-                          ↳ {c.title}
-                        </Text>
-                      ))}
-                    </Stack>
-                    <Stack flex={1} gap={2}>
-                      <Text size={1}>{row.pages}</Text>
-                      {row.unpublished > 0 && (
-                        <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
-                          {row.unpublished} not published yet
-                        </Text>
-                      )}
-                      {row.gaps.length > 0 && (
-                        <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
-                          Misses {gapSentence(row.gaps)}: no version in their language
-                        </Text>
-                      )}
-                    </Stack>
-                    <Stack flex={2} gap={2}>
-                      {lead ? (
-                        <>
-                          <Text size={1}>
-                            {formatDate(lead.start)} –{' '}
-                            {lead.end ? formatDate(lead.end) : 'no end yet'}
-                          </Text>
-                          <Text muted size={0}>
-                            {lead.title} · {lead.source === 'armed' ? 'scheduled' : 'planned'}
-                          </Text>
-                          <Box>
-                            <Button
-                              mode="bleed"
-                              fontSize={0}
-                              padding={1}
-                              text="Open release"
-                              onClick={() =>
-                                openInTool(
-                                  'releases-new',
-                                  'detail',
-                                  lead.releaseId.split('.').pop(),
-                                )
-                              }
-                            />
-                          </Box>
-                        </>
-                      ) : (
-                        <Text muted size={1}>
-                          Not in a release yet
-                        </Text>
-                      )}
-                      {others.map((w) => (
-                        <Text key={w.releaseId} muted size={0}>
-                          {w.title}: {STATE_WORDS[w.state]}
-                          {w.end ? ` · ends ${formatDate(w.end)}` : ' · no end yet'}
-                        </Text>
-                      ))}
-                    </Stack>
-                    <Box flex={1}>
-                      {lead ? (
-                        <Badge tone={STATE_TONE[lead.state] ?? 'default'}>
-                          {STATE_WORDS[lead.state]}
-                        </Badge>
-                      ) : (
-                        <Badge>No release</Badge>
-                      )}
-                    </Box>
-                  </Flex>
-                </Card>
+                <TwoLine
+                  title={row.definition.title}
+                  badges={
+                    row.definition.mockOnly ? <Badge tone="caution">mock only</Badge> : undefined
+                  }
+                  subtitle={
+                    row.composed.length > 0
+                      ? row.composed.map((c) => c.title).join(' · ')
+                      : `campaign: ${row.value}`
+                  }
+                  extra={
+                    row.gaps.length > 0 ? (
+                      <ToneText tone="caution">
+                        Misses {gapSentence(row.gaps)}: no version in their language
+                      </ToneText>
+                    ) : undefined
+                  }
+                />
               )
-            })}
-          </Stack>
-        </Card>
-      </Stack>
-    </Box>
-  )
-}
-
-function ColumnHead({flex, children}: {flex: number; children: string}) {
-  return (
-    <Box flex={flex}>
-      <Text muted size={0} weight="medium">
-        {children}
-      </Text>
-    </Box>
+            case 'status':
+              return lead ? (
+                <Badge tone={STATE_TONE[lead.state] ?? 'default'}>{STATE_WORDS[lead.state]}</Badge>
+              ) : (
+                <Badge>No release</Badge>
+              )
+            case 'window':
+              return lead ? (
+                <TwoLine
+                  title={`${formatShort(lead.start)} – ${lead.end ? formatShort(lead.end) : 'no end set'}`}
+                  subtitle={
+                    others.length > 0
+                      ? others
+                          .map((w) => `${w.title}: ${STATE_WORDS[w.state].toLowerCase()}`)
+                          .join(' · ')
+                      : lead.source === 'armed'
+                        ? 'Scheduled'
+                        : 'Planned'
+                  }
+                />
+              ) : (
+                <Text muted size={1}>
+                  Not in a release yet
+                </Text>
+              )
+            case 'pages':
+              return (
+                <TwoLine
+                  title={String(row.pages)}
+                  extra={
+                    row.unpublished > 0 ? (
+                      <ToneText tone="caution">{row.unpublished} not published</ToneText>
+                    ) : undefined
+                  }
+                />
+              )
+            default:
+              return lead ? (
+                <Button
+                  mode="ghost"
+                  fontSize={1}
+                  padding={3}
+                  text="Open release"
+                  onClick={() =>
+                    openInTool('releases-new', 'detail', lead.releaseId.split('.').pop())
+                  }
+                />
+              ) : null
+          }
+        }}
+      />
+      <Callout title="A campaign is a variant on the campaign dimension">
+        The campaign holds the versions. The release holds the window, what happens at the end, and
+        the checks before it goes live.
+      </Callout>
+    </ToolPage>
   )
 }

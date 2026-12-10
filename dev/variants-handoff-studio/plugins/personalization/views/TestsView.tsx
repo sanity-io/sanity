@@ -2,13 +2,14 @@
 // D2 (12 Nov): the end date is stored on the release and shown here read only. The control is always Default: given,
 // not chosen. Sanity does not split traffic or compute results; the platform does, so results are a link-out for now.
 import {LockIcon} from '@sanity/icons/Lock'
-import {Badge, Box, Button, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {Badge, Button, Flex, Stack, Text} from '@sanity/ui'
 import {useSyncExternalStore} from 'react'
 
 import {armsLocked, type Release, STATE_WORDS} from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
 import {getVersion, laneIndex, listTests, now, subscribe} from '../../_mock-lake/releases/mockLake'
 import {useOpenInTool, useToolItem} from '../../shell/ToolShell'
+import {Callout, type Column, ToneText, ToolPage, ToolTable, TwoLine} from '../../shell/ui'
 import {gapSentence, localeGaps} from '../localeReach'
 
 const PROVIDER_WORDS: Record<NonNullable<Release['metadata']['experiment']>['provider'], string> = {
@@ -48,162 +49,138 @@ export function TestsView({workspace}: {workspace: Workspace}) {
   const focused = useToolItem()
   const openInTool = useOpenInTool()
 
-  return (
-    <Box padding={5}>
-      <Stack gap={5}>
-        <Stack gap={3}>
-          <Flex gap={2}>
-            <Badge>X-T1</Badge>
-            <Badge tone="caution">Mock data · releases mock</Badge>
-          </Flex>
-          <Heading as="h2" size={3}>
-            Tests
-          </Heading>
-          <Text muted size={1}>
-            A test is a release in experiment mode. Its end date comes from the release and can only
-            be changed there. Default is always the control. Results come from the experimentation
-            platform.
-          </Text>
-          <Text muted size={0}>
-            Prototype clock: {formatDate(clock)}
-          </Text>
-        </Stack>
+  const columns: Column[] = [
+    {key: 'test', title: 'Test'},
+    {key: 'arms', title: 'Arms', width: 280},
+    {key: 'status', title: 'Status', width: 130},
+    {key: 'ends', title: 'Ends', width: 170},
+    {key: 'results', title: 'Results', width: 150},
+    {key: 'open', title: '', width: 160, align: 'end'},
+  ]
+  const rows = tests.map((test) => ({
+    ...test,
+    id: test.release._id.split('.').pop() ?? test.release._id,
+    gaps: localeGaps(index, (e) => test.arms.includes(e.lane)),
+  }))
 
-        {tests.length === 0 ? (
-          <Card padding={4} radius={2} border tone="transparent">
-            <Text muted size={1}>
-              No tests in this workspace.
-            </Text>
-          </Card>
-        ) : (
-          <Card radius={2} border>
-            <Stack>
-              <Flex paddingX={3} paddingY={2} gap={3}>
-                <ColumnHead flex={2}>Test</ColumnHead>
-                <ColumnHead flex={2}>Arms</ColumnHead>
-                <ColumnHead flex={1}>Status</ColumnHead>
-                <ColumnHead flex={1}>Ends</ColumnHead>
-                <ColumnHead flex={1}>Results</ColumnHead>
-              </Flex>
-              {tests.map(({release, end, arms}) => {
-                const experiment = release.metadata.experiment
-                const locked = armsLocked(release)
-                const step = nextStep(release)
-                const gaps = localeGaps(index, (e) => arms.includes(e.lane))
-                return (
-                  <Card
-                    key={release._id}
-                    borderTop
-                    paddingX={3}
-                    paddingY={3}
-                    style={
-                      release._id.split('.').pop() === focused
-                        ? {boxShadow: 'inset 3px 0 0 var(--card-focus-ring-color)'}
-                        : undefined
-                    }
-                    data-focused={release._id.split('.').pop() === focused ? '' : undefined}
-                    data-test-row={release._id}
-                  >
-                    <Flex gap={3} align="flex-start">
-                      <Stack flex={2} gap={2}>
-                        <Text size={1} weight="medium">
-                          {release.metadata.title}
+  return (
+    <ToolPage
+      title="Tests"
+      subtitle="A test is a release with arms. Default is always the control. The end date comes from the release."
+      note={`X-T1 · mock data from the releases mock · prototype clock ${formatDate(clock)}`}
+    >
+      <ToolTable
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => row.release._id}
+        empty="No tests in this workspace."
+        footer={`${rows.length} tests · arms are locked while a test is armed or live`}
+        rowProps={(row) => ({
+          'data-test-row': row.release._id,
+          'data-focused': row.id === focused ? '' : undefined,
+          'style':
+            row.id === focused
+              ? {boxShadow: 'inset 3px 0 0 var(--card-focus-ring-color)'}
+              : undefined,
+        })}
+        renderCell={(row, column) => {
+          const {release, end, arms} = row
+          const experiment = release.metadata.experiment
+          const step = nextStep(release)
+          switch (column.key) {
+            case 'test':
+              return (
+                <TwoLine
+                  title={release.metadata.title}
+                  subtitle={`Run by ${release.metadata.owner.name}`}
+                  extra={
+                    <>
+                      {row.id === focused && (
+                        <Text size={1} style={{color: 'var(--card-focus-ring-color)'}}>
+                          Opened from a link
                         </Text>
-                        <Text muted size={0}>
-                          Run by {release.metadata.owner.name}
-                        </Text>
-                        {release._id.split('.').pop() === focused && (
-                          <Text size={0} style={{color: 'var(--card-focus-ring-color)'}}>
-                            Opened from a link
-                          </Text>
-                        )}
-                        {step && (
-                          <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
-                            {step}
-                          </Text>
-                        )}
-                      </Stack>
-                      <Stack flex={2} gap={2}>
-                        <Flex gap={1} wrap="wrap">
-                          <Badge>Default · control</Badge>
-                          {arms.map((arm) => (
-                            <Badge
-                              key={arm}
-                              tone={experiment?.winner === arm ? 'positive' : 'primary'}
-                            >
-                              {armLabel(arm)}
-                            </Badge>
-                          ))}
-                        </Flex>
-                        {locked && (
-                          <Flex gap={1} align="center">
-                            <Text muted size={0}>
-                              <LockIcon />
-                            </Text>
-                            <Text muted size={0}>
-                              Arms locked while the test runs
-                            </Text>
-                          </Flex>
-                        )}
-                        {gaps.length > 0 && (
-                          <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
-                            Arms have no version for {gapSentence(gaps)}. Results measure
-                            source-language readers only
-                          </Text>
-                        )}
-                      </Stack>
-                      <Box flex={1}>
-                        <Badge tone={release.state === 'live' ? 'positive' : 'default'}>
-                          {STATE_WORDS[release.state]}
-                        </Badge>
-                      </Box>
-                      <Stack flex={1} gap={2}>
-                        <Text size={1}>{end ? formatDate(end.at) : 'No end date'}</Text>
-                        <Text muted size={0}>
-                          {end
-                            ? end.source === 'armed'
-                              ? 'From the release'
-                              : 'Planned on the release'
-                            : 'Set it on the release'}
-                        </Text>
-                      </Stack>
-                      <Stack flex={1} gap={2}>
-                        <Text size={1}>
-                          {experiment ? PROVIDER_WORDS[experiment.provider] : '—'}
-                        </Text>
-                        <Text muted size={0}>
-                          Open in the platform
-                        </Text>
-                        <Box>
-                          <Button
-                            mode="bleed"
-                            fontSize={0}
-                            padding={1}
-                            text="Open release"
-                            onClick={() =>
-                              openInTool('releases-new', 'detail', release._id.split('.').pop())
-                            }
-                          />
-                        </Box>
-                      </Stack>
+                      )}
+                      {row.gaps.length > 0 && (
+                        <ToneText tone="caution">
+                          Misses {gapSentence(row.gaps)}: results measure source-language readers
+                          only
+                        </ToneText>
+                      )}
+                    </>
+                  }
+                />
+              )
+            case 'arms':
+              return (
+                <Stack gap={2}>
+                  <Flex gap={1} wrap="wrap">
+                    <Badge>Default · control</Badge>
+                    {arms.map((arm) => (
+                      <Badge key={arm} tone={experiment?.winner === arm ? 'positive' : 'primary'}>
+                        {armLabel(arm)}
+                      </Badge>
+                    ))}
+                  </Flex>
+                  {armsLocked(release) && (
+                    <Flex gap={1} align="center">
+                      <Text muted size={1}>
+                        <LockIcon />
+                      </Text>
+                      <Text muted size={1}>
+                        Locked while it runs
+                      </Text>
                     </Flex>
-                  </Card>
-                )
-              })}
-            </Stack>
-          </Card>
-        )}
-      </Stack>
-    </Box>
-  )
-}
-
-function ColumnHead({flex, children}: {flex: number; children: string}) {
-  return (
-    <Box flex={flex}>
-      <Text muted size={0} weight="medium">
-        {children}
-      </Text>
-    </Box>
+                  )}
+                </Stack>
+              )
+            case 'status':
+              return step === 'Pick a winner' ? (
+                <Badge tone="critical">No winner yet</Badge>
+              ) : (
+                <Badge tone={release.state === 'live' ? 'positive' : 'default'}>
+                  {STATE_WORDS[release.state]}
+                </Badge>
+              )
+            case 'ends':
+              return (
+                <TwoLine
+                  title={end ? formatDate(end.at) : 'No end date'}
+                  subtitle={
+                    end
+                      ? end.source === 'armed'
+                        ? 'From the release'
+                        : 'Planned on the release'
+                      : 'Set it on the release'
+                  }
+                />
+              )
+            case 'results':
+              return (
+                <TwoLine
+                  title={experiment ? PROVIDER_WORDS[experiment.provider] : '—'}
+                  subtitle={experiment ? 'Open in the platform' : undefined}
+                />
+              )
+            default:
+              return (
+                <Button
+                  mode="ghost"
+                  fontSize={1}
+                  padding={3}
+                  text={step === 'Pick a winner' ? 'Pick a winner' : 'Open release'}
+                  onClick={() => openInTool('releases-new', 'detail', row.id)}
+                />
+              )
+          }
+        }}
+      />
+      <Callout
+        title="Results come from your experimentation platform"
+        badge={<Badge tone="primary">21 May</Badge>}
+      >
+        Studio shows the arms, who runs the test and when it ends. Reading the numbers and promoting
+        the winner arrive with Results.
+      </Callout>
+    </ToolPage>
   )
 }

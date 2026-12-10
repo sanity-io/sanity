@@ -6,6 +6,8 @@ import {Badge, Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
 import {type ReactNode, useState} from 'react'
 import {useRouter} from 'sanity/router'
 
+import {ToolCard} from './ui'
+
 export type AttentionTone = 'critical' | 'caution' | 'primary'
 
 export interface AttentionItem<Kind extends string = string> {
@@ -55,25 +57,44 @@ export function AttentionList<Kind extends string>(props: {
   const canCollapse = expanded && limit !== undefined && sorted.length > limit
 
   return (
-    <Stack gap={2}>
-      {heading && (
-        <Text size={1} weight="semibold">
-          {heading}
-        </Text>
-      )}
-      <Card radius={2} border>
+    <Stack gap={3}>
+      <ToolCard
+        title={heading ?? 'Needs attention'}
+        count={sorted.length}
+        countTone={sorted.some((i) => i.tone === 'critical') ? 'critical' : 'caution'}
+        footer={
+          hidden > 0 || canCollapse ? (
+            <Flex>
+              <Button
+                mode="bleed"
+                fontSize={1}
+                padding={2}
+                text={hidden > 0 ? `Show all ${sorted.length}` : 'Show fewer'}
+                onClick={() => setExpanded(hidden > 0)}
+                data-attention-toggle
+              />
+            </Flex>
+          ) : undefined
+        }
+      >
         <Stack>
           {shown.length === 0 && (
-            <Box padding={3}>
+            <Box padding={4}>
               <Text muted size={1}>
                 Nothing needs attention.
               </Text>
             </Box>
           )}
           {shown.map((item, i) => (
-            <Card key={item.id} borderTop={i > 0} padding={3} data-attention-item={item.id}>
-              <Flex gap={3} align="center">
-                <Box style={{width: 88, flexShrink: 0}}>
+            <Card
+              key={item.id}
+              borderTop={i > 0}
+              paddingX={4}
+              paddingY={3}
+              data-attention-item={item.id}
+            >
+              <Flex gap={4} align="center">
+                <Box style={{width: 96, flexShrink: 0}}>
                   <Badge tone={item.tone === 'primary' ? 'default' : item.tone}>
                     {kindWords[item.kind]}
                   </Badge>
@@ -89,7 +110,7 @@ export function AttentionList<Kind extends string>(props: {
                 <Button
                   mode="ghost"
                   fontSize={1}
-                  padding={2}
+                  padding={3}
                   text={item.action}
                   onClick={() =>
                     router.navigate(
@@ -101,19 +122,7 @@ export function AttentionList<Kind extends string>(props: {
             </Card>
           ))}
         </Stack>
-      </Card>
-      {(hidden > 0 || canCollapse) && (
-        <Flex>
-          <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            text={hidden > 0 ? `Show all ${sorted.length}` : 'Show fewer'}
-            onClick={() => setExpanded(hidden > 0)}
-            data-attention-toggle
-          />
-        </Flex>
-      )}
+      </ToolCard>
       {footer && (
         <Text muted size={1}>
           {footer}

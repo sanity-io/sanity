@@ -10,7 +10,7 @@
 // How a locale fallback composes with an audience (Loyal customers · de-AT missing → Loyal customers · de-DE?) is an
 // open question on seam S-T2. This view proposes: walk the locale chain and take the first version made for that
 // locale; with none, serve what the visitor gets without a locale.
-import {Badge, Box, Card, Flex, Heading, Select, Stack, Text} from '@sanity/ui'
+import {Badge, Card, Flex, Select, Stack, Text} from '@sanity/ui'
 import {useEffect, useMemo, useState, useSyncExternalStore} from 'react'
 import {useClient} from 'sanity'
 
@@ -22,6 +22,15 @@ import {
 } from '../../_mock-lake/releases/contract'
 import {getVersion, listReleases, subscribe} from '../../_mock-lake/releases/mockLake'
 import {fallbackChain, LOCALE_DEFINITIONS_GROQ} from '../../localization/plan'
+import {
+  type Column,
+  DocumentCell,
+  ToneText,
+  ToolCard,
+  ToolPage,
+  ToolTable,
+  TwoLine,
+} from '../../shell/ui'
 
 interface RawDefinition {
   _id: string
@@ -178,26 +187,22 @@ export function AudienceSeesView() {
   const rows = (data?.bases ?? []).map((base) => ({base, served: serve(base._id)}))
   const personalised = rows.filter((r) => r.served.lane !== 'default').length
 
-  return (
-    <Box padding={5}>
-      <Stack gap={5}>
-        <Stack gap={3}>
-          <Flex gap={2}>
-            <Badge>P-T2</Badge>
-            <Badge tone="positive">Live versions</Badge>
-            <Badge tone="caution">Campaign from releases mock</Badge>
-          </Flex>
-          <Heading as="h2" size={3}>
-            What an audience sees
-          </Heading>
-          <Text muted size={1}>
-            Describe a visitor, then read each page as they get it: the version that wins, and why.
-            Only published versions are served.
-          </Text>
-        </Stack>
+  const columns: Column[] = [
+    {key: 'page', title: 'Page', width: 300},
+    {key: 'served', title: 'Serves', width: 220},
+    {key: 'locale', title: 'Locale', width: 150},
+    {key: 'why', title: 'Why'},
+  ]
 
-        <Card padding={3} radius={2} border>
-          <Flex gap={3} align="flex-end" wrap="wrap">
+  return (
+    <ToolPage
+      title="What an audience sees"
+      subtitle="Describe a reader, then read each page as they get it: the version that wins, and why. Only published versions are served."
+      note="P-T2 · live versions from this workspace's dataset · the live campaign comes from the releases mock"
+    >
+      <ToolCard padded>
+        <Stack gap={4}>
+          <Flex gap={4} align="flex-end">
             <Picker label="Audience" value={audience} onChange={setAudience}>
               {audienceOptions.map((o) => (
                 <option key={`${o.key}:${o.value}`} value={`${o.key}:${o.value}`}>
@@ -219,82 +224,93 @@ export function AudienceSeesView() {
                 </option>
               ))}
             </Picker>
-            <Stack gap={2} style={{minWidth: 180}}>
-              <Text muted size={0} weight="medium">
-                Live now
-              </Text>
-              <Text size={1}>
-                {ambient.campaign ? `campaign: ${ambient.campaign}` : 'No live campaign'}
-              </Text>
-            </Stack>
           </Flex>
-        </Card>
-
-        {error && (
-          <Card padding={3} tone="critical" radius={2}>
-            <Text size={1}>Could not read versions: {error}</Text>
-          </Card>
-        )}
-        {!data && !error && (
-          <Text muted size={1}>
-            Loading pages…
-          </Text>
-        )}
-
-        {data && (
-          <Stack gap={2}>
-            <Text muted size={1}>
-              {personalised} of {rows.length} pages show this visitor a version. The rest show
-              Default.
+          <Flex gap={2} align="center">
+            <Text muted size={1} weight="medium">
+              Live now
             </Text>
-            <Card radius={2} border>
-              <Stack>
-                <Flex paddingX={3} paddingY={2} gap={3}>
-                  <ColumnHead flex={2}>Page</ColumnHead>
-                  <ColumnHead flex={2}>Served</ColumnHead>
-                  <ColumnHead flex={4}>Why</ColumnHead>
-                </Flex>
-                {rows.map(({base, served}) => (
-                  <Card key={base._id} borderTop paddingX={3} paddingY={2} data-sees-row={base._id}>
-                    <Flex gap={3} align="flex-start">
-                      <Box flex={2}>
-                        <Text size={1}>{base.title}</Text>
-                      </Box>
-                      <Box flex={2}>
-                        {served.lane === 'default' ? (
-                          <Text muted size={1}>
-                            Default
-                          </Text>
-                        ) : (
-                          <Badge tone="primary">{titleOf(served.lane)}</Badge>
-                        )}
-                      </Box>
-                      <Stack flex={4} gap={2}>
+            {ambient.campaign ? (
+              <Badge tone="positive">campaign: {ambient.campaign}</Badge>
+            ) : (
+              <Text muted size={1}>
+                No live campaign
+              </Text>
+            )}
+          </Flex>
+        </Stack>
+      </ToolCard>
+
+      {error && (
+        <Card padding={4} tone="critical" radius={3} border>
+          <Text size={1}>Could not read versions: {error}</Text>
+        </Card>
+      )}
+      {!data && !error && (
+        <Text muted size={1}>
+          Loading pages…
+        </Text>
+      )}
+
+      {data && (
+        <ToolTable
+          columns={columns}
+          rows={rows}
+          rowKey={(row) => row.base._id}
+          rowProps={(row) => ({'data-sees-row': row.base._id})}
+          footer={`${personalised} of ${rows.length} pages show this reader a version. The rest show Default.`}
+          renderCell={({base, served}, column) => {
+            switch (column.key) {
+              case 'page':
+                return <DocumentCell title={base.title} subtitle="Published" />
+              case 'served':
+                return served.lane === 'default' ? (
+                  <Badge>Default</Badge>
+                ) : (
+                  <Badge
+                    tone={
+                      data.definitions.find((d) => d.id === served.lane)?.conditions.campaign !==
+                      undefined
+                        ? 'positive'
+                        : 'primary'
+                    }
+                  >
+                    {titleOf(served.lane)}
+                  </Badge>
+                )
+              case 'locale':
+                return served.locale && served.locale.kind !== 'none' ? (
+                  <Badge>{served.locale.value}</Badge>
+                ) : (
+                  <Text muted size={1}>
+                    Source
+                  </Text>
+                )
+              default:
+                return (
+                  <TwoLine
+                    title={
+                      <span style={{color: 'var(--card-muted-fg-color)', fontWeight: 400}}>
+                        {served.why}
+                      </span>
+                    }
+                    extra={
+                      locale && served.locale?.kind === 'fallback' ? (
+                        <ToneText tone="caution">
+                          No {locale} version, so the {served.locale.value} one is served.
+                        </ToneText>
+                      ) : locale && served.locale?.kind === 'none' && served.lane !== 'default' ? (
                         <Text muted size={1}>
-                          {served.why}
+                          No version for {locale} or its fallbacks: shown without a locale version.
                         </Text>
-                        {locale && served.locale?.kind === 'fallback' && (
-                          <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
-                            No {locale} version, so the {served.locale.value} one is served
-                            (fallback).
-                          </Text>
-                        )}
-                        {locale && served.locale?.kind === 'none' && served.lane !== 'default' && (
-                          <Text muted size={0}>
-                            No version for {locale} or its fallbacks: shown without a locale
-                            version.
-                          </Text>
-                        )}
-                      </Stack>
-                    </Flex>
-                  </Card>
-                ))}
-              </Stack>
-            </Card>
-          </Stack>
-        )}
-      </Stack>
-    </Box>
+                      ) : undefined
+                    }
+                  />
+                )
+            }
+          }}
+        />
+      )}
+    </ToolPage>
   )
 }
 
@@ -305,8 +321,8 @@ function Picker(props: {
   children: React.ReactNode
 }) {
   return (
-    <Stack gap={2} style={{minWidth: 180}}>
-      <Text muted size={0} weight="medium">
+    <Stack gap={3} flex={1}>
+      <Text muted size={1} weight="medium">
         {props.label}
       </Text>
       <Select
@@ -318,15 +334,5 @@ function Picker(props: {
         {props.children}
       </Select>
     </Stack>
-  )
-}
-
-function ColumnHead({flex, children}: {flex: number; children: string}) {
-  return (
-    <Box flex={flex}>
-      <Text muted size={0} weight="medium">
-        {children}
-      </Text>
-    </Box>
   )
 }

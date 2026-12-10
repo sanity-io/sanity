@@ -69,11 +69,17 @@ export function ToolShell(props: {title: string; subtitle?: ReactNode; sections:
 
   return (
     <Flex height="fill">
-      <Card as="nav" borderRight padding={2} style={{width: 248, flexShrink: 0, overflow: 'auto'}}>
-        <Stack gap={3} padding={2} paddingBottom={4}>
-          <Heading as="h1" size={1}>
+      <Card
+        as="nav"
+        borderRight
+        paddingX={2}
+        paddingY={4}
+        style={{width: 248, flexShrink: 0, overflow: 'auto'}}
+      >
+        <Stack gap={3} paddingX={2} paddingBottom={4}>
+          <Text as="h1" size={2} weight="semibold">
             {title}
-          </Heading>
+          </Text>
           {subtitle && (
             <Text muted size={1}>
               {subtitle}
@@ -83,7 +89,7 @@ export function ToolShell(props: {title: string; subtitle?: ReactNode; sections:
         <Stack gap={4}>
           {sections.map((section) => (
             <Stack key={section.title} gap={1}>
-              <Box paddingX={2} paddingBottom={1}>
+              <Box paddingX={3} paddingBottom={2}>
                 <Text muted size={0} weight="medium">
                   {section.title}
                 </Text>
@@ -95,7 +101,8 @@ export function ToolShell(props: {title: string; subtitle?: ReactNode; sections:
                     key={view.id}
                     as="button"
                     radius={2}
-                    padding={2}
+                    paddingX={3}
+                    paddingY={3}
                     tone={selected ? 'primary' : 'default'}
                     selected={selected}
                     pressed={selected}
@@ -105,7 +112,7 @@ export function ToolShell(props: {title: string; subtitle?: ReactNode; sections:
                   >
                     <Flex align="center" gap={2}>
                       <Box flex={1}>
-                        <Text size={1} weight={selected ? 'semibold' : 'regular'}>
+                        <Text size={1} weight={selected ? 'medium' : 'regular'}>
                           {view.title}
                         </Text>
                       </Box>

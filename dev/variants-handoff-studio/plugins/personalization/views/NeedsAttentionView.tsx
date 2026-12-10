@@ -5,7 +5,6 @@
 //  - live definitions: an audience no page uses.
 // Each item says why it is here and opens the view where it is fixed. "Default changed" waits on field-level sync
 // (S-T3, 21 May) and "segment removed in the CDP" on connections (P-T5, 9 Jul); both are listed as coming.
-import {Badge, Box, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
 import {useEffect, useState, useSyncExternalStore} from 'react'
 import {useClient} from 'sanity'
 
@@ -21,6 +20,7 @@ import {
   windowsFor,
 } from '../../_mock-lake/releases/mockLake'
 import {type AttentionItem, AttentionList} from '../../shell/attention'
+import {StatTiles, ToolPage} from '../../shell/ui'
 import {gapSentence, localeGaps} from '../localeReach'
 
 type Kind = 'tests' | 'campaigns' | 'audiences'
@@ -225,43 +225,29 @@ export function NeedsAttentionView({workspace}: {workspace: Workspace}) {
   const counts = (kind: Kind) => items.filter((i) => i.kind === kind).length
 
   return (
-    <Box padding={5}>
-      <Stack gap={5}>
-        <Stack gap={3}>
-          <Flex gap={2}>
-            <Badge>P-T4</Badge>
-            <Badge tone="caution">Mock releases · live audiences</Badge>
-          </Flex>
-          <Heading as="h2" size={3}>
-            Needs attention
-          </Heading>
-          <Text muted size={1}>
-            What needs a person now across audiences, campaigns and tests. Each item opens the place
-            where it is fixed.
-          </Text>
-        </Stack>
-
-        <Flex gap={3}>
-          {(['tests', 'campaigns', 'audiences'] as Kind[]).map((kind) => (
-            <Card key={kind} flex={1} padding={4} radius={2} border data-attention-tile={kind}>
-              <Stack gap={3}>
-                <Text size={4} weight="semibold">
-                  {kind === 'audiences' ? (unused === null ? '…' : unused.length) : counts(kind)}
-                </Text>
-                <Text muted size={1}>
-                  {KIND_WORDS[kind]}
-                </Text>
-              </Stack>
-            </Card>
-          ))}
-        </Flex>
-
-        <AttentionList
-          items={items}
-          kindWords={KIND_WORDS}
-          footer="Coming: “Default changed” when field-level sync lands (21 May), and “segment removed in the CDP” with connections (9 Jul)."
-        />
-      </Stack>
-    </Box>
+    <ToolPage
+      title="Needs attention"
+      subtitle="What needs a person now across audiences, campaigns and tests. Each item opens the place where it is fixed."
+      note="P-T4 · releases from the releases mock, audiences from this workspace's dataset"
+    >
+      <StatTiles
+        tiles={(['tests', 'campaigns', 'audiences'] as Kind[]).map((kind) => ({
+          value: kind === 'audiences' ? (unused === null ? '…' : unused.length) : counts(kind),
+          label: KIND_WORDS[kind],
+          detail:
+            kind === 'audiences'
+              ? 'Audiences with no versions'
+              : kind === 'tests'
+                ? 'Tests that need a decision'
+                : 'Campaigns that need a look',
+        }))}
+      />
+      <AttentionList
+        items={items}
+        kindWords={KIND_WORDS}
+        limit={6}
+        footer="Coming: “Default changed” when field-level sync lands (21 May), and “segment removed in the CDP” with connections (9 Jul)."
+      />
+    </ToolPage>
   )
 }

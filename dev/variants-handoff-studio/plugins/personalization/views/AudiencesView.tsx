@@ -3,9 +3,11 @@
 // Locale-only definitions belong to Localization and are left out; test arms belong to Tests. A composed definition
 // (audience × locale) is listed with its audience and marked. Every audience is decided in Studio today: the Source
 // column reads "Studio" until CDP and CRM sync arrive (P-T5, 9 Jul).
-import {Badge, Box, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {Badge, Card, Text} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
 import {useClient} from 'sanity'
+
+import {Callout, type Column, ToneText, ToolPage, ToolTable, TwoLine} from '../../shell/ui'
 
 interface Condition {
   name: string
@@ -151,118 +153,89 @@ export function AudiencesView() {
     return {grouped: byGroup, tests: testCount}
   }, [data])
 
+  const columns: Column[] = [
+    {key: 'audience', title: 'Audience'},
+    {key: 'rule', title: 'Rule', width: 300},
+    {key: 'pages', title: 'Pages', width: 110},
+    {key: 'source', title: 'Source', width: 110},
+    {key: 'priority', title: 'Priority', width: 130},
+  ]
+  const groups = GROUPS.filter((g) => grouped.has(g.id)).map((g) => ({
+    title: `${g.title} · ${grouped.get(g.id)?.length ?? 0}`,
+    rows: (grouped.get(g.id) ?? []).map((row) => ({...row, groupId: g.id})),
+  }))
+  const total = groups.reduce((n, g) => n + g.rows.length, 0)
+
   return (
-    <Box padding={5}>
-      <Stack gap={5}>
-        <Stack gap={3}>
-          <Flex gap={2}>
-            <Badge>P-T1</Badge>
-            <Badge tone="positive">Live data</Badge>
-          </Flex>
-          <Heading as="h2" size={3}>
-            Audiences
-          </Heading>
-          <Text muted size={1}>
-            Who each version is for, grouped by what kind of audience it is. Locales are managed in
-            Localization, and test arms in Tests.
-          </Text>
-        </Stack>
-
-        {error && (
-          <Card padding={3} tone="critical" radius={2}>
-            <Text size={1}>Could not read audiences: {error}</Text>
-          </Card>
-        )}
-        {!data && !error && (
-          <Text muted size={1}>
-            Loading audiences…
-          </Text>
-        )}
-
-        {data &&
-          GROUPS.filter((g) => grouped.has(g.id)).map((group) => {
-            const rows = grouped.get(group.id) ?? []
-            return (
-              <Stack key={group.id} gap={2} data-audience-group={group.id}>
-                <Flex gap={2} align="center">
-                  <Text size={1} weight="semibold">
-                    {group.title}
+    <ToolPage
+      title="Audiences"
+      subtitle="Who each version is for, grouped by kind. Locales live in Localization, test arms in Tests."
+      note="P-T1 · live data from this workspace's dataset"
+    >
+      {error && (
+        <Card padding={4} tone="critical" radius={3} border>
+          <Text size={1}>Could not read audiences: {error}</Text>
+        </Card>
+      )}
+      {!data && !error && (
+        <Text muted size={1}>
+          Loading audiences…
+        </Text>
+      )}
+      {data && (
+        <ToolTable
+          columns={columns}
+          groups={groups}
+          rowKey={(row) => row.def._id}
+          rowProps={(row) => ({'data-audience-group': row.groupId})}
+          empty="No audiences yet."
+          footer={`${total} audiences${tests > 0 ? ` · ${tests} test arms are listed in Tests` : ''}`}
+          renderCell={(row, column) => {
+            switch (column.key) {
+              case 'audience':
+                return (
+                  <TwoLine
+                    title={row.def.title ?? row.def._id}
+                    subtitle={
+                      row.withLocale ? `With locale ${row.withLocale}` : 'Source language only'
+                    }
+                  />
+                )
+              case 'rule':
+                return (
+                  <Text muted size={1}>
+                    {ruleSentence(row.conditions)}
                   </Text>
-                  <Text muted size={0}>
-                    {rows.length}
+                )
+              case 'pages':
+                return row.pages > 0 ? (
+                  <Text size={1}>{row.pages}</Text>
+                ) : (
+                  <Badge tone="caution">Not used</Badge>
+                )
+              case 'source':
+                return (
+                  <Text muted size={1}>
+                    Studio
                   </Text>
-                </Flex>
-                <Card radius={2} border>
-                  <Stack>
-                    <Flex paddingX={3} paddingY={2} gap={3}>
-                      <ColumnHead flex={2}>Audience</ColumnHead>
-                      <ColumnHead flex={3}>Rule</ColumnHead>
-                      <ColumnHead flex={1}>Pages</ColumnHead>
-                      <ColumnHead flex={1}>Source</ColumnHead>
-                      <ColumnHead flex={1}>Priority</ColumnHead>
-                    </Flex>
-                    {rows.map((row) => (
-                      <Card key={row.def._id} borderTop paddingX={3} paddingY={3}>
-                        <Flex gap={3} align="flex-start">
-                          <Stack flex={2} gap={2}>
-                            <Text size={1} weight="medium">
-                              {row.def.title ?? row.def._id}
-                            </Text>
-                            {row.withLocale ? (
-                              <Text muted size={0}>
-                                with locale {row.withLocale}
-                              </Text>
-                            ) : (
-                              <Text muted size={0}>
-                                Source language only: readers in another locale get their locale
-                                first
-                              </Text>
-                            )}
-                          </Stack>
-                          <Box flex={3}>
-                            <Text muted size={1}>
-                              {ruleSentence(row.conditions)}
-                            </Text>
-                          </Box>
-                          <Box flex={1}>
-                            <Text size={1}>{row.pages}</Text>
-                          </Box>
-                          <Box flex={1}>
-                            <Text size={1}>Studio</Text>
-                          </Box>
-                          <Stack flex={1} gap={2}>
-                            <Text size={1}>{row.def.priority ?? 0}</Text>
-                            {row.tie && (
-                              <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
-                                Tie: set an order
-                              </Text>
-                            )}
-                          </Stack>
-                        </Flex>
-                      </Card>
-                    ))}
-                  </Stack>
-                </Card>
-              </Stack>
-            )
-          })}
-
-        {data && tests > 0 && (
-          <Text muted size={0}>
-            {tests} test arms are not listed here. They are in Tests.
-          </Text>
-        )}
-      </Stack>
-    </Box>
-  )
-}
-
-function ColumnHead({flex, children}: {flex: number; children: string}) {
-  return (
-    <Box flex={flex}>
-      <Text muted size={0} weight="medium">
-        {children}
-      </Text>
-    </Box>
+                )
+              default:
+                return (
+                  <TwoLine
+                    title={String(row.def.priority ?? 0)}
+                    extra={
+                      row.tie ? <ToneText tone="caution">Tie: set an order</ToneText> : undefined
+                    }
+                  />
+                )
+            }
+          }}
+        />
+      )}
+      <Callout title="Language comes first">
+        An audience version without a locale is in the source language. Readers in another locale
+        get a version in their own language first, then the audience version.
+      </Callout>
+    </ToolPage>
   )
 }
