@@ -68,7 +68,9 @@ function unusedAudiences({definitions, used}: AudienceUse) {
   return definitions.filter((d) => {
     const keys = d.keys ?? []
     if (keys.length === 0 || (keys.length === 1 && keys[0] === 'locale')) return false
-    if (keys.includes('experiment') || d.title?.startsWith('ZZ')) return false
+    // Test arms are Tests' and campaigns are Campaigns': this tool lists each thing in one place.
+    if (keys.includes('experiment') || keys.includes('campaign') || d.title?.startsWith('ZZ'))
+      return false
     return !usedIds.has(d._id)
   })
 }
@@ -180,15 +182,23 @@ export function NeedsAttentionView({workspace}: {workspace: Workspace}) {
 
   const items = [
     ...releaseItems(workspace),
-    ...(unused ?? []).map((def): Item => ({
-      id: `${def._id}:unused`,
-      kind: 'audiences',
-      tone: 'primary',
-      title: def.title ?? def._id,
-      why: 'No page has a version for this audience yet, so its visitors see Default everywhere.',
-      action: 'Open audiences',
-      view: 'audiences',
-    })),
+    // One summary line, not one row per audience: unused audiences are a backlog, not an alarm.
+    ...(unused && unused.length > 0
+      ? [
+          {
+            id: 'audiences:unused',
+            kind: 'audiences',
+            tone: 'primary',
+            title: `${unused.length} audience${unused.length === 1 ? ' has' : 's have'} no versions yet`,
+            why: `Their visitors see Default everywhere: ${unused
+              .slice(0, 4)
+              .map((d) => d.title ?? d._id)
+              .join(', ')}${unused.length > 4 ? ` and ${unused.length - 4} more` : ''}.`,
+            action: 'Open audiences',
+            view: 'audiences',
+          } satisfies Item,
+        ]
+      : []),
   ].sort((a, b) => TONE_ORDER[a.tone] - TONE_ORDER[b.tone])
 
   const counts = (kind: Kind) => items.filter((i) => i.kind === kind).length
@@ -215,7 +225,7 @@ export function NeedsAttentionView({workspace}: {workspace: Workspace}) {
             <Card key={kind} flex={1} padding={4} radius={2} border data-attention-tile={kind}>
               <Stack gap={3}>
                 <Text size={4} weight="semibold">
-                  {kind === 'audiences' && unused === null ? '…' : counts(kind)}
+                  {kind === 'audiences' ? (unused === null ? '…' : unused.length) : counts(kind)}
                 </Text>
                 <Text muted size={1}>
                   {KIND_WORDS[kind]}
