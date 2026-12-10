@@ -59,7 +59,7 @@ export function AddLocaleForm(props: {existing: string[]; onCreated: () => void}
   }
 
   return (
-    <Card padding={4} radius={2} border data-testid="localization-add-locale">
+    <Card padding={4} radius={3} border data-testid="localization-add-locale">
       <Stack gap={3}>
         <Text size={1} weight="semibold">
           Add a locale

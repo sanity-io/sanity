@@ -2,20 +2,23 @@
 // locale definitions are `system.variant` documents whose only condition is `locale`; a translation is a variant
 // version whose `_system.variant` points at one of them, grouped to its base by `_system.group`.
 // Stage labels: rows and cells are open beta data (OB); the locale limit and upsell are proposed (new).
-import {Badge, Box, Card, Flex, Heading, Spinner, Stack, Text} from '@sanity/ui'
-import {type ReactNode, useEffect, useMemo, useState} from 'react'
+import {Badge, Text} from '@sanity/ui'
+import {useEffect, useMemo, useState} from 'react'
 import {useClient} from 'sanity'
 import {IntentLink} from 'sanity/router'
 
+import {Callout, type Column, DocumentCell, ToolPage, ToolTable} from '../../shell/ui'
 import {
   canSync,
   LOCALE_DEFINITIONS_GROQ,
   localeLimit,
   planLabel,
+  SOURCE_LOCALE,
   useLocalizationPlan,
 } from '../plan'
 import {UpsellCard} from '../UpsellCard'
 import {localizationAttention, NeedsAttention} from './NeedsAttention'
+import {LoadState, LocaleTiles} from './parts'
 
 const COVERAGE_GROQ = `{
   "locales": ${LOCALE_DEFINITIONS_GROQ},
@@ -109,22 +112,9 @@ export function CoverageView() {
     return map
   }, [data])
 
-  if (error) {
-    return (
-      <Box padding={5}>
-        <Card padding={3} tone="critical" radius={2}>
-          <Text size={1}>Could not read coverage: {error}</Text>
-        </Card>
-      </Box>
-    )
-  }
-  if (!data) {
-    return (
-      <Flex padding={5} justify="center">
-        <Spinner muted />
-      </Flex>
-    )
-  }
+  const title = 'Translation coverage'
+  const note = "L-T1 · 21 May · live data from this workspace's dataset"
+  if (error || !data) return <LoadState title={title} note={note} error={error} />
 
   // Kept by age (oldest first), then shown in alphabetical order.
   const shown = (limit === null ? data.locales : data.locales.slice(0, limit)).toSorted((a, b) =>
@@ -132,96 +122,84 @@ export function CoverageView() {
   )
   const over = limit === null ? 0 : Math.max(0, data.locales.length - limit)
   const missing = data.bases.length * shown.length - countIn(cells, data.bases, shown)
+  const count = (l: LocaleDef, state?: CellState) =>
+    data.bases.filter((b) => {
+      const cell = cells.get(`${b._id}::${l._id}`)
+      return state ? cell === state : cell !== undefined
+    }).length
   const attention = localizationAttention({
     locales: shown.map((l) => l.locale),
     overLimit: limit === null ? [] : data.locales.slice(limit).map((l) => l.locale),
     documents: data.bases.length,
-    translated: new Map(
-      shown.map((l) => [
-        l.locale,
-        data.bases.filter((b) => cells.has(`${b._id}::${l._id}`)).length,
-      ]),
-    ),
-    draftsOnly: new Map(
-      shown.map((l) => [
-        l.locale,
-        data.bases.filter((b) => cells.get(`${b._id}::${l._id}`) === 'draft').length,
-      ]),
-    ),
+    translated: new Map(shown.map((l) => [l.locale, count(l)])),
+    draftsOnly: new Map(shown.map((l) => [l.locale, count(l, 'draft')])),
   })
 
+  const columns: Column[] = [
+    {key: 'document', title: `Document · source ${SOURCE_LOCALE}`},
+    ...shown.map((l) => ({key: l._id, title: l.locale, width: 128})),
+  ]
+
   return (
-    <Box padding={5}>
-      <Stack gap={5}>
-        <Stack gap={3}>
-          <Flex gap={2} align="center">
-            <Badge>L-T1</Badge>
-            <Badge tone="primary">21 May</Badge>
-          </Flex>
-          <Heading as="h2" size={3}>
-            Translation coverage
-          </Heading>
-          <Text size={1} muted>
-            {planLabel(plan)} ·{' '}
-            {limit === null
-              ? `${data.locales.length} locales, no limit`
-              : `${data.locales.length} of ${limit} locales`}{' '}
-            · {data.bases.length} documents with translations · {missing} missing
-          </Text>
-        </Stack>
+    <ToolPage
+      title={title}
+      subtitle={`${planLabel(plan)} · ${
+        limit === null
+          ? `${data.locales.length} locales, no limit`
+          : `${data.locales.length} of ${limit} locales`
+      } · ${data.bases.length} documents with translations · ${missing} missing`}
+      note={note}
+    >
+      {over > 0 && (
+        <Callout title="Over the locale limit" badge={<Badge tone="caution">{over} hidden</Badge>}>
+          This project has {data.locales.length} locales, {over} over the {limit}-locale limit.
+          Editors can still read {over === 1 ? 'it' : 'them'}, but the tool shows the first {limit}.
+        </Callout>
+      )}
+      {limit !== null && <UpsellCard />}
 
-        {over > 0 && (
-          <Card padding={3} radius={2} border tone="caution">
-            <Text size={1}>
-              This project has {data.locales.length} locales, {over} over the {limit}-locale limit.
-              Editors can still read {over === 1 ? 'it' : 'them'}, but the tool shows the first{' '}
-              {limit}.
+      <LocaleTiles
+        tiles={shown.map((l) => ({
+          locale: l.locale,
+          published: count(l, 'published'),
+          drafts: count(l, 'draft'),
+          documents: data.bases.length,
+        }))}
+      />
+
+      <NeedsAttention items={attention} sync={canSync(plan)} />
+
+      <ToolTable
+        title="Documents"
+        count={data.bases.length}
+        columns={columns}
+        rows={data.bases}
+        rowKey={(base) => base._id}
+        renderCell={(base, column) => {
+          if (column.key === 'document') {
+            return (
+              <DocumentCell
+                title={
+                  <IntentLink intent="edit" params={{id: base._id, type: base._type}}>
+                    {typeof base.title === 'string' ? base.title : base._id}
+                  </IntentLink>
+                }
+                subtitle={base._type}
+              />
+            )
+          }
+          const state = cells.get(`${base._id}::${column.key}`)
+          return state ? (
+            <Badge tone={CELL_TONE[state]}>{CELL_WORDS[state]}</Badge>
+          ) : (
+            <Text size={1} muted>
+              Missing
             </Text>
-          </Card>
-        )}
-        {limit !== null && <UpsellCard />}
-
-        <NeedsAttention items={attention} sync={canSync(plan)} />
-
-        <Card border radius={2} overflow="auto">
-          <table style={{borderCollapse: 'collapse', width: '100%'}}>
-            <thead>
-              <tr>
-                <Th>Document · source en-US</Th>
-                {shown.map((l) => (
-                  <Th key={l._id}>{l.locale}</Th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {data.bases.map((base) => (
-                <tr key={base._id} style={{borderTop: '1px solid var(--card-border-color)'}}>
-                  <Td>
-                    <IntentLink intent="edit" params={{id: base._id, type: base._type}}>
-                      <Text size={1}>{typeof base.title === 'string' ? base.title : base._id}</Text>
-                    </IntentLink>
-                  </Td>
-                  {shown.map((l) => {
-                    const state = cells.get(`${base._id}::${l._id}`)
-                    return (
-                      <Td key={l._id}>
-                        {state ? (
-                          <Badge tone={CELL_TONE[state]}>{CELL_WORDS[state]}</Badge>
-                        ) : (
-                          <Text size={1} muted>
-                            Missing
-                          </Text>
-                        )}
-                      </Td>
-                    )
-                  })}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Card>
-      </Stack>
-    </Box>
+          )
+        }}
+        empty="No document has a translation yet."
+      />
+    </ToolPage>
   )
 }
 
@@ -229,18 +207,4 @@ function countIn(cells: Map<string, CellState>, bases: BaseRow[], locales: Local
   let n = 0
   for (const b of bases) for (const l of locales) if (cells.has(`${b._id}::${l._id}`)) n++
   return n
-}
-
-function Th({children}: {children: ReactNode}) {
-  return (
-    <th style={{textAlign: 'left', padding: '8px 12px', whiteSpace: 'nowrap'}}>
-      <Text size={1} weight="medium" muted>
-        {children}
-      </Text>
-    </th>
-  )
-}
-
-function Td({children}: {children: ReactNode}) {
-  return <td style={{padding: '8px 12px', verticalAlign: 'middle'}}>{children}</td>
 }

@@ -16,7 +16,7 @@ export function UpsellCard() {
       : {...plan, localeAddOn: true}
 
   return (
-    <Card padding={3} radius={2} border tone="primary" data-testid="localization-upsell">
+    <Card padding={4} radius={3} border tone="primary" data-testid="localization-upsell">
       <Flex gap={3} align="flex-start">
         <Box paddingTop={1}>
           <Text size={1}>
@@ -33,17 +33,16 @@ export function UpsellCard() {
           <Text size={1} muted>
             {upsell.body}
           </Text>
-          {setPlan && (
-            <Flex>
-              <Button
-                mode="default"
-                tone="primary"
-                text={upsell.action}
-                onClick={() => setPlan(next)}
-              />
-            </Flex>
-          )}
         </Stack>
+        {setPlan && (
+          <Button
+            mode="default"
+            tone="primary"
+            fontSize={1}
+            text={upsell.action}
+            onClick={() => setPlan(next)}
+          />
+        )}
       </Flex>
     </Card>
   )

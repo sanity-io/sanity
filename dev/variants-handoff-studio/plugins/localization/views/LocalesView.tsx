@@ -3,10 +3,11 @@
 // opens the upsell. Stage labels: locales and counts are open beta data (OB); the source locale, fallback chains,
 // the limit and the locale vs market rules are proposed (new). Fallback editing is L6, at risk (Content Lake).
 import {AddIcon} from '@sanity/icons/Add'
-import {Badge, Box, Button, Card, Flex, Heading, Spinner, Stack, Text} from '@sanity/ui'
-import {type ReactNode, useEffect, useState} from 'react'
+import {Badge, Button, Text} from '@sanity/ui'
+import {useEffect, useState} from 'react'
 import {useClient} from 'sanity'
 
+import {Callout, type Column, ToolPage, ToolTable, TwoLine} from '../../shell/ui'
 import {
   fallbackChain,
   LOCALE_DEFINITIONS_GROQ,
@@ -17,6 +18,7 @@ import {
 } from '../plan'
 import {UpsellCard} from '../UpsellCard'
 import {AddLocaleForm} from './AddLocaleForm'
+import {LoadState} from './parts'
 
 const LOCALES_GROQ = `*[_type == "system.variant" && count(conditions) == 1 && conditions[0].name == "locale"]{
   _id, "documents": count(*[_system.variant._ref == ^._id])
@@ -66,171 +68,140 @@ export function LocalesView() {
     }
   }, [client, reload])
 
-  if (error) {
-    return (
-      <Box padding={5}>
-        <Card padding={3} tone="critical" radius={2}>
-          <Text size={1}>Could not read locales: {error}</Text>
-        </Card>
-      </Box>
-    )
-  }
-  if (!data) {
-    return (
-      <Flex padding={5} justify="center">
-        <Spinner muted />
-      </Flex>
-    )
-  }
+  const title = 'Locales and fallbacks'
+  const note = "L-T2 · 21 May · live data from this workspace's dataset"
+  if (error || !data) return <LoadState title={title} note={note} error={error} />
 
   const limit = localeLimit(plan)
   const atLimit = limit !== null && data.locales.length >= limit
+  const rows: LocaleRow[] = [
+    {kind: 'source', id: 'source', locale: SOURCE_LOCALE},
+    ...data.locales.map((l, index) => ({
+      kind: 'locale' as const,
+      id: l._id,
+      locale: l.locale,
+      chain: fallbackChain(
+        l.locale,
+        data.locales.slice(0, index).map((e) => e.locale),
+      ),
+      documents: data.counts.get(l._id) ?? 0,
+      added: l._createdAt,
+      over: limit !== null && index >= limit,
+    })),
+  ]
 
   return (
-    <Box padding={5} style={{maxWidth: 960}}>
-      <Stack gap={5}>
-        <Stack gap={3}>
-          <Flex gap={2} align="center">
-            <Badge>L-T2</Badge>
-            <Badge tone="primary">21 May</Badge>
-          </Flex>
-          <Flex align="center" gap={3}>
-            <Box flex={1}>
-              <Heading as="h2" size={3}>
-                Locales and fallbacks
-              </Heading>
-            </Box>
-            <Button
-              icon={AddIcon}
-              text="Add a locale"
-              mode="ghost"
-              onClick={() => setAsking((open) => !open)}
-            />
-          </Flex>
-          <Text size={1} muted>
-            {planLabel(plan)} ·{' '}
-            {limit === null
-              ? `${data.locales.length} locales, no limit`
-              : `${data.locales.length} of ${limit} locales`}
-          </Text>
-        </Stack>
+    <ToolPage
+      title={title}
+      subtitle={`${planLabel(plan)} · ${
+        limit === null
+          ? `${data.locales.length} locales, no limit`
+          : `${data.locales.length} of ${limit} locales`
+      } · oldest first, the order the limit keeps them in`}
+      actions={
+        <Button
+          icon={AddIcon}
+          text="Add a locale"
+          mode="default"
+          tone="primary"
+          fontSize={1}
+          onClick={() => setAsking((open) => !open)}
+        />
+      }
+      note={note}
+    >
+      {asking &&
+        (atLimit ? (
+          <UpsellCard />
+        ) : (
+          <AddLocaleForm
+            existing={data.locales.map((l) => l.locale)}
+            onCreated={() => {
+              setAsking(false)
+              setReload((n) => n + 1)
+            }}
+          />
+        ))}
 
-        {asking &&
-          (atLimit ? (
-            <UpsellCard />
-          ) : (
-            <AddLocaleForm
-              existing={data.locales.map((l) => l.locale)}
-              onCreated={() => {
-                setAsking(false)
-                setReload((n) => n + 1)
-              }}
-            />
-          ))}
-
-        <Card border radius={2} overflow="auto">
-          <table style={{borderCollapse: 'collapse', width: '100%'}}>
-            <thead>
-              <tr>
-                <Th>Locale</Th>
-                <Th>Falls back to</Th>
-                <Th>Documents</Th>
-                <Th>Added</Th>
-                <Th> </Th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <Td>
-                  <Flex gap={2} align="center">
-                    <Text size={1} weight="medium">
-                      {SOURCE_LOCALE}
-                    </Text>
-                    <Badge>Source</Badge>
-                    <Badge>new</Badge>
-                  </Flex>
-                </Td>
-                <Td>
-                  <Text size={1} muted>
-                    —
-                  </Text>
-                </Td>
-                <Td>
-                  <Text size={1} muted>
-                    Base documents
-                  </Text>
-                </Td>
-                <Td> </Td>
-                <Td> </Td>
-              </tr>
-              {data.locales.map((l, index) => {
-                const over = limit !== null && index >= limit
-                return (
-                  <tr key={l._id} style={{borderTop: '1px solid var(--card-border-color)'}}>
-                    <Td>
-                      <Text size={1} weight="medium">
-                        {l.locale}
-                      </Text>
-                    </Td>
-                    <Td>
-                      <Text size={1}>
-                        {fallbackChain(
-                          l.locale,
-                          data.locales.slice(0, index).map((e) => e.locale),
-                        ).join(' → ')}
-                      </Text>
-                    </Td>
-                    <Td>
-                      <Text size={1}>{data.counts.get(l._id) ?? 0}</Text>
-                    </Td>
-                    <Td>
-                      <Text size={1} muted>
-                        {l._createdAt ? dateFormat.format(new Date(l._createdAt)) : ''}
-                      </Text>
-                    </Td>
-                    <Td>{over && <Badge tone="caution">Over the {limit}-locale limit</Badge>}</Td>
-                  </tr>
-                )
-              })}
-            </tbody>
-          </table>
-        </Card>
-
-        <Card padding={4} radius={2} border tone="transparent">
-          <Stack gap={3}>
-            <Flex gap={2} align="center">
-              <Text size={1} weight="semibold">
-                Locale or market?
+      <ToolTable
+        title="Locales"
+        count={data.locales.length}
+        columns={COLUMNS}
+        rows={rows}
+        rowKey={(row) => row.id}
+        renderCell={(row, column) => {
+          if (row.kind === 'source') {
+            if (column.key === 'locale') {
+              return (
+                <TwoLine
+                  title={row.locale}
+                  badges={
+                    <>
+                      <Badge>Source</Badge>
+                      <Badge>new</Badge>
+                    </>
+                  }
+                />
+              )
+            }
+            if (column.key === 'documents') {
+              return (
+                <Text size={1} muted>
+                  Base documents
+                </Text>
+              )
+            }
+            return column.key === 'fallback' ? (
+              <Text size={1} muted>
+                —
               </Text>
-              <Badge>new · proposal (L5)</Badge>
-            </Flex>
-            <Text size={1} muted>
-              A locale is a language and region for readers: translate the words. A market is a
-              place with its own offer, price or policy: that is Personalization. A locale variant
-              cannot change a field the base locks for every language, such as a price.
-            </Text>
-          </Stack>
-        </Card>
+            ) : null
+          }
+          switch (column.key) {
+            case 'locale':
+              return <TwoLine title={row.locale} />
+            case 'fallback':
+              return <Text size={1}>{row.chain.join(' → ')}</Text>
+            case 'documents':
+              return <Text size={1}>{row.documents}</Text>
+            case 'added':
+              return (
+                <Text size={1} muted>
+                  {row.added ? dateFormat.format(new Date(row.added)) : ''}
+                </Text>
+              )
+            default:
+              return row.over ? <Badge tone="caution">Over the {limit}-locale limit</Badge> : null
+          }
+        }}
+        footer="Fallback chains are read only. Editing them (L6) needs fallback chains in Content Lake, which has no plan yet."
+      />
 
-        <Text size={1} muted>
-          Fallback chains are read only. Editing them (L6) needs fallback chains in Content Lake,
-          which has no plan yet.
-        </Text>
-      </Stack>
-    </Box>
+      <Callout title="Locale or market?" badge={<Badge>new · proposal (L5)</Badge>}>
+        A locale is a language and region for readers: translate the words. A market is a place with
+        its own offer, price or policy: that is Personalization. A locale variant cannot change a
+        field the base locks for every language, such as a price.
+      </Callout>
+    </ToolPage>
   )
 }
 
-function Th({children}: {children: ReactNode}) {
-  return (
-    <th style={{textAlign: 'left', padding: '8px 12px', whiteSpace: 'nowrap'}}>
-      <Text size={1} weight="medium" muted>
-        {children}
-      </Text>
-    </th>
-  )
-}
+type LocaleRow =
+  | {kind: 'source'; id: string; locale: string}
+  | {
+      kind: 'locale'
+      id: string
+      locale: string
+      chain: string[]
+      documents: number
+      added?: string
+      over: boolean
+    }
 
-function Td({children}: {children: ReactNode}) {
-  return <td style={{padding: '8px 12px', verticalAlign: 'middle'}}>{children}</td>
-}
+const COLUMNS: Column[] = [
+  {key: 'locale', title: 'Locale', width: 200},
+  {key: 'fallback', title: 'Falls back to'},
+  {key: 'documents', title: 'Documents', width: 140},
+  {key: 'added', title: 'Added', width: 140},
+  {key: 'status', title: 'Plan', width: 220},
+]

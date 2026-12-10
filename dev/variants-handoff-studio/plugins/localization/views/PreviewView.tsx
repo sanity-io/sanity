@@ -2,12 +2,13 @@
 // gets: its own translation, a fallback's, or the source. Readers only see published versions, so a draft
 // translation is named but does not count. The switch inside the document pane (L-T3) is Studio editor work, outside
 // this tooling branch. Stage labels: versions are open beta data (OB); the fallback chain is proposed (new).
-import {Badge, Box, Button, Card, Flex, Heading, Spinner, Stack, Text} from '@sanity/ui'
-import {type ReactNode, useEffect, useMemo, useState} from 'react'
+import {Badge, Button, Flex, Text} from '@sanity/ui'
+import {useEffect, useMemo, useState} from 'react'
 import {useClient} from 'sanity'
 import {IntentLink, useRouter} from 'sanity/router'
 
 import {useToolItem} from '../../shell/ToolShell'
+import {DocumentCell, ToolPage, ToolTable} from '../../shell/ui'
 import {
   fallbackChain,
   LOCALE_DEFINITIONS_GROQ,
@@ -15,6 +16,7 @@ import {
   SOURCE_LOCALE,
   useLocalizationPlan,
 } from '../plan'
+import {LoadState} from './parts'
 
 const PREVIEW_GROQ = `{
   "locales": ${LOCALE_DEFINITIONS_GROQ},
@@ -89,22 +91,9 @@ export function PreviewView() {
     return {published, drafts}
   }, [data])
 
-  if (error) {
-    return (
-      <Box padding={5}>
-        <Card padding={3} tone="critical" radius={2}>
-          <Text size={1}>Could not read the preview: {error}</Text>
-        </Card>
-      </Box>
-    )
-  }
-  if (!data) {
-    return (
-      <Flex padding={5} justify="center">
-        <Spinner muted />
-      </Flex>
-    )
-  }
+  const title = 'Preview a locale'
+  const note = "L-T4 · GA · 19 Mar · live data from this workspace's dataset"
+  if (error || !data) return <LoadState title={title} note={note} error={error} />
 
   // Under a plan limit, only the locales the project keeps (oldest first) can be previewed.
   const limit = localeLimit(plan)
@@ -126,96 +115,68 @@ export function PreviewView() {
   const own = outcomes.filter((o) => o.result.kind === 'own').length
 
   return (
-    <Box padding={5} style={{maxWidth: 1080}}>
-      <Stack gap={5}>
-        <Stack gap={3}>
-          <Flex gap={2} align="center">
-            <Badge>L-T4</Badge>
-            <Badge tone="primary">GA · 19 Mar</Badge>
-          </Flex>
-          <Heading as="h2" size={3}>
-            Preview a locale
-          </Heading>
-          <Text size={1} muted>
-            What a reader in a locale sees, document by document. Only published versions reach
-            readers.
-          </Text>
-        </Stack>
+    <ToolPage
+      title={title}
+      subtitle="What a reader in a locale sees, document by document. Only published versions reach readers."
+      note={note}
+    >
+      <Flex gap={2} wrap="wrap">
+        {order.map((l) => (
+          <Button
+            key={l}
+            text={l}
+            fontSize={1}
+            mode={l === locale ? 'default' : 'ghost'}
+            tone={l === locale ? 'primary' : 'default'}
+            onClick={() => router.navigate({view: 'preview', item: l})}
+          />
+        ))}
+      </Flex>
 
-        <Flex gap={1} wrap="wrap">
-          {order.map((l) => (
-            <Button
-              key={l}
-              text={l}
-              fontSize={1}
-              padding={2}
-              mode={l === locale ? 'default' : 'ghost'}
-              onClick={() => router.navigate({view: 'preview', item: l})}
-            />
-          ))}
-        </Flex>
-
-        {locale && (
-          <Text size={1} muted>
-            Readers in {locale} see their own translation where one is published, then{' '}
-            {chain.join(', then ')}. {own} of {outcomes.length} documents have their own {locale}{' '}
-            translation.
-          </Text>
-        )}
-
-        <Card border radius={2} overflow="auto">
-          <table style={{borderCollapse: 'collapse', width: '100%'}}>
-            <thead>
-              <tr>
-                <Th>Document</Th>
-                <Th>A reader in {locale} sees</Th>
-                <Th> </Th>
-              </tr>
-            </thead>
-            <tbody>
-              {outcomes.map(({base, result}) => (
-                <tr key={base._id} style={{borderTop: '1px solid var(--card-border-color)'}}>
-                  <Td>
-                    <IntentLink intent="edit" params={{id: base._id, type: base._type}}>
-                      <Text size={1}>{typeof base.title === 'string' ? base.title : base._id}</Text>
-                    </IntentLink>
-                  </Td>
-                  <Td>
-                    {result.kind === 'own' ? (
-                      <Badge tone="positive">{result.locale} translation</Badge>
-                    ) : result.kind === 'fallback' ? (
-                      <Badge tone="caution">From fallback · {result.locale}</Badge>
-                    ) : (
-                      <Badge>Source · {SOURCE_LOCALE}</Badge>
-                    )}
-                  </Td>
-                  <Td>
-                    {result.kind !== 'own' && index.drafts.has(`${base._id}::${locale}`) && (
-                      <Text size={1} muted>
-                        A {locale} draft exists, not published yet
-                      </Text>
-                    )}
-                  </Td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Card>
-      </Stack>
-    </Box>
+      <ToolTable
+        title={locale ? `A reader in ${locale}` : 'Documents'}
+        count={locale ? `${own} of ${outcomes.length} own` : outcomes.length}
+        columns={[
+          {key: 'document', title: 'Document'},
+          {key: 'sees', title: `A reader in ${locale} sees`, width: 240},
+          {key: 'note', title: 'Note', width: 280},
+        ]}
+        rows={outcomes}
+        rowKey={(o) => o.base._id}
+        renderCell={({base, result}, column) => {
+          if (column.key === 'document') {
+            return (
+              <DocumentCell
+                title={
+                  <IntentLink intent="edit" params={{id: base._id, type: base._type}}>
+                    {typeof base.title === 'string' ? base.title : base._id}
+                  </IntentLink>
+                }
+                subtitle={base._type}
+              />
+            )
+          }
+          if (column.key === 'sees') {
+            return result.kind === 'own' ? (
+              <Badge tone="positive">{result.locale} translation</Badge>
+            ) : result.kind === 'fallback' ? (
+              <Badge tone="caution">From fallback · {result.locale}</Badge>
+            ) : (
+              <Badge>Source · {SOURCE_LOCALE}</Badge>
+            )
+          }
+          return result.kind !== 'own' && index.drafts.has(`${base._id}::${locale}`) ? (
+            <Text size={1} muted>
+              A {locale} draft exists, not published yet
+            </Text>
+          ) : null
+        }}
+        footer={
+          locale
+            ? `Readers in ${locale} see their own translation where one is published, then ${chain.join(', then ')}.`
+            : undefined
+        }
+      />
+    </ToolPage>
   )
-}
-
-function Th({children}: {children: ReactNode}) {
-  return (
-    <th style={{textAlign: 'left', padding: '8px 12px', whiteSpace: 'nowrap'}}>
-      <Text size={1} weight="medium" muted>
-        {children}
-      </Text>
-    </th>
-  )
-}
-
-function Td({children}: {children: ReactNode}) {
-  return <td style={{padding: '8px 12px', verticalAlign: 'middle'}}>{children}</td>
 }
