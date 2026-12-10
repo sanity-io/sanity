@@ -303,3 +303,24 @@ export function localeMenuRows(coverage: CoverageResult): LocaleMenuRow[] {
     ...(l.locked ? {lockReason: 'Over the plan limit. The Locale add-on removes it.'} : {}),
   }))
 }
+
+/**
+ * The perspective cube's value details, in the shape Neelix's core seam will take (CubeValueDetails, announced 11 Dec):
+ * one line on the right of a Locale row, and a lock with its reason past the plan limit. Kept free of core imports until
+ * the seam is exported; the plugin's layout will pass this to CubeValueDetailsProvider.
+ */
+export type LocaleValueDetails = (
+  definitionId: string,
+) => {detail?: string; locked?: boolean; reason?: string} | undefined
+
+export function cubeValueDetails(rows: LocaleMenuRow[]): LocaleValueDetails {
+  const byId = new Map(rows.map((r) => [r.id, r]))
+  return (definitionId) => {
+    const row = byId.get(definitionId)
+    if (!row) return undefined
+    return {
+      detail: `${row.detail} · ${row.fallback}`,
+      ...(row.locked ? {locked: true, reason: row.lockReason} : {}),
+    }
+  }
+}
