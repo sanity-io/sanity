@@ -1,75 +1,130 @@
-import {renderHook} from '@testing-library/react'
-import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
+import {TextInput} from '@sanity/ui'
+import {act, render, screen, waitFor} from '@testing-library/react'
+import {userEvent} from '@testing-library/user-event'
+import {useState} from 'react'
+import {afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
+import {createTestProvider} from '../../../test/testUtils/TestProvider'
+import {Menu} from '../menu/Menu'
+import {MenuItem} from '../menuItem/MenuItem'
+import {MenuButton} from './MenuButton'
 import {useFocusSearchOnOpen} from './useFocusSearchOnOpen'
 
-let originalMatchMedia: typeof window.matchMedia
-let intersect: ((entries: {isIntersecting: boolean}[]) => void) | undefined
+let wrapper: React.ComponentType<{children: React.ReactNode}>
 
-class ControllableIntersectionObserver {
-  constructor(callback: (entries: {isIntersecting: boolean}[]) => void) {
-    intersect = callback
-  }
-  observe(): void {}
-  disconnect(): void {}
+beforeAll(async () => {
+  wrapper = await createTestProvider()
+})
+
+const ROWS = ['Alpha', 'Bravo', 'Charlie']
+
+function SearchMenu() {
+  const focusSearch = useFocusSearchOnOpen()
+  const [query, setQuery] = useState('')
+  return (
+    <MenuButton
+      button={<button type="button">Open</button>}
+      id="search-menu"
+      onClose={focusSearch.onClose}
+      onOpen={focusSearch.onOpen}
+      menu={
+        <Menu {...focusSearch.menuProps} data-testid="menu">
+          <TextInput
+            onChange={(event) => setQuery(event.currentTarget.value)}
+            placeholder="Search"
+            ref={focusSearch.searchRef}
+            value={query}
+          />
+          {ROWS.filter((row) => row.toLowerCase().includes(query.toLowerCase())).map((row) => (
+            <MenuItem data-testid={`row-${row}`} key={row} text={row} />
+          ))}
+        </Menu>
+      }
+      popover={{portal: true}}
+    />
+  )
+}
+
+// The test environment mocks `matchMedia` as matching nothing, which reads as a touch device
+function stubPointer({finePointerWithHover}: {finePointerWithHover: boolean}) {
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: finePointerWithHover,
+    media: query,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }))
+}
+
+async function openMenu() {
+  await userEvent.click(screen.getByRole('button', {name: 'Open'}))
+  return screen.getByPlaceholderText('Search')
 }
 
 describe('useFocusSearchOnOpen', () => {
-  beforeEach(() => {
-    intersect = undefined
-    vi.stubGlobal('IntersectionObserver', ControllableIntersectionObserver)
-    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
-      callback(0)
-      return 1
-    })
-    vi.stubGlobal('cancelAnimationFrame', () => {})
-    // A mouse or trackpad with a physical keyboard
-    originalMatchMedia = window.matchMedia
-    window.matchMedia = (() => ({matches: true})) as unknown as typeof window.matchMedia
-  })
-
   afterEach(() => {
     vi.unstubAllGlobals()
-    window.matchMedia = originalMatchMedia
   })
 
-  it('focuses the field when it mounts and again each time the hidden menu becomes visible', () => {
-    const {result} = renderHook(() => useFocusSearchOnOpen())
-    const input = document.createElement('input')
-    document.body.appendChild(input)
+  it('focuses the search field as the menu opens, and again on every open', async () => {
+    stubPointer({finePointerWithHover: true})
+    render(<SearchMenu />, {wrapper})
 
-    const cleanup = result.current(input)
-    expect(document.activeElement).toBe(input)
+    const search = await openMenu()
+    expect(search).toHaveFocus()
 
-    // The menu closes and the focus moves away; it reopens without remounting the field
-    input.blur()
-    expect(document.activeElement).not.toBe(input)
-    intersect?.([{isIntersecting: true}])
-    expect(document.activeElement).toBe(input)
+    await userEvent.keyboard('{Escape}')
+    expect(search).not.toHaveFocus()
 
-    // Becoming hidden does not take the focus
-    input.blur()
-    intersect?.([{isIntersecting: false}])
-    expect(document.activeElement).not.toBe(input)
-
-    if (typeof cleanup === 'function') cleanup()
-    input.remove()
+    // The closed menu stays mounted, so this is the same field
+    expect(await openMenu()).toBe(search)
+    expect(search).toHaveFocus()
   })
 
-  it('does not refocus on a repeated visible report, or after the menu closed', () => {
-    const {result} = renderHook(() => useFocusSearchOnOpen())
-    const input = document.createElement('input')
-    document.body.appendChild(input)
+  it('takes focus back from an item the menu focuses on its own, while the user types', async () => {
+    stubPointer({finePointerWithHover: true})
+    render(<SearchMenu />, {wrapper})
+    const search = await openMenu()
 
-    const cleanup = result.current(input)
-    intersect?.([{isIntersecting: true}])
-    input.blur()
+    act(() => screen.getByTestId('row-Alpha').focus())
+    expect(search).toHaveFocus()
 
-    // Still visible: not a new open
-    intersect?.([{isIntersecting: true}])
-    expect(document.activeElement).not.toBe(input)
+    // Typing moves no focus, so the menu's focus moves are still taken back after it
+    await userEvent.keyboard('b')
+    expect(search).toHaveValue('b')
+    act(() => screen.getByTestId('row-Bravo').focus())
+    expect(search).toHaveFocus()
+  })
 
-    if (typeof cleanup === 'function') cleanup()
-    input.remove()
+  it('lets the focus move stand that a key the menu answers makes', async () => {
+    stubPointer({finePointerWithHover: true})
+    render(<SearchMenu />, {wrapper})
+    await openMenu()
+
+    await userEvent.keyboard('{ArrowDown}')
+    await waitFor(() => expect(screen.getByTestId('row-Alpha')).toHaveFocus())
+  })
+
+  it('lets the focus move stand that pointer input makes, until the menu reopens', async () => {
+    stubPointer({finePointerWithHover: true})
+    render(<SearchMenu />, {wrapper})
+    const search = await openMenu()
+
+    await userEvent.hover(screen.getByTestId('row-Bravo'))
+    await waitFor(() => expect(screen.getByTestId('row-Bravo')).toHaveFocus())
+
+    await userEvent.keyboard('{Escape}')
+    await openMenu()
+    act(() => screen.getByTestId('row-Bravo').focus())
+    expect(search).toHaveFocus()
+  })
+
+  it('leaves the search field alone on a touch device, where focus opens the on-screen keyboard', async () => {
+    stubPointer({finePointerWithHover: false})
+    render(<SearchMenu />, {wrapper})
+    const search = await openMenu()
+    expect(search).not.toHaveFocus()
+
+    act(() => screen.getByTestId('row-Alpha').focus())
+    expect(screen.getByTestId('row-Alpha')).toHaveFocus()
   })
 })
