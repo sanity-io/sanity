@@ -113,12 +113,19 @@ export function AudienceSeesView() {
         setData({
           definitions: result.definitions
             .filter((d) => !d.title?.startsWith('ZZ'))
-            .map((d) => ({
-              id: d._id,
-              title: d.title ?? d._id,
-              conditions: asRecord(d.conditions),
-              priority: d.priority ?? 0,
-            })),
+            .map((d) => {
+              // Dataset definitions can still be permutations until the MV reseed (M2): keep the full record.
+              const conditions = asRecord(d.conditions)
+              const [dimension = '', value = ''] = Object.entries(conditions)[0] ?? []
+              return {
+                id: d._id,
+                title: d.title ?? d._id,
+                dimension,
+                value,
+                conditions,
+                priority: d.priority ?? 0,
+              }
+            }),
           locales: result.locales.map((l) => l.locale),
           versions: result.versions,
           bases,
@@ -146,6 +153,7 @@ export function AudienceSeesView() {
         title: '',
         schemaType: '',
         lane: v.def,
+        definitions: [v.def],
         conditions: defs.get(v.def)?.conditions ?? {},
         hasPublished: true,
         hasDraft: false,

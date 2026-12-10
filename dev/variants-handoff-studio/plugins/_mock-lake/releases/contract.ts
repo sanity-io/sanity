@@ -224,24 +224,84 @@ export interface LaneEntry {
   group: string
   title: string
   schemaType: string
+  /**
+   * The version's key: `keyOf(definitions)`, or `default`. Opaque: never split it, read `definitions` instead
+   * (multi-variant, MV). A later switch to a hash changes `keyOf` only.
+   */
   lane: Lane
-  /** The variant's conditions, `{}` for Default. */
+  /** Multi-variant (MV): the definitions this version carries, sorted, at most one per dimension. `[]` for Default. */
+  definitions: string[]
+  /** Derived from `definitions`: one entry per dimension. `{}` for Default. */
   conditions: Record<string, string>
   hasPublished: boolean
   hasDraft: boolean
   validation: 'ok' | 'error'
   stage?: 'Drafting' | 'In review' | 'Legal' | 'Approved'
-  /** True when the variant definition is not in the dataset yet and only exists in this mock. */
+  /** True when one of its definitions is not in the dataset yet and only exists in this mock. */
   mockOnly?: boolean
 }
 
+/** Multi-variant (MV): a definition is ONE attribute, `dimension: value`. Versions compose them. */
 export interface VariantDefinition {
   id: string
   title: string
-  conditions: Record<string, string>
+  dimension: string
+  value: string
   priority: number
+  /**
+   * Derived `{[dimension]: value}`. Kept while views still read it (releases/ until Seven's M3).
+   * Prefer `dimension` and `value`; this goes when no view reads it.
+   */
+  conditions: Record<string, string>
   mockOnly?: boolean
 }
+
+/** Build a one-attribute definition. */
+export const defineVariant = (d: Omit<VariantDefinition, 'conditions'>): VariantDefinition => ({
+  ...d,
+  conditions: {[d.dimension]: d.value},
+})
+
+/** The opaque version key of a definition set. Sorted ids joined with '+', `default` for none. */
+export const keyOf = (definitionIds: string[]): Lane =>
+  definitionIds.length ? [...definitionIds].sort().join('+') : 'default'
+
+/** The definitions of a set, in set order. Unknown ids are skipped. */
+export const definitionsOf = (ids: string[], definitions: VariantDefinition[]) =>
+  ids.flatMap((id) => definitions.filter((d) => d.id === id))
+
+/** The merged conditions of a set: one entry per dimension. */
+export const conditionsOf = (ids: string[], definitions: VariantDefinition[]) =>
+  Object.fromEntries(definitionsOf(ids, definitions).map((d) => [d.dimension, d.value]))
+
+/** MV1 and D4: a set has at most one value per dimension. Returns the clashing dimension, if any. */
+export function setClash(ids: string[], definitions: VariantDefinition[]): string | undefined {
+  const seen = new Set<string>()
+  for (const d of definitionsOf(ids, definitions)) {
+    if (seen.has(d.dimension)) return d.dimension
+    seen.add(d.dimension)
+  }
+  return undefined
+}
+
+/** A version's title: its definitions' titles, locale first, joined with ' · '. "Default" for none. */
+export function versionTitle(
+  entry: Pick<LaneEntry, 'definitions'>,
+  definitions: VariantDefinition[],
+) {
+  const defs = definitionsOf(entry.definitions, definitions).sort(
+    (a, b) => Number(b.dimension === 'locale') - Number(a.dimension === 'locale'),
+  )
+  return defs.length ? defs.map((d) => d.title).join(' · ') : 'Default'
+}
+
+/** A set's priority: the highest of its definitions (specificity already rewards bigger sets). */
+export const setPriority = (ids: string[], definitions: VariantDefinition[]) =>
+  Math.max(0, ...definitionsOf(ids, definitions).map((d) => d.priority))
+
+/** Criteria matching on the set: true when any definition in the version has `dimension: value`. */
+export const entryHas = (entry: Pick<LaneEntry, 'conditions'>, dimension: string, value: string) =>
+  entry.conditions[dimension] === value
 
 // --- The actions ----------------------------------------------------------------------------------------------
 
@@ -501,7 +561,11 @@ export function criteriaMembers(criteria: Criteria | undefined, index: LaneEntry
   if (!criteria?.dimension && !criteria?.schemaTypes) return []
   return index
     .filter((e) => e.lane !== 'default')
-    .filter((e) => !criteria.dimension || matches(e.conditions, criteria.dimension))
+    .filter(
+      (e) =>
+        !criteria.dimension ||
+        Object.entries(criteria.dimension).every(([k, v]) => entryHas(e, k, v)),
+    )
     .filter((e) => !criteria.schemaTypes || criteria.schemaTypes.includes(e.schemaType))
     .map((e) => ({group: e.group, lane: e.lane}))
 }
@@ -714,22 +778,38 @@ export function servedLane(args: {
   const published = args.index.filter(
     (e) => e.group === args.group && e.lane !== 'default' && e.hasPublished,
   )
-  const priority = (e: LaneEntry) => args.definitions.find((d) => d.id === e.lane)?.priority ?? 0
-  const pick = (locale: string | undefined) =>
-    published
+  // Entries built outside the fixtures (from dataset reads) may lack `definitions` until M2: fall back to the lane id.
+  const idsOf = (e: LaneEntry) => e.definitions ?? (e.lane === 'default' ? [] : [e.lane])
+  const priority = (e: LaneEntry) => setPriority(idsOf(e), args.definitions)
+  const specificity = (e: LaneEntry) => Object.keys(e.conditions).length
+  // Specificity first, then the set's highest priority, then the lane key, so the result never depends on order.
+  const rank = (a: LaneEntry, b: LaneEntry) =>
+    specificity(b) - specificity(a) ||
+    priority(b) - priority(a) ||
+    (a.lane < b.lane ? -1 : a.lane > b.lane ? 1 : 0)
+  const decidedBy = (best: LaneEntry, rest: LaneEntry[]) => {
+    const next = rest[0]
+    if (!next) return ''
+    if (specificity(best) !== specificity(next)) return ' It is the most specific match.'
+    if (priority(best) !== priority(next)) return ' It has the higher priority.'
+    return ' It ties on specificity and priority, so the first by key is used.'
+  }
+  const pick = (locale: string | undefined) => {
+    const ranked = published
       .filter((e) => e.conditions.locale === locale)
       .filter((e) => matches(conditions, withoutLocale(e.conditions)))
-      .sort(
-        (a, b) =>
-          Object.keys(b.conditions).length - Object.keys(a.conditions).length ||
-          priority(b) - priority(a),
-      )[0]
+      .sort(rank)
+    return ranked.length
+      ? {best: ranked[0], rule: decidedBy(ranked[0], ranked.slice(1))}
+      : undefined
+  }
 
   const steps: (string | undefined)[] = [...chain, undefined]
   for (const [i, locale] of steps.entries()) {
-    const best = pick(locale)
-    if (!best) continue
-    const title = args.definitions.find((d) => d.id === best.lane)?.title ?? best.lane
+    const picked = pick(locale)
+    if (!picked) continue
+    const {best, rule} = picked
+    const title = versionTitle({definitions: idsOf(best)}, args.definitions)
     const campaign = best.conditions.campaign
     const live =
       campaign === undefined
@@ -761,7 +841,7 @@ export function servedLane(args: {
         : {kind: fallback ? 'fallback' : 'own', value: locale}
     return {
       lane: best.lane,
-      why: `${title} is served ${because}.${where}`,
+      why: `${title} is served ${because}.${rule}${where}`,
       ...(reached ? {locale: reached} : {}),
     }
   }
@@ -1220,8 +1300,9 @@ export function plainSentence(
   const n = resolveMembers(r, index).length
   const dim = r.membership.criteria?.dimension
   const name = dim
-    ? (definitions.find((d) => matches(d.conditions, dim) && matches(dim, d.conditions))?.title ??
-      Object.values(dim).join(' × '))
+    ? Object.entries(dim)
+        .map(([k, v]) => definitions.find((d) => d.dimension === k && d.value === v)?.title ?? v)
+        .join(' · ')
     : 'the prepared content'
   const s = w.start ? day(w.start) : 'a date to set'
   const e = w.end ? day(w.end) : 'an end to set'

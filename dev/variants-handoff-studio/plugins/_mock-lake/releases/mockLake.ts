@@ -21,6 +21,9 @@ import {
   type Actor,
   apply,
   campaignWindows,
+  type Criteria,
+  criteriaMembers,
+  type Member,
   isReleaseError,
   PLAN_LIMITS,
   type LaneEntry,
@@ -34,8 +37,8 @@ import {
 } from './contract'
 import {definitionsFor, indexFor, releasesFor, type Workspace} from './fixtures'
 
-// v3: time moved to the shared clock (v2: Growth lost its campaigns, D12). Older stored data is dropped.
-const KEY = (ws: Workspace) => `variants-tooling:releases:v4:${ws}`
+// v5: multi-variant, a composed version's lane id is keyOf(definitions). v3: time moved to the shared clock (v2: Growth lost its campaigns, D12). Older stored data is dropped.
+const KEY = (ws: Workspace) => `variants-tooling:releases:v5:${ws}`
 
 interface Store {
   /** The clock time the timers last ran to. When the shared clock is ahead, the next read catches up. */
@@ -122,6 +125,12 @@ export const getRelease = (ws: Workspace, id: string): Release | undefined =>
   store(ws).releases.find((r) => r._id === id || r._id === `_.releases.${id}`)
 export const laneIndex = (ws: Workspace): LaneEntry[] => indexFor(ws)
 export const definitions = (ws: Workspace): VariantDefinition[] => definitionsFor(ws)
+/**
+ * Versions the criteria match now (multi-variant, MV): a version matches `dimension: value` when ANY definition in its
+ * set has it, so de-DE + Loyal customers matches both `locale: de-DE` and `audience: loyal-customers`.
+ */
+export const matchingVersions = (ws: Workspace, criteria: Criteria | undefined): Member[] =>
+  criteriaMembers(criteria, indexFor(ws))
 export const world = (ws: Workspace): World => ({releases: store(ws).releases, index: indexFor(ws)})
 
 /** X-T1/X-T3: every test, with its end date read from its release (D2). */

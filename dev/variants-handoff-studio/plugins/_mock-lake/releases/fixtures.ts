@@ -2,7 +2,14 @@ import {CLOCK_START} from '../clock'
 // Releases mock: fixtures per workspace. The books are the review studio's Nordic Books (seed/nordic-books.json);
 // the variant ids are the seed's definitions (seed/seed.mts) where they exist. `mockOnly` marks the few that do not.
 // The shared clock starts at MOCK_NOW, so every scenario below is in a useful state on first load.
-import {type LaneEntry, type Release, type VariantDefinition} from './contract'
+import {
+  conditionsOf,
+  defineVariant,
+  keyOf,
+  type LaneEntry,
+  type Release,
+  type VariantDefinition,
+} from './contract'
 
 /** Where the shared clock starts (../clock.ts). */
 export const MOCK_NOW = CLOCK_START
@@ -23,73 +30,113 @@ const BOOKS: [group: string, title: string][] = [
 ]
 
 const LOCALES: VariantDefinition[] = [
-  {id: 'loc-en-gb', title: 'en-GB', conditions: {locale: 'en-GB'}, priority: 100},
-  {id: 'loc-de-de', title: 'de-DE', conditions: {locale: 'de-DE'}, priority: 100},
-  {id: 'loc-fr-fr', title: 'fr-FR', conditions: {locale: 'fr-FR'}, priority: 100},
+  defineVariant({
+    id: 'loc-en-gb',
+    title: 'en-GB',
+    dimension: 'locale',
+    value: 'en-GB',
+    priority: 100,
+  }),
+  defineVariant({
+    id: 'loc-de-de',
+    title: 'de-DE',
+    dimension: 'locale',
+    value: 'de-DE',
+    priority: 100,
+  }),
+  defineVariant({
+    id: 'loc-fr-fr',
+    title: 'fr-FR',
+    dimension: 'locale',
+    value: 'fr-FR',
+    priority: 100,
+  }),
 ]
 
 /** Campaign content lanes: the `campaign` dimension. A campaign for everyone stays on every plan (PLAN PQ1, rec). */
 const CAMPAIGNS: VariantDefinition[] = [
-  {
+  defineVariant({
     id: 'cmp-black-friday',
     title: 'Black Friday',
-    conditions: {campaign: 'black-friday'},
+    dimension: 'campaign',
+    value: 'black-friday',
     priority: 60,
-  },
-  {id: 'cmp-halloween', title: 'Halloween', conditions: {campaign: 'halloween'}, priority: 60},
-  {
+  }),
+  defineVariant({
+    id: 'cmp-halloween',
+    title: 'Halloween',
+    dimension: 'campaign',
+    value: 'halloween',
+    priority: 60,
+  }),
+  defineVariant({
     id: 'cmp-winter-gifts',
     title: 'Winter gifts',
-    conditions: {campaign: 'winter-gifts'},
+    dimension: 'campaign',
+    value: 'winter-gifts',
     priority: 60,
     mockOnly: true,
-  },
+  }),
 ]
 
 /** Enterprise only: audiences (Personalization) and test arms. Arms use the `experiment` dimension. */
 const ENTERPRISE_ONLY: VariantDefinition[] = [
-  {
+  defineVariant({
     id: 'aud-loyal-customers',
     title: 'Loyal customers',
-    conditions: {audience: 'loyal-customers'},
+    dimension: 'audience',
+    value: 'loyal-customers',
     priority: 20,
-  },
-  {id: 'aud-students', title: 'Students', conditions: {audience: 'students'}, priority: 20},
-  {
+  }),
+  defineVariant({
+    id: 'aud-students',
+    title: 'Students',
+    dimension: 'audience',
+    value: 'students',
+    priority: 20,
+  }),
+  defineVariant({
     id: 'exp-blurb-a',
     title: 'Blurb test · A',
-    conditions: {experiment: 'blurb-a'},
+    dimension: 'experiment',
+    value: 'blurb-a',
     priority: 50,
     mockOnly: true,
-  },
-  {
+  }),
+  defineVariant({
     id: 'exp-blurb-b',
     title: 'Blurb test · B',
-    conditions: {experiment: 'blurb-b'},
+    dimension: 'experiment',
+    value: 'blurb-b',
     priority: 50,
     mockOnly: true,
-  },
-  {
+  }),
+  defineVariant({
     id: 'exp-cta-a',
     title: 'Button test · A',
-    conditions: {experiment: 'cta-a'},
+    dimension: 'experiment',
+    value: 'cta-a',
     priority: 50,
     mockOnly: true,
-  },
-  // Composed address [GA]: Winter gifts × Loyal customers.
-  {
-    id: 'cmp-winter-gifts--aud-loyal',
-    title: 'Winter gifts × Loyal customers',
-    conditions: {campaign: 'winter-gifts', audience: 'loyal-customers'},
-    priority: 70,
-    mockOnly: true,
-  },
+  }),
 ]
 
 /** Growth after Kim's reseed (10 Dec, RESEED-DELETION-LIST-growth.md): five locales and nothing else. */
 const GROWTH_EXTRA_LOCALES: VariantDefinition[] = [
-  {id: 'loc-da-dk', title: 'da-DK', conditions: {locale: 'da-DK'}, priority: 100},
-  {id: 'loc-de-at', title: 'de-AT', conditions: {locale: 'de-AT'}, priority: 100},
+  defineVariant({
+    id: 'loc-da-dk',
+    title: 'da-DK',
+    dimension: 'locale',
+    value: 'da-DK',
+    priority: 100,
+  }),
+  defineVariant({
+    id: 'loc-de-at',
+    title: 'de-AT',
+    dimension: 'locale',
+    value: 'de-AT',
+    priority: 100,
+  }),
 ]
 
 export function definitionsFor(ws: Workspace): VariantDefinition[] {
@@ -98,24 +145,25 @@ export function definitionsFor(ws: Workspace): VariantDefinition[] {
     : [...LOCALES, ...CAMPAIGNS, ...ENTERPRISE_ONLY]
 }
 
-type LaneSpec = Partial<Omit<LaneEntry, 'group' | 'title' | 'schemaType' | 'lane' | 'conditions'>>
+type LaneSpec = Partial<
+  Omit<LaneEntry, 'group' | 'title' | 'schemaType' | 'lane' | 'definitions' | 'conditions'>
+>
 
-function lane(
-  bookIndex: number,
-  def: VariantDefinition | 'default',
-  spec: LaneSpec = {},
-): LaneEntry {
+/** One version of a book: Default (`[]`) or a SET of definitions (multi-variant, MV). */
+function lane(bookIndex: number, defs: VariantDefinition[], spec: LaneSpec = {}): LaneEntry {
   const [group, title] = BOOKS[bookIndex]
+  const ids = defs.map((d) => d.id).sort()
   return {
     group,
     title,
     schemaType: 'book',
-    lane: def === 'default' ? 'default' : def.id,
-    conditions: def === 'default' ? {} : def.conditions,
+    lane: keyOf(ids),
+    definitions: ids,
+    conditions: conditionsOf(ids, defs),
     hasPublished: true,
     hasDraft: false,
     validation: 'ok',
-    ...(def !== 'default' && def.mockOnly ? {mockOnly: true} : {}),
+    ...(defs.some((d) => d.mockOnly) ? {mockOnly: true} : {}),
     ...spec,
   }
 }
@@ -129,12 +177,12 @@ const byId = (ws: Workspace, id: string) => {
 export function indexFor(ws: Workspace): LaneEntry[] {
   const d = (id: string) => byId(ws, id)
   const out: LaneEntry[] = BOOKS.map((_, i) =>
-    lane(i, 'default', {hasDraft: i % 3 === 0, stage: i % 3 === 0 ? 'Approved' : undefined}),
+    lane(i, [], {hasDraft: i % 3 === 0, stage: i % 3 === 0 ? 'Approved' : undefined}),
   )
   // Locale lanes. de-DE drafts are waiting for the January launch; one fails validation, one is still in review.
   for (const i of [0, 1, 2, 3])
     out.push(
-      lane(i, d('loc-de-de'), {
+      lane(i, [d('loc-de-de')], {
         hasPublished: false,
         hasDraft: true,
         stage: 'Approved',
@@ -143,30 +191,34 @@ export function indexFor(ws: Workspace): LaneEntry[] {
     )
   for (const i of [0, 1])
     out.push(
-      lane(i, d('loc-fr-fr'), {
+      lane(i, [d('loc-fr-fr')], {
         hasPublished: false,
         hasDraft: true,
         stage: i === 1 ? 'In review' : 'Approved',
       }),
     )
-  for (const i of [0, 1, 2]) out.push(lane(i, d('loc-en-gb')))
+  for (const i of [0, 1, 2]) out.push(lane(i, [d('loc-en-gb')]))
   if (ws === 'growth') {
     // da-DK: two published versions; de-AT has none yet (as in tooling-growth after the reseed).
-    for (const i of [0, 1]) out.push(lane(i, d('loc-da-dk')))
+    for (const i of [0, 1]) out.push(lane(i, [d('loc-da-dk')]))
     return out
   }
   // Campaign lanes (Enterprise only: a campaign is a non-locale definition, G6).
-  for (const i of [0, 5, 8]) out.push(lane(i, d('cmp-black-friday')))
-  for (const i of [0, 6]) out.push(lane(i, d('cmp-halloween')))
-  for (const i of [0, 5, 8, 9]) out.push(lane(i, d('cmp-winter-gifts')))
+  for (const i of [0, 5, 8]) out.push(lane(i, [d('cmp-black-friday')]))
+  for (const i of [0, 6]) out.push(lane(i, [d('cmp-halloween')]))
+  for (const i of [0, 5, 8, 9]) out.push(lane(i, [d('cmp-winter-gifts')]))
   // A book whose Winter gifts version is still a draft: it "joined after scheduling" and has nothing published.
-  out.push(lane(3, d('cmp-winter-gifts'), {hasPublished: false, hasDraft: true}))
+  out.push(lane(3, [d('cmp-winter-gifts')], {hasPublished: false, hasDraft: true}))
   if (ws === 'enterprise') {
-    for (const i of [0, 5, 8]) out.push(lane(i, d('aud-loyal-customers')))
-    out.push(lane(8, d('aud-students')))
-    for (const i of [0, 1]) out.push(lane(i, d('exp-blurb-a')), lane(i, d('exp-blurb-b')))
-    out.push(lane(5, d('exp-cta-a')))
-    out.push(lane(0, d('cmp-winter-gifts--aud-loyal')))
+    for (const i of [0, 5, 8]) out.push(lane(i, [d('aud-loyal-customers')]))
+    out.push(lane(8, [d('aud-students')]))
+    for (const i of [0, 1]) out.push(lane(i, [d('exp-blurb-a')]), lane(i, [d('exp-blurb-b')]))
+    out.push(lane(5, [d('exp-cta-a')]))
+    // Multi-variant (MV) versions: one version carries several definitions. Kim's DATASET-STORY matrix replaces these.
+    out.push(lane(0, [d('cmp-winter-gifts'), d('aud-loyal-customers')])) // campaign × audience, wins by specificity
+    out.push(lane(8, [d('loc-de-de'), d('aud-loyal-customers')])) // locale × audience, no de-DE parent on this book
+    out.push(lane(5, [d('loc-de-de'), d('cmp-winter-gifts')])) // locale × campaign
+    out.push(lane(0, [d('loc-fr-fr'), d('exp-blurb-a')], {hasPublished: false, hasDraft: true})) // a test arm in French
   }
   return out
 }
@@ -324,7 +376,9 @@ function campaignsAndTests(ws: Workspace): Release[] {
       frozen: [
         ...[0, 5, 8, 9].map((i) => ({group: BOOKS[i][0], lane: 'cmp-winter-gifts'})),
         // A composed version matches the campaign too ("every variant that has the value"), on Enterprise only.
-        ...(ws === 'enterprise' ? [{group: BOOKS[0][0], lane: 'cmp-winter-gifts--aud-loyal'}] : []),
+        ...(ws === 'enterprise'
+          ? [{group: BOOKS[0][0], lane: keyOf(['cmp-winter-gifts', 'aud-loyal-customers'])}]
+          : []),
       ],
     },
     log: [
