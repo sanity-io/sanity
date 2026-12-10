@@ -62,6 +62,14 @@ const bar: CSSProperties = {
   left: 0,
   zIndex: 100_000,
   maxWidth: 'calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px))',
+  // With many stores open the details run taller than the screen, and a fixed bar can't
+  // be scrolled into view: it stops at the viewport, less the corner gaps, and only the
+  // details scroll.
+  maxHeight:
+    'calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px))',
+  boxSizing: 'border-box',
+  display: 'flex',
+  flexDirection: 'column',
   padding: '4px 8px',
   borderRadius: 6,
   background: 'rgba(20, 20, 24, 0.88)',
@@ -91,6 +99,17 @@ const toggle: CSSProperties = {
   padding: '0 6px',
   borderRadius: 4,
   border: '1px solid #666',
+}
+
+const details: CSSProperties = {
+  marginTop: 4,
+  whiteSpace: 'pre-wrap',
+  minHeight: 0,
+  overflowY: 'auto',
+  // Scrolling past either end doesn't carry on into the studio behind the bar.
+  overscrollBehavior: 'contain',
+  scrollbarWidth: 'thin',
+  scrollbarColor: '#666 transparent',
 }
 
 const dot = (color: string): CSSProperties => ({color, marginRight: 4})
@@ -235,7 +254,7 @@ function Details({status}: {status: GroqStoreStatus}) {
     .join(', ')
   const rows = storeRows(status)
   return (
-    <div style={{marginTop: 4, whiteSpace: 'pre-wrap'}}>
+    <div style={details}>
       <div>
         query latency (all /data/query, resource timing): {status.latency.count} requests, p50{' '}
         {duration(status.latency.p50)}, p95 {duration(status.latency.p95)}
@@ -315,6 +334,7 @@ function Details({status}: {status: GroqStoreStatus}) {
 const summary: CSSProperties = {
   ...plain,
   display: 'block',
+  flex: 'none',
   cursor: 'grab',
   // A touch drag on the summary moves the bar instead of scrolling the studio behind it.
   touchAction: 'none',
