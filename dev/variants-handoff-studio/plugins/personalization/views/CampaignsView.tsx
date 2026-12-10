@@ -2,7 +2,7 @@
 // is a variant on the `campaign` dimension, and its timing comes from the release that flips it on. So this view keeps
 // no clock of its own: every window shown here is read from a release. A campaign stays listed after it ends, and a
 // recurring one shows its next window.
-import {Badge, Box, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {Badge, Box, Button, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
 import {useSyncExternalStore} from 'react'
 
 import {
@@ -19,6 +19,7 @@ import {
   subscribe,
   windowsFor,
 } from '../../_mock-lake/releases/mockLake'
+import {useOpenInTool} from '../../shell/ToolShell'
 import {gapSentence, type LocaleGap, localeGaps} from '../localeReach'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
@@ -85,6 +86,7 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
   useSyncExternalStore(subscribe, getVersion)
   const rows = campaignRows(workspace)
   const clock = now(workspace)
+  const openInTool = useOpenInTool()
 
   return (
     <Box padding={5}>
@@ -170,6 +172,21 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
                           <Text muted size={0}>
                             {lead.title} · {lead.source === 'armed' ? 'scheduled' : 'planned'}
                           </Text>
+                          <Box>
+                            <Button
+                              mode="bleed"
+                              fontSize={0}
+                              padding={1}
+                              text="Open release"
+                              onClick={() =>
+                                openInTool(
+                                  'releases-new',
+                                  'detail',
+                                  lead.releaseId.split('.').pop(),
+                                )
+                              }
+                            />
+                          </Box>
                         </>
                       ) : (
                         <Text muted size={1}>

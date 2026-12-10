@@ -4,6 +4,7 @@
 // Nothing here knows about a specific tool, so both tools look and move the same way.
 import {Badge, Box, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
 import {type ComponentType, type ReactNode} from 'react'
+import {useWorkspace} from 'sanity'
 import {route, useRouter} from 'sanity/router'
 
 /** When a view is planned to arrive (PLAN.md §2 horizons). */
@@ -42,6 +43,20 @@ export interface ToolLocation {
  */
 export function useToolItem(): string | undefined {
   return (useRouter().state as ToolLocation).item
+}
+
+/**
+ * Opens another tool on the shell in the same workspace, at a view and optionally an item:
+ * `openInTool('releases-new', 'detail', 'rWinterGifts')`. Seams between tools (a campaign and its release, a test and
+ * its release, a locale launch) use this, so no tool hard-codes the workspace path.
+ */
+export function useOpenInTool(): (tool: string, view: string, item?: string) => void {
+  const {navigateUrl} = useRouter()
+  const {basePath} = useWorkspace()
+  return (tool, view, item) => {
+    const base = basePath === '/' ? '' : basePath
+    navigateUrl({path: `${base}/${tool}/${view}${item ? `/${encodeURIComponent(item)}` : ''}`})
+  }
 }
 
 export function ToolShell(props: {title: string; subtitle?: ReactNode; sections: ToolSection[]}) {

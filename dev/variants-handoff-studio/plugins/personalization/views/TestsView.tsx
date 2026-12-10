@@ -2,13 +2,13 @@
 // D2 (12 Nov): the end date is stored on the release and shown here read only. The control is always Default: given,
 // not chosen. Sanity does not split traffic or compute results; the platform does, so results are a link-out for now.
 import {LockIcon} from '@sanity/icons/Lock'
-import {Badge, Box, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {Badge, Box, Button, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
 import {useSyncExternalStore} from 'react'
 
 import {armsLocked, type Release, STATE_WORDS} from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
 import {getVersion, laneIndex, listTests, now, subscribe} from '../../_mock-lake/releases/mockLake'
-import {useToolItem} from '../../shell/ToolShell'
+import {useOpenInTool, useToolItem} from '../../shell/ToolShell'
 import {gapSentence, localeGaps} from '../localeReach'
 
 const PROVIDER_WORDS: Record<NonNullable<Release['metadata']['experiment']>['provider'], string> = {
@@ -46,6 +46,7 @@ export function TestsView({workspace}: {workspace: Workspace}) {
   const index = laneIndex(workspace)
   // Opened from Needs attention on one test (`/tests/rButtonTest`): that row is highlighted.
   const focused = useToolItem()
+  const openInTool = useOpenInTool()
 
   return (
     <Box padding={5}>
@@ -173,6 +174,17 @@ export function TestsView({workspace}: {workspace: Workspace}) {
                         <Text muted size={0}>
                           Open in the platform
                         </Text>
+                        <Box>
+                          <Button
+                            mode="bleed"
+                            fontSize={0}
+                            padding={1}
+                            text="Open release"
+                            onClick={() =>
+                              openInTool('releases-new', 'detail', release._id.split('.').pop())
+                            }
+                          />
+                        </Box>
                       </Stack>
                     </Flex>
                   </Card>
