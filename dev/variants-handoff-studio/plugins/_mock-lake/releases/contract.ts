@@ -264,7 +264,7 @@ export const defineVariant = (d: Omit<VariantDefinition, 'conditions'>): Variant
 
 /**
  * The opaque version key of a definition set: sorted ids joined with '__', `default` for none. The same key as the Lake
- * carrier id minus 'set.' (seed/mv-matrix.ts keyOf; a document id takes no '+').
+ * carrier id minus 'set-' (seed/mv-matrix.ts keyOf; a variant id takes no '+' and no '.').
  */
 export const keyOf = (definitionIds: string[]): Lane =>
   definitionIds.length ? [...definitionIds].sort().join('__') : 'default'

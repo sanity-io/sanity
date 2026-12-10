@@ -2,7 +2,7 @@
 //
 // Content Lake allows one variant per version (Kim's test write, 10 Dec: `_dimensions` is not allowed in a ref, and
 // `_system.variants` takes at most one entry). So a SET lives in the Lake as one carrier definition whose conditions
-// are the set's attributes, with the id `set.` + keyOf(ids). The version references the carrier the normal way, and
+// are the set's attributes, with the id `set-` + keyOf(ids). The version references the carrier the normal way, and
 // Studio core sees a plain single-variant version. This helper splits a carrier back into its one-attribute
 // definitions, so the tools reason about sets while the Lake stores one reference.
 
@@ -25,7 +25,7 @@ export interface StoredDefinition {
 }
 
 /** The prefix of a carrier definition's id. The rest is the set's opaque key. */
-export const SET_PREFIX = 'set.'
+export const SET_PREFIX = 'set-'
 
 const pairs = (c: StoredDefinition['conditions']): [string, string][] =>
   !c ? [] : Array.isArray(c) ? c.map((x) => [x.name, x.value]) : Object.entries(c)
