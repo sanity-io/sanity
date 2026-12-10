@@ -1,6 +1,11 @@
 import {supportsLocalStorage} from '../util/supportsLocalStorage'
 import {type TourSeenStorage} from './seenState'
-import {type StudioGuide, type StudioGuideCheckContext, type StudioGuideStep} from './types'
+import {
+  type StudioGuide,
+  type StudioGuideCheckContext,
+  type StudioGuideConfirmContext,
+  type StudioGuideStep,
+} from './types'
 
 /**
  * How far a person got through a guide. Each list holds step ids.
@@ -14,6 +19,8 @@ export interface GuideProgress {
   skipped: string[]
   /** Steps whose `startedWhen` check has passed at some poll. */
   started: string[]
+  /** When each started step started, as an ISO time. Progress stored before this has none. */
+  startedAt?: Record<string, string>
 }
 
 /** @internal */
@@ -47,6 +54,15 @@ function toStringList(value: unknown): string[] {
     : []
 }
 
+function toStringRecord(value: unknown): Record<string, string> | undefined {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined
+  const record: Record<string, string> = {}
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === 'string') record[key] = entry
+  }
+  return record
+}
+
 /** @internal */
 export function readGuideProgress(
   guideId: string,
@@ -64,6 +80,7 @@ export function readGuideProgress(
       done: toStringList('done' in parsed ? parsed.done : undefined),
       skipped: toStringList('skipped' in parsed ? parsed.skipped : undefined),
       started: toStringList('started' in parsed ? parsed.started : undefined),
+      startedAt: toStringRecord('startedAt' in parsed ? parsed.startedAt : undefined),
     }
   } catch {
     return EMPTY_GUIDE_PROGRESS
@@ -114,8 +131,10 @@ export function applyGuideChecks(
   steps: readonly StudioGuideStep[],
   progress: GuideProgress,
   ctx: StudioGuideCheckContext,
+  now: string = new Date().toISOString(),
 ): GuideProgress {
   const started = [...progress.started]
+  const startedAt = {...progress.startedAt}
   const done = [...progress.done]
   let changed = false
   for (const step of steps) {
@@ -123,17 +142,48 @@ export function applyGuideChecks(
     let hasStarted = !step.startedWhen || started.includes(step.id)
     if (!hasStarted && step.startedWhen?.(ctx)) {
       started.push(step.id)
+      startedAt[step.id] = now
       hasStarted = true
       changed = true
     }
-    if (hasStarted && step.doneWhen(ctx)) {
+    // A step with a dataset check ticks from `confirmGuideSteps`, not here
+    if (hasStarted && !step.confirmWhen && step.doneWhen(ctx)) {
       done.push(step.id)
       changed = true
     }
   }
   if (!changed) return progress
   // A step that is done now is no longer skipped
-  return {done, started, skipped: progress.skipped.filter((id) => !done.includes(id))}
+  return {done, started, startedAt, skipped: progress.skipped.filter((id) => !done.includes(id))}
+}
+
+/**
+ * Runs the dataset check of every step that is not done, has started and whose screen check
+ * passes now, and returns the ids of the steps it confirmed. A check that fails, or throws, leaves
+ * its step for the next poll.
+ *
+ * @internal
+ */
+export async function confirmGuideSteps(
+  steps: readonly StudioGuideStep[],
+  progress: GuideProgress,
+  ctx: Omit<StudioGuideConfirmContext, 'startedAt'>,
+): Promise<string[]> {
+  const confirmed: string[] = []
+  for (const step of steps) {
+    const {confirmWhen, doneWhen, startedWhen} = step
+    if (!confirmWhen || !doneWhen || progress.done.includes(step.id)) continue
+    if (startedWhen && !progress.started.includes(step.id)) continue
+    if (!doneWhen(ctx)) continue
+    try {
+      if (await confirmWhen({...ctx, startedAt: progress.startedAt?.[step.id]})) {
+        confirmed.push(step.id)
+      }
+    } catch {
+      // Offline or a failed query: the next poll tries again
+    }
+  }
+  return confirmed
 }
 
 /** Ticks a step by hand. @internal */

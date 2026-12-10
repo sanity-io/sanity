@@ -1,3 +1,5 @@
+import {type SanityClient} from '@sanity/client'
+
 /**
  * What a tour can know about the studio when it decides whether it applies.
  *
@@ -26,8 +28,8 @@ export interface StudioTourStep {
 }
 
 /**
- * What a guide step's check can look at: the URL and what is on screen. A check never queries the
- * dataset.
+ * What a guide step's check can look at: the URL and what is on screen. These checks run every
+ * second, so they never query the dataset: `confirmWhen` does that.
  *
  * @internal
  */
@@ -81,6 +83,17 @@ export interface StudioGuideBeat {
 }
 
 /**
+ * What a step's dataset check gets: the URL and the screen, a client for the workspace's dataset,
+ * and when the step started (an ISO time), for steps with a `startedWhen`.
+ *
+ * @internal
+ */
+export interface StudioGuideConfirmContext extends StudioGuideCheckContext {
+  client: Pick<SanityClient, 'fetch'>
+  startedAt?: string
+}
+
+/**
  * One step of a guide. It is a task the person does in Studio, ticked off when `doneWhen` is true.
  *
  * @internal
@@ -119,6 +132,12 @@ export interface StudioGuideStep {
   picture?: string
   /** "Show me": the beats that walk the person through the step, in order. */
   showMe?: StudioGuideBeat[]
+  /**
+   * A dataset check for a step the screen alone cannot prove: it runs only while `doneWhen` is
+   * true, a few seconds apart, and the step ticks when it resolves true. For example, that the
+   * definition on screen was created after the step started, not opened from before.
+   */
+  confirmWhen?: (ctx: StudioGuideConfirmContext) => Promise<boolean>
 }
 
 interface StudioTourBase {
