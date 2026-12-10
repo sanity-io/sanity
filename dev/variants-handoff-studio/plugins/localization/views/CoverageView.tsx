@@ -9,6 +9,7 @@ import {IntentLink} from 'sanity/router'
 
 import {LOCALE_DEFINITIONS_GROQ, localeLimit, planLabel, useLocalizationPlan} from '../plan'
 import {UpsellCard} from '../UpsellCard'
+import {localizationAttention, NeedsAttention} from './NeedsAttention'
 
 const COVERAGE_GROQ = `{
   "locales": ${LOCALE_DEFINITIONS_GROQ},
@@ -125,6 +126,23 @@ export function CoverageView() {
   )
   const over = limit === null ? 0 : Math.max(0, data.locales.length - limit)
   const missing = data.bases.length * shown.length - countIn(cells, data.bases, shown)
+  const attention = localizationAttention({
+    locales: shown.map((l) => l.locale),
+    overLimit: limit === null ? [] : data.locales.slice(limit).map((l) => l.locale),
+    documents: data.bases.length,
+    translated: new Map(
+      shown.map((l) => [
+        l.locale,
+        data.bases.filter((b) => cells.has(`${b._id}::${l._id}`)).length,
+      ]),
+    ),
+    draftsOnly: new Map(
+      shown.map((l) => [
+        l.locale,
+        data.bases.filter((b) => cells.get(`${b._id}::${l._id}`) === 'draft').length,
+      ]),
+    ),
+  })
 
   return (
     <Box padding={5}>
@@ -156,6 +174,8 @@ export function CoverageView() {
           </Card>
         )}
         {limit !== null && <UpsellCard />}
+
+        <NeedsAttention items={attention} />
 
         <Card border radius={2} overflow="auto">
           <table style={{borderCollapse: 'collapse', width: '100%'}}>
