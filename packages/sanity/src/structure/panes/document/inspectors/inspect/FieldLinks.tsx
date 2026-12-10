@@ -1,10 +1,22 @@
 import {type Path} from '@sanity/types'
 import * as PathUtils from '@sanity/util/paths'
-import {type FocusEvent, type MouseEvent, type ReactNode, use, useCallback, useState} from 'react'
+import {
+  type FocusEvent,
+  type MouseEvent,
+  type ReactNode,
+  use,
+  useCallback,
+  useMemo,
+  useState,
+} from 'react'
 import {ChangeIndicatorTrackerContextStore} from 'sanity/_singletons'
 
+import {findMostSpecificTarget} from '../../../../../core/changeIndicators/helpers/findMostSpecificTarget'
 import {isEqualTrackedChange} from '../../../../../core/changeIndicators/isEqualTrackedChange'
-import {useChangeIndicatorsReporter} from '../../../../../core/changeIndicators/tracker'
+import {
+  useChangeIndicatorsReportedValues,
+  useChangeIndicatorsReporter,
+} from '../../../../../core/changeIndicators/tracker'
 import {useZIndex} from '../../../../../core/components/zOffsets/useZIndex'
 import {useDocumentPane} from '../../useDocumentPane'
 import {fieldLinks} from './FieldLinks.css'
@@ -89,11 +101,25 @@ export function FieldLinks(props: {children: ReactNode}) {
 /** Reports the hovered line the way the review changes panel reports a change */
 function HoveredFieldReporter(props: HoveredField) {
   const {element, path} = props
+  const id = `change-${path}`
+  const fieldPath = useMemo(() => PathUtils.fromString(path), [path])
   const zIndex = useZIndex()
+  const reportedValues = useChangeIndicatorsReportedValues()
+  // When the form has not rendered the field, as with an item scrolled out of a virtualized array,
+  // the connector falls back to a sibling item, so the line is only reported when what it would
+  // join is the field itself, a field around it, or a field inside it
+  const target = useMemo(
+    () => findMostSpecificTarget('field', id, new Map(reportedValues)),
+    [id, reportedValues],
+  )
+  const joinsField =
+    target !== undefined &&
+    (PathUtils.startsWith(target.path, fieldPath) || PathUtils.startsWith(fieldPath, target.path))
+
   const getSnapshot = useCallback(
     () => ({
       element,
-      path: PathUtils.fromString(path),
+      path: fieldPath,
       // Connectors are only drawn from a hovered change that counts as changed
       isChanged: true,
       hasFocus: false,
@@ -101,8 +127,8 @@ function HoveredFieldReporter(props: HoveredField) {
       hasRevertHover: false,
       zIndex: Array.isArray(zIndex.popover) ? zIndex.popover[0] : zIndex.popover,
     }),
-    [element, path, zIndex.popover],
+    [element, fieldPath, zIndex.popover],
   )
-  useChangeIndicatorsReporter(`change-${path}`, getSnapshot, isEqualTrackedChange)
+  useChangeIndicatorsReporter(joinsField ? id : null, getSnapshot, isEqualTrackedChange)
   return null
 }
