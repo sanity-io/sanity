@@ -1,6 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {useToast} from '@sanity/ui/toast'
+import {get} from '@sanity/util/paths'
 import {type MouseEvent, use, useEffect, useState} from 'react'
 import {InspectInspectorValueContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
@@ -9,7 +10,6 @@ import {useCopyToClipboard} from '../../../../../core/studio/hooks/useCopyToClip
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {copyValueActions, copyValueButton} from './CopyValueLabel.css'
-import {getAtKeypath} from './getAtKeypath'
 
 /** How long the button shows a checkmark after a copy */
 const COPIED_FEEDBACK_MS = 2000
@@ -29,16 +29,14 @@ interface CopyValueLabelProps {
 export function CopyValueLabel(props: CopyValueLabelProps) {
   const {originalValue, isKey, keypath} = props
   const data = use(InspectInspectorValueContext)
-  const target = isKey ? getAtKeypath(data, keypath) : undefined
-  const composite = typeof target?.value === 'object' && target.value !== null
-  if (isKey ? !composite : !keypath) return null
+  if (!isKey) {
+    return keypath ? <CopyValueButton isDocument={false} value={originalValue} /> : null
+  }
 
-  return (
-    <CopyValueButton
-      isDocument={isKey && keypath === ''}
-      value={isKey ? target?.value : originalValue}
-    />
-  )
+  // The root line's keypath is empty, which is not a path `get` can parse
+  const value = keypath ? get(data, keypath) : data
+  if (typeof value !== 'object' || value === null) return null
+  return <CopyValueButton isDocument={keypath === ''} value={value} />
 }
 
 function CopyValueButton(props: {isDocument: boolean; value: unknown}) {
