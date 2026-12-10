@@ -5,6 +5,7 @@ import {UsersIcon} from '@sanity/icons/Users'
 import {definePlugin} from 'sanity'
 
 import {type ToolSection, ToolShell, toolShellRouter} from '../shell/ToolShell'
+import {AudiencesView} from './views/AudiencesView'
 import {CampaignsView} from './views/CampaignsView'
 import {TestsView} from './views/TestsView'
 
@@ -99,6 +100,7 @@ export const personalizationSections: ToolSection[] = [
         title: 'Audiences',
         track: 'P-T1',
         horizon: 'Open beta',
+        component: AudiencesView,
         question:
           'Who is each version for? Audiences grouped by sub use case, with where each one is decided.',
       },
