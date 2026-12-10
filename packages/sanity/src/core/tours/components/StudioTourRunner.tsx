@@ -230,7 +230,7 @@ export function StudioTourRunner(props: StudioTourRunnerProps) {
                 {t(step.body)}
               </Text>
               {step.previously ? (
-                <Text data-testid="studio-tour-previously" muted size={0}>
+                <Text data-testid="studio-tour-previously" muted size={1}>
                   {t('tours.runner.previously', {previously: t(step.previously)})}
                 </Text>
               ) : null}
