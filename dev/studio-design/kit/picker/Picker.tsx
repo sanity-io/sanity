@@ -15,6 +15,7 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {DragHandleIcon} from '@sanity/icons/DragHandle'
 import {EyeClosedIcon} from '@sanity/icons/EyeClosed'
 import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
+import {LaunchIcon} from '@sanity/icons/Launch'
 import {LinkIcon} from '@sanity/icons/Link'
 import {RemoveIcon} from '@sanity/icons/Remove'
 import {Box, Button, Card, Flex, LayerProvider, Stack, Text} from '@sanity/ui'
@@ -40,6 +41,7 @@ import {applyBaseline, linkToSetup, useSelection} from '../options/store'
 import {STAGE_AUDIENCE, STAGE_TITLES, STAGES} from '../rollout/stages'
 import {BuildStamp} from '../stamp/BuildStamp'
 import {appliedKey, Focused, scopeRows} from './Focused'
+import {ExternalWindow, openExternalWindow, useWindowWidth} from './popout'
 import {PresetBar} from './PresetBar'
 import {MilestonesEditor} from './Rescope'
 import {Stacked} from './Stacked'
@@ -101,37 +103,153 @@ function writeJson(key: string, value: unknown) {
   }
 }
 
+type PanelMode = 'open' | 'closed' | 'popped'
+
+// While the page unloads, the popped-out window closes too and reports it: that close must not be
+// remembered as a choice, so a refresh can offer the pop-out again.
+let unloading = false
+if (typeof window !== 'undefined') window.addEventListener('pagehide', () => (unloading = true))
+function saveMode(mode: PanelMode) {
+  if (!unloading) writeJson(MODE_KEY, mode)
+}
+
 /** Mounted once per studio through the kit plugin's layout. */
 export function DesignLayer() {
   const [open, setOpenState] = useState(() => readJson<string>(MODE_KEY) === 'open')
   const [hidden, setHidden] = useState(false)
   const [scope, setScope] = useState<Scope>('all')
+  const [external, setExternal] = useState<Window | null>(null)
+  // After a refresh that closed the pop-out, offer it again: browsers open a window only from a click.
+  const [offerPopOut, setOfferPopOut] = useState(() => readJson<string>(MODE_KEY) === 'popped')
   const pill = useRef<HTMLButtonElement | null>(null)
   const setOpen = (value: boolean) => {
     setOpenState(value)
-    writeJson(MODE_KEY, value ? 'open' : 'closed')
+    saveMode(value ? 'open' : 'closed')
+    if (value) setOfferPopOut(false)
   }
+
+  const popOut = async (size: {w: number; h: number}) => {
+    const win = await openExternalWindow(size)
+    setOfferPopOut(false)
+    if (!win) return
+    setExternal(win)
+    setOpenState(false)
+    saveMode('popped')
+  }
+  const bringBack = useCallback(() => {
+    setExternal(null)
+    setOpenState(true)
+    saveMode('open')
+  }, [])
 
   return (
     <>
       <BuildStamp />
       {hidden ? null : (
         <>
-          {open ? (
+          {external ? (
+            <ExternalWindow onBack={bringBack} win={external}>
+              <PoppedWindow
+                onBack={() => {
+                  external.close()
+                  bringBack()
+                }}
+                onHide={() => {
+                  external.close()
+                  setExternal(null)
+                  setHidden(true)
+                }}
+                onScope={setScope}
+                scope={scope}
+                win={external}
+              />
+            </ExternalWindow>
+          ) : null}
+          {open && !external ? (
             <DesignWindow
               onClose={() => {
                 setOpen(false)
                 pill.current?.focus()
               }}
               onHide={() => setHidden(true)}
+              onPopOut={(size) => void popOut(size)}
               onScope={setScope}
               scope={scope}
             />
           ) : null}
-          <Launcher open={open} onToggle={() => setOpen(!open)} buttonRef={pill} />
+          <Launcher
+            buttonRef={pill}
+            extra={
+              offerPopOut && !external ? (
+                <Card radius={2} shadow={2}>
+                  <Button
+                    data-testid="pop-out-again"
+                    fontSize={1}
+                    icon={LaunchIcon}
+                    mode="bleed"
+                    onClick={() => {
+                      const saved = readJson<Rect>(STORAGE)
+                      void popOut(saved ?? defaultSize())
+                    }}
+                    padding={2}
+                    text="Pop out again"
+                    title="The refresh closed the popped-out window; one click opens it again"
+                  />
+                </Card>
+              ) : null
+            }
+            onToggle={() => (external ? external.focus() : setOpen(!open))}
+            open={open || external !== null}
+          />
         </>
       )}
     </>
+  )
+}
+
+/** The window's content when it is popped out: a title band with the project switch and Bring back. */
+function PoppedWindow(props: {
+  win: Window
+  scope: Scope
+  onScope: (scope: Scope) => void
+  onBack: () => void
+  onHide: () => void
+}) {
+  const {win, scope, onScope, onBack, onHide} = props
+  const width = useWindowWidth(win)
+  const projects = PROJECT_ORDER.filter((p) => CATALOG.some((r) => r.project === p))
+  return (
+    <div
+      style={{background: SURFACE.window, display: 'flex', flexDirection: 'column', height: '100%'}}
+    >
+      <Flex align="center" gap={2} padding={2} style={SURFACE.band}>
+        <Text size={1} weight="medium">
+          Design options
+        </Text>
+        <Box flex={1} />
+        <Segmented<Scope>
+          ariaLabel="Project"
+          onChange={onScope}
+          options={[
+            {value: 'all', label: 'All', title: 'Every project'},
+            ...projects.map((p) => ({value: p as Scope, label: PROJECTS[p].title})),
+          ]}
+          testId="scope"
+          value={scope}
+        />
+        <Box flex={1} />
+        <Button
+          data-testid="bring-back"
+          fontSize={1}
+          mode="bleed"
+          onClick={onBack}
+          padding={2}
+          text="Bring back"
+          title="Return the window to the studio page"
+        />
+      </Flex>
+      <WindowBody iconOnly={width < 900} onHide={onHide} scope={scope} />
+    </div>
   )
 }
 
@@ -140,6 +258,7 @@ function Launcher(props: {
   open: boolean
   onToggle: () => void
   buttonRef: React.RefObject<HTMLButtonElement | null>
+  extra?: React.ReactNode
 }) {
   const selection = useSelection()
   const changed = changedRows(selection, ROWS).length
@@ -240,6 +359,7 @@ function Launcher(props: {
           text={label}
         />
       </Card>
+      {props.extra}
     </div>
   )
 }
@@ -249,8 +369,9 @@ function DesignWindow(props: {
   onScope: (scope: Scope) => void
   onClose: () => void
   onHide: () => void
+  onPopOut: (size: {w: number; h: number}) => void
 }) {
-  const {scope, onScope, onClose, onHide} = props
+  const {scope, onScope, onClose, onHide, onPopOut} = props
   const [rect, setRect] = useState<Rect>(() => {
     const saved = readJson<Rect>(STORAGE)
     return saved ? clampRect(saved) : dockedRect()
@@ -392,6 +513,16 @@ function DesignWindow(props: {
             value={scope}
           />
           <Box flex={1} />
+          <Button
+            aria-label="Pop out"
+            data-testid="pop-out"
+            icon={LaunchIcon}
+            mode="bleed"
+            onClick={() => onPopOut({w: rect.w, h: rect.h})}
+            padding={2}
+            style={iconBtn}
+            title="Pop out: open in its own window, to move it to another screen"
+          />
           <Button
             aria-label="Dock"
             icon={ArrowDownIcon}
