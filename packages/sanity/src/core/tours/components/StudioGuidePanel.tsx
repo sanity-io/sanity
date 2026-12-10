@@ -1,13 +1,18 @@
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {CircleIcon} from '@sanity/icons/Circle'
 import {Box, Card, Flex, Stack, Text} from '@sanity/ui'
-import {type CSSProperties, useEffect, useId, useState} from 'react'
+import {type CSSProperties, useEffect, useId, useRef, useState} from 'react'
 import {createPortal} from 'react-dom'
 
 import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {findTourAnchor} from '../anchors'
-import {type TourRect} from '../cardPosition'
+import {
+  GUIDE_PANEL_MARGIN,
+  getGuidePanelSide,
+  type GuidePanelSide,
+  type TourRect,
+} from '../cardPosition'
 import {
   applyGuideChecks,
   clearGuideProgress,
@@ -35,13 +40,17 @@ const RING_PADDING = 4
 
 const PANEL_STYLE: CSSProperties = {
   position: 'fixed',
-  right: 16,
-  bottom: 16,
+  bottom: GUIDE_PANEL_MARGIN,
   zIndex: GUIDE_Z_INDEX,
   width: GUIDE_PANEL_WIDTH,
   maxWidth: 'calc(100vw - 32px)',
   maxHeight: 'calc(100vh - 32px)',
   overflowY: 'auto',
+}
+
+const PANEL_SIDE_STYLES: Record<GuidePanelSide, CSSProperties> = {
+  left: {...PANEL_STYLE, left: GUIDE_PANEL_MARGIN},
+  right: {...PANEL_STYLE, right: GUIDE_PANEL_MARGIN},
 }
 
 const LIST_STYLE: CSSProperties = {listStyle: 'none', margin: 0, padding: 0}
@@ -74,17 +83,17 @@ function findStepAnchor(step: StudioGuideStep | undefined): HTMLElement | null {
 }
 
 /**
- * Draws a ring around the element of the current step while it is on screen. The ring takes no
- * pointer events and nothing is dimmed, so Studio stays usable under and around it.
+ * Follows the element of a step on screen, once a frame. `null` while the step has no element on
+ * screen. Starts over when the step changes, so a ring never stays on the previous step's element.
  */
-function HighlightRing(props: {step: StudioGuideStep | undefined}) {
-  const {step} = props
-  const [rect, setRect] = useState<TourRect | null>(null)
+function useStepAnchorRect(step: StudioGuideStep | undefined): TourRect | null {
+  // Kept with the id of the step it belongs to, so a new step never shows the previous step's rect
+  const [state, setState] = useState<{stepId: string; rect: TourRect | null} | null>(null)
 
   useEffect(() => {
     if (!step?.anchors?.length) return undefined
     let frame = 0
-    let previous: TourRect | null = null
+    let previous: TourRect | null | undefined
     const tick = () => {
       const element = findStepAnchor(step)
       let next: TourRect | null = null
@@ -92,21 +101,30 @@ function HighlightRing(props: {step: StudioGuideStep | undefined}) {
         const {top, left, width, height} = element.getBoundingClientRect()
         next = {top, left, width, height}
       }
-      if (!sameRect(previous, next)) {
+      if (previous === undefined || !sameRect(previous, next)) {
         previous = next
-        setRect(next)
+        setState({stepId: step.id, rect: next})
       }
       frame = requestAnimationFrame(tick)
     }
-    tick()
+    frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
   }, [step])
 
+  return state && state.stepId === step?.id ? state.rect : null
+}
+
+/**
+ * Draws a ring around the element of the current step while it is on screen. The ring takes no
+ * pointer events and nothing is dimmed, so Studio stays usable under and around it.
+ */
+function HighlightRing(props: {rect: TourRect | null; stepId: string | undefined}) {
+  const {rect, stepId} = props
   if (!rect) return null
   return createPortal(
     <div
       aria-hidden="true"
-      data-step-id={step?.id}
+      data-step-id={stepId}
       data-testid="studio-guide-highlight"
       style={{
         position: 'fixed',
@@ -125,8 +143,9 @@ function HighlightRing(props: {step: StudioGuideStep | undefined}) {
 }
 
 /**
- * Runs a guide: a checklist docked in the bottom-right corner. It is not modal and dims nothing,
- * so the person keeps working in Studio. About once a second it runs the steps' checks and ticks
+ * Runs a guide: a checklist docked in the bottom-right corner, or the bottom-left corner while the
+ * current step's element would be under it. It is not modal and dims nothing, so the person keeps
+ * working in Studio. About once a second it runs the steps' checks and ticks
  * the steps that are done, in any order. Progress is kept in localStorage, so closing the panel and
  * starting the guide again from the Tours menu resumes it.
  *
@@ -139,6 +158,23 @@ export function StudioGuidePanel(props: StudioGuidePanelProps) {
   const [progress, setProgress] = useState<GuideProgress>(() => readGuideProgress(guide.id))
   const summary = summarizeGuide(guide, progress)
   const {complete, currentStep} = summary
+  const anchorRect = useStepAnchorRect(currentStep)
+  const panelRef = useRef<HTMLElement | null>(null)
+  const [side, setSide] = useState<GuidePanelSide>('right')
+
+  // Move to the other bottom corner while the current step's element would be under the panel
+  useEffect(() => {
+    const element = panelRef.current
+    if (!element) return
+    const {width, height} = element.getBoundingClientRect()
+    setSide(
+      getGuidePanelSide(
+        anchorRect,
+        {width, height},
+        {width: window.innerWidth, height: window.innerHeight},
+      ),
+    )
+  }, [anchorRect])
 
   // Run the checks while the panel is open. The interval stops when the panel closes.
   useEffect(() => {
@@ -173,17 +209,19 @@ export function StudioGuidePanel(props: StudioGuidePanelProps) {
 
   return (
     <>
-      <HighlightRing key={currentStep?.id ?? ''} step={currentStep} />
+      <HighlightRing rect={anchorRect} stepId={currentStep?.id} />
       {createPortal(
         <Card
           aria-labelledby={titleId}
+          data-side={side}
           data-testid="studio-guide-panel"
           data-tour-id={guide.id}
           padding={4}
           as="section"
           radius={3}
+          ref={panelRef}
           shadow={3}
-          style={PANEL_STYLE}
+          style={PANEL_SIDE_STYLES[side]}
         >
           <Stack gap={4}>
             <Stack gap={2}>

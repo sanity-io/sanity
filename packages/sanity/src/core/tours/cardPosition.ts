@@ -37,3 +37,40 @@ export function getTourCardPosition(
   }
   return {left, bottom: viewport.height - rect.top + GAP}
 }
+
+/** Space between the guide panel and the screen edges, in pixels. */
+export const GUIDE_PANEL_MARGIN = 16
+
+/** @internal */
+export type GuidePanelSide = 'left' | 'right'
+
+function overlaps(a: TourRect, b: TourRect): boolean {
+  return (
+    a.left < b.left + b.width &&
+    b.left < a.left + a.width &&
+    a.top < b.top + b.height &&
+    b.top < a.top + a.height
+  )
+}
+
+/**
+ * Which bottom corner the guide panel docks in. It docks bottom right, unless the element of the
+ * current step would be under it there: the document footer, with Publish and Manage versions,
+ * sits in that corner. Then it docks bottom left.
+ *
+ * @internal
+ */
+export function getGuidePanelSide(
+  anchor: TourRect | null,
+  panel: {width: number; height: number},
+  viewport: {width: number; height: number},
+): GuidePanelSide {
+  if (!anchor) return 'right'
+  const right: TourRect = {
+    left: viewport.width - GUIDE_PANEL_MARGIN - panel.width,
+    top: viewport.height - GUIDE_PANEL_MARGIN - panel.height,
+    width: panel.width,
+    height: panel.height,
+  }
+  return overlaps(anchor, right) ? 'left' : 'right'
+}

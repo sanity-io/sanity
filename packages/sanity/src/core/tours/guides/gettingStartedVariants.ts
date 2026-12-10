@@ -89,9 +89,20 @@ export function isCompareViewOpen(ctx: StudioGuideCheckContext): boolean {
   )
 }
 
-/** A document list shows its "With this variant" section. Needs the group by variant list. */
+/**
+ * A document list shows its "With this variant" section, and the section holds at least one
+ * document. Needs the group by variant list. The heading ends with the section's count, and it
+ * renders with 0 when no document has the variant, so the heading alone does not tick the step.
+ */
 export function isWithVariantSectionShown(ctx: StudioGuideCheckContext): boolean {
-  return hasShown(ctx.document, '[data-testid="document-list-section-with-variant"]')
+  for (const element of ctx.document.querySelectorAll(
+    '[data-testid="document-list-section-with-variant"]',
+  )) {
+    if (!isShown(element)) continue
+    const count = /(\d+)\s*$/.exec(element.textContent ?? '')
+    if (count && Number(count[1]) > 0) return true
+  }
+  return false
 }
 
 /**
