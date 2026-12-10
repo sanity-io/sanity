@@ -151,6 +151,7 @@ describe('listener count warning', () => {
   afterEach(() => {
     warnSpy.mockRestore()
     vi.unstubAllGlobals()
+    vi.unstubAllEnvs()
   })
 
   it('warns once when the open count goes past the threshold, and not again while it stays above', () => {
@@ -198,6 +199,23 @@ describe('listener count warning', () => {
     expect(warnSpy.mock.calls[0]?.[0]).toContain(
       `and ${ABOVE_THRESHOLD} of them come from <Parent>.`,
     )
+  })
+
+  it('does not read captureOwnerStack when NODE_ENV is production', () => {
+    vi.stubEnv('NODE_ENV', 'production')
+    const attributedClient = listenerCountWarning.attributeListeners(createFakeClient())
+    const subscriber = getListenerCountSubscriber()
+
+    render(
+      <>
+        {Array.from({length: ABOVE_THRESHOLD}, (_value, index) => (
+          <Parent key={index} client={attributedClient} />
+        ))}
+      </>,
+    )
+    subscriber({open: ABOVE_THRESHOLD, peak: ABOVE_THRESHOLD})
+
+    expect(warnSpy.mock.calls[0]?.[0]).not.toContain('<Parent>')
   })
 
   it('attributes subscriptions on a derived observable client', () => {
