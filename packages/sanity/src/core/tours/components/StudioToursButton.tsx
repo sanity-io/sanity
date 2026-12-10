@@ -8,6 +8,7 @@ import {StatusButton} from '../../components/StatusButton'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../studio/workspace'
 import {findTourAnchor} from '../anchors'
+import {readOpenGuideId, writeOpenGuideId} from '../guideProgress'
 import {
   claimAutoStart,
   getAvailableTours,
@@ -16,10 +17,12 @@ import {
   pickAutoStartTour,
 } from '../registry'
 import {isTourSeen, markTourSeen} from '../seenState'
-import {type StudioTour, type StudioTourContext} from '../types'
+import {isStudioGuide, type StudioTour, type StudioTourContext} from '../types'
 
-// The runner renders only while a tour plays, so it stays out of the navbar chunk
+// The runner and the guide panel render only while a tour plays, so they stay out of the navbar
+// chunk
 const StudioTourRunner = lazy(() => import('./StudioTourRunner.lazy'))
+const StudioGuidePanel = lazy(() => import('./StudioGuidePanel.lazy'))
 
 /**
  * How long Studio settles before a tour starts on its own, and how often it looks again for the
@@ -51,6 +54,11 @@ function getUnseenTourIds(tours: StudioTour[]): ReadonlySet<string> {
   return new Set(tours.filter((tour) => !isTourSeen(tour.id)).map((tour) => tour.id))
 }
 
+/** Guides first, then the tours of changes, each in registry order. */
+function sortGuidesFirst(tours: StudioTour[]): StudioTour[] {
+  return [...tours.filter(isStudioGuide), ...tours.filter((tour) => !isStudioGuide(tour))]
+}
+
 /**
  * The Tours button in the navbar, and the place tours play from. Lists every available tour, so
  * anyone can replay one, with a dot on the ones not seen yet. Once per page load, a short while
@@ -65,9 +73,15 @@ export function StudioToursButton() {
   const {beta} = useWorkspace()
   const variantsEnabled = Boolean(beta?.variants?.enabled)
   const ctx = useMemo((): StudioTourContext => ({variantsEnabled}), [variantsEnabled])
-  const tours = useMemo(() => getAvailableTours(ctx), [ctx])
+  const tours = useMemo(() => sortGuidesFirst(getAvailableTours(ctx)), [ctx])
 
-  const [activeTourId, setActiveTourId] = useState<string | null>(null)
+  // A guide left open (the person reloaded or followed a link mid-guide) opens again
+  const [activeTourId, setActiveTourId] = useState<string | null>(() => {
+    const openGuideId = readOpenGuideId()
+    return openGuideId && tours.some((tour) => tour.id === openGuideId && isStudioGuide(tour))
+      ? openGuideId
+      : null
+  })
   const [unseenTourIds, setUnseenTourIds] = useState(() => getUnseenTourIds(tours))
   const activeTour = activeTourId ? getTourById(activeTourId, tours) : undefined
 
@@ -77,7 +91,10 @@ export function StudioToursButton() {
   useEffect(() => {
     if (activeTourId || hasClaimedAutoStart()) return undefined
     const timer = setInterval(() => {
-      if (hasClaimedAutoStart() || tours.every((tour) => isTourSeen(tour.id))) {
+      if (
+        hasClaimedAutoStart() ||
+        tours.every((tour) => isStudioGuide(tour) || isTourSeen(tour.id))
+      ) {
         clearInterval(timer)
         return
       }
@@ -95,11 +112,21 @@ export function StudioToursButton() {
     return () => clearInterval(timer)
   }, [activeTourId, ctx, tours])
 
-  const handleStart = useCallback((tourId: string) => {
-    // A tour started by hand counts as this page load's tour, so none starts on its own after it
-    claimAutoStart()
-    setActiveTourId(tourId)
-  }, [])
+  const handleStart = useCallback(
+    (tourId: string) => {
+      // A tour started by hand counts as this page load's tour, so none starts on its own after it
+      claimAutoStart()
+      if (tours.some((tour) => tour.id === tourId && isStudioGuide(tour))) writeOpenGuideId(tourId)
+      setActiveTourId(tourId)
+    },
+    [tours],
+  )
+
+  const handleGuideClose = useCallback(() => {
+    writeOpenGuideId(null)
+    setActiveTourId(null)
+    setUnseenTourIds(getUnseenTourIds(tours))
+  }, [tours])
 
   const handleClose = useCallback(
     (seen: boolean) => {
@@ -116,6 +143,10 @@ export function StudioToursButton() {
 
   if (tours.length === 0) return null
 
+  // A guide that is not finished yet does not light the button: it never starts on its own, and
+  // it stays unfinished until the person works through it
+  const hasUnseenTour = tours.some((tour) => !isStudioGuide(tour) && unseenTourIds.has(tour.id))
+
   return (
     <>
       <MenuButton
@@ -125,7 +156,7 @@ export function StudioToursButton() {
             data-testid="studio-tours-button"
             icon={PlayIcon}
             mode="bleed"
-            tone={unseenTourIds.size > 0 ? 'primary' : undefined}
+            tone={hasUnseenTour ? 'primary' : undefined}
             tooltipProps={{content: t('tours.menu.button-label')}}
           />
         }
@@ -147,7 +178,11 @@ export function StudioToursButton() {
       />
       {activeTour ? (
         <Suspense fallback={null}>
-          <StudioTourRunner key={activeTour.id} onClose={handleClose} tour={activeTour} />
+          {isStudioGuide(activeTour) ? (
+            <StudioGuidePanel guide={activeTour} key={activeTour.id} onClose={handleGuideClose} />
+          ) : (
+            <StudioTourRunner key={activeTour.id} onClose={handleClose} tour={activeTour} />
+          )}
         </Suspense>
       ) : null}
     </>
@@ -164,6 +199,7 @@ function TourMenuItem(props: {
   const handleClick = useCallback(() => onStart(tour.id), [onStart, tour.id])
   return (
     <MenuItem
+      badgeText={isStudioGuide(tour) ? t('tours.menu.guide-badge') : undefined}
       data-testid={`studio-tours-menu-item-${tour.id}`}
       iconRight={unseen ? <UnseenDot /> : undefined}
       onClick={handleClick}

@@ -6,7 +6,7 @@ import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {findTourAnchor} from '../anchors'
 import {getTourCardPosition, TOUR_CARD_WIDTH, type TourRect} from '../cardPosition'
-import {type StudioTour, type StudioTourStep} from '../types'
+import {type StudioChangeTour, type StudioTourStep} from '../types'
 
 /** Above the navbar, menus and dialogs, so the dim covers all of Studio. */
 const OVERLAY_Z_INDEX = 100_000
@@ -37,7 +37,7 @@ const CENTERED_CARD_STYLE: CSSProperties = {
 
 /** @internal */
 export interface StudioTourRunnerProps {
-  tour: StudioTour
+  tour: StudioChangeTour
   /**
    * Called when the tour ends. `seen` is true when the person finished or skipped it, and false
    * when nothing of the tour was on screen to show.
@@ -49,6 +49,36 @@ function sameRect(a: TourRect | null, b: TourRect | null): boolean {
   if (a === b) return true
   if (!a || !b) return false
   return a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height
+}
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+/**
+ * Keeps Tab and Shift+Tab inside the card: from the last control Tab goes to the first, from the
+ * first Shift+Tab goes to the last, and focus outside the card comes back in.
+ */
+function trapTab(event: KeyboardEvent, card: HTMLElement | null): void {
+  if (event.key !== 'Tab' || !card) return
+  const focusable = Array.from(card.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR))
+  if (focusable.length === 0) {
+    event.preventDefault()
+    return
+  }
+  const first = focusable[0]
+  const last = focusable[focusable.length - 1]
+  const active = document.activeElement
+  const inside = active instanceof Node && card.contains(active)
+  if (!inside) {
+    event.preventDefault()
+    ;(event.shiftKey ? last : first).focus()
+  } else if (event.shiftKey && active === first) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && active === last) {
+    event.preventDefault()
+    first.focus()
+  }
 }
 
 function readRect(element: HTMLElement): TourRect {
@@ -126,20 +156,33 @@ export function StudioTourRunner(props: StudioTourRunnerProps) {
   }, [isLast, onClose, step])
 
   // Focus moves into the card on every step (the card remounts per step), and back to where it
-  // was when the tour ends
+  // was when the tour ends. What had focus is read while rendering, before the card's button takes
+  // it: an effect would run after that and read the card's own button.
+  const [previouslyFocused] = useState(() => document.activeElement)
   const focusOnMount = useCallback((element: HTMLButtonElement | null) => {
     element?.focus()
   }, [])
   useEffect(() => {
-    const previouslyFocused = document.activeElement
     return () => {
-      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus()
+      if (previouslyFocused instanceof HTMLElement && previouslyFocused.isConnected) {
+        previouslyFocused.focus()
+      }
     }
-  }, [])
+  }, [previouslyFocused])
 
-  // Escape ends the tour, before anything under the overlay sees the key
+  // Escape ends the tour, and Tab stays in the card, before anything under the overlay sees the
+  // key
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Tab') {
+        trapTab(
+          event,
+          document.querySelector<HTMLElement>(
+            '[data-testid="studio-tour-overlay"] [role="dialog"]',
+          ),
+        )
+        return
+      }
       if (event.key !== 'Escape') return
       event.preventDefault()
       event.stopPropagation()
