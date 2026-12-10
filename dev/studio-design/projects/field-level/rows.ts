@@ -128,4 +128,35 @@ export const fieldLevelRows = [
       },
     ],
   }),
+  defineRow({
+    row: 'DS-FLN',
+    project: 'pe',
+    track: 'CV-T5',
+    title: 'Needs value at publish',
+    surfaces: ['form'],
+    baseline: {
+      summary:
+        'Publish does not know the rule: a variant publishes with the base value where the base asked for its own.',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'Block',
+        summary:
+          'Publish is off while a Needs value field still follows the base, and says which fields: "Title and Body need a value for this variant. Give them one to publish."',
+        status: 'exploring',
+        seams: [],
+        links: {figma: `${FIGMA}3016-507`},
+      },
+      {
+        letter: 'B',
+        title: 'Warn',
+        summary:
+          'Publish stays on, in caution, and says the same, adding that publishing now keeps the base value there. For teams that publish first and translate after.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: `${FIGMA}3016-507`},
+      },
+    ],
+  }),
 ]

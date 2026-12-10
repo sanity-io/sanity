@@ -5,8 +5,10 @@ import {definePlugin} from 'sanity'
 
 import {FieldSync} from './FieldSync'
 import {BlockSync} from './Items'
+import {needsValueActions} from './NeedsValue'
 
 export const fieldLevelPlugin = definePlugin({
   name: 'studio-design/field-level',
   form: {components: {field: FieldSync, block: BlockSync}},
+  document: {actions: needsValueActions},
 })
