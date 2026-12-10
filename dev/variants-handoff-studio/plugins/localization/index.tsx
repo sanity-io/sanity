@@ -16,6 +16,7 @@ import {
   planLabel,
 } from './plan'
 import {CoverageView} from './views/CoverageView'
+import {LocalesView} from './views/LocalesView'
 
 export type {LocalizationPlan, LocalizationTier} from './plan'
 
@@ -62,6 +63,7 @@ const locales: ToolView = {
   track: 'L-T2',
   horizon: '21 May',
   question: 'Which locales exist, and what falls back to what?',
+  component: LocalesView,
 }
 
 const migrate: ToolView = {

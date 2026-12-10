@@ -17,7 +17,7 @@ export interface LocalizationPlan {
  * dialog both use this order.
  */
 export const LOCALE_DEFINITIONS_GROQ = `*[_type == "system.variant" && count(conditions) == 1 && conditions[0].name == "locale"]
-  | order(_createdAt asc){_id, "locale": conditions[0].value, "title": metadata.title}`
+  | order(_createdAt asc){_id, _createdAt, "locale": conditions[0].value, "title": metadata.title}`
 
 /** Locales included without the add-on, on Free and Growth. */
 export const BASE_LOCALE_LIMIT = 3

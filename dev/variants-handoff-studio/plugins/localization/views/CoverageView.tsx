@@ -161,7 +161,7 @@ export function CoverageView() {
           <table style={{borderCollapse: 'collapse', width: '100%'}}>
             <thead>
               <tr>
-                <Th>Document</Th>
+                <Th>Document · source en-US</Th>
                 {shown.map((l) => (
                   <Th key={l._id}>{l.locale}</Th>
                 ))}
