@@ -17,6 +17,7 @@ import {
 } from './plan'
 import {CoverageView} from './views/CoverageView'
 import {LocalesView} from './views/LocalesView'
+import {MigrateView} from './views/MigrateView'
 import {PreviewView} from './views/PreviewView'
 
 export type {LocalizationPlan, LocalizationTier} from './plan'
@@ -74,6 +75,7 @@ const migrate: ToolView = {
   track: 'L-T7',
   horizon: '21 May',
   question: 'Bring documents from the i18n plugins into native localization.',
+  component: MigrateView,
 }
 
 export function localizationSections(plan: LocalizationPlan): ToolSection[] {
