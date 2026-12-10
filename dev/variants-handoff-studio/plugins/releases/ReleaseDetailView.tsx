@@ -15,6 +15,7 @@ import {
   plainSentence,
   type ReleaseAction,
   type ReleaseError,
+  type ReleaseState,
   resolveMembers,
   versionTitle,
   testEndDate,
@@ -36,6 +37,23 @@ import {
 } from '../shell/ui'
 import {DefinitionSet, PrototypeClock, StateBadge, StatusLabel} from './parts'
 import {formatDate, formatTime, useReleases} from './useReleases'
+
+// The window line says where the release is in its window, in the words the badge uses.
+const WINDOW_WORD: Record<ReleaseState, string> = {
+  planning: 'intended, not scheduled',
+  armed: 'scheduled',
+  live: 'live now',
+  ended: 'ended',
+  settling: 'ended',
+  settled: 'ended',
+  archived: 'ended',
+}
+
+// Today's Studio has no live or ended state: at the start a release publishes, and nothing happens at an end.
+const NO_STATE_TODAY: Partial<Record<ReleaseState, string>> = {
+  live: 'published (no live state yet)',
+  ended: 'published (no end yet)',
+}
 
 const RESULT_TONE = {pass: 'positive', warns: 'caution', blocks: 'critical'} as const
 const RESULT_WORD = {pass: 'Pass', warns: 'Warns', blocks: 'Blocks'} as const
@@ -206,11 +224,12 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
           <TwoLine title="Owner" subtitle={release.metadata.owner.name} />
           <TwoLine
             title="Window"
-            subtitle={`${formatDate(w.start)} – ${formatDate(w.end)} · ${
-              w.source === 'armed' ? 'scheduled' : 'intended, not scheduled'
-            }`}
+            subtitle={`${formatDate(w.start)} – ${formatDate(w.end)} · ${WINDOW_WORD[release.state]}`}
           />
-          <TwoLine title="State today" subtitle={GRADIENT_STATE[release.state] ?? 'a new state'} />
+          <TwoLine
+            title="In today’s Studio"
+            subtitle={GRADIENT_STATE[release.state] ?? NO_STATE_TODAY[release.state]}
+          />
           {end && (
             <TwoLine
               title="Test ends"
