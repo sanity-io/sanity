@@ -52,6 +52,77 @@ const navbarPerspectiveTour: StudioTour = {
 }
 
 /**
+ * The regrouped navbar (open beta follow-up): tools beside the workspace, search and new document
+ * on the right, then the perspective menu. Its anchors exist only with that layout.
+ */
+const navbarRegroupedTour: StudioTour = {
+  id: 'navbar-regrouped',
+  title: 'tours.navbar-regrouped.title',
+  description: 'tours.navbar-regrouped.description',
+  isAvailable: (ctx) => ctx.variantsEnabled,
+  steps: [
+    {
+      anchor: 'navbar-tools',
+      title: 'tours.navbar-regrouped.step.tools.title',
+      body: 'tours.navbar-regrouped.step.tools.body',
+      previously: 'tours.navbar-regrouped.step.tools.previously',
+    },
+    {
+      anchor: 'navbar-actions',
+      title: 'tours.navbar-regrouped.step.actions.title',
+      body: 'tours.navbar-regrouped.step.actions.body',
+      previously: 'tours.navbar-regrouped.step.actions.previously',
+    },
+    {
+      anchor: 'navbar-releases-menu',
+      title: 'tours.navbar-regrouped.step.perspective.title',
+      body: 'tours.navbar-regrouped.step.perspective.body',
+      previously: 'tours.navbar-regrouped.step.perspective.previously',
+    },
+  ],
+}
+
+/**
+ * Variant and Version in the document header (open beta follow-ups): the variant is picked only
+ * in the document, and Published, Draft and the releases share one menu.
+ */
+const documentVariantVersionTour: StudioTour = {
+  id: 'document-variant-version',
+  title: 'tours.document-variant-version.title',
+  description: 'tours.document-variant-version.description',
+  isAvailable: (ctx) => ctx.variantsEnabled,
+  steps: [
+    {
+      anchor: 'document-header-navigation',
+      title: 'tours.document-variant-version.step.variant.title',
+      body: 'tours.document-variant-version.step.variant.body',
+      previously: 'tours.document-variant-version.step.variant.previously',
+    },
+    {
+      anchor: 'document-version-menu',
+      title: 'tours.document-variant-version.step.version.title',
+      body: 'tours.document-variant-version.step.version.body',
+      previously: 'tours.document-variant-version.step.version.previously',
+    },
+  ],
+}
+
+/** Group by variant in a document list's menu (open beta follow-up). */
+const groupByVariantTour: StudioTour = {
+  id: 'document-list-group-by-variant',
+  title: 'tours.document-list-group-by-variant.title',
+  description: 'tours.document-list-group-by-variant.description',
+  isAvailable: (ctx) => ctx.variantsEnabled,
+  steps: [
+    {
+      anchor: 'document-list',
+      title: 'tours.document-list-group-by-variant.step.list.title',
+      body: 'tours.document-list-group-by-variant.step.list.body',
+    },
+  ],
+}
+
+/**
  * Every tour Studio knows about, in the order the Tours menu lists them and auto-start tries
  * them. A feature that changes a pattern adds its tour here and marks the elements it points at
  * with `data-tour-anchor`.
@@ -59,6 +130,9 @@ const navbarPerspectiveTour: StudioTour = {
  * @internal
  */
 export const STUDIO_TOURS: readonly StudioTour[] = [
+  navbarRegroupedTour,
+  documentVariantVersionTour,
+  groupByVariantTour,
   documentHeaderVariantsTour,
   navbarPerspectiveTour,
 ]

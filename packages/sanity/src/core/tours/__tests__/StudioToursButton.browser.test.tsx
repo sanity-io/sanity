@@ -5,7 +5,7 @@ import {page, userEvent} from 'vitest/browser'
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {StudioToursButton} from '../components/StudioToursButton'
 import {resetAutoStartClaimForTests, STUDIO_TOURS} from '../registry'
-import {clearTourSeen, getTourSeenKey} from '../seenState'
+import {clearTourSeen, getTourSeenKey, markTourSeen} from '../seenState'
 
 const TOUR_ID = 'variants-document-header'
 const AUTO_START_TIMEOUT = 5_000
@@ -35,6 +35,12 @@ function clearSeen() {
   for (const tour of STUDIO_TOURS) clearTourSeen(tour.id)
 }
 
+// For the auto-start tests: only the tour under test is unseen, so it is the one that starts even
+// when another tour's first anchor is also on this screen
+function leaveOnlyTourUnderTestUnseen() {
+  for (const tour of STUDIO_TOURS) if (tour.id !== TOUR_ID) markTourSeen(tour.id)
+}
+
 function overlay() {
   return document.querySelector<HTMLElement>('[data-testid="studio-tour-overlay"]')
 }
@@ -50,6 +56,7 @@ describe('StudioToursButton', () => {
   })
 
   it('shows an unseen tour on its anchor once, steps through it, and does not show it again', async () => {
+    leaveOnlyTourUnderTestUnseen()
     const first = await render(<Harness />)
 
     // Starts on its own, on the first step's anchor
@@ -100,6 +107,7 @@ describe('StudioToursButton', () => {
   })
 
   it('ends the tour with Escape and marks it seen', async () => {
+    leaveOnlyTourUnderTestUnseen()
     await render(<Harness />)
     await expect
       .element(page.getByTestId('studio-tour-card'), {timeout: AUTO_START_TIMEOUT})

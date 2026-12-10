@@ -2737,6 +2737,63 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Accessible label of the dot on a tour in the Tours menu that has not been seen yet */
   'tours.menu.unseen': 'Not seen yet',
   /** Tour card button that goes to the previous step */
+  /** Description of the Studio tour about Group by variant in document lists */
+  'tours.document-list-group-by-variant.description':
+    'Split a list into documents with and without the selected variant.',
+  /** Body of the Group by variant tour step, on a document list */
+  'tours.document-list-group-by-variant.step.list.body':
+    'In the list menu (⋯), Group by variant splits the list into the documents with the selected variant and the ones that show Default. Lists sort by title, so they hold still when you switch variants.',
+  /** Title of the Group by variant tour step */
+  'tours.document-list-group-by-variant.step.list.title': 'Group this list by variant',
+  /** Title of the Studio tour about Group by variant */
+  'tours.document-list-group-by-variant.title': 'Group a list by variant',
+  /** Description of the Studio tour about the Variant and Version pickers */
+  'tours.document-variant-version.description':
+    'Pick who sees a document and when it goes live, right in its header.',
+  /** Body of the tour step on the document header Variant picker */
+  'tours.document-variant-version.step.variant.body':
+    'Variant picks who sees the content, such as members or a market. Your pick applies across Studio: the list, search and previews show it too.',
+  /** Where the variant picker used to be, shown as "Before:" in the tour */
+  'tours.document-variant-version.step.variant.previously': 'The variant was picked in the navbar.',
+  /** Title of the tour step on the document header Variant picker */
+  'tours.document-variant-version.step.variant.title': 'Pick the variant in the document',
+  /** Body of the tour step on the Versions menu */
+  'tours.document-variant-version.step.version.body':
+    'Version picks when it goes live: Published, Draft, or a release. The releases this document is in come first.',
+  /** What the Versions menu replaced, shown as "Before:" in the tour */
+  'tours.document-variant-version.step.version.previously':
+    'Published, Draft and Releases were three separate pills.',
+  /** Title of the tour step on the Versions menu */
+  'tours.document-variant-version.step.version.title': 'One menu for versions',
+  /** Title of the Studio tour about the document header pickers */
+  'tours.document-variant-version.title': 'Variant and Version, in the document',
+  /** Description of the Studio tour about the regrouped navbar */
+  'tours.navbar-regrouped.description': 'Tools are on the left, things you do are on the right.',
+  /** Body of the tour step on the navbar search and new document buttons */
+  'tours.navbar-regrouped.step.actions.body':
+    'Search and new document sit here, next to the perspective menu: what you do is on the right.',
+  /** Where search and new document used to be, shown as "Before:" in the tour */
+  'tours.navbar-regrouped.step.actions.previously':
+    'Search and new document sat on the left, next to the workspace.',
+  /** Title of the tour step on the navbar search and new document buttons */
+  'tours.navbar-regrouped.step.actions.title': 'Search and create, on the right',
+  /** Body of the tour step on the navbar perspective menu */
+  'tours.navbar-regrouped.step.perspective.body':
+    'Published, Drafts and every release are in one list. Links to releases and variant definitions, and New release and New variant definition, stay at its foot.',
+  /** What the navbar used to show next to the perspective menu, shown as "Before:" in the tour */
+  'tours.navbar-regrouped.step.perspective.previously':
+    'The variant had its own pill in the navbar.',
+  /** Title of the tour step on the navbar perspective menu */
+  'tours.navbar-regrouped.step.perspective.title': 'The perspective menu',
+  /** Body of the tour step on the navbar tools */
+  'tours.navbar-regrouped.step.tools.body':
+    'Your tools sit next to the workspace, so the middle of the navbar stays clear.',
+  /** Where the navbar tools used to be, shown as "Before:" in the tour */
+  'tours.navbar-regrouped.step.tools.previously': 'The tools sat in the middle of the navbar.',
+  /** Title of the tour step on the navbar tools */
+  'tours.navbar-regrouped.step.tools.title': 'Tools moved to the left',
+  /** Title of the Studio tour about the regrouped navbar */
+  'tours.navbar-regrouped.title': 'The navbar, regrouped',
   'tours.runner.action.back': 'Back',
   /** Tour card button that closes a tour with nothing on screen to show */
   'tours.runner.action.close': 'Close',
