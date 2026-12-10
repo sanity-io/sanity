@@ -168,11 +168,13 @@ export function VariantsMenu({
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
   const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
   // The same focus-on-open as every searchable perspective menu (the document header's too)
-  const focusSearchField = useFocusSearchOnOpen()
+  const focusSearch = useFocusSearchOnOpen()
+  const {onOpen: focusSearchOnOpen, onClose: focusSearchOnClose} = focusSearch
   const handleOpen = useCallback(() => {
+    focusSearchOnOpen()
     lockMenuWidth()
     scrollListToSelection()
-  }, [lockMenuWidth, scrollListToSelection])
+  }, [focusSearchOnOpen, lockMenuWidth, scrollListToSelection])
   const {selectedVariants} = usePerspective()
   const typeVariants = useMemo(
     () => variants.filter((variant) => getVariantType(variant) === typeKey),
@@ -211,9 +213,10 @@ export function VariantsMenu({
   }, [])
 
   const handleMenuClose = useCallback(() => {
+    focusSearchOnClose()
     resetMenuWidth()
     setFilterQuery('')
-  }, [resetMenuWidth])
+  }, [focusSearchOnClose, resetMenuWidth])
 
   const {triggerRef, handleNavigate: handleNavigateToVariant} = usePerspectiveDetailLinkTrigger(
     VariantDetailLinkClicked,
@@ -256,6 +259,7 @@ export function VariantsMenu({
         ref={triggerRef}
         menu={
           <Menu
+            {...focusSearch.menuProps}
             className={variantsMenu}
             data-testid={
               typeKey === DEFAULT_VARIANT_TYPE_KEY
@@ -275,7 +279,7 @@ export function VariantsMenu({
                 onChange={handleFilterChange}
                 placeholder={t('navbar.variant.filter-placeholder')}
                 radius={2}
-                ref={focusSearchField}
+                ref={focusSearch.searchRef}
                 value={filterQuery}
               />
             </Box>
