@@ -209,7 +209,10 @@ const FORM_AND_INSPECTOR_STYLE = {display: 'flex', gap: 48} as const
 const FORM_STYLE = {width: 240}
 const FORM_FIELD_STYLE = {height: 48, padding: 12}
 
-/** The inspector beside two form fields, under a root that draws connectors between them */
+/**
+ * The inspector beside what the form reports to connectors for the book: its title field and the
+ * row of its review. An object or an array field reports nothing of its own.
+ */
 function FieldLinksHarness(props: {onOpenPath: (path: Path) => void}) {
   const {onOpenPath} = props
   const documentPane: Partial<DocumentPaneContextValue> = {
@@ -236,9 +239,13 @@ function FieldLinksHarness(props: {onOpenPath: (path: Path) => void}) {
                     Title field
                   </Card>
                 </ChangeIndicator>
-                <ChangeIndicator hasFocus={false} isChanged={false} path={['reviews']}>
+                <ChangeIndicator
+                  hasFocus={false}
+                  isChanged={false}
+                  path={['reviews', {_key: 'review-1'}]}
+                >
                   <Card border style={FORM_FIELD_STYLE}>
-                    Reviews field
+                    Review item
                   </Card>
                 </ChangeIndicator>
               </div>
@@ -335,24 +342,24 @@ describe('InspectInspector field links', () => {
     await expect.poll(connectorBar).toBeNull()
 
     // An expanded line's bar runs along its whole value, and follows it when it collapses
-    await hoverLine('reviews')
-    const reviewsLeaf = leafOf(line('reviews'))
-    await expectBarAlong(reviewsLeaf)
-    expect(reviewsLeaf.getBoundingClientRect().height).toBeGreaterThan(
-      line('reviews').getBoundingClientRect().height * 2,
+    await hoverLine('0')
+    const reviewLeaf = leafOf(line('0'))
+    await expectBarAlong(reviewLeaf)
+    expect(reviewLeaf.getBoundingClientRect().height).toBeGreaterThan(
+      line('0').getBoundingClientRect().height * 2,
     )
-    await takeSnapshot('connector to the hovered array line')
+    await takeSnapshot('connector to the hovered array item line')
 
     // The toggle is the caret the line starts with
-    await clickCaret('reviews')
-    await expect.poll(() => reviewsLeaf.getAttribute('aria-expanded')).toBe('false')
-    await expectBarAlong(reviewsLeaf)
-    expect(reviewsLeaf.getBoundingClientRect().height).toBeCloseTo(
-      line('reviews').getBoundingClientRect().height,
+    await clickCaret('0')
+    await expect.poll(() => reviewLeaf.getAttribute('aria-expanded')).toBe('false')
+    await expectBarAlong(reviewLeaf)
+    expect(reviewLeaf.getBoundingClientRect().height).toBeCloseTo(
+      line('0').getBoundingClientRect().height,
       0,
     )
 
-    await clickCaret('reviews')
-    await expect.poll(() => reviewsLeaf.getAttribute('aria-expanded')).toBe('true')
+    await clickCaret('0')
+    await expect.poll(() => reviewLeaf.getAttribute('aria-expanded')).toBe('true')
   })
 })
