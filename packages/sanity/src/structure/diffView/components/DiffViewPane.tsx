@@ -152,8 +152,10 @@ export function DiffViewPane({
                           selected. */}
                         <PerspectiveProvider selectedPerspectiveName={perspectiveName(documentId)}>
                           <Suspense fallback={<LoadingBlock showText />}>
-                            {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
-                            <DocumentLayout documentId={documentId} documentType={documentType} />
+                            <CommentsEnabledContext value={false}>
+                              {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
+                              <DocumentLayout documentId={documentId} documentType={documentType} />
+                            </CommentsEnabledContext>
                           </Suspense>
                         </PerspectiveProvider>
                       </Container>
@@ -251,41 +253,39 @@ const DiffViewDocument: ComponentType<DiffViewPaneProps> = ({
   return isLoading ? (
     <LoadingBlock showText />
   ) : (
-    <CommentsEnabledContext value={false}>
-      <FormBuilder
-        __internal_patchChannel={patchChannel}
-        id={`diffView-pane-${role}`}
-        onChange={onChange}
-        onPathFocus={onFocus}
-        onPathOpen={onPathOpen}
-        onPathBlur={onBlur}
-        onFieldGroupSelect={onSetActiveFieldGroup}
-        onSetFieldSetCollapsed={onSetCollapsedFieldSet}
-        onSetPathCollapsed={onSetCollapsedPath}
-        collapsedPaths={collapsedPaths}
-        collapsedFieldSets={collapsedFieldSets}
-        focusPath={formState.focusPath}
-        openPath={openPath}
-        changed={formState.changed}
-        focused={formState.focused}
-        groups={formState.groups}
-        validation={formState.validation}
-        members={formState.members}
-        perspective={sanitizeBundleName(perspective)}
-        hasUpstreamVersion={formState.hasUpstreamVersion}
-        changedFromBaseVariant={formState.changedFromBaseVariant}
-        baseVariantValue={formState.baseVariantValue}
-        hasBaseVariant={formState.hasBaseVariant}
-        fieldMarksCompareWithReference={variantsEnabled}
-        presence={formState.presence}
-        // The whole form is read-only, which the form's own members read from here (closing an
-        // empty array item, for one, then never tries to patch it)
-        readOnly={variantsEnabled || formState.readOnly}
-        schemaType={schemaType}
-        value={value}
-        compareValue={compareValue}
-      />
-    </CommentsEnabledContext>
+    <FormBuilder
+      __internal_patchChannel={patchChannel}
+      id={`diffView-pane-${role}`}
+      onChange={onChange}
+      onPathFocus={onFocus}
+      onPathOpen={onPathOpen}
+      onPathBlur={onBlur}
+      onFieldGroupSelect={onSetActiveFieldGroup}
+      onSetFieldSetCollapsed={onSetCollapsedFieldSet}
+      onSetPathCollapsed={onSetCollapsedPath}
+      collapsedPaths={collapsedPaths}
+      collapsedFieldSets={collapsedFieldSets}
+      focusPath={formState.focusPath}
+      openPath={openPath}
+      changed={formState.changed}
+      focused={formState.focused}
+      groups={formState.groups}
+      validation={formState.validation}
+      members={formState.members}
+      perspective={sanitizeBundleName(perspective)}
+      hasUpstreamVersion={formState.hasUpstreamVersion}
+      changedFromBaseVariant={formState.changedFromBaseVariant}
+      baseVariantValue={formState.baseVariantValue}
+      hasBaseVariant={formState.hasBaseVariant}
+      fieldMarksCompareWithReference={variantsEnabled}
+      presence={formState.presence}
+      // The whole form is read-only, which the form's own members read from here (closing an
+      // empty array item, for one, then never tries to patch it)
+      readOnly={variantsEnabled || formState.readOnly}
+      schemaType={schemaType}
+      value={value}
+      compareValue={compareValue}
+    />
   )
 }
 
