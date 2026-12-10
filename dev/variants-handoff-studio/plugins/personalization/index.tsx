@@ -5,6 +5,7 @@ import {UsersIcon} from '@sanity/icons/Users'
 import {definePlugin} from 'sanity'
 
 import {type ToolSection, ToolShell, toolShellRouter} from '../shell/ToolShell'
+import {AudienceSeesView} from './views/AudienceSeesView'
 import {AudiencesView} from './views/AudiencesView'
 import {CampaignsView} from './views/CampaignsView'
 import {NeedsAttentionView} from './views/NeedsAttentionView'
@@ -48,6 +49,7 @@ export const personalizationSections: ToolSection[] = [
         title: 'What an audience sees',
         track: 'P-T2',
         horizon: 'GA · 19 Mar',
+        component: AudienceSeesView,
         question:
           'Pick a visitor by context and read each page as they will see it, with the reason each version wins.',
       },
