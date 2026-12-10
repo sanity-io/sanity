@@ -13,23 +13,30 @@ import {IntentLink} from 'sanity/router'
 
 import {getClockVersion, getNow, subscribeClock} from '../../_mock-lake/clock'
 import {type Column, DocumentCell, ToolPage, ToolTable} from '../../shell/ui'
+import {type StoredDefinition, versionDefinitions, type VersionSystem} from '../../shell/versions'
 import {canSync, clockFor, LOCALE_DEFINITIONS_GROQ, localeLimit, useLocalizationPlan} from '../plan'
 import {LoadState} from './parts'
 
-const ROWS_GROQ = `*[defined(_system.variant) && _system.variant._ref in *[
-  _type == "system.variant" && count(conditions) == 1 && conditions[0].name == "locale"
-]._id && (!defined(_system.bundleId) || _system.bundleId == "published")]{
-  _id, _updatedAt, "def": _system.variant._ref, "group": _system.group._ref,
-  "base": *[_id == ^._system.group._ref][0]{_id, _type, _updatedAt, "title": coalesce(title, name, _id)}
+// Every published variant version, read through its definition set (M3): a version with exactly one locale in its set
+// is a translation, alone (de-DE) or with others (de-DE · Loyal customers). Each version is its own row, so a composed
+// version that fell behind shows next to the plain one (MV-D C8, Winterhold).
+const ROWS_GROQ = `{
+  "definitions": *[_type == "system.variant"]{_id, conditions, metadata},
+  "rows": *[_id in path("versions.**") && defined(_system.group)
+    && (!defined(_system.bundleId) || _system.bundleId == "published")]{
+    _id, _updatedAt, "system": _system{variant, variants}, "group": _system.group._ref,
+    "base": *[_id == ^._system.group._ref][0]{_id, _type, _updatedAt, "title": coalesce(title, name, _id)}
+  }
 }`
 
 interface Row {
   _id: string
   _updatedAt: string
-  def: string
+  system?: VersionSystem
   group: string
   base?: {_id: string; _type: string; _updatedAt: string; title: unknown}
 }
+type Definition = StoredDefinition & {metadata?: {type?: string; title?: string}}
 
 const DAY = 24 * 60 * 60 * 1000
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
@@ -49,20 +56,22 @@ function OutOfDateList() {
   const client = useClient({apiVersion: '2025-02-19'})
   useSyncExternalStore(subscribeClock, getClockVersion)
   const now = getNow(clockFor(plan))
-  const [data, setData] = useState<{rows: Row[]; locales: {_id: string; locale: string}[]} | null>(
-    null,
-  )
+  const [data, setData] = useState<{
+    rows: Row[]
+    definitions: Definition[]
+    locales: {_id: string; locale: string}[]
+  } | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     const raw = client.withConfig({perspective: 'raw', useCdn: false})
     let cancelled = false
     Promise.all([
-      raw.fetch<Row[]>(ROWS_GROQ),
+      raw.fetch<{rows: Row[]; definitions: Definition[]}>(ROWS_GROQ),
       raw.fetch<{_id: string; locale: string}[]>(LOCALE_DEFINITIONS_GROQ),
     ])
-      .then(([rows, locales]) => {
-        if (!cancelled) setData({rows, locales})
+      .then(([{rows, definitions}, locales]) => {
+        if (!cancelled) setData({rows, definitions, locales})
       })
       .catch((err: unknown) => {
         if (!cancelled) setError(err instanceof Error ? err.message : String(err))
@@ -77,13 +86,29 @@ function OutOfDateList() {
     const limit = localeLimit(plan)
     const kept = limit === null ? data.locales : data.locales.slice(0, limit)
     const localeOf = new Map(kept.map((l) => [l._id, l.locale]))
-    return data.rows
-      .filter(
-        (r) =>
-          r.base && localeOf.has(r.def) && Date.parse(r.base._updatedAt) > Date.parse(r._updatedAt),
-      )
-      .map((r) => ({...r, locale: localeOf.get(r.def) ?? '', since: r.base?._updatedAt ?? ''}))
-      .toSorted((a, b) => Date.parse(a.since) - Date.parse(b.since))
+    const titleOf = new Map(
+      data.definitions.map((d) => [
+        d._id,
+        d.metadata?.title ?? d._id.replace(/^_\.variants\./, ''),
+      ]),
+    )
+    return (
+      data.rows
+        .flatMap((r) => {
+          if (!r.base || Date.parse(r.base._updatedAt) <= Date.parse(r._updatedAt)) return []
+          const {ids} = versionDefinitions(r.system, data.definitions)
+          const locales = ids.filter((id) => localeOf.has(id))
+          if (locales.length !== 1) return []
+          const others = ids.filter((id) => id !== locales[0]).map((id) => titleOf.get(id) ?? id)
+          return [
+            {...r, locale: localeOf.get(locales[0]) ?? '', set: others, since: r.base._updatedAt},
+          ]
+        })
+        // Oldest change first; within one document, the plain locale before the composed versions.
+        .toSorted(
+          (a, b) => Date.parse(a.since) - Date.parse(b.since) || a.set.length - b.set.length,
+        )
+    )
   }, [data, plan])
 
   const note = `L-T5 · 21 May · Enterprise · live data from this workspace's dataset · prototype clock ${dateFormat.format(new Date(now))}`
@@ -120,9 +145,16 @@ function OutOfDateList() {
               )
             case 'locale':
               return (
-                <Text size={1} weight="medium">
-                  {r.locale}
-                </Text>
+                <Stack gap={2}>
+                  <Text size={1} weight="medium">
+                    {r.locale}
+                  </Text>
+                  {r.set.length > 0 && (
+                    <Text size={1} muted>
+                      with {r.set.join(' · ')}
+                    </Text>
+                  )}
+                </Stack>
               )
             case 'changed':
               return (
@@ -150,7 +182,7 @@ function OutOfDateList() {
 const TITLE = 'Out of date'
 const COLUMNS: Column[] = [
   {key: 'document', title: 'Document'},
-  {key: 'locale', title: 'Locale', width: 140},
+  {key: 'locale', title: 'Locale', width: 200},
   {key: 'changed', title: 'Source changed', width: 180},
   {key: 'behind', title: 'Behind for', width: 160},
 ]
