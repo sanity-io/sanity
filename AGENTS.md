@@ -52,7 +52,7 @@ Hiding runs every effect cleanup in the subtree and showing runs the effects aga
 
 ### Listeners
 
-Every long-lived connection (`client.listen`, `client.observable.listen`, `client.live.events`, the comments listener) goes through `pauseWhileDocumentHidden()` from `core/store/listenerGate/listenerGate.ts`, so a hidden tab releases its connections. Its TSDoc says where to place it and what the pause and resume values must tell the consumer. Explicit user actions, such as Vision's listen mode, stay ungated.
+Every long-lived connection (`client.listen`, `client.observable.listen`, `client.live.events`, the comments listener) goes through `pauseWhileDocumentHidden()` from `core/store/listenerGate/listenerGate.ts`, so a hidden tab releases its connections when `beta.releaseBackgroundListeners` is on. Its TSDoc says where to place it and what the pause and resume values must tell the consumer. Explicit user actions, such as Vision's listen mode, stay ungated.
 
 ### Locale resources
 
