@@ -53,7 +53,7 @@ export interface World {
   idPair: IdPair
   advance: (ms: number) => Promise<void>
   settle: () => Promise<void>
-  /** Whether the listener gate lets listeners connect */
+  /** Whether the listener gate lets listeners connect (`beta.releaseBackgroundListeners`) */
   listenersActive: () => boolean
   setDocumentVisibility: (visibility: DocumentVisibilityState) => void
   teardown: () => void
@@ -78,7 +78,7 @@ async function advanceTimers(ms: number): Promise<void> {
 
 /**
  * Every client of a world runs on the same page, so hiding it hides them all, and they share the
- * listener gate, which is enabled as it is in every Studio. While the page is
+ * listener gate, which is enabled as with `beta.releaseBackgroundListeners`. While the page is
  * visible, the gate lets every listener connect.
  */
 function createDocumentVisibility(initialVisibility: DocumentVisibilityState) {

@@ -75,6 +75,7 @@ import {
   partialIndexingEnabledReducer,
   reactActivityModeEnabledReducer,
   releaseActionsReducer,
+  releaseBackgroundListenersEnabledReducer,
   resolveProductionUrlReducer,
   scheduledDraftsEnabledReducer,
   schemaTemplatesReducer,
@@ -695,6 +696,9 @@ function buildWorkspace({
       // It cannot be switched off while variants are switched on.
       enabled:
         documentGroupInventoryEnabledReducer({config, initialValue: false}) || variantsEnabled,
+    },
+    releaseBackgroundListeners: {
+      enabled: releaseBackgroundListenersEnabledReducer({config, initialValue: false}),
     },
   }
 
