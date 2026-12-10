@@ -4,6 +4,8 @@
 import assert from 'node:assert/strict'
 import {registerHooks} from 'node:module'
 
+import {type VariantDefinition} from './contract.ts'
+
 // The studio imports without extensions (bundler resolution). Node needs `.ts`, so add it for this folder only.
 registerHooks({
   resolve(specifier: string, context: unknown, next: (s: string, c: unknown) => unknown) {
@@ -12,7 +14,7 @@ registerHooks({
   },
 })
 
-const {armsLocked, ambientConditions, campaignWindows, isLocaleLaunch, isReleaseError, joinedAfterSchedule, plainSentence, servedLane, testEndDate, transitionsFor} = await import('./contract.ts')
+const {armsLocked, ambientConditions, evaluateGates, campaignWindows, isLocaleLaunch, isReleaseError, joinedAfterSchedule, plainSentence, servedLane, testEndDate, transitionsFor} = await import('./contract.ts')
 const {definitionsFor, indexFor} = await import('./fixtures.ts')
 const lake = await import('./mockLake.ts')
 const {surfacesFor} = await import('./surfaces.ts')
@@ -75,6 +77,49 @@ check('why: a non-campaign lane never names a live release (a live test must not
   const students = servedLane({...args, group: 'book-winterhold', request: {audience: 'students'}})
   assert.equal(students.lane, 'cmp-winter-gifts') // same specificity as Students; the campaign's priority (60) beats the audience's (20)
   assert.match(students.why, /"Winter gifts" is live/)
+})
+
+check('R1: the locale chain first, audience preferred at each step (Kim’s de-AT example)', () => {
+  const L = (lane: string, conditions: Record<string, string>) => ({group: 'g', title: 'G', schemaType: 'book', lane, conditions, hasPublished: true, hasDraft: false, validation: 'ok' as const})
+  const defs: VariantDefinition[] = [
+    {id: 'loyal-de-at', title: 'Loyal·de-AT', conditions: {audience: 'loyal', locale: 'de-AT'}, priority: 20},
+    {id: 'de-at', title: 'de-AT', conditions: {locale: 'de-AT'}, priority: 100},
+    {id: 'loyal-de-de', title: 'Loyal·de-DE', conditions: {audience: 'loyal', locale: 'de-DE'}, priority: 20},
+    {id: 'de-de', title: 'de-DE', conditions: {locale: 'de-DE'}, priority: 100},
+    {id: 'loyal', title: 'Loyal', conditions: {audience: 'loyal'}, priority: 20},
+  ]
+  const order = defs.map((d) => d.id)
+  const serve = (have: string[]) =>
+    servedLane({group: 'g', request: {audience: 'loyal'}, localeChain: ['de-AT', 'de-DE'], releases: [], definitions: defs, index: defs.filter((d) => have.includes(d.id)).map((d) => L(d.id, d.conditions))})
+  // Remove the winner each time: the next one in Kim's order must win.
+  for (let i = 0; i < order.length; i++) assert.equal(serve(order.slice(i)).lane, order[i], `step ${i}`)
+  assert.equal(serve([]).lane, 'default')
+  assert.deepEqual(serve(['de-de', 'loyal']).locale, {kind: 'fallback', value: 'de-DE'})
+  assert.deepEqual(serve(order).locale, {kind: 'own', value: 'de-AT'})
+  assert.deepEqual(serve(['loyal']).locale, {kind: 'none'})
+  assert.match(serve(['de-de', 'loyal']).why, /de-AT has no matching version, so de-DE is used as its fallback/)
+  assert.match(serve(['loyal']).why, /the source language is served/)
+})
+
+check('R1b: within one locale, priority decides campaign vs audience (60 beats 20 unless an editor ranks it)', () => {
+  const args = {releases: lake.listReleases(E), index: indexFor(E), definitions: definitionsFor(E)}
+  assert.equal(servedLane({...args, group: 'book-winterhold', request: {audience: 'students'}}).lane, 'cmp-winter-gifts')
+  const ranked = definitionsFor(E).map((d) => (d.id === 'aud-students' ? {...d, priority: 80} : d))
+  assert.equal(servedLane({...args, definitions: ranked, group: 'book-winterhold', request: {audience: 'students'}}).lane, 'aud-students')
+})
+
+check('localeCoverage: a source-language campaign warns per missing language, and never blocks', () => {
+  const winter = lake.getRelease(E, 'rWinterGifts')!
+  const gate = evaluateGates(winter, indexFor(E)).find((g) => g.kind === 'localeCoverage')!
+  assert.equal(gate.result, 'warns')
+  assert.equal(gate.required, false)
+  assert.deepEqual(gate.missingLocales, [
+    {group: 'book-lighthouse', lane: 'cmp-winter-gifts', locales: ['en-GB']},
+    {group: 'book-lighthouse', lane: 'cmp-winter-gifts--aud-loyal', locales: ['en-GB']},
+  ])
+  // A bundle has no coverage gate; a warning never stops Schedule.
+  assert.equal(evaluateGates(lake.getRelease(G, 'rGermanLaunch')!, indexFor(G)).some((g) => g.kind === 'localeCoverage'), false)
+  assert.ok(evaluateGates(winter, indexFor(E)).every((g) => g.kind !== 'localeCoverage' || g.result !== 'blocks'))
 })
 
 check('flip never writes Default; ending returns to Default as it is now', () => {

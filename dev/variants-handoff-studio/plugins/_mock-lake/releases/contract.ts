@@ -114,6 +114,8 @@ export type GateKind =
   | 'approval'
   | 'refIntegrity'
   | 'publishedVariant'
+  /** Decided 10 Dec (S-T2 R1): language comes first, so a campaign or arm without a version in a language does not reach its readers. Warns, never blocks. */
+  | 'localeCoverage'
 
 /** A gate queries its state; it stores none (I8). `required` gates block Schedule; the rest warn. */
 export interface Gate {
@@ -127,6 +129,7 @@ export const GATE_WORDS: Record<GateKind, string> = {
   approval: 'The owner approved',
   refIntegrity: 'References stay inside this release or Default',
   publishedVariant: 'Every member has a published version in its lane',
+  localeCoverage: 'Readers of every language get this version',
 }
 
 export interface Experiment {
@@ -518,32 +521,88 @@ export interface GateResult {
   result: 'pass' | 'blocks' | 'warns'
   /** The members that fail it, so the UI can link each one. */
   failing: Member[]
+  /** localeCoverage only: per failing member, the languages whose readers get their language version instead. */
+  missingLocales?: {group: string; lane: Lane; locales: string[]}[]
 }
 
 const entryFor = (m: Member, index: LaneEntry[]) =>
   index.find((e) => e.group === m.group && e.lane === m.lane)
 
 export function evaluateGates(release: Release, index: LaneEntry[]): GateResult[] {
+  const configured = configuredGates(release, index)
+  const coverage = localeCoverage(release, index)
+  return coverage ? [...configured, coverage] : configured
+}
+
+function configuredGates(release: Release, index: LaneEntry[]): GateResult[] {
   const members = resolveMembers(release, index)
-  return release.metadata.gates.map((gate) => {
-    const failing = members.filter((m) => {
-      const e = entryFor(m, index)
-      if (!e) return true
-      switch (gate.kind) {
-        case 'validation':
-          return e.validation !== 'ok'
-        case 'workflowStage':
-          return e.stage !== undefined && e.stage !== 'Approved'
-        case 'publishedVariant':
-          return m.lane !== 'default' && !e.hasPublished && release.metadata.behaviour === 'flip'
-        case 'refIntegrity':
-        case 'approval':
-          return false
-      }
+  return release.metadata.gates
+    .filter((gate) => gate.kind !== 'localeCoverage')
+    .map((gate) => {
+      const failing = members.filter((m) => {
+        const e = entryFor(m, index)
+        if (!e) return true
+        switch (gate.kind) {
+          case 'validation':
+            return e.validation !== 'ok'
+          case 'workflowStage':
+            return e.stage !== undefined && e.stage !== 'Approved'
+          case 'publishedVariant':
+            return m.lane !== 'default' && !e.hasPublished && release.metadata.behaviour === 'flip'
+          case 'refIntegrity':
+          case 'approval':
+          case 'localeCoverage':
+            return false
+        }
+      })
+      const result = failing.length === 0 ? 'pass' : gate.required ? 'blocks' : 'warns'
+      return {kind: gate.kind, required: gate.required, result, failing}
     })
-    const result = failing.length === 0 ? 'pass' : gate.required ? 'blocks' : 'warns'
-    return {kind: gate.kind, required: gate.required, result, failing}
-  })
+}
+
+const withoutLocale = (c: Record<string, string>) => {
+  const {locale: _l, ...rest} = c
+  return rest
+}
+
+/**
+ * S-T2 R1 (decided 10 Dec): the reader's language comes first. A campaign or test arm in the source language does
+ * not reach readers who have a version in their own language. Implicit on every campaign and test: it always runs,
+ * and it only ever warns. A member fails for a language when the group has a published version in that language
+ * and no published version of this lane in it (for example Winter gifts · de-DE).
+ */
+function localeCoverage(release: Release, index: LaneEntry[]): GateResult | undefined {
+  const b = release.metadata.behaviour
+  if (b !== 'flip' && b !== 'experiment') return undefined
+  const missingLocales: NonNullable<GateResult['missingLocales']> = []
+  for (const m of resolveMembers(release, index)) {
+    const own = entryFor(m, index)
+    if (!own || own.conditions.locale !== undefined) continue
+    const published = index.filter((e) => e.group === m.group && e.hasPublished)
+    const languages = new Set(
+      published
+        .filter((e) => e.conditions.locale !== undefined && Object.keys(e.conditions).length === 1)
+        .map((e) => e.conditions.locale),
+    )
+    const covered = new Set(
+      published
+        .filter((e) => e.conditions.locale !== undefined)
+        .filter((e) => {
+          const rest = withoutLocale(e.conditions)
+          return matches(rest, own.conditions) && matches(own.conditions, rest)
+        })
+        .map((e) => e.conditions.locale),
+    )
+    const locales = [...languages].filter((l) => !covered.has(l)).sort()
+    if (locales.length) missingLocales.push({group: m.group, lane: m.lane, locales})
+  }
+  return {
+    kind: 'localeCoverage',
+    required: false,
+    result: missingLocales.length ? 'warns' : 'pass',
+    failing: missingLocales.map(({group, lane}) => ({group, lane})),
+    missingLocales,
+  }
 }
 
 // --- Reading releases for other tools ----------------------------------------------------------------------------
@@ -618,48 +677,97 @@ export function ambientConditions(releases: Release[]): Record<string, string> {
   return out
 }
 
+/** What a reader gets, and how their language was reached (same shape as P-T2's `Served`). */
+export interface ServedLane {
+  lane: Lane
+  why: string
+  /** Absent without a locale chain. `own`: the reader's exact locale. `fallback`: a later step. `none`: no locale version on the chain, so the source language (or Default). */
+  locale?: {kind: 'own' | 'fallback' | 'none'; value?: string}
+}
+
 /**
- * Which lane of one group a request gets: the most specific matching variant, then the highest priority, else
- * Default. A campaign lane only matches while its release is live (ambient). Mock of the resolver; the real one
- * is in Content Lake (and data/matchCore.ts in this studio).
+ * Which lane of one group a request gets. Decided 10 Dec (S-T2 R1, R1b; SHARED-CONTEXT D10):
+ *  1. Walk the reader's locale chain (`localeChain`, e.g. ['de-AT', 'de-DE']). At each locale, the versions in that
+ *     locale whose other conditions match compete: the most specific wins, then the higher priority (so a live
+ *     campaign at 60 beats an audience at 20 unless an editor ranks it otherwise). An exact locale beats an audience
+ *     version on a fallback locale.
+ *  2. After the chain, the source-language versions (no locale condition) compete the same way.
+ *  3. Otherwise Default.
+ * A campaign lane only matches while its release is live (ambient). Preview and production must run this same order
+ * (Release Object Model CL13). Mock of the resolver; the real one is in Content Lake.
  */
 export function servedLane(args: {
   group: string
+  /** Non-locale conditions, e.g. `{audience: 'loyal-customers'}`. A `locale` here is read as a one-step chain. */
   request: Record<string, string>
+  /** The reader's languages in order: exact first, then fallbacks. The source language is implied at the end. */
+  localeChain?: string[]
   releases: Release[]
   index: LaneEntry[]
   definitions: VariantDefinition[]
-}): {lane: Lane; why: string} {
-  const conditions = {...ambientConditions(args.releases), ...args.request}
-  const candidates = args.index
-    .filter((e) => e.group === args.group && e.lane !== 'default' && e.hasPublished)
-    .filter((e) => matches(conditions, e.conditions))
-    .map((e) => ({e, def: args.definitions.find((d) => d.id === e.lane)}))
-    .sort(
-      (a, b) =>
-        Object.keys(b.e.conditions).length - Object.keys(a.e.conditions).length ||
-        (b.def?.priority ?? 0) - (a.def?.priority ?? 0),
-    )
-  const best = candidates[0]
-  if (!best) return {lane: 'default', why: 'No version matches this visitor, so Default is served.'}
-  // Only a live flip on this lane's campaign value explains it. A lane with no campaign (a locale or an audience
-  // version) is never "served because a release is live": undefined === undefined would match any live release.
-  const campaign = best.e.conditions.campaign
-  const live =
-    campaign === undefined
+}): ServedLane {
+  const {locale: requestLocale, ...rest} = args.request
+  const chain = args.localeChain ?? (requestLocale ? [requestLocale] : [])
+  const conditions = {...ambientConditions(args.releases), ...rest}
+  const published = args.index.filter(
+    (e) => e.group === args.group && e.lane !== 'default' && e.hasPublished,
+  )
+  const priority = (e: LaneEntry) => args.definitions.find((d) => d.id === e.lane)?.priority ?? 0
+  const pick = (locale: string | undefined) =>
+    published
+      .filter((e) => e.conditions.locale === locale)
+      .filter((e) => matches(conditions, withoutLocale(e.conditions)))
+      .sort(
+        (a, b) =>
+          Object.keys(b.conditions).length - Object.keys(a.conditions).length ||
+          priority(b) - priority(a),
+      )[0]
+
+  const steps: (string | undefined)[] = [...chain, undefined]
+  for (const [i, locale] of steps.entries()) {
+    const best = pick(locale)
+    if (!best) continue
+    const title = args.definitions.find((d) => d.id === best.lane)?.title ?? best.lane
+    const campaign = best.conditions.campaign
+    const live =
+      campaign === undefined
+        ? undefined
+        : args.releases.find(
+            (r) =>
+              r.state === 'live' &&
+              r.metadata.behaviour === 'flip' &&
+              r.membership.criteria?.dimension?.campaign === campaign,
+          )
+    const fallback = locale !== undefined && i > 0
+    const because = live
+      ? `because "${live.metadata.title}" is live`
+      : `because it matches ${Object.entries(best.conditions)
+          .map(([k, v]) => `${k}: ${v}`)
+          .join(', ')}`
+    const where =
+      locale === undefined
+        ? chain.length
+          ? ` No version in ${chain.join(' or ')} matches, so the source language is served.`
+          : ''
+        : fallback
+          ? ` ${chain[0]} has no matching version, so ${locale} is used as its fallback.`
+          : ''
+    const reached: ServedLane['locale'] = !chain.length
       ? undefined
-      : args.releases.find(
-          (r) =>
-            r.state === 'live' &&
-            r.metadata.behaviour === 'flip' &&
-            r.membership.criteria?.dimension?.campaign === campaign,
-        )
-  const why = live
-    ? `${best.def?.title ?? best.e.lane} is served because "${live.metadata.title}" is live.`
-    : `${best.def?.title ?? best.e.lane} matches ${Object.entries(best.e.conditions)
-        .map(([k, v]) => `${k}: ${v}`)
-        .join(', ')}.`
-  return {lane: best.e.lane, why}
+      : locale === undefined
+        ? {kind: 'none'}
+        : {kind: fallback ? 'fallback' : 'own', value: locale}
+    return {
+      lane: best.lane,
+      why: `${title} is served ${because}.${where}`,
+      ...(reached ? {locale: reached} : {}),
+    }
+  }
+  return {
+    lane: 'default',
+    why: 'No version matches this visitor, so Default is served.',
+    ...(chain.length ? {locale: {kind: 'none' as const}} : {}),
+  }
 }
 
 // --- The rules, as one pure reducer ------------------------------------------------------------------------------
