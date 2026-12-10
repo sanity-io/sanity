@@ -80,7 +80,24 @@ const weekInfo = (l: Intl.Locale) =>
 
 const DAYS = ['', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']
 
-const entries = [...tags].sort().map((tag) => {
+// Aliases: CLDR keeps some locales under two tags (zh-TW and zh-Hant-TW, sr-RS and sr-Cyrl-RS). They are one locale:
+// group by the full (maximized) form plus the region, keep the shortest tag as the id, list the others as aliases.
+const groups = new Map<string, string[]>()
+for (const tag of tags) {
+  // Same full form AND the same region (or none): `de` and `de-DE` share a full form but are different locales.
+  const loc = new Intl.Locale(tag)
+  const key = `${loc.maximize().toString()}|${loc.region ?? ''}`
+  groups.set(key, [...(groups.get(key) ?? []), tag])
+}
+const aliasesOf = new Map<string, string[]>()
+const canonical: string[] = []
+for (const group of groups.values()) {
+  const [id, ...rest] = group.sort((a, b) => a.length - b.length || a.localeCompare(b))
+  canonical.push(id)
+  aliasesOf.set(id, rest)
+}
+
+const entries = canonical.sort().map((tag) => {
   const loc = new Intl.Locale(tag)
   const max = loc.maximize()
   const min = loc.minimize()
@@ -109,6 +126,7 @@ const entries = [...tags].sort().map((tag) => {
   const dtf = new Intl.DateTimeFormat(tag, {hour: 'numeric'}).resolvedOptions()
   return {
     id: tag,
+    aliases: aliasesOf.get(tag) ?? [],
     language: loc.language,
     script: loc.script ?? null,
     region: loc.region ?? null,
@@ -146,7 +164,7 @@ const out = {
   },
   locales: entries,
 }
-// One locale per line: small enough to read, and a CLDR update shows as a readable diff.
+// The repo formatter expands the JSON on commit; the content is what matters.
 const {locales, ...head} = out
 const body = JSON.stringify(head, null, 1).replace(/\n}$/, ',\n "locales": [\n')
 writeFileSync(
@@ -154,3 +172,45 @@ writeFileSync(
   body + locales.map((l) => '  ' + JSON.stringify(l)).join(',\n') + '\n ]\n}\n',
 )
 console.log(JSON.stringify(out.counts))
+
+// 6 · markets: every current, inhabited ISO 3166-1 territory that has at least one CLDR locale. A market is where you
+// sell (D4); its values are countries. Groups of countries ("Nordics", "DACH") are a project's own market values,
+// built from these codes, not defaults.
+// CLDR 48 made `no` the Norwegian locale while likely subtags still name `nb`. The one language alias that matters here.
+const LANGUAGE_ALIAS: Record<string, string> = {nb: 'no'}
+const minimalOf = (tag: string) => {
+  const m = new Intl.Locale(tag)
+  // Prefer the short public form (de-CH, zh-TW): the registry id when it exists, else the minimized tag.
+  const short = `${LANGUAGE_ALIAS[m.language] ?? m.language}-${m.region}`
+  return byId.has(short) ? short : m.minimize().toString()
+}
+const byId = new Map(entries.map((e) => [e.id, e]))
+const flagOf = (iso: string) => String.fromCodePoint(...[...iso].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
+const markets = regions
+  .filter((r) => /^[A-Z]{2}$/.test(r))
+  .filter((r) => entries.some((e) => e.region === r))
+  .map((iso) => {
+    const likely = new Intl.Locale(`und-${iso}`).maximize()
+    const usual = entries
+      .filter((e) => e.region === iso && (e.kind === 'regional' || e.kind === 'script-regional'))
+      .map((e) => e.id)
+    const primary = minimalOf(likely.toString())
+    return {
+      id: `mkt-${iso.toLowerCase()}`,
+      code: iso,
+      title: enRegion.of(iso) ?? iso,
+      // CLDR's most likely language for the territory: the default locale a new market suggests.
+      primaryLocale: usual.includes(primary) ? primary : (usual[0] ?? null),
+      // Locales CLDR has for this territory. Approximation of "spoken here" until CLDR territoryInfo is added (gap 2).
+      usualLocales: usual,
+      flag: flagOf(iso),
+    }
+  })
+const mout = {
+  source: out.source,
+  generated: 'seed/build-locale-registry.mts',
+  counts: {markets: markets.length, multiLocale: markets.filter((m) => m.usualLocales.length > 1).length},
+  markets,
+}
+writeFileSync(new URL('../data/market-registry.json', import.meta.url), JSON.stringify(mout, null, 1) + '\n')
+console.log(JSON.stringify(mout.counts))

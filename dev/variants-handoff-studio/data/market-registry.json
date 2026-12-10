@@ -1,0 +1,2116 @@
+{
+  "source": {
+    "icu": "78.3",
+    "cldr": "48.0",
+    "unicode": "17.0",
+    "node": "v26.5.0"
+  },
+  "generated": "seed/build-locale-registry.mts",
+  "counts": {
+    "markets": 248,
+    "multiLocale": 126
+  },
+  "markets": [
+    {
+      "id": "mkt-ad",
+      "code": "AD",
+      "title": "Andorra",
+      "primaryLocale": "ca-AD",
+      "usualLocales": ["ca-AD"],
+      "flag": "🇦🇩"
+    },
+    {
+      "id": "mkt-ae",
+      "code": "AE",
+      "title": "United Arab Emirates",
+      "primaryLocale": "ar-AE",
+      "usualLocales": ["ar-AE", "en-AE"],
+      "flag": "🇦🇪"
+    },
+    {
+      "id": "mkt-af",
+      "code": "AF",
+      "title": "Afghanistan",
+      "primaryLocale": "fa-AF",
+      "usualLocales": ["fa-AF", "ps-AF", "uz-AF"],
+      "flag": "🇦🇫"
+    },
+    {
+      "id": "mkt-ag",
+      "code": "AG",
+      "title": "Antigua & Barbuda",
+      "primaryLocale": "en-AG",
+      "usualLocales": ["en-AG"],
+      "flag": "🇦🇬"
+    },
+    {
+      "id": "mkt-ai",
+      "code": "AI",
+      "title": "Anguilla",
+      "primaryLocale": "en-AI",
+      "usualLocales": ["en-AI"],
+      "flag": "🇦🇮"
+    },
+    {
+      "id": "mkt-al",
+      "code": "AL",
+      "title": "Albania",
+      "primaryLocale": "sq-AL",
+      "usualLocales": ["sq-AL"],
+      "flag": "🇦🇱"
+    },
+    {
+      "id": "mkt-am",
+      "code": "AM",
+      "title": "Armenia",
+      "primaryLocale": "hy-AM",
+      "usualLocales": ["hy-AM"],
+      "flag": "🇦🇲"
+    },
+    {
+      "id": "mkt-ao",
+      "code": "AO",
+      "title": "Angola",
+      "primaryLocale": "pt-AO",
+      "usualLocales": ["ln-AO", "pt-AO"],
+      "flag": "🇦🇴"
+    },
+    {
+      "id": "mkt-ar",
+      "code": "AR",
+      "title": "Argentina",
+      "primaryLocale": "es-AR",
+      "usualLocales": ["es-AR"],
+      "flag": "🇦🇷"
+    },
+    {
+      "id": "mkt-as",
+      "code": "AS",
+      "title": "American Samoa",
+      "primaryLocale": "en-AS",
+      "usualLocales": ["en-AS"],
+      "flag": "🇦🇸"
+    },
+    {
+      "id": "mkt-at",
+      "code": "AT",
+      "title": "Austria",
+      "primaryLocale": "de-AT",
+      "usualLocales": ["de-AT", "en-AT"],
+      "flag": "🇦🇹"
+    },
+    {
+      "id": "mkt-au",
+      "code": "AU",
+      "title": "Australia",
+      "primaryLocale": "en-AU",
+      "usualLocales": ["en-AU"],
+      "flag": "🇦🇺"
+    },
+    {
+      "id": "mkt-aw",
+      "code": "AW",
+      "title": "Aruba",
+      "primaryLocale": "nl-AW",
+      "usualLocales": ["nl-AW"],
+      "flag": "🇦🇼"
+    },
+    {
+      "id": "mkt-ax",
+      "code": "AX",
+      "title": "Åland Islands",
+      "primaryLocale": "sv-AX",
+      "usualLocales": ["sv-AX"],
+      "flag": "🇦🇽"
+    },
+    {
+      "id": "mkt-az",
+      "code": "AZ",
+      "title": "Azerbaijan",
+      "primaryLocale": "az-AZ",
+      "usualLocales": ["az-AZ", "az-Cyrl-AZ"],
+      "flag": "🇦🇿"
+    },
+    {
+      "id": "mkt-ba",
+      "code": "BA",
+      "title": "Bosnia & Herzegovina",
+      "primaryLocale": "bs-BA",
+      "usualLocales": ["bs-BA", "bs-Cyrl-BA", "hr-BA", "sr-BA", "sr-Latn-BA"],
+      "flag": "🇧🇦"
+    },
+    {
+      "id": "mkt-bb",
+      "code": "BB",
+      "title": "Barbados",
+      "primaryLocale": "en-BB",
+      "usualLocales": ["en-BB"],
+      "flag": "🇧🇧"
+    },
+    {
+      "id": "mkt-bd",
+      "code": "BD",
+      "title": "Bangladesh",
+      "primaryLocale": "bn-BD",
+      "usualLocales": ["bn-BD", "ccp-BD"],
+      "flag": "🇧🇩"
+    },
+    {
+      "id": "mkt-be",
+      "code": "BE",
+      "title": "Belgium",
+      "primaryLocale": "nl-BE",
+      "usualLocales": ["de-BE", "en-BE", "fr-BE", "nl-BE"],
+      "flag": "🇧🇪"
+    },
+    {
+      "id": "mkt-bf",
+      "code": "BF",
+      "title": "Burkina Faso",
+      "primaryLocale": "fr-BF",
+      "usualLocales": ["ff-Adlm-BF", "ff-BF", "fr-BF"],
+      "flag": "🇧🇫"
+    },
+    {
+      "id": "mkt-bg",
+      "code": "BG",
+      "title": "Bulgaria",
+      "primaryLocale": "bg-BG",
+      "usualLocales": ["bg-BG"],
+      "flag": "🇧🇬"
+    },
+    {
+      "id": "mkt-bh",
+      "code": "BH",
+      "title": "Bahrain",
+      "primaryLocale": "ar-BH",
+      "usualLocales": ["ar-BH"],
+      "flag": "🇧🇭"
+    },
+    {
+      "id": "mkt-bi",
+      "code": "BI",
+      "title": "Burundi",
+      "primaryLocale": "rn-BI",
+      "usualLocales": ["en-BI", "fr-BI", "rn-BI"],
+      "flag": "🇧🇮"
+    },
+    {
+      "id": "mkt-bj",
+      "code": "BJ",
+      "title": "Benin",
+      "primaryLocale": "fr-BJ",
+      "usualLocales": ["blo-BJ", "fr-BJ", "yo-BJ"],
+      "flag": "🇧🇯"
+    },
+    {
+      "id": "mkt-bl",
+      "code": "BL",
+      "title": "St. Barthélemy",
+      "primaryLocale": "fr-BL",
+      "usualLocales": ["fr-BL"],
+      "flag": "🇧🇱"
+    },
+    {
+      "id": "mkt-bm",
+      "code": "BM",
+      "title": "Bermuda",
+      "primaryLocale": "en-BM",
+      "usualLocales": ["en-BM"],
+      "flag": "🇧🇲"
+    },
+    {
+      "id": "mkt-bn",
+      "code": "BN",
+      "title": "Brunei",
+      "primaryLocale": "ms-BN",
+      "usualLocales": ["ms-BN"],
+      "flag": "🇧🇳"
+    },
+    {
+      "id": "mkt-bo",
+      "code": "BO",
+      "title": "Bolivia",
+      "primaryLocale": "es-BO",
+      "usualLocales": ["es-BO", "qu-BO"],
+      "flag": "🇧🇴"
+    },
+    {
+      "id": "mkt-bq",
+      "code": "BQ",
+      "title": "Caribbean Netherlands",
+      "primaryLocale": "nl-BQ",
+      "usualLocales": ["nl-BQ"],
+      "flag": "🇧🇶"
+    },
+    {
+      "id": "mkt-br",
+      "code": "BR",
+      "title": "Brazil",
+      "primaryLocale": "pt-BR",
+      "usualLocales": ["es-BR", "kgp-BR", "pt-BR", "yrl-BR"],
+      "flag": "🇧🇷"
+    },
+    {
+      "id": "mkt-bs",
+      "code": "BS",
+      "title": "Bahamas",
+      "primaryLocale": "en-BS",
+      "usualLocales": ["en-BS"],
+      "flag": "🇧🇸"
+    },
+    {
+      "id": "mkt-bt",
+      "code": "BT",
+      "title": "Bhutan",
+      "primaryLocale": "dz-BT",
+      "usualLocales": ["dz-BT"],
+      "flag": "🇧🇹"
+    },
+    {
+      "id": "mkt-bw",
+      "code": "BW",
+      "title": "Botswana",
+      "primaryLocale": "en-BW",
+      "usualLocales": ["en-BW", "tn-BW"],
+      "flag": "🇧🇼"
+    },
+    {
+      "id": "mkt-by",
+      "code": "BY",
+      "title": "Belarus",
+      "primaryLocale": "ru-BY",
+      "usualLocales": ["be-BY", "ru-BY"],
+      "flag": "🇧🇾"
+    },
+    {
+      "id": "mkt-bz",
+      "code": "BZ",
+      "title": "Belize",
+      "primaryLocale": "en-BZ",
+      "usualLocales": ["en-BZ", "es-BZ"],
+      "flag": "🇧🇿"
+    },
+    {
+      "id": "mkt-ca",
+      "code": "CA",
+      "title": "Canada",
+      "primaryLocale": "en-CA",
+      "usualLocales": ["csw-CA", "en-CA", "fr-CA"],
+      "flag": "🇨🇦"
+    },
+    {
+      "id": "mkt-cc",
+      "code": "CC",
+      "title": "Cocos (Keeling) Islands",
+      "primaryLocale": "en-CC",
+      "usualLocales": ["en-CC"],
+      "flag": "🇨🇨"
+    },
+    {
+      "id": "mkt-cd",
+      "code": "CD",
+      "title": "Congo - Kinshasa",
+      "primaryLocale": "fr-CD",
+      "usualLocales": ["fr-CD", "ln-CD", "lu-CD", "sw-CD"],
+      "flag": "🇨🇩"
+    },
+    {
+      "id": "mkt-cf",
+      "code": "CF",
+      "title": "Central African Republic",
+      "primaryLocale": "sg-CF",
+      "usualLocales": ["fr-CF", "ln-CF", "sg-CF"],
+      "flag": "🇨🇫"
+    },
+    {
+      "id": "mkt-cg",
+      "code": "CG",
+      "title": "Congo - Brazzaville",
+      "primaryLocale": "fr-CG",
+      "usualLocales": ["fr-CG", "ln-CG"],
+      "flag": "🇨🇬"
+    },
+    {
+      "id": "mkt-ch",
+      "code": "CH",
+      "title": "Switzerland",
+      "primaryLocale": "de-CH",
+      "usualLocales": ["de-CH", "en-CH", "fr-CH", "gsw-CH", "it-CH", "pt-CH", "rm-CH", "wae-CH"],
+      "flag": "🇨🇭"
+    },
+    {
+      "id": "mkt-ci",
+      "code": "CI",
+      "title": "Côte d’Ivoire",
+      "primaryLocale": "fr-CI",
+      "usualLocales": ["fr-CI"],
+      "flag": "🇨🇮"
+    },
+    {
+      "id": "mkt-ck",
+      "code": "CK",
+      "title": "Cook Islands",
+      "primaryLocale": "en-CK",
+      "usualLocales": ["en-CK"],
+      "flag": "🇨🇰"
+    },
+    {
+      "id": "mkt-cl",
+      "code": "CL",
+      "title": "Chile",
+      "primaryLocale": "es-CL",
+      "usualLocales": ["es-CL"],
+      "flag": "🇨🇱"
+    },
+    {
+      "id": "mkt-cm",
+      "code": "CM",
+      "title": "Cameroon",
+      "primaryLocale": "fr-CM",
+      "usualLocales": [
+        "agq-CM",
+        "bas-CM",
+        "dua-CM",
+        "en-CM",
+        "ewo-CM",
+        "ff-Adlm-CM",
+        "ff-CM",
+        "fr-CM",
+        "jgo-CM",
+        "kkj-CM",
+        "ksf-CM",
+        "mgo-CM",
+        "mua-CM",
+        "nmg-CM",
+        "nnh-CM",
+        "yav-CM"
+      ],
+      "flag": "🇨🇲"
+    },
+    {
+      "id": "mkt-cn",
+      "code": "CN",
+      "title": "China",
+      "primaryLocale": "zh-CN",
+      "usualLocales": [
+        "bo-CN",
+        "ii-CN",
+        "kk-CN",
+        "ko-CN",
+        "ug-CN",
+        "yue-CN",
+        "yue-Hant-CN",
+        "za-CN",
+        "zh-CN"
+      ],
+      "flag": "🇨🇳"
+    },
+    {
+      "id": "mkt-co",
+      "code": "CO",
+      "title": "Colombia",
+      "primaryLocale": "es-CO",
+      "usualLocales": ["es-CO", "yrl-CO"],
+      "flag": "🇨🇴"
+    },
+    {
+      "id": "mkt-cr",
+      "code": "CR",
+      "title": "Costa Rica",
+      "primaryLocale": "es-CR",
+      "usualLocales": ["es-CR"],
+      "flag": "🇨🇷"
+    },
+    {
+      "id": "mkt-cu",
+      "code": "CU",
+      "title": "Cuba",
+      "primaryLocale": "es-CU",
+      "usualLocales": ["es-CU"],
+      "flag": "🇨🇺"
+    },
+    {
+      "id": "mkt-cv",
+      "code": "CV",
+      "title": "Cape Verde",
+      "primaryLocale": "pt-CV",
+      "usualLocales": ["kea-CV", "pt-CV"],
+      "flag": "🇨🇻"
+    },
+    {
+      "id": "mkt-cw",
+      "code": "CW",
+      "title": "Curaçao",
+      "primaryLocale": "nl-CW",
+      "usualLocales": ["nl-CW"],
+      "flag": "🇨🇼"
+    },
+    {
+      "id": "mkt-cx",
+      "code": "CX",
+      "title": "Christmas Island",
+      "primaryLocale": "en-CX",
+      "usualLocales": ["en-CX"],
+      "flag": "🇨🇽"
+    },
+    {
+      "id": "mkt-cy",
+      "code": "CY",
+      "title": "Cyprus",
+      "primaryLocale": "el-CY",
+      "usualLocales": ["el-CY", "en-CY", "tr-CY"],
+      "flag": "🇨🇾"
+    },
+    {
+      "id": "mkt-cz",
+      "code": "CZ",
+      "title": "Czechia",
+      "primaryLocale": "cs-CZ",
+      "usualLocales": ["cs-CZ", "en-CZ"],
+      "flag": "🇨🇿"
+    },
+    {
+      "id": "mkt-de",
+      "code": "DE",
+      "title": "Germany",
+      "primaryLocale": "de-DE",
+      "usualLocales": ["de-DE", "dsb-DE", "en-DE", "hsb-DE", "ksh-DE", "nds-DE"],
+      "flag": "🇩🇪"
+    },
+    {
+      "id": "mkt-dg",
+      "code": "DG",
+      "title": "Diego Garcia",
+      "primaryLocale": "en-DG",
+      "usualLocales": ["en-DG"],
+      "flag": "🇩🇬"
+    },
+    {
+      "id": "mkt-dj",
+      "code": "DJ",
+      "title": "Djibouti",
+      "primaryLocale": "fr-DJ",
+      "usualLocales": ["ar-DJ", "fr-DJ", "so-DJ"],
+      "flag": "🇩🇯"
+    },
+    {
+      "id": "mkt-dk",
+      "code": "DK",
+      "title": "Denmark",
+      "primaryLocale": "da-DK",
+      "usualLocales": ["da-DK", "en-DK", "fo-DK"],
+      "flag": "🇩🇰"
+    },
+    {
+      "id": "mkt-dm",
+      "code": "DM",
+      "title": "Dominica",
+      "primaryLocale": "en-DM",
+      "usualLocales": ["en-DM"],
+      "flag": "🇩🇲"
+    },
+    {
+      "id": "mkt-do",
+      "code": "DO",
+      "title": "Dominican Republic",
+      "primaryLocale": "es-DO",
+      "usualLocales": ["es-DO"],
+      "flag": "🇩🇴"
+    },
+    {
+      "id": "mkt-dz",
+      "code": "DZ",
+      "title": "Algeria",
+      "primaryLocale": "ar-DZ",
+      "usualLocales": ["ar-DZ", "fr-DZ", "kab-DZ"],
+      "flag": "🇩🇿"
+    },
+    {
+      "id": "mkt-ea",
+      "code": "EA",
+      "title": "Ceuta & Melilla",
+      "primaryLocale": "es-EA",
+      "usualLocales": ["es-EA"],
+      "flag": "🇪🇦"
+    },
+    {
+      "id": "mkt-ec",
+      "code": "EC",
+      "title": "Ecuador",
+      "primaryLocale": "es-EC",
+      "usualLocales": ["es-EC", "qu-EC"],
+      "flag": "🇪🇨"
+    },
+    {
+      "id": "mkt-ee",
+      "code": "EE",
+      "title": "Estonia",
+      "primaryLocale": "et-EE",
+      "usualLocales": ["en-EE", "et-EE", "ie-EE"],
+      "flag": "🇪🇪"
+    },
+    {
+      "id": "mkt-eg",
+      "code": "EG",
+      "title": "Egypt",
+      "primaryLocale": "ar-EG",
+      "usualLocales": ["ar-EG"],
+      "flag": "🇪🇬"
+    },
+    {
+      "id": "mkt-eh",
+      "code": "EH",
+      "title": "Western Sahara",
+      "primaryLocale": "ar-EH",
+      "usualLocales": ["ar-EH"],
+      "flag": "🇪🇭"
+    },
+    {
+      "id": "mkt-er",
+      "code": "ER",
+      "title": "Eritrea",
+      "primaryLocale": "ti-ER",
+      "usualLocales": ["ar-ER", "en-ER", "ti-ER"],
+      "flag": "🇪🇷"
+    },
+    {
+      "id": "mkt-es",
+      "code": "ES",
+      "title": "Spain",
+      "primaryLocale": "es-ES",
+      "usualLocales": ["ast-ES", "ca-ES", "en-ES", "es-ES", "eu-ES", "gl-ES", "oc-ES"],
+      "flag": "🇪🇸"
+    },
+    {
+      "id": "mkt-et",
+      "code": "ET",
+      "title": "Ethiopia",
+      "primaryLocale": "am-ET",
+      "usualLocales": ["am-ET", "om-ET", "so-ET", "ti-ET"],
+      "flag": "🇪🇹"
+    },
+    {
+      "id": "mkt-fi",
+      "code": "FI",
+      "title": "Finland",
+      "primaryLocale": "fi-FI",
+      "usualLocales": ["en-FI", "fi-FI", "se-FI", "smn-FI", "sv-FI"],
+      "flag": "🇫🇮"
+    },
+    {
+      "id": "mkt-fj",
+      "code": "FJ",
+      "title": "Fiji",
+      "primaryLocale": "en-FJ",
+      "usualLocales": ["en-FJ"],
+      "flag": "🇫🇯"
+    },
+    {
+      "id": "mkt-fk",
+      "code": "FK",
+      "title": "Falkland Islands",
+      "primaryLocale": "en-FK",
+      "usualLocales": ["en-FK"],
+      "flag": "🇫🇰"
+    },
+    {
+      "id": "mkt-fm",
+      "code": "FM",
+      "title": "Micronesia",
+      "primaryLocale": "en-FM",
+      "usualLocales": ["en-FM"],
+      "flag": "🇫🇲"
+    },
+    {
+      "id": "mkt-fo",
+      "code": "FO",
+      "title": "Faroe Islands",
+      "primaryLocale": "fo-FO",
+      "usualLocales": ["fo-FO"],
+      "flag": "🇫🇴"
+    },
+    {
+      "id": "mkt-fr",
+      "code": "FR",
+      "title": "France",
+      "primaryLocale": "fr-FR",
+      "usualLocales": ["br-FR", "ca-FR", "en-FR", "fr-FR", "gsw-FR", "oc-FR"],
+      "flag": "🇫🇷"
+    },
+    {
+      "id": "mkt-ga",
+      "code": "GA",
+      "title": "Gabon",
+      "primaryLocale": "fr-GA",
+      "usualLocales": ["fr-GA"],
+      "flag": "🇬🇦"
+    },
+    {
+      "id": "mkt-gb",
+      "code": "GB",
+      "title": "United Kingdom",
+      "primaryLocale": "en-GB",
+      "usualLocales": ["cy-GB", "en-GB", "ga-GB", "gd-GB", "kw-GB"],
+      "flag": "🇬🇧"
+    },
+    {
+      "id": "mkt-gd",
+      "code": "GD",
+      "title": "Grenada",
+      "primaryLocale": "en-GD",
+      "usualLocales": ["en-GD"],
+      "flag": "🇬🇩"
+    },
+    {
+      "id": "mkt-ge",
+      "code": "GE",
+      "title": "Georgia",
+      "primaryLocale": "ka-GE",
+      "usualLocales": ["en-GE", "ka-GE", "os-GE"],
+      "flag": "🇬🇪"
+    },
+    {
+      "id": "mkt-gf",
+      "code": "GF",
+      "title": "French Guiana",
+      "primaryLocale": "fr-GF",
+      "usualLocales": ["fr-GF"],
+      "flag": "🇬🇫"
+    },
+    {
+      "id": "mkt-gg",
+      "code": "GG",
+      "title": "Guernsey",
+      "primaryLocale": "en-GG",
+      "usualLocales": ["en-GG"],
+      "flag": "🇬🇬"
+    },
+    {
+      "id": "mkt-gh",
+      "code": "GH",
+      "title": "Ghana",
+      "primaryLocale": "ak-GH",
+      "usualLocales": ["ak-GH", "ee-GH", "en-GH", "ff-Adlm-GH", "ff-GH", "gaa-GH", "ha-GH"],
+      "flag": "🇬🇭"
+    },
+    {
+      "id": "mkt-gi",
+      "code": "GI",
+      "title": "Gibraltar",
+      "primaryLocale": "en-GI",
+      "usualLocales": ["en-GI"],
+      "flag": "🇬🇮"
+    },
+    {
+      "id": "mkt-gl",
+      "code": "GL",
+      "title": "Greenland",
+      "primaryLocale": "kl-GL",
+      "usualLocales": ["da-GL", "kl-GL"],
+      "flag": "🇬🇱"
+    },
+    {
+      "id": "mkt-gm",
+      "code": "GM",
+      "title": "Gambia",
+      "primaryLocale": "en-GM",
+      "usualLocales": ["en-GM", "ff-Adlm-GM", "ff-GM"],
+      "flag": "🇬🇲"
+    },
+    {
+      "id": "mkt-gn",
+      "code": "GN",
+      "title": "Guinea",
+      "primaryLocale": "fr-GN",
+      "usualLocales": ["ff-Adlm-GN", "ff-GN", "fr-GN", "nqo-GN"],
+      "flag": "🇬🇳"
+    },
+    {
+      "id": "mkt-gp",
+      "code": "GP",
+      "title": "Guadeloupe",
+      "primaryLocale": "fr-GP",
+      "usualLocales": ["fr-GP"],
+      "flag": "🇬🇵"
+    },
+    {
+      "id": "mkt-gq",
+      "code": "GQ",
+      "title": "Equatorial Guinea",
+      "primaryLocale": "es-GQ",
+      "usualLocales": ["es-GQ", "fr-GQ", "pt-GQ"],
+      "flag": "🇬🇶"
+    },
+    {
+      "id": "mkt-gr",
+      "code": "GR",
+      "title": "Greece",
+      "primaryLocale": "el-GR",
+      "usualLocales": ["el-GR"],
+      "flag": "🇬🇷"
+    },
+    {
+      "id": "mkt-gs",
+      "code": "GS",
+      "title": "South Georgia & South Sandwich Islands",
+      "primaryLocale": "en-GS",
+      "usualLocales": ["en-GS"],
+      "flag": "🇬🇸"
+    },
+    {
+      "id": "mkt-gt",
+      "code": "GT",
+      "title": "Guatemala",
+      "primaryLocale": "es-GT",
+      "usualLocales": ["es-GT"],
+      "flag": "🇬🇹"
+    },
+    {
+      "id": "mkt-gu",
+      "code": "GU",
+      "title": "Guam",
+      "primaryLocale": "en-GU",
+      "usualLocales": ["en-GU"],
+      "flag": "🇬🇺"
+    },
+    {
+      "id": "mkt-gw",
+      "code": "GW",
+      "title": "Guinea-Bissau",
+      "primaryLocale": "pt-GW",
+      "usualLocales": ["ff-Adlm-GW", "ff-GW", "pt-GW"],
+      "flag": "🇬🇼"
+    },
+    {
+      "id": "mkt-gy",
+      "code": "GY",
+      "title": "Guyana",
+      "primaryLocale": "en-GY",
+      "usualLocales": ["en-GY"],
+      "flag": "🇬🇾"
+    },
+    {
+      "id": "mkt-hk",
+      "code": "HK",
+      "title": "Hong Kong SAR China",
+      "primaryLocale": "zh-HK",
+      "usualLocales": ["en-HK", "yue-HK", "zh-HK", "zh-Hans-HK"],
+      "flag": "🇭🇰"
+    },
+    {
+      "id": "mkt-hn",
+      "code": "HN",
+      "title": "Honduras",
+      "primaryLocale": "es-HN",
+      "usualLocales": ["es-HN"],
+      "flag": "🇭🇳"
+    },
+    {
+      "id": "mkt-hr",
+      "code": "HR",
+      "title": "Croatia",
+      "primaryLocale": "hr-HR",
+      "usualLocales": ["hr-HR"],
+      "flag": "🇭🇷"
+    },
+    {
+      "id": "mkt-ht",
+      "code": "HT",
+      "title": "Haiti",
+      "primaryLocale": "fr-HT",
+      "usualLocales": ["fr-HT"],
+      "flag": "🇭🇹"
+    },
+    {
+      "id": "mkt-hu",
+      "code": "HU",
+      "title": "Hungary",
+      "primaryLocale": "hu-HU",
+      "usualLocales": ["en-HU", "hu-HU"],
+      "flag": "🇭🇺"
+    },
+    {
+      "id": "mkt-ic",
+      "code": "IC",
+      "title": "Canary Islands",
+      "primaryLocale": "es-IC",
+      "usualLocales": ["es-IC"],
+      "flag": "🇮🇨"
+    },
+    {
+      "id": "mkt-id",
+      "code": "ID",
+      "title": "Indonesia",
+      "primaryLocale": "id-ID",
+      "usualLocales": ["en-ID", "id-ID", "jv-ID", "ms-ID", "su-ID"],
+      "flag": "🇮🇩"
+    },
+    {
+      "id": "mkt-ie",
+      "code": "IE",
+      "title": "Ireland",
+      "primaryLocale": "en-IE",
+      "usualLocales": ["en-IE", "ga-IE"],
+      "flag": "🇮🇪"
+    },
+    {
+      "id": "mkt-il",
+      "code": "IL",
+      "title": "Israel",
+      "primaryLocale": "he-IL",
+      "usualLocales": ["ar-IL", "en-IL", "he-IL"],
+      "flag": "🇮🇱"
+    },
+    {
+      "id": "mkt-im",
+      "code": "IM",
+      "title": "Isle of Man",
+      "primaryLocale": "en-IM",
+      "usualLocales": ["en-IM", "gv-IM"],
+      "flag": "🇮🇲"
+    },
+    {
+      "id": "mkt-in",
+      "code": "IN",
+      "title": "India",
+      "primaryLocale": "hi-IN",
+      "usualLocales": [
+        "as-IN",
+        "bgc-IN",
+        "bho-IN",
+        "bn-IN",
+        "bo-IN",
+        "brx-IN",
+        "ccp-IN",
+        "doi-IN",
+        "en-IN",
+        "gu-IN",
+        "hi-IN",
+        "hi-Latn-IN",
+        "kn-IN",
+        "kok-IN",
+        "kok-Latn-IN",
+        "ks-Deva-IN",
+        "ks-IN",
+        "kxv-Deva-IN",
+        "kxv-IN",
+        "kxv-Orya-IN",
+        "kxv-Telu-IN",
+        "mai-IN",
+        "ml-IN",
+        "mni-IN",
+        "mr-IN",
+        "ne-IN",
+        "or-IN",
+        "pa-IN",
+        "raj-IN",
+        "sa-IN",
+        "sat-IN",
+        "sd-IN",
+        "ta-IN",
+        "te-IN",
+        "ur-IN",
+        "xnr-IN"
+      ],
+      "flag": "🇮🇳"
+    },
+    {
+      "id": "mkt-io",
+      "code": "IO",
+      "title": "British Indian Ocean Territory",
+      "primaryLocale": "en-IO",
+      "usualLocales": ["en-IO"],
+      "flag": "🇮🇴"
+    },
+    {
+      "id": "mkt-iq",
+      "code": "IQ",
+      "title": "Iraq",
+      "primaryLocale": "ar-IQ",
+      "usualLocales": ["ar-IQ", "ckb-IQ", "ku-IQ", "ku-Latn-IQ", "lrc-IQ", "syr-IQ"],
+      "flag": "🇮🇶"
+    },
+    {
+      "id": "mkt-ir",
+      "code": "IR",
+      "title": "Iran",
+      "primaryLocale": "fa-IR",
+      "usualLocales": ["ckb-IR", "fa-IR", "lrc-IR", "mzn-IR"],
+      "flag": "🇮🇷"
+    },
+    {
+      "id": "mkt-is",
+      "code": "IS",
+      "title": "Iceland",
+      "primaryLocale": "is-IS",
+      "usualLocales": ["is-IS"],
+      "flag": "🇮🇸"
+    },
+    {
+      "id": "mkt-it",
+      "code": "IT",
+      "title": "Italy",
+      "primaryLocale": "it-IT",
+      "usualLocales": [
+        "ca-IT",
+        "de-IT",
+        "en-IT",
+        "fur-IT",
+        "it-IT",
+        "lij-IT",
+        "lmo-IT",
+        "pms-IT",
+        "sc-IT",
+        "scn-IT",
+        "vec-IT"
+      ],
+      "flag": "🇮🇹"
+    },
+    {
+      "id": "mkt-je",
+      "code": "JE",
+      "title": "Jersey",
+      "primaryLocale": "en-JE",
+      "usualLocales": ["en-JE"],
+      "flag": "🇯🇪"
+    },
+    {
+      "id": "mkt-jm",
+      "code": "JM",
+      "title": "Jamaica",
+      "primaryLocale": "en-JM",
+      "usualLocales": ["en-JM"],
+      "flag": "🇯🇲"
+    },
+    {
+      "id": "mkt-jo",
+      "code": "JO",
+      "title": "Jordan",
+      "primaryLocale": "ar-JO",
+      "usualLocales": ["ar-JO"],
+      "flag": "🇯🇴"
+    },
+    {
+      "id": "mkt-jp",
+      "code": "JP",
+      "title": "Japan",
+      "primaryLocale": "ja-JP",
+      "usualLocales": ["en-JP", "ja-JP"],
+      "flag": "🇯🇵"
+    },
+    {
+      "id": "mkt-ke",
+      "code": "KE",
+      "title": "Kenya",
+      "primaryLocale": "sw-KE",
+      "usualLocales": [
+        "dav-KE",
+        "ebu-KE",
+        "en-KE",
+        "guz-KE",
+        "kam-KE",
+        "ki-KE",
+        "kln-KE",
+        "luo-KE",
+        "luy-KE",
+        "mas-KE",
+        "mer-KE",
+        "om-KE",
+        "saq-KE",
+        "so-KE",
+        "sw-KE",
+        "teo-KE"
+      ],
+      "flag": "🇰🇪"
+    },
+    {
+      "id": "mkt-kg",
+      "code": "KG",
+      "title": "Kyrgyzstan",
+      "primaryLocale": "ky-KG",
+      "usualLocales": ["ky-KG", "ru-KG"],
+      "flag": "🇰🇬"
+    },
+    {
+      "id": "mkt-kh",
+      "code": "KH",
+      "title": "Cambodia",
+      "primaryLocale": "km-KH",
+      "usualLocales": ["km-KH"],
+      "flag": "🇰🇭"
+    },
+    {
+      "id": "mkt-ki",
+      "code": "KI",
+      "title": "Kiribati",
+      "primaryLocale": "en-KI",
+      "usualLocales": ["en-KI"],
+      "flag": "🇰🇮"
+    },
+    {
+      "id": "mkt-km",
+      "code": "KM",
+      "title": "Comoros",
+      "primaryLocale": "ar-KM",
+      "usualLocales": ["ar-KM", "fr-KM"],
+      "flag": "🇰🇲"
+    },
+    {
+      "id": "mkt-kn",
+      "code": "KN",
+      "title": "St. Kitts & Nevis",
+      "primaryLocale": "en-KN",
+      "usualLocales": ["en-KN"],
+      "flag": "🇰🇳"
+    },
+    {
+      "id": "mkt-kp",
+      "code": "KP",
+      "title": "North Korea",
+      "primaryLocale": "ko-KP",
+      "usualLocales": ["ko-KP"],
+      "flag": "🇰🇵"
+    },
+    {
+      "id": "mkt-kr",
+      "code": "KR",
+      "title": "South Korea",
+      "primaryLocale": "ko-KR",
+      "usualLocales": ["ko-KR"],
+      "flag": "🇰🇷"
+    },
+    {
+      "id": "mkt-kw",
+      "code": "KW",
+      "title": "Kuwait",
+      "primaryLocale": "ar-KW",
+      "usualLocales": ["ar-KW"],
+      "flag": "🇰🇼"
+    },
+    {
+      "id": "mkt-ky",
+      "code": "KY",
+      "title": "Cayman Islands",
+      "primaryLocale": "en-KY",
+      "usualLocales": ["en-KY"],
+      "flag": "🇰🇾"
+    },
+    {
+      "id": "mkt-kz",
+      "code": "KZ",
+      "title": "Kazakhstan",
+      "primaryLocale": "ru-KZ",
+      "usualLocales": ["kk-KZ", "ru-KZ"],
+      "flag": "🇰🇿"
+    },
+    {
+      "id": "mkt-la",
+      "code": "LA",
+      "title": "Laos",
+      "primaryLocale": "lo-LA",
+      "usualLocales": ["lo-LA"],
+      "flag": "🇱🇦"
+    },
+    {
+      "id": "mkt-lb",
+      "code": "LB",
+      "title": "Lebanon",
+      "primaryLocale": "ar-LB",
+      "usualLocales": ["ar-LB"],
+      "flag": "🇱🇧"
+    },
+    {
+      "id": "mkt-lc",
+      "code": "LC",
+      "title": "St. Lucia",
+      "primaryLocale": "en-LC",
+      "usualLocales": ["en-LC"],
+      "flag": "🇱🇨"
+    },
+    {
+      "id": "mkt-li",
+      "code": "LI",
+      "title": "Liechtenstein",
+      "primaryLocale": "de-LI",
+      "usualLocales": ["de-LI", "gsw-LI"],
+      "flag": "🇱🇮"
+    },
+    {
+      "id": "mkt-lk",
+      "code": "LK",
+      "title": "Sri Lanka",
+      "primaryLocale": "si-LK",
+      "usualLocales": ["si-LK", "ta-LK"],
+      "flag": "🇱🇰"
+    },
+    {
+      "id": "mkt-lr",
+      "code": "LR",
+      "title": "Liberia",
+      "primaryLocale": "en-LR",
+      "usualLocales": ["en-LR", "ff-Adlm-LR", "ff-LR", "vai-LR", "vai-Latn-LR"],
+      "flag": "🇱🇷"
+    },
+    {
+      "id": "mkt-ls",
+      "code": "LS",
+      "title": "Lesotho",
+      "primaryLocale": "st-LS",
+      "usualLocales": ["en-LS", "st-LS"],
+      "flag": "🇱🇸"
+    },
+    {
+      "id": "mkt-lt",
+      "code": "LT",
+      "title": "Lithuania",
+      "primaryLocale": "lt-LT",
+      "usualLocales": ["en-LT", "lt-LT"],
+      "flag": "🇱🇹"
+    },
+    {
+      "id": "mkt-lu",
+      "code": "LU",
+      "title": "Luxembourg",
+      "primaryLocale": "fr-LU",
+      "usualLocales": ["de-LU", "fr-LU", "lb-LU", "pt-LU"],
+      "flag": "🇱🇺"
+    },
+    {
+      "id": "mkt-lv",
+      "code": "LV",
+      "title": "Latvia",
+      "primaryLocale": "lv-LV",
+      "usualLocales": ["en-LV", "lv-LV"],
+      "flag": "🇱🇻"
+    },
+    {
+      "id": "mkt-ly",
+      "code": "LY",
+      "title": "Libya",
+      "primaryLocale": "ar-LY",
+      "usualLocales": ["ar-LY"],
+      "flag": "🇱🇾"
+    },
+    {
+      "id": "mkt-ma",
+      "code": "MA",
+      "title": "Morocco",
+      "primaryLocale": "ar-MA",
+      "usualLocales": ["ar-MA", "fr-MA", "shi-Latn-MA", "shi-MA", "tzm-MA", "zgh-MA"],
+      "flag": "🇲🇦"
+    },
+    {
+      "id": "mkt-mc",
+      "code": "MC",
+      "title": "Monaco",
+      "primaryLocale": "fr-MC",
+      "usualLocales": ["fr-MC"],
+      "flag": "🇲🇨"
+    },
+    {
+      "id": "mkt-md",
+      "code": "MD",
+      "title": "Moldova",
+      "primaryLocale": "ro-MD",
+      "usualLocales": ["ro-MD", "ru-MD"],
+      "flag": "🇲🇩"
+    },
+    {
+      "id": "mkt-me",
+      "code": "ME",
+      "title": "Montenegro",
+      "primaryLocale": "sr-ME",
+      "usualLocales": ["sr-Cyrl-ME", "sr-ME"],
+      "flag": "🇲🇪"
+    },
+    {
+      "id": "mkt-mf",
+      "code": "MF",
+      "title": "St. Martin",
+      "primaryLocale": "fr-MF",
+      "usualLocales": ["fr-MF"],
+      "flag": "🇲🇫"
+    },
+    {
+      "id": "mkt-mg",
+      "code": "MG",
+      "title": "Madagascar",
+      "primaryLocale": "mg-MG",
+      "usualLocales": ["en-MG", "fr-MG", "mg-MG"],
+      "flag": "🇲🇬"
+    },
+    {
+      "id": "mkt-mh",
+      "code": "MH",
+      "title": "Marshall Islands",
+      "primaryLocale": "en-MH",
+      "usualLocales": ["en-MH"],
+      "flag": "🇲🇭"
+    },
+    {
+      "id": "mkt-mk",
+      "code": "MK",
+      "title": "North Macedonia",
+      "primaryLocale": "mk-MK",
+      "usualLocales": ["mk-MK", "sq-MK"],
+      "flag": "🇲🇰"
+    },
+    {
+      "id": "mkt-ml",
+      "code": "ML",
+      "title": "Mali",
+      "primaryLocale": "bm-ML",
+      "usualLocales": ["bm-ML", "fr-ML", "khq-ML", "ses-ML"],
+      "flag": "🇲🇱"
+    },
+    {
+      "id": "mkt-mm",
+      "code": "MM",
+      "title": "Myanmar (Burma)",
+      "primaryLocale": "my-MM",
+      "usualLocales": ["my-MM", "shn-MM"],
+      "flag": "🇲🇲"
+    },
+    {
+      "id": "mkt-mn",
+      "code": "MN",
+      "title": "Mongolia",
+      "primaryLocale": "mn-MN",
+      "usualLocales": ["mn-MN"],
+      "flag": "🇲🇳"
+    },
+    {
+      "id": "mkt-mo",
+      "code": "MO",
+      "title": "Macao SAR China",
+      "primaryLocale": "zh-MO",
+      "usualLocales": ["en-MO", "pt-MO", "yue-MO", "zh-Hans-MO", "zh-MO"],
+      "flag": "🇲🇴"
+    },
+    {
+      "id": "mkt-mp",
+      "code": "MP",
+      "title": "Northern Mariana Islands",
+      "primaryLocale": "en-MP",
+      "usualLocales": ["en-MP"],
+      "flag": "🇲🇵"
+    },
+    {
+      "id": "mkt-mq",
+      "code": "MQ",
+      "title": "Martinique",
+      "primaryLocale": "fr-MQ",
+      "usualLocales": ["fr-MQ"],
+      "flag": "🇲🇶"
+    },
+    {
+      "id": "mkt-mr",
+      "code": "MR",
+      "title": "Mauritania",
+      "primaryLocale": "ar-MR",
+      "usualLocales": ["ar-MR", "ff-Adlm-MR", "ff-MR", "fr-MR"],
+      "flag": "🇲🇷"
+    },
+    {
+      "id": "mkt-ms",
+      "code": "MS",
+      "title": "Montserrat",
+      "primaryLocale": "en-MS",
+      "usualLocales": ["en-MS"],
+      "flag": "🇲🇸"
+    },
+    {
+      "id": "mkt-mt",
+      "code": "MT",
+      "title": "Malta",
+      "primaryLocale": "mt-MT",
+      "usualLocales": ["en-MT", "mt-MT"],
+      "flag": "🇲🇹"
+    },
+    {
+      "id": "mkt-mu",
+      "code": "MU",
+      "title": "Mauritius",
+      "primaryLocale": "fr-MU",
+      "usualLocales": ["en-MU", "fr-MU", "mfe-MU"],
+      "flag": "🇲🇺"
+    },
+    {
+      "id": "mkt-mv",
+      "code": "MV",
+      "title": "Maldives",
+      "primaryLocale": "en-MV",
+      "usualLocales": ["en-MV"],
+      "flag": "🇲🇻"
+    },
+    {
+      "id": "mkt-mw",
+      "code": "MW",
+      "title": "Malawi",
+      "primaryLocale": "en-MW",
+      "usualLocales": ["en-MW"],
+      "flag": "🇲🇼"
+    },
+    {
+      "id": "mkt-mx",
+      "code": "MX",
+      "title": "Mexico",
+      "primaryLocale": "es-MX",
+      "usualLocales": ["es-MX"],
+      "flag": "🇲🇽"
+    },
+    {
+      "id": "mkt-my",
+      "code": "MY",
+      "title": "Malaysia",
+      "primaryLocale": "ms-MY",
+      "usualLocales": ["en-MY", "ms-MY", "ta-MY", "zh-Hant-MY", "zh-MY"],
+      "flag": "🇲🇾"
+    },
+    {
+      "id": "mkt-mz",
+      "code": "MZ",
+      "title": "Mozambique",
+      "primaryLocale": "pt-MZ",
+      "usualLocales": ["mgh-MZ", "pt-MZ", "seh-MZ", "vmw-MZ"],
+      "flag": "🇲🇿"
+    },
+    {
+      "id": "mkt-na",
+      "code": "NA",
+      "title": "Namibia",
+      "primaryLocale": "af-NA",
+      "usualLocales": ["af-NA", "en-NA", "naq-NA"],
+      "flag": "🇳🇦"
+    },
+    {
+      "id": "mkt-nc",
+      "code": "NC",
+      "title": "New Caledonia",
+      "primaryLocale": "fr-NC",
+      "usualLocales": ["fr-NC"],
+      "flag": "🇳🇨"
+    },
+    {
+      "id": "mkt-ne",
+      "code": "NE",
+      "title": "Niger",
+      "primaryLocale": "ha-NE",
+      "usualLocales": ["dje-NE", "ff-Adlm-NE", "ff-NE", "fr-NE", "ha-NE", "twq-NE"],
+      "flag": "🇳🇪"
+    },
+    {
+      "id": "mkt-nf",
+      "code": "NF",
+      "title": "Norfolk Island",
+      "primaryLocale": "en-NF",
+      "usualLocales": ["en-NF"],
+      "flag": "🇳🇫"
+    },
+    {
+      "id": "mkt-ng",
+      "code": "NG",
+      "title": "Nigeria",
+      "primaryLocale": "en-NG",
+      "usualLocales": ["en-NG", "ff-Adlm-NG", "ff-NG", "ha-NG", "ig-NG", "pcm-NG", "yo-NG"],
+      "flag": "🇳🇬"
+    },
+    {
+      "id": "mkt-ni",
+      "code": "NI",
+      "title": "Nicaragua",
+      "primaryLocale": "es-NI",
+      "usualLocales": ["es-NI"],
+      "flag": "🇳🇮"
+    },
+    {
+      "id": "mkt-nl",
+      "code": "NL",
+      "title": "Netherlands",
+      "primaryLocale": "nl-NL",
+      "usualLocales": ["en-NL", "fy-NL", "nds-NL", "nl-NL"],
+      "flag": "🇳🇱"
+    },
+    {
+      "id": "mkt-no",
+      "code": "NO",
+      "title": "Norway",
+      "primaryLocale": "no-NO",
+      "usualLocales": ["en-NO", "nn-NO", "no-NO", "se-NO"],
+      "flag": "🇳🇴"
+    },
+    {
+      "id": "mkt-np",
+      "code": "NP",
+      "title": "Nepal",
+      "primaryLocale": "ne-NP",
+      "usualLocales": ["ne-NP"],
+      "flag": "🇳🇵"
+    },
+    {
+      "id": "mkt-nr",
+      "code": "NR",
+      "title": "Nauru",
+      "primaryLocale": "en-NR",
+      "usualLocales": ["en-NR"],
+      "flag": "🇳🇷"
+    },
+    {
+      "id": "mkt-nu",
+      "code": "NU",
+      "title": "Niue",
+      "primaryLocale": "en-NU",
+      "usualLocales": ["en-NU"],
+      "flag": "🇳🇺"
+    },
+    {
+      "id": "mkt-nz",
+      "code": "NZ",
+      "title": "New Zealand",
+      "primaryLocale": "en-NZ",
+      "usualLocales": ["en-NZ", "mi-NZ"],
+      "flag": "🇳🇿"
+    },
+    {
+      "id": "mkt-om",
+      "code": "OM",
+      "title": "Oman",
+      "primaryLocale": "ar-OM",
+      "usualLocales": ["ar-OM"],
+      "flag": "🇴🇲"
+    },
+    {
+      "id": "mkt-pa",
+      "code": "PA",
+      "title": "Panama",
+      "primaryLocale": "es-PA",
+      "usualLocales": ["es-PA"],
+      "flag": "🇵🇦"
+    },
+    {
+      "id": "mkt-pe",
+      "code": "PE",
+      "title": "Peru",
+      "primaryLocale": "es-PE",
+      "usualLocales": ["es-PE", "qu-PE"],
+      "flag": "🇵🇪"
+    },
+    {
+      "id": "mkt-pf",
+      "code": "PF",
+      "title": "French Polynesia",
+      "primaryLocale": "fr-PF",
+      "usualLocales": ["fr-PF"],
+      "flag": "🇵🇫"
+    },
+    {
+      "id": "mkt-pg",
+      "code": "PG",
+      "title": "Papua New Guinea",
+      "primaryLocale": "en-PG",
+      "usualLocales": ["en-PG"],
+      "flag": "🇵🇬"
+    },
+    {
+      "id": "mkt-ph",
+      "code": "PH",
+      "title": "Philippines",
+      "primaryLocale": "fil-PH",
+      "usualLocales": ["ceb-PH", "en-PH", "es-PH", "fil-PH"],
+      "flag": "🇵🇭"
+    },
+    {
+      "id": "mkt-pk",
+      "code": "PK",
+      "title": "Pakistan",
+      "primaryLocale": "ur-PK",
+      "usualLocales": ["en-PK", "pa-PK", "ps-PK", "sd-PK", "ur-PK"],
+      "flag": "🇵🇰"
+    },
+    {
+      "id": "mkt-pl",
+      "code": "PL",
+      "title": "Poland",
+      "primaryLocale": "pl-PL",
+      "usualLocales": ["en-PL", "pl-PL", "prg-PL", "szl-PL"],
+      "flag": "🇵🇱"
+    },
+    {
+      "id": "mkt-pm",
+      "code": "PM",
+      "title": "St. Pierre & Miquelon",
+      "primaryLocale": "fr-PM",
+      "usualLocales": ["fr-PM"],
+      "flag": "🇵🇲"
+    },
+    {
+      "id": "mkt-pn",
+      "code": "PN",
+      "title": "Pitcairn Islands",
+      "primaryLocale": "en-PN",
+      "usualLocales": ["en-PN"],
+      "flag": "🇵🇳"
+    },
+    {
+      "id": "mkt-pr",
+      "code": "PR",
+      "title": "Puerto Rico",
+      "primaryLocale": "es-PR",
+      "usualLocales": ["en-PR", "es-PR"],
+      "flag": "🇵🇷"
+    },
+    {
+      "id": "mkt-ps",
+      "code": "PS",
+      "title": "Palestinian Territories",
+      "primaryLocale": "ar-PS",
+      "usualLocales": ["ar-PS"],
+      "flag": "🇵🇸"
+    },
+    {
+      "id": "mkt-pt",
+      "code": "PT",
+      "title": "Portugal",
+      "primaryLocale": "pt-PT",
+      "usualLocales": ["en-PT", "pt-PT"],
+      "flag": "🇵🇹"
+    },
+    {
+      "id": "mkt-pw",
+      "code": "PW",
+      "title": "Palau",
+      "primaryLocale": "en-PW",
+      "usualLocales": ["en-PW"],
+      "flag": "🇵🇼"
+    },
+    {
+      "id": "mkt-py",
+      "code": "PY",
+      "title": "Paraguay",
+      "primaryLocale": "es-PY",
+      "usualLocales": ["es-PY"],
+      "flag": "🇵🇾"
+    },
+    {
+      "id": "mkt-qa",
+      "code": "QA",
+      "title": "Qatar",
+      "primaryLocale": "ar-QA",
+      "usualLocales": ["ar-QA"],
+      "flag": "🇶🇦"
+    },
+    {
+      "id": "mkt-re",
+      "code": "RE",
+      "title": "Réunion",
+      "primaryLocale": "fr-RE",
+      "usualLocales": ["fr-RE"],
+      "flag": "🇷🇪"
+    },
+    {
+      "id": "mkt-ro",
+      "code": "RO",
+      "title": "Romania",
+      "primaryLocale": "ro-RO",
+      "usualLocales": ["en-RO", "ro-RO"],
+      "flag": "🇷🇴"
+    },
+    {
+      "id": "mkt-rs",
+      "code": "RS",
+      "title": "Serbia",
+      "primaryLocale": "sr-RS",
+      "usualLocales": ["sr-Latn-RS", "sr-RS"],
+      "flag": "🇷🇸"
+    },
+    {
+      "id": "mkt-ru",
+      "code": "RU",
+      "title": "Russia",
+      "primaryLocale": "ru-RU",
+      "usualLocales": [
+        "ba-RU",
+        "bua-RU",
+        "ce-RU",
+        "cv-RU",
+        "os-RU",
+        "ru-RU",
+        "sah-RU",
+        "tt-RU",
+        "tyv-RU"
+      ],
+      "flag": "🇷🇺"
+    },
+    {
+      "id": "mkt-rw",
+      "code": "RW",
+      "title": "Rwanda",
+      "primaryLocale": "rw-RW",
+      "usualLocales": ["en-RW", "fr-RW", "rw-RW"],
+      "flag": "🇷🇼"
+    },
+    {
+      "id": "mkt-sa",
+      "code": "SA",
+      "title": "Saudi Arabia",
+      "primaryLocale": "ar-SA",
+      "usualLocales": ["ar-SA"],
+      "flag": "🇸🇦"
+    },
+    {
+      "id": "mkt-sb",
+      "code": "SB",
+      "title": "Solomon Islands",
+      "primaryLocale": "en-SB",
+      "usualLocales": ["en-SB"],
+      "flag": "🇸🇧"
+    },
+    {
+      "id": "mkt-sc",
+      "code": "SC",
+      "title": "Seychelles",
+      "primaryLocale": "fr-SC",
+      "usualLocales": ["en-SC", "fr-SC"],
+      "flag": "🇸🇨"
+    },
+    {
+      "id": "mkt-sd",
+      "code": "SD",
+      "title": "Sudan",
+      "primaryLocale": "ar-SD",
+      "usualLocales": ["ar-SD", "en-SD"],
+      "flag": "🇸🇩"
+    },
+    {
+      "id": "mkt-se",
+      "code": "SE",
+      "title": "Sweden",
+      "primaryLocale": "sv-SE",
+      "usualLocales": ["en-SE", "se-SE", "sv-SE"],
+      "flag": "🇸🇪"
+    },
+    {
+      "id": "mkt-sg",
+      "code": "SG",
+      "title": "Singapore",
+      "primaryLocale": "en-SG",
+      "usualLocales": ["en-SG", "ms-SG", "ta-SG", "zh-SG"],
+      "flag": "🇸🇬"
+    },
+    {
+      "id": "mkt-sh",
+      "code": "SH",
+      "title": "St. Helena",
+      "primaryLocale": "en-SH",
+      "usualLocales": ["en-SH"],
+      "flag": "🇸🇭"
+    },
+    {
+      "id": "mkt-si",
+      "code": "SI",
+      "title": "Slovenia",
+      "primaryLocale": "sl-SI",
+      "usualLocales": ["en-SI", "sl-SI"],
+      "flag": "🇸🇮"
+    },
+    {
+      "id": "mkt-sk",
+      "code": "SK",
+      "title": "Slovakia",
+      "primaryLocale": "sk-SK",
+      "usualLocales": ["en-SK", "sk-SK"],
+      "flag": "🇸🇰"
+    },
+    {
+      "id": "mkt-sl",
+      "code": "SL",
+      "title": "Sierra Leone",
+      "primaryLocale": "en-SL",
+      "usualLocales": ["en-SL", "ff-Adlm-SL", "ff-SL"],
+      "flag": "🇸🇱"
+    },
+    {
+      "id": "mkt-sm",
+      "code": "SM",
+      "title": "San Marino",
+      "primaryLocale": "it-SM",
+      "usualLocales": ["it-SM"],
+      "flag": "🇸🇲"
+    },
+    {
+      "id": "mkt-sn",
+      "code": "SN",
+      "title": "Senegal",
+      "primaryLocale": "wo-SN",
+      "usualLocales": ["dyo-SN", "ff-Adlm-SN", "ff-SN", "fr-SN", "wo-SN"],
+      "flag": "🇸🇳"
+    },
+    {
+      "id": "mkt-so",
+      "code": "SO",
+      "title": "Somalia",
+      "primaryLocale": "so-SO",
+      "usualLocales": ["ar-SO", "so-SO"],
+      "flag": "🇸🇴"
+    },
+    {
+      "id": "mkt-sr",
+      "code": "SR",
+      "title": "Suriname",
+      "primaryLocale": "nl-SR",
+      "usualLocales": ["nl-SR"],
+      "flag": "🇸🇷"
+    },
+    {
+      "id": "mkt-ss",
+      "code": "SS",
+      "title": "South Sudan",
+      "primaryLocale": "ar-SS",
+      "usualLocales": ["ar-SS", "en-SS", "nus-SS"],
+      "flag": "🇸🇸"
+    },
+    {
+      "id": "mkt-st",
+      "code": "ST",
+      "title": "São Tomé & Príncipe",
+      "primaryLocale": "pt-ST",
+      "usualLocales": ["pt-ST"],
+      "flag": "🇸🇹"
+    },
+    {
+      "id": "mkt-sv",
+      "code": "SV",
+      "title": "El Salvador",
+      "primaryLocale": "es-SV",
+      "usualLocales": ["es-SV"],
+      "flag": "🇸🇻"
+    },
+    {
+      "id": "mkt-sx",
+      "code": "SX",
+      "title": "Sint Maarten",
+      "primaryLocale": "en-SX",
+      "usualLocales": ["en-SX", "nl-SX"],
+      "flag": "🇸🇽"
+    },
+    {
+      "id": "mkt-sy",
+      "code": "SY",
+      "title": "Syria",
+      "primaryLocale": "ar-SY",
+      "usualLocales": ["ar-SY", "fr-SY", "ku-SY", "syr-SY"],
+      "flag": "🇸🇾"
+    },
+    {
+      "id": "mkt-sz",
+      "code": "SZ",
+      "title": "Eswatini",
+      "primaryLocale": "en-SZ",
+      "usualLocales": ["en-SZ"],
+      "flag": "🇸🇿"
+    },
+    {
+      "id": "mkt-tc",
+      "code": "TC",
+      "title": "Turks & Caicos Islands",
+      "primaryLocale": "en-TC",
+      "usualLocales": ["en-TC"],
+      "flag": "🇹🇨"
+    },
+    {
+      "id": "mkt-td",
+      "code": "TD",
+      "title": "Chad",
+      "primaryLocale": "ar-TD",
+      "usualLocales": ["ar-TD", "fr-TD"],
+      "flag": "🇹🇩"
+    },
+    {
+      "id": "mkt-tg",
+      "code": "TG",
+      "title": "Togo",
+      "primaryLocale": "fr-TG",
+      "usualLocales": ["ee-TG", "fr-TG"],
+      "flag": "🇹🇬"
+    },
+    {
+      "id": "mkt-th",
+      "code": "TH",
+      "title": "Thailand",
+      "primaryLocale": "th-TH",
+      "usualLocales": ["shn-TH", "th-TH"],
+      "flag": "🇹🇭"
+    },
+    {
+      "id": "mkt-tj",
+      "code": "TJ",
+      "title": "Tajikistan",
+      "primaryLocale": "tg-TJ",
+      "usualLocales": ["tg-TJ"],
+      "flag": "🇹🇯"
+    },
+    {
+      "id": "mkt-tk",
+      "code": "TK",
+      "title": "Tokelau",
+      "primaryLocale": "en-TK",
+      "usualLocales": ["en-TK"],
+      "flag": "🇹🇰"
+    },
+    {
+      "id": "mkt-tl",
+      "code": "TL",
+      "title": "Timor-Leste",
+      "primaryLocale": "pt-TL",
+      "usualLocales": ["pt-TL"],
+      "flag": "🇹🇱"
+    },
+    {
+      "id": "mkt-tm",
+      "code": "TM",
+      "title": "Turkmenistan",
+      "primaryLocale": "tk-TM",
+      "usualLocales": ["tk-TM"],
+      "flag": "🇹🇲"
+    },
+    {
+      "id": "mkt-tn",
+      "code": "TN",
+      "title": "Tunisia",
+      "primaryLocale": "ar-TN",
+      "usualLocales": ["ar-TN", "fr-TN"],
+      "flag": "🇹🇳"
+    },
+    {
+      "id": "mkt-to",
+      "code": "TO",
+      "title": "Tonga",
+      "primaryLocale": "to-TO",
+      "usualLocales": ["en-TO", "to-TO"],
+      "flag": "🇹🇴"
+    },
+    {
+      "id": "mkt-tr",
+      "code": "TR",
+      "title": "Türkiye",
+      "primaryLocale": "tr-TR",
+      "usualLocales": ["ku-TR", "tr-TR"],
+      "flag": "🇹🇷"
+    },
+    {
+      "id": "mkt-tt",
+      "code": "TT",
+      "title": "Trinidad & Tobago",
+      "primaryLocale": "en-TT",
+      "usualLocales": ["en-TT"],
+      "flag": "🇹🇹"
+    },
+    {
+      "id": "mkt-tv",
+      "code": "TV",
+      "title": "Tuvalu",
+      "primaryLocale": "en-TV",
+      "usualLocales": ["en-TV"],
+      "flag": "🇹🇻"
+    },
+    {
+      "id": "mkt-tw",
+      "code": "TW",
+      "title": "Taiwan",
+      "primaryLocale": "zh-TW",
+      "usualLocales": ["zh-TW"],
+      "flag": "🇹🇼"
+    },
+    {
+      "id": "mkt-tz",
+      "code": "TZ",
+      "title": "Tanzania",
+      "primaryLocale": "sw-TZ",
+      "usualLocales": [
+        "asa-TZ",
+        "bez-TZ",
+        "en-TZ",
+        "jmc-TZ",
+        "kde-TZ",
+        "ksb-TZ",
+        "lag-TZ",
+        "mas-TZ",
+        "rof-TZ",
+        "rwk-TZ",
+        "sbp-TZ",
+        "sw-TZ",
+        "vun-TZ"
+      ],
+      "flag": "🇹🇿"
+    },
+    {
+      "id": "mkt-ua",
+      "code": "UA",
+      "title": "Ukraine",
+      "primaryLocale": "uk-UA",
+      "usualLocales": ["en-UA", "ru-UA", "uk-UA", "yi-UA"],
+      "flag": "🇺🇦"
+    },
+    {
+      "id": "mkt-ug",
+      "code": "UG",
+      "title": "Uganda",
+      "primaryLocale": "sw-UG",
+      "usualLocales": ["cgg-UG", "en-UG", "lg-UG", "nyn-UG", "sw-UG", "teo-UG", "xog-UG"],
+      "flag": "🇺🇬"
+    },
+    {
+      "id": "mkt-um",
+      "code": "UM",
+      "title": "U.S. Outlying Islands",
+      "primaryLocale": "en-UM",
+      "usualLocales": ["en-UM"],
+      "flag": "🇺🇲"
+    },
+    {
+      "id": "mkt-us",
+      "code": "US",
+      "title": "United States",
+      "primaryLocale": "en-US",
+      "usualLocales": ["chr-US", "en-US", "es-US", "haw-US", "lkt-US"],
+      "flag": "🇺🇸"
+    },
+    {
+      "id": "mkt-uy",
+      "code": "UY",
+      "title": "Uruguay",
+      "primaryLocale": "es-UY",
+      "usualLocales": ["es-UY"],
+      "flag": "🇺🇾"
+    },
+    {
+      "id": "mkt-uz",
+      "code": "UZ",
+      "title": "Uzbekistan",
+      "primaryLocale": "uz-UZ",
+      "usualLocales": ["uz-Cyrl-UZ", "uz-UZ"],
+      "flag": "🇺🇿"
+    },
+    {
+      "id": "mkt-va",
+      "code": "VA",
+      "title": "Vatican City",
+      "primaryLocale": "it-VA",
+      "usualLocales": ["it-VA"],
+      "flag": "🇻🇦"
+    },
+    {
+      "id": "mkt-vc",
+      "code": "VC",
+      "title": "St. Vincent & Grenadines",
+      "primaryLocale": "en-VC",
+      "usualLocales": ["en-VC"],
+      "flag": "🇻🇨"
+    },
+    {
+      "id": "mkt-ve",
+      "code": "VE",
+      "title": "Venezuela",
+      "primaryLocale": "es-VE",
+      "usualLocales": ["es-VE", "yrl-VE"],
+      "flag": "🇻🇪"
+    },
+    {
+      "id": "mkt-vg",
+      "code": "VG",
+      "title": "British Virgin Islands",
+      "primaryLocale": "en-VG",
+      "usualLocales": ["en-VG"],
+      "flag": "🇻🇬"
+    },
+    {
+      "id": "mkt-vi",
+      "code": "VI",
+      "title": "U.S. Virgin Islands",
+      "primaryLocale": "en-VI",
+      "usualLocales": ["en-VI"],
+      "flag": "🇻🇮"
+    },
+    {
+      "id": "mkt-vn",
+      "code": "VN",
+      "title": "Vietnam",
+      "primaryLocale": "vi-VN",
+      "usualLocales": ["vi-VN"],
+      "flag": "🇻🇳"
+    },
+    {
+      "id": "mkt-vu",
+      "code": "VU",
+      "title": "Vanuatu",
+      "primaryLocale": "en-VU",
+      "usualLocales": ["en-VU", "fr-VU"],
+      "flag": "🇻🇺"
+    },
+    {
+      "id": "mkt-wf",
+      "code": "WF",
+      "title": "Wallis & Futuna",
+      "primaryLocale": "fr-WF",
+      "usualLocales": ["fr-WF"],
+      "flag": "🇼🇫"
+    },
+    {
+      "id": "mkt-ws",
+      "code": "WS",
+      "title": "Samoa",
+      "primaryLocale": "en-WS",
+      "usualLocales": ["en-WS"],
+      "flag": "🇼🇸"
+    },
+    {
+      "id": "mkt-xk",
+      "code": "XK",
+      "title": "Kosovo",
+      "primaryLocale": "sq-XK",
+      "usualLocales": ["sq-XK", "sr-Latn-XK", "sr-XK"],
+      "flag": "🇽🇰"
+    },
+    {
+      "id": "mkt-ye",
+      "code": "YE",
+      "title": "Yemen",
+      "primaryLocale": "ar-YE",
+      "usualLocales": ["ar-YE"],
+      "flag": "🇾🇪"
+    },
+    {
+      "id": "mkt-yt",
+      "code": "YT",
+      "title": "Mayotte",
+      "primaryLocale": "fr-YT",
+      "usualLocales": ["fr-YT"],
+      "flag": "🇾🇹"
+    },
+    {
+      "id": "mkt-za",
+      "code": "ZA",
+      "title": "South Africa",
+      "primaryLocale": "en-ZA",
+      "usualLocales": ["af-ZA", "en-ZA", "nso-ZA", "st-ZA", "tn-ZA", "xh-ZA", "zu-ZA"],
+      "flag": "🇿🇦"
+    },
+    {
+      "id": "mkt-zm",
+      "code": "ZM",
+      "title": "Zambia",
+      "primaryLocale": "en-ZM",
+      "usualLocales": ["bem-ZM", "en-ZM"],
+      "flag": "🇿🇲"
+    },
+    {
+      "id": "mkt-zw",
+      "code": "ZW",
+      "title": "Zimbabwe",
+      "primaryLocale": "sn-ZW",
+      "usualLocales": ["en-ZW", "nd-ZW", "sn-ZW"],
+      "flag": "🇿🇼"
+    }
+  ]
+}

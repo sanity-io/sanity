@@ -7,21 +7,22 @@
   },
   "generated": "seed/build-locale-registry.mts",
   "counts": {
-    "locales": 949,
+    "locales": 885,
     "languages": 246,
     "byKind": {
       "language": 246,
       "macro-region": 7,
       "regional": 581,
-      "script": 38,
-      "script-regional": 77
+      "script": 19,
+      "script-regional": 32
     },
     "regionsCovered": 248,
-    "rtl": 89
+    "rtl": 82
   },
   "locales": [
     {
       "id": "af",
+      "aliases": [],
       "language": "af",
       "script": null,
       "region": null,
@@ -45,6 +46,7 @@
     },
     {
       "id": "af-NA",
+      "aliases": [],
       "language": "af",
       "script": null,
       "region": "NA",
@@ -68,6 +70,7 @@
     },
     {
       "id": "af-ZA",
+      "aliases": [],
       "language": "af",
       "script": null,
       "region": "ZA",
@@ -91,6 +94,7 @@
     },
     {
       "id": "agq",
+      "aliases": [],
       "language": "agq",
       "script": null,
       "region": null,
@@ -114,6 +118,7 @@
     },
     {
       "id": "agq-CM",
+      "aliases": [],
       "language": "agq",
       "script": null,
       "region": "CM",
@@ -137,6 +142,7 @@
     },
     {
       "id": "ak",
+      "aliases": [],
       "language": "ak",
       "script": null,
       "region": null,
@@ -160,6 +166,7 @@
     },
     {
       "id": "ak-GH",
+      "aliases": [],
       "language": "ak",
       "script": null,
       "region": "GH",
@@ -183,6 +190,7 @@
     },
     {
       "id": "am",
+      "aliases": [],
       "language": "am",
       "script": null,
       "region": null,
@@ -206,6 +214,7 @@
     },
     {
       "id": "am-ET",
+      "aliases": [],
       "language": "am",
       "script": null,
       "region": "ET",
@@ -229,6 +238,7 @@
     },
     {
       "id": "ar",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": null,
@@ -252,6 +262,7 @@
     },
     {
       "id": "ar-001",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "001",
@@ -275,6 +286,7 @@
     },
     {
       "id": "ar-AE",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "AE",
@@ -298,6 +310,7 @@
     },
     {
       "id": "ar-BH",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "BH",
@@ -321,6 +334,7 @@
     },
     {
       "id": "ar-DJ",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "DJ",
@@ -344,6 +358,7 @@
     },
     {
       "id": "ar-DZ",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "DZ",
@@ -367,6 +382,7 @@
     },
     {
       "id": "ar-EG",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "EG",
@@ -390,6 +406,7 @@
     },
     {
       "id": "ar-EH",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "EH",
@@ -413,6 +430,7 @@
     },
     {
       "id": "ar-ER",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "ER",
@@ -436,6 +454,7 @@
     },
     {
       "id": "ar-IL",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "IL",
@@ -459,6 +478,7 @@
     },
     {
       "id": "ar-IQ",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "IQ",
@@ -482,6 +502,7 @@
     },
     {
       "id": "ar-JO",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "JO",
@@ -505,6 +526,7 @@
     },
     {
       "id": "ar-KM",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "KM",
@@ -528,6 +550,7 @@
     },
     {
       "id": "ar-KW",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "KW",
@@ -551,6 +574,7 @@
     },
     {
       "id": "ar-LB",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "LB",
@@ -574,6 +598,7 @@
     },
     {
       "id": "ar-LY",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "LY",
@@ -597,6 +622,7 @@
     },
     {
       "id": "ar-MA",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "MA",
@@ -620,6 +646,7 @@
     },
     {
       "id": "ar-MR",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "MR",
@@ -643,6 +670,7 @@
     },
     {
       "id": "ar-OM",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "OM",
@@ -666,6 +694,7 @@
     },
     {
       "id": "ar-PS",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "PS",
@@ -689,6 +718,7 @@
     },
     {
       "id": "ar-QA",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "QA",
@@ -712,6 +742,7 @@
     },
     {
       "id": "ar-SA",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "SA",
@@ -735,6 +766,7 @@
     },
     {
       "id": "ar-SD",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "SD",
@@ -758,6 +790,7 @@
     },
     {
       "id": "ar-SO",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "SO",
@@ -781,6 +814,7 @@
     },
     {
       "id": "ar-SS",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "SS",
@@ -804,6 +838,7 @@
     },
     {
       "id": "ar-SY",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "SY",
@@ -827,6 +862,7 @@
     },
     {
       "id": "ar-TD",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "TD",
@@ -850,6 +886,7 @@
     },
     {
       "id": "ar-TN",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "TN",
@@ -873,6 +910,7 @@
     },
     {
       "id": "ar-YE",
+      "aliases": [],
       "language": "ar",
       "script": null,
       "region": "YE",
@@ -896,6 +934,7 @@
     },
     {
       "id": "ars",
+      "aliases": [],
       "language": "ars",
       "script": null,
       "region": null,
@@ -919,6 +958,7 @@
     },
     {
       "id": "as",
+      "aliases": [],
       "language": "as",
       "script": null,
       "region": null,
@@ -942,6 +982,7 @@
     },
     {
       "id": "as-IN",
+      "aliases": [],
       "language": "as",
       "script": null,
       "region": "IN",
@@ -965,6 +1006,7 @@
     },
     {
       "id": "asa",
+      "aliases": [],
       "language": "asa",
       "script": null,
       "region": null,
@@ -988,6 +1030,7 @@
     },
     {
       "id": "asa-TZ",
+      "aliases": [],
       "language": "asa",
       "script": null,
       "region": "TZ",
@@ -1011,6 +1054,7 @@
     },
     {
       "id": "ast",
+      "aliases": [],
       "language": "ast",
       "script": null,
       "region": null,
@@ -1034,6 +1078,7 @@
     },
     {
       "id": "ast-ES",
+      "aliases": [],
       "language": "ast",
       "script": null,
       "region": "ES",
@@ -1057,6 +1102,7 @@
     },
     {
       "id": "az",
+      "aliases": ["az-Latn"],
       "language": "az",
       "script": null,
       "region": null,
@@ -1080,6 +1126,7 @@
     },
     {
       "id": "az-AZ",
+      "aliases": ["az-Latn-AZ"],
       "language": "az",
       "script": null,
       "region": "AZ",
@@ -1103,6 +1150,7 @@
     },
     {
       "id": "az-Cyrl",
+      "aliases": [],
       "language": "az",
       "script": "Cyrl",
       "region": null,
@@ -1126,6 +1174,7 @@
     },
     {
       "id": "az-Cyrl-AZ",
+      "aliases": [],
       "language": "az",
       "script": "Cyrl",
       "region": "AZ",
@@ -1148,53 +1197,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "az-Latn",
-      "language": "az",
-      "script": "Latn",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Azerbaijani (Latin)",
-        "native": "azərbaycan (latın)",
-        "languageEn": "Azerbaijani",
-        "regionEn": null,
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "AZ", "tag": "az-Latn-AZ"},
-      "minimal": "az",
-      "parent": "az",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "az-Latn-AZ",
-      "language": "az",
-      "script": "Latn",
-      "region": "AZ",
-      "kind": "script-regional",
-      "names": {
-        "en": "Azerbaijani (Latin, Azerbaijan)",
-        "native": "azərbaycan (latın, Azərbaycan)",
-        "languageEn": "Azerbaijani",
-        "regionEn": "Azerbaijan",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "AZ", "tag": "az-Latn-AZ"},
-      "minimal": "az",
-      "parent": "az-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "ba",
+      "aliases": [],
       "language": "ba",
       "script": null,
       "region": null,
@@ -1218,6 +1222,7 @@
     },
     {
       "id": "ba-RU",
+      "aliases": [],
       "language": "ba",
       "script": null,
       "region": "RU",
@@ -1241,6 +1246,7 @@
     },
     {
       "id": "bas",
+      "aliases": [],
       "language": "bas",
       "script": null,
       "region": null,
@@ -1264,6 +1270,7 @@
     },
     {
       "id": "bas-CM",
+      "aliases": [],
       "language": "bas",
       "script": null,
       "region": "CM",
@@ -1287,6 +1294,7 @@
     },
     {
       "id": "be",
+      "aliases": [],
       "language": "be",
       "script": null,
       "region": null,
@@ -1310,6 +1318,7 @@
     },
     {
       "id": "be-BY",
+      "aliases": [],
       "language": "be",
       "script": null,
       "region": "BY",
@@ -1333,6 +1342,7 @@
     },
     {
       "id": "bem",
+      "aliases": [],
       "language": "bem",
       "script": null,
       "region": null,
@@ -1356,6 +1366,7 @@
     },
     {
       "id": "bem-ZM",
+      "aliases": [],
       "language": "bem",
       "script": null,
       "region": "ZM",
@@ -1379,6 +1390,7 @@
     },
     {
       "id": "bez",
+      "aliases": [],
       "language": "bez",
       "script": null,
       "region": null,
@@ -1402,6 +1414,7 @@
     },
     {
       "id": "bez-TZ",
+      "aliases": [],
       "language": "bez",
       "script": null,
       "region": "TZ",
@@ -1425,6 +1438,7 @@
     },
     {
       "id": "bg",
+      "aliases": [],
       "language": "bg",
       "script": null,
       "region": null,
@@ -1448,6 +1462,7 @@
     },
     {
       "id": "bg-BG",
+      "aliases": [],
       "language": "bg",
       "script": null,
       "region": "BG",
@@ -1471,6 +1486,7 @@
     },
     {
       "id": "bgc",
+      "aliases": [],
       "language": "bgc",
       "script": null,
       "region": null,
@@ -1494,6 +1510,7 @@
     },
     {
       "id": "bgc-IN",
+      "aliases": [],
       "language": "bgc",
       "script": null,
       "region": "IN",
@@ -1517,6 +1534,7 @@
     },
     {
       "id": "bho",
+      "aliases": [],
       "language": "bho",
       "script": null,
       "region": null,
@@ -1540,6 +1558,7 @@
     },
     {
       "id": "bho-IN",
+      "aliases": [],
       "language": "bho",
       "script": null,
       "region": "IN",
@@ -1563,6 +1582,7 @@
     },
     {
       "id": "blo",
+      "aliases": [],
       "language": "blo",
       "script": null,
       "region": null,
@@ -1586,6 +1606,7 @@
     },
     {
       "id": "blo-BJ",
+      "aliases": [],
       "language": "blo",
       "script": null,
       "region": "BJ",
@@ -1609,6 +1630,7 @@
     },
     {
       "id": "bm",
+      "aliases": [],
       "language": "bm",
       "script": null,
       "region": null,
@@ -1632,6 +1654,7 @@
     },
     {
       "id": "bm-ML",
+      "aliases": [],
       "language": "bm",
       "script": null,
       "region": "ML",
@@ -1655,6 +1678,7 @@
     },
     {
       "id": "bn",
+      "aliases": [],
       "language": "bn",
       "script": null,
       "region": null,
@@ -1678,6 +1702,7 @@
     },
     {
       "id": "bn-BD",
+      "aliases": [],
       "language": "bn",
       "script": null,
       "region": "BD",
@@ -1701,6 +1726,7 @@
     },
     {
       "id": "bn-IN",
+      "aliases": [],
       "language": "bn",
       "script": null,
       "region": "IN",
@@ -1724,6 +1750,7 @@
     },
     {
       "id": "bo",
+      "aliases": [],
       "language": "bo",
       "script": null,
       "region": null,
@@ -1747,6 +1774,7 @@
     },
     {
       "id": "bo-CN",
+      "aliases": [],
       "language": "bo",
       "script": null,
       "region": "CN",
@@ -1770,6 +1798,7 @@
     },
     {
       "id": "bo-IN",
+      "aliases": [],
       "language": "bo",
       "script": null,
       "region": "IN",
@@ -1793,6 +1822,7 @@
     },
     {
       "id": "br",
+      "aliases": [],
       "language": "br",
       "script": null,
       "region": null,
@@ -1816,6 +1846,7 @@
     },
     {
       "id": "br-FR",
+      "aliases": [],
       "language": "br",
       "script": null,
       "region": "FR",
@@ -1839,6 +1870,7 @@
     },
     {
       "id": "brx",
+      "aliases": [],
       "language": "brx",
       "script": null,
       "region": null,
@@ -1862,6 +1894,7 @@
     },
     {
       "id": "brx-IN",
+      "aliases": [],
       "language": "brx",
       "script": null,
       "region": "IN",
@@ -1885,6 +1918,7 @@
     },
     {
       "id": "bs",
+      "aliases": ["bs-Latn"],
       "language": "bs",
       "script": null,
       "region": null,
@@ -1908,6 +1942,7 @@
     },
     {
       "id": "bs-BA",
+      "aliases": ["bs-Latn-BA"],
       "language": "bs",
       "script": null,
       "region": "BA",
@@ -1931,6 +1966,7 @@
     },
     {
       "id": "bs-Cyrl",
+      "aliases": [],
       "language": "bs",
       "script": "Cyrl",
       "region": null,
@@ -1954,6 +1990,7 @@
     },
     {
       "id": "bs-Cyrl-BA",
+      "aliases": [],
       "language": "bs",
       "script": "Cyrl",
       "region": "BA",
@@ -1976,53 +2013,8 @@
       "plurals": ["one", "few", "other"]
     },
     {
-      "id": "bs-Latn",
-      "language": "bs",
-      "script": "Latn",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Bosnian (Latin)",
-        "native": "bosanski (latinica)",
-        "languageEn": "Bosnian",
-        "regionEn": null,
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "BA", "tag": "bs-Latn-BA"},
-      "minimal": "bs",
-      "parent": "bs",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "few", "other"]
-    },
-    {
-      "id": "bs-Latn-BA",
-      "language": "bs",
-      "script": "Latn",
-      "region": "BA",
-      "kind": "script-regional",
-      "names": {
-        "en": "Bosnian (Latin, Bosnia & Herzegovina)",
-        "native": "bosanski (latinica, Bosna i Hercegovina)",
-        "languageEn": "Bosnian",
-        "regionEn": "Bosnia & Herzegovina",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "BA", "tag": "bs-Latn-BA"},
-      "minimal": "bs",
-      "parent": "bs-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "few", "other"]
-    },
-    {
       "id": "bua",
+      "aliases": [],
       "language": "bua",
       "script": null,
       "region": null,
@@ -2046,6 +2038,7 @@
     },
     {
       "id": "bua-RU",
+      "aliases": [],
       "language": "bua",
       "script": null,
       "region": "RU",
@@ -2069,6 +2062,7 @@
     },
     {
       "id": "ca",
+      "aliases": [],
       "language": "ca",
       "script": null,
       "region": null,
@@ -2092,6 +2086,7 @@
     },
     {
       "id": "ca-AD",
+      "aliases": [],
       "language": "ca",
       "script": null,
       "region": "AD",
@@ -2115,6 +2110,7 @@
     },
     {
       "id": "ca-ES",
+      "aliases": [],
       "language": "ca",
       "script": null,
       "region": "ES",
@@ -2138,6 +2134,7 @@
     },
     {
       "id": "ca-FR",
+      "aliases": [],
       "language": "ca",
       "script": null,
       "region": "FR",
@@ -2161,6 +2158,7 @@
     },
     {
       "id": "ca-IT",
+      "aliases": [],
       "language": "ca",
       "script": null,
       "region": "IT",
@@ -2184,6 +2182,7 @@
     },
     {
       "id": "ccp",
+      "aliases": [],
       "language": "ccp",
       "script": null,
       "region": null,
@@ -2207,6 +2206,7 @@
     },
     {
       "id": "ccp-BD",
+      "aliases": [],
       "language": "ccp",
       "script": null,
       "region": "BD",
@@ -2230,6 +2230,7 @@
     },
     {
       "id": "ccp-IN",
+      "aliases": [],
       "language": "ccp",
       "script": null,
       "region": "IN",
@@ -2253,6 +2254,7 @@
     },
     {
       "id": "ce",
+      "aliases": [],
       "language": "ce",
       "script": null,
       "region": null,
@@ -2276,6 +2278,7 @@
     },
     {
       "id": "ce-RU",
+      "aliases": [],
       "language": "ce",
       "script": null,
       "region": "RU",
@@ -2299,6 +2302,7 @@
     },
     {
       "id": "ceb",
+      "aliases": [],
       "language": "ceb",
       "script": null,
       "region": null,
@@ -2322,6 +2326,7 @@
     },
     {
       "id": "ceb-PH",
+      "aliases": [],
       "language": "ceb",
       "script": null,
       "region": "PH",
@@ -2345,6 +2350,7 @@
     },
     {
       "id": "cgg",
+      "aliases": [],
       "language": "cgg",
       "script": null,
       "region": null,
@@ -2368,6 +2374,7 @@
     },
     {
       "id": "cgg-UG",
+      "aliases": [],
       "language": "cgg",
       "script": null,
       "region": "UG",
@@ -2391,6 +2398,7 @@
     },
     {
       "id": "chr",
+      "aliases": [],
       "language": "chr",
       "script": null,
       "region": null,
@@ -2414,6 +2422,7 @@
     },
     {
       "id": "chr-US",
+      "aliases": [],
       "language": "chr",
       "script": null,
       "region": "US",
@@ -2437,6 +2446,7 @@
     },
     {
       "id": "ckb",
+      "aliases": [],
       "language": "ckb",
       "script": null,
       "region": null,
@@ -2460,6 +2470,7 @@
     },
     {
       "id": "ckb-IQ",
+      "aliases": [],
       "language": "ckb",
       "script": null,
       "region": "IQ",
@@ -2483,6 +2494,7 @@
     },
     {
       "id": "ckb-IR",
+      "aliases": [],
       "language": "ckb",
       "script": null,
       "region": "IR",
@@ -2506,6 +2518,7 @@
     },
     {
       "id": "cs",
+      "aliases": [],
       "language": "cs",
       "script": null,
       "region": null,
@@ -2529,6 +2542,7 @@
     },
     {
       "id": "cs-CZ",
+      "aliases": [],
       "language": "cs",
       "script": null,
       "region": "CZ",
@@ -2552,6 +2566,7 @@
     },
     {
       "id": "csw",
+      "aliases": [],
       "language": "csw",
       "script": null,
       "region": null,
@@ -2575,6 +2590,7 @@
     },
     {
       "id": "csw-CA",
+      "aliases": [],
       "language": "csw",
       "script": null,
       "region": "CA",
@@ -2598,6 +2614,7 @@
     },
     {
       "id": "cv",
+      "aliases": [],
       "language": "cv",
       "script": null,
       "region": null,
@@ -2621,6 +2638,7 @@
     },
     {
       "id": "cv-RU",
+      "aliases": [],
       "language": "cv",
       "script": null,
       "region": "RU",
@@ -2644,6 +2662,7 @@
     },
     {
       "id": "cy",
+      "aliases": [],
       "language": "cy",
       "script": null,
       "region": null,
@@ -2667,6 +2686,7 @@
     },
     {
       "id": "cy-GB",
+      "aliases": [],
       "language": "cy",
       "script": null,
       "region": "GB",
@@ -2690,6 +2710,7 @@
     },
     {
       "id": "da",
+      "aliases": [],
       "language": "da",
       "script": null,
       "region": null,
@@ -2713,6 +2734,7 @@
     },
     {
       "id": "da-DK",
+      "aliases": [],
       "language": "da",
       "script": null,
       "region": "DK",
@@ -2736,6 +2758,7 @@
     },
     {
       "id": "da-GL",
+      "aliases": [],
       "language": "da",
       "script": null,
       "region": "GL",
@@ -2759,6 +2782,7 @@
     },
     {
       "id": "dav",
+      "aliases": [],
       "language": "dav",
       "script": null,
       "region": null,
@@ -2782,6 +2806,7 @@
     },
     {
       "id": "dav-KE",
+      "aliases": [],
       "language": "dav",
       "script": null,
       "region": "KE",
@@ -2805,6 +2830,7 @@
     },
     {
       "id": "de",
+      "aliases": [],
       "language": "de",
       "script": null,
       "region": null,
@@ -2828,6 +2854,7 @@
     },
     {
       "id": "de-AT",
+      "aliases": [],
       "language": "de",
       "script": null,
       "region": "AT",
@@ -2851,6 +2878,7 @@
     },
     {
       "id": "de-BE",
+      "aliases": [],
       "language": "de",
       "script": null,
       "region": "BE",
@@ -2874,6 +2902,7 @@
     },
     {
       "id": "de-CH",
+      "aliases": [],
       "language": "de",
       "script": null,
       "region": "CH",
@@ -2897,6 +2926,7 @@
     },
     {
       "id": "de-DE",
+      "aliases": [],
       "language": "de",
       "script": null,
       "region": "DE",
@@ -2920,6 +2950,7 @@
     },
     {
       "id": "de-IT",
+      "aliases": [],
       "language": "de",
       "script": null,
       "region": "IT",
@@ -2943,6 +2974,7 @@
     },
     {
       "id": "de-LI",
+      "aliases": [],
       "language": "de",
       "script": null,
       "region": "LI",
@@ -2966,6 +2998,7 @@
     },
     {
       "id": "de-LU",
+      "aliases": [],
       "language": "de",
       "script": null,
       "region": "LU",
@@ -2989,6 +3022,7 @@
     },
     {
       "id": "dje",
+      "aliases": [],
       "language": "dje",
       "script": null,
       "region": null,
@@ -3012,6 +3046,7 @@
     },
     {
       "id": "dje-NE",
+      "aliases": [],
       "language": "dje",
       "script": null,
       "region": "NE",
@@ -3035,6 +3070,7 @@
     },
     {
       "id": "doi",
+      "aliases": [],
       "language": "doi",
       "script": null,
       "region": null,
@@ -3058,6 +3094,7 @@
     },
     {
       "id": "doi-IN",
+      "aliases": [],
       "language": "doi",
       "script": null,
       "region": "IN",
@@ -3081,6 +3118,7 @@
     },
     {
       "id": "dsb",
+      "aliases": [],
       "language": "dsb",
       "script": null,
       "region": null,
@@ -3104,6 +3142,7 @@
     },
     {
       "id": "dsb-DE",
+      "aliases": [],
       "language": "dsb",
       "script": null,
       "region": "DE",
@@ -3127,6 +3166,7 @@
     },
     {
       "id": "dua",
+      "aliases": [],
       "language": "dua",
       "script": null,
       "region": null,
@@ -3150,6 +3190,7 @@
     },
     {
       "id": "dua-CM",
+      "aliases": [],
       "language": "dua",
       "script": null,
       "region": "CM",
@@ -3173,6 +3214,7 @@
     },
     {
       "id": "dyo",
+      "aliases": [],
       "language": "dyo",
       "script": null,
       "region": null,
@@ -3196,6 +3238,7 @@
     },
     {
       "id": "dyo-SN",
+      "aliases": [],
       "language": "dyo",
       "script": null,
       "region": "SN",
@@ -3219,6 +3262,7 @@
     },
     {
       "id": "dz",
+      "aliases": [],
       "language": "dz",
       "script": null,
       "region": null,
@@ -3242,6 +3286,7 @@
     },
     {
       "id": "dz-BT",
+      "aliases": [],
       "language": "dz",
       "script": null,
       "region": "BT",
@@ -3265,6 +3310,7 @@
     },
     {
       "id": "ebu",
+      "aliases": [],
       "language": "ebu",
       "script": null,
       "region": null,
@@ -3288,6 +3334,7 @@
     },
     {
       "id": "ebu-KE",
+      "aliases": [],
       "language": "ebu",
       "script": null,
       "region": "KE",
@@ -3311,6 +3358,7 @@
     },
     {
       "id": "ee",
+      "aliases": [],
       "language": "ee",
       "script": null,
       "region": null,
@@ -3334,6 +3382,7 @@
     },
     {
       "id": "ee-GH",
+      "aliases": [],
       "language": "ee",
       "script": null,
       "region": "GH",
@@ -3357,6 +3406,7 @@
     },
     {
       "id": "ee-TG",
+      "aliases": [],
       "language": "ee",
       "script": null,
       "region": "TG",
@@ -3380,6 +3430,7 @@
     },
     {
       "id": "el",
+      "aliases": [],
       "language": "el",
       "script": null,
       "region": null,
@@ -3403,6 +3454,7 @@
     },
     {
       "id": "el-CY",
+      "aliases": [],
       "language": "el",
       "script": null,
       "region": "CY",
@@ -3426,6 +3478,7 @@
     },
     {
       "id": "el-GR",
+      "aliases": [],
       "language": "el",
       "script": null,
       "region": "GR",
@@ -3449,6 +3502,7 @@
     },
     {
       "id": "en",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": null,
@@ -3472,6 +3526,7 @@
     },
     {
       "id": "en-001",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "001",
@@ -3495,6 +3550,7 @@
     },
     {
       "id": "en-150",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "150",
@@ -3518,6 +3574,7 @@
     },
     {
       "id": "en-AE",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "AE",
@@ -3541,6 +3598,7 @@
     },
     {
       "id": "en-AG",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "AG",
@@ -3564,6 +3622,7 @@
     },
     {
       "id": "en-AI",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "AI",
@@ -3587,6 +3646,7 @@
     },
     {
       "id": "en-AS",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "AS",
@@ -3610,6 +3670,7 @@
     },
     {
       "id": "en-AT",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "AT",
@@ -3633,6 +3694,7 @@
     },
     {
       "id": "en-AU",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "AU",
@@ -3656,6 +3718,7 @@
     },
     {
       "id": "en-BB",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "BB",
@@ -3679,6 +3742,7 @@
     },
     {
       "id": "en-BE",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "BE",
@@ -3702,6 +3766,7 @@
     },
     {
       "id": "en-BI",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "BI",
@@ -3725,6 +3790,7 @@
     },
     {
       "id": "en-BM",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "BM",
@@ -3748,6 +3814,7 @@
     },
     {
       "id": "en-BS",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "BS",
@@ -3771,6 +3838,7 @@
     },
     {
       "id": "en-BW",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "BW",
@@ -3794,6 +3862,7 @@
     },
     {
       "id": "en-BZ",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "BZ",
@@ -3817,6 +3886,7 @@
     },
     {
       "id": "en-CA",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "CA",
@@ -3840,6 +3910,7 @@
     },
     {
       "id": "en-CC",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "CC",
@@ -3863,6 +3934,7 @@
     },
     {
       "id": "en-CH",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "CH",
@@ -3886,6 +3958,7 @@
     },
     {
       "id": "en-CK",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "CK",
@@ -3909,6 +3982,7 @@
     },
     {
       "id": "en-CM",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "CM",
@@ -3932,6 +4006,7 @@
     },
     {
       "id": "en-CX",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "CX",
@@ -3955,6 +4030,7 @@
     },
     {
       "id": "en-CY",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "CY",
@@ -3978,6 +4054,7 @@
     },
     {
       "id": "en-CZ",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "CZ",
@@ -4001,6 +4078,7 @@
     },
     {
       "id": "en-DE",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "DE",
@@ -4024,6 +4102,7 @@
     },
     {
       "id": "en-DG",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "DG",
@@ -4047,6 +4126,7 @@
     },
     {
       "id": "en-DK",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "DK",
@@ -4070,6 +4150,7 @@
     },
     {
       "id": "en-DM",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "DM",
@@ -4093,6 +4174,7 @@
     },
     {
       "id": "en-EE",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "EE",
@@ -4116,6 +4198,7 @@
     },
     {
       "id": "en-ER",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "ER",
@@ -4139,6 +4222,7 @@
     },
     {
       "id": "en-ES",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "ES",
@@ -4162,6 +4246,7 @@
     },
     {
       "id": "en-FI",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "FI",
@@ -4185,6 +4270,7 @@
     },
     {
       "id": "en-FJ",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "FJ",
@@ -4208,6 +4294,7 @@
     },
     {
       "id": "en-FK",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "FK",
@@ -4231,6 +4318,7 @@
     },
     {
       "id": "en-FM",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "FM",
@@ -4254,6 +4342,7 @@
     },
     {
       "id": "en-FR",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "FR",
@@ -4277,6 +4366,7 @@
     },
     {
       "id": "en-GB",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GB",
@@ -4300,6 +4390,7 @@
     },
     {
       "id": "en-GD",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GD",
@@ -4323,6 +4414,7 @@
     },
     {
       "id": "en-GE",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GE",
@@ -4346,6 +4438,7 @@
     },
     {
       "id": "en-GG",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GG",
@@ -4369,6 +4462,7 @@
     },
     {
       "id": "en-GH",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GH",
@@ -4392,6 +4486,7 @@
     },
     {
       "id": "en-GI",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GI",
@@ -4415,6 +4510,7 @@
     },
     {
       "id": "en-GM",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GM",
@@ -4438,6 +4534,7 @@
     },
     {
       "id": "en-GS",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GS",
@@ -4461,6 +4558,7 @@
     },
     {
       "id": "en-GU",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GU",
@@ -4484,6 +4582,7 @@
     },
     {
       "id": "en-GY",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "GY",
@@ -4507,6 +4606,7 @@
     },
     {
       "id": "en-HK",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "HK",
@@ -4530,6 +4630,7 @@
     },
     {
       "id": "en-HU",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "HU",
@@ -4553,6 +4654,7 @@
     },
     {
       "id": "en-ID",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "ID",
@@ -4576,6 +4678,7 @@
     },
     {
       "id": "en-IE",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "IE",
@@ -4599,6 +4702,7 @@
     },
     {
       "id": "en-IL",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "IL",
@@ -4622,6 +4726,7 @@
     },
     {
       "id": "en-IM",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "IM",
@@ -4645,6 +4750,7 @@
     },
     {
       "id": "en-IN",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "IN",
@@ -4668,6 +4774,7 @@
     },
     {
       "id": "en-IO",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "IO",
@@ -4691,6 +4798,7 @@
     },
     {
       "id": "en-IT",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "IT",
@@ -4714,6 +4822,7 @@
     },
     {
       "id": "en-JE",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "JE",
@@ -4737,6 +4846,7 @@
     },
     {
       "id": "en-JM",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "JM",
@@ -4760,6 +4870,7 @@
     },
     {
       "id": "en-JP",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "JP",
@@ -4783,6 +4894,7 @@
     },
     {
       "id": "en-KE",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "KE",
@@ -4806,6 +4918,7 @@
     },
     {
       "id": "en-KI",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "KI",
@@ -4829,6 +4942,7 @@
     },
     {
       "id": "en-KN",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "KN",
@@ -4852,6 +4966,7 @@
     },
     {
       "id": "en-KY",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "KY",
@@ -4875,6 +4990,7 @@
     },
     {
       "id": "en-LC",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "LC",
@@ -4898,6 +5014,7 @@
     },
     {
       "id": "en-LR",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "LR",
@@ -4921,6 +5038,7 @@
     },
     {
       "id": "en-LS",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "LS",
@@ -4944,6 +5062,7 @@
     },
     {
       "id": "en-LT",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "LT",
@@ -4967,6 +5086,7 @@
     },
     {
       "id": "en-LV",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "LV",
@@ -4990,6 +5110,7 @@
     },
     {
       "id": "en-MG",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MG",
@@ -5013,6 +5134,7 @@
     },
     {
       "id": "en-MH",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MH",
@@ -5036,6 +5158,7 @@
     },
     {
       "id": "en-MO",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MO",
@@ -5059,6 +5182,7 @@
     },
     {
       "id": "en-MP",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MP",
@@ -5082,6 +5206,7 @@
     },
     {
       "id": "en-MS",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MS",
@@ -5105,6 +5230,7 @@
     },
     {
       "id": "en-MT",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MT",
@@ -5128,6 +5254,7 @@
     },
     {
       "id": "en-MU",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MU",
@@ -5151,6 +5278,7 @@
     },
     {
       "id": "en-MV",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MV",
@@ -5174,6 +5302,7 @@
     },
     {
       "id": "en-MW",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MW",
@@ -5197,6 +5326,7 @@
     },
     {
       "id": "en-MY",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "MY",
@@ -5220,6 +5350,7 @@
     },
     {
       "id": "en-NA",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "NA",
@@ -5243,6 +5374,7 @@
     },
     {
       "id": "en-NF",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "NF",
@@ -5266,6 +5398,7 @@
     },
     {
       "id": "en-NG",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "NG",
@@ -5289,6 +5422,7 @@
     },
     {
       "id": "en-NL",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "NL",
@@ -5312,6 +5446,7 @@
     },
     {
       "id": "en-NO",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "NO",
@@ -5335,6 +5470,7 @@
     },
     {
       "id": "en-NR",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "NR",
@@ -5358,6 +5494,7 @@
     },
     {
       "id": "en-NU",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "NU",
@@ -5381,6 +5518,7 @@
     },
     {
       "id": "en-NZ",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "NZ",
@@ -5404,6 +5542,7 @@
     },
     {
       "id": "en-PG",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "PG",
@@ -5427,6 +5566,7 @@
     },
     {
       "id": "en-PH",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "PH",
@@ -5450,6 +5590,7 @@
     },
     {
       "id": "en-PK",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "PK",
@@ -5473,6 +5614,7 @@
     },
     {
       "id": "en-PL",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "PL",
@@ -5496,6 +5638,7 @@
     },
     {
       "id": "en-PN",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "PN",
@@ -5519,6 +5662,7 @@
     },
     {
       "id": "en-PR",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "PR",
@@ -5542,6 +5686,7 @@
     },
     {
       "id": "en-PT",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "PT",
@@ -5565,6 +5710,7 @@
     },
     {
       "id": "en-PW",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "PW",
@@ -5588,6 +5734,7 @@
     },
     {
       "id": "en-RO",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "RO",
@@ -5611,6 +5758,7 @@
     },
     {
       "id": "en-RW",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "RW",
@@ -5634,6 +5782,7 @@
     },
     {
       "id": "en-SB",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SB",
@@ -5657,6 +5806,7 @@
     },
     {
       "id": "en-SC",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SC",
@@ -5680,6 +5830,7 @@
     },
     {
       "id": "en-SD",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SD",
@@ -5703,6 +5854,7 @@
     },
     {
       "id": "en-SE",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SE",
@@ -5726,6 +5878,7 @@
     },
     {
       "id": "en-SG",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SG",
@@ -5749,6 +5902,7 @@
     },
     {
       "id": "en-SH",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SH",
@@ -5772,6 +5926,7 @@
     },
     {
       "id": "en-SI",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SI",
@@ -5795,6 +5950,7 @@
     },
     {
       "id": "en-SK",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SK",
@@ -5818,6 +5974,7 @@
     },
     {
       "id": "en-SL",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SL",
@@ -5841,6 +5998,7 @@
     },
     {
       "id": "en-SS",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SS",
@@ -5864,6 +6022,7 @@
     },
     {
       "id": "en-SX",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SX",
@@ -5887,6 +6046,7 @@
     },
     {
       "id": "en-SZ",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "SZ",
@@ -5910,6 +6070,7 @@
     },
     {
       "id": "en-TC",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "TC",
@@ -5933,6 +6094,7 @@
     },
     {
       "id": "en-TK",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "TK",
@@ -5956,6 +6118,7 @@
     },
     {
       "id": "en-TO",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "TO",
@@ -5979,6 +6142,7 @@
     },
     {
       "id": "en-TT",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "TT",
@@ -6002,6 +6166,7 @@
     },
     {
       "id": "en-TV",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "TV",
@@ -6025,6 +6190,7 @@
     },
     {
       "id": "en-TZ",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "TZ",
@@ -6048,6 +6214,7 @@
     },
     {
       "id": "en-UA",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "UA",
@@ -6071,6 +6238,7 @@
     },
     {
       "id": "en-UG",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "UG",
@@ -6094,6 +6262,7 @@
     },
     {
       "id": "en-UM",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "UM",
@@ -6117,6 +6286,7 @@
     },
     {
       "id": "en-US",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "US",
@@ -6140,6 +6310,7 @@
     },
     {
       "id": "en-VC",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "VC",
@@ -6163,6 +6334,7 @@
     },
     {
       "id": "en-VG",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "VG",
@@ -6186,6 +6358,7 @@
     },
     {
       "id": "en-VI",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "VI",
@@ -6209,6 +6382,7 @@
     },
     {
       "id": "en-VU",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "VU",
@@ -6232,6 +6406,7 @@
     },
     {
       "id": "en-WS",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "WS",
@@ -6255,6 +6430,7 @@
     },
     {
       "id": "en-ZA",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "ZA",
@@ -6278,6 +6454,7 @@
     },
     {
       "id": "en-ZM",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "ZM",
@@ -6301,6 +6478,7 @@
     },
     {
       "id": "en-ZW",
+      "aliases": [],
       "language": "en",
       "script": null,
       "region": "ZW",
@@ -6324,6 +6502,7 @@
     },
     {
       "id": "eo",
+      "aliases": [],
       "language": "eo",
       "script": null,
       "region": null,
@@ -6347,6 +6526,7 @@
     },
     {
       "id": "eo-001",
+      "aliases": [],
       "language": "eo",
       "script": null,
       "region": "001",
@@ -6370,6 +6550,7 @@
     },
     {
       "id": "es",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": null,
@@ -6393,6 +6574,7 @@
     },
     {
       "id": "es-419",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "419",
@@ -6416,6 +6598,7 @@
     },
     {
       "id": "es-AR",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "AR",
@@ -6439,6 +6622,7 @@
     },
     {
       "id": "es-BO",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "BO",
@@ -6462,6 +6646,7 @@
     },
     {
       "id": "es-BR",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "BR",
@@ -6485,6 +6670,7 @@
     },
     {
       "id": "es-BZ",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "BZ",
@@ -6508,6 +6694,7 @@
     },
     {
       "id": "es-CL",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "CL",
@@ -6531,6 +6718,7 @@
     },
     {
       "id": "es-CO",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "CO",
@@ -6554,6 +6742,7 @@
     },
     {
       "id": "es-CR",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "CR",
@@ -6577,6 +6766,7 @@
     },
     {
       "id": "es-CU",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "CU",
@@ -6600,6 +6790,7 @@
     },
     {
       "id": "es-DO",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "DO",
@@ -6623,6 +6814,7 @@
     },
     {
       "id": "es-EA",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "EA",
@@ -6646,6 +6838,7 @@
     },
     {
       "id": "es-EC",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "EC",
@@ -6669,6 +6862,7 @@
     },
     {
       "id": "es-ES",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "ES",
@@ -6692,6 +6886,7 @@
     },
     {
       "id": "es-GQ",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "GQ",
@@ -6715,6 +6910,7 @@
     },
     {
       "id": "es-GT",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "GT",
@@ -6738,6 +6934,7 @@
     },
     {
       "id": "es-HN",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "HN",
@@ -6761,6 +6958,7 @@
     },
     {
       "id": "es-IC",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "IC",
@@ -6784,6 +6982,7 @@
     },
     {
       "id": "es-MX",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "MX",
@@ -6807,6 +7006,7 @@
     },
     {
       "id": "es-NI",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "NI",
@@ -6830,6 +7030,7 @@
     },
     {
       "id": "es-PA",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "PA",
@@ -6853,6 +7054,7 @@
     },
     {
       "id": "es-PE",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "PE",
@@ -6876,6 +7078,7 @@
     },
     {
       "id": "es-PH",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "PH",
@@ -6899,6 +7102,7 @@
     },
     {
       "id": "es-PR",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "PR",
@@ -6922,6 +7126,7 @@
     },
     {
       "id": "es-PY",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "PY",
@@ -6945,6 +7150,7 @@
     },
     {
       "id": "es-SV",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "SV",
@@ -6968,6 +7174,7 @@
     },
     {
       "id": "es-US",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "US",
@@ -6991,6 +7198,7 @@
     },
     {
       "id": "es-UY",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "UY",
@@ -7014,6 +7222,7 @@
     },
     {
       "id": "es-VE",
+      "aliases": [],
       "language": "es",
       "script": null,
       "region": "VE",
@@ -7037,6 +7246,7 @@
     },
     {
       "id": "et",
+      "aliases": [],
       "language": "et",
       "script": null,
       "region": null,
@@ -7060,6 +7270,7 @@
     },
     {
       "id": "et-EE",
+      "aliases": [],
       "language": "et",
       "script": null,
       "region": "EE",
@@ -7083,6 +7294,7 @@
     },
     {
       "id": "eu",
+      "aliases": [],
       "language": "eu",
       "script": null,
       "region": null,
@@ -7106,6 +7318,7 @@
     },
     {
       "id": "eu-ES",
+      "aliases": [],
       "language": "eu",
       "script": null,
       "region": "ES",
@@ -7129,6 +7342,7 @@
     },
     {
       "id": "ewo",
+      "aliases": [],
       "language": "ewo",
       "script": null,
       "region": null,
@@ -7152,6 +7366,7 @@
     },
     {
       "id": "ewo-CM",
+      "aliases": [],
       "language": "ewo",
       "script": null,
       "region": "CM",
@@ -7175,6 +7390,7 @@
     },
     {
       "id": "fa",
+      "aliases": [],
       "language": "fa",
       "script": null,
       "region": null,
@@ -7198,6 +7414,7 @@
     },
     {
       "id": "fa-AF",
+      "aliases": [],
       "language": "fa",
       "script": null,
       "region": "AF",
@@ -7221,6 +7438,7 @@
     },
     {
       "id": "fa-IR",
+      "aliases": [],
       "language": "fa",
       "script": null,
       "region": "IR",
@@ -7244,6 +7462,7 @@
     },
     {
       "id": "ff",
+      "aliases": ["ff-Latn"],
       "language": "ff",
       "script": null,
       "region": null,
@@ -7267,6 +7486,7 @@
     },
     {
       "id": "ff-Adlm",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": null,
@@ -7290,6 +7510,7 @@
     },
     {
       "id": "ff-Adlm-BF",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "BF",
@@ -7313,6 +7534,7 @@
     },
     {
       "id": "ff-Adlm-CM",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "CM",
@@ -7336,6 +7558,7 @@
     },
     {
       "id": "ff-Adlm-GH",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "GH",
@@ -7359,6 +7582,7 @@
     },
     {
       "id": "ff-Adlm-GM",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "GM",
@@ -7382,6 +7606,7 @@
     },
     {
       "id": "ff-Adlm-GN",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "GN",
@@ -7405,6 +7630,7 @@
     },
     {
       "id": "ff-Adlm-GW",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "GW",
@@ -7428,6 +7654,7 @@
     },
     {
       "id": "ff-Adlm-LR",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "LR",
@@ -7451,6 +7678,7 @@
     },
     {
       "id": "ff-Adlm-MR",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "MR",
@@ -7474,6 +7702,7 @@
     },
     {
       "id": "ff-Adlm-NE",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "NE",
@@ -7497,6 +7726,7 @@
     },
     {
       "id": "ff-Adlm-NG",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "NG",
@@ -7520,6 +7750,7 @@
     },
     {
       "id": "ff-Adlm-SL",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "SL",
@@ -7543,6 +7774,7 @@
     },
     {
       "id": "ff-Adlm-SN",
+      "aliases": [],
       "language": "ff",
       "script": "Adlm",
       "region": "SN",
@@ -7566,6 +7798,7 @@
     },
     {
       "id": "ff-BF",
+      "aliases": ["ff-Latn-BF"],
       "language": "ff",
       "script": null,
       "region": "BF",
@@ -7589,6 +7822,7 @@
     },
     {
       "id": "ff-CM",
+      "aliases": ["ff-Latn-CM"],
       "language": "ff",
       "script": null,
       "region": "CM",
@@ -7612,6 +7846,7 @@
     },
     {
       "id": "ff-GH",
+      "aliases": ["ff-Latn-GH"],
       "language": "ff",
       "script": null,
       "region": "GH",
@@ -7635,6 +7870,7 @@
     },
     {
       "id": "ff-GM",
+      "aliases": ["ff-Latn-GM"],
       "language": "ff",
       "script": null,
       "region": "GM",
@@ -7658,6 +7894,7 @@
     },
     {
       "id": "ff-GN",
+      "aliases": ["ff-Latn-GN"],
       "language": "ff",
       "script": null,
       "region": "GN",
@@ -7681,6 +7918,7 @@
     },
     {
       "id": "ff-GW",
+      "aliases": ["ff-Latn-GW"],
       "language": "ff",
       "script": null,
       "region": "GW",
@@ -7704,6 +7942,7 @@
     },
     {
       "id": "ff-LR",
+      "aliases": ["ff-Latn-LR"],
       "language": "ff",
       "script": null,
       "region": "LR",
@@ -7726,306 +7965,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "ff-Latn",
-      "language": "ff",
-      "script": "Latn",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Fula (Latin)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": null,
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "SN", "tag": "ff-Latn-SN"},
-      "minimal": "ff",
-      "parent": "ff",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-BF",
-      "language": "ff",
-      "script": "Latn",
-      "region": "BF",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Burkina Faso)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Burkina Faso",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "BF", "tag": "ff-Latn-BF"},
-      "minimal": "ff-BF",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-CM",
-      "language": "ff",
-      "script": "Latn",
-      "region": "CM",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Cameroon)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Cameroon",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "CM", "tag": "ff-Latn-CM"},
-      "minimal": "ff-CM",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-GH",
-      "language": "ff",
-      "script": "Latn",
-      "region": "GH",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Ghana)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Ghana",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "GH", "tag": "ff-Latn-GH"},
-      "minimal": "ff-GH",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-GM",
-      "language": "ff",
-      "script": "Latn",
-      "region": "GM",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Gambia)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Gambia",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "GM", "tag": "ff-Latn-GM"},
-      "minimal": "ff-GM",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-GN",
-      "language": "ff",
-      "script": "Latn",
-      "region": "GN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Guinea)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Guinea",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "GN", "tag": "ff-Latn-GN"},
-      "minimal": "ff-GN",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-GW",
-      "language": "ff",
-      "script": "Latn",
-      "region": "GW",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Guinea-Bissau)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Guinea-Bissau",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "GW", "tag": "ff-Latn-GW"},
-      "minimal": "ff-GW",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-LR",
-      "language": "ff",
-      "script": "Latn",
-      "region": "LR",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Liberia)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Liberia",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "LR", "tag": "ff-Latn-LR"},
-      "minimal": "ff-LR",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-MR",
-      "language": "ff",
-      "script": "Latn",
-      "region": "MR",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Mauritania)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Mauritania",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "MR", "tag": "ff-Latn-MR"},
-      "minimal": "ff-MR",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-NE",
-      "language": "ff",
-      "script": "Latn",
-      "region": "NE",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Niger)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Niger",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "NE", "tag": "ff-Latn-NE"},
-      "minimal": "ff-NE",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-NG",
-      "language": "ff",
-      "script": "Latn",
-      "region": "NG",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Nigeria)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Nigeria",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "NG", "tag": "ff-Latn-NG"},
-      "minimal": "ff-NG",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-SL",
-      "language": "ff",
-      "script": "Latn",
-      "region": "SL",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Sierra Leone)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Sierra Leone",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "SL", "tag": "ff-Latn-SL"},
-      "minimal": "ff-SL",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ff-Latn-SN",
-      "language": "ff",
-      "script": "Latn",
-      "region": "SN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Fula (Latin, Senegal)",
-        "native": null,
-        "languageEn": "Fula",
-        "regionEn": "Senegal",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "SN", "tag": "ff-Latn-SN"},
-      "minimal": "ff",
-      "parent": "ff-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "ff-MR",
+      "aliases": ["ff-Latn-MR"],
       "language": "ff",
       "script": null,
       "region": "MR",
@@ -8049,6 +7990,7 @@
     },
     {
       "id": "ff-NE",
+      "aliases": ["ff-Latn-NE"],
       "language": "ff",
       "script": null,
       "region": "NE",
@@ -8072,6 +8014,7 @@
     },
     {
       "id": "ff-NG",
+      "aliases": ["ff-Latn-NG"],
       "language": "ff",
       "script": null,
       "region": "NG",
@@ -8095,6 +8038,7 @@
     },
     {
       "id": "ff-SL",
+      "aliases": ["ff-Latn-SL"],
       "language": "ff",
       "script": null,
       "region": "SL",
@@ -8118,6 +8062,7 @@
     },
     {
       "id": "ff-SN",
+      "aliases": ["ff-Latn-SN"],
       "language": "ff",
       "script": null,
       "region": "SN",
@@ -8141,6 +8086,7 @@
     },
     {
       "id": "fi",
+      "aliases": [],
       "language": "fi",
       "script": null,
       "region": null,
@@ -8164,6 +8110,7 @@
     },
     {
       "id": "fi-FI",
+      "aliases": [],
       "language": "fi",
       "script": null,
       "region": "FI",
@@ -8187,6 +8134,7 @@
     },
     {
       "id": "fil",
+      "aliases": [],
       "language": "fil",
       "script": null,
       "region": null,
@@ -8210,6 +8158,7 @@
     },
     {
       "id": "fil-PH",
+      "aliases": [],
       "language": "fil",
       "script": null,
       "region": "PH",
@@ -8233,6 +8182,7 @@
     },
     {
       "id": "fo",
+      "aliases": [],
       "language": "fo",
       "script": null,
       "region": null,
@@ -8256,6 +8206,7 @@
     },
     {
       "id": "fo-DK",
+      "aliases": [],
       "language": "fo",
       "script": null,
       "region": "DK",
@@ -8279,6 +8230,7 @@
     },
     {
       "id": "fo-FO",
+      "aliases": [],
       "language": "fo",
       "script": null,
       "region": "FO",
@@ -8302,6 +8254,7 @@
     },
     {
       "id": "fr",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": null,
@@ -8325,6 +8278,7 @@
     },
     {
       "id": "fr-BE",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "BE",
@@ -8348,6 +8302,7 @@
     },
     {
       "id": "fr-BF",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "BF",
@@ -8371,6 +8326,7 @@
     },
     {
       "id": "fr-BI",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "BI",
@@ -8394,6 +8350,7 @@
     },
     {
       "id": "fr-BJ",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "BJ",
@@ -8417,6 +8374,7 @@
     },
     {
       "id": "fr-BL",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "BL",
@@ -8440,6 +8398,7 @@
     },
     {
       "id": "fr-CA",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "CA",
@@ -8463,6 +8422,7 @@
     },
     {
       "id": "fr-CD",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "CD",
@@ -8486,6 +8446,7 @@
     },
     {
       "id": "fr-CF",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "CF",
@@ -8509,6 +8470,7 @@
     },
     {
       "id": "fr-CG",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "CG",
@@ -8532,6 +8494,7 @@
     },
     {
       "id": "fr-CH",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "CH",
@@ -8555,6 +8518,7 @@
     },
     {
       "id": "fr-CI",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "CI",
@@ -8578,6 +8542,7 @@
     },
     {
       "id": "fr-CM",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "CM",
@@ -8601,6 +8566,7 @@
     },
     {
       "id": "fr-DJ",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "DJ",
@@ -8624,6 +8590,7 @@
     },
     {
       "id": "fr-DZ",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "DZ",
@@ -8647,6 +8614,7 @@
     },
     {
       "id": "fr-FR",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "FR",
@@ -8670,6 +8638,7 @@
     },
     {
       "id": "fr-GA",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "GA",
@@ -8693,6 +8662,7 @@
     },
     {
       "id": "fr-GF",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "GF",
@@ -8716,6 +8686,7 @@
     },
     {
       "id": "fr-GN",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "GN",
@@ -8739,6 +8710,7 @@
     },
     {
       "id": "fr-GP",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "GP",
@@ -8762,6 +8734,7 @@
     },
     {
       "id": "fr-GQ",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "GQ",
@@ -8785,6 +8758,7 @@
     },
     {
       "id": "fr-HT",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "HT",
@@ -8808,6 +8782,7 @@
     },
     {
       "id": "fr-KM",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "KM",
@@ -8831,6 +8806,7 @@
     },
     {
       "id": "fr-LU",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "LU",
@@ -8854,6 +8830,7 @@
     },
     {
       "id": "fr-MA",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "MA",
@@ -8877,6 +8854,7 @@
     },
     {
       "id": "fr-MC",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "MC",
@@ -8900,6 +8878,7 @@
     },
     {
       "id": "fr-MF",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "MF",
@@ -8923,6 +8902,7 @@
     },
     {
       "id": "fr-MG",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "MG",
@@ -8946,6 +8926,7 @@
     },
     {
       "id": "fr-ML",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "ML",
@@ -8969,6 +8950,7 @@
     },
     {
       "id": "fr-MQ",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "MQ",
@@ -8992,6 +8974,7 @@
     },
     {
       "id": "fr-MR",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "MR",
@@ -9015,6 +8998,7 @@
     },
     {
       "id": "fr-MU",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "MU",
@@ -9038,6 +9022,7 @@
     },
     {
       "id": "fr-NC",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "NC",
@@ -9061,6 +9046,7 @@
     },
     {
       "id": "fr-NE",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "NE",
@@ -9084,6 +9070,7 @@
     },
     {
       "id": "fr-PF",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "PF",
@@ -9107,6 +9094,7 @@
     },
     {
       "id": "fr-PM",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "PM",
@@ -9130,6 +9118,7 @@
     },
     {
       "id": "fr-RE",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "RE",
@@ -9153,6 +9142,7 @@
     },
     {
       "id": "fr-RW",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "RW",
@@ -9176,6 +9166,7 @@
     },
     {
       "id": "fr-SC",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "SC",
@@ -9199,6 +9190,7 @@
     },
     {
       "id": "fr-SN",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "SN",
@@ -9222,6 +9214,7 @@
     },
     {
       "id": "fr-SY",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "SY",
@@ -9245,6 +9238,7 @@
     },
     {
       "id": "fr-TD",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "TD",
@@ -9268,6 +9262,7 @@
     },
     {
       "id": "fr-TG",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "TG",
@@ -9291,6 +9286,7 @@
     },
     {
       "id": "fr-TN",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "TN",
@@ -9314,6 +9310,7 @@
     },
     {
       "id": "fr-VU",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "VU",
@@ -9337,6 +9334,7 @@
     },
     {
       "id": "fr-WF",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "WF",
@@ -9360,6 +9358,7 @@
     },
     {
       "id": "fr-YT",
+      "aliases": [],
       "language": "fr",
       "script": null,
       "region": "YT",
@@ -9383,6 +9382,7 @@
     },
     {
       "id": "fur",
+      "aliases": [],
       "language": "fur",
       "script": null,
       "region": null,
@@ -9406,6 +9406,7 @@
     },
     {
       "id": "fur-IT",
+      "aliases": [],
       "language": "fur",
       "script": null,
       "region": "IT",
@@ -9429,6 +9430,7 @@
     },
     {
       "id": "fy",
+      "aliases": [],
       "language": "fy",
       "script": null,
       "region": null,
@@ -9452,6 +9454,7 @@
     },
     {
       "id": "fy-NL",
+      "aliases": [],
       "language": "fy",
       "script": null,
       "region": "NL",
@@ -9475,6 +9478,7 @@
     },
     {
       "id": "ga",
+      "aliases": [],
       "language": "ga",
       "script": null,
       "region": null,
@@ -9498,6 +9502,7 @@
     },
     {
       "id": "ga-GB",
+      "aliases": [],
       "language": "ga",
       "script": null,
       "region": "GB",
@@ -9521,6 +9526,7 @@
     },
     {
       "id": "ga-IE",
+      "aliases": [],
       "language": "ga",
       "script": null,
       "region": "IE",
@@ -9544,6 +9550,7 @@
     },
     {
       "id": "gaa",
+      "aliases": [],
       "language": "gaa",
       "script": null,
       "region": null,
@@ -9567,6 +9574,7 @@
     },
     {
       "id": "gaa-GH",
+      "aliases": [],
       "language": "gaa",
       "script": null,
       "region": "GH",
@@ -9590,6 +9598,7 @@
     },
     {
       "id": "gd",
+      "aliases": [],
       "language": "gd",
       "script": null,
       "region": null,
@@ -9613,6 +9622,7 @@
     },
     {
       "id": "gd-GB",
+      "aliases": [],
       "language": "gd",
       "script": null,
       "region": "GB",
@@ -9636,6 +9646,7 @@
     },
     {
       "id": "gl",
+      "aliases": [],
       "language": "gl",
       "script": null,
       "region": null,
@@ -9659,6 +9670,7 @@
     },
     {
       "id": "gl-ES",
+      "aliases": [],
       "language": "gl",
       "script": null,
       "region": "ES",
@@ -9682,6 +9694,7 @@
     },
     {
       "id": "gsw",
+      "aliases": [],
       "language": "gsw",
       "script": null,
       "region": null,
@@ -9705,6 +9718,7 @@
     },
     {
       "id": "gsw-CH",
+      "aliases": [],
       "language": "gsw",
       "script": null,
       "region": "CH",
@@ -9728,6 +9742,7 @@
     },
     {
       "id": "gsw-FR",
+      "aliases": [],
       "language": "gsw",
       "script": null,
       "region": "FR",
@@ -9751,6 +9766,7 @@
     },
     {
       "id": "gsw-LI",
+      "aliases": [],
       "language": "gsw",
       "script": null,
       "region": "LI",
@@ -9774,6 +9790,7 @@
     },
     {
       "id": "gu",
+      "aliases": [],
       "language": "gu",
       "script": null,
       "region": null,
@@ -9797,6 +9814,7 @@
     },
     {
       "id": "gu-IN",
+      "aliases": [],
       "language": "gu",
       "script": null,
       "region": "IN",
@@ -9820,6 +9838,7 @@
     },
     {
       "id": "guz",
+      "aliases": [],
       "language": "guz",
       "script": null,
       "region": null,
@@ -9843,6 +9862,7 @@
     },
     {
       "id": "guz-KE",
+      "aliases": [],
       "language": "guz",
       "script": null,
       "region": "KE",
@@ -9866,6 +9886,7 @@
     },
     {
       "id": "gv",
+      "aliases": [],
       "language": "gv",
       "script": null,
       "region": null,
@@ -9889,6 +9910,7 @@
     },
     {
       "id": "gv-IM",
+      "aliases": [],
       "language": "gv",
       "script": null,
       "region": "IM",
@@ -9912,6 +9934,7 @@
     },
     {
       "id": "ha",
+      "aliases": [],
       "language": "ha",
       "script": null,
       "region": null,
@@ -9935,6 +9958,7 @@
     },
     {
       "id": "ha-GH",
+      "aliases": [],
       "language": "ha",
       "script": null,
       "region": "GH",
@@ -9958,6 +9982,7 @@
     },
     {
       "id": "ha-NE",
+      "aliases": [],
       "language": "ha",
       "script": null,
       "region": "NE",
@@ -9981,6 +10006,7 @@
     },
     {
       "id": "ha-NG",
+      "aliases": [],
       "language": "ha",
       "script": null,
       "region": "NG",
@@ -10004,6 +10030,7 @@
     },
     {
       "id": "haw",
+      "aliases": [],
       "language": "haw",
       "script": null,
       "region": null,
@@ -10027,6 +10054,7 @@
     },
     {
       "id": "haw-US",
+      "aliases": [],
       "language": "haw",
       "script": null,
       "region": "US",
@@ -10050,6 +10078,7 @@
     },
     {
       "id": "he",
+      "aliases": [],
       "language": "he",
       "script": null,
       "region": null,
@@ -10073,6 +10102,7 @@
     },
     {
       "id": "he-IL",
+      "aliases": [],
       "language": "he",
       "script": null,
       "region": "IL",
@@ -10096,6 +10126,7 @@
     },
     {
       "id": "hi",
+      "aliases": [],
       "language": "hi",
       "script": null,
       "region": null,
@@ -10119,6 +10150,7 @@
     },
     {
       "id": "hi-IN",
+      "aliases": [],
       "language": "hi",
       "script": null,
       "region": "IN",
@@ -10142,6 +10174,7 @@
     },
     {
       "id": "hi-Latn",
+      "aliases": [],
       "language": "hi",
       "script": "Latn",
       "region": null,
@@ -10165,6 +10198,7 @@
     },
     {
       "id": "hi-Latn-IN",
+      "aliases": [],
       "language": "hi",
       "script": "Latn",
       "region": "IN",
@@ -10188,6 +10222,7 @@
     },
     {
       "id": "hr",
+      "aliases": [],
       "language": "hr",
       "script": null,
       "region": null,
@@ -10211,6 +10246,7 @@
     },
     {
       "id": "hr-BA",
+      "aliases": [],
       "language": "hr",
       "script": null,
       "region": "BA",
@@ -10234,6 +10270,7 @@
     },
     {
       "id": "hr-HR",
+      "aliases": [],
       "language": "hr",
       "script": null,
       "region": "HR",
@@ -10257,6 +10294,7 @@
     },
     {
       "id": "hsb",
+      "aliases": [],
       "language": "hsb",
       "script": null,
       "region": null,
@@ -10280,6 +10318,7 @@
     },
     {
       "id": "hsb-DE",
+      "aliases": [],
       "language": "hsb",
       "script": null,
       "region": "DE",
@@ -10303,6 +10342,7 @@
     },
     {
       "id": "hu",
+      "aliases": [],
       "language": "hu",
       "script": null,
       "region": null,
@@ -10326,6 +10366,7 @@
     },
     {
       "id": "hu-HU",
+      "aliases": [],
       "language": "hu",
       "script": null,
       "region": "HU",
@@ -10349,6 +10390,7 @@
     },
     {
       "id": "hy",
+      "aliases": [],
       "language": "hy",
       "script": null,
       "region": null,
@@ -10372,6 +10414,7 @@
     },
     {
       "id": "hy-AM",
+      "aliases": [],
       "language": "hy",
       "script": null,
       "region": "AM",
@@ -10395,6 +10438,7 @@
     },
     {
       "id": "ia",
+      "aliases": [],
       "language": "ia",
       "script": null,
       "region": null,
@@ -10418,6 +10462,7 @@
     },
     {
       "id": "ia-001",
+      "aliases": [],
       "language": "ia",
       "script": null,
       "region": "001",
@@ -10441,6 +10486,7 @@
     },
     {
       "id": "id",
+      "aliases": [],
       "language": "id",
       "script": null,
       "region": null,
@@ -10464,6 +10510,7 @@
     },
     {
       "id": "id-ID",
+      "aliases": [],
       "language": "id",
       "script": null,
       "region": "ID",
@@ -10487,6 +10534,7 @@
     },
     {
       "id": "ie",
+      "aliases": [],
       "language": "ie",
       "script": null,
       "region": null,
@@ -10510,6 +10558,7 @@
     },
     {
       "id": "ie-EE",
+      "aliases": [],
       "language": "ie",
       "script": null,
       "region": "EE",
@@ -10533,6 +10582,7 @@
     },
     {
       "id": "ig",
+      "aliases": [],
       "language": "ig",
       "script": null,
       "region": null,
@@ -10556,6 +10606,7 @@
     },
     {
       "id": "ig-NG",
+      "aliases": [],
       "language": "ig",
       "script": null,
       "region": "NG",
@@ -10579,6 +10630,7 @@
     },
     {
       "id": "ii",
+      "aliases": [],
       "language": "ii",
       "script": null,
       "region": null,
@@ -10602,6 +10654,7 @@
     },
     {
       "id": "ii-CN",
+      "aliases": [],
       "language": "ii",
       "script": null,
       "region": "CN",
@@ -10625,6 +10678,7 @@
     },
     {
       "id": "is",
+      "aliases": [],
       "language": "is",
       "script": null,
       "region": null,
@@ -10648,6 +10702,7 @@
     },
     {
       "id": "is-IS",
+      "aliases": [],
       "language": "is",
       "script": null,
       "region": "IS",
@@ -10671,6 +10726,7 @@
     },
     {
       "id": "it",
+      "aliases": [],
       "language": "it",
       "script": null,
       "region": null,
@@ -10694,6 +10750,7 @@
     },
     {
       "id": "it-CH",
+      "aliases": [],
       "language": "it",
       "script": null,
       "region": "CH",
@@ -10717,6 +10774,7 @@
     },
     {
       "id": "it-IT",
+      "aliases": [],
       "language": "it",
       "script": null,
       "region": "IT",
@@ -10740,6 +10798,7 @@
     },
     {
       "id": "it-SM",
+      "aliases": [],
       "language": "it",
       "script": null,
       "region": "SM",
@@ -10763,6 +10822,7 @@
     },
     {
       "id": "it-VA",
+      "aliases": [],
       "language": "it",
       "script": null,
       "region": "VA",
@@ -10786,6 +10846,7 @@
     },
     {
       "id": "ja",
+      "aliases": [],
       "language": "ja",
       "script": null,
       "region": null,
@@ -10809,6 +10870,7 @@
     },
     {
       "id": "ja-JP",
+      "aliases": [],
       "language": "ja",
       "script": null,
       "region": "JP",
@@ -10832,6 +10894,7 @@
     },
     {
       "id": "jgo",
+      "aliases": [],
       "language": "jgo",
       "script": null,
       "region": null,
@@ -10855,6 +10918,7 @@
     },
     {
       "id": "jgo-CM",
+      "aliases": [],
       "language": "jgo",
       "script": null,
       "region": "CM",
@@ -10878,6 +10942,7 @@
     },
     {
       "id": "jmc",
+      "aliases": [],
       "language": "jmc",
       "script": null,
       "region": null,
@@ -10901,6 +10966,7 @@
     },
     {
       "id": "jmc-TZ",
+      "aliases": [],
       "language": "jmc",
       "script": null,
       "region": "TZ",
@@ -10924,6 +10990,7 @@
     },
     {
       "id": "jv",
+      "aliases": [],
       "language": "jv",
       "script": null,
       "region": null,
@@ -10947,6 +11014,7 @@
     },
     {
       "id": "jv-ID",
+      "aliases": [],
       "language": "jv",
       "script": null,
       "region": "ID",
@@ -10970,6 +11038,7 @@
     },
     {
       "id": "ka",
+      "aliases": [],
       "language": "ka",
       "script": null,
       "region": null,
@@ -10993,6 +11062,7 @@
     },
     {
       "id": "ka-GE",
+      "aliases": [],
       "language": "ka",
       "script": null,
       "region": "GE",
@@ -11016,6 +11086,7 @@
     },
     {
       "id": "kab",
+      "aliases": [],
       "language": "kab",
       "script": null,
       "region": null,
@@ -11039,6 +11110,7 @@
     },
     {
       "id": "kab-DZ",
+      "aliases": [],
       "language": "kab",
       "script": null,
       "region": "DZ",
@@ -11062,6 +11134,7 @@
     },
     {
       "id": "kam",
+      "aliases": [],
       "language": "kam",
       "script": null,
       "region": null,
@@ -11085,6 +11158,7 @@
     },
     {
       "id": "kam-KE",
+      "aliases": [],
       "language": "kam",
       "script": null,
       "region": "KE",
@@ -11108,6 +11182,7 @@
     },
     {
       "id": "kde",
+      "aliases": [],
       "language": "kde",
       "script": null,
       "region": null,
@@ -11131,6 +11206,7 @@
     },
     {
       "id": "kde-TZ",
+      "aliases": [],
       "language": "kde",
       "script": null,
       "region": "TZ",
@@ -11154,6 +11230,7 @@
     },
     {
       "id": "kea",
+      "aliases": [],
       "language": "kea",
       "script": null,
       "region": null,
@@ -11177,6 +11254,7 @@
     },
     {
       "id": "kea-CV",
+      "aliases": [],
       "language": "kea",
       "script": null,
       "region": "CV",
@@ -11200,6 +11278,7 @@
     },
     {
       "id": "kgp",
+      "aliases": [],
       "language": "kgp",
       "script": null,
       "region": null,
@@ -11223,6 +11302,7 @@
     },
     {
       "id": "kgp-BR",
+      "aliases": [],
       "language": "kgp",
       "script": null,
       "region": "BR",
@@ -11246,6 +11326,7 @@
     },
     {
       "id": "khq",
+      "aliases": [],
       "language": "khq",
       "script": null,
       "region": null,
@@ -11269,6 +11350,7 @@
     },
     {
       "id": "khq-ML",
+      "aliases": [],
       "language": "khq",
       "script": null,
       "region": "ML",
@@ -11292,6 +11374,7 @@
     },
     {
       "id": "ki",
+      "aliases": [],
       "language": "ki",
       "script": null,
       "region": null,
@@ -11315,6 +11398,7 @@
     },
     {
       "id": "ki-KE",
+      "aliases": [],
       "language": "ki",
       "script": null,
       "region": "KE",
@@ -11338,6 +11422,7 @@
     },
     {
       "id": "kk",
+      "aliases": ["kk-Cyrl"],
       "language": "kk",
       "script": null,
       "region": null,
@@ -11361,6 +11446,7 @@
     },
     {
       "id": "kk-Arab",
+      "aliases": [],
       "language": "kk",
       "script": "Arab",
       "region": null,
@@ -11383,30 +11469,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "kk-Arab-CN",
-      "language": "kk",
-      "script": "Arab",
-      "region": "CN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Kazakh (Arabic, China)",
-        "native": "قازاق ءتىلى (اراب جازۋى، قىتاي)",
-        "languageEn": "Kazakh",
-        "regionEn": "China",
-        "scriptEn": "Arabic"
-      },
-      "likely": {"script": "Arab", "region": "CN", "tag": "kk-Arab-CN"},
-      "minimal": "kk-CN",
-      "parent": "kk-Arab",
-      "direction": "rtl",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "kk-CN",
+      "aliases": ["kk-Arab-CN"],
       "language": "kk",
       "script": null,
       "region": "CN",
@@ -11429,53 +11493,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "kk-Cyrl",
-      "language": "kk",
-      "script": "Cyrl",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Kazakh (Cyrillic)",
-        "native": "қазақ тілі (кирилл жазуы)",
-        "languageEn": "Kazakh",
-        "regionEn": null,
-        "scriptEn": "Cyrillic"
-      },
-      "likely": {"script": "Cyrl", "region": "KZ", "tag": "kk-Cyrl-KZ"},
-      "minimal": "kk",
-      "parent": "kk",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "kk-Cyrl-KZ",
-      "language": "kk",
-      "script": "Cyrl",
-      "region": "KZ",
-      "kind": "script-regional",
-      "names": {
-        "en": "Kazakh (Cyrillic, Kazakhstan)",
-        "native": "қазақ тілі (кирилл жазуы, Қазақстан)",
-        "languageEn": "Kazakh",
-        "regionEn": "Kazakhstan",
-        "scriptEn": "Cyrillic"
-      },
-      "likely": {"script": "Cyrl", "region": "KZ", "tag": "kk-Cyrl-KZ"},
-      "minimal": "kk",
-      "parent": "kk-Cyrl",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "kk-KZ",
+      "aliases": ["kk-Cyrl-KZ"],
       "language": "kk",
       "script": null,
       "region": "KZ",
@@ -11499,6 +11518,7 @@
     },
     {
       "id": "kkj",
+      "aliases": [],
       "language": "kkj",
       "script": null,
       "region": null,
@@ -11522,6 +11542,7 @@
     },
     {
       "id": "kkj-CM",
+      "aliases": [],
       "language": "kkj",
       "script": null,
       "region": "CM",
@@ -11545,6 +11566,7 @@
     },
     {
       "id": "kl",
+      "aliases": [],
       "language": "kl",
       "script": null,
       "region": null,
@@ -11568,6 +11590,7 @@
     },
     {
       "id": "kl-GL",
+      "aliases": [],
       "language": "kl",
       "script": null,
       "region": "GL",
@@ -11591,6 +11614,7 @@
     },
     {
       "id": "kln",
+      "aliases": [],
       "language": "kln",
       "script": null,
       "region": null,
@@ -11614,6 +11638,7 @@
     },
     {
       "id": "kln-KE",
+      "aliases": [],
       "language": "kln",
       "script": null,
       "region": "KE",
@@ -11637,6 +11662,7 @@
     },
     {
       "id": "km",
+      "aliases": [],
       "language": "km",
       "script": null,
       "region": null,
@@ -11660,6 +11686,7 @@
     },
     {
       "id": "km-KH",
+      "aliases": [],
       "language": "km",
       "script": null,
       "region": "KH",
@@ -11683,6 +11710,7 @@
     },
     {
       "id": "kn",
+      "aliases": [],
       "language": "kn",
       "script": null,
       "region": null,
@@ -11706,6 +11734,7 @@
     },
     {
       "id": "kn-IN",
+      "aliases": [],
       "language": "kn",
       "script": null,
       "region": "IN",
@@ -11729,6 +11758,7 @@
     },
     {
       "id": "ko",
+      "aliases": [],
       "language": "ko",
       "script": null,
       "region": null,
@@ -11752,6 +11782,7 @@
     },
     {
       "id": "ko-CN",
+      "aliases": [],
       "language": "ko",
       "script": null,
       "region": "CN",
@@ -11775,6 +11806,7 @@
     },
     {
       "id": "ko-KP",
+      "aliases": [],
       "language": "ko",
       "script": null,
       "region": "KP",
@@ -11798,6 +11830,7 @@
     },
     {
       "id": "ko-KR",
+      "aliases": [],
       "language": "ko",
       "script": null,
       "region": "KR",
@@ -11821,6 +11854,7 @@
     },
     {
       "id": "kok",
+      "aliases": ["kok-Deva"],
       "language": "kok",
       "script": null,
       "region": null,
@@ -11843,53 +11877,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "kok-Deva",
-      "language": "kok",
-      "script": "Deva",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Konkani (Devanagari)",
-        "native": "कोंकणी (देवनागरी)",
-        "languageEn": "Konkani",
-        "regionEn": null,
-        "scriptEn": "Devanagari"
-      },
-      "likely": {"script": "Deva", "region": "IN", "tag": "kok-Deva-IN"},
-      "minimal": "kok",
-      "parent": "kok",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "kok-Deva-IN",
-      "language": "kok",
-      "script": "Deva",
-      "region": "IN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Konkani (Devanagari, India)",
-        "native": "कोंकणी (देवनागरी, भारत)",
-        "languageEn": "Konkani",
-        "regionEn": "India",
-        "scriptEn": "Devanagari"
-      },
-      "likely": {"script": "Deva", "region": "IN", "tag": "kok-Deva-IN"},
-      "minimal": "kok",
-      "parent": "kok-Deva",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "kok-IN",
+      "aliases": ["kok-Deva-IN"],
       "language": "kok",
       "script": null,
       "region": "IN",
@@ -11913,6 +11902,7 @@
     },
     {
       "id": "kok-Latn",
+      "aliases": [],
       "language": "kok",
       "script": "Latn",
       "region": null,
@@ -11936,6 +11926,7 @@
     },
     {
       "id": "kok-Latn-IN",
+      "aliases": [],
       "language": "kok",
       "script": "Latn",
       "region": "IN",
@@ -11959,6 +11950,7 @@
     },
     {
       "id": "ks",
+      "aliases": ["ks-Arab"],
       "language": "ks",
       "script": null,
       "region": null,
@@ -11981,53 +11973,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "ks-Arab",
-      "language": "ks",
-      "script": "Arab",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Kashmiri (Arabic)",
-        "native": "کٲشُر (عربی)",
-        "languageEn": "Kashmiri",
-        "regionEn": null,
-        "scriptEn": "Arabic"
-      },
-      "likely": {"script": "Arab", "region": "IN", "tag": "ks-Arab-IN"},
-      "minimal": "ks",
-      "parent": "ks",
-      "direction": "rtl",
-      "numberingSystem": "arabext",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ks-Arab-IN",
-      "language": "ks",
-      "script": "Arab",
-      "region": "IN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Kashmiri (Arabic, India)",
-        "native": "کٲشُر (عربی, ہِندوستان)",
-        "languageEn": "Kashmiri",
-        "regionEn": "India",
-        "scriptEn": "Arabic"
-      },
-      "likely": {"script": "Arab", "region": "IN", "tag": "ks-Arab-IN"},
-      "minimal": "ks",
-      "parent": "ks-Arab",
-      "direction": "rtl",
-      "numberingSystem": "arabext",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "ks-Deva",
+      "aliases": [],
       "language": "ks",
       "script": "Deva",
       "region": null,
@@ -12051,6 +11998,7 @@
     },
     {
       "id": "ks-Deva-IN",
+      "aliases": [],
       "language": "ks",
       "script": "Deva",
       "region": "IN",
@@ -12074,6 +12022,7 @@
     },
     {
       "id": "ks-IN",
+      "aliases": ["ks-Arab-IN"],
       "language": "ks",
       "script": null,
       "region": "IN",
@@ -12097,6 +12046,7 @@
     },
     {
       "id": "ksb",
+      "aliases": [],
       "language": "ksb",
       "script": null,
       "region": null,
@@ -12120,6 +12070,7 @@
     },
     {
       "id": "ksb-TZ",
+      "aliases": [],
       "language": "ksb",
       "script": null,
       "region": "TZ",
@@ -12143,6 +12094,7 @@
     },
     {
       "id": "ksf",
+      "aliases": [],
       "language": "ksf",
       "script": null,
       "region": null,
@@ -12166,6 +12118,7 @@
     },
     {
       "id": "ksf-CM",
+      "aliases": [],
       "language": "ksf",
       "script": null,
       "region": "CM",
@@ -12189,6 +12142,7 @@
     },
     {
       "id": "ksh",
+      "aliases": [],
       "language": "ksh",
       "script": null,
       "region": null,
@@ -12212,6 +12166,7 @@
     },
     {
       "id": "ksh-DE",
+      "aliases": [],
       "language": "ksh",
       "script": null,
       "region": "DE",
@@ -12235,6 +12190,7 @@
     },
     {
       "id": "ku",
+      "aliases": ["ku-Latn"],
       "language": "ku",
       "script": null,
       "region": null,
@@ -12258,6 +12214,7 @@
     },
     {
       "id": "ku-IQ",
+      "aliases": [],
       "language": "ku",
       "script": null,
       "region": "IQ",
@@ -12280,30 +12237,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "ku-Latn",
-      "language": "ku",
-      "script": "Latn",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Kurdish (Latin)",
-        "native": "kurdî (kurmancî) (latînî)",
-        "languageEn": "Kurdish",
-        "regionEn": null,
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "TR", "tag": "ku-Latn-TR"},
-      "minimal": "ku",
-      "parent": "ku",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "ku-Latn-IQ",
+      "aliases": [],
       "language": "ku",
       "script": "Latn",
       "region": "IQ",
@@ -12326,53 +12261,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "ku-Latn-SY",
-      "language": "ku",
-      "script": "Latn",
-      "region": "SY",
-      "kind": "script-regional",
-      "names": {
-        "en": "Kurdish (Latin, Syria)",
-        "native": "kurdî (kurmancî) (latînî, Sûrîye)",
-        "languageEn": "Kurdish",
-        "regionEn": "Syria",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "SY", "tag": "ku-Latn-SY"},
-      "minimal": "ku-SY",
-      "parent": "ku-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "sat", "weekend": ["fri", "sat"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "ku-Latn-TR",
-      "language": "ku",
-      "script": "Latn",
-      "region": "TR",
-      "kind": "script-regional",
-      "names": {
-        "en": "Kurdish (Latin, Türkiye)",
-        "native": "kurdî (kurmancî) (latînî, Türkiye)",
-        "languageEn": "Kurdish",
-        "regionEn": "Türkiye",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "TR", "tag": "ku-Latn-TR"},
-      "minimal": "ku",
-      "parent": "ku-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "ku-SY",
+      "aliases": ["ku-Latn-SY"],
       "language": "ku",
       "script": null,
       "region": "SY",
@@ -12396,6 +12286,7 @@
     },
     {
       "id": "ku-TR",
+      "aliases": ["ku-Latn-TR"],
       "language": "ku",
       "script": null,
       "region": "TR",
@@ -12419,6 +12310,7 @@
     },
     {
       "id": "kw",
+      "aliases": [],
       "language": "kw",
       "script": null,
       "region": null,
@@ -12442,6 +12334,7 @@
     },
     {
       "id": "kw-GB",
+      "aliases": [],
       "language": "kw",
       "script": null,
       "region": "GB",
@@ -12465,6 +12358,7 @@
     },
     {
       "id": "kxv",
+      "aliases": ["kxv-Latn"],
       "language": "kxv",
       "script": null,
       "region": null,
@@ -12488,6 +12382,7 @@
     },
     {
       "id": "kxv-Deva",
+      "aliases": [],
       "language": "kxv",
       "script": "Deva",
       "region": null,
@@ -12511,6 +12406,7 @@
     },
     {
       "id": "kxv-Deva-IN",
+      "aliases": [],
       "language": "kxv",
       "script": "Deva",
       "region": "IN",
@@ -12534,6 +12430,7 @@
     },
     {
       "id": "kxv-IN",
+      "aliases": ["kxv-Latn-IN"],
       "language": "kxv",
       "script": null,
       "region": "IN",
@@ -12556,53 +12453,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "kxv-Latn",
-      "language": "kxv",
-      "script": "Latn",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Kuvi (Latin)",
-        "native": "kuvi (laṭin)",
-        "languageEn": "Kuvi",
-        "regionEn": null,
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "IN", "tag": "kxv-Latn-IN"},
-      "minimal": "kxv",
-      "parent": "kxv",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "kxv-Latn-IN",
-      "language": "kxv",
-      "script": "Latn",
-      "region": "IN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Kuvi (Latin, India)",
-        "native": "kuvi (laṭin, inḍiā)",
-        "languageEn": "Kuvi",
-        "regionEn": "India",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "IN", "tag": "kxv-Latn-IN"},
-      "minimal": "kxv",
-      "parent": "kxv-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "kxv-Orya",
+      "aliases": [],
       "language": "kxv",
       "script": "Orya",
       "region": null,
@@ -12626,6 +12478,7 @@
     },
     {
       "id": "kxv-Orya-IN",
+      "aliases": [],
       "language": "kxv",
       "script": "Orya",
       "region": "IN",
@@ -12649,6 +12502,7 @@
     },
     {
       "id": "kxv-Telu",
+      "aliases": [],
       "language": "kxv",
       "script": "Telu",
       "region": null,
@@ -12672,6 +12526,7 @@
     },
     {
       "id": "kxv-Telu-IN",
+      "aliases": [],
       "language": "kxv",
       "script": "Telu",
       "region": "IN",
@@ -12695,6 +12550,7 @@
     },
     {
       "id": "ky",
+      "aliases": [],
       "language": "ky",
       "script": null,
       "region": null,
@@ -12718,6 +12574,7 @@
     },
     {
       "id": "ky-KG",
+      "aliases": [],
       "language": "ky",
       "script": null,
       "region": "KG",
@@ -12741,6 +12598,7 @@
     },
     {
       "id": "lag",
+      "aliases": [],
       "language": "lag",
       "script": null,
       "region": null,
@@ -12764,6 +12622,7 @@
     },
     {
       "id": "lag-TZ",
+      "aliases": [],
       "language": "lag",
       "script": null,
       "region": "TZ",
@@ -12787,6 +12646,7 @@
     },
     {
       "id": "lb",
+      "aliases": [],
       "language": "lb",
       "script": null,
       "region": null,
@@ -12810,6 +12670,7 @@
     },
     {
       "id": "lb-LU",
+      "aliases": [],
       "language": "lb",
       "script": null,
       "region": "LU",
@@ -12833,6 +12694,7 @@
     },
     {
       "id": "lg",
+      "aliases": [],
       "language": "lg",
       "script": null,
       "region": null,
@@ -12856,6 +12718,7 @@
     },
     {
       "id": "lg-UG",
+      "aliases": [],
       "language": "lg",
       "script": null,
       "region": "UG",
@@ -12879,6 +12742,7 @@
     },
     {
       "id": "lij",
+      "aliases": [],
       "language": "lij",
       "script": null,
       "region": null,
@@ -12902,6 +12766,7 @@
     },
     {
       "id": "lij-IT",
+      "aliases": [],
       "language": "lij",
       "script": null,
       "region": "IT",
@@ -12925,6 +12790,7 @@
     },
     {
       "id": "lkt",
+      "aliases": [],
       "language": "lkt",
       "script": null,
       "region": null,
@@ -12948,6 +12814,7 @@
     },
     {
       "id": "lkt-US",
+      "aliases": [],
       "language": "lkt",
       "script": null,
       "region": "US",
@@ -12971,6 +12838,7 @@
     },
     {
       "id": "lmo",
+      "aliases": [],
       "language": "lmo",
       "script": null,
       "region": null,
@@ -12994,6 +12862,7 @@
     },
     {
       "id": "lmo-IT",
+      "aliases": [],
       "language": "lmo",
       "script": null,
       "region": "IT",
@@ -13017,6 +12886,7 @@
     },
     {
       "id": "ln",
+      "aliases": [],
       "language": "ln",
       "script": null,
       "region": null,
@@ -13040,6 +12910,7 @@
     },
     {
       "id": "ln-AO",
+      "aliases": [],
       "language": "ln",
       "script": null,
       "region": "AO",
@@ -13063,6 +12934,7 @@
     },
     {
       "id": "ln-CD",
+      "aliases": [],
       "language": "ln",
       "script": null,
       "region": "CD",
@@ -13086,6 +12958,7 @@
     },
     {
       "id": "ln-CF",
+      "aliases": [],
       "language": "ln",
       "script": null,
       "region": "CF",
@@ -13109,6 +12982,7 @@
     },
     {
       "id": "ln-CG",
+      "aliases": [],
       "language": "ln",
       "script": null,
       "region": "CG",
@@ -13132,6 +13006,7 @@
     },
     {
       "id": "lo",
+      "aliases": [],
       "language": "lo",
       "script": null,
       "region": null,
@@ -13155,6 +13030,7 @@
     },
     {
       "id": "lo-LA",
+      "aliases": [],
       "language": "lo",
       "script": null,
       "region": "LA",
@@ -13178,6 +13054,7 @@
     },
     {
       "id": "lrc",
+      "aliases": [],
       "language": "lrc",
       "script": null,
       "region": null,
@@ -13201,6 +13078,7 @@
     },
     {
       "id": "lrc-IQ",
+      "aliases": [],
       "language": "lrc",
       "script": null,
       "region": "IQ",
@@ -13224,6 +13102,7 @@
     },
     {
       "id": "lrc-IR",
+      "aliases": [],
       "language": "lrc",
       "script": null,
       "region": "IR",
@@ -13247,6 +13126,7 @@
     },
     {
       "id": "lt",
+      "aliases": [],
       "language": "lt",
       "script": null,
       "region": null,
@@ -13270,6 +13150,7 @@
     },
     {
       "id": "lt-LT",
+      "aliases": [],
       "language": "lt",
       "script": null,
       "region": "LT",
@@ -13293,6 +13174,7 @@
     },
     {
       "id": "lu",
+      "aliases": [],
       "language": "lu",
       "script": null,
       "region": null,
@@ -13316,6 +13198,7 @@
     },
     {
       "id": "lu-CD",
+      "aliases": [],
       "language": "lu",
       "script": null,
       "region": "CD",
@@ -13339,6 +13222,7 @@
     },
     {
       "id": "luo",
+      "aliases": [],
       "language": "luo",
       "script": null,
       "region": null,
@@ -13362,6 +13246,7 @@
     },
     {
       "id": "luo-KE",
+      "aliases": [],
       "language": "luo",
       "script": null,
       "region": "KE",
@@ -13385,6 +13270,7 @@
     },
     {
       "id": "luy",
+      "aliases": [],
       "language": "luy",
       "script": null,
       "region": null,
@@ -13408,6 +13294,7 @@
     },
     {
       "id": "luy-KE",
+      "aliases": [],
       "language": "luy",
       "script": null,
       "region": "KE",
@@ -13431,6 +13318,7 @@
     },
     {
       "id": "lv",
+      "aliases": [],
       "language": "lv",
       "script": null,
       "region": null,
@@ -13454,6 +13342,7 @@
     },
     {
       "id": "lv-LV",
+      "aliases": [],
       "language": "lv",
       "script": null,
       "region": "LV",
@@ -13477,6 +13366,7 @@
     },
     {
       "id": "mai",
+      "aliases": [],
       "language": "mai",
       "script": null,
       "region": null,
@@ -13500,6 +13390,7 @@
     },
     {
       "id": "mai-IN",
+      "aliases": [],
       "language": "mai",
       "script": null,
       "region": "IN",
@@ -13523,6 +13414,7 @@
     },
     {
       "id": "mas",
+      "aliases": [],
       "language": "mas",
       "script": null,
       "region": null,
@@ -13546,6 +13438,7 @@
     },
     {
       "id": "mas-KE",
+      "aliases": [],
       "language": "mas",
       "script": null,
       "region": "KE",
@@ -13569,6 +13462,7 @@
     },
     {
       "id": "mas-TZ",
+      "aliases": [],
       "language": "mas",
       "script": null,
       "region": "TZ",
@@ -13592,6 +13486,7 @@
     },
     {
       "id": "mer",
+      "aliases": [],
       "language": "mer",
       "script": null,
       "region": null,
@@ -13615,6 +13510,7 @@
     },
     {
       "id": "mer-KE",
+      "aliases": [],
       "language": "mer",
       "script": null,
       "region": "KE",
@@ -13638,6 +13534,7 @@
     },
     {
       "id": "mfe",
+      "aliases": [],
       "language": "mfe",
       "script": null,
       "region": null,
@@ -13661,6 +13558,7 @@
     },
     {
       "id": "mfe-MU",
+      "aliases": [],
       "language": "mfe",
       "script": null,
       "region": "MU",
@@ -13684,6 +13582,7 @@
     },
     {
       "id": "mg",
+      "aliases": [],
       "language": "mg",
       "script": null,
       "region": null,
@@ -13707,6 +13606,7 @@
     },
     {
       "id": "mg-MG",
+      "aliases": [],
       "language": "mg",
       "script": null,
       "region": "MG",
@@ -13730,6 +13630,7 @@
     },
     {
       "id": "mgh",
+      "aliases": [],
       "language": "mgh",
       "script": null,
       "region": null,
@@ -13753,6 +13654,7 @@
     },
     {
       "id": "mgh-MZ",
+      "aliases": [],
       "language": "mgh",
       "script": null,
       "region": "MZ",
@@ -13776,6 +13678,7 @@
     },
     {
       "id": "mgo",
+      "aliases": [],
       "language": "mgo",
       "script": null,
       "region": null,
@@ -13799,6 +13702,7 @@
     },
     {
       "id": "mgo-CM",
+      "aliases": [],
       "language": "mgo",
       "script": null,
       "region": "CM",
@@ -13822,6 +13726,7 @@
     },
     {
       "id": "mi",
+      "aliases": [],
       "language": "mi",
       "script": null,
       "region": null,
@@ -13845,6 +13750,7 @@
     },
     {
       "id": "mi-NZ",
+      "aliases": [],
       "language": "mi",
       "script": null,
       "region": "NZ",
@@ -13868,6 +13774,7 @@
     },
     {
       "id": "mk",
+      "aliases": [],
       "language": "mk",
       "script": null,
       "region": null,
@@ -13891,6 +13798,7 @@
     },
     {
       "id": "mk-MK",
+      "aliases": [],
       "language": "mk",
       "script": null,
       "region": "MK",
@@ -13914,6 +13822,7 @@
     },
     {
       "id": "ml",
+      "aliases": [],
       "language": "ml",
       "script": null,
       "region": null,
@@ -13937,6 +13846,7 @@
     },
     {
       "id": "ml-IN",
+      "aliases": [],
       "language": "ml",
       "script": null,
       "region": "IN",
@@ -13960,6 +13870,7 @@
     },
     {
       "id": "mn",
+      "aliases": [],
       "language": "mn",
       "script": null,
       "region": null,
@@ -13983,6 +13894,7 @@
     },
     {
       "id": "mn-MN",
+      "aliases": [],
       "language": "mn",
       "script": null,
       "region": "MN",
@@ -14006,6 +13918,7 @@
     },
     {
       "id": "mni",
+      "aliases": ["mni-Beng"],
       "language": "mni",
       "script": null,
       "region": null,
@@ -14028,53 +13941,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "mni-Beng",
-      "language": "mni",
-      "script": "Beng",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Manipuri (Bangla)",
-        "native": "মৈতৈলোন্ (বাংলা)",
-        "languageEn": "Manipuri",
-        "regionEn": null,
-        "scriptEn": "Bangla"
-      },
-      "likely": {"script": "Beng", "region": "IN", "tag": "mni-Beng-IN"},
-      "minimal": "mni",
-      "parent": "mni",
-      "direction": "ltr",
-      "numberingSystem": "beng",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "mni-Beng-IN",
-      "language": "mni",
-      "script": "Beng",
-      "region": "IN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Manipuri (Bangla, India)",
-        "native": "মৈতৈলোন্ (বাংলা, ইন্দিয়া)",
-        "languageEn": "Manipuri",
-        "regionEn": "India",
-        "scriptEn": "Bangla"
-      },
-      "likely": {"script": "Beng", "region": "IN", "tag": "mni-Beng-IN"},
-      "minimal": "mni",
-      "parent": "mni-Beng",
-      "direction": "ltr",
-      "numberingSystem": "beng",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "mni-IN",
+      "aliases": ["mni-Beng-IN"],
       "language": "mni",
       "script": null,
       "region": "IN",
@@ -14098,6 +13966,7 @@
     },
     {
       "id": "mr",
+      "aliases": [],
       "language": "mr",
       "script": null,
       "region": null,
@@ -14121,6 +13990,7 @@
     },
     {
       "id": "mr-IN",
+      "aliases": [],
       "language": "mr",
       "script": null,
       "region": "IN",
@@ -14144,6 +14014,7 @@
     },
     {
       "id": "ms",
+      "aliases": [],
       "language": "ms",
       "script": null,
       "region": null,
@@ -14167,6 +14038,7 @@
     },
     {
       "id": "ms-BN",
+      "aliases": [],
       "language": "ms",
       "script": null,
       "region": "BN",
@@ -14190,6 +14062,7 @@
     },
     {
       "id": "ms-ID",
+      "aliases": [],
       "language": "ms",
       "script": null,
       "region": "ID",
@@ -14213,6 +14086,7 @@
     },
     {
       "id": "ms-MY",
+      "aliases": [],
       "language": "ms",
       "script": null,
       "region": "MY",
@@ -14236,6 +14110,7 @@
     },
     {
       "id": "ms-SG",
+      "aliases": [],
       "language": "ms",
       "script": null,
       "region": "SG",
@@ -14259,6 +14134,7 @@
     },
     {
       "id": "mt",
+      "aliases": [],
       "language": "mt",
       "script": null,
       "region": null,
@@ -14282,6 +14158,7 @@
     },
     {
       "id": "mt-MT",
+      "aliases": [],
       "language": "mt",
       "script": null,
       "region": "MT",
@@ -14305,6 +14182,7 @@
     },
     {
       "id": "mua",
+      "aliases": [],
       "language": "mua",
       "script": null,
       "region": null,
@@ -14328,6 +14206,7 @@
     },
     {
       "id": "mua-CM",
+      "aliases": [],
       "language": "mua",
       "script": null,
       "region": "CM",
@@ -14351,6 +14230,7 @@
     },
     {
       "id": "my",
+      "aliases": [],
       "language": "my",
       "script": null,
       "region": null,
@@ -14374,6 +14254,7 @@
     },
     {
       "id": "my-MM",
+      "aliases": [],
       "language": "my",
       "script": null,
       "region": "MM",
@@ -14397,6 +14278,7 @@
     },
     {
       "id": "mzn",
+      "aliases": [],
       "language": "mzn",
       "script": null,
       "region": null,
@@ -14420,6 +14302,7 @@
     },
     {
       "id": "mzn-IR",
+      "aliases": [],
       "language": "mzn",
       "script": null,
       "region": "IR",
@@ -14443,6 +14326,7 @@
     },
     {
       "id": "naq",
+      "aliases": [],
       "language": "naq",
       "script": null,
       "region": null,
@@ -14466,6 +14350,7 @@
     },
     {
       "id": "naq-NA",
+      "aliases": [],
       "language": "naq",
       "script": null,
       "region": "NA",
@@ -14489,6 +14374,7 @@
     },
     {
       "id": "nb",
+      "aliases": [],
       "language": "nb",
       "script": null,
       "region": null,
@@ -14512,6 +14398,7 @@
     },
     {
       "id": "nd",
+      "aliases": [],
       "language": "nd",
       "script": null,
       "region": null,
@@ -14535,6 +14422,7 @@
     },
     {
       "id": "nd-ZW",
+      "aliases": [],
       "language": "nd",
       "script": null,
       "region": "ZW",
@@ -14558,6 +14446,7 @@
     },
     {
       "id": "nds",
+      "aliases": [],
       "language": "nds",
       "script": null,
       "region": null,
@@ -14581,6 +14470,7 @@
     },
     {
       "id": "nds-DE",
+      "aliases": [],
       "language": "nds",
       "script": null,
       "region": "DE",
@@ -14604,6 +14494,7 @@
     },
     {
       "id": "nds-NL",
+      "aliases": [],
       "language": "nds",
       "script": null,
       "region": "NL",
@@ -14627,6 +14518,7 @@
     },
     {
       "id": "ne",
+      "aliases": [],
       "language": "ne",
       "script": null,
       "region": null,
@@ -14650,6 +14542,7 @@
     },
     {
       "id": "ne-IN",
+      "aliases": [],
       "language": "ne",
       "script": null,
       "region": "IN",
@@ -14673,6 +14566,7 @@
     },
     {
       "id": "ne-NP",
+      "aliases": [],
       "language": "ne",
       "script": null,
       "region": "NP",
@@ -14696,6 +14590,7 @@
     },
     {
       "id": "nl",
+      "aliases": [],
       "language": "nl",
       "script": null,
       "region": null,
@@ -14719,6 +14614,7 @@
     },
     {
       "id": "nl-AW",
+      "aliases": [],
       "language": "nl",
       "script": null,
       "region": "AW",
@@ -14742,6 +14638,7 @@
     },
     {
       "id": "nl-BE",
+      "aliases": [],
       "language": "nl",
       "script": null,
       "region": "BE",
@@ -14765,6 +14662,7 @@
     },
     {
       "id": "nl-BQ",
+      "aliases": [],
       "language": "nl",
       "script": null,
       "region": "BQ",
@@ -14788,6 +14686,7 @@
     },
     {
       "id": "nl-CW",
+      "aliases": [],
       "language": "nl",
       "script": null,
       "region": "CW",
@@ -14811,6 +14710,7 @@
     },
     {
       "id": "nl-NL",
+      "aliases": [],
       "language": "nl",
       "script": null,
       "region": "NL",
@@ -14834,6 +14734,7 @@
     },
     {
       "id": "nl-SR",
+      "aliases": [],
       "language": "nl",
       "script": null,
       "region": "SR",
@@ -14857,6 +14758,7 @@
     },
     {
       "id": "nl-SX",
+      "aliases": [],
       "language": "nl",
       "script": null,
       "region": "SX",
@@ -14880,6 +14782,7 @@
     },
     {
       "id": "nmg",
+      "aliases": [],
       "language": "nmg",
       "script": null,
       "region": null,
@@ -14903,6 +14806,7 @@
     },
     {
       "id": "nmg-CM",
+      "aliases": [],
       "language": "nmg",
       "script": null,
       "region": "CM",
@@ -14926,6 +14830,7 @@
     },
     {
       "id": "nn",
+      "aliases": [],
       "language": "nn",
       "script": null,
       "region": null,
@@ -14949,6 +14854,7 @@
     },
     {
       "id": "nn-NO",
+      "aliases": [],
       "language": "nn",
       "script": null,
       "region": "NO",
@@ -14972,6 +14878,7 @@
     },
     {
       "id": "nnh",
+      "aliases": [],
       "language": "nnh",
       "script": null,
       "region": null,
@@ -14995,6 +14902,7 @@
     },
     {
       "id": "nnh-CM",
+      "aliases": [],
       "language": "nnh",
       "script": null,
       "region": "CM",
@@ -15018,6 +14926,7 @@
     },
     {
       "id": "no",
+      "aliases": [],
       "language": "no",
       "script": null,
       "region": null,
@@ -15041,6 +14950,7 @@
     },
     {
       "id": "no-NO",
+      "aliases": [],
       "language": "no",
       "script": null,
       "region": "NO",
@@ -15064,6 +14974,7 @@
     },
     {
       "id": "nqo",
+      "aliases": [],
       "language": "nqo",
       "script": null,
       "region": null,
@@ -15087,6 +14998,7 @@
     },
     {
       "id": "nqo-GN",
+      "aliases": [],
       "language": "nqo",
       "script": null,
       "region": "GN",
@@ -15110,6 +15022,7 @@
     },
     {
       "id": "nso",
+      "aliases": [],
       "language": "nso",
       "script": null,
       "region": null,
@@ -15133,6 +15046,7 @@
     },
     {
       "id": "nso-ZA",
+      "aliases": [],
       "language": "nso",
       "script": null,
       "region": "ZA",
@@ -15156,6 +15070,7 @@
     },
     {
       "id": "nus",
+      "aliases": [],
       "language": "nus",
       "script": null,
       "region": null,
@@ -15179,6 +15094,7 @@
     },
     {
       "id": "nus-SS",
+      "aliases": [],
       "language": "nus",
       "script": null,
       "region": "SS",
@@ -15202,6 +15118,7 @@
     },
     {
       "id": "nyn",
+      "aliases": [],
       "language": "nyn",
       "script": null,
       "region": null,
@@ -15225,6 +15142,7 @@
     },
     {
       "id": "nyn-UG",
+      "aliases": [],
       "language": "nyn",
       "script": null,
       "region": "UG",
@@ -15248,6 +15166,7 @@
     },
     {
       "id": "oc",
+      "aliases": [],
       "language": "oc",
       "script": null,
       "region": null,
@@ -15271,6 +15190,7 @@
     },
     {
       "id": "oc-ES",
+      "aliases": [],
       "language": "oc",
       "script": null,
       "region": "ES",
@@ -15294,6 +15214,7 @@
     },
     {
       "id": "oc-FR",
+      "aliases": [],
       "language": "oc",
       "script": null,
       "region": "FR",
@@ -15317,6 +15238,7 @@
     },
     {
       "id": "om",
+      "aliases": [],
       "language": "om",
       "script": null,
       "region": null,
@@ -15340,6 +15262,7 @@
     },
     {
       "id": "om-ET",
+      "aliases": [],
       "language": "om",
       "script": null,
       "region": "ET",
@@ -15363,6 +15286,7 @@
     },
     {
       "id": "om-KE",
+      "aliases": [],
       "language": "om",
       "script": null,
       "region": "KE",
@@ -15386,6 +15310,7 @@
     },
     {
       "id": "or",
+      "aliases": [],
       "language": "or",
       "script": null,
       "region": null,
@@ -15409,6 +15334,7 @@
     },
     {
       "id": "or-IN",
+      "aliases": [],
       "language": "or",
       "script": null,
       "region": "IN",
@@ -15432,6 +15358,7 @@
     },
     {
       "id": "os",
+      "aliases": [],
       "language": "os",
       "script": null,
       "region": null,
@@ -15455,6 +15382,7 @@
     },
     {
       "id": "os-GE",
+      "aliases": [],
       "language": "os",
       "script": null,
       "region": "GE",
@@ -15478,6 +15406,7 @@
     },
     {
       "id": "os-RU",
+      "aliases": [],
       "language": "os",
       "script": null,
       "region": "RU",
@@ -15501,6 +15430,7 @@
     },
     {
       "id": "pa",
+      "aliases": ["pa-Guru"],
       "language": "pa",
       "script": null,
       "region": null,
@@ -15524,6 +15454,7 @@
     },
     {
       "id": "pa-Arab",
+      "aliases": [],
       "language": "pa",
       "script": "Arab",
       "region": null,
@@ -15546,76 +15477,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "pa-Arab-PK",
-      "language": "pa",
-      "script": "Arab",
-      "region": "PK",
-      "kind": "script-regional",
-      "names": {
-        "en": "Punjabi (Arabic, Pakistan)",
-        "native": "پنجابی (عربی, پاکستان)",
-        "languageEn": "Punjabi",
-        "regionEn": "Pakistan",
-        "scriptEn": "Arabic"
-      },
-      "likely": {"script": "Arab", "region": "PK", "tag": "pa-Arab-PK"},
-      "minimal": "pa-PK",
-      "parent": "pa-Arab",
-      "direction": "rtl",
-      "numberingSystem": "arabext",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "pa-Guru",
-      "language": "pa",
-      "script": "Guru",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Punjabi (Gurmukhi)",
-        "native": "ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ)",
-        "languageEn": "Punjabi",
-        "regionEn": null,
-        "scriptEn": "Gurmukhi"
-      },
-      "likely": {"script": "Guru", "region": "IN", "tag": "pa-Guru-IN"},
-      "minimal": "pa",
-      "parent": "pa",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "pa-Guru-IN",
-      "language": "pa",
-      "script": "Guru",
-      "region": "IN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Punjabi (Gurmukhi, India)",
-        "native": "ਪੰਜਾਬੀ (ਗੁਰਮੁਖੀ, ਭਾਰਤ)",
-        "languageEn": "Punjabi",
-        "regionEn": "India",
-        "scriptEn": "Gurmukhi"
-      },
-      "likely": {"script": "Guru", "region": "IN", "tag": "pa-Guru-IN"},
-      "minimal": "pa",
-      "parent": "pa-Guru",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "pa-IN",
+      "aliases": ["pa-Guru-IN"],
       "language": "pa",
       "script": null,
       "region": "IN",
@@ -15639,6 +15502,7 @@
     },
     {
       "id": "pa-PK",
+      "aliases": ["pa-Arab-PK"],
       "language": "pa",
       "script": null,
       "region": "PK",
@@ -15662,6 +15526,7 @@
     },
     {
       "id": "pcm",
+      "aliases": [],
       "language": "pcm",
       "script": null,
       "region": null,
@@ -15685,6 +15550,7 @@
     },
     {
       "id": "pcm-NG",
+      "aliases": [],
       "language": "pcm",
       "script": null,
       "region": "NG",
@@ -15708,6 +15574,7 @@
     },
     {
       "id": "pl",
+      "aliases": [],
       "language": "pl",
       "script": null,
       "region": null,
@@ -15731,6 +15598,7 @@
     },
     {
       "id": "pl-PL",
+      "aliases": [],
       "language": "pl",
       "script": null,
       "region": "PL",
@@ -15754,6 +15622,7 @@
     },
     {
       "id": "pms",
+      "aliases": [],
       "language": "pms",
       "script": null,
       "region": null,
@@ -15777,6 +15646,7 @@
     },
     {
       "id": "pms-IT",
+      "aliases": [],
       "language": "pms",
       "script": null,
       "region": "IT",
@@ -15800,6 +15670,7 @@
     },
     {
       "id": "prg",
+      "aliases": [],
       "language": "prg",
       "script": null,
       "region": null,
@@ -15823,6 +15694,7 @@
     },
     {
       "id": "prg-PL",
+      "aliases": [],
       "language": "prg",
       "script": null,
       "region": "PL",
@@ -15846,6 +15718,7 @@
     },
     {
       "id": "ps",
+      "aliases": [],
       "language": "ps",
       "script": null,
       "region": null,
@@ -15869,6 +15742,7 @@
     },
     {
       "id": "ps-AF",
+      "aliases": [],
       "language": "ps",
       "script": null,
       "region": "AF",
@@ -15892,6 +15766,7 @@
     },
     {
       "id": "ps-PK",
+      "aliases": [],
       "language": "ps",
       "script": null,
       "region": "PK",
@@ -15915,6 +15790,7 @@
     },
     {
       "id": "pt",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": null,
@@ -15938,6 +15814,7 @@
     },
     {
       "id": "pt-AO",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "AO",
@@ -15961,6 +15838,7 @@
     },
     {
       "id": "pt-BR",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "BR",
@@ -15984,6 +15862,7 @@
     },
     {
       "id": "pt-CH",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "CH",
@@ -16007,6 +15886,7 @@
     },
     {
       "id": "pt-CV",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "CV",
@@ -16030,6 +15910,7 @@
     },
     {
       "id": "pt-GQ",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "GQ",
@@ -16053,6 +15934,7 @@
     },
     {
       "id": "pt-GW",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "GW",
@@ -16076,6 +15958,7 @@
     },
     {
       "id": "pt-LU",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "LU",
@@ -16099,6 +15982,7 @@
     },
     {
       "id": "pt-MO",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "MO",
@@ -16122,6 +16006,7 @@
     },
     {
       "id": "pt-MZ",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "MZ",
@@ -16145,6 +16030,7 @@
     },
     {
       "id": "pt-PT",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "PT",
@@ -16168,6 +16054,7 @@
     },
     {
       "id": "pt-ST",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "ST",
@@ -16191,6 +16078,7 @@
     },
     {
       "id": "pt-TL",
+      "aliases": [],
       "language": "pt",
       "script": null,
       "region": "TL",
@@ -16214,6 +16102,7 @@
     },
     {
       "id": "qu",
+      "aliases": [],
       "language": "qu",
       "script": null,
       "region": null,
@@ -16237,6 +16126,7 @@
     },
     {
       "id": "qu-BO",
+      "aliases": [],
       "language": "qu",
       "script": null,
       "region": "BO",
@@ -16260,6 +16150,7 @@
     },
     {
       "id": "qu-EC",
+      "aliases": [],
       "language": "qu",
       "script": null,
       "region": "EC",
@@ -16283,6 +16174,7 @@
     },
     {
       "id": "qu-PE",
+      "aliases": [],
       "language": "qu",
       "script": null,
       "region": "PE",
@@ -16306,6 +16198,7 @@
     },
     {
       "id": "raj",
+      "aliases": [],
       "language": "raj",
       "script": null,
       "region": null,
@@ -16329,6 +16222,7 @@
     },
     {
       "id": "raj-IN",
+      "aliases": [],
       "language": "raj",
       "script": null,
       "region": "IN",
@@ -16352,6 +16246,7 @@
     },
     {
       "id": "rm",
+      "aliases": [],
       "language": "rm",
       "script": null,
       "region": null,
@@ -16375,6 +16270,7 @@
     },
     {
       "id": "rm-CH",
+      "aliases": [],
       "language": "rm",
       "script": null,
       "region": "CH",
@@ -16398,6 +16294,7 @@
     },
     {
       "id": "rn",
+      "aliases": [],
       "language": "rn",
       "script": null,
       "region": null,
@@ -16421,6 +16318,7 @@
     },
     {
       "id": "rn-BI",
+      "aliases": [],
       "language": "rn",
       "script": null,
       "region": "BI",
@@ -16444,6 +16342,7 @@
     },
     {
       "id": "ro",
+      "aliases": [],
       "language": "ro",
       "script": null,
       "region": null,
@@ -16467,6 +16366,7 @@
     },
     {
       "id": "ro-MD",
+      "aliases": [],
       "language": "ro",
       "script": null,
       "region": "MD",
@@ -16490,6 +16390,7 @@
     },
     {
       "id": "ro-RO",
+      "aliases": [],
       "language": "ro",
       "script": null,
       "region": "RO",
@@ -16513,6 +16414,7 @@
     },
     {
       "id": "rof",
+      "aliases": [],
       "language": "rof",
       "script": null,
       "region": null,
@@ -16536,6 +16438,7 @@
     },
     {
       "id": "rof-TZ",
+      "aliases": [],
       "language": "rof",
       "script": null,
       "region": "TZ",
@@ -16559,6 +16462,7 @@
     },
     {
       "id": "ru",
+      "aliases": [],
       "language": "ru",
       "script": null,
       "region": null,
@@ -16582,6 +16486,7 @@
     },
     {
       "id": "ru-BY",
+      "aliases": [],
       "language": "ru",
       "script": null,
       "region": "BY",
@@ -16605,6 +16510,7 @@
     },
     {
       "id": "ru-KG",
+      "aliases": [],
       "language": "ru",
       "script": null,
       "region": "KG",
@@ -16628,6 +16534,7 @@
     },
     {
       "id": "ru-KZ",
+      "aliases": [],
       "language": "ru",
       "script": null,
       "region": "KZ",
@@ -16651,6 +16558,7 @@
     },
     {
       "id": "ru-MD",
+      "aliases": [],
       "language": "ru",
       "script": null,
       "region": "MD",
@@ -16674,6 +16582,7 @@
     },
     {
       "id": "ru-RU",
+      "aliases": [],
       "language": "ru",
       "script": null,
       "region": "RU",
@@ -16697,6 +16606,7 @@
     },
     {
       "id": "ru-UA",
+      "aliases": [],
       "language": "ru",
       "script": null,
       "region": "UA",
@@ -16720,6 +16630,7 @@
     },
     {
       "id": "rw",
+      "aliases": [],
       "language": "rw",
       "script": null,
       "region": null,
@@ -16743,6 +16654,7 @@
     },
     {
       "id": "rw-RW",
+      "aliases": [],
       "language": "rw",
       "script": null,
       "region": "RW",
@@ -16766,6 +16678,7 @@
     },
     {
       "id": "rwk",
+      "aliases": [],
       "language": "rwk",
       "script": null,
       "region": null,
@@ -16789,6 +16702,7 @@
     },
     {
       "id": "rwk-TZ",
+      "aliases": [],
       "language": "rwk",
       "script": null,
       "region": "TZ",
@@ -16812,6 +16726,7 @@
     },
     {
       "id": "sa",
+      "aliases": [],
       "language": "sa",
       "script": null,
       "region": null,
@@ -16835,6 +16750,7 @@
     },
     {
       "id": "sa-IN",
+      "aliases": [],
       "language": "sa",
       "script": null,
       "region": "IN",
@@ -16858,6 +16774,7 @@
     },
     {
       "id": "sah",
+      "aliases": [],
       "language": "sah",
       "script": null,
       "region": null,
@@ -16881,6 +16798,7 @@
     },
     {
       "id": "sah-RU",
+      "aliases": [],
       "language": "sah",
       "script": null,
       "region": "RU",
@@ -16904,6 +16822,7 @@
     },
     {
       "id": "saq",
+      "aliases": [],
       "language": "saq",
       "script": null,
       "region": null,
@@ -16927,6 +16846,7 @@
     },
     {
       "id": "saq-KE",
+      "aliases": [],
       "language": "saq",
       "script": null,
       "region": "KE",
@@ -16950,6 +16870,7 @@
     },
     {
       "id": "sat",
+      "aliases": ["sat-Olck"],
       "language": "sat",
       "script": null,
       "region": null,
@@ -16973,6 +16894,7 @@
     },
     {
       "id": "sat-IN",
+      "aliases": ["sat-Olck-IN"],
       "language": "sat",
       "script": null,
       "region": "IN",
@@ -16995,53 +16917,8 @@
       "plurals": ["one", "two", "other"]
     },
     {
-      "id": "sat-Olck",
-      "language": "sat",
-      "script": "Olck",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Santali (Ol Chiki)",
-        "native": "ᱥᱟᱱᱛᱟᱲᱤ (ᱚᱞ ᱪᱤᱠᱤ)",
-        "languageEn": "Santali",
-        "regionEn": null,
-        "scriptEn": "Ol Chiki"
-      },
-      "likely": {"script": "Olck", "region": "IN", "tag": "sat-Olck-IN"},
-      "minimal": "sat",
-      "parent": "sat",
-      "direction": "ltr",
-      "numberingSystem": "olck",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "two", "other"]
-    },
-    {
-      "id": "sat-Olck-IN",
-      "language": "sat",
-      "script": "Olck",
-      "region": "IN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Santali (Ol Chiki, India)",
-        "native": "ᱥᱟᱱᱛᱟᱲᱤ (ᱚᱞ ᱪᱤᱠᱤ, ᱤᱱᱰᱤᱭᱟ)",
-        "languageEn": "Santali",
-        "regionEn": "India",
-        "scriptEn": "Ol Chiki"
-      },
-      "likely": {"script": "Olck", "region": "IN", "tag": "sat-Olck-IN"},
-      "minimal": "sat",
-      "parent": "sat-Olck",
-      "direction": "ltr",
-      "numberingSystem": "olck",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "two", "other"]
-    },
-    {
       "id": "sbp",
+      "aliases": [],
       "language": "sbp",
       "script": null,
       "region": null,
@@ -17065,6 +16942,7 @@
     },
     {
       "id": "sbp-TZ",
+      "aliases": [],
       "language": "sbp",
       "script": null,
       "region": "TZ",
@@ -17088,6 +16966,7 @@
     },
     {
       "id": "sc",
+      "aliases": [],
       "language": "sc",
       "script": null,
       "region": null,
@@ -17111,6 +16990,7 @@
     },
     {
       "id": "sc-IT",
+      "aliases": [],
       "language": "sc",
       "script": null,
       "region": "IT",
@@ -17134,6 +17014,7 @@
     },
     {
       "id": "scn",
+      "aliases": [],
       "language": "scn",
       "script": null,
       "region": null,
@@ -17157,6 +17038,7 @@
     },
     {
       "id": "scn-IT",
+      "aliases": [],
       "language": "scn",
       "script": null,
       "region": "IT",
@@ -17180,6 +17062,7 @@
     },
     {
       "id": "sd",
+      "aliases": ["sd-Arab"],
       "language": "sd",
       "script": null,
       "region": null,
@@ -17202,53 +17085,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "sd-Arab",
-      "language": "sd",
-      "script": "Arab",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Sindhi (Arabic)",
-        "native": "سنڌي (عربي)",
-        "languageEn": "Sindhi",
-        "regionEn": null,
-        "scriptEn": "Arabic"
-      },
-      "likely": {"script": "Arab", "region": "PK", "tag": "sd-Arab-PK"},
-      "minimal": "sd",
-      "parent": "sd",
-      "direction": "rtl",
-      "numberingSystem": "arab",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "sd-Arab-PK",
-      "language": "sd",
-      "script": "Arab",
-      "region": "PK",
-      "kind": "script-regional",
-      "names": {
-        "en": "Sindhi (Arabic, Pakistan)",
-        "native": "سنڌي (عربي, پاڪستان)",
-        "languageEn": "Sindhi",
-        "regionEn": "Pakistan",
-        "scriptEn": "Arabic"
-      },
-      "likely": {"script": "Arab", "region": "PK", "tag": "sd-Arab-PK"},
-      "minimal": "sd",
-      "parent": "sd-Arab",
-      "direction": "rtl",
-      "numberingSystem": "arab",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "sd-Deva",
+      "aliases": [],
       "language": "sd",
       "script": "Deva",
       "region": null,
@@ -17271,30 +17109,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "sd-Deva-IN",
-      "language": "sd",
-      "script": "Deva",
-      "region": "IN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Sindhi (Devanagari, India)",
-        "native": "सिन्धी (देवनागिरी, भारत)",
-        "languageEn": "Sindhi",
-        "regionEn": "India",
-        "scriptEn": "Devanagari"
-      },
-      "likely": {"script": "Deva", "region": "IN", "tag": "sd-Deva-IN"},
-      "minimal": "sd-IN",
-      "parent": "sd-Deva",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "sd-IN",
+      "aliases": ["sd-Deva-IN"],
       "language": "sd",
       "script": null,
       "region": "IN",
@@ -17318,6 +17134,7 @@
     },
     {
       "id": "sd-PK",
+      "aliases": ["sd-Arab-PK"],
       "language": "sd",
       "script": null,
       "region": "PK",
@@ -17341,6 +17158,7 @@
     },
     {
       "id": "se",
+      "aliases": [],
       "language": "se",
       "script": null,
       "region": null,
@@ -17364,6 +17182,7 @@
     },
     {
       "id": "se-FI",
+      "aliases": [],
       "language": "se",
       "script": null,
       "region": "FI",
@@ -17387,6 +17206,7 @@
     },
     {
       "id": "se-NO",
+      "aliases": [],
       "language": "se",
       "script": null,
       "region": "NO",
@@ -17410,6 +17230,7 @@
     },
     {
       "id": "se-SE",
+      "aliases": [],
       "language": "se",
       "script": null,
       "region": "SE",
@@ -17433,6 +17254,7 @@
     },
     {
       "id": "seh",
+      "aliases": [],
       "language": "seh",
       "script": null,
       "region": null,
@@ -17456,6 +17278,7 @@
     },
     {
       "id": "seh-MZ",
+      "aliases": [],
       "language": "seh",
       "script": null,
       "region": "MZ",
@@ -17479,6 +17302,7 @@
     },
     {
       "id": "ses",
+      "aliases": [],
       "language": "ses",
       "script": null,
       "region": null,
@@ -17502,6 +17326,7 @@
     },
     {
       "id": "ses-ML",
+      "aliases": [],
       "language": "ses",
       "script": null,
       "region": "ML",
@@ -17525,6 +17350,7 @@
     },
     {
       "id": "sg",
+      "aliases": [],
       "language": "sg",
       "script": null,
       "region": null,
@@ -17548,6 +17374,7 @@
     },
     {
       "id": "sg-CF",
+      "aliases": [],
       "language": "sg",
       "script": null,
       "region": "CF",
@@ -17571,6 +17398,7 @@
     },
     {
       "id": "shi",
+      "aliases": ["shi-Tfng"],
       "language": "shi",
       "script": null,
       "region": null,
@@ -17594,6 +17422,7 @@
     },
     {
       "id": "shi-Latn",
+      "aliases": [],
       "language": "shi",
       "script": "Latn",
       "region": null,
@@ -17617,6 +17446,7 @@
     },
     {
       "id": "shi-Latn-MA",
+      "aliases": [],
       "language": "shi",
       "script": "Latn",
       "region": "MA",
@@ -17640,6 +17470,7 @@
     },
     {
       "id": "shi-MA",
+      "aliases": ["shi-Tfng-MA"],
       "language": "shi",
       "script": null,
       "region": "MA",
@@ -17662,53 +17493,8 @@
       "plurals": ["one", "few", "other"]
     },
     {
-      "id": "shi-Tfng",
-      "language": "shi",
-      "script": "Tfng",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Tachelhit (Tifinagh)",
-        "native": null,
-        "languageEn": "Tachelhit",
-        "regionEn": null,
-        "scriptEn": "Tifinagh"
-      },
-      "likely": {"script": "Tfng", "region": "MA", "tag": "shi-Tfng-MA"},
-      "minimal": "shi",
-      "parent": "shi",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "few", "other"]
-    },
-    {
-      "id": "shi-Tfng-MA",
-      "language": "shi",
-      "script": "Tfng",
-      "region": "MA",
-      "kind": "script-regional",
-      "names": {
-        "en": "Tachelhit (Tifinagh, Morocco)",
-        "native": null,
-        "languageEn": "Tachelhit",
-        "regionEn": "Morocco",
-        "scriptEn": "Tifinagh"
-      },
-      "likely": {"script": "Tfng", "region": "MA", "tag": "shi-Tfng-MA"},
-      "minimal": "shi",
-      "parent": "shi-Tfng",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "few", "other"]
-    },
-    {
       "id": "shn",
+      "aliases": [],
       "language": "shn",
       "script": null,
       "region": null,
@@ -17732,6 +17518,7 @@
     },
     {
       "id": "shn-MM",
+      "aliases": [],
       "language": "shn",
       "script": null,
       "region": "MM",
@@ -17755,6 +17542,7 @@
     },
     {
       "id": "shn-TH",
+      "aliases": [],
       "language": "shn",
       "script": null,
       "region": "TH",
@@ -17778,6 +17566,7 @@
     },
     {
       "id": "si",
+      "aliases": [],
       "language": "si",
       "script": null,
       "region": null,
@@ -17801,6 +17590,7 @@
     },
     {
       "id": "si-LK",
+      "aliases": [],
       "language": "si",
       "script": null,
       "region": "LK",
@@ -17824,6 +17614,7 @@
     },
     {
       "id": "sk",
+      "aliases": [],
       "language": "sk",
       "script": null,
       "region": null,
@@ -17847,6 +17638,7 @@
     },
     {
       "id": "sk-SK",
+      "aliases": [],
       "language": "sk",
       "script": null,
       "region": "SK",
@@ -17870,6 +17662,7 @@
     },
     {
       "id": "sl",
+      "aliases": [],
       "language": "sl",
       "script": null,
       "region": null,
@@ -17893,6 +17686,7 @@
     },
     {
       "id": "sl-SI",
+      "aliases": [],
       "language": "sl",
       "script": null,
       "region": "SI",
@@ -17916,6 +17710,7 @@
     },
     {
       "id": "smn",
+      "aliases": [],
       "language": "smn",
       "script": null,
       "region": null,
@@ -17939,6 +17734,7 @@
     },
     {
       "id": "smn-FI",
+      "aliases": [],
       "language": "smn",
       "script": null,
       "region": "FI",
@@ -17962,6 +17758,7 @@
     },
     {
       "id": "sn",
+      "aliases": [],
       "language": "sn",
       "script": null,
       "region": null,
@@ -17985,6 +17782,7 @@
     },
     {
       "id": "sn-ZW",
+      "aliases": [],
       "language": "sn",
       "script": null,
       "region": "ZW",
@@ -18008,6 +17806,7 @@
     },
     {
       "id": "so",
+      "aliases": [],
       "language": "so",
       "script": null,
       "region": null,
@@ -18031,6 +17830,7 @@
     },
     {
       "id": "so-DJ",
+      "aliases": [],
       "language": "so",
       "script": null,
       "region": "DJ",
@@ -18054,6 +17854,7 @@
     },
     {
       "id": "so-ET",
+      "aliases": [],
       "language": "so",
       "script": null,
       "region": "ET",
@@ -18077,6 +17878,7 @@
     },
     {
       "id": "so-KE",
+      "aliases": [],
       "language": "so",
       "script": null,
       "region": "KE",
@@ -18100,6 +17902,7 @@
     },
     {
       "id": "so-SO",
+      "aliases": [],
       "language": "so",
       "script": null,
       "region": "SO",
@@ -18123,6 +17926,7 @@
     },
     {
       "id": "sq",
+      "aliases": [],
       "language": "sq",
       "script": null,
       "region": null,
@@ -18146,6 +17950,7 @@
     },
     {
       "id": "sq-AL",
+      "aliases": [],
       "language": "sq",
       "script": null,
       "region": "AL",
@@ -18169,6 +17974,7 @@
     },
     {
       "id": "sq-MK",
+      "aliases": [],
       "language": "sq",
       "script": null,
       "region": "MK",
@@ -18192,6 +17998,7 @@
     },
     {
       "id": "sq-XK",
+      "aliases": [],
       "language": "sq",
       "script": null,
       "region": "XK",
@@ -18215,6 +18022,7 @@
     },
     {
       "id": "sr",
+      "aliases": ["sr-Cyrl"],
       "language": "sr",
       "script": null,
       "region": null,
@@ -18238,6 +18046,7 @@
     },
     {
       "id": "sr-BA",
+      "aliases": ["sr-Cyrl-BA"],
       "language": "sr",
       "script": null,
       "region": "BA",
@@ -18260,53 +18069,8 @@
       "plurals": ["one", "few", "other"]
     },
     {
-      "id": "sr-Cyrl",
-      "language": "sr",
-      "script": "Cyrl",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Serbian (Cyrillic)",
-        "native": "српски (ћирилица)",
-        "languageEn": "Serbian",
-        "regionEn": null,
-        "scriptEn": "Cyrillic"
-      },
-      "likely": {"script": "Cyrl", "region": "RS", "tag": "sr-Cyrl-RS"},
-      "minimal": "sr",
-      "parent": "sr",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "few", "other"]
-    },
-    {
-      "id": "sr-Cyrl-BA",
-      "language": "sr",
-      "script": "Cyrl",
-      "region": "BA",
-      "kind": "script-regional",
-      "names": {
-        "en": "Serbian (Cyrillic, Bosnia & Herzegovina)",
-        "native": "српски (ћирилица, Босна и Херцеговина)",
-        "languageEn": "Serbian",
-        "regionEn": "Bosnia & Herzegovina",
-        "scriptEn": "Cyrillic"
-      },
-      "likely": {"script": "Cyrl", "region": "BA", "tag": "sr-Cyrl-BA"},
-      "minimal": "sr-BA",
-      "parent": "sr-Cyrl",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "few", "other"]
-    },
-    {
       "id": "sr-Cyrl-ME",
+      "aliases": [],
       "language": "sr",
       "script": "Cyrl",
       "region": "ME",
@@ -18329,53 +18093,8 @@
       "plurals": ["one", "few", "other"]
     },
     {
-      "id": "sr-Cyrl-RS",
-      "language": "sr",
-      "script": "Cyrl",
-      "region": "RS",
-      "kind": "script-regional",
-      "names": {
-        "en": "Serbian (Cyrillic, Serbia)",
-        "native": "српски (ћирилица, Србија)",
-        "languageEn": "Serbian",
-        "regionEn": "Serbia",
-        "scriptEn": "Cyrillic"
-      },
-      "likely": {"script": "Cyrl", "region": "RS", "tag": "sr-Cyrl-RS"},
-      "minimal": "sr",
-      "parent": "sr-Cyrl",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "few", "other"]
-    },
-    {
-      "id": "sr-Cyrl-XK",
-      "language": "sr",
-      "script": "Cyrl",
-      "region": "XK",
-      "kind": "script-regional",
-      "names": {
-        "en": "Serbian (Cyrillic, Kosovo)",
-        "native": "српски (ћирилица, Косово)",
-        "languageEn": "Serbian",
-        "regionEn": "Kosovo",
-        "scriptEn": "Cyrillic"
-      },
-      "likely": {"script": "Cyrl", "region": "XK", "tag": "sr-Cyrl-XK"},
-      "minimal": "sr-XK",
-      "parent": "sr-Cyrl",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "few", "other"]
-    },
-    {
       "id": "sr-Latn",
+      "aliases": [],
       "language": "sr",
       "script": "Latn",
       "region": null,
@@ -18399,6 +18118,7 @@
     },
     {
       "id": "sr-Latn-BA",
+      "aliases": [],
       "language": "sr",
       "script": "Latn",
       "region": "BA",
@@ -18421,30 +18141,8 @@
       "plurals": ["one", "few", "other"]
     },
     {
-      "id": "sr-Latn-ME",
-      "language": "sr",
-      "script": "Latn",
-      "region": "ME",
-      "kind": "script-regional",
-      "names": {
-        "en": "Serbian (Latin, Montenegro)",
-        "native": "srpski (latinica, Crna Gora)",
-        "languageEn": "Serbian",
-        "regionEn": "Montenegro",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "ME", "tag": "sr-Latn-ME"},
-      "minimal": "sr-ME",
-      "parent": "sr-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "few", "other"]
-    },
-    {
       "id": "sr-Latn-RS",
+      "aliases": [],
       "language": "sr",
       "script": "Latn",
       "region": "RS",
@@ -18468,6 +18166,7 @@
     },
     {
       "id": "sr-Latn-XK",
+      "aliases": [],
       "language": "sr",
       "script": "Latn",
       "region": "XK",
@@ -18491,6 +18190,7 @@
     },
     {
       "id": "sr-ME",
+      "aliases": ["sr-Latn-ME"],
       "language": "sr",
       "script": null,
       "region": "ME",
@@ -18514,6 +18214,7 @@
     },
     {
       "id": "sr-RS",
+      "aliases": ["sr-Cyrl-RS"],
       "language": "sr",
       "script": null,
       "region": "RS",
@@ -18537,6 +18238,7 @@
     },
     {
       "id": "sr-XK",
+      "aliases": ["sr-Cyrl-XK"],
       "language": "sr",
       "script": null,
       "region": "XK",
@@ -18560,6 +18262,7 @@
     },
     {
       "id": "st",
+      "aliases": [],
       "language": "st",
       "script": null,
       "region": null,
@@ -18583,6 +18286,7 @@
     },
     {
       "id": "st-LS",
+      "aliases": [],
       "language": "st",
       "script": null,
       "region": "LS",
@@ -18606,6 +18310,7 @@
     },
     {
       "id": "st-ZA",
+      "aliases": [],
       "language": "st",
       "script": null,
       "region": "ZA",
@@ -18629,6 +18334,7 @@
     },
     {
       "id": "su",
+      "aliases": ["su-Latn"],
       "language": "su",
       "script": null,
       "region": null,
@@ -18652,6 +18358,7 @@
     },
     {
       "id": "su-ID",
+      "aliases": ["su-Latn-ID"],
       "language": "su",
       "script": null,
       "region": "ID",
@@ -18674,53 +18381,8 @@
       "plurals": ["other"]
     },
     {
-      "id": "su-Latn",
-      "language": "su",
-      "script": "Latn",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Sundanese (Latin)",
-        "native": "Basa Sunda (Latin)",
-        "languageEn": "Sundanese",
-        "regionEn": null,
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "ID", "tag": "su-Latn-ID"},
-      "minimal": "su",
-      "parent": "su",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
-      "id": "su-Latn-ID",
-      "language": "su",
-      "script": "Latn",
-      "region": "ID",
-      "kind": "script-regional",
-      "names": {
-        "en": "Sundanese (Latin, Indonesia)",
-        "native": "Basa Sunda (Latin, Indonesia)",
-        "languageEn": "Sundanese",
-        "regionEn": "Indonesia",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "ID", "tag": "su-Latn-ID"},
-      "minimal": "su",
-      "parent": "su-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
       "id": "sv",
+      "aliases": [],
       "language": "sv",
       "script": null,
       "region": null,
@@ -18744,6 +18406,7 @@
     },
     {
       "id": "sv-AX",
+      "aliases": [],
       "language": "sv",
       "script": null,
       "region": "AX",
@@ -18767,6 +18430,7 @@
     },
     {
       "id": "sv-FI",
+      "aliases": [],
       "language": "sv",
       "script": null,
       "region": "FI",
@@ -18790,6 +18454,7 @@
     },
     {
       "id": "sv-SE",
+      "aliases": [],
       "language": "sv",
       "script": null,
       "region": "SE",
@@ -18813,6 +18478,7 @@
     },
     {
       "id": "sw",
+      "aliases": [],
       "language": "sw",
       "script": null,
       "region": null,
@@ -18836,6 +18502,7 @@
     },
     {
       "id": "sw-CD",
+      "aliases": [],
       "language": "sw",
       "script": null,
       "region": "CD",
@@ -18859,6 +18526,7 @@
     },
     {
       "id": "sw-KE",
+      "aliases": [],
       "language": "sw",
       "script": null,
       "region": "KE",
@@ -18882,6 +18550,7 @@
     },
     {
       "id": "sw-TZ",
+      "aliases": [],
       "language": "sw",
       "script": null,
       "region": "TZ",
@@ -18905,6 +18574,7 @@
     },
     {
       "id": "sw-UG",
+      "aliases": [],
       "language": "sw",
       "script": null,
       "region": "UG",
@@ -18928,6 +18598,7 @@
     },
     {
       "id": "syr",
+      "aliases": [],
       "language": "syr",
       "script": null,
       "region": null,
@@ -18951,6 +18622,7 @@
     },
     {
       "id": "syr-IQ",
+      "aliases": [],
       "language": "syr",
       "script": null,
       "region": "IQ",
@@ -18974,6 +18646,7 @@
     },
     {
       "id": "syr-SY",
+      "aliases": [],
       "language": "syr",
       "script": null,
       "region": "SY",
@@ -18997,6 +18670,7 @@
     },
     {
       "id": "szl",
+      "aliases": [],
       "language": "szl",
       "script": null,
       "region": null,
@@ -19020,6 +18694,7 @@
     },
     {
       "id": "szl-PL",
+      "aliases": [],
       "language": "szl",
       "script": null,
       "region": "PL",
@@ -19043,6 +18718,7 @@
     },
     {
       "id": "ta",
+      "aliases": [],
       "language": "ta",
       "script": null,
       "region": null,
@@ -19066,6 +18742,7 @@
     },
     {
       "id": "ta-IN",
+      "aliases": [],
       "language": "ta",
       "script": null,
       "region": "IN",
@@ -19089,6 +18766,7 @@
     },
     {
       "id": "ta-LK",
+      "aliases": [],
       "language": "ta",
       "script": null,
       "region": "LK",
@@ -19112,6 +18790,7 @@
     },
     {
       "id": "ta-MY",
+      "aliases": [],
       "language": "ta",
       "script": null,
       "region": "MY",
@@ -19135,6 +18814,7 @@
     },
     {
       "id": "ta-SG",
+      "aliases": [],
       "language": "ta",
       "script": null,
       "region": "SG",
@@ -19158,6 +18838,7 @@
     },
     {
       "id": "te",
+      "aliases": [],
       "language": "te",
       "script": null,
       "region": null,
@@ -19181,6 +18862,7 @@
     },
     {
       "id": "te-IN",
+      "aliases": [],
       "language": "te",
       "script": null,
       "region": "IN",
@@ -19204,6 +18886,7 @@
     },
     {
       "id": "teo",
+      "aliases": [],
       "language": "teo",
       "script": null,
       "region": null,
@@ -19227,6 +18910,7 @@
     },
     {
       "id": "teo-KE",
+      "aliases": [],
       "language": "teo",
       "script": null,
       "region": "KE",
@@ -19250,6 +18934,7 @@
     },
     {
       "id": "teo-UG",
+      "aliases": [],
       "language": "teo",
       "script": null,
       "region": "UG",
@@ -19273,6 +18958,7 @@
     },
     {
       "id": "tg",
+      "aliases": [],
       "language": "tg",
       "script": null,
       "region": null,
@@ -19296,6 +18982,7 @@
     },
     {
       "id": "tg-TJ",
+      "aliases": [],
       "language": "tg",
       "script": null,
       "region": "TJ",
@@ -19319,6 +19006,7 @@
     },
     {
       "id": "th",
+      "aliases": [],
       "language": "th",
       "script": null,
       "region": null,
@@ -19342,6 +19030,7 @@
     },
     {
       "id": "th-TH",
+      "aliases": [],
       "language": "th",
       "script": null,
       "region": "TH",
@@ -19365,6 +19054,7 @@
     },
     {
       "id": "ti",
+      "aliases": [],
       "language": "ti",
       "script": null,
       "region": null,
@@ -19388,6 +19078,7 @@
     },
     {
       "id": "ti-ER",
+      "aliases": [],
       "language": "ti",
       "script": null,
       "region": "ER",
@@ -19411,6 +19102,7 @@
     },
     {
       "id": "ti-ET",
+      "aliases": [],
       "language": "ti",
       "script": null,
       "region": "ET",
@@ -19434,6 +19126,7 @@
     },
     {
       "id": "tk",
+      "aliases": [],
       "language": "tk",
       "script": null,
       "region": null,
@@ -19457,6 +19150,7 @@
     },
     {
       "id": "tk-TM",
+      "aliases": [],
       "language": "tk",
       "script": null,
       "region": "TM",
@@ -19480,6 +19174,7 @@
     },
     {
       "id": "tn",
+      "aliases": [],
       "language": "tn",
       "script": null,
       "region": null,
@@ -19503,6 +19198,7 @@
     },
     {
       "id": "tn-BW",
+      "aliases": [],
       "language": "tn",
       "script": null,
       "region": "BW",
@@ -19526,6 +19222,7 @@
     },
     {
       "id": "tn-ZA",
+      "aliases": [],
       "language": "tn",
       "script": null,
       "region": "ZA",
@@ -19549,6 +19246,7 @@
     },
     {
       "id": "to",
+      "aliases": [],
       "language": "to",
       "script": null,
       "region": null,
@@ -19572,6 +19270,7 @@
     },
     {
       "id": "to-TO",
+      "aliases": [],
       "language": "to",
       "script": null,
       "region": "TO",
@@ -19595,6 +19294,7 @@
     },
     {
       "id": "tok",
+      "aliases": [],
       "language": "tok",
       "script": null,
       "region": null,
@@ -19618,6 +19318,7 @@
     },
     {
       "id": "tok-001",
+      "aliases": [],
       "language": "tok",
       "script": null,
       "region": "001",
@@ -19641,6 +19342,7 @@
     },
     {
       "id": "tr",
+      "aliases": [],
       "language": "tr",
       "script": null,
       "region": null,
@@ -19664,6 +19366,7 @@
     },
     {
       "id": "tr-CY",
+      "aliases": [],
       "language": "tr",
       "script": null,
       "region": "CY",
@@ -19687,6 +19390,7 @@
     },
     {
       "id": "tr-TR",
+      "aliases": [],
       "language": "tr",
       "script": null,
       "region": "TR",
@@ -19710,6 +19414,7 @@
     },
     {
       "id": "tt",
+      "aliases": [],
       "language": "tt",
       "script": null,
       "region": null,
@@ -19733,6 +19438,7 @@
     },
     {
       "id": "tt-RU",
+      "aliases": [],
       "language": "tt",
       "script": null,
       "region": "RU",
@@ -19756,6 +19462,7 @@
     },
     {
       "id": "twq",
+      "aliases": [],
       "language": "twq",
       "script": null,
       "region": null,
@@ -19779,6 +19486,7 @@
     },
     {
       "id": "twq-NE",
+      "aliases": [],
       "language": "twq",
       "script": null,
       "region": "NE",
@@ -19802,6 +19510,7 @@
     },
     {
       "id": "tyv",
+      "aliases": [],
       "language": "tyv",
       "script": null,
       "region": null,
@@ -19825,6 +19534,7 @@
     },
     {
       "id": "tyv-RU",
+      "aliases": [],
       "language": "tyv",
       "script": null,
       "region": "RU",
@@ -19848,6 +19558,7 @@
     },
     {
       "id": "tzm",
+      "aliases": [],
       "language": "tzm",
       "script": null,
       "region": null,
@@ -19871,6 +19582,7 @@
     },
     {
       "id": "tzm-MA",
+      "aliases": [],
       "language": "tzm",
       "script": null,
       "region": "MA",
@@ -19894,6 +19606,7 @@
     },
     {
       "id": "ug",
+      "aliases": [],
       "language": "ug",
       "script": null,
       "region": null,
@@ -19917,6 +19630,7 @@
     },
     {
       "id": "ug-CN",
+      "aliases": [],
       "language": "ug",
       "script": null,
       "region": "CN",
@@ -19940,6 +19654,7 @@
     },
     {
       "id": "uk",
+      "aliases": [],
       "language": "uk",
       "script": null,
       "region": null,
@@ -19963,6 +19678,7 @@
     },
     {
       "id": "uk-UA",
+      "aliases": [],
       "language": "uk",
       "script": null,
       "region": "UA",
@@ -19986,6 +19702,7 @@
     },
     {
       "id": "ur",
+      "aliases": [],
       "language": "ur",
       "script": null,
       "region": null,
@@ -20009,6 +19726,7 @@
     },
     {
       "id": "ur-IN",
+      "aliases": [],
       "language": "ur",
       "script": null,
       "region": "IN",
@@ -20032,6 +19750,7 @@
     },
     {
       "id": "ur-PK",
+      "aliases": [],
       "language": "ur",
       "script": null,
       "region": "PK",
@@ -20055,6 +19774,7 @@
     },
     {
       "id": "uz",
+      "aliases": ["uz-Latn"],
       "language": "uz",
       "script": null,
       "region": null,
@@ -20078,6 +19798,7 @@
     },
     {
       "id": "uz-AF",
+      "aliases": ["uz-Arab-AF"],
       "language": "uz",
       "script": null,
       "region": "AF",
@@ -20101,6 +19822,7 @@
     },
     {
       "id": "uz-Arab",
+      "aliases": [],
       "language": "uz",
       "script": "Arab",
       "region": null,
@@ -20123,30 +19845,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "uz-Arab-AF",
-      "language": "uz",
-      "script": "Arab",
-      "region": "AF",
-      "kind": "script-regional",
-      "names": {
-        "en": "Uzbek (Arabic, Afghanistan)",
-        "native": "اوزبیک (عربی, افغانستان)",
-        "languageEn": "Uzbek",
-        "regionEn": "Afghanistan",
-        "scriptEn": "Arabic"
-      },
-      "likely": {"script": "Arab", "region": "AF", "tag": "uz-Arab-AF"},
-      "minimal": "uz-AF",
-      "parent": "uz-Arab",
-      "direction": "rtl",
-      "numberingSystem": "arabext",
-      "calendar": "persian",
-      "hourCycle": "h23",
-      "week": {"firstDay": "sat", "weekend": ["thu", "fri"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "uz-Cyrl",
+      "aliases": [],
       "language": "uz",
       "script": "Cyrl",
       "region": null,
@@ -20170,6 +19870,7 @@
     },
     {
       "id": "uz-Cyrl-UZ",
+      "aliases": [],
       "language": "uz",
       "script": "Cyrl",
       "region": "UZ",
@@ -20192,53 +19893,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "uz-Latn",
-      "language": "uz",
-      "script": "Latn",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Uzbek (Latin)",
-        "native": "o‘zbek (lotin)",
-        "languageEn": "Uzbek",
-        "regionEn": null,
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "UZ", "tag": "uz-Latn-UZ"},
-      "minimal": "uz",
-      "parent": "uz",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "uz-Latn-UZ",
-      "language": "uz",
-      "script": "Latn",
-      "region": "UZ",
-      "kind": "script-regional",
-      "names": {
-        "en": "Uzbek (Latin, Uzbekistan)",
-        "native": "o‘zbek (lotin, Oʻzbekiston)",
-        "languageEn": "Uzbek",
-        "regionEn": "Uzbekistan",
-        "scriptEn": "Latin"
-      },
-      "likely": {"script": "Latn", "region": "UZ", "tag": "uz-Latn-UZ"},
-      "minimal": "uz",
-      "parent": "uz-Latn",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "uz-UZ",
+      "aliases": ["uz-Latn-UZ"],
       "language": "uz",
       "script": null,
       "region": "UZ",
@@ -20262,6 +19918,7 @@
     },
     {
       "id": "vai",
+      "aliases": ["vai-Vaii"],
       "language": "vai",
       "script": null,
       "region": null,
@@ -20285,6 +19942,7 @@
     },
     {
       "id": "vai-LR",
+      "aliases": ["vai-Vaii-LR"],
       "language": "vai",
       "script": null,
       "region": "LR",
@@ -20308,6 +19966,7 @@
     },
     {
       "id": "vai-Latn",
+      "aliases": [],
       "language": "vai",
       "script": "Latn",
       "region": null,
@@ -20331,6 +19990,7 @@
     },
     {
       "id": "vai-Latn-LR",
+      "aliases": [],
       "language": "vai",
       "script": "Latn",
       "region": "LR",
@@ -20353,53 +20013,8 @@
       "plurals": ["one", "other"]
     },
     {
-      "id": "vai-Vaii",
-      "language": "vai",
-      "script": "Vaii",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Vai (Vai)",
-        "native": null,
-        "languageEn": "Vai",
-        "regionEn": null,
-        "scriptEn": "Vai"
-      },
-      "likely": {"script": "Vaii", "region": "LR", "tag": "vai-Vaii-LR"},
-      "minimal": "vai",
-      "parent": "vai",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
-      "id": "vai-Vaii-LR",
-      "language": "vai",
-      "script": "Vaii",
-      "region": "LR",
-      "kind": "script-regional",
-      "names": {
-        "en": "Vai (Vai, Liberia)",
-        "native": null,
-        "languageEn": "Vai",
-        "regionEn": "Liberia",
-        "scriptEn": "Vai"
-      },
-      "likely": {"script": "Vaii", "region": "LR", "tag": "vai-Vaii-LR"},
-      "minimal": "vai",
-      "parent": "vai-Vaii",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["one", "other"]
-    },
-    {
       "id": "vec",
+      "aliases": [],
       "language": "vec",
       "script": null,
       "region": null,
@@ -20423,6 +20038,7 @@
     },
     {
       "id": "vec-IT",
+      "aliases": [],
       "language": "vec",
       "script": null,
       "region": "IT",
@@ -20446,6 +20062,7 @@
     },
     {
       "id": "vi",
+      "aliases": [],
       "language": "vi",
       "script": null,
       "region": null,
@@ -20469,6 +20086,7 @@
     },
     {
       "id": "vi-VN",
+      "aliases": [],
       "language": "vi",
       "script": null,
       "region": "VN",
@@ -20492,6 +20110,7 @@
     },
     {
       "id": "vmw",
+      "aliases": [],
       "language": "vmw",
       "script": null,
       "region": null,
@@ -20515,6 +20134,7 @@
     },
     {
       "id": "vmw-MZ",
+      "aliases": [],
       "language": "vmw",
       "script": null,
       "region": "MZ",
@@ -20538,6 +20158,7 @@
     },
     {
       "id": "vun",
+      "aliases": [],
       "language": "vun",
       "script": null,
       "region": null,
@@ -20561,6 +20182,7 @@
     },
     {
       "id": "vun-TZ",
+      "aliases": [],
       "language": "vun",
       "script": null,
       "region": "TZ",
@@ -20584,6 +20206,7 @@
     },
     {
       "id": "wae",
+      "aliases": [],
       "language": "wae",
       "script": null,
       "region": null,
@@ -20607,6 +20230,7 @@
     },
     {
       "id": "wae-CH",
+      "aliases": [],
       "language": "wae",
       "script": null,
       "region": "CH",
@@ -20630,6 +20254,7 @@
     },
     {
       "id": "wo",
+      "aliases": [],
       "language": "wo",
       "script": null,
       "region": null,
@@ -20653,6 +20278,7 @@
     },
     {
       "id": "wo-SN",
+      "aliases": [],
       "language": "wo",
       "script": null,
       "region": "SN",
@@ -20676,6 +20302,7 @@
     },
     {
       "id": "xh",
+      "aliases": [],
       "language": "xh",
       "script": null,
       "region": null,
@@ -20699,6 +20326,7 @@
     },
     {
       "id": "xh-ZA",
+      "aliases": [],
       "language": "xh",
       "script": null,
       "region": "ZA",
@@ -20722,6 +20350,7 @@
     },
     {
       "id": "xnr",
+      "aliases": [],
       "language": "xnr",
       "script": null,
       "region": null,
@@ -20745,6 +20374,7 @@
     },
     {
       "id": "xnr-IN",
+      "aliases": [],
       "language": "xnr",
       "script": null,
       "region": "IN",
@@ -20768,6 +20398,7 @@
     },
     {
       "id": "xog",
+      "aliases": [],
       "language": "xog",
       "script": null,
       "region": null,
@@ -20791,6 +20422,7 @@
     },
     {
       "id": "xog-UG",
+      "aliases": [],
       "language": "xog",
       "script": null,
       "region": "UG",
@@ -20814,6 +20446,7 @@
     },
     {
       "id": "yav",
+      "aliases": [],
       "language": "yav",
       "script": null,
       "region": null,
@@ -20837,6 +20470,7 @@
     },
     {
       "id": "yav-CM",
+      "aliases": [],
       "language": "yav",
       "script": null,
       "region": "CM",
@@ -20860,6 +20494,7 @@
     },
     {
       "id": "yi",
+      "aliases": [],
       "language": "yi",
       "script": null,
       "region": null,
@@ -20883,6 +20518,7 @@
     },
     {
       "id": "yi-UA",
+      "aliases": [],
       "language": "yi",
       "script": null,
       "region": "UA",
@@ -20906,6 +20542,7 @@
     },
     {
       "id": "yo",
+      "aliases": [],
       "language": "yo",
       "script": null,
       "region": null,
@@ -20929,6 +20566,7 @@
     },
     {
       "id": "yo-BJ",
+      "aliases": [],
       "language": "yo",
       "script": null,
       "region": "BJ",
@@ -20952,6 +20590,7 @@
     },
     {
       "id": "yo-NG",
+      "aliases": [],
       "language": "yo",
       "script": null,
       "region": "NG",
@@ -20975,6 +20614,7 @@
     },
     {
       "id": "yrl",
+      "aliases": [],
       "language": "yrl",
       "script": null,
       "region": null,
@@ -20998,6 +20638,7 @@
     },
     {
       "id": "yrl-BR",
+      "aliases": [],
       "language": "yrl",
       "script": null,
       "region": "BR",
@@ -21021,6 +20662,7 @@
     },
     {
       "id": "yrl-CO",
+      "aliases": [],
       "language": "yrl",
       "script": null,
       "region": "CO",
@@ -21044,6 +20686,7 @@
     },
     {
       "id": "yrl-VE",
+      "aliases": [],
       "language": "yrl",
       "script": null,
       "region": "VE",
@@ -21067,6 +20710,7 @@
     },
     {
       "id": "yue",
+      "aliases": ["yue-Hant"],
       "language": "yue",
       "script": null,
       "region": null,
@@ -21090,6 +20734,7 @@
     },
     {
       "id": "yue-CN",
+      "aliases": ["yue-Hans-CN"],
       "language": "yue",
       "script": null,
       "region": "CN",
@@ -21113,6 +20758,7 @@
     },
     {
       "id": "yue-HK",
+      "aliases": ["yue-Hant-HK"],
       "language": "yue",
       "script": null,
       "region": "HK",
@@ -21136,6 +20782,7 @@
     },
     {
       "id": "yue-Hans",
+      "aliases": [],
       "language": "yue",
       "script": "Hans",
       "region": null,
@@ -21158,53 +20805,8 @@
       "plurals": ["other"]
     },
     {
-      "id": "yue-Hans-CN",
-      "language": "yue",
-      "script": "Hans",
-      "region": "CN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Cantonese (Simplified, China)",
-        "native": "粤语 (简体，中国)",
-        "languageEn": "Cantonese",
-        "regionEn": "China",
-        "scriptEn": "Simplified"
-      },
-      "likely": {"script": "Hans", "region": "CN", "tag": "yue-Hans-CN"},
-      "minimal": "yue-CN",
-      "parent": "yue-Hans",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
-      "id": "yue-Hant",
-      "language": "yue",
-      "script": "Hant",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Cantonese (Traditional)",
-        "native": "粵語 (繁體)",
-        "languageEn": "Cantonese",
-        "regionEn": null,
-        "scriptEn": "Traditional"
-      },
-      "likely": {"script": "Hant", "region": "HK", "tag": "yue-Hant-HK"},
-      "minimal": "yue",
-      "parent": "yue",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
       "id": "yue-Hant-CN",
+      "aliases": [],
       "language": "yue",
       "script": "Hant",
       "region": "CN",
@@ -21227,53 +20829,8 @@
       "plurals": ["other"]
     },
     {
-      "id": "yue-Hant-HK",
-      "language": "yue",
-      "script": "Hant",
-      "region": "HK",
-      "kind": "script-regional",
-      "names": {
-        "en": "Cantonese (Traditional, Hong Kong SAR China)",
-        "native": "粵語 (繁體，中國香港特別行政區)",
-        "languageEn": "Cantonese",
-        "regionEn": "Hong Kong SAR China",
-        "scriptEn": "Traditional"
-      },
-      "likely": {"script": "Hant", "region": "HK", "tag": "yue-Hant-HK"},
-      "minimal": "yue",
-      "parent": "yue-Hant",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
-      "id": "yue-Hant-MO",
-      "language": "yue",
-      "script": "Hant",
-      "region": "MO",
-      "kind": "script-regional",
-      "names": {
-        "en": "Cantonese (Traditional, Macao SAR China)",
-        "native": "粵語 (繁體，中國澳門特別行政區)",
-        "languageEn": "Cantonese",
-        "regionEn": "Macao SAR China",
-        "scriptEn": "Traditional"
-      },
-      "likely": {"script": "Hant", "region": "MO", "tag": "yue-Hant-MO"},
-      "minimal": "yue-MO",
-      "parent": "yue-Hant",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
       "id": "yue-MO",
+      "aliases": ["yue-Hant-MO"],
       "language": "yue",
       "script": null,
       "region": "MO",
@@ -21297,6 +20854,7 @@
     },
     {
       "id": "za",
+      "aliases": [],
       "language": "za",
       "script": null,
       "region": null,
@@ -21320,6 +20878,7 @@
     },
     {
       "id": "za-CN",
+      "aliases": [],
       "language": "za",
       "script": null,
       "region": "CN",
@@ -21343,6 +20902,7 @@
     },
     {
       "id": "zgh",
+      "aliases": [],
       "language": "zgh",
       "script": null,
       "region": null,
@@ -21366,6 +20926,7 @@
     },
     {
       "id": "zgh-MA",
+      "aliases": [],
       "language": "zgh",
       "script": null,
       "region": "MA",
@@ -21389,6 +20950,7 @@
     },
     {
       "id": "zh",
+      "aliases": ["zh-Hans"],
       "language": "zh",
       "script": null,
       "region": null,
@@ -21412,6 +20974,7 @@
     },
     {
       "id": "zh-CN",
+      "aliases": ["zh-Hans-CN"],
       "language": "zh",
       "script": null,
       "region": "CN",
@@ -21435,6 +20998,7 @@
     },
     {
       "id": "zh-HK",
+      "aliases": ["zh-Hant-HK"],
       "language": "zh",
       "script": null,
       "region": "HK",
@@ -21457,53 +21021,8 @@
       "plurals": ["other"]
     },
     {
-      "id": "zh-Hans",
-      "language": "zh",
-      "script": "Hans",
-      "region": null,
-      "kind": "script",
-      "names": {
-        "en": "Simplified Chinese",
-        "native": "简体中文",
-        "languageEn": "Chinese",
-        "regionEn": null,
-        "scriptEn": "Simplified"
-      },
-      "likely": {"script": "Hans", "region": "CN", "tag": "zh-Hans-CN"},
-      "minimal": "zh",
-      "parent": "zh",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
-      "id": "zh-Hans-CN",
-      "language": "zh",
-      "script": "Hans",
-      "region": "CN",
-      "kind": "script-regional",
-      "names": {
-        "en": "Chinese (Simplified, China)",
-        "native": "中文（简体，中国）",
-        "languageEn": "Chinese",
-        "regionEn": "China",
-        "scriptEn": "Simplified"
-      },
-      "likely": {"script": "Hans", "region": "CN", "tag": "zh-Hans-CN"},
-      "minimal": "zh",
-      "parent": "zh-Hans",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h23",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
       "id": "zh-Hans-HK",
+      "aliases": [],
       "language": "zh",
       "script": "Hans",
       "region": "HK",
@@ -21527,6 +21046,7 @@
     },
     {
       "id": "zh-Hans-MO",
+      "aliases": [],
       "language": "zh",
       "script": "Hans",
       "region": "MO",
@@ -21549,53 +21069,8 @@
       "plurals": ["other"]
     },
     {
-      "id": "zh-Hans-MY",
-      "language": "zh",
-      "script": "Hans",
-      "region": "MY",
-      "kind": "script-regional",
-      "names": {
-        "en": "Chinese (Simplified, Malaysia)",
-        "native": "中文（简体，马来西亚）",
-        "languageEn": "Chinese",
-        "regionEn": "Malaysia",
-        "scriptEn": "Simplified"
-      },
-      "likely": {"script": "Hans", "region": "MY", "tag": "zh-Hans-MY"},
-      "minimal": "zh-MY",
-      "parent": "zh-Hans",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "mon", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
-      "id": "zh-Hans-SG",
-      "language": "zh",
-      "script": "Hans",
-      "region": "SG",
-      "kind": "script-regional",
-      "names": {
-        "en": "Chinese (Simplified, Singapore)",
-        "native": "中文（简体，新加坡）",
-        "languageEn": "Chinese",
-        "regionEn": "Singapore",
-        "scriptEn": "Simplified"
-      },
-      "likely": {"script": "Hans", "region": "SG", "tag": "zh-Hans-SG"},
-      "minimal": "zh-SG",
-      "parent": "zh-Hans",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
       "id": "zh-Hant",
+      "aliases": [],
       "language": "zh",
       "script": "Hant",
       "region": null,
@@ -21618,53 +21093,8 @@
       "plurals": ["other"]
     },
     {
-      "id": "zh-Hant-HK",
-      "language": "zh",
-      "script": "Hant",
-      "region": "HK",
-      "kind": "script-regional",
-      "names": {
-        "en": "Chinese (Traditional, Hong Kong SAR China)",
-        "native": "中文（繁體字，中國香港特別行政區）",
-        "languageEn": "Chinese",
-        "regionEn": "Hong Kong SAR China",
-        "scriptEn": "Traditional"
-      },
-      "likely": {"script": "Hant", "region": "HK", "tag": "zh-Hant-HK"},
-      "minimal": "zh-HK",
-      "parent": "zh-Hant",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
-      "id": "zh-Hant-MO",
-      "language": "zh",
-      "script": "Hant",
-      "region": "MO",
-      "kind": "script-regional",
-      "names": {
-        "en": "Chinese (Traditional, Macao SAR China)",
-        "native": "中文（繁體字，中國澳門特別行政區）",
-        "languageEn": "Chinese",
-        "regionEn": "Macao SAR China",
-        "scriptEn": "Traditional"
-      },
-      "likely": {"script": "Hant", "region": "MO", "tag": "zh-Hant-MO"},
-      "minimal": "zh-MO",
-      "parent": "zh-Hant",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
       "id": "zh-Hant-MY",
+      "aliases": [],
       "language": "zh",
       "script": "Hant",
       "region": "MY",
@@ -21687,30 +21117,8 @@
       "plurals": ["other"]
     },
     {
-      "id": "zh-Hant-TW",
-      "language": "zh",
-      "script": "Hant",
-      "region": "TW",
-      "kind": "script-regional",
-      "names": {
-        "en": "Chinese (Traditional, Taiwan)",
-        "native": "中文（繁體，台灣）",
-        "languageEn": "Chinese",
-        "regionEn": "Taiwan",
-        "scriptEn": "Traditional"
-      },
-      "likely": {"script": "Hant", "region": "TW", "tag": "zh-Hant-TW"},
-      "minimal": "zh-TW",
-      "parent": "zh-Hant",
-      "direction": "ltr",
-      "numberingSystem": "latn",
-      "calendar": "gregory",
-      "hourCycle": "h12",
-      "week": {"firstDay": "sun", "weekend": ["sat", "sun"]},
-      "plurals": ["other"]
-    },
-    {
       "id": "zh-MO",
+      "aliases": ["zh-Hant-MO"],
       "language": "zh",
       "script": null,
       "region": "MO",
@@ -21734,6 +21142,7 @@
     },
     {
       "id": "zh-MY",
+      "aliases": ["zh-Hans-MY"],
       "language": "zh",
       "script": null,
       "region": "MY",
@@ -21757,6 +21166,7 @@
     },
     {
       "id": "zh-SG",
+      "aliases": ["zh-Hans-SG"],
       "language": "zh",
       "script": null,
       "region": "SG",
@@ -21780,6 +21190,7 @@
     },
     {
       "id": "zh-TW",
+      "aliases": ["zh-Hant-TW"],
       "language": "zh",
       "script": null,
       "region": "TW",
@@ -21803,6 +21214,7 @@
     },
     {
       "id": "zu",
+      "aliases": [],
       "language": "zu",
       "script": null,
       "region": null,
@@ -21826,6 +21238,7 @@
     },
     {
       "id": "zu-ZA",
+      "aliases": [],
       "language": "zu",
       "script": null,
       "region": "ZA",
