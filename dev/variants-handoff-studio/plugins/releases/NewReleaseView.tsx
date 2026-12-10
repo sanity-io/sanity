@@ -1,6 +1,6 @@
 // R-T2 · New release: pick a kind, a window and which content (by dimension values, with a live count). The kind sets
 // the behaviour. A test is a release of kind experiment: its arms are the variants on the chosen `experiment` values.
-import {Button, Card, Flex, Select, Stack, Text, TextInput} from '@sanity/ui'
+import {Button, Card, Flex, Stack, Text, TextInput} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
 
@@ -15,7 +15,7 @@ import {
 } from '../_mock-lake/releases/contract'
 import {type Workspace} from '../_mock-lake/releases/fixtures'
 import {dispatch} from '../_mock-lake/releases/mockLake'
-import {ToolCard, ToolPage} from '../shell/ui'
+import {PickerMenu, ToolCard, ToolPage} from '../shell/ui'
 import {PlanCard, PrototypeClock} from './parts'
 import {useReleases} from './useReleases'
 
@@ -169,29 +169,29 @@ export function NewReleaseView({workspace}: {workspace: Workspace}) {
               />
             </Stack>
           </Flex>
-          <Stack gap={2}>
+          <Stack gap={4}>
             <Text size={1} weight="medium">
               Which content
             </Text>
-            <Flex gap={2}>
-              <Select
+            <Flex gap={3}>
+              <PickerMenu
+                id="new-release-dimension"
+                label="Dimension"
                 value={dimension}
-                onChange={(e) => (setDimension(e.currentTarget.value), setValue(''))}
-              >
-                {[...dimensions.keys()].map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </Select>
-              <Select value={value} onChange={(e) => setValue(e.currentTarget.value)}>
-                <option value="">Choose a value…</option>
-                {[...(dimensions.get(dimension) ?? [])].map((v) => (
-                  <option key={v} value={v}>
-                    {v}
-                  </option>
-                ))}
-              </Select>
+                options={[...dimensions.keys()].map((d) => ({value: d, title: d}))}
+                onChange={(d) => {
+                  setDimension(d)
+                  setValue('')
+                }}
+              />
+              <PickerMenu
+                id="new-release-value"
+                label="Value"
+                value={value}
+                emptyLabel="Choose a value…"
+                options={[...(dimensions.get(dimension) ?? [])].map((v) => ({value: v, title: v}))}
+                onChange={setValue}
+              />
             </Flex>
             <Text size={1} muted>
               {value
