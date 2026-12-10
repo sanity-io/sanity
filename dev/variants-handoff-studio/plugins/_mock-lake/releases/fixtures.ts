@@ -251,8 +251,8 @@ export function indexFor(ws: Workspace): LaneEntry[] {
       v.set.map((id) => d(id)),
       {
         hasPublished: state.hasPublished || served,
-        // A version inside a release has content prepared, so it counts as a draft here.
-        hasDraft: state.hasDraft || state.release !== undefined,
+        // An unpublished version inside a release has content prepared, so it counts as a draft here.
+        hasDraft: state.hasDraft || (state.release !== undefined && !state.hasPublished && !served),
         validation: state.validation === 'error' ? 'error' : 'ok',
       },
     )
