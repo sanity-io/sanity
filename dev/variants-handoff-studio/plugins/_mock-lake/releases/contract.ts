@@ -791,7 +791,8 @@ export function servedLane(args: {
   // Entries built outside the fixtures (from dataset reads) may lack `definitions` until M2: fall back to the lane id.
   const idsOf = (e: LaneEntry) => e.definitions ?? (e.lane === 'default' ? [] : [e.lane])
   const priority = (e: LaneEntry) => setPriority(idsOf(e), args.definitions)
-  const specificity = (e: LaneEntry) => Object.keys(e.conditions).length
+  // G3 (Figma TbGkX3 280:1681): specificity counts dimensions (definitions in the set), not conditions.
+  const specificity = (e: LaneEntry) => idsOf(e).length
   // Specificity first, then the set's highest priority, then the lane key, so the result never depends on order.
   const rank = (a: LaneEntry, b: LaneEntry) =>
     specificity(b) - specificity(a) ||

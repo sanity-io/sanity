@@ -16,7 +16,12 @@ import {personalization} from './plugins/personalization'
 import {releasesTool} from './plugins/releases'
 import {schemaTypesFor} from './schemas'
 import {structure} from './structure'
-import {growthVariantTypes, localeVariantTypes, reviewVariantTypes} from './variantConditionsConfig'
+import {
+  growthVariantTypes,
+  localeVariantTypes,
+  reviewVariantTypes,
+  toolingDimensionTypes,
+} from './variantConditionsConfig'
 
 const projectId = process.env.SANITY_STUDIO_PROJECT_ID || 'ppsg7ml5'
 // Studio v7 UX Review reads a copy of variants-2-0 with every variant version removed (v7-ux-review).
@@ -314,6 +319,7 @@ const toolingWorkspaces = [
       personalization(),
       releasesTool({workspace: 'enterprise'}),
     ],
+    variantTypes: toolingDimensionTypes,
   }),
   reviewWorkspace({
     name: 'growth',

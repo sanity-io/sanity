@@ -97,3 +97,58 @@ export function localeVariantTypes(options: {maxLocales?: number} = {}): Variant
 
 /** Growth with the Locale add-on: locale only, no cap. */
 export const growthVariantTypes: VariantTypesConfig = localeVariantTypes()
+
+/**
+ * Multi-dimension (typed definitions, decided 17 Sep; Figma TbGkX3 D · Many dimensions O2, V1.7 Dimensions):
+ * each dimension is a variant TYPE that owns its condition keys. A definition belongs to one type; two definitions of
+ * the same type never compose, definitions of different types always do. Core draws one navbar menu per type (#14884).
+ * Keys a dimension owns, in the order the tools name a set (contract DIMENSION_ORDER).
+ */
+export const DIMENSIONS: {key: string; label: string; description: string; keys: string[]}[] = [
+  {key: 'locale', label: 'Locale', description: 'Language and region', keys: ['locale']},
+  {
+    key: 'market',
+    label: 'Market',
+    description: 'Where it is sold and shipped',
+    keys: ['market', 'country'],
+  },
+  {
+    key: 'campaign',
+    label: 'Campaign',
+    description: 'A season or promotion, timed by its release',
+    keys: ['campaign'],
+  },
+  {
+    key: 'audience',
+    label: 'Audience',
+    description: 'Who the reader is',
+    keys: ['audience', 'segment', 'tier', 'plan', 'region', 'visit', 'age', 'gender'],
+  },
+  {
+    key: 'experiment',
+    label: 'Test arm',
+    description: 'One arm of a running test',
+    keys: ['experiment'],
+  },
+]
+
+/**
+ * Enterprise: every dimension that has stored keys, each offering only its own keys. Core refuses a type with no
+ * conditions, so a dimension whose definitions exist only in the mock (Test arm, until the reseed) is left out.
+ */
+export const toolingDimensionTypes: VariantTypesConfig = async (context) => {
+  const all = await reviewConditions({...context, type: 'variant'})
+  return Object.fromEntries(
+    DIMENSIONS.flatMap((d) => {
+      const conditions = all.filter((c) => d.keys.includes(c.name))
+      return conditions.length
+        ? [
+            [
+              d.key,
+              {label: d.label, description: d.description, conditions} satisfies VariantTypeConfig,
+            ],
+          ]
+        : []
+    }),
+  )
+}
