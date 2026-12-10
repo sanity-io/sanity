@@ -16,6 +16,7 @@ import {
   type ReleaseAction,
   type ReleaseError,
   resolveMembers,
+  versionTitle,
   testEndDate,
   transitionsFor,
   windowOf,
@@ -33,7 +34,7 @@ import {
   ToolTable,
   TwoLine,
 } from '../shell/ui'
-import {PrototypeClock, StateBadge, StatusLabel} from './parts'
+import {DefinitionSet, PrototypeClock, StateBadge, StatusLabel} from './parts'
 import {formatDate, formatTime, useReleases} from './useReleases'
 
 const RESULT_TONE = {pass: 'positive', warns: 'caution', blocks: 'critical'} as const
@@ -100,8 +101,14 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
   const members = resolveMembers(release, index)
   const joined = joinedAfterSchedule(release, index)
   const end = testEndDate(release)
-  const titleOf = (lane: string) =>
-    lane === 'default' ? 'Default draft' : (definitions.find((d) => d.id === lane)?.title ?? lane)
+  // Multi-variant (MV): a version is a set of definitions. Read the set from the index; never split the lane key.
+  const entryOf = (m: {group: string; lane: string}) =>
+    index.find((x) => x.group === m.group && x.lane === m.lane)
+  const titleOf = (m: {group: string; lane: string}) => {
+    const e = entryOf(m)
+    if (!e || m.lane === 'default') return m.lane === 'default' ? 'Default draft' : m.lane
+    return versionTitle(e, definitions)
+  }
   const docTitle = (group: string) => index.find((e) => e.group === group)?.title ?? group
   const coverage = gates.find((g) => g.kind === 'localeCoverage')
 
@@ -140,7 +147,7 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
         ['default', ...release.metadata.experiment.arms].map((arm) => (
           <Button
             key={arm}
-            text={`Pick ${arm === 'default' ? 'Default' : titleOf(arm)}`}
+            text={`Pick ${arm === 'default' ? 'Default' : versionTitle({definitions: [arm]}, definitions)}`}
             tone="primary"
             onClick={() => run({type: 'sanity.action.release.pickWinner', releaseId: rid, arm})}
           />
@@ -258,8 +265,8 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
                       {g.kind === 'localeCoverage' &&
                         g.missingLocales?.map((m) => (
                           <ToneText key={`${m.group}${m.lane}`} tone="caution">
-                            {docTitle(m.group)} · {titleOf(m.lane)}: readers in{' '}
-                            {m.locales.join(', ')} get their language version instead
+                            {docTitle(m.group)} · {titleOf(m)}: readers in {m.locales.join(', ')}{' '}
+                            get their language version instead
                           </ToneText>
                         ))}
                       {g.kind !== 'localeCoverage' &&
@@ -268,7 +275,7 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
                             key={`${m.group}${m.lane}`}
                             tone={g.result === 'blocks' ? 'critical' : 'caution'}
                           >
-                            {docTitle(m.group)} · {titleOf(m.lane)}
+                            {docTitle(m.group)} · {titleOf(m)}
                           </ToneText>
                         ))}
                     </>
@@ -293,7 +300,7 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
         title="Members"
         count={members.length}
         columns={
-          members.some((m) => index.find((x) => x.group === m.group && x.lane === m.lane)?.stage)
+          members.some((m) => entryOf(m)?.stage)
             ? MEMBER_COLUMNS
             : MEMBER_COLUMNS.filter((c) => c.key !== 'stage')
         }
@@ -316,15 +323,22 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
           ) : undefined
         }
         renderCell={(m, column) => {
-          const e = index.find((x) => x.group === m.group && x.lane === m.lane)
+          const e = entryOf(m)
           switch (column.key) {
             case 'document':
               return <DocumentCell title={docTitle(m.group)} subtitle={m.group} />
             case 'version':
               return (
                 <TwoLine
-                  title={titleOf(m.lane)}
+                  title={titleOf(m)}
                   badges={e?.mockOnly ? <StatusLabel status="new" /> : undefined}
+                  extra={
+                    e && e.definitions.length > 1 ? (
+                      <Flex gap={1}>
+                        <DefinitionSet ids={e.definitions} definitions={definitions} />
+                      </Flex>
+                    ) : undefined
+                  }
                   subtitle={
                     m.mode
                       ? m.mode === 'reference'

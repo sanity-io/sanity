@@ -37,8 +37,7 @@ export function NewReleaseView({workspace}: {workspace: Workspace}) {
   const dimensions = useMemo(() => {
     const map = new Map<string, Set<string>>()
     for (const d of definitions)
-      for (const [k, v] of Object.entries(d.conditions))
-        map.set(k, (map.get(k) ?? new Set()).add(v))
+      map.set(d.dimension, (map.get(d.dimension) ?? new Set()).add(d.value))
     return map
   }, [definitions])
   const criteria = value ? {dimension: {[dimension]: value}} : undefined
@@ -46,7 +45,9 @@ export function NewReleaseView({workspace}: {workspace: Workspace}) {
   const needsEnd = kind === 'campaign' || kind === 'experiment'
   const arms =
     kind === 'experiment' && value
-      ? definitions.filter((d) => d.conditions.experiment === value).map((d) => d.id)
+      ? definitions
+          .filter((d) => d.dimension === 'experiment' && d.value === value)
+          .map((d) => d.id)
       : []
 
   const create = () => {
@@ -189,7 +190,10 @@ export function NewReleaseView({workspace}: {workspace: Workspace}) {
                 label="Value"
                 value={value}
                 emptyLabel="Choose a value…"
-                options={[...(dimensions.get(dimension) ?? [])].map((v) => ({value: v, title: v}))}
+                options={[...(dimensions.get(dimension) ?? [])].map((v) => ({
+                  value: v,
+                  title: v,
+                }))}
                 onChange={setValue}
               />
             </Flex>

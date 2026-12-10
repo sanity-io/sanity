@@ -1,7 +1,13 @@
 // Small pieces every Releases view shares: state badges, status labels, the prototype clock.
 import {Badge, Box, Button, Card, Flex, Text} from '@sanity/ui'
 
-import {type ReleaseState, type Status, STATE_WORDS} from '../_mock-lake/releases/contract'
+import {
+  definitionsOf,
+  type ReleaseState,
+  type Status,
+  STATE_WORDS,
+  type VariantDefinition,
+} from '../_mock-lake/releases/contract'
 import {type Workspace} from '../_mock-lake/releases/fixtures'
 import {reset, setNow} from '../_mock-lake/releases/mockLake'
 import {Callout, ToolCard} from '../shell/ui'
@@ -30,6 +36,36 @@ export function StatusLabel({status}: {status: Status}) {
     >
       {status}
     </Badge>
+  )
+}
+
+const DIMENSION_WORDS: Record<string, string> = {
+  locale: 'Locale',
+  market: 'Market',
+  campaign: 'Campaign',
+  audience: 'Audience',
+  experiment: 'Test arm',
+}
+
+/**
+ * Multi-variant (MV): one badge per definition in a composed version, naming its dimension. The version title already
+ * names the values ("Deutsch · Loyal customers"); the badges say what kind each one is.
+ */
+export function DefinitionSet({
+  ids,
+  definitions,
+}: {
+  ids: string[]
+  definitions: VariantDefinition[]
+}) {
+  return (
+    <>
+      {definitionsOf(ids, definitions).map((d) => (
+        <Badge key={d.id} fontSize={0} title={`${d.dimension}: ${d.value}`}>
+          {DIMENSION_WORDS[d.dimension] ?? d.dimension}
+        </Badge>
+      ))}
+    </>
   )
 }
 
