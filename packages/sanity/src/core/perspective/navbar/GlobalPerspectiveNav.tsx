@@ -1,5 +1,7 @@
 import {BoundaryElementProvider} from '@sanity/ui'
 
+import {useWorkspace} from '../../studio/workspace'
+import {PerspectiveCube} from './cube/PerspectiveCube'
 import {ReleasesNav} from './releases/ReleasesNav'
 
 /**
@@ -21,10 +23,16 @@ export function GlobalPerspectiveNav(props: {
   fullWidth?: boolean
 }) {
   const {fullWidth} = props
+  const variantsEnabled = useWorkspace().beta?.variants?.enabled === true
 
   return (
     <BoundaryElementProvider element={typeof document === 'undefined' ? null : document.body}>
-      <ReleasesNav fullWidth={fullWidth} showDetailLinks withReleasesToolButton />
+      {/* Tooling branch only: with variants on, the navbar holds ONE control, the cube (decided 10 Dec). */}
+      {variantsEnabled ? (
+        <PerspectiveCube />
+      ) : (
+        <ReleasesNav fullWidth={fullWidth} showDetailLinks withReleasesToolButton />
+      )}
     </BoundaryElementProvider>
   )
 }

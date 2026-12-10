@@ -18,7 +18,7 @@ export const globalPerspectiveMenu = css({
   '&&&': {
     '--perspective-menu-viewport-inset': '12px',
     'minWidth': 'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
-    'maxWidth': 'calc(100vw - (var(--perspective-menu-viewport-inset) * 2))',
+    'maxWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
     'display': 'flex',
     'flexDirection': 'column',
     'overflow': 'hidden',

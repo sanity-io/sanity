@@ -1,0 +1,477 @@
+// TOOLING BRANCH ONLY (multi-dimension prototype, not upstream). The ONE navbar control for the global perspective,
+// decided 10 Dec (decision page https://claude.ai/artifact/MPqVuS2wNKoRGrd9ZgtXF5, "One cube, one button, one menu"):
+//   - at rest: one button in a section tinted by the state, led by an outline cube, naming the address (or the preset);
+//   - open: the Drafts | Published toggle, presets, then "Viewing as": one row per dimension, Release first, each
+//     showing its value and opening its list in place (no flyout). A pick applies at once and the menu stays open.
+// Releases are a dimension (spec v0.3): picking one sets the perspective to that release (a version layer). With a
+// release picked, the base is Drafts (core's stack); "Published + release" is RL2, a core follow-up, so the toggle
+// says so. Presets are saved in this browser for now ("Just me"); studio-wide presets need storage.
+// With variants off, GlobalPerspectiveNav keeps today's releases menu: the navbar is identical (W2.2).
+import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
+import {CloseIcon} from '@sanity/icons/Close'
+import {SearchIcon} from '@sanity/icons/Search'
+import {Box, Card, Flex, Text, TextInput} from '@sanity/ui'
+import {type ReactNode, useEffect, useMemo, useState} from 'react'
+import {useRouter} from 'sanity/router'
+
+import {Button} from '../../../../ui-components/button/Button'
+import {Menu} from '../../../../ui-components/menu/Menu'
+import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {Popover} from '../../../../ui-components/popover/Popover'
+import {useActiveReleases} from '../../../releases/store/useActiveReleases'
+import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
+import {useWorkspace} from '../../../studio/workspace'
+import {useAllVariants} from '../../../variants/store/useAllVariants'
+import {type SystemVariant} from '../../../variants/types'
+import {
+  serializeVariantStickyParam,
+  updateVariantSelection,
+} from '../../../variants/util/variantSelection'
+import {getVariantType} from '../../../variants/util/variantType'
+import {usePerspective} from '../../usePerspective'
+import {useSetPerspective} from '../../useSetPerspective'
+import {
+  pairsOf,
+  sameConditions,
+  titleOf,
+  useAppliedAddress,
+  useColumns,
+  useDocumentCounts,
+} from '../variants/DimensionColumns'
+
+/** The menu's words in one place. Tooling branch only: upstream these become locale strings. */
+const WORDS = {
+  tooltip: 'Global perspective',
+  search: 'Search presets, releases and values',
+  drafts: 'Drafts',
+  published: 'Published',
+  underRelease: 'Under a release the base is Drafts (Published + release is a core follow-up).',
+  presets: 'Presets',
+  savePreset: 'Save this as a preset',
+  noPresets: 'No presets yet',
+  viewingAs: 'Viewing as',
+  release: 'Release',
+  noRelease: 'No release',
+  any: 'Any',
+  back: 'Viewing as',
+  reset: 'Reset to Drafts',
+  alone: 'No version with your other picks. Picking it starts a new address.',
+  nothing: 'Nothing matches',
+}
+
+type View = {kind: 'main'} | {kind: 'release'} | {kind: 'dimension'; key: string}
+
+interface Preset {
+  id: string
+  name: string
+  perspective: string | null
+  variant: string | null
+}
+
+const presetKey = (workspace: string) => `variants-tooling:perspective-presets:${workspace}`
+
+function readPresets(workspace: string): Preset[] {
+  try {
+    const raw = window.localStorage.getItem(presetKey(workspace))
+    return raw ? (JSON.parse(raw) as Preset[]) : []
+  } catch {
+    return []
+  }
+}
+
+function writePresets(workspace: string, presets: Preset[]) {
+  try {
+    window.localStorage.setItem(presetKey(workspace), JSON.stringify(presets))
+  } catch {
+    // Storage is optional: presets then last for this page view only.
+  }
+}
+
+/** The outline cube that leads the global perspective (design studio C1 option D, F1 604:2656). */
+function CubeIcon() {
+  const edge = {stroke: 'currentColor', strokeLinejoin: 'round' as const, strokeWidth: 1.7}
+  return (
+    <svg aria-hidden="true" fill="none" height={17} viewBox="0 0 24 24" width={17}>
+      <path d="M3.5 7.25 12 12v9.5l-8.5-4.75v-9.5Z" {...edge} />
+      <path d="M12 12l8.5-4.75v9.5L12 21.5V12Z" {...edge} />
+      <path d="M12 2.5 20.5 7.25 12 12 3.5 7.25 12 2.5Z" {...edge} />
+    </svg>
+  )
+}
+
+function BlankIcon() {
+  return <span style={{display: 'inline-block', width: 17}} />
+}
+
+function Value(props: {children: ReactNode}) {
+  return (
+    <Text muted size={1}>
+      {props.children}
+    </Text>
+  )
+}
+
+/** The navbar's one control for the global perspective. */
+export function PerspectiveCube() {
+  const router = useRouter()
+  const workspace = useWorkspace()
+  const {selectedPerspectiveName} = usePerspective()
+  const setPerspective = useSetPerspective()
+  const {data: releases} = useActiveReleases()
+  const {byId} = useAllVariants()
+  const {columns, carriers} = useColumns()
+  const {chosen, titles} = useAppliedAddress()
+  const [open, setOpen] = useState(false)
+  const [view, setView] = useState<View>({kind: 'main'})
+  const [query, setQuery] = useState('')
+  const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null)
+  const [presets, setPresets] = useState<Preset[]>(() => readPresets(workspace.name))
+  const counts = useDocumentCounts(open)
+
+  const menuReleases = useMemo(
+    () =>
+      releases
+        .filter((r) => ['asap', 'scheduled', 'undecided'].includes(r.metadata.releaseType))
+        .map((r) => ({
+          id: getReleaseIdFromReleaseDocumentId(r._id),
+          title: r.metadata.title || 'Untitled release',
+          type: r.metadata.releaseType,
+        })),
+    [releases],
+  )
+  const pickedRelease = menuReleases.find((r) => r.id === selectedPerspectiveName)
+  const state: 'drafts' | 'published' | 'release' = pickedRelease
+    ? 'release'
+    : selectedPerspectiveName === 'published'
+      ? 'published'
+      : 'drafts'
+
+  const stickyPerspective =
+    typeof router.stickyParams.perspective === 'string' ? router.stickyParams.perspective : null
+  const stickyVariant =
+    typeof router.stickyParams.variant === 'string' ? router.stickyParams.variant : null
+  const activePreset = presets.find(
+    (p) => p.variant === stickyVariant && p.perspective === stickyPerspective && p.variant,
+  )
+
+  // Close on Escape and on a press outside the button and the panel (the panel is portalled: test by marker).
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    const onDown = (event: MouseEvent) => {
+      const target = event.target as Element | null
+      if (target?.closest?.('[data-cube-panel]') || anchor?.contains(target)) return
+      setOpen(false)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('mousedown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('mousedown', onDown)
+    }
+  }, [anchor, open])
+
+  // Picking: one sticky selection for the address (a single definition, or the `set` carrier of a combination).
+  const targetFor = (address: Record<string, string>): SystemVariant | null | undefined => {
+    const picked = Object.values(address).flatMap((id) => byId.get(id) ?? [])
+    if (picked.length === 0) return null
+    if (picked.length === 1) return picked[0]
+    const union = picked.flatMap(pairsOf)
+    return carriers.find((c) => sameConditions(pairsOf(c), union))
+  }
+  const goVariant = (target: SystemVariant | null) =>
+    router.navigate({
+      stickyParams: {
+        variant: target
+          ? serializeVariantStickyParam(
+              updateVariantSelection([], getVariantType(target), target._id),
+            )
+          : null,
+      },
+    })
+  const pickValue = (columnKey: string, definition: SystemVariant | null) => {
+    const next = {...chosen}
+    if (!definition || next[columnKey] === definition._id) delete next[columnKey]
+    else next[columnKey] = definition._id
+    const combined = targetFor(next)
+    goVariant(combined === undefined && definition ? definition : (combined ?? null))
+    setView({kind: 'main'})
+  }
+
+  const savePreset = () => {
+    const name = [pickedRelease?.title, ...titles].filter(Boolean).join(' · ') || WORDS.drafts
+    const next = [
+      ...presets.filter(
+        (p) => !(p.variant === stickyVariant && p.perspective === stickyPerspective),
+      ),
+      {id: `${Date.now()}`, name, perspective: stickyPerspective, variant: stickyVariant},
+    ]
+    setPresets(next)
+    writePresets(workspace.name, next)
+  }
+  const removePreset = (id: string) => {
+    const next = presets.filter((p) => p.id !== id)
+    setPresets(next)
+    writePresets(workspace.name, next)
+  }
+  const applyPreset = (p: Preset) =>
+    router.navigate({stickyParams: {perspective: p.perspective, variant: p.variant}})
+
+  const stateLabel =
+    state === 'release'
+      ? pickedRelease?.title
+      : state === 'published'
+        ? WORDS.published
+        : WORDS.drafts
+  const label = activePreset ? activePreset.name : [stateLabel, ...titles].join(' · ')
+  const tone = state === 'published' ? 'positive' : state === 'drafts' ? 'caution' : 'default'
+
+  const q = query.trim().toLowerCase()
+  const matches = (text: string) => !q || text.toLowerCase().includes(q)
+
+  const valueRow = (columnKey: string, d: SystemVariant) => {
+    const selected = chosen[columnKey] === d._id
+    const next = {...chosen, [columnKey]: d._id}
+    const combinable = selected || targetFor(next) !== undefined
+    const count = counts.get(d._id)
+    return (
+      <MenuItem
+        key={d._id}
+        data-cube-value={d._id}
+        icon={selected ? CheckmarkIcon : BlankIcon}
+        iconRight={count === undefined ? undefined : <Value>{`${count}`}</Value>}
+        onClick={() => pickValue(columnKey, d)}
+        style={combinable ? undefined : {opacity: 0.55}}
+        text={titleOf(d)}
+        title={combinable ? undefined : WORDS.alone}
+      />
+    )
+  }
+
+  const releaseRow = (r: (typeof menuReleases)[number]) => (
+    <MenuItem
+      key={r.id}
+      data-cube-release={r.id}
+      icon={pickedRelease?.id === r.id ? CheckmarkIcon : BlankIcon}
+      iconRight={<Value>{r.type}</Value>}
+      onClick={() => {
+        setPerspective(r.id)
+        setView({kind: 'main'})
+      }}
+      text={r.title}
+    />
+  )
+
+  let body: ReactNode
+  if (q) {
+    const hits: ReactNode[] = [
+      ...presets
+        .filter((p) => matches(p.name))
+        .map((p) => (
+          <MenuItem
+            key={p.id}
+            onClick={() => applyPreset(p)}
+            text={p.name}
+            iconRight={<Value>{WORDS.presets}</Value>}
+          />
+        )),
+      ...menuReleases.filter((r) => matches(r.title)).map(releaseRow),
+      ...columns.flatMap((c) =>
+        c.definitions
+          .filter((d) => matches(titleOf(d)) || matches(c.label))
+          .map((d) => valueRow(c.key, d)),
+      ),
+    ]
+    body = hits.length ? (
+      hits
+    ) : (
+      <Box padding={3}>
+        <Value>{WORDS.nothing}</Value>
+      </Box>
+    )
+  } else if (view.kind === 'release') {
+    body = (
+      <>
+        <MenuItem icon={ArrowLeftIcon} onClick={() => setView({kind: 'main'})} text={WORDS.back} />
+        <MenuItem
+          icon={pickedRelease ? BlankIcon : CheckmarkIcon}
+          onClick={() => {
+            setPerspective('drafts')
+            setView({kind: 'main'})
+          }}
+          text={WORDS.noRelease}
+        />
+        {menuReleases.map(releaseRow)}
+      </>
+    )
+  } else if (view.kind === 'dimension') {
+    const column = columns.find((c) => c.key === view.key)
+    body = column ? (
+      <>
+        <MenuItem icon={ArrowLeftIcon} onClick={() => setView({kind: 'main'})} text={WORDS.back} />
+        <MenuItem
+          icon={chosen[column.key] ? BlankIcon : CheckmarkIcon}
+          onClick={() => pickValue(column.key, null)}
+          text={`${WORDS.any} ${column.label.toLowerCase()}`}
+        />
+        {column.definitions.map((d) => valueRow(column.key, d))}
+      </>
+    ) : null
+  } else {
+    body = (
+      <>
+        <Box paddingX={2} paddingY={1}>
+          <Flex gap={1}>
+            <Button
+              data-cube-state="drafts"
+              disabled={state === 'release'}
+              mode={state === 'drafts' || state === 'release' ? 'default' : 'bleed'}
+              onClick={() => setPerspective('drafts')}
+              text={WORDS.drafts}
+              tone={state === 'published' ? 'default' : 'caution'}
+              width="fill"
+            />
+            <Button
+              data-cube-state="published"
+              disabled={state === 'release'}
+              mode={state === 'published' ? 'default' : 'bleed'}
+              onClick={() => setPerspective('published')}
+              text={WORDS.published}
+              tone={state === 'published' ? 'positive' : 'default'}
+              width="fill"
+            />
+          </Flex>
+          {state === 'release' ? (
+            <Box paddingTop={2}>
+              <Text muted size={0}>
+                {WORDS.underRelease}
+              </Text>
+            </Box>
+          ) : null}
+        </Box>
+        <Box paddingX={3} paddingTop={3} paddingBottom={1}>
+          <Text muted size={1} weight="medium">
+            {WORDS.presets}
+          </Text>
+        </Box>
+        {presets.map((p) => (
+          <MenuItem
+            key={p.id}
+            data-cube-preset={p.id}
+            icon={activePreset?.id === p.id ? CheckmarkIcon : BlankIcon}
+            iconRight={
+              <span
+                onClick={(event) => {
+                  event.stopPropagation()
+                  removePreset(p.id)
+                }}
+                role="presentation"
+                style={{display: 'inline-flex'}}
+              >
+                <CloseIcon />
+              </span>
+            }
+            onClick={() => applyPreset(p)}
+            text={p.name}
+          />
+        ))}
+        <MenuItem
+          data-cube-save-preset
+          disabled={!stickyVariant && !pickedRelease}
+          icon={BlankIcon}
+          onClick={savePreset}
+          text={
+            presets.length || stickyVariant || pickedRelease ? WORDS.savePreset : WORDS.noPresets
+          }
+        />
+        <Box paddingX={3} paddingTop={3} paddingBottom={1}>
+          <Text muted size={1} weight="medium">
+            {WORDS.viewingAs}
+          </Text>
+        </Box>
+        <MenuItem
+          data-cube-row="release"
+          iconRight={
+            <Flex align="center" gap={2}>
+              <Value>{pickedRelease?.title ?? WORDS.noRelease}</Value>
+              <ChevronRightIcon />
+            </Flex>
+          }
+          onClick={() => setView({kind: 'release'})}
+          text={WORDS.release}
+        />
+        {columns.map((c) => (
+          <MenuItem
+            key={c.key}
+            data-cube-row={c.key}
+            iconRight={
+              <Flex align="center" gap={2}>
+                <Value>
+                  {chosen[c.key] ? titleOf(byId.get(chosen[c.key]) as SystemVariant) : WORDS.any}
+                </Value>
+                <ChevronRightIcon />
+              </Flex>
+            }
+            onClick={() => setView({kind: 'dimension', key: c.key})}
+            text={c.label}
+          />
+        ))}
+        {stickyVariant || state !== 'drafts' ? (
+          <MenuItem
+            data-cube-reset
+            onClick={() => router.navigate({stickyParams: {variant: null, perspective: null}})}
+            text={WORDS.reset}
+          />
+        ) : null}
+      </>
+    )
+  }
+
+  const panel = (
+    <Card data-cube-panel radius={3} style={{width: 320}}>
+      <Box padding={2}>
+        <TextInput
+          autoFocus
+          fontSize={1}
+          icon={SearchIcon}
+          onChange={(event) => setQuery(event.currentTarget.value)}
+          placeholder={WORDS.search}
+          value={query}
+        />
+      </Box>
+      <Box style={{maxHeight: 'min(640px, 70vh)', overflowY: 'auto'}}>
+        <Menu padding={1}>{body}</Menu>
+      </Box>
+    </Card>
+  )
+
+  return (
+    <Popover content={panel} open={open} placement="bottom-end" portal referenceElement={anchor}>
+      <Card data-cube-section radius="full" style={{display: 'inline-flex'}} tone={tone}>
+        <Button
+          ref={setAnchor}
+          data-testid="perspective-cube"
+          icon={CubeIcon}
+          iconRight={ChevronDownIcon}
+          mode="bleed"
+          onClick={() => {
+            if (!open) {
+              setView({kind: 'main'})
+              setQuery('')
+            }
+            setOpen(!open)
+          }}
+          radius="full"
+          selected={open}
+          text={label}
+          tooltipProps={{content: WORDS.tooltip}}
+        />
+      </Card>
+    </Popover>
+  )
+}

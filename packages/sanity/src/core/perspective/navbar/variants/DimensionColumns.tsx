@@ -28,7 +28,7 @@ import {
 } from '../../../variants/util/variantSelection'
 import {getVariantType} from '../../../variants/util/variantType'
 
-const SET_TYPE = 'set'
+export const SET_TYPE = 'set'
 
 /** Keeps titles aligned in a column whether a row is picked or not. */
 function BlankIcon() {
@@ -43,22 +43,22 @@ const WORDS = {
 
 type Pairs = [string, string][]
 
-const pairsOf = (v: SystemVariant): Pairs =>
+export const pairsOf = (v: SystemVariant): Pairs =>
   Array.isArray(v.conditions)
     ? v.conditions.map((c) => [c.name, c.value] as [string, string])
     : Object.entries(v.conditions ?? {}).map(([k, val]) => [k, String(val)] as [string, string])
 
-const sameConditions = (a: Pairs, b: Pairs) =>
+export const sameConditions = (a: Pairs, b: Pairs) =>
   a.length === b.length && a.every(([k, v]) => b.some(([k2, v2]) => k === k2 && v === v2))
 
-interface Column {
+export interface Column {
   key: string
   label: string
   definitions: SystemVariant[]
 }
 
 /** Documents (base groups) per definition, from the version documents in the dataset. */
-function useDocumentCounts(open: boolean): Map<string, number> {
+export function useDocumentCounts(open: boolean): Map<string, number> {
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
   const [counts, setCounts] = useState(new Map<string, number>())
   useEffect(() => {
@@ -95,7 +95,7 @@ function useDocumentCounts(open: boolean): Map<string, number> {
  * `metadata.type` goes to that type; an untyped one goes to the type that owns all its condition keys. A carrier
  * (type `set`, or keys from several types) is in no column: it is what a combination resolves to.
  */
-function useColumns(): {columns: Column[]; carriers: SystemVariant[]; loading: boolean} {
+export function useColumns(): {columns: Column[]; carriers: SystemVariant[]; loading: boolean} {
   const types = useVariantTypes()
   const {data: variants, loading} = useAllVariants()
   return useMemo(() => {
@@ -138,7 +138,8 @@ function useColumns(): {columns: Column[]; carriers: SystemVariant[]; loading: b
   }, [types, variants, loading])
 }
 
-const titleOf = (v: SystemVariant) => v.metadata?.title ?? v._id.replace(/^_\.variants\./, '')
+export const titleOf = (v: SystemVariant) =>
+  v.metadata?.title ?? v._id.replace(/^_\.variants\./, '')
 
 /** The address applied now, read back from the one sticky selection, per dimension. */
 export function useAppliedAddress(): {chosen: Record<string, string>; titles: string[]} {

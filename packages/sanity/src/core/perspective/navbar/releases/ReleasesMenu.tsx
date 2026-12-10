@@ -28,7 +28,6 @@ import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
-import {DimensionColumns, useAppliedAddress} from '../variants/DimensionColumns'
 import {ReleasesList, ReleasesMenuFooter} from './ReleasesList'
 import {
   globalPerspectiveMenu,
@@ -72,9 +71,6 @@ function ReleasesMenuChip({
   const setPerspective = useSetPerspective()
   const defaultPerspective = useGetDefaultPerspective()
   const {displayTitle, fullTitle, selectedPerspective} = useReleasesLabel()
-  // Tooling branch: one menu for the whole address, so the chip names the version and every dimension value.
-  const {titles: addressTitles} = useAppliedAddress()
-  const addressText = [displayTitle, ...addressTitles].join(' · ')
   // Drafts disabled coerces the default name to `published`, so a truthy name
   // is not enough to tell a selection from the default perspective.
   const canClearPerspective = selectedPerspective !== defaultPerspective
@@ -92,7 +88,7 @@ function ReleasesMenuChip({
     <GlobalPerspectiveButton
       data-testid="global-perspective-menu-button"
       data-tour-anchor="navbar-releases-menu"
-      fullText={addressTitles.length ? [fullTitle, ...addressTitles].join(' · ') : fullTitle}
+      fullText={fullTitle}
       fullWidth={fullWidth}
       handleClearPerspective={canClearPerspective ? handleClearPerspective : undefined}
       icon={
@@ -102,7 +98,7 @@ function ReleasesMenuChip({
           className={releasesMenuItemIcon}
         />
       }
-      text={addressText}
+      text={displayTitle}
       pickerLabel={pickerLabel}
       {...rest}
     />
@@ -254,68 +250,57 @@ export function ReleasesMenu({
             padding={0}
             style={menuStyle}
           >
-            {/* Tooling branch: ONE menu for the address. The version column (search, Published, Drafts, releases,
-            actions) stays as it was; the dimension columns sit beside it, filtered by the same search. */}
-            <Flex flexDirection="row" overflow="hidden">
-              <Flex
-                flexDirection="column"
-                overflow="hidden"
-                style={variantsEnabled ? {width: 320, flexShrink: 0} : {flex: 1}}
-              >
-                {/* With variants: 4px below the field, the rule, then the first section's 4px top
+            {/* With variants: 4px below the field, the rule, then the first section's 4px top
             padding, an 8px gap to the first row */}
-                <Box
-                  flexShrink={0}
-                  borderBottom={!variantsEnabled}
-                  padding={variantsEnabled ? undefined : 2}
-                  paddingX={variantsEnabled ? 2 : undefined}
-                  paddingTop={variantsEnabled ? 2 : undefined}
-                  paddingBottom={variantsEnabled ? 1 : undefined}
-                >
-                  <TextInput
-                    aria-label={filterPlaceholder}
-                    data-testid="global-perspective-filter"
-                    fontSize={1}
-                    icon={SearchIcon}
-                    onChange={handleFilterChange}
-                    placeholder={filterPlaceholder}
-                    radius={2}
-                    ref={focusSearchField}
-                    value={filterQuery}
-                  />
-                  {variantsEnabled && <MenuSectionDivider placement="end" />}
-                </Box>
-                <Flex
-                  className={
-                    variantsEnabled ? clsx(menuOverflowScroller, releasesMenuScroller) : undefined
-                  }
-                  flexDirection="column"
-                  overflowY="auto"
-                  ref={variantsEnabled ? menuScrollerRef : undefined}
-                >
-                  <ReleasesList
-                    areReleasesEnabled={areReleasesEnabled}
-                    filterQuery={filterQuery}
-                    setScrollContainer={setScrollContainer}
-                    isRangeVisible={isRangeVisible}
-                    scrollElementRef={scrollElementRef}
-                    selectedPerspectiveName={selectedPerspectiveName}
-                    handleOpenBundleDialog={handleOpenBundleDialog}
-                    menuItemProps={menuItemProps}
-                    onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
-                    variantsEnabled={variantsEnabled}
-                  />
-                </Flex>
-                {variantsEnabled && filterQuery.trim().length === 0 && (
-                  <ReleasesMenuFooter
-                    areReleasesEnabled={areReleasesEnabled}
-                    handleOpenBundleDialog={handleOpenBundleDialog}
-                    onCreateVariantDefinition={handleCreateVariantDefinition}
-                  />
-                )}
-              </Flex>
-              {variantsEnabled && <DimensionColumns filterQuery={filterQuery} />}
+            <Box
+              flexShrink={0}
+              borderBottom={!variantsEnabled}
+              padding={variantsEnabled ? undefined : 2}
+              paddingX={variantsEnabled ? 2 : undefined}
+              paddingTop={variantsEnabled ? 2 : undefined}
+              paddingBottom={variantsEnabled ? 1 : undefined}
+            >
+              <TextInput
+                aria-label={filterPlaceholder}
+                data-testid="global-perspective-filter"
+                fontSize={1}
+                icon={SearchIcon}
+                onChange={handleFilterChange}
+                placeholder={filterPlaceholder}
+                radius={2}
+                ref={focusSearchField}
+                value={filterQuery}
+              />
+              {variantsEnabled && <MenuSectionDivider placement="end" />}
+            </Box>
+            <Flex
+              className={
+                variantsEnabled ? clsx(menuOverflowScroller, releasesMenuScroller) : undefined
+              }
+              flexDirection="column"
+              overflowY="auto"
+              ref={variantsEnabled ? menuScrollerRef : undefined}
+            >
+              <ReleasesList
+                areReleasesEnabled={areReleasesEnabled}
+                filterQuery={filterQuery}
+                setScrollContainer={setScrollContainer}
+                isRangeVisible={isRangeVisible}
+                scrollElementRef={scrollElementRef}
+                selectedPerspectiveName={selectedPerspectiveName}
+                handleOpenBundleDialog={handleOpenBundleDialog}
+                menuItemProps={menuItemProps}
+                onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
+                variantsEnabled={variantsEnabled}
+              />
             </Flex>
+            {variantsEnabled && filterQuery.trim().length === 0 && (
+              <ReleasesMenuFooter
+                areReleasesEnabled={areReleasesEnabled}
+                handleOpenBundleDialog={handleOpenBundleDialog}
+                onCreateVariantDefinition={handleCreateVariantDefinition}
+              />
+            )}
           </Menu>
         }
         popover={{
