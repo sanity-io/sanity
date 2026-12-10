@@ -10,7 +10,7 @@
 // How a set lives in Content Lake TODAY (test write, 10 Dec, logged): the Lake keeps one variant per document. It
 // rejects `_system.variant._dimensions` ("not allowed in ref") and a 2nd `_system.variants[]` entry ("at most one
 // variant"). So a set of 2+ definitions is seeded as ONE carrier definition whose conditions are the set's attributes,
-// id `set.<keyOf(ids)>`. The document pane sees a normal single-variant version. Tools decompose the carrier back into
+// id `set-<keyOf(ids)>`. The document pane sees a normal single-variant version. Tools decompose the carrier back into
 // its one-attribute definitions (versionDefinitions in shell/).
 //
 // Dependency-free on purpose: the seed (node) and the studio (browser) both import it.
@@ -221,7 +221,7 @@ export const DEFINITIONS: MatrixDefinition[] = [
 
 /**
  * The ONE version key, shared by the mock and the Lake: sorted ids joined with `__`. A document id takes no `+`, so
- * `__` lets the Lake carrier id be `set.` + this key (Seven's ask, 10 Dec; contract.ts keyOf switches to match).
+ * `__` lets the Lake carrier id be `set-` + this key (Seven's ask, 10 Dec; contract.ts keyOf switches to match).
  * Opaque: never split it, read `definitions` instead.
  */
 export const KEY_SEPARATOR = '__'
@@ -229,10 +229,10 @@ export const keyOf = (ids: readonly string[]): string => [...ids].sort().join(KE
 
 /**
  * The Lake definition a version references: the one definition itself, or the set's carrier (2+ definitions).
- * Carrier id = `set.` + keyOf(ids). A document id only takes letters, digits, `.`, `_` and `-`.
+ * Carrier id = `set-` + keyOf(ids). A variant id takes letters, digits, `_` and `-`: Content Lake refused `set.` (10 Dec).
  * Tools never parse it: versionDefinitions (shell/versions.ts) splits a carrier by its conditions.
  */
-export const carrierName = (ids: readonly string[]): string => `set.${keyOf(ids)}`
+export const carrierName = (ids: readonly string[]): string => `set-${keyOf(ids)}`
 export const lakeVariantId = (ids: readonly string[]): string =>
   ids.length === 1 ? `_.variants.${ids[0]}` : `_.variants.${carrierName(ids)}`
 

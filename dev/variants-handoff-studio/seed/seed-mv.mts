@@ -77,6 +77,12 @@ async function seedDefinitions() {
     })),
     ...carrierDefinitions('enterprise'),
   ]
+  // Conditions are stored as a list of {_type: 'condition', name, value}, as core writes them. A record ({locale:
+  // 'de-AT'}) is accepted by the action but stored as an object, which core and the tools' GROQ do not read (10 Dec).
+  const conditionList = (c: Record<string, string>) =>
+    Object.entries(c).map(([name, value]) => ({_type: 'condition', name, value}))
+  const stored2 = await x.fetch<{_id: string; conditions?: unknown}[]>(`*[_type == "system.variant"]{_id, conditions}`)
+  const asObject = new Set(stored2.filter((d) => d.conditions && !Array.isArray(d.conditions)).map((d) => bare(d._id)))
   let created = 0
   let edited = 0
   for (const d of wanted) {
@@ -87,13 +93,24 @@ async function seedDefinitions() {
         {
           actionType: 'sanity.action.variant.definition.create',
           variantId: d.id,
-          conditions: d.conditions,
+          conditions: conditionList(d.conditions),
           priority: d.priority,
           metadata: {title: d.title, type: d.type},
         },
         'definition',
       )
       created++
+    } else if (asObject.has(d.id)) {
+      log('fix conditions to a list', d.id)
+      await act(
+        {
+          actionType: 'sanity.action.variant.definition.edit',
+          variantId: d.id,
+          patch: {set: {conditions: conditionList(d.conditions)}},
+        },
+        'definition',
+      )
+      edited++
     } else if (current.metadata?.type !== d.type || current.metadata?.title !== d.title || current.priority !== d.priority) {
       log('edit definition', d.id, `type ${current.metadata?.type ?? '(none)'} → ${d.type}`)
       await act(
