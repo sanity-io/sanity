@@ -29,6 +29,7 @@ import {
   DOCUMENT_INSPECTOR_MIN_WIDTH,
   DOCUMENT_PANEL_INITIAL_MIN_WIDTH,
   DOCUMENT_PANEL_MIN_WIDTH,
+  INSPECT_INSPECTOR_NAME,
 } from '../constants'
 import {DocumentInspectorMenuItemsResolver} from '../DocumentInspectorMenuItemsResolver'
 import {DocumentOperationResults} from '../DocumentOperationResults'
@@ -187,6 +188,8 @@ export function DocumentLayout() {
     [onHistoryOpen],
   )
 
+  const isReviewChangesOpen = changesOpen && paneParams?.changesInspectorTab === 'review'
+
   if (!schemaType) {
     return (
       <DocumentLayoutError
@@ -244,9 +247,10 @@ export function DocumentLayout() {
               >
                 <StyledChangeConnectorRoot
                   data-testid="change-connector-root"
-                  isReviewChangesOpen={changesOpen && paneParams?.changesInspectorTab === 'review'}
+                  isReviewChangesOpen={isReviewChangesOpen}
                   onOpenReviewChanges={handleOpenReviewChanges}
                   onSetFocus={onConnectorSetFocus}
+                  showConnectors={isReviewChangesOpen || inspector?.name === INSPECT_INSPECTOR_NAME}
                 >
                   <DocumentPanel
                     footerHeight={footerHeight || null}

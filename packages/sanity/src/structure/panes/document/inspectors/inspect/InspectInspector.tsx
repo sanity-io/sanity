@@ -12,14 +12,17 @@ import {useStructureToolSetting} from '../../../../useStructureToolSetting'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {VIEW_MODE_PARSED, VIEW_MODE_RAW, VIEW_MODES} from './constants'
-import {CopyValueLabel} from './CopyValueLabel'
-import {codeFontSizeVar, codeLineHeightVar, copyValueLayout} from './CopyValueLabel.css'
+import {FieldLinks} from './FieldLinks'
 import {isExpanded, maybeSelectAll, select, toggleExpanded} from './helpers'
 import {JSONInspectorWrapper} from './InspectInspector.styles'
+import {InspectLineLabel} from './InspectLineLabel'
+import {codeFontSizeVar, codeLineHeightVar, copyValueLayout} from './InspectLineLabel.css'
 import {Search} from './Search'
 
 const JSON_INSPECTOR_SEARCH_OPTIONS = {debounceTime: 200}
 const JSON_INSPECTOR_FILTER_OPTIONS = {ignoreCase: true}
+// Connectors measure the lines against their scrolling offset parent, which this makes the panel
+const TAB_PANEL_STYLE = {outline: 'none', position: 'relative'} as const
 
 export function InspectInspector(props: DocumentInspectorProps) {
   const {onClose} = props
@@ -84,20 +87,22 @@ export function InspectInspector(props: DocumentInspectorProps) {
         id={`${idPrefix}tabpanel`}
         overflow="auto"
         padding={4}
-        style={{outline: 'none'}}
+        style={TAB_PANEL_STYLE}
       >
         {viewMode === VIEW_MODE_PARSED && (
           <JSONInspectorWrapper className={copyValueLayout} style={jsonInspectorStyle}>
             <InspectInspectorValueContext value={inspectedValue}>
-              <JsonInspector
-                data={inspectedValue}
-                interactiveLabel={CopyValueLabel}
-                isExpanded={isExpanded}
-                onClick={toggleExpanded}
-                search={Search}
-                searchOptions={JSON_INSPECTOR_SEARCH_OPTIONS}
-                filterOptions={JSON_INSPECTOR_FILTER_OPTIONS}
-              />
+              <FieldLinks>
+                <JsonInspector
+                  data={inspectedValue}
+                  interactiveLabel={InspectLineLabel}
+                  isExpanded={isExpanded}
+                  onClick={toggleExpanded}
+                  search={Search}
+                  searchOptions={JSON_INSPECTOR_SEARCH_OPTIONS}
+                  filterOptions={JSON_INSPECTOR_FILTER_OPTIONS}
+                />
+              </FieldLinks>
             </InspectInspectorValueContext>
           </JSONInspectorWrapper>
         )}

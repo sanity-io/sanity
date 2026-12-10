@@ -1,4 +1,10 @@
-import {type SanityDocument} from '@sanity/types'
+import {
+  defineArrayMember,
+  defineField,
+  defineType,
+  type SanityDocument,
+  type SchemaTypeDefinition,
+} from '@sanity/types'
 import {act, render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {afterEach, beforeEach, describe, expect, type Mock, test, vi} from 'vitest'
@@ -23,20 +29,27 @@ const value = {_id: 'doc', _type: 'author', name: 'Current name'}
 
 async function renderInspector({
   displayed = value,
+  schemaTypes = [],
   storedViewMode = 'parsed',
 }: {
   displayed?: Partial<SanityDocument> | null
+  schemaTypes?: SchemaTypeDefinition[]
   storedViewMode?: string
 } = {}) {
-  const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
+  const wrapper = await createTestProvider({
+    config: {schema: {types: schemaTypes}},
+    resources: [structureUsEnglishLocaleBundle],
+  })
   const onClose = vi.fn()
+  const onFocus = vi.fn()
+  const onPathOpen = vi.fn()
   const setViewMode = vi.fn()
   mockUseStructureToolSetting.mockReturnValue([storedViewMode, setViewMode])
-  mockUseDocumentPane.mockReturnValue({displayed, paneKey: 'test-pane', value})
+  mockUseDocumentPane.mockReturnValue({displayed, onFocus, onPathOpen, paneKey: 'test-pane', value})
 
   render(<InspectInspector documentId="doc" documentType="author" onClose={onClose} />, {wrapper})
 
-  return {onClose, setViewMode}
+  return {onClose, onFocus, onPathOpen, setViewMode}
 }
 
 function findTab(name: 'Parsed' | 'Raw JSON') {
@@ -189,5 +202,114 @@ describe('InspectInspector copy buttons', () => {
     act(() => yearButton.focus())
 
     expect(await screen.findAllByText('Copy value')).toHaveLength(2)
+  })
+})
+
+const BOOK_SCHEMA_TYPES = [
+  defineType({
+    name: 'review',
+    type: 'object',
+    fields: [defineField({name: 'title', type: 'string'})],
+  }),
+  defineType({
+    name: 'book',
+    type: 'document',
+    fields: [
+      defineField({name: 'title', type: 'string'}),
+      defineField({name: 'publicationYear', type: 'number'}),
+      defineField({name: 'reviews', type: 'array', of: [defineArrayMember({type: 'review'})]}),
+    ],
+  }),
+]
+
+/** The name in a line's key, which the tree renders before the `:` */
+const nameOf = (lineElement: HTMLElement) =>
+  lineElement.querySelector<HTMLElement>(':scope > .json-inspector__key > span:first-child')!
+
+/** The line of the `title` inside the first review, as `line('title')` finds the book's */
+function reviewTitleLine(): HTMLElement {
+  const found = document
+    .getElementById('leaf-.root.reviews.0.title')
+    ?.querySelector<HTMLElement>(':scope > .json-inspector__line')
+  if (!found) throw new Error('No line for the review title')
+  return found
+}
+
+describe('InspectInspector field links', () => {
+  test('open the field of a name in the form, without expanding or collapsing its line', async () => {
+    const {onFocus, onPathOpen} = await renderInspector({
+      displayed: book,
+      schemaTypes: BOOK_SCHEMA_TYPES,
+    })
+
+    // Which lines are expanded is kept between renders, and so between tests
+    const reviewsLeaf = line('reviews').closest('[aria-expanded]')
+    const reviewsExpanded = reviewsLeaf?.getAttribute('aria-expanded')
+    await userEvent.click(nameOf(line('reviews')))
+    expect(onPathOpen).toHaveBeenLastCalledWith(['reviews'])
+    expect(onFocus).toHaveBeenLastCalledWith(['reviews'])
+    expect(reviewsLeaf).toHaveAttribute('aria-expanded', reviewsExpanded)
+
+    await userEvent.click(nameOf(line('title')))
+    expect(onPathOpen).toHaveBeenLastCalledWith(['title'])
+    expect(onFocus).toHaveBeenLastCalledWith(['title'])
+
+    await userEvent.click(nameOf(line('0')))
+    expect(onPathOpen).toHaveBeenLastCalledWith(['reviews', {_key: 'review-1'}])
+
+    await userEvent.click(nameOf(reviewTitleLine()))
+    expect(onPathOpen).toHaveBeenLastCalledWith(['reviews', {_key: 'review-1'}, 'title'])
+    expect(onFocus).toHaveBeenLastCalledWith(['reviews', {_key: 'review-1'}, 'title'])
+  })
+
+  test('still expand and collapse a line from the rest of it, like its toggle', async () => {
+    const {onPathOpen} = await renderInspector({displayed: book, schemaTypes: BOOK_SCHEMA_TYPES})
+
+    const reviewsLeaf = line('reviews').closest('[aria-expanded]')
+    const reviewsExpanded = reviewsLeaf?.getAttribute('aria-expanded')
+    await userEvent.click(line('reviews'))
+    expect(reviewsLeaf).not.toHaveAttribute('aria-expanded', reviewsExpanded)
+    await userEvent.click(line('reviews'))
+    expect(reviewsLeaf).toHaveAttribute('aria-expanded', reviewsExpanded)
+    expect(onPathOpen).not.toHaveBeenCalled()
+  })
+
+  test('leave the names of what the form has no field for as they are', async () => {
+    const {onPathOpen} = await renderInspector({
+      displayed: {...book, legacy: {note: 'A field the schema no longer has'}},
+      schemaTypes: BOOK_SCHEMA_TYPES,
+    })
+
+    await userEvent.click(nameOf(line('_id')))
+    await userEvent.click(nameOf(line('_key')))
+    expect(onPathOpen).not.toHaveBeenCalled()
+    expect(line('_id').querySelector('[data-inspect-field-path]')).toBeNull()
+    expect(line('title').querySelector('[data-inspect-field-path]')).not.toBeNull()
+
+    // Clicking such a name still expands or collapses its line
+    const legacyLeaf = line('legacy').closest('[aria-expanded]')
+    const legacyExpanded = legacyLeaf?.getAttribute('aria-expanded')
+    await userEvent.click(nameOf(line('legacy')))
+    expect(legacyLeaf).not.toHaveAttribute('aria-expanded', legacyExpanded)
+    expect(onPathOpen).not.toHaveBeenCalled()
+  })
+
+  test('copy a value from the Copy button on the line of a form field', async () => {
+    const writeText = vi.fn((_text: string) => Promise.resolve())
+    const clipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard')
+    Object.defineProperty(navigator, 'clipboard', {value: {writeText}, configurable: true})
+    try {
+      const {onPathOpen} = await renderInspector({
+        displayed: book,
+        schemaTypes: BOOK_SCHEMA_TYPES,
+      })
+
+      await userEvent.click(copyButton(line('reviews')))
+      expect(writeText).toHaveBeenLastCalledWith(JSON.stringify(book.reviews, null, 2))
+      expect(onPathOpen).not.toHaveBeenCalled()
+    } finally {
+      if (clipboard) Object.defineProperty(navigator, 'clipboard', clipboard)
+      else Reflect.deleteProperty(navigator, 'clipboard')
+    }
   })
 })
