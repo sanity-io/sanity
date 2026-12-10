@@ -2884,6 +2884,10 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'tours.coach.action.next': 'Next',
   /** Button on the last beat of "Show me" */
   'tours.coach.action.done': 'Done',
+  /** Button that picks "Show me" up again after a click elsewhere paused it */
+  'tours.coach.action.resume': 'Resume',
+  /** Text on the small card shown while "Show me" is paused */
+  'tours.coach.paused': 'Show me is paused',
   /** Description of the getting started guide for Content Variants, shown in the Tours menu */
   'tours.getting-started-variants.description':
     'A checklist from your first variant definition to a published variant.',

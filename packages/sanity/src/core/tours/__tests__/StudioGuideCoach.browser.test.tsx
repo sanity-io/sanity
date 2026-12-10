@@ -43,6 +43,14 @@ function Harness(props: {onExit: () => void; onFinish: () => void; onOther: () =
         <button data-testid="harness-other" onClick={onOther} style={BOX} type="button">
           Other
         </button>
+        <button
+          data-testid="harness-far"
+          onClick={onOther}
+          style={{position: 'fixed', left: 0, bottom: 0, width: 120, height: 36}}
+          type="button"
+        >
+          Far
+        </button>
         {open ? (
           <div data-testid="harness-panel" style={{...BOX, height: 120}}>
             <button data-tour-anchor="save" style={BOX} type="button">
@@ -70,17 +78,15 @@ async function clickAt(element: Element) {
 }
 
 describe('StudioGuideCoach', () => {
-  it('lights one control at a time, blocks the rest, and moves on with the person', async () => {
+  it('lights one control at a time and moves on with the person', async () => {
     const onExit = vi.fn()
     const onFinish = vi.fn()
     const onOther = vi.fn()
     await render(<Harness onExit={onExit} onFinish={onFinish} onOther={onOther} />)
 
-    // Beat 1: Open is lit, Other is blocked
+    // Beat 1: Open is lit
     await expect.poll(() => coach()?.getAttribute('data-lit'), {timeout: TIMEOUT}).toBe('true')
     expect(coach()?.getAttribute('data-beat-index')).toBe('0')
-    await clickAt(document.querySelector('[data-testid="harness-other"]')!)
-    expect(onOther).not.toHaveBeenCalled()
     await clickAt(document.querySelector('[data-tour-anchor="open"]')!)
 
     // Beat 2: the panel is introduced with a callout, and Next moves on
@@ -97,7 +103,23 @@ describe('StudioGuideCoach', () => {
     expect(onExit).not.toHaveBeenCalled()
   })
 
-  it('does not dim or block while the beat has nothing on screen, and Exit leaves', async () => {
+  it('never blocks Studio: a click elsewhere goes through and pauses, Resume picks up', async () => {
+    const onExit = vi.fn()
+    const onOther = vi.fn()
+    await render(<Harness onExit={onExit} onFinish={vi.fn()} onOther={onOther} />)
+    await expect.poll(() => coach()?.getAttribute('data-lit'), {timeout: TIMEOUT}).toBe('true')
+    // Far from the lit control and the card
+    await clickAt(document.querySelector('[data-testid="harness-far"]')!)
+    expect(onOther).toHaveBeenCalledTimes(1)
+    await expect.poll(() => coach()?.getAttribute('data-paused'), {timeout: TIMEOUT}).toBe('true')
+    expect(document.querySelector('[data-testid="studio-guide-coach-dim"]')).toBeNull()
+    await userEvent.click(page.getByTestId('studio-guide-coach-resume'))
+    await expect.poll(() => coach()?.getAttribute('data-lit'), {timeout: TIMEOUT}).toBe('true')
+    expect(coach()?.getAttribute('data-beat-index')).toBe('0')
+    expect(onExit).not.toHaveBeenCalled()
+  })
+
+  it('does not dim while the beat has nothing on screen, and Exit leaves', async () => {
     const onExit = vi.fn()
     const onOther = vi.fn()
     await render(<Harness onExit={onExit} onFinish={vi.fn()} onOther={onOther} />)

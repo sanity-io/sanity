@@ -99,7 +99,8 @@ describe('guide progress storage', () => {
 
 describe('applyGuideChecks', () => {
   it('ticks steps in any order', () => {
-    const afterB = applyGuideChecks(guide.steps, EMPTY_GUIDE_PROGRESS, ctxAt('/?b=1'))
+    const opened = applyGuideChecks(guide.steps, EMPTY_GUIDE_PROGRESS, ctxAt('/'))
+    const afterB = applyGuideChecks(guide.steps, opened, ctxAt('/?b=1'))
     expect(afterB.done).toEqual(['b'])
     const afterA = applyGuideChecks(guide.steps, afterB, ctxAt('/?a=1'))
     expect(afterA.done).toEqual(['b', 'a'])
@@ -108,22 +109,34 @@ describe('applyGuideChecks', () => {
   })
 
   it('returns the same object when nothing changed', () => {
-    const progress = applyGuideChecks(guide.steps, EMPTY_GUIDE_PROGRESS, ctxAt('/'))
-    expect(progress).toBe(EMPTY_GUIDE_PROGRESS)
+    const opened = applyGuideChecks(guide.steps, EMPTY_GUIDE_PROGRESS, ctxAt('/'))
+    expect(applyGuideChecks(guide.steps, opened, ctxAt('/'))).toBe(opened)
+  })
+
+  it('does not tick a step whose screen was already done when the guide opened', () => {
+    // The screen is already in the done state for "a", as after Start over with a selection left
+    const atOpen = applyGuideChecks(guide.steps, EMPTY_GUIDE_PROGRESS, ctxAt('/?a=1'))
+    expect(atOpen.done).not.toContain('a')
+    expect(applyGuideChecks(guide.steps, atOpen, ctxAt('/?a=1')).done).not.toContain('a')
+    // Once the step is seen not done, doing it ticks it
+    const seen = applyGuideChecks(guide.steps, atOpen, ctxAt('/'))
+    expect(seen.started).toContain('a')
+    expect(applyGuideChecks(guide.steps, seen, ctxAt('/?a=1')).done).toContain('a')
   })
 
   it('counts doneWhen only after startedWhen has passed once', () => {
     const notStarted = applyGuideChecks(guide.steps, EMPTY_GUIDE_PROGRESS, ctxAt('/?c=1'))
     expect(notStarted.done).not.toContain('c')
     const started = applyGuideChecks(guide.steps, notStarted, ctxAt('/?c-start=1'))
-    expect(started.started).toEqual(['c'])
+    expect(started.started).toContain('c')
     expect(started.done).not.toContain('c')
     // The start is remembered, so the start condition does not have to hold any more
     expect(applyGuideChecks(guide.steps, started, ctxAt('/?c=1')).done).toContain('c')
   })
 
   it('never ticks a step without a check, and unskips a step whose check passes', () => {
-    const skipped = skipGuideStep(EMPTY_GUIDE_PROGRESS, 'a')
+    const opened = applyGuideChecks(guide.steps, EMPTY_GUIDE_PROGRESS, ctxAt('/'))
+    const skipped = skipGuideStep(opened, 'a')
     const ticked = applyGuideChecks(guide.steps, skipped, ctxAt('/?a=1'))
     expect(ticked.done).toEqual(['a'])
     expect(ticked.skipped).toEqual([])

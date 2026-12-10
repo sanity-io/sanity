@@ -1,5 +1,5 @@
 import {Box, Card, Flex, Stack, Text} from '@sanity/ui'
-import {type CSSProperties, type SyntheticEvent, useEffect, useId, useRef, useState} from 'react'
+import {type CSSProperties, useEffect, useId, useRef, useState} from 'react'
 import {createPortal} from 'react-dom'
 
 import {Button} from '../../../ui-components/button/Button'
@@ -9,7 +9,6 @@ import {
   findFirstGuideTarget,
   findGuideTarget,
   getBeatIndexAfterStepDone,
-  getBlockerRects,
   getCalloutLabelPosition,
   getCoachCardPosition,
   matchesGuideTarget,
@@ -20,10 +19,10 @@ import {GuidePicture, isGuidePictureId} from '../pictures'
 import {type StudioGuideBeat, type StudioGuideCheckContext, type StudioGuideStep} from '../types'
 
 /**
- * The dim and the click blockers sit above Studio's panes and navbar (layer 100) and below its
- * dialogs (layer 600) and menus (from 1000 up). A dialog or menu the lit control opens comes up
- * above the dim, with the menus inside it, and stays usable: it is already a focused surface, and
- * the ring shows where to look inside it.
+ * The dim sits above Studio's panes and navbar (layer 100) and below its dialogs (layer 600) and
+ * menus (from 1000 up). A dialog or menu the lit control opens comes up above the dim, with the
+ * menus inside it, and stays usable: it is already a focused surface, and the ring shows where to
+ * look inside it. The dim only draws: it never takes a click.
  */
 const COACH_DIM_Z_INDEX = 500
 
@@ -124,10 +123,10 @@ function checkContext(): StudioGuideCheckContext {
   return {location: window.location, document}
 }
 
-/** Swallows a pointer event on a blocker, so nothing under it, and no open menu, sees it. */
-function swallow(event: SyntheticEvent) {
-  event.preventDefault()
-  event.stopPropagation()
+function isInside(rect: TourRect, x: number, y: number): boolean {
+  return (
+    x >= rect.left && x <= rect.left + rect.width && y >= rect.top && y <= rect.top + rect.height
+  )
 }
 
 /** @internal */
@@ -141,10 +140,14 @@ export interface StudioGuideCoachProps {
 
 /**
  * "Show me" for one guide step. It dims Studio and lights one thing at a time, with a card that
- * says what to do. On an action beat only the lit control takes clicks, and clicking it moves on.
- * On a surface beat the whole area and its labelled parts are lit, and Next moves on. While the
- * beat's target is not on screen (a menu still opening, a pane not open yet), nothing is dimmed or
- * blocked and the card says what to do, so the person can get there.
+ * says what to do. On an action beat clicking the lit control moves on. On a surface beat the
+ * whole area and its labelled parts are lit, and Next moves on. While the beat's target is not on
+ * screen (a menu still opening, a pane not open yet), nothing is dimmed and the card says what to
+ * do, so the person can get there.
+ *
+ * Studio is never blocked. A click anywhere else, while something is lit, goes through to Studio
+ * and pauses "Show me": the dim and the card fold into a small "paused" card, and Resume picks up
+ * at the same beat.
  *
  * It ends when the step's own check turns true, or after the last beat.
  *
@@ -156,7 +159,12 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
   const {t} = useTranslation()
   const titleId = useId()
   const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
   const [lit, setLit] = useState<Lit | null>(null)
+  const litRef = useRef<Lit | null>(null)
+  useEffect(() => {
+    litRef.current = lit
+  }, [lit])
   const [viewport, setViewport] = useState(() => ({
     width: window.innerWidth,
     height: window.innerHeight,
@@ -176,7 +184,7 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
     if (!beat) return undefined
     let frame = 0
     // Unset until the beat's first frame, which always writes, so the previous beat's ring and
-    // blockers never stay up while this beat's target is not on screen yet
+    // dim never stays up while this beat's target is not on screen yet
     let previous: Lit | null | undefined
     const tick = () => {
       const element = findFirstGuideTarget(beat.targets)
@@ -266,13 +274,37 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
           (node) =>
             node instanceof Element && targets.some((target) => matchesGuideTarget(node, target)),
         )
-      if (!onTarget) return
+      if (!onTarget || paused) return
       if (index >= beats.length - 1) onFinish()
       else setIndex(index + 1)
     }
     document.addEventListener('click', handleClick, true)
     return () => document.removeEventListener('click', handleClick, true)
-  }, [beat, beats.length, index, onFinish])
+  }, [beat, beats.length, index, onFinish, paused])
+
+  // A click outside the card, the lit control and what it opened pauses "Show me". The click is
+  // not stopped, so it does its job in Studio. Clicks while nothing is lit never pause: the person
+  // is on the way to the beat's target.
+  useEffect(() => {
+    if (paused || !beat) return undefined
+    const handlePointerDown = (event: PointerEvent) => {
+      const current = litRef.current
+      if (!current) return
+      const path = event.composedPath()
+      const inCoach = path.some(
+        (node) => node instanceof Element && node.closest('[data-testid="studio-guide-coach"]'),
+      )
+      if (inCoach) return
+      const inOverlay = path.some(
+        (node) => node instanceof Element && node.matches(OVERLAY_SELECTOR),
+      )
+      if (inOverlay) return
+      if (beat.kind === 'action' && isInside(current.hole, event.clientX, event.clientY)) return
+      setPaused(true)
+    }
+    document.addEventListener('pointerdown', handlePointerDown, true)
+    return () => document.removeEventListener('pointerdown', handlePointerDown, true)
+  }, [beat, paused])
 
   // Escape closes the innermost thing first: an open menu, popover or dialog gets it. With none
   // open, Escape leaves "Show me".
@@ -288,6 +320,40 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
 
   if (!beat) return null
 
+  if (paused) {
+    return createPortal(
+      <div data-beat-index={index} data-paused="true" data-testid="studio-guide-coach">
+        <Card
+          data-testid="studio-guide-coach-paused"
+          padding={3}
+          radius={3}
+          shadow={3}
+          style={{position: 'fixed', bottom: 16, right: 16, zIndex: COACH_Z_INDEX + 2}}
+        >
+          <Flex align="center" gap={3}>
+            <Text muted size={1}>
+              {t('tours.coach.paused')}
+            </Text>
+            <Button
+              data-testid="studio-guide-coach-exit"
+              mode="bleed"
+              onClick={onExit}
+              text={t('tours.coach.action.exit')}
+            />
+            <Button
+              data-testid="studio-guide-coach-resume"
+              mode="default"
+              onClick={() => setPaused(false)}
+              text={t('tours.coach.action.resume')}
+              tone="primary"
+            />
+          </Flex>
+        </Card>
+      </div>,
+      document.body,
+    )
+  }
+
   const card = {width: COACH_CARD_WIDTH, height: cardHeight}
   const cardPosition: CSSProperties = lit
     ? getCoachCardPosition(lit.hole, card, viewport, [
@@ -297,11 +363,6 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
       ])
     : {bottom: 16, right: 16}
   const holes = lit ? [lit.hole, ...lit.callouts.map((callout) => padRect(callout.rect, 2))] : []
-  const blockers = lit
-    ? beat.kind === 'surface'
-      ? [{top: 0, left: 0, width: viewport.width, height: viewport.height}]
-      : getBlockerRects(lit.hole, viewport)
-    : []
   const picture = step.picture && isGuidePictureId(step.picture) ? step.picture : null
 
   return createPortal(
@@ -363,24 +424,6 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
           }}
         />
       ) : null}
-      {blockers.map((rect, blockerIndex) => (
-        <div
-          aria-hidden="true"
-          data-testid="studio-guide-coach-blocker"
-          key={blockerIndex}
-          onClick={swallow}
-          onMouseDown={swallow}
-          onPointerDown={swallow}
-          style={{
-            position: 'fixed',
-            top: rect.top,
-            left: rect.left,
-            width: rect.width,
-            height: rect.height,
-            zIndex: COACH_DIM_Z_INDEX,
-          }}
-        />
-      ))}
       {lit?.callouts.map((callout, calloutIndex) => (
         <Card
           data-testid="studio-guide-coach-callout"
