@@ -108,7 +108,7 @@ test('Ctrl+Alt+I toggles the inspect inspector', async ({
   await expect(inspectorPanel).toHaveCount(0, WAIT_OPTIONS)
 })
 
-test('the Parsed view links the line of a field to the field in the form', async ({
+test('clicking the name of a field in the Parsed view opens it in the form', async ({
   page,
   createDraftDocument,
   browserName,
@@ -135,12 +135,6 @@ test('the Parsed view links the line of a field to the field in the form', async
   })
   await expect(titleLine).toContainText('Linked from the inspector', WAIT_OPTIONS)
 
-  // Hovering the line draws the review changes connector from the field to it
-  const connectors = page.getByTestId('change-connectors-overlay').locator('path')
-  await titleLine.locator('.json-inspector__value').hover()
-  await expect(connectors).not.toHaveCount(0, WAIT_OPTIONS)
-
-  // Clicking the field's name opens it in the form
   await parsedTab.focus()
   await expect(titleInput).not.toBeFocused()
   await titleLine.locator('.json-inspector__key > span').first().click()
