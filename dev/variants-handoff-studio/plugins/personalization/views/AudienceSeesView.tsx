@@ -285,7 +285,7 @@ export function AudienceSeesView() {
                             (fallback).
                           </Text>
                         )}
-                        {served.locale?.kind === 'none' && (
+                        {served.locale?.kind === 'none' && served.lane !== 'default' && (
                           <Text muted size={0}>
                             No version for {locale} or its fallbacks: shown without a locale
                             version.
