@@ -18,11 +18,12 @@ import {GuidePicture, isGuidePictureId} from '../pictures'
 import {type StudioGuideCheckContext, type StudioGuideStep} from '../types'
 
 /**
- * The dim and the click blockers sit above Studio's panes and navbar (layer 100) but below its
- * menus, popovers and dialogs (layers from about 600 up), so a menu or dialog the lit control
- * opens comes up above the dim and stays usable.
+ * The dim and the click blockers sit above Studio's panes and navbar (layer 100) and below its
+ * dialogs (layer 600) and menus (from 1000 up). A dialog or menu the lit control opens comes up
+ * above the dim, with the menus inside it, and stays usable: it is already a focused surface, and
+ * the ring shows where to look inside it.
  */
-const COACH_DIM_Z_INDEX = 1000
+const COACH_DIM_Z_INDEX = 500
 
 /** The ring, the callout labels and the card sit above everything, dialogs included. */
 const COACH_Z_INDEX = 100_000
@@ -88,6 +89,18 @@ function toContentRect(element: Element): TourRect {
   const bottom = Math.max(...drawn.map((rect) => rect.bottom))
   const right = Math.max(...drawn.map((rect) => rect.right))
   return {top, left, width: right - left, height: bottom - top}
+}
+
+/** Studio's open menus, popovers and dialogs. Closed ones stay mounted, but measure 0 x 0. */
+const OVERLAY_SELECTOR = '[role="menu"], [role="listbox"], [role="dialog"], [data-ui="Popover"]'
+
+function isOverlayOpen(): boolean {
+  for (const element of document.querySelectorAll(OVERLAY_SELECTOR)) {
+    if (element.closest('[data-testid="studio-guide-coach"]')) continue
+    const {width, height} = element.getBoundingClientRect()
+    if (width > 0 && height > 0) return true
+  }
+  return false
 }
 
 function checkContext(): StudioGuideCheckContext {
@@ -227,10 +240,11 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
     return () => document.removeEventListener('click', handleClick)
   }, [beat, beats.length, index, onFinish])
 
-  // Escape leaves "Show me", before an open menu or dialog under it sees the key
+  // Escape closes the innermost thing first: an open menu, popover or dialog gets it. With none
+  // open, Escape leaves "Show me".
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== 'Escape') return
+      if (event.key !== 'Escape' || isOverlayOpen()) return
       event.stopPropagation()
       onExit()
     }

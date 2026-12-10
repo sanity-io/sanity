@@ -256,7 +256,7 @@ export const gettingStartedVariantsGuide: StudioGuide = {
           doneWhen: isDefinitionNamed,
         },
         {
-          kind: 'action',
+          kind: 'surface',
           targets: [{selector: '[data-testid="variant-form-targeting"]'}],
           text: 'tours.getting-started-variants.step.create-definition.show-me.4',
         },

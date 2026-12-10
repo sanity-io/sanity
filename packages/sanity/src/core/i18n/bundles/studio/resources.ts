@@ -2969,7 +2969,7 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
     'Give it a name, for example “Tour members”.',
   /** Show me, beat 4 of the step "Create a variant definition" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.create-definition.show-me.4':
-    'Add a condition: who sees this variant. The conditions you can choose come from how your studio is set up.',
+    'Add a condition: who sees this variant. The conditions you can choose come from how your studio is set up. Then select Next.',
   /** Show me, beat 5 of the step "Create a variant definition" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.create-definition.show-me.5':
     'Select Create. Studio opens the new definition.',
