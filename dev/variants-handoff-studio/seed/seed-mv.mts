@@ -6,8 +6,8 @@
 // It never deletes. The clean-up before it is a separate, confirmed step (RESEED-DELETION-LIST-enterprise.md).
 //
 // Releases: versions inside a release need that release in the Lake. They are skipped unless `--releases` is passed,
-// which creates the missing ones (rLoyalEarly, rGermanLaunch) with the mock's titles. Ask Seven first: the Releases
-// mock owns those ids.
+// which creates the missing ones (rLoyalEarly, rGermanLaunch) with the mock's titles. Seven agreed on 10 Dec; the
+// Releases mock stays the source for the Releases tool.
 //
 // Run from dev/variants-handoff-studio:  node --experimental-strip-types seed/seed-mv.mts [--execute] [--releases]
 // Without --execute it only prints what it would write. The token is read from ~/.config/sanity/config.json.
@@ -53,10 +53,12 @@ const act = async (action: Record<string, unknown> | Record<string, unknown>[], 
 }
 
 /** The mock's release titles, for the releases this seed may create. */
-const RELEASES: Record<string, {title: string; releaseType: 'undecided' | 'scheduled' | 'asap'}> = {
-  rWinterGifts: {title: 'Winter gifts', releaseType: 'undecided'},
-  rLoyalEarly: {title: 'Winter gifts · early access for loyal customers', releaseType: 'undecided'},
-  rGermanLaunch: {title: 'German launch', releaseType: 'undecided'},
+// Seven's OK (10 Dec): same ids and exact titles as the Releases mock, undecided with no dates, never scheduled or
+// published by this seed, and a description saying they only mirror membership.
+const MIRROR = 'Mirror of the Releases mock (tooling studio); membership only.'
+const RELEASES: Record<string, {title: string; releaseType: 'undecided'; description: string}> = {
+  rLoyalEarly: {title: 'Winter gifts · early access for loyal customers', releaseType: 'undecided', description: MIRROR},
+  rGermanLaunch: {title: 'German launch', releaseType: 'undecided', description: MIRROR},
 }
 
 // ------------------------------------------------------------------ 1 + 2 · definitions

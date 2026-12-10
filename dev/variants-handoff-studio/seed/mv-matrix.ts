@@ -219,15 +219,20 @@ export const DEFINITIONS: MatrixDefinition[] = [
   },
 ]
 
-/** Same rule as the mock contract: sorted ids joined with '+'. Opaque: never split it, read `definitions` instead. */
-export const keyOf = (ids: readonly string[]): string => [...ids].sort().join('+')
+/**
+ * The ONE version key, shared by the mock and the Lake: sorted ids joined with `__`. A document id takes no `+`, so
+ * `__` lets the Lake carrier id be `set.` + this key (Seven's ask, 10 Dec; contract.ts keyOf switches to match).
+ * Opaque: never split it, read `definitions` instead.
+ */
+export const KEY_SEPARATOR = '__'
+export const keyOf = (ids: readonly string[]): string => [...ids].sort().join(KEY_SEPARATOR)
 
 /**
  * The Lake definition a version references: the one definition itself, or the set's carrier (2+ definitions).
- * Carrier ids join the sorted ids with `__`, not `+`: a document id only takes letters, digits, `.`, `_` and `-`.
+ * Carrier id = `set.` + keyOf(ids). A document id only takes letters, digits, `.`, `_` and `-`.
  * Tools never parse it: versionDefinitions (shell/versions.ts) splits a carrier by its conditions.
  */
-export const carrierName = (ids: readonly string[]): string => `set.${[...ids].sort().join('__')}`
+export const carrierName = (ids: readonly string[]): string => `set.${keyOf(ids)}`
 export const lakeVariantId = (ids: readonly string[]): string =>
   ids.length === 1 ? `_.variants.${ids[0]}` : `_.variants.${carrierName(ids)}`
 
