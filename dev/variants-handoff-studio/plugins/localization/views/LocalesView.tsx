@@ -7,12 +7,16 @@ import {Badge, Box, Button, Card, Flex, Heading, Spinner, Stack, Text} from '@sa
 import {type ReactNode, useEffect, useState} from 'react'
 import {useClient} from 'sanity'
 
-import {LOCALE_DEFINITIONS_GROQ, localeLimit, planLabel, useLocalizationPlan} from '../plan'
+import {
+  fallbackChain,
+  LOCALE_DEFINITIONS_GROQ,
+  localeLimit,
+  planLabel,
+  SOURCE_LOCALE,
+  useLocalizationPlan,
+} from '../plan'
 import {UpsellCard} from '../UpsellCard'
 import {AddLocaleForm} from './AddLocaleForm'
-
-/** The base document's language. Not stored anywhere yet: proposed as a project setting (new). */
-const SOURCE_LOCALE = 'en-US'
 
 const LOCALES_GROQ = `*[_type == "system.variant" && count(conditions) == 1 && conditions[0].name == "locale"]{
   _id, "documents": count(*[_system.variant._ref == ^._id])
@@ -23,18 +27,6 @@ interface LocaleDef {
   _createdAt?: string
   locale: string
   title?: string
-}
-
-/**
- * Proposed default chain (new): an earlier locale in the same language, then the source. So de-AT falls back to
- * de-DE when de-DE was added first, and en-GB falls straight back to the source. Read only until L6.
- */
-function fallbackChain(locale: string, earlier: string[]): string[] {
-  const [language] = locale.split('-')
-  const sibling = earlier.find(
-    (other) => other.split('-')[0] === language && other !== SOURCE_LOCALE,
-  )
-  return sibling ? [sibling, SOURCE_LOCALE] : [SOURCE_LOCALE]
 }
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', {

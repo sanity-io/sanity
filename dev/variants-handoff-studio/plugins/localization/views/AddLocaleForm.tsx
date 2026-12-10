@@ -6,6 +6,8 @@ import {Box, Button, Card, Flex, Stack, Text, TextInput} from '@sanity/ui'
 import {useState} from 'react'
 import {useClient} from 'sanity'
 
+import {fallbackChain} from '../plan'
+
 /** Language, optionally with a region: `de`, `de-DE`, `pt-BR`. */
 const LOCALE_PATTERN = /^[a-z]{2,3}(-[A-Z]{2})?$/
 
@@ -85,7 +87,7 @@ export function AddLocaleForm(props: {existing: string[]; onCreated: () => void}
             : duplicate
               ? `${locale} is already a locale.`
               : valid
-                ? `${name ?? locale}. It falls back to the source until it has its own translations.`
+                ? `${name ?? locale}. Until it has its own translations, readers see ${fallbackChain(locale, existing).join(', then ')}.`
                 : 'Use a language code, with a region if it matters: de, de-AT, pt-BR.'}
         </Text>
         {error && (

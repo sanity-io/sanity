@@ -97,9 +97,18 @@ function subtitleFor(plan: LocalizationPlan) {
  * Locale add-on, or Enterprise. `previewUpsell` adds a "Viewing as Free / Growth" switch, for the workspace
  * that shows the plans without the add-on.
  */
-export type LocalizationOptions =
+export type LocalizationOptions = (
   | {plan: 'growth' | 'enterprise'}
   | (LocalizationPlan & {previewUpsell?: boolean})
+) & {
+  /**
+   * Handle the `variant` intent (links that open a variant definition) by opening Locales. Only for workspaces that
+   * hide the Variants tool (Free, Growth), where nothing else handles it and the link would show a blank page.
+   */
+  handleVariantLinks?: boolean
+}
+
+const VARIANT_INTENT = 'variant'
 
 function toPlan(options: LocalizationOptions | undefined): LocalizationPlan {
   if (!options) return {tier: 'enterprise', localeAddOn: false}
@@ -162,6 +171,12 @@ export const localization = definePlugin<LocalizationOptions | undefined>((optio
         icon: TranslateIcon,
         router: toolShellRouter,
         component: LocalizationTool,
+        ...(options?.handleVariantLinks
+          ? {
+              canHandleIntent: (intent: string) => intent === VARIANT_INTENT,
+              getIntentState: () => ({view: 'locales'}),
+            }
+          : {}),
       },
     ],
   }

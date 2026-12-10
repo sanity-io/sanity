@@ -19,6 +19,21 @@ export interface LocalizationPlan {
 export const LOCALE_DEFINITIONS_GROQ = `*[_type == "system.variant" && count(conditions) == 1 && conditions[0].name == "locale"]
   | order(_createdAt asc){_id, _createdAt, "locale": conditions[0].value, "title": metadata.title}`
 
+/** The base document's language. Not stored anywhere yet: proposed as a project setting (new). */
+export const SOURCE_LOCALE = 'en-US'
+
+/**
+ * Proposed default chain (new): an earlier locale in the same language, then the source. So de-AT falls back to
+ * de-DE when de-DE was added first, and en-GB falls straight back to the source. Read only until L6.
+ */
+export function fallbackChain(locale: string, earlier: string[]): string[] {
+  const [language] = locale.split('-')
+  const sibling = earlier.find(
+    (other) => other.split('-')[0] === language && other !== SOURCE_LOCALE,
+  )
+  return sibling ? [sibling, SOURCE_LOCALE] : [SOURCE_LOCALE]
+}
+
 /** Locales included without the add-on, on Free and Growth. */
 export const BASE_LOCALE_LIMIT = 3
 export const LOCALE_ADD_ON_PRICE = '$299/mo'
