@@ -1,6 +1,16 @@
 import {beforeEach, describe, expect, test} from 'vitest'
 
-import {fieldState, onVariantWrite, ruleFor, type UnsyncedField} from './contract'
+import {
+  fieldState,
+  isKeyedArray,
+  isOwnItem,
+  itemPath,
+  itemStates,
+  onVariantWrite,
+  parseItemPath,
+  ruleFor,
+  type UnsyncedField,
+} from './contract'
 import * as lake from './mockLake'
 
 const unsynced = (baseValue: unknown): UnsyncedField => ({
@@ -147,5 +157,97 @@ describe('the three states the first pass had', () => {
     expect(
       fieldState({...input, variantValue: 'A', unsynced: undefined, resyncedAt: 1000, now: 60000}),
     ).toBe('synced')
+  })
+})
+
+describe('variation inside a field (DS-FLI)', () => {
+  const block = (key: string, text: string) => ({_type: 'block', _key: key, text})
+  const base = [block('b1', 'One'), block('b2', 'Two'), block('b3', 'Three')]
+  const none = () => undefined
+
+  test('item paths go by _key and come back', () => {
+    expect(itemPath('body', 'b2')).toBe('body[_key=="b2"]')
+    expect(parseItemPath('body[_key=="b2"]')).toEqual({field: 'body', key: 'b2'})
+    expect(parseItemPath('title')).toBeNull()
+    expect(isKeyedArray(base)).toBe(true)
+    expect(isKeyedArray(['80 recipes'])).toBe(false)
+  })
+
+  test('one changed block; the others follow the base', () => {
+    const variant = [base[0], block('b2', 'Two, for musicians'), base[2]]
+    const rows = itemStates({
+      field: 'body',
+      rule: 'sync',
+      basePublished: base,
+      baseCurrent: base,
+      variantValue: variant,
+      unsyncedOf: (p) =>
+        p === itemPath('body', 'b2')
+          ? {path: p, baseRev: 'r1', baseValue: base[1], at: '', by: {kind: 'user', id: 'u'}}
+          : undefined,
+      legacyWhole: false,
+    })
+    expect(rows.map((r) => [r.key, r.state])).toEqual([
+      ['b1', 'synced'],
+      ['b2', 'changed'],
+      ['b3', 'synced'],
+    ])
+  })
+
+  test('a block only the variant has, a block new in the base, one removed on purpose', () => {
+    const variant = [base[0], block('v1', 'Only for members')]
+    const rows = itemStates({
+      field: 'body',
+      rule: 'sync',
+      basePublished: base,
+      baseCurrent: base,
+      variantValue: variant,
+      unsyncedOf: (p) =>
+        p === itemPath('body', 'b3')
+          ? {path: p, baseRev: 'r1', baseValue: base[2], at: '', by: {kind: 'user', id: 'u'}}
+          : undefined,
+      legacyWhole: false,
+    })
+    expect(rows.map((r) => [r.key, r.state])).toEqual([
+      ['b1', 'synced'],
+      ['v1', 'onlyHere'],
+      ['b2', 'newInBase'],
+      ['b3', 'emptyOnPurpose'],
+    ])
+  })
+
+  test('a variant recorded as a whole field reads per item against the base', () => {
+    const variant = [base[0], block('b2', 'Changed before item sync'), base[2]]
+    const rows = itemStates({
+      field: 'body',
+      rule: 'sync',
+      basePublished: base,
+      baseCurrent: base,
+      variantValue: variant,
+      unsyncedOf: none,
+      legacyWhole: true,
+    })
+    expect(rows.filter((r) => isOwnItem(r.state)).map((r) => r.key)).toEqual(['b2'])
+  })
+
+  test('the mock splits a whole-field record into item records', () => {
+    lake.setStorage({
+      getItem: () => null,
+      setItem: () => undefined,
+    })
+    lake.ensureVariant({
+      baseId: 'base',
+      baseRev: 'r1',
+      variantId: 'v',
+      dimensions: {audience: 'musicians'},
+      paths: ['body'],
+      base: {body: base},
+      variant: {body: [base[0], block('b2', 'Mine'), base[2]]},
+    })
+    expect(lake.unsyncedOf('v', 'body')).toBeDefined()
+    lake.splitIntoItems('v', 'body', 'r1', base, [base[0], block('b2', 'Mine'), base[2]])
+    expect(lake.unsyncedOf('v', 'body')).toBeUndefined()
+    expect(lake.unsyncedOf('v', itemPath('body', 'b2'))?.baseValue).toEqual(base[1])
+    expect(lake.unsyncedOf('v', itemPath('body', 'b1'))).toBeUndefined()
   })
 })

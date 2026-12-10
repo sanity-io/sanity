@@ -88,4 +88,44 @@ export const fieldLevelRows = [
       },
     ],
   }),
+  defineRow({
+    row: 'DS-FLI',
+    project: 'pe',
+    track: 'CV-T5',
+    title: 'Variation inside a field',
+    surfaces: ['form'],
+    baseline: {
+      summary:
+        'The unit of sync is the whole field: change one block of Body and the whole of Body stops following the base.',
+    },
+    options: [
+      {
+        letter: 'A',
+        title: 'One block',
+        summary:
+          'As drawn in T5.2. The unit of sync is one block or list item, by its key. The field says "1 of 3 blocks has its own value"; the changed block gets a purple bar, Changed, the base text under it and Reset block to base. The others stay quiet. A block new in the base waits under the field with Add here.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: `${FIGMA}3272-512`},
+      },
+      {
+        letter: 'B',
+        title: 'Block outline',
+        summary:
+          'The editor stays untouched. Under the field, an outline lists every block: its first words, its state and one action (Reset, Add here, Remove). Works the same for any keyed list, not only text.',
+        status: 'exploring',
+        seams: [],
+        links: {figma: `${FIGMA}3272-512`},
+      },
+      {
+        letter: 'C',
+        title: 'Side by side',
+        summary:
+          "Under the field, the base and this variant block by block in two columns, the variant's own blocks marked. Reads like a translation table; takes the most room.",
+        status: 'exploring',
+        seams: [],
+        links: {figma: `${FIGMA}3272-512`},
+      },
+    ],
+  }),
 ]

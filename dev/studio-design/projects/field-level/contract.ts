@@ -260,3 +260,126 @@ export function onVariantWrite(args: {
 
 export const isSyncError = (value: unknown): value is SyncError =>
   typeof value === 'object' && value !== null && 'code' in value
+
+// --- Variation inside a field (DS-FLI) ---------------------------------------------------------
+//
+// For an array whose items carry `_key` (portable text blocks, keyed object lists), the unit of
+// sync is the item: `body[_key=="b2"]`. A variant can change one block and keep following the base
+// in the others. The field's rule (lock, needs value) still holds for the whole field.
+
+type Keyed = {_key: string} & Record<string, unknown>
+
+/** The path of one item, `body[_key=="b2"]`. */
+export const itemPath = (field: string, key: string): SyncPath => `${field}[_key=="${key}"]`
+
+/** `body[_key=="b2"]` back to its field and key; null for a top-level path. */
+export function parseItemPath(path: SyncPath): {field: string; key: string} | null {
+  const match = /^([^[]+)\[_key=="([^"]+)"\]$/.exec(path)
+  return match ? {field: match[1], key: match[2]} : null
+}
+
+/** An array of items that all carry a `_key`: the shape that can sync per item. */
+export const isKeyedArray = (value: unknown): value is Keyed[] =>
+  Array.isArray(value) &&
+  value.length > 0 &&
+  value.every((item) => typeof item === 'object' && item !== null && typeof item._key === 'string')
+
+/**
+ * An item's state: one of the nine field states, or one of two that only items have.
+ *  - `onlyHere`: the variant added this item; the base has no item with its key.
+ *  - `newInBase`: the base has an item the variant does not, and the variant did not remove it on
+ *    purpose. On base publish it arrives in the variant, unless the field needs a value.
+ */
+export type ItemState = FieldState | 'onlyHere' | 'newInBase'
+
+export const ITEM_STATE_WORDS: Record<ItemState, string> = {
+  ...FIELD_STATE_WORDS,
+  onlyHere: 'Only here',
+  newInBase: 'New in base',
+}
+
+export interface ItemRow {
+  key: string
+  state: ItemState
+  /** The variant's item; undefined for `newInBase`. */
+  value: unknown
+  /** The base's published item with the same key; undefined for `onlyHere`. */
+  baseValue: unknown
+}
+
+/**
+ * Every item of one field in one variant, in the variant's order, then the base items the variant
+ * does not have. `unsyncedOf(path)` reads the variant's record for an item path. `legacyWhole` is
+ * true when the variant recorded the field as a whole (before item sync, or by migration): then an
+ * item that differs from the base counts as Changed against the base's item.
+ */
+export function itemStates(args: {
+  field: string
+  rule: FieldRule
+  basePublished: unknown
+  baseCurrent: unknown
+  variantValue: unknown
+  unsyncedOf: (path: SyncPath) => UnsyncedField | undefined
+  legacyWhole: boolean
+  resyncedAtOf?: (path: SyncPath) => number | undefined
+  now?: number
+}): ItemRow[] {
+  const keyed = (v: unknown): Keyed[] => (isKeyedArray(v) ? v : [])
+  const base = keyed(args.basePublished)
+  const current = keyed(args.baseCurrent)
+  const variant = keyed(args.variantValue)
+  const baseByKey = new Map(base.map((item) => [item._key, item]))
+  const currentByKey = new Map(current.map((item) => [item._key, item]))
+  const variantKeys = new Set(variant.map((item) => item._key))
+
+  const rows: ItemRow[] = variant.map((item) => {
+    const baseItem = baseByKey.get(item._key)
+    if (!baseItem) return {key: item._key, state: 'onlyHere', value: item, baseValue: undefined}
+    const path = itemPath(args.field, item._key)
+    const recorded = args.unsyncedOf(path)
+    const unsynced =
+      recorded ??
+      (args.legacyWhole && !same(item, baseItem)
+        ? {
+            path,
+            baseRev: '',
+            baseValue: baseItem,
+            at: '',
+            by: {kind: 'api' as const, id: 'migration'},
+          }
+        : undefined)
+    const state = fieldState({
+      path,
+      // An item is never locked or required on its own: the field's rule decides the field.
+      rule: args.rule === 'lock' ? 'lock' : 'sync',
+      unsynced,
+      basePublished: baseItem,
+      baseCurrent: currentByKey.get(item._key) ?? baseItem,
+      variantValue: item,
+      resyncedAt: args.resyncedAtOf?.(path),
+      now: args.now,
+    })
+    return {key: item._key, state, value: item, baseValue: baseItem}
+  })
+
+  for (const baseItem of base) {
+    if (variantKeys.has(baseItem._key)) continue
+    // Removed on purpose: the variant recorded the item as unsynced and no longer has it.
+    const removed = args.unsyncedOf(itemPath(args.field, baseItem._key))
+    rows.push({
+      key: baseItem._key,
+      state: removed ? 'emptyOnPurpose' : 'newInBase',
+      value: undefined,
+      baseValue: baseItem,
+    })
+  }
+  return rows
+}
+
+/** Items with a value of the variant's own. */
+export const isOwnItem = (state: ItemState) =>
+  state === 'changed' ||
+  state === 'baseChanged' ||
+  state === 'conflict' ||
+  state === 'emptyOnPurpose' ||
+  state === 'onlyHere'

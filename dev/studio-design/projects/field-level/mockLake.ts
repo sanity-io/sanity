@@ -15,6 +15,7 @@ import {
   type BaseSyncData,
   type FieldPolicy,
   isSyncError,
+  itemPath,
   onVariantWrite,
   ruleFor,
   type SyncError,
@@ -266,6 +267,34 @@ export function seedScenario(args: {
       if (entry && args.baseDraft) entry.pendingBase = args.baseDraft[path]
     }
   }
+  save()
+}
+
+/**
+ * Variation inside a field: a field recorded as a whole (before item sync, or by migration) becomes
+ * one record per item that differs from the base's item with the same `_key`. Items the base does
+ * not have need no record: they read as Only here.
+ */
+export function splitIntoItems(
+  variantId: string,
+  field: string,
+  baseRev: string,
+  baseItems: {_key: string}[],
+  variantItems: {_key: string}[],
+) {
+  const variant = store.variants[variantId]
+  const whole = variant?.unsynced.find((u) => u.path === field)
+  if (!variant || !whole) return
+  const baseByKey = new Map(baseItems.map((item) => [item._key, item]))
+  const items = variantItems
+    .filter((item) => baseByKey.has(item._key) && !same(item, baseByKey.get(item._key)))
+    .map((item) => ({
+      ...whole,
+      path: itemPath(field, item._key),
+      baseRev,
+      baseValue: baseByKey.get(item._key),
+    }))
+  variant.unsynced = [...variant.unsynced.filter((u) => u !== whole), ...items]
   save()
 }
 

@@ -25,7 +25,15 @@ import {
 } from '../../datasets/field-level/scenario'
 import {type Choice} from '../../kit/options/selection'
 import {useChoice} from '../../kit/options/store'
-import {FIELD_STATE_WORDS, type FieldState, fieldState, type PolicyScope, ruleFor} from './contract'
+import {
+  FIELD_STATE_WORDS,
+  type FieldState,
+  fieldState,
+  parseItemPath,
+  type PolicyScope,
+  ruleFor,
+} from './contract'
+import {InVariantItems, syncsPerItem} from './Items'
 import * as lake from './mockLake'
 import {fieldLevelRows} from './rows'
 import {refreshSyncSet, type SyncSet, useSyncSet, type VariantDoc} from './useSyncSet'
@@ -35,7 +43,7 @@ import {refreshSyncSet, type SyncSet, useSyncSet, type VariantDoc} from './useSy
 //  DS-FLB Fan-out on the base: A count and popover (Flow D), B inline under the field, C compare dialog.
 // Every option reads the same states from mockLake.ts through contract.ts; only the drawing differs.
 
-const [VARIANT_ROW, BASE_ROW] = fieldLevelRows
+const [VARIANT_ROW, BASE_ROW, ITEM_ROW] = fieldLevelRows
 const BASE_NAME = 'Default'
 
 type Tone = 'default' | 'primary' | 'caution' | 'critical' | 'positive' | 'suggest'
@@ -98,18 +106,30 @@ const fieldName = (props: FieldProps) =>
 export function FieldSync(props: FieldProps) {
   const variantOption = useChoice(VARIANT_ROW)
   const baseOption = useChoice(BASE_ROW)
+  const itemOption = useChoice(ITEM_ROW)
   const name = fieldName(props)
-  if (!name || (variantOption === 'baseline' && baseOption === 'baseline'))
+  if (
+    !name ||
+    (variantOption === 'baseline' && baseOption === 'baseline' && itemOption === 'baseline')
+  )
     return props.renderDefault(props)
   return (
-    <FieldSyncOn {...props} baseOption={baseOption} name={name} variantOption={variantOption} />
+    <FieldSyncOn
+      {...props}
+      baseOption={baseOption}
+      itemOption={itemOption}
+      name={name}
+      variantOption={variantOption}
+    />
   )
 }
 
 function FieldSyncOn(
-  props: FieldProps & {name: string; variantOption: Choice; baseOption: Choice},
+  props: FieldProps & {name: string; variantOption: Choice; baseOption: Choice; itemOption: Choice},
 ) {
   const id = useFormValue(['_id']) as string | undefined
+  const value = useFormValue([props.name])
+  useLake()
   const syncSet = useSyncSet(id)
   const router = useRouter()
   const inVariant = Boolean(
@@ -125,6 +145,14 @@ function FieldSyncOn(
   const variant =
     syncSet.variants.find((v) => v.ids.includes(id)) ??
     syncSet.variants.find((v) => v.ref === `_.variants.${chosen}`)
+  // DS-FLI: a keyed list under the Sync rule syncs per item, in place of the whole-field marks.
+  if (
+    inVariant &&
+    variant &&
+    props.itemOption !== 'baseline' &&
+    syncsPerItem(syncSet, variant, props.name, value)
+  )
+    return <InVariantItems {...props} option={props.itemOption} set={syncSet} variant={variant} />
   if (inVariant && variant && props.variantOption !== 'baseline')
     return <InVariant {...props} option={props.variantOption} set={syncSet} variant={variant} />
   if (!id.startsWith('versions.') && props.baseOption !== 'baseline' && syncSet.variants.length)
@@ -170,11 +198,16 @@ function stateOf(syncSet: SyncSet, variant: VariantDoc, path: string, value: unk
   const basePublished = syncSet.basePublished?.[path]
   const unregistered = !lake.variantData(variant.id)
   const differs = JSON.stringify(value ?? null) !== JSON.stringify(basePublished ?? null)
+  // Synced per item (DS-FLI): the field has its own value when any of its items has a record.
+  const itemRecord = lake
+    .variantData(variant.id)
+    ?.unsynced.find((u) => parseItemPath(u.path)?.field === path)
   return fieldState({
     path,
     rule: ruleFor(lake.baseData(syncSet.baseId).policy, path, variant.dimensions, variant.id),
     unsynced:
       lake.unsyncedOf(variant.id, path) ??
+      (differs && itemRecord ? {...itemRecord, path, baseValue: basePublished} : undefined) ??
       (unregistered && differs
         ? {path, baseRev: '', baseValue: basePublished, at: '', by: {kind: 'api', id: 'migration'}}
         : undefined),
