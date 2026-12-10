@@ -7,19 +7,19 @@ import {type ReactNode, useEffect, useMemo, useState} from 'react'
 import {useClient} from 'sanity'
 import {IntentLink} from 'sanity/router'
 
-import {localeLimit, planLabel, useLocalizationPlan} from '../plan'
+import {LOCALE_DEFINITIONS_GROQ, localeLimit, planLabel, useLocalizationPlan} from '../plan'
 import {UpsellCard} from '../UpsellCard'
 
 const COVERAGE_GROQ = `{
-  "locales": *[_type == "system.variant" && count(conditions) == 1 && conditions[0].name == "locale"]{
-    _id, "locale": conditions[0].value, "title": metadata.title
-  } | order(locale asc),
+  "locales": ${LOCALE_DEFINITIONS_GROQ},
   "versions": *[defined(_system.variant) && _system.variant._ref in *[
     _type == "system.variant" && count(conditions) == 1 && conditions[0].name == "locale"
   ]._id]{_id, "group": _system.group._ref, "def": _system.variant._ref, "bundle": _system.bundleId}
 }`
 
-const BASES_GROQ = `*[_id in $ids && !(_id in path("drafts.**")) && !(_id in path("versions.**"))]{
+// Test fixtures ("ZZ …") stay out of review lists.
+const BASES_GROQ = `*[_id in $ids && !(_id in path("drafts.**")) && !(_id in path("versions.**"))
+  && !(coalesce(title, name, "") match "ZZ*")]{
   _id, _type, "title": coalesce(title, name, _id)
 } | order(title asc)`
 
@@ -119,7 +119,10 @@ export function CoverageView() {
     )
   }
 
-  const shown = limit === null ? data.locales : data.locales.slice(0, limit)
+  // Kept by age (oldest first), then shown in alphabetical order.
+  const shown = (limit === null ? data.locales : data.locales.slice(0, limit)).toSorted((a, b) =>
+    a.locale.localeCompare(b.locale),
+  )
   const over = limit === null ? 0 : Math.max(0, data.locales.length - limit)
   const missing = data.bases.length * shown.length - countIn(cells, data.bases, shown)
 

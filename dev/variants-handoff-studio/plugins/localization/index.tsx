@@ -127,7 +127,7 @@ export const localization = definePlugin<LocalizationOptions | undefined>((optio
           {(['free', 'growth'] as const).map((tier) => (
             <Button
               key={tier}
-              fontSize={0}
+              fontSize={1}
               padding={2}
               mode={plan.tier === tier && !plan.localeAddOn ? 'default' : 'ghost'}
               text={`Viewing as ${tier === 'free' ? 'Free' : 'Growth'}`}

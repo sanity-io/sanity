@@ -11,6 +11,14 @@ export interface LocalizationPlan {
   localeAddOn: boolean
 }
 
+/**
+ * Locale-only definitions, OLDEST FIRST. Under a limit, a project keeps the locales it made first: the newest ones are
+ * the ones over the limit (QA 10 Dec: an alphabetical cut hid fr-FR for no reason). The tool and the definition
+ * dialog both use this order.
+ */
+export const LOCALE_DEFINITIONS_GROQ = `*[_type == "system.variant" && count(conditions) == 1 && conditions[0].name == "locale"]
+  | order(_createdAt asc){_id, "locale": conditions[0].value, "title": metadata.title}`
+
 /** Locales included without the add-on, on Free and Growth. */
 export const BASE_LOCALE_LIMIT = 3
 export const LOCALE_ADD_ON_PRICE = '$299/mo'

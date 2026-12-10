@@ -1,5 +1,7 @@
 import {type VariantTypeConfig, type VariantTypesConfig} from 'sanity'
 
+import {LOCALE_DEFINITIONS_GROQ} from './plugins/localization/plan'
+
 /**
  * The review studio's configured conditions: the dropdown picker in the variant definition dialog
  * offers these keys and values instead of free text.
@@ -67,16 +69,28 @@ export const reviewVariantTypes: VariantTypesConfig = {variant: {conditions: rev
 export function localeVariantTypes(options: {maxLocales?: number} = {}): VariantTypesConfig {
   return {
     variant: {
-      conditions: async (context) =>
-        (await reviewConditions(context))
-          .filter((condition) => condition.name === 'locale')
-          // UI-ONLY CAP for the plan without the Locale add-on: the dialog offers no locale beyond the cap. This is
-          // not the guardrail. Real enforcement is server-side (Content Lake), so never read this as the limit.
-          .map((condition) =>
-            options.maxLocales === undefined
-              ? condition
-              : {...condition, values: condition.values?.slice(0, options.maxLocales)},
+      conditions: async (context) => {
+        const locales = (await reviewConditions(context)).filter(
+          (condition) => condition.name === 'locale',
+        )
+        if (options.maxLocales === undefined) return locales
+        // UI-ONLY CAP for the plan without the Locale add-on: the dialog offers the oldest locales up to the cap, and
+        // none beyond it. This is not the guardrail. Real enforcement is server-side (Content Lake), so never read
+        // this as the limit.
+        const client = context.getClient({apiVersion: '2025-02-19'})
+        const byAge = await client.fetch<{locale: string}[]>(
+          LOCALE_DEFINITIONS_GROQ,
+          {},
+          {perspective: 'raw'},
+        )
+        const kept = new Set(byAge.slice(0, options.maxLocales).map((d) => d.locale))
+        return locales.map((condition) => ({
+          ...condition,
+          values: condition.values?.filter((value) =>
+            kept.has(typeof value === 'string' ? value : value.value),
           ),
+        }))
+      },
     },
   }
 }
