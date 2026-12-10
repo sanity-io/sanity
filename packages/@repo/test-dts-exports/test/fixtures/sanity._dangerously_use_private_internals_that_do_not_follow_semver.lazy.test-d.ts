@@ -427,6 +427,7 @@ import type {
   useFeatureEnabled,
   useFieldActions,
   useFilteredReleases,
+  useFocusSearchOnOpen,
   useFormatRelativeLocalePublishDate,
   useFormCallbacks,
   useFormState,
@@ -1781,6 +1782,9 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
   })
   test('useFilteredReleases', () => {
     expectTypeOf<typeof useFilteredReleases>().toBeFunction()
+  })
+  test('useFocusSearchOnOpen', () => {
+    expectTypeOf<typeof useFocusSearchOnOpen>().toBeFunction()
   })
   test('useFormatRelativeLocalePublishDate', () => {
     expectTypeOf<typeof useFormatRelativeLocalePublishDate>().toBeFunction()

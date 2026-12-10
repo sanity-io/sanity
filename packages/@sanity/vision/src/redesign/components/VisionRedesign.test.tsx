@@ -237,7 +237,8 @@ vi.stubGlobal('ResizeObserver', ResizeObserverMock)
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
-    matches: false,
+    // A mouse with hover, so the option menus' search fields take focus as they do on a desktop
+    matches: query === '(hover: hover) and (pointer: fine)',
     media: query,
     onchange: null,
     addListener: vi.fn(),
