@@ -146,6 +146,12 @@ export function useFocusSearchOnOpen(): FocusSearchOnOpen {
       onFocus: (event) => {
         const search = searchElementRef.current
         if (!keepFocusInSearchRef.current || !search || event.target === search) return
+        // Focusing its active row is also how the menu brings that row into view, which WebKit
+        // skips when the focus moves straight on
+        const row = event.target
+        if (row instanceof Element && row.getClientRects().length > 0) {
+          row.scrollIntoView({block: 'nearest', inline: 'nearest'})
+        }
         search.focus({preventScroll: true})
       },
       onKeyDownCapture: (event) => {
