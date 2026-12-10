@@ -227,7 +227,8 @@ export const lakeVariantId = (ids: readonly string[]): string =>
   ids.length === 1 ? `_.variants.${ids[0]}` : `_.variants.set.${keyOf(ids)}`
 
 export type VersionState =
-  | {kind: 'published'}
+  /** Published. `release` = also a member of that release: a live or scheduled flip serves published versions. */
+  | {kind: 'published'; release?: string}
   | {kind: 'draft'}
   /** In a release, never published. The release id is shared with the Releases mock. */
   | {kind: 'release'; release: string}
@@ -261,6 +262,8 @@ export interface MatrixCase {
 const pub = {kind: 'published'} as const
 const draft = {kind: 'draft'} as const
 const inRelease = (release: string): VersionState => ({kind: 'release', release})
+/** Published and a member of a flip release (Winter gifts is live: its publishedVariant gate needs published versions). */
+const pubIn = (release: string): VersionState => ({kind: 'published', release})
 
 export const CASES: MatrixCase[] = [
   {
@@ -285,7 +288,7 @@ export const CASES: MatrixCase[] = [
       {
         book: 'book-cartographer',
         set: ['loc-de-de', 'cmp-winter-gifts'],
-        state: inRelease('rWinterGifts'),
+        state: pubIn('rWinterGifts'),
         content: {title: 'Der stille Kartograf', promo: 'Kostenlose Geschenkverpackung bis 24.12.'},
       },
     ],
@@ -462,6 +465,11 @@ export const CASES: MatrixCase[] = [
         expect: 'One member row with three badges.',
       },
       {
+        view: 'Releases › Winter gifts',
+        expect:
+          'Salt & Ember is listed as joining after scheduling: the triple also matches Winter gifts\u2019 criteria, so one version sits in two releases.',
+      },
+      {
         view: 'Localization › Translation coverage',
         expect: 'Salt & Ember counts once toward de-DE.',
       },
@@ -548,8 +556,8 @@ export const CASES: MatrixCase[] = [
   },
   {
     id: 'C9',
-    title: 'An unpublished composed draft inside a release',
-    why: 'The French winter gifts line is planned in the campaign release; the French edition itself is live.',
+    title: 'An unpublished composed version inside a release, next to a published one',
+    why: 'Tidewater is live in French, with a winter gifts line served by the live campaign. The German launch release adds the German edition and a members line, neither published yet.',
     plan: 'enterprise',
     seed: true,
     versions: [
@@ -557,18 +565,34 @@ export const CASES: MatrixCase[] = [
       {
         book: 'book-tidewater',
         set: ['loc-fr-fr', 'cmp-winter-gifts'],
-        state: inRelease('rWinterGifts'),
+        state: pubIn('rWinterGifts'),
         content: {title: 'Marée haute', promo: 'Emballage cadeau offert.'},
+      },
+      {
+        book: 'book-tidewater',
+        set: ['loc-de-de'],
+        state: inRelease('rGermanLaunch'),
+        content: {title: 'Gezeiten'},
+      },
+      {
+        book: 'book-tidewater',
+        set: ['loc-de-de', 'aud-members'],
+        state: inRelease('rGermanLaunch'),
+        content: {title: 'Gezeiten', promo: 'Für Mitglieder: Lieferung am Erscheinungstag.'},
       },
     ],
     observe: [
       {
         view: 'Localization › Translation coverage',
-        expect: 'Tidewater is Published in fr-FR (the plain version), not In release.',
+        expect: 'Tidewater is Published in fr-FR and In release in de-DE (counted once each).',
+      },
+      {
+        view: 'Releases › German launch',
+        expect: 'Tidewater has two member rows: de-DE, and de-DE + Members, both Unpublished.',
       },
       {
         view: 'Releases › Winter gifts',
-        expect: 'Tidewater appears with fr-FR and Winter gifts badges, state Unpublished.',
+        expect: 'Tidewater appears with fr-FR and Winter gifts badges, Published.',
       },
     ],
   },
@@ -674,7 +698,13 @@ export function laneStateOf(v: MatrixVersion): {
   validation: 'ok' | 'warning' | 'error'
 } {
   const validation = v.validation ?? 'ok'
-  if (v.state.kind === 'published') return {hasPublished: true, hasDraft: false, validation}
+  if (v.state.kind === 'published')
+    return {
+      hasPublished: true,
+      hasDraft: false,
+      validation,
+      ...(v.state.release ? {release: v.state.release} : {}),
+    }
   if (v.state.kind === 'draft') return {hasPublished: false, hasDraft: true, validation}
   return {hasPublished: false, hasDraft: false, release: v.state.release, validation}
 }
