@@ -12,7 +12,9 @@ import {
   getBlockerRects,
   getCalloutLabelPosition,
   getCoachCardPosition,
+  matchesGuideTarget,
   padRect,
+  unionRects,
 } from '../coach'
 import {GuidePicture, isGuidePictureId} from '../pictures'
 import {type StudioGuideCheckContext, type StudioGuideStep} from '../types'
@@ -44,6 +46,8 @@ const DIM_COLOR = 'rgba(0, 0, 0, 0.5)'
 interface Lit {
   hole: TourRect
   callouts: {rect: TourRect; label: string}[]
+  /** Open menus, popovers and dialogs: the card keeps clear of them too. */
+  overlays: TourRect[]
 }
 
 function sameRect(a: TourRect, b: TourRect): boolean {
@@ -54,6 +58,8 @@ function sameLit(a: Lit | null, b: Lit | null): boolean {
   if (a === b) return true
   if (!a || !b) return false
   if (!sameRect(a.hole, b.hole) || a.callouts.length !== b.callouts.length) return false
+  if (a.overlays.length !== b.overlays.length) return false
+  if (!a.overlays.every((rect, index) => sameRect(rect, b.overlays[index]))) return false
   return a.callouts.every(
     (callout, index) =>
       callout.label === b.callouts[index].label && sameRect(callout.rect, b.callouts[index].rect),
@@ -94,13 +100,19 @@ function toContentRect(element: Element): TourRect {
 /** Studio's open menus, popovers and dialogs. Closed ones stay mounted, but measure 0 x 0. */
 const OVERLAY_SELECTOR = '[role="menu"], [role="listbox"], [role="dialog"], [data-ui="Popover"]'
 
-function isOverlayOpen(): boolean {
+/** The open menus, popovers and dialogs on screen, other than the coach's own parts. */
+function findOpenOverlays(): TourRect[] {
+  const rects: TourRect[] = []
   for (const element of document.querySelectorAll(OVERLAY_SELECTOR)) {
     if (element.closest('[data-testid="studio-guide-coach"]')) continue
-    const {width, height} = element.getBoundingClientRect()
-    if (width > 0 && height > 0) return true
+    const rect = toRect(element)
+    if (rect.width > 0 && rect.height > 0) rects.push(rect)
   }
-  return false
+  return rects
+}
+
+function isOverlayOpen(): boolean {
+  return findOpenOverlays().length > 0
 }
 
 function checkContext(): StudioGuideCheckContext {
@@ -172,7 +184,12 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
             callouts.push({rect: toContentRect(calloutElement), label: callout.label})
           }
         }
-        next = {hole: padRect(toRect(element), HOLE_PADDING), callouts}
+        // A surface is lit together with its labelled parts, so every part named is in the light
+        const area =
+          beat.kind === 'surface' && callouts.length > 0
+            ? unionRects([toRect(element), ...callouts.map((callout) => callout.rect)])
+            : toRect(element)
+        next = {hole: padRect(area, HOLE_PADDING), callouts, overlays: findOpenOverlays()}
       }
       if (previous === undefined || !sameLit(previous, next)) {
         previous = next
@@ -225,19 +242,25 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
   }, [beat, beats.length, index, onFinish])
 
   // An action beat without its own check moves on when the person clicks the lit control. The
-  // listener runs after Studio has handled the click, so the control does its job first.
+  // click's path is read, not the page: a control often goes away as it does its job (Create
+  // variant turns into its form), and the path still holds it. Capture phase, so Studio cannot
+  // stop the click before the coach sees it; the state change renders after the click is handled.
   useEffect(() => {
     if (beat?.kind !== 'action' || beat.doneWhen) return undefined
     const targets = beat.targets
     const handleClick = (event: MouseEvent) => {
-      const element = findFirstGuideTarget(targets)
-      if (element && event.target instanceof Node && element.contains(event.target)) {
-        if (index >= beats.length - 1) onFinish()
-        else setIndex(index + 1)
-      }
+      const onTarget = event
+        .composedPath()
+        .some(
+          (node) =>
+            node instanceof Element && targets.some((target) => matchesGuideTarget(node, target)),
+        )
+      if (!onTarget) return
+      if (index >= beats.length - 1) onFinish()
+      else setIndex(index + 1)
     }
-    document.addEventListener('click', handleClick)
-    return () => document.removeEventListener('click', handleClick)
+    document.addEventListener('click', handleClick, true)
+    return () => document.removeEventListener('click', handleClick, true)
   }, [beat, beats.length, index, onFinish])
 
   // Escape closes the innermost thing first: an open menu, popover or dialog gets it. With none
@@ -256,12 +279,10 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
 
   const card = {width: COACH_CARD_WIDTH, height: cardHeight}
   const cardPosition: CSSProperties = lit
-    ? getCoachCardPosition(
-        lit.hole,
-        card,
-        viewport,
-        lit.callouts.map((callout) => padRect(callout.rect, 40)),
-      )
+    ? getCoachCardPosition(lit.hole, card, viewport, [
+        ...lit.callouts.map((callout) => padRect(callout.rect, 40)),
+        ...lit.overlays,
+      ])
     : {bottom: 16, right: 16}
   const holes = lit ? [lit.hole, ...lit.callouts.map((callout) => padRect(callout.rect, 2))] : []
   const blockers = lit
@@ -357,7 +378,11 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
           shadow={2}
           style={{
             position: 'fixed',
-            ...getCalloutLabelPosition(callout.rect, viewport),
+            ...getCalloutLabelPosition(
+              callout.rect,
+              viewport,
+              lit.callouts.filter((other) => other !== callout).map((other) => other.rect),
+            ),
             zIndex: COACH_Z_INDEX + 1,
             pointerEvents: 'none',
             whiteSpace: 'nowrap',

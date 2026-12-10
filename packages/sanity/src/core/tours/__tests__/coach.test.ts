@@ -8,7 +8,9 @@ import {
   getBlockerRects,
   getCalloutLabelPosition,
   getCoachCardPosition,
+  matchesGuideTarget,
   padRect,
+  unionRects,
 } from '../coach'
 import {
   gettingStartedVariantsGuide,
@@ -112,6 +114,14 @@ describe('finding targets', () => {
     expect(findGuideTarget({selector: '[data-testid="m"]'})).toBe(here)
   })
 
+  it('matches an element to a target by anchor or selector', () => {
+    document.body.innerHTML = '<button data-tour-anchor="a" data-testid="b"></button>'
+    const button = document.querySelector('button')!
+    expect(matchesGuideTarget(button, {anchor: 'a'})).toBe(true)
+    expect(matchesGuideTarget(button, {anchor: 'c'})).toBe(false)
+    expect(matchesGuideTarget(button, {selector: '[data-testid="b"]'})).toBe(true)
+  })
+
   it('grows a rect by its padding', () => {
     expect(padRect({top: 10, left: 10, width: 20, height: 20}, 4)).toEqual({
       top: 6,
@@ -193,6 +203,13 @@ describe('getCalloutLabelPosition', () => {
     ).toEqual({top: 106, left: 308})
   })
 
+  it('puts the label below the part when on the right it would cover another part', () => {
+    // Two pickers side by side in a header, like Variant and Version
+    const variant = {top: 40, left: 470, width: 100, height: 24}
+    const version = {top: 40, left: 600, width: 100, height: 24}
+    expect(getCalloutLabelPosition(variant, viewport, [version])).toEqual({top: 72, left: 470})
+  })
+
   it('puts the label below the part when there is no room on the right', () => {
     expect(
       getCalloutLabelPosition({top: 100, left: 1000, width: 150, height: 30}, viewport),
@@ -215,5 +232,16 @@ describe('getBeatIndexAfterStepDone', () => {
 
   it('ends when no surface is left', () => {
     expect(getBeatIndexAfterStepDone([beat('action'), beat('action')], 0)).toBeNull()
+  })
+})
+
+describe('unionRects', () => {
+  it('holds all the rects', () => {
+    expect(
+      unionRects([
+        {top: 10, left: 10, width: 10, height: 10},
+        {top: 0, left: 30, width: 5, height: 40},
+      ]),
+    ).toEqual({top: 0, left: 10, width: 25, height: 40})
   })
 })

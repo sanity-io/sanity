@@ -1,4 +1,4 @@
-import {findTourAnchor} from './anchors'
+import {findTourAnchor, TOUR_ANCHOR_ATTRIBUTE} from './anchors'
 import {type TourRect} from './cardPosition'
 import {type StudioGuideBeat, type StudioGuideTarget} from './types'
 
@@ -34,6 +34,16 @@ export function findGuideTarget(
     if (isOnScreen(element)) return element
   }
   return null
+}
+
+/**
+ * Whether an element is the one a target names, on screen or not.
+ *
+ * @internal
+ */
+export function matchesGuideTarget(element: Element, target: StudioGuideTarget): boolean {
+  if ('anchor' in target) return element.getAttribute(TOUR_ANCHOR_ATTRIBUTE) === target.anchor
+  return element.matches(target.selector)
 }
 
 /**
@@ -158,26 +168,49 @@ const CALLOUT_LABEL_ROOM = 240
 const CALLOUT_LABEL_HEIGHT = 28
 
 /**
- * Where a callout label sits for the part it names: to its right, centred on it, 8 away, like a
- * label in the imagery kit. Below it when there is no room on the right. Kept inside the screen.
+ * Where a callout label sits for the part it names, like a label in the imagery kit: to its
+ * right, centred on it, 8 away; else below it; else above it. A side is skipped when the label
+ * would cover another labelled part (`others`) or leave the screen.
  *
  * @internal
  */
 export function getCalloutLabelPosition(
   part: TourRect,
   viewport: {width: number; height: number},
+  others: TourRect[] = [],
 ): {top: number; left: number} {
-  const right = part.left + part.width + 8
-  if (right + CALLOUT_LABEL_ROOM <= viewport.width) {
-    return {
-      top: Math.max(8, part.top + part.height / 2 - CALLOUT_LABEL_HEIGHT / 2),
-      left: right,
-    }
-  }
+  const width = CALLOUT_LABEL_ROOM
+  const height = CALLOUT_LABEL_HEIGHT
+  const left = Math.min(Math.max(8, part.left), viewport.width - width)
+  const candidates = [
+    {top: part.top + part.height / 2 - height / 2, left: part.left + part.width + 8},
+    {top: part.top + part.height + 8, left},
+    {top: part.top - 8 - height, left},
+  ]
+  const fits = (position: {top: number; left: number}) =>
+    position.top >= 8 &&
+    position.left + width <= viewport.width &&
+    position.top + height <= viewport.height - 8 &&
+    !overlapsAny({...position, width, height}, others)
+  const chosen = candidates.find(fits)
+  if (chosen) return chosen
   return {
-    top: Math.min(part.top + part.height + 8, viewport.height - CALLOUT_LABEL_HEIGHT - 8),
-    left: Math.min(Math.max(8, part.left), viewport.width - CALLOUT_LABEL_ROOM),
+    top: Math.min(part.top + part.height + 8, viewport.height - height - 8),
+    left,
   }
+}
+
+/**
+ * The smallest rect that holds all of `rects`.
+ *
+ * @internal
+ */
+export function unionRects(rects: TourRect[]): TourRect {
+  const top = Math.min(...rects.map((rect) => rect.top))
+  const left = Math.min(...rects.map((rect) => rect.left))
+  const bottom = Math.max(...rects.map((rect) => rect.top + rect.height))
+  const right = Math.max(...rects.map((rect) => rect.left + rect.width))
+  return {top, left, width: right - left, height: bottom - top}
 }
 
 /**
