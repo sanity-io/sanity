@@ -8,6 +8,7 @@ import {useSyncExternalStore} from 'react'
 import {armsLocked, type Release, STATE_WORDS} from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
 import {getVersion, listTests, now, subscribe} from '../../_mock-lake/releases/mockLake'
+import {useToolItem} from '../../shell/ToolShell'
 
 const PROVIDER_WORDS: Record<NonNullable<Release['metadata']['experiment']>['provider'], string> = {
   'vercel-flags': 'Vercel Flags',
@@ -41,6 +42,8 @@ export function TestsView({workspace}: {workspace: Workspace}) {
   useSyncExternalStore(subscribe, getVersion)
   const tests = listTests(workspace)
   const clock = now(workspace)
+  // Opened from Needs attention on one test (`/tests/rButtonTest`): that row is highlighted.
+  const focused = useToolItem()
 
   return (
     <Box padding={5}>
@@ -89,6 +92,7 @@ export function TestsView({workspace}: {workspace: Workspace}) {
                     borderTop
                     paddingX={3}
                     paddingY={3}
+                    tone={release._id.split('.').pop() === focused ? 'primary' : 'default'}
                     data-test-row={release._id}
                   >
                     <Flex gap={3} align="flex-start">
