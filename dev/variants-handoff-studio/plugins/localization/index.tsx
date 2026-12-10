@@ -9,6 +9,7 @@ import {definePlugin} from 'sanity'
 
 import {type ToolSection, type ToolView, ToolShell, toolShellRouter} from '../shell/ToolShell'
 import {
+  canSync,
   canTranslateInBulk,
   localeLimit,
   type LocalizationPlan,
@@ -84,7 +85,13 @@ export function localizationSections(plan: LocalizationPlan): ToolSection[] {
   return [
     {
       title: 'Work',
-      views: [coverage, outOfDate, preview, ...(canTranslateInBulk(plan) ? [translate] : [])],
+      views: [
+        coverage,
+        // Plan-gated views stay listed with the plan that unlocks them (S-T1 option row Q2, D13).
+        canSync(plan) ? outOfDate : {...outOfDate, badge: 'Enterprise'},
+        preview,
+        ...(canTranslateInBulk(plan) ? [translate] : []),
+      ],
     },
     {
       title: 'Set up',
