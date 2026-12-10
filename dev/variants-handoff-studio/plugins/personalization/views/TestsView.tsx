@@ -7,8 +7,9 @@ import {useSyncExternalStore} from 'react'
 
 import {armsLocked, type Release, STATE_WORDS} from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
-import {getVersion, listTests, now, subscribe} from '../../_mock-lake/releases/mockLake'
+import {getVersion, laneIndex, listTests, now, subscribe} from '../../_mock-lake/releases/mockLake'
 import {useToolItem} from '../../shell/ToolShell'
+import {gapSentence, localeGaps} from '../localeReach'
 
 const PROVIDER_WORDS: Record<NonNullable<Release['metadata']['experiment']>['provider'], string> = {
   'vercel-flags': 'Vercel Flags',
@@ -42,6 +43,7 @@ export function TestsView({workspace}: {workspace: Workspace}) {
   useSyncExternalStore(subscribe, getVersion)
   const tests = listTests(workspace)
   const clock = now(workspace)
+  const index = laneIndex(workspace)
   // Opened from Needs attention on one test (`/tests/rButtonTest`): that row is highlighted.
   const focused = useToolItem()
 
@@ -86,6 +88,7 @@ export function TestsView({workspace}: {workspace: Workspace}) {
                 const experiment = release.metadata.experiment
                 const locked = armsLocked(release)
                 const step = nextStep(release)
+                const gaps = localeGaps(index, (e) => arms.includes(e.lane))
                 return (
                   <Card
                     key={release._id}
@@ -140,6 +143,12 @@ export function TestsView({workspace}: {workspace: Workspace}) {
                               Arms locked while the test runs
                             </Text>
                           </Flex>
+                        )}
+                        {gaps.length > 0 && (
+                          <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
+                            Arms have no version for {gapSentence(gaps)}. Results measure
+                            source-language readers only
+                          </Text>
                         )}
                       </Stack>
                       <Box flex={1}>

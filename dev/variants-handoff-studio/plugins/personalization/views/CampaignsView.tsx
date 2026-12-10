@@ -19,6 +19,7 @@ import {
   subscribe,
   windowsFor,
 } from '../../_mock-lake/releases/mockLake'
+import {gapSentence, type LocaleGap, localeGaps} from '../localeReach'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
@@ -57,6 +58,8 @@ interface CampaignRow {
   pages: number
   unpublished: number
   windows: Window[]
+  /** S-T2 R1: readers whose page has their own locale version miss this campaign. */
+  gaps: LocaleGap[]
 }
 
 function campaignRows(workspace: Workspace): CampaignRow[] {
@@ -73,6 +76,7 @@ function campaignRows(workspace: Workspace): CampaignRow[] {
       pages: new Set(lanes.map((e) => e.group)).size,
       unpublished: lanes.filter((e) => !e.hasPublished).length,
       windows: windowsFor(workspace, value),
+      gaps: localeGaps(index, (e) => e.conditions.campaign === value),
     }
   })
 }
@@ -148,6 +152,11 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
                       {row.unpublished > 0 && (
                         <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
                           {row.unpublished} not published yet
+                        </Text>
+                      )}
+                      {row.gaps.length > 0 && (
+                        <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
+                          Misses {gapSentence(row.gaps)}: no version in their language
                         </Text>
                       )}
                     </Stack>

@@ -21,6 +21,7 @@ import {
   windowsFor,
 } from '../../_mock-lake/releases/mockLake'
 import {type AttentionItem, AttentionList} from '../../shell/attention'
+import {gapSentence, localeGaps} from '../localeReach'
 
 type Kind = 'tests' | 'campaigns' | 'audiences'
 type Item = AttentionItem<Kind>
@@ -143,6 +144,38 @@ function releaseItems(workspace: Workspace): Item[] {
         view: 'campaigns',
       })
     }
+    // S-T2 R1: the reader's language comes first, so a source-language campaign version misses readers who have a
+    // version of the page in their own locale. Only live and scheduled campaigns are worth a warning.
+    const running = windowsFor(workspace, campaign).some(
+      (w) => w.state === 'live' || w.state === 'armed',
+    )
+    const gaps = running ? localeGaps(index, (e) => e.conditions.campaign === campaign) : []
+    if (gaps.length > 0) {
+      items.push({
+        id: `${campaign}:locale-gap`,
+        kind: 'campaigns',
+        tone: 'caution',
+        title: `${campaign} misses ${gapSentence(gaps)}`,
+        why: 'Readers get their own language first, and this campaign has no version in it. Add one, or accept that they see the regular page.',
+        action: 'Open campaigns',
+        view: 'campaigns',
+      })
+    }
+  }
+  for (const {release, arms} of listTests(workspace)) {
+    if (release.state !== 'live' && release.state !== 'armed') continue
+    const gaps = localeGaps(index, (e) => arms.includes(e.lane))
+    if (gaps.length > 0)
+      items.push({
+        id: `${release._id}:locale-gap`,
+        kind: 'tests',
+        tone: 'caution',
+        title: `${release.metadata.title}: arms miss ${gapSentence(gaps)}`,
+        why: 'Readers get their own language first, so the result only measures source-language readers.',
+        action: 'Open test',
+        view: 'tests',
+        item: release._id.split('.').pop(),
+      })
   }
   return items
 }
