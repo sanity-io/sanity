@@ -30,7 +30,9 @@ import {getTargetScopeId} from '../../../../../core/hooks/useTargetDocumentState
 import {PresenceOverlay} from '../../../../../core/presence/overlay/PresenceOverlay'
 import {useDocumentStore} from '../../../../../core/store/datastores'
 import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
+import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
+import {CREATE_VARIANT_PARAM} from '../../constants'
 import {isDocumentLoading} from '../../isDocumentLoading'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useDocumentTitle} from '../../useDocumentTitle'
@@ -195,6 +197,13 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
 
   const [formRef, setFormRef] = useState<null | HTMLFormElement>(null)
   const [hasFocusedAnyPath, setHasFocusedAnyPath] = useState(false)
+  // While the document inventory's Create variant form is open for the pane (see
+  // CREATE_VARIANT_PARAM), focus belongs to its Create button, and the form must not take it.
+  const createVariantRequested = Boolean(usePaneRouter().params?.[CREATE_VARIANT_PARAM])
+  // Once the pane opened for creating a variant, the form keeps away from focus: when the request
+  // closes (created or cancelled) focus is in the inventory, and taking it then would pull it out.
+  const [creatingVariant, setCreatingVariant] = useState(createVariantRequested)
+  if (createVariantRequested && !creatingVariant) setCreatingVariant(true)
 
   useEffect(() => {
     // Only auto-focus if no path has been focused yet.
@@ -203,7 +212,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
     // auto-focusing the first descendant after blurring a path that was focused
     // for any reason (e.g. by this auto-focus mechanism itself, or by
     // navigating to a deep-link).
-    if (hasFocusedAnyPath || !ready || formState?.focusPath.length || !formRef) {
+    if (hasFocusedAnyPath || creatingVariant || !ready || formState?.focusPath.length || !formRef) {
       return undefined
     }
     if (focusFirstDescendant(formRef)) {
@@ -230,7 +239,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
       observer.disconnect()
       ownerDocument.removeEventListener('focusin', handleFocusIn, true)
     }
-  }, [hasFocusedAnyPath, formRef, formState?.focusPath.length, ready])
+  }, [hasFocusedAnyPath, creatingVariant, formRef, formState?.focusPath.length, ready])
 
   useEffect(() => {
     if (focusPath.length !== 0) {
