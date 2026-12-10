@@ -1,7 +1,7 @@
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {CircleIcon} from '@sanity/icons/Circle'
 import {Box, Card, Flex, Stack, Text} from '@sanity/ui'
-import {type CSSProperties, useEffect, useId, useRef, useState} from 'react'
+import {type CSSProperties, type RefObject, useEffect, useId, useRef, useState} from 'react'
 import {createPortal} from 'react-dom'
 
 import {Button} from '../../../ui-components/button/Button'
@@ -9,8 +9,8 @@ import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {findTourAnchor} from '../anchors'
 import {
   GUIDE_PANEL_MARGIN,
-  getGuidePanelSide,
-  type GuidePanelSide,
+  getGuidePanelPlacement,
+  type GuidePanelPlacement,
   type TourRect,
 } from '../cardPosition'
 import {
@@ -40,17 +40,94 @@ const RING_PADDING = 4
 
 const PANEL_STYLE: CSSProperties = {
   position: 'fixed',
-  bottom: GUIDE_PANEL_MARGIN,
   zIndex: GUIDE_Z_INDEX,
   width: GUIDE_PANEL_WIDTH,
-  maxWidth: 'calc(100vw - 32px)',
-  maxHeight: 'calc(100vh - 32px)',
+  maxWidth: `calc(100vw - ${GUIDE_PANEL_MARGIN * 2}px)`,
   overflowY: 'auto',
 }
 
-const PANEL_SIDE_STYLES: Record<GuidePanelSide, CSSProperties> = {
-  left: {...PANEL_STYLE, left: GUIDE_PANEL_MARGIN},
-  right: {...PANEL_STYLE, right: GUIDE_PANEL_MARGIN},
+/** What the panel keeps clear of, besides the current step's element: open menus, popovers and dialogs. */
+const OVERLAY_SELECTOR = '[role="menu"], [role="listbox"], [role="dialog"], [data-ui="Popover"]'
+
+/** The panel's top corners start below the navbar. */
+const NAVBAR_SELECTOR = '[data-testid="studio-navbar"]'
+
+function getPanelStyle(placement: GuidePanelPlacement, topInset: number): CSSProperties {
+  const [vertical, horizontal] = placement.split('-') as ['top' | 'bottom', 'left' | 'right']
+  const top = topInset + GUIDE_PANEL_MARGIN
+  return {
+    ...PANEL_STYLE,
+    [horizontal]: GUIDE_PANEL_MARGIN,
+    ...(vertical === 'top'
+      ? {top, maxHeight: `calc(100vh - ${top + GUIDE_PANEL_MARGIN}px)`}
+      : {
+          bottom: GUIDE_PANEL_MARGIN,
+          maxHeight: `calc(100vh - ${top + GUIDE_PANEL_MARGIN}px)`,
+        }),
+  }
+}
+
+function toRect(element: Element): TourRect {
+  const {top, left, width, height} = element.getBoundingClientRect()
+  return {top, left, width, height}
+}
+
+/** The open menus, popovers and dialogs on screen, other than the panel itself. */
+function findOpenOverlays(panel: Element): TourRect[] {
+  const rects: TourRect[] = []
+  for (const element of document.querySelectorAll(OVERLAY_SELECTOR)) {
+    if (panel.contains(element) || element.contains(panel)) continue
+    // Closed overlays stay mounted under `display: none` or `[hidden]`, and measure 0 x 0
+    const rect = toRect(element)
+    if (rect.width > 0 && rect.height > 0) rects.push(rect)
+  }
+  return rects
+}
+
+/**
+ * Where the panel docks: a corner clear of the current step's element and of any open menu,
+ * popover or dialog. Measured once a frame, so it follows the person through Studio. Changes
+ * state only when the corner or the navbar height changes.
+ */
+function useGuidePanelPlacement(
+  panelRef: RefObject<HTMLElement | null>,
+  step: StudioGuideStep | undefined,
+): {placement: GuidePanelPlacement; topInset: number} {
+  const [state, setState] = useState<{placement: GuidePanelPlacement; topInset: number}>({
+    placement: 'bottom-right',
+    topInset: 0,
+  })
+
+  useEffect(() => {
+    let frame = 0
+    const tick = () => {
+      const panel = panelRef.current
+      if (panel) {
+        const anchor = findStepAnchor(step)
+        const avoid = findOpenOverlays(panel)
+        if (anchor) avoid.push(toRect(anchor))
+        const navbar = document.querySelector(NAVBAR_SELECTOR)
+        const topInset = navbar ? Math.round(navbar.getBoundingClientRect().bottom) : 0
+        const {width, height} = panel.getBoundingClientRect()
+        const placement = getGuidePanelPlacement(
+          avoid,
+          {width, height},
+          {width: window.innerWidth, height: window.innerHeight},
+          topInset,
+        )
+        setState((current) =>
+          current.placement === placement && current.topInset === topInset
+            ? current
+            : {placement, topInset},
+        )
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [panelRef, step])
+
+  return state
 }
 
 const LIST_STYLE: CSSProperties = {listStyle: 'none', margin: 0, padding: 0}
@@ -143,10 +220,10 @@ function HighlightRing(props: {rect: TourRect | null; stepId: string | undefined
 }
 
 /**
- * Runs a guide: a checklist docked in the bottom-right corner, or the bottom-left corner while the
- * current step's element would be under it. It is not modal and dims nothing, so the person keeps
- * working in Studio. About once a second it runs the steps' checks and ticks
- * the steps that are done, in any order. Progress is kept in localStorage, so closing the panel and
+ * Runs a guide: a checklist docked in a corner of the screen, bottom right by default. It moves to
+ * another corner while the current step's element, or a menu, popover or dialog the person has
+ * open, would be under it. It is not modal and dims nothing, so the person keeps working in Studio.
+ * About once a second it runs the steps' checks and ticks the steps that are done, in any order. Progress is kept in localStorage, so closing the panel and
  * starting the guide again from the Tours menu resumes it.
  *
  * @internal
@@ -160,21 +237,7 @@ export function StudioGuidePanel(props: StudioGuidePanelProps) {
   const {complete, currentStep} = summary
   const anchorRect = useStepAnchorRect(currentStep)
   const panelRef = useRef<HTMLElement | null>(null)
-  const [side, setSide] = useState<GuidePanelSide>('right')
-
-  // Move to the other bottom corner while the current step's element would be under the panel
-  useEffect(() => {
-    const element = panelRef.current
-    if (!element) return
-    const {width, height} = element.getBoundingClientRect()
-    setSide(
-      getGuidePanelSide(
-        anchorRect,
-        {width, height},
-        {width: window.innerWidth, height: window.innerHeight},
-      ),
-    )
-  }, [anchorRect])
+  const {placement, topInset} = useGuidePanelPlacement(panelRef, currentStep)
 
   // Run the checks while the panel is open. The interval stops when the panel closes.
   useEffect(() => {
@@ -213,7 +276,7 @@ export function StudioGuidePanel(props: StudioGuidePanelProps) {
       {createPortal(
         <Card
           aria-labelledby={titleId}
-          data-side={side}
+          data-placement={placement}
           data-testid="studio-guide-panel"
           data-tour-id={guide.id}
           padding={4}
@@ -221,7 +284,7 @@ export function StudioGuidePanel(props: StudioGuidePanelProps) {
           radius={3}
           ref={panelRef}
           shadow={3}
-          style={PANEL_SIDE_STYLES[side]}
+          style={getPanelStyle(placement, topInset)}
         >
           <Stack gap={4}>
             <Stack gap={2}>
