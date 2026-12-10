@@ -38,6 +38,9 @@ interface RawDefinition {
   title?: string
   priority?: number
   conditions: {name: string; value: string}[] | Record<string, string> | null
+  /** Markets (spec v0.4 M2b): a country's ISO code, a group's member codes. */
+  iso?: string | null
+  members?: string[] | null
 }
 
 interface VersionRow {
@@ -52,7 +55,7 @@ interface BaseRow {
 }
 
 const SEES_GROQ = `{
-  "definitions": *[_type == "system.variant"]{_id, priority, "title": metadata.title, conditions},
+  "definitions": *[_type == "system.variant"]{_id, priority, "title": metadata.title, conditions, "iso": metadata.iso, "members": metadata.members},
   "locales": ${LOCALE_DEFINITIONS_GROQ},
   "versions": *[defined(_system.variant)]{"group": _system.group._ref, "def": _system.variant._ref, "bundle": _system.bundleId}
 }`
@@ -124,6 +127,8 @@ export function AudienceSeesView() {
                 value,
                 conditions,
                 priority: d.priority ?? 0,
+                ...(d.iso ? {iso: d.iso} : {}),
+                ...(d.members ? {members: d.members} : {}),
               }
             }),
           locales: result.locales.map((l) => l.locale),
@@ -183,7 +188,11 @@ export function AudienceSeesView() {
     ? [locale, ...fallbackChain(locale, order.slice(0, order.indexOf(locale)))]
     : undefined
   // A scoped flip (early access for one audience) is ambient only for readers in its scope, so pass the reader.
-  const ambient = ambientConditions(releases, {conditions: request, localeChain})
+  const ambient = ambientConditions(
+    releases,
+    {conditions: request, localeChain},
+    data?.definitions ?? [],
+  )
 
   // S-T2 R1 (decided 10 Dec, delegated): the reader's language comes first. The shared resolver walks the chain
   // (exact locale, then Kim's fallbackChain, then the source language), so preview and production use one rule.
