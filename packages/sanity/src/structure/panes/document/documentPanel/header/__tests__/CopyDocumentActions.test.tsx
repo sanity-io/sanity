@@ -1,3 +1,4 @@
+import {type ReleaseDocument} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {usePerspective} from 'sanity'
@@ -5,8 +6,10 @@ import {type Mock, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useTargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
-import {useDocumentVersions} from '../../../../../../core/releases/hooks/useDocumentVersions'
-import {usePaneRouter} from '../../../../../components/paneRouter/usePaneRouter'
+import {
+  activeCardinalityOneRelease,
+  activeScheduledRelease,
+} from '../../../../../../core/releases/__fixtures__/release.fixture'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useDocumentPaneInfo} from '../../../useDocumentPaneInfo'
 import {CopyDocumentActions} from '../CopyDocumentActions'
@@ -32,7 +35,19 @@ const ALPHA_VARIANT = {_id: '_.variants.alpha-audience'}
 const DRAFT_SIBLING = {_id: 'drafts.doc-123'}
 const PUBLISHED_SIBLING = {_id: 'doc-123'}
 const RELEASE_SIBLING = {_id: 'versions.rMyRelease.doc-123'}
-const SCHEDULED_SIBLING = {_id: 'versions.rScheduled.doc-123'}
+const SCHEDULED_DRAFT = activeCardinalityOneRelease.name
+const SCHEDULED_SIBLING = {_id: `versions.${SCHEDULED_DRAFT}.doc-123`}
+
+/** The perspective `DocumentPerspectiveProvider` exposes for a release document. */
+function releasePerspective(release: ReleaseDocument) {
+  return {
+    ...DEFAULT_PERSPECTIVE,
+    selectedPerspectiveName: release.name,
+    selectedReleaseId: release.name,
+    selectedPerspective: release,
+    perspectiveStack: [release.name, 'drafts'],
+  }
+}
 
 function readyTarget(
   siblings: {
@@ -63,10 +78,6 @@ vi.mock('sanity', async (importOriginal) => ({
   usePerspective: vi.fn(() => DEFAULT_PERSPECTIVE),
 }))
 
-vi.mock('../../../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useDocumentVersions: vi.fn(() => ({data: [], versions: [], loading: false})),
-}))
 vi.mock('sanity/i18n', async (importOriginal) => ({
   ...(await importOriginal()),
   useTranslation: vi.fn(() => ({
@@ -93,13 +104,6 @@ vi.mock('sanity/router', async (importOriginal) => ({
   })),
 }))
 
-vi.mock('../../../../../components/paneRouter/usePaneRouter', () => ({
-  usePaneRouter: vi.fn(() => ({
-    params: {},
-    setParams: vi.fn(),
-  })),
-}))
-
 vi.mock('../../../useDocumentPaneInfo')
 
 vi.mock('@sanity/telemetry/react', () => ({
@@ -107,10 +111,8 @@ vi.mock('@sanity/telemetry/react', () => ({
 }))
 
 const mockUsePerspective = usePerspective as Mock
-const mockUsePaneRouter = usePaneRouter as Mock
 const mockUseDocumentPaneInfo = useDocumentPaneInfo as Mock
 const mockUseTargetDocumentState = useTargetDocumentState as Mock
-const mockUseDocumentVersions = useDocumentVersions as Mock
 
 let wrapper: React.ComponentType<{children: React.ReactNode}>
 
@@ -133,8 +135,6 @@ describe('CopyDocumentActions', () => {
     })
 
     mockUsePerspective.mockReturnValue(DEFAULT_PERSPECTIVE)
-    mockUsePaneRouter.mockReturnValue({params: {}, setParams: vi.fn()})
-    mockUseDocumentVersions.mockReturnValue({data: [], versions: [], loading: false})
     mockUseDocumentPaneInfo.mockReturnValue({
       documentType: 'article',
       documentId: 'doc-123',
@@ -211,18 +211,8 @@ describe('CopyDocumentActions', () => {
       ])
     })
 
-    it('copies URL with scheduledDraft intent param for scheduled drafts', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedPerspectiveName: 'rScheduled',
-        selectedReleaseId: 'rScheduled',
-        selectedPerspective: 'rScheduled',
-        perspectiveStack: ['rScheduled', 'drafts'],
-      })
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduled'},
-        setParams: vi.fn(),
-      })
+    it('copies URL with scheduledDraft intent param in a scheduled draft perspective', async () => {
+      mockUsePerspective.mockReturnValue(releasePerspective(activeCardinalityOneRelease))
       mockUseTargetDocumentState.mockReturnValue(readyTarget({version: SCHEDULED_SIBLING}))
 
       render(<CopyDocumentActions />, {wrapper})
@@ -230,24 +220,16 @@ describe('CopyDocumentActions', () => {
 
       expect(mockResolveIntentLink).toHaveBeenCalledWith(
         'edit',
-        {id: 'doc-123', type: 'article', scheduledDraft: 'rScheduled'},
+        {id: 'doc-123', type: 'article', scheduledDraft: SCHEDULED_DRAFT},
         [],
       )
     })
 
     it('copies URL with variant search param and scheduledDraft intent param', async () => {
       mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedPerspectiveName: 'rScheduled',
-        selectedReleaseId: 'rScheduled',
+        ...releasePerspective(activeCardinalityOneRelease),
         selectedVariantNames: ['alpha-audience'],
         selectedVariants: [ALPHA_VARIANT],
-        selectedPerspective: 'rScheduled',
-        perspectiveStack: ['rScheduled', 'drafts'],
-      })
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduled'},
-        setParams: vi.fn(),
       })
       mockUseTargetDocumentState.mockReturnValue(readyTarget({version: SCHEDULED_SIBLING}))
 
@@ -256,33 +238,41 @@ describe('CopyDocumentActions', () => {
 
       expect(mockResolveIntentLink).toHaveBeenCalledWith(
         'edit',
-        {id: 'doc-123', type: 'article', scheduledDraft: 'rScheduled'},
+        {id: 'doc-123', type: 'article', scheduledDraft: SCHEDULED_DRAFT},
         [['variant', 'variant:alpha-audience']],
       )
     })
 
-    it('leaves out a scheduledDraft param that belongs to another variant', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedVariantNames: ['alpha-audience'],
-        selectedVariants: [ALPHA_VARIANT],
-      })
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduled'},
-        setParams: vi.fn(),
-      })
-      mockUseDocumentVersions.mockReturnValue({
-        data: [SCHEDULED_SIBLING._id],
-        versions: [{...SCHEDULED_SIBLING, _system: {bundleId: 'rScheduled'}}],
-        loading: false,
-      })
+    it('copies URL with perspective param for a release of many documents', async () => {
+      mockUsePerspective.mockReturnValue(releasePerspective(activeScheduledRelease))
+      mockUseTargetDocumentState.mockReturnValue(
+        readyTarget({version: {_id: `versions.${activeScheduledRelease.name}.doc-123`}}),
+      )
 
       render(<CopyDocumentActions />, {wrapper})
       await clickMenuItem('copy-link-to-document')
 
       expect(mockResolveIntentLink).toHaveBeenCalledWith('edit', {id: 'doc-123', type: 'article'}, [
-        ['variant', 'variant:alpha-audience'],
+        ['perspective', activeScheduledRelease.name],
       ])
+    })
+
+    // A history version of a published or archived scheduled draft is still a release of
+    // cardinality one, so its link opens it as a scheduled draft.
+    it('copies URL with scheduledDraft intent param for a scheduled draft that is no longer active', async () => {
+      mockUsePerspective.mockReturnValue(
+        releasePerspective({...activeCardinalityOneRelease, state: 'archived'}),
+      )
+      mockUseTargetDocumentState.mockReturnValue(readyTarget({version: SCHEDULED_SIBLING}))
+
+      render(<CopyDocumentActions />, {wrapper})
+      await clickMenuItem('copy-link-to-document')
+
+      expect(mockResolveIntentLink).toHaveBeenCalledWith(
+        'edit',
+        {id: 'doc-123', type: 'article', scheduledDraft: SCHEDULED_DRAFT},
+        [],
+      )
     })
 
     it('writes the constructed URL to clipboard', async () => {
@@ -368,23 +358,13 @@ describe('CopyDocumentActions', () => {
     })
 
     it('copies the version sibling id for a scheduled draft', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedPerspectiveName: 'rScheduled',
-        selectedReleaseId: 'rScheduled',
-        selectedPerspective: 'rScheduled',
-        perspectiveStack: ['rScheduled', 'drafts'],
-      })
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduled'},
-        setParams: vi.fn(),
-      })
+      mockUsePerspective.mockReturnValue(releasePerspective(activeCardinalityOneRelease))
       mockUseTargetDocumentState.mockReturnValue(readyTarget({version: SCHEDULED_SIBLING}))
 
       render(<CopyDocumentActions />, {wrapper})
       await clickMenuItem('copy-document-id')
 
-      expect(mockClipboardWriteText).toHaveBeenCalledWith('versions.rScheduled.doc-123')
+      expect(mockClipboardWriteText).toHaveBeenCalledWith(SCHEDULED_SIBLING._id)
     })
 
     it('copies the constructed drafts id when published is shown on the draft perspective', async () => {

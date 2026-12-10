@@ -14,8 +14,10 @@ import {
   useTargetDocumentState,
 } from '../../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
+import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {getDraftId} from '../../../../../core/util/draftUtils'
 import {getDocumentVersionVariantId} from '../../../../../core/util/getDocumentVersionVariant'
+import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
 import {encodeVariantLinkParam} from '../../../../../core/variants/util/variantSelection'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
@@ -24,7 +26,6 @@ import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {DocumentIDCopied, DocumentURLCopied} from '../../__telemetry__/documentPanes.telemetry'
 import {useDocumentPaneInfo} from '../../useDocumentPaneInfo'
-import {useScheduledDraftParam} from '../../useScheduledDraftParam'
 
 /**
  * Renders a dropdown button in the document panel header with two actions:
@@ -37,7 +38,8 @@ export function CopyDocumentActions() {
   const {documentId, documentType, schemaType} = useDocumentPaneInfo()
   const targetDocumentState = useTargetDocumentState(documentId)
   const siblings = getTargetSiblings(targetDocumentState)
-  const {selectedReleaseId, selectedPerspectiveName, selectedVariantNames} = usePerspective()
+  const {selectedPerspective, selectedReleaseId, selectedPerspectiveName, selectedVariantNames} =
+    usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
   const {resolveIntentLink} = useRouter()
   const {buildIntentUrl} = useStudioUrl()
@@ -45,11 +47,15 @@ export function CopyDocumentActions() {
   const telemetry = useTelemetry()
   const {push: pushToast} = useToast()
 
-  const scheduledDraft = useScheduledDraftParam(documentId)
+  const scheduledDraft =
+    selectedReleaseId &&
+    isReleaseDocument(selectedPerspective) &&
+    isCardinalityOneRelease(selectedPerspective)
+      ? selectedReleaseId
+      : undefined
 
   const contextAwareDocumentId = useMemo(() => {
-    const versionReleaseId = scheduledDraft || selectedReleaseId
-    if (versionReleaseId) {
+    if (selectedReleaseId) {
       return siblings?.version?._id
     }
     if (selectedPerspectiveName === 'published' || schemaType?.liveEdit) {
@@ -68,14 +74,7 @@ export function CopyDocumentActions() {
     return getDocumentVersionVariantId(siblings.published)
       ? advertisedDraftId
       : getDraftId(documentId)
-  }, [
-    documentId,
-    scheduledDraft,
-    schemaType?.liveEdit,
-    selectedPerspectiveName,
-    selectedReleaseId,
-    siblings,
-  ])
+  }, [documentId, schemaType?.liveEdit, selectedPerspectiveName, selectedReleaseId, siblings])
 
   const handleCopyLink = useCallback(async () => {
     telemetry.log(DocumentURLCopied)
