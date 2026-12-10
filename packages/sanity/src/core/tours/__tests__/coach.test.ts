@@ -4,7 +4,9 @@ import {studioLocaleStrings} from '../../i18n/bundles/studio/resources'
 import {
   findFirstGuideTarget,
   findGuideTarget,
+  getBeatIndexAfterStepDone,
   getBlockerRects,
+  getCalloutLabelPosition,
   getCoachCardPosition,
   padRect,
 } from '../coach'
@@ -158,5 +160,37 @@ describe('the getting started guide', () => {
   it('keeps step ids unique', () => {
     const ids = gettingStartedVariantsGuide.steps.map((step) => step.id)
     expect(new Set(ids).size).toBe(ids.length)
+  })
+})
+
+describe('getCalloutLabelPosition', () => {
+  it('puts the label to the right of the part, centred on it', () => {
+    expect(
+      getCalloutLabelPosition({top: 100, left: 100, width: 200, height: 40}, viewport),
+    ).toEqual({top: 106, left: 308})
+  })
+
+  it('puts the label below the part when there is no room on the right', () => {
+    expect(
+      getCalloutLabelPosition({top: 100, left: 1000, width: 150, height: 30}, viewport),
+    ).toEqual({top: 138, left: 960})
+  })
+})
+
+describe('getBeatIndexAfterStepDone', () => {
+  const beat = (kind: 'action' | 'surface') => ({kind, targets: [{anchor: 'x'}], text: 'k'})
+  const beats = [beat('action'), beat('surface'), beat('action'), beat('surface')]
+
+  it('goes to the next surface still to introduce', () => {
+    expect(getBeatIndexAfterStepDone(beats, 0)).toBe(1)
+    expect(getBeatIndexAfterStepDone(beats, 2)).toBe(3)
+  })
+
+  it('stays on a surface beat', () => {
+    expect(getBeatIndexAfterStepDone(beats, 1)).toBe(1)
+  })
+
+  it('ends when no surface is left', () => {
+    expect(getBeatIndexAfterStepDone([beat('action'), beat('action')], 0)).toBeNull()
   })
 })

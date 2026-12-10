@@ -1,6 +1,6 @@
 import {findTourAnchor} from './anchors'
 import {type TourRect} from './cardPosition'
-import {type StudioGuideTarget} from './types'
+import {type StudioGuideBeat, type StudioGuideTarget} from './types'
 
 function isOnScreen(element: HTMLElement): boolean {
   if (element.closest('[hidden]')) return false
@@ -119,4 +119,47 @@ export function getCoachCardPosition(
     top: viewport.height - card.height - COACH_GAP * 2,
     left: clampLeft((viewport.width - card.width) / 2),
   }
+}
+
+/** Room a callout label is given beside what it names, in pixels. Labels are short. */
+const CALLOUT_LABEL_ROOM = 240
+
+/** Height of a callout label, in pixels. */
+const CALLOUT_LABEL_HEIGHT = 28
+
+/**
+ * Where a callout label sits for the part it names: to its right, centred on it, 8 away, like a
+ * label in the imagery kit. Below it when there is no room on the right. Kept inside the screen.
+ *
+ * @internal
+ */
+export function getCalloutLabelPosition(
+  part: TourRect,
+  viewport: {width: number; height: number},
+): {top: number; left: number} {
+  const right = part.left + part.width + 8
+  if (right + CALLOUT_LABEL_ROOM <= viewport.width) {
+    return {
+      top: Math.max(8, part.top + part.height / 2 - CALLOUT_LABEL_HEIGHT / 2),
+      left: right,
+    }
+  }
+  return {
+    top: Math.min(part.top + part.height + 8, viewport.height - CALLOUT_LABEL_HEIGHT - 8),
+    left: Math.min(Math.max(8, part.left), viewport.width - CALLOUT_LABEL_ROOM),
+  }
+}
+
+/**
+ * Where "Show me" goes when the step's own check turns true while it runs: the current beat if it
+ * introduces a surface, else the next beat that does, so the person still meets what they opened.
+ * `null` when no surface is left to introduce: "Show me" ends.
+ *
+ * @internal
+ */
+export function getBeatIndexAfterStepDone(beats: StudioGuideBeat[], index: number): number | null {
+  for (let next = index; next < beats.length; next++) {
+    if (beats[next].kind === 'surface') return next
+  }
+  return null
 }

@@ -8,7 +8,9 @@ import {type TourRect} from '../cardPosition'
 import {
   findFirstGuideTarget,
   findGuideTarget,
+  getBeatIndexAfterStepDone,
   getBlockerRects,
+  getCalloutLabelPosition,
   getCoachCardPosition,
   padRect,
 } from '../coach'
@@ -146,14 +148,22 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
     return () => cancelAnimationFrame(frame)
   }, [beat])
 
-  // The step is done: "Show me" has nothing left to show. Only a change counts, so a step that
-  // was already done when "Show me" started still shows its beats.
-  const doneAtStart = useRef<boolean | null>(null)
+  // The step is done, maybe in another way than the beats show. "Show me" moves on to the next
+  // surface it still has to introduce, or ends when there is none. Only a change counts, so a step
+  // that was already done when "Show me" started still shows all its beats.
+  const indexRef = useRef(index)
+  useEffect(() => {
+    indexRef.current = index
+  }, [index])
   useEffect(() => {
     const isDone = () => Boolean(step.doneWhen?.(checkContext()))
-    if (doneAtStart.current === null) doneAtStart.current = isDone()
+    let handled = isDone()
     const timer = setInterval(() => {
-      if (!doneAtStart.current && isDone()) onFinish()
+      if (handled || !isDone()) return
+      handled = true
+      const next = getBeatIndexAfterStepDone(step.showMe ?? [], indexRef.current)
+      if (next === null) onFinish()
+      else setIndex(next)
     }, CHECK_INTERVAL_MS)
     return () => clearInterval(timer)
   }, [onFinish, step])
@@ -298,10 +308,10 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
           shadow={2}
           style={{
             position: 'fixed',
-            top: Math.min(callout.rect.top + callout.rect.height + 6, viewport.height - 32),
-            left: Math.max(8, callout.rect.left),
+            ...getCalloutLabelPosition(callout.rect, viewport),
             zIndex: COACH_Z_INDEX + 1,
             pointerEvents: 'none',
+            whiteSpace: 'nowrap',
           }}
           tone="primary"
         >
