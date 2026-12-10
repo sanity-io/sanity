@@ -94,9 +94,15 @@ describe('getting started with Content Variants: done checks', () => {
     expect(isCompareViewOpen(ctxAt('/s'))).toBe(true)
   })
 
-  it('7: the With this variant section is on screen', () => {
+  it('7: the With this variant section is on screen and holds a document', () => {
     expect(isWithVariantSectionShown(ctxAt('/'))).toBe(false)
-    screen('<h3 data-testid="document-list-section-with-variant"></h3>')
+    screen(
+      '<div data-testid="document-list-section-with-variant"><span>With this variant</span><span>0</span></div>',
+    )
+    expect(isWithVariantSectionShown(ctxAt('/'))).toBe(false)
+    screen(
+      '<div data-testid="document-list-section-with-variant"><span>With this variant</span><span>2</span></div>',
+    )
     expect(isWithVariantSectionShown(ctxAt('/'))).toBe(true)
   })
 

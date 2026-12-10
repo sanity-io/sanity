@@ -15,18 +15,32 @@ const TICK_TIMEOUT = 4_000
 
 const ANCHOR_STYLE = {display: 'inline-block', width: 120, height: 32, margin: 40} as const
 
+/** Where the document footer actions sit, under the panel's usual corner. */
+const BOTTOM_RIGHT_STYLE = {
+  position: 'fixed',
+  right: 24,
+  bottom: 24,
+  width: 120,
+  height: 32,
+} as const
+
 /**
  * The tours button, a stand-in for the navbar Variants link (the first step's anchor), the
  * document header for the tours of changes, and a button that puts a field mark on screen, the
  * done signal of the "Change only what differs" step.
  */
-function Harness() {
+function Harness(props: {variantsLinkAtBottomRight?: boolean}) {
+  const {variantsLinkAtBottomRight = false} = props
   const [showMark, setShowMark] = useState(false)
   return (
     <TestWrapper schemaTypes={[]} betaFeatures={{variants: {enabled: true}}}>
       <div>
         <StudioToursButton />
-        <a data-tour-anchor="navbar-tool-variants" href="#variants" style={ANCHOR_STYLE}>
+        <a
+          data-tour-anchor="navbar-tool-variants"
+          href="#variants"
+          style={variantsLinkAtBottomRight ? BOTTOM_RIGHT_STYLE : ANCHOR_STYLE}
+        >
           Variants
         </a>
         <div data-tour-anchor="document-header-navigation" style={ANCHOR_STYLE}>
@@ -100,6 +114,25 @@ describe('StudioGuidePanel', () => {
     expect(ringRect.left).toBeLessThanOrEqual(anchorRect.left)
     expect(ringRect.right).toBeGreaterThanOrEqual(anchorRect.right)
     expect(getComputedStyle(ring.element()).pointerEvents).toBe('none')
+  })
+
+  it("docks bottom right when the current step's element is clear of it", async () => {
+    await render(<Harness />)
+    await openGuideFromMenu()
+    expect(panel()?.getAttribute('data-side')).toBe('right')
+    await userEvent.click(page.getByTestId('studio-guide-close'))
+  })
+
+  it('moves to the bottom-left corner when the element sits in the bottom-right corner', async () => {
+    await render(<Harness variantsLinkAtBottomRight />)
+    await openGuideFromMenu()
+    await expect
+      .poll(() => panel()?.getAttribute('data-side'), {timeout: TICK_TIMEOUT})
+      .toBe('left')
+    const link = document.querySelector('[data-tour-anchor="navbar-tool-variants"]')!
+    const linkRect = link.getBoundingClientRect()
+    const panelRect = panel()!.getBoundingClientRect()
+    expect(panelRect.right).toBeLessThan(linkRect.left)
   })
 
   it('ticks a step when its done signal appears, in any order, and Close and reopen resumes', async () => {
