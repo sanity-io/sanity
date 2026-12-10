@@ -1,8 +1,7 @@
-import {render} from '@testing-library/react'
+import {render, screen} from '@testing-library/react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {type Mock, beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {getTargetScopeId} from '../../../../../core/hooks/useTargetDocumentState'
 import {
   activeASAPRelease,
   activeCardinalityOneRelease,
@@ -15,7 +14,6 @@ const mockResolveIntentLink = vi.hoisted(() => vi.fn(() => '/mock-intent-link'))
 
 const ALPHA_VARIANT = {_id: '_.variants.alpha-audience'}
 
-let capturedCommentsProviderLegacyProps: Record<string, unknown> | undefined
 let capturedCommentsProviderProps: Record<string, unknown> | undefined
 
 vi.mock('sanity', async (importOriginal) => ({
@@ -36,27 +34,10 @@ vi.mock('sanity', async (importOriginal) => ({
 // The comments providers and hooks moved off the `sanity` root, so they are mocked where they
 // are now implemented.
 vi.mock(
-  '../../../../../core/comments/context/enabled/CommentsEnabledProvider',
-  async (importOriginal) => ({
-    ...(await importOriginal()),
-    CommentsEnabledProvider: ({children}: {children: React.ReactNode}) => <>{children}</>,
-  }),
-)
-vi.mock(
   '../../../../../core/comments-v2/context/enabled/CommentsEnabledProvider',
   async (importOriginal) => ({
     ...(await importOriginal()),
     CommentsEnabledProvider: ({children}: {children: React.ReactNode}) => <>{children}</>,
-  }),
-)
-vi.mock(
-  '../../../../../core/comments/context/comments/CommentsProvider',
-  async (importOriginal) => ({
-    ...(await importOriginal()),
-    CommentsProvider: (props: Record<string, unknown>) => {
-      capturedCommentsProviderLegacyProps = props
-      return <>{props.children}</>
-    },
   }),
 )
 vi.mock(
@@ -69,18 +50,9 @@ vi.mock(
     },
   }),
 )
-vi.mock('../../../../../core/comments/hooks/useCommentsEnabled', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useCommentsEnabled: vi.fn(() => true),
-}))
 vi.mock('../../../../../core/comments-v2/hooks/useCommentsEnabled', async (importOriginal) => ({
   ...(await importOriginal()),
   useCommentsEnabled: vi.fn(() => true),
-}))
-
-vi.mock('../../../../../core/hooks/useTargetDocumentState', async (importOriginal) => ({
-  ...(await importOriginal()),
-  getTargetScopeId: vi.fn(() => undefined),
 }))
 
 vi.mock('sanity/router', async (importOriginal) => ({
@@ -118,7 +90,6 @@ vi.mock('../../useDocumentPane', () => ({
 const mockUsePerspective = usePerspective as Mock
 const mockUsePaneRouter = usePaneRouter as Mock
 const mockUseDocumentPane = useDocumentPane as Mock
-const mockGetTargetScopeId = getTargetScopeId as Mock
 const mockUseWorkspace = useWorkspace as Mock
 
 function documentPane(overrides: Record<string, unknown> = {}) {
@@ -154,7 +125,6 @@ function draftsPerspective(overrides: Record<string, unknown> = {}) {
 describe('CommentsWrapper', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-    capturedCommentsProviderLegacyProps = undefined
     capturedCommentsProviderProps = undefined
 
     mockUseWorkspace.mockReturnValue({
@@ -169,8 +139,6 @@ describe('CommentsWrapper', () => {
     })
 
     mockUseDocumentPane.mockReturnValue(documentPane())
-
-    mockGetTargetScopeId.mockReturnValue(undefined)
   })
 
   describe('getCommentLink', () => {
@@ -398,97 +366,8 @@ describe('CommentsWrapper', () => {
     })
   })
 
-  describe('releaseId (scopeId)', () => {
-    beforeEach(() => {
-      mockUseWorkspace.mockReturnValue({comments: {legacy: true}})
-    })
-
-    it('passes the scopeId from getTargetScopeId as releaseId to CommentsProvider', () => {
-      const targetDocumentState = {
-        status: 'ready' as const,
-        scopeId: 'varscope',
-        targetDocument: undefined,
-        variant: undefined,
-        siblings: {published: undefined, draft: undefined, version: undefined},
-      }
-
-      mockUseDocumentPane.mockReturnValue(documentPane({targetDocumentState}))
-      mockGetTargetScopeId.mockReturnValue('varscope')
-
-      render(
-        <CommentsWrapper documentId="doc-scoped" documentType="article">
-          <div>children</div>
-        </CommentsWrapper>,
-      )
-
-      expect(mockGetTargetScopeId).toHaveBeenCalledWith(targetDocumentState)
-      expect(capturedCommentsProviderLegacyProps?.releaseId).toBe('varscope')
-    })
-
-    it('passes undefined releaseId when the target document is still resolving', () => {
-      const targetDocumentState = {status: 'resolving' as const}
-
-      mockUsePerspective.mockReturnValue(
-        draftsPerspective({
-          selectedPerspectiveName: 'rSomeRelease',
-          selectedReleaseId: 'rSomeRelease',
-          selectedVariantNames: ['alpha-audience'],
-          selectedVariants: [ALPHA_VARIANT],
-          selectedPerspective: 'rSomeRelease',
-          perspectiveStack: ['rSomeRelease', 'drafts'],
-        }),
-      )
-      mockUseDocumentPane.mockReturnValue(documentPane({targetDocumentState}))
-      mockGetTargetScopeId.mockReturnValue(undefined)
-
-      render(
-        <CommentsWrapper documentId="doc-resolving" documentType="article">
-          <div>children</div>
-        </CommentsWrapper>,
-      )
-
-      expect(mockGetTargetScopeId).toHaveBeenCalledWith(targetDocumentState)
-      // Must not fall back to selectedReleaseId while the variant/release target is unresolved.
-      expect(capturedCommentsProviderLegacyProps?.releaseId).toBeUndefined()
-    })
-
-    it('uses variant scopeId rather than the release id when a variant is selected', () => {
-      mockUsePerspective.mockReturnValue(
-        draftsPerspective({
-          selectedPerspectiveName: 'rSomeRelease',
-          selectedReleaseId: 'rSomeRelease',
-          selectedVariantNames: ['alpha-audience'],
-          selectedVariants: [ALPHA_VARIANT],
-          selectedPerspective: 'rSomeRelease',
-          perspectiveStack: ['rSomeRelease', 'drafts'],
-        }),
-      )
-
-      const targetDocumentState = {
-        status: 'ready' as const,
-        scopeId: 'varscope',
-        targetDocument: undefined,
-        variant: {_id: 'system.variant.alpha-audience', name: 'alpha-audience'},
-        siblings: {published: undefined, draft: undefined, version: undefined},
-      }
-
-      mockUseDocumentPane.mockReturnValue(documentPane({targetDocumentState}))
-      // Variant stubs carry an opaque scope hash, not the release id.
-      mockGetTargetScopeId.mockReturnValue('varscope')
-
-      render(
-        <CommentsWrapper documentId="doc-variant-scope" documentType="article">
-          <div>children</div>
-        </CommentsWrapper>,
-      )
-
-      expect(capturedCommentsProviderLegacyProps?.releaseId).toBe('varscope')
-      expect(capturedCommentsProviderLegacyProps?.releaseId).not.toBe('rSomeRelease')
-    })
-  })
-
   describe('comments.legacy', () => {
-    it('does not mount the v2 provider when legacy is on', () => {
+    it('renders the children without a comments provider when legacy is on', () => {
       mockUseWorkspace.mockReturnValue({comments: {legacy: true}})
 
       render(
@@ -497,9 +376,8 @@ describe('CommentsWrapper', () => {
         </CommentsWrapper>,
       )
 
-      expect(capturedCommentsProviderLegacyProps).toBeDefined()
+      expect(screen.getByText('children')).toBeDefined()
       expect(capturedCommentsProviderProps).toBeUndefined()
-      expect(capturedCommentsProviderLegacyProps).not.toHaveProperty('versionId')
     })
 
     it('mounts the v2 provider with versionId when legacy is off', () => {
@@ -511,7 +389,6 @@ describe('CommentsWrapper', () => {
         </CommentsWrapper>,
       )
 
-      expect(capturedCommentsProviderLegacyProps).toBeUndefined()
       expect(capturedCommentsProviderProps?.groupId).toBe('doc-v2')
       expect(capturedCommentsProviderProps?.versionId).toBe('drafts.doc-v2')
       expect(capturedCommentsProviderProps).not.toHaveProperty('documentId')
