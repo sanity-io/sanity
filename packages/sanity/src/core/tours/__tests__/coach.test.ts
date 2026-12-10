@@ -8,6 +8,7 @@ import {
   getBlockerRects,
   getCalloutLabelPosition,
   getCoachCardPosition,
+  matchesGuideTarget,
   padRect,
   unionRects,
 } from '../coach'
@@ -111,6 +112,14 @@ describe('finding targets', () => {
     below.getBoundingClientRect = () => ({top: 5000, left: 10, width: 20, height: 20}) as DOMRect
     here.getBoundingClientRect = () => ({top: 100, left: 10, width: 20, height: 20}) as DOMRect
     expect(findGuideTarget({selector: '[data-testid="m"]'})).toBe(here)
+  })
+
+  it('matches an element to a target by anchor or selector', () => {
+    document.body.innerHTML = '<button data-tour-anchor="a" data-testid="b"></button>'
+    const button = document.querySelector('button')!
+    expect(matchesGuideTarget(button, {anchor: 'a'})).toBe(true)
+    expect(matchesGuideTarget(button, {anchor: 'c'})).toBe(false)
+    expect(matchesGuideTarget(button, {selector: '[data-testid="b"]'})).toBe(true)
   })
 
   it('grows a rect by its padding', () => {

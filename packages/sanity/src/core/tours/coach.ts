@@ -1,4 +1,4 @@
-import {findTourAnchor} from './anchors'
+import {findTourAnchor, TOUR_ANCHOR_ATTRIBUTE} from './anchors'
 import {type TourRect} from './cardPosition'
 import {type StudioGuideBeat, type StudioGuideTarget} from './types'
 
@@ -34,6 +34,16 @@ export function findGuideTarget(
     if (isOnScreen(element)) return element
   }
   return null
+}
+
+/**
+ * Whether an element is the one a target names, on screen or not.
+ *
+ * @internal
+ */
+export function matchesGuideTarget(element: Element, target: StudioGuideTarget): boolean {
+  if ('anchor' in target) return element.getAttribute(TOUR_ANCHOR_ATTRIBUTE) === target.anchor
+  return element.matches(target.selector)
 }
 
 /**

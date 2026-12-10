@@ -12,6 +12,7 @@ import {
   getBlockerRects,
   getCalloutLabelPosition,
   getCoachCardPosition,
+  matchesGuideTarget,
   padRect,
   unionRects,
 } from '../coach'
@@ -241,19 +242,25 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
   }, [beat, beats.length, index, onFinish])
 
   // An action beat without its own check moves on when the person clicks the lit control. The
-  // listener runs after Studio has handled the click, so the control does its job first.
+  // click's path is read, not the page: a control often goes away as it does its job (Create
+  // variant turns into its form), and the path still holds it. Capture phase, so Studio cannot
+  // stop the click before the coach sees it; the state change renders after the click is handled.
   useEffect(() => {
     if (beat?.kind !== 'action' || beat.doneWhen) return undefined
     const targets = beat.targets
     const handleClick = (event: MouseEvent) => {
-      const element = findFirstGuideTarget(targets)
-      if (element && event.target instanceof Node && element.contains(event.target)) {
-        if (index >= beats.length - 1) onFinish()
-        else setIndex(index + 1)
-      }
+      const onTarget = event
+        .composedPath()
+        .some(
+          (node) =>
+            node instanceof Element && targets.some((target) => matchesGuideTarget(node, target)),
+        )
+      if (!onTarget) return
+      if (index >= beats.length - 1) onFinish()
+      else setIndex(index + 1)
     }
-    document.addEventListener('click', handleClick)
-    return () => document.removeEventListener('click', handleClick)
+    document.addEventListener('click', handleClick, true)
+    return () => document.removeEventListener('click', handleClick, true)
   }, [beat, beats.length, index, onFinish])
 
   // Escape closes the innermost thing first: an open menu, popover or dialog gets it. With none
