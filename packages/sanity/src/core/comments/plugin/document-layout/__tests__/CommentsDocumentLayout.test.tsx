@@ -1,6 +1,7 @@
 import {render, screen} from '@testing-library/react'
 import {type ContextType, type ReactElement} from 'react'
 import {
+  CommentsEnabledContext,
   DocumentPaneContext,
   PaneRouterContext,
   PerspectiveContext,
@@ -69,8 +70,10 @@ function createPaneRouter(overrides: Partial<PaneRouterValue> = {}) {
 
 function renderLayout({
   documentPane = createDocumentPane(),
+  parentEnabled,
 }: {
   documentPane?: DocumentPaneValue | null
+  parentEnabled?: boolean
 } = {}) {
   let tree = (
     <CommentsDocumentLayout
@@ -80,6 +83,9 @@ function renderLayout({
     />
   )
   if (documentPane) tree = <DocumentPaneContext value={documentPane}>{tree}</DocumentPaneContext>
+  if (parentEnabled !== undefined) {
+    tree = <CommentsEnabledContext value={parentEnabled}>{tree}</CommentsEnabledContext>
+  }
 
   return render(
     <PerspectiveContext value={createPerspective()}>
@@ -98,6 +104,14 @@ describe('CommentsDocumentLayout (legacy)', () => {
 
   it('renders the document without comments when no document pane is mounted', () => {
     renderLayout({documentPane: null})
+
+    expect(screen.getByTestId('document-layout')).toBeDefined()
+    expect(capturedProviderProps).toBeUndefined()
+  })
+
+  it('renders the document without comments when an ancestor turned them off', () => {
+    // The diff view's panes render inside the document pane of the document they compare
+    renderLayout({parentEnabled: false})
 
     expect(screen.getByTestId('document-layout')).toBeDefined()
     expect(capturedProviderProps).toBeUndefined()

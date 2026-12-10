@@ -17,10 +17,13 @@ import {
 export default function CommentsDocumentLayout(props: DocumentLayoutProps) {
   const {documentId, documentType} = props
   const documentPane = use(DocumentPaneContext)
+  const parentEnabled = use(CommentsEnabledContext)
 
   // Comments open in the document pane's inspector and target the document it edits, so where no
-  // document pane is mounted the document renders without them.
-  if (!documentPane) {
+  // document pane is mounted the document renders without them. Neither do they where an ancestor
+  // turned comments off, such as the diff view's panes, which render inside the document pane of
+  // the document they compare: no comments provider mounts there, so nothing loads for comments.
+  if (!documentPane || parentEnabled === false) {
     return props.renderDefault(props)
   }
 
