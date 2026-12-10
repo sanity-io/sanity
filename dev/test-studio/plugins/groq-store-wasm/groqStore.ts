@@ -325,14 +325,32 @@ export function subscribeGroqStoreStatus(listener: () => void): () => void {
   return () => listeners.delete(listener)
 }
 
-/** Switches the store on or off for this browser and reloads. */
+/** Switches the store on or off for this browser and reloads; other open tabs follow. */
 export function setGroqStoreEnabled(enabled: boolean): void {
   writeStorage('localStorage', ENABLED_KEY, enabled ? 'on' : 'off')
+  reloadWithoutOverride()
+}
+
+/** Reloads without `?groqStore`, which would otherwise write its value back for every tab. */
+function reloadWithoutOverride(): void {
   const url = new URL(location.href)
   url.searchParams.delete('groqStore')
   // An unchanged href with a #fragment is a same-document navigation, which never reloads.
   if (url.href === location.href) location.reload()
   else location.replace(url)
+}
+
+/**
+ * Reloads this tab when another tab switches the store, since the router keeps answering in every
+ * tab it controls until that tab reloads.
+ */
+function followOtherTabs(): void {
+  if (offForBuild) return
+  window.addEventListener('storage', (event) => {
+    if (event.key !== ENABLED_KEY && event.key !== null) return
+    const enabled = event.newValue === 'on' || (event.newValue !== 'off' && !isAutomatedBrowser())
+    if (enabled !== mode.enabled) reloadWithoutOverride()
+  })
 }
 
 const bump = (reason: string): Record<string, number> => ({
@@ -554,7 +572,7 @@ function observeQueryLatency(): void {
 /** Removes the router when the store is switched off, so this tab talks to Content Lake directly. */
 async function removeRouter(): Promise<void> {
   const registrations = await navigator.serviceWorker.getRegistrations()
-  const results = await Promise.all(
+  await Promise.all(
     registrations
       .filter((registration) => {
         const worker = registration.active ?? registration.waiting ?? registration.installing
@@ -562,9 +580,10 @@ async function removeRouter(): Promise<void> {
       })
       .map((registration) => registration.unregister()),
   )
-  const removed = results.includes(true)
-  // An unregistered worker keeps controlling the tabs it already controls, so reload once.
-  if (removed && navigator.serviceWorker.controller) {
+  // An unregistered worker keeps controlling the tabs it already controls, so reload once. Another
+  // tab may have unregistered it first, so this checks what controls this tab, not what was removed.
+  const controller = navigator.serviceWorker.controller
+  if (controller !== null && new URL(controller.scriptURL).pathname === SERVICE_WORKER_PATH) {
     if (readStorage('sessionStorage', RELOADED_KEY) === null) {
       writeStorage('sessionStorage', RELOADED_KEY, '1')
       location.reload()
@@ -585,12 +604,15 @@ export function startGroqStore(): void {
   started = true
   try {
     observeQueryLatency()
+    followOtherTabs()
     if (!mode.enabled) {
       if ('serviceWorker' in navigator) {
         removeRouter().catch((error: unknown) => console.warn('[groq-store-wasm]', error))
       }
       return
     }
+    // Lets the next switch-off reload once more to drop the router (`removeRouter`).
+    writeStorage('sessionStorage', RELOADED_KEY, null)
     const boot = bootGroqStore({
       serviceWorkerUrl: SERVICE_WORKER_PATH,
       hostUrl: hostUrl(status.guardOff, status.globalSearch),
