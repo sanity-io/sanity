@@ -254,6 +254,35 @@ export interface VariantDefinition {
    */
   conditions: Record<string, string>
   mockOnly?: boolean
+  /** Market only (spec v0.4 M2b): a country carries its ISO 3166 code. */
+  iso?: string
+  /** Market only (M2b): a group (DACH, EMEA) carries its member ISO codes. */
+  members?: string[]
+}
+
+/**
+ * Market membership (spec v0.4): does the market value `value` contain the requested market? The request may name an ISO
+ * code ('DE') or a value ('germany'). A country contains itself; a group contains its members. One rule for the resolver
+ * and for scoped flips (ambientConditions).
+ */
+export function marketContains(
+  value: string,
+  requested: string | undefined,
+  definitions: VariantDefinition[],
+): boolean {
+  if (requested === undefined) return false
+  if (value === requested) return true
+  const market = (v: string) => definitions.find((d) => d.dimension === 'market' && d.value === v)
+  const own = market(value)
+  if (!own) return false
+  const iso = market(requested)?.iso ?? requested
+  return own.iso === iso || (own.members ?? []).includes(iso)
+}
+
+/** M4 tiebreak: how wide a version's market is. A country is 1, a group its member count; no market is widest. */
+export function marketSize(ids: string[], definitions: VariantDefinition[]): number {
+  const m = definitionsOf(ids, definitions).find((d) => d.dimension === 'market')
+  return m ? (m.members?.length ?? 1) : Number.POSITIVE_INFINITY
 }
 
 /** Build a one-attribute definition. */
@@ -820,22 +849,40 @@ export function servedLane(args: {
   const priority = (e: LaneEntry) => setPriority(idsOf(e), args.definitions)
   // G3 (Figma TbGkX3 280:1681): specificity counts dimensions (definitions in the set), not conditions.
   const specificity = (e: LaneEntry) => idsOf(e).length
-  // Specificity first, then the set's highest priority, then the lane key, so the result never depends on order.
+  // Decided order (spec v0.4 M4, Faheem 10 Dec): specificity, then the narrowest market, then priority, then the key.
+  const size = (e: LaneEntry) => marketSize(idsOf(e), args.definitions)
+  const bySize = (a: LaneEntry, b: LaneEntry) => {
+    const [x, y] = [size(a), size(b)]
+    return x === y ? 0 : x < y ? -1 : 1
+  }
   const rank = (a: LaneEntry, b: LaneEntry) =>
     specificity(b) - specificity(a) ||
+    bySize(a, b) ||
     priority(b) - priority(a) ||
     (a.lane < b.lane ? -1 : a.lane > b.lane ? 1 : 0)
   const decidedBy = (best: LaneEntry, rest: LaneEntry[]) => {
     const next = rest[0]
     if (!next) return ''
     if (specificity(best) !== specificity(next)) return ' It is the most specific match.'
+    if (size(best) !== size(next)) {
+      const name = (e: LaneEntry) =>
+        definitionsOf(idsOf(e), args.definitions).find((d) => d.dimension === 'market')?.title ??
+        'no market'
+      return ` It is in a narrower market (${name(best)}, not ${name(next)}).`
+    }
     if (priority(best) !== priority(next)) return ' It has the higher priority.'
     return ' It ties on specificity and priority, so the first by key is used.'
   }
   const pick = (locale: string | undefined) => {
     const ranked = published
       .filter((e) => e.conditions.locale === locale)
-      .filter((e) => matches(conditions, withoutLocale(e.conditions)))
+      .filter((e) =>
+        Object.entries(withoutLocale(e.conditions)).every(([k, v]) =>
+          k === 'market'
+            ? marketContains(v, conditions.market, args.definitions)
+            : conditions[k] === v,
+        ),
+      )
       .sort(rank)
     return ranked.length
       ? {best: ranked[0], rule: decidedBy(ranked[0], ranked.slice(1))}

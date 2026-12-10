@@ -601,4 +601,32 @@ await check(
   },
 )
 
+await check(
+  'MV7 (spec v0.4 M4, matrix C12): specificity, then the narrowest market, then priority; a group contains its members',
+  () => {
+    const args = {
+      group: 'book-field-guide',
+      releases: lake.listReleases(E),
+      index: indexFor(E),
+      definitions: definitionsFor(E),
+      localeChain: ['de-DE'],
+    }
+    const de = servedLane({...args, request: {market: 'DE'}})
+    assert.equal(de.lane, keyOf(['loc-de-de', 'mkt-germany']))
+    assert.match(de.why, /narrower market \(Germany, not DACH\)/)
+    assert.equal(
+      servedLane({...args, request: {market: 'DE', audience: 'loyal-customers'}}).lane,
+      keyOf(['aud-loyal-customers', 'loc-de-de', 'mkt-dach']),
+    )
+    assert.equal(
+      servedLane({...args, request: {market: 'CH'}}).lane,
+      keyOf(['loc-de-de', 'mkt-dach']),
+    )
+    assert.equal(
+      servedLane({...args, request: {market: 'AT'}}).lane,
+      keyOf(['loc-de-de', 'mkt-austria']),
+    )
+  },
+)
+
 console.log(`\n${n} checks passed`)

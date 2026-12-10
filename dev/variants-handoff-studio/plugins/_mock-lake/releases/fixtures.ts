@@ -150,6 +150,8 @@ const fromMatrix = (ws: Workspace): VariantDefinition[] =>
       value: d.value,
       priority: d.priority,
       ...(d.mockOnly ? {mockOnly: true} : {}),
+      ...(d.iso ? {iso: d.iso} : {}),
+      ...(d.members ? {members: d.members} : {}),
     }),
   )
 
