@@ -343,7 +343,7 @@ export function PickerMenu(props: {
           />
         }
         menu={
-          <Menu>
+          <Menu style={{maxHeight: 320, overflowY: 'auto'}}>
             {emptyLabel !== undefined && (
               <MenuItem
                 text={emptyLabel}
@@ -367,7 +367,6 @@ export function PickerMenu(props: {
           portal: true,
           placement: 'bottom-start',
           matchReferenceWidth: true,
-          constrainSize: true,
         }}
       />
     </Stack>
