@@ -26,13 +26,55 @@ export interface StudioTourStep {
 }
 
 /**
- * A short tour that shows a change in Studio once, then goes away. The navbar Tours menu lists
- * every available tour, so anyone can replay it.
+ * What a guide step's check can look at: the URL and what is on screen. A check never queries the
+ * dataset.
  *
  * @internal
  */
-export interface StudioTour {
-  /** Stable id. It names the seen-state key in localStorage, so never change it once shipped. */
+export interface StudioGuideCheckContext {
+  location: Pick<Location, 'pathname' | 'search'>
+  document: Document
+}
+
+/**
+ * One step of a guide. It is a task the person does in Studio, ticked off when `doneWhen` is true.
+ *
+ * @internal
+ */
+export interface StudioGuideStep {
+  /** Stable id. It is stored in the guide's progress, so never change it once shipped. */
+  id: string
+  /**
+   * The `data-tour-anchor` values of the elements this step is about, in order of preference. The
+   * first one on screen gets a highlight ring. A step without an anchor gets no ring.
+   */
+  anchors?: string[]
+  /** i18n key of the step title. */
+  title: string
+  /** i18n key of the step body. */
+  body: string
+  /** i18n key of a short hint that says where in Studio to look. Shown as "Where: …". */
+  where?: string
+  /** An optional step is marked as optional and does not count towards completing the guide. */
+  optional?: boolean
+  /**
+   * A pure check that the step is done, from the URL or what is on screen. Polled about once a
+   * second while the guide panel is open. When left out, the person ticks the step by hand.
+   */
+  doneWhen?: (ctx: StudioGuideCheckContext) => boolean
+  /**
+   * A pure check that the step has started. When set, `doneWhen` only counts once this has been
+   * true at some poll: for example, a create dialog was opened before a new page showed. The guide
+   * remembers that a step started.
+   */
+  startedWhen?: (ctx: StudioGuideCheckContext) => boolean
+}
+
+interface StudioTourBase {
+  /**
+   * Stable id. It names the seen-state key (and, for a guide, the progress key) in localStorage,
+   * so never change it once shipped.
+   */
   id: string
   /** i18n key of the tour title, shown in the Tours menu. */
   title: string
@@ -40,5 +82,39 @@ export interface StudioTour {
   description: string
   /** Whether the tour applies to this studio. When left out, the tour is always available. */
   isAvailable?: (ctx: StudioTourContext) => boolean
+}
+
+/**
+ * A short tour that shows a change in Studio once, then goes away. The navbar Tours menu lists
+ * every available tour, so anyone can replay it.
+ *
+ * @internal
+ */
+export interface StudioChangeTour extends StudioTourBase {
+  kind?: 'tour'
   steps: StudioTourStep[]
+}
+
+/**
+ * A checklist of tasks that runs in a docked panel while the person keeps working in Studio. Steps
+ * tick off in any order as their checks pass. A guide never starts on its own: it is started from
+ * the Tours menu.
+ *
+ * @internal
+ */
+export interface StudioGuide extends StudioTourBase {
+  kind: 'guide'
+  steps: StudioGuideStep[]
+}
+
+/**
+ * A tour of a change, or a guide.
+ *
+ * @internal
+ */
+export type StudioTour = StudioChangeTour | StudioGuide
+
+/** @internal */
+export function isStudioGuide(tour: StudioTour): tour is StudioGuide {
+  return tour.kind === 'guide'
 }

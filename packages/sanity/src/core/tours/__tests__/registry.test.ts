@@ -8,7 +8,7 @@ import {
   resetAutoStartClaimForTests,
   STUDIO_TOURS,
 } from '../registry'
-import {type StudioTour} from '../types'
+import {isStudioGuide, type StudioTour} from '../types'
 
 function tour(id: string, anchors: string[], isAvailable?: StudioTour['isAvailable']): StudioTour {
   return {
@@ -36,7 +36,9 @@ describe('STUDIO_TOURS', () => {
       const keys = [
         entry.title,
         entry.description,
-        ...entry.steps.flatMap((step) => [step.title, step.body, step.previously ?? 'tours.']),
+        ...(isStudioGuide(entry)
+          ? entry.steps.flatMap((step) => [step.title, step.body, step.where ?? 'tours.'])
+          : entry.steps.flatMap((step) => [step.title, step.body, step.previously ?? 'tours.'])),
       ]
       for (const key of keys) expect(key.startsWith('tours.')).toBe(true)
     }
@@ -84,6 +86,23 @@ describe('pickAutoStartTour', () => {
     expect(
       pickAutoStartTour({tours, ctx, isSeen: () => true, hasAnchor: () => true}),
     ).toBeUndefined()
+  })
+
+  it('never picks a guide: a guide starts only from the Tours menu', () => {
+    const guide: StudioTour = {
+      id: 'guide',
+      kind: 'guide',
+      title: 'guide.title',
+      description: 'guide.description',
+      steps: [{id: 'one', anchors: ['one'], title: 'one.title', body: 'one.body'}],
+    }
+    const picked = pickAutoStartTour({
+      tours: [guide, tour('after', ['one'])],
+      ctx,
+      isSeen: () => false,
+      hasAnchor: () => true,
+    })
+    expect(picked?.id).toBe('after')
   })
 
   it('skips tours that are not available', () => {

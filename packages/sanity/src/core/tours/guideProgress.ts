@@ -1,0 +1,180 @@
+import {supportsLocalStorage} from '../util/supportsLocalStorage'
+import {type TourSeenStorage} from './seenState'
+import {type StudioGuide, type StudioGuideCheckContext, type StudioGuideStep} from './types'
+
+/**
+ * How far a person got through a guide. Each list holds step ids.
+ *
+ * @internal
+ */
+export interface GuideProgress {
+  /** Steps that are ticked: their check passed, or the person ticked them by hand. */
+  done: string[]
+  /** Steps the person skipped. They do not block completion and are not ticked. */
+  skipped: string[]
+  /** Steps whose `startedWhen` check has passed at some poll. */
+  started: string[]
+}
+
+/** @internal */
+export const EMPTY_GUIDE_PROGRESS: GuideProgress = {done: [], skipped: [], started: []}
+
+/** @internal */
+export const GUIDE_PROGRESS_KEY_PREFIX = 'sanity-studio:tours:progress:'
+
+/**
+ * The localStorage key that holds a guide's progress.
+ *
+ * Like the seen state, this is deliberately not a Studio preference (`useStudioPreference`): those
+ * keys are declared by `@sanity/sdk`, and an undeclared key throws and takes Studio down.
+ *
+ * @internal
+ */
+export function getGuideProgressKey(guideId: string): string {
+  return `${GUIDE_PROGRESS_KEY_PREFIX}${guideId}`
+}
+
+// Without localStorage (private mode, blocked storage) progress still holds for the page load
+const progressInMemory = new Map<string, GuideProgress>()
+
+function getDefaultStorage(): TourSeenStorage | null {
+  return supportsLocalStorage ? window.localStorage : null
+}
+
+function toStringList(value: unknown): string[] {
+  return Array.isArray(value)
+    ? value.filter((item): item is string => typeof item === 'string')
+    : []
+}
+
+/** @internal */
+export function readGuideProgress(
+  guideId: string,
+  storage: TourSeenStorage | null = getDefaultStorage(),
+): GuideProgress {
+  const inMemory = progressInMemory.get(guideId)
+  if (inMemory) return inMemory
+  if (!storage) return EMPTY_GUIDE_PROGRESS
+  try {
+    const raw = storage.getItem(getGuideProgressKey(guideId))
+    if (!raw) return EMPTY_GUIDE_PROGRESS
+    const parsed: unknown = JSON.parse(raw)
+    if (!parsed || typeof parsed !== 'object') return EMPTY_GUIDE_PROGRESS
+    return {
+      done: toStringList('done' in parsed ? parsed.done : undefined),
+      skipped: toStringList('skipped' in parsed ? parsed.skipped : undefined),
+      started: toStringList('started' in parsed ? parsed.started : undefined),
+    }
+  } catch {
+    return EMPTY_GUIDE_PROGRESS
+  }
+}
+
+/** @internal */
+export function writeGuideProgress(
+  guideId: string,
+  progress: GuideProgress,
+  storage: TourSeenStorage | null = getDefaultStorage(),
+): void {
+  progressInMemory.set(guideId, progress)
+  if (!storage) return
+  try {
+    storage.setItem(getGuideProgressKey(guideId), JSON.stringify(progress))
+  } catch {
+    // Storage full or blocked: the in-memory copy still holds for this page load
+  }
+}
+
+/** @internal */
+export function clearGuideProgress(
+  guideId: string,
+  storage: TourSeenStorage | null = getDefaultStorage(),
+): void {
+  progressInMemory.delete(guideId)
+  if (!storage) return
+  try {
+    storage.removeItem(getGuideProgressKey(guideId))
+  } catch {
+    // Nothing to do
+  }
+}
+
+function isResolved(progress: GuideProgress, stepId: string): boolean {
+  return progress.done.includes(stepId) || progress.skipped.includes(stepId)
+}
+
+/**
+ * Runs every step's checks once and returns the progress with any newly started or done steps
+ * added. Steps tick in any order. Returns the same object when nothing changed, so a caller can
+ * skip a write.
+ *
+ * @internal
+ */
+export function applyGuideChecks(
+  steps: readonly StudioGuideStep[],
+  progress: GuideProgress,
+  ctx: StudioGuideCheckContext,
+): GuideProgress {
+  const started = [...progress.started]
+  const done = [...progress.done]
+  let changed = false
+  for (const step of steps) {
+    if (done.includes(step.id) || !step.doneWhen) continue
+    let hasStarted = !step.startedWhen || started.includes(step.id)
+    if (!hasStarted && step.startedWhen?.(ctx)) {
+      started.push(step.id)
+      hasStarted = true
+      changed = true
+    }
+    if (hasStarted && step.doneWhen(ctx)) {
+      done.push(step.id)
+      changed = true
+    }
+  }
+  if (!changed) return progress
+  // A step that is done now is no longer skipped
+  return {done, started, skipped: progress.skipped.filter((id) => !done.includes(id))}
+}
+
+/** Ticks a step by hand. @internal */
+export function markGuideStepDone(progress: GuideProgress, stepId: string): GuideProgress {
+  if (progress.done.includes(stepId)) return progress
+  return {
+    ...progress,
+    done: [...progress.done, stepId],
+    skipped: progress.skipped.filter((id) => id !== stepId),
+  }
+}
+
+/** Skips a step. A skipped step can still tick later when its check passes. @internal */
+export function skipGuideStep(progress: GuideProgress, stepId: string): GuideProgress {
+  if (isResolved(progress, stepId)) return progress
+  return {...progress, skipped: [...progress.skipped, stepId]}
+}
+
+/**
+ * What the panel shows for a guide's progress.
+ *
+ * @internal
+ */
+export interface GuideSummary {
+  /** The first step that is neither done nor skipped, or `undefined` when there is none. */
+  currentStep: StudioGuideStep | undefined
+  /** Core (not optional) steps that are ticked. */
+  doneCount: number
+  /** Core (not optional) steps. */
+  total: number
+  /** Every core step is done or skipped. */
+  complete: boolean
+}
+
+/** @internal */
+export function summarizeGuide(guide: StudioGuide, progress: GuideProgress): GuideSummary {
+  const core = guide.steps.filter((step) => !step.optional)
+  return {
+    currentStep: guide.steps.find((step) => !isResolved(progress, step.id)),
+    doneCount: core.filter((step) => progress.done.includes(step.id)).length,
+    total: core.length,
+    complete: core.every((step) => isResolved(progress, step.id)),
+  }
+}

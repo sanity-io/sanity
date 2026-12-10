@@ -1,10 +1,11 @@
-import {type StudioTour} from './types'
+import {gettingStartedVariantsGuide} from './guides/gettingStartedVariants'
+import {type StudioChangeTour, type StudioTour} from './types'
 
 /**
  * The document header with variants: the variant menu, the Published and Draft badges and the
  * releases menu, where the row of version chips used to be.
  */
-const documentHeaderVariantsTour: StudioTour = {
+const documentHeaderVariantsTour: StudioChangeTour = {
   id: 'variants-document-header',
   title: 'tours.variants-document-header.title',
   description: 'tours.variants-document-header.description',
@@ -31,7 +32,7 @@ const documentHeaderVariantsTour: StudioTour = {
 }
 
 /** The navbar perspective pickers with variants: a variant chip and a releases chip. */
-const navbarPerspectiveTour: StudioTour = {
+const navbarPerspectiveTour: StudioChangeTour = {
   id: 'variants-navbar-perspective',
   title: 'tours.variants-navbar-perspective.title',
   description: 'tours.variants-navbar-perspective.description',
@@ -55,7 +56,7 @@ const navbarPerspectiveTour: StudioTour = {
  * The regrouped navbar (open beta follow-up): tools beside the workspace, search and new document
  * on the right, then the perspective menu. Its anchors exist only with that layout.
  */
-const navbarRegroupedTour: StudioTour = {
+const navbarRegroupedTour: StudioChangeTour = {
   id: 'navbar-regrouped',
   title: 'tours.navbar-regrouped.title',
   description: 'tours.navbar-regrouped.description',
@@ -86,7 +87,7 @@ const navbarRegroupedTour: StudioTour = {
  * Variant and Version in the document header (open beta follow-ups): the variant is picked only
  * in the document, and Published, Draft and the releases share one menu.
  */
-const documentVariantVersionTour: StudioTour = {
+const documentVariantVersionTour: StudioChangeTour = {
   id: 'document-variant-version',
   title: 'tours.document-variant-version.title',
   description: 'tours.document-variant-version.description',
@@ -108,7 +109,7 @@ const documentVariantVersionTour: StudioTour = {
 }
 
 /** Group by variant in a document list's menu (open beta follow-up). */
-const groupByVariantTour: StudioTour = {
+const groupByVariantTour: StudioChangeTour = {
   id: 'document-list-group-by-variant',
   title: 'tours.document-list-group-by-variant.title',
   description: 'tours.document-list-group-by-variant.description',
@@ -124,12 +125,13 @@ const groupByVariantTour: StudioTour = {
 
 /**
  * Every tour Studio knows about, in the order the Tours menu lists them and auto-start tries
- * them. A feature that changes a pattern adds its tour here and marks the elements it points at
+ * them. Guides come first; they never start on their own. A feature that changes a pattern adds its tour here and marks the elements it points at
  * with `data-tour-anchor`.
  *
  * @internal
  */
 export const STUDIO_TOURS: readonly StudioTour[] = [
+  gettingStartedVariantsGuide,
   navbarRegroupedTour,
   documentVariantVersionTour,
   groupByVariantTour,

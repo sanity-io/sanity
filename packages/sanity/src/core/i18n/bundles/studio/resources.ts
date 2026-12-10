@@ -2837,6 +2837,8 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
 
   /** Label and tooltip of the navbar button that lists the tours of Studio changes */
   'tours.menu.button-label': 'Tours',
+  /** Label on a guide in the Tours menu, to tell it apart from the tours of changes */
+  'tours.menu.guide-badge': 'Guide',
   /** Accessible label of the dot on a tour in the Tours menu that has not been seen yet */
   'tours.menu.unseen': 'Not seen yet',
   /** Tour card button that goes to the previous step */
@@ -2870,6 +2872,111 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'tours.document-variant-version.step.version.title': 'One menu for versions',
   /** Title of the Studio tour about the document header pickers */
   'tours.document-variant-version.title': 'Variant and Version, in the document',
+  /** Description of the getting started guide for Content Variants, shown in the Tours menu */
+  'tours.getting-started-variants.description':
+    'A checklist from your first variant definition to a published variant.',
+  /** Body of the step "Add it to a release" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.add-to-release.body':
+    'To publish the variant later together with other changes, add it to a release.',
+  /** Where to look for the step "Add it to a release" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.add-to-release.where':
+    'The version menu in the document header.',
+  /** Title of the step "Add it to a release" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.add-to-release.title': 'Add it to a release',
+  /** Body of the step "Change only what differs" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.change-field.body':
+    'Edit a field for this variant. A mark next to the field shows that it differs from the Default.',
+  /** Where to look for the step "Change only what differs" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.change-field.where': 'Any field in the document form.',
+  /** Title of the step "Change only what differs" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.change-field.title': 'Change only what differs',
+  /** Body of the step "Clean up" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.clean-up.body':
+    'Delete the test variants and variant definitions that you do not need. Then select Mark as done.',
+  /** Where to look for the step "Clean up" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.clean-up.where': 'Manage versions, and the Variants tool.',
+  /** Title of the step "Clean up" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.clean-up.title': 'Clean up',
+  /** Body of the step "Compare with the Default" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.compare-default.body':
+    'Open Compare versions to see the variant and the Default side by side.',
+  /** Where to look for the step "Compare with the Default" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.compare-default.where':
+    'The compare button in Manage versions.',
+  /** Title of the step "Compare with the Default" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.compare-default.title': 'Compare with the Default',
+  /** Body of the step "Create a variant definition" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-definition.body':
+    'Select New variant definition. Give it a name and create it. Studio then opens its page.',
+  /** Where to look for the step "Create a variant definition" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-definition.where':
+    'In the Variants tool, at the top right.',
+  /** Title of the step "Create a variant definition" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-definition.title': 'Create a variant definition',
+  /** Body of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.body':
+    'The document has no version for this variant yet. Open Manage versions and select Create variant.',
+  /** Where to look for the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.where':
+    'Manage versions, at the bottom of the document.',
+  /** Title of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.title': 'Create a variant of the document',
+  /** Body of the step "Find it in the list" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.find-in-list.body':
+    'In the document list, group the list by variant. Documents that have this variant show under With this variant.',
+  /** Where to look for the step "Find it in the list" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.find-in-list.where': 'The menu of the document list.',
+  /** Title of the step "Find it in the list" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.find-in-list.title': 'Find it in the list',
+  /** Body of the step "Meet variant definitions" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.meet-definitions.body':
+    'A variant definition names a variant, such as a market or an audience. Open one in the Variants tool to see its details.',
+  /** Where to look for the step "Meet variant definitions" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.meet-definitions.where': 'In the navbar, select Variants.',
+  /** Title of the step "Meet variant definitions" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.meet-definitions.title': 'Meet variant definitions',
+  /** Body of the step "Publish the variant" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.publish-variant.body':
+    'Select Publish. Only this variant is published. The Default does not change.',
+  /** Where to look for the step "Publish the variant" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.publish-variant.where':
+    'Publish, at the bottom of the document.',
+  /** Title of the step "Publish the variant" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.publish-variant.title': 'Publish the variant',
+  /** Body of the step "Select the variant in a document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.select-variant.body':
+    'Open a document. In the document header, open the variant menu and select your variant.',
+  /** Where to look for the step "Select the variant in a document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.select-variant.where':
+    'The variant menu in the document header.',
+  /** Title of the step "Select the variant in a document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.select-variant.title': 'Select the variant in a document',
+  /** Title of the getting started guide for Content Variants, shown in the Tours menu and the guide panel */
+  'tours.getting-started-variants.title': 'Getting started with Content Variants',
+  /** Guide panel button that closes the panel and keeps the progress */
+  'tours.guide.action.close': 'Close',
+  /** Guide panel button that ticks a step that Studio cannot check by itself */
+  'tours.guide.action.mark-done': 'Mark as done',
+  /** Guide panel button that skips the current step */
+  'tours.guide.action.skip-step': 'Skip step',
+  /** Guide panel button that clears the progress and starts the guide again */
+  'tours.guide.action.start-over': 'Start over',
+  /** Guide panel text shown when every step that is not optional is done or skipped */
+  'tours.guide.complete': 'All done. You can close this guide.',
+  /** Small label above the title of a guide in the guide panel */
+  'tours.guide.label': 'Guide',
+  /** Label on a guide step that does not count towards finishing the guide */
+  'tours.guide.optional': 'Optional',
+  /** Guide panel text with how many steps are done */
+  'tours.guide.progress': '{{done}} of {{total}} done',
+  /** Accessible label of the tick of a guide step that is done */
+  'tours.guide.step.done': 'Done',
+  /** Accessible label of the tick of a guide step that is not done yet */
+  'tours.guide.step.open': 'Not done',
+  /** Accessible label of the tick of a guide step that was skipped */
+  'tours.guide.step.skipped': 'Skipped',
+  /** Guide panel line that says where in Studio to look for the current step */
+  'tours.guide.where': 'Where: {{where}}',
   /** Description of the Studio tour about the regrouped navbar */
   'tours.navbar-regrouped.description': 'Tools are on the left, things you do are on the right.',
   /** Body of the tour step on the navbar search and new document buttons */

@@ -1,5 +1,10 @@
 import {STUDIO_TOURS} from './studioTours'
-import {type StudioTour, type StudioTourContext} from './types'
+import {
+  isStudioGuide,
+  type StudioChangeTour,
+  type StudioTour,
+  type StudioTourContext,
+} from './types'
 
 export {STUDIO_TOURS}
 
@@ -25,7 +30,8 @@ export function getTourById(
 
 /**
  * The tour to start on its own: the first available tour that has not been seen and whose first
- * step's element is on screen. Returns `undefined` when none qualifies.
+ * step's element is on screen. Guides never start on their own. Returns `undefined` when none
+ * qualifies.
  *
  * @internal
  */
@@ -34,11 +40,11 @@ export function pickAutoStartTour(options: {
   ctx: StudioTourContext
   isSeen: (tourId: string) => boolean
   hasAnchor: (anchor: string) => boolean
-}): StudioTour | undefined {
+}): StudioChangeTour | undefined {
   const {ctx, hasAnchor, isSeen, tours} = options
-  return getAvailableTours(ctx, tours).find(
-    (tour) => !isSeen(tour.id) && hasAnchor(tour.steps[0].anchor),
-  )
+  return getAvailableTours(ctx, tours)
+    .filter((tour): tour is StudioChangeTour => !isStudioGuide(tour))
+    .find((tour) => !isSeen(tour.id) && hasAnchor(tour.steps[0].anchor))
 }
 
 // One auto-started tour per page load, however many times the tours component mounts

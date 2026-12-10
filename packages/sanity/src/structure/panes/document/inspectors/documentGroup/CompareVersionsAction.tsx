@@ -27,6 +27,7 @@ export function CompareVersionsAction() {
     <Button
       aria-label={item.title}
       data-testid="document-group-inventory-compare-versions"
+      data-tour-anchor="document-compare-versions"
       disabled={Boolean(item.disabled)}
       icon={item.icon}
       mode="bleed"

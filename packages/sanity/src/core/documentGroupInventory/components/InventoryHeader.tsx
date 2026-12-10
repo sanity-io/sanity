@@ -82,6 +82,7 @@ export function InventoryHeader({
             {components && <components.CompareVersionsAction />}
             {canCreateVariant && (
               <Button
+                data-tour-anchor="document-group-create-variant"
                 // One filled button per view: filled, unless the banner's Add to release is the
                 // filled one, when Create variant is a secondary (ghost) button.
                 mode={createVariantSecondary ? 'ghost' : 'default'}
