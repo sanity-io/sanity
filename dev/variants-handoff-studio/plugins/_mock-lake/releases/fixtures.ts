@@ -406,7 +406,7 @@ function campaignsAndTests(ws: Workspace): Release[] {
         releaseKind: 'campaign',
         behaviour: 'flip',
         owner: team('Marketing'),
-        intendedStartAt: '2027-12-01T00:00:00.000Z',
+        intendedStartAt: '2026-12-01T00:00:00.000Z',
         gates: [{kind: 'publishedVariant', required: true}],
       },
       membership: {

@@ -162,7 +162,7 @@ await check('locale launch: reads as one, and the gate names the failing transla
 
 await check('I7 and campaigns: a campaign needs an end to schedule; an end before the start is refused', () => {
   assert.equal(lake.dispatch(E, {type: 'sanity.action.release.schedule', releaseId: 'rLoyalEarly'})?.code, 'windowInvalid')
-  assert.equal(lake.dispatch(E, {type: 'sanity.action.release.edit', releaseId: 'rLoyalEarly', patch: {intendedEndAt: '2027-11-01T00:00:00.000Z'}})?.code, 'windowInvalid')
+  assert.equal(lake.dispatch(E, {type: 'sanity.action.release.edit', releaseId: 'rLoyalEarly', patch: {intendedEndAt: '2026-11-01T00:00:00.000Z'}})?.code, 'windowInvalid')
 })
 
 await check('I6: two live flips on the same lane are refused', () => {

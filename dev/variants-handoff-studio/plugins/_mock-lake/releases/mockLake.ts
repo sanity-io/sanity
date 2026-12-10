@@ -35,7 +35,7 @@ import {
 import {definitionsFor, indexFor, releasesFor, type Workspace} from './fixtures'
 
 // v3: time moved to the shared clock (v2: Growth lost its campaigns, D12). Older stored data is dropped.
-const KEY = (ws: Workspace) => `variants-tooling:releases:v3:${ws}`
+const KEY = (ws: Workspace) => `variants-tooling:releases:v4:${ws}`
 
 interface Store {
   /** The clock time the timers last ran to. When the shared clock is ahead, the next read catches up. */
