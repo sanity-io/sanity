@@ -5,8 +5,9 @@
 import {Badge, Box, Button, Card, Flex, Heading, Spinner, Stack, Text} from '@sanity/ui'
 import {type ReactNode, useEffect, useMemo, useState} from 'react'
 import {useClient} from 'sanity'
-import {IntentLink} from 'sanity/router'
+import {IntentLink, useRouter} from 'sanity/router'
 
+import {useToolItem} from '../../shell/ToolShell'
 import {
   fallbackChain,
   LOCALE_DEFINITIONS_GROQ,
@@ -54,7 +55,9 @@ export function PreviewView() {
     bases: BaseRow[]
   } | null>(null)
   const [error, setError] = useState<string | null>(null)
-  const [picked, setPicked] = useState<string | null>(null)
+  // The locale comes from the address (/preview/de-AT), so a link from Needs attention opens on it.
+  const picked = useToolItem()
+  const router = useRouter()
 
   useEffect(() => {
     const raw = client.withConfig({perspective: 'raw', useCdn: false})
@@ -147,7 +150,7 @@ export function PreviewView() {
               fontSize={1}
               padding={2}
               mode={l === locale ? 'default' : 'ghost'}
-              onClick={() => setPicked(l)}
+              onClick={() => router.navigate({view: 'preview', item: l})}
             />
           ))}
         </Flex>

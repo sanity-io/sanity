@@ -50,6 +50,7 @@ export function localizationAttention(input: {
             : 'Readers get the fallback for these documents.',
         action: 'See what readers get',
         view: 'preview',
+        item: locale,
       })
     }
     const drafts = input.draftsOnly.get(locale) ?? 0
@@ -62,6 +63,7 @@ export function localizationAttention(input: {
         why: 'Readers do not see a draft. They get the fallback until it is published.',
         action: 'See what readers get',
         view: 'preview',
+        item: locale,
       })
     }
   }
