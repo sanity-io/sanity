@@ -25,6 +25,8 @@ import {
   criteriaMembers,
   type Member,
   isReleaseError,
+  type MenuRelease,
+  menuReleases,
   PLAN_LIMITS,
   type LaneEntry,
   type Release,
@@ -131,6 +133,9 @@ export const definitions = (ws: Workspace): VariantDefinition[] => definitionsFo
  */
 export const matchingVersions = (ws: Workspace, criteria: Criteria | undefined): Member[] =>
   criteriaMembers(criteria, indexFor(ws))
+/** The Release row of the perspective menu (RL1), in menu order. Flips and tests are not in it. */
+export const releasesForMenu = (ws: Workspace): MenuRelease[] =>
+  menuReleases(store(ws).releases, getNow(ws))
 export const world = (ws: Workspace): World => ({releases: store(ws).releases, index: indexFor(ws)})
 
 /** X-T1/X-T3: every test, with its end date read from its release (D2). */

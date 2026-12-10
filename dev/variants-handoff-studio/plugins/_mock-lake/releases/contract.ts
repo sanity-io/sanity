@@ -758,6 +758,87 @@ export function campaignWindows(releases: Release[], campaign: string) {
     .map((r) => ({releaseId: r._id, title: r.metadata.title, state: r.state, ...windowOf(r)}))
 }
 
+// --- The Release row of the perspective menu (spec v0.3, RL1) -------------------------------------------------
+
+/** One row of the Release column: a release that layers versions (merge or publish-now), never a flip or a test. */
+export interface MenuRelease {
+  releaseId: string
+  title: string
+  /** The kind's label (KIND_WORDS), e.g. "Bundle" or "Launch". */
+  kind: string
+  state: ReleaseState
+  /** STATE_WORDS: "Planning", "Scheduled", "Publishing". */
+  stateWords: string
+  /** "No date yet", "Intended 7 Jan", "Scheduled for 7 Jan", "Publishing now". The year shows when it is not now's. */
+  windowText: string
+  /** The badge tone the Releases tool uses for this state. */
+  tone: 'caution' | 'primary' | 'default'
+}
+
+/** States a release can be picked in: it has versions still to publish. Done and archived releases are history. */
+const MENU_STATES: ReleaseState[] = ['planning', 'armed', 'settling']
+const MENU_TONE: Record<'planning' | 'armed' | 'settling', MenuRelease['tone']> = {
+  planning: 'caution',
+  armed: 'primary',
+  settling: 'primary',
+}
+const menuDay = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'})
+const menuDayYear = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+const menuDate = (iso: string, now: string) =>
+  (new Date(iso).getUTCFullYear() === new Date(now).getUTCFullYear()
+    ? menuDay
+    : menuDayYear
+  ).format(new Date(iso))
+
+/**
+ * The Release column (RL1): merge and publish-now releases only. Flips go under Campaign and tests under Test arm.
+ * Order follows core's `sortReleases`, so the menu reads like the stack a pick builds: releases with no date first
+ * (by title here; core uses creation time), then dated releases, latest first. A pick layers that release and every
+ * release after it in this order (`releaseStack`).
+ */
+export function menuReleases(releases: Release[], now: string): MenuRelease[] {
+  const rows = releases.filter(
+    (r) =>
+      (r.metadata.behaviour === 'merge' || r.metadata.behaviour === 'publishNow') &&
+      MENU_STATES.includes(r.state),
+  )
+  const dateOf = (r: Release) => windowOf(r).start
+  rows.sort((a, b) => {
+    const da = dateOf(a)
+    const db = dateOf(b)
+    if (!da && !db) return a.metadata.title.localeCompare(b.metadata.title)
+    if (!da) return -1
+    if (!db) return 1
+    return db.localeCompare(da)
+  })
+  return rows.map((r) => {
+    const start = dateOf(r)
+    const state = r.state as 'planning' | 'armed' | 'settling'
+    const windowText =
+      state === 'settling'
+        ? 'Publishing now'
+        : !start
+          ? 'No date yet'
+          : state === 'armed'
+            ? `Scheduled for ${menuDate(start, now)}`
+            : `Intended ${menuDate(start, now)}`
+    return {
+      releaseId: r._id.replace('_.releases.', ''),
+      title: r.metadata.title,
+      kind: KIND_WORDS[r.metadata.releaseKind].label,
+      state: r.state,
+      stateWords: STATE_WORDS[r.state],
+      windowText,
+      tone: MENU_TONE[state],
+    }
+  })
+}
+
 /** A locale launch: a bundle or launch whose members are all locale lanes ("publish these languages together"). */
 export function isLocaleLaunch(release: Release, index: LaneEntry[]): boolean {
   const members = resolveMembers(release, index)

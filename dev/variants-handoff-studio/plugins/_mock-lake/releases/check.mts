@@ -34,10 +34,11 @@ const {
   joinedAfterSchedule,
   plainSentence,
   servedLane,
+  menuReleases,
   testEndDate,
   transitionsFor,
 } = await import('./contract.ts')
-const {definitionsFor, indexFor} = await import('./fixtures.ts')
+const {definitionsFor, indexFor, releasesFor} = await import('./fixtures.ts')
 const lake = await import('./mockLake.ts')
 const {surfacesFor} = await import('./surfaces.ts')
 
@@ -664,6 +665,29 @@ await check(
     })
     const entry = indexFor(E).find((e) => e.group === 'book-lighthouse' && e.lane === served.lane)
     assert.ok(entry?.definitions.includes('cmp-winter-gifts'), `DE reader got ${served.lane}`)
+  },
+)
+
+await check(
+  'MV9 (RL1): the Release row lists merge and publish-now releases only, undated first, then latest first',
+  () => {
+    const ent = lake.releasesForMenu(E)
+    assert.deepEqual(
+      ent.map((r) => r.releaseId),
+      ['rE9m3', 'rGermanLaunch'],
+      'no flips (Winter gifts, Halloween, early access), no tests',
+    )
+    assert.equal(ent[0].windowText, 'No date yet')
+    // Fresh fixtures: an earlier check creates a fourth Growth release in the shared mock store.
+    const growth = menuReleases(releasesFor('growth'), lake.now('growth'))
+    assert.deepEqual(
+      growth.map((r) => r.releaseId),
+      ['rSpringList', 'rGermanLaunch'],
+      'English (UK) launch is Done, so it is history, not a pick',
+    )
+    assert.equal(growth[0].stateWords, 'Scheduled')
+    assert.match(growth[0].windowText, /^Scheduled for 1 Feb 2027$/)
+    assert.equal(growth[0].tone, 'primary')
   },
 )
 
