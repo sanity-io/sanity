@@ -5,10 +5,9 @@
 //  - live definitions: an audience no page uses.
 // Each item says why it is here and opens the view where it is fixed. "Default changed" waits on field-level sync
 // (S-T3, 21 May) and "segment removed in the CDP" on connections (P-T5, 9 Jul); both are listed as coming.
-import {Badge, Box, Button, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {Badge, Box, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
 import {useEffect, useState, useSyncExternalStore} from 'react'
 import {useClient} from 'sanity'
-import {useRouter} from 'sanity/router'
 
 import {type Release} from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
@@ -21,20 +20,10 @@ import {
   subscribe,
   windowsFor,
 } from '../../_mock-lake/releases/mockLake'
+import {type AttentionItem, AttentionList} from '../../shell/attention'
 
 type Kind = 'tests' | 'campaigns' | 'audiences'
-type Tone = 'critical' | 'caution' | 'primary'
-
-interface Item {
-  id: string
-  kind: Kind
-  tone: Tone
-  title: string
-  why: string
-  action: string
-  /** The view in this tool where the item is fixed. */
-  view: string
-}
+type Item = AttentionItem<Kind>
 
 const KIND_WORDS: Record<Kind, string> = {
   tests: 'Tests',
@@ -156,11 +145,8 @@ function releaseItems(workspace: Workspace): Item[] {
   return items
 }
 
-const TONE_ORDER: Record<Tone, number> = {critical: 0, caution: 1, primary: 2}
-
 export function NeedsAttentionView({workspace}: {workspace: Workspace}) {
   useSyncExternalStore(subscribe, getVersion)
-  const router = useRouter()
   const client = useClient({apiVersion: '2025-02-19'})
   const [unused, setUnused] = useState<{_id: string; title?: string}[] | null>(null)
 
@@ -199,7 +185,7 @@ export function NeedsAttentionView({workspace}: {workspace: Workspace}) {
           } satisfies Item,
         ]
       : []),
-  ].sort((a, b) => TONE_ORDER[a.tone] - TONE_ORDER[b.tone])
+  ]
 
   const counts = (kind: Kind) => items.filter((i) => i.kind === kind).length
 
@@ -235,48 +221,11 @@ export function NeedsAttentionView({workspace}: {workspace: Workspace}) {
           ))}
         </Flex>
 
-        <Card radius={2} border>
-          <Stack>
-            {items.length === 0 && (
-              <Box padding={4}>
-                <Text muted size={1}>
-                  Nothing needs attention.
-                </Text>
-              </Box>
-            )}
-            {items.map((item, i) => (
-              <Card key={item.id} borderTop={i > 0} padding={3} data-attention-item={item.id}>
-                <Flex gap={3} align="center">
-                  <Box style={{width: 88, flexShrink: 0}}>
-                    <Badge tone={item.tone === 'primary' ? 'default' : item.tone}>
-                      {KIND_WORDS[item.kind]}
-                    </Badge>
-                  </Box>
-                  <Stack flex={1} gap={2}>
-                    <Text size={1} weight="medium">
-                      {item.title}
-                    </Text>
-                    <Text muted size={1}>
-                      {item.why}
-                    </Text>
-                  </Stack>
-                  <Button
-                    mode="ghost"
-                    fontSize={1}
-                    padding={2}
-                    text={item.action}
-                    onClick={() => router.navigate({view: item.view})}
-                  />
-                </Flex>
-              </Card>
-            ))}
-          </Stack>
-        </Card>
-
-        <Text muted size={0}>
-          Coming: “Default changed” when field-level sync lands (21 May), and “segment removed in
-          the CDP” with connections (9 Jul).
-        </Text>
+        <AttentionList
+          items={items}
+          kindWords={KIND_WORDS}
+          footer="Coming: “Default changed” when field-level sync lands (21 May), and “segment removed in the CDP” with connections (9 Jul)."
+        />
       </Stack>
     </Box>
   )
