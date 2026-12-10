@@ -21,6 +21,11 @@ export function localizationAttention(input: {
   translated: Map<string, number>
   /** Translations that exist only as drafts, per locale. */
   draftsOnly: Map<string, number>
+  /**
+   * Documents whose only version in a locale sits inside an audience, campaign or test set (L5): not coverage,
+   * because a reader without that audience gets the fallback.
+   */
+  onlyInSets?: Map<string, number>
 }): AttentionItem<AttentionKind>[] {
   const items: AttentionItem<AttentionKind>[] = []
   if (input.overLimit.length > 0) {
@@ -48,6 +53,19 @@ export function localizationAttention(input: {
           missing === input.documents
             ? 'Readers in this locale get the fallback everywhere.'
             : 'Readers get the fallback for these documents.',
+        action: 'See what readers get',
+        view: 'preview',
+        item: locale,
+      })
+    }
+    const inSets = input.onlyInSets?.get(locale) ?? 0
+    if (inSets > 0) {
+      items.push({
+        id: `sets-${locale}`,
+        kind: 'translations',
+        tone: 'caution',
+        title: `${locale}: ${inSets} ${inSets === 1 ? 'document has' : 'documents have'} ${locale} only for one audience, campaign or test`,
+        why: `Readers outside it get the fallback. A plain ${locale} version makes it coverage.`,
         action: 'See what readers get',
         view: 'preview',
         item: locale,

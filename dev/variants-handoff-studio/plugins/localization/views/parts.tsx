@@ -27,7 +27,12 @@ export interface LocaleTile {
   locale: string
   published: number
   drafts: number
+  /** Unpublished versions inside a release. Counted as covered (L5 counts any state). */
+  inRelease?: number
+  /** The denominator: documents in scope for locales. */
   documents: number
+  /** "falls back to de-DE". */
+  fallback?: string
 }
 
 /** One tile per locale: how many documents it covers, and a bar (published solid, drafts in caution). */
@@ -47,14 +52,26 @@ export function LocaleTiles(props: {tiles: LocaleTile[]}) {
               {tile.locale}
             </Text>
             <Heading as="p" size={2}>
-              {tile.published + tile.drafts} of {tile.documents}
+              {covered(tile)} of {tile.documents}
+              {tile.documents > 0
+                ? ` · ${Math.round((100 * covered(tile)) / tile.documents)}%`
+                : ''}
             </Heading>
             <CoverageBar {...tile} />
             <Text muted size={1}>
-              {tile.drafts > 0
-                ? `${tile.published} published · ${tile.drafts} ${tile.drafts === 1 ? 'draft' : 'drafts'}`
-                : `${tile.published} published`}
+              {[
+                `${tile.published} published`,
+                tile.drafts > 0 ? `${tile.drafts} ${tile.drafts === 1 ? 'draft' : 'drafts'}` : '',
+                tile.inRelease ? `${tile.inRelease} in a release` : '',
+              ]
+                .filter(Boolean)
+                .join(' · ')}
             </Text>
+            {tile.fallback && (
+              <Text muted size={1}>
+                {tile.fallback}
+              </Text>
+            )}
           </Stack>
         </Card>
       ))}
@@ -62,7 +79,9 @@ export function LocaleTiles(props: {tiles: LocaleTile[]}) {
   )
 }
 
-function CoverageBar({published, drafts, documents}: LocaleTile) {
+const covered = (t: LocaleTile) => t.published + t.drafts + (t.inRelease ?? 0)
+
+function CoverageBar({published, drafts, inRelease = 0, documents}: LocaleTile) {
   const share = (n: number) => (documents === 0 ? 0 : (n / documents) * 100)
   return (
     <div
@@ -78,6 +97,7 @@ function CoverageBar({published, drafts, documents}: LocaleTile) {
     >
       <Segment width={share(published)} color="var(--card-badge-positive-fg-color)" />
       <Segment width={share(drafts)} color="var(--card-badge-caution-fg-color)" />
+      <Segment width={share(inRelease)} color="var(--card-badge-primary-fg-color)" />
     </div>
   )
 }
