@@ -92,7 +92,12 @@ export function TestsView({workspace}: {workspace: Workspace}) {
                     borderTop
                     paddingX={3}
                     paddingY={3}
-                    tone={release._id.split('.').pop() === focused ? 'primary' : 'default'}
+                    style={
+                      release._id.split('.').pop() === focused
+                        ? {boxShadow: 'inset 3px 0 0 var(--card-focus-ring-color)'}
+                        : undefined
+                    }
+                    data-focused={release._id.split('.').pop() === focused ? '' : undefined}
                     data-test-row={release._id}
                   >
                     <Flex gap={3} align="flex-start">
@@ -103,6 +108,11 @@ export function TestsView({workspace}: {workspace: Workspace}) {
                         <Text muted size={0}>
                           Run by {release.metadata.owner.name}
                         </Text>
+                        {release._id.split('.').pop() === focused && (
+                          <Text size={0} style={{color: 'var(--card-focus-ring-color)'}}>
+                            Opened from Needs attention
+                          </Text>
+                        )}
                         {step && (
                           <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
                             {step}
