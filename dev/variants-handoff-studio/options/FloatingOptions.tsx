@@ -1,11 +1,5 @@
 import {type ReactNode, useMemo} from 'react'
-import {
-  type LayoutProps,
-  NavbarNeutralProvider,
-  PerspectiveMenuExtensionProvider,
-  ShippedPerspectiveBarProvider,
-  VariantFilterAddControlProvider,
-} from 'sanity'
+import {type LayoutProps, NavbarNeutralProvider, PerspectiveMenuExtensionProvider, ShippedPerspectiveBarProvider, VariantFilterAddControlProvider} from 'sanity'
 import {DocumentPaneExtensionProvider, VariantBannerReplacedProvider} from 'sanity/structure'
 
 import {useOptionAExtension} from '../c1/Controls'

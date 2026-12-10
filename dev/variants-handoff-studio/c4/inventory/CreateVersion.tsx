@@ -18,7 +18,9 @@ import {
   useState,
 } from 'react'
 import {createPortal} from 'react-dom'
-import {getTargetDocument, ReleaseAvatarIcon, useDocumentVersions, usePerspective} from 'sanity'
+import {useDocumentVersions, usePerspective} from 'sanity'
+import {ReleaseAvatarIcon} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {getTargetDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {isReleaseScheduledOrScheduling} from '../../../../packages/sanity/src/core/releases/util/util'
 import {isCardinalityOneRelease} from '../../../../packages/sanity/src/core/util/releaseUtils'

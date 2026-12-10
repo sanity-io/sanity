@@ -1,5 +1,5 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {Button} from '../../../packages/sanity/src/ui-components/button/Button'
 

@@ -1,6 +1,8 @@
 import {useEffect} from 'react'
-import {getVariantTitle, isReleaseDocument, usePerspective, useWorkspace} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {usePerspective, useWorkspace} from 'sanity'
+import {getVariantTitle} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {isReleaseDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {isReleaseScheduledOrScheduling} from '../../../packages/sanity/src/core/releases/util/util'
 import {useAllVariants} from '../../../packages/sanity/src/core/variants/store/useAllVariants'

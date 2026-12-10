@@ -1,12 +1,8 @@
 import {useEffect} from 'react'
-import {
-  isNewDocument,
-  isPerspectiveWriteable,
-  usePerspective,
-  useSetPerspective,
-  useWorkspace,
-} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {usePerspective, useWorkspace} from 'sanity'
+import {isNewDocument, isPerspectiveWriteable} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {useSetPerspective} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 /** The new documents already moved this session. It is module-level, not a ref: the pane can remount when the perspective changes, and a
  * ref would then forget and send the viewer back to Drafts after they chose Published (26 Oct). */

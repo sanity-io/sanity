@@ -1,5 +1,5 @@
 import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
-import {useDocumentPane} from 'sanity/structure'
+import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 
 import {VariantDiamond} from '../c1/dimensionIcons'
 import {useVariantDefinitions} from '../c1/world'
