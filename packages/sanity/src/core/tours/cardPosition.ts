@@ -41,36 +41,72 @@ export function getTourCardPosition(
 /** Space between the guide panel and the screen edges, in pixels. */
 export const GUIDE_PANEL_MARGIN = 16
 
-/** @internal */
-export type GuidePanelSide = 'left' | 'right'
-
-function overlaps(a: TourRect, b: TourRect): boolean {
-  return (
-    a.left < b.left + b.width &&
-    b.left < a.left + a.width &&
-    a.top < b.top + b.height &&
-    b.top < a.top + a.height
-  )
-}
-
 /**
- * Which bottom corner the guide panel docks in. It docks bottom right, unless the element of the
- * current step would be under it there: the document footer, with Publish and Manage versions,
- * sits in that corner. Then it docks bottom left.
+ * The corners the guide panel can dock in, in the order it tries them.
  *
  * @internal
  */
-export function getGuidePanelSide(
-  anchor: TourRect | null,
+export const GUIDE_PANEL_PLACEMENTS = [
+  'bottom-right',
+  'bottom-left',
+  'top-right',
+  'top-left',
+] as const
+
+/** @internal */
+export type GuidePanelPlacement = (typeof GUIDE_PANEL_PLACEMENTS)[number]
+
+function overlapArea(a: TourRect, b: TourRect): number {
+  const width = Math.min(a.left + a.width, b.left + b.width) - Math.max(a.left, b.left)
+  const height = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top)
+  return width > 0 && height > 0 ? width * height : 0
+}
+
+/**
+ * The rect the guide panel takes up in a corner. The top corners start below `topInset`, the
+ * bottom of the navbar, so the panel never covers the navbar.
+ *
+ * @internal
+ */
+export function getGuidePanelRect(
+  placement: GuidePanelPlacement,
   panel: {width: number; height: number},
   viewport: {width: number; height: number},
-): GuidePanelSide {
-  if (!anchor) return 'right'
-  const right: TourRect = {
-    left: viewport.width - GUIDE_PANEL_MARGIN - panel.width,
-    top: viewport.height - GUIDE_PANEL_MARGIN - panel.height,
-    width: panel.width,
-    height: panel.height,
+  topInset: number = 0,
+): TourRect {
+  const left = placement.endsWith('left')
+    ? GUIDE_PANEL_MARGIN
+    : viewport.width - GUIDE_PANEL_MARGIN - panel.width
+  const top = placement.startsWith('top')
+    ? topInset + GUIDE_PANEL_MARGIN
+    : viewport.height - GUIDE_PANEL_MARGIN - panel.height
+  return {left, top, width: panel.width, height: panel.height}
+}
+
+/**
+ * Which corner the guide panel docks in: the first corner, in the order of
+ * `GUIDE_PANEL_PLACEMENTS`, where it covers none of `avoid`. `avoid` holds the element of the
+ * current step and the menus, popovers and dialogs open on screen. When every corner covers
+ * something, the corner that covers the least.
+ *
+ * @internal
+ */
+export function getGuidePanelPlacement(
+  avoid: TourRect[],
+  panel: {width: number; height: number},
+  viewport: {width: number; height: number},
+  topInset: number = 0,
+): GuidePanelPlacement {
+  let best: GuidePanelPlacement = GUIDE_PANEL_PLACEMENTS[0]
+  let bestArea = Infinity
+  for (const placement of GUIDE_PANEL_PLACEMENTS) {
+    const rect = getGuidePanelRect(placement, panel, viewport, topInset)
+    const area = avoid.reduce((sum, other) => sum + overlapArea(rect, other), 0)
+    if (area === 0) return placement
+    if (area < bestArea) {
+      best = placement
+      bestArea = area
+    }
   }
-  return overlaps(anchor, right) ? 'left' : 'right'
+  return best
 }

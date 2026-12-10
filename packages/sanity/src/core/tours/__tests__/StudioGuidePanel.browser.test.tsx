@@ -15,6 +15,15 @@ const TICK_TIMEOUT = 4_000
 
 const ANCHOR_STYLE = {display: 'inline-block', width: 120, height: 32, margin: 40} as const
 
+/** An open menu in the bottom-left corner. */
+const BOTTOM_LEFT_MENU_STYLE = {
+  position: 'fixed',
+  left: 24,
+  bottom: 24,
+  width: 400,
+  height: 400,
+} as const
+
 /** Where the document footer actions sit, under the panel's usual corner. */
 const BOTTOM_RIGHT_STYLE = {
   position: 'fixed',
@@ -29,8 +38,8 @@ const BOTTOM_RIGHT_STYLE = {
  * document header for the tours of changes, and a button that puts a field mark on screen, the
  * done signal of the "Change only what differs" step.
  */
-function Harness(props: {variantsLinkAtBottomRight?: boolean}) {
-  const {variantsLinkAtBottomRight = false} = props
+function Harness(props: {variantsLinkAtBottomRight?: boolean; openMenuAtBottomLeft?: boolean}) {
+  const {variantsLinkAtBottomRight = false, openMenuAtBottomLeft = false} = props
   const [showMark, setShowMark] = useState(false)
   return (
     <TestWrapper schemaTypes={[]} betaFeatures={{variants: {enabled: true}}}>
@@ -52,6 +61,7 @@ function Harness(props: {variantsLinkAtBottomRight?: boolean}) {
           Edit a field
         </button>
         {showMark ? <span data-testid="base-variant-diff-mark">Changed</span> : null}
+        {openMenuAtBottomLeft ? <div role="menu" style={BOTTOM_LEFT_MENU_STYLE} /> : null}
       </div>
     </TestWrapper>
   )
@@ -119,7 +129,7 @@ describe('StudioGuidePanel', () => {
   it("docks bottom right when the current step's element is clear of it", async () => {
     await render(<Harness />)
     await openGuideFromMenu()
-    expect(panel()?.getAttribute('data-side')).toBe('right')
+    expect(panel()?.getAttribute('data-placement')).toBe('bottom-right')
     await userEvent.click(page.getByTestId('studio-guide-close'))
   })
 
@@ -127,12 +137,20 @@ describe('StudioGuidePanel', () => {
     await render(<Harness variantsLinkAtBottomRight />)
     await openGuideFromMenu()
     await expect
-      .poll(() => panel()?.getAttribute('data-side'), {timeout: TICK_TIMEOUT})
-      .toBe('left')
+      .poll(() => panel()?.getAttribute('data-placement'), {timeout: TICK_TIMEOUT})
+      .toBe('bottom-left')
     const link = document.querySelector('[data-tour-anchor="navbar-tool-variants"]')!
     const linkRect = link.getBoundingClientRect()
     const panelRect = panel()!.getBoundingClientRect()
     expect(panelRect.right).toBeLessThan(linkRect.left)
+  })
+
+  it('moves to a top corner when the element and an open menu take both bottom corners', async () => {
+    await render(<Harness openMenuAtBottomLeft variantsLinkAtBottomRight />)
+    await openGuideFromMenu()
+    await expect
+      .poll(() => panel()?.getAttribute('data-placement'), {timeout: TICK_TIMEOUT})
+      .toBe('top-right')
   })
 
   it('ticks a step when its done signal appears, in any order, and Close and reopen resumes', async () => {
