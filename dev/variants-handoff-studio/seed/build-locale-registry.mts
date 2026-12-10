@@ -6,10 +6,30 @@
 // registry when ICU resolves it to itself (an unknown region falls back: `de-XX` resolves to `de`), so the list is
 // exactly CLDR's locales, not a hand-made one.
 //
-// Run from dev/variants-handoff-studio:  node seed/build-locale-registry.mts  →  data/locale-registry.json
+// CLDR supplemental data (Faheem's OK, 10 Dec): pass the unpacked official `cldr-core` package of the SAME CLDR version
+// as Node (48.0.0 for Node's CLDR 48.0) with --cldr <dir>. It adds the fallback exceptions (parentLocales: en-AT →
+// en-150 → en-001) and speakers per territory (territoryInfo). The package itself is not committed; only this output.
+//
+// Run from dev/variants-handoff-studio:
+//   node seed/build-locale-registry.mts --cldr <path to cldr-core/package>  →  data/locale-registry.json, market-registry.json
 // Deterministic for one ICU/CLDR version: re-running with the same Node gives the same file.
 
-import {writeFileSync} from 'node:fs'
+import {readFileSync, writeFileSync} from 'node:fs'
+import {join} from 'node:path'
+
+const cldrDir = process.argv.includes('--cldr') ? process.argv[process.argv.indexOf('--cldr') + 1] : undefined
+const supplemental = <T,>(file: string): T | undefined =>
+  cldrDir ? JSON.parse(readFileSync(join(cldrDir, 'supplemental', file), 'utf8')).supplemental : undefined
+const cldrVersion = cldrDir ? JSON.parse(readFileSync(join(cldrDir, 'package.json'), 'utf8')).version : null
+if (cldrVersion && !String(process.versions.cldr).startsWith(String(cldrVersion).split('.')[0]))
+  throw new Error(`cldr-core ${cldrVersion} does not match Node's CLDR ${process.versions.cldr}`)
+const parentLocales =
+  supplemental<{parentLocales: {parentLocale: Record<string, string>}}>('parentLocales.json')?.parentLocales.parentLocale ?? {}
+type TerritoryLanguage = {_populationPercent?: string; _officialStatus?: string}
+const territoryInfo =
+  supplemental<{territoryInfo: Record<string, {_population?: string; languagePopulation?: Record<string, TerritoryLanguage>}>}>(
+    'territoryInfo.json',
+  )?.territoryInfo ?? {}
 
 const A = 'abcdefghijklmnopqrstuvwxyz'
 const en = (type: Intl.DisplayNamesType) => new Intl.DisplayNames(['en'], {type, fallback: 'none'})
@@ -97,6 +117,12 @@ for (const group of groups.values()) {
   aliasesOf.set(id, rest)
 }
 
+/** parentLocales is keyed by CLDR's tag; an id that is the short alias of it (zh-MO for zh-Hant-MO) looks it up too. */
+const aliasParent = (t: string) => {
+  for (const a of aliasesOf.get(t) ?? []) if (parentLocales[a]) return parentLocales[a]
+  return undefined
+}
+
 const entries = canonical.sort().map((tag) => {
   const loc = new Intl.Locale(tag)
   const max = loc.maximize()
@@ -119,8 +145,16 @@ const entries = canonical.sort().map((tag) => {
       : 'language'
   // CLDR truncation fallback: drop the last subtag (de-AT → de, sr-Latn-RS → sr-Latn). CLDR's parentLocales
   // exceptions (en-AT → en-150 → en-001, es-AR → es-419, pt-AO → pt-PT) are not exposed by Intl: see the README gap.
-  const parts = tag.split('-')
-  const parent = parts.length > 1 ? parts.slice(0, -1).join('-') : null
+  const parentOf = (t: string): string | null => {
+    const fromCldr = parentLocales[t] ?? aliasParent(t)
+    if (fromCldr) return fromCldr === 'root' || fromCldr === 'und' ? null : fromCldr
+    const p = t.split('-')
+    return p.length > 1 ? p.slice(0, -1).join('-') : null
+  }
+  const parent = parentOf(tag)
+  // The whole CLDR chain, for information. L1 stores ONE fallback per locale (Faheem, 10 Dec): `parent` suggests it.
+  const chain: string[] = []
+  for (let p = parent; p && chain.length < 6; p = parentOf(p)) chain.push(p)
   const week = weekInfo(loc)
   const nf = new Intl.NumberFormat(tag).resolvedOptions()
   const dtf = new Intl.DateTimeFormat(tag, {hour: 'numeric'}).resolvedOptions()
@@ -141,6 +175,7 @@ const entries = canonical.sort().map((tag) => {
     likely: {script: max.script ?? null, region: max.region ?? null, tag: max.toString()},
     minimal: min.toString(),
     parent,
+    chain,
     direction: textInfo(loc)?.direction ?? null,
     numberingSystem: nf.numberingSystem,
     calendar: new Intl.DateTimeFormat(tag).resolvedOptions().calendar,
@@ -151,7 +186,13 @@ const entries = canonical.sort().map((tag) => {
 })
 
 const out = {
-  source: {icu: process.versions.icu, cldr: process.versions.cldr, unicode: process.versions.unicode, node: process.version},
+  source: {
+    icu: process.versions.icu,
+    cldr: process.versions.cldr,
+    unicode: process.versions.unicode,
+    node: process.version,
+    cldrCore: cldrVersion,
+  },
   generated: 'seed/build-locale-registry.mts',
   counts: {
     locales: entries.length,
@@ -191,18 +232,33 @@ const markets = regions
   .filter((r) => entries.some((e) => e.region === r))
   .map((iso) => {
     const likely = new Intl.Locale(`und-${iso}`).maximize()
-    const usual = entries
-      .filter((e) => e.region === iso && (e.kind === 'regional' || e.kind === 'script-regional'))
-      .map((e) => e.id)
+    const inTerritory = entries.filter(
+      (e) => e.region === iso && (e.kind === 'regional' || e.kind === 'script-regional'),
+    )
+    // Speakers from CLDR territoryInfo: share of the population and official status, per language.
+    const info = territoryInfo[iso]?.languagePopulation ?? {}
+    const speakers = (e: (typeof entries)[number]) => {
+      // CLDR keys some languages by script (zh_Hant in TW, sr_Latn in ME): try that first, with the likely script.
+      const lang = info[`${e.language}_${e.script ?? e.likely.script ?? ''}`] ?? info[e.language] ?? info[Object.keys(LANGUAGE_ALIAS).find((k) => LANGUAGE_ALIAS[k] === e.language) ?? '']
+      return {percent: lang?._populationPercent ? Number(lang._populationPercent) : 0, official: lang?._officialStatus ?? null}
+    }
+    const languages = inTerritory
+      .map((e) => ({locale: e.id, ...speakers(e)}))
+      .sort((a, b) => b.percent - a.percent || a.locale.localeCompare(b.locale))
+    // Usual = official (any status) or spoken by at least 10%. Without territoryInfo: every locale CLDR has there.
+    const usual = cldrDir
+      ? languages.filter((l) => l.official || l.percent >= 10).map((l) => l.locale)
+      : languages.map((l) => l.locale)
     const primary = minimalOf(likely.toString())
     return {
       id: `mkt-${iso.toLowerCase()}`,
       code: iso,
       title: enRegion.of(iso) ?? iso,
       // CLDR's most likely language for the territory: the default locale a new market suggests.
-      primaryLocale: usual.includes(primary) ? primary : (usual[0] ?? null),
-      // Locales CLDR has for this territory. Approximation of "spoken here" until CLDR territoryInfo is added (gap 2).
+      primaryLocale: usual.includes(primary) ? primary : (usual[0] ?? languages[0]?.locale ?? null),
+      // Official or spoken by 10%+ (CLDR territoryInfo). The L2 warning reads this.
       usualLocales: usual,
+      ...(cldrDir ? {population: Number(territoryInfo[iso]?._population ?? 0), languages} : {}),
       flag: flagOf(iso),
     }
   })
