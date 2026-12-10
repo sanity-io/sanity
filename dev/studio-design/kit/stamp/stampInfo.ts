@@ -18,6 +18,8 @@ export interface StampInfo {
   deployedAt: string | null
   /** The baseline PRs whose head is merged into this build, checked with git, in list order. */
   prs: number[]
+  /** baseline.json's base (Open Beta Next) head, when it is merged into this build. */
+  base?: {name: string; head: string}
 }
 
 declare const __STUDIO_DESIGN_STAMP__: StampInfo | undefined

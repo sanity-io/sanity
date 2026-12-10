@@ -5,6 +5,7 @@
 
 import {useSyncExternalStore} from 'react'
 
+import {BASE_TITLE} from '../baseline'
 import {ROWS} from '../options/registry'
 import {
   audienceSetup,
@@ -46,11 +47,11 @@ function audiencePresets(): Preset[] {
 }
 
 /** Names a saved setup cannot take. */
-const SHARED_NAMES = new Set(['Baseline', 'Picked', ...STAGES.map((s) => STAGE_TITLES[s])])
+const SHARED_NAMES = new Set([BASE_TITLE, 'Picked', ...STAGES.map((s) => STAGE_TITLES[s])])
 
 export function listPresets(): Preset[] {
   return [
-    {id: 'baseline', name: 'Baseline', search: serializeSelection(baselineSetup()), mine: false},
+    {id: 'baseline', name: BASE_TITLE, search: serializeSelection(baselineSetup()), mine: false},
     {id: 'picked', name: 'Picked', search: serializeSelection(pickedSetup(ROWS)), mine: false},
     ...audiencePresets(),
     ...listSetups().map((s) => ({

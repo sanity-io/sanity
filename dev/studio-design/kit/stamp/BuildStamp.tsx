@@ -50,7 +50,9 @@ export function BuildStamp() {
             content={
               <Box padding={2} style={{maxWidth: 420}}>
                 <Text size={1} weight="semibold">
-                  Baseline: main {STAMP.mainCommit} plus {STAMP.prs.length} open PRs
+                  {STAMP.base
+                    ? `Stands on ${STAMP.base.name} ${STAMP.base.head} (main ${STAMP.mainCommit}). Every row's Today is what it ships.`
+                    : `Baseline: main ${STAMP.mainCommit} plus ${STAMP.prs.length} open PRs`}
                 </Text>
                 <Stack gap={2} paddingTop={3}>
                   {STAMP.prs.map((n) => (
@@ -69,7 +71,9 @@ export function BuildStamp() {
           >
             <span data-testid="stamp-baseline">
               <Text size={0} weight="semibold" style={{color: 'var(--card-fg-color)'}}>
-                main {STAMP.mainCommit} + {STAMP.prs.length} PRs
+                {STAMP.base
+                  ? `${STAMP.base.name} ${STAMP.base.head}`
+                  : `main ${STAMP.mainCommit} + ${STAMP.prs.length} PRs`}
               </Text>
             </span>
           </Tooltip>

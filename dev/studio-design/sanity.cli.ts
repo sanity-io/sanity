@@ -48,6 +48,11 @@ function stamp(): StampInfo {
         (n) =>
           git(`merge-base --is-ancestor refs/remotes/baseline/pr-${n} HEAD && echo yes`) === 'yes',
       ),
+    // The studio this build stands on, when its head is really in the build.
+    ...(baseline.base &&
+    git(`merge-base --is-ancestor ${baseline.base.head} HEAD && echo yes`) === 'yes'
+      ? {base: {name: baseline.base.name, head: baseline.base.head}}
+      : {}),
   }
 }
 

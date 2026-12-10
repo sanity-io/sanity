@@ -1,5 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
+import {BASE_TITLE} from '../baseline'
 import {ROWS} from '../options/registry'
 import {pickedSetup, serializeSelection} from '../options/selection'
 import {getSelection} from '../options/store'
@@ -13,9 +14,9 @@ import {
 } from './presets'
 
 describe('presets', () => {
-  test('Baseline and Picked come first, shared', () => {
+  test('the base (Open Beta Next) and Picked come first, shared', () => {
     const [baseline, picked] = listPresets()
-    expect(baseline).toMatchObject({id: 'baseline', name: 'Baseline', mine: false})
+    expect(baseline).toMatchObject({id: 'baseline', name: BASE_TITLE, mine: false})
     expect(picked).toMatchObject({id: 'picked', name: 'Picked', mine: false})
   })
 

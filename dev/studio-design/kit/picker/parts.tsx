@@ -4,7 +4,7 @@
 import {Badge, Box, Button, Flex, Inline, Text} from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
 
-import {missingSeams} from '../baseline'
+import {missingSeams, BASE_TITLE} from '../baseline'
 import {
   type OptionDef,
   type ProjectKey,
@@ -152,7 +152,7 @@ export function LetterSwitch(props: {
         tone={value === 'baseline' ? 'primary' : 'default'}
         fontSize={props.size === 'small' ? 0 : 1}
         padding={2}
-        text="Baseline"
+        text={BASE_TITLE}
         onClick={() => onChange('baseline')}
         selected={value === 'baseline'}
       />

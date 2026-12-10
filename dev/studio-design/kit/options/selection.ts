@@ -2,6 +2,7 @@
 // functions over the registry, so the address, the setups, the counts and the clash lines can be
 // tested without a browser.
 
+import {BASE_TITLE} from '../baseline'
 import {type Plan, PLAN, planKey, rolloutFor} from '../rollout/plan'
 import {reaches, type Stage, stageIndex} from '../rollout/stages'
 import {
@@ -191,7 +192,7 @@ export function launcherLabel(
   const projects = PROJECT_ORDER.filter((p) => changed.some((row) => row.project === p))
   const n = changed.length
   const changes = `${n} ${n === 1 ? 'change' : 'changes'}`
-  if (n === 0) return {text: 'Baseline', projects}
+  if (n === 0) return {text: BASE_TITLE, projects}
   if (projects.length === 1) return {text: `${PROJECTS[projects[0]].title} · ${changes}`, projects}
   return {text: `${projects.length} projects · ${changes}`, projects}
 }

@@ -1,5 +1,11 @@
 {
   "$comment": "What the picker's first choice, Baseline, shows: main plus these open PRs, merged in this order by scripts/update.mts (merge only, never rebase). The list follows the review studio's pre-main build. An entry whose PR merged is dropped by update.mts, since main already has it. Left out on purpose: #15822, #15984, #16095, #16205. Seams are the hooks the studio's own options need in core, each its own PR once opened. Fixups are integration fixes some PRs need once they are merged together (git merges them without a conflict, but one PR silently undoes or breaks another); each is a commit cherry-picked from the review studio's pre-main build, listed with its patch-id. scripts/check.mts allows a change outside dev/studio-design/ only when it comes from merging origin/main, a listed PR or a seam PR, or is a listed fixup.",
+  "base": {
+    "name": "Open Beta Next",
+    "branch": "preview/pre-main-2026-12-09",
+    "head": "a4d8458269",
+    "why": "Every row's Today is what the Open Beta Next review studio ships: main plus the open beta PRs from 9 Dec on (tours, guide, list menu, #17365-#17379). Merged into this branch on 10 Dec 2026."
+  },
   "prs": [
     {
       "number": 15831,

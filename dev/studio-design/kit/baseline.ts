@@ -32,6 +32,13 @@ export const BASELINE_PRS: BaselinePr[] = (baselineFile.prs as BaselinePr[]).fil
 
 export const SEAMS: Seam[] = baselineFile.seams as Seam[]
 
+/** The studio this build stands on, when it is not plain main: its rows' Today is what it ships. */
+export const BASE = (
+  baselineFile as {base?: {name: string; branch: string; head: string; why: string}}
+).base
+/** What the picker calls every row's Today setup: the base's name, else Baseline. */
+export const BASE_TITLE = BASE?.name ?? 'Baseline'
+
 const byId = new Map(SEAMS.map((seam) => [seam.id, seam]))
 
 export function getSeam(id: string): Seam | undefined {

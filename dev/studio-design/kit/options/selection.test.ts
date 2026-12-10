@@ -1,5 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
+import {BASE_TITLE} from '../baseline'
 import {ROWS} from './registry'
 import {
   changeCounts,
@@ -63,7 +64,7 @@ describe('counts, clashes and the launcher', () => {
   })
 
   test('launcher words', () => {
-    expect(launcherLabel(parseSelection('', ROWS), ROWS).text).toBe('Baseline')
+    expect(launcherLabel(parseSelection('', ROWS), ROWS).text).toBe(BASE_TITLE)
     expect(launcherLabel(parseSelection('?design=cv-t2.3.a', ROWS), ROWS).text).toBe(
       'Personalization · 1 change',
     )
