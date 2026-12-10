@@ -1,11 +1,20 @@
+import {
+  getClockVersion,
+  getNow,
+  resetClock,
+  setClock,
+  setClockStorage,
+  subscribeClock,
+} from '../clock'
 // The mock Content Lake for releases: it keeps release objects in this browser (localStorage), per workspace,
 // because the new fields and states do not exist in Content Lake yet. Same shape as ../fieldSync/mockLake.ts:
 // injectable storage, subscribe + getVersion for useSyncExternalStore. Swap it for the real actions later; the
 // callers only use the functions below.
 //
 // Faked here, and how:
-//  - The server's timers. A simulated clock (`setNow`) runs `tick`, which moves armed → live → ended (and
-//    recurring campaigns to next year). The UI labels the clock as a prototype control.
+//  - The server's timers. Time comes from the shared prototype clock (../clock.ts), so every tool moves it together.
+//    Whenever the clock is ahead of the store, `tick` catches the releases up: armed → live → ended (and recurring
+//    campaigns to next year). The UI labels the clock as a prototype control.
 //  - Content. Releases point at lanes from a fixture index (fixtures.ts), not at the dataset's documents.
 //  - Gates read the index's validation and stage fields; the real gates query validation and Workflows.
 import {
@@ -23,13 +32,14 @@ import {
   type VariantDefinition,
   type World,
 } from './contract'
-import {definitionsFor, indexFor, MOCK_NOW, releasesFor, type Workspace} from './fixtures'
+import {definitionsFor, indexFor, releasesFor, type Workspace} from './fixtures'
 
-// v2: Growth lost its campaigns (D12: Growth publishes together only), so stored v1 data is dropped.
-const KEY = (ws: Workspace) => `variants-tooling:releases:v2:${ws}`
+// v3: time moved to the shared clock (v2: Growth lost its campaigns, D12). Older stored data is dropped.
+const KEY = (ws: Workspace) => `variants-tooling:releases:v3:${ws}`
 
 interface Store {
-  now: string
+  /** The clock time the timers last ran to. When the shared clock is ahead, the next read catches up. */
+  tickedTo: string
   releases: Release[]
 }
 
@@ -50,7 +60,7 @@ const listeners = new Set<() => void>()
 let version = 0
 
 function seed(ws: Workspace): Store {
-  return {now: MOCK_NOW, releases: releasesFor(ws)}
+  return {tickedTo: getNow(ws), releases: releasesFor(ws)}
 }
 
 function store(ws: Workspace): Store {
@@ -64,6 +74,17 @@ function store(ws: Workspace): Store {
     }
     stores.set(ws, s)
   }
+  // Another tool moved the clock: run the timers up to it. Written quietly (no notify): the clock already notified,
+  // and this runs during a read.
+  const clock = getNow(ws)
+  if (clock > s.tickedTo) {
+    s = {
+      tickedTo: clock,
+      releases: tick({releases: s.releases, index: indexFor(ws)}, clock).releases,
+    }
+    stores.set(ws, s)
+    storage.setItem(KEY(ws), JSON.stringify(s))
+  }
   return s
 }
 
@@ -76,19 +97,26 @@ function save(ws: Workspace, s: Store) {
 
 export function setStorage(next: Storage) {
   storage = next
+  setClockStorage(next)
   stores.clear()
 }
 
+/** Fires on release writes and on clock moves. */
 export const subscribe = (listener: () => void) => {
   listeners.add(listener)
-  return () => void listeners.delete(listener)
+  const off = subscribeClock(listener)
+  return () => {
+    listeners.delete(listener)
+    off()
+  }
 }
-/** Changes on every write: a snapshot key for useSyncExternalStore. */
-export const getVersion = () => version
+/** Changes on every write and every clock move: a snapshot key for useSyncExternalStore. */
+export const getVersion = () => `${version}:${getClockVersion()}`
 
 // --- Reads ----------------------------------------------------------------------------------------------------
 
-export const now = (ws: Workspace) => store(ws).now
+/** The shared clock's time for this workspace (unchanged name, so callers need nothing new). */
+export const now = (ws: Workspace) => getNow(ws)
 export const listReleases = (ws: Workspace): Release[] => store(ws).releases
 export const getRelease = (ws: Workspace, id: string): Release | undefined =>
   store(ws).releases.find((r) => r._id === id || r._id === `_.releases.${id}`)
@@ -119,7 +147,7 @@ export function dispatch(
 ): ReleaseError | undefined {
   const s = store(ws)
   const result = apply({releases: s.releases, index: indexFor(ws)}, action, {
-    now: s.now,
+    now: getNow(ws),
     by,
     limits: PLAN_LIMITS[ws],
   })
@@ -128,14 +156,13 @@ export function dispatch(
   return undefined
 }
 
-/** Prototype control: move the simulated clock. The server timers run on the way. */
+/** Prototype control: move the shared clock. The release timers catch up on the next read. */
 export function setNow(ws: Workspace, iso: string) {
-  const s = store(ws)
-  const moved = tick({releases: s.releases, index: indexFor(ws)}, iso)
-  save(ws, {now: iso, releases: moved.releases})
+  setClock(ws, iso)
 }
 
-/** Prototype control: back to the fixtures. */
+/** Prototype control: clock back to the start and releases back to the fixtures. */
 export function reset(ws: Workspace) {
+  resetClock(ws)
   save(ws, seed(ws))
 }

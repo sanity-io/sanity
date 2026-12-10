@@ -1,9 +1,11 @@
+import {CLOCK_START} from '../clock'
 // Releases mock: fixtures per workspace. The books are the review studio's Nordic Books (seed/nordic-books.json);
 // the variant ids are the seed's definitions (seed/seed.mts) where they exist. `mockOnly` marks the few that do not.
-// The mock clock starts at MOCK_NOW, so every scenario below is in a useful state on first load.
+// The shared clock starts at MOCK_NOW, so every scenario below is in a useful state on first load.
 import {type LaneEntry, type Release, type VariantDefinition} from './contract'
 
-export const MOCK_NOW = '2026-12-10T12:00:00.000Z'
+/** Where the shared clock starts (../clock.ts). */
+export const MOCK_NOW = CLOCK_START
 
 export type Workspace = 'growth' | 'enterprise'
 

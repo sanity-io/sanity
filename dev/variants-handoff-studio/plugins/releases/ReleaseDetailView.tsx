@@ -23,7 +23,7 @@ import {
 import {type Workspace} from '../_mock-lake/releases/fixtures'
 import {dispatch} from '../_mock-lake/releases/mockLake'
 import {surfacesFor} from '../_mock-lake/releases/surfaces'
-import {useToolItem} from '../shell/ToolShell'
+import {useOpenInTool, useToolItem} from '../shell/ToolShell'
 import {PrototypeClock, StateBadge, StatusLabel} from './parts'
 import {formatDate, formatTime, useReleases} from './useReleases'
 
@@ -54,6 +54,7 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
   const {releases, now, index, definitions} = useReleases(workspace)
   const id = useToolItem()
   const router = useRouter()
+  const openInTool = useOpenInTool()
   const [error, setError] = useState<string>()
   const release = releases.find((r) => r._id === `_.releases.${id}` || r._id === id) ?? releases[0]
   if (!release) return <Text muted>No releases.</Text>
@@ -114,6 +115,28 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
           ({w.source === 'armed' ? 'scheduled' : 'intended, not scheduled'}) · State in gradient
           today: {GRADIENT_STATE[release.state] ?? 'new state'}
         </Text>
+        {workspace === 'enterprise' &&
+          release.model === 'object' &&
+          (release.metadata.behaviour === 'experiment' ||
+            release.metadata.behaviour === 'flip') && (
+            <Flex>
+              <Button
+                mode="ghost"
+                fontSize={1}
+                padding={2}
+                text={
+                  release.metadata.behaviour === 'experiment'
+                    ? 'Open the test in Personalization'
+                    : 'Open in Campaigns'
+                }
+                onClick={() =>
+                  release.metadata.behaviour === 'experiment'
+                    ? openInTool('personalization', 'tests', rid)
+                    : openInTool('personalization', 'campaigns')
+                }
+              />
+            </Flex>
+          )}
         {end && (
           <Card padding={3} radius={2} tone="primary" border>
             <Text size={1}>
