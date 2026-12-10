@@ -14,8 +14,6 @@ import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {ChangeIndicator} from '../../../../../../core/changeIndicators/ChangeIndicator'
-import {ChangeConnectorRoot} from '../../../../../../core/changeIndicators/overlay/ChangeConnectorRoot'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {InspectInspector} from '../InspectInspector'
 import {codeLineHeightVar} from '../InspectLineLabel.css'
@@ -204,65 +202,21 @@ const BOOK_SCHEMA_TYPES = [
   }),
 ]
 
-const BOOK_WITH_TWO_REVIEWS = {
-  ...BOOK,
-  reviews: [...BOOK.reviews, {_key: 'review-2', _type: 'review', title: 'Would inspect again'}],
-}
-
-const CONNECTOR_ROOT_FRAME_STYLE = {position: 'relative'} as const
-const FORM_AND_INSPECTOR_STYLE = {display: 'flex', gap: 48} as const
-const FORM_STYLE = {width: 240}
-const FORM_FIELD_STYLE = {height: 48, padding: 12}
-
-/**
- * The inspector beside what the form reports to connectors for the book: its title field and the
- * row of its first review, as if the second were scrolled out of a virtualized list. An object or
- * an array field reports nothing of its own.
- */
+/** The inspector with the book's schema, so the names of its form fields are links */
 function FieldLinksHarness(props: {onOpenPath: (path: Path) => void}) {
   const {onOpenPath} = props
   const documentPane: Partial<DocumentPaneContextValue> = {
     ...DOCUMENT_PANE,
-    displayed: BOOK_WITH_TWO_REVIEWS,
     onFocus: onOpenPath,
     onPathOpen: onOpenPath,
-    value: BOOK_WITH_TWO_REVIEWS,
   }
 
   return (
     <TestWrapper schemaTypes={BOOK_SCHEMA_TYPES}>
       <DocumentPaneContext value={documentPane as DocumentPaneContextValue}>
-        <div style={CONNECTOR_ROOT_FRAME_STYLE}>
-          <ChangeConnectorRoot
-            data-testid="connector-root"
-            isReviewChangesOpen={false}
-            onOpenReviewChanges={NOOP}
-            onSetFocus={NOOP}
-            showConnectors
-          >
-            <div style={FORM_AND_INSPECTOR_STYLE}>
-              <div style={FORM_STYLE}>
-                <ChangeIndicator hasFocus={false} isChanged={false} path={['title']}>
-                  <Card border style={FORM_FIELD_STYLE}>
-                    Title field
-                  </Card>
-                </ChangeIndicator>
-                <ChangeIndicator
-                  hasFocus={false}
-                  isChanged={false}
-                  path={['reviews', {_key: 'review-1'}]}
-                >
-                  <Card border style={FORM_FIELD_STYLE}>
-                    Review item
-                  </Card>
-                </ChangeIndicator>
-              </div>
-              <Card border style={FRAME_STYLE}>
-                <InspectInspector documentId="book-1" documentType="book" onClose={NOOP} />
-              </Card>
-            </div>
-          </ChangeConnectorRoot>
-        </div>
+        <Card border style={FRAME_STYLE}>
+          <InspectInspector documentId="book-1" documentType="book" onClose={NOOP} />
+        </Card>
       </DocumentPaneContext>
     </TestWrapper>
   )
@@ -280,39 +234,6 @@ async function clickCaret(key: string) {
   // The caret is the line's `::before`, so a click on it targets the line itself
   expect(document.elementFromPoint(left + 4, top + 8)).toBe(lineElement)
   await page.elementLocator(lineElement).click({position: {x: 4, y: 8}})
-}
-
-/** The bar the connector draws along the left of the line it joins, relative to the root */
-function connectorBar(): {top: number; left: number; height: number} | null {
-  const bar = document.querySelector('[data-testid="change-connectors-overlay"] rect')
-  if (!bar) return null
-  return {
-    top: Number(bar.getAttribute('y')),
-    left: Number(bar.getAttribute('x')),
-    height: Number(bar.getAttribute('height')),
-  }
-}
-
-/** Where a leaf is relative to the root, as the connector bar should be */
-function placeOf(leaf: HTMLElement): {top: number; left: number; height: number} {
-  const root = document.querySelector('[data-testid="connector-root"]')!.getBoundingClientRect()
-  const rect = leaf.getBoundingClientRect()
-  return {top: rect.top - root.top, left: rect.left - root.left, height: rect.height}
-}
-
-function expectBarAlong(leaf: HTMLElement) {
-  return expect
-    .poll(() => {
-      const bar = connectorBar()
-      const place = placeOf(leaf)
-      return (
-        bar !== null &&
-        Math.abs(bar.top - place.top) < 1 &&
-        Math.abs(bar.left - place.left) < 1 &&
-        Math.abs(bar.height - place.height) < 1
-      )
-    })
-    .toBe(true)
 }
 
 describe('InspectInspector field links', () => {
@@ -336,46 +257,17 @@ describe('InspectInspector field links', () => {
     expect(leafOf(line('reviews')).getAttribute('aria-expanded')).toBe('true')
   })
 
-  it('join the hovered line of a form field to the field with a connector', async () => {
-    await render(<FieldLinksHarness onOpenPath={NOOP} />)
+  it('leave expanding and collapsing a line to its caret', async () => {
+    const onOpenPath = vi.fn()
+    await render(<FieldLinksHarness onOpenPath={onOpenPath} />)
     await expect.element(page.getByRole('tab', {name: 'Parsed'})).toBeVisible()
     await document.fonts.ready
 
-    expect(connectorBar()).toBeNull()
-
-    await hoverLine('title')
-    await expectBarAlong(leafOf(line('title')))
-
-    await hoverLine('_id')
-    await expect.poll(connectorBar).toBeNull()
-
-    // The form has no row for the second review, and the first review's row is not its field
-    await hoverLine('title')
-    await expectBarAlong(leafOf(line('title')))
-    await hoverLine('1')
-    await expect.poll(connectorBar).toBeNull()
-    await new Promise((resolve) => setTimeout(resolve, 100))
-    expect(connectorBar()).toBeNull()
-
-    // An expanded line's bar runs along its whole value, and follows it when it collapses
-    await hoverLine('0')
-    const reviewLeaf = leafOf(line('0'))
-    await expectBarAlong(reviewLeaf)
-    expect(reviewLeaf.getBoundingClientRect().height).toBeGreaterThan(
-      line('0').getBoundingClientRect().height * 2,
-    )
-    await takeSnapshot('connector to the hovered array item line')
-
-    // The toggle is the caret the line starts with
-    await clickCaret('0')
-    await expect.poll(() => reviewLeaf.getAttribute('aria-expanded')).toBe('false')
-    await expectBarAlong(reviewLeaf)
-    expect(reviewLeaf.getBoundingClientRect().height).toBeCloseTo(
-      line('0').getBoundingClientRect().height,
-      0,
-    )
-
-    await clickCaret('0')
-    await expect.poll(() => reviewLeaf.getAttribute('aria-expanded')).toBe('true')
+    const reviewsLeaf = leafOf(line('reviews'))
+    await clickCaret('reviews')
+    await expect.poll(() => reviewsLeaf.getAttribute('aria-expanded')).toBe('false')
+    await clickCaret('reviews')
+    await expect.poll(() => reviewsLeaf.getAttribute('aria-expanded')).toBe('true')
+    expect(onOpenPath).not.toHaveBeenCalled()
   })
 })

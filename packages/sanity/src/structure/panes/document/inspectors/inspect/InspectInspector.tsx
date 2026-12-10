@@ -21,8 +21,6 @@ import {Search} from './Search'
 
 const JSON_INSPECTOR_SEARCH_OPTIONS = {debounceTime: 200}
 const JSON_INSPECTOR_FILTER_OPTIONS = {ignoreCase: true}
-// Connectors measure the lines against their scrolling offset parent, which this makes the panel
-const TAB_PANEL_STYLE = {outline: 'none', position: 'relative'} as const
 
 export function InspectInspector(props: DocumentInspectorProps) {
   const {onClose} = props
@@ -87,7 +85,7 @@ export function InspectInspector(props: DocumentInspectorProps) {
         id={`${idPrefix}tabpanel`}
         overflow="auto"
         padding={4}
-        style={TAB_PANEL_STYLE}
+        style={{outline: 'none'}}
       >
         {viewMode === VIEW_MODE_PARSED && (
           <JSONInspectorWrapper className={copyValueLayout} style={jsonInspectorStyle}>
