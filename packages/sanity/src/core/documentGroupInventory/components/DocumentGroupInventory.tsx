@@ -7,6 +7,7 @@ import {
   type ReactNode,
   type RefAttributes,
   useEffect,
+  useEffectEvent,
   useImperativeHandle,
   useMemo,
   useRef,
@@ -175,6 +176,11 @@ export interface DocumentGroupInventoryManageProps extends DocumentGroupInventor
    * in it). Otherwise Create variant is the filled button.
    */
   createVariantSecondary?: boolean
+  /**
+   * Called after a delete that removed every version of the document, so the consumer can leave
+   * the document (for example by closing its pane) instead of showing an empty one.
+   */
+  onAllVersionsDeleted?: () => void
 }
 
 /**
@@ -244,6 +250,10 @@ export function DocumentGroupInventory(
     props.mode === 'readOnly' ? undefined : props.onCreateVariantAbandon
   const createVariantSecondary =
     props.mode === 'readOnly' ? false : Boolean(props.createVariantSecondary)
+
+  const onAllVersionsDeleted = props.mode === 'readOnly' ? undefined : props.onAllVersionsDeleted
+
+  const handleAllVersionsDeleted = useEffectEvent(() => onAllVersionsDeleted?.())
 
   const {beta, document: documentConfig} = useWorkspace()
   const variantsEnabled = beta?.variants?.enabled
@@ -461,6 +471,12 @@ export function DocumentGroupInventory(
   const variantCreationRef = useSelector(inventoryRef, ({context}) => context.variantCreationRef)
 
   useImperativeHandle(ref, () => ({inventory: inventoryRef}), [inventoryRef])
+
+  useEffect(() => {
+    const subscription = deletionRef.on('allVersionsDeleted', () => handleAllVersionsDeleted())
+    return () => subscription.unsubscribe()
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- handleAllVersionsDeleted is a useEffectEvent and must stay out of the dependency array
+  }, [deletionRef])
 
   const isDeletionActive = useSelector(deletionRef, (snapshot) => snapshot.matches('active'))
   const isFeedbackActive = useSelector(inventoryRef, (snapshot) => snapshot.matches('feedback'))
