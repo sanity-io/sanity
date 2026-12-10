@@ -270,13 +270,19 @@ function InVariant(
   // The hint goes in the field's own description slot (options A and B), so Studio lines it up.
   const description = option === 'C' ? props.description : (hint[state] ?? props.description)
   const shown = {...props, description} as FieldProps
-  const field =
-    state === 'locked' && 'inputProps' in props
+  // Marks go in the header's slot, which Studio lays out beside the field actions (⋯, comment), so
+  // the two never overlap.
+  const renderField = (slot?: ReactNode) => {
+    // oxlint-disable-next-line typescript/no-deprecated -- prototype: the header's only slot beside the field actions; shipping needs a public one
+    const withSlot = slot ? ({...shown, __internal_slot: slot} as FieldProps) : shown
+    return state === 'locked' && 'inputProps' in props
       ? props.renderDefault({
-          ...shown,
+          ...withSlot,
           inputProps: {...props.inputProps, readOnly: true},
         } as FieldProps)
-      : props.renderDefault(shown)
+      : props.renderDefault(withSlot)
+  }
+  const field = renderField()
 
   // The menu every option shares; each option shows a different slice of it up front.
   const syncMenu = (
@@ -353,10 +359,9 @@ function InVariant(
     return (
       <Stack gap={4}>
         {banner}
-        <Marked
-          bar={bar}
-          corner={
-            <>
+        <Marked bar={bar}>
+          {renderField(
+            <Flex align="center" gap={1}>
               <Badge tone={TONE[state]}>{FIELD_STATE_WORDS[state]}</Badge>
               {state === 'changed' ? (
                 <Button
@@ -404,10 +409,8 @@ function InVariant(
                 </>
               ) : null}
               {state === 'locked' ? null : menuButton()}
-            </>
-          }
-        >
-          {field}
+            </Flex>,
+          )}
         </Marked>
       </Stack>
     )
@@ -416,15 +419,14 @@ function InVariant(
   // B · A state on every field
   if (option === 'B') {
     return (
-      <Box style={{position: 'relative'}}>
-        <Flex align="center" gap={1} style={{position: 'absolute', top: -6, right: 0, zIndex: 1}}>
-          <Badge tone={TONE[state]}>
-            {state === 'locked' ? `${FIELD_STATE_WORDS[state]}` : FIELD_STATE_WORDS[state]}
-          </Badge>
-          {state === 'locked' ? null : menuButton('Sync')}
-        </Flex>
-        {field}
-      </Box>
+      <>
+        {renderField(
+          <Flex align="center" gap={1}>
+            <Badge tone={TONE[state]}>{FIELD_STATE_WORDS[state]}</Badge>
+            {state === 'locked' ? null : menuButton('Sync')}
+          </Flex>,
+        )}
+      </>
     )
   }
 
@@ -436,19 +438,9 @@ function InVariant(
   )
 }
 
-function Marked(props: {bar: string; corner: ReactNode; children: ReactNode}) {
+function Marked(props: {bar: string; children: ReactNode}) {
   return (
-    <Box
-      style={{
-        position: 'relative',
-        borderLeft: `2px solid ${props.bar}`,
-        paddingLeft: 12,
-        marginLeft: -14,
-      }}
-    >
-      <Flex align="center" gap={1} style={{position: 'absolute', top: -6, right: 0, zIndex: 1}}>
-        {props.corner}
-      </Flex>
+    <Box style={{borderLeft: `2px solid ${props.bar}`, paddingLeft: 12, marginLeft: -14}}>
       {props.children}
     </Box>
   )
@@ -784,9 +776,10 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
       tone={loud ? 'caution' : 'default'}
     />
   ) : null
-  const corner = (anchor: ReactNode) => (
-    <Box style={{position: 'absolute', top: -8, right: 0, zIndex: 1}}>{anchor}</Box>
-  )
+  // The chip goes in the header's slot, beside Studio's field actions, never on top of them.
+  const withSlot = (slot: ReactNode) =>
+    // oxlint-disable-next-line typescript/no-deprecated -- prototype: the header's only slot beside the field actions; shipping needs a public one
+    props.renderDefault(slot ? ({...props, __internal_slot: slot} as FieldProps) : props)
   const extras = (
     <>
       {footer}
@@ -831,7 +824,7 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
   if (option === 'A')
     return wrap(
       <>
-        {corner(
+        {withSlot(
           chip ? (
             <Popover
               content={
@@ -851,7 +844,6 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
             </Popover>
           ) : null,
         )}
-        {props.renderDefault(props)}
       </>,
     )
 
@@ -859,8 +851,7 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
   if (option === 'B')
     return wrap(
       <Stack gap={3}>
-        {corner(chip)}
-        {props.renderDefault(props)}
+        {withSlot(chip)}
         {open ? (
           <Box
             paddingLeft={3}
@@ -878,8 +869,7 @@ function OnBase(props: FieldProps & {name: string; set: SyncSet; option: Choice}
   // C · Compare every variant
   return wrap(
     <>
-      {corner(chip)}
-      {props.renderDefault(props)}
+      {withSlot(chip)}
       {open ? (
         <Dialog
           header={`${title}: every variant`}
