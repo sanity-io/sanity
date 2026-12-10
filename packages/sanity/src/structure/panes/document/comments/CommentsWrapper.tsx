@@ -11,11 +11,12 @@ import {CommentsEnabledProvider as CommentsEnabledProviderLegacy} from '../../..
 import {useCommentsEnabled as useCommentsEnabledLegacy} from '../../../../core/comments/hooks/useCommentsEnabled'
 import {getTargetScopeId} from '../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
+import {isReleaseDocument} from '../../../../core/releases/store/types'
 import {getDraftId, getPublishedId, getVersionId} from '../../../../core/util/draftUtils'
+import {isCardinalityOneRelease} from '../../../../core/util/releaseUtils'
 import {encodeVariantLinkParam} from '../../../../core/variants/util/variantSelection'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {useDocumentPane} from '../useDocumentPane'
-import {useScheduledDraftParam} from '../useScheduledDraftParam'
 
 interface CommentsWrapperProps {
   children: React.ReactNode
@@ -62,7 +63,9 @@ function CommentsProviderWrapper(props: CommentsWrapperProps) {
   const enabled = comments.legacy ? enabledV1 : enabledV2
   const {connectionState, onPathOpen, inspector, openInspector, targetDocumentState, value} =
     useDocumentPane()
-  const {selectedPerspectiveName, selectedReleaseId, selectedVariantNames} = usePerspective()
+  const perspective = usePerspective()
+  const {selectedPerspectiveName, selectedPerspective, selectedReleaseId, selectedVariantNames} =
+    perspective
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
   const {params, setParams} = usePaneRouter()
   const {resolveIntentLink} = useRouter()
@@ -73,7 +76,13 @@ function CommentsProviderWrapper(props: CommentsWrapperProps) {
   const scopeId = getTargetScopeId(targetDocumentState)
 
   const selectedCommentId = params?.comment
-  const scheduledDraft = useScheduledDraftParam(documentId)
+  const scheduledDraft =
+    selectedPerspective &&
+    selectedReleaseId &&
+    isReleaseDocument(selectedPerspective) &&
+    isCardinalityOneRelease(selectedPerspective)
+      ? selectedReleaseId
+      : undefined
   const paramsRef = useRef(params)
 
   useLayoutEffect(() => {

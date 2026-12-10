@@ -3,7 +3,10 @@ import {usePerspective, useWorkspace} from 'sanity'
 import {type Mock, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getTargetScopeId} from '../../../../../core/hooks/useTargetDocumentState'
-import {useDocumentVersions} from '../../../../../core/releases/hooks/useDocumentVersions'
+import {
+  activeASAPRelease,
+  activeCardinalityOneRelease,
+} from '../../../../../core/releases/__fixtures__/release.fixture'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {useDocumentPane} from '../../useDocumentPane'
 import {CommentsWrapper} from '../CommentsWrapper'
@@ -28,11 +31,6 @@ vi.mock('sanity', async (importOriginal) => ({
   useWorkspace: vi.fn(() => ({
     comments: {legacy: false},
   })),
-}))
-
-vi.mock('../../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useDocumentVersions: vi.fn(() => ({data: [], versions: [], loading: false})),
 }))
 
 // The comments providers and hooks moved off the `sanity` root, so they are mocked where they
@@ -122,7 +120,6 @@ const mockUsePaneRouter = usePaneRouter as Mock
 const mockUseDocumentPane = useDocumentPane as Mock
 const mockGetTargetScopeId = getTargetScopeId as Mock
 const mockUseWorkspace = useWorkspace as Mock
-const mockUseDocumentVersions = useDocumentVersions as Mock
 
 function documentPane(overrides: Record<string, unknown> = {}) {
   return {
@@ -174,8 +171,6 @@ describe('CommentsWrapper', () => {
     mockUseDocumentPane.mockReturnValue(documentPane())
 
     mockGetTargetScopeId.mockReturnValue(undefined)
-
-    mockUseDocumentVersions.mockReturnValue({data: [], versions: [], loading: false})
   })
 
   describe('getCommentLink', () => {
@@ -306,17 +301,12 @@ describe('CommentsWrapper', () => {
 
     it('passes scheduledDraft as intent param (not perspective search param) for scheduled drafts', () => {
       mockUsePerspective.mockReturnValue({
-        selectedPerspectiveName: 'rScheduledDraft',
-        selectedReleaseId: 'rScheduledDraft',
+        selectedPerspectiveName: 'rCardinalityOne',
+        selectedReleaseId: 'rCardinalityOne',
         selectedVariantNames: [],
-        selectedPerspective: 'rScheduledDraft',
-        perspectiveStack: ['rScheduledDraft', 'drafts'],
+        selectedPerspective: activeCardinalityOneRelease,
+        perspectiveStack: ['rCardinalityOne', 'drafts'],
         excludedPerspectives: [],
-      })
-
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduledDraft'},
-        setParams: vi.fn(),
       })
 
       render(
@@ -337,51 +327,40 @@ describe('CommentsWrapper', () => {
         type: 'article',
         inspect: 'sanity/comments',
         comment: 'comment-scheduled',
-        scheduledDraft: 'rScheduledDraft',
+        scheduledDraft: 'rCardinalityOne',
       })
       // @ts-expect-error -- pre-existing, fix later
       expect(mockResolveIntentLink.mock.calls[0][2]).toEqual([])
     })
 
-    it('leaves out a scheduledDraft param that belongs to another variant', () => {
-      mockUsePerspective.mockReturnValue(
-        draftsPerspective({
-          selectedVariantNames: ['alpha-audience'],
-          selectedVariants: [ALPHA_VARIANT],
-        }),
-      )
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduledDraft'},
-        setParams: vi.fn(),
-      })
-      mockUseDocumentVersions.mockReturnValue({
-        data: ['versions.rScheduledDraft.doc-scheduled'],
-        versions: [
-          {_id: 'versions.rScheduledDraft.doc-scheduled', _system: {bundleId: 'rScheduledDraft'}},
-        ],
-        loading: false,
+    it('passes a perspective search param (not scheduledDraft) for a release of many documents', () => {
+      mockUsePerspective.mockReturnValue({
+        selectedPerspectiveName: 'rASAP',
+        selectedReleaseId: 'rASAP',
+        selectedVariantNames: [],
+        selectedPerspective: activeASAPRelease,
+        perspectiveStack: ['rASAP', 'drafts'],
+        excludedPerspectives: [],
       })
 
       render(
-        <CommentsWrapper documentId="doc-scheduled" documentType="article">
+        <CommentsWrapper documentId="doc-release" documentType="article">
           <div>children</div>
         </CommentsWrapper>,
       )
 
       const getCommentLink = capturedCommentsProviderProps!.getCommentLink as (id: string) => string
-      getCommentLink('comment-crossed')
+      getCommentLink('comment-release')
 
       // @ts-expect-error -- mock.calls is typed as an empty tuple by the hoisted vi.fn
       expect(mockResolveIntentLink.mock.calls[0][1]).toEqual({
-        id: 'doc-scheduled',
+        id: 'doc-release',
         type: 'article',
         inspect: 'sanity/comments',
-        comment: 'comment-crossed',
+        comment: 'comment-release',
       })
       // @ts-expect-error -- mock.calls is typed as an empty tuple by the hoisted vi.fn
-      expect(mockResolveIntentLink.mock.calls[0][2]).toEqual([
-        ['variant', 'variant:alpha-audience'],
-      ])
+      expect(mockResolveIntentLink.mock.calls[0][2]).toEqual([['perspective', 'rASAP']])
     })
 
     it('passes empty search params to resolveIntentLink when no release is selected', () => {
