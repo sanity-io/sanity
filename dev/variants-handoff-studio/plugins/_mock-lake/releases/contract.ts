@@ -33,12 +33,20 @@ export const KIND_BEHAVIOUR: Record<ReleaseKind, Behaviour> = {
   experiment: 'experiment',
 }
 
+/**
+ * Kind labels. "Campaign window" and "Recurring campaign window" were adopted on 11 Dec for the build, pending
+ * Faheem's morning review: "Campaign" alone is the dimension's value (Winter gifts), so a flip release is named for
+ * what it holds, the campaign's window. Alternative if reversed: "Campaign" / "Recurring campaign". Keys unchanged.
+ */
 export const KIND_WORDS: Record<ReleaseKind, {label: string; help: string}> = {
   campaign: {
-    label: 'Campaign',
-    help: 'Show a variant for a while, then go back to Default. Default keeps moving.',
+    label: 'Campaign window',
+    help: 'Show a campaign for a while, then go back to Default. Default keeps moving.',
   },
-  recurring: {label: 'Recurring campaign', help: 'A campaign that runs again every year.'},
+  recurring: {
+    label: 'Recurring campaign window',
+    help: 'A campaign window that runs again every year.',
+  },
   launch: {label: 'Launch', help: 'At a time, the prepared content becomes the new Default.'},
   bundle: {label: 'Bundle', help: 'Publish a set of drafts together, now or at a time.'},
   experiment: {
