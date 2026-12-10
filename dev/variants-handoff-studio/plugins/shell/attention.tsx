@@ -3,7 +3,7 @@
 // shape, so it lives here once. A tool builds its own items with a pure function and names its own kinds; the shell
 // only orders and draws them, and each item opens the view in the same tool where it is fixed.
 import {Badge, Box, Button, Card, Flex, Stack, Text} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import {type ReactNode, useState} from 'react'
 import {useRouter} from 'sanity/router'
 
 export type AttentionTone = 'critical' | 'caution' | 'primary'
@@ -36,7 +36,7 @@ export function AttentionList<Kind extends string>(props: {
   items: AttentionItem<Kind>[]
   /** The badge word for each kind, e.g. `{tests: 'Tests'}`. */
   kindWords: Record<Kind, string>
-  /** Show at most this many; the rest are counted below the list. */
+  /** Show at most this many at first; a "Show all N" button opens the rest. */
   limit?: number
   /** A heading above the list, when the list is a section of a larger home. */
   heading?: string
@@ -45,9 +45,12 @@ export function AttentionList<Kind extends string>(props: {
 }) {
   const {items, kindWords, limit, heading, footer} = props
   const router = useRouter()
+  const [expanded, setExpanded] = useState(false)
   const sorted = sortAttention(items)
-  const shown = limit === undefined ? sorted : sorted.slice(0, limit)
+  const shown = limit === undefined || expanded ? sorted : sorted.slice(0, limit)
   const hidden = sorted.length - shown.length
+  // A hidden item nobody can open is worse than a long list: past the limit, the list can always be shown whole.
+  const canCollapse = expanded && limit !== undefined && sorted.length > limit
 
   return (
     <Stack gap={2}>
@@ -93,9 +96,20 @@ export function AttentionList<Kind extends string>(props: {
           ))}
         </Stack>
       </Card>
-      {(hidden > 0 || footer) && (
+      {(hidden > 0 || canCollapse) && (
+        <Flex>
+          <Button
+            mode="bleed"
+            fontSize={1}
+            padding={2}
+            text={hidden > 0 ? `Show all ${sorted.length}` : 'Show fewer'}
+            onClick={() => setExpanded(hidden > 0)}
+            data-attention-toggle
+          />
+        </Flex>
+      )}
+      {footer && (
         <Text muted size={1}>
-          {hidden > 0 ? `${hidden} more. ` : ''}
           {footer}
         </Text>
       )}
