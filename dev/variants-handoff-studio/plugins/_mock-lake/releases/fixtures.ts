@@ -412,6 +412,67 @@ function campaignsAndTests(ws: Workspace): Release[] {
 }
 
 /** Growth has Releases off in the tool list (plugins/README.md), but Localization still reads locale launches. */
+/**
+ * D12 (Faheem, 10 Dec): Growth gets Releases as a preview, 3 open at a time, publish-together only. So Growth starts
+ * with two open releases (the German launch and a scheduled publish) and one done, and has room to open one more.
+ * Campaigns and tests are Enterprise only.
+ */
+function growthOnly(): Release[] {
+  const german = shared().find((r) => r._id === '_.releases.rGermanLaunch')!
+  return [
+    german,
+    {
+      _id: '_.releases.rSpringList',
+      model: 'object',
+      state: 'armed',
+      startAt: '2027-02-01T08:00:00.000Z',
+      metadata: {
+        title: 'Spring list',
+        description: 'Two revised blurbs, published together on the first of the month.',
+        releaseKind: 'bundle',
+        behaviour: 'publishNow',
+        owner: team('Editorial'),
+        intendedStartAt: '2027-02-01T08:00:00.000Z',
+        gates: [{kind: 'validation', required: true}],
+      },
+      membership: {
+        explicit: [0, 3].map((i) => ({
+          group: BOOKS[i][0],
+          lane: 'default',
+          mode: 'reference' as const,
+        })),
+      },
+      log: [{at: '2026-12-08T10:00:00.000Z', by: user('editor'), text: 'Scheduled · 2 members'}],
+    },
+    {
+      _id: '_.releases.rEnGbLaunch',
+      model: 'object',
+      state: 'settled',
+      startAt: '2026-11-02T08:00:00.000Z',
+      metadata: {
+        title: 'English (UK) launch',
+        releaseKind: 'bundle',
+        behaviour: 'publishNow',
+        owner: team('Localisation'),
+        intendedStartAt: '2026-11-02T08:00:00.000Z',
+        gates: [{kind: 'validation', required: true}],
+      },
+      membership: {
+        explicit: [],
+        criteria: {dimension: {locale: 'en-GB'}},
+        frozen: [0, 1, 2].map((i) => ({group: BOOKS[i][0], lane: 'loc-en-gb'})),
+      },
+      log: [
+        {
+          at: '2026-11-02T08:00:00.000Z',
+          by: sys,
+          text: 'Published (start time reached) · 3 documents',
+        },
+      ],
+    },
+  ]
+}
+
 export function releasesFor(ws: Workspace): Release[] {
-  return [...shared(), ...campaignsAndTests(ws)]
+  return ws === 'growth' ? growthOnly() : [...shared(), ...campaignsAndTests(ws)]
 }

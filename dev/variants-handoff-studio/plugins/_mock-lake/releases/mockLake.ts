@@ -13,6 +13,7 @@ import {
   apply,
   campaignWindows,
   isReleaseError,
+  PLAN_LIMITS,
   type LaneEntry,
   type Release,
   type ReleaseAction,
@@ -24,7 +25,8 @@ import {
 } from './contract'
 import {definitionsFor, indexFor, MOCK_NOW, releasesFor, type Workspace} from './fixtures'
 
-const KEY = (ws: Workspace) => `variants-tooling:releases:v1:${ws}`
+// v2: Growth lost its campaigns (D12: Growth publishes together only), so stored v1 data is dropped.
+const KEY = (ws: Workspace) => `variants-tooling:releases:v2:${ws}`
 
 interface Store {
   now: string
@@ -116,7 +118,11 @@ export function dispatch(
   by: Actor = studioUser,
 ): ReleaseError | undefined {
   const s = store(ws)
-  const result = apply({releases: s.releases, index: indexFor(ws)}, action, {now: s.now, by})
+  const result = apply({releases: s.releases, index: indexFor(ws)}, action, {
+    now: s.now,
+    by,
+    limits: PLAN_LIMITS[ws],
+  })
   if (isReleaseError(result)) return result
   save(ws, {...s, releases: result.releases})
   return undefined

@@ -13,6 +13,7 @@ import {AddVariantAction} from './c4/AddVariantAction'
 import {inventoryInspector} from './c4/InventoryInspector'
 import {localization} from './plugins/localization'
 import {personalization} from './plugins/personalization'
+import {releasesTool} from './plugins/releases'
 import {schemaTypesFor} from './schemas'
 import {structure} from './structure'
 import {growthVariantTypes, localeVariantTypes, reviewVariantTypes} from './variantConditionsConfig'
@@ -308,7 +309,11 @@ const toolingWorkspaces = [
     variants: true,
     releases: true,
     drafts: true,
-    extraPlugins: [localization({plan: 'enterprise'}), personalization()],
+    extraPlugins: [
+      localization({plan: 'enterprise'}),
+      personalization(),
+      releasesTool({workspace: 'enterprise'}),
+    ],
   }),
   reviewWorkspace({
     name: 'growth',
@@ -318,7 +323,10 @@ const toolingWorkspaces = [
     variants: true,
     releases: false,
     drafts: true,
-    extraPlugins: [localization({plan: 'growth', handleVariantLinks: true})],
+    extraPlugins: [
+      localization({plan: 'growth', handleVariantLinks: true}),
+      releasesTool({workspace: 'growth'}),
+    ],
     variantTypes: growthVariantTypes,
     hideTools: ['variants'],
   }),
@@ -339,6 +347,8 @@ const toolingWorkspaces = [
         previewUpsell: true,
         handleVariantLinks: true,
       }),
+      // D12: Releases preview on Growth. Shares the growth mock with /growth, as this workspace shares its dataset.
+      releasesTool({workspace: 'growth'}),
     ],
     variantTypes: localeVariantTypes({maxLocales: 3}),
     hideTools: ['variants'],

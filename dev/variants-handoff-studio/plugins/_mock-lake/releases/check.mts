@@ -14,7 +14,7 @@ registerHooks({
   },
 })
 
-const {armsLocked, ambientConditions, evaluateGates, campaignWindows, isLocaleLaunch, isReleaseError, joinedAfterSchedule, plainSentence, servedLane, testEndDate, transitionsFor} = await import('./contract.ts')
+const {armsLocked, ambientConditions, canOpenAnother, evaluateGates, openCount, PLAN_LIMITS, campaignWindows, isLocaleLaunch, isReleaseError, joinedAfterSchedule, plainSentence, servedLane, testEndDate, transitionsFor} = await import('./contract.ts')
 const {definitionsFor, indexFor} = await import('./fixtures.ts')
 const lake = await import('./mockLake.ts')
 const {surfacesFor} = await import('./surfaces.ts')
@@ -173,16 +173,29 @@ check('I6: two live flips on the same lane are refused', () => {
 })
 
 check('legacy releases list beside new ones and never get flip or end', () => {
-  const legacy = lake.getRelease(G, 'rE9m3')!
+  const legacy = lake.getRelease(E, 'rE9m3')!
   assert.ok(transitionsFor(legacy).every((t) => t.status === 'today'))
-  assert.equal(lake.dispatch(G, {type: 'sanity.action.release.end', releaseId: 'rE9m3'})?.code, 'legacyRelease')
+  assert.equal(lake.dispatch(E, {type: 'sanity.action.release.end', releaseId: 'rE9m3'})?.code, 'legacyRelease')
 })
 
 check('recurring: Halloween re-arms a year later when it ends', () => {
-  lake.setNow(G, '2027-11-01T00:00:00.000Z')
-  const h = lake.getRelease(G, 'rHalloween')!
+  lake.setNow(E, '2027-11-01T00:00:00.000Z')
+  const h = lake.getRelease(E, 'rHalloween')!
   assert.equal(h.state, 'armed')
   assert.equal(h.startAt, '2028-10-01T00:00:00.000Z')
+})
+
+check('D12: Growth previews Releases, 3 open at a time, publish-together only', () => {
+  lake.reset(G)
+  const meta = (kind: 'bundle' | 'campaign') => ({title: 'New', releaseKind: kind, behaviour: kind === 'bundle' ? ('publishNow' as const) : ('flip' as const), owner: {kind: 'user' as const, id: 'me', name: 'Me'}, gates: []})
+  assert.equal(openCount(lake.listReleases(G)), 2) // German launch (planning) + Spring list (scheduled); the en-GB launch is done
+  assert.equal(lake.dispatch(G, {type: 'sanity.action.release.create', releaseId: 'rCampaign', metadata: meta('campaign')})?.code, 'kindNotInPlan')
+  assert.equal(lake.dispatch(G, {type: 'sanity.action.release.create', releaseId: 'rThird', metadata: meta('bundle')}), undefined)
+  assert.equal(lake.dispatch(G, {type: 'sanity.action.release.create', releaseId: 'rFourth', metadata: meta('bundle')})?.code, 'openLimit')
+  // Finishing one frees a slot; Enterprise has no limit.
+  assert.equal(lake.dispatch(G, {type: 'sanity.action.release.archive', releaseId: 'rThird'}), undefined)
+  assert.equal(lake.dispatch(G, {type: 'sanity.action.release.create', releaseId: 'rFourth', metadata: meta('bundle')}), undefined)
+  assert.equal(canOpenAnother(lake.listReleases(E), PLAN_LIMITS.enterprise), true)
 })
 
 check('every surface line has a status; tests get end and pick-winner', () => {

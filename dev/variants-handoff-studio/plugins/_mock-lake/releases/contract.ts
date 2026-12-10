@@ -314,6 +314,8 @@ export type ReleaseError =
     }
   | {code: 'membershipFrozen'; releaseId: string; hint: 'unschedule to change members'}
   | {code: 'notAnArm'; releaseId: string; arm: string}
+  | {code: 'openLimit'; releaseId: string; limit: number; hint: string}
+  | {code: 'kindNotInPlan'; releaseId: string; kind: ReleaseKind; hint: string}
   | {code: 'kindLocked'; releaseId: string; hint: 'the kind is fixed once the release is scheduled'}
 
 export const isReleaseError = (x: unknown): x is ReleaseError =>
@@ -777,6 +779,30 @@ export interface World {
   index: LaneEntry[]
 }
 
+/**
+ * What a plan allows (D12, Faheem 10 Dec: "give Growth a few releases at a time as a preview/trial"). Enforced in the
+ * rules, not only on screen: the real limit belongs in Content Lake, like the locale limit (S-T2 R4) [new · CL].
+ *  - `openReleases`: at most this many releases in planning, scheduled or live. Ended and done ones don't count.
+ *  - `kinds`: Growth publishes together (a locale launch, a scheduled publish). A campaign needs a non-locale
+ *    definition (G6, Personalization) and a test is E1, so neither is on Growth.
+ */
+export interface PlanLimits {
+  openReleases?: number
+  kinds?: ReleaseKind[]
+}
+
+export const PLAN_LIMITS: Record<'growth' | 'enterprise', PlanLimits> = {
+  growth: {openReleases: 3, kinds: ['bundle']},
+  enterprise: {},
+}
+
+const OPEN: ReleaseState[] = ['planning', 'armed', 'live']
+export const isOpen = (r: Release) => r.model === 'object' && OPEN.includes(r.state)
+export const openCount = (releases: Release[]) => releases.filter(isOpen).length
+/** True when the plan allows one more open release. */
+export const canOpenAnother = (releases: Release[], limits: PlanLimits = {}) =>
+  limits.openReleases === undefined || openCount(releases) < limits.openReleases
+
 const find = (w: World, id: string) =>
   w.releases.find((r) => r._id === id || r._id === `_.releases.${id}`)
 
@@ -822,6 +848,22 @@ function doubleLive(w: World, r: Release): ReleaseError | undefined {
   return undefined
 }
 
+/** D12: an action that opens a release again (create, unarchive, run again) is refused at the plan's limit. */
+function overLimit(
+  w: World,
+  ctx: {limits?: PlanLimits},
+  releaseId: string,
+): ReleaseError | undefined {
+  const limit = ctx.limits?.openReleases
+  if (limit === undefined || canOpenAnother(w.releases, ctx.limits)) return undefined
+  return {
+    code: 'openLimit',
+    releaseId,
+    limit,
+    hint: `this plan has ${limit} open releases at a time; finish or archive one first`,
+  }
+}
+
 const set = (w: World, r: Release): World => ({
   ...w,
   releases: w.releases.map((x) => (x._id === r._id ? r : x)),
@@ -835,13 +877,23 @@ const log = (r: Release, at: string, by: Actor, text: string): Release => ({
 export function apply(
   w: World,
   action: ReleaseAction,
-  ctx: {now: string; by: Actor},
+  ctx: {now: string; by: Actor; limits?: PlanLimits},
 ): World | ReleaseError {
   if (action.type === 'sanity.action.release.create') {
     const id = action.releaseId.startsWith('_.releases.')
       ? action.releaseId
       : `_.releases.${action.releaseId}`
     if (find(w, id)) return {code: 'exists', releaseId: id}
+    const kinds = ctx.limits?.kinds
+    if (kinds && !kinds.includes(action.metadata.releaseKind))
+      return {
+        code: 'kindNotInPlan',
+        releaseId: id,
+        kind: action.metadata.releaseKind,
+        hint: 'this plan publishes releases together; campaigns and tests need Enterprise',
+      }
+    const full = overLimit(w, ctx, id)
+    if (full) return full
     const bad = checkWindow(action.metadata)
     if (bad) return {code: 'windowInvalid', releaseId: id, hint: bad}
     const metadata = {...action.metadata, behaviour: KIND_BEHAVIOUR[action.metadata.releaseKind]}
@@ -1055,6 +1107,8 @@ export function apply(
       }
       const bad = checkWindow(metadata)
       if (bad) return {code: 'windowInvalid', releaseId: r._id, hint: bad}
+      const full = overLimit(w, ctx, r._id)
+      if (full) return full
       // Run again keeps the members frozen at the first Schedule (unschedule to change them), and checks the gates again.
       const blocking = evaluateGates(r, w.index).filter((g) => g.result === 'blocks')
       if (blocking.length) return {code: 'gatesBlock', releaseId: r._id, failing: blocking}
@@ -1081,6 +1135,10 @@ export function apply(
             : 'a scheduled or live release cannot be archived',
         )
       const state = action.type.endsWith('unarchive') ? 'planning' : 'archived'
+      if (state === 'planning') {
+        const full = overLimit(w, ctx, r._id)
+        if (full) return full
+      }
       return set(
         w,
         log({...r, state}, at, ctx.by, state === 'archived' ? 'Archived' : 'Unarchived'),

@@ -1,0 +1,194 @@
+// R-T2 · New release: pick a kind, a window and which content (by dimension values, with a live count). The kind sets
+// the behaviour. A test is a release of kind experiment: its arms are the variants on the chosen `experiment` values.
+import {Button, Card, Flex, Heading, Select, Stack, Text, TextInput} from '@sanity/ui'
+import {useMemo, useState} from 'react'
+import {useRouter} from 'sanity/router'
+
+import {
+  criteriaMembers,
+  KIND_BEHAVIOUR,
+  KIND_WORDS,
+  canOpenAnother,
+  openCount,
+  PLAN_LIMITS,
+  type ReleaseKind,
+} from '../_mock-lake/releases/contract'
+import {type Workspace} from '../_mock-lake/releases/fixtures'
+import {dispatch} from '../_mock-lake/releases/mockLake'
+import {PlanCard, PrototypeClock} from './parts'
+import {useReleases} from './useReleases'
+
+const KINDS: ReleaseKind[] = ['campaign', 'recurring', 'launch', 'bundle', 'experiment']
+
+export function NewReleaseView({workspace}: {workspace: Workspace}) {
+  const {now, index, definitions, releases} = useReleases(workspace)
+  const limits = PLAN_LIMITS[workspace]
+  const kinds = limits.kinds ?? KINDS
+  const router = useRouter()
+  const [kind, setKind] = useState<ReleaseKind>(PLAN_LIMITS[workspace].kinds?.[0] ?? 'campaign')
+  const [title, setTitle] = useState('')
+  const [start, setStart] = useState('')
+  const [end, setEnd] = useState('')
+  const [dimension, setDimension] = useState(workspace === 'growth' ? 'locale' : 'campaign')
+  const [value, setValue] = useState('')
+  const [error, setError] = useState<string>()
+
+  const dimensions = useMemo(() => {
+    const map = new Map<string, Set<string>>()
+    for (const d of definitions)
+      for (const [k, v] of Object.entries(d.conditions))
+        map.set(k, (map.get(k) ?? new Set()).add(v))
+    return map
+  }, [definitions])
+  const criteria = value ? {dimension: {[dimension]: value}} : undefined
+  const count = criteriaMembers(criteria, index).length
+  const needsEnd = kind === 'campaign' || kind === 'experiment'
+  const arms =
+    kind === 'experiment' && value
+      ? definitions.filter((d) => d.conditions.experiment === value).map((d) => d.id)
+      : []
+
+  const create = () => {
+    const releaseId = `r${Date.now().toString(36)}`
+    const e = dispatch(workspace, {
+      type: 'sanity.action.release.create',
+      releaseId,
+      criteria,
+      metadata: {
+        title: title || KIND_WORDS[kind].label,
+        releaseKind: kind,
+        behaviour: KIND_BEHAVIOUR[kind],
+        owner: {kind: 'user', id: 'me', name: 'Me'},
+        intendedStartAt: start ? new Date(start).toISOString() : undefined,
+        intendedEndAt: end ? new Date(end).toISOString() : undefined,
+        recurrence: kind === 'recurring' ? {every: 'year'} : undefined,
+        experiment:
+          kind === 'experiment'
+            ? {provider: 'vercel-flags', testKey: value, arms, winnerRule: 'manual'}
+            : undefined,
+        gates: [
+          {kind: 'validation', required: true},
+          ...(KIND_BEHAVIOUR[kind] === 'flip' || kind === 'experiment'
+            ? [{kind: 'publishedVariant' as const, required: true}]
+            : []),
+        ],
+      },
+    })
+    if (e) return setError(e.code === 'windowInvalid' ? e.hint : e.code)
+    router.navigate({view: 'detail', item: releaseId})
+  }
+
+  return (
+    <Stack gap={4} style={{maxWidth: 640}}>
+      <PrototypeClock workspace={workspace} now={now} />
+      <Heading size={1}>New release</Heading>
+      {limits.openReleases !== undefined && (
+        <PlanCard
+          open={openCount(releases)}
+          limit={limits.openReleases}
+          full={!canOpenAnother(releases, limits)}
+        />
+      )}
+      <Stack gap={2}>
+        <Text size={1} weight="medium">
+          Kind
+        </Text>
+        {kinds.map((k) => (
+          <Card
+            key={k}
+            as="button"
+            padding={3}
+            radius={2}
+            border
+            tone={k === kind ? 'primary' : 'default'}
+            onClick={() => setKind(k)}
+            style={{textAlign: 'left', cursor: 'pointer'}}
+          >
+            <Stack gap={2}>
+              <Text weight="medium">{KIND_WORDS[k].label}</Text>
+              <Text size={1} muted>
+                {KIND_WORDS[k].help}
+              </Text>
+            </Stack>
+          </Card>
+        ))}
+      </Stack>
+      <Stack gap={2}>
+        <Text size={1} weight="medium">
+          Title
+        </Text>
+        <TextInput
+          value={title}
+          onChange={(e) => setTitle(e.currentTarget.value)}
+          placeholder={KIND_WORDS[kind].label}
+        />
+      </Stack>
+      <Flex gap={3}>
+        <Stack gap={2} flex={1}>
+          <Text size={1} weight="medium">
+            Start
+          </Text>
+          <TextInput
+            type="datetime-local"
+            value={start}
+            onChange={(e) => setStart(e.currentTarget.value)}
+          />
+        </Stack>
+        <Stack gap={2} flex={1}>
+          <Text size={1} weight="medium">
+            End {needsEnd ? '(needed to schedule)' : '(optional)'}
+          </Text>
+          <TextInput
+            type="datetime-local"
+            value={end}
+            onChange={(e) => setEnd(e.currentTarget.value)}
+          />
+        </Stack>
+      </Flex>
+      <Stack gap={2}>
+        <Text size={1} weight="medium">
+          Which content
+        </Text>
+        <Flex gap={2}>
+          <Select
+            value={dimension}
+            onChange={(e) => (setDimension(e.currentTarget.value), setValue(''))}
+          >
+            {[...dimensions.keys()].map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </Select>
+          <Select value={value} onChange={(e) => setValue(e.currentTarget.value)}>
+            <option value="">Choose a value…</option>
+            {[...(dimensions.get(dimension) ?? [])].map((v) => (
+              <option key={v} value={v}>
+                {v}
+              </option>
+            ))}
+          </Select>
+        </Flex>
+        <Text size={1} muted>
+          {value
+            ? `${count} versions match now. The list is fixed when you schedule.`
+            : 'Every version with this value joins the release.'}
+          {kind === 'experiment' && value ? ` Arms: ${arms.length}. Default is the control.` : ''}
+        </Text>
+      </Stack>
+      {error && (
+        <Card padding={3} radius={2} tone="critical" border>
+          <Text size={1}>{error}</Text>
+        </Card>
+      )}
+      <Flex>
+        <Button
+          tone="primary"
+          text="Create release"
+          onClick={create}
+          disabled={!canOpenAnother(releases, limits)}
+        />
+      </Flex>
+    </Stack>
+  )
+}
