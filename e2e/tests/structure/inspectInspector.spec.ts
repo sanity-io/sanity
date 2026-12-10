@@ -107,3 +107,42 @@ test('Ctrl+Alt+I toggles the inspect inspector', async ({
   await page.keyboard.press('Control+Alt+KeyI')
   await expect(inspectorPanel).toHaveCount(0, WAIT_OPTIONS)
 })
+
+test('the Parsed view links the line of a field to the field in the form', async ({
+  page,
+  createDraftDocument,
+  browserName,
+}) => {
+  test.slow(browserName === 'firefox')
+
+  await createDraftDocument('/content/book')
+  await page.waitForLoadState('load', WAIT_OPTIONS)
+
+  const titleInput = page.getByTestId('field-title').getByTestId('string-input')
+  await titleInput.fill('Linked from the inspector')
+
+  // The shortcut is handled by the document pane, so it needs focus inside it
+  await page.keyboard.press('Control+Alt+KeyI')
+  const inspectorPanel = page.locator('aside[data-ui="DocumentInspectorPanel"]')
+  await expect(inspectorPanel.locator('h1')).toHaveText('Inspect', WAIT_OPTIONS)
+
+  // The view is stored per user, and other runs of these tests change it, so pick it here
+  const parsedTab = inspectorPanel.getByRole('tab', {name: 'Parsed'})
+  await parsedTab.click()
+
+  const titleLine = inspectorPanel.locator('.json-inspector__line', {
+    has: page.locator('.json-inspector__flatpath', {hasText: /^title$/}),
+  })
+  await expect(titleLine).toContainText('Linked from the inspector', WAIT_OPTIONS)
+
+  // Hovering the line draws the review changes connector from the field to it
+  const connectors = page.getByTestId('change-connectors-overlay').locator('path')
+  await titleLine.locator('.json-inspector__value').hover()
+  await expect(connectors).not.toHaveCount(0, WAIT_OPTIONS)
+
+  // Clicking the field's name opens it in the form
+  await parsedTab.focus()
+  await expect(titleInput).not.toBeFocused()
+  await titleLine.locator('.json-inspector__key > span').first().click()
+  await expect(titleInput).toBeFocused(WAIT_OPTIONS)
+})
