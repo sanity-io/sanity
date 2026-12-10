@@ -4,8 +4,8 @@
 //   - open: the Drafts | Published toggle, presets, then "Viewing as": one row per dimension, Release first, each
 //     showing its value and opening its list in place (no flyout). A pick applies at once and the menu stays open.
 // Releases are a dimension (spec v0.3): picking one sets the perspective to that release (a version layer). With a
-// release picked, the base is Drafts (core's stack); "Published + release" is RL2, a core follow-up, so the toggle
-// says so. Presets are saved in this browser for now ("Just me"); studio-wide presets need storage.
+// release picked, the toggle sets the base under it: Published drops Drafts from core's release stack through the
+// existing excludedPerspectives param (RL2, found by Seven 11 Dec, checked on :3340). Presets are saved in this browser for now ("Just me"); studio-wide presets need storage.
 // With variants off, GlobalPerspectiveNav keeps today's releases menu: the navbar is identical (W2.2).
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
@@ -31,6 +31,7 @@ import {
   updateVariantSelection,
 } from '../../../variants/util/variantSelection'
 import {getVariantType} from '../../../variants/util/variantType'
+import {useExcludedPerspective} from '../../useExcludedPerspective'
 import {usePerspective} from '../../usePerspective'
 import {useSetPerspective} from '../../useSetPerspective'
 import {
@@ -48,7 +49,8 @@ const WORDS = {
   search: 'Search presets, releases and values',
   drafts: 'Drafts',
   published: 'Published',
-  underRelease: 'Under a release the base is Drafts (Published + release is a core follow-up).',
+  underRelease:
+    'The base under this release: its versions on top of Drafts or on top of Published.',
   presets: 'Presets',
   savePreset: 'Save this as a preset',
   noPresets: 'No presets yet',
@@ -120,6 +122,7 @@ export function PerspectiveCube() {
   const workspace = useWorkspace()
   const {selectedPerspectiveName} = usePerspective()
   const setPerspective = useSetPerspective()
+  const {isPerspectiveExcluded, toggleExcludedPerspective} = useExcludedPerspective()
   const {data: releases} = useActiveReleases()
   const {byId} = useAllVariants()
   const {columns, carriers} = useColumns()
@@ -222,9 +225,19 @@ export function PerspectiveCube() {
   const applyPreset = (p: Preset) =>
     router.navigate({stickyParams: {perspective: p.perspective, variant: p.variant}})
 
+  // Under a release, the base is Drafts unless Drafts is excluded from core's release stack (RL2, Seven 11 Dec):
+  // then Published shows through under the release's versions.
+  const base: 'drafts' | 'published' =
+    state === 'published' || (state === 'release' && isPerspectiveExcluded('drafts'))
+      ? 'published'
+      : 'drafts'
+  const pickBase = (next: 'drafts' | 'published') => {
+    if (state !== 'release') setPerspective(next)
+    else if (next !== base) toggleExcludedPerspective('drafts')
+  }
   const stateLabel =
     state === 'release'
-      ? pickedRelease?.title
+      ? `${pickedRelease?.title}${base === 'published' ? ` · ${WORDS.published}` : ''}`
       : state === 'published'
         ? WORDS.published
         : WORDS.drafts
@@ -301,7 +314,7 @@ export function PerspectiveCube() {
         <MenuItem
           icon={pickedRelease ? BlankIcon : CheckmarkIcon}
           onClick={() => {
-            setPerspective('drafts')
+            setPerspective(base)
             setView({kind: 'main'})
           }}
           text={WORDS.noRelease}
@@ -329,20 +342,18 @@ export function PerspectiveCube() {
           <Flex gap={1}>
             <Button
               data-cube-state="drafts"
-              disabled={state === 'release'}
-              mode={state === 'drafts' || state === 'release' ? 'default' : 'bleed'}
-              onClick={() => setPerspective('drafts')}
+              mode={base === 'drafts' ? 'default' : 'bleed'}
+              onClick={() => pickBase('drafts')}
               text={WORDS.drafts}
-              tone={state === 'published' ? 'default' : 'caution'}
+              tone={base === 'drafts' ? 'caution' : 'default'}
               width="fill"
             />
             <Button
               data-cube-state="published"
-              disabled={state === 'release'}
-              mode={state === 'published' ? 'default' : 'bleed'}
-              onClick={() => setPerspective('published')}
+              mode={base === 'published' ? 'default' : 'bleed'}
+              onClick={() => pickBase('published')}
               text={WORDS.published}
-              tone={state === 'published' ? 'positive' : 'default'}
+              tone={base === 'published' ? 'positive' : 'default'}
               width="fill"
             />
           </Flex>
@@ -424,7 +435,11 @@ export function PerspectiveCube() {
         {stickyVariant || state !== 'drafts' ? (
           <MenuItem
             data-cube-reset
-            onClick={() => router.navigate({stickyParams: {variant: null, perspective: null}})}
+            onClick={() =>
+              router.navigate({
+                stickyParams: {variant: null, perspective: null, excludedPerspectives: null},
+              })
+            }
             text={WORDS.reset}
           />
         ) : null}
