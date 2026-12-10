@@ -201,7 +201,9 @@ describe('StudioGuidePanel', () => {
     await expect.element(page.getByTestId('studio-guide-progress')).toHaveTextContent('8 of 8 done')
     expect(window.localStorage.getItem(getTourSeenKey(GUIDE_ID))).not.toBeNull()
     // The optional steps are still offered; the last one is ticked by hand
+    expect(stepStatus('practice-copy')).toBe('open')
     expect(stepStatus('add-to-release')).toBe('open')
+    await userEvent.click(page.getByTestId('studio-guide-skip'))
     await userEvent.click(page.getByTestId('studio-guide-skip'))
     await userEvent.click(page.getByTestId('studio-guide-mark-done'))
     expect(stepStatus('clean-up')).toBe('done')

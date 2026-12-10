@@ -2872,6 +2872,18 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'tours.document-variant-version.step.version.title': 'One menu for versions',
   /** Title of the Studio tour about the document header pickers */
   'tours.document-variant-version.title': 'Variant and Version, in the document',
+  /** Text on the "Show me" card while what it points at is not on screen yet */
+  'tours.coach.waiting': 'Open it to continue. Studio is not dimmed until it is on screen.',
+  /** Beat count on the "Show me" card */
+  'tours.coach.beat-count': '{{current}} of {{total}}',
+  /** Button that leaves "Show me" */
+  'tours.coach.action.exit': 'Exit',
+  /** Button that goes back one beat in "Show me" */
+  'tours.coach.action.back': 'Back',
+  /** Button that moves to the next beat in "Show me" */
+  'tours.coach.action.next': 'Next',
+  /** Button on the last beat of "Show me" */
+  'tours.coach.action.done': 'Done',
   /** Description of the getting started guide for Content Variants, shown in the Tours menu */
   'tours.getting-started-variants.description':
     'A checklist from your first variant definition to a published variant.',
@@ -2883,6 +2895,11 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
     'The version menu in the document header.',
   /** Title of the step "Add it to a release" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.add-to-release.title': 'Add it to a release',
+  /** Show me, beat 1 of the step "Add it to a release" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.add-to-release.show-me.1': 'Open the Version menu.',
+  /** Show me, beat 2 of the step "Add it to a release" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.add-to-release.show-me.2':
+    'Choose a release under “Add this document to”. The variant version goes with that release.',
   /** Body of the step "Change only what differs" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.change-field.body':
     'Edit a field for this variant. A mark next to the field shows that it differs from the Default.',
@@ -2890,6 +2907,12 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'tours.getting-started-variants.step.change-field.where': 'Any field in the document form.',
   /** Title of the step "Change only what differs" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.change-field.title': 'Change only what differs',
+  /** Show me, beat 1 of the step "Change only what differs" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.change-field.show-me.1':
+    'Change one field, for example the title. Fields you change get a mark: they now differ from the Default.',
+  /** Show me, beat 2 of the step "Change only what differs" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.change-field.show-me.2':
+    'This mark shows the field differs from the Default. Fields you leave alone stay the same as the Default.',
   /** Body of the step "Clean up" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.clean-up.body':
     'Delete the test variants and variant definitions that you do not need. Then select Mark as done.',
@@ -2897,6 +2920,21 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'tours.getting-started-variants.step.clean-up.where': 'Manage versions, and the Variants tool.',
   /** Title of the step "Clean up" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.clean-up.title': 'Clean up',
+  /** Show me, beat 1 of the step "Clean up" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.clean-up.show-me.1':
+    'On your practice document, open the menu next to Publish.',
+  /** Show me, beat 2 of the step "Clean up" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.clean-up.show-me.2':
+    'Delete the variant version, then the document. Studio asks you to confirm each.',
+  /** Show me, beat 3 of the step "Clean up" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.clean-up.show-me.3': 'Open the Variants tool.',
+  /** Show me, beat 4 of the step "Clean up" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.clean-up.show-me.4': 'Open the definition you made.',
+  /** Show me, beat 5 of the step "Clean up" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.clean-up.show-me.5': 'Open its menu.',
+  /** Show me, beat 6 of the step "Clean up" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.clean-up.show-me.6':
+    'Select Delete variant definition, and confirm.',
   /** Body of the step "Compare with the Default" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.compare-default.body':
     'Open Compare versions to see the variant and the Default side by side.',
@@ -2905,6 +2943,13 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
     'The compare button in Manage versions.',
   /** Title of the step "Compare with the Default" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.compare-default.title': 'Compare with the Default',
+  /** Show me, beat 1 of the step "Compare with the Default" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.compare-default.show-me.1': 'Open Manage versions.',
+  /** Show me, beat 2 of the step "Compare with the Default" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.compare-default.show-me.2': 'Select Compare versions.',
+  /** Show me, beat 3 of the step "Compare with the Default" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.compare-default.show-me.3':
+    'The Default is on one side and your variant on the other. Changed fields are marked: green is added, red is removed.',
   /** Body of the step "Create a variant definition" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.create-definition.body':
     'Select New variant definition. Give it a name and create it. Studio then opens its page.',
@@ -2913,6 +2958,20 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
     'In the Variants tool, at the top right.',
   /** Title of the step "Create a variant definition" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.create-definition.title': 'Create a variant definition',
+  /** Show me, beat 1 of the step "Create a variant definition" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-definition.show-me.1': 'Open the Variants tool.',
+  /** Show me, beat 2 of the step "Create a variant definition" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-definition.show-me.2':
+    'Select New variant definition.',
+  /** Show me, beat 3 of the step "Create a variant definition" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-definition.show-me.3':
+    'Give it a name, for example “Tour members”.',
+  /** Show me, beat 4 of the step "Create a variant definition" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-definition.show-me.4':
+    'Add a condition: who sees this variant. The conditions you can choose come from how your studio is set up.',
+  /** Show me, beat 5 of the step "Create a variant definition" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-definition.show-me.5':
+    'Select Create. Studio opens the new definition.',
   /** Body of the step "Create a variant of the document" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.create-variant.body':
     'The document has no version for this variant yet. Open Manage versions and select Create variant.',
@@ -2921,6 +2980,31 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
     'Manage versions, at the bottom of the document.',
   /** Title of the step "Create a variant of the document" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.create-variant.title': 'Create a variant of the document',
+  /** Show me, beat 1 of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.show-me.1':
+    'This banner says the document has no version for this variant yet. You make one in the document inventory.',
+  /** Show me, beat 2 of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.show-me.2': 'Open Manage versions.',
+  /** Show me, beat 3 of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.show-me.3':
+    'The inventory lists every version of the document: Published, Drafts and releases, for the Default and each variant.',
+  /** Label of a part of Studio, in beat 3 of "Show me" for the step "Create a variant of the document" */
+  'tours.getting-started-variants.step.create-variant.show-me.3.callout.create':
+    'Create a variant from here',
+  /** Show me, beat 4 of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.show-me.4': 'Select Create variant.',
+  /** Show me, beat 5 of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.show-me.5':
+    'Variant: choose who sees it. Pick your definition.',
+  /** Show me, beat 6 of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.show-me.6':
+    'Add to: keep Drafts. You can also add it to an open release.',
+  /** Show me, beat 7 of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.show-me.7':
+    'Start from: the version to copy. The Default is a good start.',
+  /** Show me, beat 8 of the step "Create a variant of the document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.create-variant.show-me.8':
+    'Select Create. Studio opens the new version.',
   /** Body of the step "Find it in the list" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.find-in-list.body':
     'In the document list, group the list by variant. Documents that have this variant show under With this variant.',
@@ -2928,6 +3012,14 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'tours.getting-started-variants.step.find-in-list.where': 'The menu of the document list.',
   /** Title of the step "Find it in the list" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.find-in-list.title': 'Find it in the list',
+  /** Show me, beat 1 of the step "Find it in the list" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.find-in-list.show-me.1':
+    'Open the menu of the document list.',
+  /** Show me, beat 2 of the step "Find it in the list" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.find-in-list.show-me.2': 'Select Group by variant.',
+  /** Show me, beat 3 of the step "Find it in the list" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.find-in-list.show-me.3':
+    'Documents with this variant come first. A filled mark means the document has the variant. An outline means it shows the Default.',
   /** Body of the step "Meet variant definitions" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.meet-definitions.body':
     'A variant definition names a variant, such as a market or an audience. Open one in the Variants tool to see its details.',
@@ -2935,6 +3027,48 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'tours.getting-started-variants.step.meet-definitions.where': 'In the navbar, select Variants.',
   /** Title of the step "Meet variant definitions" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.meet-definitions.title': 'Meet variant definitions',
+  /** Show me, beat 1 of the step "Meet variant definitions" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.meet-definitions.show-me.1': 'Open the Variants tool.',
+  /** Show me, beat 2 of the step "Meet variant definitions" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.meet-definitions.show-me.2':
+    'These are your variant definitions. Each one says who a version of your content is for: an audience, a market or a locale.',
+  /** Label of a part of Studio, in beat 2 of "Show me" for the step "Meet variant definitions" */
+  'tours.getting-started-variants.step.meet-definitions.show-me.2.callout.row':
+    'A definition and its conditions',
+  /** Label of a part of Studio, in beat 2 of "Show me" for the step "Meet variant definitions" */
+  'tours.getting-started-variants.step.meet-definitions.show-me.2.callout.new':
+    'Make a new one here',
+  /** Show me, beat 3 of the step "Meet variant definitions" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.meet-definitions.show-me.3':
+    'Open a definition to see it in full.',
+  /** Show me, beat 4 of the step "Meet variant definitions" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.meet-definitions.show-me.4':
+    'The conditions say when someone sees this variant. Below them are the documents that have a version for it.',
+  /** Label of a part of Studio, in beat 4 of "Show me" for the step "Meet variant definitions" */
+  'tours.getting-started-variants.step.meet-definitions.show-me.4.callout.documents':
+    'Documents with this variant',
+  /** Label of a part of Studio, in beat 4 of "Show me" for the step "Meet variant definitions" */
+  'tours.getting-started-variants.step.meet-definitions.show-me.4.callout.actions':
+    'Edit or delete the definition',
+  /** Body of the step "Make a practice copy" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.practice-copy.body':
+    'Copy a document to try variants on, so no real content changes. You delete the copy at the end.',
+  /** Where to look for the step "Make a practice copy" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.practice-copy.where':
+    'Any document, in the menu next to Publish.',
+  /** Title of the step "Make a practice copy" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.practice-copy.title': 'Make a practice copy',
+  /** Show me, beat 1 of the step "Make a practice copy" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.practice-copy.show-me.1':
+    'Open the document you want to practise on.',
+  /** Show me, beat 2 of the step "Make a practice copy" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.practice-copy.show-me.2': 'Open the menu next to Publish.',
+  /** Show me, beat 3 of the step "Make a practice copy" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.practice-copy.show-me.3':
+    'Select Duplicate. Studio opens a copy of the document.',
+  /** Show me, beat 4 of the step "Make a practice copy" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.practice-copy.show-me.4':
+    'Start the title with “ZZ Tour”. The copy is then easy to find, and to delete at the end.',
   /** Body of the step "Publish the variant" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.publish-variant.body':
     'Select Publish. Only this variant is published. The Default does not change.',
@@ -2943,6 +3077,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
     'Publish, at the bottom of the document.',
   /** Title of the step "Publish the variant" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.publish-variant.title': 'Publish the variant',
+  /** Show me, beat 1 of the step "Publish the variant" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.publish-variant.show-me.1':
+    'Select Publish. Only this variant is published. The Default does not change.',
   /** Body of the step "Select the variant in a document" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.select-variant.body':
     'Open a document. In the document header, open the variant menu and select your variant.',
@@ -2951,12 +3088,30 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
     'The variant menu in the document header.',
   /** Title of the step "Select the variant in a document" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.select-variant.title': 'Select the variant in a document',
+  /** Show me, beat 1 of the step "Select the variant in a document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.select-variant.show-me.1': 'Open your practice document.',
+  /** Show me, beat 2 of the step "Select the variant in a document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.select-variant.show-me.2':
+    'The document header has two pickers. Variant is who sees the content. Version is when it goes live.',
+  /** Label of a part of Studio, in beat 2 of "Show me" for the step "Select the variant in a document" */
+  'tours.getting-started-variants.step.select-variant.show-me.2.callout.variant':
+    'Variant: who sees it',
+  /** Label of a part of Studio, in beat 2 of "Show me" for the step "Select the variant in a document" */
+  'tours.getting-started-variants.step.select-variant.show-me.2.callout.version':
+    'Version: when it goes live',
+  /** Show me, beat 3 of the step "Select the variant in a document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.select-variant.show-me.3': 'Open the Variant menu.',
+  /** Show me, beat 4 of the step "Select the variant in a document" in the Content Variants getting started guide */
+  'tours.getting-started-variants.step.select-variant.show-me.4':
+    'Pick the definition you made. The whole studio now shows that variant.',
   /** Title of the getting started guide for Content Variants, shown in the Tours menu and the guide panel */
   'tours.getting-started-variants.title': 'Getting started with Content Variants',
   /** Guide panel button that closes the panel and keeps the progress */
   'tours.guide.action.close': 'Close',
   /** Guide panel button that ticks a step that Studio cannot check by itself */
   'tours.guide.action.mark-done': 'Mark as done',
+  /** Button that walks the person through the current step of a guide */
+  'tours.guide.action.show-me': 'Show me',
   /** Guide panel button that skips the current step */
   'tours.guide.action.skip-step': 'Skip step',
   /** Guide panel button that clears the progress and starts the guide again */
