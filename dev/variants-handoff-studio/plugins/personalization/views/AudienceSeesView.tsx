@@ -10,7 +10,7 @@
 // How a locale fallback composes with an audience (Loyal customers · de-AT missing → Loyal customers · de-DE?) is an
 // open question on seam S-T2. This view proposes: walk the locale chain and take the first version made for that
 // locale; with none, serve what the visitor gets without a locale.
-import {Badge, Card, Flex, Select, Stack, Text} from '@sanity/ui'
+import {Badge, Card, Flex, Stack, Text} from '@sanity/ui'
 import {useEffect, useMemo, useState, useSyncExternalStore} from 'react'
 import {useClient} from 'sanity'
 
@@ -25,6 +25,7 @@ import {fallbackChain, LOCALE_DEFINITIONS_GROQ} from '../../localization/plan'
 import {
   type Column,
   DocumentCell,
+  PickerMenu,
   ToneText,
   ToolCard,
   ToolPage,
@@ -203,27 +204,33 @@ export function AudienceSeesView() {
       <ToolCard padded>
         <Stack gap={4}>
           <Flex gap={4} align="flex-end">
-            <Picker label="Audience" value={audience} onChange={setAudience}>
-              {audienceOptions.map((o) => (
-                <option key={`${o.key}:${o.value}`} value={`${o.key}:${o.value}`}>
-                  {o.value}
-                </option>
-              ))}
-            </Picker>
-            <Picker label="Market" value={market} onChange={setMarket}>
-              {marketOptions.map((o) => (
-                <option key={`${o.key}:${o.value}`} value={`${o.key}:${o.value}`}>
-                  {o.key === 'country' ? `${o.value} (country)` : o.value}
-                </option>
-              ))}
-            </Picker>
-            <Picker label="Locale" value={locale} onChange={setLocale}>
-              {(data?.locales ?? []).map((l) => (
-                <option key={l} value={l}>
-                  {l}
-                </option>
-              ))}
-            </Picker>
+            <PickerMenu
+              id="sees-audience"
+              label="Audience"
+              value={audience}
+              onChange={setAudience}
+              emptyLabel="Any"
+              options={audienceOptions.map((o) => ({value: `${o.key}:${o.value}`, title: o.value}))}
+            />
+            <PickerMenu
+              id="sees-market"
+              label="Market"
+              value={market}
+              onChange={setMarket}
+              emptyLabel="Any"
+              options={marketOptions.map((o) => ({
+                value: `${o.key}:${o.value}`,
+                title: o.key === 'country' ? `${o.value} (country)` : o.value,
+              }))}
+            />
+            <PickerMenu
+              id="sees-locale"
+              label="Locale"
+              value={locale}
+              onChange={setLocale}
+              emptyLabel="Any"
+              options={(data?.locales ?? []).map((l) => ({value: l, title: l}))}
+            />
           </Flex>
           <Flex gap={2} align="center">
             <Text muted size={1} weight="medium">
@@ -311,28 +318,5 @@ export function AudienceSeesView() {
         />
       )}
     </ToolPage>
-  )
-}
-
-function Picker(props: {
-  label: string
-  value: string
-  onChange: (value: string) => void
-  children: React.ReactNode
-}) {
-  return (
-    <Stack gap={3} flex={1}>
-      <Text muted size={1} weight="medium">
-        {props.label}
-      </Text>
-      <Select
-        fontSize={1}
-        value={props.value}
-        onChange={(e) => props.onChange(e.currentTarget.value)}
-      >
-        <option value="">Any</option>
-        {props.children}
-      </Select>
-    </Stack>
   )
 }

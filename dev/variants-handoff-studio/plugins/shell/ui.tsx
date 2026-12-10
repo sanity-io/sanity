@@ -2,8 +2,11 @@
 // draws (Variants · Product areas, page "V · Visual pass · tools on Studio Patterns 5"): a page header, bordered cards
 // with a header and a footer, and the Studio Patterns D1 tool-page table (header row, ~52px rows, cell padding that
 // lines up with the header). Only Sanity UI and its theme, so light and dark both follow the studio theme.
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Badge, type BadgeTone, Box, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {Badge, type BadgeTone, Box, Button, Card, Flex, Heading, Stack, Text} from '@sanity/ui'
+import {Menu, MenuButton, MenuItem} from '@sanity/ui/menu'
 import {type CSSProperties, type ReactNode} from 'react'
 
 const CAUTION_TEXT: CSSProperties = {color: 'var(--card-badge-caution-fg-color)'}
@@ -297,5 +300,76 @@ export function DocumentCell(props: {title: ReactNode; subtitle?: ReactNode; ico
       </Card>
       <TwoLine title={props.title} subtitle={props.subtitle} />
     </Flex>
+  )
+}
+
+export interface PickerOption {
+  value: string
+  title: string
+}
+
+/**
+ * A labelled picker on Sanity UI's MenuButton: a ghost button that opens a Menu, the chosen item ticked. Studio's own
+ * menus look like this; a native <select> opens the operating system's menu instead.
+ */
+export function PickerMenu(props: {
+  id: string
+  label: string
+  value: string
+  options: PickerOption[]
+  onChange: (value: string) => void
+  /** An empty choice at the top, e.g. "Any". */
+  emptyLabel?: string
+}) {
+  const {id, label, value, options, onChange, emptyLabel} = props
+  const current = options.find((o) => o.value === value)
+  return (
+    <Stack gap={3} flex={1}>
+      <Text muted size={1} weight="medium">
+        {label}
+      </Text>
+      <MenuButton
+        id={id}
+        button={
+          <Button
+            mode="ghost"
+            fontSize={1}
+            padding={3}
+            width="fill"
+            justify="space-between"
+            iconRight={ChevronDownIcon}
+            text={current?.title ?? emptyLabel ?? 'Choose'}
+            data-picker={id}
+          />
+        }
+        menu={
+          <Menu>
+            {emptyLabel !== undefined && (
+              <MenuItem
+                text={emptyLabel}
+                pressed={value === ''}
+                iconRight={value === '' ? CheckmarkIcon : undefined}
+                onClick={() => onChange('')}
+              />
+            )}
+            {options.map((option) => (
+              <MenuItem
+                key={option.value}
+                text={option.title}
+                pressed={option.value === value}
+                iconRight={option.value === value ? CheckmarkIcon : undefined}
+                onClick={() => onChange(option.value)}
+              />
+            ))}
+          </Menu>
+        }
+        popover={{
+          portal: true,
+          placement: 'bottom-start',
+          matchReferenceWidth: true,
+          constrainSize: true,
+        }}
+      />
+    </Stack>
   )
 }
