@@ -7,9 +7,14 @@ import {definePlugin} from 'sanity'
 import {type ToolSection, ToolShell, toolShellRouter} from '../shell/ToolShell'
 import {AudiencesView} from './views/AudiencesView'
 import {CampaignsView} from './views/CampaignsView'
+import {NeedsAttentionView} from './views/NeedsAttentionView'
 import {TestsView} from './views/TestsView'
 
 /** Personalization runs in the Enterprise workspace only (E1 and up). */
+function EnterpriseNeedsAttention() {
+  return <NeedsAttentionView workspace="enterprise" />
+}
+
 function EnterpriseCampaigns() {
   return <CampaignsView workspace="enterprise" />
 }
@@ -27,6 +32,7 @@ export const personalizationSections: ToolSection[] = [
         title: 'Needs attention',
         track: 'P-T4',
         horizon: 'Open beta',
+        component: EnterpriseNeedsAttention,
         question:
           'What needs me now? A missing version, a Default that changed, a campaign or a test that is ending.',
       },
