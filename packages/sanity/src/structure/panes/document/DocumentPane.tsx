@@ -22,7 +22,6 @@ import {structureLocaleNamespace} from '../../i18n'
 import {type DocumentPaneNode} from '../../types'
 import {ErrorPane} from '../error'
 import {LoadingPane} from '../loading'
-import {CommentsWrapper} from './comments/CommentsWrapper'
 import {useDocumentLayoutComponent} from './document-layout/useDocumentLayoutComponent'
 import {DocumentPaneProviderWrapper} from './DocumentPaneProviderWrapper'
 import {type DocumentPaneProviderProps} from './types'
@@ -180,21 +179,19 @@ function DocumentPaneInner(props: DocumentPaneProviderProps) {
         activePath={activePath}
       >
         <DiffViewDocumentLayout documentId={options.id} documentType={options.type}>
-          <CommentsWrapper documentId={options.id} documentType={options.type}>
-            <Suspense
-              fallback={
-                <LoadingPane
-                  flex={2.5}
-                  minWidth={320}
-                  paneKey={paneKey}
-                  title={t('panes.document-pane.document-not-found.loading')}
-                />
-              }
-            >
-              {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
-              <DocumentLayout documentId={options.id} documentType={options.type} />
-            </Suspense>
-          </CommentsWrapper>
+          <Suspense
+            fallback={
+              <LoadingPane
+                flex={2.5}
+                minWidth={320}
+                paneKey={paneKey}
+                title={t('panes.document-pane.document-not-found.loading')}
+              />
+            }
+          >
+            {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
+            <DocumentLayout documentId={options.id} documentType={options.type} />
+          </Suspense>
         </DiffViewDocumentLayout>
       </ReferenceInputOptionsProvider>
     </DocumentPaneProviderWrapper>
