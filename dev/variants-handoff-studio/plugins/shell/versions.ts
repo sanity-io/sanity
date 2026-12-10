@@ -20,6 +20,8 @@ export interface VersionSystem {
 export interface StoredDefinition {
   _id: string
   conditions?: Record<string, string> | {name: string; value: string}[]
+  /** The definition's dimension (variant type). A carrier is stored as type `set`. */
+  metadata?: {type?: string}
 }
 
 /** The prefix of a carrier definition's id. The rest is the set's opaque key. */
@@ -28,8 +30,15 @@ export const SET_PREFIX = 'set.'
 const pairs = (c: StoredDefinition['conditions']): [string, string][] =>
   !c ? [] : Array.isArray(c) ? c.map((x) => [x.name, x.value]) : Object.entries(c)
 
-/** True for a one-attribute definition. Carriers and other permutations are not. */
-export const isSingle = (d: StoredDefinition) => pairs(d.conditions).length === 1
+/** The variant type of a stored carrier: a set spans dimensions, so it belongs to none of them. */
+export const SET_TYPE = 'set'
+
+/**
+ * True for a definition of one dimension. With types stored, a carrier is `metadata.type === 'set'`, and a definition of
+ * one dimension may hold several conditions (Tier and Region, V1.6b). Untyped data falls back to "one condition".
+ */
+export const isSingle = (d: StoredDefinition) =>
+  d.metadata?.type ? d.metadata.type !== SET_TYPE : pairs(d.conditions).length === 1
 
 /** The definition a version references: core's array first, then the legacy single reference. */
 export const versionRef = (system: VersionSystem | undefined) =>
@@ -58,13 +67,16 @@ export function versionDefinitions(
   const singles = definitions.filter(isSingle)
   const ids: string[] = []
   const missing: VersionDefinitions['missing'] = []
-  for (const [name, value] of pairs(def.conditions)) {
-    const match = singles.find((d) => {
-      const [[n, v]] = pairs(d.conditions)
-      return n === name && v === value
-    })
-    if (match) ids.push(match._id)
-    else missing.push({name, value})
+  // Split the carrier: each part is the single definition whose conditions are all in the carrier.
+  const carrier = new Map(pairs(def.conditions))
+  const covered = new Set<string>()
+  for (const d of singles) {
+    const own = pairs(d.conditions)
+    if (own.length && own.every(([n, v]) => carrier.get(n) === v)) {
+      ids.push(d._id)
+      for (const [n] of own) covered.add(n)
+    }
   }
+  for (const [name, value] of carrier) if (!covered.has(name)) missing.push({name, value})
   return {ids: [...new Set(ids)].sort(), missing}
 }

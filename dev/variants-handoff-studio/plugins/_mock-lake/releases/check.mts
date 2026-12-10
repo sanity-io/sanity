@@ -499,11 +499,11 @@ await check('every surface line has a status; tests get end and pick-winner', ()
 
 assert.equal(isReleaseError({code: 'x'}), true)
 await check(
-  'MV1: every version key is keyOf its sorted, unique definitions; no id contains +',
+  'MV1: every version key is keyOf its sorted, unique definitions; no id contains __',
   () => {
     for (const ws of [G, E]) {
       const defs = definitionsFor(ws)
-      for (const d of defs) assert.ok(!d.id.includes('+'), d.id)
+      for (const d of defs) assert.ok(!d.id.includes('__'), d.id)
       for (const e of indexFor(ws)) {
         assert.deepEqual(e.definitions, [...new Set(e.definitions)].sort(), `${ws} ${e.lane}`)
         assert.equal(e.lane, keyOf(e.definitions))

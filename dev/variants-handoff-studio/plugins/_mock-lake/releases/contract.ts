@@ -262,9 +262,12 @@ export const defineVariant = (d: Omit<VariantDefinition, 'conditions'>): Variant
   conditions: {[d.dimension]: d.value},
 })
 
-/** The opaque version key of a definition set. Sorted ids joined with '+', `default` for none. */
+/**
+ * The opaque version key of a definition set: sorted ids joined with '__', `default` for none. The same key as the Lake
+ * carrier id minus 'set.' (seed/mv-matrix.ts keyOf; a document id takes no '+').
+ */
 export const keyOf = (definitionIds: string[]): Lane =>
-  definitionIds.length ? [...definitionIds].sort().join('+') : 'default'
+  definitionIds.length ? [...definitionIds].sort().join('__') : 'default'
 
 /** The definitions of a set, in set order. Unknown ids are skipped. */
 export const definitionsOf = (ids: string[], definitions: VariantDefinition[]) =>
