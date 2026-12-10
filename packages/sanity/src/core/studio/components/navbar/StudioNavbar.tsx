@@ -243,19 +243,27 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
             <Flex
               alignItems="center"
               className={navTools}
-              // Studio tours point at the tools' new place
-              data-tour-anchor={toolsAtStart ? 'navbar-tools' : undefined}
               justifyContent={toolsAtStart ? 'flex-start' : 'center'}
             >
               {shouldRender.tools && (
-                // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
-                <ToolMenu
-                  activeToolName={activeToolName}
-                  closeSidebar={handleCloseDrawer}
-                  context="topbar"
-                  isSidebarOpen={false}
-                  tools={tools}
-                />
+                // Sized to the tools, so a Studio tour can point at them and not the empty space
+                // after them. It may shrink, so tools that do not fit still move into the overflow
+                // menu.
+                <Flex
+                  alignItems="center"
+                  data-tour-anchor={toolsAtStart ? 'navbar-tools' : undefined}
+                  flexShrink={1}
+                  style={{minWidth: 0, maxWidth: '100%'}}
+                >
+                  {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
+                  <ToolMenu
+                    activeToolName={activeToolName}
+                    closeSidebar={handleCloseDrawer}
+                    context="topbar"
+                    isSidebarOpen={false}
+                    tools={tools}
+                  />
+                </Flex>
               )}
             </Flex>
 
