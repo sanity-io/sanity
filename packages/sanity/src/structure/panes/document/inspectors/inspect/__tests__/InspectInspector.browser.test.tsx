@@ -204,6 +204,11 @@ const BOOK_SCHEMA_TYPES = [
   }),
 ]
 
+const BOOK_WITH_TWO_REVIEWS = {
+  ...BOOK,
+  reviews: [...BOOK.reviews, {_key: 'review-2', _type: 'review', title: 'Would inspect again'}],
+}
+
 const CONNECTOR_ROOT_FRAME_STYLE = {position: 'relative'} as const
 const FORM_AND_INSPECTOR_STYLE = {display: 'flex', gap: 48} as const
 const FORM_STYLE = {width: 240}
@@ -211,14 +216,17 @@ const FORM_FIELD_STYLE = {height: 48, padding: 12}
 
 /**
  * The inspector beside what the form reports to connectors for the book: its title field and the
- * row of its review. An object or an array field reports nothing of its own.
+ * row of its first review, as if the second were scrolled out of a virtualized list. An object or
+ * an array field reports nothing of its own.
  */
 function FieldLinksHarness(props: {onOpenPath: (path: Path) => void}) {
   const {onOpenPath} = props
   const documentPane: Partial<DocumentPaneContextValue> = {
     ...DOCUMENT_PANE,
+    displayed: BOOK_WITH_TWO_REVIEWS,
     onFocus: onOpenPath,
     onPathOpen: onOpenPath,
+    value: BOOK_WITH_TWO_REVIEWS,
   }
 
   return (
@@ -340,6 +348,14 @@ describe('InspectInspector field links', () => {
 
     await hoverLine('_id')
     await expect.poll(connectorBar).toBeNull()
+
+    // The form has no row for the second review, and the first review's row is not its field
+    await hoverLine('title')
+    await expectBarAlong(leafOf(line('title')))
+    await hoverLine('1')
+    await expect.poll(connectorBar).toBeNull()
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    expect(connectorBar()).toBeNull()
 
     // An expanded line's bar runs along its whole value, and follows it when it collapses
     await hoverLine('0')
