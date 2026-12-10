@@ -44,7 +44,7 @@ export function TestsView({workspace}: {workspace: Workspace}) {
   const tests = listTests(workspace)
   const clock = now(workspace)
   const index = laneIndex(workspace)
-  // Opened from Needs attention on one test (`/tests/rButtonTest`): that row is highlighted.
+  // Opened from a link on one test (`/tests/rButtonTest`): that row is highlighted.
   const focused = useToolItem()
   const openInTool = useOpenInTool()
 
@@ -114,7 +114,7 @@ export function TestsView({workspace}: {workspace: Workspace}) {
                         </Text>
                         {release._id.split('.').pop() === focused && (
                           <Text size={0} style={{color: 'var(--card-focus-ring-color)'}}>
-                            Opened from Needs attention
+                            Opened from a link
                           </Text>
                         )}
                         {step && (
