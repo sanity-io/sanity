@@ -7,6 +7,9 @@
 // release picked, the toggle sets the base under it: Published drops Drafts from core's release stack through the
 // existing excludedPerspectives param (RL2, found by Seven 11 Dec, checked on :3340). Presets are saved in this browser for now ("Just me"); studio-wide presets need storage.
 // With variants off, GlobalPerspectiveNav keeps today's releases menu: the navbar is identical (W2.2).
+// One menu, two scopes (LOCAL-CUBE-PLAN, 11 Dec): the menu reads and writes a CubeScope. The navbar passes the global
+// scope (router sticky params); a document pane passes its own (pane params, see structure DocumentPerspectiveProvider),
+// which adds "Follow global perspective" and shows as a circle in the document header.
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
@@ -62,6 +65,36 @@ const WORDS = {
   reset: 'Reset to Drafts',
   alone: 'No version with your other picks. Picking it starts a new address.',
   nothing: 'Nothing matches',
+  paneTooltip: 'Perspective for this pane. It follows the global perspective.',
+  paneTooltipLocal: 'This pane has its own perspective. The navbar keeps the global one.',
+  follow: 'Follow global perspective',
+  paneOnly: 'This pane only. The navbar keeps the global perspective.',
+  differs: 'Differs',
+}
+
+/**
+ * Where the cube reads and writes the address. `perspective` is the raw param: null is the default (Drafts), else
+ * 'published' or a release id. `variant` is the raw variant sticky value. `excluded` is the release-stack exclusions.
+ * @internal
+ */
+export interface CubeScope {
+  kind: 'global' | 'pane'
+  perspective: string | null
+  variant: string | null
+  excluded: string[]
+  /**
+   * Picks a base or a release; clears the exclusions, as core's setPerspective does. `keepBase` keeps them: switching
+   * from one release to another keeps Drafts or Published under it.
+   */
+  setPerspective: (next: string | null, keepBase?: boolean) => void
+  setVariant: (next: string | null) => void
+  toggleExcludedDrafts: () => void
+  apply: (next: {perspective: string | null; variant: string | null}) => void
+  reset: () => void
+  /** Pane only: true when the pane holds its own address. */
+  local?: boolean
+  /** Pane only: back to the global perspective. */
+  follow?: () => void
 }
 
 type View = {kind: 'main'} | {kind: 'release'} | {kind: 'dimension'; key: string}
@@ -104,6 +137,23 @@ function CubeIcon() {
   )
 }
 
+/** The filled cube: a pane with its own perspective (F2, "filled = local"). */
+function CubeFilledIcon() {
+  const edge = {stroke: 'currentColor', strokeLinejoin: 'round' as const, strokeWidth: 1.7}
+  return (
+    <svg aria-hidden="true" fill="none" height={17} viewBox="0 0 24 24" width={17}>
+      <path
+        d="M3.5 7.25 12 12v9.5l-8.5-4.75v-9.5Z"
+        fill="currentColor"
+        fillOpacity={0.55}
+        {...edge}
+      />
+      <path d="M12 12l8.5-4.75v9.5L12 21.5V12Z" fill="currentColor" fillOpacity={0.3} {...edge} />
+      <path d="M12 2.5 20.5 7.25 12 12 3.5 7.25 12 2.5Z" fill="currentColor" {...edge} />
+    </svg>
+  )
+}
+
 function BlankIcon() {
   return <span style={{display: 'inline-block', width: 17}} />
 }
@@ -116,17 +166,64 @@ function Value(props: {children: ReactNode}) {
   )
 }
 
+/** The global scope: router sticky params, written the way core writes them. */
+function useGlobalCubeScope(): CubeScope {
+  const router = useRouter()
+  const setPerspective = useSetPerspective()
+  const {excludedPerspectives, toggleExcludedPerspective} = useExcludedPerspective()
+  const {selectedPerspectiveName} = usePerspective()
+  const variant =
+    typeof router.stickyParams.variant === 'string' && router.stickyParams.variant
+      ? router.stickyParams.variant
+      : null
+  return {
+    kind: 'global',
+    perspective:
+      selectedPerspectiveName && selectedPerspectiveName !== 'drafts'
+        ? selectedPerspectiveName
+        : null,
+    variant,
+    excluded: excludedPerspectives ?? [],
+    setPerspective: (next, keepBase) =>
+      keepBase && excludedPerspectives?.length
+        ? router.navigate({
+            stickyParams: {
+              perspective: next ?? '',
+              excludedPerspectives: excludedPerspectives.toString(),
+            },
+          })
+        : setPerspective((next ?? 'drafts') as Parameters<typeof setPerspective>[0]),
+    setVariant: (next) => router.navigate({stickyParams: {variant: next}}),
+    toggleExcludedDrafts: () => toggleExcludedPerspective('drafts'),
+    apply: (next) =>
+      router.navigate({stickyParams: {perspective: next.perspective, variant: next.variant}}),
+    reset: () =>
+      router.navigate({
+        stickyParams: {variant: null, perspective: null, excludedPerspectives: null},
+      }),
+  }
+}
+
 /** The navbar's one control for the global perspective. */
 export function PerspectiveCube() {
-  const router = useRouter()
+  return <CubeControl scope={useGlobalCubeScope()} />
+}
+
+/**
+ * The cube for any scope. The navbar renders a pill naming the address; a pane renders a circle (outline = follows,
+ * filled = its own perspective, with a "Differs" tag).
+ * @internal
+ */
+export function CubeControl({scope}: {scope: CubeScope}) {
   const workspace = useWorkspace()
-  const {selectedPerspectiveName} = usePerspective()
-  const setPerspective = useSetPerspective()
-  const {isPerspectiveExcluded, toggleExcludedPerspective} = useExcludedPerspective()
+  const selectedPerspectiveName = scope.perspective
+  const setPerspective = (next: string | null, keepBase?: boolean) =>
+    scope.setPerspective(next === 'drafts' ? null : next, keepBase)
+  const isPerspectiveExcluded = (id: string) => scope.excluded.includes(id)
   const {data: releases} = useActiveReleases()
   const {byId} = useAllVariants()
   const {columns, carriers} = useColumns()
-  const {chosen, titles} = useAppliedAddress()
+  const {chosen, titles} = useAppliedAddress(scope.variant)
   const [open, setOpen] = useState(false)
   const [view, setView] = useState<View>({kind: 'main'})
   const [query, setQuery] = useState('')
@@ -152,10 +249,8 @@ export function PerspectiveCube() {
       ? 'published'
       : 'drafts'
 
-  const stickyPerspective =
-    typeof router.stickyParams.perspective === 'string' ? router.stickyParams.perspective : null
-  const stickyVariant =
-    typeof router.stickyParams.variant === 'string' ? router.stickyParams.variant : null
+  const stickyPerspective = scope.perspective
+  const stickyVariant = scope.variant
   const activePreset = presets.find(
     (p) => p.variant === stickyVariant && p.perspective === stickyPerspective && p.variant,
   )
@@ -188,15 +283,13 @@ export function PerspectiveCube() {
     return carriers.find((c) => sameConditions(pairsOf(c), union))
   }
   const goVariant = (target: SystemVariant | null) =>
-    router.navigate({
-      stickyParams: {
-        variant: target
-          ? serializeVariantStickyParam(
-              updateVariantSelection([], getVariantType(target), target._id),
-            )
-          : null,
-      },
-    })
+    scope.setVariant(
+      target
+        ? serializeVariantStickyParam(
+            updateVariantSelection([], getVariantType(target), target._id),
+          )
+        : null,
+    )
   const pickValue = (columnKey: string, definition: SystemVariant | null) => {
     const next = {...chosen}
     if (!definition || next[columnKey] === definition._id) delete next[columnKey]
@@ -222,8 +315,7 @@ export function PerspectiveCube() {
     setPresets(next)
     writePresets(workspace.name, next)
   }
-  const applyPreset = (p: Preset) =>
-    router.navigate({stickyParams: {perspective: p.perspective, variant: p.variant}})
+  const applyPreset = (p: Preset) => scope.apply({perspective: p.perspective, variant: p.variant})
 
   // Under a release, the base is Drafts unless Drafts is excluded from core's release stack (RL2, Seven 11 Dec):
   // then Published shows through under the release's versions.
@@ -233,7 +325,7 @@ export function PerspectiveCube() {
       : 'drafts'
   const pickBase = (next: 'drafts' | 'published') => {
     if (state !== 'release') setPerspective(next)
-    else if (next !== base) toggleExcludedPerspective('drafts')
+    else if (next !== base) scope.toggleExcludedDrafts()
   }
   const stateLabel =
     state === 'release'
@@ -273,7 +365,8 @@ export function PerspectiveCube() {
       icon={pickedRelease?.id === r.id ? CheckmarkIcon : BlankIcon}
       iconRight={<Value>{r.type}</Value>}
       onClick={() => {
-        setPerspective(r.id)
+        // A release to another release keeps the base under it (Published stays Published).
+        setPerspective(r.id, state === 'release')
         setView({kind: 'main'})
       }}
       text={r.title}
@@ -314,7 +407,7 @@ export function PerspectiveCube() {
         <MenuItem
           icon={pickedRelease ? BlankIcon : CheckmarkIcon}
           onClick={() => {
-            setPerspective(base)
+            setPerspective(base === 'published' ? 'published' : null)
             setView({kind: 'main'})
           }}
           text={WORDS.noRelease}
@@ -338,6 +431,17 @@ export function PerspectiveCube() {
   } else {
     body = (
       <>
+        {scope.kind === 'pane' ? (
+          <MenuItem
+            data-cube-follow
+            icon={scope.local ? BlankIcon : CheckmarkIcon}
+            onClick={() => {
+              scope.follow?.()
+              setOpen(false)
+            }}
+            text={WORDS.follow}
+          />
+        ) : null}
         <Box paddingX={2} paddingY={1}>
           <Flex gap={1}>
             <Button
@@ -433,22 +537,21 @@ export function PerspectiveCube() {
           />
         ))}
         {stickyVariant || state !== 'drafts' ? (
-          <MenuItem
-            data-cube-reset
-            onClick={() =>
-              router.navigate({
-                stickyParams: {variant: null, perspective: null, excludedPerspectives: null},
-              })
-            }
-            text={WORDS.reset}
-          />
+          <MenuItem data-cube-reset onClick={scope.reset} text={WORDS.reset} />
+        ) : null}
+        {scope.kind === 'pane' ? (
+          <Box paddingX={3} paddingY={2}>
+            <Text muted size={0}>
+              {WORDS.paneOnly}
+            </Text>
+          </Box>
         ) : null}
       </>
     )
   }
 
   const panel = (
-    <Card data-cube-panel radius={3} style={{width: 320}}>
+    <Card data-cube-panel data-cube-scope={scope.kind} radius={3} style={{width: 320}}>
       <Box padding={2}>
         <TextInput
           autoFocus
@@ -465,6 +568,54 @@ export function PerspectiveCube() {
     </Card>
   )
 
+  const toggleOpen = () => {
+    if (!open) {
+      setView({kind: 'main'})
+      setQuery('')
+    }
+    setOpen(!open)
+  }
+
+  if (scope.kind === 'pane') {
+    return (
+      <Popover
+        content={panel}
+        open={open}
+        placement="bottom-start"
+        portal
+        referenceElement={anchor}
+      >
+        <Flex align="center" gap={1}>
+          <Card
+            data-cube-section
+            radius="full"
+            style={{display: 'inline-flex'}}
+            tone={scope.local ? 'primary' : 'default'}
+          >
+            <Button
+              ref={setAnchor}
+              data-testid="pane-perspective-cube"
+              data-cube-local={scope.local ? 'true' : 'false'}
+              icon={scope.local ? CubeFilledIcon : CubeIcon}
+              mode={scope.local ? 'default' : 'bleed'}
+              onClick={toggleOpen}
+              radius="full"
+              selected={open}
+              text={scope.local ? label : undefined}
+              tone={scope.local ? 'primary' : 'default'}
+              tooltipProps={{content: scope.local ? WORDS.paneTooltipLocal : WORDS.paneTooltip}}
+            />
+          </Card>
+          {scope.local ? (
+            <Text muted size={0} weight="medium">
+              {WORDS.differs}
+            </Text>
+          ) : null}
+        </Flex>
+      </Popover>
+    )
+  }
+
   return (
     <Popover content={panel} open={open} placement="bottom-end" portal referenceElement={anchor}>
       <Card data-cube-section radius="full" style={{display: 'inline-flex'}} tone={tone}>
@@ -474,13 +625,7 @@ export function PerspectiveCube() {
           icon={CubeIcon}
           iconRight={ChevronDownIcon}
           mode="bleed"
-          onClick={() => {
-            if (!open) {
-              setView({kind: 'main'})
-              setQuery('')
-            }
-            setOpen(!open)
-          }}
+          onClick={toggleOpen}
           radius="full"
           selected={open}
           text={label}

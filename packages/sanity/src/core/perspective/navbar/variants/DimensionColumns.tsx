@@ -142,13 +142,18 @@ export const titleOf = (v: SystemVariant) =>
   v.metadata?.title ?? v._id.replace(/^_\.variants\./, '')
 
 /** The address applied now, read back from the one sticky selection, per dimension. */
-export function useAppliedAddress(): {chosen: Record<string, string>; titles: string[]} {
+export function useAppliedAddress(variantParam?: string | null): {
+  chosen: Record<string, string>
+  titles: string[]
+} {
   const router = useRouter()
   const {byId} = useAllVariants()
   const {columns} = useColumns()
   return useMemo(() => {
-    const param =
+    // A scope may pass its own address (a pane's local variant); without one, the global sticky param.
+    const sticky =
       typeof router.stickyParams.variant === 'string' ? router.stickyParams.variant : undefined
+    const param = variantParam === undefined ? sticky : (variantParam ?? undefined)
     const first = parseVariantStickyParam(param)[0]
     const variant = first ? byId.get(`_.variants.${first.name}`) : undefined
     const chosen: Record<string, string> = {}
@@ -165,7 +170,7 @@ export function useAppliedAddress(): {chosen: Record<string, string>; titles: st
       }
     }
     return {chosen, titles}
-  }, [byId, columns, router.stickyParams.variant])
+  }, [byId, columns, router.stickyParams.variant, variantParam])
 }
 
 /**

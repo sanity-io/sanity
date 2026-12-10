@@ -51,6 +51,7 @@ import {DocumentHeaderTitle} from './DocumentHeaderTitle'
 import {DocumentPanelNavigation} from './DocumentPanelNavigation/DocumentPanelNavigation'
 import {getHeaderPresence} from './getHeaderPresence'
 import {useChipScrollPosition} from './hook/useChipScrollPosition'
+import {PaneCube} from './PaneCube'
 import {DocumentPerspectiveList} from './perspective/DocumentPerspectiveList'
 
 export interface DocumentPanelHeaderProps {
@@ -225,6 +226,12 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
           borderBottom
         >
           <Flex gap={3} paddingY={3} justifyContent="space-between" alignItems="center">
+            {beta?.variants?.enabled === true ? (
+              // TOOLING BRANCH ONLY: the pane's cube (outline = follows the navbar, filled = its own perspective).
+              <Box flexShrink={0} paddingLeft={3}>
+                <PaneCube />
+              </Box>
+            ) : null}
             {
               // Variants switch the inventory on today; checking both keeps the navigation for variants if
               // that coupling is ever removed.
