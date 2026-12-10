@@ -5,6 +5,12 @@ import {UsersIcon} from '@sanity/icons/Users'
 import {definePlugin} from 'sanity'
 
 import {type ToolSection, ToolShell, toolShellRouter} from '../shell/ToolShell'
+import {TestsView} from './views/TestsView'
+
+/** Personalization runs in the Enterprise workspace only (E1 and up). */
+function EnterpriseTests() {
+  return <TestsView workspace="enterprise" />
+}
 
 export const personalizationSections: ToolSection[] = [
   {
@@ -58,6 +64,7 @@ export const personalizationSections: ToolSection[] = [
         title: 'Tests',
         track: 'X-T1',
         horizon: 'GA · 19 Mar',
+        component: EnterpriseTests,
         question:
           'Which tests are running, their arms, and when each ends. The end date is read from the release in experiment mode.',
       },

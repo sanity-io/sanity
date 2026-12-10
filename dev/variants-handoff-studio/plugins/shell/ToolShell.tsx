@@ -41,7 +41,7 @@ export function ToolShell(props: {title: string; subtitle?: ReactNode; sections:
   return (
     <Flex height="fill">
       <Card as="nav" borderRight padding={2} style={{width: 248, flexShrink: 0, overflow: 'auto'}}>
-        <Stack gap={1} padding={2} paddingBottom={4}>
+        <Stack gap={3} padding={2} paddingBottom={4}>
           <Heading as="h1" size={1}>
             {title}
           </Heading>
