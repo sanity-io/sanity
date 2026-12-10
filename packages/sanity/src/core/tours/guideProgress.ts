@@ -139,8 +139,12 @@ export function applyGuideChecks(
   let changed = false
   for (const step of steps) {
     if (done.includes(step.id) || !step.doneWhen) continue
-    let hasStarted = !step.startedWhen || started.includes(step.id)
-    if (!hasStarted && step.startedWhen?.(ctx)) {
+    let hasStarted = started.includes(step.id)
+    // A step starts when its own start check passes. A step without one starts the first time
+    // its done check is seen not passing, so a screen that was already in the done state (the
+    // Variants tool already open, a variant left selected before Start over) does not tick it.
+    const startsNow = step.startedWhen ? step.startedWhen(ctx) : !step.doneWhen(ctx)
+    if (!hasStarted && startsNow) {
       started.push(step.id)
       startedAt[step.id] = now
       hasStarted = true
