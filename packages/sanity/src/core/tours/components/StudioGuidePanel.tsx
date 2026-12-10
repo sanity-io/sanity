@@ -27,8 +27,10 @@ import {
   summarizeGuide,
   writeGuideProgress,
 } from '../guideProgress'
+import {GuidePicture, isGuidePictureId} from '../pictures'
 import {markTourSeen} from '../seenState'
 import {type StudioGuide, type StudioGuideStep} from '../types'
+import {StudioGuideCoach} from './StudioGuideCoach'
 
 /** How often the guide runs its steps' checks while the panel is open, in milliseconds. */
 export const GUIDE_POLL_INTERVAL_MS = 1000
@@ -244,6 +246,12 @@ export function StudioGuidePanel(props: StudioGuidePanelProps) {
   const anchorRect = useStepAnchorRect(currentStep)
   const panelRef = useRef<HTMLElement | null>(null)
   const {placement, topInset} = useGuidePanelPlacement(panelRef, currentStep)
+  // The step "Show me" is walking through. The panel steps aside while it runs.
+  const [coachingStepId, setCoachingStepId] = useState<string | null>(null)
+  const coachingStep = coachingStepId
+    ? guide.steps.find((step) => step.id === coachingStepId)
+    : undefined
+  const handleCoachEnd = () => setCoachingStepId(null)
 
   // Run the checks while the panel is open. The interval stops when the panel closes.
   useEffect(() => {
@@ -301,6 +309,17 @@ export function StudioGuidePanel(props: StudioGuidePanelProps) {
     setProgress(EMPTY_GUIDE_PROGRESS)
   }
 
+  if (coachingStep) {
+    return (
+      <StudioGuideCoach
+        key={coachingStep.id}
+        onExit={handleCoachEnd}
+        onFinish={handleCoachEnd}
+        step={coachingStep}
+      />
+    )
+  }
+
   return (
     <>
       <HighlightRing rect={anchorRect} stepId={currentStep?.id} />
@@ -336,6 +355,7 @@ export function StudioGuidePanel(props: StudioGuidePanelProps) {
                   done={progress.done.includes(step.id)}
                   key={step.id}
                   onMarkDone={handleMarkDone}
+                  onShowMe={() => setCoachingStepId(step.id)}
                   onSkip={handleSkip}
                   skipped={progress.skipped.includes(step.id)}
                   step={step}
@@ -373,11 +393,13 @@ function GuideStepItem(props: {
   current: boolean
   done: boolean
   onMarkDone: () => void
+  onShowMe: () => void
   onSkip: () => void
   skipped: boolean
   step: StudioGuideStep
 }) {
-  const {current, done, onMarkDone, onSkip, skipped, step} = props
+  const {current, done, onMarkDone, onShowMe, onSkip, skipped, step} = props
+  const picture = step.picture && isGuidePictureId(step.picture) ? step.picture : null
   const {t} = useTranslation()
   const status = done ? 'done' : skipped ? 'skipped' : 'open'
   const Icon = done ? CheckmarkCircleIcon : CircleIcon
@@ -413,6 +435,11 @@ function GuideStepItem(props: {
           </Flex>
           {current ? (
             <Stack gap={3}>
+              {picture ? (
+                <Box data-testid="studio-guide-picture">
+                  <GuidePicture id={picture} />
+                </Box>
+              ) : null}
               <Text muted size={1}>
                 {t(step.body)}
               </Text>
@@ -422,6 +449,15 @@ function GuideStepItem(props: {
                 </Text>
               ) : null}
               <Flex gap={2}>
+                {step.showMe?.length ? (
+                  <Button
+                    data-testid="studio-guide-show-me"
+                    mode="default"
+                    onClick={onShowMe}
+                    text={t('tours.guide.action.show-me')}
+                    tone="primary"
+                  />
+                ) : null}
                 {step.doneWhen ? null : (
                   <Button
                     data-testid="studio-guide-mark-done"

@@ -123,10 +123,11 @@ describe('getting started with Content Variants: done checks', () => {
 })
 
 describe('getting started with Content Variants: the guide', () => {
-  it('has ten steps, two of them optional, and only the last is ticked by hand', () => {
+  it('has eleven steps, three of them optional, and only the last is ticked by hand', () => {
     const {steps} = gettingStartedVariantsGuide
-    expect(steps).toHaveLength(10)
+    expect(steps).toHaveLength(11)
     expect(steps.filter((step) => step.optional).map((step) => step.id)).toEqual([
+      'practice-copy',
       'add-to-release',
       'clean-up',
     ])

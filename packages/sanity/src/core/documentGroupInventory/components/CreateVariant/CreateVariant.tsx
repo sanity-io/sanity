@@ -143,7 +143,7 @@ export const CreateVariant: ComponentType<Props> = ({variantCreationRef, sets, d
         </VStack>
       </Header>
       <div data-testid="create-variant-form" className={createVariantForm}>
-        <div className={createVariantFormRow}>
+        <div className={createVariantFormRow} data-tour-anchor="create-variant-variant">
           <SelectVariantDefinition
             variantDefinitions={variantDefinitionOptions}
             existingVariantIds={existingVariantIds}
@@ -154,7 +154,7 @@ export const CreateVariant: ComponentType<Props> = ({variantCreationRef, sets, d
             disabled={isVariantCreationPending}
           />
         </div>
-        <div className={createVariantFormRow}>
+        <div className={createVariantFormRow} data-tour-anchor="create-variant-add-to">
           <SelectBundle
             bundles={bundleOptions}
             value={bundle}
@@ -162,7 +162,7 @@ export const CreateVariant: ComponentType<Props> = ({variantCreationRef, sets, d
             disabled={isVariantCreationPending}
           />
         </div>
-        <div className={createVariantFormRow}>
+        <div className={createVariantFormRow} data-tour-anchor="create-variant-start-from">
           <SelectBaseVersion
             sets={sets}
             releases={releases ?? NO_RELEASES}
@@ -180,6 +180,7 @@ export const CreateVariant: ComponentType<Props> = ({variantCreationRef, sets, d
             onClick={() => variantCreationRef.send({type: 'createVariant.cancel'})}
           />
           <Button
+            data-tour-anchor="create-variant-confirm"
             text={t('document-group.create-variant.confirm')}
             loading={isVariantCreationPending}
             disabled={

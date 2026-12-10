@@ -54,8 +54,39 @@ export function isCreateVariantDialogOpen(ctx: StudioGuideCheckContext): boolean
 }
 
 /** A document is open: the document header is on screen. */
-function isDocumentOpen(ctx: StudioGuideCheckContext): boolean {
+export function isDocumentOpen(ctx: StudioGuideCheckContext): boolean {
   return hasShown(ctx.document, `[${TOUR_ANCHOR_ATTRIBUTE}="document-header-navigation"]`)
+}
+
+/** The title a practice copy starts with. It is content, so it is not translated. */
+export const PRACTICE_COPY_TITLE_PREFIX = 'ZZ Tour'
+
+/**
+ * A practice copy is open: a document is open and the browser tab title, which Studio sets to the
+ * open document's title, starts with "ZZ Tour". Fairly robust; any document titled that way counts.
+ */
+export function isPracticeCopyOpen(ctx: StudioGuideCheckContext): boolean {
+  return isDocumentOpen(ctx) && ctx.document.title.trim().startsWith(PRACTICE_COPY_TITLE_PREFIX)
+}
+
+/** The Variants tool is open: the path ends in `/variants`, or a definition below it. Robust. */
+export function isOnVariantsTool(ctx: StudioGuideCheckContext): boolean {
+  return /\/variants(\/[^/;,]+)?\/?$/.test(ctx.location.pathname)
+}
+
+/** The list of variant definitions is open: the path ends in `/variants`. Robust. */
+export function isOnVariantsOverview(ctx: StudioGuideCheckContext): boolean {
+  return /\/variants\/?$/.test(ctx.location.pathname)
+}
+
+/** The new variant definition has a name: the title field of its form is not empty. Robust. */
+export function isDefinitionNamed(ctx: StudioGuideCheckContext): boolean {
+  for (const input of ctx.document.querySelectorAll<HTMLInputElement>(
+    '[data-testid="variant-form-title"] input, input[data-testid="variant-form-title"]',
+  )) {
+    if (isShown(input) && input.value.trim() !== '') return true
+  }
+  return false
 }
 
 /** The banner that says the document has no version for the selected variant is on screen. */
@@ -188,6 +219,58 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       body: 'tours.getting-started-variants.step.meet-definitions.body',
       where: 'tours.getting-started-variants.step.meet-definitions.where',
       doneWhen: isOnVariantDefinitionPage,
+      picture: 'definitions',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [{anchor: 'navbar-tool-variants'}],
+          text: 'tours.getting-started-variants.step.meet-definitions.show-me.1',
+          doneWhen: isOnVariantsTool,
+        },
+        {
+          kind: 'surface',
+          targets: [{selector: '[data-testid="variant-definitions-table"]'}],
+          text: 'tours.getting-started-variants.step.meet-definitions.show-me.2',
+          callouts: [
+            {
+              target: {
+                selector:
+                  '[data-testid="variant-definitions-table"] [data-testid="table-row"] td:first-child',
+              },
+              label: 'tours.getting-started-variants.step.meet-definitions.show-me.2.callout.row',
+            },
+            {
+              target: {anchor: 'variants-create-definition'},
+              label: 'tours.getting-started-variants.step.meet-definitions.show-me.2.callout.new',
+            },
+          ],
+        },
+        {
+          kind: 'action',
+          targets: [
+            {selector: '[data-testid="variant-definitions-table"] [data-testid="table-row"]'},
+          ],
+          text: 'tours.getting-started-variants.step.meet-definitions.show-me.3',
+          doneWhen: isOnVariantDefinitionPage,
+        },
+        {
+          kind: 'surface',
+          targets: [{selector: '[data-testid="variant-detail-targeting"]'}],
+          text: 'tours.getting-started-variants.step.meet-definitions.show-me.4',
+          callouts: [
+            {
+              target: {selector: '[data-testid="variant-documents-heading"]'},
+              label:
+                'tours.getting-started-variants.step.meet-definitions.show-me.4.callout.documents',
+            },
+            {
+              target: {selector: '[data-testid="variant-detail-actions"]'},
+              label:
+                'tours.getting-started-variants.step.meet-definitions.show-me.4.callout.actions',
+            },
+          ],
+        },
+      ],
     },
     {
       id: 'create-definition',
@@ -199,6 +282,70 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       startedWhen: isCreateVariantDialogOpen,
       doneWhen: isOnVariantDefinitionPage,
       confirmWhen: isDefinitionCreatedSinceStart,
+      picture: 'new-definition',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [{anchor: 'navbar-tool-variants'}],
+          text: 'tours.getting-started-variants.step.create-definition.show-me.1',
+          doneWhen: isOnVariantsOverview,
+        },
+        {
+          kind: 'action',
+          targets: [{anchor: 'variants-create-definition'}],
+          text: 'tours.getting-started-variants.step.create-definition.show-me.2',
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[data-testid="variant-form-title"]'}],
+          text: 'tours.getting-started-variants.step.create-definition.show-me.3',
+          doneWhen: isDefinitionNamed,
+        },
+        {
+          kind: 'surface',
+          targets: [{selector: '[data-testid="variant-form-targeting"]'}],
+          text: 'tours.getting-started-variants.step.create-definition.show-me.4',
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[data-testid="submit-variant-button"]'}],
+          text: 'tours.getting-started-variants.step.create-definition.show-me.5',
+        },
+      ],
+    },
+    {
+      id: 'practice-copy',
+      optional: true,
+      anchors: ['document-list'],
+      title: 'tours.getting-started-variants.step.practice-copy.title',
+      body: 'tours.getting-started-variants.step.practice-copy.body',
+      where: 'tours.getting-started-variants.step.practice-copy.where',
+      doneWhen: isPracticeCopyOpen,
+      picture: 'practice-copy',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [{anchor: 'document-list'}, {selector: '[data-testid="document-list-pane"]'}],
+          text: 'tours.getting-started-variants.step.practice-copy.show-me.1',
+          doneWhen: isDocumentOpen,
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[data-testid="action-menu-button"]'}],
+          text: 'tours.getting-started-variants.step.practice-copy.show-me.2',
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[data-testid="action-Duplicate"]'}],
+          text: 'tours.getting-started-variants.step.practice-copy.show-me.3',
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[data-testid="form-view"]'}],
+          text: 'tours.getting-started-variants.step.practice-copy.show-me.4',
+          doneWhen: isPracticeCopyOpen,
+        },
+      ],
     },
     {
       id: 'select-variant',
@@ -207,6 +354,41 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       body: 'tours.getting-started-variants.step.select-variant.body',
       where: 'tours.getting-started-variants.step.select-variant.where',
       doneWhen: hasVariantParam,
+      picture: 'select-variant',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [{anchor: 'document-list'}, {selector: '[data-testid="document-list-pane"]'}],
+          text: 'tours.getting-started-variants.step.select-variant.show-me.1',
+          doneWhen: isDocumentOpen,
+        },
+        {
+          kind: 'surface',
+          targets: [{anchor: 'document-header-navigation'}],
+          text: 'tours.getting-started-variants.step.select-variant.show-me.2',
+          callouts: [
+            {
+              target: {anchor: 'document-variants-menu'},
+              label: 'tours.getting-started-variants.step.select-variant.show-me.2.callout.variant',
+            },
+            {
+              target: {anchor: 'document-version-menu'},
+              label: 'tours.getting-started-variants.step.select-variant.show-me.2.callout.version',
+            },
+          ],
+        },
+        {
+          kind: 'action',
+          targets: [{anchor: 'document-variants-menu'}],
+          text: 'tours.getting-started-variants.step.select-variant.show-me.3',
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[role="menu"]'}],
+          text: 'tours.getting-started-variants.step.select-variant.show-me.4',
+          doneWhen: hasVariantParam,
+        },
+      ],
     },
     {
       id: 'create-variant',
@@ -216,6 +398,67 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       where: 'tours.getting-started-variants.step.create-variant.where',
       startedWhen: isNotInVariantBannerShown,
       doneWhen: isVariantVersionOpen,
+      picture: 'create-variant',
+      showMe: [
+        {
+          kind: 'surface',
+          targets: [{selector: '[data-testid="document-not-in-variant-banner"]'}],
+          text: 'tours.getting-started-variants.step.create-variant.show-me.1',
+        },
+        {
+          kind: 'action',
+          targets: [{anchor: 'document-group-inventory-button'}],
+          text: 'tours.getting-started-variants.step.create-variant.show-me.2',
+        },
+        {
+          kind: 'surface',
+          targets: [{selector: '[data-testid="document-group-inventory"]'}],
+          text: 'tours.getting-started-variants.step.create-variant.show-me.3',
+          callouts: [
+            {
+              target: {anchor: 'document-group-create-variant'},
+              label: 'tours.getting-started-variants.step.create-variant.show-me.3.callout.create',
+            },
+          ],
+        },
+        {
+          kind: 'action',
+          targets: [{anchor: 'document-group-create-variant'}],
+          text: 'tours.getting-started-variants.step.create-variant.show-me.4',
+        },
+        {
+          kind: 'action',
+          targets: [
+            {anchor: 'create-variant-variant'},
+            {selector: '[data-testid="create-variant-variant-menu-field"]'},
+          ],
+          text: 'tours.getting-started-variants.step.create-variant.show-me.5',
+        },
+        {
+          kind: 'action',
+          targets: [
+            {anchor: 'create-variant-add-to'},
+            {selector: '[data-testid="create-variant-target-menu-field"]'},
+          ],
+          text: 'tours.getting-started-variants.step.create-variant.show-me.6',
+        },
+        {
+          kind: 'action',
+          targets: [
+            {anchor: 'create-variant-start-from'},
+            {selector: '[data-testid="create-variant-base-menu-field"]'},
+          ],
+          text: 'tours.getting-started-variants.step.create-variant.show-me.7',
+        },
+        {
+          kind: 'action',
+          targets: [
+            {anchor: 'create-variant-confirm'},
+            {selector: '[data-testid="create-variant-confirm"]'},
+          ],
+          text: 'tours.getting-started-variants.step.create-variant.show-me.8',
+        },
+      ],
     },
     {
       id: 'change-field',
@@ -223,6 +466,25 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       body: 'tours.getting-started-variants.step.change-field.body',
       where: 'tours.getting-started-variants.step.change-field.where',
       doneWhen: isFieldMarkShown,
+      picture: 'change-field',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [{selector: '[data-testid="form-view"]'}],
+          text: 'tours.getting-started-variants.step.change-field.show-me.1',
+          doneWhen: isFieldMarkShown,
+        },
+        {
+          kind: 'surface',
+          targets: [
+            {
+              selector:
+                '[data-testid="base-variant-diff-indicator"], [data-testid="base-variant-diff-mark"]',
+            },
+          ],
+          text: 'tours.getting-started-variants.step.change-field.show-me.2',
+        },
+      ],
     },
     {
       id: 'compare-default',
@@ -231,6 +493,28 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       body: 'tours.getting-started-variants.step.compare-default.body',
       where: 'tours.getting-started-variants.step.compare-default.where',
       doneWhen: isCompareViewOpen,
+      picture: 'compare',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [{anchor: 'document-group-inventory-button'}],
+          text: 'tours.getting-started-variants.step.compare-default.show-me.1',
+        },
+        {
+          kind: 'action',
+          targets: [{anchor: 'document-compare-versions'}],
+          text: 'tours.getting-started-variants.step.compare-default.show-me.2',
+          doneWhen: isCompareViewOpen,
+        },
+        {
+          kind: 'surface',
+          targets: [
+            {selector: '[data-testid="diffView-document-panel-portal"]'},
+            {selector: '[role="dialog"]'},
+          ],
+          text: 'tours.getting-started-variants.step.compare-default.show-me.3',
+        },
+      ],
     },
     {
       id: 'find-in-list',
@@ -239,6 +523,33 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       body: 'tours.getting-started-variants.step.find-in-list.body',
       where: 'tours.getting-started-variants.step.find-in-list.where',
       doneWhen: isWithVariantSectionShown,
+      picture: 'group-list',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [
+            {
+              selector:
+                '[data-testid="document-list-pane"] [data-testid="pane-context-menu-button"]',
+            },
+          ],
+          text: 'tours.getting-started-variants.step.find-in-list.show-me.1',
+        },
+        {
+          kind: 'action',
+          targets: [
+            {selector: '[data-testid="action-groupbyvariant"]'},
+            {selector: '[role="menu"]'},
+          ],
+          text: 'tours.getting-started-variants.step.find-in-list.show-me.2',
+          doneWhen: isWithVariantSectionShown,
+        },
+        {
+          kind: 'surface',
+          targets: [{anchor: 'document-list'}, {selector: '[data-testid="document-list-pane"]'}],
+          text: 'tours.getting-started-variants.step.find-in-list.show-me.3',
+        },
+      ],
     },
     {
       id: 'publish-variant',
@@ -247,6 +558,15 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       body: 'tours.getting-started-variants.step.publish-variant.body',
       where: 'tours.getting-started-variants.step.publish-variant.where',
       doneWhen: isVariantJustPublished,
+      picture: 'publish',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [{anchor: 'document-publish-action'}],
+          text: 'tours.getting-started-variants.step.publish-variant.show-me.1',
+          doneWhen: isVariantJustPublished,
+        },
+      ],
     },
     {
       id: 'add-to-release',
@@ -257,6 +577,20 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       where: 'tours.getting-started-variants.step.add-to-release.where',
       doneWhen: isReleasePerspective,
       confirmWhen: isVariantVersionInRelease,
+      picture: 'release',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [{anchor: 'document-version-menu'}, {anchor: 'document-releases-menu'}],
+          text: 'tours.getting-started-variants.step.add-to-release.show-me.1',
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[role="menu"]'}],
+          text: 'tours.getting-started-variants.step.add-to-release.show-me.2',
+          doneWhen: isReleasePerspective,
+        },
+      ],
     },
     {
       id: 'clean-up',
@@ -264,6 +598,42 @@ export const gettingStartedVariantsGuide: StudioGuide = {
       title: 'tours.getting-started-variants.step.clean-up.title',
       body: 'tours.getting-started-variants.step.clean-up.body',
       where: 'tours.getting-started-variants.step.clean-up.where',
+      picture: 'clean-up',
+      showMe: [
+        {
+          kind: 'action',
+          targets: [{selector: '[data-testid="action-menu-button"]'}],
+          text: 'tours.getting-started-variants.step.clean-up.show-me.1',
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[role="menu"]'}],
+          text: 'tours.getting-started-variants.step.clean-up.show-me.2',
+        },
+        {
+          kind: 'action',
+          targets: [{anchor: 'navbar-tool-variants'}],
+          text: 'tours.getting-started-variants.step.clean-up.show-me.3',
+        },
+        {
+          kind: 'action',
+          targets: [
+            {selector: '[data-testid="variant-definitions-table"] [data-testid="table-row"]'},
+          ],
+          text: 'tours.getting-started-variants.step.clean-up.show-me.4',
+          doneWhen: isOnVariantDefinitionPage,
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[data-testid="variant-detail-menu-button"]'}],
+          text: 'tours.getting-started-variants.step.clean-up.show-me.5',
+        },
+        {
+          kind: 'action',
+          targets: [{selector: '[data-testid="delete-variant-menu-item"]'}],
+          text: 'tours.getting-started-variants.step.clean-up.show-me.6',
+        },
+      ],
     },
   ],
 }

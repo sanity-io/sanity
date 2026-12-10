@@ -39,6 +39,50 @@ export interface StudioGuideCheckContext {
 }
 
 /**
+ * Something on screen a "Show me" beat points at: an element marked with `data-tour-anchor`, or,
+ * for controls that already carry a stable test id or id, a CSS selector.
+ *
+ * @internal
+ */
+export type StudioGuideTarget = {anchor: string} | {selector: string}
+
+/**
+ * A labelled part of a surface, shown while a surface beat introduces it.
+ *
+ * @internal
+ */
+export interface StudioGuideCallout {
+  target: StudioGuideTarget
+  /** i18n key of the label. */
+  label: string
+}
+
+/**
+ * One beat of "Show me": Studio dims and one thing is lit, with a card that says what to do.
+ *
+ * - An `action` beat lights a control. Only the lit control takes clicks. Clicking it moves on,
+ *   unless the beat has `doneWhen`: then it moves on when that is true, for a field that needs a
+ *   value first.
+ * - A `surface` beat lights a whole area with labelled parts, to introduce it. Next moves on.
+ *
+ * While none of a beat's targets is on screen, Studio is not dimmed and the card says what to
+ * open, so the person can get there.
+ *
+ * @internal
+ */
+export interface StudioGuideBeat {
+  kind: 'action' | 'surface'
+  /** What to light, in order of preference. The first one on screen is lit. */
+  targets: StudioGuideTarget[]
+  /** i18n key of the instruction. */
+  text: string
+  /** Labelled parts, for a surface beat. */
+  callouts?: StudioGuideCallout[]
+  /** For an action beat: moves on when this is true, not on the click. */
+  doneWhen?: (ctx: StudioGuideCheckContext) => boolean
+}
+
+/**
  * What a step's dataset check gets: the URL and the screen, a client for the workspace's dataset,
  * and when the step started (an ISO time), for steps with a `startedWhen`.
  *
@@ -81,6 +125,13 @@ export interface StudioGuideStep {
    * remembers that a step started.
    */
   startedWhen?: (ctx: StudioGuideCheckContext) => boolean
+  /**
+   * The picture at the top of the step, an id from the guide pictures. Shown in the panel and on
+   * the "Show me" cards.
+   */
+  picture?: string
+  /** "Show me": the beats that walk the person through the step, in order. */
+  showMe?: StudioGuideBeat[]
   /**
    * A dataset check for a step the screen alone cannot prove: it runs only while `doneWhen` is
    * true, a few seconds apart, and the step ticks when it resolves true. For example, that the
