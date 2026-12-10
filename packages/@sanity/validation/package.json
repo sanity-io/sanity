@@ -1,6 +1,6 @@
 {
   "name": "@sanity/validation",
-  "version": "6.28.1",
+  "version": "6.28.2",
   "description": "Document validation for Sanity schemas",
   "keywords": [
     "cms",

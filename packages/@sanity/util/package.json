@@ -1,6 +1,6 @@
 {
   "name": "@sanity/util",
-  "version": "6.28.1",
+  "version": "6.28.2",
   "description": "Utilities shared across projects of Sanity",
   "keywords": [
     "cms",

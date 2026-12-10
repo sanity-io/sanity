@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [6.28.2](https://github.com/sanity-io/sanity/compare/v6.28.1...v6.28.2) (2026-12-10)
+
+### Bug Fixes
+
+* **core:** put releasing background listeners back behind a beta flag ([#17387](https://github.com/sanity-io/sanity/issues/17387)) ([e5fed3f](https://github.com/sanity-io/sanity/commit/e5fed3f49363e36097bc2ca51abe152ccb746f9a))
 ## [6.28.1](https://github.com/sanity-io/sanity/compare/v6.28.0...v6.28.1) (2026-12-09)
 
 ### Bug Fixes
