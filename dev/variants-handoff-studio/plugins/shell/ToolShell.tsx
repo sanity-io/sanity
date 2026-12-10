@@ -28,13 +28,27 @@ export interface ToolSection {
 }
 
 /** The router every tool on the shell uses: `/` (the first view) and `/:view`. */
-export const toolShellRouter = route.create('/', [route.create('/:view')])
+export const toolShellRouter = route.create('/', [route.create('/:view', [route.create('/:item')])])
+
+/** Where a tool is: its view, and optionally one item in it (a locale, a test). `/tool/:view/:item`. */
+export interface ToolLocation {
+  view?: string
+  item?: string
+}
+
+/**
+ * The item a view was opened on, e.g. `de-AT` for `/localization/preview/de-AT`. A view reads it to preselect or
+ * highlight; undefined means "no item": show the view as usual.
+ */
+export function useToolItem(): string | undefined {
+  return (useRouter().state as ToolLocation).item
+}
 
 export function ToolShell(props: {title: string; subtitle?: ReactNode; sections: ToolSection[]}) {
   const {title, subtitle, sections} = props
   // Inside a tool, the router is scoped to the tool: its state is this tool's own `{view}`.
   const router = useRouter()
-  const toolState = router.state as {view?: string}
+  const toolState = router.state as ToolLocation
   const all = sections.flatMap((section) => section.views)
   const current = all.find((view) => view.id === toolState.view) ?? all[0]
 

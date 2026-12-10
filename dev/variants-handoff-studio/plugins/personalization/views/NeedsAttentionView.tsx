@@ -79,6 +79,7 @@ function releaseItems(workspace: Workspace): Item[] {
         why: 'The test has ended and no winner is picked. Visitors see Default until you decide.',
         action: 'Pick a winner',
         view: 'tests',
+        item: release._id.split('.').pop(),
       })
     } else if (release.state === 'live' && end) {
       const days = daysBetween(clock, end.at)
@@ -91,6 +92,7 @@ function releaseItems(workspace: Workspace): Item[] {
           why: `Ends ${formatDate(end.at)}, in ${days} days. The end date is set on its release.`,
           action: 'Open test',
           view: 'tests',
+          item: release._id.split('.').pop(),
         })
     }
   }

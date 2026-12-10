@@ -21,6 +21,8 @@ export interface AttentionItem<Kind extends string = string> {
   action: string
   /** The view in this tool where the item is fixed (`router.navigate({view})`). */
   view: string
+  /** Optional: the one thing in that view to open on, e.g. a locale or a test (`/:view/:item`). */
+  item?: string
 }
 
 const TONE_ORDER: Record<AttentionTone, number> = {critical: 0, caution: 1, primary: 2}
@@ -89,7 +91,11 @@ export function AttentionList<Kind extends string>(props: {
                   fontSize={1}
                   padding={2}
                   text={item.action}
-                  onClick={() => router.navigate({view: item.view})}
+                  onClick={() =>
+                    router.navigate(
+                      item.item ? {view: item.view, item: item.item} : {view: item.view},
+                    )
+                  }
                 />
               </Flex>
             </Card>
