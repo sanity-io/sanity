@@ -12,6 +12,7 @@ import {structureTool} from 'sanity/structure'
 import {AddVariantAction} from './c4/AddVariantAction'
 import {inventoryInspector} from './c4/InventoryInspector'
 import {schemaTypesFor} from './schemas'
+import {ReviewBuildSwitch} from './shared/ReviewBuildSwitch'
 import {structure} from './structure'
 import {reviewVariantTypes} from './variantConditionsConfig'
 
@@ -188,6 +189,8 @@ function reviewWorkspace(options: {
       variantsHandoffOptions(),
     ],
     theme: primaryButtonTheme,
+    // Before and after: a strip above the navbar opens the same page in the other build (shared/ReviewBuildSwitch.tsx)
+    studio: {components: {navbar: ReviewBuildSwitch}},
     schema: {types: schemaTypesFor(options.dataset)},
     scheduledDrafts: {enabled: true},
     ...(options.releases ? {} : {releases: {enabled: false}}),
