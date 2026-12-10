@@ -161,26 +161,15 @@ export function AudienceSeesView() {
     return r
   }, [audience, market, audienceOptions, marketOptions])
 
-  // S-T2 R1 (Kim's draft, proposed): walk the locale chain first; at each locale, give the resolver ONLY the versions
-  // made for that locale, so the most specific one wins there (Loyal·de-AT, then de-AT). A plain de-AT therefore beats
-  // Loyal·de-DE: the reader's language comes before an audience preference. After the chain, versions without a
-  // locale (the source language) are served, audience first: Loyal (en-US), then Default.
+  // S-T2 R1 (decided 10 Dec, delegated): the reader's language comes first. The shared resolver walks the chain
+  // (exact locale, then Kim's fallbackChain, then the source language), so preview and production use one rule.
   function serve(group: string): Served {
     const definitions = data?.definitions ?? []
-    const base = {group, releases, definitions}
-    if (locale && data) {
-      const order = data.locales
-      const steps = [locale, ...fallbackChain(locale, order.slice(0, order.indexOf(locale)))]
-      for (const [i, step] of steps.entries()) {
-        const forStep = index.filter((e) => e.conditions.locale === step)
-        const result = servedLane({...base, index: forStep, request: {...request, locale: step}})
-        if (result.lane !== 'default')
-          return {...result, locale: {kind: i === 0 ? 'own' : 'fallback', value: step}}
-      }
-      const sourceLanguage = index.filter((e) => e.conditions.locale === undefined)
-      return {...servedLane({...base, index: sourceLanguage, request}), locale: {kind: 'none'}}
-    }
-    return servedLane({...base, index, request})
+    const order = data?.locales ?? []
+    const localeChain = locale
+      ? [locale, ...fallbackChain(locale, order.slice(0, order.indexOf(locale)))]
+      : undefined
+    return servedLane({group, releases, index, definitions, request, localeChain})
   }
 
   const titleOf = (lane: string) =>
@@ -284,13 +273,13 @@ export function AudienceSeesView() {
                         <Text muted size={1}>
                           {served.why}
                         </Text>
-                        {served.locale?.kind === 'fallback' && (
+                        {locale && served.locale?.kind === 'fallback' && (
                           <Text size={0} style={{color: 'var(--card-badge-caution-fg-color)'}}>
                             No {locale} version, so the {served.locale.value} one is served
                             (fallback).
                           </Text>
                         )}
-                        {served.locale?.kind === 'none' && served.lane !== 'default' && (
+                        {locale && served.locale?.kind === 'none' && served.lane !== 'default' && (
                           <Text muted size={0}>
                             No version for {locale} or its fallbacks: shown without a locale
                             version.
