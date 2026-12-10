@@ -161,21 +161,26 @@ export function AudienceSeesView() {
     return r
   }, [audience, market, audienceOptions, marketOptions])
 
+  // S-T2 R1 (Kim's draft, proposed): walk the locale chain first; at each locale, give the resolver ONLY the versions
+  // made for that locale, so the most specific one wins there (Loyal·de-AT, then de-AT). A plain de-AT therefore beats
+  // Loyal·de-DE: the reader's language comes before an audience preference. After the chain, versions without a
+  // locale (the source language) are served, audience first: Loyal (en-US), then Default.
   function serve(group: string): Served {
     const definitions = data?.definitions ?? []
-    const args = {group, releases, index, definitions}
+    const base = {group, releases, definitions}
     if (locale && data) {
       const order = data.locales
       const steps = [locale, ...fallbackChain(locale, order.slice(0, order.indexOf(locale)))]
       for (const [i, step] of steps.entries()) {
-        const result = servedLane({...args, request: {...request, locale: step}})
-        const def = definitions.find((d) => d.id === result.lane)
-        if (result.lane !== 'default' && def?.conditions.locale === step)
+        const forStep = index.filter((e) => e.conditions.locale === step)
+        const result = servedLane({...base, index: forStep, request: {...request, locale: step}})
+        if (result.lane !== 'default')
           return {...result, locale: {kind: i === 0 ? 'own' : 'fallback', value: step}}
       }
-      return {...servedLane({...args, request}), locale: {kind: 'none'}}
+      const sourceLanguage = index.filter((e) => e.conditions.locale === undefined)
+      return {...servedLane({...base, index: sourceLanguage, request}), locale: {kind: 'none'}}
     }
-    return servedLane({...args, request})
+    return servedLane({...base, index, request})
   }
 
   const titleOf = (lane: string) =>

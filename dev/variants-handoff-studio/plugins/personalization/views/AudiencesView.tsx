@@ -208,9 +208,14 @@ export function AudiencesView() {
                             <Text size={1} weight="medium">
                               {row.def.title ?? row.def._id}
                             </Text>
-                            {row.withLocale && (
+                            {row.withLocale ? (
                               <Text muted size={0}>
                                 with locale {row.withLocale}
+                              </Text>
+                            ) : (
+                              <Text muted size={0}>
+                                Source language only: readers in another locale get their locale
+                                first
                               </Text>
                             )}
                           </Stack>
