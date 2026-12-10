@@ -24,9 +24,16 @@ function readSide(): ReviewSide | null {
 
 export const reviewSide = readSide()
 
+// The sanity.studio address opens the studio inside the Sanity dashboard, in a frame. Moving only the frame does nothing
+// useful, so the whole tab goes to the other studio's address, which opens it in the dashboard at the same path.
 function openOtherSide(other: ReviewSide) {
   const {pathname, search, hash} = window.location
-  window.location.assign(`${SIDES[other].origin}${pathname}${search}${hash}`)
+  const url = `${SIDES[other].origin}${pathname}${search}${hash}`
+  try {
+    ;(window.top ?? window).location.href = url
+  } catch {
+    window.open(url, '_blank', 'noopener')
+  }
 }
 
 export function ReviewBuildSwitch(props: NavbarProps) {
