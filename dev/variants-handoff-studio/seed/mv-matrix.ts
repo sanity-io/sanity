@@ -222,9 +222,19 @@ export const DEFINITIONS: MatrixDefinition[] = [
 /** Same rule as the mock contract: sorted ids joined with '+'. Opaque: never split it, read `definitions` instead. */
 export const keyOf = (ids: readonly string[]): string => [...ids].sort().join('+')
 
-/** The Lake definition a version references: the one definition itself, or the set's carrier (2+ definitions). */
+/**
+ * The Lake definition a version references: the one definition itself, or the set's carrier (2+ definitions).
+ * Carrier ids join the sorted ids with `__`, not `+`: a document id only takes letters, digits, `.`, `_` and `-`.
+ * Tools never parse it: versionDefinitions (shell/versions.ts) splits a carrier by its conditions.
+ */
+export const carrierName = (ids: readonly string[]): string => `set.${[...ids].sort().join('__')}`
 export const lakeVariantId = (ids: readonly string[]): string =>
-  ids.length === 1 ? `_.variants.${ids[0]}` : `_.variants.set.${keyOf(ids)}`
+  ids.length === 1 ? `_.variants.${ids[0]}` : `_.variants.${carrierName(ids)}`
+
+/** Core's typed definitions (metadata.type, 90b1107c84): a one-attribute definition's type is its dimension. */
+export type DefinitionType = Dimension | 'set'
+/** A carrier spans dimensions, so its type is 'set': it never appears in one dimension's menu. */
+export const SET_TYPE = 'set' as const
 
 export type VersionState =
   /** Published. `release` = also a member of that release: a live or scheduled flip serves published versions. */
@@ -667,15 +677,39 @@ export const CASES: MatrixCase[] = [
 ]
 
 /** The carrier definitions the seed writes: one per distinct set of 2+ definitions in seeded cases. */
-export function carrierDefinitions(
-  plan: Plan = 'enterprise',
-): Array<{id: string; definitions: string[]}> {
+export function carrierDefinitions(plan: Plan = 'enterprise'): Array<{
+  /** Lake variant name, without `_.variants.`. */
+  id: string
+  definitions: string[]
+  title: string
+  type: typeof SET_TYPE
+  conditions: Record<string, string>
+  priority: number
+}> {
   const sets = new Map<string, string[]>()
   for (const c of CASES) {
     if (!c.seed || c.plan !== plan) continue
     for (const v of c.versions) if (v.set.length > 1) sets.set(keyOf(v.set), [...v.set].sort())
   }
-  return [...sets.entries()].map(([key, definitions]) => ({id: `set.${key}`, definitions}))
+  const byId = new Map(DEFINITIONS.map((d) => [d.id, d]))
+  // Title order follows the dimensions a reader names first: locale, market, campaign, experiment, audience.
+  const order: Dimension[] = ['locale', 'market', 'campaign', 'experiment', 'audience']
+  return [...sets.values()].map((ids) => {
+    const defs = ids.map((id) => {
+      const d = byId.get(id)
+      if (!d) throw new Error(`mv-matrix: no definition ${id}`)
+      return d
+    })
+    const sorted = [...defs].sort((a, b) => order.indexOf(a.dimension) - order.indexOf(b.dimension))
+    return {
+      id: carrierName(ids),
+      definitions: ids,
+      title: sorted.map((d) => d.title).join(' · '),
+      type: SET_TYPE,
+      conditions: Object.fromEntries(defs.map((d) => [d.dimension, d.value])),
+      priority: Math.max(...defs.map((d) => d.priority)),
+    }
+  })
 }
 
 /** Every seeded version, flattened. */

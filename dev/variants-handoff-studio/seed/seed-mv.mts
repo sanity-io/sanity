@@ -1,0 +1,194 @@
+// MV-D reseed of the Enterprise tooling dataset from seed/mv-matrix.ts (Kim, 10 Dec 2026). Additive and idempotent:
+//  1. one-attribute definitions: created when missing; metadata.type (= dimension), title and priority set when present,
+//  2. carrier definitions (`set.<ids joined by __>`, metadata.type 'set') for every seeded set of 2+ definitions,
+//  3. the matrix versions: a version that already exists is left as it is (the Winterhold demo keeps its history),
+//  4. C8: the base of each stale version is rewritten unchanged afterwards, so the version is older than its source.
+// It never deletes. The clean-up before it is a separate, confirmed step (RESEED-DELETION-LIST-enterprise.md).
+//
+// Releases: versions inside a release need that release in the Lake. They are skipped unless `--releases` is passed,
+// which creates the missing ones (rLoyalEarly, rGermanLaunch) with the mock's titles. Ask Seven first: the Releases
+// mock owns those ids.
+//
+// Run from dev/variants-handoff-studio:  node --experimental-strip-types seed/seed-mv.mts [--execute] [--releases]
+// Without --execute it only prints what it would write. The token is read from ~/.config/sanity/config.json.
+
+import {readFileSync} from 'node:fs'
+import {homedir} from 'node:os'
+import {join} from 'node:path'
+import {createClient, type SanityClient} from '@sanity/client'
+
+import {
+  carrierDefinitions,
+  definitionsFor,
+  lakeVariantId,
+  seededVersions,
+  type MatrixVersion,
+} from './mv-matrix.ts'
+
+const projectId = 'ppsg7ml5'
+const dataset = 'tooling-enterprise'
+if (dataset !== 'tooling-enterprise') throw new Error('refusing to write outside tooling-enterprise')
+
+const execute = process.argv.includes('--execute')
+const withReleases = process.argv.includes('--releases')
+
+const warn = console.warn
+console.warn = (...args: unknown[]) => {
+  if (String(args[0]).includes('experimental API version')) return
+  warn(...args)
+}
+
+const token = JSON.parse(readFileSync(join(homedir(), '.config', 'sanity', 'config.json'), 'utf8')).authToken
+if (typeof token !== 'string' || !token) throw new Error('No Sanity CLI authToken; run `sanity login`')
+const x: SanityClient = createClient({projectId, dataset, apiVersion: 'X', useCdn: false, token, perspective: 'raw'})
+
+const log = (...a: unknown[]) => console.log(execute ? '' : '[dry]', ...a)
+const errBody = (e: unknown) => {
+  const b = (e as {response?: {body?: {error?: unknown}}})?.response?.body
+  return b ? JSON.stringify(b.error ?? b) : String((e as Error)?.message ?? e)
+}
+const bare = (id: string) => id.replace(/^_\.variants\./, '')
+const act = async (action: Record<string, unknown> | Record<string, unknown>[], tag: string) => {
+  if (execute) await x.action(action as never, {tag: `tooling-enterprise.seed-mv.${tag}`})
+}
+
+/** The mock's release titles, for the releases this seed may create. */
+const RELEASES: Record<string, {title: string; releaseType: 'undecided' | 'scheduled' | 'asap'}> = {
+  rWinterGifts: {title: 'Winter gifts', releaseType: 'undecided'},
+  rLoyalEarly: {title: 'Winter gifts · early access for loyal customers', releaseType: 'undecided'},
+  rGermanLaunch: {title: 'German launch', releaseType: 'undecided'},
+}
+
+// ------------------------------------------------------------------ 1 + 2 · definitions
+async function seedDefinitions() {
+  const stored = await x.fetch<{_id: string; priority?: number; metadata?: {title?: string; type?: string}}[]>(
+    `*[_type == "system.variant"]{_id, priority, metadata}`,
+  )
+  const have = new Map(stored.map((d) => [bare(d._id), d]))
+  const wanted = [
+    ...definitionsFor('enterprise').map((d) => ({
+      id: d.id,
+      title: d.title,
+      type: d.dimension as string,
+      conditions: {[d.dimension]: d.value},
+      priority: d.priority,
+    })),
+    ...carrierDefinitions('enterprise'),
+  ]
+  let created = 0
+  let edited = 0
+  for (const d of wanted) {
+    const current = have.get(d.id)
+    if (!current) {
+      log('create definition', d.id, d.type)
+      await act(
+        {
+          actionType: 'sanity.action.variant.definition.create',
+          variantId: d.id,
+          conditions: d.conditions,
+          priority: d.priority,
+          metadata: {title: d.title, type: d.type},
+        },
+        'definition',
+      )
+      created++
+    } else if (current.metadata?.type !== d.type || current.metadata?.title !== d.title || current.priority !== d.priority) {
+      log('edit definition', d.id, `type ${current.metadata?.type ?? '(none)'} → ${d.type}`)
+      await act(
+        {
+          actionType: 'sanity.action.variant.definition.edit',
+          variantId: d.id,
+          patch: {set: {'metadata.type': d.type, 'metadata.title': d.title, priority: d.priority}},
+        },
+        'definition',
+      )
+      edited++
+    }
+  }
+  console.log(`definitions: ${wanted.length} wanted, ${created} created, ${edited} edited`)
+}
+
+// ------------------------------------------------------------------ 3 · versions
+const releaseExists = async (id: string) => Boolean(await x.fetch(`count(*[_id == $id]) > 0`, {id: `_.releases.${id}`}))
+
+async function ensureRelease(id: string) {
+  if (await releaseExists(id)) return true
+  if (!withReleases) return false
+  const meta = RELEASES[id]
+  if (!meta) throw new Error(`seed-mv: no title for release ${id}`)
+  log('create release', id, meta.title)
+  await act({actionType: 'sanity.action.release.create', releaseId: id, metadata: meta}, 'release')
+  return true
+}
+
+async function baseOf(id: string): Promise<Record<string, unknown>> {
+  const doc = await x.fetch<Record<string, unknown> | null>(`*[_id == $id][0]`, {id})
+  if (!doc) throw new Error(`seed-mv: no base document ${id}`)
+  const {_id, _rev, _createdAt, _updatedAt, _system, ...content} = doc
+  return content
+}
+
+/** Where a matrix version lives in the Lake. A published release member is published: the flip serves it. */
+const bundleOf = (v: MatrixVersion) => (v.state.kind === 'release' ? v.state.release : 'drafts')
+
+async function seedVersions() {
+  const skipped: string[] = []
+  let created = 0
+  const stale = new Set<string>()
+  for (const v of seededVersions('enterprise')) {
+    const variantId = bare(lakeVariantId(v.set))
+    const bundleId = bundleOf(v)
+    const label = `${v.case} ${v.book} ${variantId} (${v.state.kind}${'release' in v.state && v.state.release ? ` ${v.state.release}` : ''})`
+    if (v.stale) stale.add(v.book)
+    const exists = await x.fetch<number>(
+      `count(*[_system.group._ref == $book && coalesce(_system.variants[0]._ref, _system.variant._ref) == $ref
+        && coalesce(_system.bundleId, "published") in $bundles])`,
+      {
+        book: v.book,
+        ref: `_.variants.${variantId}`,
+        bundles: v.state.kind === 'published' ? ['published'] : [bundleId],
+      },
+    )
+    if (exists) {
+      log('keep', label)
+      continue
+    }
+    if (bundleId !== 'drafts' && !(await ensureRelease(bundleId))) {
+      skipped.push(`${label}: release ${bundleId} is not in the Lake (pass --releases after Seven's OK)`)
+      continue
+    }
+    const document = {...(await baseOf(v.book)), ...v.content}
+    const actions: Record<string, unknown>[] = [
+      {actionType: 'sanity.action.document.variant.create', publishedId: v.book, variantId, bundleId, document},
+    ]
+    if (v.state.kind === 'published') {
+      actions.push({actionType: 'sanity.action.document.variant.publish', publishedId: v.book, variantId, bundleId})
+    }
+    log('create', label)
+    try {
+      await act(actions, 'version')
+      created++
+    } catch (e) {
+      skipped.push(`${label}: ${errBody(e)}`)
+    }
+  }
+  console.log(`versions: ${created} created`)
+  for (const s of skipped) console.log('  skipped', s)
+  return stale
+}
+
+// ------------------------------------------------------------------ 4 · stale versions (C8)
+async function touchBases(books: Set<string>) {
+  for (const id of books) {
+    const doc = await x.fetch<Record<string, unknown> | null>(`*[_id == $id][0]`, {id})
+    if (!doc) continue
+    const {_rev, _updatedAt, _createdAt, ...rest} = doc
+    log('touch base (same content, new revision)', id, `was _rev ${String(_rev)}`)
+    if (execute) await x.createOrReplace(rest as never, {tag: 'tooling-enterprise.seed-mv.touch'})
+  }
+}
+
+await seedDefinitions()
+const stale = await seedVersions()
+await touchBases(stale)
+if (!execute) console.log('Dry run. Pass --execute to write.')
