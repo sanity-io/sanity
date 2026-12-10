@@ -642,11 +642,18 @@ export function servedLane(args: {
     )
   const best = candidates[0]
   if (!best) return {lane: 'default', why: 'No version matches this visitor, so Default is served.'}
-  const live = args.releases.find(
-    (r) =>
-      r.state === 'live' &&
-      r.membership.criteria?.dimension?.campaign === best.e.conditions.campaign,
-  )
+  // Only a live flip on this lane's campaign value explains it. A lane with no campaign (a locale or an audience
+  // version) is never "served because a release is live": undefined === undefined would match any live release.
+  const campaign = best.e.conditions.campaign
+  const live =
+    campaign === undefined
+      ? undefined
+      : args.releases.find(
+          (r) =>
+            r.state === 'live' &&
+            r.metadata.behaviour === 'flip' &&
+            r.membership.criteria?.dimension?.campaign === campaign,
+        )
   const why = live
     ? `${best.def?.title ?? best.e.lane} is served because "${live.metadata.title}" is live.`
     : `${best.def?.title ?? best.e.lane} matches ${Object.entries(best.e.conditions)

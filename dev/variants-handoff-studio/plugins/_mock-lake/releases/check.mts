@@ -64,6 +64,19 @@ check('serving: a live campaign is ambient; the composed address wins by specifi
   assert.equal(servedLane({...args, group: 'book-rail', request: {}}).lane, 'default') // its Winter gifts version is not published
 })
 
+check('why: a non-campaign lane never names a live release (a live test must not explain a locale version)', () => {
+  const args = {releases: lake.listReleases(E), index: indexFor(E), definitions: definitionsFor(E)}
+  const de = servedLane({...args, group: 'book-salt', request: {locale: 'de-DE'}})
+  assert.equal(de.lane, 'default') // its de-DE version is a draft, so nothing published matches
+  const gb = servedLane({...args, group: 'book-salt', request: {locale: 'en-GB'}})
+  assert.equal(gb.lane, 'loc-en-gb')
+  assert.doesNotMatch(gb.why, /is live/)
+  assert.match(gb.why, /locale: en-GB/)
+  const students = servedLane({...args, group: 'book-winterhold', request: {audience: 'students'}})
+  assert.equal(students.lane, 'cmp-winter-gifts') // same specificity as Students; the campaign's priority (60) beats the audience's (20)
+  assert.match(students.why, /"Winter gifts" is live/)
+})
+
 check('flip never writes Default; ending returns to Default as it is now', () => {
   assert.equal(lake.dispatch(E, {type: 'sanity.action.release.end', releaseId: 'rWinterGifts'}), undefined)
   assert.equal(lake.getRelease(E, 'rWinterGifts')!.state, 'ended')
