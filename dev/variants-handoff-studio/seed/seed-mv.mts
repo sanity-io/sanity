@@ -1,6 +1,6 @@
 // MV-D reseed of the Enterprise tooling dataset from seed/mv-matrix.ts (Kim, 10 Dec 2026). Additive and idempotent:
 //  1. one-attribute definitions: created when missing; metadata.type (= dimension), title and priority set when present,
-//  2. carrier definitions (`set.<ids joined by __>`, metadata.type 'set') for every seeded set of 2+ definitions,
+//  2. carrier definitions (`set-<ids joined by __>`, metadata.type 'set') for every seeded set of 2+ definitions,
 //  3. the matrix versions: a version that already exists is left as it is (the Winterhold demo keeps its history),
 //  4. C8: the base of each stale version is rewritten unchanged afterwards, so the version is older than its source.
 // It never deletes. The clean-up before it is a separate, confirmed step (RESEED-DELETION-LIST-enterprise.md).
