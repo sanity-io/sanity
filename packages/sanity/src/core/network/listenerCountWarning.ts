@@ -130,7 +130,10 @@ function resolveListenerLabel(
   options: ListenOptions | ResumableListenOptions | undefined,
 ): string | undefined {
   const callSite = parseCallSite(captureStack())
-  const ownerStack = React.captureOwnerStack?.() ?? null
+  let ownerStack: string | null = null
+  if (process.env.NODE_ENV !== 'production') {
+    ownerStack = React.captureOwnerStack?.() ?? null
+  }
   const owner = ownerStack ? parseOwnerName(ownerStack) : undefined
   return formatListenerLabel({callSite, owner, tag: options?.tag})
 }
