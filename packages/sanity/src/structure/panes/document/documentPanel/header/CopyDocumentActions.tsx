@@ -15,6 +15,8 @@ import {
 } from '../../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
+import {useAllReleases} from '../../../../../core/releases/store/useAllReleases'
+import {getReleaseDocumentIdFromReleaseId} from '../../../../../core/releases/util/getReleaseDocumentIdFromReleaseId'
 import {getDraftId} from '../../../../../core/util/draftUtils'
 import {getDocumentVersionVariantId} from '../../../../../core/util/getDocumentVersionVariant'
 import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
@@ -47,15 +49,24 @@ export function CopyDocumentActions() {
   const telemetry = useTelemetry()
   const {push: pushToast} = useToast()
 
+  const {map: allReleases} = useAllReleases()
+
+  // The perspective resolves only active releases, so a scheduled draft that is published,
+  // archived or not yet loaded stays a bare name; look it up among all releases instead.
+  const releaseName =
+    selectedPerspectiveName && selectedPerspectiveName !== 'published'
+      ? selectedPerspectiveName
+      : undefined
+  const selectedRelease = isReleaseDocument(selectedPerspective)
+    ? selectedPerspective
+    : releaseName && allReleases.get(getReleaseDocumentIdFromReleaseId(releaseName))
   const scheduledDraft =
-    selectedReleaseId &&
-    isReleaseDocument(selectedPerspective) &&
-    isCardinalityOneRelease(selectedPerspective)
-      ? selectedReleaseId
+    releaseName && selectedRelease && isCardinalityOneRelease(selectedRelease)
+      ? releaseName
       : undefined
 
   const contextAwareDocumentId = useMemo(() => {
-    if (selectedReleaseId) {
+    if (scheduledDraft || selectedReleaseId) {
       return siblings?.version?._id
     }
     if (selectedPerspectiveName === 'published' || schemaType?.liveEdit) {
@@ -74,7 +85,14 @@ export function CopyDocumentActions() {
     return getDocumentVersionVariantId(siblings.published)
       ? advertisedDraftId
       : getDraftId(documentId)
-  }, [documentId, schemaType?.liveEdit, selectedPerspectiveName, selectedReleaseId, siblings])
+  }, [
+    documentId,
+    scheduledDraft,
+    schemaType?.liveEdit,
+    selectedPerspectiveName,
+    selectedReleaseId,
+    siblings,
+  ])
 
   const handleCopyLink = useCallback(async () => {
     telemetry.log(DocumentURLCopied)

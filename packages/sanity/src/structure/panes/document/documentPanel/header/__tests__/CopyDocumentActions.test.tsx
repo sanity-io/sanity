@@ -10,6 +10,7 @@ import {
   activeCardinalityOneRelease,
   activeScheduledRelease,
 } from '../../../../../../core/releases/__fixtures__/release.fixture'
+import {useAllReleases} from '../../../../../../core/releases/store/useAllReleases'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useDocumentPaneInfo} from '../../../useDocumentPaneInfo'
 import {CopyDocumentActions} from '../CopyDocumentActions'
@@ -46,6 +47,24 @@ function releasePerspective(release: ReleaseDocument) {
     selectedReleaseId: release.name,
     selectedPerspective: release,
     perspectiveStack: [release.name, 'drafts'],
+  }
+}
+
+/** The perspective for a release name that is not an active release. */
+function unresolvedPerspective(releaseName: string) {
+  return {
+    ...DEFAULT_PERSPECTIVE,
+    selectedPerspectiveName: releaseName,
+    selectedPerspective: releaseName,
+    perspectiveStack: [releaseName, 'drafts'],
+  }
+}
+
+function allReleases(releases: ReleaseDocument[]) {
+  return {
+    data: releases,
+    loading: false,
+    map: new Map(releases.map((release) => [release._id, release])),
   }
 }
 
@@ -88,6 +107,9 @@ vi.mock('../../../../../../core/hooks/useTargetDocumentState', async (importOrig
   ...(await importOriginal()),
   useTargetDocumentState: vi.fn(() => readyTarget({draft: DRAFT_SIBLING})),
 }))
+vi.mock('../../../../../../core/releases/store/useAllReleases', () => ({
+  useAllReleases: vi.fn(),
+}))
 vi.mock('../../../../../../core/hooks/useStudioUrl', async (importOriginal) => ({
   ...(await importOriginal()),
   useStudioUrl: vi.fn(() => ({
@@ -113,6 +135,7 @@ vi.mock('@sanity/telemetry/react', () => ({
 const mockUsePerspective = usePerspective as Mock
 const mockUseDocumentPaneInfo = useDocumentPaneInfo as Mock
 const mockUseTargetDocumentState = useTargetDocumentState as Mock
+const mockUseAllReleases = useAllReleases as Mock
 
 let wrapper: React.ComponentType<{children: React.ReactNode}>
 
@@ -135,6 +158,7 @@ describe('CopyDocumentActions', () => {
     })
 
     mockUsePerspective.mockReturnValue(DEFAULT_PERSPECTIVE)
+    mockUseAllReleases.mockReturnValue(allReleases([]))
     mockUseDocumentPaneInfo.mockReturnValue({
       documentType: 'article',
       documentId: 'doc-123',
@@ -257,11 +281,12 @@ describe('CopyDocumentActions', () => {
       ])
     })
 
-    // A history version of a published or archived scheduled draft is still a release of
-    // cardinality one, so its link opens it as a scheduled draft.
+    // The perspective resolves only active releases, so an archived or published scheduled draft
+    // (opened by `scheduledDraft` or `historyVersion`) is selected by name alone.
     it('copies URL with scheduledDraft intent param for a scheduled draft that is no longer active', async () => {
-      mockUsePerspective.mockReturnValue(
-        releasePerspective({...activeCardinalityOneRelease, state: 'archived'}),
+      mockUsePerspective.mockReturnValue(unresolvedPerspective(SCHEDULED_DRAFT))
+      mockUseAllReleases.mockReturnValue(
+        allReleases([{...activeCardinalityOneRelease, state: 'archived'}]),
       )
       mockUseTargetDocumentState.mockReturnValue(readyTarget({version: SCHEDULED_SIBLING}))
 
@@ -271,6 +296,22 @@ describe('CopyDocumentActions', () => {
       expect(mockResolveIntentLink).toHaveBeenCalledWith(
         'edit',
         {id: 'doc-123', type: 'article', scheduledDraft: SCHEDULED_DRAFT},
+        [],
+      )
+    })
+
+    it('copies URL without release params for an unknown release name', async () => {
+      mockUsePerspective.mockReturnValue(unresolvedPerspective(SCHEDULED_DRAFT))
+      mockUseTargetDocumentState.mockReturnValue(
+        readyTarget({draft: DRAFT_SIBLING, version: SCHEDULED_SIBLING}),
+      )
+
+      render(<CopyDocumentActions />, {wrapper})
+      await clickMenuItem('copy-link-to-document')
+
+      expect(mockResolveIntentLink).toHaveBeenCalledWith(
+        'edit',
+        {id: 'doc-123', type: 'article'},
         [],
       )
     })
@@ -360,6 +401,21 @@ describe('CopyDocumentActions', () => {
     it('copies the version sibling id for a scheduled draft', async () => {
       mockUsePerspective.mockReturnValue(releasePerspective(activeCardinalityOneRelease))
       mockUseTargetDocumentState.mockReturnValue(readyTarget({version: SCHEDULED_SIBLING}))
+
+      render(<CopyDocumentActions />, {wrapper})
+      await clickMenuItem('copy-document-id')
+
+      expect(mockClipboardWriteText).toHaveBeenCalledWith(SCHEDULED_SIBLING._id)
+    })
+
+    it('copies the version sibling id for a scheduled draft that is no longer active', async () => {
+      mockUsePerspective.mockReturnValue(unresolvedPerspective(SCHEDULED_DRAFT))
+      mockUseAllReleases.mockReturnValue(
+        allReleases([{...activeCardinalityOneRelease, state: 'published'}]),
+      )
+      mockUseTargetDocumentState.mockReturnValue(
+        readyTarget({draft: DRAFT_SIBLING, version: SCHEDULED_SIBLING}),
+      )
 
       render(<CopyDocumentActions />, {wrapper})
       await clickMenuItem('copy-document-id')
