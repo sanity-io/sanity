@@ -81,10 +81,22 @@ export function padRect(rect: TourRect, padding: number): TourRect {
 /** Space between the card and what it points at, and between the card and the screen edge. */
 const COACH_GAP = 12
 
+function overlapsAny(rect: TourRect, others: TourRect[]): boolean {
+  return others.some(
+    (other) =>
+      rect.left < other.left + other.width &&
+      other.left < rect.left + rect.width &&
+      rect.top < other.top + other.height &&
+      other.top < rect.top + rect.height,
+  )
+}
+
 /**
  * Where a "Show me" card sits next to the lit rect, for a card of `card` size: below, above, to
- * the right or to the left, the first side with room. With room nowhere (a lit area that fills the
- * screen), it sits at the bottom centre, over the lit area. Kept inside the screen.
+ * the right or to the left, the first side with room that covers none of `avoid` (the labelled
+ * parts of a surface and their labels). With no such side, the first side with room; with room
+ * nowhere (a lit area that fills the screen), the bottom centre, over the lit area. Kept inside
+ * the screen.
  *
  * @internal
  */
@@ -92,6 +104,7 @@ export function getCoachCardPosition(
   lit: TourRect,
   card: {width: number; height: number},
   viewport: {width: number; height: number},
+  avoid: TourRect[] = [],
 ): {top: number; left: number} {
   const clampLeft = (value: number) =>
     Math.min(
@@ -103,18 +116,24 @@ export function getCoachCardPosition(
       Math.max(value, COACH_GAP),
       Math.max(COACH_GAP, viewport.height - card.height - COACH_GAP),
     )
+  const candidates: {top: number; left: number}[] = []
   const below = lit.top + lit.height + COACH_GAP
   if (below + card.height + COACH_GAP <= viewport.height) {
-    return {top: below, left: clampLeft(lit.left)}
+    candidates.push({top: below, left: clampLeft(lit.left)})
   }
   const above = lit.top - COACH_GAP - card.height
-  if (above >= COACH_GAP) return {top: above, left: clampLeft(lit.left)}
+  if (above >= COACH_GAP) candidates.push({top: above, left: clampLeft(lit.left)})
   const right = lit.left + lit.width + COACH_GAP
   if (right + card.width + COACH_GAP <= viewport.width) {
-    return {top: clampTop(lit.top), left: right}
+    candidates.push({top: clampTop(lit.top), left: right})
   }
   const left = lit.left - COACH_GAP - card.width
-  if (left >= COACH_GAP) return {top: clampTop(lit.top), left}
+  if (left >= COACH_GAP) candidates.push({top: clampTop(lit.top), left})
+  const clear = candidates.find(
+    (position) => !overlapsAny({...position, width: card.width, height: card.height}, avoid),
+  )
+  if (clear) return clear
+  if (candidates.length > 0) return candidates[0]
   return {
     top: viewport.height - card.height - COACH_GAP * 2,
     left: clampLeft((viewport.width - card.width) / 2),

@@ -2959,7 +2959,8 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Title of the step "Create a variant definition" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.create-definition.title': 'Create a variant definition',
   /** Show me, beat 1 of the step "Create a variant definition" in the Content Variants getting started guide */
-  'tours.getting-started-variants.step.create-definition.show-me.1': 'Open the Variants tool.',
+  'tours.getting-started-variants.step.create-definition.show-me.1':
+    'Open the Variants tool, on its list of variant definitions.',
   /** Show me, beat 2 of the step "Create a variant definition" in the Content Variants getting started guide */
   'tours.getting-started-variants.step.create-definition.show-me.2':
     'Select New variant definition.',

@@ -64,6 +64,32 @@ function toRect(element: Element): TourRect {
   return {top, left, width, height}
 }
 
+/**
+ * The box of what an element draws: its text and its icons, not its layout box. A table cell or a
+ * heading row is as wide as its column, so a label placed beside it would land far from the words
+ * it names. Falls back to the layout box when the element draws nothing measurable.
+ */
+function toContentRect(element: Element): TourRect {
+  const rects: DOMRect[] = []
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.textContent?.trim()) continue
+    const range = document.createRange()
+    range.selectNodeContents(node)
+    rects.push(...range.getClientRects())
+  }
+  for (const graphic of element.querySelectorAll('svg, img')) {
+    rects.push(graphic.getBoundingClientRect())
+  }
+  const drawn = rects.filter((rect) => rect.width > 0 && rect.height > 0)
+  if (drawn.length === 0) return toRect(element)
+  const top = Math.min(...drawn.map((rect) => rect.top))
+  const left = Math.min(...drawn.map((rect) => rect.left))
+  const bottom = Math.max(...drawn.map((rect) => rect.bottom))
+  const right = Math.max(...drawn.map((rect) => rect.right))
+  return {top, left, width: right - left, height: bottom - top}
+}
+
 function checkContext(): StudioGuideCheckContext {
   return {location: window.location, document}
 }
@@ -119,7 +145,9 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
   useEffect(() => {
     if (!beat) return undefined
     let frame = 0
-    let previous: Lit | null = null
+    // Unset until the beat's first frame, which always writes, so the previous beat's ring and
+    // blockers never stay up while this beat's target is not on screen yet
+    let previous: Lit | null | undefined
     const tick = () => {
       const element = findFirstGuideTarget(beat.targets)
       let next: Lit | null = null
@@ -127,11 +155,13 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
         const callouts: Lit['callouts'] = []
         for (const callout of beat.callouts ?? []) {
           const calloutElement = findGuideTarget(callout.target)
-          if (calloutElement) callouts.push({rect: toRect(calloutElement), label: callout.label})
+          if (calloutElement) {
+            callouts.push({rect: toContentRect(calloutElement), label: callout.label})
+          }
         }
         next = {hole: padRect(toRect(element), HOLE_PADDING), callouts}
       }
-      if (!sameLit(previous, next)) {
+      if (previous === undefined || !sameLit(previous, next)) {
         previous = next
         setLit(next)
       }
@@ -212,7 +242,12 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
 
   const card = {width: COACH_CARD_WIDTH, height: cardHeight}
   const cardPosition: CSSProperties = lit
-    ? getCoachCardPosition(lit.hole, card, viewport)
+    ? getCoachCardPosition(
+        lit.hole,
+        card,
+        viewport,
+        lit.callouts.map((callout) => padRect(callout.rect, 40)),
+      )
     : {bottom: 16, right: 16}
   const holes = lit ? [lit.hole, ...lit.callouts.map((callout) => padRect(callout.rect, 2))] : []
   const blockers = lit

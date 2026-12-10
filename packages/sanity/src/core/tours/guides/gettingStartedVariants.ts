@@ -68,6 +68,11 @@ export function isOnVariantsTool(ctx: StudioGuideCheckContext): boolean {
   return /\/variants(\/[^/;,]+)?\/?$/.test(ctx.location.pathname)
 }
 
+/** The list of variant definitions is open: the path ends in `/variants`. Robust. */
+export function isOnVariantsOverview(ctx: StudioGuideCheckContext): boolean {
+  return /\/variants\/?$/.test(ctx.location.pathname)
+}
+
 /** The new variant definition has a name: the title field of its form is not empty. Robust. */
 export function isDefinitionNamed(ctx: StudioGuideCheckContext): boolean {
   for (const input of ctx.document.querySelectorAll<HTMLInputElement>(
@@ -175,6 +180,7 @@ export const gettingStartedVariantsGuide: StudioGuide = {
           kind: 'action',
           targets: [{anchor: 'navbar-tool-variants'}],
           text: 'tours.getting-started-variants.step.meet-definitions.show-me.1',
+          doneWhen: isOnVariantsTool,
         },
         {
           kind: 'surface',
@@ -184,7 +190,7 @@ export const gettingStartedVariantsGuide: StudioGuide = {
             {
               target: {
                 selector:
-                  '[data-testid="variant-definitions-table"] [data-testid="table-row"] td:first-child > *',
+                  '[data-testid="variant-definitions-table"] [data-testid="table-row"] td:first-child',
               },
               label: 'tours.getting-started-variants.step.meet-definitions.show-me.2.callout.row',
             },
@@ -236,7 +242,7 @@ export const gettingStartedVariantsGuide: StudioGuide = {
           kind: 'action',
           targets: [{anchor: 'navbar-tool-variants'}],
           text: 'tours.getting-started-variants.step.create-definition.show-me.1',
-          doneWhen: isOnVariantsTool,
+          doneWhen: isOnVariantsOverview,
         },
         {
           kind: 'action',
