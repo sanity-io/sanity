@@ -22,6 +22,7 @@ const harness = vi.hoisted(() => ({
       ) => void)
     | undefined,
   corsOnResolved: undefined as (() => void) | undefined,
+  corsBasePath: undefined as string | undefined,
 }))
 
 vi.mock('../../../config/prepareConfig', () => ({
@@ -39,8 +40,9 @@ vi.mock('../../../config/prepareConfig', () => ({
 }))
 
 vi.mock('../CorsOriginErrorView', () => ({
-  CorsOriginErrorView: (props: {onResolved: () => void}) => {
+  CorsOriginErrorView: (props: {onResolved: () => void; basePath: string}) => {
     harness.corsOnResolved = props.onResolved
+    harness.corsBasePath = props.basePath
     return <div>cors</div>
   },
 }))
@@ -73,8 +75,12 @@ function invalidSessionError(projectId: string): ClientError {
   } as never)
 }
 
-function workspace(projectId: string, logout: () => Promise<void>): WorkspaceSummary {
-  return {projectId, auth: {logout} as AuthStore} as WorkspaceSummary
+function workspace(
+  projectId: string,
+  logout: () => Promise<void>,
+  basePath = '',
+): WorkspaceSummary {
+  return {projectId, basePath, auth: {logout} as AuthStore} as WorkspaceSummary
 }
 
 function renderProvider() {
@@ -166,6 +172,28 @@ describe('WorkspacesProvider forced logout', () => {
     })
     expect(screen.getByText('ready')).toBeInTheDocument()
     expect(logout).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('WorkspacesProvider CORS takeover', () => {
+  it('tells the CORS screen the path the studio is served under', async () => {
+    const logout = () => Promise.resolve()
+    harness.claimProjectId = undefined
+    harness.workspaces = [
+      workspace('proja', logout, '/studio/production'),
+      workspace('proja', logout, '/studio/staging'),
+    ]
+
+    renderProvider()
+    await act(async () => {
+      harness.onRequestFailure?.(
+        {type: 'cors', allowed: false, withCredentials: false},
+        {config: () => ({projectId: 'proja', dataset: 'test'})},
+      )
+    })
+
+    expect(screen.getByText('cors')).toBeInTheDocument()
+    expect(harness.corsBasePath).toBe('/studio')
   })
 })
 

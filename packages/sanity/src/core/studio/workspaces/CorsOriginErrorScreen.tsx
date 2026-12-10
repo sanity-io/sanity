@@ -7,9 +7,12 @@ import {Heading, Text, Flex, VStack, Grid, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {isProd} from '../../environment'
+import {
+  DeployStudioCommand,
+  STUDIO_REGISTRATION_DOCS_URL,
+} from '../registerStudio/DeployStudioCommand'
 
 const CORS_DOCS_URL = 'https://www.sanity.io/docs/cors'
-const STUDIO_REGISTRATION_DOCS_URL = 'https://www.sanity.io/docs/dashboard/dashboard-configure'
 
 interface CorsOriginErrorScreenProps {
   projectId?: string
@@ -27,6 +30,11 @@ interface CorsOriginErrorScreenProps {
    * "Register Studio" option that a localhost dev origin does not).
    */
   origin: string
+  /**
+   * The path the Studio is served under, such as `/studio`. Added to `origin` to make the address
+   * in the command that registers the Studio.
+   */
+  basePath?: string
   /**
    * Mirrors `/check/cors`'s `result.allowed` — whether the origin is in
    * the project's CORS allowlist.
@@ -63,10 +71,9 @@ const HelpLink = styled.a`
   }
 `
 
-// Mirror of the manage-side validation for registering a Studio host. If
-// the user's origin would be rejected by the registration form, we hide
-// the "Register Studio" option so they don't get sent to a page where the
-// form fails silently. Keep in sync with the Manage validator.
+// Origins that are offered the "Register Studio" option: a host with a
+// domain. Localhost and bare IP addresses are development origins, which
+// only need a CORS origin.
 const STUDIO_HOST_PATTERN = /^(https?:\/\/)?[\w-]+(\.[\w-]+)+([/?#].*)?$/
 const STUDIO_HOST_DENYLIST = ['127.0.0.1', '0.0.0.0']
 
@@ -94,9 +101,7 @@ function DocsHelpLink(props: DocsHelpLinkProps) {
 }
 
 function canRegisterStudioForOrigin(origin: string): boolean {
-  // The registration form takes the URL the user types in, but here we
-  // already have window.location.origin. Strip the protocol to match the
-  // denylist (which contains bare IPs).
+  // Strip the protocol to match the denylist (which contains bare IPs).
   const withoutProtocol = origin.replace(/^https?:\/\//, '')
   // Strip port for the denylist check too — "127.0.0.1:3333" should still
   // match the "127.0.0.1" denylist entry.
@@ -107,13 +112,20 @@ function canRegisterStudioForOrigin(origin: string): boolean {
 
 /** @internal */
 export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
-  const {projectId, isStaging, primaryProjectId, allowed, withCredentials, origin} = props
+  const {
+    projectId,
+    isStaging,
+    primaryProjectId,
+    allowed,
+    withCredentials,
+    origin,
+    basePath = '',
+  } = props
 
   // Show register option only if:
   //   1. the first workspace's projectId matches the CORS error's projectId
   //      (so we know the user actually owns this project), AND
-  //   2. the current origin is registerable per the Manage validator —
-  //      otherwise we'd send the user to a form they can't submit.
+  //   2. the current origin isn't a development origin (see `canRegisterStudioForOrigin`).
   const showRegisterOption =
     Boolean(primaryProjectId && projectId && primaryProjectId === projectId) &&
     canRegisterStudioForOrigin(origin)
@@ -125,13 +137,6 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
     url.searchParams.set('origin', origin)
     url.searchParams.set('credentials', '')
 
-    return url.toString()
-  }, [manageBaseUrl, origin, projectId])
-
-  const registerUrl = useMemo(() => {
-    const url = new URL(`/manage/project/${projectId}/studios`, manageBaseUrl)
-    url.searchParams.set('studio', 'add')
-    url.searchParams.set('origin', origin)
     return url.toString()
   }, [manageBaseUrl, origin, projectId])
 
@@ -228,20 +233,13 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
                         </Text>
                       )}
                       <Text size={1} muted as="div" trim={true}>
-                        Adds a CORS origin for this URL and registers the Studio so it can sync its
-                        schema and manifest with the project. Required for schema-aware search,
-                        Content Agent, and other features that read the deployed schema.
+                        Run this command from the Studio&apos;s project folder. It registers the
+                        Studio, allows this URL to reach your project, and deploys its schema.
+                        Required for schema-aware search, Content Agent, and other features that
+                        read the deployed schema.
                       </Text>
                     </Flex>
-                    <Button
-                      as="a"
-                      href={registerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      size="large"
-                      text="Register Studio"
-                      width="fill"
-                    />
+                    <DeployStudioCommand studioUrl={`${origin}${basePath}`} />
                   </Flex>
                 </Card>
               )}

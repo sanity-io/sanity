@@ -553,6 +553,15 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Title for the default ordering/SortOrder if no orderings are provided and the title field is found */
   'default-orderings.title': 'Sort by Title',
 
+  /** Toast shown when the command that registers a self-hosted studio is copied */
+  'deploy-studio-command.copied': 'Command copied',
+  /** Button that copies the command that registers a self-hosted studio */
+  'deploy-studio-command.copy': 'Copy command',
+  /** Toast shown when the command that registers a self-hosted studio fails to copy */
+  'deploy-studio-command.copy-failed': "Couldn't copy the command",
+  /** Description of the toast shown when the command that registers a self-hosted studio fails to copy */
+  'deploy-studio-command.copy-failed.description': 'Select the command and copy it yourself.',
+
   /** Menu item that opens Studio diagnostics */
   'diagnostics.menu-item': 'Diagnostics',
 
@@ -1062,6 +1071,13 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
 
   /** Text for link to register a studio */
   'help-resources.register-studio': 'Register studio',
+  /** Explains the command in the dialog that "Register studio" opens */
+  'help-resources.register-studio-dialog.description':
+    "Run this command from the studio's project folder. It registers the studio with your project, adds it to Dashboard, and deploys its schema.",
+  /** Link to the docs from the dialog that "Register studio" opens */
+  'help-resources.register-studio-dialog.learn-more': 'Learn about registering studios',
+  /** Title of the dialog that "Register studio" opens */
+  'help-resources.register-studio-dialog.title': 'Register this studio',
 
   /** Name of the sanity studio */
   'help-resources.studio': 'Sanity Studio',
