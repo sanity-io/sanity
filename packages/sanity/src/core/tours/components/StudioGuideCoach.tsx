@@ -17,7 +17,7 @@ import {
   unionRects,
 } from '../coach'
 import {GuidePicture, isGuidePictureId} from '../pictures'
-import {type StudioGuideCheckContext, type StudioGuideStep} from '../types'
+import {type StudioGuideBeat, type StudioGuideCheckContext, type StudioGuideStep} from '../types'
 
 /**
  * The dim and the click blockers sit above Studio's panes and navbar (layer 100) and below its
@@ -43,11 +43,15 @@ const COACH_CARD_HEIGHT_GUESS = 220
 
 const DIM_COLOR = 'rgba(0, 0, 0, 0.5)'
 
+const NO_BEATS: StudioGuideBeat[] = []
+
 interface Lit {
   hole: TourRect
   callouts: {rect: TourRect; label: string}[]
   /** Open menus, popovers and dialogs: the card keeps clear of them too. */
   overlays: TourRect[]
+  /** What the step's other beats point at, on screen: the card does not hide what comes next. */
+  others: TourRect[]
 }
 
 function sameRect(a: TourRect, b: TourRect): boolean {
@@ -58,7 +62,8 @@ function sameLit(a: Lit | null, b: Lit | null): boolean {
   if (a === b) return true
   if (!a || !b) return false
   if (!sameRect(a.hole, b.hole) || a.callouts.length !== b.callouts.length) return false
-  if (a.overlays.length !== b.overlays.length) return false
+  if (a.overlays.length !== b.overlays.length || a.others.length !== b.others.length) return false
+  if (!a.others.every((rect, index) => sameRect(rect, b.others[index]))) return false
   if (!a.overlays.every((rect, index) => sameRect(rect, b.overlays[index]))) return false
   return a.callouts.every(
     (callout, index) =>
@@ -147,7 +152,7 @@ export interface StudioGuideCoachProps {
  */
 export function StudioGuideCoach(props: StudioGuideCoachProps) {
   const {step, onExit, onFinish} = props
-  const beats = step.showMe ?? []
+  const beats = step.showMe ?? NO_BEATS
   const {t} = useTranslation()
   const titleId = useId()
   const [index, setIndex] = useState(0)
@@ -189,7 +194,13 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
           beat.kind === 'surface' && callouts.length > 0
             ? unionRects([toRect(element), ...callouts.map((callout) => callout.rect)])
             : toRect(element)
-        next = {hole: padRect(area, HOLE_PADDING), callouts, overlays: findOpenOverlays()}
+        const others: TourRect[] = []
+        for (const other of beats) {
+          if (other === beat) continue
+          const otherElement = findFirstGuideTarget(other.targets)
+          if (otherElement && otherElement !== element) others.push(toRect(otherElement))
+        }
+        next = {hole: padRect(area, HOLE_PADDING), callouts, overlays: findOpenOverlays(), others}
       }
       if (previous === undefined || !sameLit(previous, next)) {
         previous = next
@@ -206,7 +217,7 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [beat])
+  }, [beat, beats])
 
   // The step is done, maybe in another way than the beats show. "Show me" moves on to the next
   // surface it still has to introduce, or ends when there is none. Only a change counts, so a step
@@ -282,6 +293,7 @@ export function StudioGuideCoach(props: StudioGuideCoachProps) {
     ? getCoachCardPosition(lit.hole, card, viewport, [
         ...lit.callouts.map((callout) => padRect(callout.rect, 40)),
         ...lit.overlays,
+        ...lit.others,
       ])
     : {bottom: 16, right: 16}
   const holes = lit ? [lit.hole, ...lit.callouts.map((callout) => padRect(callout.rect, 2))] : []
