@@ -208,6 +208,43 @@ describe('ConnectorsOverlay', () => {
     expect(overlay.querySelector('path')).not.toBeNull()
   })
 
+  it('does not draw a connector to an element that has left the page', async () => {
+    const TestProvider = await createTestProvider()
+    const detachedElement = document.createElement('div')
+
+    function DetachedChange() {
+      const getSnapshot = useCallback(
+        () => ({
+          element: detachedElement,
+          path: ['title'],
+          isChanged: true,
+          hasFocus: false,
+          hasHover: true,
+          hasRevertHover: false,
+          zIndex: 1,
+        }),
+        [],
+      )
+      useChangeIndicatorsReporter('change-title', getSnapshot)
+      return null
+    }
+
+    render(
+      <ChangeConnectorRoot isReviewChangesOpen onOpenReviewChanges={() => {}} onSetFocus={() => {}}>
+        <ChangeIndicator hasFocus={false} isChanged={false} path={['title']}>
+          <div>field</div>
+        </ChangeIndicator>
+        <DetachedChange />
+      </ChangeConnectorRoot>,
+      {wrapper: TestProvider},
+    )
+
+    const overlay = screen.getByTestId('change-connectors-overlay')
+
+    await waitForOverlayToSettle()
+    expect(overlay.querySelector('path')).toBeNull()
+  })
+
   it('draws a connector when hovering a diff whose form field is registered at a deeper path', async () => {
     // Image and file inputs register their change indicator at `<field>.asset` while the
     // changes panel registers the diff at `<field>`.

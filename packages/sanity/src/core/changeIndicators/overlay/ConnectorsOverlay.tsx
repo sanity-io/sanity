@@ -116,8 +116,9 @@ function getConnectors(
       return {field: {id, ...field}, change: {id, ...change}}
     })
     .filter(
+      // An element can leave the page before its reporter stops reporting it
       (value): value is NonNullable<typeof value> =>
-        Boolean(value?.field.element) && Boolean(value?.change.element),
+        Boolean(value?.field.element?.isConnected) && Boolean(value?.change.element?.isConnected),
     )
     .map(({field, change}) => ({
       hasHover: field.hasHover || change.hasHover,
@@ -203,6 +204,18 @@ export function ConnectorsOverlay(props: ConnectorsOverlayProps) {
     }
     return mostSpecific
   }, [connectors])
+
+  // The ends of a connector can change size while the root keeps its own and nothing scrolls,
+  // like a line of the inspect inspector that expands
+  const fieldElement = visibleConnector?.field.element
+  const changeElement = visibleConnector?.change.element
+  useEffect(() => {
+    if (!fieldElement || !changeElement) return undefined
+    const observer = new ResizeObserver(() => scheduleUpdate())
+    observer.observe(fieldElement)
+    observer.observe(changeElement)
+    return () => observer.disconnect()
+  }, [fieldElement, changeElement])
 
   return (
     <SvgWrapper
