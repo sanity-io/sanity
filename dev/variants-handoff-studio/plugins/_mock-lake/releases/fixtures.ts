@@ -308,7 +308,11 @@ function campaignsAndTests(ws: Workspace): Release[] {
     membership: {
       explicit: [],
       criteria: {dimension: {campaign: 'winter-gifts'}},
-      frozen: [0, 5, 8, 9].map((i) => ({group: BOOKS[i][0], lane: 'cmp-winter-gifts'})),
+      frozen: [
+        ...[0, 5, 8, 9].map((i) => ({group: BOOKS[i][0], lane: 'cmp-winter-gifts'})),
+        // A composed version matches the campaign too ("every variant that has the value"), on Enterprise only.
+        ...(ws === 'enterprise' ? [{group: BOOKS[0][0], lane: 'cmp-winter-gifts--aud-loyal'}] : []),
+      ],
     },
     log: [
       {

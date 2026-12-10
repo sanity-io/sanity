@@ -940,6 +940,9 @@ export function apply(
       }
       const bad = checkWindow(metadata)
       if (bad) return {code: 'windowInvalid', releaseId: r._id, hint: bad}
+      // Run again keeps the members frozen at the first Schedule (unschedule to change them), and checks the gates again.
+      const blocking = evaluateGates(r, w.index).filter((g) => g.result === 'blocks')
+      if (blocking.length) return {code: 'gatesBlock', releaseId: r._id, failing: blocking}
       const again: Release = {
         ...r,
         metadata,
