@@ -1,0 +1,384 @@
+import {Box, Card, Flex, Stack, Text} from '@sanity/ui'
+import {type CSSProperties, type SyntheticEvent, useEffect, useId, useRef, useState} from 'react'
+import {createPortal} from 'react-dom'
+
+import {Button} from '../../../ui-components/button/Button'
+import {useTranslation} from '../../i18n/hooks/useTranslation'
+import {type TourRect} from '../cardPosition'
+import {
+  findFirstGuideTarget,
+  findGuideTarget,
+  getBlockerRects,
+  getCoachCardPosition,
+  padRect,
+} from '../coach'
+import {GuidePicture, isGuidePictureId} from '../pictures'
+import {type StudioGuideCheckContext, type StudioGuideStep} from '../types'
+
+/**
+ * The dim and the click blockers sit above Studio's panes and navbar (layer 100) but below its
+ * menus, popovers and dialogs (layers from about 600 up), so a menu or dialog the lit control
+ * opens comes up above the dim and stays usable.
+ */
+const COACH_DIM_Z_INDEX = 1000
+
+/** The ring, the callout labels and the card sit above everything, dialogs included. */
+const COACH_Z_INDEX = 100_000
+
+/** Room around the lit element, in pixels. */
+const HOLE_PADDING = 6
+
+/** How often the coach checks whether a beat or the step is done, in milliseconds. */
+const CHECK_INTERVAL_MS = 250
+
+const COACH_CARD_WIDTH = 320
+
+/** Used to place the card before it has been measured. */
+const COACH_CARD_HEIGHT_GUESS = 220
+
+const DIM_COLOR = 'rgba(0, 0, 0, 0.5)'
+
+interface Lit {
+  hole: TourRect
+  callouts: {rect: TourRect; label: string}[]
+}
+
+function sameRect(a: TourRect, b: TourRect): boolean {
+  return a.top === b.top && a.left === b.left && a.width === b.width && a.height === b.height
+}
+
+function sameLit(a: Lit | null, b: Lit | null): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  if (!sameRect(a.hole, b.hole) || a.callouts.length !== b.callouts.length) return false
+  return a.callouts.every(
+    (callout, index) =>
+      callout.label === b.callouts[index].label && sameRect(callout.rect, b.callouts[index].rect),
+  )
+}
+
+function toRect(element: Element): TourRect {
+  const {top, left, width, height} = element.getBoundingClientRect()
+  return {top, left, width, height}
+}
+
+function checkContext(): StudioGuideCheckContext {
+  return {location: window.location, document}
+}
+
+/** Swallows a pointer event on a blocker, so nothing under it, and no open menu, sees it. */
+function swallow(event: SyntheticEvent) {
+  event.preventDefault()
+  event.stopPropagation()
+}
+
+/** @internal */
+export interface StudioGuideCoachProps {
+  step: StudioGuideStep
+  /** Called when the person leaves "Show me" before the end. */
+  onExit: () => void
+  /** Called when the step is done, or the last beat is. */
+  onFinish: () => void
+}
+
+/**
+ * "Show me" for one guide step. It dims Studio and lights one thing at a time, with a card that
+ * says what to do. On an action beat only the lit control takes clicks, and clicking it moves on.
+ * On a surface beat the whole area and its labelled parts are lit, and Next moves on. While the
+ * beat's target is not on screen (a menu still opening, a pane not open yet), nothing is dimmed or
+ * blocked and the card says what to do, so the person can get there.
+ *
+ * It ends when the step's own check turns true, or after the last beat.
+ *
+ * @internal
+ */
+export function StudioGuideCoach(props: StudioGuideCoachProps) {
+  const {step, onExit, onFinish} = props
+  const beats = step.showMe ?? []
+  const {t} = useTranslation()
+  const titleId = useId()
+  const [index, setIndex] = useState(0)
+  const [lit, setLit] = useState<Lit | null>(null)
+  const [viewport, setViewport] = useState(() => ({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  }))
+  const cardRef = useRef<HTMLDivElement | null>(null)
+  const [cardHeight, setCardHeight] = useState(COACH_CARD_HEIGHT_GUESS)
+  const beat = beats[index]
+  const isLast = index >= beats.length - 1
+
+  const advance = () => {
+    if (isLast) onFinish()
+    else setIndex((current) => current + 1)
+  }
+
+  // Follow the beat's target and callouts, once a frame. State changes only when they move.
+  useEffect(() => {
+    if (!beat) return undefined
+    let frame = 0
+    let previous: Lit | null = null
+    const tick = () => {
+      const element = findFirstGuideTarget(beat.targets)
+      let next: Lit | null = null
+      if (element) {
+        const callouts: Lit['callouts'] = []
+        for (const callout of beat.callouts ?? []) {
+          const calloutElement = findGuideTarget(callout.target)
+          if (calloutElement) callouts.push({rect: toRect(calloutElement), label: callout.label})
+        }
+        next = {hole: padRect(toRect(element), HOLE_PADDING), callouts}
+      }
+      if (!sameLit(previous, next)) {
+        previous = next
+        setLit(next)
+      }
+      const width = window.innerWidth
+      const height = window.innerHeight
+      setViewport((current) =>
+        current.width === width && current.height === height ? current : {width, height},
+      )
+      const measured = cardRef.current?.getBoundingClientRect().height
+      if (measured) setCardHeight((current) => (current === measured ? current : measured))
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [beat])
+
+  // The step is done: "Show me" has nothing left to show. Only a change counts, so a step that
+  // was already done when "Show me" started still shows its beats.
+  const doneAtStart = useRef<boolean | null>(null)
+  useEffect(() => {
+    const isDone = () => Boolean(step.doneWhen?.(checkContext()))
+    if (doneAtStart.current === null) doneAtStart.current = isDone()
+    const timer = setInterval(() => {
+      if (!doneAtStart.current && isDone()) onFinish()
+    }, CHECK_INTERVAL_MS)
+    return () => clearInterval(timer)
+  }, [onFinish, step])
+
+  // An action beat with its own check moves on when the check turns true
+  useEffect(() => {
+    if (beat?.kind !== 'action' || !beat.doneWhen) return undefined
+    const doneWhen = beat.doneWhen
+    const timer = setInterval(() => {
+      if (doneWhen(checkContext())) {
+        if (index >= beats.length - 1) onFinish()
+        else setIndex(index + 1)
+      }
+    }, CHECK_INTERVAL_MS)
+    return () => clearInterval(timer)
+  }, [beat, beats.length, index, onFinish])
+
+  // An action beat without its own check moves on when the person clicks the lit control. The
+  // listener runs after Studio has handled the click, so the control does its job first.
+  useEffect(() => {
+    if (beat?.kind !== 'action' || beat.doneWhen) return undefined
+    const targets = beat.targets
+    const handleClick = (event: MouseEvent) => {
+      const element = findFirstGuideTarget(targets)
+      if (element && event.target instanceof Node && element.contains(event.target)) {
+        if (index >= beats.length - 1) onFinish()
+        else setIndex(index + 1)
+      }
+    }
+    document.addEventListener('click', handleClick)
+    return () => document.removeEventListener('click', handleClick)
+  }, [beat, beats.length, index, onFinish])
+
+  // Escape leaves "Show me", before an open menu or dialog under it sees the key
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.stopPropagation()
+      onExit()
+    }
+    window.addEventListener('keydown', handleKeyDown, true)
+    return () => window.removeEventListener('keydown', handleKeyDown, true)
+  }, [onExit])
+
+  if (!beat) return null
+
+  const card = {width: COACH_CARD_WIDTH, height: cardHeight}
+  const cardPosition: CSSProperties = lit
+    ? getCoachCardPosition(lit.hole, card, viewport)
+    : {bottom: 16, right: 16}
+  const holes = lit ? [lit.hole, ...lit.callouts.map((callout) => padRect(callout.rect, 2))] : []
+  const blockers = lit
+    ? beat.kind === 'surface'
+      ? [{top: 0, left: 0, width: viewport.width, height: viewport.height}]
+      : getBlockerRects(lit.hole, viewport)
+    : []
+  const picture = step.picture && isGuidePictureId(step.picture) ? step.picture : null
+
+  return createPortal(
+    <div
+      data-beat-index={index}
+      data-beat-kind={beat.kind}
+      data-lit={lit ? 'true' : 'false'}
+      data-step-id={step.id}
+      data-testid="studio-guide-coach"
+    >
+      {lit ? (
+        <svg
+          aria-hidden="true"
+          data-testid="studio-guide-coach-dim"
+          height={viewport.height}
+          style={{position: 'fixed', inset: 0, zIndex: COACH_DIM_Z_INDEX, pointerEvents: 'none'}}
+          width={viewport.width}
+        >
+          <defs>
+            <mask id={`${titleId}-mask`}>
+              <rect fill="white" height={viewport.height} width={viewport.width} x={0} y={0} />
+              {holes.map((hole, holeIndex) => (
+                <rect
+                  fill="black"
+                  height={hole.height}
+                  key={holeIndex}
+                  rx={6}
+                  width={hole.width}
+                  x={hole.left}
+                  y={hole.top}
+                />
+              ))}
+            </mask>
+          </defs>
+          <rect
+            fill={DIM_COLOR}
+            height={viewport.height}
+            mask={`url(#${titleId}-mask)`}
+            width={viewport.width}
+            x={0}
+            y={0}
+          />
+        </svg>
+      ) : null}
+      {lit ? (
+        <div
+          aria-hidden="true"
+          data-testid="studio-guide-coach-ring"
+          style={{
+            position: 'fixed',
+            top: lit.hole.top,
+            left: lit.hole.left,
+            width: lit.hole.width,
+            height: lit.hole.height,
+            borderRadius: 6,
+            boxShadow: '0 0 0 2px var(--card-focus-ring-color, #2276fc)',
+            pointerEvents: 'none',
+            zIndex: COACH_Z_INDEX,
+          }}
+        />
+      ) : null}
+      {blockers.map((rect, blockerIndex) => (
+        <div
+          aria-hidden="true"
+          data-testid="studio-guide-coach-blocker"
+          key={blockerIndex}
+          onClick={swallow}
+          onMouseDown={swallow}
+          onPointerDown={swallow}
+          style={{
+            position: 'fixed',
+            top: rect.top,
+            left: rect.left,
+            width: rect.width,
+            height: rect.height,
+            zIndex: COACH_DIM_Z_INDEX,
+          }}
+        />
+      ))}
+      {lit?.callouts.map((callout, calloutIndex) => (
+        <Card
+          data-testid="studio-guide-coach-callout"
+          key={calloutIndex}
+          padding={2}
+          radius={2}
+          shadow={2}
+          style={{
+            position: 'fixed',
+            top: Math.min(callout.rect.top + callout.rect.height + 6, viewport.height - 32),
+            left: Math.max(8, callout.rect.left),
+            zIndex: COACH_Z_INDEX + 1,
+            pointerEvents: 'none',
+          }}
+          tone="primary"
+        >
+          <Text size={1} weight="medium">
+            {t(callout.label)}
+          </Text>
+        </Card>
+      ))}
+      <Card
+        aria-labelledby={titleId}
+        aria-live="polite"
+        data-testid="studio-guide-coach-card"
+        padding={4}
+        radius={3}
+        ref={cardRef}
+        role="region"
+        shadow={3}
+        style={{
+          position: 'fixed',
+          width: COACH_CARD_WIDTH,
+          maxWidth: 'calc(100vw - 24px)',
+          zIndex: COACH_Z_INDEX + 2,
+          ...cardPosition,
+        }}
+      >
+        <Stack gap={4}>
+          {picture && (index === 0 || beat.kind === 'surface') ? (
+            <Box data-testid="studio-guide-coach-picture">
+              <GuidePicture id={picture} />
+            </Box>
+          ) : null}
+          <Stack gap={3}>
+            <Text id={titleId} muted size={0} weight="medium">
+              {t(step.title)}
+            </Text>
+            <Text data-testid="studio-guide-coach-text" size={1}>
+              {t(beat.text)}
+            </Text>
+            {lit ? null : (
+              <Text data-testid="studio-guide-coach-waiting" muted size={1}>
+                {t('tours.coach.waiting')}
+              </Text>
+            )}
+          </Stack>
+          <Flex align="center" gap={2}>
+            <Box flex={1}>
+              <Text muted size={0}>
+                {t('tours.coach.beat-count', {current: index + 1, total: beats.length})}
+              </Text>
+            </Box>
+            <Button
+              data-testid="studio-guide-coach-exit"
+              mode="bleed"
+              onClick={onExit}
+              text={t('tours.coach.action.exit')}
+            />
+            {index > 0 ? (
+              <Button
+                data-testid="studio-guide-coach-back"
+                mode="ghost"
+                onClick={() => setIndex(index - 1)}
+                text={t('tours.coach.action.back')}
+              />
+            ) : null}
+            {beat.kind === 'surface' ? (
+              <Button
+                data-testid="studio-guide-coach-next"
+                mode="default"
+                onClick={advance}
+                text={isLast ? t('tours.coach.action.done') : t('tours.coach.action.next')}
+                tone="primary"
+              />
+            ) : null}
+          </Flex>
+        </Stack>
+      </Card>
+    </div>,
+    document.body,
+  )
+}
