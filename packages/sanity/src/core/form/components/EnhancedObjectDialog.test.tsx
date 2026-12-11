@@ -25,10 +25,6 @@ vi.mock('../../hooks/useDialogStack', () => ({
   }),
 }))
 
-vi.mock('../useFormBuilder', () => ({
-  useFormBuilder: () => ({__internal: {inspectOpen: false}}),
-}))
-
 // The real hook reads the logger off a context, so the mock keeps one stable instance.
 const telemetryLogger = {log}
 

@@ -1,6 +1,5 @@
 import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
 import {HighlightIcon} from '@sanity/icons/Highlight'
-import {JsonIcon} from '@sanity/icons/Json'
 import {TransferIcon} from '@sanity/icons/Transfer'
 import {type DocumentInspector, type DocumentInspectorMenuItem} from 'sanity'
 import {type TFunction} from 'sanity/i18n'
@@ -52,17 +51,6 @@ function getInspectorItems({
       }
     })
     .filter(Boolean) as PaneMenuItem[]
-}
-
-function getInspectItem({hasValue, t}: GetMenuItemsParams): PaneMenuItem {
-  return {
-    action: 'inspect',
-    group: 'inspectors',
-    title: t('document-inspector.menu-item.title'),
-    icon: JsonIcon,
-    disabled: !hasValue,
-    shortcut: 'Ctrl+Alt+I',
-  }
 }
 
 export function getCompareVersionsItem({
@@ -119,12 +107,5 @@ export function getMenuItems(params: GetMenuItemsParams): PaneMenuItem[] {
     getInlineChangesItem(params),
   ].filter(Boolean) as PaneMenuItem[]
 
-  return [
-    ...inspectorItems,
-
-    // TODO: convert to inspector or document view?
-    getInspectItem(params),
-
-    ...items,
-  ]
+  return [...inspectorItems, ...items]
 }

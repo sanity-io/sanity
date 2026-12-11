@@ -1,8 +1,6 @@
-import {type SanityDocumentLike} from '@sanity/types'
 import LRU from 'quick-lru'
 
-import {isRecord} from '../../../../core/util/isRecord'
-import {isString} from '../../../../core/util/isString'
+import {isRecord} from '../../../../../core/util/isRecord'
 
 const lru = new LRU({maxSize: 1000})
 
@@ -55,8 +53,4 @@ export function maybeSelectAll(event: any): void {
   event.preventDefault()
 
   selectElement(event.currentTarget)
-}
-
-export function isDocumentLike(value: unknown): value is SanityDocumentLike {
-  return isRecord(value) && isString(value._id) && isString(value._type)
 }

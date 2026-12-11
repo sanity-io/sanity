@@ -184,8 +184,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
     handleHistoryClose,
     handleHistoryOpen,
     handleInspectorAction,
-    inspectOpen,
-    handleLegacyInspectClose,
   } = useDocumentPaneInspector({documentId, documentType, params, setParams: setPaneParams})
 
   const [isDeleting, setIsDeleting] = useState(false)
@@ -456,10 +454,7 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         return true
       }
 
-      if (
-        item.action === 'inspect' ||
-        (typeof item.action === 'string' && item.action.startsWith(INSPECT_ACTION_PREFIX))
-      ) {
+      if (typeof item.action === 'string' && item.action.startsWith(INSPECT_ACTION_PREFIX)) {
         handleInspectorAction(item)
       }
 
@@ -562,7 +557,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         onPathOpen: handlePathOpen,
         onHistoryClose: handleHistoryClose,
         onHistoryOpen: handleHistoryOpen,
-        onInspectClose: handleLegacyInspectClose,
         onMenuAction: handleMenuAction,
         onPaneClose: handlePaneClose,
         onPaneSplit: handlePaneSplit,
@@ -574,7 +568,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         openInspector,
         openPath,
         index,
-        inspectOpen,
         validation,
         menuItemGroups: menuItemGroups || [],
         paneKey,
@@ -629,7 +622,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       handlePathOpen,
       handleHistoryClose,
       handleHistoryOpen,
-      handleLegacyInspectClose,
       handleMenuAction,
       handlePaneClose,
       handlePaneSplit,
@@ -641,7 +633,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
       openInspector,
       openPath,
       index,
-      inspectOpen,
       validation,
       menuItemGroups,
       paneKey,

@@ -18,6 +18,7 @@ export const HISTORY_INSPECTOR_NAME = 'sanity/structure/history'
 export const VALIDATION_INSPECTOR_NAME = 'sanity/structure/validation'
 export const INCOMING_REFERENCES_INSPECTOR_NAME = 'sanity/structure/incoming-references'
 export const DOCUMENT_GROUP_INSPECTOR_NAME = 'sanity/structure/document-group'
+export const INSPECT_INSPECTOR_NAME = 'sanity/structure/inspect'
 
 /**
  * Document pane param that asks for a variant to be created, as `createVariant=<variant id>`, set
