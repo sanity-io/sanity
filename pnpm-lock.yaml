@@ -2459,8 +2459,8 @@ importers:
         specifier: ^2.0.31
         version: 2.0.31(@portabletext/editor@8.3.0)(react@19.3.1)
       '@portabletext/plugin-markdown-shortcuts':
-        specifier: ^9.0.34
-        version: 9.0.34(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
+        specifier: ^9.0.35
+        version: 9.0.35(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/plugin-one-line':
         specifier: ^8.0.31
         version: 8.0.31(@portabletext/editor@8.3.0)(react@19.3.1)
@@ -7516,8 +7516,8 @@ packages:
       '@portabletext/editor': ^8.3.0
       react: ^19.2
 
-  '@portabletext/plugin-markdown-shortcuts@9.0.34':
-    resolution: {integrity: sha512-mJZj5i/YBxr1dtehsv6rcBdl6A3FnZcMxYgJDOzWLl49+PBuTEdpcWmQr73aW6Wl8umGUkDJR6yvV3UeCgH63w==}
+  '@portabletext/plugin-markdown-shortcuts@9.0.35':
+    resolution: {integrity: sha512-6670KdjMjImzpJOPeXe1ET4pgBc5dv9FLvr5CJ6FoJ1MAf+EEfhlmnxEAxAUQuOE+XZVn0jqcZnDX7i1LMs1QA==}
     engines: {node: '>=22.12'}
     peerDependencies:
       '@portabletext/editor': ^8.3.0
@@ -20333,7 +20333,7 @@ snapshots:
       '@portabletext/editor': 8.3.0(@types/react@19.3.3)(react@19.3.1)
       react: 19.3.1
 
-  '@portabletext/plugin-markdown-shortcuts@9.0.34(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)':
+  '@portabletext/plugin-markdown-shortcuts@9.0.35(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)':
     dependencies:
       '@portabletext/editor': 8.3.0(@types/react@19.3.3)(react@19.3.1)
       '@portabletext/plugin-character-pair-decorator': 9.1.0(@portabletext/editor@8.3.0)(@types/react@19.3.3)(react@19.3.1)

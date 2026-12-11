@@ -188,7 +188,7 @@
     "@portabletext/patches": "^4.0.0",
     "@portabletext/plugin-dnd": "^2.0.33",
     "@portabletext/plugin-list-index": "^2.0.31",
-    "@portabletext/plugin-markdown-shortcuts": "^9.0.34",
+    "@portabletext/plugin-markdown-shortcuts": "^9.0.35",
     "@portabletext/plugin-one-line": "^8.0.31",
     "@portabletext/plugin-paste-link": "^5.0.31",
     "@portabletext/plugin-table": "^2.0.31",
