@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.1.0](https://github.com/sanity-io/sanity/compare/v7.0.0...v7.1.0) (2026-12-11)
+
+### Bug Fixes
+
+* **deps:** update storybook monorepo to ^11.0.2 ([#17324](https://github.com/sanity-io/sanity/issues/17324)) ([5f4718d](https://github.com/sanity-io/sanity/commit/5f4718dccbbbceefb4b3924d9bc79fd2a11b521e))
 ## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
 
 ### ⚠ BREAKING CHANGES

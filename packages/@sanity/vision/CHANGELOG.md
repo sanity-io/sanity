@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.1.0](https://github.com/sanity-io/sanity/compare/v7.0.0...v7.1.0) (2026-12-11)
+
+### Features
+
+* **vision:** show service worker answered queries in the Network tab ([#17393](https://github.com/sanity-io/sanity/issues/17393)) ([1fc0172](https://github.com/sanity-io/sanity/commit/1fc01726b7be7de41f221b132980c739e3167788))
+
+### Bug Fixes
+
+* **core:** rename the ui5 css variables the prefixed tokens bump missed ([#17316](https://github.com/sanity-io/sanity/issues/17316)) ([72cd19d](https://github.com/sanity-io/sanity/commit/72cd19d2a536d74b3fdf1f991047795cde64007d))
+* **deps:** update dependency xstate to ^5.33.5 ([#17339](https://github.com/sanity-io/sanity/issues/17339)) ([25ee7d4](https://github.com/sanity-io/sanity/commit/25ee7d4213798a734e7e2dc9dc6478e2789e9713))
+* **deps:** update storybook monorepo to ^11.0.2 ([#17324](https://github.com/sanity-io/sanity/issues/17324)) ([5f4718d](https://github.com/sanity-io/sanity/commit/5f4718dccbbbceefb4b3924d9bc79fd2a11b521e))
+* **vision:** replace @sanity/ui code with lazy-loaded @pierre/highlights ([#17310](https://github.com/sanity-io/sanity/issues/17310)) ([e08c54b](https://github.com/sanity-io/sanity/commit/e08c54b56dee30fe979c8025d5668460ff08cd32))
 ## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
 
 ### ⚠ BREAKING CHANGES
