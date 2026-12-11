@@ -23,6 +23,7 @@ import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
+import {createRenderDefault} from '../../../form-components-hooks/createRenderDefault'
 import {useFormCallbacks} from '../../../studio/contexts/FormCallbacks'
 import {useChildPresence} from '../../../studio/contexts/Presence'
 import {UPLOAD_STATUS_KEY} from '../../../studio/uploads/constants'
@@ -262,7 +263,7 @@ export function BlockObject(props: BlockObjectProps) {
       readOnly: Boolean(readOnly),
       renderAnnotation,
       renderBlock,
-      renderDefault: DefaultBlockObjectComponent,
+      renderDefault: renderDefaultBlockObject,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -471,3 +472,5 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
     </>
   )
 }
+
+const renderDefaultBlockObject = createRenderDefault(DefaultBlockObjectComponent)

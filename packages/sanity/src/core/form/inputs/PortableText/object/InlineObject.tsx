@@ -12,6 +12,7 @@ import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
+import {createRenderDefault} from '../../../form-components-hooks/createRenderDefault'
 import {useChildPresence} from '../../../studio/contexts/Presence'
 import {type RenderCustomMarkers} from '../../../types/_transitional'
 import {type BlockProps} from '../../../types/blockProps'
@@ -157,7 +158,7 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
       readOnly: Boolean(readOnly),
       renderAnnotation,
       renderBlock,
-      renderDefault: DefaultInlineObjectComponent,
+      renderDefault: renderDefaultInlineObject,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -343,3 +344,5 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
     </>
   )
 }
+
+const renderDefaultInlineObject = createRenderDefault(DefaultInlineObjectComponent)
