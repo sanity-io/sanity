@@ -98,12 +98,23 @@ minimumReleaseAgeExclude:
   - '@vitest/*'
   - '@vite/*'
   - '@vitejs/plugin-react'
+  # Fresh Vite DevTools patch; @vitejs/devtools 0.9.2 pins h3 ^2.1.0. Remove once they pass the release-age gate
+  - '@vitejs/devtools@0.9.2'
+  - '@vitejs/devtools-kit@0.9.2'
+  - '@vitejs/devtools-oxc@0.9.2'
+  - '@vitejs/devtools-rolldown@0.9.2'
+  - '@vitejs/devtools-vite@0.9.2'
+  # devtools-oxc 0.9.2 pins @oxlint-config-inspector/core ^1.1.13
+  - '@oxlint-config-inspector/core@1.1.13'
+  - 'h3@2.1.1'
+  # h3 2.1.1 requires srvx ^1.0.10
+  - 'srvx@1.0.10'
   - '@portabletext/*'
   # Fresh Storybook patches; remove once they pass the release-age gate
-  - '@storybook/addon-vitest@11.0.3'
-  - '@storybook/builder-vite@11.0.3'
-  - '@storybook/react-vite@11.0.3'
-  - '@storybook/react@11.0.3'
+  - '@storybook/addon-vitest@11.0.5'
+  - '@storybook/builder-vite@11.0.5'
+  - '@storybook/react-vite@11.0.5'
+  - '@storybook/react@11.0.5'
   - '@sanity/*'
   - '@sanity-labs/*'
   - '@yuku-codegen/*'
@@ -118,7 +129,7 @@ minimumReleaseAgeExclude:
   - '@codemirror/state'
   - '@codemirror/view'
   # Fresh releases required by the current dependency update
-  - 'chromatic@18.18.0'
+  - 'chromatic@18.19.1'
   - 'csstype'
   - 'eslint-plugin-boundaries'
   - 'get-it'
@@ -161,7 +172,8 @@ minimumReleaseAgeExclude:
   - 'sanity-plugin-media'
   - 'sanity-plugin-asset-source-unsplash'
   - 'sanity-plugin-utils'
-  - 'storybook@11.0.3'
+  # Fresh Storybook patch; remove once it passes the release-age gate
+  - 'storybook@11.0.5'
   # Fresh patches; exclude so 3.14.32 can install before the age gate (react-virtual pins virtual-core exactly)
   - '@tanstack/react-virtual@3.14.32'
   - '@tanstack/virtual-core@3.19.17'
