@@ -5,14 +5,10 @@ import {usePerspective} from 'sanity'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {useTargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
-import {PerspectiveProvider} from '../../../core/perspective/PerspectiveProvider'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
-import {useArchivedReleases} from '../../../core/releases/store/useArchivedReleases'
-import {getReleaseIdFromReleaseDocumentId} from '../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {EventsProvider} from '../../../core/store/events/EventsProvider'
 import {useEventsStore} from '../../../core/store/events/useEventsStore'
 import {getDraftId, getPublishedId, getVersionId} from '../../../core/util/draftUtils'
-import {EMPTY_ARRAY} from '../../../core/util/empty'
 import {getTargetDocument} from '../../../core/util/getTargetDocument'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {EMPTY_PARAMS} from './constants'
@@ -29,7 +25,6 @@ export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {
 
   const {selectedPerspectiveName, selectedPerspective, selectedVariants} = usePerspective()
   const selectedVariant = getDefaultVariant(selectedVariants)
-  const {data: archivedReleases} = useArchivedReleases()
   const {versions} = useDocumentVersions({documentId: getPublishedId(options.id)})
   const targetDocumentState = useTargetDocumentState(getPublishedId(options.id))
   const draftVersion = getTargetDocument({
@@ -40,19 +35,9 @@ export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {
 
   const showingPublishedOnDraft = liveEdit && selectedPerspective === 'drafts' && !draftVersion
   const {rev, since} = params
-  const historyVersion = params.historyVersion
   const documentId = useMemo(() => {
     if (showingPublishedOnDraft) {
       return getPublishedId(options.id)
-    }
-    if (
-      historyVersion &&
-      archivedReleases.some(
-        (release) => getReleaseIdFromReleaseDocumentId(release._id) === historyVersion,
-      )
-    ) {
-      // Check if we have a release that matches with this historyVersion
-      return getVersionId(options.id, historyVersion)
     }
     // Variant targets: events must be fetched for the variant document itself. Its id cannot be
     // derived from the perspective name — the bundle segment is an opaque scope hash — so it
@@ -83,14 +68,7 @@ export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {
       return getVersionId(options.id, selectedPerspectiveName)
     }
     return options.id
-  }, [
-    archivedReleases,
-    historyVersion,
-    selectedPerspectiveName,
-    options.id,
-    showingPublishedOnDraft,
-    targetDocumentState,
-  ])
+  }, [selectedPerspectiveName, options.id, showingPublishedOnDraft, targetDocumentState])
 
   const eventsStore = useEventsStore({documentId, documentType: options.type, rev, since})
 
@@ -112,16 +90,7 @@ export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {
 
   return (
     <EventsProvider value={value}>
-      {historyVersion ? (
-        <PerspectiveProvider
-          selectedPerspectiveName={historyVersion}
-          excludedPerspectives={EMPTY_ARRAY}
-        >
-          <DocumentPaneProvider {...props} historyStore={historyStoreProps} />
-        </PerspectiveProvider>
-      ) : (
-        <DocumentPaneProvider {...props} historyStore={historyStoreProps} />
-      )}
+      <DocumentPaneProvider {...props} historyStore={historyStoreProps} />
     </EventsProvider>
   )
 }
