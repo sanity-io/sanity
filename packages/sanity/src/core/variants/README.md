@@ -233,9 +233,9 @@ Focused command:
 pnpm vitest run --project=sanity packages/sanity/src/core/variants/
 ```
 
-E2E coverage lives in `e2e/tests/variants/variantTool.spec.ts`.
+E2E coverage lives in `e2e/tests/variants/`, with shared seeding and cleanup helpers in `e2e/helpers/variants.ts`.
 
-Covered areas include:
+`variantTool.spec.ts` covers the Variants tool:
 
 - happy-path create flow
 - required title and complete condition validation
@@ -244,6 +244,15 @@ Covered areas include:
 - autocomplete suggestions from existing variants
 - delete flow from the overview
 - cleanup by title prefix
+
+`variantEditing.spec.ts` covers an editor's path through a document's variants:
+
+- the detail page's targeting sentences, priority line and documents table
+- opening a document from that table with the variant selected
+- the missing-draft banner, with the form read-only and Publish disabled
+- creating the missing variant through the banner and the inventory's Create variant form
+- editing and publishing a variant draft, and comparing it with Default, without changing Default
+- deleting variant versions from the inventory
 
 Useful e2e type check:
 

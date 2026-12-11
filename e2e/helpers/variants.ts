@@ -1,5 +1,5 @@
 import {type TestInfo} from '@playwright/test'
-import {type SanityClient} from '@sanity/client'
+import {type SanityClient, type SanityDocumentStub} from '@sanity/client'
 
 export const VARIANT_DOCUMENTS_PATH = '_.variants'
 export const VARIANT_DOCUMENT_TYPE = 'system.variant'
@@ -44,6 +44,11 @@ export function getVariantShortId(variantDocumentId: string): string {
   return variantDocumentId.startsWith(`${VARIANT_DOCUMENTS_PATH}.`)
     ? variantDocumentId.slice(`${VARIANT_DOCUMENTS_PATH}.`.length)
     : variantDocumentId
+}
+
+/** The value of the `variant` sticky param that selects a variant of the default type. */
+export function encodeVariantParam(variantId: string): string {
+  return `variant:${getVariantShortId(variantId)}`
 }
 
 export function escapeRegExp(value: string): string {
@@ -107,7 +112,8 @@ function isNotFoundError(error: unknown): boolean {
 /**
  * Deletes variant definitions by short id. Each is deleted independently, so one failure does not
  * skip the rest, and "not found" is ignored: a definition may already have been removed in the
- * test body, or a query may have returned a stale read of a deleted one.
+ * test body, or a query may have returned a stale read of a deleted one. A definition that
+ * documents still belong to cannot be deleted: delete them first with `deleteVariantVersions`.
  */
 export async function deleteVariantDefinitions(
   sanityClient: SanityClient,
@@ -132,4 +138,54 @@ export async function deleteVariantDefinitions(
   if (unexpectedError) {
     throw unexpectedError.reason
   }
+}
+
+/**
+ * Creates the version of a document for a variant, in Drafts or, without `bundleId`, as the
+ * published variant. Variant versions have opaque, server-generated ids, so they are created with
+ * the variant create action and found again by the variant they belong to.
+ */
+export async function createVariantVersion(
+  sanityClient: SanityClient,
+  options: {
+    publishedId: string
+    variantId: string
+    bundleId?: 'drafts'
+    document: SanityDocumentStub
+  },
+): Promise<void> {
+  await getVariantsClient(sanityClient).action({
+    actionType: 'sanity.action.document.variant.create',
+    publishedId: options.publishedId,
+    variantId: getVariantShortId(options.variantId),
+    ...(options.bundleId ? {bundleId: options.bundleId} : {}),
+    document: options.document,
+  })
+}
+
+/** The documents that belong to a variant, in every bundle. */
+export async function getVariantVersions<T extends Record<string, unknown> = {_id: string}>(
+  sanityClient: SanityClient,
+  variantId: string,
+  projection = '{_id}',
+): Promise<T[]> {
+  return getVariantsClient(sanityClient).fetch<T[]>(
+    `*[sanity::partOfVariant($variantId)]${projection}`,
+    {variantId: getVariantShortId(variantId)},
+    {perspective: 'raw'},
+  )
+}
+
+/** Deletes every document that belongs to the given variants, so the definitions can be deleted. */
+export async function deleteVariantVersions(
+  sanityClient: SanityClient,
+  variantIds: string[],
+): Promise<void> {
+  const versions = await Promise.all(
+    variantIds.map((variantId) => getVariantVersions(sanityClient, variantId)),
+  )
+  const ids = versions.flat().map(({_id}) => _id)
+  if (ids.length === 0) return
+
+  await ids.reduce((transaction, id) => transaction.delete(id), sanityClient.transaction()).commit()
 }
