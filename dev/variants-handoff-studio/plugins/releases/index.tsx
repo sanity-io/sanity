@@ -10,6 +10,7 @@ import {definePlugin, type LayoutProps} from 'sanity'
 import {
   KIND_BEHAVIOUR,
   KIND_WORDS,
+  PICKER_KINDS,
   type ReleaseKind,
   TRANSITIONS,
 } from '../_mock-lake/releases/contract'
@@ -21,7 +22,7 @@ import {OverviewView} from './OverviewView'
 import {StatusLabel} from './parts'
 import {ReleaseDetailView} from './ReleaseDetailView'
 
-const KINDS: ReleaseKind[] = ['campaign', 'recurring', 'launch', 'bundle', 'experiment']
+const KINDS: ReleaseKind[] = PICKER_KINDS
 
 const KIND_COLUMNS: Column[] = [
   {key: 'kind', title: 'Kind', width: 320},

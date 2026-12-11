@@ -909,7 +909,7 @@ await check(
     assert.equal(winter.kind, 'Campaign')
     assert.equal(winter.windowText, 'Live until 26 Dec')
     assert.equal(winter.tone, 'positive')
-    assert.equal(ent.find((r) => r.releaseId === 'rHalloween')!.kind, 'Recurring campaign')
+    assert.equal(ent.find((r) => r.releaseId === 'rHalloween')!.kind, 'Campaign')
     const growth = menuReleases(releasesFor('growth'), lake.now('growth'))
     assert.deepEqual(
       growth.map((r) => r.releaseId),

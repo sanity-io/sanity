@@ -36,6 +36,11 @@ export const KIND_BEHAVIOUR: Record<ReleaseKind, Behaviour> = {
 }
 
 /**
+ * Three kinds (Faheem, 11 Dec): Bundle, Campaign, Test. A kind is what the release does to content. One document or
+ * many, and with or without a date, are facts on the row, not kinds: Studio's "scheduled draft" is a one-document
+ * Bundle, a "scheduled publish" is a Bundle with a date, and Launch reads as Bundle. Recurring is a Campaign option
+ * ("Repeats every year"). The keys stay, so stored `releaseKind` values still read.
+ *
  * Release types (FUSE F1, Faheem 11 Dec): campaign is a release type, not an editor's dimension. A Campaign release
  * points at its lanes (hidden `campaign: <slug>`, option B) and serves them while one of its schedule rows is live;
  * then it steps back and the lanes stay. The type is
@@ -47,16 +52,22 @@ export const KIND_WORDS: Record<ReleaseKind, {label: string; help: string}> = {
     help: 'Show its versions for a while, then step back to Default. Default keeps moving.',
   },
   recurring: {
-    label: 'Recurring campaign',
-    help: 'A campaign that runs again every year with the versions it keeps.',
+    label: 'Campaign',
+    help: 'A campaign that repeats every year with the versions it keeps.',
   },
-  launch: {label: 'Launch', help: 'At a time, the prepared content becomes the new Default.'},
-  bundle: {label: 'Bundle', help: 'Publish a set of drafts together, now or at a time.'},
+  launch: {label: 'Bundle', help: 'At a time, the prepared content becomes the new Default.'},
+  bundle: {
+    label: 'Bundle',
+    help: 'Publish documents together, now or at a time. A single document is a scheduled draft.',
+  },
   experiment: {
     label: 'Test',
     help: 'Serve the arms for a while. Default is the control. Then pick a winner.',
   },
 }
+
+/** The kinds an editor picks. Recurring is an option of Campaign; Launch reads as Bundle. */
+export const PICKER_KINDS: ReleaseKind[] = ['bundle', 'campaign', 'experiment']
 
 /** Today's `metadata.releaseType` read as a kind (§6). No data is rewritten. Old releases never get flip. */
 export const LEGACY_KIND: Record<'asap' | 'scheduled' | 'undecided', ReleaseKind> = {
@@ -814,7 +825,7 @@ export const armsLocked = (release: Release) =>
   release.metadata.behaviour === 'experiment' &&
   (release.state === 'armed' || release.state === 'live')
 
-/** FUSE: a campaign release (Campaign or Recurring campaign type). */
+/** FUSE: a campaign release (Campaign kind, recurring or not). */
 export const isCampaign = (r: Release) => r.model === 'object' && r.metadata.behaviour === 'flip'
 
 /** FUSE B: the hidden dimension that keys a campaign's lanes. Owned by the release, never shown as a dimension. */
@@ -887,7 +898,7 @@ export interface MenuRelease {
   windowText: string
   /** The badge tone the Releases tool uses for this state. */
   tone: 'caution' | 'primary' | 'positive' | 'default'
-  /** FUSE: the release type, so the Release row can group by it (Bundle, Launch, Campaign, Recurring campaign). */
+  /** FUSE: the release type, so the Release row can group by it (Bundle, Campaign, Test; Recurring and Launch read as Campaign and Bundle). */
   type: ReleaseKind
 }
 

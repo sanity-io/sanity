@@ -1,6 +1,6 @@
 // R-T2 · New release: pick a kind, a window and which content (by dimension values, with a live count). The kind sets
 // the behaviour. A test is a release of kind experiment: its arms are the variants on the chosen `experiment` values.
-import {Button, Card, Flex, Stack, Text, TextInput} from '@sanity/ui'
+import {Button, Card, Checkbox, Flex, Stack, Text, TextInput} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
 
@@ -11,6 +11,7 @@ import {
   canOpenAnother,
   openCount,
   PLAN_LIMITS,
+  PICKER_KINDS,
   type ReleaseKind,
 } from '../_mock-lake/releases/contract'
 import {type Workspace} from '../_mock-lake/releases/fixtures'
@@ -19,14 +20,15 @@ import {PickerMenu, ToolCard, ToolPage} from '../shell/ui'
 import {PlanCard, PrototypeClock} from './parts'
 import {useReleases} from './useReleases'
 
-const KINDS: ReleaseKind[] = ['campaign', 'recurring', 'launch', 'bundle', 'experiment']
-
 export function NewReleaseView({workspace}: {workspace: Workspace}) {
   const {now, index, definitions, releases} = useReleases(workspace)
   const limits = PLAN_LIMITS[workspace]
-  const kinds = limits.kinds ?? KINDS
+  const kinds = limits.kinds ?? PICKER_KINDS
   const router = useRouter()
-  const [kind, setKind] = useState<ReleaseKind>(PLAN_LIMITS[workspace].kinds?.[0] ?? 'campaign')
+  const [picked, setKind] = useState<ReleaseKind>(PLAN_LIMITS[workspace].kinds?.[0] ?? 'campaign')
+  // Recurring is a Campaign option, not a kind of its own (Faheem, 11 Dec).
+  const [yearly, setYearly] = useState(false)
+  const kind: ReleaseKind = picked === 'campaign' && yearly ? 'recurring' : picked
   const [title, setTitle] = useState('')
   const [start, setStart] = useState('')
   const [end, setEnd] = useState('')
@@ -133,7 +135,7 @@ export function NewReleaseView({workspace}: {workspace: Workspace}) {
                 padding={3}
                 radius={2}
                 border
-                tone={k === kind ? 'primary' : 'default'}
+                tone={k === picked ? 'primary' : 'default'}
                 onClick={() => setKind(k)}
                 style={{textAlign: 'left', cursor: 'pointer'}}
               >
@@ -145,6 +147,12 @@ export function NewReleaseView({workspace}: {workspace: Workspace}) {
                 </Stack>
               </Card>
             ))}
+            {picked === 'campaign' && (
+              <Flex as="label" align="center" gap={2} style={{cursor: 'pointer'}}>
+                <Checkbox checked={yearly} onChange={(e) => setYearly(e.currentTarget.checked)} />
+                <Text size={1}>Repeats every year</Text>
+              </Flex>
+            )}
           </Stack>
           <Stack gap={2}>
             <Text size={1} weight="medium">

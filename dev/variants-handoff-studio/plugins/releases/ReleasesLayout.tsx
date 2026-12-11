@@ -1,5 +1,5 @@
 // The Releases plugin's studio layout: tells the perspective cube which type each release row is (Bundle, Launch,
-// Campaign, Recurring campaign, Test; unknown releases read as Bundle) and gives it a short window line ("Live until 26 Dec"). FUSE (11 Dec): the
+// Bundle, Campaign, Test; unknown releases read as Bundle) and gives it a short window line ("Live until 26 Dec"). FUSE (11 Dec): the
 // Release row is grouped by type. It adds a context only; the studio renders as before.
 // Loaded with React.lazy from index.tsx, because it imports the internals `/lazy` entry (AGENTS.md: a plugin imports
 // that entry only from code that is loaded dynamically).
