@@ -21,9 +21,14 @@ const CREATORS = ['composeComponents', 'createRenderDefault']
  * Files that make a `renderDefault` without the primitive. `useResolveDefaultComponent` picks the
  * default component from the parent schema type of the props it renders, so there is no fixed
  * default to compose ahead of time; its `renderDefault` is memoized with `useCallback` and returns
- * an element. Adding a file here is a decision, not a default.
+ * an element. The island runtime is its own entry, and importing the primitive would split it
+ * into a chunk of its own that the `sanity` entry then loads too; its `renderDefault` is a
+ * module-level function that returns an element. Adding a file here is a decision, not a default.
  */
-const OWN_RENDER_DEFAULT = ['core/form/form-components-hooks/useResolveDefaultComponent.tsx']
+const OWN_RENDER_DEFAULT = [
+  'core/form/form-components-hooks/useResolveDefaultComponent.tsx',
+  'media-library/island-runtime/islandRuntime.tsx',
+]
 
 interface RenderDefaultSite {
   file: string
