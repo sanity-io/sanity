@@ -29,7 +29,7 @@ import {getDocumentVariantType} from '../../../core/util/getDocumentVariantType'
 import {getDocumentVersionVariantId} from '../../../core/util/getDocumentVersionVariant'
 import {getVariantId} from '../../../core/variants/tool/util'
 import {type VariantId} from '../../../core/variants/types'
-import {ellipsisText} from './VersionsPreviewList.css'
+import {ellipsisText, variantEllipsisText} from './VersionsPreviewList.css'
 
 const INITIAL_PREVIEW_STATE: PreviewState = {snapshot: null, isLoading: true, original: null}
 
@@ -54,10 +54,18 @@ function VersionBadge({
   )
 }
 
-function VersionBadgeText({tone, children}: {tone: BadgeTone; children: ReactNode}) {
+function VersionBadgeText({
+  tone,
+  className = ellipsisText,
+  children,
+}: {
+  tone: BadgeTone
+  className?: string
+  children: ReactNode
+}) {
   return (
     <Text
-      className={ellipsisText}
+      className={className}
       size={1}
       weight="medium"
       truncate={1}
@@ -216,7 +224,9 @@ const VariantVersionItemPreview = ({
       layout={'default'}
       status={
         <VersionBadge avatar={perspective} tone={tone}>
-          <VersionBadgeText tone={tone}>{title}</VersionBadgeText>
+          <VersionBadgeText tone={tone} className={variantEllipsisText}>
+            {title}
+          </VersionBadgeText>
         </VersionBadge>
       }
     />
