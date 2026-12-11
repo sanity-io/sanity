@@ -193,8 +193,8 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
                   mode="ghost"
                   fontSize={1}
                   padding={3}
-                  text="Open release"
-                  // Release diff proposal: becomes "Open changes" (the Changes tab) when Seven's stage 1 lands.
+                  text="Open changes"
+                  // Release diff proposal: the release detail opens on its Changes tab (5fb184cac3).
                   onClick={() => openInTool('releases-new', 'detail', release._id.split('.').pop())}
                 />
               )
