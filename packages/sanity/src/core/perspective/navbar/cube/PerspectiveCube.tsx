@@ -26,6 +26,7 @@ import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {useActiveReleases} from '../../../releases/store/useActiveReleases'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
+import {getPublishDateFromRelease} from '../../../releases/util/util'
 import {useWorkspace} from '../../../studio/workspace'
 import {useAllVariants} from '../../../variants/store/useAllVariants'
 import {type SystemVariant} from '../../../variants/types'
@@ -48,6 +49,9 @@ import {
 import {useCubeValueDetails} from './CubeValueDetails'
 
 /** The menu's words in one place. Tooling branch only: upstream these become locale strings. */
+/** Day and month for a release row, e.g. "15 Jan". */
+const releaseDate = new Intl.DateTimeFormat(undefined, {day: 'numeric', month: 'short'})
+
 const WORDS = {
   tooltip: 'Global perspective',
   search: 'Search presets, releases and values',
@@ -61,6 +65,7 @@ const WORDS = {
   viewingAs: 'Viewing as',
   release: 'Release',
   noRelease: 'No release',
+  noDate: 'No date',
   any: 'Any',
   back: 'Viewing as',
   reset: 'Reset to Drafts',
@@ -240,7 +245,8 @@ export function CubeControl({scope}: {scope: CubeScope}) {
         .map((r) => ({
           id: getReleaseIdFromReleaseDocumentId(r._id),
           title: r.metadata.title || 'Untitled release',
-          type: r.metadata.releaseType,
+          // A release is a time plan: the row says when, never today's type words (asap, scheduled, undecided).
+          date: getPublishDateFromRelease(r),
         })),
     [releases],
   )
@@ -381,7 +387,11 @@ export function CubeControl({scope}: {scope: CubeScope}) {
       key={r.id}
       data-cube-release={r.id}
       icon={pickedRelease?.id === r.id ? CheckmarkIcon : BlankIcon}
-      iconRight={<Value>{valueDetails?.(r.id)?.detail ?? r.type}</Value>}
+      iconRight={
+        <Value>
+          {valueDetails?.(r.id)?.detail ?? (r.date ? releaseDate.format(r.date) : WORDS.noDate)}
+        </Value>
+      }
       onClick={() => {
         // A release to another release keeps the base under it (Published stays Published).
         setPerspective(r.id, state === 'release')
