@@ -54,18 +54,12 @@ const LOCALES: VariantDefinition[] = [
   }),
 ]
 
-/**
- * FUSE (Faheem, 11 Dec): campaign is a release type, not a dimension. Kim's matrix still names `cmp-*` definitions
- * until the reseed; a version that carries one is read here as a version held inside that campaign release.
- */
-const CAMPAIGN_RELEASE: Record<string, string> = {
-  'cmp-black-friday': '_.releases.rBlackFriday26',
-  'cmp-halloween': '_.releases.rHalloween',
-  'cmp-winter-gifts': '_.releases.rWinterGifts',
-}
-const isCampaignDef = (id: string) => id.startsWith('cmp-')
+/** FUSE (Faheem, 11 Dec): campaign is a release type, not a dimension. These releases hold their versions. */
+const BLACK_FRIDAY = '_.releases.rBlackFriday26'
+const HALLOWEEN = '_.releases.rHalloween'
+const WINTER_GIFTS = '_.releases.rWinterGifts'
 /** The matrix names releases by short id (`rWinterGifts`). A campaign release holds the versions put in it. */
-const CAMPAIGN_IDS = new Set(Object.values(CAMPAIGN_RELEASE))
+const CAMPAIGN_IDS = new Set([BLACK_FRIDAY, HALLOWEEN, WINTER_GIFTS])
 const heldIn = (release: string | undefined) =>
   release && CAMPAIGN_IDS.has(`_.releases.${release}`) ? `_.releases.${release}` : undefined
 
@@ -147,7 +141,7 @@ const fromMatrix = (ws: Workspace): VariantDefinition[] =>
 export function definitionsFor(ws: Workspace): VariantDefinition[] {
   const local =
     ws === 'growth' ? [...LOCALES, ...GROWTH_EXTRA_LOCALES] : [...LOCALES, ...ENTERPRISE_ONLY]
-  const shared = fromMatrix(ws).filter((d) => d.dimension !== 'campaign')
+  const shared = fromMatrix(ws)
   return [...shared, ...local.filter((d) => !shared.some((m) => m.id === d.id))]
 }
 
@@ -212,43 +206,34 @@ export function indexFor(ws: Workspace): LaneEntry[] {
   // FUSE: campaign content is held inside the campaign release (Enterprise only). It never publishes.
   const held = (i: number, release: string, defs: VariantDefinition[] = []) =>
     lane(i, defs, {release, hasPublished: false, hasDraft: true})
-  for (const i of [0, 5, 8]) out.push(held(i, CAMPAIGN_RELEASE['cmp-black-friday']))
-  for (const i of [0, 6]) out.push(held(i, CAMPAIGN_RELEASE['cmp-halloween']))
-  for (const i of [0, 3, 5, 8, 9]) out.push(held(i, CAMPAIGN_RELEASE['cmp-winter-gifts']))
+  for (const i of [0, 5, 8]) out.push(held(i, BLACK_FRIDAY))
+  for (const i of [0, 6]) out.push(held(i, HALLOWEEN))
+  for (const i of [0, 3, 5, 8, 9]) out.push(held(i, WINTER_GIFTS))
   if (ws === 'enterprise') {
     for (const i of [0, 5, 8]) out.push(lane(i, [d('aud-loyal-customers')]))
     out.push(lane(8, [d('aud-students')]))
     for (const i of [0, 1]) out.push(lane(i, [d('exp-blurb-a')]), lane(i, [d('exp-blurb-b')]))
     out.push(lane(5, [d('exp-cta-a')]))
     // A Loyal version inside Winter gifts on the first book: loyal readers get it while the campaign is live.
-    out.push(held(0, CAMPAIGN_RELEASE['cmp-winter-gifts'], [d('aud-loyal-customers')]))
+    out.push(held(0, WINTER_GIFTS, [d('aud-loyal-customers')]))
   }
   // Multi-variant versions from Kim's matrix (C1 to C11): they replace a hand-made lane with the same key.
   for (const v of matrix.seededVersions(ws)) {
     const book = BOOKS.findIndex(([group]) => group === v.book)
     if (book === -1) throw new Error(`fixture: matrix book ${v.book} is not in BOOKS`)
     const state = matrix.laneStateOf(v)
-    const campaign = v.set.find(isCampaignDef)
-    const rest = v.set.filter((id) => !isCampaignDef(id)).map((id) => d(id))
+    const rest = v.set.map((id) => d(id))
     const validation = state.validation === 'error' ? ('error' as const) : ('ok' as const)
-    // FUSE: Kim's fused matrix puts a version in a campaign release (`held(r)`), with no campaign in its set.
+    // FUSE: the matrix puts a version in a campaign release (`held(r)`); it is held there and never publishes.
     const holder = heldIn(state.release)
     const entry = holder
       ? lane(book, rest, {release: holder, hasPublished: false, hasDraft: true, validation})
-      : campaign
-        ? // FUSE: a matrix version with a campaign is held inside that campaign release, without the campaign.
-          lane(book, rest, {
-            release: CAMPAIGN_RELEASE[campaign],
-            hasPublished: false,
-            hasDraft: true,
-            validation,
-          })
-        : lane(book, rest, {
-            hasPublished: state.hasPublished,
-            // An unpublished version inside a release has content prepared, so it counts as a draft here.
-            hasDraft: state.hasDraft || (state.release !== undefined && !state.hasPublished),
-            validation,
-          })
+      : lane(book, rest, {
+          hasPublished: state.hasPublished,
+          // An unpublished version inside a release has content prepared, so it counts as a draft here.
+          hasDraft: state.hasDraft || (state.release !== undefined && !state.hasPublished),
+          validation,
+        })
     const at = out.findIndex(
       (e) => e.group === entry.group && e.lane === entry.lane && e.release === entry.release,
     )
@@ -567,7 +552,7 @@ export function releasesFor(ws: Workspace): Release[] {
   const inRelease = matrix.seededVersions(ws).flatMap((v) => {
     const state = matrix.laneStateOf(v)
     // FUSE: campaign versions are held by their campaign release (below), not listed as members by key.
-    if (v.set.some(isCampaignDef) || heldIn(state.release)) return []
+    if (heldIn(state.release)) return []
     return state.release ? [{release: state.release, group: v.book, lane: keyOf(v.set)}] : []
   })
   const index = indexFor(ws)
