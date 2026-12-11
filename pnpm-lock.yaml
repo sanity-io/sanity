@@ -2243,8 +2243,8 @@ importers:
         specifier: ^1.2.5
         version: 1.2.5
       '@pierre/diffs':
-        specifier: ^1.7.2
-        version: 1.7.2(@shikijs/themes@4.6.0)(react-dom@19.3.1)(react@19.3.1)
+        specifier: ^1.7.3
+        version: 1.7.3(@shikijs/themes@4.6.0)(react-dom@19.3.1)(react@19.3.1)
       '@pierre/highlights':
         specifier: ^0.7.0
         version: 0.7.0
@@ -7390,8 +7390,8 @@ packages:
     resolution: {integrity: sha512-tmmZ3lQxAe/k/+rNnXQRawJ4NjxO2hqiOLTHvWchtGZULp4RyFeh6aU4XdOYBFe2KE1oShQTv4AblOs2iOrNnQ==}
     engines: {node: '>= 10.0.0'}
 
-  '@pierre/diffs@1.7.2':
-    resolution: {integrity: sha512-zMYTBWK4srIYKoKMTSwCVWxbgpJT8UXJ2v5ONTXBbzDSDYpOCpgqfoyQexDWo6FH9RDicZvkeZwIbiTrBBSJ2Q==}
+  '@pierre/diffs@1.7.3':
+    resolution: {integrity: sha512-hWrOIKrfivPdzGsimfV5aCNXvaIH6OkI9LKUbSKEf9jNCb89zL5OI2NOOEEaHnZH2CzwtlEXgjPs1QGn4Oy3fQ==}
     peerDependencies:
       react: ^18.3.1 || ^19.0.0
       react-dom: ^18.3.1 || ^19.0.0
@@ -7400,9 +7400,6 @@ packages:
         optional: true
       react-dom:
         optional: true
-
-  '@pierre/highlights@0.6.0':
-    resolution: {integrity: sha512-5RhenEkZxlcsw2hrDaYlGyT6ERfQgHSvZxRg/ByZ11SVkoWuAwDMozL7HxUfUnOVyShD5WKMxqiakg8S/8Fi7A==}
 
   '@pierre/highlights@0.7.0':
     resolution: {integrity: sha512-ALiK8nPxIRwgJbQonY4xNxIpakVidT9WYsYZ55JQVlI9jGGdpWB/tvllzseU1TMQTxfmJhOT2UISFz2agL2fEw==}
@@ -11073,6 +11070,7 @@ packages:
   dts-resolver@3.0.0:
     resolution: {integrity: sha512-1T1f+z+4tl9XD+m+0HBgWoL/nm0bOIffyWaUuUSBlFg/86IWvfx+wjNaO/ybU0AJzG9/Mi5hBUgGV6zCmWEN7Q==}
     engines: {node: ^22.18.0 || >=24.0.0}
+    deprecated: 'Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration'
     peerDependencies:
       oxc-resolver: '>=11.0.0'
     peerDependenciesMeta:
@@ -20203,9 +20201,9 @@ snapshots:
       '@parcel/watcher-win32-ia32': 2.5.6
       '@parcel/watcher-win32-x64': 2.5.6
 
-  '@pierre/diffs@1.7.2(@shikijs/themes@4.6.0)(react-dom@19.3.1)(react@19.3.1)':
+  '@pierre/diffs@1.7.3(@shikijs/themes@4.6.0)(react-dom@19.3.1)(react@19.3.1)':
     dependencies:
-      '@pierre/highlights': 0.6.0
+      '@pierre/highlights': 0.7.0
       '@pierre/patches': 0.0.1
       '@pierre/theme': 2.1.0
       '@pierre/theming': 1.0.2(@pierre/theme@2.1.0)(@shikijs/themes@4.6.0)(react-dom@19.3.1)(react@19.3.1)(shiki@4.6.0)
@@ -20218,8 +20216,6 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
     transitivePeerDependencies:
       - '@shikijs/themes'
-
-  '@pierre/highlights@0.6.0': {}
 
   '@pierre/highlights@0.7.0': {}
 

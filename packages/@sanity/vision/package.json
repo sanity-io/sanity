@@ -78,7 +78,7 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.2",
     "@lezer/highlight": "^1.2.5",
-    "@pierre/diffs": "^1.7.2",
+    "@pierre/diffs": "^1.7.3",
     "@pierre/highlights": "^0.7.0",
     "@rexxars/react-json-inspector": "^9.0.1",
     "@sanity-labs/groq-wasm": "^1.3.1",
