@@ -137,7 +137,12 @@ export function readVersionType(
     return undefined
   }
 
-  if (isAgentBundleName(getVersionFromId(version._id))) {
+  // A variant version's id carries an opaque scope instead of its bundle: only `_system` names the
+  // agent bundle it is in
+  if (
+    isAgentBundleName(getVersionFromId(version._id)) ||
+    isAgentBundleName(version._system?.bundleId)
+  ) {
     return 'agent'
   }
 

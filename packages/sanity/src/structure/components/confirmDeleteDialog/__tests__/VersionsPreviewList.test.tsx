@@ -124,6 +124,20 @@ describe('VersionsPreviewList', () => {
     expect(screen.queryByText(/scopeDraft|scopePublished/)).not.toBeInTheDocument()
   })
 
+  it("names a variant's version in an agent bundle by that bundle, not as published", async () => {
+    const agentVariant = createVersion({
+      id: `versions.scopeAgent.${GROUP_ID}`,
+      bundleId: 'agent-proposal',
+      variantRef: variantAlphaAudience._id,
+    })
+    await renderList([draftDefault, agentVariant], [agentVariant._id])
+
+    expect(
+      await screen.findByText(`${GROUP_ID} in agent-proposal of alpha-audience`),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Alpha audience · Agent changes')).toBeInTheDocument()
+  })
+
   it('keeps naming versions outside any variant by their bundle', async () => {
     const versions = [draftDefault, publishedDefault, draftVariant]
     await renderList(versions, [draftDefault._id, publishedDefault._id])
