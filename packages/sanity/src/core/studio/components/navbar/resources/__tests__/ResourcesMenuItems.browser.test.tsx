@@ -79,6 +79,7 @@ function ResourcesMenuItemsHarness(props: {latestTaggedVersion?: SemVer}) {
               currentVersion={new SemVer('5.0.0')}
               latestTaggedVersion={props.latestTaggedVersion}
               onOpenStudioVersionDialog={noop}
+              onOpenRegisterStudioDialog={noop}
               resourcesPromise={RESOURCES_PROMISE}
             />
           </Menu>

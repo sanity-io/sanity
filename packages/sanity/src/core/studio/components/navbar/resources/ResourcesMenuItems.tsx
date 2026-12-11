@@ -1,11 +1,10 @@
 /* oxlint-disable  no-restricted-imports */
 // The design of the Studio version menu item doesn't align with the limitations of the
 // 'ui-components/menuItem/MenuItem.tsx' since we want both a subtitle and a top right aligned version badge.
-import {LaunchIcon} from '@sanity/icons/Launch'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Badge, Card, type CardTone} from '@sanity/ui'
 import {MenuDivider, MenuItem as UIMenuItem} from '@sanity/ui/menu'
-import {Fragment, Suspense, use, useCallback} from 'react'
+import {Fragment, Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
 import {type SemVer} from 'semver'
 import {Text, Flex, Icon} from 'ui5'
@@ -15,11 +14,9 @@ import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'
 import {isDev} from '../../../../environment'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsiteUrl'
 import {useLiveUserApplication} from '../../../liveUserApplication/useLiveUserApplication'
 import {reloadStudio} from '../../../reloadStudio'
 import {StudioAnnouncementsMenuItem} from '../../../studioAnnouncements/StudioAnnouncementsMenuItem'
-import {useWorkspaces} from '../../../workspaces/useWorkspaces'
 import {type ResourcesResponse, type Section} from './helper-functions/types'
 import {useCanDeployStudio} from './useCanDeployStudio'
 
@@ -32,6 +29,7 @@ interface ResourcesMenuItemProps {
   /** A deprecated version the user should be warned about (running, or pinned to) */
   deprecatedVersion?: SemVer
   onOpenStudioVersionDialog: () => void
+  onOpenRegisterStudioDialog: () => void
 }
 
 export function ResourcesMenuItems({
@@ -39,6 +37,7 @@ export function ResourcesMenuItems({
   latestTaggedVersion,
   currentVersion,
   onOpenStudioVersionDialog,
+  onOpenRegisterStudioDialog,
   newAutoUpdateVersion,
   deprecatedVersion,
 }: ResourcesMenuItemProps) {
@@ -53,7 +52,7 @@ export function ResourcesMenuItems({
         onOpenStudioVersionDialog={onOpenStudioVersionDialog}
       />
 
-      <StudioRegistration />
+      <StudioRegistration onClick={onOpenRegisterStudioDialog} />
       <MenuDivider />
 
       <Suspense fallback={<LoadingBlock showText />}>
@@ -207,21 +206,10 @@ function StudioVersion({
   )
 }
 
-function StudioRegistration() {
+function StudioRegistration({onClick}: {onClick: () => void}) {
   const {t} = useTranslation()
   const {userApplication} = useLiveUserApplication()
-  const sanityWebsiteUrl = useEnvAwareSanityWebsiteUrl()
-  const workspaces = useWorkspaces()
-  const projectId = workspaces[0]?.projectId
   const canDeployStudio = useCanDeployStudio(!userApplication && !isDev)
-
-  const handleRegisterStudio = useCallback(() => {
-    if (!projectId || !canDeployStudio) return
-    const url = new URL(`${sanityWebsiteUrl}/manage/project/${projectId}/studios`)
-    url.searchParams.set('studio', 'add')
-    url.searchParams.set('origin', window.location.origin)
-    window.open(url, '_blank', 'noopener,noreferrer')
-  }, [projectId, sanityWebsiteUrl, canDeployStudio])
 
   if (userApplication || isDev) {
     return null
@@ -231,8 +219,7 @@ function StudioRegistration() {
     <Card tone="caution" radius={4}>
       <MenuItem
         text={t('help-resources.register-studio')}
-        iconRight={<LaunchIcon />}
-        onClick={handleRegisterStudio}
+        onClick={onClick}
         tone="caution"
         disabled={!canDeployStudio}
       />

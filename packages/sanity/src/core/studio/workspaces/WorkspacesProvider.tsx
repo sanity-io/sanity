@@ -26,6 +26,7 @@ import {prepareConfig} from '../../config/prepareConfig'
 import {type Config, type WorkspaceSummary} from '../../config/types'
 import {type AuthStore} from '../../store/auth/types'
 import {registerListenerErrorHandler} from '../../util/listenerErrorHandlers'
+import {getStudioBasePath} from '../registerStudio/getStudioBasePath'
 import {getApiErrorCode} from '../requestErrors/classify'
 import {createRequestErrorChannel} from '../requestErrors/createRequestErrorChannel'
 import {createStudioRequestHandler as createStudioRequestHandlerFactory} from '../requestErrors/createStudioRequestHandler'
@@ -273,6 +274,7 @@ export function WorkspacesProvider({
         }}
         onResolved={handleCorsResolved}
         primaryProjectId={primaryProjectId}
+        basePath={getStudioBasePath(workspaces)}
       />
     )
   }
