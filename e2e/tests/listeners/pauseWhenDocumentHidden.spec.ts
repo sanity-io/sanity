@@ -29,7 +29,7 @@ function setDocumentVisibility(page: Page, visibility: DocumentVisibilityState) 
   }, visibility)
 }
 
-test.describe('listeners in hidden tabs', () => {
+test.describe('beta.releaseBackgroundListeners', () => {
   test('closes listener connections while the tab is hidden, and opens them again when shown', async ({
     page,
     baseURL,

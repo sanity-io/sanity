@@ -2,24 +2,26 @@ import {type SyncTag} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {Badge, Stack, TextInput} from '@sanity/ui'
 import {type CSSProperties, type ReactNode, useMemo} from 'react'
+import {useNumberFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Badge as Ui5Badge, Text, Box, Flex, Grid, IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
-import {formatDuration} from '../../../util/formatDuration'
+import {formatDuration, formatMeasuredDuration} from '../../../util/formatDuration'
 import {isApiCdnHost} from '../../../util/parseQueryUrl'
 import {encodedQuerySizeOfUrl, QUERY_URL_SIZE_LIMIT} from '../../../util/queryRequestMethod'
 import {useCopyToClipboard} from '../../hooks/useCopyToClipboard'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {type SyncTagLookupSource, useSyncTagLookup} from '../../hooks/useSyncTagLookup'
 import {type VisionResponseMeta} from '../../store/types'
-import {regionOfShard} from '../../util/apiRegions'
+import {type ApiRegion, regionOfShard} from '../../util/apiRegions'
 import {API_CDN_DOCS_URL} from '../../util/docsUrls'
 import {formatBytes} from '../../util/payloadSize'
+import {type LocalAnswer, localRoundTrip} from '../../util/queryNetwork'
 import {formatSyncTagMeaning, MAX_SYNC_TAG_PROBES} from '../../util/syncTagLookup'
 import {isWildcardSyncTag, sortSyncTags} from '../../util/syncTags'
-import {browserLocation} from '../../util/timeZoneLocation'
+import {browserLocation, offsetLocation} from '../../util/timeZoneLocation'
 import {CdnBlockedNotice} from '../CdnBlockedNotice'
 import {HelpPopover} from '../HelpPopover'
 import {VisionTooltip, VisionTooltipTarget} from '../VisionTooltip'
@@ -52,12 +54,58 @@ function MetaRow({label, children}: {label: ReactNode; children: ReactNode}) {
   )
 }
 
+/** Space scale steps for each level of a local answer's timing rows */
+const ROW_INDENT = [0, 3, 4] as const
+
+/**
+ * Labels for the rows of a local answer's round trip that Vision measured itself, around
+ * groq-store-wasm's. Literal strings: experimental service worker feature that may be removed.
+ */
+function measuredRowLabel(name: string): string | undefined {
+  if (name === 'browser') return 'Browser to service worker and back'
+  if (name === 'page') return 'In this page: the client and reading the response'
+  return undefined
+}
+
 function isCdnUrl(url: string): boolean {
   try {
     return isApiCdnHost(new URL(url).hostname)
   } catch {
     return false
   }
+}
+
+/**
+ * The local copy's size: how many documents, in how much WebAssembly memory, as far as known.
+ * Literal strings: experimental service worker feature that may be removed.
+ */
+function localCopyLabel(local: LocalAnswer, numberFormat: Intl.NumberFormat): string | undefined {
+  const documents = local.documents === undefined ? undefined : numberFormat.format(local.documents)
+  const memory = local.memoryBytes === undefined ? undefined : formatBytes(local.memoryBytes)
+  if (documents && memory) {
+    return `${documents} documents in ${memory} of WebAssembly, on this device`
+  }
+  if (documents) {
+    return `${documents} documents, on this device`
+  }
+  if (memory) {
+    return `${memory} of WebAssembly, on this device`
+  }
+  return undefined
+}
+
+/** Region label for a local answer, or the remote shard/region otherwise */
+function localRegionLabel(
+  local: LocalAnswer | undefined,
+  region: ApiRegion | undefined,
+  shard: string | undefined,
+  unknown: string,
+): string {
+  if (local) {
+    return 'memory'
+  }
+  if (region) return `${region.id} (${region.location})`
+  return shard ?? unknown
 }
 
 export interface ResponseMetaTabProps {
@@ -227,8 +275,14 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   const copyToClipboard = useCopyToClipboard()
   const telemetry = useVisionTelemetry()
+  const compactNumber = useNumberFormat({notation: 'compact'})
   const you = useMemo(() => browserLocation(), [])
   const network = meta?.network
+  const local = network?.local
+  // The crab needs somewhere to stand even when the time zone names no place (UTC).
+  const isLocal = Boolean(local)
+  const globeLocation = useMemo(() => (isLocal ? (you ?? offsetLocation()) : you), [isLocal, you])
+  const localCopy = local ? localCopyLabel(local, compactNumber) : undefined
   const region = useMemo(() => regionOfShard(network?.shard), [network?.shard])
   const notApplicable = t('result.timing-not-applicable')
 
@@ -246,24 +300,30 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
   const cacheHit = Boolean(network?.cacheHit)
   let cache = t('vision.network.cache.none')
   if (viaCdn) cache = cacheHit ? t('vision.network.cache.hit') : t('vision.network.cache.miss')
-  const showCdnHint = !viaCdn && !resolved.useCdn && !resolved.isCdnBlockedByPerspective
+  if (local) cache = 'A local copy of the dataset, kept current by a live listener'
+  let endpoint = viaCdn ? t('vision.network.endpoint.cdn') : t('vision.network.endpoint.api')
+  if (local) endpoint = 'Service Worker'
+  const showCdnHint = !local && !viaCdn && !resolved.useCdn && !resolved.isCdnBlockedByPerspective
 
   return (
     <Box data-testid="vision-response-meta" padding={3}>
       <Flex alignItems="flex-start" flexWrap="wrap" gap={4}>
         {meta && (
           <Stack gap={2}>
-            <NetworkGlobe api={region} reachedApi={!cacheHit} you={you} />
-            <Flex alignItems="center" gap={2} justifyContent="center">
-              <Badge fontSize={0} tone="primary">
-                {t('vision.network.you')}
-              </Badge>
-              {region && (
-                <Badge fontSize={0} tone="caution">
-                  {region.id}
+            <NetworkGlobe api={region} local={isLocal} reachedApi={!cacheHit} you={globeLocation} />
+            {/* For local answers the crab on the globe is you; it needs no label */}
+            {!local && (
+              <Flex alignItems="center" gap={2} justifyContent="center">
+                <Badge fontSize={0} tone="primary">
+                  {t('vision.network.you')}
                 </Badge>
-              )}
-            </Flex>
+                {region && (
+                  <Badge fontSize={0} tone="caution">
+                    {region.id}
+                  </Badge>
+                )}
+              </Flex>
+            )}
           </Stack>
         )}
         <Box flexBasis="0%" flexGrow={1} style={DETAILS_MIN_WIDTH}>
@@ -275,18 +335,48 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
               gridTemplateColumns="max-content minmax(0, 1fr)"
               rowGap={3}
             >
-              {/* A row each, as no text may follow a time on its line: it would move whenever a
-                  refetch takes a digit more or less */}
-              <MetaRow label={t('vision.network.execution-time')}>
-                <Text data-testid="vision-meta-execution" size={1} as="div" trim={true}>
-                  {meta ? formatDuration(meta.ms) : notApplicable}
-                </Text>
-              </MetaRow>
-              <MetaRow label={t('vision.network.end-to-end-time')}>
-                <Text data-testid="vision-meta-e2e" size={1} as="div" trim={true}>
-                  {meta ? formatDuration(meta.e2eMs) : notApplicable}
-                </Text>
-              </MetaRow>
+              {local && meta ? (
+                <MetaRow label={t('vision.network.end-to-end-time')}>
+                  <Stack gap={2}>
+                    <Text data-testid="vision-network-timing" size={1} as="div" trim={true}>
+                      {formatMeasuredDuration(meta.e2eMs)}
+                    </Text>
+                    {localRoundTrip(meta.e2eMs, local, network?.headersMs).map((row) => {
+                      const label = measuredRowLabel(row.name) ?? row.desc ?? row.name
+                      const duration = formatMeasuredDuration(row.dur)
+                      const entry = `${label}: ${duration}`
+                      return (
+                        <Box key={row.name} paddingLeft={ROW_INDENT[row.depth]}>
+                          <Text
+                            data-testid={`vision-network-timing-${row.name}`}
+                            muted
+                            size={0}
+                            as="div"
+                            trim={true}
+                          >
+                            {entry}
+                          </Text>
+                        </Box>
+                      )
+                    })}
+                  </Stack>
+                </MetaRow>
+              ) : (
+                <>
+                  {/* A row each, as no text may follow a time on its line: it would move whenever a
+                      refetch takes a digit more or less */}
+                  <MetaRow label={t('vision.network.execution-time')}>
+                    <Text data-testid="vision-meta-execution" size={1} as="div" trim={true}>
+                      {meta ? formatDuration(meta.ms) : notApplicable}
+                    </Text>
+                  </MetaRow>
+                  <MetaRow label={t('vision.network.end-to-end-time')}>
+                    <Text data-testid="vision-meta-e2e" size={1} as="div" trim={true}>
+                      {meta ? formatMeasuredDuration(meta.e2eMs) : notApplicable}
+                    </Text>
+                  </MetaRow>
+                </>
+              )}
               <MetaRow label={t('vision.response.payload-size')}>
                 <Text data-testid="vision-meta-payload" size={1} as="div" trim={true}>
                   {meta ? formatBytes(meta.payloadBytes) : notApplicable}
@@ -303,9 +393,7 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                         as="div"
                         trim={true}
                       >
-                        {viaCdn
-                          ? t('vision.network.endpoint.cdn')
-                          : t('vision.network.endpoint.api')}
+                        {endpoint}
                       </Text>
                       {showCdnHint && (
                         <span style={INLINE_ICON}>
@@ -324,7 +412,7 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                       <Text data-testid="vision-network-cache" size={1} as="div" trim={true}>
                         {cache}
                       </Text>
-                      {network?.cacheControl && (
+                      {!local && network?.cacheControl && (
                         <Text muted size={0} as="div" trim={true}>
                           {`Cache-Control: ${network.cacheControl}`}
                         </Text>
@@ -357,11 +445,25 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                   <MetaRow label={t('vision.network.region')}>
                     <Stack gap={2}>
                       <Text data-testid="vision-network-region" size={1} as="div" trim={true}>
-                        {region
-                          ? `${region.id} (${region.location})`
-                          : (network?.shard ?? t('vision.network.region.unknown'))}
+                        {localRegionLabel(
+                          local,
+                          region,
+                          network?.shard,
+                          t('vision.network.region.unknown'),
+                        )}
                       </Text>
-                      {region && network?.shard && (
+                      {localCopy && (
+                        <Text
+                          data-testid="vision-network-local-copy"
+                          muted
+                          size={0}
+                          as="div"
+                          trim={true}
+                        >
+                          {localCopy}
+                        </Text>
+                      )}
+                      {!local && region && network?.shard && (
                         <Text muted size={0} as="div" trim={true}>
                           {network.shard}
                         </Text>
@@ -371,7 +473,7 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                 </>
               )}
               <SyncTagsRow lookup={syncTagLookup} meta={meta} notApplicable={notApplicable} />
-              {network?.traceId && (
+              {!local && network?.traceId && (
                 <MetaRow label={t('vision.network.trace')}>
                   <Text size={1} truncate={1} as="div" trim={true}>
                     <code>{network.traceId}</code>
@@ -416,12 +518,12 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                 {t('vision.response.url.sent-as-post')}
               </Text>
             )}
-            {cacheHit && (
+            {!local && cacheHit && (
               <Text muted size={1} as="div" trim={true}>
                 {t('vision.network.cache.hit-explained')}
               </Text>
             )}
-            {resolved.isCdnBlockedByPerspective && (
+            {!local && resolved.isCdnBlockedByPerspective && (
               <CdnBlockedNotice
                 perspectiveName={perspectiveName}
                 testId="vision-network-cdn-blocked"
