@@ -64,7 +64,7 @@ export function localizationAttention(input: {
         id: `sets-${locale}`,
         kind: 'translations',
         tone: 'caution',
-        title: `${locale}: ${inSets} ${inSets === 1 ? 'document has' : 'documents have'} ${locale} only for one audience, campaign or test`,
+        title: `${locale}: ${inSets} ${inSets === 1 ? 'document has' : 'documents have'} ${locale} only for one audience or test, or only during a campaign`,
         why: `Readers outside it get the fallback. A plain ${locale} version makes it coverage.`,
         action: 'See what readers get',
         view: 'preview',

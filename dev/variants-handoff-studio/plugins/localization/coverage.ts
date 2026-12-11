@@ -4,8 +4,10 @@
 // Rules:
 //  - Scope (S1, scope.ts): coverage = covered ÷ in scope. Out-of-scope documents are counted apart, never as gaps.
 //  - L5 (DIMENSION-TYPES-SPEC): a document is covered in a locale when a version's set is that locale alone, or that
-//    locale and a market. A locale that exists only inside an audience, campaign or test set is NOT coverage: it is
+//    locale and a market. A locale that exists only inside an audience or test set is NOT coverage: it is
 //    reported as "only in a set", because a reader without that audience gets the fallback.
+//  - L5c (spec v0.5, fuse): a version held in a Campaign or Recurring campaign release (metadata.releaseKind) is NOT
+//    coverage either: the campaign steps back after its window. Bundle and Launch releases count as In release.
 //  - Sets are read through versionDefinitions (shell/versions.ts), so carriers count once per locale.
 //  - L3: under a plan limit the oldest locales are kept; the rest are locked.
 import {useEffect, useMemo, useState} from 'react'
@@ -22,8 +24,12 @@ export const COVERAGE_DATA_GROQ = `{
     && !(coalesce(title, name, "") match "ZZ*")]{_id, _type, "title": coalesce(title, name, _id), language},
   "versions": *[_id in path("versions.**") && defined(_system.group)]{
     _id, "group": _system.group._ref, "system": _system{variant, variants}, "bundle": _system.bundleId
-  }
+  },
+  "releases": *[_id in path("_.releases.*")]{_id, "kind": metadata.releaseKind, "title": metadata.title}
 }`
+
+/** Release kinds that step back after their window (spec v0.5 L5c): what they hold is never locale coverage. */
+const STEP_BACK_KINDS = new Set(['campaign', 'recurring'])
 
 export interface CoverageDefinition extends StoredDefinition {
   _createdAt?: string
@@ -41,10 +47,17 @@ export interface CoverageVersion {
   system?: VersionSystem
   bundle?: string | null
 }
+export interface CoverageRelease {
+  _id: string
+  kind?: string | null
+  title?: string | null
+}
 export interface CoverageData {
   definitions: CoverageDefinition[]
   documents: CoverageDocument[]
   versions: CoverageVersion[]
+  /** Optional: data without releases reads every release as a bundle (In release), as before the fuse. */
+  releases?: CoverageRelease[]
 }
 
 export type CellState = 'published' | 'draft' | 'release'
@@ -62,7 +75,10 @@ export interface LocaleCoverage {
   published: number
   drafts: number
   inRelease: number
-  /** In-scope documents whose only version in this locale is inside an audience, campaign or test set. */
+  /**
+   * In-scope documents whose only version in this locale is inside an audience or test set (L5), or held in a
+   * Campaign or Recurring campaign release (L5c).
+   */
   onlyInSets: number
   inScope: number
   /** covered ÷ in scope, rounded. 0 when nothing is in scope. */
@@ -90,7 +106,10 @@ export interface CoverageResult {
   outOfScopeCount: number
   /** The best coverage state of a document in a locale, if any. */
   cell: (documentId: string, localeId: string) => CellState | undefined
-  /** Titles of the sets that hold a document's only version in a locale (L5), if any. */
+  /**
+   * Where a document's only version in a locale lives, as phrases after "Only": "for Loyal customers" (L5), "during
+   * Winter gifts" (L5c), "for Loyal customers during Winter gifts". Undefined when the locale is covered or missing.
+   */
   onlyIn: (documentId: string, localeId: string) => string[] | undefined
   totals: {
     inScope: number
@@ -162,24 +181,35 @@ export function computeCoverage(
   // Cells: L5 coverage per document and locale, and "only in a set" when no coverage version exists.
   const cells = new Map<string, CellState>()
   const sets = new Map<string, Set<string>>()
+  const stepBack = new Map(
+    (data.releases ?? [])
+      .filter((r) => r.kind && STEP_BACK_KINDS.has(r.kind))
+      .map((r) => [r._id.replace(/^_\.releases\./, ''), r.title ?? r._id] as const),
+  )
   for (const v of data.versions) {
     const {ids} = versionDefinitions(v.system, data.definitions)
     const localeIds = ids.filter((id) => dimensionOf(byId.get(id)) === 'locale')
     if (localeIds.length !== 1) continue
     const others = ids.filter((id) => id !== localeIds[0])
     const key = `${v.group}::${localeIds[0]}`
-    if (others.every((id) => dimensionOf(byId.get(id)) === 'market')) {
+    const campaign = v.bundle ? stepBack.get(v.bundle) : undefined
+    const plain = others.every((id) => dimensionOf(byId.get(id)) === 'market')
+    if (plain && !campaign) {
       const next = stateOf(v.bundle)
       const prev = cells.get(key)
       if (!prev || RANK[next] < RANK[prev]) cells.set(key, next)
     } else {
-      const titles = sets.get(key) ?? new Set<string>()
-      titles.add(
-        others
-          .map((id) => byId.get(id)?.metadata?.title ?? id.replace(/^_\.variants\./, ''))
-          .join(' · '),
-      )
-      sets.set(key, titles)
+      // L5 (a set) and L5c (held in a campaign): not coverage. Say where the only version lives.
+      const audience = others
+        .filter((id) => dimensionOf(byId.get(id)) !== 'market')
+        .map((id) => byId.get(id)?.metadata?.title ?? id.replace(/^_\.variants\./, ''))
+        .join(' · ')
+      const phrase = [audience && `for ${audience}`, campaign && `during ${campaign}`]
+        .filter(Boolean)
+        .join(' ')
+      const phrases = sets.get(key) ?? new Set<string>()
+      phrases.add(phrase)
+      sets.set(key, phrases)
     }
   }
 

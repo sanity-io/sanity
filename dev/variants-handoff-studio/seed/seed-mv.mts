@@ -6,8 +6,11 @@
 // It never deletes. The clean-up before it is a separate, confirmed step (RESEED-DELETION-LIST-enterprise.md).
 //
 // Releases: versions inside a release need that release in the Lake. They are skipped unless `--releases` is passed,
-// which creates the missing ones (rLoyalEarly, rGermanLaunch) with the mock's titles. Seven agreed on 10 Dec; the
-// Releases mock stays the source for the Releases tool.
+// which creates the missing ones (rGermanLaunch, and since the fuse rWinterGifts) with the mock's titles. Seven agreed on
+// 10 Dec; the Releases mock stays the source for the Releases tool.
+// FUSE (spec v0.5, 11 Dec): a campaign is a release that holds its versions. rWinterGifts is created with the mock's
+// campaign metadata (releaseKind, priority, slug, schedule) so the Coverage tool can apply L5c from the Lake. rLoyalEarly
+// is retired (now a schedule row of Winter gifts); its removal is on the deletion list, not here.
 //
 // Run from dev/variants-handoff-studio:  node --experimental-strip-types seed/seed-mv.mts [--execute] [--releases]
 // Without --execute it only prints what it would write. The token is read from ~/.config/sanity/config.json.
@@ -68,13 +71,43 @@ const act = async (action: Record<string, unknown> | Record<string, unknown>[], 
 // Seven's OK (10 Dec): same ids and exact titles as the Releases mock, undecided with no dates, never scheduled or
 // published by this seed, and a description saying they only mirror membership.
 const MIRROR = 'Mirror of the Releases mock (tooling studio); membership only.'
-const RELEASES: Record<string, {title: string; releaseType: 'undecided'; description: string}> = {
-  rLoyalEarly: {
-    title: 'Winter gifts · early access for loyal customers',
+const RELEASES: Record<
+  string,
+  {title: string; releaseType: 'undecided'; description: string} & Record<string, unknown>
+> = {
+  rGermanLaunch: {
+    title: 'German launch',
     releaseType: 'undecided',
     description: MIRROR,
+    releaseKind: 'launch',
   },
-  rGermanLaunch: {title: 'German launch', releaseType: 'undecided', description: MIRROR},
+  // Same values as the mock's rWinterGifts (fixtures.ts). No dates on the Lake release: this seed never schedules.
+  rWinterGifts: {
+    title: 'Winter gifts',
+    releaseType: 'undecided',
+    description: MIRROR,
+    releaseKind: 'campaign',
+    slug: 'winter-gifts',
+    priority: 60,
+    schedule: [
+      {
+        _key: 'early',
+        id: 'early',
+        title: 'Early access for loyal customers',
+        scope: {audience: 'loyal-customers'},
+        startAt: '2026-11-24T00:00:00.000Z',
+        endAt: '2026-12-01T00:00:00.000Z',
+      },
+      {
+        _key: 'everyone',
+        id: 'everyone',
+        title: 'Everyone',
+        scope: {},
+        startAt: '2026-12-01T00:00:00.000Z',
+        endAt: '2026-12-26T23:59:00.000Z',
+      },
+    ],
+  },
 }
 
 // ------------------------------------------------------------------ 1 + 2 · definitions
