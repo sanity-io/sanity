@@ -1,4 +1,16 @@
-import {useCallback} from 'react'
+import {
+  type FocusEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type PointerEvent,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+
+/** The keys `@sanity/ui`'s menu answers with a focus move, also when they are pressed in the search */
+const MENU_FOCUS_KEYS = new Set(['ArrowDown', 'ArrowUp', 'End', 'Home', 'Tab'])
 
 /**
  * A touch device opens its on-screen keyboard when a text field takes focus, which would cover the
@@ -10,12 +22,37 @@ function canFocusSearchField(): boolean {
   return window.matchMedia('(hover: hover) and (pointer: fine)').matches
 }
 
+/** @internal */
+export interface FocusSearchOnOpenMenuProps {
+  onFocus: (event: FocusEvent<HTMLDivElement>) => void
+  onKeyDownCapture: (event: ReactKeyboardEvent<HTMLDivElement>) => void
+  onPointerDownCapture: (event: PointerEvent<HTMLDivElement>) => void
+  onPointerMoveCapture: (event: PointerEvent<HTMLDivElement>) => void
+}
+
+/** @internal */
+export interface FocusSearchOnOpen {
+  /** Ref of the search field's input */
+  searchRef: (element: HTMLInputElement | null) => (() => void) | void
+  /** Spread on the `Menu` that holds the search field */
+  menuProps: FocusSearchOnOpenMenuProps
+  /** Call from the `MenuButton`'s `onOpen` */
+  onOpen: () => void
+  /** Call from the `MenuButton`'s `onClose` */
+  onClose: () => void
+}
+
 /**
- * Ref callback for the search field of a navbar perspective menu: focuses the field when the menu
- * opens, so the user can type straight away.
+ * Focus for a menu with a search field at its top: the field takes focus when the menu opens, so
+ * the user can type straight away, and keeps it until the user moves it.
  *
- * The menu focuses its selected item one animation frame after it mounts (`useMenuController`), so
- * the field waits two frames to take the focus after that.
+ * The field takes focus before the opened menu is painted, so focus never shows anywhere else
+ * first. `@sanity/ui`'s menu focuses its selected item (or, after a keyboard open, its first) on
+ * its own a frame after a render that registers it: the opening, and every filter that brings the
+ * selected item back. That is at no fixed delay the field could wait out, so until the first key
+ * or pointer input in the menu, a focus move onto an item is one of those, and the field takes
+ * focus back. Typing in the field moves no focus; only the keys the menu turns into a focus move
+ * count.
  *
  * Arrow keys typed in the field move into the list from its ends: ArrowDown to the first visible
  * row, ArrowUp to the last. Rows in a hidden section (a footer hidden while filtering) are skipped.
@@ -23,29 +60,39 @@ function canFocusSearchField(): boolean {
  * with keys: Home, then ArrowDown once per row before the target. The menu updates its index
  * synchronously, so the sequence lands on the target, and the menu then focuses it.
  *
- * `@sanity/ui` keeps a menu mounted, hidden with `display: none`, after its first open, so the ref
- * callback does not run again when the menu reopens. An `IntersectionObserver` covers that: each
- * time the hidden field becomes visible again, it takes the focus the same way. A field that is
- * mounted while the menu is still closed cannot take the focus, because it is not rendered.
+ * @example
+ * ```tsx
+ * const focusSearch = useFocusSearchOnOpen()
+ *
+ * <MenuButton
+ *   onClose={focusSearch.onClose}
+ *   onOpen={focusSearch.onOpen}
+ *   menu={
+ *     <Menu {...focusSearch.menuProps}>
+ *       <TextInput ref={focusSearch.searchRef} />
+ *       …
+ *     </Menu>
+ *   }
+ * />
+ * ```
+ *
+ * @internal
  */
-export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => (() => void) | void {
-  return useCallback((element: HTMLInputElement | null) => {
-    if (!element || !canFocusSearchField()) return undefined
+export function useFocusSearchOnOpen(): FocusSearchOnOpen {
+  const [open, setOpen] = useState(false)
+  const searchElementRef = useRef<HTMLInputElement | null>(null)
+  // Whether a focus move onto anything but the field is still the menu's own, not the user's
+  const keepFocusInSearchRef = useRef(false)
 
-    let firstFrame: number | undefined
-    let secondFrame: number | undefined
-    const cancelPending = () => {
-      if (firstFrame !== undefined) cancelAnimationFrame(firstFrame)
-      if (secondFrame !== undefined) cancelAnimationFrame(secondFrame)
+  useLayoutEffect(() => {
+    if (open && keepFocusInSearchRef.current) {
+      searchElementRef.current?.focus({preventScroll: true})
     }
-    const focusAfterMenuSettles = () => {
-      cancelPending()
-      firstFrame = requestAnimationFrame(() => {
-        secondFrame = requestAnimationFrame(() => element.focus({preventScroll: true}))
-      })
-    }
+  }, [open])
 
-    focusAfterMenuSettles()
+  const searchRef = useCallback((element: HTMLInputElement | null) => {
+    if (!element) return undefined
+    searchElementRef.current = element
 
     let forwarding = false
     const forward = (key: string) => {
@@ -88,21 +135,51 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
     }
     element.addEventListener('keydown', handleKeyDown)
 
-    // Only a change from hidden to visible is an open. The observer also reports the starting state
-    // and repeated visible states, and a focus scheduled by those could land after the menu closed.
-    let wasVisible = false
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.some((entry) => entry.isIntersecting)
-      if (visible && !wasVisible) focusAfterMenuSettles()
-      if (!visible) cancelPending()
-      wasVisible = visible
-    })
-    observer.observe(element)
-
     return () => {
       element.removeEventListener('keydown', handleKeyDown)
-      observer.disconnect()
-      cancelPending()
+      if (searchElementRef.current === element) searchElementRef.current = null
     }
   }, [])
+
+  const menuProps = useMemo<FocusSearchOnOpenMenuProps>(
+    () => ({
+      onFocus: (event) => {
+        const search = searchElementRef.current
+        if (!keepFocusInSearchRef.current || !search || event.target === search) return
+        // Focusing its active row is also how the menu brings that row into view, which WebKit
+        // skips when the focus moves straight on
+        const row = event.target
+        if (row instanceof Element && row.getClientRects().length > 0) {
+          row.scrollIntoView({block: 'nearest', inline: 'nearest'})
+        }
+        search.focus({preventScroll: true})
+      },
+      onKeyDownCapture: (event) => {
+        if (event.target !== searchElementRef.current || MENU_FOCUS_KEYS.has(event.key)) {
+          keepFocusInSearchRef.current = false
+        }
+      },
+      onPointerDownCapture: (event) => {
+        if (event.target !== searchElementRef.current) keepFocusInSearchRef.current = false
+      },
+      onPointerMoveCapture: (event) => {
+        if (event.target !== searchElementRef.current) keepFocusInSearchRef.current = false
+      },
+    }),
+    [],
+  )
+
+  const onOpen = useCallback(() => {
+    keepFocusInSearchRef.current = canFocusSearchField()
+    setOpen(true)
+  }, [])
+  const onClose = useCallback(() => {
+    keepFocusInSearchRef.current = false
+    setOpen(false)
+  }, [])
+
+  return useMemo(
+    () => ({searchRef, menuProps, onOpen, onClose}),
+    [searchRef, menuProps, onOpen, onClose],
+  )
 }

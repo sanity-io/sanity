@@ -66,7 +66,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
     props
   const {t} = useTranslation()
   const menuId = useId()
-  const focusSearchField = useFocusSearchOnOpen()
+  const focusSearch = useFocusSearchOnOpen()
   const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
 
   const visibleSections = sections.filter((section) => section.items.length > 0)
@@ -76,16 +76,29 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
     (event: ChangeEvent<HTMLInputElement>) => onFilterChange(event.currentTarget.value),
     [onFilterChange],
   )
-  const handleClose = useCallback(() => onFilterChange(''), [onFilterChange])
+  const {onOpen: focusSearchOnOpen, onClose: focusSearchOnClose} = focusSearch
+  const handleOpen = useCallback(() => {
+    focusSearchOnOpen()
+    scrollListToSelection()
+  }, [focusSearchOnOpen, scrollListToSelection])
+  const handleClose = useCallback(() => {
+    focusSearchOnClose()
+    onFilterChange('')
+  }, [focusSearchOnClose, onFilterChange])
 
   return (
     <MenuButton
       button={button}
       id={menuId}
       onClose={handleClose}
-      onOpen={scrollListToSelection}
+      onOpen={handleOpen}
       menu={
-        <Menu className={documentNavigationMenu} data-testid={testId} padding={1}>
+        <Menu
+          {...focusSearch.menuProps}
+          className={documentNavigationMenu}
+          data-testid={testId}
+          padding={1}
+        >
           <Box flexShrink={0} padding={1}>
             <TextInput
               aria-label={filterPlaceholder}
@@ -93,7 +106,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
               onChange={handleFilterChange}
               placeholder={filterPlaceholder}
               radius={2}
-              ref={focusSearchField}
+              ref={focusSearch.searchRef}
               value={filterQuery}
             />
           </Box>

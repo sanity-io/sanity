@@ -177,7 +177,7 @@ export const CreateVariantPicker: ComponentType<{
   const descriptionId = useId()
   const [filterQuery, setFilterQuery] = useState('')
   const [menuWidth, setMenuWidth] = useState<number | undefined>(undefined)
-  const focusSearchField = useFocusSearchOnOpen()
+  const focusSearch = useFocusSearchOnOpen()
   const {scrollerRef: overflowRef, onOpen: scrollListToSelection} = useMenuOverflow()
   // The list stays mounted while the menu is closed, so it keeps its scroll position. Each change
   // to the search starts it at the top again; each open is handled by `useMenuOverflow`.
@@ -236,8 +236,12 @@ export const CreateVariantPicker: ComponentType<{
       </div>
       <MenuButton
         id={id}
-        onClose={() => setFilterQuery('')}
+        onClose={() => {
+          focusSearch.onClose()
+          setFilterQuery('')
+        }}
         onOpen={() => {
+          focusSearch.onOpen()
           // The menu is as wide as its select, and never narrower than MIN_MENU_WIDTH.
           const trigger = document.getElementById(id)
           setMenuWidth(trigger ? trigger.getBoundingClientRect().width : undefined)
@@ -291,6 +295,7 @@ export const CreateVariantPicker: ComponentType<{
         }
         menu={
           <FilterMenu
+            {...focusSearch.menuProps}
             className={createVariantPickerMenu}
             data-testid={testId}
             padding={1}
@@ -306,7 +311,7 @@ export const CreateVariantPicker: ComponentType<{
                 aria-label={
                   filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
                 }
-                ref={focusSearchField}
+                ref={focusSearch.searchRef}
                 fontSize={1}
                 onChange={(event) => {
                   setFilterQuery(event.currentTarget.value)

@@ -4,9 +4,6 @@ import {Button, type ButtonProps, Card, Label, TextInput} from '@sanity/ui'
 import {Menu, MenuButton, type MenuButtonProps, MenuItem} from '@sanity/ui/menu'
 import {
   type ChangeEvent,
-  type FocusEvent,
-  type KeyboardEvent,
-  type PointerEvent,
   type ReactNode,
   type Ref,
   type RefObject,
@@ -15,6 +12,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import {useFocusSearchOnOpen} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {Box, Flex, Text, VStack} from 'ui5'
 
 import {cx} from '../../util/cx'
@@ -44,9 +42,6 @@ const OPTION_TRIGGER_PROPS = {
   mode: 'ghost',
   padding: 2,
 } as const satisfies ButtonProps
-
-/** The keys `@sanity/ui`'s menu answers with a focus move, also when they are pressed in the search */
-const MENU_FOCUS_KEYS = new Set(['ArrowDown', 'ArrowUp', 'End', 'Home', 'Tab'])
 
 interface OptionMenuButtonProps {
   /** Id of the trigger, which the field's label points at */
@@ -79,8 +74,9 @@ interface OptionMenuButtonProps {
 /**
  * The trigger and menu shared by the Options pickers (dataset, perspective, variants), laid out
  * like the navbar's perspective menu: a search field pinned at the top that takes focus when
- * the menu opens, then sections of items that size the menu between a minimum and a maximum
- * width. Every trigger has the same size and tone, so the pickers line up on the grid.
+ * the menu opens (see `useFocusSearchOnOpen`), then sections of items that size the menu between
+ * a minimum and a maximum width. Every trigger has the same size and tone, so the pickers line up
+ * on the grid.
  */
 export function OptionMenuButton({
   id,
@@ -96,37 +92,9 @@ export function OptionMenuButton({
 }: OptionMenuButtonProps) {
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
-  const searchRef = useRef<HTMLInputElement>(null)
   const [foldHeight, setFoldHeight] = useState<number | undefined>(undefined)
   const hasSearch = searchPlaceholder !== undefined
-
-  // The search field takes focus before the opened menu is painted, so focus never shows
-  // anywhere else first, and keeps it until the user moves it. `@sanity/ui`'s menu focuses its
-  // selected item (or, after a keyboard open, its first) on its own a frame after a re-render
-  // that follows the opening, at no fixed delay the field could wait out: until the first key
-  // or pointer input in the menu, a focus move onto an item is that one, and the field takes
-  // focus back.
-  useLayoutEffect(() => {
-    if (open) searchRef.current?.focus({preventScroll: true})
-  }, [open])
-  const focusMovedByUserRef = useRef(false)
-  const handleMenuFocus = useCallback(
-    (event: FocusEvent<HTMLDivElement>) => {
-      const search = searchRef.current
-      if (!hasSearch || !search || focusMovedByUserRef.current || event.target === search) return
-      search.focus({preventScroll: true})
-    },
-    [hasSearch],
-  )
-  const handleMenuPointer = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    if (event.target !== searchRef.current) focusMovedByUserRef.current = true
-  }, [])
-  const handleMenuKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
-    // Typing in the search moves no focus; only the keys the menu turns into a focus move do
-    if (event.target !== searchRef.current || MENU_FOCUS_KEYS.has(event.key)) {
-      focusMovedByUserRef.current = true
-    }
-  }, [])
+  const focusSearch = useFocusSearchOnOpen()
 
   // Measured once per opening, before the menu is painted, so it never shows at another height
   // first; it keeps the height while the search filters the items, and through the fade-out,
@@ -144,12 +112,16 @@ export function OptionMenuButton({
     setFoldHeight(Math.ceil(bottom + menu.scrollTop))
   }, [open, foldRef])
 
+  const {onOpen: focusSearchOnOpen, onClose: focusSearchOnClose} = focusSearch
   const handleOpen = useCallback(() => {
-    focusMovedByUserRef.current = false
+    focusSearchOnOpen()
     setOpen(true)
     onOpen?.()
-  }, [onOpen])
-  const handleClose = useCallback(() => setOpen(false), [])
+  }, [focusSearchOnOpen, onOpen])
+  const handleClose = useCallback(() => {
+    focusSearchOnClose()
+    setOpen(false)
+  }, [focusSearchOnClose])
 
   return (
     <MenuButton
@@ -167,13 +139,10 @@ export function OptionMenuButton({
       id={id}
       menu={
         <Menu
+          {...focusSearch.menuProps}
           className={cx(redesignStyles.popoverScroll, themeStyles.themeTokens)}
           data-testid={`${testId}-menu`}
           gap={0}
-          onFocus={handleMenuFocus}
-          onKeyDownCapture={handleMenuKeyDown}
-          onPointerDownCapture={handleMenuPointer}
-          onPointerMoveCapture={handleMenuPointer}
           padding={0}
           ref={menuRef}
           // Width is inline so it wins over the menu's own `min-width: 0`. Display stays the
@@ -192,7 +161,7 @@ export function OptionMenuButton({
                 }
                 placeholder={searchPlaceholder}
                 radius={2}
-                ref={searchRef}
+                ref={focusSearch.searchRef}
                 value={searchQuery}
               />
             </Box>

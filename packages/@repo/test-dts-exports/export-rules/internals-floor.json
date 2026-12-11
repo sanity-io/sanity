@@ -500,6 +500,7 @@
     "useFeatureEnabled": "value",
     "useFieldActions": "value",
     "useFilteredReleases": "value",
+    "useFocusSearchOnOpen": "value",
     "useFormCallbacks": "value",
     "useFormState": "value",
     "useFormatRelativeLocalePublishDate": "value",

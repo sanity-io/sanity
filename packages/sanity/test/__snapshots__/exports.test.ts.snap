@@ -664,6 +664,7 @@ exports[`exports snapshot 1`] = `
     "useFeatureEnabled": "function",
     "useFieldActions": "function",
     "useFilteredReleases": "function",
+    "useFocusSearchOnOpen": "function",
     "useFormCallbacks": "function",
     "useFormState": "function",
     "useFormatRelativeLocalePublishDate": "function",

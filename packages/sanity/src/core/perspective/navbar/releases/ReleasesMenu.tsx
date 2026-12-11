@@ -136,7 +136,8 @@ export function ReleasesMenu({
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
   const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
   // The same focus-on-open as every searchable perspective menu (the document header's too)
-  const focusSearchField = useFocusSearchOnOpen()
+  const focusSearch = useFocusSearchOnOpen()
+  const {onOpen: focusSearchOnOpen, onClose: focusSearchOnClose} = focusSearch
   // The list pins Published and Drafts to its top and the actions to its bottom. Its scroll padding
   // is their height plus the list's 4px, so a row scrolled into view (the selected release when
   // the menu opens, or by the keyboard) stops clear of them instead of under them.
@@ -162,10 +163,11 @@ export function ReleasesMenu({
     [scrollerRef],
   )
   const handleOpen = useCallback(() => {
+    focusSearchOnOpen()
     lockMenuWidth()
     preloadCreateReleaseDialog()
     if (variantsEnabled) scrollListToSelection()
-  }, [lockMenuWidth, scrollListToSelection, variantsEnabled])
+  }, [focusSearchOnOpen, lockMenuWidth, scrollListToSelection, variantsEnabled])
 
   const {isRangeVisible, resetRangeVisibility, setScrollContainer, scrollElementRef} =
     useScrollIndicatorVisibility()
@@ -186,10 +188,11 @@ export function ReleasesMenu({
   }, [])
 
   const handleMenuClose = useCallback(() => {
+    focusSearchOnClose()
     resetRangeVisibility()
     resetMenuWidth()
     setFilterQuery('')
-  }, [resetMenuWidth, resetRangeVisibility])
+  }, [focusSearchOnClose, resetMenuWidth, resetRangeVisibility])
 
   const {triggerRef, handleNavigate: handleNavigateToRelease} = usePerspectiveDetailLinkTrigger(
     ReleaseDetailLinkClicked,
@@ -219,6 +222,7 @@ export function ReleasesMenu({
         ref={triggerRef}
         menu={
           <Menu
+            {...focusSearch.menuProps}
             className={clsx(globalPerspectiveMenu, variantsEnabled && releasesMenuVariantsLayout)}
             data-testid="release-menu"
             ref={menuRef}
@@ -243,7 +247,7 @@ export function ReleasesMenu({
                 onChange={handleFilterChange}
                 placeholder={filterPlaceholder}
                 radius={2}
-                ref={focusSearchField}
+                ref={focusSearch.searchRef}
                 value={filterQuery}
               />
               {variantsEnabled && <MenuSectionDivider placement="end" />}
