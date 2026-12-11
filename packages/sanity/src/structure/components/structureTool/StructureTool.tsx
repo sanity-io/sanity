@@ -5,7 +5,6 @@ import {Fragment, memo, useCallback, useEffect, useRef, useState} from 'react'
 import {ResolvedPanesProvider} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter, useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {_isCustomDocumentTypeDefinition} from '../../../core/util/schemaUtils'
@@ -21,16 +20,12 @@ import {PaneLayout} from '../pane/PaneLayout'
 import {getMaximizedPaneTransition} from './getMaximizedPaneTransition'
 import {NoDocumentTypesScreen} from './NoDocumentTypesScreen'
 import {StructureTitle} from './StructureTitle'
+import {paneLayout} from './StructureTool.css'
 
 interface StructureToolProps {
   onPaneChange: (panes: Array<PaneNode | typeof LOADING_PANE>) => void
   toolName: string
 }
-
-const StyledPaneLayout = styled(PaneLayout)`
-  min-height: 100%;
-  min-width: 320px;
-`
 
 const isSaveHotkey = isHotkey('mod+s')
 
@@ -204,7 +199,8 @@ export const StructureTool = memo(function StructureTool({
   return (
     <ResolvedPanesProvider value={resolvedPanesValue}>
       <PortalProvider element={portalElement || null}>
-        <StyledPaneLayout
+        <PaneLayout
+          className={paneLayout}
           flex={1}
           height={layoutCollapsed ? undefined : 'fill'}
           minWidth={media[1]}
@@ -275,7 +271,7 @@ export const StructureTool = memo(function StructureTool({
           {paneDataItems.length <= 1 && isResolvingIntent && (
             <LoadingPane paneKey="intent-resolver" />
           )}
-        </StyledPaneLayout>
+        </PaneLayout>
         <StructureTitle resolvedPanes={resolvedPanes} />
         <div data-portal="" ref={setPortalElement} />
       </PortalProvider>
