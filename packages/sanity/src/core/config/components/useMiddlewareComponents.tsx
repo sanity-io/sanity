@@ -1,36 +1,19 @@
-import {type ComponentType, Fragment, useMemo} from 'react'
+import {type ComponentType, useMemo} from 'react'
 
 import {useWorkspace} from '../../studio/workspace'
 import {flattenConfig} from '../flattenConfig'
 import {type PluginOptions} from '../types'
-
-const emptyRender = () => <Fragment />
+import {composeComponents} from './composeComponents'
 
 function _createMiddlewareComponent<T extends {}>(
   DefaultComponent: ComponentType<T>,
   middlewareComponents: ComponentType<T>[],
 ): ComponentType<T> {
-  function MiddlewareComponent(outerProps: T) {
-    // This is the inner "layer" of the middleware chain
-    // Here we render the _default_ component (typically Sanity's component)
-    let next = (props: T) => <DefaultComponent {...props} />
-
-    for (const Middleware of middlewareComponents) {
-      // As we progress through the chain, the meaning of "renderDefault" changes.
-      // At a given layer in the chain, the _next_ layer is the "default".
-      const renderDefault = next
-
-      // Here we replace `next` so that the _previous_ layer may use this as its _next_.
-      next = (props) => <Middleware {...props} renderDefault={renderDefault} />
-    }
-
-    return next({
-      ...outerProps,
-      // NOTE: it's safe to pass the empty render function, since it'll be overwritten in the next step (above).
-      // NOTE: it's important that the default component does not use `renderDefault`, since it will
-      // get the `emptyRender` callback will be passed when the middleware stack is empty.
-      renderDefault: emptyRender,
-    })
+  // The last middleware is the outermost layer, and each layer's `renderDefault` renders the
+  // layer below it, down to the default component (typically Sanity's component).
+  const render = composeComponents(DefaultComponent, middlewareComponents)
+  function MiddlewareComponent(props: T) {
+    return render(props)
   }
   return MiddlewareComponent
 }
