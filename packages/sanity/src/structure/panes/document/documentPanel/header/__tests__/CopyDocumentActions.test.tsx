@@ -1,22 +1,24 @@
+import {type ReleaseDocument} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
+import noop from 'lodash-es/noop.js'
 import {usePerspective} from 'sanity'
+import {route, RouterProvider, type SearchParam} from 'sanity/router'
 import {type Mock, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useTargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
-import {useDocumentVersions} from '../../../../../../core/releases/hooks/useDocumentVersions'
+import {activeCardinalityOneRelease} from '../../../../../../core/releases/__fixtures__/release.fixture'
 import {usePaneRouter} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useDocumentPaneInfo} from '../../../useDocumentPaneInfo'
 import {CopyDocumentActions} from '../CopyDocumentActions'
 
-const mockResolveIntentLink = vi.hoisted(() => vi.fn(() => '/mock-intent-link'))
 const mockBuildIntentUrl = vi.hoisted(() =>
   vi.fn((intentLink: string) => `http://localhost:3333${intentLink}`),
 )
 const mockTelemetryLog = vi.hoisted(() => vi.fn())
-const mockClipboardWriteText = vi.hoisted(() => vi.fn(() => Promise.resolve()))
+const mockClipboardWriteText = vi.hoisted(() => vi.fn((_text: string) => Promise.resolve()))
 
 const DEFAULT_PERSPECTIVE = {
   selectedPerspectiveName: undefined,
@@ -27,12 +29,22 @@ const DEFAULT_PERSPECTIVE = {
   selectedVariantNames: [] as string[],
 }
 
-const ALPHA_VARIANT = {_id: '_.variants.alpha-audience'}
-
 const DRAFT_SIBLING = {_id: 'drafts.doc-123'}
 const PUBLISHED_SIBLING = {_id: 'doc-123'}
 const RELEASE_SIBLING = {_id: 'versions.rMyRelease.doc-123'}
-const SCHEDULED_SIBLING = {_id: 'versions.rScheduled.doc-123'}
+const SCHEDULED_DRAFT = activeCardinalityOneRelease.name
+const SCHEDULED_SIBLING = {_id: `versions.${SCHEDULED_DRAFT}.doc-123`}
+
+/** The perspective `DocumentPerspectiveProvider` exposes for a release document. */
+function releasePerspective(release: ReleaseDocument) {
+  return {
+    ...DEFAULT_PERSPECTIVE,
+    selectedPerspectiveName: release.name,
+    selectedReleaseId: release.name,
+    selectedPerspective: release,
+    perspectiveStack: [release.name, 'drafts'],
+  }
+}
 
 function readyTarget(
   siblings: {
@@ -63,10 +75,6 @@ vi.mock('sanity', async (importOriginal) => ({
   usePerspective: vi.fn(() => DEFAULT_PERSPECTIVE),
 }))
 
-vi.mock('../../../../../../core/releases/hooks/useDocumentVersions', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useDocumentVersions: vi.fn(() => ({data: [], versions: [], loading: false})),
-}))
 vi.mock('sanity/i18n', async (importOriginal) => ({
   ...(await importOriginal()),
   useTranslation: vi.fn(() => ({
@@ -84,20 +92,8 @@ vi.mock('../../../../../../core/hooks/useStudioUrl', async (importOriginal) => (
     buildIntentUrl: mockBuildIntentUrl,
   })),
 }))
-
-vi.mock('sanity/router', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useRouter: vi.fn(() => ({
-    state: {},
-    resolveIntentLink: mockResolveIntentLink,
-  })),
-}))
-
 vi.mock('../../../../../components/paneRouter/usePaneRouter', () => ({
-  usePaneRouter: vi.fn(() => ({
-    params: {},
-    setParams: vi.fn(),
-  })),
+  usePaneRouter: vi.fn(),
 }))
 
 vi.mock('../../../useDocumentPaneInfo')
@@ -107,20 +103,44 @@ vi.mock('@sanity/telemetry/react', () => ({
 }))
 
 const mockUsePerspective = usePerspective as Mock
-const mockUsePaneRouter = usePaneRouter as Mock
 const mockUseDocumentPaneInfo = useDocumentPaneInfo as Mock
 const mockUseTargetDocumentState = useTargetDocumentState as Mock
-const mockUseDocumentVersions = useDocumentVersions as Mock
+const mockUsePaneRouter = usePaneRouter as Mock
 
-let wrapper: React.ComponentType<{children: React.ReactNode}>
+const router = route.create('/', [route.intents('/intent')])
+
+let TestProvider: React.ComponentType<{children: React.ReactNode}>
+
+/** Renders the actions under a router whose URL carries `stickyParams` and a pane with `paneParams`. */
+function renderActions(
+  options: {stickyParams?: SearchParam[]; paneParams?: Record<string, string>} = {},
+) {
+  mockUsePaneRouter.mockReturnValue({params: options.paneParams ?? {}})
+
+  return render(
+    <TestProvider>
+      <RouterProvider
+        router={router}
+        state={{_searchParams: options.stickyParams ?? []}}
+        onNavigate={noop}
+      >
+        <CopyDocumentActions />
+      </RouterProvider>
+    </TestProvider>,
+  )
+}
 
 async function clickMenuItem(testId: string) {
   await userEvent.click(screen.getByTestId('copy-document-actions-button'))
   await userEvent.click(await screen.findByTestId(testId))
 }
 
+function copiedUrl(): URL {
+  return new URL(mockClipboardWriteText.mock.lastCall![0])
+}
+
 beforeAll(async () => {
-  wrapper = await createTestProvider({
+  TestProvider = await createTestProvider({
     resources: [structureUsEnglishLocaleBundle],
   })
 })
@@ -133,8 +153,6 @@ describe('CopyDocumentActions', () => {
     })
 
     mockUsePerspective.mockReturnValue(DEFAULT_PERSPECTIVE)
-    mockUsePaneRouter.mockReturnValue({params: {}, setParams: vi.fn()})
-    mockUseDocumentVersions.mockReturnValue({data: [], versions: [], loading: false})
     mockUseDocumentPaneInfo.mockReturnValue({
       documentType: 'article',
       documentId: 'doc-123',
@@ -146,159 +164,87 @@ describe('CopyDocumentActions', () => {
   })
 
   describe('Copy link to document', () => {
-    it('copies URL with no perspective param for drafts', async () => {
-      render(<CopyDocumentActions />, {wrapper})
+    it('copies an edit intent link for the document', async () => {
+      renderActions()
       await clickMenuItem('copy-link-to-document')
 
-      expect(mockResolveIntentLink).toHaveBeenCalledWith(
-        'edit',
-        {id: 'doc-123', type: 'article'},
-        [],
+      expect(copiedUrl().pathname).toBe('/intent/edit/id=doc-123;type=article/')
+      expect([...copiedUrl().searchParams]).toEqual([])
+    })
+
+    it('keeps the perspective of the current URL', async () => {
+      renderActions({stickyParams: [['perspective', 'rMyRelease']]})
+      await clickMenuItem('copy-link-to-document')
+
+      expect(copiedUrl().searchParams.get('perspective')).toBe('rMyRelease')
+    })
+
+    describe('with several variants selected', () => {
+      const MULTI_VARIANT = 'language:Fr12,variant:alpha-audience'
+
+      beforeEach(() => {
+        mockUsePerspective.mockReturnValue({
+          ...DEFAULT_PERSPECTIVE,
+          selectedVariantNames: ['Fr12', 'alpha-audience'],
+        })
+      })
+
+      it('keeps every selected variant with its type', async () => {
+        renderActions({stickyParams: [['variant', MULTI_VARIANT]]})
+        await clickMenuItem('copy-link-to-document')
+
+        expect(copiedUrl().searchParams.getAll('variant')).toEqual([MULTI_VARIANT])
+      })
+
+      it('keeps every selected variant alongside a release perspective', async () => {
+        renderActions({
+          stickyParams: [
+            ['perspective', 'rMyRelease'],
+            ['variant', MULTI_VARIANT],
+          ],
+        })
+        await clickMenuItem('copy-link-to-document')
+
+        expect(copiedUrl().searchParams.get('perspective')).toBe('rMyRelease')
+        expect(copiedUrl().searchParams.getAll('variant')).toEqual([MULTI_VARIANT])
+      })
+
+      it('keeps every selected variant alongside a scheduled draft', async () => {
+        renderActions({
+          stickyParams: [['variant', MULTI_VARIANT]],
+          paneParams: {scheduledDraft: SCHEDULED_DRAFT},
+        })
+        await clickMenuItem('copy-link-to-document')
+
+        expect(copiedUrl().pathname).toBe(
+          `/intent/edit/id=doc-123;type=article;scheduledDraft=${SCHEDULED_DRAFT}/`,
+        )
+        expect(copiedUrl().searchParams.getAll('variant')).toEqual([MULTI_VARIANT])
+      })
+    })
+
+    it('keeps the scheduled draft the pane is opened at', async () => {
+      renderActions({
+        stickyParams: [['variant', 'variant:alpha-audience']],
+        paneParams: {scheduledDraft: SCHEDULED_DRAFT},
+      })
+      await clickMenuItem('copy-link-to-document')
+
+      expect(copiedUrl().pathname).toBe(
+        `/intent/edit/id=doc-123;type=article;scheduledDraft=${SCHEDULED_DRAFT}/`,
       )
+      expect(copiedUrl().searchParams.get('variant')).toBe('variant:alpha-audience')
     })
 
-    it('copies URL with perspective param for release', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedPerspectiveName: 'rMyRelease',
-        selectedReleaseId: 'rMyRelease',
-        selectedPerspective: 'rMyRelease',
-        perspectiveStack: ['rMyRelease', 'drafts'],
-      })
-      mockUseTargetDocumentState.mockReturnValue(readyTarget({version: RELEASE_SIBLING}))
-
-      render(<CopyDocumentActions />, {wrapper})
+    it('ignores pane params other than the scheduled draft', async () => {
+      renderActions({paneParams: {view: 'preview', inspect: 'sanity/comments'}})
       await clickMenuItem('copy-link-to-document')
 
-      expect(mockResolveIntentLink).toHaveBeenCalledWith('edit', {id: 'doc-123', type: 'article'}, [
-        ['perspective', 'rMyRelease'],
-      ])
-    })
-
-    it('copies URL with variant search param when a variant is selected', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedVariantNames: ['alpha-audience'],
-        selectedVariants: [ALPHA_VARIANT],
-      })
-
-      render(<CopyDocumentActions />, {wrapper})
-      await clickMenuItem('copy-link-to-document')
-
-      expect(mockResolveIntentLink).toHaveBeenCalledWith('edit', {id: 'doc-123', type: 'article'}, [
-        ['variant', 'variant:alpha-audience'],
-      ])
-    })
-
-    it('copies URL with perspective and variant params for a release with a variant', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedPerspectiveName: 'rMyRelease',
-        selectedReleaseId: 'rMyRelease',
-        selectedVariantNames: ['alpha-audience'],
-        selectedVariants: [ALPHA_VARIANT],
-        selectedPerspective: 'rMyRelease',
-        perspectiveStack: ['rMyRelease', 'drafts'],
-      })
-      mockUseTargetDocumentState.mockReturnValue(readyTarget({version: RELEASE_SIBLING}))
-
-      render(<CopyDocumentActions />, {wrapper})
-      await clickMenuItem('copy-link-to-document')
-
-      expect(mockResolveIntentLink).toHaveBeenCalledWith('edit', {id: 'doc-123', type: 'article'}, [
-        ['perspective', 'rMyRelease'],
-        ['variant', 'variant:alpha-audience'],
-      ])
-    })
-
-    it('copies URL with scheduledDraft intent param for scheduled drafts', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedPerspectiveName: 'rScheduled',
-        selectedReleaseId: 'rScheduled',
-        selectedPerspective: 'rScheduled',
-        perspectiveStack: ['rScheduled', 'drafts'],
-      })
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduled'},
-        setParams: vi.fn(),
-      })
-      mockUseTargetDocumentState.mockReturnValue(readyTarget({version: SCHEDULED_SIBLING}))
-
-      render(<CopyDocumentActions />, {wrapper})
-      await clickMenuItem('copy-link-to-document')
-
-      expect(mockResolveIntentLink).toHaveBeenCalledWith(
-        'edit',
-        {id: 'doc-123', type: 'article', scheduledDraft: 'rScheduled'},
-        [],
-      )
-    })
-
-    it('copies URL with variant search param and scheduledDraft intent param', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedPerspectiveName: 'rScheduled',
-        selectedReleaseId: 'rScheduled',
-        selectedVariantNames: ['alpha-audience'],
-        selectedVariants: [ALPHA_VARIANT],
-        selectedPerspective: 'rScheduled',
-        perspectiveStack: ['rScheduled', 'drafts'],
-      })
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduled'},
-        setParams: vi.fn(),
-      })
-      mockUseTargetDocumentState.mockReturnValue(readyTarget({version: SCHEDULED_SIBLING}))
-
-      render(<CopyDocumentActions />, {wrapper})
-      await clickMenuItem('copy-link-to-document')
-
-      expect(mockResolveIntentLink).toHaveBeenCalledWith(
-        'edit',
-        {id: 'doc-123', type: 'article', scheduledDraft: 'rScheduled'},
-        [['variant', 'variant:alpha-audience']],
-      )
-    })
-
-    it('leaves out a scheduledDraft param that belongs to another variant', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedVariantNames: ['alpha-audience'],
-        selectedVariants: [ALPHA_VARIANT],
-      })
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduled'},
-        setParams: vi.fn(),
-      })
-      mockUseDocumentVersions.mockReturnValue({
-        data: [SCHEDULED_SIBLING._id],
-        versions: [{...SCHEDULED_SIBLING, _system: {bundleId: 'rScheduled'}}],
-        loading: false,
-      })
-
-      render(<CopyDocumentActions />, {wrapper})
-      await clickMenuItem('copy-link-to-document')
-
-      expect(mockResolveIntentLink).toHaveBeenCalledWith('edit', {id: 'doc-123', type: 'article'}, [
-        ['variant', 'variant:alpha-audience'],
-      ])
-    })
-
-    it('writes the constructed URL to clipboard', async () => {
-      mockResolveIntentLink.mockReturnValue('/intent/edit/id=doc-123;type=article')
-
-      render(<CopyDocumentActions />, {wrapper})
-      await clickMenuItem('copy-link-to-document')
-
-      expect(mockBuildIntentUrl).toHaveBeenCalledWith('/intent/edit/id=doc-123;type=article')
-      expect(mockClipboardWriteText).toHaveBeenCalledWith(
-        'http://localhost:3333/intent/edit/id=doc-123;type=article',
-      )
+      expect(copiedUrl().pathname).toBe('/intent/edit/id=doc-123;type=article/')
     })
 
     it('shows a toast after copying the URL', async () => {
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-link-to-document')
 
       expect(
@@ -307,7 +253,7 @@ describe('CopyDocumentActions', () => {
     })
 
     it('logs DocumentURLCopied telemetry event', async () => {
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-link-to-document')
 
       expect(mockTelemetryLog).toHaveBeenCalledWith(
@@ -318,7 +264,7 @@ describe('CopyDocumentActions', () => {
 
   describe('Copy document ID', () => {
     it('copies the draft sibling id on the drafts perspective', async () => {
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith('drafts.doc-123')
@@ -331,7 +277,7 @@ describe('CopyDocumentActions', () => {
         schemaType: {liveEdit: true},
       })
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith('doc-123')
@@ -345,7 +291,7 @@ describe('CopyDocumentActions', () => {
         perspectiveStack: ['published'],
       })
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith('doc-123')
@@ -361,36 +307,26 @@ describe('CopyDocumentActions', () => {
       })
       mockUseTargetDocumentState.mockReturnValue(readyTarget({version: RELEASE_SIBLING}))
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith('versions.rMyRelease.doc-123')
     })
 
     it('copies the version sibling id for a scheduled draft', async () => {
-      mockUsePerspective.mockReturnValue({
-        ...DEFAULT_PERSPECTIVE,
-        selectedPerspectiveName: 'rScheduled',
-        selectedReleaseId: 'rScheduled',
-        selectedPerspective: 'rScheduled',
-        perspectiveStack: ['rScheduled', 'drafts'],
-      })
-      mockUsePaneRouter.mockReturnValue({
-        params: {scheduledDraft: 'rScheduled'},
-        setParams: vi.fn(),
-      })
+      mockUsePerspective.mockReturnValue(releasePerspective(activeCardinalityOneRelease))
       mockUseTargetDocumentState.mockReturnValue(readyTarget({version: SCHEDULED_SIBLING}))
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions({paneParams: {scheduledDraft: SCHEDULED_DRAFT}})
       await clickMenuItem('copy-document-id')
 
-      expect(mockClipboardWriteText).toHaveBeenCalledWith('versions.rScheduled.doc-123')
+      expect(mockClipboardWriteText).toHaveBeenCalledWith(SCHEDULED_SIBLING._id)
     })
 
     it('copies the constructed drafts id when published is shown on the draft perspective', async () => {
       mockUseTargetDocumentState.mockReturnValue(readyTarget({published: PUBLISHED_SIBLING}))
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith('drafts.doc-123')
@@ -410,7 +346,7 @@ describe('CopyDocumentActions', () => {
         }),
       )
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith(advertisedDraftId)
@@ -420,7 +356,7 @@ describe('CopyDocumentActions', () => {
       const variantDraftId = 'versions.varscope.doc-123'
       mockUseTargetDocumentState.mockReturnValue(readyTarget({draft: {_id: variantDraftId}}))
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith(variantDraftId)
@@ -438,7 +374,7 @@ describe('CopyDocumentActions', () => {
         readyTarget({published: {_id: variantPublishedId}}),
       )
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith(variantPublishedId)
@@ -455,14 +391,14 @@ describe('CopyDocumentActions', () => {
       })
       mockUseTargetDocumentState.mockReturnValue(readyTarget({version: {_id: variantVersionId}}))
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith(variantVersionId)
     })
 
     it('shows a toast after copying the ID', async () => {
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(
@@ -471,7 +407,7 @@ describe('CopyDocumentActions', () => {
     })
 
     it('logs DocumentIDCopied telemetry event', async () => {
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
       await clickMenuItem('copy-document-id')
 
       expect(mockTelemetryLog).toHaveBeenCalledWith(
@@ -496,7 +432,7 @@ describe('CopyDocumentActions', () => {
         readyTarget({published: PUBLISHED_SIBLING, draft: DRAFT_SIBLING}),
       )
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
 
       expect(screen.queryByTestId('copy-document-actions-button')).not.toBeInTheDocument()
     })
@@ -505,7 +441,7 @@ describe('CopyDocumentActions', () => {
       pinRelease('rMyRelease')
       mockUseTargetDocumentState.mockReturnValue(readyTarget({version: RELEASE_SIBLING}))
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
 
       expect(screen.getByTestId('copy-document-actions-button')).toBeInTheDocument()
     })
@@ -518,7 +454,7 @@ describe('CopyDocumentActions', () => {
         siblings: {published: undefined, draft: undefined, version: undefined},
       })
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
 
       expect(screen.queryByTestId('copy-document-actions-button')).not.toBeInTheDocument()
     })
@@ -529,7 +465,7 @@ describe('CopyDocumentActions', () => {
         requestedVariantName: 'unknown-variant',
       })
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
 
       expect(screen.queryByTestId('copy-document-actions-button')).not.toBeInTheDocument()
     })
@@ -537,7 +473,7 @@ describe('CopyDocumentActions', () => {
     it('hides the button while the target is still resolving', () => {
       mockUseTargetDocumentState.mockReturnValue({status: 'resolving'})
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
 
       expect(screen.queryByTestId('copy-document-actions-button')).not.toBeInTheDocument()
     })
@@ -545,7 +481,7 @@ describe('CopyDocumentActions', () => {
     it('hides the button for a new unpublished document with no siblings', () => {
       mockUseTargetDocumentState.mockReturnValue(readyTarget())
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
 
       expect(screen.queryByTestId('copy-document-actions-button')).not.toBeInTheDocument()
     })
@@ -553,7 +489,7 @@ describe('CopyDocumentActions', () => {
     it('shows the button when published is shown on the draft perspective', () => {
       mockUseTargetDocumentState.mockReturnValue(readyTarget({published: PUBLISHED_SIBLING}))
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
 
       expect(screen.getByTestId('copy-document-actions-button')).toBeInTheDocument()
     })
@@ -568,7 +504,7 @@ describe('CopyDocumentActions', () => {
         }),
       )
 
-      render(<CopyDocumentActions />, {wrapper})
+      renderActions()
 
       expect(screen.queryByTestId('copy-document-actions-button')).not.toBeInTheDocument()
     })

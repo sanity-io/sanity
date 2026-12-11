@@ -1,12 +1,5 @@
-import {useMemo} from 'react'
-import {usePerspective} from 'sanity'
-
-import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
-import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../core/releases/store/types'
-import {getPublishedId} from '../../../core/util/draftUtils'
 import {getDocumentVersionVariantId} from '../../../core/util/getDocumentVersionVariant'
-import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 
 /**
  * The scheduled draft (release name) the pane opens for the selected variant: the `scheduledDraft`
@@ -37,33 +30,4 @@ export function getScheduledDraftForLane(options: {
   if (!version) return scheduledDraft
 
   return getDocumentVersionVariantId(version) === variantId ? scheduledDraft : undefined
-}
-
-/**
- * The pane's `scheduledDraft` param, validated against the selected variant with
- * {@link getScheduledDraftForLane}.
- *
- * @internal
- */
-export function useScheduledDraftParam(documentId: string): string | undefined {
-  const {params} = usePaneRouter()
-  const scheduledDraft = params?.scheduledDraft
-  const {versions, loading: versionsLoading} = useDocumentVersions({
-    documentId: getPublishedId(documentId),
-  })
-  const {selectedVariantNames, selectedVariants} = usePerspective()
-  const variantRequested = Boolean(getDefaultVariant(selectedVariantNames))
-  const variantId = variantRequested ? getDefaultVariant(selectedVariants)?._id : undefined
-
-  return useMemo(
-    () =>
-      getScheduledDraftForLane({
-        scheduledDraft,
-        versions,
-        versionsLoading,
-        variantRequested,
-        variantId,
-      }),
-    [scheduledDraft, versions, versionsLoading, variantRequested, variantId],
-  )
 }
