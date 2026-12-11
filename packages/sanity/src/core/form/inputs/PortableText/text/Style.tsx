@@ -1,8 +1,22 @@
 import {type PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
-import {useCallback, useMemo} from 'react'
+import {useMemo} from 'react'
 
+import {createRenderDefault} from '../../../../config/components/createRenderDefault'
 import {type BlockStyleProps} from '../../../types/blockProps'
 import {Normal as FallbackComponent, TEXT_STYLES, TextContainer} from './textStyles'
+
+function DefaultStyleComponent(props: BlockStyleProps) {
+  const style = props.block?.style
+  const DefaultComponentWithFallback =
+    (style && TEXT_STYLES[style] ? TEXT_STYLES[style] : TEXT_STYLES[0]) || FallbackComponent
+  return (
+    <DefaultComponentWithFallback>
+      <TextContainer data-testid={`text-style--${style}`}>{props.children}</TextContainer>
+    </DefaultComponentWithFallback>
+  )
+}
+
+const renderDefaultStyle = createRenderDefault(DefaultStyleComponent)
 
 type StyleProps = Pick<BlockStyleProps, 'block' | 'children' | 'focused' | 'selected'> & {
   /**
@@ -14,25 +28,6 @@ type StyleProps = Pick<BlockStyleProps, 'block' | 'children' | 'focused' | 'sele
 
 export const Style = (props: StyleProps) => {
   const {block, focused, children, sanitySchemaType, selected} = props
-  const DefaultComponentWithFallback = useMemo(
-    () =>
-      (block.style && TEXT_STYLES[block.style] ? TEXT_STYLES[block.style] : TEXT_STYLES[0]) ||
-      FallbackComponent,
-    [block.style],
-  )
-
-  const DefaultComponent = useCallback(
-    (defaultComponentProps: BlockStyleProps) => {
-      return (
-        <DefaultComponentWithFallback>
-          <TextContainer data-testid={`text-style--${block.style}`}>
-            {defaultComponentProps.children}
-          </TextContainer>
-        </DefaultComponentWithFallback>
-      )
-    },
-    [DefaultComponentWithFallback, block.style],
-  )
 
   return useMemo(() => {
     if (!sanitySchemaType) {
@@ -49,7 +44,7 @@ export const Style = (props: StyleProps) => {
     const componentProps = {
       block,
       focused,
-      renderDefault: DefaultComponent,
+      renderDefault: renderDefaultStyle,
       schemaType: sanitySchemaType,
       selected,
       title,
@@ -58,8 +53,7 @@ export const Style = (props: StyleProps) => {
     return CustomComponent ? (
       <CustomComponent {...componentProps}>{children}</CustomComponent>
     ) : (
-      // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
-      <DefaultComponent {...componentProps}>{children}</DefaultComponent>
+      <DefaultStyleComponent {...componentProps}>{children}</DefaultStyleComponent>
     )
-  }, [DefaultComponent, block, children, focused, sanitySchemaType, selected])
+  }, [block, children, focused, sanitySchemaType, selected])
 }

@@ -20,6 +20,7 @@ import {Flex, Box, type PaddingProps} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'
+import {createRenderDefault} from '../../../../config/components/createRenderDefault'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
@@ -262,7 +263,7 @@ export function BlockObject(props: BlockObjectProps) {
       readOnly: Boolean(readOnly),
       renderAnnotation,
       renderBlock,
-      renderDefault: DefaultBlockObjectComponent,
+      renderDefault: renderDefaultBlockObject,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -471,3 +472,5 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
     </>
   )
 }
+
+const renderDefaultBlockObject = createRenderDefault(DefaultBlockObjectComponent)
