@@ -4,7 +4,8 @@ import {styled} from 'styled-components'
 
 export const AppDialog = styled(Dialog)`
   padding: 1.5rem;
-  [data-ui='Card']:first-child {
+  /* The dialog's own card only: the mounted view renders Cards of its own. */
+  > [data-ui='DialogCard'] > [data-ui='Card'] {
     flex: 1;
   }
 `

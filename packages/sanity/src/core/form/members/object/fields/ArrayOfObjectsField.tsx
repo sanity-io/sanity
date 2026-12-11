@@ -58,6 +58,7 @@ import * as is from '../../../utils/is'
 import {pathToAnchorIdent} from '../../../utils/pathToAnchorIdent'
 import {createDescriptionId} from '../../common/createDescriptionId'
 import {resolveInitialArrayValues} from '../../common/resolveInitialArrayValues'
+import {useBatchAssetSourceUploads} from './useBatchAssetSourceUploads'
 
 /**
  * Responsible for creating inputProps and fieldProps to pass to ´renderInput´ and ´renderField´ for an array input
@@ -319,17 +320,6 @@ export function ArrayOfObjectsField(props: {
     [handleInsert],
   )
 
-  const handleRemoveItem = useCallback(
-    (itemKey: string) => {
-      if (assetSourceUploaderRef.current[itemKey]) {
-        assetSourceUploaderRef.current[itemKey].unsubscribe()
-        delete assetSourceUploaderRef.current[itemKey]
-      }
-      handleChange([unset([{_key: itemKey}])])
-    },
-    [handleChange],
-  )
-
   const handleFocusChildPath = useCallback(
     (path: Path, payload?: OnPathFocusPayload) => {
       onPathFocus(member.field.path.concat(path), payload)
@@ -392,8 +382,34 @@ export function ArrayOfObjectsField(props: {
     [handleChange, resolveUploader],
   )
 
+  const {
+    components: batchUploadComponents,
+    queueFile: queueBatchUpload,
+    abortItem: abortBatchUpload,
+  } = useBatchAssetSourceUploads({
+    handleChange,
+    handleInsert,
+    selectAssets: handleSelectAssetsFromSource,
+  })
+
+  const handleRemoveItem = useCallback(
+    (itemKey: string) => {
+      abortBatchUpload(itemKey)
+      if (assetSourceUploaderRef.current[itemKey]) {
+        assetSourceUploaderRef.current[itemKey].unsubscribe()
+        delete assetSourceUploaderRef.current[itemKey]
+      }
+      handleChange([unset([{_key: itemKey}])])
+    },
+    [abortBatchUpload, handleChange],
+  )
+
   const handleSelectFile = useCallback(
     ({assetSource, schemaType, file}: InputOnSelectFileFunctionProps) => {
+      if (assetSource.Uploader && assetSource.batchUploads) {
+        queueBatchUpload({assetSource, schemaType, file})
+        return
+      }
       if (assetSource.Uploader) {
         const item = createProtoArrayValue(schemaType)
         const key = item._key
@@ -481,7 +497,15 @@ export function ArrayOfObjectsField(props: {
         }
       }
     },
-    [handleInsert, handleSelectAssetsFromSource, handleChange, toast, t, handleRemoveItem],
+    [
+      queueBatchUpload,
+      handleInsert,
+      handleSelectAssetsFromSource,
+      handleChange,
+      toast,
+      t,
+      handleRemoveItem,
+    ],
   )
 
   const inputProps = useMemo((): Omit<ArrayOfObjectsInputProps, 'renderDefault'> => {
@@ -610,6 +634,7 @@ export function ArrayOfObjectsField(props: {
         <RenderInput {...inputProps} render={renderInput} />
       </RenderField>
       {assetSourceUploadComponents}
+      {batchUploadComponents}
     </FormCallbacksProvider>
   )
 }

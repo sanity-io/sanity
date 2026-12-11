@@ -103,7 +103,27 @@ export interface FederatedAssetSourceViewProps extends ReturnType<typeof useAsse
    * host-side validation applies.
    */
   validateCandidate?: (selection: AssetFromSource[]) => Promise<ValidationMarker[]>
+  /**
+   * Upload mode only. Asks the host to show the headless upload mount as a
+   * full-surface dialog (`'dialog'`), or to hide it again (`'headless'`), for
+   * example when some files need input before they can upload. The view stays
+   * mounted across the switch, so its state survives.
+   *
+   * Closing the dialog aborts every file still `pending` on the uploader and
+   * hides the mount again; files already uploading carry on. The view hears
+   * the aborts through `uploader.subscribe()`.
+   *
+   * `undefined` when the host cannot show the upload mount.
+   */
+  onRequestPresentation?: (presentation: FederatedUploadPresentation) => void
 }
+
+/**
+ * How the host shows a federated view's upload mount.
+ *
+ * @internal
+ */
+export type FederatedUploadPresentation = 'headless' | 'dialog'
 
 /**
  * The view contract version this Studio supports. The federated view artifact
