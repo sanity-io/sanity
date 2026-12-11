@@ -17,7 +17,7 @@ import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {CloseIcon} from '@sanity/icons/Close'
 import {SearchIcon} from '@sanity/icons/Search'
 import {Box, Card, Flex, Text, TextInput} from '@sanity/ui'
-import {type ReactNode, useEffect, useMemo, useState} from 'react'
+import {Fragment, type ReactNode, useEffect, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
 
 import {Button} from '../../../../ui-components/button/Button'
@@ -244,6 +244,16 @@ export function CubeControl({scope}: {scope: CubeScope}) {
         })),
     [releases],
   )
+  // A plugin (the releases tool) can name each release's type, e.g. Campaign or Bundle: rows are grouped under it,
+  // in the order the types first appear. Rows with no type come first, with no heading.
+  const releaseGroups = useMemo(() => {
+    const groups = new Map<string | undefined, typeof menuReleases>([[undefined, []]])
+    for (const r of menuReleases) {
+      const group = valueDetails?.(r.id)?.group
+      groups.set(group, [...(groups.get(group) ?? []), r])
+    }
+    return [...groups].filter(([, rows]) => rows.length > 0)
+  }, [menuReleases, valueDetails])
   const pickedRelease = menuReleases.find((r) => r.id === selectedPerspectiveName)
   const state: 'drafts' | 'published' | 'release' = pickedRelease
     ? 'release'
@@ -371,7 +381,7 @@ export function CubeControl({scope}: {scope: CubeScope}) {
       key={r.id}
       data-cube-release={r.id}
       icon={pickedRelease?.id === r.id ? CheckmarkIcon : BlankIcon}
-      iconRight={<Value>{r.type}</Value>}
+      iconRight={<Value>{valueDetails?.(r.id)?.detail ?? r.type}</Value>}
       onClick={() => {
         // A release to another release keeps the base under it (Published stays Published).
         setPerspective(r.id, state === 'release')
@@ -420,7 +430,18 @@ export function CubeControl({scope}: {scope: CubeScope}) {
           }}
           text={WORDS.noRelease}
         />
-        {menuReleases.map(releaseRow)}
+        {releaseGroups.map(([group, rows]) => (
+          <Fragment key={group ?? '-'}>
+            {group ? (
+              <Box paddingX={3} paddingTop={3} paddingBottom={1}>
+                <Text muted size={1} weight="medium">
+                  {group}
+                </Text>
+              </Box>
+            ) : null}
+            {rows.map(releaseRow)}
+          </Fragment>
+        ))}
       </>
     )
   } else if (view.kind === 'dimension') {

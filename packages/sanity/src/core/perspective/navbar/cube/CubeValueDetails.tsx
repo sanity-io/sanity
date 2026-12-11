@@ -1,4 +1,4 @@
-import {type ReactNode, use} from 'react'
+import {type ReactNode, use, useMemo} from 'react'
 import {CubeValueDetailsContext} from 'sanity/_singletons'
 
 /**
@@ -13,10 +13,15 @@ export interface CubeValueDetail {
   locked?: boolean
   /** Why the value is locked. Shown as the row's tooltip. */
   reason?: string
+  /**
+   * Release rows only: the heading the row is listed under, for example "Campaign" or "Bundle". Rows without one are
+   * listed first, with no heading.
+   */
+  group?: string
 }
 
 /**
- * Gives the details for a variant definition id, or `undefined` for none.
+ * Gives the details for a variant definition id or a release id, or `undefined` for none.
  *
  * @internal
  */
@@ -32,8 +37,16 @@ export function CubeValueDetailsProvider(props: {
   children: ReactNode
   value: CubeValueDetails
 }): React.JSX.Element {
+  // Providers compose: the nearest one answers first, and an outer one answers what it leaves out. So a localization
+  // plugin (locale rows) and a releases plugin (release rows) can both add details.
+  const parent = use(CubeValueDetailsContext)
+  const {value} = props
+  const composed = useMemo<CubeValueDetails>(
+    () => (parent ? (id) => value(id) ?? parent(id) : value),
+    [parent, value],
+  )
   return (
-    <CubeValueDetailsContext.Provider value={props.value}>
+    <CubeValueDetailsContext.Provider value={composed}>
       {props.children}
     </CubeValueDetailsContext.Provider>
   )
