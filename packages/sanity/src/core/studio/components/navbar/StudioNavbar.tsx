@@ -23,6 +23,7 @@ import {getDefaultVariant} from '../../../perspective/getDefaultVariant'
 import {GlobalPerspectiveNav} from '../../../perspective/navbar/GlobalPerspectiveNav'
 import {usePerspective} from '../../../perspective/usePerspective'
 import {getReleaseTone} from '../../../releases/util/getReleaseTone'
+import {StudioToursButton} from '../../../tours/components/StudioToursButton'
 import {useToolMenuComponent} from '../../studio-components-hooks/useToolMenuComponent'
 import {useWorkspace} from '../../workspace'
 import {ConfigIssuesButton} from './configIssues/ConfigIssuesButton'
@@ -277,6 +278,8 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
                 {!shouldRender.perspectivesInDrawer && <GlobalPerspectiveNav />}
                 {actionNodes}
                 {shouldRender.tools && <FreeTrial type="topbar" />}
+                {/* Tours of Studio changes, only with the variants beta for now */}
+                {variantsEnabled && <StudioToursButton />}
                 <PresenceMenu />
                 {shouldRender.configIssues && <ConfigIssuesButton />}
                 {shouldRender.resources && <ResourcesButton />}
