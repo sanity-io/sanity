@@ -1,5 +1,5 @@
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
-import {type ObjectSchemaType, type Path, type PortableTextObject} from '@sanity/types'
+import {type Path, type PortableTextObject} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
 import {type ComponentType, useCallback, useEffect, useMemo, useState} from 'react'
 
@@ -52,7 +52,7 @@ interface AnnotationProps {
   renderPreview: RenderPreviewCallback
   selected: boolean
   setElementRef: SetPortableTextMemberItemElementRef
-  schemaType: ObjectSchemaType
+  schemaType: BlockAnnotationProps['schemaType']
   value: PortableTextObject
 }
 
@@ -86,6 +86,8 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const editor = usePortableTextEditor()
   const schemaTypes = usePortableTextMemberSchemaTypes()
+  const {t} = useTranslation()
+  const {register, unregister} = useSelectedAnnotations()
   const markDefPath: Path = useMemo(
     () => path.slice(0, path.length - 2).concat(['markDefs', {_key: value._key}]),
     [path, value._key],
@@ -158,6 +160,37 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
   const nodePath = memberItem?.node.path || EMPTY_ARRAY
   const referenceElement = spanElement
 
+  const title = schemaType.i18nTitleKey
+    ? t(schemaType.i18nTitleKey)
+    : schemaType.title || schemaType.name
+  const annotationEntry = useMemo(
+    (): AnnotationEntry => ({
+      key: value._key,
+      title,
+      schemaType,
+      onOpen,
+      onRemove,
+      referenceElement,
+    }),
+    [value._key, title, schemaType, onOpen, onRemove, referenceElement],
+  )
+
+  // Registered here rather than in the default rendering, so the popover lists the annotation
+  // whether or not, and however often, a custom annotation component calls `renderDefault`.
+  useEffect(() => {
+    if (!selected || isOpen) {
+      return undefined
+    }
+    register(annotationEntry)
+    return () => unregister(annotationEntry.key)
+  }, [annotationEntry, isOpen, register, selected, unregister])
+
+  const ariaLabel = t('inputs.portable-text.annotation-aria-label')
+  const renderDefault = useCallback(
+    (defaultProps: BlockAnnotationProps) => renderDefaultAnnotation(defaultProps, ariaLabel),
+    [ariaLabel],
+  )
+
   const componentProps = useMemo(
     (): BlockAnnotationProps => ({
       __unstable_floatingBoundary: floatingBoundary,
@@ -187,7 +220,7 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
       renderInput,
       renderPreview,
       renderItem,
-      renderDefault: DefaultAnnotationComponent,
+      renderDefault,
       schemaType,
       selected,
       textElement: markersToolTip || text,
@@ -214,6 +247,7 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
       referenceElement,
       renderAnnotation,
       renderBlock,
+      renderDefault,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -245,90 +279,41 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
   return useMemo(
     () => (
       <span ref={setRef} style={debugRender()}>
-        {CustomComponent ? (
-          <CustomComponent {...componentProps} />
-        ) : (
-          <DefaultAnnotationComponent {...componentProps} />
-        )}
+        {CustomComponent ? <CustomComponent {...componentProps} /> : renderDefault(componentProps)}
       </span>
     ),
-    [CustomComponent, componentProps, setRef],
+    [CustomComponent, componentProps, renderDefault, setRef],
   )
 }
 
-export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.JSX.Element => {
-  const {
-    __unstable_floatingBoundary: floatingBoundary,
-    __unstable_referenceBoundary: referenceBoundary,
-    __unstable_referenceElement: referenceElement,
-    children,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    markers,
-    onOpen,
-    onRemove,
-    open,
-    readOnly,
-    schemaType,
-    selected,
-    textElement,
-    validation,
-    value,
-  } = props
+/**
+ * The default annotation rendering, as a component for the form's component resolver. The
+ * popover registration belongs to `Annotation`, which renders every annotation in the editor.
+ */
+export function DefaultAnnotationComponent(props: BlockAnnotationProps): React.JSX.Element {
+  const {t} = useTranslation()
+  return renderDefaultAnnotation(props, t('inputs.portable-text.annotation-aria-label'))
+}
+
+/**
+ * `renderDefault` for custom annotation components, which call it as a plain function: it must not
+ * call hooks, and a component name would make the React Compiler add one.
+ */
+function renderDefaultAnnotation(
+  props: BlockAnnotationProps,
+  ariaLabel: string,
+): React.JSX.Element {
+  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
+  const {markers, onOpen, readOnly, schemaType, textElement, validation} = props
   const isLink = schemaType.name === 'link'
   const hasError = validation.some((v) => v.level === 'error')
   const hasWarning = validation.some((v) => v.level === 'warning')
   const hasMarkers = markers.length > 0
 
-  const {t} = useTranslation()
-
-  // Get context for registering this annotation
-  const {register, unregister} = useSelectedAnnotations()
-
-  // Create stable annotation entry
-  const annotationEntry = useMemo(
-    (): AnnotationEntry => ({
-      key: value._key,
-      title: schemaType.i18nTitleKey
-        ? t(schemaType.i18nTitleKey)
-        : schemaType.title || schemaType.name,
-      schemaType,
-      onOpen,
-      onRemove,
-      referenceElement,
-    }),
-    [value._key, schemaType, t, onOpen, onRemove, referenceElement],
-  )
-
-  // Register/unregister based on selection state
-  useEffect(() => {
-    // Only register if text is selected AND annotation is not already open for editing
-    if (selected && !open) {
-      register(annotationEntry)
-      return () => unregister(annotationEntry.key)
-    }
-    // Ensure we unregister if we were registered but conditions changed
-    return () => unregister(annotationEntry.key)
-  }, [selected, open, annotationEntry, register, unregister])
-
-  const toneKey = useMemo(() => {
-    if (hasError) {
-      return 'critical'
-    }
-
-    if (hasWarning) {
-      return 'caution'
-    }
-
-    if (isLink) {
-      return 'primary'
-    }
-    return 'default'
-  }, [isLink, hasError, hasWarning])
-
   return (
     <Root
-      $toneKey={toneKey}
-      aria-label={t('inputs.portable-text.annotation-aria-label')}
+      $toneKey={annotationToneKey({hasError, hasWarning, isLink})}
+      aria-label={ariaLabel}
       data-link={isLink ? '' : undefined}
       data-error={hasError ? '' : undefined}
       data-warning={hasWarning ? '' : undefined}
@@ -338,4 +323,17 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
       {textElement}
     </Root>
   )
+}
+
+function annotationToneKey(state: {hasError: boolean; hasWarning: boolean; isLink: boolean}) {
+  if (state.hasError) {
+    return 'critical'
+  }
+  if (state.hasWarning) {
+    return 'caution'
+  }
+  if (state.isLink) {
+    return 'primary'
+  }
+  return 'default'
 }
