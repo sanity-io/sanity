@@ -13,18 +13,13 @@ import {
   getTargetSiblings,
   useTargetDocumentState,
 } from '../../../../../core/hooks/useTargetDocumentState'
-import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
-import {isReleaseDocument} from '../../../../../core/releases/store/types'
-import {useAllReleases} from '../../../../../core/releases/store/useAllReleases'
-import {getReleaseDocumentIdFromReleaseId} from '../../../../../core/releases/util/getReleaseDocumentIdFromReleaseId'
 import {getDraftId} from '../../../../../core/util/draftUtils'
 import {getDocumentVersionVariantId} from '../../../../../core/util/getDocumentVersionVariant'
-import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
-import {encodeVariantLinkParam} from '../../../../../core/variants/util/variantSelection'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {DocumentIDCopied, DocumentURLCopied} from '../../__telemetry__/documentPanes.telemetry'
 import {useDocumentPaneInfo} from '../../useDocumentPaneInfo'
@@ -40,33 +35,17 @@ export function CopyDocumentActions() {
   const {documentId, documentType, schemaType} = useDocumentPaneInfo()
   const targetDocumentState = useTargetDocumentState(documentId)
   const siblings = getTargetSiblings(targetDocumentState)
-  const {selectedPerspective, selectedReleaseId, selectedPerspectiveName, selectedVariantNames} =
-    usePerspective()
-  const selectedVariantName = getDefaultVariant(selectedVariantNames)
+  const {selectedReleaseId, selectedPerspectiveName} = usePerspective()
   const {resolveIntentLink} = useRouter()
+  const {params} = usePaneRouter()
+  const scheduledDraft = params?.scheduledDraft
   const {buildIntentUrl} = useStudioUrl()
   const {t} = useTranslation(structureLocaleNamespace)
   const telemetry = useTelemetry()
   const {push: pushToast} = useToast()
 
-  const {map: allReleases} = useAllReleases()
-
-  // The perspective resolves only active releases, so a scheduled draft that is published,
-  // archived or not yet loaded stays a bare name; look it up among all releases instead.
-  const releaseName =
-    selectedPerspectiveName && selectedPerspectiveName !== 'published'
-      ? selectedPerspectiveName
-      : undefined
-  const selectedRelease = isReleaseDocument(selectedPerspective)
-    ? selectedPerspective
-    : releaseName && allReleases.get(getReleaseDocumentIdFromReleaseId(releaseName))
-  const scheduledDraft =
-    releaseName && selectedRelease && isCardinalityOneRelease(selectedRelease)
-      ? releaseName
-      : undefined
-
   const contextAwareDocumentId = useMemo(() => {
-    if (scheduledDraft || selectedReleaseId) {
+    if (selectedReleaseId) {
       return siblings?.version?._id
     }
     if (selectedPerspectiveName === 'published' || schemaType?.liveEdit) {
@@ -85,32 +64,17 @@ export function CopyDocumentActions() {
     return getDocumentVersionVariantId(siblings.published)
       ? advertisedDraftId
       : getDraftId(documentId)
-  }, [
-    documentId,
-    scheduledDraft,
-    schemaType?.liveEdit,
-    selectedPerspectiveName,
-    selectedReleaseId,
-    siblings,
-  ])
+  }, [documentId, schemaType?.liveEdit, selectedPerspectiveName, selectedReleaseId, siblings])
 
   const handleCopyLink = useCallback(async () => {
     telemetry.log(DocumentURLCopied)
 
-    const searchParams: [string, string][] =
-      selectedReleaseId && !scheduledDraft ? [['perspective', selectedReleaseId]] : []
-
-    if (selectedVariantName) {
-      searchParams.push(['variant', encodeVariantLinkParam(selectedVariantName)])
-    }
-
-    const intentParams = {
+    // The router carries the sticky params (perspective, variant) into every intent link.
+    const intentLink = resolveIntentLink('edit', {
       id: documentId,
       type: documentType,
       ...(scheduledDraft && {scheduledDraft}),
-    }
-
-    const intentLink = resolveIntentLink('edit', intentParams, searchParams)
+    })
     const copyUrl = buildIntentUrl(intentLink)
 
     await navigator.clipboard.writeText(copyUrl)
@@ -126,8 +90,6 @@ export function CopyDocumentActions() {
     pushToast,
     resolveIntentLink,
     scheduledDraft,
-    selectedReleaseId,
-    selectedVariantName,
     t,
     telemetry,
   ])
