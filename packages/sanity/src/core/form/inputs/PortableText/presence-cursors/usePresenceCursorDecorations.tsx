@@ -91,13 +91,13 @@ export function usePresenceCursorDecorations(
 /**
  * Creates the `RangeDecoration` component for a single presence entry.
  *
- * The component is created by a top-level factory instead of inline in the effect above so the
- * React Compiler can see it: an anonymous inline component created inside `useEffect` is skipped
- * by the compiler, while the `'use memo'` directive opts the returned component in to compilation.
+ * The editor calls `component` as a plain function while it renders a leaf, a varying number of
+ * times, so it must not call hooks: not even the memo cache a `'use memo'` directive compiles in,
+ * which would take slots on the editor's leaf by call order. `UserPresenceCursor` is rendered as an
+ * element, so its hooks run in a component of their own.
  */
 function createUserPresenceCursor(presence: FormNodePresence): RangeDecoration['component'] {
   return function ({children}: {children?: ReactNode}) {
-    'use memo'
     return <UserPresenceCursor presence={presence}>{children}</UserPresenceCursor>
   }
 }
