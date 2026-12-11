@@ -247,7 +247,7 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
   )
 }
 
-export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Element => {
+function DefaultInlineObject(props: BlockProps): React.JSX.Element {
   const {
     __unstable_floatingBoundary: floatingBoundary,
     __unstable_referenceBoundary: referenceBoundary,
@@ -342,4 +342,12 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
       )}
     </>
   )
+}
+
+// Passed as `renderDefault` and invoked as a plain function by custom components. `'use no memo'`
+// stops React Compiler from injecting `useMemoCache` here so the call boundary stays hook-free;
+// `DefaultInlineObject` itself remains compiled.
+export function DefaultInlineObjectComponent(props: BlockProps): React.JSX.Element {
+  'use no memo'
+  return <DefaultInlineObject {...props} />
 }

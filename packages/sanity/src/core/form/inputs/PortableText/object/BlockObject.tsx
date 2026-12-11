@@ -377,7 +377,7 @@ function RenderBlock(
   return renderBlock(componentProps)
 }
 
-export const DefaultBlockObjectComponent = (props: BlockProps) => {
+function DefaultBlockObject(props: BlockProps): React.JSX.Element {
   const {
     __unstable_floatingBoundary,
     __unstable_referenceBoundary,
@@ -470,4 +470,12 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
       )}
     </>
   )
+}
+
+// Passed as `renderDefault` and invoked as a plain function by custom components. `'use no memo'`
+// stops React Compiler from injecting `useMemoCache` here so the call boundary stays hook-free;
+// `DefaultBlockObject` itself remains compiled.
+export function DefaultBlockObjectComponent(props: BlockProps): React.JSX.Element {
+  'use no memo'
+  return <DefaultBlockObject {...props} />
 }

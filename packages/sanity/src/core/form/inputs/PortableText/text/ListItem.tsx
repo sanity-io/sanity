@@ -3,7 +3,8 @@ import {useMemo} from 'react'
 
 import {type BlockListItemProps} from '../../../types/blockProps'
 
-const DefaultComponent = (dProps: BlockListItemProps) => {
+// Lowercase so React Compiler does not treat it as a component and inject `useMemoCache`.
+function renderDefaultListItem(dProps: BlockListItemProps): React.JSX.Element {
   return <>{dProps.children}</>
 }
 
@@ -29,7 +30,7 @@ export const ListItem = (props: ListItemProps) => {
       block,
       focused,
       level: block.level ?? 1,
-      renderDefault: DefaultComponent,
+      renderDefault: renderDefaultListItem,
       schemaType: sanitySchemaType,
       selected,
       title,
@@ -38,7 +39,7 @@ export const ListItem = (props: ListItemProps) => {
     return CustomComponent ? (
       <CustomComponent {...componentProps}>{children}</CustomComponent>
     ) : (
-      <DefaultComponent {...componentProps}>{children}</DefaultComponent>
+      renderDefaultListItem({...componentProps, children})
     )
   }, [block, children, focused, sanitySchemaType, selected])
 }
