@@ -2,7 +2,6 @@ import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {MenuDivider} from '@sanity/ui/menu'
 import {lazy, Suspense, useCallback, useState} from 'react'
 import semver from 'semver'
-import {styled} from 'styled-components'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
@@ -17,6 +16,7 @@ import {usePackageVersionStatus} from '../../../packageVersionStatus/usePackageV
 import {DiagnosticsMenuItem} from './DiagnosticsMenuItem'
 import {FeedbackMenuItem} from './FeedbackMenuItem'
 import {useHelpResourcesPromise} from './helper-functions/hooks'
+import {menu} from './ResourcesButton.css'
 import {ResourcesMenuItems} from './ResourcesMenuItems'
 
 // The dialogs behind the help menu are only needed after a click, so they load on demand
@@ -40,11 +40,6 @@ function preloadResourcesDialogs() {
     // Ignored: rendering the lazy dialog surfaces load failures through the error boundary.
   })
 }
-
-const StyledMenu = styled(Menu)`
-  max-width: 300px;
-  min-width: 200px;
-`
 
 export function ResourcesButton() {
   const {t} = useTranslation()
@@ -127,7 +122,7 @@ export function ResourcesButton() {
         id="menu-button-resources"
         onOpen={preloadResourcesDialogs}
         menu={
-          <StyledMenu data-testid="menu-button-resources">
+          <Menu className={menu} data-testid="menu-button-resources">
             {!isInDashboard && feedbackAvailable && (
               <FeedbackMenuItem onClick={handleOpenFeedback} />
             )}
@@ -141,7 +136,7 @@ export function ResourcesButton() {
               resourcesPromise={resourcesPromise}
               onOpenStudioVersionDialog={handleOpenVersionDialog}
             />
-          </StyledMenu>
+          </Menu>
         }
         popover={{constrainSize: true, tone: 'default'}}
       />
