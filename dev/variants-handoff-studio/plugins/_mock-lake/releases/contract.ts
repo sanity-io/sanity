@@ -4,8 +4,10 @@
 //
 // The model is docs/initiatives/content-releases/RELEASE-OBJECT-MODEL.md, option R-D (Faheem, 10 Dec 2026:
 // "A, go ahead"). Releases are "one more dimension" in this sense:
-//  - The CONTENT of a campaign is a variant on the `campaign` dimension (`{campaign: 'halloween'}`). It is an
-//    ordinary variant: same definitions, inventory, compare and field sync as locale or audience.
+//  - The CONTENT of a campaign is a variant on the hidden `campaign` dimension (`{campaign: 'halloween'}`). It is an
+//    ordinary variant: same definitions, inventory, compare and field sync as locale or audience. FUSE option B
+//    (Faheem, 11 Dec): the campaign is a release type; the release owns its hidden definition (`cmp-<slug>`) and points
+//    at its lanes by slug. It holds no content.
 //  - The release is its own object. It holds no content. It says WHEN a lane is served (window), HOW
 //    (behaviour: flip, merge, publishNow, experiment), WHAT must pass first (gates) and WHO runs it (owner).
 //  - A test is a release with kind `experiment`. Its end date is stored on the release and shown, read only,
@@ -34,8 +36,9 @@ export const KIND_BEHAVIOUR: Record<ReleaseKind, Behaviour> = {
 }
 
 /**
- * Release types (FUSE F1, Faheem 11 Dec): campaign is a release type, not a dimension. A Campaign release holds its
- * versions and is served while one of its schedule rows is live; then it steps back and keeps them. The type is
+ * Release types (FUSE F1, Faheem 11 Dec): campaign is a release type, not an editor's dimension. A Campaign release
+ * points at its lanes (hidden `campaign: <slug>`, option B) and serves them while one of its schedule rows is live;
+ * then it steps back and the lanes stay. The type is
  * `metadata.releaseKind` (read it in GROQ as `metadata.releaseKind`). Keys unchanged.
  */
 export const KIND_WORDS: Record<ReleaseKind, {label: string; help: string}> = {
@@ -111,7 +114,10 @@ export interface Member {
 }
 
 export interface Criteria {
-  /** Every dimension value must match, e.g. `{locale: 'de-DE'}`. FUSE: never `campaign` (a campaign is a release). */
+  /**
+   * Every dimension value must match, e.g. `{locale: 'de-DE'}`. FUSE B: `campaign` is never needed: a campaign release's
+   * members are its own lanes (`lanesOf`), and other releases never sweep a campaign lane.
+   */
   dimension?: Record<string, string>
   schemaTypes?: string[]
 }
@@ -162,9 +168,9 @@ export interface Experiment {
   arms: string[]
   winnerRule: 'manual' | 'fromPlatform'
   /**
-   * FUSE E5: a test on campaign content. The id of the Campaign release that holds the arms; the arms are versions
-   * inside it. The test is served only where that campaign is live, and its winner merges into the campaign's own
-   * Default copy, never into Default.
+   * FUSE E5: a test on campaign content. The id of the Campaign release whose lanes carry the arms (each arm is in a
+   * `campaign: <slug>` lane). The test is served only where that campaign is live, and its winner merges into the
+   * campaign's own Default copy (the lane `campaign: <slug>` with no other conditions), never into Default.
    */
   within?: string
   /** Set by Pick winner. `default` means the control won and nothing merges. */
@@ -273,11 +279,6 @@ export interface LaneEntry {
   stage?: 'Drafting' | 'In review' | 'Legal' | 'Approved'
   /** True when one of its definitions is not in the dataset yet and only exists in this mock. */
   mockOnly?: boolean
-  /**
-   * FUSE: the id of the Campaign release that holds this version (`_.releases.<rId>`). Absent: a published or draft
-   * version outside any campaign. A held version never publishes; it is served while a row of its release is live.
-   */
-  release?: string
 }
 
 /** Multi-variant (MV): a definition is ONE attribute, `dimension: value`. Versions compose them. */
@@ -297,6 +298,11 @@ export interface VariantDefinition {
   iso?: string
   /** Market only (M2b): a group (DACH, EMEA) carries its member ISO codes. */
   members?: string[]
+  /**
+   * FUSE B: owned by a release, not by editors. The `campaign` definitions (`cmp-<slug>`) are hidden: never in a
+   * dimension menu, a version title or DIMENSION_ORDER. The campaign release names them.
+   */
+  hidden?: true
 }
 
 /**
@@ -372,7 +378,10 @@ export function versionTitle(
   entry: Pick<LaneEntry, 'definitions'>,
   definitions: VariantDefinition[],
 ) {
-  const defs = definitionsOf(entry.definitions, definitions).sort(byDimension)
+  // FUSE B: a hidden definition (a campaign's) is named by its release, never in the version title.
+  const defs = definitionsOf(entry.definitions, definitions)
+    .filter((d) => !d.hidden)
+    .sort(byDimension)
   return defs.length ? defs.map((d) => d.title).join(' · ') : 'Default'
 }
 
@@ -628,8 +637,10 @@ const matches = (have: Record<string, string>, want: Record<string, string>) =>
 
 /** Live while planning; the frozen snapshot from Schedule on. Explicit ∪ criteria, de-duplicated by {group, lane}. */
 export function resolveMembers(release: Release, index: LaneEntry[]): Member[] {
-  const fromCriteria =
-    release.membership.frozen ?? criteriaMembers(release.membership.criteria, index)
+  // FUSE B: a campaign's members are its lanes, the ones keyed by its slug. They are never frozen: the slug is the list.
+  const fromCriteria = isCampaign(release)
+    ? lanesOf(release, index).map((e) => ({group: e.group, lane: e.lane}))
+    : (release.membership.frozen ?? criteriaMembers(release.membership.criteria, index))
   const seen = new Set<string>()
   return [...release.membership.explicit, ...fromCriteria].filter((m) => {
     const k = `${m.group}::${m.lane}`
@@ -643,8 +654,12 @@ export function criteriaMembers(criteria: Criteria | undefined, index: LaneEntry
   if (!criteria?.dimension && !criteria?.schemaTypes) return []
   return (
     index
-      // FUSE: a version held in a campaign belongs to that campaign; criteria never sweep it into another release.
-      .filter((e) => e.lane !== 'default' && !e.release)
+      // FUSE B: a campaign lane belongs to its campaign; criteria sweep it only when they name that campaign.
+      .filter(
+        (e) =>
+          e.lane !== 'default' &&
+          (campaignOf(e) === undefined || criteria.dimension?.[CAMPAIGN] !== undefined),
+      )
       .filter(
         (e) =>
           !criteria.dimension ||
@@ -676,11 +691,8 @@ export interface GateResult {
   missingLocales?: {group: string; lane: Lane; locales: string[]}[]
 }
 
-/** FUSE: inside a campaign, a member is the version that campaign holds; elsewhere, the version outside any campaign. */
-const entryFor = (m: Member, index: LaneEntry[], release?: Release) =>
-  (release && isCampaign(release)
-    ? index.find((e) => e.group === m.group && e.lane === m.lane && e.release === release._id)
-    : undefined) ?? index.find((e) => e.group === m.group && e.lane === m.lane && !e.release)
+const entryFor = (m: Member, index: LaneEntry[]) =>
+  index.find((e) => e.group === m.group && e.lane === m.lane)
 
 export function evaluateGates(release: Release, index: LaneEntry[]): GateResult[] {
   const configured = configuredGates(release, index)
@@ -694,7 +706,7 @@ function configuredGates(release: Release, index: LaneEntry[]): GateResult[] {
     .filter((gate) => gate.kind !== 'localeCoverage')
     .map((gate) => {
       const failing = members.filter((m) => {
-        const e = entryFor(m, index, release)
+        const e = entryFor(m, index)
         if (!e) return true
         switch (gate.kind) {
           case 'validation':
@@ -702,13 +714,9 @@ function configuredGates(release: Release, index: LaneEntry[]): GateResult[] {
           case 'workflowStage':
             return e.stage !== undefined && e.stage !== 'Approved'
           case 'publishedVariant':
-            // FUSE: a version held in a campaign never publishes, so only versions outside one are checked.
-            return (
-              m.lane !== 'default' &&
-              !e.hasPublished &&
-              !e.release &&
-              release.metadata.behaviour === 'flip'
-            )
+            // FUSE B: a campaign's lanes publish like any variant; the hidden campaign key keeps them unserved
+            // until a row of the release is live.
+            return m.lane !== 'default' && !e.hasPublished && release.metadata.behaviour === 'flip'
           case 'refIntegrity':
           case 'approval':
           case 'localeCoverage':
@@ -736,12 +744,14 @@ function localeCoverage(release: Release, index: LaneEntry[]): GateResult | unde
   if (b !== 'flip' && b !== 'experiment') return undefined
   const missingLocales: NonNullable<GateResult['missingLocales']> = []
   for (const m of resolveMembers(release, index)) {
-    const own = entryFor(m, index, release)
+    const own = entryFor(m, index)
     if (!own || own.conditions.locale !== undefined) continue
-    const published = index.filter((e) => e.group === m.group && e.hasPublished && !e.release)
-    // FUSE: a campaign covers a language with a version it holds in that language; a test, with a published one.
+    const published = index.filter(
+      (e) => e.group === m.group && e.hasPublished && campaignOf(e) === undefined,
+    )
+    // FUSE B: a campaign covers a language with one of its own lanes in that language; a test, with a published one.
     const versions = isCampaign(release)
-      ? index.filter((e) => e.group === m.group && e.release === release._id)
+      ? lanesOf(release, index).filter((e) => e.group === m.group)
       : published
     const languages = new Set(
       published
@@ -806,6 +816,28 @@ export const armsLocked = (release: Release) =>
 
 /** FUSE: a campaign release (Campaign or Recurring campaign type). */
 export const isCampaign = (r: Release) => r.model === 'object' && r.metadata.behaviour === 'flip'
+
+/** FUSE B: the hidden dimension that keys a campaign's lanes. Owned by the release, never shown as a dimension. */
+export const CAMPAIGN = 'campaign'
+
+/** FUSE B: the key a campaign's lanes carry: its slug, else its short id. */
+export const campaignKey = (r: Release) => r.metadata.slug ?? r._id.replace('_.releases.', '')
+
+/** FUSE B: the hidden definition a campaign release owns, `cmp-<slug>`. */
+export const campaignDefinitionId = (slug: string) => `cmp-${slug}`
+
+/** FUSE B: the campaign a lane belongs to (its slug), or undefined for every other lane. */
+export const campaignOf = (e: Pick<LaneEntry, 'conditions'>) => e.conditions[CAMPAIGN]
+
+/** FUSE B: the lanes a campaign release points at: every lane keyed by its slug. Never stored on the release. */
+export const lanesOf = (r: Release, index: LaneEntry[]) => {
+  const key = campaignKey(r)
+  return isCampaign(r) ? index.filter((e) => campaignOf(e) === key) : []
+}
+
+/** FUSE B: the campaign release whose lanes carry this slug, if any. */
+export const campaignBySlug = (releases: Release[], slug: string) =>
+  releases.find((r) => isCampaign(r) && campaignKey(r) === slug)
 
 /** FUSE: the rows a campaign is served by. No rows: one row, everyone, over the release window. */
 export function scheduleOf(r: Release): (ScheduleRow & {start?: string; end?: string})[] {
@@ -1047,7 +1079,7 @@ export function ambientConditions(
 /** What a reader gets, and how their language was reached (same shape as P-T2's `Served`). */
 export interface ServedLane {
   lane: Lane
-  /** FUSE: set when the version is held inside a live campaign release. `lane` is then the key inside that release. */
+  /** FUSE: set when the served lane is a live campaign's (keyed by its slug). The id of that campaign release. */
   release?: string
   why: string
   /** Absent without a locale chain. `own`: the reader's exact locale. `fallback`: a later step. `none`: no locale version on the chain, so the source language (or Default). */
@@ -1088,11 +1120,16 @@ export function servedLane(args: {
     args.definitions,
     args.now,
   )
+  // FUSE B: a campaign lane is never served on its own; only while its release is live (the layers below).
   const published = args.index.filter(
-    (e) => e.group === args.group && e.lane !== 'default' && e.hasPublished && !e.release,
+    (e) =>
+      e.group === args.group &&
+      e.lane !== 'default' &&
+      e.hasPublished &&
+      campaignOf(e) === undefined,
   )
-  const heldBy = (id: string) =>
-    args.index.filter((e) => e.group === args.group && e.release === id)
+  const heldBy = (r: Release) =>
+    lanesOf(r, args.index).filter((e) => e.group === args.group && e.hasPublished)
   // Entries built outside the fixtures (from dataset reads) may lack `definitions` until M2: fall back to the lane id.
   const idsOf = (e: LaneEntry) => e.definitions ?? (e.lane === 'default' ? [] : [e.lane])
   const priority = (e: LaneEntry) => setPriority(idsOf(e), args.definitions)
@@ -1127,9 +1164,12 @@ export function servedLane(args: {
       .filter((e) => e.conditions.locale === locale)
       .filter((e) =>
         Object.entries(withoutLocale(e.conditions)).every(([k, v]) =>
-          k === 'market'
-            ? marketContains(v, conditions.market, args.definitions)
-            : conditions[k] === v,
+          // FUSE B: the campaign key is not a reader condition; the live release already chose the pool.
+          k === CAMPAIGN
+            ? true
+            : k === 'market'
+              ? marketContains(v, conditions.market, args.definitions)
+              : conditions[k] === v,
         ),
       )
       .sort(rank)
@@ -1143,11 +1183,11 @@ export function servedLane(args: {
     // FUSE: at each locale step, the live campaigns come first (F2: a live campaign wins in its scope), by priority.
     // The reader's language still comes first (CL13): a campaign with no version on this step does not beat it.
     for (const [n, layer] of layers.entries()) {
-      const held = pick(locale, heldBy(layer.release._id))
+      const held = pick(locale, heldBy(layer.release))
       if (!held) continue
       const fallback = locale !== undefined && i > 0
       const title = `${layer.release.metadata.title} · ${versionTitle({definitions: idsOf(held.best)}, args.definitions)}`
-      const others = layers.slice(n + 1).filter((l) => heldBy(l.release._id).length)
+      const others = layers.slice(n + 1).filter((l) => heldBy(l.release).length)
       const over = others.length
         ? ` It has a higher priority than ${others.map((l) => `"${l.release.metadata.title}"`).join(', ')}.`
         : ''
@@ -1179,22 +1219,10 @@ export function servedLane(args: {
     if (!picked) continue
     const {best, rule} = picked
     const title = versionTitle({definitions: idsOf(best)}, args.definitions)
-    const campaign = best.conditions.campaign
-    const live =
-      campaign === undefined
-        ? undefined
-        : args.releases.find(
-            (r) =>
-              r.state === 'live' &&
-              r.metadata.behaviour === 'flip' &&
-              r.membership.criteria?.dimension?.campaign === campaign,
-          )
     const fallback = locale !== undefined && i > 0
-    const because = live
-      ? `because "${live.metadata.title}" is live`
-      : `because it matches ${Object.entries(best.conditions)
-          .map(([k, v]) => `${k}: ${v}`)
-          .join(', ')}`
+    const because = `because it matches ${Object.entries(best.conditions)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join(', ')}`
     const where =
       locale === undefined
         ? chain.length
@@ -1294,7 +1322,7 @@ const overlaps = (a: {start?: string; end?: string}, b: {start?: string; end?: s
 
 /**
  * I6: two releases may not be live with the same behaviour on the same {group, lane}.
- * FUSE: two campaign releases may overlap on a {group, lane}, because priority ranks them; they may not share a
+ * FUSE: two campaign releases may overlap on a document group, because priority ranks them; they may not share a
  * priority, so the answer never falls to a hidden tiebreak. Launches and tests keep the strict rule.
  */
 function doubleLive(w: World, r: Release): ReleaseError | undefined {
@@ -1306,8 +1334,10 @@ function doubleLive(w: World, r: Release): ReleaseError | undefined {
     if (ranked) continue
     // FUSE: campaigns that never run at the same time do not meet (Winter gifts and next year's Halloween).
     if (isCampaign(r) && !overlaps(windowOf(r), windowOf(other))) continue
-    const theirs = new Set(resolveMembers(other, w.index).map((m) => `${m.group}::${m.lane}`))
-    const clash = mine.find((m) => theirs.has(`${m.group}::${m.lane}`))
+    // FUSE B: two campaigns never share a lane key (each has its own slug), so they meet on the document group.
+    const at = (m: Member) => (isCampaign(r) ? m.group : `${m.group}::${m.lane}`)
+    const theirs = new Set(resolveMembers(other, w.index).map(at))
+    const clash = mine.find((m) => theirs.has(at(m)))
     if (clash)
       return {
         code: 'doubleLive',
@@ -1336,14 +1366,14 @@ function clampRows(rows: ScheduleRow[], start?: string, end?: string): ScheduleR
   })
 }
 
-/** FUSE E5: a test on campaign content names a campaign release, and every arm is a version held inside it. */
+/** FUSE E5: a test on campaign content names a campaign release, and every arm is in one of that campaign's lanes. */
 function notInCampaign(w: World, r: Release): ReleaseError | undefined {
   const within = r.metadata.experiment?.within
   if (!within) return undefined
   const c = find(w, within)
   if (!c || !isCampaign(c))
     return {code: 'notInCampaign', releaseId: r._id, hint: `${within} is not a campaign release`}
-  const held = new Set(w.index.filter((e) => e.release === c._id).flatMap((e) => e.definitions))
+  const held = new Set(lanesOf(c, w.index).flatMap((e) => e.definitions))
   const loose = (r.metadata.experiment?.arms ?? []).filter((a) => !held.has(a))
   return loose.length
     ? {
@@ -1756,8 +1786,8 @@ export function plainSentence(
   switch (r.metadata.behaviour) {
     case 'flip': {
       const rows = r.metadata.schedule?.length ?? 0
-      const held = index.filter((x) => x.release === r._id).length
-      return `Show ${held} version${held === 1 ? '' : 's'} held in this campaign ${s}–${e}${rows > 1 ? `, in ${rows} schedule rows` : ''}, then step back to Default.`
+      const held = lanesOf(r, index).length
+      return `Show ${held} version${held === 1 ? '' : 's'} of this campaign ${s}–${e}${rows > 1 ? `, in ${rows} schedule rows` : ''}, then step back to Default.`
     }
     case 'merge':
       return `On ${s}, ${name} becomes the new Default for ${n} document${n === 1 ? '' : 's'}.`

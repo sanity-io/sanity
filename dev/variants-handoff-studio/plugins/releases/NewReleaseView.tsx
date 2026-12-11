@@ -30,17 +30,24 @@ export function NewReleaseView({workspace}: {workspace: Workspace}) {
   const [title, setTitle] = useState('')
   const [start, setStart] = useState('')
   const [end, setEnd] = useState('')
-  const [dimension, setDimension] = useState(workspace === 'growth' ? 'locale' : 'campaign')
+  const [dimension, setDimension] = useState('locale')
   const [value, setValue] = useState('')
   const [error, setError] = useState<string>()
 
   const dimensions = useMemo(() => {
     const map = new Map<string, Set<string>>()
-    for (const d of definitions)
+    // FUSE B: hidden definitions (a campaign's own) are never offered as content to pick.
+    for (const d of definitions.filter((x) => !x.hidden))
       map.set(d.dimension, (map.get(d.dimension) ?? new Set()).add(d.value))
     return map
   }, [definitions])
-  const criteria = value ? {dimension: {[dimension]: value}} : undefined
+  // FUSE B: a campaign picks no content by criteria. Its lanes are keyed by its slug and added from documents.
+  const isFlip = KIND_BEHAVIOUR[kind] === 'flip'
+  const slug = (title || KIND_WORDS[kind].label)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+  const criteria = value && !isFlip ? {dimension: {[dimension]: value}} : undefined
   const count = criteriaMembers(criteria, index).length
   const needsEnd = kind === 'campaign' || kind === 'experiment'
   const arms =
@@ -64,6 +71,7 @@ export function NewReleaseView({workspace}: {workspace: Workspace}) {
         intendedStartAt: start ? new Date(start).toISOString() : undefined,
         intendedEndAt: end ? new Date(end).toISOString() : undefined,
         recurrence: kind === 'recurring' ? {every: 'year'} : undefined,
+        slug: isFlip ? slug : undefined,
         experiment:
           kind === 'experiment'
             ? {provider: 'vercel-flags', testKey: value, arms, winnerRule: 'manual'}
@@ -174,37 +182,47 @@ export function NewReleaseView({workspace}: {workspace: Workspace}) {
             <Text size={1} weight="medium">
               Which content
             </Text>
-            <Flex gap={3}>
-              <PickerMenu
-                id="new-release-dimension"
-                label="Dimension"
-                value={dimension}
-                options={[...dimensions.keys()].map((d) => ({value: d, title: d}))}
-                onChange={(d) => {
-                  setDimension(d)
-                  setValue('')
-                }}
-              />
-              <PickerMenu
-                id="new-release-value"
-                label="Value"
-                value={value}
-                emptyLabel="Choose a value…"
-                options={[...(dimensions.get(dimension) ?? [])].map((v) => ({
-                  value: v,
-                  title: v,
-                }))}
-                onChange={setValue}
-              />
-            </Flex>
-            <Text size={1} muted>
-              {value
-                ? `${count} versions match now. The list is fixed when you schedule.`
-                : 'Every version with this value joins the release.'}
-              {kind === 'experiment' && value
-                ? ` Arms: ${arms.length}. Default is the control.`
-                : ''}
-            </Text>
+            {isFlip ? (
+              <Text size={1} muted>
+                A campaign has its own versions, keyed by its slug ({slug || 'from the title'}). Add
+                them from a document once the campaign exists.
+              </Text>
+            ) : null}
+            {!isFlip && (
+              <Flex gap={3}>
+                <PickerMenu
+                  id="new-release-dimension"
+                  label="Dimension"
+                  value={dimension}
+                  options={[...dimensions.keys()].map((d) => ({value: d, title: d}))}
+                  onChange={(d) => {
+                    setDimension(d)
+                    setValue('')
+                  }}
+                />
+                <PickerMenu
+                  id="new-release-value"
+                  label="Value"
+                  value={value}
+                  emptyLabel="Choose a value…"
+                  options={[...(dimensions.get(dimension) ?? [])].map((v) => ({
+                    value: v,
+                    title: v,
+                  }))}
+                  onChange={setValue}
+                />
+              </Flex>
+            )}
+            {!isFlip && (
+              <Text size={1} muted>
+                {value
+                  ? `${count} versions match now. The list is fixed when you schedule.`
+                  : 'Every version with this value joins the release.'}
+                {kind === 'experiment' && value
+                  ? ` Arms: ${arms.length}. Default is the control.`
+                  : ''}
+              </Text>
+            )}
           </Stack>
           {error && (
             <Card padding={3} radius={2} tone="critical" border>

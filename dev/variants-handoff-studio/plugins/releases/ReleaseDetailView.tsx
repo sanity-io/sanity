@@ -7,6 +7,8 @@ import {useState} from 'react'
 import {useRouter} from 'sanity/router'
 
 import {
+  campaignKey,
+  campaignOf,
   evaluateGates,
   GATE_WORDS,
   GRADIENT_STATE,
@@ -125,13 +127,13 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
   const joined = joinedAfterSchedule(release, index)
   const end = testEndDate(release)
   // Multi-variant (MV): a version is a set of definitions. Read the set from the index; never split the lane key.
-  // FUSE: a campaign's members are the versions it holds, so read the copy inside this release first.
   const entryOf = (m: {group: string; lane: string}) =>
-    index.find((x) => x.group === m.group && x.lane === m.lane && x.release === release._id) ??
-    index.find((x) => x.group === m.group && x.lane === m.lane && !x.release)
+    index.find((x) => x.group === m.group && x.lane === m.lane)
   const titleOf = (m: {group: string; lane: string}) => {
     const e = entryOf(m)
-    if (e?.release && m.lane === 'default') return 'Default copy, in this campaign'
+    // FUSE B: a campaign lane with no other definition is the campaign's own Default copy.
+    if (e && campaignOf(e) !== undefined && versionTitle(e, definitions) === 'Default')
+      return 'Default copy, in this campaign'
     if (!e || m.lane === 'default') return m.lane === 'default' ? 'Default draft' : m.lane
     return versionTitle(e, definitions)
   }
@@ -342,7 +344,9 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
               {joined.map((m) => docTitle(m.group)).join(', ')}. Unschedule to add them.
             </ToneText>
           ) : isCampaign(release) ? (
-            `Held in this campaign. Served while a schedule row is live: ${scheduleOf(release)
+            `This campaign's versions (keyed ${campaignKey(release)}). Served while a schedule row is live: ${scheduleOf(
+              release,
+            )
               .map(
                 (row) =>
                   `${row.title}${

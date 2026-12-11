@@ -6,6 +6,7 @@ import {useSyncExternalStore} from 'react'
 
 import {
   isCampaign,
+  lanesOf,
   KIND_WORDS,
   type Release,
   type ReleaseState,
@@ -74,14 +75,15 @@ function campaignRows(workspace: Workspace): CampaignRow[] {
   return listReleases(workspace)
     .filter(isCampaign)
     .map((release) => {
-      const held = index.filter((e) => e.release === release._id)
+      // FUSE B: a campaign's versions are its lanes, keyed by its slug.
+      const held = lanesOf(release, index)
       return {
         release,
         versions: [
           ...new Set(held.map((e) => (e.definitions.length ? versionTitle(e, all) : 'Default'))),
         ].toSorted(),
         pages: new Set(held.map((e) => e.group)).size,
-        gaps: localeGaps(index, (e) => e.release === release._id),
+        gaps: localeGaps(index, (e) => held.includes(e)),
       }
     })
     .toSorted(

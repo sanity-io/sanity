@@ -8,7 +8,7 @@
 import {useEffect, useState, useSyncExternalStore} from 'react'
 import {useClient} from 'sanity'
 
-import {campaignWindows, isCampaign} from '../../_mock-lake/releases/contract'
+import {campaignWindows, isCampaign, lanesOf} from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
 import {
   getVersion,
@@ -128,7 +128,8 @@ function releaseItems(workspace: Workspace): Item[] {
         })
       }
     }
-    const held = index.filter((e) => e.release === r._id)
+    // FUSE B: a campaign's versions are its lanes, keyed by its slug.
+    const held = lanesOf(r, index)
     const running = r.state === 'live' || r.state === 'armed'
     if (running && held.length === 0) {
       items.push({
@@ -143,7 +144,7 @@ function releaseItems(workspace: Workspace): Item[] {
     }
     // S-T2 R1: the reader's language comes first, so a source-language campaign version misses readers who have a
     // version of the page in their own locale. Only live and scheduled campaigns are worth a warning.
-    const gaps = running ? localeGaps(index, (e) => e.release === r._id) : []
+    const gaps = running ? localeGaps(index, (e) => held.includes(e)) : []
     if (gaps.length > 0) {
       items.push({
         id: `${r._id}:locale-gap`,

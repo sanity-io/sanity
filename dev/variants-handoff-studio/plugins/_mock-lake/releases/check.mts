@@ -96,8 +96,11 @@ await check('X2: a live test’s arms are locked', () => {
 })
 
 const WINTER = '_.releases.rWinterGifts'
-const held = (ws: 'enterprise' | 'growth', group: string, release = WINTER) =>
-  indexFor(ws).filter((e) => e.group === group && e.release === release)
+/** FUSE B: Winter gifts' lanes carry its hidden definition, `cmp-winter-gifts`. */
+const CMP = 'cmp-winter-gifts'
+const wg = (...ids: string[]) => keyOf([CMP, ...ids])
+const held = (ws: 'enterprise' | 'growth', group: string) =>
+  indexFor(ws).filter((e) => e.group === group && e.conditions.campaign === 'winter-gifts')
 
 await check('P3: campaign windows are read from releases (FUSE: by the release slug)', () => {
   const w = campaignWindows(lake.listReleases(E), 'winter-gifts')
@@ -111,10 +114,18 @@ await check('P3: campaign windows are read from releases (FUSE: by the release s
 })
 
 await check(
-  'FUSE F1: a live campaign serves the versions it holds; no campaign condition exists',
+  'FUSE F1 (B): a live campaign serves its lanes; the campaign definitions are hidden, never a reader condition',
   () => {
     const rs = lake.listReleases(E)
-    assert.ok(definitionsFor(E).every((d) => d.dimension !== 'campaign'))
+    const cmp = definitionsFor(E).filter((d) => d.dimension === 'campaign')
+    assert.ok(
+      cmp.length > 0 && cmp.every((d) => d.hidden),
+      'campaign definitions exist and are hidden',
+    )
+    assert.ok(
+      definitionsFor(G).every((d) => d.dimension !== 'campaign'),
+      'Growth has no campaigns',
+    )
     const args = {
       group: 'book-lighthouse',
       releases: rs,
@@ -122,13 +133,19 @@ await check(
       definitions: definitionsFor(E),
     }
     const all = servedLane({...args, request: {}})
-    assert.equal(all.lane, 'default')
+    assert.equal(all.lane, wg())
     assert.equal(all.release, WINTER)
+    assert.match(
+      all.why,
+      /^Winter gifts · Default is served/,
+      'the hidden definition never names a version',
+    )
+    // A reader cannot ask for a campaign: the key is ignored as a request, and the campaign is not live for nothing.
     const loyal = servedLane({...args, request: {audience: 'loyal-customers'}})
-    assert.equal(loyal.lane, 'aud-loyal-customers')
+    assert.equal(loyal.lane, wg('aud-loyal-customers'))
     assert.equal(loyal.release, WINTER)
     assert.match(loyal.why, /"Winter gifts" is live/)
-    // Tidewater: only Halloween holds a version, and Halloween is scheduled, not live.
+    // Tidewater: only Halloween has a lane here (C9 aside, in fr-FR), and Halloween is scheduled, not live.
     const tide = servedLane({...args, group: 'book-tidewater', request: {}})
     assert.equal(tide.lane, 'default')
     assert.equal(tide.release, undefined)
@@ -143,7 +160,7 @@ await check(
       index: indexFor(E),
       definitions: definitionsFor(E),
     }
-    // Kim's matrix C6 publishes book-salt in de-DE. Winter gifts holds a de-DE · Loyal version only, so a reader
+    // Kim's matrix C6 publishes book-salt in de-DE. Winter gifts has a de-DE · Loyal lane only, so a reader
     // with no audience gets the published locale version.
     const de = servedLane({...args, group: 'book-salt', request: {locale: 'de-DE'}})
     assert.equal(de.lane, 'loc-de-de')
@@ -223,7 +240,7 @@ await check(
 )
 
 await check(
-  'FUSE F2: a live campaign wins in its scope, whatever an audience priority says; a held audience version keeps it',
+  'FUSE F2: a live campaign wins in its scope, whatever an audience priority says; a campaign audience lane keeps it',
   () => {
     const args = {
       releases: lake.listReleases(E),
@@ -239,7 +256,7 @@ await check(
         request: {audience: 'students'},
       })
     assert.equal(students().release, WINTER)
-    assert.equal(students().lane, 'default')
+    assert.equal(students().lane, wg())
     const ranked = definitionsFor(E).map((d) =>
       d.id === 'aud-students' ? {...d, priority: 80} : d,
     )
@@ -248,16 +265,20 @@ await check(
       WINTER,
       'priority no longer ranks an audience over a campaign',
     )
-    // To keep a Students version during the campaign, the editor adds one inside the release.
+    // To keep a Students version during the campaign, the editor adds a Students lane to the campaign.
+    const plain = args.index.find(
+      (e) => e.group === 'book-winterhold' && e.lane === 'aud-students',
+    )!
     const withHeld = [
       ...args.index,
       {
-        ...args.index.find((e) => e.group === 'book-winterhold' && e.lane === 'aud-students')!,
-        release: WINTER,
-        hasPublished: false,
+        ...plain,
+        lane: wg('aud-students'),
+        definitions: [CMP, 'aud-students'].sort(),
+        conditions: {...plain.conditions, campaign: 'winter-gifts'},
       },
     ]
-    assert.equal(students(withHeld).lane, 'aud-students')
+    assert.equal(students(withHeld).lane, wg('aud-students'))
     assert.equal(students(withHeld).release, WINTER)
   },
 )
@@ -303,21 +324,21 @@ await check(
 )
 
 await check(
-  'localeCoverage: a campaign warns per language its held versions miss, and never blocks',
+  'localeCoverage: a campaign warns per language its lanes miss, and never blocks',
   () => {
     const winter = lake.getRelease(E, 'rWinterGifts')!
     const gate = evaluateGates(winter, indexFor(E)).find((g) => g.kind === 'localeCoverage')!
     assert.equal(gate.result, 'warns')
     assert.equal(gate.required, false)
-    // Lighthouse, Harvest and Winterhold are published in de-DE (C5, C7, C8), and Winter gifts holds only a
-    // source-language copy of them, so those readers keep their own language. A held de-DE or fr-FR version (C1, C9)
+    // Lighthouse, Harvest and Winterhold are published in de-DE (C5, C7, C8), and Winter gifts has only a
+    // source-language lane for them, so those readers keep their own language. A de-DE or fr-FR campaign lane (C1, C9)
     // covers its language.
     const by = Object.fromEntries(
       gate.missingLocales!.map((m) => [`${m.group}:${m.lane}`, m.locales]),
     )
-    assert.deepEqual(by['book-lighthouse:default'], ['de-DE', 'en-GB'])
-    assert.deepEqual(by['book-winterhold:default'], ['de-DE'])
-    assert.ok(!('book-rail:default' in by), 'Rail has no published language version')
+    assert.deepEqual(by[`book-lighthouse:${wg()}`], ['de-DE', 'en-GB'])
+    assert.deepEqual(by[`book-winterhold:${wg()}`], ['de-DE'])
+    assert.ok(!(`book-rail:${wg()}` in by), 'Rail has no published language version')
     assert.equal(
       evaluateGates(lake.getRelease(G, 'rGermanLaunch')!, indexFor(G)).some(
         (g) => g.kind === 'localeCoverage',
@@ -369,13 +390,40 @@ await check('no Paused state: pause = end, then run again', () => {
 })
 
 await check(
-  'FUSE: a campaign’s members are the versions it holds; nothing joins it by criteria',
+  'FUSE B: a campaign’s members are its lanes (keyed by its slug); other releases never sweep them',
   () => {
     const r = lake.getRelease(E, 'rWinterGifts')!
     assert.deepEqual(joinedAfterSchedule(r, indexFor(E)), [])
     const members = resolveMembers(r, indexFor(E))
-    assert.equal(members.length, indexFor(E).filter((e) => e.release === WINTER).length)
-    assert.ok(members.every((m) => m.mode === 'isolated'))
+    const lanes = indexFor(E).filter((e) => e.conditions.campaign === 'winter-gifts')
+    assert.equal(members.length, lanes.length)
+    assert.deepEqual(
+      r.membership.explicit,
+      [],
+      'the release stores no member list: the slug is the list',
+    )
+    // The German launch sweeps de-DE by criteria; Winter gifts' de-DE lanes stay out of it.
+    const german = resolveMembers(lake.getRelease(E, 'rGermanLaunch')!, indexFor(E))
+    assert.ok(german.every((m) => !m.lane.includes(CMP)))
+    // Campaign lanes publish like any variant, so publishedVariant checks them again (it skipped held copies under A).
+    const bf = releasesFor(E).find((x) => x._id === '_.releases.rBlackFriday26')!
+    const unpublished = indexFor(E).map((e) =>
+      e.group === 'book-harvest' && e.conditions.campaign === 'black-friday'
+        ? {...e, hasPublished: false}
+        : e,
+    )
+    const gate = evaluateGates(bf, unpublished).find((g) => g.kind === 'publishedVariant')!
+    assert.equal(gate.result, 'blocks')
+    assert.deepEqual(gate.failing, [{group: 'book-harvest', lane: keyOf(['cmp-black-friday'])}])
+    // A reader cannot ask for a campaign lane: outside its window the request key is not enough.
+    const after = servedLane({
+      group: 'book-lighthouse',
+      request: {campaign: 'black-friday'},
+      releases: releasesFor(E),
+      index: indexFor(E),
+      definitions: definitionsFor(E),
+    })
+    assert.notEqual(after.lane, keyOf(['cmp-black-friday']))
   },
 )
 
@@ -463,16 +511,19 @@ await check(
 )
 
 await check(
-  'FUSE I6: overlapping campaigns on one version need different priorities; the higher one serves',
+  'FUSE I6: overlapping campaigns on one document need different priorities; the higher one serves',
   () => {
     const base = lake.getRelease(E, 'rWinterGifts')!
     const index = [...indexFor(E)]
     const copy = (id: string, priority: number, state: 'live' | 'planning') => {
       const _id = `_.releases.${id}`
+      // FUSE B: each copy has its own lane on Glass, keyed by its slug. They meet on the document group.
       index.push({
-        ...index.find((e) => e.group === 'book-glass' && e.lane === 'default' && !e.release)!,
-        release: _id,
-        hasPublished: false,
+        ...index.find((e) => e.group === 'book-glass' && e.lane === 'default')!,
+        lane: keyOf([`cmp-${id}`]),
+        definitions: [`cmp-${id}`],
+        conditions: {campaign: id},
+        hasPublished: true,
       })
       return {
         ...base,
@@ -489,7 +540,7 @@ await check(
         },
         startAt: state === 'live' ? '2026-12-05T00:00:00.000Z' : undefined,
         endAt: state === 'live' ? '2026-12-20T00:00:00.000Z' : undefined,
-        membership: {explicit: [{group: 'book-glass', lane: 'default', mode: 'isolated' as const}]},
+        membership: {explicit: []},
       }
     }
     const a = copy('rGlassA', 60, 'live')
@@ -509,7 +560,7 @@ await check(
       {type: 'sanity.action.release.schedule', releaseId: higher._id},
       {now: '2026-12-10T00:00:00.000Z', by},
     )
-    assert.ok(!isReleaseError(ok))
+    assert.ok(!isReleaseError(ok), JSON.stringify(ok).slice(0, 300))
     // Both live: Winter gifts (60, also on Glass), A (60) and B (70). B serves, and the reason names the others.
     const live = [base, a, {...higher, state: 'live' as const}]
     const s = servedLane({
@@ -526,7 +577,7 @@ await check(
 )
 
 await check(
-  'FUSE E5: a test on campaign content holds its arms inside the campaign; the winner merges into the campaign copy',
+  'FUSE E5: a test on campaign content has its arms in campaign lanes; the winner merges into the campaign copy',
   () => {
     const index = indexFor(E)
     const test = {
@@ -563,12 +614,15 @@ await check(
       isReleaseError(loose) && loose.code === 'notInCampaign',
       'the arm has no version inside Winter gifts',
     )
+    // FUSE B: the arm becomes a Winter gifts lane (its set plus `cmp-winter-gifts`).
+    const arm = index.find((e) => e.group === 'book-lighthouse' && e.lane === 'exp-blurb-a')!
     const armHeld = [
       ...index,
       {
-        ...index.find((e) => e.group === 'book-lighthouse' && e.lane === 'exp-blurb-a')!,
-        release: WINTER,
-        hasPublished: false,
+        ...arm,
+        lane: wg('exp-blurb-a'),
+        definitions: [CMP, 'exp-blurb-a'].sort(),
+        conditions: {...arm.conditions, campaign: 'winter-gifts'},
       },
     ]
     const ok = apply(
@@ -585,7 +639,7 @@ await check(
       index: armHeld,
       definitions: definitionsFor(E),
     })
-    assert.equal(s.lane, 'exp-blurb-a')
+    assert.equal(s.lane, wg('exp-blurb-a'))
     assert.equal(s.release, WINTER)
     const ended = {...test, state: 'ended' as const}
     const won = apply(
@@ -773,7 +827,7 @@ await check(
         definitions: definitionsFor(E),
       })
     const live = serve(fresh)
-    assert.equal(live.lane, 'loc-de-de')
+    assert.equal(live.lane, wg('loc-de-de'))
     assert.equal(live.release, WINTER)
     const ended = serve(fresh.map((r) => (r._id === WINTER ? {...r, state: 'ended' as const} : r)))
     assert.equal(ended.lane, keyOf(['loc-de-de', 'aud-loyal-customers']))

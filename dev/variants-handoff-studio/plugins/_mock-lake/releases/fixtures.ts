@@ -4,6 +4,7 @@ import {CLOCK_START} from '../clock'
 // the variant ids are the seed's definitions (seed/seed.mts) where they exist. `mockOnly` marks the few that do not.
 // The shared clock starts at MOCK_NOW, so every scenario below is in a useful state on first load.
 import {
+  campaignDefinitionId,
   conditionsOf,
   defineVariant,
   keyOf,
@@ -54,14 +55,32 @@ const LOCALES: VariantDefinition[] = [
   }),
 ]
 
-/** FUSE (Faheem, 11 Dec): campaign is a release type, not a dimension. These releases hold their versions. */
-const BLACK_FRIDAY = '_.releases.rBlackFriday26'
-const HALLOWEEN = '_.releases.rHalloween'
-const WINTER_GIFTS = '_.releases.rWinterGifts'
-/** The matrix names releases by short id (`rWinterGifts`). A campaign release holds the versions put in it. */
-const CAMPAIGN_IDS = new Set([BLACK_FRIDAY, HALLOWEEN, WINTER_GIFTS])
-const heldIn = (release: string | undefined) =>
-  release && CAMPAIGN_IDS.has(`_.releases.${release}`) ? `_.releases.${release}` : undefined
+/**
+ * FUSE option B (Faheem, 11 Dec): campaign is a release type. Its content is in lanes keyed by a hidden `campaign`
+ * definition the release owns (`cmp-<slug>`); the release points at them by slug. Short release id → slug, because
+ * the matrix names releases by short id (`rWinterGifts`).
+ */
+const CAMPAIGN_SLUGS: Record<string, {slug: string; title: string}> = {
+  rBlackFriday26: {slug: 'black-friday', title: 'Black Friday 2026'},
+  rHalloween: {slug: 'halloween', title: 'Halloween'},
+  rWinterGifts: {slug: 'winter-gifts', title: 'Winter gifts'},
+}
+const campaignIn = (release: string | undefined) =>
+  release ? CAMPAIGN_SLUGS[release]?.slug : undefined
+
+/** FUSE B: the hidden campaign definitions, one per campaign release (Enterprise only). Never in a menu. */
+const CAMPAIGN_DEFINITIONS: VariantDefinition[] = Object.values(CAMPAIGN_SLUGS).map(
+  ({slug, title}) => ({
+    ...defineVariant({
+      id: campaignDefinitionId(slug),
+      title,
+      dimension: 'campaign',
+      value: slug,
+      priority: 60,
+    }),
+    hidden: true as const,
+  }),
+)
 
 /** Enterprise only: audiences (Personalization) and test arms. Arms use the `experiment` dimension. */
 const ENTERPRISE_ONLY: VariantDefinition[] = [
@@ -140,7 +159,9 @@ const fromMatrix = (ws: Workspace): VariantDefinition[] =>
 
 export function definitionsFor(ws: Workspace): VariantDefinition[] {
   const local =
-    ws === 'growth' ? [...LOCALES, ...GROWTH_EXTRA_LOCALES] : [...LOCALES, ...ENTERPRISE_ONLY]
+    ws === 'growth'
+      ? [...LOCALES, ...GROWTH_EXTRA_LOCALES]
+      : [...LOCALES, ...ENTERPRISE_ONLY, ...CAMPAIGN_DEFINITIONS]
   const shared = fromMatrix(ws)
   return [...shared, ...local.filter((d) => !shared.some((m) => m.id === d.id))]
 }
@@ -203,19 +224,20 @@ export function indexFor(ws: Workspace): LaneEntry[] {
     for (const i of [0, 1]) out.push(lane(i, [d('loc-da-dk')]))
     return out
   }
-  // FUSE: campaign content is held inside the campaign release (Enterprise only). It never publishes.
-  const held = (i: number, release: string, defs: VariantDefinition[] = []) =>
-    lane(i, defs, {release, hasPublished: false, hasDraft: true})
-  for (const i of [0, 5, 8]) out.push(held(i, BLACK_FRIDAY))
-  for (const i of [0, 6]) out.push(held(i, HALLOWEEN))
-  for (const i of [0, 3, 5, 8, 9]) out.push(held(i, WINTER_GIFTS))
+  // FUSE B: campaign content is in lanes keyed by the campaign's slug (Enterprise only). They publish like any
+  // variant; the resolver serves them only while a row of their release is live.
+  const inCampaign = (i: number, slug: string, defs: VariantDefinition[] = []) =>
+    lane(i, [d(campaignDefinitionId(slug)), ...defs])
+  for (const i of [0, 5, 8]) out.push(inCampaign(i, 'black-friday'))
+  for (const i of [0, 6]) out.push(inCampaign(i, 'halloween'))
+  for (const i of [0, 3, 5, 8, 9]) out.push(inCampaign(i, 'winter-gifts'))
   if (ws === 'enterprise') {
     for (const i of [0, 5, 8]) out.push(lane(i, [d('aud-loyal-customers')]))
     out.push(lane(8, [d('aud-students')]))
     for (const i of [0, 1]) out.push(lane(i, [d('exp-blurb-a')]), lane(i, [d('exp-blurb-b')]))
     out.push(lane(5, [d('exp-cta-a')]))
-    // A Loyal version inside Winter gifts on the first book: loyal readers get it while the campaign is live.
-    out.push(held(0, WINTER_GIFTS, [d('aud-loyal-customers')]))
+    // A Loyal version of Winter gifts on the first book: loyal readers get it while the campaign is live.
+    out.push(inCampaign(0, 'winter-gifts', [d('aud-loyal-customers')]))
   }
   // Multi-variant versions from Kim's matrix (C1 to C11): they replace a hand-made lane with the same key.
   for (const v of matrix.seededVersions(ws)) {
@@ -224,19 +246,17 @@ export function indexFor(ws: Workspace): LaneEntry[] {
     const state = matrix.laneStateOf(v)
     const rest = v.set.map((id) => d(id))
     const validation = state.validation === 'error' ? ('error' as const) : ('ok' as const)
-    // FUSE: the matrix puts a version in a campaign release (`held(r)`); it is held there and never publishes.
-    const holder = heldIn(state.release)
-    const entry = holder
-      ? lane(book, rest, {release: holder, hasPublished: false, hasDraft: true, validation})
+    // FUSE B: a matrix version put in a campaign release becomes that campaign's lane (its set plus `cmp-<slug>`).
+    const slug = campaignIn(state.release)
+    const entry = slug
+      ? lane(book, [...rest, d(campaignDefinitionId(slug))], {validation})
       : lane(book, rest, {
           hasPublished: state.hasPublished,
           // An unpublished version inside a release has content prepared, so it counts as a draft here.
           hasDraft: state.hasDraft || (state.release !== undefined && !state.hasPublished),
           validation,
         })
-    const at = out.findIndex(
-      (e) => e.group === entry.group && e.lane === entry.lane && e.release === entry.release,
-    )
+    const at = out.findIndex((e) => e.group === entry.group && e.lane === entry.lane)
     if (at === -1) out.push(entry)
     else out[at] = entry
   }
@@ -551,19 +571,12 @@ export function releasesFor(ws: Workspace): Release[] {
   // snapshot when the release is already scheduled, so they never show as "joined after scheduling".
   const inRelease = matrix.seededVersions(ws).flatMap((v) => {
     const state = matrix.laneStateOf(v)
-    // FUSE: campaign versions are held by their campaign release (below), not listed as members by key.
-    if (heldIn(state.release)) return []
+    // FUSE B: a campaign's members are its lanes (`lanesOf`), never listed by key.
+    if (campaignIn(state.release)) return []
     return state.release ? [{release: state.release, group: v.book, lane: keyOf(v.set)}] : []
   })
   const index = indexFor(ws)
   return releases.map((r) => {
-    if (r.metadata.behaviour === 'flip') {
-      // FUSE: a campaign's members are the versions it holds, isolated copies inside the release.
-      const held = index
-        .filter((e) => e.release === r._id)
-        .map((e) => ({group: e.group, lane: e.lane, mode: 'isolated' as const}))
-      return {...r, membership: {...r.membership, explicit: held}}
-    }
     const add = inRelease
       .filter((m) => r._id.endsWith(`.${m.release}`))
       .map(({group, lane}) => ({group, lane}))

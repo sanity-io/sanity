@@ -15,6 +15,7 @@ import {useEffect, useMemo, useState, useSyncExternalStore} from 'react'
 import {useClient} from 'sanity'
 
 import {
+  campaignOf,
   type LaneEntry,
   liveCampaignReleases,
   servedLane,
@@ -154,10 +155,9 @@ export function AudienceSeesView() {
 
   const releases = listReleases('enterprise')
 
-  // Published versions, plus (FUSE) the versions held inside campaign releases. Those never publish: a live campaign
-  // serves them to the readers in its scope. Until the seed moves campaign content into releases (Kim), they come from
-  // the releases mock, keyed by the same book ids.
-  const held = laneIndex('enterprise').filter((e) => e.release)
+  // Published versions, plus (FUSE B) the campaign lanes, keyed by each campaign's slug. The resolver serves them only
+  // while their campaign is live. Until Kim's re-key lands in the Lake, they come from the releases mock (same book ids).
+  const held = laneIndex('enterprise').filter((e) => campaignOf(e) !== undefined)
   const index = ((): LaneEntry[] => {
     if (!data) return []
     const defs = new Map(data.definitions.map((d) => [d.id, d]))
@@ -174,7 +174,10 @@ export function AudienceSeesView() {
         hasDraft: false,
         validation: 'ok' as const,
       }))
-    return [...published, ...held]
+    return [
+      ...published,
+      ...held.filter((h) => !published.some((p) => p.group === h.group && p.lane === h.lane)),
+    ]
   })()
 
   const audienceOptions = useMemo(
