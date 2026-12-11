@@ -4,7 +4,7 @@
 // Built from three shared pieces, none copied:
 //  - live definitions and published versions from the workspace dataset;
 //  - `servedLane` from the releases mock (Content Releases agent): most specific match, then priority, else Default,
-//    with a live campaign added to every request (ambient);
+//    with live campaign releases looked at first for the readers in their scope (FUSE, 11 Dec);
 //  - `fallbackChain` from the Localization plan (Localisation agent): a locale falls back to an earlier sibling, then
 //    the source.
 // How a locale fallback composes with an audience (Loyal customers · de-AT missing → Loyal customers · de-DE?) is an
@@ -15,12 +15,18 @@ import {useEffect, useMemo, useState, useSyncExternalStore} from 'react'
 import {useClient} from 'sanity'
 
 import {
-  ambientConditions,
   type LaneEntry,
+  liveCampaignReleases,
   servedLane,
   type VariantDefinition,
 } from '../../_mock-lake/releases/contract'
-import {getVersion, listReleases, subscribe} from '../../_mock-lake/releases/mockLake'
+import {
+  getVersion,
+  laneIndex,
+  listReleases,
+  now,
+  subscribe,
+} from '../../_mock-lake/releases/mockLake'
 import {fallbackChain, LOCALE_DEFINITIONS_GROQ} from '../../localization/plan'
 import {
   type Column,
@@ -83,6 +89,8 @@ function valuesFor(defs: VariantDefinition[], keys: string[]): {key: string; val
 
 interface Served {
   lane: string
+  /** FUSE: set when the version comes from a live campaign release. */
+  release?: string
   why: string
   /** How the locale was reached: its own version, a fallback locale, or none (no locale version on the chain). */
   locale?: {kind: 'own' | 'fallback' | 'none'; value?: string}
@@ -146,11 +154,14 @@ export function AudienceSeesView() {
 
   const releases = listReleases('enterprise')
 
-  // Published versions only: a draft is never served.
-  const index = useMemo<LaneEntry[]>(() => {
+  // Published versions, plus (FUSE) the versions held inside campaign releases. Those never publish: a live campaign
+  // serves them to the readers in its scope. Until the seed moves campaign content into releases (Kim), they come from
+  // the releases mock, keyed by the same book ids.
+  const held = laneIndex('enterprise').filter((e) => e.release)
+  const index = ((): LaneEntry[] => {
     if (!data) return []
     const defs = new Map(data.definitions.map((d) => [d.id, d]))
-    return data.versions
+    const published = data.versions
       .filter((v) => v.group && (!v.bundle || v.bundle === 'published') && defs.has(v.def))
       .map((v) => ({
         group: v.group as string,
@@ -163,7 +174,8 @@ export function AudienceSeesView() {
         hasDraft: false,
         validation: 'ok' as const,
       }))
-  }, [data])
+    return [...published, ...held]
+  })()
 
   const audienceOptions = useMemo(
     () => (data ? valuesFor(data.definitions, AUDIENCE_KEYS) : []),
@@ -187,25 +199,28 @@ export function AudienceSeesView() {
   const localeChain = locale
     ? [locale, ...fallbackChain(locale, order.slice(0, order.indexOf(locale)))]
     : undefined
-  // A scoped flip (early access for one audience) is ambient only for readers in its scope, so pass the reader.
-  const ambient = ambientConditions(
+  // FUSE: the campaign releases live for this reader (schedule rows judged by the mock clock), highest priority first.
+  const clock = now('enterprise')
+  const live = liveCampaignReleases(
     releases,
     {conditions: request, localeChain},
     data?.definitions ?? [],
+    clock,
   )
+  const releaseTitle = (id?: string) => releases.find((r) => r._id === id)?.metadata.title ?? id
 
   // S-T2 R1 (decided 10 Dec, delegated): the reader's language comes first. The shared resolver walks the chain
   // (exact locale, then Kim's fallbackChain, then the source language), so preview and production use one rule.
   function serve(group: string): Served {
     const definitions = data?.definitions ?? []
-    return servedLane({group, releases, index, definitions, request, localeChain})
+    return servedLane({group, releases, index, definitions, request, localeChain, now: clock})
   }
 
   const titleOf = (lane: string) =>
     lane === 'default' ? 'Default' : (data?.definitions.find((d) => d.id === lane)?.title ?? lane)
 
   const rows = (data?.bases ?? []).map((base) => ({base, served: serve(base._id)}))
-  const personalised = rows.filter((r) => r.served.lane !== 'default').length
+  const personalised = rows.filter((r) => r.served.lane !== 'default' || r.served.release).length
 
   const columns: Column[] = [
     {key: 'page', title: 'Page', width: 300},
@@ -255,8 +270,13 @@ export function AudienceSeesView() {
             <Text muted size={1} weight="medium">
               Live now
             </Text>
-            {ambient.campaign ? (
-              <Badge tone="positive">campaign: {ambient.campaign}</Badge>
+            {live.length > 0 ? (
+              live.map(({release, row}) => (
+                <Badge key={release._id} tone="positive">
+                  {release.metadata.title}
+                  {row.id === 'everyone' ? '' : ` · ${row.title}`}
+                </Badge>
+              ))
             ) : (
               <Text muted size={1}>
                 No live campaign
@@ -289,19 +309,15 @@ export function AudienceSeesView() {
               case 'page':
                 return <DocumentCell title={base.title} subtitle="Published" />
               case 'served':
-                return served.lane === 'default' ? (
+                return served.release ? (
+                  <Badge tone="positive">
+                    {releaseTitle(served.release)}
+                    {served.lane === 'default' ? '' : ` · ${titleOf(served.lane)}`}
+                  </Badge>
+                ) : served.lane === 'default' ? (
                   <Badge>Default</Badge>
                 ) : (
-                  <Badge
-                    tone={
-                      data.definitions.find((d) => d.id === served.lane)?.conditions.campaign !==
-                      undefined
-                        ? 'positive'
-                        : 'primary'
-                    }
-                  >
-                    {titleOf(served.lane)}
-                  </Badge>
+                  <Badge tone="primary">{titleOf(served.lane)}</Badge>
                 )
               case 'locale':
                 return served.locale && served.locale.kind !== 'none' ? (

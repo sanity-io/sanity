@@ -8,7 +8,7 @@
 import {useEffect, useState, useSyncExternalStore} from 'react'
 import {useClient} from 'sanity'
 
-import {entryHas, type Release} from '../../_mock-lake/releases/contract'
+import {campaignWindows, isCampaign} from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
 import {
   getVersion,
@@ -17,7 +17,6 @@ import {
   listTests,
   now,
   subscribe,
-  windowsFor,
 } from '../../_mock-lake/releases/mockLake'
 import {type AttentionItem, AttentionList} from '../../shell/attention'
 import {StatTiles, ToolPage} from '../../shell/ui'
@@ -98,15 +97,12 @@ function releaseItems(workspace: Workspace): Item[] {
     }
   }
 
-  const campaigns = new Set(
-    listReleases(workspace)
-      .filter((r: Release) => r.metadata.behaviour === 'flip')
-      .map((r) => r.membership.criteria?.dimension?.campaign)
-      .filter((c): c is string => Boolean(c)),
-  )
+  // FUSE (11 Dec): a campaign is a release of type Campaign that holds its versions (contract `isCampaign`).
   const index = laneIndex(workspace)
-  for (const campaign of campaigns) {
-    for (const w of windowsFor(workspace, campaign)) {
+  const releases = listReleases(workspace)
+  for (const r of releases.filter(isCampaign)) {
+    const title = r.metadata.title
+    for (const w of campaignWindows(releases, r._id)) {
       if (w.state === 'live' && w.end) {
         const days = daysBetween(clock, w.end)
         if (days <= SOON_DAYS)
@@ -126,36 +122,34 @@ function releaseItems(workspace: Workspace): Item[] {
           kind: 'campaigns',
           tone: 'caution',
           title: w.title,
-          why: 'Still being planned, with no end date. It cannot be scheduled until its release has one.',
+          why: 'Still being planned, with no end date. It cannot be scheduled until it has one.',
           action: 'Open campaigns',
           view: 'campaigns',
         })
       }
     }
-    const unpublished = index.filter((e) => entryHas(e, 'campaign', campaign) && !e.hasPublished)
-    if (unpublished.length > 0) {
+    const held = index.filter((e) => e.release === r._id)
+    const running = r.state === 'live' || r.state === 'armed'
+    if (running && held.length === 0) {
       items.push({
-        id: `${campaign}:unpublished`,
+        id: `${r._id}:empty`,
         kind: 'campaigns',
         tone: 'critical',
-        title: `${unpublished.length} ${campaign} version${unpublished.length === 1 ? '' : 's'} not published`,
-        why: `${unpublished.map((e) => e.title).join(', ')}. A campaign only shows versions that are published.`,
+        title: `${title} holds no versions`,
+        why: 'The campaign is scheduled or live, but no page has a version in it, so readers see the regular pages.',
         action: 'Open campaigns',
         view: 'campaigns',
       })
     }
     // S-T2 R1: the reader's language comes first, so a source-language campaign version misses readers who have a
     // version of the page in their own locale. Only live and scheduled campaigns are worth a warning.
-    const running = windowsFor(workspace, campaign).some(
-      (w) => w.state === 'live' || w.state === 'armed',
-    )
-    const gaps = running ? localeGaps(index, (e) => entryHas(e, 'campaign', campaign)) : []
+    const gaps = running ? localeGaps(index, (e) => e.release === r._id) : []
     if (gaps.length > 0) {
       items.push({
-        id: `${campaign}:locale-gap`,
+        id: `${r._id}:locale-gap`,
         kind: 'campaigns',
         tone: 'caution',
-        title: `${campaign} misses ${gapSentence(gaps)}`,
+        title: `${title} misses ${gapSentence(gaps)}`,
         why: 'Readers get their own language first, and this campaign has no version in it. Add one, or accept that they see the regular page.',
         action: 'Open campaigns',
         view: 'campaigns',

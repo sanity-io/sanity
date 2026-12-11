@@ -1,25 +1,27 @@
-// P-T3 · Campaigns (Personalization › Work). Reads the releases mock, option R-D (Faheem, 10 Dec): a campaign's content
-// is a variant on the `campaign` dimension, and its timing comes from the release that flips it on. So this view keeps
-// no clock of its own: every window shown here is read from a release. A campaign stays listed after it ends, and a
-// recurring one shows its next window.
+// P-T3 · Campaigns (Personalization › Work). FUSE (Faheem, 11 Dec, F1–F4): a campaign is a release of type Campaign or
+// Recurring campaign. It holds its own versions and a schedule (who sees it, and when); when it ends it steps back and
+// keeps its versions. This view is the Releases list filtered to campaigns. It keeps no clock of its own.
 import {Badge, Button, Text} from '@sanity/ui'
 import {useSyncExternalStore} from 'react'
 
 import {
-  entryHas,
+  isCampaign,
+  KIND_WORDS,
+  type Release,
   type ReleaseState,
+  scheduleOf,
   STATE_WORDS,
-  type VariantDefinition,
   versionTitle,
+  windowOf,
 } from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
 import {
   definitions,
   getVersion,
   laneIndex,
+  listReleases,
   now,
   subscribe,
-  windowsFor,
 } from '../../_mock-lake/releases/mockLake'
 import {useOpenInTool} from '../../shell/ToolShell'
 import {Callout, type Column, ToneText, ToolPage, ToolTable, TwoLine} from '../../shell/ui'
@@ -40,21 +42,16 @@ const formatShort = (iso: string | undefined, clockIso: string) =>
       : dateFormat.format(new Date(iso))
     : '—'
 
-type Window = ReturnType<typeof windowsFor>[number]
-
-/** Which window the row leads with: the live one, else the next scheduled one, else the latest. */
-function leadWindow(windows: Window[]): Window | undefined {
-  const order: ReleaseState[] = [
-    'live',
-    'armed',
-    'planning',
-    'ended',
-    'settling',
-    'settled',
-    'archived',
-  ]
-  return windows.toSorted((a, b) => order.indexOf(a.state) - order.indexOf(b.state))[0]
-}
+/** Live first, then scheduled, then planned, then the ended ones. */
+const STATE_ORDER: ReleaseState[] = [
+  'live',
+  'armed',
+  'planning',
+  'ended',
+  'settling',
+  'settled',
+  'archived',
+]
 
 const STATE_TONE: Partial<Record<ReleaseState, 'positive' | 'primary' | 'caution'>> = {
   live: 'positive',
@@ -63,13 +60,10 @@ const STATE_TONE: Partial<Record<ReleaseState, 'positive' | 'primary' | 'caution
 }
 
 interface CampaignRow {
-  value: string
-  definition: VariantDefinition
-  /** Multi-variant versions inside this campaign, by title, e.g. "de-DE · Winter gifts". */
-  composed: string[]
+  release: Release
+  /** Versions this campaign holds, by title, e.g. "de-DE · Loyal customers". */
+  versions: string[]
   pages: number
-  unpublished: number
-  windows: Window[]
   /** S-T2 R1: readers whose page has their own locale version miss this campaign. */
   gaps: LocaleGap[]
 }
@@ -77,25 +71,24 @@ interface CampaignRow {
 function campaignRows(workspace: Workspace): CampaignRow[] {
   const all = definitions(workspace)
   const index = laneIndex(workspace)
-  return all
-    .filter((d) => d.dimension === 'campaign')
-    .map((definition) => {
-      const value = definition.value
-      // Multi-variant: every version whose set holds this campaign, alone or with a locale or audience.
-      const lanes = index.filter((e) => entryHas(e, 'campaign', value))
-      const composed = [
-        ...new Set(lanes.filter((e) => e.definitions.length > 1).map((e) => versionTitle(e, all))),
-      ].toSorted()
+  return listReleases(workspace)
+    .filter(isCampaign)
+    .map((release) => {
+      const held = index.filter((e) => e.release === release._id)
       return {
-        value,
-        definition,
-        composed,
-        pages: new Set(lanes.map((e) => e.group)).size,
-        unpublished: lanes.filter((e) => !e.hasPublished).length,
-        windows: windowsFor(workspace, value),
-        gaps: localeGaps(index, (e) => entryHas(e, 'campaign', value)),
+        release,
+        versions: [
+          ...new Set(held.map((e) => (e.definitions.length ? versionTitle(e, all) : 'Default'))),
+        ].toSorted(),
+        pages: new Set(held.map((e) => e.group)).size,
+        gaps: localeGaps(index, (e) => e.release === release._id),
       }
     })
+    .toSorted(
+      (a, b) =>
+        STATE_ORDER.indexOf(a.release.state) - STATE_ORDER.indexOf(b.release.state) ||
+        (b.release.metadata.priority ?? 0) - (a.release.metadata.priority ?? 0),
+    )
 }
 
 export function CampaignsView({workspace}: {workspace: Workspace}) {
@@ -107,40 +100,42 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
   const columns: Column[] = [
     {key: 'campaign', title: 'Campaign'},
     {key: 'status', title: 'Status', width: 130},
-    {key: 'window', title: 'Window', width: 240},
-    {key: 'pages', title: 'Pages', width: 150},
+    {key: 'schedule', title: 'Who and when', width: 280},
+    {key: 'priority', title: 'Priority', width: 90, align: 'end'},
+    {key: 'pages', title: 'Pages', width: 110},
     {key: 'open', title: '', width: 160, align: 'end'},
   ]
 
   return (
     <ToolPage
       title="Campaigns"
-      subtitle="Each campaign runs in a release. Its dates come from the release, and it stays listed after it ends."
-      note={`P-T3 · mock data from the releases mock · prototype clock ${formatDate(clock)}`}
+      subtitle="A campaign is a release that shows its versions during its window, then steps back. It stays listed after it ends."
+      note={`P-T3 · campaign releases from the releases mock · prototype clock ${formatDate(clock)}`}
     >
       <ToolTable
         columns={columns}
         rows={rows}
-        rowKey={(row) => row.value}
-        rowProps={(row) => ({'data-campaign-row': row.value})}
-        footer={`${rows.length} campaigns · dates are read from each release`}
+        rowKey={(row) => row.release._id}
+        rowProps={(row) => ({'data-campaign-row': row.release.metadata.slug ?? row.release._id})}
+        footer={`${rows.length} campaigns · when two overlap on a page, the higher priority wins`}
         empty="No campaigns in this workspace."
         renderCell={(row, column) => {
-          const lead = leadWindow(row.windows)
-          const others = row.windows.filter((w) => w !== lead)
+          const {release} = row
+          const window = windowOf(release)
           switch (column.key) {
             case 'campaign':
               return (
                 <TwoLine
-                  title={row.definition.title}
-                  badges={
-                    row.definition.mockOnly ? <Badge tone="caution">mock only</Badge> : undefined
-                  }
-                  subtitle={
-                    row.composed.length > 0
-                      ? `campaign: ${row.value} · also as ${row.composed.join(', ')}`
-                      : `campaign: ${row.value}`
-                  }
+                  title={release.metadata.title}
+                  subtitle={[
+                    KIND_WORDS[release.metadata.releaseKind].label,
+                    release.metadata.slug,
+                    row.versions.length > 0
+                      ? `holds ${row.versions.join(', ')}`
+                      : 'holds no versions',
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
                   extra={
                     row.gaps.length > 0 ? (
                       <ToneText tone="caution">
@@ -151,59 +146,59 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
                 />
               )
             case 'status':
-              return lead ? (
-                <Badge tone={STATE_TONE[lead.state] ?? 'default'}>{STATE_WORDS[lead.state]}</Badge>
-              ) : (
-                <Badge>No release</Badge>
+              return (
+                <Badge tone={STATE_TONE[release.state] ?? 'default'}>
+                  {STATE_WORDS[release.state]}
+                </Badge>
               )
-            case 'window':
-              return lead ? (
+            case 'schedule': {
+              const rows = scheduleOf(release)
+              return (
                 <TwoLine
-                  title={`${formatShort(lead.start, clock)} – ${lead.end ? formatShort(lead.end, clock) : 'no end set'}`}
+                  title={`${formatShort(window.start, clock)} – ${window.end ? formatShort(window.end, clock) : 'no end set'}`}
                   subtitle={
-                    others.length > 0
-                      ? others
-                          .map((w) => `${w.title}: ${STATE_WORDS[w.state].toLowerCase()}`)
+                    rows.length === 1 && rows[0].id === 'everyone'
+                      ? 'Everyone'
+                      : rows
+                          .map(
+                            (r) =>
+                              `${r.title}: ${formatShort(r.start, clock)} – ${r.end ? formatShort(r.end, clock) : 'no end'}`,
+                          )
                           .join(' · ')
-                      : lead.source === 'armed'
-                        ? 'Scheduled'
-                        : 'Planned'
                   }
                 />
-              ) : (
-                <Text muted size={1}>
-                  Not in a release yet
-                </Text>
               )
+            }
+            case 'priority':
+              return <Text size={1}>{release.metadata.priority ?? 0}</Text>
             case 'pages':
               return (
                 <TwoLine
                   title={String(row.pages)}
                   extra={
-                    row.unpublished > 0 ? (
-                      <ToneText tone="caution">{row.unpublished} not published</ToneText>
+                    row.pages === 0 && (release.state === 'live' || release.state === 'armed') ? (
+                      <ToneText tone="caution">Empty</ToneText>
                     ) : undefined
                   }
                 />
               )
             default:
-              return lead ? (
+              return (
                 <Button
                   mode="ghost"
                   fontSize={1}
                   padding={3}
                   text="Open release"
-                  onClick={() =>
-                    openInTool('releases-new', 'detail', lead.releaseId.split('.').pop())
-                  }
+                  onClick={() => openInTool('releases-new', 'detail', release._id.split('.').pop())}
                 />
-              ) : null
+              )
           }
         }}
       />
-      <Callout title="A campaign is a variant on the campaign dimension">
-        The campaign holds the versions. The release holds the window, what happens at the end, and
-        the checks before it goes live.
+      <Callout title="A campaign is a release type">
+        It holds its versions and a schedule: who sees it, and when. When it ends it steps back and
+        keeps its versions, so a recurring campaign can run again. A live campaign wins for the
+        readers in its scope.
       </Callout>
     </ToolPage>
   )
