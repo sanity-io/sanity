@@ -3,9 +3,10 @@ import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {type Path} from '@sanity/types'
 import {type Theme} from '@sanity/ui'
 import {toString as pathToString} from '@sanity/util/paths'
-import {useCallback, useMemo} from 'react'
+import {useMemo} from 'react'
 import {css, styled} from 'styled-components'
 
+import {createRenderCallback} from '../../../../util/createRenderCallback'
 import {type BlockDecoratorProps} from '../../../types/blockProps'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {warnOnce} from '../warnOnce'
@@ -36,6 +37,17 @@ const Root = styled.span(({theme}: {theme: Theme}) => {
   `
 })
 
+function DefaultDecoratorComponent(defaultComponentProps: BlockDecoratorProps) {
+  const tag = TEXT_DECORATOR_TAGS[defaultComponentProps.value]
+  return (
+    <Root as={tag} data-mark={defaultComponentProps.value}>
+      {defaultComponentProps.children}
+    </Root>
+  )
+}
+
+const renderDefaultDecorator = createRenderCallback(DefaultDecoratorComponent)
+
 type DecoratorProps = DecoratorRenderProps & {portableTextPath: Path}
 
 export function Decorator(props: DecoratorProps) {
@@ -50,18 +62,7 @@ export function Decorator(props: DecoratorProps) {
     editor.getSnapshot().context.value,
     path,
   ).decorators.find((type) => type.value === decorator)
-  const tag = TEXT_DECORATOR_TAGS[decorator]
   const CustomComponent = sanitySchemaType?.component
-  const DefaultComponent = useCallback(
-    (defaultComponentProps: BlockDecoratorProps) => {
-      return (
-        <Root as={tag} data-mark={decorator}>
-          {defaultComponentProps.children}
-        </Root>
-      )
-    },
-    [tag, decorator],
-  )
   return useMemo(() => {
     if (!sanitySchemaType) {
       // The value predates a schema change (for example a decorator that was
@@ -74,7 +75,7 @@ export function Decorator(props: DecoratorProps) {
     }
     const componentProps = {
       focused,
-      renderDefault: DefaultComponent,
+      renderDefault: renderDefaultDecorator,
       schemaType: sanitySchemaType,
       selected,
       title: sanitySchemaType.title,
@@ -83,12 +84,10 @@ export function Decorator(props: DecoratorProps) {
     return CustomComponent ? (
       <CustomComponent {...componentProps}>{children}</CustomComponent>
     ) : (
-      // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
-      <DefaultComponent {...componentProps}>{children}</DefaultComponent>
+      <DefaultDecoratorComponent {...componentProps}>{children}</DefaultDecoratorComponent>
     )
   }, [
     CustomComponent,
-    DefaultComponent,
     children,
     focused,
     path,
