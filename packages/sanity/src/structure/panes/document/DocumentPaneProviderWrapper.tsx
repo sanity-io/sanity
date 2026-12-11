@@ -3,7 +3,7 @@ import {memo, useCallback} from 'react'
 import {SingleDocReleaseProvider} from '../../../core/singleDocRelease/context/SingleDocReleaseProvider'
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {DocumentEventsPane} from './DocumentEventsPane'
+import {DocumentPaneProvider} from './DocumentPaneProvider'
 import {DocumentPerspectiveProvider} from './DocumentPerspectiveProvider'
 import {type DocumentPaneProviderProps} from './types'
 
@@ -30,7 +30,7 @@ export const DocumentPaneProviderWrapper = memo((props: DocumentPaneProviderProp
   return (
     <DocumentPerspectiveProvider documentId={getPublishedId(props.pane.options.id)}>
       <SingleDocReleaseProvider onSetScheduledDraftPerspective={handleSetScheduledDraftPerspective}>
-        <DocumentEventsPane {...props} />
+        <DocumentPaneProvider {...props} />
       </SingleDocReleaseProvider>
     </DocumentPerspectiveProvider>
   )
