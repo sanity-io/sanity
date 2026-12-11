@@ -294,6 +294,11 @@ export {isDocumentLimitError} from '../../core/limits/context/documents/isDocume
 export {getSelectedVariant} from '../../core/perspective/getSelectedVariant'
 export {isPerspectiveWriteable} from '../../core/perspective/isPerspectiveWriteable'
 export {ReleasesNav} from '../../core/perspective/navbar/releases/ReleasesNav'
+export {
+  type CubeValueDetail,
+  type CubeValueDetails,
+  CubeValueDetailsProvider,
+} from '../../core/perspective/navbar/cube/CubeValueDetails'
 export {useExcludedPerspective} from '../../core/perspective/useExcludedPerspective'
 export {useSetVariant} from '../../core/perspective/useSetVariant'
 export {DocumentPreviewPresence} from '../../core/presence/DocumentPreviewPresence'

@@ -45,6 +45,7 @@ import {
   useColumns,
   useDocumentCounts,
 } from '../variants/DimensionColumns'
+import {useCubeValueDetails} from './CubeValueDetails'
 
 /** The menu's words in one place. Tooling branch only: upstream these become locale strings. */
 const WORDS = {
@@ -227,6 +228,7 @@ export function CubeControl({scope}: {scope: CubeScope}) {
   const [open, setOpen] = useState(false)
   const [view, setView] = useState<View>({kind: 'main'})
   const [query, setQuery] = useState('')
+  const valueDetails = useCubeValueDetails()
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null)
   const [presets, setPresets] = useState<Preset[]>(() => readPresets(workspace.name))
   const counts = useDocumentCounts(open)
@@ -344,16 +346,22 @@ export function CubeControl({scope}: {scope: CubeScope}) {
     const next = {...chosen, [columnKey]: d._id}
     const combinable = selected || targetFor(next) !== undefined
     const count = counts.get(d._id)
+    // A plugin (the localization tool) can add coverage text and plan locks per value.
+    const extra = valueDetails?.(d._id)
+    const locked = Boolean(extra?.locked) && !selected
+    const right = extra?.detail ?? (count === undefined ? undefined : `${count}`)
     return (
       <MenuItem
         key={d._id}
         data-cube-value={d._id}
+        data-cube-locked={locked ? '' : undefined}
+        disabled={locked}
         icon={selected ? CheckmarkIcon : BlankIcon}
-        iconRight={count === undefined ? undefined : <Value>{`${count}`}</Value>}
+        iconRight={right === undefined ? undefined : <Value>{right}</Value>}
         onClick={() => pickValue(columnKey, d)}
-        style={combinable ? undefined : {opacity: 0.55}}
+        style={combinable && !locked ? undefined : {opacity: 0.55}}
         text={titleOf(d)}
-        title={combinable ? undefined : WORDS.alone}
+        title={locked ? extra?.reason : combinable ? undefined : WORDS.alone}
       />
     )
   }

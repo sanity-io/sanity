@@ -3,8 +3,10 @@ import {Text} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {type SystemVariant, useListFormat, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
+import {useRouter} from 'sanity/router'
 import {Flex} from 'ui5'
 
+import {useAppliedAddress} from '../../../../../../../core/perspective/navbar/variants/DimensionColumns'
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
 import {useActiveReleases} from '../../../../../../../core/releases/store/useActiveReleases'
@@ -33,6 +35,7 @@ import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
 import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
+import {usePaneCubeScope} from '../../../../usePaneAddress'
 import {DropdownButton} from '../DropdownButton'
 import {DocumentNavigationMenu} from '../menu/DocumentNavigationMenu'
 import {menuDivider, versionCount} from './DocumentVariantsMenu.css'
@@ -144,9 +147,19 @@ export function DocumentVariantsMenu(
   const {data: variants} = useAllVariants()
   const {versions} = useDocumentVersions({documentId})
   const {data: activeReleases} = useActiveReleases()
-  const {selectedPerspectiveName} = usePerspective()
+  const {selectedPerspectiveName, selectedVariantNames} = usePerspective()
   const selectedVariant = useSelectedVariant(DEFAULT_VARIANT_TYPE_KEY)
   const {setVariant} = usePerspectiveNavigator()
+  // Typed definitions (locale, audience, their sets) are not in this menu. The pill still names the address
+  // in view, read from this pane's own perspective, so a pane with its own address shows it, not the navbar's.
+  const {titles: addressTitles} = useAppliedAddress(selectedVariantNames[0] ?? null)
+  const paneScope = usePaneCubeScope()
+  const router = useRouter()
+  const addressLabel = addressTitles.join(' · ')
+  const handleClearAddress = useCallback(() => {
+    if (paneScope.local) paneScope.setVariant(null)
+    else router.navigate({stickyParams: {variant: ''}})
+  }, [paneScope, router])
   const [filterQuery, setFilterQuery] = useState('')
   const groupId = getPublishedId(documentId)
 
@@ -249,11 +262,11 @@ export function DocumentVariantsMenu(
     [setVariant],
   )
 
-  if (typeVariants.length === 0) {
+  if (typeVariants.length === 0 && !addressLabel) {
     return null
   }
 
-  const isDefaultSelected = !selectedVariant
+  const isDefaultSelected = !selectedVariant && !addressLabel
   const renderVariantItem = (variant: SystemVariant) => {
     const bundles = visibleVariantBundles.get(variant._id)
     return (
@@ -276,14 +289,18 @@ export function DocumentVariantsMenu(
             data-testid="document-variants-menu-button"
             data-tour-anchor="document-variants-menu"
             icon={<VariantMark size="inline" />}
-            onClear={selectedVariant ? handleSelectDefault : undefined}
+            onClear={
+              selectedVariant ? handleSelectDefault : addressLabel ? handleClearAddress : undefined
+            }
             tone="suggest"
             text={
               selectedVariant
                 ? getVariantTitle(selectedVariant)
-                : labelled
-                  ? defaultLabel
-                  : t('document-panel-navigation.variants.button.text')
+                : addressLabel
+                  ? addressLabel
+                  : labelled
+                    ? defaultLabel
+                    : t('document-panel-navigation.variants.button.text')
             }
           />
         }
