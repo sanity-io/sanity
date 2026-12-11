@@ -44,6 +44,7 @@ describe('useSingleDocRelease', () => {
     const {result} = renderHook(useSingleDocRelease, {
       wrapper: ({children}: {children: ReactNode}) => (
         <PaneRouterContext value={paneRouter}>
+          {/* oxlint-disable-next-line typescript/no-deprecated -- a mounted provider must still win */}
           <SingleDocReleaseProvider onSetScheduledDraftPerspective={onSetScheduledDraftPerspective}>
             {children}
           </SingleDocReleaseProvider>

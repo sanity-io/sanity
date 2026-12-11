@@ -7,7 +7,6 @@ import {
   DocumentPaneInfoContext,
   PaneRouterContext,
   PerspectiveContext,
-  SingleDocReleaseContext,
 } from 'sanity/_singletons'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -163,8 +162,6 @@ const paneRouter: PaneRouterContextValue = {
   createPathWithParams: () => '',
 }
 
-const singleDocRelease = {onSetScheduledDraftPerspective: noop}
-
 function editState(overrides: Partial<EditStateFor>): EditStateFor {
   return {
     id: DOCUMENT_ID,
@@ -199,15 +196,13 @@ function ListHarness(props: ListHarnessProps) {
   return (
     <LocaleProvider>
       <PerspectiveContext value={perspective}>
-        <SingleDocReleaseContext value={singleDocRelease}>
-          <PaneRouterContext value={paneRouter}>
-            <DocumentPaneInfoContext value={value}>
-              <DocumentPaneContext value={value}>
-                <div style={{display: 'flex', gap: 4}}>{children}</div>
-              </DocumentPaneContext>
-            </DocumentPaneInfoContext>
-          </PaneRouterContext>
-        </SingleDocReleaseContext>
+        <PaneRouterContext value={paneRouter}>
+          <DocumentPaneInfoContext value={value}>
+            <DocumentPaneContext value={value}>
+              <div style={{display: 'flex', gap: 4}}>{children}</div>
+            </DocumentPaneContext>
+          </DocumentPaneInfoContext>
+        </PaneRouterContext>
       </PerspectiveContext>
     </LocaleProvider>
   )
