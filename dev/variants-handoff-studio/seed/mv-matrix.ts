@@ -16,7 +16,7 @@
 // Dependency-free on purpose: the seed (node) and the studio (browser) both import it.
 
 // FUSE, option B (Faheem, 11 Dec; spec v0.5, Seven's contract 0fb2fafe27): campaign is no longer a dimension an editor
-// picks. A Campaign or Recurring campaign release owns ONE hidden definition, `cmp-<slug>` (dimension `campaign`), and
+// picks. A Campaign release (recurring or not) owns ONE hidden definition, `cmp-<slug>` (dimension `campaign`), and
 // points at every lane whose set includes it. Those lanes publish like any variant; the resolver serves them only while
 // a schedule row of the release is live. The release itself holds no content.
 export type Dimension = 'locale' | 'market' | 'audience' | 'experiment' | 'campaign'
@@ -637,7 +637,7 @@ export const CASES: MatrixCase[] = [
       {
         view: 'Localization › Translation coverage',
         expect:
-          'Tidewater is Published in fr-FR and In release in de-DE (counted once each). The German launch counts: a launch becomes the Default. The Winter gifts lane does not (L5).',
+          'Tidewater is Published in fr-FR and In release in de-DE (counted once each). The German launch counts: it is a Bundle, and a Bundle becomes the Default. The Winter gifts lane does not (L5).',
       },
       {
         view: 'Releases › German launch',
@@ -646,7 +646,7 @@ export const CASES: MatrixCase[] = [
       {
         view: 'Releases › Winter gifts',
         expect:
-          'Tidewater is a lane with one badge, fr-FR. The launch holds versions; the campaign only points at its lanes.',
+          'Tidewater is a lane with one badge, fr-FR. The German launch (a Bundle) holds versions; the campaign only points at its lanes.',
       },
     ],
   },

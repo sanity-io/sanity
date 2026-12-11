@@ -334,6 +334,8 @@ async function touchBases(books: Set<string>) {
  */
 const CAMPAIGN_RELEASES: Record<string, Record<string, unknown>> = {
   rBlackFriday: {releaseKind: 'campaign', slug: 'black-friday', priority: 60},
+  // Interim kinds (Faheem, 11 Dec; mock ccc9f05f97): Bundle, Campaign, Test. Stored values stay: 'recurring' reads as a
+  // Campaign with the recurring option, and rGermanLaunch's 'launch' reads as a Bundle.
   rHalloween: {releaseKind: 'recurring', recurrence: 'yearly', slug: 'halloween', priority: 60},
 }
 
