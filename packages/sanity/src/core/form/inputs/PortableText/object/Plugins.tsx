@@ -8,6 +8,7 @@ import {createDecoratorGuard, TypographyPlugin} from '@portabletext/plugin-typog
 import {type ArraySchemaType, type PortableTextBlock} from '@sanity/types'
 import {type ComponentType, useMemo} from 'react'
 
+import {createRenderDefault} from '../../../../config/components/createRenderDefault'
 import {useMiddlewareComponents} from '../../../../config/components/useMiddlewareComponents'
 import {pickPortableTextEditorPluginsComponent} from '../../../form-components-hooks/picks'
 import {type MarkdownConfig, type PortableTextPluginsProps} from '../../../types/blockProps'
@@ -103,7 +104,7 @@ export const PortableTextEditorPlugins = (props: {
         },
         table: {},
       },
-      renderDefault: RenderDefault,
+      renderDefault: renderDefaultPlugins,
     }),
     [],
   )
@@ -215,3 +216,5 @@ const RenderDefault = (props: Omit<PortableTextPluginsProps, 'renderDefault'>) =
   // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
   return <RenderPlugins {...props} />
 }
+
+const renderDefaultPlugins = createRenderDefault(RenderDefault)

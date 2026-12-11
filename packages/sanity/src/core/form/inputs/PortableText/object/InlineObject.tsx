@@ -9,6 +9,7 @@ import {isEqual} from '@sanity/util/paths'
 import {useCallback, useMemo, useState} from 'react'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {createRenderDefault} from '../../../../config/components/createRenderDefault'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
@@ -157,7 +158,7 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
       readOnly: Boolean(readOnly),
       renderAnnotation,
       renderBlock,
-      renderDefault: DefaultInlineObjectComponent,
+      renderDefault: renderDefaultInlineObject,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -343,3 +344,5 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
     </>
   )
 }
+
+const renderDefaultInlineObject = createRenderDefault(DefaultInlineObjectComponent)
