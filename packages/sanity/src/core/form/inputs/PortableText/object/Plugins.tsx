@@ -9,6 +9,7 @@ import {type ArraySchemaType, type PortableTextBlock} from '@sanity/types'
 import {type ComponentType, useMemo} from 'react'
 
 import {useMiddlewareComponents} from '../../../../config/components/useMiddlewareComponents'
+import {createRenderDefault} from '../../../form-components-hooks/createRenderDefault'
 import {pickPortableTextEditorPluginsComponent} from '../../../form-components-hooks/picks'
 import {type MarkdownConfig, type PortableTextPluginsProps} from '../../../types/blockProps'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
@@ -103,7 +104,7 @@ export const PortableTextEditorPlugins = (props: {
         },
         table: {},
       },
-      renderDefault: RenderDefault,
+      renderDefault: renderDefaultPlugins,
     }),
     [],
   )
@@ -215,3 +216,5 @@ const RenderDefault = (props: Omit<PortableTextPluginsProps, 'renderDefault'>) =
   // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
   return <RenderPlugins {...props} />
 }
+
+const renderDefaultPlugins = createRenderDefault(RenderDefault)

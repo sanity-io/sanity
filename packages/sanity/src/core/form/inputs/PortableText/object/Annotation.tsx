@@ -7,6 +7,7 @@ import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
+import {createRenderDefault} from '../../../form-components-hooks/createRenderDefault'
 import {isEmptyItem} from '../../../store/utils/isEmptyItem'
 import {useChildPresence} from '../../../studio/contexts/Presence'
 import {type RenderCustomMarkers} from '../../../types/_transitional'
@@ -187,7 +188,7 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
       renderInput,
       renderPreview,
       renderItem,
-      renderDefault: DefaultAnnotationComponent,
+      renderDefault: renderDefaultAnnotation,
       schemaType,
       selected,
       textElement: markersToolTip || text,
@@ -339,3 +340,5 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
     </Root>
   )
 }
+
+const renderDefaultAnnotation = createRenderDefault(DefaultAnnotationComponent)
