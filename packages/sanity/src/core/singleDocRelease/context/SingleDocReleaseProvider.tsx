@@ -13,16 +13,16 @@ interface SingleDocReleaseProviderProps {
 /**
  * Provider for the single doc release context.
  * @internal
+ * @deprecated No longer mounted by the studio: `useSingleDocRelease` sets the `scheduledDraft`
+ * param through the pane router. Remove the provider; a mounted one still overrides that.
  */
 export function SingleDocReleaseProvider({
   children,
   onSetScheduledDraftPerspective,
 }: SingleDocReleaseProviderProps) {
-  return (
-    <SingleDocReleaseContext.Provider value={{onSetScheduledDraftPerspective}}>
-      {children}
-    </SingleDocReleaseContext.Provider>
-  )
+  const value = {onSetScheduledDraftPerspective}
+  // oxlint-disable-next-line typescript/no-deprecated -- the provider still serves callers that mount it
+  return <SingleDocReleaseContext value={value}>{children}</SingleDocReleaseContext>
 }
 
 /**
@@ -34,6 +34,7 @@ export function SingleDocReleaseProvider({
  * @internal
  */
 export function useSingleDocRelease(): SingleDocReleaseContextValue {
+  // oxlint-disable-next-line typescript/no-deprecated -- a mounted provider still wins over the pane router
   const context = use(SingleDocReleaseContext)
   const {params, setParams} = use(PaneRouterContext)
   const paramsRef = useRef(params)

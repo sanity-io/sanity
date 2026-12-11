@@ -163,6 +163,7 @@ export {
   type SelectedAnnotationsContextValue,
 } from '../_singletons/context/SelectedAnnotationsContext'
 export {
+  // oxlint-disable-next-line typescript/no-deprecated -- kept exported to avoid a breaking change; remove in the next major
   SingleDocReleaseContext,
   type SingleDocReleaseContextValue,
 } from '../_singletons/context/SingleDocReleaseContext'
