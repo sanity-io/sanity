@@ -9,6 +9,7 @@ import {CommentsAuthoringPathProvider} from '../../context/authoring-path/Commen
 import {CommentsProvider} from '../../context/comments/CommentsProvider'
 import {CommentsEnabledProvider} from '../../context/enabled/CommentsEnabledProvider'
 import {CommentsSelectedPathProvider} from '../../context/selected-path/CommentsSelectedPathProvider'
+import {useCommentsEnabled} from '../../hooks/useCommentsEnabled'
 import {
   type CommentsDocumentPane,
   useDocumentPaneComments,
@@ -18,6 +19,10 @@ export default function CommentsDocumentLayout(props: DocumentLayoutProps) {
   const {documentId, documentType} = props
   const documentPane = use(DocumentPaneContext)
 
+  // An ancestor that turns comments off, like the diff view, keeps the providers from mounting.
+  if (use(CommentsEnabledContext) === false) {
+    return props.renderDefault(props)
+  }
   // Comments open in the document pane's inspector and target the document it edits, so where no
   // document pane is mounted the document renders without them.
   if (!documentPane) {
@@ -37,7 +42,7 @@ function CommentsDocumentLayoutInner(props: {
 }) {
   const {layoutProps, documentPane} = props
   const {documentId, documentType} = layoutProps
-  const enabled = use(CommentsEnabledContext)
+  const enabled = useCommentsEnabled()
   const {selectedPerspectiveName, selectedReleaseId, selectedVariantNames} = usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
   const documentPaneComments = useDocumentPaneComments({documentId, documentType, documentPane})

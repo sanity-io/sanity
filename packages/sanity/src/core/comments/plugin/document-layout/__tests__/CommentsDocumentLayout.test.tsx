@@ -1,6 +1,7 @@
 import {render, screen} from '@testing-library/react'
 import {type ContextType, type ReactElement} from 'react'
 import {
+  CommentsEnabledContext,
   DocumentPaneContext,
   PaneRouterContext,
   PerspectiveContext,
@@ -18,14 +19,16 @@ type PaneRouterValue = ContextType<typeof PaneRouterContext>
 type PerspectiveValue = NonNullable<ContextType<typeof PerspectiveContext>>
 
 let commentsEnabled = true
+let enabledProviderMounted = false
 let capturedProviderProps: CommentsProviderProps | undefined
 
 vi.mock('../../../context/enabled/CommentsEnabledProvider', async () => {
-  const {CommentsEnabledContext} = await import('sanity/_singletons')
+  const {CommentsEnabledContext: EnabledContext} = await import('sanity/_singletons')
   return {
-    CommentsEnabledProvider: ({children}: {children: React.ReactNode}) => (
-      <CommentsEnabledContext value={commentsEnabled}>{children}</CommentsEnabledContext>
-    ),
+    CommentsEnabledProvider: ({children}: {children: React.ReactNode}) => {
+      enabledProviderMounted = true
+      return <EnabledContext value={commentsEnabled}>{children}</EnabledContext>
+    },
   }
 })
 
@@ -69,8 +72,10 @@ function createPaneRouter(overrides: Partial<PaneRouterValue> = {}) {
 
 function renderLayout({
   documentPane = createDocumentPane(),
+  ancestorEnabled,
 }: {
   documentPane?: DocumentPaneValue | null
+  ancestorEnabled?: boolean
 } = {}) {
   let tree = (
     <CommentsDocumentLayout
@@ -79,6 +84,9 @@ function renderLayout({
       renderDefault={renderDefault}
     />
   )
+  if (ancestorEnabled !== undefined) {
+    tree = <CommentsEnabledContext value={ancestorEnabled}>{tree}</CommentsEnabledContext>
+  }
   if (documentPane) tree = <DocumentPaneContext value={documentPane}>{tree}</DocumentPaneContext>
 
   return render(
@@ -93,7 +101,16 @@ function renderLayout({
 describe('CommentsDocumentLayout (legacy)', () => {
   beforeEach(() => {
     commentsEnabled = true
+    enabledProviderMounted = false
     capturedProviderProps = undefined
+  })
+
+  it('mounts no comments providers when an ancestor turns comments off', () => {
+    renderLayout({ancestorEnabled: false})
+
+    expect(screen.getByTestId('document-layout')).toBeDefined()
+    expect(enabledProviderMounted).toBe(false)
+    expect(capturedProviderProps).toBeUndefined()
   })
 
   it('renders the document without comments when no document pane is mounted', () => {
