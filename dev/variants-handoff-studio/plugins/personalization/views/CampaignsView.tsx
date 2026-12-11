@@ -133,6 +133,8 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
                   title={release.metadata.title}
                   subtitle={[
                     KIND_WORDS[release.metadata.releaseKind].label,
+                    // Three kinds (11 Dec): a yearly campaign is a Campaign with this option, not its own kind.
+                    release.metadata.releaseKind === 'recurring' ? 'Repeats every year' : undefined,
                     release.metadata.slug,
                     row.versions.length > 0
                       ? `versions: ${row.versions.join(', ')}`
