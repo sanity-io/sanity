@@ -588,6 +588,14 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'document-inspector.close-button.aria-label': 'Close inspector',
   /** Tooltip text shown for the close button of the document inspector */
   'document-inspector.close-button.tooltip': 'Close',
+  /** Accessibility label and tooltip of the button on the top line of the "Inspect" inspector, which copies the whole document */
+  'document-inspector.copy-document-button.label': 'Copy document',
+  /** Accessibility label and tooltip of the button of a line in the "Inspect" inspector, right after it copied the line's value */
+  'document-inspector.copy-value-button.copied': 'Copied',
+  /** Accessibility label and tooltip of the button that copies the value of a line in the "Inspect" inspector */
+  'document-inspector.copy-value-button.label': 'Copy value',
+  /** Title of the toast shown when the "Inspect" inspector could not copy a line's value */
+  'document-inspector.copy-value-toast.title-failed': 'Failed to copy value',
   /**
    * The title shown in the dialog header, when inspecting a valid document
    * @deprecated no longer in use
