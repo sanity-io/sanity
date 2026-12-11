@@ -2,6 +2,37 @@
 
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
+## [7.1.0](https://github.com/sanity-io/sanity/compare/v7.0.0...v7.1.0) (2026-12-11)
+
+### Features
+
+* **core:** add a shared inventory model for versions across surfaces ([#15879](https://github.com/sanity-io/sanity/issues/15879)) ([b439b6e](https://github.com/sanity-io/sanity/commit/b439b6e684f22327c31c0c9e9966f809a326734c))
+* **core:** create a variant for the open beta ([#15995](https://github.com/sanity-io/sanity/issues/15995)) ([db24c25](https://github.com/sanity-io/sanity/commit/db24c2534bb1a0c37c2a50038c32462d3817d866))
+* **core:** group the Create variant picker like the Variants menu and make it read as a select ([#15902](https://github.com/sanity-io/sanity/issues/15902)) ([32e2b82](https://github.com/sanity-io/sanity/commit/32e2b82e5decd3a59860319483d1816882b62eab))
+* **core:** read the version inventory from the shared model and add a paged version feed ([#15880](https://github.com/sanity-io/sanity/issues/15880)) ([44a4ffc](https://github.com/sanity-io/sanity/commit/44a4ffc8b92513901a6c4556ea616637524ae866))
+
+### Bug Fixes
+
+* **core:** focus the navbar menu search on open and keep audience row icons in their own column ([#17361](https://github.com/sanity-io/sanity/issues/17361)) ([a96508b](https://github.com/sanity-io/sanity/commit/a96508bef389c33fe48aa3b688f845020def3acf))
+* **core:** match the audience menu spacing to the release menu ([#17353](https://github.com/sanity-io/sanity/issues/17353)) ([40cd526](https://github.com/sanity-io/sanity/commit/40cd52643b66586f867ffb70d84ca1a8232b694f))
+* **core:** only read captureOwnerStack in development ([#17380](https://github.com/sanity-io/sanity/issues/17380)) ([019c310](https://github.com/sanity-io/sanity/commit/019c3100de3f7ed8a9597ff130f5ae5629dcbd5c))
+* **core:** put releasing background listeners back behind a beta flag ([#17386](https://github.com/sanity-io/sanity/issues/17386)) ([db8644d](https://github.com/sanity-io/sanity/commit/db8644d70b4fc5fec0a827f201e78a05d8da4d6f))
+* **core:** rename the ui5 css variables the prefixed tokens bump missed ([#17316](https://github.com/sanity-io/sanity/issues/17316)) ([72cd19d](https://github.com/sanity-io/sanity/commit/72cd19d2a536d74b3fdf1f991047795cde64007d))
+* **core:** restore the 4px inset of studio menus ([#17350](https://github.com/sanity-io/sanity/issues/17350)) ([493c3b2](https://github.com/sanity-io/sanity/commit/493c3b2ac8e1e66822aa1467efa6a4a2278f476c))
+* **core:** show inline changes in multi-line text fields when read-only ([#16514](https://github.com/sanity-io/sanity/issues/16514)) ([1b39574](https://github.com/sanity-io/sanity/commit/1b39574f3ba5dd627faca4791477e7fee2c8ec13))
+* **core:** the navbar perspective menus for the open beta ([#15831](https://github.com/sanity-io/sanity/issues/15831)) ([8996cd1](https://github.com/sanity-io/sanity/commit/8996cd19ee92ba20328ca187c234105ec85f6bf5))
+* **deps:** update dependency @portabletext/plugin-markdown-shortcuts to ^9.0.35 ([#17381](https://github.com/sanity-io/sanity/issues/17381)) ([bdc8485](https://github.com/sanity-io/sanity/commit/bdc8485d113d4a1b4536f9e513be36e3c1ecf49f))
+* **deps:** update dependency @portabletext/sanity-bridge to ^5.0.3 ([#17318](https://github.com/sanity-io/sanity/issues/17318)) ([b624b61](https://github.com/sanity-io/sanity/commit/b624b6127a505e4202d0c028be567b4a6c6ec3e5))
+* **deps:** update dependency @sanity/cli to ^8.40.0 ([#17314](https://github.com/sanity-io/sanity/issues/17314)) ([ad30bc2](https://github.com/sanity-io/sanity/commit/ad30bc2ef195cd6aaeec0a9b7f52629335a9735d))
+* **deps:** update dependency @sanity/cli to ^8.40.1 ([#17328](https://github.com/sanity-io/sanity/issues/17328)) ([db4c595](https://github.com/sanity-io/sanity/commit/db4c5954330ec2ac3b42e1ef5d176885f455269d))
+* **deps:** update dependency xstate to ^5.33.5 ([#17339](https://github.com/sanity-io/sanity/issues/17339)) ([25ee7d4](https://github.com/sanity-io/sanity/commit/25ee7d4213798a734e7e2dc9dc6478e2789e9713))
+* **deps:** update portabletext ([#17347](https://github.com/sanity-io/sanity/issues/17347)) ([12b9ff7](https://github.com/sanity-io/sanity/commit/12b9ff74327ad0344c1f8dbea6f5bc5605c0377d))
+* **deps:** update storybook monorepo to ^11.0.2 ([#17324](https://github.com/sanity-io/sanity/issues/17324)) ([5f4718d](https://github.com/sanity-io/sanity/commit/5f4718dccbbbceefb4b3924d9bc79fd2a11b521e))
+* **structure:** keep published documents from showing the draft value ([#17343](https://github.com/sanity-io/sanity/issues/17343)) ([8a245ce](https://github.com/sanity-io/sanity/commit/8a245ce80940139b4dcd6102c3734c78723990b5))
+* **structure:** let the variant banner hand create variant to the document inventory again ([#17367](https://github.com/sanity-io/sanity/issues/17367)) ([b03d791](https://github.com/sanity-io/sanity/commit/b03d791318749fba9b181e1bd6d68717524fe6cd))
+* **structure:** load the history of a live-edit document's leftover draft ([#17356](https://github.com/sanity-io/sanity/issues/17356)) ([1c119fb](https://github.com/sanity-io/sanity/commit/1c119fb533e25efeab522540a629a9213461c0c4))
+* **structure:** name variant versions in the delete confirmation ([#17412](https://github.com/sanity-io/sanity/issues/17412)) ([bde8337](https://github.com/sanity-io/sanity/commit/bde8337c6c63c5fa3aa795fef298a6af5d61b96f))
+* **types:** upgrade @sanity/media-library-types to v2 ([#17315](https://github.com/sanity-io/sanity/issues/17315)) ([bb01161](https://github.com/sanity-io/sanity/commit/bb011613cb29212ec7b555b344be0c568ad28466))
 ## [7.0.0](https://github.com/sanity-io/sanity/compare/v6.28.0...v7.0.0) (2026-12-08)
 
 ### ⚠ BREAKING CHANGES
