@@ -51,6 +51,7 @@ import {type Locale} from 'sanity/i18n'
 import {Text} from 'ui5'
 
 import {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'
+import {createRenderDefault} from '../../core/config/components/composeComponents'
 import {PatchEvent} from '../../core/form/patch/PatchEvent'
 import {defaultLocale} from '../../core/i18n/locales'
 
@@ -400,9 +401,7 @@ function DefaultNumberInput({
 }
 
 /** Module-level so every push hands inputs the same `renderDefault` identity. */
-function islandRenderDefault(props: Record<string, unknown>) {
-  return <DefaultLeafInput {...(props as DefaultInputProps)} />
-}
+const islandRenderDefault = createRenderDefault(DefaultLeafInput)
 
 function withIslandRenderDefault(inputProps: Record<string, unknown>): Record<string, unknown> {
   return {...inputProps, renderDefault: islandRenderDefault}
