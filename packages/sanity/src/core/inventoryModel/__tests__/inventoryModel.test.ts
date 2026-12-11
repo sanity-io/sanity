@@ -188,6 +188,21 @@ describe('toVersionStub', () => {
       })
     })
 
+    it("reads a variant's agent version from its _system, as its id has an opaque scope", () => {
+      const system = {
+        bundleId: 'agent-abc',
+        group: {_ref: 'jane', _weak: true as const},
+        scopeId: 'sAgent',
+        variants: [{_ref: '_.variants.loyal', _key: 'loyal'}],
+      }
+      expect(toVersionStub({...raw, _id: 'versions.sAgent.jane', _system: system})).toMatchObject({
+        groupId: 'jane',
+        variantId: '_.variants.loyal',
+        kind: 'agent',
+        bundle: 'agent-abc',
+      })
+    })
+
     it('keeps the fields a partial _system does have', () => {
       expect(
         toVersionStub({...raw, _id: 'versions.rSpring.jane', _system: {delete: true}}),

@@ -1,25 +1,85 @@
-import {Card} from '@sanity/ui'
-import {useMemo} from 'react'
+import {type BadgeTone, Card} from '@sanity/ui'
+import {type ReactNode, useMemo} from 'react'
 import {useObservable} from 'react-rx'
-import {type SchemaType} from 'sanity'
+import {type SchemaType, type TargetPerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, VStack, type TextProps} from 'ui5'
 
+import {getReleasePerspective} from '../../../core/components/documentStatus/getReleasePerspective'
+import {useDocumentVersionTitle} from '../../../core/hooks/useDocumentVersionTitle'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
-import {getPreviewStateObservable} from '../../../core/preview/utils/getPreviewStateObservable'
+import {
+  getPreviewStateObservable,
+  type PreviewState,
+} from '../../../core/preview/utils/getPreviewStateObservable'
 import {getPreviewValueWithFallback} from '../../../core/preview/utils/getPreviewValueWithFallback'
 import {ReleaseAvatarIcon} from '../../../core/releases/components/ReleaseAvatar'
 import {ReleaseTitle} from '../../../core/releases/components/ReleaseTitle'
+import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
+import {type VersionInfoDocumentStub} from '../../../core/releases/store/types'
 import {useActiveReleases} from '../../../core/releases/store/useActiveReleases'
+import {PUBLISHED} from '../../../core/releases/util/const'
 import {getReleaseIdFromReleaseDocumentId} from '../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {getReleaseTone} from '../../../core/releases/util/getReleaseTone'
+import {isDraftPerspective} from '../../../core/releases/util/util'
 import {useDocumentPreviewStore} from '../../../core/store/datastores'
-import {getPublishedId, getVersionFromId} from '../../../core/util/draftUtils'
+import {getPublishedId, getVersionFromId, isVersionId} from '../../../core/util/draftUtils'
 import {getDocumentVariantType} from '../../../core/util/getDocumentVariantType'
-import {ellipsisText} from './VersionsPreviewList.css'
+import {getDocumentVersionVariantId} from '../../../core/util/getDocumentVersionVariant'
+import {getVariantId} from '../../../core/variants/tool/util'
+import {type VariantId} from '../../../core/variants/types'
+import {ellipsisText, variantEllipsisText} from './VersionsPreviewList.css'
 
-const VersionItemPreview = ({
+const INITIAL_PREVIEW_STATE: PreviewState = {snapshot: null, isLoading: true, original: null}
+
+function VersionBadge({
+  avatar,
+  tone,
+  children,
+}: {
+  avatar: TargetPerspective
+  tone: BadgeTone
+  children: ReactNode
+}) {
+  return (
+    <Card border radius="full">
+      <Card radius={'full'} tone={tone} style={{backgroundColor: 'transparent'}}>
+        <Flex alignItems="center" gap={2} paddingY={2} paddingRight={3} paddingLeft={2}>
+          <ReleaseAvatarIcon release={avatar} />
+          {children}
+        </Flex>
+      </Card>
+    </Card>
+  )
+}
+
+function VersionBadgeText({
+  tone,
+  className = ellipsisText,
+  children,
+}: {
+  tone: BadgeTone
+  className?: string
+  children: ReactNode
+}) {
+  return (
+    <Text
+      className={className}
+      size={1}
+      weight="medium"
+      truncate={1}
+      as="div"
+      trim={true}
+      tone={tone as TextProps['tone']}
+    >
+      {children}
+    </Text>
+  )
+}
+
+/** A draft, published or release version outside any variant, whose id names its bundle. */
+const BundleVersionItemPreview = ({
   versionId,
   schemaType,
 }: {
@@ -51,11 +111,7 @@ const VersionItemPreview = ({
     snapshot,
     original,
     isLoading: previewIsLoading,
-  } = useObservable(previewStateObservable, {
-    snapshot: null,
-    isLoading: true,
-    original: null,
-  })
+  } = useObservable(previewStateObservable, INITIAL_PREVIEW_STATE)
   const release = useMemo(() => {
     if (documentVariant !== 'version') {
       return undefined
@@ -90,50 +146,115 @@ const VersionItemPreview = ({
       icon={schemaType.icon}
       layout={'default'}
       status={
-        <Card border radius="full">
-          <Card radius={'full'} tone={tone} style={{backgroundColor: 'transparent'}}>
-            <Flex alignItems="center" gap={2} paddingY={2} paddingRight={3} paddingLeft={2}>
-              <ReleaseAvatarIcon
-                release={documentVariant === 'version' && release ? release : documentVariant}
-              />
-              {documentVariant === 'version' ? (
-                <ReleaseTitle
-                  title={release?.metadata?.title}
-                  fallback={getVersionFromId(versionId) as string}
-                >
-                  {({displayTitle}) => (
-                    <Text
-                      className={ellipsisText}
-                      size={1}
-                      weight="medium"
-                      truncate={1}
-                      as="div"
-                      trim={true}
-                      tone={tone as TextProps['tone']}
-                    >
-                      {displayTitle}
-                    </Text>
-                  )}
-                </ReleaseTitle>
-              ) : (
-                <Text
-                  className={ellipsisText}
-                  size={1}
-                  weight="medium"
-                  truncate={1}
-                  as="div"
-                  trim={true}
-                  tone={tone as TextProps['tone']}
-                >
-                  {systemTitle}
-                </Text>
-              )}
-            </Flex>
-          </Card>
-        </Card>
+        <VersionBadge
+          avatar={documentVariant === 'version' && release ? release : documentVariant}
+          tone={tone}
+        >
+          {documentVariant === 'version' ? (
+            <ReleaseTitle
+              title={release?.metadata?.title}
+              fallback={getVersionFromId(versionId) as string}
+            >
+              {({displayTitle}) => <VersionBadgeText tone={tone}>{displayTitle}</VersionBadgeText>}
+            </ReleaseTitle>
+          ) : (
+            <VersionBadgeText tone={tone}>{systemTitle}</VersionBadgeText>
+          )}
+        </VersionBadge>
       }
     />
   )
+}
+
+/**
+ * A version of a variant. Its id carries an opaque scope rather than its bundle, so the preview
+ * and the badge read the variant and the bundle from its `_system`: the preview shows the variant's
+ * own content, and the badge names the variant and the bundle, as the inventory does.
+ */
+const VariantVersionItemPreview = ({
+  version,
+  variantId,
+  schemaType,
+}: {
+  version: VersionInfoDocumentStub
+  variantId: VariantId
+  schemaType: SchemaType
+}) => {
+  const documentPreviewStore = useDocumentPreviewStore()
+  const {byId: releasesById} = useActiveReleases()
+  const releaseId = version._system.release?._ref
+  const release = releaseId ? releasesById.get(releaseId) : undefined
+  // `drafts`, a release or agent bundle id, or nothing for the variant's published version
+  const bundle = version._system.bundleId ?? PUBLISHED
+
+  const previewStateObservable = useMemo(
+    () =>
+      getPreviewStateObservable(
+        documentPreviewStore,
+        schemaType,
+        getPublishedId(version._id),
+        [bundle],
+        undefined,
+        getVariantId(variantId),
+      ),
+    [bundle, documentPreviewStore, schemaType, variantId, version._id],
+  )
+  const {snapshot, original, isLoading} = useObservable(
+    previewStateObservable,
+    INITIAL_PREVIEW_STATE,
+  )
+  const {title} = useDocumentVersionTitle({version})
+
+  const perspective = getReleasePerspective({release, version})
+  // The Draft pill's orange, as for a draft outside any variant
+  const tone = isDraftPerspective(perspective) ? 'caution' : getReleaseTone(perspective)
+
+  return (
+    <SanityDefaultPreview
+      {...getPreviewValueWithFallback({
+        snapshot,
+        original,
+        fallback: {
+          _id: version._id,
+          _type: schemaType.name,
+        },
+      })}
+      isPlaceholder={isLoading}
+      icon={schemaType.icon}
+      layout={'default'}
+      status={
+        <VersionBadge avatar={perspective} tone={tone}>
+          <VersionBadgeText tone={tone} className={variantEllipsisText}>
+            {title}
+          </VersionBadgeText>
+        </VersionBadge>
+      }
+    />
+  )
+}
+
+const VersionItemPreview = ({
+  versionId,
+  schemaType,
+}: {
+  versionId: string
+  schemaType: SchemaType
+}) => {
+  // Only the version's `_system` says whether it belongs to a variant: a variant version's id has
+  // the same shape as a release version's
+  const {versions, loading} = useDocumentVersions({documentId: versionId})
+  const version = versions.find(({_id}) => _id === versionId)
+  const variantId = getDocumentVersionVariantId(version)
+
+  if (version && variantId) {
+    return (
+      <VariantVersionItemPreview version={version} variantId={variantId} schemaType={schemaType} />
+    )
+  }
+  if (loading && isVersionId(versionId)) {
+    return <SanityDefaultPreview isPlaceholder icon={schemaType.icon} layout={'default'} />
+  }
+  return <BundleVersionItemPreview versionId={versionId} schemaType={schemaType} />
 }
 
 /**

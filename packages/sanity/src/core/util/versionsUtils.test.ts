@@ -195,6 +195,15 @@ describe('readVersionType', () => {
     expect(readVersionType(agentVersion)).toBe('agent')
   })
 
+  it('classifies a variant version in an agent bundle as agent, from its bundleId', () => {
+    const agentVariant = createVersion('versions.sAgent.doc1', {
+      bundleId: 'agent-x',
+      scopeId: 'sAgent',
+      variants: [{_ref: '_.variants.a', _key: 'k-123'}],
+    })
+    expect(readVersionType(agentVariant)).toBe('agent')
+  })
+
   it('returns undefined for undefined input', () => {
     expect(readVersionType(undefined)).toBeUndefined()
   })

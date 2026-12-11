@@ -64,7 +64,8 @@ function getBundle(document: VersionInfoDocumentStub, kind: VersionStub['kind'])
       return document._system.release?._ref ?? document._system.bundleId ?? document._id
     case 'agent':
     default:
-      return getVersionFromId(document._id) ?? document._system.bundleId ?? document._id
+      // A variant version's id carries an opaque scope, not its bundle
+      return document._system.bundleId ?? getVersionFromId(document._id) ?? document._id
   }
 }
 
