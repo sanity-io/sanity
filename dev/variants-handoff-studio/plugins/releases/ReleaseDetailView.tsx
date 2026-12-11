@@ -10,6 +10,7 @@ import {
   evaluateGates,
   GATE_WORDS,
   GRADIENT_STATE,
+  isCampaign,
   joinedAfterSchedule,
   KIND_WORDS,
   plainSentence,
@@ -17,6 +18,7 @@ import {
   type ReleaseError,
   type ReleaseState,
   resolveMembers,
+  scheduleOf,
   versionTitle,
   testEndDate,
   transitionsFor,
@@ -90,9 +92,12 @@ function errorSentence(e: ReleaseError): string {
     case 'legacyRelease':
     case 'openLimit':
     case 'kindNotInPlan':
+    case 'notInCampaign':
       return `Not possible: ${e.hint}.`
     case 'doubleLive':
-      return `Not possible: another release is already scheduled or live on ${e.group}.`
+      return e.hint
+        ? `Not possible: another campaign on ${e.group} has the same priority; ${e.hint}.`
+        : `Not possible: another release is already scheduled or live on ${e.group}.`
     default:
       return `Not possible (${e.code}).`
   }
@@ -120,10 +125,13 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
   const joined = joinedAfterSchedule(release, index)
   const end = testEndDate(release)
   // Multi-variant (MV): a version is a set of definitions. Read the set from the index; never split the lane key.
+  // FUSE: a campaign's members are the versions it holds, so read the copy inside this release first.
   const entryOf = (m: {group: string; lane: string}) =>
-    index.find((x) => x.group === m.group && x.lane === m.lane)
+    index.find((x) => x.group === m.group && x.lane === m.lane && x.release === release._id) ??
+    index.find((x) => x.group === m.group && x.lane === m.lane && !x.release)
   const titleOf = (m: {group: string; lane: string}) => {
     const e = entryOf(m)
+    if (e?.release && m.lane === 'default') return 'Default copy, in this campaign'
     if (!e || m.lane === 'default') return m.lane === 'default' ? 'Default draft' : m.lane
     return versionTitle(e, definitions)
   }
@@ -333,6 +341,19 @@ export function ReleaseDetailView({workspace}: {workspace: Workspace}) {
               scheduling and {joined.length === 1 ? 'is' : 'are'} not in:{' '}
               {joined.map((m) => docTitle(m.group)).join(', ')}. Unschedule to add them.
             </ToneText>
+          ) : isCampaign(release) ? (
+            `Held in this campaign. Served while a schedule row is live: ${scheduleOf(release)
+              .map(
+                (row) =>
+                  `${row.title}${
+                    Object.keys(row.scope).length
+                      ? ` (${Object.entries(row.scope)
+                          .map(([k, v]) => `${k}: ${v}`)
+                          .join(', ')})`
+                      : ''
+                  }, ${row.start ? formatDate(row.start) : 'no start'} to ${row.end ? formatDate(row.end) : 'no end'}`,
+              )
+              .join('; ')}. Priority ${release.metadata.priority ?? 0}.`
           ) : release.membership.criteria?.dimension ? (
             `${release.membership.frozen ? 'Fixed when scheduled' : 'Live count'} from ${Object.entries(
               release.membership.criteria.dimension,

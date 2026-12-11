@@ -34,18 +34,18 @@ export const KIND_BEHAVIOUR: Record<ReleaseKind, Behaviour> = {
 }
 
 /**
- * Kind labels. "Campaign window" and "Recurring campaign window" were adopted on 11 Dec for the build, pending
- * Faheem's morning review: "Campaign" alone is the dimension's value (Winter gifts), so a flip release is named for
- * what it holds, the campaign's window. Alternative if reversed: "Campaign" / "Recurring campaign". Keys unchanged.
+ * Release types (FUSE F1, Faheem 11 Dec): campaign is a release type, not a dimension. A Campaign release holds its
+ * versions and is served while one of its schedule rows is live; then it steps back and keeps them. The type is
+ * `metadata.releaseKind` (read it in GROQ as `metadata.releaseKind`). Keys unchanged.
  */
 export const KIND_WORDS: Record<ReleaseKind, {label: string; help: string}> = {
   campaign: {
-    label: 'Campaign window',
-    help: 'Show a campaign for a while, then go back to Default. Default keeps moving.',
+    label: 'Campaign',
+    help: 'Show its versions for a while, then step back to Default. Default keeps moving.',
   },
   recurring: {
-    label: 'Recurring campaign window',
-    help: 'A campaign window that runs again every year.',
+    label: 'Recurring campaign',
+    help: 'A campaign that runs again every year with the versions it keeps.',
   },
   launch: {label: 'Launch', help: 'At a time, the prepared content becomes the new Default.'},
   bundle: {label: 'Bundle', help: 'Publish a set of drafts together, now or at a time.'},
@@ -111,7 +111,7 @@ export interface Member {
 }
 
 export interface Criteria {
-  /** Every dimension value must match, e.g. `{campaign: 'halloween'}` or `{campaign: 'christmas', audience: 'loyal-customers'}` [GA]. */
+  /** Every dimension value must match, e.g. `{locale: 'de-DE'}`. FUSE: never `campaign` (a campaign is a release). */
   dimension?: Record<string, string>
   schemaTypes?: string[]
 }
@@ -140,6 +140,20 @@ export const GATE_WORDS: Record<GateKind, string> = {
   localeCoverage: 'Readers of every language get this version',
 }
 
+/**
+ * FUSE: one row of a campaign's schedule. The scope is matched like a reader condition: `locale` on the reader's
+ * chain, `market` or `country` by membership (MR2), other keys by equality. `{}` is everyone. A release with no rows
+ * has one implicit row: everyone, over the release window (`scheduleOf`).
+ */
+export interface ScheduleRow {
+  id: string
+  title: string
+  scope: Record<string, string>
+  /** Inside the release window. Absent: the release window. */
+  startAt?: string
+  endAt?: string
+}
+
 export interface Experiment {
   /** The platform that assigns visitors to arms. Results come from it, as a link-out until partners confirm. */
   provider: 'vercel-flags' | 'launchdarkly' | 'statsig' | 'growthbook' | 'posthog' | 'amplitude'
@@ -147,6 +161,12 @@ export interface Experiment {
   /** Variant ids. Default is the control: given, not chosen, so it is never listed here. */
   arms: string[]
   winnerRule: 'manual' | 'fromPlatform'
+  /**
+   * FUSE E5: a test on campaign content. The id of the Campaign release that holds the arms; the arms are versions
+   * inside it. The test is served only where that campaign is live, and its winner merges into the campaign's own
+   * Default copy, never into Default.
+   */
+  within?: string
   /** Set by Pick winner. `default` means the control won and nothing merges. */
   winner?: string
 }
@@ -174,6 +194,12 @@ export interface Release {
     intendedStartAt?: string
     intendedEndAt?: string
     recurrence?: {every: 'year'; until?: string}
+    /** FUSE: campaign releases only. Ranks overlapping live campaigns (higher wins); equal priority is refused (I6). */
+    priority?: number
+    /** FUSE: a stable key for analytics and front ends that survives runs, e.g. `black-friday`. Campaigns only. */
+    slug?: string
+    /** FUSE: campaign releases only. Where and when it is served. */
+    schedule?: ScheduleRow[]
     /** Merge-based windows only. A flip needs no revert. */
     onEnd?: 'restore' | 'retract' | 'keep'
     experiment?: Experiment
@@ -247,6 +273,11 @@ export interface LaneEntry {
   stage?: 'Drafting' | 'In review' | 'Legal' | 'Approved'
   /** True when one of its definitions is not in the dataset yet and only exists in this mock. */
   mockOnly?: boolean
+  /**
+   * FUSE: the id of the Campaign release that holds this version (`_.releases.<rId>`). Absent: a published or draft
+   * version outside any campaign. A held version never publishes; it is served while a row of its release is live.
+   */
+  release?: string
 }
 
 /** Multi-variant (MV): a definition is ONE attribute, `dimension: value`. Versions compose them. */
@@ -325,7 +356,7 @@ export function setClash(ids: string[], definitions: VariantDefinition[]): strin
 }
 
 /** One reading order for a set everywhere it is named: titles, badges and sentences. Unknown dimensions go last. */
-export const DIMENSION_ORDER = ['locale', 'market', 'campaign', 'audience', 'experiment']
+export const DIMENSION_ORDER = ['locale', 'market', 'audience', 'experiment']
 
 /** Sort by DIMENSION_ORDER, then by id, so a set always reads the same way. */
 export const byDimension = <T extends {dimension: string; id?: string}>(a: T, b: T) => {
@@ -416,7 +447,8 @@ export type ReleaseError =
     }
   | {code: 'gatesBlock'; releaseId: string; failing: GateResult[]}
   | {code: 'windowInvalid'; releaseId: string; hint: string}
-  | {code: 'doubleLive'; releaseId: string; other: string; group: string; lane: Lane}
+  | {code: 'doubleLive'; releaseId: string; other: string; group: string; lane: Lane; hint?: string}
+  | {code: 'notInCampaign'; releaseId: string; hint: string}
   | {
       code: 'armsLocked'
       releaseId: string
@@ -609,15 +641,18 @@ export function resolveMembers(release: Release, index: LaneEntry[]): Member[] {
 
 export function criteriaMembers(criteria: Criteria | undefined, index: LaneEntry[]): Member[] {
   if (!criteria?.dimension && !criteria?.schemaTypes) return []
-  return index
-    .filter((e) => e.lane !== 'default')
-    .filter(
-      (e) =>
-        !criteria.dimension ||
-        Object.entries(criteria.dimension).every(([k, v]) => entryHas(e, k, v)),
-    )
-    .filter((e) => !criteria.schemaTypes || criteria.schemaTypes.includes(e.schemaType))
-    .map((e) => ({group: e.group, lane: e.lane}))
+  return (
+    index
+      // FUSE: a version held in a campaign belongs to that campaign; criteria never sweep it into another release.
+      .filter((e) => e.lane !== 'default' && !e.release)
+      .filter(
+        (e) =>
+          !criteria.dimension ||
+          Object.entries(criteria.dimension).every(([k, v]) => entryHas(e, k, v)),
+      )
+      .filter((e) => !criteria.schemaTypes || criteria.schemaTypes.includes(e.schemaType))
+      .map((e) => ({group: e.group, lane: e.lane}))
+  )
 }
 
 /** "3 documents joined after scheduling: add?" Members the criteria match now that the frozen snapshot lacks. */
@@ -641,8 +676,11 @@ export interface GateResult {
   missingLocales?: {group: string; lane: Lane; locales: string[]}[]
 }
 
-const entryFor = (m: Member, index: LaneEntry[]) =>
-  index.find((e) => e.group === m.group && e.lane === m.lane)
+/** FUSE: inside a campaign, a member is the version that campaign holds; elsewhere, the version outside any campaign. */
+const entryFor = (m: Member, index: LaneEntry[], release?: Release) =>
+  (release && isCampaign(release)
+    ? index.find((e) => e.group === m.group && e.lane === m.lane && e.release === release._id)
+    : undefined) ?? index.find((e) => e.group === m.group && e.lane === m.lane && !e.release)
 
 export function evaluateGates(release: Release, index: LaneEntry[]): GateResult[] {
   const configured = configuredGates(release, index)
@@ -656,7 +694,7 @@ function configuredGates(release: Release, index: LaneEntry[]): GateResult[] {
     .filter((gate) => gate.kind !== 'localeCoverage')
     .map((gate) => {
       const failing = members.filter((m) => {
-        const e = entryFor(m, index)
+        const e = entryFor(m, index, release)
         if (!e) return true
         switch (gate.kind) {
           case 'validation':
@@ -664,7 +702,13 @@ function configuredGates(release: Release, index: LaneEntry[]): GateResult[] {
           case 'workflowStage':
             return e.stage !== undefined && e.stage !== 'Approved'
           case 'publishedVariant':
-            return m.lane !== 'default' && !e.hasPublished && release.metadata.behaviour === 'flip'
+            // FUSE: a version held in a campaign never publishes, so only versions outside one are checked.
+            return (
+              m.lane !== 'default' &&
+              !e.hasPublished &&
+              !e.release &&
+              release.metadata.behaviour === 'flip'
+            )
           case 'refIntegrity':
           case 'approval':
           case 'localeCoverage':
@@ -692,16 +736,20 @@ function localeCoverage(release: Release, index: LaneEntry[]): GateResult | unde
   if (b !== 'flip' && b !== 'experiment') return undefined
   const missingLocales: NonNullable<GateResult['missingLocales']> = []
   for (const m of resolveMembers(release, index)) {
-    const own = entryFor(m, index)
+    const own = entryFor(m, index, release)
     if (!own || own.conditions.locale !== undefined) continue
-    const published = index.filter((e) => e.group === m.group && e.hasPublished)
+    const published = index.filter((e) => e.group === m.group && e.hasPublished && !e.release)
+    // FUSE: a campaign covers a language with a version it holds in that language; a test, with a published one.
+    const versions = isCampaign(release)
+      ? index.filter((e) => e.group === m.group && e.release === release._id)
+      : published
     const languages = new Set(
       published
         .filter((e) => e.conditions.locale !== undefined && Object.keys(e.conditions).length === 1)
         .map((e) => e.conditions.locale),
     )
     const covered = new Set(
-      published
+      versions
         .filter((e) => e.conditions.locale !== undefined)
         .filter((e) => {
           const rest = withoutLocale(e.conditions)
@@ -756,12 +804,38 @@ export const armsLocked = (release: Release) =>
   release.metadata.behaviour === 'experiment' &&
   (release.state === 'armed' || release.state === 'live')
 
-/** P3: the campaign windows for one campaign value, read from releases. There is no second clock on the variant. */
+/** FUSE: a campaign release (Campaign or Recurring campaign type). */
+export const isCampaign = (r: Release) => r.model === 'object' && r.metadata.behaviour === 'flip'
+
+/** FUSE: the rows a campaign is served by. No rows: one row, everyone, over the release window. */
+export function scheduleOf(r: Release): (ScheduleRow & {start?: string; end?: string})[] {
+  const w = windowOf(r)
+  const rows = r.metadata.schedule?.length
+    ? r.metadata.schedule
+    : [{id: 'everyone', title: 'Everyone', scope: {}}]
+  return rows.map((row) => ({...row, start: row.startAt ?? w.start, end: row.endAt ?? w.end}))
+}
+
+/**
+ * FUSE: is this row serving now? The release must be live. With `now`, the row's own window must hold too; without
+ * it (callers that have no clock), every row of a live release counts as live.
+ */
+export function rowLive(r: Release, row: {start?: string; end?: string}, now?: string): boolean {
+  if (r.state !== 'live') return false
+  if (now === undefined) return true
+  return (row.start === undefined || row.start <= now) && (row.end === undefined || now < row.end)
+}
+
+/**
+ * P3: a campaign's windows, read from releases (no second clock). FUSE: `campaign` is the release's slug (or id),
+ * and there is one entry per release, over its whole window. `scheduleOf` gives the rows.
+ */
 export function campaignWindows(releases: Release[], campaign: string) {
   return releases
     .filter(
       (r) =>
-        r.metadata.behaviour === 'flip' && r.membership.criteria?.dimension?.campaign === campaign,
+        isCampaign(r) &&
+        (r.metadata.slug === campaign || r._id === campaign || r._id.endsWith(`.${campaign}`)),
     )
     .map((r) => ({releaseId: r._id, title: r.metadata.title, state: r.state, ...windowOf(r)}))
 }
@@ -780,15 +854,20 @@ export interface MenuRelease {
   /** "No date yet", "Intended 7 Jan", "Scheduled for 7 Jan", "Publishing now". The year shows when it is not now's. */
   windowText: string
   /** The badge tone the Releases tool uses for this state. */
-  tone: 'caution' | 'primary' | 'default'
+  tone: 'caution' | 'primary' | 'positive' | 'default'
+  /** FUSE: the release type, so the Release row can group by it (Bundle, Launch, Campaign, Recurring campaign). */
+  type: ReleaseKind
 }
 
 /** States a release can be picked in: it has versions still to publish. Done and archived releases are history. */
 const MENU_STATES: ReleaseState[] = ['planning', 'armed', 'settling']
-const MENU_TONE: Record<'planning' | 'armed' | 'settling', MenuRelease['tone']> = {
+/** FUSE: a campaign can be picked while planned, scheduled or live; it keeps its versions while it serves. */
+const CAMPAIGN_MENU_STATES: ReleaseState[] = ['planning', 'armed', 'live']
+const MENU_TONE: Record<'planning' | 'armed' | 'settling' | 'live', MenuRelease['tone']> = {
   planning: 'caution',
   armed: 'primary',
   settling: 'primary',
+  live: 'positive',
 }
 const menuDay = new Intl.DateTimeFormat('en-GB', {day: 'numeric', month: 'short', timeZone: 'UTC'})
 const menuDayYear = new Intl.DateTimeFormat('en-GB', {
@@ -804,16 +883,17 @@ const menuDate = (iso: string, now: string) =>
   ).format(new Date(iso))
 
 /**
- * The Release column (RL1): merge and publish-now releases only. Flips go under Campaign and tests under Test arm.
+ * The Release row (RL1, FUSE): bundles, launches and campaigns. Tests stay under Test arm (E4: a provider assigns arms).
  * Order follows core's `sortReleases`, so the menu reads like the stack a pick builds: releases with no date first
  * (by title here; core uses creation time), then dated releases, latest first. A pick layers that release and every
  * release after it in this order (`releaseStack`).
  */
 export function menuReleases(releases: Release[], now: string): MenuRelease[] {
-  const rows = releases.filter(
-    (r) =>
-      (r.metadata.behaviour === 'merge' || r.metadata.behaviour === 'publishNow') &&
-      MENU_STATES.includes(r.state),
+  const rows = releases.filter((r) =>
+    isCampaign(r)
+      ? CAMPAIGN_MENU_STATES.includes(r.state)
+      : (r.metadata.behaviour === 'merge' || r.metadata.behaviour === 'publishNow') &&
+        MENU_STATES.includes(r.state),
   )
   const dateOf = (r: Release) => windowOf(r).start
   rows.sort((a, b) => {
@@ -826,15 +906,20 @@ export function menuReleases(releases: Release[], now: string): MenuRelease[] {
   })
   return rows.map((r) => {
     const start = dateOf(r)
-    const state = r.state as 'planning' | 'armed' | 'settling'
+    const end = windowOf(r).end
+    const state = r.state as 'planning' | 'armed' | 'settling' | 'live'
     const windowText =
       state === 'settling'
         ? 'Publishing now'
-        : !start
-          ? 'No date yet'
-          : state === 'armed'
-            ? `Scheduled for ${menuDate(start, now)}`
-            : `Intended ${menuDate(start, now)}`
+        : state === 'live'
+          ? end
+            ? `Live until ${menuDate(end, now)}`
+            : 'Live'
+          : !start
+            ? 'No date yet'
+            : state === 'armed'
+              ? `Scheduled for ${menuDate(start, now)}`
+              : `Intended ${menuDate(start, now)}`
     return {
       releaseId: r._id.replace('_.releases.', ''),
       title: r.metadata.title,
@@ -843,6 +928,7 @@ export function menuReleases(releases: Release[], now: string): MenuRelease[] {
       stateWords: STATE_WORDS[r.state],
       windowText,
       tone: MENU_TONE[state],
+      type: r.metadata.releaseKind,
     }
   })
 }
@@ -865,7 +951,62 @@ export interface AmbientReader {
   localeChain?: string[]
 }
 
+/** Does a scope hold for this reader? `locale` on the chain, `market`/`country` by membership (MR2), else equality. */
+export function scopeHolds(
+  scope: Record<string, string>,
+  reader: AmbientReader | undefined,
+  definitions: VariantDefinition[] = [],
+): boolean {
+  return Object.entries(scope).every(([key, value]) =>
+    !reader
+      ? false
+      : key === 'locale'
+        ? (reader.localeChain ?? []).includes(value) || reader.conditions.locale === value
+        : key === 'market' || key === 'country'
+          ? marketContains(
+              value,
+              reader.conditions.market ?? reader.conditions.country,
+              definitions,
+            )
+          : reader.conditions[key] === value,
+  )
+}
+
+/** One campaign serving a reader now, and the row that lets it. */
+export interface LiveCampaign {
+  release: Release
+  row: ScheduleRow & {start?: string; end?: string}
+  priority: number
+}
+
 /**
+ * FUSE: the campaign releases serving this reader, highest priority first (then by id, which I6 makes unreachable
+ * for overlapping campaigns). A release counts once, through its first live in-scope row. Replaces
+ * `ambientConditions`. Without a reader, only rows scoped to everyone count.
+ */
+export function liveCampaignReleases(
+  releases: Release[],
+  reader?: AmbientReader,
+  definitions: VariantDefinition[] = [],
+  now?: string,
+): LiveCampaign[] {
+  const out: LiveCampaign[] = []
+  for (const r of releases) {
+    if (!isCampaign(r)) continue
+    const row = scheduleOf(r).find(
+      (x) =>
+        rowLive(r, x, now) &&
+        (Object.keys(x.scope).length === 0 || scopeHolds(x.scope, reader, definitions)),
+    )
+    if (row) out.push({release: r, row, priority: r.metadata.priority ?? 0})
+  }
+  return out.sort((a, b) => b.priority - a.priority || a.release._id.localeCompare(b.release._id))
+}
+
+/**
+ * @deprecated FUSE (11 Dec): there is no campaign condition any more. Use `liveCampaignReleases`. Kept so views
+ * still compile; it reads only old-shape releases whose criteria name a campaign, and fused data has none.
+ *
  * The conditions a live release adds to a request while it is live (ambient conditions, CL4 stepping stone).
  * A flip on `{campaign: 'halloween'}` adds `campaign: 'halloween'`. Experiments add nothing: the platform assigns
  * arms and the frontend sends the arm's condition.
@@ -906,6 +1047,8 @@ export function ambientConditions(
 /** What a reader gets, and how their language was reached (same shape as P-T2's `Served`). */
 export interface ServedLane {
   lane: Lane
+  /** FUSE: set when the version is held inside a live campaign release. `lane` is then the key inside that release. */
+  release?: string
   why: string
   /** Absent without a locale chain. `own`: the reader's exact locale. `fallback`: a later step. `none`: no locale version on the chain, so the source language (or Default). */
   locale?: {kind: 'own' | 'fallback' | 'none'; value?: string}
@@ -923,6 +1066,8 @@ export interface ServedLane {
  * (Release Object Model CL13). Mock of the resolver; the real one is in Content Lake.
  */
 export function servedLane(args: {
+  /** FUSE: the clock, for campaign schedule rows. Without it, every row of a live campaign counts as live. */
+  now?: string
   group: string
   /** Non-locale conditions, e.g. `{audience: 'loyal-customers'}`. A `locale` here is read as a one-step chain. */
   request: Record<string, string>
@@ -934,13 +1079,20 @@ export function servedLane(args: {
 }): ServedLane {
   const {locale: requestLocale, ...rest} = args.request
   const chain = args.localeChain ?? (requestLocale ? [requestLocale] : [])
-  const conditions = {
-    ...ambientConditions(args.releases, {conditions: rest, localeChain: chain}, args.definitions),
-    ...rest,
-  }
-  const published = args.index.filter(
-    (e) => e.group === args.group && e.lane !== 'default' && e.hasPublished,
+  // FUSE: no campaign condition is added any more; live campaigns are layers (below).
+  const conditions: Record<string, string> = {...rest}
+  // FUSE: live campaigns serving this reader, highest priority first. Each one is a layer over published content.
+  const layers = liveCampaignReleases(
+    args.releases,
+    {conditions: rest, localeChain: chain},
+    args.definitions,
+    args.now,
   )
+  const published = args.index.filter(
+    (e) => e.group === args.group && e.lane !== 'default' && e.hasPublished && !e.release,
+  )
+  const heldBy = (id: string) =>
+    args.index.filter((e) => e.group === args.group && e.release === id)
   // Entries built outside the fixtures (from dataset reads) may lack `definitions` until M2: fall back to the lane id.
   const idsOf = (e: LaneEntry) => e.definitions ?? (e.lane === 'default' ? [] : [e.lane])
   const priority = (e: LaneEntry) => setPriority(idsOf(e), args.definitions)
@@ -970,8 +1122,8 @@ export function servedLane(args: {
     if (priority(best) !== priority(next)) return ' It has the higher priority.'
     return ' It ties on specificity and priority, so the first by key is used.'
   }
-  const pick = (locale: string | undefined) => {
-    const ranked = published
+  const pick = (locale: string | undefined, pool: LaneEntry[] = published) => {
+    const ranked = pool
       .filter((e) => e.conditions.locale === locale)
       .filter((e) =>
         Object.entries(withoutLocale(e.conditions)).every(([k, v]) =>
@@ -988,6 +1140,41 @@ export function servedLane(args: {
 
   const steps: (string | undefined)[] = [...chain, undefined]
   for (const [i, locale] of steps.entries()) {
+    // FUSE: at each locale step, the live campaigns come first (F2: a live campaign wins in its scope), by priority.
+    // The reader's language still comes first (CL13): a campaign with no version on this step does not beat it.
+    for (const [n, layer] of layers.entries()) {
+      const held = pick(locale, heldBy(layer.release._id))
+      if (!held) continue
+      const fallback = locale !== undefined && i > 0
+      const title = `${layer.release.metadata.title} · ${versionTitle({definitions: idsOf(held.best)}, args.definitions)}`
+      const others = layers.slice(n + 1).filter((l) => heldBy(l.release._id).length)
+      const over = others.length
+        ? ` It has a higher priority than ${others.map((l) => `"${l.release.metadata.title}"`).join(', ')}.`
+        : ''
+      const scope =
+        Object.keys(layer.row.scope).length === 0 ? '' : ` (${layer.row.title.toLowerCase()})`
+      const where =
+        locale === undefined
+          ? chain.length
+            ? ` No version in ${chain.join(' or ')} matches, so the source language is served.`
+            : ''
+          : fallback
+            ? ` ${chain[0]} has no matching version, so ${locale} is used as its fallback.`
+            : ''
+      return {
+        lane: held.best.lane,
+        release: layer.release._id,
+        why: `${title} is served because "${layer.release.metadata.title}" is live${scope}.${over}${held.rule}${where}`,
+        ...(chain.length
+          ? {
+              locale:
+                locale === undefined
+                  ? {kind: 'none' as const}
+                  : {kind: fallback ? ('fallback' as const) : ('own' as const), value: locale},
+            }
+          : {}),
+      }
+    }
     const picked = pick(locale)
     if (!picked) continue
     const {best, rule} = picked
@@ -1087,15 +1274,38 @@ function checkWindow(meta: Release['metadata']): string | undefined {
     return 'the end must be after the start'
   if ((meta.releaseKind === 'campaign' || meta.releaseKind === 'experiment') && !meta.intendedEndAt)
     return undefined // allowed while planning; Schedule asks for it
+  // FUSE: I7 per schedule row, and every row inside the release window.
+  for (const row of meta.schedule ?? []) {
+    if (row.endAt && !row.startAt) return `"${row.title}": an end with no start is invalid`
+    if (row.endAt && row.startAt && row.endAt <= row.startAt)
+      return `"${row.title}": the end must be after the start`
+    if (row.startAt && meta.intendedStartAt && row.startAt < meta.intendedStartAt)
+      return `"${row.title}" starts before the campaign`
+    if (row.endAt && meta.intendedEndAt && row.endAt > meta.intendedEndAt)
+      return `"${row.title}" ends after the campaign`
+  }
   return undefined
 }
 
-/** I6: two releases may not be live with the same behaviour on the same {group, lane}. */
+/** Two windows share time. An open end runs on. */
+const overlaps = (a: {start?: string; end?: string}, b: {start?: string; end?: string}) =>
+  (a.end === undefined || b.start === undefined || b.start < a.end) &&
+  (b.end === undefined || a.start === undefined || a.start < b.end)
+
+/**
+ * I6: two releases may not be live with the same behaviour on the same {group, lane}.
+ * FUSE: two campaign releases may overlap on a {group, lane}, because priority ranks them; they may not share a
+ * priority, so the answer never falls to a hidden tiebreak. Launches and tests keep the strict rule.
+ */
 function doubleLive(w: World, r: Release): ReleaseError | undefined {
   const mine = resolveMembers(r, w.index)
   for (const other of w.releases) {
     if (other._id === r._id || other.metadata.behaviour !== r.metadata.behaviour) continue
     if (other.state !== 'live' && other.state !== 'armed') continue
+    const ranked = isCampaign(r) && (r.metadata.priority ?? 0) !== (other.metadata.priority ?? 0)
+    if (ranked) continue
+    // FUSE: campaigns that never run at the same time do not meet (Winter gifts and next year's Halloween).
+    if (isCampaign(r) && !overlaps(windowOf(r), windowOf(other))) continue
     const theirs = new Set(resolveMembers(other, w.index).map((m) => `${m.group}::${m.lane}`))
     const clash = mine.find((m) => theirs.has(`${m.group}::${m.lane}`))
     if (clash)
@@ -1105,9 +1315,43 @@ function doubleLive(w: World, r: Release): ReleaseError | undefined {
         other: other._id,
         group: clash.group,
         lane: clash.lane,
+        ...(isCampaign(r)
+          ? {hint: 'two campaigns on one version need different priorities; raise or lower one'}
+          : {}),
       }
   }
   return undefined
+}
+
+/**
+ * FUSE: Run again with a new window clamps every row into it; a row left with no time (it ended before the new
+ * start) is dropped. So "pause, then run again from the 12th" drops an early-access row that is already over.
+ */
+function clampRows(rows: ScheduleRow[], start?: string, end?: string): ScheduleRow[] {
+  return rows.flatMap((row) => {
+    const s = row.startAt && start && row.startAt < start ? start : row.startAt
+    const e = row.endAt && end && row.endAt > end ? end : row.endAt
+    if (s && e && e <= s) return []
+    return [{...row, ...(s ? {startAt: s} : {}), ...(e ? {endAt: e} : {})}]
+  })
+}
+
+/** FUSE E5: a test on campaign content names a campaign release, and every arm is a version held inside it. */
+function notInCampaign(w: World, r: Release): ReleaseError | undefined {
+  const within = r.metadata.experiment?.within
+  if (!within) return undefined
+  const c = find(w, within)
+  if (!c || !isCampaign(c))
+    return {code: 'notInCampaign', releaseId: r._id, hint: `${within} is not a campaign release`}
+  const held = new Set(w.index.filter((e) => e.release === c._id).flatMap((e) => e.definitions))
+  const loose = (r.metadata.experiment?.arms ?? []).filter((a) => !held.has(a))
+  return loose.length
+    ? {
+        code: 'notInCampaign',
+        releaseId: r._id,
+        hint: `arms ${loose.join(', ')} have no version inside "${c.metadata.title}"`,
+      }
+    : undefined
 }
 
 /** D12: an action that opens a release again (create, unarchive, run again) is refused at the plan's limit. */
@@ -1256,7 +1500,7 @@ export function apply(
         endAt: m.intendedEndAt,
         membership: {...r.membership, frozen},
       }
-      const clash = doubleLive(w, armed)
+      const clash = doubleLive(w, armed) ?? notInCampaign(w, armed)
       if (clash) return clash
       return set(
         w,
@@ -1343,7 +1587,9 @@ export function apply(
       const text =
         action.arm === 'default'
           ? 'Winner: Default (the control). Nothing merges. The arms are archived.'
-          : `Winner: ${action.arm}. It merges into Default (a major version). The other arms are archived.`
+          : exp.within
+            ? `Winner: ${action.arm}. It merges into the campaign's own Default copy (${exp.within}), not into Default. The other arms are archived.`
+            : `Winner: ${action.arm}. It merges into Default (a major version). The other arms are archived.`
       return set(
         w,
         log(
@@ -1366,6 +1612,9 @@ export function apply(
         ...r.metadata,
         intendedStartAt: action.intendedStartAt,
         intendedEndAt: action.intendedEndAt,
+        ...(r.metadata.schedule
+          ? {schedule: clampRows(r.metadata.schedule, action.intendedStartAt, action.intendedEndAt)}
+          : {}),
       }
       const bad = checkWindow(metadata)
       if (bad) return {code: 'windowInvalid', releaseId: r._id, hint: bad}
@@ -1447,13 +1696,24 @@ export function tick(w: World, now: string): World {
         const start = plusYear(cur.startAt)
         if (!rec.until || start <= rec.until) {
           const end = plusYear(cur.endAt)
+          // FUSE: the schedule rows move with the campaign, a year on.
+          const rows = cur.metadata.schedule?.map((row) => ({
+            ...row,
+            ...(row.startAt ? {startAt: plusYear(row.startAt)} : {}),
+            ...(row.endAt ? {endAt: plusYear(row.endAt)} : {}),
+          }))
           cur = log(
             {
               ...cur,
               state: 'armed',
               startAt: start,
               endAt: end,
-              metadata: {...cur.metadata, intendedStartAt: start, intendedEndAt: end},
+              metadata: {
+                ...cur.metadata,
+                intendedStartAt: start,
+                intendedEndAt: end,
+                ...(rows ? {schedule: rows} : {}),
+              },
             },
             cur.endAt,
             system,
@@ -1494,8 +1754,11 @@ export function plainSentence(
   const s = w.start ? day(w.start) : 'a date to set'
   const e = w.end ? day(w.end) : 'an end to set'
   switch (r.metadata.behaviour) {
-    case 'flip':
-      return `Show ${name} ${s}–${e}, then go back to Default.`
+    case 'flip': {
+      const rows = r.metadata.schedule?.length ?? 0
+      const held = index.filter((x) => x.release === r._id).length
+      return `Show ${held} version${held === 1 ? '' : 's'} held in this campaign ${s}–${e}${rows > 1 ? `, in ${rows} schedule rows` : ''}, then step back to Default.`
+    }
     case 'merge':
       return `On ${s}, ${name} becomes the new Default for ${n} document${n === 1 ? '' : 's'}.`
     case 'publishNow':

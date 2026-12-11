@@ -23,7 +23,10 @@ const {
   conditionsOf,
   setClash,
   armsLocked,
-  ambientConditions,
+  liveCampaignReleases,
+  scheduleOf,
+  resolveMembers,
+  apply,
   canOpenAnother,
   evaluateGates,
   openCount,
@@ -92,52 +95,63 @@ await check('X2: a live test’s arms are locked', () => {
   assert.equal(err?.code, 'armsLocked')
 })
 
-await check('P3: campaign windows are read from releases', () => {
-  const w = campaignWindows(lake.listReleases(E), 'winter-gifts')
-  assert.equal(w[0].start, '2026-12-01T00:00:00.000Z')
-  assert.equal(w[0].end, '2026-12-26T23:59:00.000Z')
-})
+const WINTER = '_.releases.rWinterGifts'
+const held = (ws: 'enterprise' | 'growth', group: string, release = WINTER) =>
+  indexFor(ws).filter((e) => e.group === group && e.release === release)
 
-await check('serving: a live campaign is ambient; the composed address wins by specificity', () => {
-  const rs = lake.listReleases(E)
-  assert.deepEqual(ambientConditions(rs), {campaign: 'winter-gifts'})
-  const args = {
-    group: 'book-lighthouse',
-    releases: rs,
-    index: indexFor(E),
-    definitions: definitionsFor(E),
-  }
-  assert.equal(servedLane({...args, request: {}}).lane, 'cmp-winter-gifts')
-  assert.equal(
-    servedLane({...args, request: {audience: 'loyal-customers'}}).lane,
-    keyOf(['cmp-winter-gifts', 'aud-loyal-customers']),
+await check('P3: campaign windows are read from releases (FUSE: by the release slug)', () => {
+  const w = campaignWindows(lake.listReleases(E), 'winter-gifts')
+  assert.equal(w.length, 1)
+  assert.equal(w[0].start, '2026-11-24T00:00:00.000Z')
+  assert.equal(w[0].end, '2026-12-26T23:59:00.000Z')
+  assert.deepEqual(
+    scheduleOf(lake.getRelease(E, 'rWinterGifts')!).map((r) => r.id),
+    ['early', 'everyone'],
   )
-  assert.equal(servedLane({...args, group: 'book-rail', request: {}}).lane, 'default') // its Winter gifts version is not published
 })
 
 await check(
-  'why: a non-campaign lane never names a live release (a live test must not explain a locale version)',
+  'FUSE F1: a live campaign serves the versions it holds; no campaign condition exists',
+  () => {
+    const rs = lake.listReleases(E)
+    assert.ok(definitionsFor(E).every((d) => d.dimension !== 'campaign'))
+    const args = {
+      group: 'book-lighthouse',
+      releases: rs,
+      index: indexFor(E),
+      definitions: definitionsFor(E),
+    }
+    const all = servedLane({...args, request: {}})
+    assert.equal(all.lane, 'default')
+    assert.equal(all.release, WINTER)
+    const loyal = servedLane({...args, request: {audience: 'loyal-customers'}})
+    assert.equal(loyal.lane, 'aud-loyal-customers')
+    assert.equal(loyal.release, WINTER)
+    assert.match(loyal.why, /"Winter gifts" is live/)
+    // Tidewater: only Halloween holds a version, and Halloween is scheduled, not live.
+    const tide = servedLane({...args, group: 'book-tidewater', request: {}})
+    assert.equal(tide.lane, 'default')
+    assert.equal(tide.release, undefined)
+  },
+)
+
+await check(
+  'why: a version outside a campaign never names a live release (a live test must not explain a locale version)',
   () => {
     const args = {
       releases: lake.listReleases(E),
       index: indexFor(E),
       definitions: definitionsFor(E),
     }
+    // Kim's matrix C6 publishes book-salt in de-DE. Winter gifts holds a de-DE · Loyal version only, so a reader
+    // with no audience gets the published locale version.
     const de = servedLane({...args, group: 'book-salt', request: {locale: 'de-DE'}})
-    // Kim's matrix C6 publishes book-salt in de-DE: the locale version is served, and no live release explains it.
     assert.equal(de.lane, 'loc-de-de')
+    assert.equal(de.release, undefined)
     assert.doesNotMatch(de.why, /is live/)
     const gb = servedLane({...args, group: 'book-salt', request: {locale: 'en-GB'}})
     assert.equal(gb.lane, 'loc-en-gb')
-    assert.doesNotMatch(gb.why, /is live/)
     assert.match(gb.why, /locale: en-GB/)
-    const students = servedLane({
-      ...args,
-      group: 'book-winterhold',
-      request: {audience: 'students'},
-    })
-    assert.equal(students.lane, 'cmp-winter-gifts') // same specificity as Students; the campaign's priority (60) beats the audience's (20)
-    assert.match(students.why, /"Winter gifts" is live/)
   },
 )
 
@@ -209,52 +223,101 @@ await check(
 )
 
 await check(
-  'R1b: within one locale, priority decides campaign vs audience (60 beats 20 unless an editor ranks it)',
+  'FUSE F2: a live campaign wins in its scope, whatever an audience priority says; a held audience version keeps it',
   () => {
     const args = {
       releases: lake.listReleases(E),
       index: indexFor(E),
       definitions: definitionsFor(E),
     }
-    assert.equal(
-      servedLane({...args, group: 'book-winterhold', request: {audience: 'students'}}).lane,
-      'cmp-winter-gifts',
-    )
+    const students = (index = args.index, definitions = args.definitions) =>
+      servedLane({
+        ...args,
+        index,
+        definitions,
+        group: 'book-winterhold',
+        request: {audience: 'students'},
+      })
+    assert.equal(students().release, WINTER)
+    assert.equal(students().lane, 'default')
     const ranked = definitionsFor(E).map((d) =>
       d.id === 'aud-students' ? {...d, priority: 80} : d,
     )
     assert.equal(
-      servedLane({
-        ...args,
-        definitions: ranked,
-        group: 'book-winterhold',
-        request: {audience: 'students'},
-      }).lane,
-      'aud-students',
+      students(args.index, ranked).release,
+      WINTER,
+      'priority no longer ranks an audience over a campaign',
+    )
+    // To keep a Students version during the campaign, the editor adds one inside the release.
+    const withHeld = [
+      ...args.index,
+      {
+        ...args.index.find((e) => e.group === 'book-winterhold' && e.lane === 'aud-students')!,
+        release: WINTER,
+        hasPublished: false,
+      },
+    ]
+    assert.equal(students(withHeld).lane, 'aud-students')
+    assert.equal(students(withHeld).release, WINTER)
+  },
+)
+
+await check(
+  'FUSE rows: early access serves loyal readers before the campaign opens to everyone',
+  () => {
+    const args = {
+      group: 'book-lighthouse',
+      releases: lake.listReleases(E),
+      index: indexFor(E),
+      definitions: definitionsFor(E),
+    }
+    const early = '2026-11-26T12:00:00.000Z'
+    const loyal = servedLane({...args, now: early, request: {audience: 'loyal-customers'}})
+    assert.equal(loyal.release, WINTER)
+    assert.match(loyal.why, /early access for loyal customers/)
+    const other = servedLane({...args, now: early, request: {audience: 'students'}})
+    assert.equal(other.release, undefined)
+    assert.equal(
+      servedLane({...args, now: early, request: {}}).release,
+      undefined,
+      'no reader: a scoped row adds nothing',
+    )
+    assert.equal(
+      servedLane({...args, now: '2026-12-05T00:00:00.000Z', request: {}}).release,
+      WINTER,
+    )
+    assert.equal(
+      servedLane({...args, now: '2026-12-27T00:00:00.000Z', request: {}}).release,
+      undefined,
+    )
+    assert.deepEqual(
+      liveCampaignReleases(
+        lake.listReleases(E),
+        {conditions: {audience: 'loyal-customers'}},
+        [],
+        early,
+      ).map((l) => l.row.id),
+      ['early'],
     )
   },
 )
 
 await check(
-  'localeCoverage: a source-language campaign warns per missing language, and never blocks',
+  'localeCoverage: a campaign warns per language its held versions miss, and never blocks',
   () => {
     const winter = lake.getRelease(E, 'rWinterGifts')!
     const gate = evaluateGates(winter, indexFor(E)).find((g) => g.kind === 'localeCoverage')!
     assert.equal(gate.result, 'warns')
     assert.equal(gate.required, false)
-    // With Kim's matrix, Lighthouse, Harvest and Winterhold are published in de-DE (C5, C7, C8), so a source-language
-    // campaign version misses those readers. The composed de-DE and fr-FR members (C1, C9) cover their own locale.
-    assert.deepEqual(gate.missingLocales, [
-      {group: 'book-lighthouse', lane: 'cmp-winter-gifts', locales: ['de-DE', 'en-GB']},
-      {group: 'book-harvest', lane: 'cmp-winter-gifts', locales: ['de-DE', 'fr-FR']},
-      {group: 'book-winterhold', lane: 'cmp-winter-gifts', locales: ['de-DE']},
-      {
-        group: 'book-lighthouse',
-        lane: keyOf(['cmp-winter-gifts', 'aud-loyal-customers']),
-        locales: ['de-DE', 'en-GB'],
-      },
-    ])
-    // A bundle has no coverage gate; a warning never stops Schedule.
+    // Lighthouse, Harvest and Winterhold are published in de-DE (C5, C7, C8), and Winter gifts holds only a
+    // source-language copy of them, so those readers keep their own language. A held de-DE or fr-FR version (C1, C9)
+    // covers its language.
+    const by = Object.fromEntries(
+      gate.missingLocales!.map((m) => [`${m.group}:${m.lane}`, m.locales]),
+    )
+    assert.deepEqual(by['book-lighthouse:default'], ['de-DE', 'en-GB'])
+    assert.deepEqual(by['book-winterhold:default'], ['de-DE'])
+    assert.ok(!('book-rail:default' in by), 'Rail has no published language version')
     assert.equal(
       evaluateGates(lake.getRelease(G, 'rGermanLaunch')!, indexFor(G)).some(
         (g) => g.kind === 'localeCoverage',
@@ -275,7 +338,8 @@ await check('flip never writes Default; ending returns to Default as it is now',
     undefined,
   )
   assert.equal(lake.getRelease(E, 'rWinterGifts')!.state, 'ended')
-  assert.deepEqual(ambientConditions(lake.listReleases(E)), {})
+  assert.deepEqual(liveCampaignReleases(lake.listReleases(E)), [])
+  assert.ok(held(E, 'book-lighthouse').length > 0, 'an ended campaign keeps the versions it holds')
   assert.equal(
     servedLane({
       group: 'book-lighthouse',
@@ -304,15 +368,16 @@ await check('no Paused state: pause = end, then run again', () => {
   assert.equal(lake.getRelease(E, 'rWinterGifts')!.state, 'armed')
 })
 
-await check('membership frozen at schedule; later matches show as joined after scheduling', () => {
-  const r = lake.getRelease(E, 'rWinterGifts')!
-  // MV (matrix C6): Salt & Ember's de-DE · Winter gifts · Loyal version belongs to Loyal early access, and it also
-  // matches the Winter gifts criteria, so it shows here as joined later. One version, two releases' criteria.
-  assert.deepEqual(
-    joinedAfterSchedule(r, indexFor(E)).map((m) => m.group),
-    ['book-rail', 'book-salt'],
-  )
-})
+await check(
+  'FUSE: a campaign’s members are the versions it holds; nothing joins it by criteria',
+  () => {
+    const r = lake.getRelease(E, 'rWinterGifts')!
+    assert.deepEqual(joinedAfterSchedule(r, indexFor(E)), [])
+    const members = resolveMembers(r, indexFor(E))
+    assert.equal(members.length, indexFor(E).filter((e) => e.release === WINTER).length)
+    assert.ok(members.every((m) => m.mode === 'isolated'))
+  },
+)
 
 await check('clock: timers move armed → live → ended; experiments then await a winner', () => {
   lake.setNow(E, '2026-12-13T00:00:00.000Z')
@@ -356,42 +421,182 @@ await check('locale launch: reads as one, and the gate names the failing transla
 })
 
 await check(
-  'I7 and campaigns: a campaign needs an end to schedule; an end before the start is refused',
+  'I7 and campaigns: a campaign needs an end to schedule; an end before the start is refused, per row too',
   () => {
+    const create = lake.dispatch(E, {
+      type: 'sanity.action.release.create',
+      releaseId: 'rNoEnd',
+      metadata: {
+        title: 'No end',
+        releaseKind: 'campaign',
+        behaviour: 'flip',
+        owner: {kind: 'team', id: 'm', name: 'Marketing'},
+        intendedStartAt: '2027-03-01T00:00:00.000Z',
+        gates: [],
+      },
+    })
+    assert.equal(create, undefined)
     assert.equal(
-      lake.dispatch(E, {type: 'sanity.action.release.schedule', releaseId: 'rLoyalEarly'})?.code,
+      lake.dispatch(E, {type: 'sanity.action.release.schedule', releaseId: 'rNoEnd'})?.code,
       'windowInvalid',
     )
     assert.equal(
       lake.dispatch(E, {
         type: 'sanity.action.release.edit',
-        releaseId: 'rLoyalEarly',
+        releaseId: 'rNoEnd',
         patch: {intendedEndAt: '2026-11-01T00:00:00.000Z'},
       })?.code,
       'windowInvalid',
     )
+    const row = lake.dispatch(E, {
+      type: 'sanity.action.release.edit',
+      releaseId: 'rNoEnd',
+      patch: {
+        intendedEndAt: '2027-03-10T00:00:00.000Z',
+        schedule: [
+          {id: 'uk', title: 'UK', scope: {market: 'GB'}, startAt: '2027-02-27T00:00:00.000Z'},
+        ],
+      },
+    })
+    assert.equal(row?.code, 'windowInvalid', 'a row may not start before its campaign')
   },
 )
 
-await check('I6: two live flips on the same lane are refused', () => {
-  const create = lake.dispatch(E, {
-    type: 'sanity.action.release.create',
-    releaseId: 'rDup',
-    metadata: {
-      title: 'Duplicate',
-      releaseKind: 'campaign',
-      behaviour: 'flip',
-      owner: {kind: 'team', id: 'm', name: 'Marketing'},
-      intendedStartAt: '2027-10-05T00:00:00.000Z',
-      intendedEndAt: '2027-10-06T00:00:00.000Z',
-      gates: [],
-    },
-    criteria: {dimension: {campaign: 'halloween'}},
-  })
-  assert.equal(create, undefined)
-  const err = lake.dispatch(E, {type: 'sanity.action.release.schedule', releaseId: 'rDup'})
-  assert.equal(err?.code, 'doubleLive')
-})
+await check(
+  'FUSE I6: overlapping campaigns on one version need different priorities; the higher one serves',
+  () => {
+    const base = lake.getRelease(E, 'rWinterGifts')!
+    const index = [...indexFor(E)]
+    const copy = (id: string, priority: number, state: 'live' | 'planning') => {
+      const _id = `_.releases.${id}`
+      index.push({
+        ...index.find((e) => e.group === 'book-glass' && e.lane === 'default' && !e.release)!,
+        release: _id,
+        hasPublished: false,
+      })
+      return {
+        ...base,
+        _id,
+        state,
+        metadata: {
+          ...base.metadata,
+          title: id,
+          slug: id,
+          priority,
+          schedule: undefined,
+          intendedStartAt: '2026-12-05T00:00:00.000Z',
+          intendedEndAt: '2026-12-20T00:00:00.000Z',
+        },
+        startAt: state === 'live' ? '2026-12-05T00:00:00.000Z' : undefined,
+        endAt: state === 'live' ? '2026-12-20T00:00:00.000Z' : undefined,
+        membership: {explicit: [{group: 'book-glass', lane: 'default', mode: 'isolated' as const}]},
+      }
+    }
+    const a = copy('rGlassA', 60, 'live')
+    const same = copy('rGlassB', 60, 'planning')
+    const by = {kind: 'user' as const, id: 't'}
+    const w = {releases: [a, same], index}
+    const err = apply(
+      w,
+      {type: 'sanity.action.release.schedule', releaseId: same._id},
+      {now: '2026-12-10T00:00:00.000Z', by},
+    )
+    assert.ok(isReleaseError(err) && err.code === 'doubleLive')
+    assert.match((err as {hint?: string}).hint ?? '', /different priorities/)
+    const higher = {...same, metadata: {...same.metadata, priority: 70}}
+    const ok = apply(
+      {releases: [a, higher], index},
+      {type: 'sanity.action.release.schedule', releaseId: higher._id},
+      {now: '2026-12-10T00:00:00.000Z', by},
+    )
+    assert.ok(!isReleaseError(ok))
+    // Both live: Winter gifts (60, also on Glass), A (60) and B (70). B serves, and the reason names the others.
+    const live = [base, a, {...higher, state: 'live' as const}]
+    const s = servedLane({
+      group: 'book-glass',
+      request: {},
+      releases: live,
+      index,
+      definitions: definitionsFor(E),
+    })
+    assert.equal(s.release, higher._id)
+    assert.match(s.why, /higher priority than/)
+    // A test and a launch keep the strict rule (not changed here).
+  },
+)
+
+await check(
+  'FUSE E5: a test on campaign content holds its arms inside the campaign; the winner merges into the campaign copy',
+  () => {
+    const index = indexFor(E)
+    const test = {
+      ...lake.getRelease(E, 'rBlurbTest')!,
+      _id: '_.releases.rWinterBlurb',
+      state: 'planning' as const,
+      startAt: undefined,
+      endAt: undefined,
+      metadata: {
+        ...lake.getRelease(E, 'rBlurbTest')!.metadata,
+        title: 'Winter blurb test',
+        intendedStartAt: '2026-12-12T00:00:00.000Z',
+        intendedEndAt: '2026-12-20T00:00:00.000Z',
+        experiment: {
+          provider: 'vercel-flags' as const,
+          testKey: 'winter-blurb',
+          arms: ['exp-blurb-a'],
+          winnerRule: 'manual' as const,
+          within: WINTER,
+        },
+      },
+      membership: {explicit: [{group: 'book-lighthouse', lane: 'exp-blurb-a'}]},
+    }
+    const by = {kind: 'user' as const, id: 't'}
+    const at = {now: '2026-12-11T00:00:00.000Z', by}
+    // Fresh fixtures: earlier checks moved the shared clock and ended Winter gifts.
+    const releases = [releasesFor(E).find((r) => r._id === WINTER)!, test]
+    const loose = apply(
+      {releases, index},
+      {type: 'sanity.action.release.schedule', releaseId: test._id},
+      at,
+    )
+    assert.ok(
+      isReleaseError(loose) && loose.code === 'notInCampaign',
+      'the arm has no version inside Winter gifts',
+    )
+    const armHeld = [
+      ...index,
+      {
+        ...index.find((e) => e.group === 'book-lighthouse' && e.lane === 'exp-blurb-a')!,
+        release: WINTER,
+        hasPublished: false,
+      },
+    ]
+    const ok = apply(
+      {releases, index: armHeld},
+      {type: 'sanity.action.release.schedule', releaseId: test._id},
+      at,
+    )
+    assert.ok(!isReleaseError(ok))
+    // The arm is served inside the campaign when the provider assigns it (E4: the front end sends the arm).
+    const s = servedLane({
+      group: 'book-lighthouse',
+      request: {experiment: 'blurb-a'},
+      releases,
+      index: armHeld,
+      definitions: definitionsFor(E),
+    })
+    assert.equal(s.lane, 'exp-blurb-a')
+    assert.equal(s.release, WINTER)
+    const ended = {...test, state: 'ended' as const}
+    const won = apply(
+      {releases: [releases[0], ended], index: armHeld},
+      {type: 'sanity.action.release.pickWinner', releaseId: test._id, arm: 'exp-blurb-a'},
+      at,
+    )
+    if (isReleaseError(won)) throw new Error(won.code)
+    assert.match(won.releases[1].log.at(-1)!.text, /campaign's own Default copy/)
+  },
+)
 
 await check('legacy releases list beside new ones and never get flip or end', () => {
   const legacy = lake.getRelease(E, 'rE9m3')!
@@ -553,52 +758,26 @@ await check('MV4: criteria match a version when any definition in its set matche
 })
 
 await check(
-  'MV5 (matrix C2): two 2-sets tie on specificity and priority; the lane key decides, and why says so',
+  'MV5 (matrix C2, FUSE F2): a loyal German reader gets Winter gifts’ de-DE copy while it is live, else de-DE · Loyal',
   () => {
-    const s2 = servedLane({
-      group: 'book-cartographer',
-      request: {audience: 'loyal-customers'},
-      localeChain: ['de-DE'],
-      releases: lake.listReleases(E),
-      index: indexFor(E),
-      definitions: definitionsFor(E),
-    })
-    assert.equal(s2.lane, keyOf(['loc-de-de', 'aud-loyal-customers']))
-    assert.match(s2.why, /ties on specificity and priority/)
-  },
-)
-
-await check(
-  'MV6: a scoped flip (early access for loyal customers) makes its campaign ambient for loyal readers only',
-  () => {
-    // Only the early-access flip is live: Winter gifts' own flip has ended, so nothing else makes it ambient.
-    const rs = lake
-      .listReleases(E)
-      .map((r) =>
-        r._id === '_.releases.rLoyalEarly'
-          ? {...r, state: 'live' as const}
-          : r._id === '_.releases.rWinterGifts'
-            ? {...r, state: 'ended' as const}
-            : r,
-      )
-    assert.deepEqual(ambientConditions(rs), {}, 'no reader: a scoped flip adds nothing')
-    assert.deepEqual(ambientConditions(rs, {conditions: {audience: 'loyal-customers'}}), {
-      campaign: 'winter-gifts',
-    })
-    assert.deepEqual(ambientConditions(rs, {conditions: {audience: 'students'}}), {})
-    const serve = (request: Record<string, string>) =>
+    // Before the fuse, C2 was a tie between de-DE · Loyal and de-DE · Winter gifts, decided by the lane key. Fused,
+    // the live campaign wins in its scope (F2). Kim's reseed rewrites C2; the key tiebreak is covered by R1.
+    const fresh = releasesFor(E)
+    const serve = (releases: typeof fresh) =>
       servedLane({
-        group: 'book-lighthouse',
-        request,
-        releases: rs,
+        group: 'book-cartographer',
+        request: {audience: 'loyal-customers'},
+        localeChain: ['de-DE'],
+        releases,
         index: indexFor(E),
         definitions: definitionsFor(E),
       })
-    const loyal = serve({audience: 'loyal-customers'})
-    const entry = indexFor(E).find((e) => e.group === 'book-lighthouse' && e.lane === loyal.lane)
-    assert.ok(entry?.definitions.includes('cmp-winter-gifts'), `loyal reader got ${loyal.lane}`)
-    assert.equal(serve({audience: 'students'}).lane, 'default')
-    assert.equal(serve({}).lane, 'default')
+    const live = serve(fresh)
+    assert.equal(live.lane, 'loc-de-de')
+    assert.equal(live.release, WINTER)
+    const ended = serve(fresh.map((r) => (r._id === WINTER ? {...r, state: 'ended' as const} : r)))
+    assert.equal(ended.lane, keyOf(['loc-de-de', 'aud-loyal-customers']))
+    assert.equal(ended.release, undefined)
   },
 )
 
@@ -631,59 +810,56 @@ await check(
 )
 
 await check(
-  'MV8 (MR2): a flip scoped to a market group makes its campaign ambient for readers in a member country only',
+  'MV8 (MR2): a schedule row scoped to a market group serves readers in a member country only',
   () => {
-    // Early access scoped to DACH instead of an audience; only this flip is live.
-    const rs = lake.listReleases(E).map((r) =>
-      r._id === '_.releases.rLoyalEarly'
+    const rs = releasesFor(E).map((r) =>
+      r._id === WINTER
         ? {
             ...r,
-            state: 'live' as const,
-            membership: {
-              ...r.membership,
-              criteria: {dimension: {campaign: 'winter-gifts', market: 'dach'}},
+            metadata: {
+              ...r.metadata,
+              schedule: [{id: 'dach', title: 'DACH', scope: {market: 'dach'}}],
             },
           }
-        : r._id === '_.releases.rWinterGifts'
-          ? {...r, state: 'ended' as const}
-          : r,
+        : r,
     )
     const defs = definitionsFor(E)
-    const ambient = (market?: string) =>
-      ambientConditions(rs, {conditions: market ? {market} : {}}, defs)
-    assert.deepEqual(ambient('DE'), {campaign: 'winter-gifts'}, 'ISO code of a member')
-    assert.deepEqual(ambient('germany'), {campaign: 'winter-gifts'}, 'a member country value')
-    assert.deepEqual(ambient('AT'), {campaign: 'winter-gifts'})
-    assert.deepEqual(ambient('FR'), {}, 'not a member')
-    assert.deepEqual(ambient(), {}, 'no market: the scope does not hold')
-    const served = servedLane({
-      group: 'book-lighthouse',
-      request: {market: 'DE'},
-      releases: rs,
-      index: indexFor(E),
-      definitions: defs,
-    })
-    const entry = indexFor(E).find((e) => e.group === 'book-lighthouse' && e.lane === served.lane)
-    assert.ok(entry?.definitions.includes('cmp-winter-gifts'), `DE reader got ${served.lane}`)
+    const serve = (market?: string) =>
+      servedLane({
+        group: 'book-glass',
+        request: market ? {market} : {},
+        releases: rs,
+        index: indexFor(E),
+        definitions: defs,
+      }).release
+    assert.equal(serve('DE'), WINTER, 'ISO code of a member')
+    assert.equal(serve('germany'), WINTER, 'a member country value')
+    assert.equal(serve('AT'), WINTER)
+    assert.equal(serve('FR'), undefined, 'not a member')
+    assert.equal(serve(), undefined, 'no market: the scope does not hold')
   },
 )
 
 await check(
-  'MV9 (RL1): the Release row lists merge and publish-now releases only, undated first, then latest first',
+  'MV9 (RL1, FUSE): the Release row lists bundles, launches and campaigns, undated first, then latest first; no tests',
   () => {
-    const ent = lake.releasesForMenu(E)
+    // Fresh fixtures at the clock's start: earlier checks moved time on.
+    const ent = menuReleases(releasesFor(E), '2026-12-10T12:00:00.000Z')
     assert.deepEqual(
       ent.map((r) => r.releaseId),
-      ['rE9m3', 'rGermanLaunch'],
-      'no flips (Winter gifts, Halloween, early access), no tests',
+      ['rE9m3', 'rHalloween', 'rGermanLaunch', 'rWinterGifts'],
+      'by start date, latest first: Oct 2027, Jan 2027, Nov 2026',
     )
-    assert.equal(ent[0].windowText, 'No date yet')
-    // Fresh fixtures: an earlier check creates a fourth Growth release in the shared mock store.
+    assert.ok(!ent.some((r) => r.type === 'experiment'))
+    const winter = ent.find((r) => r.releaseId === 'rWinterGifts')!
+    assert.equal(winter.kind, 'Campaign')
+    assert.equal(winter.windowText, 'Live until 26 Dec')
+    assert.equal(winter.tone, 'positive')
+    assert.equal(ent.find((r) => r.releaseId === 'rHalloween')!.kind, 'Recurring campaign')
     const growth = menuReleases(releasesFor('growth'), lake.now('growth'))
     assert.deepEqual(
       growth.map((r) => r.releaseId),
       ['rSpringList', 'rGermanLaunch'],
-      'English (UK) launch is Done, so it is history, not a pick',
     )
     assert.equal(growth[0].stateWords, 'Scheduled')
     assert.match(growth[0].windowText, /^Scheduled for 1 Feb 2027$/)

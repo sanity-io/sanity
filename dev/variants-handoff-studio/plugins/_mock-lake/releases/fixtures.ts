@@ -54,31 +54,16 @@ const LOCALES: VariantDefinition[] = [
   }),
 ]
 
-/** Campaign content lanes: the `campaign` dimension. A campaign for everyone stays on every plan (PLAN PQ1, rec). */
-const CAMPAIGNS: VariantDefinition[] = [
-  defineVariant({
-    id: 'cmp-black-friday',
-    title: 'Black Friday',
-    dimension: 'campaign',
-    value: 'black-friday',
-    priority: 60,
-  }),
-  defineVariant({
-    id: 'cmp-halloween',
-    title: 'Halloween',
-    dimension: 'campaign',
-    value: 'halloween',
-    priority: 60,
-  }),
-  defineVariant({
-    id: 'cmp-winter-gifts',
-    title: 'Winter gifts',
-    dimension: 'campaign',
-    value: 'winter-gifts',
-    priority: 60,
-    mockOnly: true,
-  }),
-]
+/**
+ * FUSE (Faheem, 11 Dec): campaign is a release type, not a dimension. Kim's matrix still names `cmp-*` definitions
+ * until the reseed; a version that carries one is read here as a version held inside that campaign release.
+ */
+const CAMPAIGN_RELEASE: Record<string, string> = {
+  'cmp-black-friday': '_.releases.rBlackFriday26',
+  'cmp-halloween': '_.releases.rHalloween',
+  'cmp-winter-gifts': '_.releases.rWinterGifts',
+}
+const isCampaignDef = (id: string) => id.startsWith('cmp-')
 
 /** Enterprise only: audiences (Personalization) and test arms. Arms use the `experiment` dimension. */
 const ENTERPRISE_ONLY: VariantDefinition[] = [
@@ -157,10 +142,8 @@ const fromMatrix = (ws: Workspace): VariantDefinition[] =>
 
 export function definitionsFor(ws: Workspace): VariantDefinition[] {
   const local =
-    ws === 'growth'
-      ? [...LOCALES, ...GROWTH_EXTRA_LOCALES]
-      : [...LOCALES, ...CAMPAIGNS, ...ENTERPRISE_ONLY]
-  const shared = fromMatrix(ws)
+    ws === 'growth' ? [...LOCALES, ...GROWTH_EXTRA_LOCALES] : [...LOCALES, ...ENTERPRISE_ONLY]
+  const shared = fromMatrix(ws).filter((d) => d.dimension !== 'campaign')
   return [...shared, ...local.filter((d) => !shared.some((m) => m.id === d.id))]
 }
 
@@ -222,43 +205,45 @@ export function indexFor(ws: Workspace): LaneEntry[] {
     for (const i of [0, 1]) out.push(lane(i, [d('loc-da-dk')]))
     return out
   }
-  // Campaign lanes (Enterprise only: a campaign is a non-locale definition, G6).
-  for (const i of [0, 5, 8]) out.push(lane(i, [d('cmp-black-friday')]))
-  for (const i of [0, 6]) out.push(lane(i, [d('cmp-halloween')]))
-  for (const i of [0, 5, 8, 9]) out.push(lane(i, [d('cmp-winter-gifts')]))
-  // A book whose Winter gifts version is still a draft: it "joined after scheduling" and has nothing published.
-  out.push(lane(3, [d('cmp-winter-gifts')], {hasPublished: false, hasDraft: true}))
+  // FUSE: campaign content is held inside the campaign release (Enterprise only). It never publishes.
+  const held = (i: number, release: string, defs: VariantDefinition[] = []) =>
+    lane(i, defs, {release, hasPublished: false, hasDraft: true})
+  for (const i of [0, 5, 8]) out.push(held(i, CAMPAIGN_RELEASE['cmp-black-friday']))
+  for (const i of [0, 6]) out.push(held(i, CAMPAIGN_RELEASE['cmp-halloween']))
+  for (const i of [0, 3, 5, 8, 9]) out.push(held(i, CAMPAIGN_RELEASE['cmp-winter-gifts']))
   if (ws === 'enterprise') {
     for (const i of [0, 5, 8]) out.push(lane(i, [d('aud-loyal-customers')]))
     out.push(lane(8, [d('aud-students')]))
     for (const i of [0, 1]) out.push(lane(i, [d('exp-blurb-a')]), lane(i, [d('exp-blurb-b')]))
     out.push(lane(5, [d('exp-cta-a')]))
-    // Campaign × audience on the first book: a member of Winter gifts by hand (joined before scheduling).
-    out.push(lane(0, [d('cmp-winter-gifts'), d('aud-loyal-customers')]))
+    // A Loyal version inside Winter gifts on the first book: loyal readers get it while the campaign is live.
+    out.push(held(0, CAMPAIGN_RELEASE['cmp-winter-gifts'], [d('aud-loyal-customers')]))
   }
   // Multi-variant versions from Kim's matrix (C1 to C11): they replace a hand-made lane with the same key.
-  const flipping = new Set(
-    releasesFor(ws)
-      .filter((r) => r.metadata.behaviour === 'flip' && (r.state === 'live' || r.state === 'armed'))
-      .map((r) => r._id.split('.').pop() ?? r._id),
-  )
   for (const v of matrix.seededVersions(ws)) {
     const book = BOOKS.findIndex(([group]) => group === v.book)
     if (book === -1) throw new Error(`fixture: matrix book ${v.book} is not in BOOKS`)
     const state = matrix.laneStateOf(v)
-    // A flip release serves published versions: a matrix version inside a live or scheduled flip is published.
-    const served = state.release !== undefined && flipping.has(state.release)
-    const entry = lane(
-      book,
-      v.set.map((id) => d(id)),
-      {
-        hasPublished: state.hasPublished || served,
-        // An unpublished version inside a release has content prepared, so it counts as a draft here.
-        hasDraft: state.hasDraft || (state.release !== undefined && !state.hasPublished && !served),
-        validation: state.validation === 'error' ? 'error' : 'ok',
-      },
+    const campaign = v.set.find(isCampaignDef)
+    const rest = v.set.filter((id) => !isCampaignDef(id)).map((id) => d(id))
+    const validation = state.validation === 'error' ? ('error' as const) : ('ok' as const)
+    const entry = campaign
+      ? // FUSE: a matrix version with a campaign is held inside that campaign release, without the campaign.
+        lane(book, rest, {
+          release: CAMPAIGN_RELEASE[campaign],
+          hasPublished: false,
+          hasDraft: true,
+          validation,
+        })
+      : lane(book, rest, {
+          hasPublished: state.hasPublished,
+          // An unpublished version inside a release has content prepared, so it counts as a draft here.
+          hasDraft: state.hasDraft || (state.release !== undefined && !state.hasPublished),
+          validation,
+        })
+    const at = out.findIndex(
+      (e) => e.group === entry.group && e.lane === entry.lane && e.release === entry.release,
     )
-    const at = out.findIndex((e) => e.group === entry.group && e.lane === entry.lane)
     if (at === -1) out.push(entry)
     else out[at] = entry
   }
@@ -311,6 +296,8 @@ function shared(): Release[] {
         title: 'Black Friday 2026',
         releaseKind: 'campaign',
         behaviour: 'flip',
+        slug: 'black-friday',
+        priority: 60,
         owner: team('Marketing'),
         intendedStartAt: '2026-11-27T00:00:00.000Z',
         intendedEndAt: '2026-11-30T23:59:00.000Z',
@@ -319,16 +306,12 @@ function shared(): Release[] {
           {kind: 'validation', required: true},
         ],
       },
-      membership: {
-        explicit: [],
-        criteria: {dimension: {campaign: 'black-friday'}},
-        frozen: [0, 5, 8].map((i) => ({group: BOOKS[i][0], lane: 'cmp-black-friday'})),
-      },
+      membership: {explicit: []},
       log: [
         {
           at: '2026-11-20T10:00:00.000Z',
           by: user('marketing-lead'),
-          text: 'Scheduled · 3 members frozen',
+          text: 'Scheduled · 3 versions',
         },
         {at: '2026-11-27T00:00:00.000Z', by: sys, text: 'Live (start time reached)'},
         {
@@ -352,13 +335,11 @@ function shared(): Release[] {
         intendedStartAt: '2027-10-01T00:00:00.000Z',
         intendedEndAt: '2027-10-31T23:59:00.000Z',
         recurrence: {every: 'year'},
-        gates: [{kind: 'publishedVariant', required: true}],
+        slug: 'halloween',
+        priority: 60,
+        gates: [{kind: 'validation', required: true}],
       },
-      membership: {
-        explicit: [],
-        criteria: {dimension: {campaign: 'halloween'}},
-        frozen: [0, 6].map((i) => ({group: BOOKS[i][0], lane: 'cmp-halloween'})),
-      },
+      membership: {explicit: []},
       log: [
         {
           at: '2026-10-31T23:59:00.000Z',
@@ -398,38 +379,52 @@ function campaignsAndTests(ws: Workspace): Release[] {
     _id: '_.releases.rWinterGifts',
     model: 'object',
     state: 'live',
-    startAt: '2026-12-01T00:00:00.000Z',
+    startAt: '2026-11-24T00:00:00.000Z',
     endAt: '2026-12-26T23:59:00.000Z',
     metadata: {
       title: 'Winter gifts',
       releaseKind: 'campaign',
       behaviour: 'flip',
+      slug: 'winter-gifts',
+      priority: 60,
       owner: team('Marketing'),
-      intendedStartAt: '2026-12-01T00:00:00.000Z',
+      intendedStartAt: '2026-11-24T00:00:00.000Z',
       intendedEndAt: '2026-12-26T23:59:00.000Z',
+      // FUSE: early access was a second release (rLoyalEarly); it is now a row of the same campaign.
+      schedule: [
+        {
+          id: 'early',
+          title: 'Early access for loyal customers',
+          scope: {audience: 'loyal-customers'},
+          startAt: '2026-11-24T00:00:00.000Z',
+          endAt: '2026-12-01T00:00:00.000Z',
+        },
+        {
+          id: 'everyone',
+          title: 'Everyone',
+          scope: {},
+          startAt: '2026-12-01T00:00:00.000Z',
+          endAt: '2026-12-26T23:59:00.000Z',
+        },
+      ],
       gates: [
-        {kind: 'publishedVariant', required: true},
+        {kind: 'validation', required: true},
         {kind: 'refIntegrity', required: false},
       ],
     },
-    membership: {
-      explicit: [],
-      criteria: {dimension: {campaign: 'winter-gifts'}},
-      frozen: [
-        ...[0, 5, 8, 9].map((i) => ({group: BOOKS[i][0], lane: 'cmp-winter-gifts'})),
-        // A composed version matches the campaign too ("every variant that has the value"), on Enterprise only.
-        ...(ws === 'enterprise'
-          ? [{group: BOOKS[0][0], lane: keyOf(['cmp-winter-gifts', 'aud-loyal-customers'])}]
-          : []),
-      ],
-    },
+    membership: {explicit: []},
     log: [
       {
-        at: '2026-11-25T10:00:00.000Z',
+        at: '2026-11-20T10:00:00.000Z',
         by: user('marketing-lead'),
-        text: 'Scheduled · 4 members frozen',
+        text: 'Scheduled · 2 schedule rows',
       },
-      {at: '2026-12-01T00:00:00.000Z', by: sys, text: 'Live (start time reached)'},
+      {
+        at: '2026-11-24T00:00:00.000Z',
+        by: sys,
+        text: 'Live (start time reached) · Early access for loyal customers',
+      },
+      {at: '2026-12-01T00:00:00.000Z', by: sys, text: 'Row live · Everyone'},
     ],
   }
   if (ws === 'growth') return [winter]
@@ -490,31 +485,6 @@ function campaignsAndTests(ws: Workspace): Release[] {
       membership: {explicit: [{group: BOOKS[5][0], lane: 'exp-cta-a'}], frozen: []},
       log: [
         {at: '2026-12-01T00:00:00.000Z', by: sys, text: 'Ended (end time reached). Pick a winner.'},
-      ],
-    },
-    {
-      // Composed address [GA]: an audience campaign inside Winter gifts. Planning, no end yet, so it cannot be scheduled.
-      _id: '_.releases.rLoyalEarly',
-      model: 'object',
-      state: 'planning',
-      metadata: {
-        title: 'Winter gifts · early access for loyal customers',
-        releaseKind: 'campaign',
-        behaviour: 'flip',
-        owner: team('Marketing'),
-        intendedStartAt: '2026-12-01T00:00:00.000Z',
-        gates: [{kind: 'publishedVariant', required: true}],
-      },
-      membership: {
-        explicit: [],
-        criteria: {dimension: {campaign: 'winter-gifts', audience: 'loyal-customers'}},
-      },
-      log: [
-        {
-          at: '2026-12-09T11:00:00.000Z',
-          by: user('marketing-lead'),
-          text: 'Created · kind Campaign',
-        },
       ],
     },
   ]
@@ -588,9 +558,19 @@ export function releasesFor(ws: Workspace): Release[] {
   // snapshot when the release is already scheduled, so they never show as "joined after scheduling".
   const inRelease = matrix.seededVersions(ws).flatMap((v) => {
     const state = matrix.laneStateOf(v)
+    // FUSE: campaign versions are held by their campaign release (below), not listed as members by key.
+    if (v.set.some(isCampaignDef)) return []
     return state.release ? [{release: state.release, group: v.book, lane: keyOf(v.set)}] : []
   })
+  const index = indexFor(ws)
   return releases.map((r) => {
+    if (r.metadata.behaviour === 'flip') {
+      // FUSE: a campaign's members are the versions it holds, isolated copies inside the release.
+      const held = index
+        .filter((e) => e.release === r._id)
+        .map((e) => ({group: e.group, lane: e.lane, mode: 'isolated' as const}))
+      return {...r, membership: {...r.membership, explicit: held}}
+    }
     const add = inRelease
       .filter((m) => r._id.endsWith(`.${m.release}`))
       .map(({group, lane}) => ({group, lane}))
