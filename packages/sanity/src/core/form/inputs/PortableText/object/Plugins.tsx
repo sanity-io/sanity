@@ -103,7 +103,7 @@ export const PortableTextEditorPlugins = (props: {
         },
         table: {},
       },
-      renderDefault: RenderDefault,
+      renderDefault: renderDefaultPlugins,
     }),
     [],
   )
@@ -131,7 +131,7 @@ export const PortableTextEditorPlugins = (props: {
       {CustomComponent ? (
         <CustomComponent {...componentProps} />
       ) : (
-        <RenderDefault {...componentProps} />
+        <DefaultPortableTextEditorPluginsMiddleware {...componentProps} />
       )}
     </>
   )
@@ -207,11 +207,21 @@ function DefaultTypographyPlugin(props: PortableTextPluginsProps['plugins']['typ
   return <TypographyPlugin {...typographyPluginProps} />
 }
 
-const RenderDefault = (props: Omit<PortableTextPluginsProps, 'renderDefault'>) => {
+function DefaultPortableTextEditorPluginsMiddleware(
+  props: Omit<PortableTextPluginsProps, 'renderDefault'>,
+) {
   const RenderPlugins = useMiddlewareComponents({
     defaultComponent: DefaultPortableTextEditorPlugins,
     pick: pickPortableTextEditorPluginsComponent,
   })
   // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
   return <RenderPlugins {...props} />
+}
+
+// Passed as `renderDefault` and invoked as a plain function by custom components. Lowercase name
+// ensures React Compiler does not treat it as a component and inject `useMemoCache`.
+export function renderDefaultPlugins(
+  props: Omit<PortableTextPluginsProps, 'renderDefault'>,
+): React.JSX.Element {
+  return <DefaultPortableTextEditorPluginsMiddleware {...props} />
 }

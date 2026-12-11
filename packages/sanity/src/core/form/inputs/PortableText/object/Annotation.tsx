@@ -256,7 +256,7 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
   )
 }
 
-export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.JSX.Element => {
+function DefaultAnnotation(props: BlockAnnotationProps): React.JSX.Element {
   const {
     __unstable_floatingBoundary: floatingBoundary,
     __unstable_referenceBoundary: referenceBoundary,
@@ -338,4 +338,12 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
       {textElement}
     </Root>
   )
+}
+
+// Passed as `renderDefault` and invoked as a plain function by custom components. `'use no memo'`
+// stops React Compiler from injecting `useMemoCache` here so the call boundary stays hook-free;
+// `DefaultAnnotation` itself remains compiled.
+export function DefaultAnnotationComponent(props: BlockAnnotationProps): React.JSX.Element {
+  'use no memo'
+  return <DefaultAnnotation {...props} />
 }

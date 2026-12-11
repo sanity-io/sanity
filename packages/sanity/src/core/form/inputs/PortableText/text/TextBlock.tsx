@@ -406,6 +406,9 @@ export function TextBlock(props: TextBlockProps) {
   )
 }
 
-export const DefaultComponent = (props: BlockProps) => {
+// Passed as `renderDefault` and invoked as a plain function by custom components. `'use no memo'`
+// stops React Compiler from injecting `useMemoCache` here so the call boundary stays hook-free.
+export const DefaultComponent = (props: BlockProps): React.JSX.Element => {
+  'use no memo'
   return <>{props.children}</>
 }
