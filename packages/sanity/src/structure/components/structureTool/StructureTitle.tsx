@@ -20,7 +20,7 @@ export const DocumentTitle = ({
   schemaType,
 }: {
   isDeleted: boolean
-  displayed: Partial<SanityDocument>
+  displayed: Partial<SanityDocument> | null
   ready: boolean
   schemaType: ObjectSchemaType | undefined
 }) => {

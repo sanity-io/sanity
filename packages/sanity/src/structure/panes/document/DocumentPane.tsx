@@ -24,6 +24,7 @@ import {ErrorPane} from '../error'
 import {LoadingPane} from '../loading'
 import {useDocumentLayoutComponent} from './document-layout/useDocumentLayoutComponent'
 import {DocumentPaneProviderWrapper} from './DocumentPaneProviderWrapper'
+import {DocumentPaneTitle} from './DocumentPaneTitle'
 import {type DocumentPaneProviderProps} from './types'
 import {usePaneOptions} from './usePaneOptions'
 import {useResetHistoryParams} from './useResetHistoryParams'
@@ -170,6 +171,7 @@ function DocumentPaneInner(props: DocumentPaneProviderProps) {
       key={`${documentType}-${options.id}-${selectedPerspectiveName || ''}${variantTargetKey}`}
       {...providerProps}
     >
+      <DocumentPaneTitle />
       {/* NOTE: this is a temporary location for this provider until we */}
       {/* stabilize the reference input options formally in the form builder */}
       <ReferenceInputOptionsProvider

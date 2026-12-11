@@ -54,7 +54,6 @@ import {
 import {useUnique} from '../../../core/util/useUnique'
 import {useCreatableVariantInitialValue} from '../../../core/variants/hooks/useCreatableVariantInitialValue'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {DocumentTitle} from '../../components/structureTool/StructureTitle'
 import {useDiffViewRouter} from '../../diffView/hooks/useDiffViewRouter'
 import {type PaneMenuItem} from '../../types'
 import {
@@ -747,12 +746,6 @@ export function DocumentPaneProvider(props: DocumentPaneProviderProps) {
         <DocumentPaneContext.Provider value={documentPane}>
           <DivergencesProvider {...divergencesProps}>
             <DivergenceAutofocus onProgrammaticFocus={onProgrammaticFocus} />
-            <DocumentTitle
-              isDeleted={isDeleted}
-              displayed={displayed}
-              ready={ready}
-              schemaType={schemaType}
-            />
             <ParseErrorsProvider>{children}</ParseErrorsProvider>
           </DivergencesProvider>
         </DocumentPaneContext.Provider>
