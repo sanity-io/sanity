@@ -39,7 +39,7 @@ catalog:
   '@sanity/sdk': ^3.20.0
   '@sanity/sdk-react': ^3.20.0
   '@sanity/telemetry': ^1.1.0
-  '@sanity/tsdown-config': ^0.35.5
+  '@sanity/tsdown-config': ^0.35.6
   '@sanity/ui': ^4.4.16
   '@types/node': ^26.6.11
   '@types/react': ^19.3.3
@@ -67,9 +67,9 @@ catalog:
   # Exact version on purpose (like @sanity/workbench): bumps are explicit so published
   # packages ship the version we validated instead of whatever the alpha dist-tag points to
   ui5: npm:@sanity/ui@5.0.0-alpha.31
-  tsdown: ^0.23.8
+  tsdown: ^0.23.9
   # Pins its `tsdown` peer to the exact release it ships with, so bump it together with `tsdown`
-  '@tsdown/css': ^0.23.8
+  '@tsdown/css': ^0.23.9
   typescript: ^7.0.2
   vite: ^8.4.1
   vitest: ^5.1.2
