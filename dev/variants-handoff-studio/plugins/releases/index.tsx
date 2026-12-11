@@ -4,7 +4,8 @@
 // Views name their track in the Content Releases Figma file (R-T1–R-T7).
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {Flex, Stack, Text} from '@sanity/ui'
-import {definePlugin} from 'sanity'
+import {lazy} from 'react'
+import {definePlugin, type LayoutProps} from 'sanity'
 
 import {
   KIND_BEHAVIOUR,
@@ -127,10 +128,18 @@ function sectionsFor(workspace: Workspace): ToolSection[] {
   ]
 }
 
+// Lazy: ReleasesLayout imports the internals `/lazy` entry, which studio config code must not load up front.
+const ReleasesLayout = lazy(() => import('./ReleasesLayout'))
+
 export const releasesTool = definePlugin<{workspace: Workspace}>(({workspace}) => {
   const sections = sectionsFor(workspace)
   return {
     name: 'variants-tooling-releases',
+    studio: {
+      components: {
+        layout: (props: LayoutProps) => <ReleasesLayout {...props} workspace={workspace} />,
+      },
+    },
     tools: (prev) => [
       ...prev,
       {
