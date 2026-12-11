@@ -319,7 +319,11 @@ export function cubeValueDetails(rows: LocaleMenuRow[]): LocaleValueDetails {
     const row = byId.get(definitionId)
     if (!row) return undefined
     return {
-      detail: `${row.detail} · ${row.fallback}`,
+      // The fallback only when L1 names a locale (SPEC, perspective menu row): the source fallback is the default
+      // and its text is long enough to push the locale name out of a narrow menu row.
+      detail: row.fallback.startsWith('falls back to the source')
+        ? row.detail
+        : `${row.detail} · ${row.fallback}`,
       ...(row.locked ? {locked: true, reason: row.lockReason} : {}),
     }
   }

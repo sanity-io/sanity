@@ -4,8 +4,8 @@
 // Build plan: localisation/TOOL-BUILD-PLAN.md.
 import {TranslateIcon} from '@sanity/icons/Translate'
 import {Button, Flex, Stack, Text} from '@sanity/ui'
-import {useMemo, useState} from 'react'
-import {definePlugin} from 'sanity'
+import {lazy, useMemo, useState} from 'react'
+import {definePlugin, type LayoutProps} from 'sanity'
 
 import {type ToolSection, type ToolView, ToolShell, toolShellRouter} from '../shell/ToolShell'
 import {
@@ -123,6 +123,9 @@ export type LocalizationOptions = (
 
 const VARIANT_INTENT = 'variant'
 
+// Lazy: LocaleLayout imports the internals `/lazy` entry, which studio config code must not load up front.
+const LocaleLayout = lazy(() => import('./LocaleLayout'))
+
 function toPlan(options: LocalizationOptions | undefined): LocalizationPlan {
   if (!options) return {tier: 'enterprise', localeAddOn: false}
   if ('plan' in options) {
@@ -176,6 +179,11 @@ export const localization = definePlugin<LocalizationOptions | undefined>((optio
 
   return {
     name: 'variants-tooling-localization',
+    studio: {
+      components: {
+        layout: (props: LayoutProps) => <LocaleLayout {...props} plan={initial} />,
+      },
+    },
     tools: (prev) => [
       ...prev,
       {
