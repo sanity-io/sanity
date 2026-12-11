@@ -9,6 +9,7 @@ import {type RefObject, useCallback, useMemo, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box} from 'ui5'
 
+import {composeComponents} from '../../core/config/components/composeComponents'
 import {studioViewTransitionClass} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
@@ -299,16 +300,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
 export function PreviewHeader(
   props: Omit<PreviewHeaderProps, 'renderDefault'> & {options?: HeaderOptions},
 ): React.JSX.Element {
-  const renderDefault = useCallback((props: Omit<PreviewHeaderProps, 'renderDefault'>) => {
-    return <PreviewHeaderDefault {...props} />
-  }, [])
-
-  const HeaderComponent = props.options?.component
-  const header = HeaderComponent ? (
-    <HeaderComponent {...props} renderDefault={renderDefault} />
-  ) : (
-    renderDefault(props)
-  )
+  const header = composeComponents(PreviewHeaderDefault, [props.options?.component])(props)
 
   return (
     <Card flex="none" padding={2} borderBottom style={{position: 'relative'}}>

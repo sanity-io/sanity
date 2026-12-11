@@ -18,11 +18,13 @@ import {openPreviewUrlMachine} from '../../machines/open-preview-url'
 import {presentationMachine} from '../../machines/presentation-machine'
 import {previewUrlMachine} from '../../machines/preview-url'
 import {
+  type HeaderOptions,
   type PresentationContextValue,
   type PresentationViewport,
   type PreviewUrlPreviewMode,
 } from '../../types'
 import {Preview} from '../Preview'
+import {type PreviewHeaderProps} from '../PreviewHeader'
 
 const INITIAL_URL = new URL('/preview', location.origin)
 
@@ -71,19 +73,24 @@ const openPreviewUrlRef = createActor(openPreviewUrlMachine, {
 
 type PreviewUrlRef = Awaited<ReturnType<typeof startPreviewUrlActor>>
 
-function PreviewHarness(props: {previewUrlRef: PreviewUrlRef}) {
+interface PreviewHarnessProps {
+  header?: HeaderOptions
+  previewUrlRef: PreviewUrlRef
+}
+
+function PreviewHarness(props: PreviewHarnessProps) {
   return (
     <TestWrapper schemaTypes={[]} i18nBundles={[presentationUsEnglishLocaleBundle]}>
       <PresentationContext value={PRESENTATION_CONTEXT}>
         <PresentationNavigateContext value={() => {}}>
-          <PreviewWithViewport previewUrlRef={props.previewUrlRef} />
+          <PreviewWithViewport header={props.header} previewUrlRef={props.previewUrlRef} />
         </PresentationNavigateContext>
       </PresentationContext>
     </TestWrapper>
   )
 }
 
-function PreviewWithViewport(props: {previewUrlRef: PreviewUrlRef}) {
+function PreviewWithViewport(props: PreviewHarnessProps) {
   const [viewport, setViewport] = useState<PresentationViewport>('desktop')
   const workspace = useWorkspace()
   // The header only reads the base path of the active workspace
@@ -98,6 +105,7 @@ function PreviewWithViewport(props: {previewUrlRef: PreviewUrlRef}) {
         documentPanelOpen
         handlesPerspectiveChange={false}
         handlesVariantChange={false}
+        header={props.header}
         initialUrl={INITIAL_URL}
         loadersConnection="connected"
         navigatorEnabled={false}
@@ -223,5 +231,32 @@ describe('Preview viewport', () => {
 
     await expect.poll(iframeWidth).toBe(375)
     expect(transitions).toEqual([])
+  })
+})
+
+function CustomPreviewHeader(props: PreviewHeaderProps) {
+  return (
+    <>
+      <span data-testid="custom-preview-header" />
+      {props.renderDefault(props)}
+    </>
+  )
+}
+
+const CUSTOM_HEADER: HeaderOptions = {component: CustomPreviewHeader}
+
+describe('Preview header', () => {
+  test('a custom header renders the default header through renderDefault', async () => {
+    stubViewTransitions()
+    const previewUrlRef = await startPreviewUrlActor()
+    await render(<PreviewHarness header={CUSTOM_HEADER} previewUrlRef={previewUrlRef} />)
+    await expect.element(page.getByTestId('custom-preview-header')).toBeInTheDocument()
+    await expect.poll(iframeWidth).toBeGreaterThan(375)
+
+    await page.getByTestId('preview-viewport-toggle').click()
+
+    await expect.poll(iframeWidth).toBe(375)
+    expect(document.querySelectorAll('[data-testid="custom-preview-header"]')).toHaveLength(1)
+    expect(document.querySelectorAll('[data-testid="preview-viewport-toggle"]')).toHaveLength(1)
   })
 })
