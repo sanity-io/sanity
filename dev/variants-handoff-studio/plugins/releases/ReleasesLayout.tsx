@@ -1,5 +1,5 @@
 // The Releases plugin's studio layout: tells the perspective cube which type each release row is (Bundle, Launch,
-// Campaign, Recurring campaign, Test) and gives it a short window line ("Live until 26 Dec"). FUSE (11 Dec): the
+// Campaign, Recurring campaign, Test; unknown releases read as Bundle) and gives it a short window line ("Live until 26 Dec"). FUSE (11 Dec): the
 // Release row is grouped by type. It adds a context only; the studio renders as before.
 // Loaded with React.lazy from index.tsx, because it imports the internals `/lazy` entry (AGENTS.md: a plugin imports
 // that entry only from code that is loaded dynamically).
@@ -17,12 +17,12 @@ export default function ReleasesLayout(props: LayoutProps & {workspace: Workspac
   const value = useMemo(() => {
     const menu = new Map(menuReleases(releases, now).map((m) => [m.releaseId, m]))
     const all = new Map(releases.map((r) => [r._id.replace('_.releases.', ''), r]))
-    // The cube passes the short id (rWinterGifts). Releases the mock does not know get no detail: the cube then shows
-    // core's own type for them.
+    // The cube passes the short id (rWinterGifts). A release the mock does not know is an old-model release, and old
+    // releases read as Bundle (LEGACY_KIND); with no detail, the cube shows its own date line for it.
     return (id: string) => {
       const short = id.replace('_.releases.', '')
       const r = all.get(short)
-      if (!r) return undefined
+      if (!r) return {group: KIND_WORDS.bundle.label}
       const m = menu.get(short)
       return {
         group: KIND_WORDS[r.metadata.releaseKind].label,
