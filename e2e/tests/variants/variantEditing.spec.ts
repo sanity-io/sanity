@@ -489,6 +489,13 @@ test.describe('Variants editing', () => {
 
     await openBook(page, documentId)
     const dialog = await requestVariantVersionsDeletion(page, variant)
+
+    // The confirmation names what goes: the variant's draft and its published version, each
+    // previewed with the variant's own content
+    await expect(dialog).toContainText(`${variant.title} · Draft`)
+    await expect(dialog).toContainText(`${variant.title} · Published`)
+    await expect(dialog).toContainText(variantTitle)
+    await expect(dialog).not.toContainText(defaultTitle)
     await dialog.getByTestId('confirm-button').click()
 
     await expect(dialog).toBeHidden()
@@ -501,29 +508,5 @@ test.describe('Variants editing', () => {
       draft: defaultTitle,
       published: undefined,
     })
-  })
-
-  test('names the variant versions it deletes in the confirmation', async ({
-    page,
-    variantsSeed,
-  }) => {
-    test.fail(
-      true,
-      "The confirmation previews a variant version with Default's content, and labels it with its opaque scope id instead of its variant and bundle",
-    )
-    const {variant, documentId, variantTitle} = await seedBookInVariant(variantsSeed)
-    await variantsSeed.variantVersion({
-      documentId,
-      variant,
-      bundle: 'published',
-      title: variantTitle,
-    })
-
-    await openBook(page, documentId)
-    const dialog = await requestVariantVersionsDeletion(page, variant)
-
-    // The variant's own content, and which variant and bundle each version is
-    await expect(dialog).toContainText(variantTitle)
-    await expect(dialog).toContainText(variant.title)
   })
 })
