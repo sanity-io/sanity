@@ -3,7 +3,7 @@ import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {type Path} from '@sanity/types'
 import {type Theme} from '@sanity/ui'
 import {toString as pathToString} from '@sanity/util/paths'
-import {useCallback, useMemo} from 'react'
+import {useMemo} from 'react'
 import {css, styled} from 'styled-components'
 
 import {type BlockDecoratorProps} from '../../../types/blockProps'
@@ -50,18 +50,7 @@ export function Decorator(props: DecoratorProps) {
     editor.getSnapshot().context.value,
     path,
   ).decorators.find((type) => type.value === decorator)
-  const tag = TEXT_DECORATOR_TAGS[decorator]
   const CustomComponent = sanitySchemaType?.component
-  const DefaultComponent = useCallback(
-    (defaultComponentProps: BlockDecoratorProps) => {
-      return (
-        <Root as={tag} data-mark={decorator}>
-          {defaultComponentProps.children}
-        </Root>
-      )
-    },
-    [tag, decorator],
-  )
   return useMemo(() => {
     if (!sanitySchemaType) {
       // The value predates a schema change (for example a decorator that was
@@ -74,7 +63,7 @@ export function Decorator(props: DecoratorProps) {
     }
     const componentProps = {
       focused,
-      renderDefault: DefaultComponent,
+      renderDefault: renderDefaultDecorator,
       schemaType: sanitySchemaType,
       selected,
       title: sanitySchemaType.title,
@@ -83,12 +72,10 @@ export function Decorator(props: DecoratorProps) {
     return CustomComponent ? (
       <CustomComponent {...componentProps}>{children}</CustomComponent>
     ) : (
-      // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
-      <DefaultComponent {...componentProps}>{children}</DefaultComponent>
+      renderDefaultDecorator({...componentProps, children})
     )
   }, [
     CustomComponent,
-    DefaultComponent,
     children,
     focused,
     path,
@@ -97,4 +84,16 @@ export function Decorator(props: DecoratorProps) {
     selected,
     decorator,
   ])
+}
+
+/**
+ * `renderDefault` for custom decorator components, which call it as a plain function: it must not
+ * call hooks, and a component name would make the React Compiler add one.
+ */
+function renderDefaultDecorator(props: BlockDecoratorProps) {
+  return (
+    <Root as={TEXT_DECORATOR_TAGS[props.value]} data-mark={props.value}>
+      {props.children}
+    </Root>
+  )
 }

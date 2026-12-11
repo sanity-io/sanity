@@ -264,7 +264,7 @@ export function TextBlock(props: TextBlockProps) {
       readOnly: Boolean(readOnly),
       renderAnnotation,
       renderBlock,
-      renderDefault: DefaultComponent,
+      renderDefault: renderDefaultTextBlock,
       renderField,
       renderInput,
       renderInlineBlock,
@@ -406,6 +406,14 @@ export function TextBlock(props: TextBlockProps) {
   )
 }
 
-export const DefaultComponent = (props: BlockProps) => {
+export function DefaultComponent(props: BlockProps) {
+  return renderDefaultTextBlock(props)
+}
+
+/**
+ * `renderDefault` for `renderBlock` callbacks, which call it as a plain function: it must not call
+ * hooks, and a component name would make the React Compiler add one.
+ */
+function renderDefaultTextBlock(props: BlockProps) {
   return <>{props.children}</>
 }

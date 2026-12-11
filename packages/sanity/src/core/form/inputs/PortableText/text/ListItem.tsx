@@ -3,8 +3,12 @@ import {useMemo} from 'react'
 
 import {type BlockListItemProps} from '../../../types/blockProps'
 
-const DefaultComponent = (dProps: BlockListItemProps) => {
-  return <>{dProps.children}</>
+/**
+ * `renderDefault` for custom list item components, which call it as a plain function: it must not
+ * call hooks, and a component name would make the React Compiler add one.
+ */
+function renderDefaultListItem(props: BlockListItemProps) {
+  return <>{props.children}</>
 }
 
 type ListItemProps = Pick<BlockListItemProps, 'block' | 'children' | 'focused' | 'selected'> & {
@@ -29,7 +33,7 @@ export const ListItem = (props: ListItemProps) => {
       block,
       focused,
       level: block.level ?? 1,
-      renderDefault: DefaultComponent,
+      renderDefault: renderDefaultListItem,
       schemaType: sanitySchemaType,
       selected,
       title,
@@ -38,7 +42,7 @@ export const ListItem = (props: ListItemProps) => {
     return CustomComponent ? (
       <CustomComponent {...componentProps}>{children}</CustomComponent>
     ) : (
-      <DefaultComponent {...componentProps}>{children}</DefaultComponent>
+      renderDefaultListItem({...componentProps, children})
     )
   }, [block, children, focused, sanitySchemaType, selected])
 }

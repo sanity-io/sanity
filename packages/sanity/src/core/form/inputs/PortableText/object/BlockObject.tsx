@@ -242,6 +242,13 @@ export function BlockObject(props: BlockObjectProps) {
   const nodePath = memberItem?.node.path || EMPTY_ARRAY
   const referenceElement = divElement
 
+  const {t} = useTranslation()
+  const ariaLabel = t('inputs.portable-text.block.aria-label')
+  const renderDefault = useCallback(
+    (defaultProps: BlockProps) => renderDefaultBlockObject(defaultProps, ariaLabel),
+    [ariaLabel],
+  )
+
   const componentProps = useMemo(
     () => ({
       __unstable_floatingBoundary: floatingBoundary,
@@ -262,7 +269,7 @@ export function BlockObject(props: BlockObjectProps) {
       readOnly: Boolean(readOnly),
       renderAnnotation,
       renderBlock,
-      renderDefault: DefaultBlockObjectComponent,
+      renderDefault,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -292,6 +299,7 @@ export function BlockObject(props: BlockObjectProps) {
       readOnly,
       renderAnnotation,
       renderBlock,
+      renderDefault,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -377,7 +385,16 @@ function RenderBlock(
   return renderBlock(componentProps)
 }
 
-export const DefaultBlockObjectComponent = (props: BlockProps) => {
+export function DefaultBlockObjectComponent(props: BlockProps): React.JSX.Element {
+  const {t} = useTranslation()
+  return renderDefaultBlockObject(props, t('inputs.portable-text.block.aria-label'))
+}
+
+/**
+ * `renderDefault` for `renderBlock` callbacks, which call it as a plain function: it must not call
+ * hooks, and a component name would make the React Compiler add one.
+ */
+function renderDefaultBlockObject(props: BlockProps, ariaLabel: string): React.JSX.Element {
   const {
     __unstable_floatingBoundary,
     __unstable_referenceBoundary,
@@ -399,7 +416,6 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
     validation,
   } = props
 
-  const {t} = useTranslation()
   const isImagePreview = isImage(value)
   const hasError = validation.filter((v) => v.level === 'error').length > 0
   const hasWarning = validation.filter((v) => v.level === 'warning').length > 0
@@ -410,19 +426,16 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
   const uploadProgress =
     typeof uploadState?.progress === 'number' ? uploadState?.progress : undefined
 
-  const handleDoubleClickToOpen = useCallback(
-    (e: MouseEvent) => {
-      e.preventDefault()
-      e.stopPropagation()
-      onOpen()
-    },
-    [onOpen],
-  )
+  const handleDoubleClickToOpen = (e: MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    onOpen()
+  }
 
   return (
     <>
       <Root
-        aria-label={t('inputs.portable-text.block.aria-label')}
+        aria-label={ariaLabel}
         data-focused={focused ? '' : undefined}
         data-image-preview={isImagePreview ? '' : undefined}
         data-invalid={hasError ? '' : undefined}

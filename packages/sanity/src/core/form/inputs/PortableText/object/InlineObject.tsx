@@ -130,6 +130,13 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
   const nodePath = memberItem?.node.path || EMPTY_ARRAY
   const referenceElement = divElement
 
+  const {t} = useTranslation()
+  const ariaLabel = t('inputs.portable-text.inline-block.aria-label')
+  const renderDefault = useCallback(
+    (defaultProps: BlockProps) => renderDefaultInlineObject(defaultProps, ariaLabel),
+    [ariaLabel],
+  )
+
   const presence = useChildPresence(path, true)
   const rootPresence = useMemo(
     () => presence.filter((p) => isEqual(p.path, path)),
@@ -157,7 +164,7 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
       readOnly: Boolean(readOnly),
       renderAnnotation,
       renderBlock,
-      renderDefault: DefaultInlineObjectComponent,
+      renderDefault,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -186,6 +193,7 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
       referenceElement,
       renderAnnotation,
       renderBlock,
+      renderDefault,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -247,7 +255,16 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
   )
 }
 
-export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Element => {
+export function DefaultInlineObjectComponent(props: BlockProps): React.JSX.Element {
+  const {t} = useTranslation()
+  return renderDefaultInlineObject(props, t('inputs.portable-text.inline-block.aria-label'))
+}
+
+/**
+ * `renderDefault` for `renderInlineBlock` callbacks, which call it as a plain function: it must not
+ * call hooks, and a component name would make the React Compiler add one.
+ */
+function renderDefaultInlineObject(props: BlockProps, ariaLabel: string): React.JSX.Element {
   const {
     __unstable_floatingBoundary: floatingBoundary,
     __unstable_referenceBoundary: referenceBoundary,
@@ -268,31 +285,17 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
     validation,
     value,
   } = props
-  const {t} = useTranslation()
   const hasMarkers = markers.length > 0
   const popoverTitle = schemaType?.title || schemaType.name
   const hasError = validation.filter((v) => v.level === 'error').length > 0
   const hasWarning = validation.filter((v) => v.level === 'warning').length > 0
 
-  const tone = useMemo(() => {
-    if (hasError) {
-      return 'critical'
-    }
-
-    if (hasWarning) {
-      return 'caution'
-    }
-
-    if (selected || focused) {
-      return 'primary'
-    }
-    return undefined
-  }, [focused, hasError, hasWarning, selected])
+  const tone = inlineObjectTone({focused, hasError, hasWarning, selected})
 
   return (
     <>
       <Root
-        aria-label={t('inputs.portable-text.inline-block.aria-label')}
+        aria-label={ariaLabel}
         data-focused={focused || undefined}
         data-invalid={hasError || undefined}
         data-markers={hasMarkers || undefined}
@@ -342,4 +345,22 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
       )}
     </>
   )
+}
+
+function inlineObjectTone(state: {
+  focused: boolean
+  hasError: boolean
+  hasWarning: boolean
+  selected: boolean
+}) {
+  if (state.hasError) {
+    return 'critical'
+  }
+  if (state.hasWarning) {
+    return 'caution'
+  }
+  if (state.selected || state.focused) {
+    return 'primary'
+  }
+  return undefined
 }

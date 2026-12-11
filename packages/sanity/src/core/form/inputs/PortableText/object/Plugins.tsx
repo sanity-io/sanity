@@ -6,7 +6,7 @@ import {OneLinePlugin} from '@portabletext/plugin-one-line'
 import {PasteLinkPlugin} from '@portabletext/plugin-paste-link'
 import {createDecoratorGuard, TypographyPlugin} from '@portabletext/plugin-typography'
 import {type ArraySchemaType, type PortableTextBlock} from '@sanity/types'
-import {type ComponentType, useMemo} from 'react'
+import {type ComponentType, useCallback, useMemo} from 'react'
 
 import {useMiddlewareComponents} from '../../../../config/components/useMiddlewareComponents'
 import {pickPortableTextEditorPluginsComponent} from '../../../form-components-hooks/picks'
@@ -85,6 +85,17 @@ export const PortableTextEditorPlugins = (props: {
     [schemaTypes.block.options?.unstable_whitespaceOnPasteMode],
   )
 
+  const RenderPlugins = useMiddlewareComponents({
+    defaultComponent: DefaultPortableTextEditorPlugins,
+    pick: pickPortableTextEditorPluginsComponent,
+  })
+  // A custom plugins component calls `renderDefault` as a plain function, so the middleware chain
+  // is resolved here and `renderDefault` only returns its element.
+  const renderDefault = useCallback(
+    (defaultProps: PortableTextPluginsProps) => <RenderPlugins {...defaultProps} />,
+    [RenderPlugins],
+  )
+
   const componentProps = useMemo(
     (): PortableTextPluginsProps => ({
       plugins: {
@@ -103,9 +114,9 @@ export const PortableTextEditorPlugins = (props: {
         },
         table: {},
       },
-      renderDefault: RenderDefault,
+      renderDefault,
     }),
-    [],
+    [renderDefault],
   )
 
   const CustomComponent = props.schemaType.components?.portableText?.plugins as
@@ -128,11 +139,7 @@ export const PortableTextEditorPlugins = (props: {
           />
         </>
       )}
-      {CustomComponent ? (
-        <CustomComponent {...componentProps} />
-      ) : (
-        <RenderDefault {...componentProps} />
-      )}
+      {CustomComponent ? <CustomComponent {...componentProps} /> : renderDefault(componentProps)}
     </>
   )
 }
@@ -205,13 +212,4 @@ function DefaultTypographyPlugin(props: PortableTextPluginsProps['plugins']['typ
   }
 
   return <TypographyPlugin {...typographyPluginProps} />
-}
-
-const RenderDefault = (props: Omit<PortableTextPluginsProps, 'renderDefault'>) => {
-  const RenderPlugins = useMiddlewareComponents({
-    defaultComponent: DefaultPortableTextEditorPlugins,
-    pick: pickPortableTextEditorPluginsComponent,
-  })
-  // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
-  return <RenderPlugins {...props} />
 }
