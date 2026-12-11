@@ -11,6 +11,7 @@ import {useCallback, useMemo, useState} from 'react'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {createRenderCallback} from '../../../../util/createRenderCallback'
 import {EMPTY_ARRAY} from '../../../../util/empty'
 import {useChildPresence} from '../../../studio/contexts/Presence'
 import {type RenderCustomMarkers} from '../../../types/_transitional'
@@ -157,7 +158,7 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
       readOnly: Boolean(readOnly),
       renderAnnotation,
       renderBlock,
-      renderDefault: DefaultInlineObjectComponent,
+      renderDefault: renderDefaultInlineObject,
       renderField,
       renderInlineBlock,
       renderInput,
@@ -343,3 +344,5 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
     </>
   )
 }
+
+const renderDefaultInlineObject = createRenderCallback(DefaultInlineObjectComponent)
