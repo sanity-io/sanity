@@ -1,10 +1,11 @@
 import {type PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
 import {useMemo} from 'react'
 
+import {composeComponents} from '../../../../config/components/composeComponents'
 import {type BlockListItemProps} from '../../../types/blockProps'
 
-const DefaultComponent = (dProps: BlockListItemProps) => {
-  return <>{dProps.children}</>
+function DefaultListItem(props: BlockListItemProps) {
+  return <>{props.children}</>
 }
 
 type ListItemProps = Pick<BlockListItemProps, 'block' | 'children' | 'focused' | 'selected'> & {
@@ -25,20 +26,15 @@ export const ListItem = (props: ListItemProps) => {
       return <>{children}</>
     }
     const {title, value, component: CustomComponent} = sanitySchemaType
-    const componentProps = {
+    return composeComponents(DefaultListItem, [CustomComponent])({
       block,
+      children,
       focused,
       level: block.level ?? 1,
-      renderDefault: DefaultComponent,
       schemaType: sanitySchemaType,
       selected,
       title,
       value,
-    }
-    return CustomComponent ? (
-      <CustomComponent {...componentProps}>{children}</CustomComponent>
-    ) : (
-      <DefaultComponent {...componentProps}>{children}</DefaultComponent>
-    )
+    })
   }, [block, children, focused, sanitySchemaType, selected])
 }

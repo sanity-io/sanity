@@ -6,6 +6,7 @@ import {Text, Flex, Box, type PaddingProps} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'
+import {createRenderDefault} from '../../../../config/components/composeComponents'
 import {pathToString} from '../../../../field/paths/helpers'
 import {EMPTY_ARRAY} from '../../../../util/empty'
 import {FormNodeDivergenceDetail} from '../../../components/FormNodeDivergenceDetail'
@@ -264,7 +265,7 @@ export function TextBlock(props: TextBlockProps) {
       readOnly: Boolean(readOnly),
       renderAnnotation,
       renderBlock,
-      renderDefault: DefaultComponent,
+      renderDefault: createRenderDefault(DefaultComponent),
       renderField,
       renderInput,
       renderInlineBlock,

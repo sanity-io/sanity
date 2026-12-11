@@ -1,6 +1,7 @@
 import {type PortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
-import {useCallback, useMemo} from 'react'
+import {useMemo} from 'react'
 
+import {composeComponents} from '../../../../config/components/composeComponents'
 import {type BlockStyleProps} from '../../../types/blockProps'
 import {Normal as FallbackComponent, TEXT_STYLES, TextContainer} from './textStyles'
 
@@ -14,26 +15,6 @@ type StyleProps = Pick<BlockStyleProps, 'block' | 'children' | 'focused' | 'sele
 
 export const Style = (props: StyleProps) => {
   const {block, focused, children, sanitySchemaType, selected} = props
-  const DefaultComponentWithFallback = useMemo(
-    () =>
-      (block.style && TEXT_STYLES[block.style] ? TEXT_STYLES[block.style] : TEXT_STYLES[0]) ||
-      FallbackComponent,
-    [block.style],
-  )
-
-  const DefaultComponent = useCallback(
-    (defaultComponentProps: BlockStyleProps) => {
-      return (
-        <DefaultComponentWithFallback>
-          <TextContainer data-testid={`text-style--${block.style}`}>
-            {defaultComponentProps.children}
-          </TextContainer>
-        </DefaultComponentWithFallback>
-      )
-    },
-    [DefaultComponentWithFallback, block.style],
-  )
-
   return useMemo(() => {
     if (!sanitySchemaType) {
       // The value predates a schema change (for example a style that was
@@ -44,22 +25,25 @@ export const Style = (props: StyleProps) => {
         </FallbackComponent>
       )
     }
-    const CustomComponent = sanitySchemaType.component
-    const {title, value} = sanitySchemaType
-    const componentProps = {
+    const {component: CustomComponent, title, value} = sanitySchemaType
+    return composeComponents(DefaultStyle, [CustomComponent])({
       block,
+      children,
       focused,
-      renderDefault: DefaultComponent,
       schemaType: sanitySchemaType,
       selected,
       title,
       value,
-    }
-    return CustomComponent ? (
-      <CustomComponent {...componentProps}>{children}</CustomComponent>
-    ) : (
-      // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
-      <DefaultComponent {...componentProps}>{children}</DefaultComponent>
-    )
-  }, [DefaultComponent, block, children, focused, sanitySchemaType, selected])
+    })
+  }, [block, children, focused, sanitySchemaType, selected])
+}
+
+function DefaultStyle(props: BlockStyleProps) {
+  const {block, children} = props
+  const StyleComponent = (block.style && TEXT_STYLES[block.style]) || FallbackComponent
+  return (
+    <StyleComponent>
+      <TextContainer data-testid={`text-style--${block.style}`}>{children}</TextContainer>
+    </StyleComponent>
+  )
 }

@@ -4,6 +4,7 @@ import {isEqual} from '@sanity/util/paths'
 import {type ComponentType, useCallback, useEffect, useMemo, useState} from 'react'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {composeComponents} from '../../../../config/components/composeComponents'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
@@ -159,7 +160,7 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
   const referenceElement = spanElement
 
   const componentProps = useMemo(
-    (): BlockAnnotationProps => ({
+    (): Omit<BlockAnnotationProps, 'renderDefault'> => ({
       __unstable_floatingBoundary: floatingBoundary,
       __unstable_referenceBoundary: referenceBoundary,
       __unstable_referenceElement: referenceElement,
@@ -187,7 +188,6 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
       renderInput,
       renderPreview,
       renderItem,
-      renderDefault: DefaultAnnotationComponent,
       schemaType,
       selected,
       textElement: markersToolTip || text,
@@ -245,11 +245,7 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
   return useMemo(
     () => (
       <span ref={setRef} style={debugRender()}>
-        {CustomComponent ? (
-          <CustomComponent {...componentProps} />
-        ) : (
-          <DefaultAnnotationComponent {...componentProps} />
-        )}
+        {composeComponents(DefaultAnnotationComponent, [CustomComponent])(componentProps)}
       </span>
     ),
     [CustomComponent, componentProps, setRef],

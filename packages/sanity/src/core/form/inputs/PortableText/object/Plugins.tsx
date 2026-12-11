@@ -8,6 +8,7 @@ import {createDecoratorGuard, TypographyPlugin} from '@portabletext/plugin-typog
 import {type ArraySchemaType, type PortableTextBlock} from '@sanity/types'
 import {type ComponentType, useMemo} from 'react'
 
+import {composeComponents} from '../../../../config/components/composeComponents'
 import {useMiddlewareComponents} from '../../../../config/components/useMiddlewareComponents'
 import {pickPortableTextEditorPluginsComponent} from '../../../form-components-hooks/picks'
 import {type MarkdownConfig, type PortableTextPluginsProps} from '../../../types/blockProps'
@@ -86,7 +87,7 @@ export const PortableTextEditorPlugins = (props: {
   )
 
   const componentProps = useMemo(
-    (): PortableTextPluginsProps => ({
+    (): Omit<PortableTextPluginsProps, 'renderDefault'> => ({
       plugins: {
         markdown: {
           // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -103,7 +104,6 @@ export const PortableTextEditorPlugins = (props: {
         },
         table: {},
       },
-      renderDefault: RenderDefault,
     }),
     [],
   )
@@ -128,11 +128,7 @@ export const PortableTextEditorPlugins = (props: {
           />
         </>
       )}
-      {CustomComponent ? (
-        <CustomComponent {...componentProps} />
-      ) : (
-        <RenderDefault {...componentProps} />
-      )}
+      {composeComponents(ConfiguredPortableTextEditorPlugins, [CustomComponent])(componentProps)}
     </>
   )
 }
@@ -207,7 +203,9 @@ function DefaultTypographyPlugin(props: PortableTextPluginsProps['plugins']['typ
   return <TypographyPlugin {...typographyPluginProps} />
 }
 
-const RenderDefault = (props: Omit<PortableTextPluginsProps, 'renderDefault'>) => {
+function ConfiguredPortableTextEditorPlugins(
+  props: Omit<PortableTextPluginsProps, 'renderDefault'>,
+) {
   const RenderPlugins = useMiddlewareComponents({
     defaultComponent: DefaultPortableTextEditorPlugins,
     pick: pickPortableTextEditorPluginsComponent,
