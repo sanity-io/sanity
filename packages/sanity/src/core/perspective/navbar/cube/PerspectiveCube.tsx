@@ -234,6 +234,18 @@ export function CubeControl({scope}: {scope: CubeScope}) {
   const [view, setView] = useState<View>({kind: 'main'})
   const [query, setQuery] = useState('')
   const valueDetails = useCubeValueDetails()
+  // A plugin can hide definition rows (the releases plugin hides the campaign definitions it owns). A column with no
+  // visible value left is not drawn.
+  const visibleColumns = useMemo(
+    () =>
+      columns
+        .map((c) => ({
+          ...c,
+          definitions: c.definitions.filter((d) => !valueDetails?.(d._id)?.hidden),
+        }))
+        .filter((c) => c.definitions.length > 0),
+    [columns, valueDetails],
+  )
   const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null)
   const [presets, setPresets] = useState<Preset[]>(() => readPresets(workspace.name))
   const counts = useDocumentCounts(open)
@@ -415,7 +427,7 @@ export function CubeControl({scope}: {scope: CubeScope}) {
           />
         )),
       ...menuReleases.filter((r) => matches(r.title)).map(releaseRow),
-      ...columns.flatMap((c) =>
+      ...visibleColumns.flatMap((c) =>
         c.definitions
           .filter((d) => matches(titleOf(d)) || matches(c.label))
           .map((d) => valueRow(c.key, d)),
@@ -455,7 +467,7 @@ export function CubeControl({scope}: {scope: CubeScope}) {
       </>
     )
   } else if (view.kind === 'dimension') {
-    const column = columns.find((c) => c.key === view.key)
+    const column = visibleColumns.find((c) => c.key === view.key)
     body = column ? (
       <>
         <MenuItem icon={ArrowLeftIcon} onClick={() => setView({kind: 'main'})} text={WORDS.back} />
@@ -559,7 +571,7 @@ export function CubeControl({scope}: {scope: CubeScope}) {
           onClick={() => setView({kind: 'release'})}
           text={WORDS.release}
         />
-        {columns.map((c) => (
+        {visibleColumns.map((c) => (
           <MenuItem
             key={c.key}
             data-cube-row={c.key}

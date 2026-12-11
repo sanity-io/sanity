@@ -7,9 +7,16 @@ import {useMemo} from 'react'
 import {type LayoutProps} from 'sanity'
 import {CubeValueDetailsProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
-import {KIND_WORDS, menuReleases, STATE_WORDS} from '../_mock-lake/releases/contract'
+import {
+  campaignDefinitionId,
+  KIND_WORDS,
+  menuReleases,
+  STATE_WORDS,
+} from '../_mock-lake/releases/contract'
 import {type Workspace} from '../_mock-lake/releases/fixtures'
 import {useReleases} from './useReleases'
+
+const VARIANT_PREFIX = '_.variants.'
 
 export default function ReleasesLayout(props: LayoutProps & {workspace: Workspace}) {
   const {workspace, ...layoutProps} = props
@@ -20,6 +27,13 @@ export default function ReleasesLayout(props: LayoutProps & {workspace: Workspac
     // The cube passes the short id (rWinterGifts). A release the mock does not know is an old-model release, and old
     // releases read as Bundle (LEGACY_KIND); with no detail, the cube shows its own date line for it.
     return (id: string) => {
+      // Definition rows: answer only the campaign definitions this plugin owns (FUSE B, hidden). Every other definition
+      // id is left to the next provider, so the localization plugin's coverage text still shows on locale rows.
+      if (id.startsWith(VARIANT_PREFIX)) {
+        return id.slice(VARIANT_PREFIX.length).startsWith(campaignDefinitionId(''))
+          ? {hidden: true}
+          : undefined
+      }
       const short = id.replace('_.releases.', '')
       const r = all.get(short)
       if (!r) return {group: KIND_WORDS.bundle.label}

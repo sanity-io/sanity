@@ -1,18 +1,17 @@
-// P-T3 · Campaigns (Personalization › Work). FUSE (Faheem, 11 Dec, F1–F4): a campaign is a release of type Campaign or
-// Recurring campaign. It holds its own versions and a schedule (who sees it, and when); when it ends it steps back and
-// keeps its versions. This view is the Releases list filtered to campaigns. It keeps no clock of its own.
+// P-T3 · Campaigns (Personalization › Work). FUSE (Faheem, 11 Dec, F1–F4, option B): a campaign is a release of type
+// Campaign. It holds no content: it points at its versions (lanes keyed by its slug) and has a schedule (who sees them,
+// and when). When it ends it steps back and the versions stay. This view is the Releases list filtered to campaigns. It
+// keeps no clock of its own.
 import {Badge, Button, Text} from '@sanity/ui'
 import {useSyncExternalStore} from 'react'
 
 import {
   isCampaign,
-  lanesOf,
   KIND_WORDS,
   type Release,
   type ReleaseState,
   scheduleOf,
   STATE_WORDS,
-  versionTitle,
   windowOf,
 } from '../../_mock-lake/releases/contract'
 import {type Workspace} from '../../_mock-lake/releases/fixtures'
@@ -26,6 +25,7 @@ import {
 } from '../../_mock-lake/releases/mockLake'
 import {useOpenInTool} from '../../shell/ToolShell'
 import {Callout, type Column, ToneText, ToolPage, ToolTable, TwoLine} from '../../shell/ui'
+import {campaignChangeSet} from '../campaignChangeSet'
 import {gapSentence, type LocaleGap, localeGaps} from '../localeReach'
 
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
@@ -62,9 +62,11 @@ const STATE_TONE: Partial<Record<ReleaseState, 'positive' | 'primary' | 'caution
 
 interface CampaignRow {
   release: Release
-  /** Versions this campaign holds, by title, e.g. "de-DE · Loyal customers". */
+  /** Versions this campaign points at, by who they reach, e.g. "de-DE · Loyal customers". */
   versions: string[]
   pages: number
+  /** Release diff proposal: "Changes 4 pages for Loyal customers in 3 locales". */
+  summary: string
   /** S-T2 R1: readers whose page has their own locale version miss this campaign. */
   gaps: LocaleGap[]
 }
@@ -75,15 +77,15 @@ function campaignRows(workspace: Workspace): CampaignRow[] {
   return listReleases(workspace)
     .filter(isCampaign)
     .map((release) => {
-      // FUSE B: a campaign's versions are its lanes, keyed by its slug.
-      const held = lanesOf(release, index)
+      // FUSE B: a campaign's versions are its lanes, keyed by its slug. The change set compares each with Default.
+      const set = campaignChangeSet(release, index, all)
+      const lanes = new Set(set.changes.map((c) => `${c.group}:${c.lane}`))
       return {
         release,
-        versions: [
-          ...new Set(held.map((e) => (e.definitions.length ? versionTitle(e, all) : 'Default'))),
-        ].toSorted(),
-        pages: new Set(held.map((e) => e.group)).size,
-        gaps: localeGaps(index, (e) => held.includes(e)),
+        versions: [...new Set(set.changes.map((c) => c.reaches))].toSorted(),
+        pages: set.pages,
+        summary: set.summary,
+        gaps: localeGaps(index, (e) => lanes.has(`${e.group}:${e.lane}`)),
       }
     })
     .toSorted(
@@ -111,7 +113,7 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
   return (
     <ToolPage
       title="Campaigns"
-      subtitle="A campaign is a release that shows its versions during its window, then steps back. It stays listed after it ends."
+      subtitle="A campaign is a release that serves its versions during its window, then steps back. The versions stay, and it stays listed after it ends."
       note={`P-T3 · campaign releases from the releases mock · prototype clock ${formatDate(clock)}`}
     >
       <ToolTable
@@ -133,8 +135,8 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
                     KIND_WORDS[release.metadata.releaseKind].label,
                     release.metadata.slug,
                     row.versions.length > 0
-                      ? `holds ${row.versions.join(', ')}`
-                      : 'holds no versions',
+                      ? `versions: ${row.versions.join(', ')}`
+                      : 'no versions yet',
                   ]
                     .filter(Boolean)
                     .join(' · ')}
@@ -177,6 +179,7 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
               return (
                 <TwoLine
                   title={String(row.pages)}
+                  subtitle={row.pages > 0 ? row.summary : undefined}
                   extra={
                     row.pages === 0 && (release.state === 'live' || release.state === 'armed') ? (
                       <ToneText tone="caution">Empty</ToneText>
@@ -191,6 +194,7 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
                   fontSize={1}
                   padding={3}
                   text="Open release"
+                  // Release diff proposal: becomes "Open changes" (the Changes tab) when Seven's stage 1 lands.
                   onClick={() => openInTool('releases-new', 'detail', release._id.split('.').pop())}
                 />
               )
@@ -198,9 +202,9 @@ export function CampaignsView({workspace}: {workspace: Workspace}) {
         }}
       />
       <Callout title="A campaign is a release type">
-        It holds its versions and a schedule: who sees it, and when. When it ends it steps back and
-        keeps its versions, so a recurring campaign can run again. A live campaign wins for the
-        readers in its scope.
+        It holds no content. It points at its versions and has a schedule: who sees them, and when.
+        When it ends it steps back and the versions stay, so a campaign that runs every year can run
+        again. A live campaign wins for the readers in its scope.
       </Callout>
     </ToolPage>
   )

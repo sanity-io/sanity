@@ -18,6 +18,11 @@ export interface CubeValueDetail {
    * listed first, with no heading.
    */
   group?: string
+  /**
+   * Definition rows only: the value is not listed in the cube, for example a definition a release owns. A column with
+   * no visible value is not drawn.
+   */
+  hidden?: boolean
 }
 
 /**
