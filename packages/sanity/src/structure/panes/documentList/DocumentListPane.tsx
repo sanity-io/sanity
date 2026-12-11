@@ -13,10 +13,12 @@ import {useSchema} from '../../../core/hooks/useSchema'
 import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
 import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
 import {useActiveReleases} from '../../../core/releases/store/useActiveReleases'
+import {useWorkspace} from '../../../core/studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {EMPTY_ARRAY} from '../../../core/util/empty'
 import {useShallowUnique} from '../../../core/util/useShallowUnique'
 import {useUnique} from '../../../core/util/useUnique'
+import {decodeVariantIdFromRoute} from '../../../core/variants/tool/util'
 import {usePane} from '../../components/pane/usePane'
 import {structureLocaleNamespace} from '../../i18n'
 import {type BaseStructureToolPaneProps} from '../types'
@@ -37,6 +39,8 @@ import {useDocumentList} from './useDocumentList'
  * @internal
  */
 export type DocumentListPaneProps = BaseStructureToolPaneProps<'documentList'> & {
+  /** Group by variant is on: with a variant selected, the list splits (see `useVariantSplit`). */
+  groupByVariant?: boolean
   sortOrder?: SortOrder
   layout?: GeneralPreviewLayoutKey
 }
@@ -88,11 +92,27 @@ const DelayedSubtleSpinnerIcon = styled(SizedSpinnerIcon)`
  */
 
 export const DocumentListPane = memo(function DocumentListPane(props: DocumentListPaneProps) {
-  const {childItemId, isActive, pane, paneKey, sortOrder: sortOrderRaw, layout} = props
+  const {
+    childItemId,
+    groupByVariant,
+    isActive,
+    pane,
+    paneKey,
+    sortOrder: sortOrderRaw,
+    layout,
+  } = props
   const schema = useSchema()
   const releases = useActiveReleases()
   const {perspectiveStack, selectedVariantNames} = usePerspective()
   const selectedVariantName = getDefaultVariant(selectedVariantNames)
+  // With Group by variant on and a variant selected, the list splits into the documents that have
+  // a version for it and the ones that show Default (see `useVariantSplit`)
+  const variantsEnabled = useWorkspace().beta?.variants?.enabled === true
+  const splitVariantDocumentId =
+    variantsEnabled && groupByVariant && selectedVariantName
+      ? decodeVariantIdFromRoute(selectedVariantName)
+      : undefined
+
   const {displayOptions, options} = pane
   const {apiVersion, filter} = options
   const params = useShallowUnique(options.params || EMPTY_RECORD)
@@ -323,6 +343,7 @@ export const DocumentListPane = memo(function DocumentListPane(props: DocumentLi
         isRetrying={isRetrying}
         isConnected={connected}
         items={orderedItems}
+        splitVariantDocumentId={splitVariantDocumentId}
         layout={layout}
         muted={loadingVariant === 'subtle'}
         loadingVariant={loadingVariant}

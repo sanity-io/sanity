@@ -769,6 +769,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'menu-item-groups.actions-group': 'Actions',
   /** The menu item group title to use for the Layout menu items */
   'menu-item-groups.layout-group': 'Layout',
+  /** Menu item group title, for the grouping of a document list's items (variants beta) */
+  'menu-item-groups.grouping-group': 'Group',
   /** The menu item group title to use for the Sort menu items */
   'menu-item-groups.sorting-group': 'Sort',
 
@@ -777,6 +779,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The menu item title to use the detailed view */
   'menu-items.layout.detailed-view': 'Detailed view',
   /** The menu item title that restores the structure-configured default layout */
+  /** Menu item that groups a document list by whether each document has a version for the selected variant */
+  'menu-items.group-by-variant': 'Group by variant',
   'menu-items.layout.restore-default': 'Default view',
   /** Tooltip shown when the restore-default layout item is disabled (default already in use) */
   'menu-items.layout.restore-default.disabled-reason': 'Already using the default view',
@@ -841,6 +845,10 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Retrying…',
   'panes.document-list-pane.error.will-retry-automatically_other': 'Retrying… (#{{count}}).',
+  /** Heading over the documents in the list that have a version for the selected variant */
+  'panes.document-list-pane.variant-split.with-variant': 'With this variant',
+  /** Heading over the documents in the list that have no version for the selected variant, and show their Default version */
+  'panes.document-list-pane.variant-split.without-variant': 'Without this variant',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': 'Displaying a maximum of {{limit}} documents',
   /** The text of the document list pane if no documents are found for a specified type */
