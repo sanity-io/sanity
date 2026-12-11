@@ -65,8 +65,6 @@ const CAMPAIGN_SLUGS: Record<string, {slug: string; title: string}> = {
   rHalloween: {slug: 'halloween', title: 'Halloween'},
   rWinterGifts: {slug: 'winter-gifts', title: 'Winter gifts'},
 }
-const campaignIn = (release: string | undefined) =>
-  release ? CAMPAIGN_SLUGS[release]?.slug : undefined
 
 /** FUSE B: the hidden campaign definitions, one per campaign release (Enterprise only). Never in a menu. */
 const CAMPAIGN_DEFINITIONS: VariantDefinition[] = Object.values(CAMPAIGN_SLUGS).map(
@@ -246,16 +244,13 @@ export function indexFor(ws: Workspace): LaneEntry[] {
     const state = matrix.laneStateOf(v)
     const rest = v.set.map((id) => d(id))
     const validation = state.validation === 'error' ? ('error' as const) : ('ok' as const)
-    // FUSE B: a matrix version put in a campaign release becomes that campaign's lane (its set plus `cmp-<slug>`).
-    const slug = campaignIn(state.release)
-    const entry = slug
-      ? lane(book, [...rest, d(campaignDefinitionId(slug))], {validation})
-      : lane(book, rest, {
-          hasPublished: state.hasPublished,
-          // An unpublished version inside a release has content prepared, so it counts as a draft here.
-          hasDraft: state.hasDraft || (state.release !== undefined && !state.hasPublished),
-          validation,
-        })
+    // FUSE B: the matrix puts campaign lanes in the set itself (`cmp-<slug>`), so no release maps to a campaign here.
+    const entry = lane(book, rest, {
+      hasPublished: state.hasPublished,
+      // An unpublished version inside a release has content prepared, so it counts as a draft here.
+      hasDraft: state.hasDraft || (state.release !== undefined && !state.hasPublished),
+      validation,
+    })
     const at = out.findIndex((e) => e.group === entry.group && e.lane === entry.lane)
     if (at === -1) out.push(entry)
     else out[at] = entry
@@ -567,12 +562,11 @@ function growthOnly(): Release[] {
 
 export function releasesFor(ws: Workspace): Release[] {
   const releases = ws === 'growth' ? growthOnly() : [...shared(), ...campaignsAndTests(ws)]
-  // Kim's matrix puts some versions inside a release (C1, C6, C9): they are explicit members, and part of the frozen
-  // snapshot when the release is already scheduled, so they never show as "joined after scheduling".
+  // Kim's matrix may put a version inside a release: it is an explicit member, and part of the frozen snapshot when the
+  // release is already scheduled, so it never shows as "joined after scheduling". Campaign lanes are not listed here:
+  // a campaign's members are its lanes (`lanesOf`).
   const inRelease = matrix.seededVersions(ws).flatMap((v) => {
     const state = matrix.laneStateOf(v)
-    // FUSE B: a campaign's members are its lanes (`lanesOf`), never listed by key.
-    if (campaignIn(state.release)) return []
     return state.release ? [{release: state.release, group: v.book, lane: keyOf(v.set)}] : []
   })
   const index = indexFor(ws)
