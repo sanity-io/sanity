@@ -12,10 +12,11 @@ import {useStructureToolSetting} from '../../../../useStructureToolSetting'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {VIEW_MODE_PARSED, VIEW_MODE_RAW, VIEW_MODES} from './constants'
-import {CopyValueLabel} from './CopyValueLabel'
-import {codeFontSizeVar, codeLineHeightVar, copyValueLayout} from './CopyValueLabel.css'
+import {FieldLinks} from './FieldLinks'
 import {isExpanded, maybeSelectAll, select, toggleExpanded} from './helpers'
 import {JSONInspectorWrapper} from './InspectInspector.styles'
+import {InspectLineLabel} from './InspectLineLabel'
+import {codeFontSizeVar, codeLineHeightVar, copyValueLayout} from './InspectLineLabel.css'
 import {Search} from './Search'
 
 const JSON_INSPECTOR_SEARCH_OPTIONS = {debounceTime: 200}
@@ -89,15 +90,17 @@ export function InspectInspector(props: DocumentInspectorProps) {
         {viewMode === VIEW_MODE_PARSED && (
           <JSONInspectorWrapper className={copyValueLayout} style={jsonInspectorStyle}>
             <InspectInspectorValueContext value={inspectedValue}>
-              <JsonInspector
-                data={inspectedValue}
-                interactiveLabel={CopyValueLabel}
-                isExpanded={isExpanded}
-                onClick={toggleExpanded}
-                search={Search}
-                searchOptions={JSON_INSPECTOR_SEARCH_OPTIONS}
-                filterOptions={JSON_INSPECTOR_FILTER_OPTIONS}
-              />
+              <FieldLinks>
+                <JsonInspector
+                  data={inspectedValue}
+                  interactiveLabel={InspectLineLabel}
+                  isExpanded={isExpanded}
+                  onClick={toggleExpanded}
+                  search={Search}
+                  searchOptions={JSON_INSPECTOR_SEARCH_OPTIONS}
+                  filterOptions={JSON_INSPECTOR_FILTER_OPTIONS}
+                />
+              </FieldLinks>
             </InspectInspectorValueContext>
           </JSONInspectorWrapper>
         )}

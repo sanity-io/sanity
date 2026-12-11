@@ -1,16 +1,22 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
-import {type SanityDocument} from '@sanity/types'
+import {
+  defineArrayMember,
+  defineField,
+  defineType,
+  type Path,
+  type SanityDocument,
+} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {DocumentPaneContext} from 'sanity/_singletons'
-import {afterEach, describe, expect, it} from 'vitest'
+import {afterEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
-import {codeLineHeightVar} from '../CopyValueLabel.css'
 import {InspectInspector} from '../InspectInspector'
+import {codeLineHeightVar} from '../InspectLineLabel.css'
 
 // The states worth a snapshot are taken mid-test, the end state is not
 configure({disableAutoSnapshot: true})
@@ -176,5 +182,92 @@ describe('InspectInspector copy buttons', () => {
 
     await page.elementLocator(copyButtonOf(root)).click()
     await expect.poll(() => navigator.clipboard.readText()).toBe(JSON.stringify(BOOK, null, 2))
+  })
+})
+
+const BOOK_SCHEMA_TYPES = [
+  defineType({
+    name: 'review',
+    type: 'object',
+    fields: [defineField({name: 'title', type: 'string'})],
+  }),
+  defineType({
+    name: 'book',
+    type: 'document',
+    fields: [
+      defineField({name: 'title', type: 'string'}),
+      defineField({name: 'publicationYear', type: 'number'}),
+      defineField({name: 'reviews', type: 'array', of: [defineArrayMember({type: 'review'})]}),
+    ],
+  }),
+]
+
+/** The inspector with the book's schema, so the names of its form fields are links */
+function FieldLinksHarness(props: {onOpenPath: (path: Path) => void}) {
+  const {onOpenPath} = props
+  const documentPane: Partial<DocumentPaneContextValue> = {
+    ...DOCUMENT_PANE,
+    onFocus: onOpenPath,
+    onPathOpen: onOpenPath,
+  }
+
+  return (
+    <TestWrapper schemaTypes={BOOK_SCHEMA_TYPES}>
+      <DocumentPaneContext value={documentPane as DocumentPaneContextValue}>
+        <Card border style={FRAME_STYLE}>
+          <InspectInspector documentId="book-1" documentType="book" onClose={NOOP} />
+        </Card>
+      </DocumentPaneContext>
+    </TestWrapper>
+  )
+}
+
+const nameOf = (lineElement: HTMLElement) =>
+  lineElement.querySelector<HTMLElement>(':scope > .json-inspector__key > span:first-child')!
+
+const leafOf = (lineElement: HTMLElement) => lineElement.parentElement!
+
+/** Clicks the caret an object's or array's line starts with, which expands or collapses it */
+async function clickCaret(key: string) {
+  const lineElement = line(key)
+  const {left, top} = lineElement.getBoundingClientRect()
+  // The caret is the line's `::before`, so a click on it targets the line itself
+  expect(document.elementFromPoint(left + 4, top + 8)).toBe(lineElement)
+  await page.elementLocator(lineElement).click({position: {x: 4, y: 8}})
+}
+
+describe('InspectInspector field links', () => {
+  it('show the names of form fields as links, and open the field of the one clicked', async () => {
+    const onOpenPath = vi.fn()
+    await render(<FieldLinksHarness onOpenPath={onOpenPath} />)
+    await expect.element(page.getByRole('tab', {name: 'Parsed'})).toBeVisible()
+    await document.fonts.ready
+
+    expect(getComputedStyle(nameOf(line('title'))).cursor).toBe('pointer')
+    expect(getComputedStyle(nameOf(line('reviews'))).cursor).toBe('pointer')
+    expect(getComputedStyle(nameOf(line('_id'))).cursor).not.toBe('pointer')
+
+    await page.elementLocator(nameOf(line('title'))).hover()
+    await expect
+      .poll(() => getComputedStyle(nameOf(line('title'))).textDecorationLine)
+      .toBe('underline')
+
+    await page.elementLocator(nameOf(line('reviews'))).click()
+    expect(onOpenPath).toHaveBeenLastCalledWith(['reviews'])
+    expect(leafOf(line('reviews')).getAttribute('aria-expanded')).toBe('true')
+  })
+
+  it('leave expanding and collapsing a line to its caret', async () => {
+    const onOpenPath = vi.fn()
+    await render(<FieldLinksHarness onOpenPath={onOpenPath} />)
+    await expect.element(page.getByRole('tab', {name: 'Parsed'})).toBeVisible()
+    await document.fonts.ready
+
+    const reviewsLeaf = leafOf(line('reviews'))
+    await clickCaret('reviews')
+    await expect.poll(() => reviewsLeaf.getAttribute('aria-expanded')).toBe('false')
+    await clickCaret('reviews')
+    await expect.poll(() => reviewsLeaf.getAttribute('aria-expanded')).toBe('true')
+    expect(onOpenPath).not.toHaveBeenCalled()
   })
 })
