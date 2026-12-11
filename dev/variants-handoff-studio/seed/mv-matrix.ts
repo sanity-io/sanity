@@ -15,9 +15,11 @@
 //
 // Dependency-free on purpose: the seed (node) and the studio (browser) both import it.
 
-// FUSE (Faheem, 11 Dec; spec v0.5): campaign is no longer a dimension. A Campaign or Recurring campaign release holds
-// its versions (`held`), is served while one of its schedule rows is live, then steps back and keeps them.
-export type Dimension = 'locale' | 'market' | 'audience' | 'experiment'
+// FUSE, option B (Faheem, 11 Dec; spec v0.5, Seven's contract 0fb2fafe27): campaign is no longer a dimension an editor
+// picks. A Campaign or Recurring campaign release owns ONE hidden definition, `cmp-<slug>` (dimension `campaign`), and
+// points at every lane whose set includes it. Those lanes publish like any variant; the resolver serves them only while
+// a schedule row of the release is live. The release itself holds no content.
+export type Dimension = 'locale' | 'market' | 'audience' | 'experiment' | 'campaign'
 export type Plan = 'enterprise' | 'growth'
 
 export interface MatrixDefinition {
@@ -38,17 +40,44 @@ export interface MatrixDefinition {
   iso?: string
   /** Market groups only (spec v0.4 M2b): the member countries' ISO codes. A group is its own value, e.g. 'dach'. */
   members?: string[]
+  /** Campaign definitions only: owned by a release, never in a menu (stored as metadata.hidden). */
+  hidden?: true
 }
 
 /**
- * The campaign definitions the fuse retired (spec v0.5 F1). Kept as a list for the Lake cleanup (deletion list) only:
- * no case uses them. Their versions are held in campaign releases now.
+ * The hidden campaign definitions (option B), one per campaign release; the value is the release's metadata.slug.
+ * Kept out of `definitionsFor` on purpose: the Releases mock makes its own (fixtures.ts, CAMPAIGN_DEFINITIONS) with the
+ * contract's `hidden` flag. The seed and the carrier titles read them from here. Enterprise only.
  */
-export const RETIRED_DEFINITIONS = [
-  'cmp-winter-gifts',
-  'cmp-black-friday',
-  'cmp-halloween',
-] as const
+export const CAMPAIGN_DEFINITIONS: MatrixDefinition[] = [
+  {
+    id: 'cmp-winter-gifts',
+    title: 'Winter gifts',
+    dimension: 'campaign',
+    value: 'winter-gifts',
+    priority: 60,
+    plans: ['enterprise'],
+    hidden: true,
+  },
+  {
+    id: 'cmp-black-friday',
+    title: 'Black Friday 2026',
+    dimension: 'campaign',
+    value: 'black-friday',
+    priority: 60,
+    plans: ['enterprise'],
+    hidden: true,
+  },
+  {
+    id: 'cmp-halloween',
+    title: 'Halloween',
+    dimension: 'campaign',
+    value: 'halloween',
+    priority: 60,
+    plans: ['enterprise'],
+    hidden: true,
+  },
+]
 
 /** Source locale of every book. Not a definition: the base document is the source. */
 export const SOURCE_LOCALE = 'en-US'
@@ -279,18 +308,14 @@ export interface MatrixCase {
 const pub = {kind: 'published'} as const
 const draft = {kind: 'draft'} as const
 const inRelease = (release: string): VersionState => ({kind: 'release', release})
-/**
- * Held in a Campaign or Recurring campaign release (spec v0.5, Seven's contract 3665e2d325). Stored like any version in a
- * release (`versions.<release>.*`); it never publishes, and the release's kind (`metadata.releaseKind`) tells the tools
- * it steps back. The set carries no campaign definition: the release is the campaign.
- */
-const held = (release: string): VersionState => ({kind: 'release', release})
+/** A campaign lane (option B): the set includes the release's hidden `cmp-<slug>` definition. It publishes. */
+const WINTER_GIFTS = 'cmp-winter-gifts'
 
 export const CASES: MatrixCase[] = [
   {
     id: 'C1',
     title: 'One book, three German versions',
-    why: 'The German edition sells to everyone; loyal customers get a members price line; the Winter gifts campaign holds its own German copy with a gift-wrap line.',
+    why: 'The German edition sells to everyone; loyal customers get a members price line; the Winter gifts campaign has its own German lane with a gift-wrap line.',
     plan: 'enterprise',
     seed: true,
     versions: [
@@ -308,9 +333,9 @@ export const CASES: MatrixCase[] = [
       },
       {
         book: 'book-cartographer',
-        // Held in Winter gifts (MV5 in check.mts reads this copy): the de-DE edition with the gift-wrap line.
-        set: ['loc-de-de'],
-        state: held('rWinterGifts'),
+        // The Winter gifts lane (MV5 in check.mts reads this copy): the de-DE edition with the gift-wrap line.
+        set: ['loc-de-de', WINTER_GIFTS],
+        state: pub,
         content: {title: 'Der stille Kartograf', promo: 'Kostenlose Geschenkverpackung bis 24.12.'},
       },
     ],
@@ -329,14 +354,15 @@ export const CASES: MatrixCase[] = [
       },
       {
         view: 'Releases › Winter gifts',
-        expect: 'The Quiet Cartographer is held here with one badge, de-DE. It never publishes.',
+        expect:
+          'The Quiet Cartographer is listed as a lane of Winter gifts with one badge, de-DE. The lane is published; it is served only while a row is live.',
       },
     ],
   },
   {
     id: 'C2',
     title: 'A live campaign meets a published set',
-    why: 'A loyal customer reads German while Winter gifts is live. Published de-DE + Loyal customers matches, and so does the de-DE copy Winter gifts holds.',
+    why: 'A loyal customer reads German while Winter gifts is live. Published de-DE + Loyal customers matches, and so does the de-DE lane of Winter gifts.',
     plan: 'enterprise',
     seed: true,
     versions: [], // Uses the C1 versions.
@@ -349,7 +375,7 @@ export const CASES: MatrixCase[] = [
       {
         view: 'Localization › Translation coverage',
         expect:
-          'The Quiet Cartographer is Published in de-DE: the plain version counts. The held copy adds nothing (L5c).',
+          'The Quiet Cartographer is Published in de-DE: the plain version counts. The Winter gifts lane adds nothing (L5: only in a set).',
       },
     ],
   },
@@ -467,16 +493,16 @@ export const CASES: MatrixCase[] = [
   },
   {
     id: 'C6',
-    title: 'Early access: a composed version held in a campaign',
-    why: 'Winter gifts opens a week early for loyal customers. Its early access row (audience Loyal customers) serves a de-DE + Loyal copy that the campaign holds.',
+    title: 'Early access: a composed campaign lane',
+    why: 'Winter gifts opens a week early for loyal customers. Its early access row (audience Loyal customers) serves the de-DE + Loyal lane of the campaign.',
     plan: 'enterprise',
     seed: true,
     versions: [
       {book: 'book-salt', set: ['loc-de-de'], state: pub, content: {title: 'Salz & Glut'}},
       {
         book: 'book-salt',
-        set: ['aud-loyal-customers', 'loc-de-de'],
-        state: held('rWinterGifts'),
+        set: ['aud-loyal-customers', 'loc-de-de', WINTER_GIFTS],
+        state: pub,
         content: {
           title: 'Salz & Glut',
           promo: 'Für Stammkunden schon heute: Geschenkverpackung gratis.',
@@ -487,17 +513,17 @@ export const CASES: MatrixCase[] = [
       {
         view: 'Personalization › What an audience sees (Loyal customers, de-DE, early access row live)',
         expect:
-          'During the early access row (24 Nov to 1 Dec) the held de-DE + Loyal copy is served to loyal German readers; other readers get the plain de-DE.',
+          'During the early access row (24 Nov to 1 Dec) the de-DE + Loyal lane is served to loyal German readers; other readers get the plain de-DE.',
       },
       {
         view: 'Releases › Winter gifts',
         expect:
-          'Two schedule rows (Early access for loyal customers, Everyone). Salt & Ember is held with two badges: de-DE and Loyal customers.',
+          'Two schedule rows (Early access for loyal customers, Everyone). Salt & Ember is a lane with two badges: de-DE and Loyal customers.',
       },
       {
         view: 'Localization › Translation coverage',
         expect:
-          'Salt & Ember counts once toward de-DE (the plain version). The held copy is not coverage (L5c).',
+          'Salt & Ember counts once toward de-DE (the plain version). The campaign lane is not coverage (L5).',
       },
     ],
   },
@@ -583,15 +609,15 @@ export const CASES: MatrixCase[] = [
   {
     id: 'C9',
     title: 'An unpublished composed version inside a release, next to a published one',
-    why: 'Tidewater is live in French, and Winter gifts holds a French copy with a gift-wrap line. The German launch release adds the German edition and a members line, neither published yet.',
+    why: 'Tidewater is live in French, and Winter gifts has a French lane with a gift-wrap line. The German launch release adds the German edition and a members line, neither published yet.',
     plan: 'enterprise',
     seed: true,
     versions: [
       {book: 'book-tidewater', set: ['loc-fr-fr'], state: pub, content: {title: 'Marée haute'}},
       {
         book: 'book-tidewater',
-        set: ['loc-fr-fr'],
-        state: held('rWinterGifts'),
+        set: ['loc-fr-fr', WINTER_GIFTS],
+        state: pub,
         content: {title: 'Marée haute', promo: 'Emballage cadeau offert.'},
       },
       {
@@ -611,7 +637,7 @@ export const CASES: MatrixCase[] = [
       {
         view: 'Localization › Translation coverage',
         expect:
-          'Tidewater is Published in fr-FR and In release in de-DE (counted once each). The German launch counts: a launch becomes the Default. The Winter gifts copy would not (L5c).',
+          'Tidewater is Published in fr-FR and In release in de-DE (counted once each). The German launch counts: a launch becomes the Default. The Winter gifts lane does not (L5).',
       },
       {
         view: 'Releases › German launch',
@@ -620,7 +646,7 @@ export const CASES: MatrixCase[] = [
       {
         view: 'Releases › Winter gifts',
         expect:
-          'Tidewater is held with one badge, fr-FR. Launch (German launch) and Campaign (Winter gifts) hold versions of the same book side by side.',
+          'Tidewater is a lane with one badge, fr-FR. The launch holds versions; the campaign only points at its lanes.',
       },
     ],
   },
@@ -757,9 +783,9 @@ export function carrierDefinitions(plan: Plan = 'enterprise'): Array<{
     if (!c.seed || c.plan !== plan) continue
     for (const v of c.versions) if (v.set.length > 1) sets.set(keyOf(v.set), [...v.set].sort())
   }
-  const byId = new Map(DEFINITIONS.map((d) => [d.id, d]))
-  // Title order follows the dimensions a reader names first: locale, market, experiment, audience.
-  const order: Dimension[] = ['locale', 'market', 'experiment', 'audience']
+  const byId = new Map([...DEFINITIONS, ...CAMPAIGN_DEFINITIONS].map((d) => [d.id, d]))
+  // Title order follows the dimensions a reader names first: locale, market, campaign, experiment, audience.
+  const order: Dimension[] = ['locale', 'market', 'campaign', 'experiment', 'audience']
   return [...sets.values()].map((ids) => {
     const defs = ids.map((id) => {
       const d = byId.get(id)

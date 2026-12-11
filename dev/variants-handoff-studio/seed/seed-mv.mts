@@ -8,9 +8,11 @@
 // Releases: versions inside a release need that release in the Lake. They are skipped unless `--releases` is passed,
 // which creates the missing ones (rGermanLaunch, and since the fuse rWinterGifts) with the mock's titles. Seven agreed on
 // 10 Dec; the Releases mock stays the source for the Releases tool.
-// FUSE (spec v0.5, 11 Dec): a campaign is a release that holds its versions. rWinterGifts is created with the mock's
-// campaign metadata (releaseKind, priority, slug, schedule) so the Coverage tool can apply L5c from the Lake. rLoyalEarly
-// is retired (now a schedule row of Winter gifts); its removal is on the deletion list, not here.
+// FUSE, option B (spec v0.5, Seven's contract 0fb2fafe27, 11 Dec): a campaign release owns a hidden definition
+// `cmp-<slug>` (metadata.hidden) and points at the lanes whose set includes it; it holds no content. The seed writes the
+// hidden definitions, the campaign lanes as published versions, and (with --releases) the campaign metadata on the
+// releases: rWinterGifts is created, the older rBlackFriday / rHalloween get releaseKind + slug + priority.
+// Removals (the option A copies held in rWinterGifts, rLoyalEarly) are on the deletion list, not here.
 //
 // Run from dev/variants-handoff-studio:  node --experimental-strip-types seed/seed-mv.mts [--execute] [--releases]
 // Without --execute it only prints what it would write. The token is read from ~/.config/sanity/config.json.
@@ -22,6 +24,7 @@ import {join} from 'node:path'
 import {createClient, type SanityClient} from '@sanity/client'
 
 import {
+  CAMPAIGN_DEFINITIONS,
   carrierDefinitions,
   definitionsFor,
   lakeVariantId,
@@ -130,6 +133,15 @@ async function seedDefinitions() {
           ? {level: 'country', iso: d.iso}
           : {},
     })),
+    // Option B: one hidden definition per campaign release, owned by it (never in a menu).
+    ...CAMPAIGN_DEFINITIONS.map((d) => ({
+      id: d.id,
+      title: d.title,
+      type: d.dimension as string,
+      conditions: {[d.dimension]: d.value},
+      priority: d.priority,
+      extra: {hidden: true},
+    })),
     ...carrierDefinitions('enterprise'),
   ]
   // Conditions are stored as a list of {_type: 'condition', name, value}, as core writes them. A record ({locale:
@@ -182,13 +194,18 @@ async function seedDefinitions() {
         ),
       ) !== JSON.stringify(d.extra)
     ) {
-      log('set market level', d.id, JSON.stringify(d.extra))
+      log('set metadata', d.id, JSON.stringify(d.extra), `title ${d.title}`)
       await act(
         {
           actionType: 'sanity.action.variant.definition.edit',
           variantId: d.id,
           patch: {
-            set: Object.fromEntries(Object.entries(d.extra).map(([k, v]) => [`metadata.${k}`, v])),
+            set: {
+              ...Object.fromEntries(Object.entries(d.extra).map(([k, v]) => [`metadata.${k}`, v])),
+              'metadata.type': d.type,
+              'metadata.title': d.title,
+              'priority': d.priority,
+            },
           },
         },
         'definition',
@@ -310,7 +327,42 @@ async function touchBases(books: Set<string>) {
   }
 }
 
+// ------------------------------------------------------------------ 5 · campaign metadata on older releases (option B)
+/**
+ * Lake releases made before the fuse, with the mock's campaign values (fixtures.ts: rBlackFriday26, rHalloween). The
+ * Lake id rBlackFriday stays: lanes are found by slug, not by release id. Seven asked for a patch, not a delete (11 Dec).
+ */
+const CAMPAIGN_RELEASES: Record<string, Record<string, unknown>> = {
+  rBlackFriday: {releaseKind: 'campaign', slug: 'black-friday', priority: 60},
+  rHalloween: {releaseKind: 'recurring', recurrence: 'yearly', slug: 'halloween', priority: 60},
+}
+
+async function patchCampaignReleases() {
+  for (const [id, want] of Object.entries(CAMPAIGN_RELEASES)) {
+    const meta = await x.fetch<Record<string, unknown> | null>(`*[_id == $id][0].metadata`, {
+      id: `_.releases.${id}`,
+    })
+    if (!meta) {
+      log('no release', id, '(skipped)')
+      continue
+    }
+    const set = Object.fromEntries(
+      Object.entries(want)
+        .filter(([k, v]) => meta[k] !== v)
+        .map(([k, v]) => [`metadata.${k}`, v]),
+    )
+    if (!Object.keys(set).length) {
+      log('keep release', id)
+      continue
+    }
+    log('patch release', id, JSON.stringify(set))
+    if (!withReleases) continue
+    await act({actionType: 'sanity.action.release.edit', releaseId: id, patch: {set}}, 'release')
+  }
+}
+
 await seedDefinitions()
+await patchCampaignReleases()
 const stale = await seedVersions()
 await touchBases(stale)
 if (!execute) console.log('Dry run. Pass --execute to write.')

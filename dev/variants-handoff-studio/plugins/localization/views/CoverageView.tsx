@@ -3,7 +3,7 @@
 // Coverage = covered ÷ in scope (scoped-coverage S1, adopted for the build 11 Dec, review in the morning): a type
 // default decides which documents take locales, and out-of-scope documents are counted apart, never as gaps.
 // A document counts in a locale when a version is that locale alone or with a market (L5); a locale that exists only
-// inside an audience or test set (L5), or held in a campaign release (L5c), shows as "Only for …" / "Only during …"
+// inside an audience, test or campaign set (L5) shows as "Only for …" / "Only during …"
 // and in Needs attention.
 // Stage labels: rows and cells are open beta data (OB); scope, the locale limit and the upsell are proposed (new).
 import {Badge, Text} from '@sanity/ui'
