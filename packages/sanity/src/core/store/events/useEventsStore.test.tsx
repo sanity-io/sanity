@@ -5,6 +5,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useSchema} from '../../hooks/useSchema'
 import {
+  BASE_TIME,
   createDocumentVersionEvent,
   deleteDocumentGroupEvent,
   deleteDocumentVersionEvent,
@@ -239,6 +240,135 @@ describe('useEventsStore', () => {
       })
       const {result} = setup({rev: 'e2', events: [editNewest, editOlder, olderEdit]})
       expect(result.current.sinceRevision?.revisionId).toBe('e5')
+    })
+  })
+
+  describe('version base comparison', () => {
+    const versionId = 'versions.rX.doc-1'
+    const timestamps = {_createdAt: BASE_TIME, _updatedAt: BASE_TIME}
+    const baseDocument = {
+      _id: 'doc-1',
+      _type: 'author',
+      _rev: 'base-rev',
+      ...timestamps,
+      name: 'published',
+    }
+    const baseRevision = {
+      loading: false,
+      document: baseDocument,
+      revisionId: 'base-rev',
+      documentId: 'doc-1',
+    }
+
+    function serveRevisions({withBase}: {withBase: boolean}) {
+      const creationDocument = {
+        _id: versionId,
+        _type: 'author',
+        _rev: 'e4',
+        ...timestamps,
+        name: 'version',
+        ...(withBase ? {_system: {base: {id: 'doc-1', rev: 'base-rev'}}} : {}),
+      }
+      mockGetDocumentAtRevision.mockImplementation(
+        ({documentId, revisionId}) =>
+          of({
+            document: documentId === 'doc-1' ? baseDocument : creationDocument,
+            loading: false,
+            revisionId,
+          }) as Observable<EventsStoreRevision>,
+      )
+      return creationDocument
+    }
+
+    it('compares a version holding only its creation event with its `_system.base` revision', () => {
+      serveRevisions({withBase: true})
+      const {result} = setup({documentId: versionId, events: [created], since: '@lastPublished'})
+
+      expect(result.current.sinceRevision).toEqual(baseRevision)
+      expect(result.current.versionBaseId).toBe('doc-1')
+      expect(mockGetDocumentAtRevision).toHaveBeenCalledWith(
+        expect.objectContaining({documentId: 'doc-1', revisionId: 'base-rev'}),
+      )
+    })
+
+    it('defaults to the base for a version with several events', () => {
+      serveRevisions({withBase: true})
+      const {result} = setup({documentId: versionId, events: [editNewest, editOlder, created]})
+
+      expect(result.current.sinceRevision).toEqual(baseRevision)
+    })
+
+    it('resolves an explicit `@base` since to the base', () => {
+      serveRevisions({withBase: true})
+      const {result} = setup({
+        documentId: versionId,
+        events: [editNewest, publishOlder, created],
+        rev: 'e0',
+        since: '@base',
+      })
+
+      expect(result.current.sinceRevision).toEqual(baseRevision)
+    })
+
+    it('never asks for the base revision on the version document', () => {
+      serveRevisions({withBase: true})
+      setup({documentId: versionId, events: [editNewest, created]})
+
+      expect(mockGetDocumentAtRevision).not.toHaveBeenCalledWith(
+        expect.objectContaining({documentId: versionId, revisionId: 'base-rev'}),
+      )
+    })
+
+    it("uses one of the version's own events when picked as since", () => {
+      const creationDocument = serveRevisions({withBase: true})
+      const {result} = setup({documentId: versionId, events: [editNewest, created], since: 'e4'})
+
+      expect(result.current.sinceRevision).toEqual({
+        document: creationDocument,
+        loading: false,
+        revisionId: 'e4',
+      })
+      expect(result.current.versionBaseId).toBe('doc-1')
+    })
+
+    it("prefers an older publish event of the version's own", () => {
+      serveRevisions({withBase: true})
+      const {result} = setup({documentId: versionId, events: [editNewest, publishOlder, created]})
+
+      expect(result.current.sinceRevision?.revisionId).toBe('e3')
+      expect(result.current.sinceRevision?.documentId).toBeUndefined()
+    })
+
+    it('keeps the creation event as since when the version has no `_system.base`', () => {
+      const creationDocument = serveRevisions({withBase: false})
+      const {result} = setup({documentId: versionId, events: [editNewest, created]})
+
+      expect(result.current.sinceRevision).toEqual({
+        document: creationDocument,
+        loading: false,
+        revisionId: 'e4',
+      })
+      expect(result.current.versionBaseId).toBeNull()
+    })
+
+    it.each([['drafts.doc-1'], ['doc-1']])(
+      'leaves %s documents on the creation event, even with `@base`',
+      (documentId) => {
+        serveRevisions({withBase: true})
+        const {result} = setup({documentId, events: [editNewest, created], since: '@base'})
+
+        expect(result.current.sinceRevision?.revisionId).toBe('e4')
+        expect(result.current.sinceRevision?.documentId).toBeUndefined()
+        expect(result.current.versionBaseId).toBeNull()
+      },
+    )
+
+    it('keeps `@base` and the revision when picking either side of the range', () => {
+      serveRevisions({withBase: true})
+      const {result} = setup({documentId: versionId, rev: 'e2', since: '@base'})
+
+      expect(result.current.findRangeForRevision('e3')).toEqual(['@base', 'e3'])
+      expect(result.current.findRangeForSince('@base')).toEqual(['@base', 'e2'])
     })
   })
 

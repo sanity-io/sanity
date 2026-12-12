@@ -87,6 +87,10 @@ export function resolveSinceDocument({
   if (since?.document) {
     return {sinceDoc: since.document, error: null}
   }
+  if (since?.documentId) {
+    // Another document's revision still loading: diffing against an empty stub would flash.
+    return {sinceDoc: undefined, error: null}
+  }
   const selectedToEvent = events.find((event) => event.id === to?._rev)
   const isShowingCreationEvent = selectedToEvent && isCreateDocumentVersionEvent(selectedToEvent)
   if (isShowingCreationEvent && to) {
@@ -105,6 +109,38 @@ export function resolveSinceDocument({
           new MissingSinceDocumentError(since.revisionId)
         : null,
   }
+}
+
+/** The creation transaction of `documentId` followed by every transaction up to `toTransaction`. */
+function getTransactionsSinceCreation({
+  client,
+  documentId,
+  creationTransactionId,
+  toTransaction,
+}: {
+  client: SanityClient
+  documentId: string
+  creationTransactionId: string
+  toTransaction: string | undefined
+}): Observable<TransactionLogEventWithEffects[]> {
+  const creationTransactions = getDocumentTransactions({
+    documentId,
+    client,
+    fromTransaction: creationTransactionId,
+    toTransaction: creationTransactionId,
+  })
+  const laterTransactions =
+    toTransaction === creationTransactionId
+      ? Promise.resolve([])
+      : getDocumentTransactions({
+          documentId,
+          client,
+          fromTransaction: creationTransactionId,
+          toTransaction,
+        })
+  return from(Promise.all([creationTransactions, laterTransactions])).pipe(
+    map(([creation, later]) => [...creation, ...later]),
+  )
 }
 
 /**
@@ -220,6 +256,31 @@ export function getDocumentChanges({
           const getTransactions = (): Observable<TransactionLogEventWithEffects[]> => {
             if (sinceDoc._rev === HISTORY_CLEARED_EVENT_ID) {
               return of([])
+            }
+            if (since?.documentId) {
+              // The since revision belongs to another document, so it can't bound this
+              // document's translog: replay the version's own transactions on top of it.
+              const creationEventId = events.find(isCreateDocumentVersionEvent)?.id
+              if (creationEventId === undefined) return of([])
+              const cached = transactionsCache.get({
+                sinceRev: sinceDoc._rev,
+                toRev: to?._rev,
+                viewingLatest,
+                remoteTransactions: remoteTx,
+              })
+              if (cached !== null) return of(cached)
+              return getTransactionsSinceCreation({
+                client,
+                documentId,
+                creationTransactionId: creationEventId,
+                toTransaction: to?._rev,
+              }).pipe(
+                map((transactions) =>
+                  viewingLatest
+                    ? removeDuplicatedTransactions(transactions.concat(remoteTx))
+                    : transactions,
+                ),
+              )
             }
             if (viewingLatest && events[0] && isNonSelectableTerminalEvent(events[0])) {
               // The discarded version's transactions are not part of the live document, so the

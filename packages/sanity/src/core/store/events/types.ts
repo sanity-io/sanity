@@ -469,6 +469,11 @@ export interface EventsStoreRevision {
   revisionId: string
   loading: boolean
   document?: SanityDocument | null
+  /**
+   * Set only when the revision belongs to another document than the one whose history is shown,
+   * e.g. the revision a version document was created from.
+   */
+  documentId?: string
 }
 
 /**
@@ -493,6 +498,11 @@ export interface EventsStore {
   expandEvent: (event: DocumentGroupEvent) => Promise<void>
   lastNonDeletedRevId: string | null
   getDocumentAtRevision: (revision: string) => Observable<EventsStoreRevision | null>
+  /**
+   * Id of the document a version was created from (its `_system.base`), `null` when the document
+   * is not a version or has no base.
+   */
+  versionBaseId: string | null
 }
 
 /**

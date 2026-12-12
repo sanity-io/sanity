@@ -1,3 +1,4 @@
+import {isVersionId} from '../../util/draftUtils'
 import {type DocumentVariantType} from '../../util/getDocumentVariantType'
 import {
   type DocumentGroupEvent,
@@ -75,36 +76,68 @@ export function resolveRevisionId({
 }
 
 /**
+ * `since` value standing for the revision a version document was created from (`_system.base`).
+ * Its revision belongs to another document, so it never goes in the URL as a raw revision id.
+ */
+export const VERSION_BASE_SINCE = '@base'
+
+/**
+ * Id of the version document's creation event, when `documentId` is a version and the event is
+ * loaded. Its revision holds the `_system.base` the version was created from.
+ */
+export function getVersionCreationEventId({
+  documentId,
+  events,
+}: {
+  documentId: string | undefined
+  events: DocumentGroupEvent[]
+}): string | undefined {
+  const isVersionDocument = Boolean(documentId && isVersionId(documentId))
+  return isVersionDocument ? events.find(isCreateDocumentVersionEvent)?.id : undefined
+}
+
+/**
  * Resolves the `since` search parameter against the loaded events and the resolved revision
  * (pure part of `useEventsStore`); only meaningful with a revision to compare against:
  *
  * - explicit revision id: used as-is.
+ * - `@base` on a version document: {@link VERSION_BASE_SINCE}.
  * - `@lastPublished` or `undefined`: the first publish event *older* than the current revision;
- *   falls back to the creation event; then to the event right after the revision (or the second
- *   event when no revision is selected).
+ *   falls back to {@link VERSION_BASE_SINCE} for version documents, then to the creation event,
+ *   then to the event right after the revision (or the second event when no revision is selected).
+ *
+ * {@link VERSION_BASE_SINCE} needs the version's creation event loaded and a revision to compare
+ * (`revisionId` is `null` for a discarded version); without them `@base` resolves as the default.
  */
 export function resolveSinceId({
   events,
   revisionId,
   since,
+  documentId,
 }: {
   events: DocumentGroupEvent[]
   revisionId: string | null | undefined
   since: string | undefined
+  documentId?: string
 }): string | null | undefined {
-  if (since && since !== '@lastPublished') return since
+  const canCompareWithVersionBase =
+    revisionId !== null && getVersionCreationEventId({documentId, events}) !== undefined
+  if (since === VERSION_BASE_SINCE && canCompareWithVersionBase) return VERSION_BASE_SINCE
+  const isExplicitSince =
+    Boolean(since) && since !== '@lastPublished' && since !== VERSION_BASE_SINCE
+  if (isExplicitSince) return since
   if (!events) return null
 
-  if (since === '@lastPublished' || !since) {
-    const revisionIndex = indexOfEvent(events, revisionId)
-    // Skip the revision event and find the next published event
-    const lastPublishedId = events.slice(revisionIndex + 1).find(isPublishDocumentVersionEvent)?.id
-    if (lastPublishedId) return lastPublishedId
+  const revisionIndex = indexOfEvent(events, revisionId)
+  // Skip the revision event and find the next published event
+  const lastPublishedId = events.slice(revisionIndex + 1).find(isPublishDocumentVersionEvent)?.id
+  if (lastPublishedId) return lastPublishedId
 
-    // If it doesn't have a published event used the creation event as the since.
-    const creationEvent = events.find(isCreateDocumentVersionEvent)
-    if (creationEvent) return creationEvent.id
-  }
+  if (canCompareWithVersionBase) return VERSION_BASE_SINCE
+
+  // If it doesn't have a published event used the creation event as the since.
+  const creationEvent = events.find(isCreateDocumentVersionEvent)
+  if (creationEvent) return creationEvent.id
 
   // rev has not been selected, the is seeing the last version of the document, select the event that comes after
   if (!revisionId) return events[1]?.id
@@ -159,6 +192,8 @@ export function findRangeForRevision(
     }
     return [revisionId || null, nextRev]
   }
+  // The version base predates every event of the version, so it stays older than any revision.
+  if (since === VERSION_BASE_SINCE) return [since, nextRev]
   const sinceIndex = indexOfEvent(events, since)
 
   if (sinceIndex === -1 || revisionIndex === -1) return [null, nextRev]
@@ -169,7 +204,8 @@ export function findRangeForRevision(
 /**
  * Computes the `[since, rev]` pair to write to the URL when the user picks `nextSince` in the
  * timeline: without a selected revision only the since is set, and the revision is cleared when
- * the range would be inverted (since must be older than rev).
+ * the range would be inverted (since must be older than rev). {@link VERSION_BASE_SINCE} is older
+ * than every revision.
  */
 export function findRangeForSince(
   nextSince: string,
@@ -185,6 +221,7 @@ export function findRangeForSince(
 ): [since: string | null, rev: string | null] {
   if (!events) return [null, null]
   if (!rev || !revisionId) return [nextSince, null]
+  if (nextSince === VERSION_BASE_SINCE) return [nextSince, revisionId]
   const revisionIndex = indexOfEvent(events, revisionId)
   const sinceIndex = indexOfEvent(events, nextSince)
   if (sinceIndex === -1 || revisionIndex === -1) return [nextSince, null]
