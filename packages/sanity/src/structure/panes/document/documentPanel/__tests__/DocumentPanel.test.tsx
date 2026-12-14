@@ -1,12 +1,12 @@
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {type PropsWithChildren, type ReactElement} from 'react'
+import {type ReactElement} from 'react'
 import {type PerspectiveContextValue, type ReleaseDocument, type SystemVariant} from 'sanity'
 import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
-import {PortalProvider, ToastProvider} from '../../../../../kit'
+import {PortalProvider} from '../../../../../kit'
 import {perspectiveContextValueMock} from '../../../../__mocks__/usePerspective.mock'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../i18n'
@@ -160,16 +160,8 @@ function renderDocumentPanel() {
   )
 }
 
-/** The studio test providers, plus the kit's toasts that the banners push to. */
 async function createWrapper(options: Parameters<typeof createTestProvider>[0]) {
-  const TestProvider = await createTestProvider(options)
-  return function Wrapper({children}: PropsWithChildren) {
-    return (
-      <TestProvider>
-        <ToastProvider>{children}</ToastProvider>
-      </TestProvider>
-    )
-  }
+  return createTestProvider(options)
 }
 
 async function renderPanel(ui: ReactElement = renderDocumentPanel()) {

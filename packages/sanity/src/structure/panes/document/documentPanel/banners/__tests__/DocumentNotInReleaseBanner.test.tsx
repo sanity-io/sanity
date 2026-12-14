@@ -1,11 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
-import {type PropsWithChildren} from 'react'
 import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useVersionOperations} from '../../../../../../core/releases/hooks/useVersionOperations'
-import {ToastProvider} from '../../../../../../kit'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {DocumentNotInReleaseBanner} from '../DocumentNotInReleaseBanner'
 
@@ -43,15 +41,10 @@ async function renderBanner({
   isScheduledRelease?: boolean
   variantsEnabled?: boolean
 }) {
-  const TestProvider = await createTestProvider({
+  const wrapper = await createTestProvider({
     resources: [structureUsEnglishLocaleBundle],
     config: variantsEnabled ? {beta: {variants: {enabled: true}}} : undefined,
   })
-  const wrapper = ({children}: PropsWithChildren) => (
-    <TestProvider>
-      <ToastProvider>{children}</ToastProvider>
-    </TestProvider>
-  )
   return render(
     <DocumentNotInReleaseBanner
       documentId={DOCUMENT_ID}
