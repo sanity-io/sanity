@@ -138,7 +138,9 @@ function findTableMenuButton(): HTMLButtonElement | null {
   let node = table?.parentElement ?? null
   while (node && !node.matches('[data-testid="field-body"]')) {
     const button = Array.from(
-      node.querySelectorAll<HTMLButtonElement>('button[aria-haspopup="true"]'),
+      node.querySelectorAll<HTMLButtonElement>(
+        'button[aria-haspopup="menu"], button[aria-haspopup="true"]',
+      ),
     ).find((candidate) => !candidate.closest('td'))
     if (button) return button
     node = node.parentElement

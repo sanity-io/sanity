@@ -164,6 +164,9 @@ export function Popover(
     isModal: false,
     padding: 0,
     role: 'none',
+    // The `@sanity/ui` popover never held the focus: Tab moves on through the page, and the caller
+    // decides where the focus goes
+    tabBehavior: 'pageOrder',
   })
 
   const show = useEffectEvent(() => showPopover({skipAutoFocus: true}))

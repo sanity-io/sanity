@@ -3,6 +3,7 @@ import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
+import {expectNotShown} from '../../../../../../test/browser/testHelpers'
 import {VariantsMenuStory} from './VariantsMenuStory'
 
 // Focus is asserted, not compared visually
@@ -19,12 +20,12 @@ describe('VariantsMenu search field', () => {
     const input = search.element()
     await expect.poll(() => document.activeElement).toBe(input)
 
-    // A closed menu stays mounted, hidden, so the same field must take the focus on the next open
+    // A closed menu unmounts, so the field the next open renders must take the focus as well
     await trigger.click()
-    await expect.poll(() => input.checkVisibility()).toBe(false)
+    await expectNotShown(search)
     await trigger.click()
-    await expect.poll(() => input.checkVisibility()).toBe(true)
-    await expect.poll(() => document.activeElement).toBe(input)
+    await expect.element(search).toBeVisible()
+    await expect.poll(() => document.activeElement).toBe(search.element())
   })
 
   it('moves from the field to the last shown row on ArrowUp, past the footer a filter hides', async () => {
@@ -36,7 +37,7 @@ describe('VariantsMenu search field', () => {
     // A filter hides the footer (View all, New audience) but keeps its rows mounted. It still
     // matches more than one row, so the first and the last shown rows differ.
     await userEvent.type(search, 'a')
-    await expect.element(page.getByTestId('view-all')).not.toBeVisible()
+    await expectNotShown(page.getByTestId('view-all'))
     const shownRows = () =>
       [
         ...search

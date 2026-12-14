@@ -1,9 +1,10 @@
-import '@astryxdesign/core/reset.css'
 import '@astryxdesign/core/astryx.css'
 import '@repo/eval-sanity-theme/css/sanity-theme.css'
 
 import {Theme} from '@astryxdesign/core/theme'
 import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
+import {LayerProvider, ThemeProvider} from '@sanity/ui'
+import {buildTheme} from '@sanity/ui/theme'
 import {useCallback} from 'react'
 import {describe, expect, it} from 'vitest'
 import {cleanup, render} from 'vitest-browser-react'
@@ -19,6 +20,8 @@ import {PaneHeader} from '../PaneHeader'
 import {PaneLayout} from '../PaneLayout'
 
 const {settleChromaticEndState} = testHelpers()
+
+const legacyTheme = buildTheme()
 
 // Studio's `GlobalStyle` gives WebKit and Blink a classic 12px scrollbar; the strip the list
 // scroller keeps free at its right edge is that scrollbar's width.
@@ -43,34 +46,39 @@ function Harness({items}: {items: number}) {
 
   return (
     <Theme theme={sanityTheme} mode="light">
-      <style>{SCROLLBAR_STYLE}</style>
-      <div style={{height: 400, width: 700}}>
-        <PaneLayout height="fill">
-          <Pane id="list" minWidth={320}>
-            <PaneHeader title="List" />
-            <PaneContent overflow="auto">
-              <CommandList
-                activeItemDataAttr="data-hovered"
-                ariaLabel="List"
-                canReceiveFocus
-                className={paneCommandList}
-                itemHeight={51}
-                items={Array.from({length: items}, (_, index) => index)}
-                onlyShowSelectionWhenActive
-                paddingBottom={1}
-                paddingLeft={3}
-                renderItem={renderItem}
-                testId="list-scroller"
-                wrapAround={false}
-              />
-            </PaneContent>
-          </Pane>
-          <Pane id="other" minWidth={320}>
-            <PaneHeader title="Other" />
-            <PaneContent />
-          </Pane>
-        </PaneLayout>
-      </div>
+      {/* The `@sanity/ui` stack the studio still mounts next to Astryx's root */}
+      <ThemeProvider theme={legacyTheme}>
+        <LayerProvider>
+          <style>{SCROLLBAR_STYLE}</style>
+          <div style={{height: 400, width: 700}}>
+            <PaneLayout height="fill">
+              <Pane id="list" minWidth={320}>
+                <PaneHeader title="List" />
+                <PaneContent overflow="auto">
+                  <CommandList
+                    activeItemDataAttr="data-hovered"
+                    ariaLabel="List"
+                    canReceiveFocus
+                    className={paneCommandList}
+                    itemHeight={51}
+                    items={Array.from({length: items}, (_, index) => index)}
+                    onlyShowSelectionWhenActive
+                    paddingBottom={1}
+                    paddingLeft={3}
+                    renderItem={renderItem}
+                    testId="list-scroller"
+                    wrapAround={false}
+                  />
+                </PaneContent>
+              </Pane>
+              <Pane id="other" minWidth={320}>
+                <PaneHeader title="Other" />
+                <PaneContent />
+              </Pane>
+            </PaneLayout>
+          </div>
+        </LayerProvider>
+      </ThemeProvider>
     </Theme>
   )
 }

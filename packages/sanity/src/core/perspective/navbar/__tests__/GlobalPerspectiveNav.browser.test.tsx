@@ -26,8 +26,7 @@ const router = route.create('/', [
 configure({disableAutoSnapshot: true})
 
 /**
- * The open popover of the releases menu: `@sanity/ui` keeps closed menus mounted and hidden,
- * so the open one is picked by visibility.
+ * The open popover of the releases menu: the one popover with a menu in it that is visible.
  */
 async function openReleasesMenu(): Promise<HTMLElement> {
   const trigger = page.getByTestId('global-perspective-menu-button')
@@ -36,8 +35,8 @@ async function openReleasesMenu(): Promise<HTMLElement> {
   let popover: HTMLElement | undefined
   await expect
     .poll(() => {
-      popover = [...document.querySelectorAll<HTMLElement>('[data-ui="MenuButton__popover"]')].find(
-        (element) => element.checkVisibility(),
+      popover = [...document.querySelectorAll<HTMLElement>('[data-ui="Popover"]')].find(
+        (element) => element.checkVisibility() && element.querySelector('[role="menu"]'),
       )
       return popover
     })
@@ -76,7 +75,9 @@ describe('GlobalPerspectiveNav', () => {
 
     const popover = await openReleasesMenu()
     await expect.poll(() => popover.getBoundingClientRect().height).toBeGreaterThan(100)
-    expect(parseFloat(popover.style.maxHeight || 'Infinity')).toBeGreaterThan(100)
+    // Astryx caps the layer around the popover, not the popover
+    const layer = popover.closest<HTMLElement>('[popover]') ?? popover
+    expect(parseFloat(getComputedStyle(layer).maxHeight) || Infinity).toBeGreaterThan(100)
     const drafts = [...popover.querySelectorAll('[role="menuitem"]')].find((item) =>
       item.textContent?.includes('Drafts'),
     )

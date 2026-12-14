@@ -22,6 +22,7 @@ import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/Chang
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
+import {StudioAstryxRoot} from '../../src/core/studio/StudioThemeProvider'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {UserColorManagerProvider} from '../../src/core/user-color/provider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
@@ -141,50 +142,53 @@ const TestWrapperContents = (
 
   return (
     <RouterProvider router={router} state={{}} onNavigate={noop}>
-      <ThemeProvider theme={studioThemeConfig}>
-        <ToastProvider>
-          <LayerProvider>
-            <WorkspaceProvider workspace={mockWorkspace}>
-              {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
-              <ResourceProvider
-                projectId={mockWorkspace.projectId}
-                dataset={mockWorkspace.dataset}
-                requestTagPrefix="studio"
-                fallback={null}
-              >
-                <ResourceCacheProvider>
-                  <AssetLimitUpsellProvider>
-                    <CopyPasteProvider>
-                      <ColorSchemeProvider>
-                        <UserColorManagerProvider>
-                          <StyledChangeConnectorRoot
-                            isReviewChangesOpen={false}
-                            onOpenReviewChanges={noop}
-                            onSetFocus={noop}
-                          >
-                            <PerspectiveProvider
-                              selectedPerspectiveName={undefined}
-                              excludedPerspectives={EMPTY_ARRAY}
+      {/* The same nesting as `StudioProvider`: the scheme, then Astryx's root, then the `@sanity/ui` stack the studio still mounts next to it while components are ported */}
+      <ColorSchemeProvider>
+        <StudioAstryxRoot>
+          <ThemeProvider theme={studioThemeConfig}>
+            <ToastProvider>
+              <LayerProvider>
+                <WorkspaceProvider workspace={mockWorkspace}>
+                  {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
+                  <ResourceProvider
+                    projectId={mockWorkspace.projectId}
+                    dataset={mockWorkspace.dataset}
+                    requestTagPrefix="studio"
+                    fallback={null}
+                  >
+                    <ResourceCacheProvider>
+                      <AssetLimitUpsellProvider>
+                        <CopyPasteProvider>
+                          <UserColorManagerProvider>
+                            <StyledChangeConnectorRoot
+                              isReviewChangesOpen={false}
+                              onOpenReviewChanges={noop}
+                              onSetFocus={noop}
                             >
-                              <PaneLayout height="fill">
-                                <Pane id="test-pane">
-                                  <PaneContent>
-                                    <Card padding={3}>{children}</Card>
-                                  </PaneContent>
-                                </Pane>
-                              </PaneLayout>
-                            </PerspectiveProvider>
-                          </StyledChangeConnectorRoot>
-                        </UserColorManagerProvider>
-                      </ColorSchemeProvider>
-                    </CopyPasteProvider>
-                  </AssetLimitUpsellProvider>
-                </ResourceCacheProvider>
-              </ResourceProvider>
-            </WorkspaceProvider>
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>
+                              <PerspectiveProvider
+                                selectedPerspectiveName={undefined}
+                                excludedPerspectives={EMPTY_ARRAY}
+                              >
+                                <PaneLayout height="fill">
+                                  <Pane id="test-pane">
+                                    <PaneContent>
+                                      <Card padding={3}>{children}</Card>
+                                    </PaneContent>
+                                  </Pane>
+                                </PaneLayout>
+                              </PerspectiveProvider>
+                            </StyledChangeConnectorRoot>
+                          </UserColorManagerProvider>
+                        </CopyPasteProvider>
+                      </AssetLimitUpsellProvider>
+                    </ResourceCacheProvider>
+                  </ResourceProvider>
+                </WorkspaceProvider>
+              </LayerProvider>
+            </ToastProvider>
+          </ThemeProvider>
+        </StudioAstryxRoot>
+      </ColorSchemeProvider>
     </RouterProvider>
   )
 }

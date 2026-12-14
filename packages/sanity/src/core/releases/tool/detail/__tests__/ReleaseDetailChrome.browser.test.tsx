@@ -8,7 +8,7 @@ import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
-import {testHelpers} from '../../../../../../test/browser/testHelpers'
+import {expectTextShown, testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {type WorkspaceSummary} from '../../../../config/types'
 import {useClient} from '../../../../hooks/useClient'
@@ -245,8 +245,8 @@ describe('release detail chrome', () => {
       </ChromeHarness>,
     )
 
-    await expect.element(page.getByText('As soon as possible')).toBeVisible()
-    await expect.element(page.getByText('Undecided')).toBeVisible()
+    await expectTextShown('As soon as possible')
+    await expectTextShown('Undecided')
     await settleChromaticEndState()
   })
 
@@ -356,7 +356,7 @@ describe('release detail chrome', () => {
     void render(<ReleaseDetailHarness />)
 
     await expect.element(page.getByText('active asap Release').first()).toBeVisible()
-    await expect.element(page.getByText('No documents')).toBeVisible()
+    await expectTextShown('No documents')
     await settleChromaticEndState()
   })
 })

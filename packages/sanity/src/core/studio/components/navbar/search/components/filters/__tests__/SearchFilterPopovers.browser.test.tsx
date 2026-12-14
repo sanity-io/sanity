@@ -189,7 +189,7 @@ describe('search filter popovers', () => {
     const openTooltip = fieldName
       .elements()
       .find((element) => element.checkVisibility())
-      ?.closest('[data-ui="Tooltip"]')
+      ?.closest('[role="tooltip"]')
     expect(openTooltip?.textContent).toContain('The display title')
     expect(openTooltip?.textContent).toContain('Article, Author')
     expect(openTooltip?.textContent).toContain('Matches the exact title text')

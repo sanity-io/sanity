@@ -4,10 +4,8 @@ import {Box} from 'ui5'
 import {Popover} from '../../../../../../ui-components/popover/Popover'
 
 export const RootPopover = styled(Popover)`
-  [data-ui='Popover__wrapper'] {
-    overflow: auto;
-    max-height: 60vh;
-  }
+  overflow: auto;
+  max-height: 60vh;
 `
 
 export const ContentScrollerBox = styled(Box)`

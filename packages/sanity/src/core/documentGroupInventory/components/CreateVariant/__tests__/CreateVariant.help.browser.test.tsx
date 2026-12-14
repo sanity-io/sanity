@@ -7,6 +7,7 @@ import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 import {type ActorRefFromLogic, createActor, fromObservable, setup} from 'xstate'
 
+import {visibleTooltips} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {activeASAPRelease} from '../../../../releases/__fixtures__/release.fixture'
 import {type ReleasesReducerState} from '../../../../releases/store/reducer'
@@ -138,11 +139,7 @@ const FIELDS = [
 ]
 
 // Closed tooltips stay mounted, so look only at the open ones
-function openTooltips(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>('[data-ui="Tooltip"]')].filter((tooltip) =>
-    tooltip.checkVisibility({visibilityProperty: true}),
-  )
-}
+const openTooltips = visibleTooltips
 function openTooltipTexts(): string[] {
   return openTooltips().map((tooltip) => tooltip.textContent ?? '')
 }
@@ -163,14 +160,15 @@ describe('Create variant form: info buttons', () => {
       // Studio's standard tooltip, above the button, so it never covers the select under it
       const select = page.getByTestId(`${field.testId}-button`).element().getBoundingClientRect()
       const box = tooltip.element().getBoundingClientRect()
-      expect(box.bottom).toBeLessThanOrEqual(button.element().getBoundingClientRect().top)
+      // Layout rounds the anchored position to 1/64px
+      expect(box.bottom).toBeLessThanOrEqual(button.element().getBoundingClientRect().top + 0.05)
 
       // The button stays within the gap above its select
       const buttonBox = button.element().getBoundingClientRect()
       expect(buttonBox.bottom).toBeLessThanOrEqual(select.top)
 
       button.element().blur()
-      await expect.element(tooltip).not.toBeVisible()
+      await expect.poll(() => openTooltipTexts()).toEqual([])
     },
   )
 
@@ -216,6 +214,8 @@ describe('Create variant form: info buttons', () => {
     await userEvent.hover(page.getByRole('button', {name: 'About Start from', exact: true}))
     await userEvent.unhover(page.getByRole('button', {name: 'About Start from', exact: true}))
 
+    // The hovered tooltip closes once the pointer leaves, and the focused one stays
+    await expect.poll(() => openTooltipTexts()).toEqual([FIELDS[1].text])
     // The first Escape is still the focused tooltip's
     await userEvent.keyboard('{Escape}')
     await expect.poll(() => openTooltipTexts()).toEqual([])

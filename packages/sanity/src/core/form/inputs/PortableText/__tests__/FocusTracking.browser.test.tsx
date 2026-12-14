@@ -249,6 +249,8 @@ const document: SanityDocument = {
   ],
 }
 
+// Popovers and dialogs of nested inputs render in place, in the top layer, so the field holds
+// their textboxes after the editor's own: the editor is the first.
 describe('Portable Text Input', () => {
   describe('Should track focusPath', () => {
     it(`for span .text`, async () => {
@@ -294,7 +296,7 @@ describe('Portable Text Input', () => {
       )
 
       const $portableTextInput = page.getByTestId('field-body')
-      const $pteTextbox = $portableTextInput.getByRole('textbox')
+      const $pteTextbox = $portableTextInput.getByRole('textbox').first()
       await expect.element($pteTextbox).not.toHaveFocus()
 
       // Wait for the input to be visible and then focus it directly
@@ -320,7 +322,7 @@ describe('Portable Text Input', () => {
       await expect.element(page.getByTestId('nested-object-dialog')).toBeVisible()
 
       const $portableTextInput = page.getByTestId('field-body')
-      const $pteTextbox = $portableTextInput.getByRole('textbox')
+      const $pteTextbox = $portableTextInput.getByRole('textbox').first()
       await expect.element($pteTextbox).not.toHaveFocus()
 
       // Wait for the input to be visible and then focus it directly
@@ -336,7 +338,7 @@ describe('Portable Text Input', () => {
         <FocusTrackingHarness document={document} focusPath={['body', {_key: 'k'}]} />,
       )
       const $portableTextInput = page.getByTestId('field-body')
-      const $pteTextbox = $portableTextInput.getByRole('textbox')
+      const $pteTextbox = $portableTextInput.getByRole('textbox').first()
       await expect.element($pteTextbox).not.toHaveFocus()
       const blockObjectInput = page.getByTestId('objectBlockInputField').getByRole('textbox')
       await expect.element(blockObjectInput).toBeVisible()
@@ -404,7 +406,7 @@ describe('Portable Text Input', () => {
         />,
       )
       const $portableTextInput = page.getByTestId('field-body')
-      const $pteTextbox = $portableTextInput.getByRole('textbox')
+      const $pteTextbox = $portableTextInput.getByRole('textbox').first()
       await expect.element($pteTextbox).not.toHaveFocus()
       const cellObjectBlockInput = page
         .getByTestId('cellObjectBlockInputField')

@@ -160,11 +160,7 @@ describe('Portable Text Input', () => {
         // Assertion: Overflowing block link should appear in the "Add" menu button.
         // Menus keep their items mounted while closed, so read the one that is open.
         const openMenuText = () =>
-          Array.from(
-            window.document.querySelectorAll<HTMLElement>(
-              '[data-ui="MenuButton__popover"] [data-ui="Menu"]',
-            ),
-          )
+          Array.from(window.document.querySelectorAll<HTMLElement>('[data-ui="Menu"]'))
             .filter((menu) => menu.checkVisibility())
             .map((menu) => menu.textContent)
             .join('')

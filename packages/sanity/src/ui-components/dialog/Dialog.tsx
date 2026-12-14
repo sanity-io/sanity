@@ -222,10 +222,7 @@ export function Dialog({
               {...stylex.props(styles.body, padding ? styles.padded : null)}
               data-ui="DialogContent"
               ref={contentRef}
-              style={{
-                height: bodyHeight,
-                minHeight: bodyHeight === undefined ? 'min-content' : undefined,
-              }}
+              style={{height: bodyHeight}}
             >
               {children}
             </div>

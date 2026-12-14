@@ -120,7 +120,7 @@ function Content(props: PopoverEditDialogProps) {
       setBoundaryElement(null)
       return
     }
-    setBoundaryElement(contentElement.closest<HTMLElement>('[data-ui="Popover__wrapper"]'))
+    setBoundaryElement(contentElement.closest<HTMLElement>('[data-ui="Popover"]'))
   }, [contentElement])
 
   // react-focus-lock reclaims focus *toward* whitelisted elements, so whitelist only this

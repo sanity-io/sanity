@@ -7,7 +7,7 @@ import {beforeEach, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
-import {testHelpers} from '../../../../../../test/browser/testHelpers'
+import {expectNotShown, testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {useGlobalListenerStore} from '../../../../store/datastores'
 import {ResourceCacheProvider, useResourceCache} from '../../../../store/ResourceCacheProvider'
@@ -128,7 +128,7 @@ describe('VariantsOverview', () => {
 
     await userEvent.keyboard('{Escape}')
 
-    await expect.element(search).not.toBeVisible()
+    await expectNotShown(search)
     await expect.element(trigger).toHaveFocus()
     await expect.element(trigger).toHaveAttribute('aria-expanded', 'false')
 
@@ -157,9 +157,10 @@ describe('VariantsOverview open beta feedback', () => {
     await expectRowsSettled(2)
 
     const banner = page.getByTestId('variants-beta-banner')
+    // The text of the dismiss button's tooltip is in the banner too, hidden
     await expect
       .element(banner)
-      .toHaveTextContent('Content Variants is in open beta. Share feedback with Sanity')
+      .toMatchTextContent('Content Variants is in open beta. Share feedback with Sanity')
     await expect.element(page.getByTestId('variants-feedback-button')).not.toBeInTheDocument()
 
     await userEvent.click(banner.getByRole('button', {name: 'Share feedback with Sanity'}))
