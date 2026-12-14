@@ -4,7 +4,7 @@ import {type ComponentProps, type RefAttributes, Suspense, use, useMemo} from 'r
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {catchError, type Observable, of} from 'rxjs'
 
-import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {LazyTooltip} from '../../../ui-components/tooltip/LazyTooltip'
 import {
   Avatar,
   type AvatarPosition,
@@ -108,11 +108,11 @@ function TooltipUserAvatar(props: Omit<UserAvatarProps, 'user'> & {user: User}) 
 
   // `Avatar` also renders its `title` as a native browser tooltip, so the wrapper carries the name
   return (
-    <Tooltip content={displayName} placement="top" portal>
+    <LazyTooltip content={displayName} placement="top" portal>
       <div role="img" aria-label={displayName} style={{display: 'inline-block'}}>
         <StaticUserAvatar {...props} hideTitle />
       </div>
-    </Tooltip>
+    </LazyTooltip>
   )
 }
 

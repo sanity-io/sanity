@@ -1,7 +1,8 @@
 import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
 
 import {Button as UIButton, type ButtonProps as UIButtonProps} from '../../ui-kit'
-import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
+import {LazyTooltip} from '../tooltip/LazyTooltip'
+import {type TooltipProps} from '../tooltip/Tooltip'
 import {tooltipButtonWrapper} from './Button.css'
 
 type BaseButtonProps = Pick<
@@ -83,10 +84,10 @@ export function Button({
 
   if (tooltipProps) {
     return (
-      <Tooltip content={tooltipProps?.content} portal {...tooltipProps}>
+      <LazyTooltip content={tooltipProps?.content} portal {...tooltipProps}>
         {/* This span is needed to make the tooltip work in disabled buttons */}
         <span className={tooltipButtonWrapper}>{children}</span>
-      </Tooltip>
+      </LazyTooltip>
     )
   }
 

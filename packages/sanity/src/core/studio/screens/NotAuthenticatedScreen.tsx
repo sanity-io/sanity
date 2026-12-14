@@ -2,7 +2,7 @@ import {getProviderTitle} from '@sanity/access-ui'
 import {useCallback} from 'react'
 import {useObservable} from 'react-rx'
 
-import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {LazyDialog as Dialog} from '../../../ui-components/dialog/LazyDialog'
 /* oxlint-disable i18next/no-literal-string */
 import {Card, Text, VStack} from '../../../ui-kit'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'

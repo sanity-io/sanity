@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
-import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {LazyTooltip} from '../../../../ui-components/tooltip/LazyTooltip'
 import {Box, Text} from '../../../../ui-kit'
 import {CircularProgress} from '../../progress/CircularProgress'
 import {Media} from '../_common/Media'
@@ -77,7 +77,7 @@ export function MediaPreview(props: MediaPreviewProps) {
       <RootBox data-testid="media-preview" flexBasis="0%" flexGrow={1} overflow="hidden">
         <div style={STYLES_PADDER} />
 
-        <Tooltip content={tooltipContent} disabled={!tooltipContent} placement="top" portal>
+        <LazyTooltip content={tooltipContent} disabled={!tooltipContent} placement="top" portal>
           <MediaFlex>
             {isPlaceholder ? (
               <MediaSkeleton />
@@ -98,7 +98,7 @@ export function MediaPreview(props: MediaPreviewProps) {
               </ProgressFlex>
             )}
           </MediaFlex>
-        </Tooltip>
+        </LazyTooltip>
 
         {children}
       </RootBox>

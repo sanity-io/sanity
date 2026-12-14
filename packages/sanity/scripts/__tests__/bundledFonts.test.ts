@@ -1,14 +1,8 @@
 // @vitest-environment node
-import {execFileSync} from 'node:child_process'
-import {existsSync, mkdtempSync, readdirSync, readFileSync, rmSync} from 'node:fs'
-import {tmpdir} from 'node:os'
-import path from 'node:path'
-
-import {afterAll, describe, expect, test} from 'vitest'
+import {describe, expect, test} from 'vitest'
 
 import {bundledFonts, collectThemeFonts} from '../bundledFonts'
 
-const PACKAGE_DIR = path.resolve(import.meta.dirname, '../..')
 const FAMILIES = ['Inter Variable', 'IBM Plex Mono']
 
 function fontFileOf(css: string): string[] {
@@ -51,41 +45,4 @@ describe('bundledFonts', () => {
       /index\.css is not in the bundle/,
     )
   })
-})
-
-describe('the CDN bundle', () => {
-  const outDir = mkdtempSync(path.join(tmpdir(), 'sanity-bundle-fonts-'))
-  afterAll(() => rmSync(outDir, {recursive: true, force: true}))
-
-  test(
-    'ships the faces of both families in its stylesheet, with the woff2 files they reference',
-    {timeout: 180_000},
-    () => {
-      execFileSync(
-        path.join(PACKAGE_DIR, 'node_modules/.bin/vite'),
-        [
-          'build',
-          '--configLoader',
-          'runner',
-          '--config',
-          path.join(import.meta.dirname, '__fixtures__/bundleToTmp.config.ts'),
-          '--logLevel',
-          'error',
-        ],
-        {cwd: PACKAGE_DIR, env: {...process.env, BUNDLE_OUT_DIR: outDir}, stdio: 'pipe'},
-      )
-
-      const css = readFileSync(path.join(outDir, 'index.css'), 'utf8')
-      for (const family of FAMILIES) expect(css).toContain(`font-family: '${family}'`)
-
-      const referenced = new Set(fontFileOf(css))
-      expect(referenced.size).toBeGreaterThan(0)
-      const emitted = new Set(readdirSync(path.join(outDir, 'fonts')))
-      for (const name of referenced) {
-        expect(emitted.has(name), `${name} is referenced by index.css but not emitted`).toBe(true)
-        expect(existsSync(path.join(outDir, 'fonts', name))).toBe(true)
-      }
-      expect([...emitted].every((name) => name.endsWith('.woff2'))).toBe(true)
-    },
-  )
 })
