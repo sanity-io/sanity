@@ -1,0 +1,239 @@
+import {act, render, screen, waitFor} from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import {useState} from 'react'
+import {describe, expect, it, vi} from 'vitest'
+
+import {Autocomplete} from '../Autocomplete'
+
+const OPTIONS = [{value: 'apple'}, {value: 'apricot'}, {value: 'banana'}, {value: 'cherry'}]
+
+function Controlled(props: Partial<React.ComponentProps<typeof Autocomplete>>) {
+  const [value, setValue] = useState<string | undefined>(undefined)
+  return (
+    <Autocomplete
+      id="fruit"
+      onChange={(next) => {
+        setValue(next)
+        props.onChange?.(next)
+      }}
+      options={OPTIONS}
+      placeholder="Pick a fruit"
+      value={value}
+      {...props}
+    />
+  )
+}
+
+function listOptions() {
+  return screen.queryAllByRole('option').map((option) => option.textContent)
+}
+
+describe('Autocomplete', () => {
+  it('renders an input that is a combobox, closed until a query is typed', () => {
+    render(<Controlled />)
+    const input = screen.getByRole('combobox')
+    expect(input).toHaveAttribute('id', 'fruit')
+    expect(input).toHaveAttribute('aria-owns', 'fruit-listbox')
+    expect(input).toHaveAttribute('placeholder', 'Pick a fruit')
+    expect(input).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+  })
+
+  it('filters the options by the query and reports it', async () => {
+    const user = userEvent.setup()
+    const onQueryChange = vi.fn()
+    render(<Controlled onQueryChange={onQueryChange} />)
+    await user.type(screen.getByRole('combobox'), 'ap')
+    expect(onQueryChange).toHaveBeenLastCalledWith('ap')
+    expect(await screen.findByRole('listbox')).toHaveAttribute('id', 'fruit-listbox')
+    expect(listOptions()).toEqual(['apple', 'apricot'])
+    expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  it('uses `filterOption` and `renderOption`', async () => {
+    const user = userEvent.setup()
+    render(
+      <Controlled
+        filterOption={(query, option) => option.value.endsWith(query)}
+        renderOption={(option) => <span data-testid="row">{option.value.toUpperCase()}</span>}
+      />,
+    )
+    await user.type(screen.getByRole('combobox'), 'na')
+    await screen.findByRole('listbox')
+    expect(screen.getAllByTestId('row').map((row) => row.textContent)).toEqual(['BANANA'])
+  })
+
+  it('selects an option by clicking it', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    const onChange = vi.fn()
+    const onQueryChange = vi.fn()
+    render(<Controlled onChange={onChange} onQueryChange={onQueryChange} onSelect={onSelect} />)
+    const input = screen.getByRole('combobox')
+    await user.type(input, 'ban')
+    await user.click(await screen.findByRole('option', {name: 'banana'}))
+    expect(onSelect).toHaveBeenCalledWith('banana')
+    expect(onChange).toHaveBeenCalledWith('banana')
+    expect(onQueryChange).toHaveBeenLastCalledWith(null)
+    expect(input).toHaveValue('banana')
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument())
+    expect(input).toHaveFocus()
+  })
+
+  it('selects the highlighted option with the arrow keys and Enter', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    render(<Controlled onSelect={onSelect} />)
+    await user.type(screen.getByRole('combobox'), 'ap')
+    await screen.findByRole('listbox')
+    await user.keyboard('{ArrowDown}{ArrowDown}')
+    await waitFor(() =>
+      expect(screen.getByRole('option', {name: 'apricot'})).toHaveAttribute('data-highlighted'),
+    )
+    await user.keyboard('{Enter}')
+    expect(onSelect).toHaveBeenCalledWith('apricot')
+    expect(screen.getByRole('combobox')).toHaveValue('apricot')
+  })
+
+  it('drops the query on Escape and keeps the focus in the input', async () => {
+    const user = userEvent.setup()
+    const onQueryChange = vi.fn()
+    render(<Controlled onQueryChange={onQueryChange} value="cherry" />)
+    const input = screen.getByRole('combobox')
+    expect(input).toHaveValue('cherry')
+    await user.clear(input)
+    await user.type(input, 'ba')
+    await screen.findByRole('listbox')
+    await user.keyboard('{Escape}')
+    expect(onQueryChange).toHaveBeenLastCalledWith(null)
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument())
+    expect(input).toHaveValue('cherry')
+    expect(input).toHaveFocus()
+  })
+
+  it('shows renderValue for the value, and the value of a prop change', async () => {
+    const {rerender} = render(
+      <Autocomplete
+        id="fruit"
+        options={OPTIONS}
+        renderValue={(value) => value.toUpperCase()}
+        value="apple"
+      />,
+    )
+    expect(screen.getByRole('combobox')).toHaveValue('APPLE')
+    rerender(
+      <Autocomplete
+        id="fruit"
+        options={OPTIONS}
+        renderValue={(value) => value.toUpperCase()}
+        value="cherry"
+      />,
+    )
+    expect(screen.getByRole('combobox')).toHaveValue('CHERRY')
+  })
+
+  it('opens on focus with `openOnFocus`, and with the open button', async () => {
+    const user = userEvent.setup()
+    const onOpenClick = vi.fn()
+    render(
+      <>
+        <Controlled openButton={{onClick: onOpenClick}} value="apple" />
+        <button type="button">Elsewhere</button>
+      </>,
+    )
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', {name: 'Open'}))
+    expect(onOpenClick).toHaveBeenCalledTimes(1)
+    expect(await screen.findByRole('listbox')).toBeInTheDocument()
+    await user.click(screen.getByText('Elsewhere'))
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument())
+  })
+
+  it('opens on focus with `openOnFocus`', async () => {
+    const user = userEvent.setup()
+    render(<Controlled openOnFocus />)
+    await user.click(screen.getByRole('combobox'))
+    expect(await screen.findByRole('listbox')).toBeInTheDocument()
+    expect(listOptions()).toEqual(['apple', 'apricot', 'banana', 'cherry'])
+  })
+
+  it('clears the value with the clear button', async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    render(<Controlled onChange={onChange} value="apple" />)
+    await user.click(screen.getByRole('button', {name: 'Clear'}))
+    expect(onChange).toHaveBeenCalledWith('')
+    expect(screen.getByRole('combobox')).toHaveValue('')
+  })
+
+  it('shows the loading state and does not allow a choice while loading', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    render(<Controlled loading onSelect={onSelect} />)
+    await user.type(screen.getByRole('combobox'), 'ap')
+    await screen.findByRole('listbox')
+    expect(screen.queryByRole('button', {name: 'Clear'})).not.toBeInTheDocument()
+    await user.click(screen.getByRole('option', {name: 'apple'}))
+    expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it('is not interactive when disabled, and sets a custom validity', () => {
+    const {rerender} = render(<Controlled customValidity="Not a fruit" />)
+    const input = screen.getByRole<HTMLInputElement>('combobox')
+    expect(input.validationMessage).toBe('Not a fruit')
+    rerender(<Controlled disabled />)
+    expect(screen.getByRole('combobox')).toBeDisabled()
+  })
+
+  it('renders the options in a popover of your own', async () => {
+    const user = userEvent.setup()
+    render(
+      <Controlled
+        renderPopover={({content, hidden, onMouseEnter, onMouseLeave}, ref) => (
+          <div
+            data-testid="mine"
+            hidden={hidden}
+            onMouseEnter={onMouseEnter}
+            onMouseLeave={onMouseLeave}
+            ref={ref}
+          >
+            {content ?? 'No results'}
+          </div>
+        )}
+      />,
+    )
+    expect(screen.getByTestId('mine')).toHaveAttribute('hidden')
+    const input = screen.getByRole('combobox')
+    await user.type(input, 'xyz')
+    expect(screen.getByTestId('mine')).not.toHaveAttribute('hidden')
+    expect(screen.getByTestId('mine')).toHaveTextContent('No results')
+    await user.clear(input)
+    await user.type(input, 'ch')
+    await waitFor(() =>
+      expect(screen.getByTestId('mine')).toContainElement(
+        screen.getByRole('option', {name: 'cherry'}),
+      ),
+    )
+    await user.click(screen.getByRole('option', {name: 'cherry'}))
+    expect(input).toHaveValue('cherry')
+  })
+
+  it('reports the focus and blur of the field', async () => {
+    const user = userEvent.setup()
+    const onFocus = vi.fn()
+    const onBlur = vi.fn()
+    render(
+      <>
+        <Controlled onBlur={onBlur} onFocus={onFocus} />
+        <button type="button">Elsewhere</button>
+      </>,
+    )
+    await user.click(screen.getByRole('combobox'))
+    expect(onFocus).toHaveBeenCalledTimes(1)
+    await user.click(screen.getByText('Elsewhere'))
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 5))
+    })
+    expect(onBlur).toHaveBeenCalledTimes(1)
+  })
+})
