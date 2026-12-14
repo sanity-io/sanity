@@ -1,7 +1,15 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {cloneElement, type MouseEvent, type ReactElement, useEffect, useMemo, useState} from 'react'
+import {
+  cloneElement,
+  type MouseEvent,
+  type ReactElement,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
 
@@ -23,15 +31,36 @@ export function ResultViewRowActions(props: {
   editId?: string
 }) {
   const {copyLabel, onCopy, editId} = props
+  const root = useRef<HTMLSpanElement>(null)
+  // The tooltips open from the pointer entering their button, which an enabled tooltip only sees
+  // once it is there. The actions show while the line is hovered, so the line's hover arms them,
+  // and the tooltip is ready by the time the pointer reaches a button.
+  const [armed, setArmed] = useState(false)
+  useEffect(() => {
+    const line = root.current?.closest('label')
+    if (!line || armed) return undefined
+    const arm = () => setArmed(true)
+    line.addEventListener('pointerenter', arm, {once: true})
+    return () => line.removeEventListener('pointerenter', arm)
+  }, [armed])
+
   return (
-    <span className={styles.rowActions} data-testid="result-row-actions">
-      <CopyValueButton label={copyLabel} onCopy={onCopy} />
-      {editId ? <EditDocumentButton id={editId} /> : null}
+    <span className={styles.rowActions} data-testid="result-row-actions" ref={root}>
+      <CopyValueButton armed={armed} label={copyLabel} onCopy={onCopy} />
+      {editId ? <EditDocumentButton armed={armed} id={editId} /> : null}
     </span>
   )
 }
 
-function CopyValueButton({label, onCopy}: {label: string; onCopy: () => Promise<boolean>}) {
+function CopyValueButton({
+  armed,
+  label,
+  onCopy,
+}: {
+  armed: boolean
+  label: string
+  onCopy: () => Promise<boolean>
+}) {
   const {t} = useTranslation(visionLocaleNamespace)
   const telemetry = useVisionTelemetry()
   // When the last copy succeeded, so a second copy while the checkmark shows keeps it longer
@@ -54,7 +83,7 @@ function CopyValueButton({label, onCopy}: {label: string; onCopy: () => Promise<
   }
 
   return (
-    <RowActionTooltip label={copied ? t('vision.copied') : label}>
+    <RowActionTooltip armed={armed} label={copied ? t('vision.copied') : label}>
       <button
         aria-label={label}
         className={styles.rowActionButton}
@@ -69,14 +98,14 @@ function CopyValueButton({label, onCopy}: {label: string; onCopy: () => Promise<
   )
 }
 
-function EditDocumentButton({id}: {id: string}) {
+function EditDocumentButton({armed, id}: {armed: boolean; id: string}) {
   const {t} = useTranslation(visionLocaleNamespace)
   const params = useMemo(() => ({id}), [id])
   const {href, onClick} = useIntentLink({intent: 'edit', params})
   const telemetry = useVisionTelemetry()
   const label = t('vision.result.edit-document')
   return (
-    <RowActionTooltip label={label}>
+    <RowActionTooltip armed={armed} label={label}>
       <a
         aria-label={label}
         className={styles.rowActionButton}
@@ -97,20 +126,22 @@ function EditDocumentButton({id}: {id: string}) {
 
 /**
  * A large result has thousands of these buttons, and every enabled tooltip mounts its content.
- * A tooltip is enabled once its button is first hovered or focused, which is also what opens it,
- * and stays enabled so the button is never remounted under the pointer or focus.
+ * A tooltip is enabled once its line is first hovered or its button is first focused, and stays
+ * enabled so the button is never remounted under the pointer or focus.
  */
 function RowActionTooltip({
+  armed: armedByLine,
   label,
   children,
 }: {
+  armed: boolean
   label: string
   children: ReactElement<{onFocus?: () => void; onMouseEnter?: () => void}>
 }) {
-  const [armed, setArmed] = useState(false)
-  const arm = () => setArmed(true)
+  const [armedByButton, setArmedByButton] = useState(false)
+  const arm = () => setArmedByButton(true)
   return (
-    <VisionTooltip content={label} disabled={!armed} placement="top">
+    <VisionTooltip content={label} disabled={!armedByLine && !armedByButton} placement="top">
       {cloneElement(children, {onFocus: arm, onMouseEnter: arm})}
     </VisionTooltip>
   )
