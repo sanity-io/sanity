@@ -38,6 +38,28 @@ export const DEFAULT_FALLBACK_PLACEMENTS: Record<Placement, Placement[]> = {
   'right-end': ['left-end', 'top-end', 'bottom-end'],
 }
 
+/**
+ * The placements a `Tooltip` falls back to when it has no `fallbackPlacements` of its own, in the
+ * order `@sanity/ui` v4 tries them. Unlike a popover's, they start with the other ends of the side
+ * the tooltip is on.
+ *
+ * @internal
+ */
+export const DEFAULT_TOOLTIP_FALLBACK_PLACEMENTS: Record<Placement, Placement[]> = {
+  'top': ['top-end', 'top-start', 'bottom', 'left', 'right'],
+  'top-start': ['top', 'top-end', 'bottom-start', 'left-start', 'right-start'],
+  'top-end': ['top', 'top-start', 'bottom-end', 'left-end', 'right-end'],
+  'bottom': ['bottom-end', 'bottom-start', 'top', 'left', 'right'],
+  'bottom-start': ['bottom', 'bottom-end', 'top-start', 'left-start', 'right-start'],
+  'bottom-end': ['bottom', 'bottom-start', 'top-end', 'left-end', 'right-end'],
+  'left': ['left-end', 'left-start', 'right', 'top', 'bottom'],
+  'left-start': ['left', 'left-end', 'right-start', 'top-start', 'bottom-start'],
+  'left-end': ['left', 'left-start', 'right-end', 'top-end', 'bottom-end'],
+  'right': ['right-end', 'right-start', 'left', 'top', 'bottom'],
+  'right-start': ['right', 'right-end', 'left-start', 'top-start', 'bottom-start'],
+  'right-end': ['right', 'right-start', 'left-end', 'top-end', 'bottom-end'],
+}
+
 /** Base UI's default boundary: the ancestors that clip the popup. */
 export const CLIPPING_ANCESTORS = 'clipping-ancestors'
 

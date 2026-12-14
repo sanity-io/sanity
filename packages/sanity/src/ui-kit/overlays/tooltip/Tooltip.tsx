@@ -9,6 +9,7 @@ import {
   use,
   useEffect,
   useLayoutEffect,
+  useRef,
   useState,
 } from 'react'
 import {KitTooltipDelayGroupContext} from 'sanity/_singletons'
@@ -22,8 +23,10 @@ import {useLayer} from '../../layer/useLayer'
 import {paddingDefs, shapeDefs, resolveProps} from '../../props'
 import {PortalThemeProvider, usePortalTheme} from '../../theme/portalTheme'
 import {type KitScheme} from '../../theme/types'
+import {useFallbackPlacement} from '../fallbackPlacement'
 import {
   CLIPPING_ANCESTORS,
+  DEFAULT_TOOLTIP_FALLBACK_PLACEMENTS,
   getCollisionAvoidance,
   joinPlacement,
   type Placement,
@@ -167,7 +170,6 @@ export function Tooltip(
 
   const openDelay = typeof delay === 'number' ? delay : (delay?.open ?? 0)
   const closeDelay = typeof delay === 'number' ? delay : (delay?.close ?? 0)
-  const {side, align} = splitPlacement(placement)
 
   const shape = resolveProps({radius: toArray(radius), shadow: toArray(shadow)}, shapeDefs)
   const paddingProps = resolveProps({padding: toArray(padding)}, paddingDefs)
@@ -196,14 +198,10 @@ export function Tooltip(
             <LayerProvider active={open} zOffset={zOffset}>
               <Activity mode={visibility.mode}>
                 <TooltipLayer
-                  align={align}
                   boundaryElement={boundaryElement}
-                  collisionAvoidance={getCollisionAvoidance({
-                    avoidCollisions: true,
-                    fallbackPlacements,
-                    placement,
-                  })}
-                  side={side}
+                  fallbackPlacements={fallbackPlacements}
+                  placement={placement}
+                  reference={referenceElement}
                 >
                   <TooltipPrimitive.Popup
                     data-ui="Tooltip__card"
@@ -255,23 +253,37 @@ export function Tooltip(
 }
 
 function TooltipLayer(props: {
-  align: 'start' | 'center' | 'end'
   boundaryElement: HTMLElement | null
   children: ReactElement
-  collisionAvoidance: ReturnType<typeof getCollisionAvoidance>
-  side: 'top' | 'right' | 'bottom' | 'left'
+  fallbackPlacements: Placement[] | undefined
+  placement: Placement
+  reference: HTMLElement | null
 }) {
   const {zIndex} = useLayer()
-  const {align, boundaryElement, children, collisionAvoidance, side} = props
+  const positionerRef = useRef<HTMLDivElement | null>(null)
+  const {boundaryElement, children, fallbackPlacements, placement, reference} = props
+  // Base UI can only flip a tooltip to the opposite side: the list of fallback placements (the
+  // tooltip's own, or the one `@sanity/ui` falls back to) is resolved here, and Base UI is given the
+  // placement that fits
+  const resolvedPlacement = useFallbackPlacement({
+    boundary: boundaryElement,
+    fallbackPlacements: fallbackPlacements ?? DEFAULT_TOOLTIP_FALLBACK_PLACEMENTS[placement],
+    placement,
+    popupSelector: '[data-ui="Tooltip__card"]',
+    positioner: positionerRef,
+    reference,
+  })
+  const {side, align} = splitPlacement(resolvedPlacement)
 
   return (
     <TooltipPrimitive.Positioner
       align={align}
       className={positionerClass}
-      collisionAvoidance={collisionAvoidance}
+      collisionAvoidance={getCollisionAvoidance({avoidCollisions: true, placement, resolved: true})}
       collisionBoundary={boundaryElement ?? CLIPPING_ANCESTORS}
       collisionPadding={4}
       data-ui="Tooltip"
+      ref={positionerRef}
       side={side}
       sideOffset={4}
       style={{zIndex}}
