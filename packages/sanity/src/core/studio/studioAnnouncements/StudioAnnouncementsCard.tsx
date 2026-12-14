@@ -1,80 +1,67 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect} from 'react'
-import {css, keyframes, styled} from 'styled-components'
-import {Text, VStack, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Popover} from '../../../ui-components/popover/Popover'
+import {StudioCard} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {SANITY_VERSION} from '../../version'
 import {ProductAnnouncementCardSeen} from './__telemetry__/studioAnnouncements.telemetry'
 
-const keyframe = keyframes`
-  0% {
-    background-position: 100%;
-  }
-  100% {
-    background-position: -100%;
-  }
-`
-
-const Root = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-  const cardHoverBg = theme.color.selectable.default.hovered.bg
-  const cardNormalBg = theme.color.selectable.default.enabled.bg
-
-  return css`
-    position: relative;
-    cursor: pointer;
-    // hide the close button
-    #close-floating-button {
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    &:hover {
-      > [data-ui='whats-new-card'] {
-        --card-bg-color: ${cardHoverBg};
-        box-shadow: inset 0 0 2px 1px var(--card-skeleton-color-to);
-        background-image: linear-gradient(
-          to right,
-          var(--card-bg-color),
-          var(--card-bg-color),
-          ${cardNormalBg},
-          var(--card-bg-color),
-          var(--card-bg-color),
-          var(--card-bg-color)
-        );
-        background-position: 100%;
-        background-size: 200% 100%;
-        background-attachment: fixed;
-        animation-name: ${keyframe};
-        animation-timing-function: ease-in;
-        animation-iteration-count: infinite;
-        animation-duration: 2000ms;
-      }
-      #close-floating-button {
-        opacity: 1;
-        background: transparent;
-
-        &:hover {
-          transition: all 0.2s;
-          box-shadow: 0 0 0 1px ${theme.color.selectable.default.hovered.border};
-        }
-      }
-    }
-  `
+const shimmer = stylex.keyframes({
+  '0%': {backgroundPosition: '100%'},
+  '100%': {backgroundPosition: '-100%'},
 })
 
-const ButtonRoot = styled.div`
-  z-index: 1;
-  position: absolute;
-  top: 2px;
-  right: 6px;
-`
+const rootHovered = stylex.when.ancestor(':hover')
+
+const cardHoverBg = semantic['--sanity-color-selectable-default-hovered-bg']
+const cardNormalBg = semantic['--sanity-color-selectable-default-enabled-bg']
+
+const styles = stylex.create({
+  root: {
+    cursor: 'pointer',
+    position: 'relative',
+  },
+  card: {
+    backgroundColor: {default: null, [rootHovered]: cardHoverBg},
+    boxShadow: {default: null, [rootHovered]: 'inset 0 0 2px 1px var(--card-border-color)'},
+    backgroundImage: {
+      default: null,
+      [rootHovered]: `linear-gradient(to right, ${cardHoverBg}, ${cardHoverBg}, ${cardNormalBg}, ${cardHoverBg}, ${cardHoverBg}, ${cardHoverBg})`,
+    },
+    backgroundPosition: {default: null, [rootHovered]: '100%'},
+    backgroundSize: {default: null, [rootHovered]: '200% 100%'},
+    backgroundAttachment: {default: null, [rootHovered]: 'fixed'},
+    animationName: {default: null, [rootHovered]: shimmer},
+    animationTimingFunction: {default: null, [rootHovered]: 'ease-in'},
+    animationIterationCount: {default: null, [rootHovered]: 'infinite'},
+    animationDuration: {default: null, [rootHovered]: '2000ms'},
+  },
+  buttonRoot: {
+    borderRadius: primitives['--sanity-radius-2'],
+    opacity: {default: 0, [rootHovered]: 1},
+    position: 'absolute',
+    right: 6,
+    top: 2,
+    transitionDuration: '0.2s',
+    transitionProperty: 'opacity, box-shadow',
+    zIndex: 1,
+    boxShadow: {
+      default: null,
+      ':hover': `0 0 0 1px ${semantic['--sanity-color-selectable-default-hovered-border']}`,
+    },
+  },
+  preHeader: {
+    marginRight: primitives['--sanity-space-6'],
+  },
+  muted: {color: 'var(--card-muted-fg-color)'},
+})
 
 interface StudioAnnouncementCardProps {
   title: string
@@ -127,27 +114,28 @@ export function StudioAnnouncementsCard({
       width={0}
       placement="bottom-start"
       content={
-        <Root data-ui="whats-new-root">
-          <Card
+        <div data-ui="whats-new-root" {...stylex.props(stylex.defaultMarker(), styles.root)}>
+          <StudioCard
             data-ui="whats-new-card"
             padding={3}
             radius={3}
             onClick={onCardClick}
             role="button"
             aria-label={t('announcement.floating-button.open-label')}
+            xstyle={styles.card}
           >
             <VStack gap={3}>
-              <Box marginRight={6}>
-                <Text as={'h3'} size={1} muted trim={true}>
+              <div {...stylex.props(styles.preHeader)}>
+                <Text as="h3" type="supporting" color="inherit" xstyle={styles.muted} hasCapsize>
                   {preHeader}
                 </Text>
-              </Box>
-              <Text size={1} weight="medium" as="div" trim={true}>
+              </div>
+              <Text type="supporting" weight="medium" as="div" color="inherit" hasCapsize>
                 {title}
               </Text>
             </VStack>
-          </Card>
-          <ButtonRoot>
+          </StudioCard>
+          <div {...stylex.props(styles.buttonRoot)}>
             <Button
               id="close-floating-button"
               mode="bleed"
@@ -159,8 +147,8 @@ export function StudioAnnouncementsCard({
                 content: t('announcement.floating-button.dismiss'),
               }}
             />
-          </ButtonRoot>
-        </Root>
+          </div>
+        </div>
       }
     />
   )
