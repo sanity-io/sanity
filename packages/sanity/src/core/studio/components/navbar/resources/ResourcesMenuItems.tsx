@@ -1,10 +1,9 @@
-/* oxlint-disable  no-restricted-imports */
 // The design of the Studio version menu item doesn't align with the limitations of the
 // 'ui-components/menuItem/MenuItem.tsx' since we want both a subtitle and a top right aligned version badge.
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Badge, Card, type CardTone} from '@sanity/ui'
-import {MenuDivider, MenuItem as UIMenuItem} from '@sanity/ui/menu'
+import {MenuDivider} from '@sanity/ui/menu'
 import {Fragment, Suspense, use, useCallback} from 'react'
 import {type ObservablePromise} from 'react-rx'
 import {type SemVer} from 'semver'
@@ -158,43 +157,54 @@ function StudioVersion({
   }
 
   const menuItem = (
-    <UIMenuItem padding={2} onClick={action} data-testid={testId}>
-      <Flex alignItems="flex-start">
-        <Flex flexDirection="column" flexBasis="0%" flexGrow={1} gap={2} padding={1}>
-          <Text
-            size={1}
-            weight="medium"
-            tone={deprecatedVersion ? 'caution' : undefined}
-            as="div"
-            trim={true}
-            style={deprecatedVersion ? undefined : {color: 'var(--card-fg-color)'}}
-          >
-            {t('help-resources.studio')}
-          </Text>
-          {deprecatedVersion ? (
-            <Flex alignItems="center" gap={2}>
-              <Icon
-                tone="caution"
-                size={1}
-                icon={WarningOutlineIcon}
-                style={{margin: '-0.375rem'}}
-              />
-              <TextWithTone size={1} tone="caution">
-                {subtitle}
-              </TextWithTone>
-            </Flex>
-          ) : (
-            <Text muted size={1} as="div" trim={true} style={{color: 'var(--card-muted-fg-color)'}}>
-              {subtitle}
+    <MenuItem
+      padding={2}
+      onClick={action}
+      data-testid={testId}
+      renderMenuItem={() => (
+        <Flex alignItems="flex-start">
+          <Flex flexDirection="column" flexBasis="0%" flexGrow={1} gap={2} padding={1}>
+            <Text
+              size={1}
+              weight="medium"
+              tone={deprecatedVersion ? 'caution' : undefined}
+              as="div"
+              trim={true}
+              style={deprecatedVersion ? undefined : {color: 'var(--card-fg-color)'}}
+            >
+              {t('help-resources.studio')}
             </Text>
-          )}
-        </Flex>
+            {deprecatedVersion ? (
+              <Flex alignItems="center" gap={2}>
+                <Icon
+                  tone="caution"
+                  size={1}
+                  icon={WarningOutlineIcon}
+                  style={{margin: '-0.375rem'}}
+                />
+                <TextWithTone size={1} tone="caution">
+                  {subtitle}
+                </TextWithTone>
+              </Flex>
+            ) : (
+              <Text
+                muted
+                size={1}
+                as="div"
+                trim={true}
+                style={{color: 'var(--card-muted-fg-color)'}}
+              >
+                {subtitle}
+              </Text>
+            )}
+          </Flex>
 
-        <Badge tone={versionTone}>
-          {t('help-resources.version', {version: currentVersion.version})}
-        </Badge>
-      </Flex>
-    </UIMenuItem>
+          <Badge tone={versionTone}>
+            {t('help-resources.version', {version: currentVersion.version})}
+          </Badge>
+        </Flex>
+      )}
+    />
   )
 
   // same caution treatment as the "Register studio" item below

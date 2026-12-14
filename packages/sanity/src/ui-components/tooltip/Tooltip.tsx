@@ -66,17 +66,24 @@ export function Tooltip(
   const hasContent =
     content !== undefined && content !== null && content !== false && content !== ''
 
-  const tooltipContent =
-    typeof content === 'string' && hotkeys ? (
-      <HStack align="center" gap={2}>
-        <span>{content}</span>
-        <span style={NO_SHRINK}>
-          <Hotkeys keys={hotkeys} />
-        </span>
-      </HStack>
-    ) : (
-      content
-    )
+  const isEnabled = !disabled && hasContent
+
+  // A disabled tooltip is no tooltip: Astryx still renders its content as the trigger's hidden
+  // description, which a screen reader would announce and a text query would find
+  let tooltipContent: ReactNode = null
+  if (isEnabled) {
+    tooltipContent =
+      typeof content === 'string' && hotkeys ? (
+        <HStack align="center" gap={2}>
+          <span>{content}</span>
+          <span style={NO_SHRINK}>
+            <Hotkeys keys={hotkeys} />
+          </span>
+        </HStack>
+      ) : (
+        content
+      )
+  }
 
   return (
     <AstryxTooltip
@@ -85,7 +92,7 @@ export function Tooltip(
       delay={isWarm ? 0 : open}
       hideDelay={close}
       hasHoverIndication={false}
-      isEnabled={!disabled && hasContent}
+      isEnabled={isEnabled}
       onOpenChange={noteTooltipOpenChange}
       placement={placement}
     >
