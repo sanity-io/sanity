@@ -1,6 +1,5 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import * as stylex from '@stylexjs/stylex'
-import {clsx} from 'clsx'
 import {type ComponentProps, type MouseEvent, useCallback} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
@@ -104,7 +103,7 @@ export function DropdownButton(props: DropdownButtonProps) {
 
   return (
     <Card
-      className={stylex.props(styles.dropdownButtonCard).className}
+      xstyle={styles.dropdownButtonCard}
       data-has-selection={hasSelection ? '' : undefined}
       data-ui="DropdownButton"
       display="flex"
@@ -113,7 +112,8 @@ export function DropdownButton(props: DropdownButtonProps) {
     >
       <Button
         {...triggerProps}
-        className={clsx(stylex.props(styles.dropdownButtonTrigger).className, className)}
+        className={className}
+        xstyle={styles.dropdownButtonTrigger}
         // The v4 button does not expose its tone; this keeps it readable in tests and devtools
         data-tone={hasSelection ? tone : 'default'}
         icon={icon}
@@ -132,7 +132,7 @@ export function DropdownButton(props: DropdownButtonProps) {
         <>
           <Button
             aria-label={clearLabel}
-            className={stylex.props(styles.dropdownButtonClear).className}
+            xstyle={styles.dropdownButtonClear}
             data-testid="dropdown-button-clear"
             icon={ClearPerspectiveIcon}
             mode="ghost"

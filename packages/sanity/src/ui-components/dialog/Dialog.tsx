@@ -28,6 +28,7 @@ export type DialogProps = Pick<
   | 'position'
   | 'scheme'
   | 'width'
+  | 'xstyle'
 > & {
   /**
    * Dialog body height.

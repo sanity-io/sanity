@@ -9,7 +9,15 @@ import {Tab as KitTab, type TabProps as KitTabProps} from '../../kit'
  */
 export type TabProps = Pick<
   KitTabProps,
-  'aria-controls' | 'focused' | 'icon' | 'iconRight' | 'id' | 'label' | 'selected' | 'tone'
+  | 'aria-controls'
+  | 'focused'
+  | 'icon'
+  | 'iconRight'
+  | 'id'
+  | 'label'
+  | 'selected'
+  | 'tone'
+  | 'xstyle'
 >
 
 /**

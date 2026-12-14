@@ -236,7 +236,7 @@ export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JS
           containerElement={containerElement}
         >
           <Dialog
-            className={isTop ? undefined : stylex.props(styles.hidden).className}
+            xstyle={isTop ? undefined : styles.hidden}
             data-dialog-hidden={isTop ? undefined : ''}
             __unstable_autoFocus={isTop ? props.autofocus : false}
             contentRef={handleContentRef}

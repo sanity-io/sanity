@@ -60,9 +60,7 @@ export function VariantBadge({children, variantLead}: VariantBannerChipProps) {
       <VersionInlineBadge
         $tone="suggest"
         data-testid="variant-banner-variant-chip"
-        icon={
-          <VariantMark className={stylex.props(styles.variantChipMark).className} size="inline" />
-        }
+        icon={<VariantMark xstyle={styles.variantChipMark} size="inline" />}
       >
         {children}
       </VersionInlineBadge>

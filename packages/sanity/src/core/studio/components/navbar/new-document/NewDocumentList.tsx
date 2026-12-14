@@ -67,7 +67,7 @@ export function NewDocumentList(props: NewDocumentListProps) {
     return (
       <Flex
         alignItems="center"
-        className={stylex.props(styles.contentFlex).className}
+        xstyle={styles.contentFlex}
         flexBasis="0%"
         flexGrow={1}
         height="100%"
@@ -86,7 +86,7 @@ export function NewDocumentList(props: NewDocumentListProps) {
     return (
       <Flex
         alignItems="center"
-        className={stylex.props(styles.contentFlex).className}
+        xstyle={styles.contentFlex}
         flexBasis="0%"
         flexGrow={1}
         height="100%"

@@ -206,9 +206,7 @@ export function FormFieldBaseHeader(props: FormFieldBaseHeaderProps) {
 
     return (
       <Box
-        {...stylex.props(
-          styles.slotBox(showFieldActions ? floatingCardWidth + SPACE_1 : floatingCardWidth),
-        )}
+        xstyle={styles.slotBox(showFieldActions ? floatingCardWidth + SPACE_1 : floatingCardWidth)}
         ref={setSlotElement}
       >
         {slot}
@@ -219,9 +217,7 @@ export function FormFieldBaseHeader(props: FormFieldBaseHeaderProps) {
   return (
     <Flex alignItems="flex-end" justifyContent="space-between" xstyle={styles.root}>
       <Box
-        {...stylex.props(
-          styles.contentBox(`calc(100% - ${calcAvatarStackWidth(MAX_AVATARS) + SPACE_1}px)`),
-        )}
+        xstyle={styles.contentBox(`calc(100% - ${calcAvatarStackWidth(MAX_AVATARS) + SPACE_1}px)`)}
         data-ui="fieldHeaderContentBox"
         flexBasis="0%"
         flexGrow={1}
@@ -232,11 +228,9 @@ export function FormFieldBaseHeader(props: FormFieldBaseHeaderProps) {
 
       {presence && presence.length > 0 && (
         <Box
-          {...stylex.props(
-            styles.presenceBox(
-              slotWidth + floatingCardWidth + SPACE_1,
-              slotWidth + (shouldShowFloatingCard ? floatingCardWidth : 0) + SPACE_1,
-            ),
+          xstyle={styles.presenceBox(
+            slotWidth + floatingCardWidth + SPACE_1,
+            slotWidth + (shouldShowFloatingCard ? floatingCardWidth : 0) + SPACE_1,
           )}
           data-ui="PresenceBox"
           flexBasis="auto"

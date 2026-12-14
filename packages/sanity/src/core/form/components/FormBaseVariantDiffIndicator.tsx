@@ -211,7 +211,7 @@ function DiffersFrom() {
           {t('changes.from-base-variant.differs-from')}
         </Text>
         <Text size={1}>
-          <VersionInlineBadge $tone="default" className={stylex.props(styles.chip).className}>
+          <VersionInlineBadge $tone="default" xstyle={styles.chip}>
             {t('changes.from-reference.reference')}
           </VersionInlineBadge>
         </Text>
@@ -219,28 +219,25 @@ function DiffersFrom() {
     )
   }
   const slot = release ? (
-    <VersionInlineBadge
-      $tone={getReleaseTone(release)}
-      className={stylex.props(styles.chip).className}
-    >
+    <VersionInlineBadge $tone={getReleaseTone(release)} xstyle={styles.chip}>
       <ChipGlyph>
         <ReleaseAvatarIcon release={release} size="small" />
       </ChipGlyph>
       {release.metadata.title || t('release.placeholder-untitled-release')}
     </VersionInlineBadge>
   ) : isReleaseSlot ? (
-    <VersionInlineBadge $tone="default" className={stylex.props(styles.chip).className}>
+    <VersionInlineBadge $tone="default" xstyle={styles.chip}>
       {compared}
     </VersionInlineBadge>
   ) : compared === 'published' ? (
-    <VersionInlineBadge $tone="positive" className={stylex.props(styles.chip).className}>
+    <VersionInlineBadge $tone="positive" xstyle={styles.chip}>
       <ChipGlyph>
         <ReleaseAvatarIcon release={PUBLISHED} size="small" />
       </ChipGlyph>
       {t('release.chip.published')}
     </VersionInlineBadge>
   ) : (
-    <VersionInlineBadge $tone="caution" className={stylex.props(styles.chip).className}>
+    <VersionInlineBadge $tone="caution" xstyle={styles.chip}>
       <ChipGlyph>
         <ReleaseAvatarIcon release={LATEST} size="small" />
       </ChipGlyph>
@@ -259,7 +256,7 @@ function DiffersFrom() {
         {t('changes.from-base-variant.differs-from')}
       </Text>
       <Text size={1}>
-        <VersionInlineBadge $tone="default" className={stylex.props(styles.chip).className}>
+        <VersionInlineBadge $tone="default" xstyle={styles.chip}>
           {t('document-group.base-variant')}
         </VersionInlineBadge>
       </Text>

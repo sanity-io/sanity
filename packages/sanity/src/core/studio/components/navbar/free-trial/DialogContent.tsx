@@ -64,7 +64,7 @@ export function DialogContent({
   if (!open) return null
   return (
     <Dialog
-      className={stylex.props(styles.dialog).className}
+      xstyle={styles.dialog}
       id="free-trial-modal"
       onClose={onClose}
       onClickOutside={handleClickOutside}
@@ -99,7 +99,7 @@ export function DialogContent({
       }}
     >
       <Button
-        className={stylex.props(styles.closeButton).className}
+        xstyle={styles.closeButton}
         icon={CloseIcon}
         mode="bleed"
         tone="default"

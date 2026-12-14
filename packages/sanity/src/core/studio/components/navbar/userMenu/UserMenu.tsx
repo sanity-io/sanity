@@ -59,7 +59,7 @@ export function UserMenu() {
       }
       id="user-menu"
       menu={
-        <Menu className={stylex.props(styles.menu).className} data-testid="user-menu">
+        <Menu xstyle={styles.menu} data-testid="user-menu">
           <Card padding={2}>
             <Flex alignItems="center">
               <Tooltip

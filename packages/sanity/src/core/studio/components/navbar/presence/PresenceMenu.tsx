@@ -94,7 +94,7 @@ export function PresenceMenu() {
       id="global-presence-menu"
       onOpen={() => setOpen(true)}
       menu={
-        <Menu className={stylex.props(styles.menu).className}>
+        <Menu xstyle={styles.menu}>
           {hasPresence &&
             presence.map((item) => (
               <PresenceMenuItem
@@ -121,7 +121,7 @@ export function PresenceMenu() {
           )}
 
           {canInviteMembers && (
-            <VStack className={stylex.props(styles.footerStack).className} gap={1}>
+            <VStack xstyle={styles.footerStack} gap={1}>
               <MenuDivider />
 
               <MenuItem

@@ -79,7 +79,7 @@ function MenuSection(props: {children?: ReactNode; label: string; testId: string
     <Flex borderTop data-testid={testId} flexDirection="column" gap={1} paddingTop={1}>
       <Flex
         alignItems="center"
-        className={stylex.props(styles.menuSectionLabel).className}
+        xstyle={styles.menuSectionLabel}
         gap={2}
         paddingBottom={2}
         paddingRight={3}
@@ -125,13 +125,8 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
       onClose={handleClose}
       onOpen={scrollListToSelection}
       menu={
-        <Menu
-          className={stylex.props(styles.documentNavigationMenu).className}
-          data-testid={testId}
-          gap={0}
-          padding={1}
-        >
-          <Box className={stylex.props(styles.stickyFilter).className} flexShrink={0} padding={1}>
+        <Menu xstyle={styles.documentNavigationMenu} data-testid={testId} gap={0} padding={1}>
+          <Box xstyle={styles.stickyFilter} flexShrink={0} padding={1}>
             <TextInput
               aria-label={filterPlaceholder}
               fontSize={1}
@@ -144,7 +139,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
           </Box>
           {hasMatches ? (
             <Flex
-              className={stylex.props(menuOverflowStyles.scroller).className}
+              xstyle={menuOverflowStyles.scroller}
               flexDirection="column"
               flexGrow={1}
               flexShrink={1}

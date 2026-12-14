@@ -4,7 +4,10 @@ import {MenuGroup as KitMenuGroup, type MenuGroupProps as KitMenuGroupProps} fro
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 
 /** @internal */
-export type MenuGroupProps = Pick<KitMenuGroupProps, 'icon' | 'popover' | 'text' | 'tone'>
+export type MenuGroupProps = Pick<
+  KitMenuGroupProps,
+  'icon' | 'popover' | 'text' | 'tone' | 'xstyle'
+>
 
 /**
  * Customized Studio kit <MenuGroup> component with pre-defined layout options.
