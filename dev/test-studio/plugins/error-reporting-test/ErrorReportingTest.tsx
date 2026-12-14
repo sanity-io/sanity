@@ -1,11 +1,12 @@
 import {type ClientError, ServerError} from '@sanity/client'
-import {Button, Card, Tab, TabList, TabPanel} from '@sanity/ui'
 import {lazy, type ReactNode, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useClient, useProjectId, useStudioErrorHandler} from 'sanity'
 import {CorsOriginErrorScreen} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useRouter} from 'sanity/router'
-import {Heading, Code, Text, Container, Flex, Box, VStack} from 'ui5'
+import {Heading, Code, Text, Container, Flex, Box, Tabs, VStack} from 'ui5'
 
+import {Button} from '../../ui/Button'
+import {toneProps} from '../../ui/tones'
 import {
   installCheckCorsFetchInterceptor,
   makeDemoClient,
@@ -116,42 +117,24 @@ export function ErrorReportingTest() {
     <Box overflow="auto" padding={[3, 4, 5]}>
       <Container size={1}>
         <VStack gap={4}>
-          <TabList gap={2}>
-            <Tab
-              aria-controls="errors-panel-boundary"
-              id="errors-tab-boundary"
-              label="Error boundary"
-              onClick={() => setActiveTab('boundary')}
-              selected={activeTab === 'boundary'}
-            />
-            <Tab
-              aria-controls="errors-panel-request"
-              id="errors-tab-request"
-              label="Request errors"
-              onClick={() => setActiveTab('request')}
-              selected={activeTab === 'request'}
-            />
-          </TabList>
+          <Tabs onValueChange={(tab) => isTabId(tab) && setActiveTab(tab)} value={activeTab}>
+            <Tabs.List aria-label="Error reporting demos">
+              <Tabs.Tab label="Error boundary" value="boundary" />
+              <Tabs.Tab label="Request errors" value="request" />
+            </Tabs.List>
 
-          <TabPanel
-            aria-labelledby="errors-tab-boundary"
-            hidden={activeTab !== 'boundary'}
-            id="errors-panel-boundary"
-          >
-            <DemoSection
-              demos={reportingDemos}
-              description="Verifies that uncaught errors of various flavors reach the studio's error reporter (Sentry) and surface the right fallback UI."
-              heading="Error boundary"
-            />
-          </TabPanel>
+            <Tabs.Panel value="boundary">
+              <DemoSection
+                demos={reportingDemos}
+                description="Verifies that uncaught errors of various flavors reach the studio's error reporter (Sentry) and surface the right fallback UI."
+                heading="Error boundary"
+              />
+            </Tabs.Panel>
 
-          <TabPanel
-            aria-labelledby="errors-tab-request"
-            hidden={activeTab !== 'request'}
-            id="errors-panel-request"
-          >
-            <RequestErrorsDemo />
-          </TabPanel>
+            <Tabs.Panel value="request">
+              <RequestErrorsDemo />
+            </Tabs.Panel>
+          </Tabs>
         </VStack>
       </Container>
 
@@ -224,7 +207,7 @@ interface DemoEntry {
 
 function DemoSection(props: {heading: string; description?: ReactNode; demos: DemoEntry[]}) {
   return (
-    <Card padding={4} radius={3} shadow={1}>
+    <Box tone="default" padding={4} radius={3} shadow={1}>
       <VStack gap={4}>
         <VStack gap={3}>
           <Heading as="h2" size={2} trim>
@@ -242,13 +225,13 @@ function DemoSection(props: {heading: string; description?: ReactNode; demos: De
           ))}
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
 function DemoRow({demo}: {demo: DemoEntry}) {
   return (
-    <Card border padding={4} radius={2} tone="transparent">
+    <Box border padding={4} radius={2} {...toneProps('transparent')}>
       <VStack gap={3}>
         <Flex alignItems="center" gap={4} flexWrap="wrap">
           <Box flexBasis="0%" flexGrow={1} style={{minWidth: 240}}>
@@ -270,13 +253,12 @@ function DemoRow({demo}: {demo: DemoEntry}) {
           <Button
             mode="ghost"
             onClick={demo.onClick}
-            padding={3}
             text="Trigger"
             tone={demo.tone ?? 'default'}
           />
         </Flex>
         {demo.result && (
-          <Card padding={3} radius={2} tone="transparent" border>
+          <Box padding={3} radius={2} {...toneProps('transparent')} border>
             <VStack gap={2}>
               <Text muted size={0} weight="semibold" as="div" trim={true}>
                 Result
@@ -285,10 +267,10 @@ function DemoRow({demo}: {demo: DemoEntry}) {
                 {demo.result}
               </Code>
             </VStack>
-          </Card>
+          </Box>
         )}
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -622,9 +604,9 @@ function RequestErrorsDemo() {
 
   if (showCustomDomainPreview) {
     return (
-      <Card height="fill" style={{position: 'fixed', inset: 0, zIndex: 1000}}>
+      <Box tone="default" height="100%" style={{position: 'fixed', inset: 0, zIndex: 1000}}>
         <Flex flexDirection="column" height="100%">
-          <Card padding={3} shadow={1} tone="transparent">
+          <Box padding={3} shadow={1} {...toneProps('transparent')}>
             <Flex alignItems="center" justifyContent="space-between" gap={3}>
               <Text size={1} weight="medium" as="div" trim={true}>
                 CORS preview · custom domain, unregistered Studio
@@ -635,7 +617,7 @@ function RequestErrorsDemo() {
                 text="Close preview"
               />
             </Flex>
-          </Card>
+          </Box>
           <Box flexBasis="0%" flexGrow={1} overflow="auto">
             <CorsOriginErrorScreen
               allowed={false}
@@ -647,12 +629,12 @@ function RequestErrorsDemo() {
             />
           </Box>
         </Flex>
-      </Card>
+      </Box>
     )
   }
 
   return (
-    <Card padding={4} radius={3} shadow={1}>
+    <Box tone="default" padding={4} radius={3} shadow={1}>
       <VStack gap={4}>
         <VStack gap={3}>
           <Heading as="h2" size={2} trim>
@@ -671,6 +653,6 @@ function RequestErrorsDemo() {
           ))}
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }

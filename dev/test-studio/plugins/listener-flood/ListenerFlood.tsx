@@ -1,6 +1,8 @@
-import {Button, Card, Flex, Stack, Text, TextInput} from '@sanity/ui'
 import {useEffect, useState, type ChangeEvent} from 'react'
 import {useClient} from 'sanity'
+import {Box, Flex, Text, TextInput, VStack} from 'ui5'
+
+import {Button} from '../../ui/Button'
 
 const LISTENER_FLOOD_API_VERSION = '2025-02-07'
 const DEFAULT_LISTENER_COUNT = 60
@@ -36,13 +38,13 @@ export function ListenerFlood() {
   const isClosed = listenerIds.length === 0
 
   return (
-    <Card sizing="border" padding={5}>
-      <Stack gap={4}>
+    <Box tone="default" padding={5}>
+      <VStack gap={4}>
         <Text>
           Opens the given number of listeners through <code>useClient().listen</code>, to trigger
           the dev-mode excessive listener count warning.
         </Text>
-        <Flex gap={2} align="center">
+        <Flex gap={2} alignItems="center">
           <TextInput
             type="number"
             value={String(listenerCount)}
@@ -58,7 +60,7 @@ export function ListenerFlood() {
         {listenerIds.map((listenerId) => (
           <ListenerFloodItem key={listenerId} />
         ))}
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   )
 }

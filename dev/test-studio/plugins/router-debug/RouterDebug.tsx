@@ -1,8 +1,9 @@
 import {createPreviewSecret} from '@sanity/preview-url-secret/create-secret'
-import {Button, Card} from '@sanity/ui'
 import {useClient} from 'sanity'
 import {IntentLink, RouteScope, StateLink, useRouter, useStateLink} from 'sanity/router'
-import {Code, Text, Flex, VStack} from 'ui5'
+import {Box, Code, Text, Flex, VStack} from 'ui5'
+
+import {Button} from '../../ui/Button'
 
 export function RouterDebug() {
   const {navigate} = useRouter()
@@ -18,7 +19,7 @@ export function RouterDebug() {
   const client = useClient()
 
   return (
-    <Card sizing="border" padding={5}>
+    <Box tone="default" padding={5}>
       <Flex>
         <VStack gap={4}>
           <Button onClick={() => createPreviewSecret(client, 'test-studio', location.href)}>
@@ -70,7 +71,7 @@ export function RouterDebug() {
           />
           <a {...link}>A regular link</a>
 
-          <Card shadow={1} padding={3} radius={2}>
+          <Box tone="default" shadow={1} padding={3} radius={2}>
             <RouteScope scope="some-plugin">
               <VStack gap={3}>
                 <Text weight="semibold" as="div" trim={true}>
@@ -88,13 +89,13 @@ export function RouterDebug() {
                 <InspectRouterState />
               </VStack>
             </RouteScope>
-          </Card>
-          <Card shadow={1} padding={3} radius={2}>
+          </Box>
+          <Box tone="default" shadow={1} padding={3} radius={2}>
             <InspectRouterState />
-          </Card>
+          </Box>
         </VStack>
       </Flex>
-    </Card>
+    </Box>
   )
 }
 

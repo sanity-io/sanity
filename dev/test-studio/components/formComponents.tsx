@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {
   type BlockAnnotationProps,
   type BlockProps,
@@ -8,42 +7,45 @@ import {
   type ItemProps,
   type PreviewProps,
 } from 'sanity'
+import {Box} from 'ui5'
+
+import {toneProps} from '../ui/tones'
 
 export function Input(props: InputProps) {
   return (
-    <Card data-testid="input-config-component" padding={2} border tone="primary">
+    <Box data-testid="input-config-component" padding={2} border {...toneProps('primary')}>
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }
 
 export function Field(props: FieldProps) {
   return (
-    <Card data-testid="field-config-component" padding={2} border tone="caution">
+    <Box data-testid="field-config-component" padding={2} border tone="caution">
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }
 
 export function Item(props: ItemProps) {
   return (
-    <Card data-testid="item-config-component" padding={2} border tone="positive">
+    <Box data-testid="item-config-component" padding={2} border tone="positive">
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }
 
 export function Block(props: BlockProps) {
   return (
-    <Card data-testid="block-config-component" padding={2} border tone="positive">
+    <Box data-testid="block-config-component" padding={2} border tone="positive">
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }
 
 export function InlineBlock(props: BlockProps) {
   return (
-    <Card
+    <Box
       data-testid="inline-block-config-component"
       padding={2}
       border
@@ -51,13 +53,13 @@ export function InlineBlock(props: BlockProps) {
       display="inline-block"
     >
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }
 
 export function Annotation(props: BlockAnnotationProps) {
   return (
-    <Card
+    <Box
       data-testid="annotation-config-component"
       padding={2}
       border
@@ -65,15 +67,15 @@ export function Annotation(props: BlockAnnotationProps) {
       display="inline-block"
     >
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }
 
 export function Preview(props: PreviewProps) {
   return (
-    <Card data-testid="preview-config-component" padding={2} border tone="critical">
+    <Box data-testid="preview-config-component" padding={2} border tone="critical">
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }
 
@@ -90,28 +92,28 @@ export const formComponentsPlugin = definePlugin({
     components: {
       input: (props) => {
         return (
-          <Card data-testid="input-plugin-component" padding={2} border tone="primary">
+          <Box data-testid="input-plugin-component" padding={2} border {...toneProps('primary')}>
             {props.renderDefault(props)}
-          </Card>
+          </Box>
         )
       },
       field: (props) => {
         return (
-          <Card data-testid="field-plugin-component" padding={2} border tone="caution">
+          <Box data-testid="field-plugin-component" padding={2} border tone="caution">
             {props.renderDefault(props)}
-          </Card>
+          </Box>
         )
       },
       item: (props) => {
         return (
-          <Card data-testid="item-plugin-component" padding={2} border tone="positive">
+          <Box data-testid="item-plugin-component" padding={2} border tone="positive">
             {props.renderDefault(props)}
-          </Card>
+          </Box>
         )
       },
       annotation: (props) => {
         return (
-          <Card
+          <Box
             as="span"
             data-testid="annotation-plugin-component"
             padding={2}
@@ -119,28 +121,28 @@ export const formComponentsPlugin = definePlugin({
             style={{display: 'inline'}}
           >
             {props.renderDefault(props)}
-          </Card>
+          </Box>
         )
       },
       block: (props) => {
         return (
-          <Card data-testid="block-plugin-component" padding={2} tone="positive">
+          <Box data-testid="block-plugin-component" padding={2} tone="positive">
             {props.renderDefault(props)}
-          </Card>
+          </Box>
         )
       },
       inlineBlock: (props) => {
         return (
-          <Card data-testid="inline-block-plugin-component" padding={2} tone="positive">
+          <Box data-testid="inline-block-plugin-component" padding={2} tone="positive">
             {props.renderDefault(props)}
-          </Card>
+          </Box>
         )
       },
       preview: (props) => {
         return (
-          <Card data-testid="preview-plugin-component" padding={2} border tone="critical">
+          <Box data-testid="preview-plugin-component" padding={2} border tone="critical">
             {props.renderDefault(props)}
-          </Card>
+          </Box>
         )
       },
     },

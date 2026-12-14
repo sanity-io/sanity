@@ -1,13 +1,14 @@
 import {type ContentSourceMap, type ContentSourceMapDocuments, studioPath} from '@sanity/client/csm'
 import {stegaEncodeSourceMap} from '@sanity/client/stega'
-import {Button, Card} from '@sanity/ui'
 import {vercelStegaDecodeAll} from '@vercel/stega'
 import {useMemo} from 'react'
 import {type InputProps, isDocumentSchemaType} from 'sanity'
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {usePaneRouter} from 'sanity/structure'
-import {styled} from 'styled-components'
 import {Code, Box, VStack, Eyebrow} from 'ui5'
+
+import {Button} from '../../../ui/Button'
+import * as styles from './DebugStega.module.css'
 
 export function StegaDebugger(props: InputProps) {
   if (isDocumentSchemaType(props.schemaType)) {
@@ -26,20 +27,12 @@ export function StegaDebugger(props: InputProps) {
   )
 }
 
-const HoverCard = styled(Card)`
-  transition: opacity 100ms ease;
-  &:hover {
-    opacity: 0.1;
-  }
-  &:active {
-    pointer-events: none;
-  }
-`
 function DocumentDebugger() {
   const {focusPath} = useDocumentPane()
   // if (!focusPath || focusPath.length < 1) return null
   return (
-    <HoverCard
+    <Box
+      className={styles.hoverCard}
       radius={2}
       shadow={2}
       padding={2}
@@ -63,7 +56,7 @@ function DocumentDebugger() {
           </Code>
         </Box>
       </VStack>
-    </HoverCard>
+    </Box>
   )
 }
 
@@ -123,7 +116,7 @@ function InputDebugger(props: InputProps) {
   if (!stegaEditLinks || stegaEditLinks.length < 1) return null
 
   return (
-    <Card padding={2} tone="default" border>
+    <Box padding={2} tone="default" border>
       <VStack gap={4}>
         <Eyebrow size={0} as="div" trim>
           edit links that updates focus path
@@ -141,10 +134,6 @@ function InputDebugger(props: InputProps) {
                   as="a"
                   href={href}
                   tone="primary"
-                  // @ts-expect-error -- pre-existing, fix later
-                  size={0}
-                  fontSize={0}
-                  padding={2}
                   onClick={(event) => {
                     if (prettyPath) {
                       event.preventDefault()
@@ -162,6 +151,6 @@ function InputDebugger(props: InputProps) {
           </VStack>
         </Box>
       </VStack>
-    </Card>
+    </Box>
   )
 }

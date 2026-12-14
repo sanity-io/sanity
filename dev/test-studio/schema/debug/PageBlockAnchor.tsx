@@ -1,9 +1,10 @@
 import {LinkIcon} from '@sanity/icons/Link'
-import {Button} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback} from 'react'
 import {type ObjectItemProps, type Slug, useFormValue} from 'sanity'
 import {Flex, Box} from 'ui5'
+
+import {Button} from '../../ui/Button'
+import {useToast} from '../../ui/useToast'
 
 export function PageBlockAnchor(props: ObjectItemProps) {
   const slug = useFormValue(['slug']) as Slug | undefined
@@ -38,7 +39,13 @@ export function PageBlockAnchor(props: ObjectItemProps) {
       <Box flexBasis="0%" flexGrow={1}>
         {props.renderDefault(props)}
       </Box>
-      <Button mode="bleed" icon={LinkIcon} onClick={handleCopy} title="Copy anchor link" />
+      <Button
+        aria-label="Copy anchor link"
+        mode="bleed"
+        icon={LinkIcon}
+        onClick={handleCopy}
+        title="Copy anchor link"
+      />
     </Flex>
   )
 }

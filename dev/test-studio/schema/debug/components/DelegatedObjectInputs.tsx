@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {
   type ArrayOfObjectsInputProps,
@@ -26,13 +25,14 @@ import {
   FileInput,
   ImageInput,
 } from 'sanity'
+import {Box} from 'ui5'
 
 /* These ensure that all the native inputs are exported and assignable to defineField.components.input*/
 function DelegateBorder({children}: {children?: ReactNode | undefined}) {
   return (
-    <Card padding={2} style={{border: '1px dashed grey'}}>
+    <Box tone="default" padding={2} style={{border: '1px dashed grey'}}>
       {children}
-    </Card>
+    </Box>
   )
 }
 

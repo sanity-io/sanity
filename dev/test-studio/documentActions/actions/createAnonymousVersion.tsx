@@ -1,5 +1,4 @@
 import {AsteriskIcon} from '@sanity/icons/Asterisk'
-import {Button, Card, Dialog, TextInput} from '@sanity/ui'
 import {useState} from 'react'
 import {useClient, type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
 import {
@@ -8,7 +7,10 @@ import {
   useSetPerspective,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Text, Flex, TextInput, VStack} from 'ui5'
+
+import {Button} from '../../ui/Button'
+import {Dialog} from '../../ui/Dialog'
 
 export const useCreateAnonymousVersion: DocumentActionComponent = (props) => {
   const [open, setOpen] = useState<boolean>(false)
@@ -62,45 +64,42 @@ export const useCreateAnonymousVersion: DocumentActionComponent = (props) => {
         <Dialog
           header="Create anonymous version"
           id="create-anonymous-version-dialog"
-          onClickOutside={toggleOpen}
           onClose={toggleOpen}
           width={1}
         >
-          <Card padding={5}>
-            <form onSubmit={handleSubmit}>
-              <VStack gap={3}>
-                <VStack gap={4}>
-                  <Text size={1} as="div" trim={true}>
-                    Create an anonymous version of the document. This will create a new document
-                    with the same content as the original document, but with a new ID.
-                  </Text>
-                  <TextInput
-                    placeholder="agent-<version-name>"
-                    type="text"
-                    name="name"
-                    label="Name"
-                  />
-                </VStack>
-                {status === 'error' && error && (
-                  <Card tone="critical" padding={3}>
-                    <Text size={0} as="div" trim={true} tone="critical">
-                      {error.message}
-                    </Text>
-                  </Card>
-                )}
-                <Flex justifyContent="flex-end" gap={2}>
-                  <Button mode="bleed" onClick={toggleOpen} text="Close" />
-                  <Button
-                    mode="default"
-                    type="submit"
-                    text="Create"
-                    loading={status === 'creating'}
-                    disabled={status === 'creating'}
-                  />
-                </Flex>
+          <form onSubmit={handleSubmit}>
+            <VStack gap={3}>
+              <VStack gap={4}>
+                <Text size={1} as="div" trim={true}>
+                  Create an anonymous version of the document. This will create a new document with
+                  the same content as the original document, but with a new ID.
+                </Text>
+                <TextInput
+                  aria-label="Name"
+                  placeholder="agent-<version-name>"
+                  type="text"
+                  name="name"
+                />
               </VStack>
-            </form>
-          </Card>
+              {status === 'error' && error && (
+                <Box tone="critical" padding={3}>
+                  <Text size={0} as="div" trim={true} tone="critical">
+                    {error.message}
+                  </Text>
+                </Box>
+              )}
+              <Flex justifyContent="flex-end" gap={2}>
+                <Button mode="bleed" onClick={toggleOpen} text="Close" />
+                <Button
+                  mode="default"
+                  type="submit"
+                  text="Create"
+                  loading={status === 'creating'}
+                  disabled={status === 'creating'}
+                />
+              </Flex>
+            </VStack>
+          </form>
         </Dialog>
       ),
     },

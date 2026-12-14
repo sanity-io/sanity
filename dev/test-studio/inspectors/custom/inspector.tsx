@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {type DocumentInspectorProps} from 'sanity'
 import {DocumentInspectorHeader} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {Text, Flex, Box} from 'ui5'
@@ -15,13 +14,13 @@ export function CustomInspector(props: DocumentInspectorProps) {
         title="Custom inspector"
       />
 
-      <Card flex={1} overflow="auto">
+      <Box tone="default" flexGrow={1} overflow="auto">
         <Box padding={4}>
           <Text size={1} as="div" trim={true}>
             (Inspector contents)
           </Text>
         </Box>
-      </Card>
+      </Box>
     </Flex>
   )
 }

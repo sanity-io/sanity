@@ -2,10 +2,11 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {ControlsIcon} from '@sanity/icons/Controls'
 import {LinkIcon} from '@sanity/icons/Link'
-import {Card} from '@sanity/ui'
 import {useState} from 'react'
 import {type UserComponent, usePaneRouter} from 'sanity/structure'
-import {Code, Text, Flex, Box, VStack, Icon} from 'ui5'
+import {Box, Code, Flex, Icon, Text, VStack} from 'ui5'
+
+import {SelectableRow} from '../../../ui/SelectableRow'
 
 const CHILD_LINK_PARAMETERS: Record<string, string> = {}
 const PARAMETERIZED_LINK_PARAMS: Record<string, string> = {param1: 'test'}
@@ -44,16 +45,13 @@ export const DebugPane: UserComponent = function DebugPane(props) {
         </VStack>
       </Box>
 
-      <Card borderBottom padding={2}>
+      <Box tone="default" borderBottom padding={2}>
         <VStack gap={1}>
-          <Card
+          <SelectableRow
             as={ChildLink}
             childId="test"
             childParameters={CHILD_LINK_PARAMETERS}
-            data-as="a"
-            padding={3}
             pressed={!isActive && childItemId === 'test'}
-            radius={2}
             selected={isActive && childItemId === 'test'}
           >
             <Flex>
@@ -69,16 +67,13 @@ export const DebugPane: UserComponent = function DebugPane(props) {
                 <Icon size={1} icon={ChevronRightIcon} style={{margin: '-0.375rem'}} />
               </Flex>
             </Flex>
-          </Card>
+          </SelectableRow>
 
-          <Card
+          <SelectableRow
             as={ParameterizedLink}
             params={PARAMETERIZED_LINK_PARAMS}
             payload={PARAMETERIZED_LINK_PAYLOAD}
-            data-as="a"
-            padding={3}
             pressed={params?.param1 === 'test'}
-            radius={2}
           >
             <Flex>
               <Flex>
@@ -93,11 +88,11 @@ export const DebugPane: UserComponent = function DebugPane(props) {
                 <Icon size={1} icon={ChevronDownIcon} style={{margin: '-0.375rem'}} />
               </Flex>
             </Flex>
-          </Card>
+          </SelectableRow>
         </VStack>
-      </Card>
+      </Box>
 
-      <Card padding={4}>
+      <Box tone="default" padding={4}>
         <Code language="json" size={1} trim>
           {JSON.stringify(
             {
@@ -124,7 +119,7 @@ export const DebugPane: UserComponent = function DebugPane(props) {
             2,
           )}
         </Code>
-      </Card>
+      </Box>
     </Box>
   )
 }

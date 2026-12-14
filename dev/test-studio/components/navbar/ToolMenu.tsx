@@ -1,6 +1,7 @@
-import {Button} from '@sanity/ui'
 import {type ToolMenuProps, ToolLink} from 'sanity'
 import {Flex} from 'ui5'
+
+import {Button} from '../../ui/Button'
 
 export function ToolMenu(props: ToolMenuProps) {
   const {context, tools, closeSidebar} = props

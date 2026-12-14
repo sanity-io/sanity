@@ -1,10 +1,9 @@
 import {TranslateIcon} from '@sanity/icons/Translate'
-import {Button, Card, Checkbox, useClickOutsideEvent} from '@sanity/ui'
-import {Popover} from '@sanity/ui/popover'
-import {type FormEvent, useCallback, useRef, useState} from 'react'
+import {type FormEvent, useCallback} from 'react'
 import {type ObjectSchemaType} from 'sanity'
-import {Text, Flex, Box} from 'ui5'
+import {Box, Checkbox, Flex, IconButton, Popover, Text} from 'ui5'
 
+import {toneProps} from '../../ui/tones'
 import {type LanguageFilterPluginOptions} from './types'
 import {usePaneLanguages} from './usePaneLanguages'
 
@@ -22,11 +21,8 @@ export function LanguageFilterMenuButton(props: LanguageFilterMenuButtonProps) {
   const languageOptions = options.supportedLanguages.filter(
     (l) => !options.defaultLanguages?.includes(l.id),
   )
-  const [open, setOpen] = useState(false)
   const {selectableLanguages, selectedLanguages, selectAll, selectNone, toggleLanguage} =
     usePaneLanguages({options})
-  const buttonRef = useRef<HTMLButtonElement | null>(null)
-  const popoverRef = useRef<HTMLDivElement | null>(null)
 
   const handleToggleAll = useCallback(
     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -42,19 +38,12 @@ export function LanguageFilterMenuButton(props: LanguageFilterMenuButtonProps) {
     [selectAll, selectNone],
   )
 
-  const handleClick = useCallback(() => setOpen((o) => !o), [])
-
-  useClickOutsideEvent(
-    () => setOpen(false),
-    () => [buttonRef.current, popoverRef.current],
-  )
-
   const allSelected = selectedLanguages.length === selectableLanguages.length
 
   const content = (
     <Box overflow="auto" padding={1}>
       {defaultLanguages.length > 0 && (
-        <Card radius={2} tone="primary">
+        <Box radius={2} {...toneProps('primary')}>
           <Flex padding={2} gap={3} flexDirection="column">
             <Text
               size={1}
@@ -72,7 +61,7 @@ export function LanguageFilterMenuButton(props: LanguageFilterMenuButtonProps) {
               </Text>
             ))}
           </Flex>
-        </Card>
+        </Box>
       )}
 
       <Flex marginTop={3} padding={2} gap={2} flexDirection="column">
@@ -82,7 +71,7 @@ export function LanguageFilterMenuButton(props: LanguageFilterMenuButtonProps) {
           </Text>
         </Box>
 
-        <Card as="label">
+        <Box as="label">
           <Flex alignItems="center" gap={2}>
             <Checkbox checked={allSelected} name="_allSelected" onChange={handleToggleAll} />
             <Box flexBasis="0%" flexGrow={1}>
@@ -91,7 +80,7 @@ export function LanguageFilterMenuButton(props: LanguageFilterMenuButtonProps) {
               </Text>
             </Box>
           </Flex>
-        </Card>
+        </Box>
 
         {languageOptions.map((lang) => (
           <LanguageFilterOption
@@ -107,14 +96,11 @@ export function LanguageFilterMenuButton(props: LanguageFilterMenuButtonProps) {
   )
 
   return (
-    <Popover constrainSize content={content} open={open} portal ref={popoverRef}>
-      <Button
-        icon={TranslateIcon}
-        mode="bleed"
-        onClick={handleClick}
-        ref={buttonRef}
-        selected={open}
-      />
+    <Popover>
+      <Popover.Trigger>
+        <IconButton aria-label="Filter translations" icon={TranslateIcon} level="tertiary" />
+      </Popover.Trigger>
+      <Popover.Content>{content}</Popover.Content>
     </Popover>
   )
 }
@@ -132,7 +118,7 @@ function LanguageFilterOption(props: {
   }, [id, onToggle])
 
   return (
-    <Card as="label">
+    <Box as="label">
       <Flex alignItems="center" gap={2}>
         <Checkbox checked={selected} name={`language-${id}`} onChange={handleChange} />
         <Box flexBasis="0%" flexGrow={1}>
@@ -141,6 +127,6 @@ function LanguageFilterOption(props: {
           </Text>
         </Box>
       </Flex>
-    </Card>
+    </Box>
   )
 }

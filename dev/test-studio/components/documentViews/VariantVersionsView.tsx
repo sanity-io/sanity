@@ -1,6 +1,5 @@
 import {type SanityClient} from '@sanity/client'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Button, Card, Dialog, Inline} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, combineLatest, map, of, type Observable} from 'rxjs'
@@ -21,7 +20,11 @@ import {
   VARIANTS_STUDIO_CLIENT_OPTIONS,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {getTargetDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Code, Text, Box, Grid, VStack, Icon, Link} from 'ui5'
+import {Code, Text, Box, Grid, HStack, VStack, Icon, Link} from 'ui5'
+
+import {Button} from '../../ui/Button'
+import {Dialog} from '../../ui/Dialog'
+import {toneProps} from '../../ui/tones'
 
 const DOCUMENT_QUERY = '*[_id == $id][0]'
 
@@ -282,10 +285,9 @@ function DocumentJsonDialog(props: {documentId: string; label: string; onClose: 
       header={`${label} document`}
       id={`variant-versions-document-${documentId}`}
       onClose={onClose}
-      open
       width={4}
     >
-      <Box overflow="auto" padding={4} style={{maxHeight: '70vh'}}>
+      <Box overflow="auto" style={{maxHeight: '70vh'}}>
         {loading && (
           <Text muted size={1} as="div" trim={true}>
             Loading document…
@@ -342,7 +344,7 @@ function VersionSlotCard({label, contextTitle, snapshot, status}: VersionSlot) {
 
   return (
     <>
-      <Card padding={4} radius={2} shadow={2} tone="default">
+      <Box padding={4} radius={2} shadow={2} tone="default">
         <VStack gap={3}>
           <VStack gap={1}>
             <Text size={2} weight="semibold" as="div" trim={true}>
@@ -376,7 +378,7 @@ function VersionSlotCard({label, contextTitle, snapshot, status}: VersionSlot) {
           )}
           {status === 'ready' && (
             <VStack gap={2}>
-              <Inline>
+              <HStack>
                 <Text size={1} weight="semibold" as="div" trim={true}>
                   Title:{' '}
                 </Text>
@@ -387,8 +389,8 @@ function VersionSlotCard({label, contextTitle, snapshot, status}: VersionSlot) {
                     </Text>
                   )}
                 </Text>
-              </Inline>
-              <Inline>
+              </HStack>
+              <HStack>
                 <Text size={1} as="div" trim={true}>
                   <Text size={1} weight="semibold" as="span" trim={true}>
                     Last updated at:{' '}
@@ -399,8 +401,8 @@ function VersionSlotCard({label, contextTitle, snapshot, status}: VersionSlot) {
                     </Text>
                   )}
                 </Text>
-              </Inline>
-              <Inline>
+              </HStack>
+              <HStack>
                 <Text size={1} weight="semibold" as="div" trim={true}>
                   ID:{' '}
                 </Text>
@@ -411,7 +413,7 @@ function VersionSlotCard({label, contextTitle, snapshot, status}: VersionSlot) {
                     </Text>
                   )}
                 </Text>
-              </Inline>
+              </HStack>
               {queryUrl && documentId && (
                 <VStack gap={2}>
                   <Text size={1} as="div" trim={true}>
@@ -447,7 +449,7 @@ function VersionSlotCard({label, contextTitle, snapshot, status}: VersionSlot) {
             </VStack>
           )}
         </VStack>
-      </Card>
+      </Box>
       {dialogOpen && documentId && (
         <DocumentJsonDialog documentId={documentId} label={label} onClose={handleCloseDialog} />
       )}
@@ -461,7 +463,7 @@ export function VariantVersionsView(props: {documentId: string}) {
     useVariantVersionSnapshots(documentId)
 
   return (
-    <Card overflow="auto" style={{minHeight: '100%'}} tone="transparent">
+    <Box overflow="auto" style={{minHeight: '100%'}} {...toneProps('transparent')}>
       <Box padding={4}>
         <VStack gap={4}>
           <VStack gap={2}>
@@ -505,6 +507,6 @@ export function VariantVersionsView(props: {documentId: string}) {
           </Grid>
         </VStack>
       </Box>
-    </Card>
+    </Box>
   )
 }

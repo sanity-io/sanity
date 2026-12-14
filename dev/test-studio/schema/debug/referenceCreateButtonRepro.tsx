@@ -7,7 +7,6 @@
  * right next to it, inside the item). The empty item must not be removed, and
  * the create flow must open the new document pane.
  */
-import {Button} from '@sanity/ui'
 import {useCallback} from 'react'
 import {
   defineField,
@@ -21,6 +20,8 @@ import {
 } from 'sanity'
 import {usePaneRouter} from 'sanity/structure'
 import {Flex, Box} from 'ui5'
+
+import {Button} from '../../ui/Button'
 
 type CustomReferenceInputProps = ReferenceInputProps | ObjectItemProps
 

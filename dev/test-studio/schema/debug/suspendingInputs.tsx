@@ -1,7 +1,8 @@
-import {Card} from '@sanity/ui'
 import {type ComponentType, lazy, Suspense, use, useState} from 'react'
 import {defineField, defineType, type StringInputProps} from 'sanity'
-import {Text} from 'ui5'
+import {Text, Box} from 'ui5'
+
+import {toneProps} from '../../ui/tones'
 
 const SUSPEND_MS = 1_500
 
@@ -23,12 +24,12 @@ function getCachedLabel(key: string): Promise<string> {
 function CachedPromiseInput(props: StringInputProps) {
   const label = use(getCachedLabel(props.schemaType.name))
   return (
-    <Card padding={2} tone="positive" border>
+    <Box padding={2} tone="positive" border>
       <Text size={1} as="div" trim={true} tone="positive">
         {label}
       </Text>
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }
 
@@ -36,12 +37,12 @@ function PerInstancePromiseInput(props: StringInputProps) {
   const [promise] = useState(() => sleep('Loaded from a promise created when the input mounts'))
   const label = use(promise)
   return (
-    <Card padding={2} tone="caution" border>
+    <Box padding={2} tone="caution" border>
       <Text size={1} as="div" trim={true} tone="caution">
         {label}
       </Text>
       {props.renderDefault(props)}
-    </Card>
+    </Box>
   )
 }
 
@@ -49,11 +50,11 @@ function WrappedPerInstancePromiseInput(props: StringInputProps) {
   return (
     <Suspense
       fallback={
-        <Card padding={2} border>
+        <Box tone="default" padding={2} border>
           <Text size={1} as="div" trim={true}>
             Loading inside the input's own Suspense boundary…
           </Text>
-        </Card>
+        </Box>
       }
     >
       <PerInstancePromiseInput {...props} />
@@ -65,12 +66,12 @@ const LazyInput = lazy<ComponentType<StringInputProps>>(() =>
   sleep({
     default: function LazyLoadedInput(props: StringInputProps) {
       return (
-        <Card padding={2} tone="primary" border>
+        <Box padding={2} {...toneProps('primary')} border>
           <Text size={1} as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
             Loaded through React.lazy
           </Text>
           {props.renderDefault(props)}
-        </Card>
+        </Box>
       )
     },
   }),

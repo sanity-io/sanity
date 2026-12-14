@@ -1,10 +1,9 @@
-import {Badge, Box, Card} from '@sanity/ui'
 import {startTransition, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {combineLatest} from 'rxjs'
 import {useDocumentPreviewStore} from 'sanity'
 import {useDocumentValues} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Text, Flex, VStack} from 'ui5'
+import {Badge, Box, Flex, Text, VStack} from 'ui5'
 
 /**
  * Reproduces a document-pane stall caused by list previews creating a new
@@ -39,7 +38,7 @@ function PreviewRow({id}: {id: string}) {
   // Deliberately inline: stabilizing this array disables the repro.
   const {value, isLoading} = useDocumentValues<{title?: string}>(id, ['title'])
   return (
-    <Card border padding={3} radius={2}>
+    <Box tone="default" border padding={3} radius={2}>
       <VStack gap={2}>
         <Text size={1} weight="medium" as="div" trim={true}>
           {isLoading ? 'Loading…' : value?.title || '(untitled)'}
@@ -48,7 +47,7 @@ function PreviewRow({id}: {id: string}) {
           {id}
         </Text>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -72,7 +71,7 @@ function RateBadge({running}: {running: boolean}) {
   }, [running])
   return (
     <Flex gap={2} alignItems="center">
-      <Badge tone={rate > 50 ? 'critical' : 'positive'}>{rate} renders/s</Badge>
+      <Badge tone={rate > 50 ? 'critical' : 'positive'} text={`${rate} renders/s`} />
       <Text size={0} muted as="div" trim={true}>
         {total} total
       </Text>
@@ -120,7 +119,7 @@ function DocumentOpenSimulation() {
     setMountedAfterMs(performance.now() - startedAtRef.current)
   }, [])
   return (
-    <Card border padding={3} radius={2} tone={mountedAfterMs === null ? 'critical' : 'positive'}>
+    <Box border padding={3} radius={2} tone={mountedAfterMs === null ? 'critical' : 'positive'}>
       <Text
         size={1}
         weight="medium"
@@ -133,7 +132,7 @@ function DocumentOpenSimulation() {
           : `Document open simulation: mounted after ${(mountedAfterMs / 1000).toFixed(1)}s`}
       </Text>
       {show && <HeavySubtree onMounted={handleMounted} />}
-    </Card>
+    </Box>
   )
 }
 
@@ -147,7 +146,7 @@ export function RenderLoopRepro() {
     <Box padding={4}>
       <CacheWarmer />
       <VStack gap={4}>
-        <Card padding={3} radius={2} tone="caution">
+        <Box padding={3} radius={2} tone="caution">
           <VStack gap={3}>
             <Text size={1} weight="medium" as="div" trim={true} tone="caution">
               useDocumentValues render loop → stalled document open
@@ -161,7 +160,7 @@ export function RenderLoopRepro() {
               immediately and the mount lands right away.
             </Text>
           </VStack>
-        </Card>
+        </Box>
         <DocumentOpenSimulation />
         <Flex alignItems="center" justifyContent="space-between">
           <Text size={1} weight="medium" as="div" trim={true}>

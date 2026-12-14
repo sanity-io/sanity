@@ -1,21 +1,22 @@
-import {Card} from '@sanity/ui'
 import {type RenderCustomMarkers} from 'sanity'
-import {Text, VStack} from 'ui5'
+import {Text, VStack, Box} from 'ui5'
+
+import {toneProps} from '../../../../ui/tones'
 
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export const renderCustomMarkers: RenderCustomMarkers = (markers) => {
   return (
     <VStack gap={1}>
       {markers.map((marker) => (
-        <Card
+        <Box
           key={`marker-${marker.type}-${JSON.stringify(marker.path)}`}
           padding={2}
-          tone="transparent"
+          {...toneProps('transparent')}
         >
           <Text size={1} as="div" trim={true}>
             {String(marker.data)}
           </Text>
-        </Card>
+        </Box>
       ))}
     </VStack>
   )

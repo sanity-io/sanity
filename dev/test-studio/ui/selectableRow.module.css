@@ -1,0 +1,31 @@
+.row {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  border: 0;
+  font: inherit;
+  padding: var(--sui-space-3);
+  border-radius: var(--sui-radius-2);
+  background-color: var(--sanity-color-selectable-default-enabled-bg);
+  color: var(--sanity-color-selectable-default-enabled-fg);
+  cursor: pointer;
+  text-align: left;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .row:not([data-pressed]):not([data-selected]):hover {
+    background-color: var(--sanity-color-selectable-default-hovered-bg);
+    color: var(--sanity-color-selectable-default-hovered-fg);
+  }
+}
+
+.row[data-pressed] {
+  background-color: var(--sanity-color-selectable-default-pressed-bg);
+  color: var(--sanity-color-selectable-default-pressed-fg);
+}
+
+.row[data-selected] {
+  background-color: var(--sanity-color-selectable-default-selected-bg);
+  color: var(--sanity-color-selectable-default-selected-fg);
+}

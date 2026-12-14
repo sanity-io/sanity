@@ -1,13 +1,12 @@
 import {InfoFilledIcon} from '@sanity/icons/InfoFilled'
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {InlineCode, Translate, useTranslation} from 'sanity/i18n'
-import {Icon, Text, VStack} from 'ui5'
+import {Icon, Text, VStack, Box} from 'ui5'
 
 export function TranslateExample() {
   const {t} = useTranslation('testStudio')
   return (
-    <Card padding={4}>
+    <Box tone="default" padding={4}>
       <VStack gap={4}>
         <Text as="div" trim={true}>
           {t('use-translation.with-html')}
@@ -79,7 +78,7 @@ export function TranslateExample() {
           />
         </Text>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 

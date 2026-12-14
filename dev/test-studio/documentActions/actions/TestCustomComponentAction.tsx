@@ -1,7 +1,9 @@
-import {Button, Card, Dialog} from '@sanity/ui'
 import {useState} from 'react'
 import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
 import {Text, Flex} from 'ui5'
+
+import {Button} from '../../ui/Button'
+import {Dialog} from '../../ui/Dialog'
 
 export const useTestCustomComponentAction: DocumentActionComponent = () => {
   const [open, setOpen] = useState<boolean>(false)
@@ -17,20 +19,17 @@ export const useTestCustomComponentAction: DocumentActionComponent = () => {
         <Dialog
           header="Custom action component"
           id="custom-modal"
-          onClickOutside={toggleOpen}
           onClose={toggleOpen}
           width={1}
           footer={
-            <Flex padding={2} flexDirection="column">
+            <Flex flexDirection="column">
               <Button onClick={toggleOpen} text="Close" />
             </Flex>
           }
         >
-          <Card padding={5}>
-            <Text as="div" trim={true}>
-              This dialog is rendered using a custom dialog component.
-            </Text>
-          </Card>
+          <Text as="div" trim={true}>
+            This dialog is rendered using a custom dialog component.
+          </Text>
         </Dialog>
       ),
     },

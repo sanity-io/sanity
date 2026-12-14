@@ -1,6 +1,5 @@
 import {createImageUrlBuilder} from '@sanity/image-url'
 import {type Reference, type ReferenceSchemaType} from '@sanity/types'
-import {Button} from '@sanity/ui'
 import {
   type RefObject,
   Suspense,
@@ -14,6 +13,7 @@ import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {type ObjectInputProps, set, setIfMissing, unset, useClient} from 'sanity'
 import {Spinner} from 'ui5'
 
+import {Button} from '../../../ui/Button'
 import * as styles from './AuthorReferenceInput.module.css'
 
 const noop = () => null
