@@ -29,7 +29,7 @@ type SelectableTone = Exclude<SurfaceTone, 'transparent'>
 const VisionCardToneContext = createContext<Exclude<VisionCardTone, 'inherit'>>('default')
 
 /** The tone of the nearest `VisionCard`, `default` outside one */
-export function useVisionCardTone(): Exclude<VisionCardTone, 'inherit'> {
+function useVisionCardTone(): Exclude<VisionCardTone, 'inherit'> {
   return use(VisionCardToneContext)
 }
 
