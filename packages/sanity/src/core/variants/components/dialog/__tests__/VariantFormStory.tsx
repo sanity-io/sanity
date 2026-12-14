@@ -1,7 +1,8 @@
-import {Card, Stack} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
 import noop from 'lodash-es/noop.js'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {type VariantConditionMap, type VariantConditions} from '../../../../config/types'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
 import {type EditableSystemVariant} from '../../../types'
@@ -36,14 +37,14 @@ function VariantFormErrorHarness(props: {conditions: VariantConditions}) {
       i18nBundles={[variantsUsEnglishLocaleBundle]}
       schemaTypes={SCHEMA_TYPES}
     >
-      <Card padding={4} style={{maxWidth: 480}}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
         <VariantForm
           onChange={noop}
           onConditionValidityChange={noop}
           onPriorityValidityChange={noop}
           value={STORY_VARIANT}
         />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
@@ -93,14 +94,14 @@ function VariantFormTargetingHarness(props: {conditions?: VariantConditions}) {
       i18nBundles={[variantsUsEnglishLocaleBundle]}
       schemaTypes={SCHEMA_TYPES}
     >
-      <Card padding={4} style={{maxWidth: 480}}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
         <VariantForm
           onChange={noop}
           onConditionValidityChange={noop}
           onPriorityValidityChange={noop}
           value={TARGETING_VARIANT}
         />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
@@ -138,8 +139,8 @@ const NO_USED_KEYS: ReadonlySet<string> = new Set()
 export function ConditionMappedRowStatesStory() {
   return (
     <TestWrapper i18nBundles={[variantsUsEnglishLocaleBundle]} schemaTypes={SCHEMA_TYPES}>
-      <Card padding={4} style={{maxWidth: 480}}>
-        <Stack gap={4}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
+        <VStack gap={5}>
           <ConditionMappedRow
             definitions={MAPPED_DEFINITIONS}
             disableRemove={false}
@@ -186,8 +187,8 @@ export function ConditionMappedRowStatesStory() {
             selectedValue=""
             usedKeys={NO_USED_KEYS}
           />
-        </Stack>
-      </Card>
+        </VStack>
+      </StudioCard>
     </TestWrapper>
   )
 }

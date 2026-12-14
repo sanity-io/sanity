@@ -1,8 +1,10 @@
-import {Card} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
+import {StudioCard} from '../../../../astryx'
 import {variantsUsEnglishLocaleBundle} from '../../../i18n'
 import {VariantsEmptyState} from '../VariantsEmptyState'
 
@@ -17,26 +19,26 @@ import {VariantsEmptyState} from '../VariantsEmptyState'
 export function VariantsEmptyStateStory() {
   return (
     <TestWrapper i18nBundles={[variantsUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card padding={4}>
-        <VStack gap={5}>
+      <StudioCard padding={4}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               docs link only
             </Text>
-            <Flex justifyContent="center">
+            <HStack justify="center">
               <VariantsEmptyState />
-            </Flex>
+            </HStack>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               with create action
             </Text>
-            <Flex justifyContent="center">
+            <HStack justify="center">
               <VariantsEmptyState createVariantButton={<Button text="Create variant" />} />
-            </Flex>
+            </HStack>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

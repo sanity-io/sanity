@@ -1,11 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {isPortableTextBlock, toPlainText} from '@portabletext/toolkit'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddIcon} from '@sanity/icons/Add'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Path} from '@sanity/mutate'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card, TextArea, TextInput} from '@sanity/ui'
 import {randomKey} from '@sanity/util/content'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ChangeEvent,
   Fragment,
@@ -17,10 +21,11 @@ import {
   useState,
 } from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
+import {NativeTextArea, NativeTextField} from '../../../form/inputs/common/nativeControls'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {VariantDetailLinkClicked} from '../../__telemetry__/variants.telemetry'
@@ -52,6 +57,21 @@ import {
   getConditionKeyOptions,
   getConditionValueOptions,
 } from './conditionSuggestions'
+
+const styles = stylex.create({
+  priorityInput: {
+    flexShrink: 0,
+    // Wide enough for a negative decimal such as -1000.5 beside the browser's spin buttons
+    width: 120,
+  },
+  join: {
+    paddingInlineStart: primitives['--sanity-space-3'],
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 interface ConditionRow {
   id: string
@@ -416,7 +436,7 @@ export function VariantForm(props: {
   )
 
   const priorityField = (
-    <TextInput
+    <NativeTextField
       aria-describedby={
         showPriorityError ? `${priorityDescriptionId} ${priorityErrorId}` : priorityDescriptionId
       }
@@ -427,7 +447,6 @@ export function VariantForm(props: {
           : undefined
       }
       data-testid="variant-form-priority"
-      fontSize={2}
       id={priorityId}
       inputMode="decimal"
       onChange={handlePriorityChange}
@@ -437,19 +456,20 @@ export function VariantForm(props: {
   )
 
   return (
-    <VStack gap={5}>
+    <VStack gap={8}>
       <VStack gap={3}>
-        <Text as="label" htmlFor={titleId} size={1} weight="medium" trim={true}>
-          {t('dialog.create.variant-title.label')}
-        </Text>
-        <TextInput
+        <label htmlFor={titleId}>
+          <Text hasCapsize type="label">
+            {t('dialog.create.variant-title.label')}
+          </Text>
+        </label>
+        <NativeTextField
           autoFocus
           aria-describedby={showTitleError ? titleErrorId : undefined}
           aria-invalid={showTitleError ? 'true' : undefined}
           aria-required="true"
           customValidity={titleCustomValidity}
           data-testid="variant-form-title"
-          fontSize={2}
           id={titleId}
           onChange={handleTitleChange}
           placeholder={t('dialog.create.variant-title.placeholder')}
@@ -478,12 +498,13 @@ export function VariantForm(props: {
       </VStack>
 
       <VStack gap={3}>
-        <Text as="label" htmlFor={descriptionId} size={1} weight="medium" trim={true}>
-          {t('dialog.create.description.label')}
-        </Text>
-        <TextArea
+        <label htmlFor={descriptionId}>
+          <Text hasCapsize type="label">
+            {t('dialog.create.description.label')}
+          </Text>
+        </label>
+        <NativeTextArea
           data-testid="variant-form-description"
-          fontSize={1}
           id={descriptionId}
           onChange={handleDescriptionChange}
           placeholder={t('dialog.create.description.placeholder')}
@@ -494,7 +515,7 @@ export function VariantForm(props: {
 
       {showTypePicker ? (
         <VStack gap={3}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="label">
             {t('dialog.create.type.label')}
           </Text>
           <ConditionMenuButton
@@ -511,9 +532,9 @@ export function VariantForm(props: {
 
       {/* The targeting reads the way the detail page shows it: one Targeting block, each condition
           a sentence ("Audience is members") joined by "and", and the priority as its last line. */}
-      <Card border data-testid="variant-form-targeting" padding={4} radius={3}>
-        <VStack gap={4}>
-          <Text as="h2" size={1} weight="semibold" trim={true}>
+      <StudioCard border data-testid="variant-form-targeting" padding={4} radius={3}>
+        <VStack gap={5}>
+          <Text as="h2" hasCapsize type="label" weight="semibold">
             {t('detail.targeting.title')}
           </Text>
 
@@ -527,14 +548,14 @@ export function VariantForm(props: {
                 )}
               </TextWithTone>
               {conditionsConfig.retry ? (
-                <Flex>
+                <HStack>
                   <Button
                     mode="ghost"
                     onClick={conditionsConfig.retry}
                     text={t('dialog.create.conditions.retry')}
                     type="button"
                   />
-                </Flex>
+                </HStack>
               ) : null}
             </VStack>
           ) : null}
@@ -602,8 +623,8 @@ export function VariantForm(props: {
                   <Fragment key={row.id}>
                     {index > 0 && <ConditionJoin />}
                     <VStack gap={2}>
-                      <Flex alignItems="center" gap={2}>
-                        <Box flexBasis="0%" flexGrow={1}>
+                      <HStack align="center" gap={2}>
+                        <div {...stylex.props(styles.grow)}>
                           <ConditionAutocompleteInput
                             autoFocus={index > 0}
                             ariaLabel={t('dialog.create.condition-key.label')}
@@ -620,11 +641,11 @@ export function VariantForm(props: {
                             testId="variant-form-condition-key"
                             value={row.key}
                           />
-                        </Box>
-                        <Text muted size={1} as="div" trim={true}>
+                        </div>
+                        <Text as="div" color="secondary" hasCapsize type="supporting">
                           {t('dialog.create.conditions.is')}
                         </Text>
-                        <Box flexBasis="0%" flexGrow={1}>
+                        <div {...stylex.props(styles.grow)}>
                           <ConditionAutocompleteInput
                             ariaLabel={t('dialog.create.condition-value.label')}
                             customValidity={
@@ -642,7 +663,7 @@ export function VariantForm(props: {
                             testId="variant-form-condition-value"
                             value={row.value}
                           />
-                        </Box>
+                        </div>
                         <Button
                           aria-label={t('dialog.create.remove-condition.aria-label', {
                             position: index + 1,
@@ -656,7 +677,7 @@ export function VariantForm(props: {
                           tooltipProps={{content: t('dialog.create.remove-condition')}}
                           type="button"
                         />
-                      </Flex>
+                      </HStack>
                       {conditionValidationError ? (
                         <TextWithTone
                           data-testid={
@@ -694,7 +715,7 @@ export function VariantForm(props: {
             </TextWithTone>
           )}
 
-          <Flex>
+          <HStack>
             <Button
               disabled={!canAddCondition}
               icon={AddIcon}
@@ -704,27 +725,27 @@ export function VariantForm(props: {
               tooltipProps={canAddCondition ? null : {content: addConditionDisabledHint}}
               type="button"
             />
-          </Flex>
+          </HStack>
 
           <VStack data-testid="variant-form-priority-sentence" gap={2}>
-            <Flex alignItems="center" flexWrap="wrap" gap={2}>
-              <Text as="label" htmlFor={priorityId} muted size={1} trim={true}>
-                {t('dialog.create.priority.label')}
-              </Text>
-              {/* Wide enough for a negative decimal such as -1000.5 beside the browser's spin buttons */}
-              <Box flexShrink={0} style={{width: 120}}>
-                {priorityField}
-              </Box>
+            <HStack align="center" gap={2} wrap="wrap">
+              <label htmlFor={priorityId}>
+                <Text color="secondary" hasCapsize type="supporting">
+                  {t('dialog.create.priority.label')}
+                </Text>
+              </label>
+              <div {...stylex.props(styles.priorityInput)}>{priorityField}</div>
               <Text
-                data-testid="variant-form-priority-description"
-                id={priorityDescriptionId}
-                muted
-                size={1}
                 as="div"
+                color="secondary"
+                data-testid="variant-form-priority-description"
+                hasCapsize
+                id={priorityDescriptionId}
+                type="supporting"
               >
                 {t('dialog.create.priority.sentence')}
               </Text>
-            </Flex>
+            </HStack>
             {showPriorityError && priorityValidationError && (
               <TextWithTone
                 data-testid="variant-form-priority-error"
@@ -737,7 +758,7 @@ export function VariantForm(props: {
             )}
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </VStack>
   )
 }
@@ -750,10 +771,10 @@ export function VariantForm(props: {
 function ConditionJoin() {
   const {t} = useTranslation(variantsLocaleNamespace)
   return (
-    <Box paddingLeft={3}>
-      <Text muted size={1} weight="medium" as="div" trim={true}>
+    <div {...stylex.props(styles.join)}>
+      <Text as="div" color="secondary" hasCapsize type="label">
         {t('detail.targeting.and')}
       </Text>
-    </Box>
+    </div>
   )
 }

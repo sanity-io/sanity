@@ -1,8 +1,8 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {defer, of} from 'rxjs'
 
+import {useStudioToast} from '../../astryx/toast/useStudioToast'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../i18n'
 import {useVariantOperations} from '../store/useVariantOperations'
@@ -27,7 +27,7 @@ export function useMigrateVariantConditions(variants: SystemVariant[]): {
   pending: SystemVariant[]
 } {
   const {t} = useTranslation(variantsLocaleNamespace)
-  const toast = useToast()
+  const toast = useStudioToast()
   const {migrateVariantConditions} = useVariantOperations()
   const {checkWithPermissionGuard} = useVariantPermissions()
   const {dispatch} = useVariantsStore()

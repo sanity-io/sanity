@@ -1,15 +1,31 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
-import {styled} from 'styled-components'
-import {Container, Box, Flex} from 'ui5'
 
 import {UpsellPanel} from '../../../studio/upsell/UpsellPanel'
 import {useVariantsUpsell} from '../../contexts/upsell/useVariantsUpsell'
 import {VariantIllustration} from '../resources/VariantIllustration'
 
-const Panel = styled(Container)`
-  width: auto;
-  flex-shrink: 0;
-`
+const styles = stylex.create({
+  root: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  // container[0]: as wide as its content, up to the smallest container
+  panel: {
+    flexShrink: 0,
+    marginInline: 'auto',
+    maxWidth: primitives['--sanity-container-0'],
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-4'],
+    width: 'auto',
+  },
+  upsell: {
+    paddingTop: primitives['--sanity-space-2'],
+  },
+})
 
 /**
  * Empty state of the Variants tool when the plan lacks content variants. Same shape as the
@@ -22,23 +38,21 @@ export function VariantsUpsellPanel(): React.JSX.Element {
   const upsell = useVariantsUpsell()
 
   return (
-    <Flex
-      alignItems="center"
+    <VStack
+      align="center"
       data-testid="variants-upsell-panel"
-      flexBasis="0%"
-      flexDirection="column"
-      flexGrow={1}
-      justifyContent="center"
+      justify="center"
+      xstyle={styles.root}
     >
       <motion.div
         animate={{opacity: 1}}
         initial={{opacity: 0}}
         transition={{duration: 0.3, ease: 'easeInOut'}}
       >
-        <Panel padding={4} paddingY={1} size={0}>
-          <Flex alignItems="center" flexDirection="column">
+        <div {...stylex.props(styles.panel)}>
+          <VStack align="center">
             <VariantIllustration />
-            <Box paddingTop={2}>
+            <div {...stylex.props(styles.upsell)}>
               <UpsellPanel
                 align="center"
                 border={false}
@@ -46,10 +60,10 @@ export function VariantsUpsellPanel(): React.JSX.Element {
                 layout="vertical"
                 upsell={upsell}
               />
-            </Box>
-          </Flex>
-        </Panel>
+            </div>
+          </VStack>
+        </div>
       </motion.div>
-    </Flex>
+    </VStack>
   )
 }

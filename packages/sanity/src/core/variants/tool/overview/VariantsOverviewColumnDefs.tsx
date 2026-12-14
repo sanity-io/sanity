@@ -1,8 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Skeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {StateLink} from 'sanity/router'
-import {Text, Flex, Box, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {useTranslation, type UseTranslationResponse} from '../../../i18n/hooks/useTranslation'
 import {Headers} from '../../../releases/tool/components/Table/TableHeader'
 import {type Column, type VisibleColumn} from '../../../releases/tool/components/Table/types'
@@ -14,6 +19,48 @@ import {variantsLocaleNamespace} from '../../i18n'
 import {type SystemVariant} from '../../types'
 import {getVariantType} from '../../util/variantType'
 import {getVariantId, getVariantConditionsText, getVariantTitle} from '../util'
+
+const styles = stylex.create({
+  titleCell: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInlineStart: primitives['--sanity-space-3'],
+    paddingInlineEnd: primitives['--sanity-space-2'],
+  },
+  titleCellLoading: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    paddingBlock: primitives['--sanity-space-2'],
+    paddingInlineStart: primitives['--sanity-space-3'],
+    paddingInlineEnd: primitives['--sanity-space-2'],
+  },
+  link: {
+    flex: 1,
+  },
+  // min-width: 0 lets the flex child shrink below its content width so a long name truncates with
+  // a trailing ellipsis instead of overflowing on narrow viewports
+  texts: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  titleText: {
+    color: 'var(--card-fg-color)',
+  },
+  conditionsText: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  indicator: {
+    paddingTop: primitives['--sanity-space-2'],
+  },
+  titleHeader: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    paddingInlineStart: primitives['--sanity-space-3'],
+    paddingInlineEnd: primitives['--sanity-space-2'],
+  },
+})
 
 /**
  * A variant row in the overview table, with its live document count attached.
@@ -30,20 +77,18 @@ export interface TableVariant extends SystemVariant {
 const VariantDocumentsCell: VisibleColumn<TableVariant>['cell'] = ({cellProps, datum}) => {
   if (datum.isLoading || datum.documentCount === undefined) {
     return (
-      <Flex {...cellProps} alignItems="center" paddingX={2} paddingY={3}>
-        <Text size={1} as="div" trim={true}>
-          <Skeleton animated radius={1} style={{width: '4ch'}} />
-        </Text>
-      </Flex>
+      <HStack {...cellProps} align="center" paddingBlock={3} paddingInline={2}>
+        <Skeleton height={primitives['--sanity-font-text-1-line-height']} radius={1} width="4ch" />
+      </HStack>
     )
   }
 
   return (
-    <Flex {...cellProps} alignItems="center" paddingX={2} paddingY={3}>
-      <Text muted size={1} as="div" trim={true}>
+    <HStack {...cellProps} align="center" paddingBlock={3} paddingInline={2}>
+      <Text as="div" color="secondary" hasCapsize type="supporting">
         {datum.documentCount === null ? '-' : datum.documentCount}
       </Text>
-    </Flex>
+    </HStack>
   )
 }
 
@@ -56,73 +101,65 @@ const VariantTitleCell: VisibleColumn<TableVariant>['cell'] = ({cellProps, datum
 
   if (variant.isLoading) {
     return (
-      <Box {...cellProps} flexBasis="0%" flexGrow={1} paddingLeft={3} paddingRight={2} paddingY={2}>
-        <VStack gap={2}>
-          <Text size={1} weight="medium" as="div" trim={true}>
-            <Skeleton animated radius={1} style={{width: '16ch'}} />
-          </Text>
-          <Text muted size={1} as="div" trim={true}>
-            <Skeleton animated radius={1} style={{width: '32ch'}} />
-          </Text>
-        </VStack>
-      </Box>
+      <VStack {...cellProps} gap={2} xstyle={styles.titleCellLoading}>
+        <Skeleton height={primitives['--sanity-font-text-1-line-height']} radius={1} width="16ch" />
+        <Skeleton height={primitives['--sanity-font-text-1-line-height']} radius={1} width="32ch" />
+      </VStack>
     )
   }
 
   const conditionsText = getVariantConditionsText(variant.conditions)
 
   return (
-    <Box {...cellProps} flexBasis="0%" flexGrow={1} paddingLeft={3} paddingRight={2} paddingY={1}>
-      <Flex alignItems="center" gap={3}>
-        <Card
+    <div {...cellProps} {...stylex.props(styles.titleCell)}>
+      <HStack align="center" gap={3}>
+        <StudioCard
           as={StateLink}
           state={{variantId: encodedVariantId}}
           onClick={() => telemetry.log(VariantDetailLinkClicked, {location: 'variants_overview'})}
           data-as="a"
-          flex={1}
           padding={2}
           radius={2}
           tone="inherit"
+          xstyle={styles.link}
         >
-          <Flex alignItems="center" gap={3}>
-            {/* min-width: 0 lets the flex child shrink below its content width so a long name
-                truncates with a trailing ellipsis instead of overflowing on narrow viewports. */}
-            <Flex flexBasis="0%" flexGrow={1} gap={2} style={{minWidth: 0}} flexDirection="column">
+          <HStack align="center" gap={3}>
+            <VStack gap={2} xstyle={styles.texts}>
               <Text
-                size={1}
-                truncate={1}
-                weight="medium"
                 as="div"
-                trim={true}
-                style={{color: 'var(--card-fg-color)'}}
+                hasCapsize
+                hasTruncateTooltip={false}
+                maxLines={1}
+                type="label"
+                xstyle={styles.titleText}
               >
                 {getVariantTitle(variant)}
               </Text>
               <Text
-                muted
-                size={1}
-                truncate={1}
                 as="div"
-                trim={true}
-                style={{color: 'var(--card-muted-fg-color)'}}
+                hasCapsize
+                hasTruncateTooltip={false}
+                maxLines={1}
+                type="supporting"
+                xstyle={styles.conditionsText}
               >
                 {conditionsText || t('overview.table.no-conditions')}
               </Text>
-            </Flex>
-          </Flex>
-        </Card>
+            </VStack>
+          </HStack>
+        </StudioCard>
         {mismatches.length > 0 ? (
-          <Box paddingTop={2}>
+          <div {...stylex.props(styles.indicator)}>
             <ConditionMismatchIndicator mismatches={mismatches} />
-          </Box>
+          </div>
         ) : null}
         {variant.needsMigration ? (
-          <Box paddingTop={2}>
+          <div {...stylex.props(styles.indicator)}>
             <ConditionsMigrationIndicator />
-          </Box>
+          </div>
         ) : null}
-      </Flex>
-    </Box>
+      </HStack>
+    </div>
   )
 }
 
@@ -137,16 +174,9 @@ export function variantsOverviewColumnDefs(
       width: null,
       style: {minWidth: 'min(50%, calc(100vw - 80px))'},
       header: (props) => (
-        <Flex
-          {...props.headerProps}
-          flexBasis="0%"
-          flexGrow={1}
-          paddingLeft={3}
-          paddingRight={2}
-          paddingY={3}
-        >
+        <HStack {...props.headerProps} paddingBlock={3} xstyle={styles.titleHeader}>
           <Headers.SortHeaderButton {...props} text={t('overview.table.variant')} />
-        </Flex>
+        </HStack>
       ),
       cell: VariantTitleCell,
       sortTransform: (variant) => getVariantTitle(variant),
@@ -158,16 +188,16 @@ export function variantsOverviewColumnDefs(
             sorting: true,
             width: 140,
             header: ({headerProps}) => (
-              <Flex {...headerProps} paddingY={3}>
+              <HStack {...headerProps} paddingBlock={3}>
                 <Headers.BasicHeader text={t('overview.table.type')} />
-              </Flex>
+              </HStack>
             ),
             cell: ({cellProps, datum: variant}) => (
-              <Flex {...cellProps} alignItems="center" paddingX={2} paddingY={3}>
-                <Text muted size={1} as="div" trim={true}>
+              <HStack {...cellProps} align="center" paddingBlock={3} paddingInline={2}>
+                <Text as="div" color="secondary" hasCapsize type="supporting">
                   {variant.isLoading ? '' : getVariantType(variant)}
                 </Text>
-              </Flex>
+              </HStack>
             ),
             sortTransform: (variant) => getVariantType(variant),
           } satisfies Column<TableVariant>,
@@ -178,9 +208,9 @@ export function variantsOverviewColumnDefs(
       sorting: false,
       width: 120,
       header: ({headerProps}) => (
-        <Flex {...headerProps} paddingY={3}>
+        <HStack {...headerProps} paddingBlock={3}>
           <Headers.BasicHeader text={t('overview.table.documents')} />
-        </Flex>
+        </HStack>
       ),
       cell: VariantDocumentsCell,
     },

@@ -1,7 +1,9 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Stack} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useId} from 'react'
-import {Flex, Box, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
@@ -10,6 +12,13 @@ import {variantsLocaleNamespace} from '../../i18n'
 import {type NormalizedVariantConditionMap} from '../../util/normalizeVariantConditions'
 import {ConditionMenuButton} from './ConditionMenuButton'
 import {getConditionMappedRowOptions} from './getConditionMappedRowOptions'
+
+const styles = stylex.create({
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 interface ConditionMappedRowProps {
   definitions: readonly NormalizedVariantConditionMap[]
@@ -55,9 +64,9 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
   const mappedError = keyError || valueError
 
   return (
-    <Stack gap={2}>
-      <Flex alignItems="center" gap={2}>
-        <Box flexBasis="0%" flexGrow={1}>
+    <VStack gap={2}>
+      <HStack align="center" gap={2}>
+        <div {...stylex.props(styles.grow)}>
           <ConditionMenuButton
             describedBy={keyError ? errorId : undefined}
             invalid={Boolean(keyError)}
@@ -73,11 +82,11 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
             selected={selectedKeyOption}
             testId="variant-form-condition-key"
           />
-        </Box>
-        <Text muted size={1} as="div" trim={true}>
+        </div>
+        <Text as="div" color="secondary" hasCapsize type="supporting">
           {t('dialog.create.conditions.is')}
         </Text>
-        <Box flexBasis="0%" flexGrow={1}>
+        <div {...stylex.props(styles.grow)}>
           <ConditionMenuButton
             describedBy={!keyError && valueError ? errorId : undefined}
             disabled={!definition}
@@ -89,7 +98,7 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
             selected={selectedValueOption}
             testId="variant-form-condition-value"
           />
-        </Box>
+        </div>
         <Button
           aria-label={t('dialog.create.remove-condition.aria-label', {position})}
           disabled={disableRemove}
@@ -100,7 +109,7 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
           tooltipProps={{content: t('dialog.create.remove-condition')}}
           type="button"
         />
-      </Flex>
+      </HStack>
       {mappedError ? (
         <TextWithTone
           data-testid="variant-form-condition-mismatch"
@@ -111,6 +120,6 @@ export function ConditionMappedRow(props: ConditionMappedRowProps): React.JSX.El
           {mappedError}
         </TextWithTone>
       ) : null}
-    </Stack>
+    </VStack>
   )
 }

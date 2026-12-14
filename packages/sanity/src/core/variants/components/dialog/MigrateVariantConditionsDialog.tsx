@@ -1,11 +1,24 @@
-import {Card} from '@sanity/ui'
-import {Text, Box, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionsText, getVariantTitle} from '../../tool/util'
 import {type SystemVariant} from '../../types'
+
+const styles = stylex.create({
+  list: {
+    maxHeight: 240,
+  },
+  row: {
+    paddingInline: primitives['--sanity-space-3'],
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+})
 
 const MIGRATION_DOCUMENTATION_URL =
   'https://www.sanity.io/docs/content-variants/migrating-variant-conditions'
@@ -44,8 +57,8 @@ export function MigrateVariantConditionsDialog(props: {
       onClose={isMigrating ? undefined : onClose}
       width={1}
     >
-      <VStack gap={4}>
-        <Text size={1} as="div">
+      <VStack gap={5}>
+        <Text as="div" hasCapsize type="supporting">
           {t('migration.dialog.description')}{' '}
           <a
             aria-label={t('migration.dialog.read-more.aria-label')}
@@ -57,26 +70,26 @@ export function MigrateVariantConditionsDialog(props: {
           </a>
         </Text>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             {t('migration.dialog.preview-label', {count})}
           </Text>
-          <Card border radius={2} overflow="auto" style={{maxHeight: 240}}>
+          <StudioCard border radius={2} overflow="auto" xstyle={styles.list}>
             <VStack data-testid="migrate-variant-conditions-preview">
               {variants.map((variant) => (
-                <Box key={variant._id} paddingX={3} paddingY={2}>
+                <div key={variant._id} {...stylex.props(styles.row)}>
                   <VStack gap={2}>
-                    <Text size={1} weight="medium" as="div" truncate={1} trim={true}>
+                    <Text as="div" hasCapsize maxLines={1} type="label">
                       {getVariantTitle(variant)}
                     </Text>
-                    <Text muted size={1} as="div" truncate={1} trim={true}>
+                    <Text as="div" color="secondary" hasCapsize maxLines={1} type="supporting">
                       {getVariantConditionsText(variant.conditions) ||
                         t('overview.table.no-conditions')}
                     </Text>
                   </VStack>
-                </Box>
+                </div>
               ))}
             </VStack>
-          </Card>
+          </StudioCard>
         </VStack>
       </VStack>
     </Dialog>

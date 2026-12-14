@@ -135,14 +135,13 @@ When a variant type's `conditions` is **not** set, condition key/value autocompl
 - suggestions are filtered case-insensitively
 - free-text keys and values are still allowed
 
-`ConditionAutocompleteInput.tsx` wraps `@sanity/ui` `Autocomplete`.
+`ConditionAutocompleteInput.tsx` is a native text field with a `combobox` role and a suggestion list in a popover.
 
 Important behavior:
 
-- selecting a suggestion is handled through `onChange`
-- free-text typing is handled through `onQueryChange`
-- `onQueryChange(null)` means the autocomplete query closed and should not clear the row
-- while the input is focused, the wrapper avoids forcing the current row value back into `Autocomplete.value`, because doing so closes the suggestion popover while typing
+- typing and selecting a suggestion both go through `onChange`
+- the suggestions are filtered by what was typed, not by a value the field merely received
+- Escape closes the suggestion list first, and the dialog on the next press
 
 The autocomplete is a consistency aid, not a schema constraint. Users can still introduce new condition patterns when needed.
 

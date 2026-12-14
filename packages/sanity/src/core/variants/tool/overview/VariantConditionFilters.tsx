@@ -1,9 +1,14 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddIcon} from '@sanity/icons/Add'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CloseIcon} from '@sanity/icons/Close'
 import {FilterIcon} from '@sanity/icons/Filter'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, TextInput, useClickOutsideEvent} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentType,
   type KeyboardEvent,
@@ -14,15 +19,109 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {StudioCard, useClickOutsideEvent} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionIcon} from '../detail/variantConditionIcons'
 import {type ConditionFacet} from '../util'
+
+const styles = stylex.create({
+  dialog: {
+    display: 'flex',
+    flexDirection: 'column',
+    width: 520,
+  },
+  search: {
+    padding: primitives['--sanity-space-2'],
+    borderBottom: '1px solid var(--card-border-color)',
+  },
+  panes: {
+    display: 'flex',
+  },
+  dimensions: {
+    width: 240,
+    borderRight: '1px solid var(--card-border-color)',
+  },
+  list: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-1'],
+    padding: primitives['--sanity-space-2'],
+  },
+  empty: {
+    padding: primitives['--sanity-space-3'],
+  },
+  values: {
+    flex: 1,
+  },
+  valuesHeader: {
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  hint: {
+    alignItems: 'center',
+    boxSizing: 'border-box',
+    display: 'flex',
+    height: '100%',
+    justifyContent: 'center',
+    padding: primitives['--sanity-space-4'],
+  },
+  noShrink: {
+    flex: 'none',
+  },
+  chipIcon: {
+    display: 'block',
+    width: primitives['--sanity-font-text-1-icon-size'],
+    height: primitives['--sanity-font-text-1-icon-size'],
+    margin: '-0.375rem',
+    color: 'var(--card-icon-color)',
+  },
+  chipInset: {
+    paddingInlineStart: primitives['--sanity-space-1'],
+  },
+  chipLabel: {
+    color: 'var(--card-muted-fg-color)',
+    whiteSpace: 'nowrap',
+  },
+  chips: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  row: {
+    display: 'flex',
+    flexWrap: 'nowrap',
+    gap: primitives['--sanity-space-2'],
+  },
+  measure: {
+    left: 0,
+    pointerEvents: 'none',
+    position: 'absolute',
+    top: 0,
+    visibility: 'hidden',
+  },
+  inline: {
+    display: 'inline-flex',
+  },
+  rule: {
+    flex: 'none',
+    width: 1,
+    height: 20,
+    background: 'var(--card-border-color)',
+  },
+  filterIcon: {
+    width: primitives['--sanity-font-text-1-icon-size'],
+    height: primitives['--sanity-font-text-1-icon-size'],
+    marginRight: -4,
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 // Condition keys are authored strings ("brand", "market", …); present them title-cased.
 function facetLabel(key: string): string {
@@ -95,37 +194,36 @@ function AddFilterMenu({
   // Master-detail: dimensions on the left, the selected dimension's values on the right — both panes
   // visible at once, so choosing a dimension and toggling its values needs no back-and-forth.
   const content = (
-    <VStack
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape closes the dialog from any field inside it
+    <div
+      {...stylex.props(styles.dialog)}
       aria-label={t('overview.filter.add')}
-      gap={0}
       id={contentId}
       onKeyDown={handleKeyDown}
       role="dialog"
-      style={{width: 520}}
     >
-      <Box padding={2} style={{borderBottom: '1px solid var(--card-border-color)'}}>
+      <div {...stylex.props(styles.search)}>
         <TextInput
-          aria-label={t('overview.filter.find-dimension')}
-          fontSize={1}
-          icon={SearchIcon}
-          onChange={(event) => setQuery(event.currentTarget.value)}
+          isLabelHidden
+          label={t('overview.filter.find-dimension')}
+          onChange={setQuery}
           placeholder={t('overview.filter.find-dimension')}
-          radius={2}
           ref={searchInputRef}
+          startIcon={SearchIcon}
           value={query}
         />
-      </Box>
-      <Flex>
+      </div>
+      <div {...stylex.props(styles.panes)}>
         {/* Left: dimensions — icon + label grouped left (flex-start); the highlighted row and the
             live value pane convey the drill, so no trailing chevron is needed. */}
-        <Box style={{width: 240, borderRight: '1px solid var(--card-border-color)'}}>
-          <Flex padding={2} gap={1} flexDirection="column">
+        <div {...stylex.props(styles.dimensions)}>
+          <div {...stylex.props(styles.list)}>
             {matchingFacets.length === 0 ? (
-              <Box padding={3}>
-                <Text muted size={1} as="div" trim={true}>
+              <div {...stylex.props(styles.empty)}>
+                <Text as="div" color="secondary" hasCapsize type="supporting">
                   {t('overview.filter.no-dimensions')}
                 </Text>
-              </Box>
+              </div>
             ) : (
               matchingFacets.map((facet) => {
                 const count = (value[facet.key] ?? []).length
@@ -144,31 +242,29 @@ function AddFilterMenu({
                 )
               })
             )}
-          </Flex>
-        </Box>
+          </div>
+        </div>
         {/* Right: values of the selected dimension — a muted header names the dimension, then the
             values (text left, selected checkmark pinned right via space-between). */}
-        <Box style={{flex: 1}}>
+        <div {...stylex.props(styles.values)}>
           {activeFacet ? (
-            <Flex
+            <div
+              {...stylex.props(styles.list)}
               aria-labelledby={`${contentId}-values`}
-              flexDirection="column"
-              gap={1}
-              padding={2}
               role="group"
             >
-              <Box paddingBottom={1} paddingTop={1} paddingX={2}>
+              <div {...stylex.props(styles.valuesHeader)}>
                 <Text
                   as="div"
+                  color="secondary"
+                  hasCapsize
                   id={`${contentId}-values`}
-                  muted
-                  size={0}
-                  trim={true}
+                  size="xsm"
                   weight="medium"
                 >
                   {facetLabel(activeFacet.key)}
                 </Text>
-              </Box>
+              </div>
               {activeFacet.values.map((val) => {
                 const isSelected = (value[activeFacet.key] ?? []).includes(val)
                 return (
@@ -185,17 +281,17 @@ function AddFilterMenu({
                   />
                 )
               })}
-            </Flex>
+            </div>
           ) : (
-            <Flex alignItems="center" height="100%" justifyContent="center" padding={4}>
-              <Text align="center" muted size={1} as="div" trim={true}>
+            <div {...stylex.props(styles.hint)}>
+              <Text as="div" color="secondary" hasCapsize justify="center" type="supporting">
                 {t('overview.filter.pick-dimension-hint')}
               </Text>
-            </Flex>
+            </div>
           )}
-        </Box>
-      </Flex>
-    </VStack>
+        </div>
+      </div>
+    </div>
   )
 
   return (
@@ -252,27 +348,13 @@ function FilterChip({
   const {t} = useTranslation(variantsLocaleNamespace)
   const ChipIcon = chip.icon
   const body = (
-    <Card border padding={1} radius={2} style={{flex: 'none'}} tone="primary">
-      <Flex alignItems="center" gap={2}>
-        <Box paddingLeft={1}>
-          <Icon
-            icon={ChipIcon}
-            size={1}
-            style={{
-              '--sui-icon-color': 'var(--card-icon-color)',
-              'margin': '-0.375rem',
-              'display': 'block',
-            }}
-          />
-        </Box>
+    <StudioCard border padding={1} radius={2} tone="primary" xstyle={styles.noShrink}>
+      <HStack align="center" gap={2}>
+        <div {...stylex.props(styles.chipInset)}>
+          <Icon icon={ChipIcon} xstyle={styles.chipIcon} />
+        </div>
         {!iconOnly && (
-          <Text
-            muted
-            size={1}
-            style={{whiteSpace: 'nowrap', color: 'var(--card-muted-fg-color)'}}
-            as="div"
-            trim={true}
-          >
+          <Text as="div" hasCapsize type="supporting" xstyle={styles.chipLabel}>
             {chip.label}
           </Text>
         )}
@@ -284,21 +366,21 @@ function FilterChip({
           paddingY={1}
           tooltipProps={{content: t('overview.filter.remove-value')}}
         />
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 
   // Collapsed chips are just an icon; the tooltip carries the dimension + value.
   return iconOnly ? (
     <Tooltip
       content={
-        <Text size={1} as="div" trim={true}>
+        <Text as="div" hasCapsize type="supporting">
           {chip.title}
         </Text>
       }
       portal
     >
-      <Box style={{flex: 'none'}}>{body}</Box>
+      <div {...stylex.props(styles.noShrink)}>{body}</div>
     </Tooltip>
   ) : (
     body
@@ -335,13 +417,8 @@ function ActiveChips({
   }, [])
 
   return (
-    <Box
-      flexBasis="0%"
-      flexGrow={1}
-      ref={containerRef}
-      style={{minWidth: 0, overflow: 'hidden', position: 'relative'}}
-    >
-      <Flex alignItems="center" gap={2} flexWrap="nowrap">
+    <div {...stylex.props(styles.chips)} ref={containerRef}>
+      <HStack align="center" gap={2} wrap="nowrap">
         {chips.map((chip) => (
           <FilterChip
             chip={chip}
@@ -350,21 +427,9 @@ function ActiveChips({
             onRemove={() => onRemove(chip.key, chip.val)}
           />
         ))}
-      </Flex>
+      </HStack>
       {/* Hidden, always-expanded copy — measured to decide whether the visible chips must collapse. */}
-      <Flex
-        aria-hidden
-        gap={2}
-        ref={measureRef}
-        style={{
-          left: 0,
-          pointerEvents: 'none',
-          position: 'absolute',
-          top: 0,
-          visibility: 'hidden',
-        }}
-        flexWrap="nowrap"
-      >
+      <div {...stylex.props(styles.measure, styles.row)} aria-hidden ref={measureRef}>
         {chips.map((chip) => (
           <FilterChip
             chip={chip}
@@ -373,8 +438,8 @@ function ActiveChips({
             onRemove={NOOP}
           />
         ))}
-      </Flex>
-    </Box>
+      </div>
+    </div>
   )
 }
 
@@ -426,22 +491,20 @@ export function VariantConditionFilters({
   return (
     // Fill the lane when there are chips (so Clear pins right and the chips zone can measure its
     // available width); shrink to content when there are none, so the empty bar stays compact.
-    <Card border padding={1} radius={2} style={hasActive ? undefined : {display: 'inline-flex'}}>
-      <Flex alignItems="center" gap={2} flexWrap="nowrap">
-        <Icon icon={FilterIcon} muted size={1} marginRight={-1} />
+    <StudioCard border padding={1} radius={2} xstyle={hasActive ? undefined : styles.inline}>
+      <HStack align="center" gap={2} wrap="nowrap">
+        <Icon icon={FilterIcon} xstyle={styles.filterIcon} />
 
-        <Box style={{flex: 'none'}}>
+        <div {...stylex.props(styles.noShrink)}>
           <AddFilterMenu facets={facets} onToggleValue={toggleValue} value={value} />
-        </Box>
+        </div>
 
         {hasActive && (
           <>
             {/* Thin rule separating the add control from the active-value chips. */}
-            <Box
-              style={{flex: 'none', width: 1, height: 20, background: 'var(--card-border-color)'}}
-            />
+            <div {...stylex.props(styles.rule)} />
             <ActiveChips chips={activeChips} onRemove={toggleValue} />
-            <Box style={{flex: 'none'}}>
+            <div {...stylex.props(styles.noShrink)}>
               <Button
                 icon={CloseIcon}
                 mode="bleed"
@@ -449,10 +512,10 @@ export function VariantConditionFilters({
                 text={t('overview.filter.clear-all')}
                 tone="primary"
               />
-            </Box>
+            </div>
           </>
         )}
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }

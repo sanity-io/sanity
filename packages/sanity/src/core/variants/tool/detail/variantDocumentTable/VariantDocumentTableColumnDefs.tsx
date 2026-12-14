@@ -1,11 +1,14 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import * as stylex from '@stylexjs/stylex'
 // eslint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
-import {memo} from 'react'
-import {Text, Flex, Box, Icon} from 'ui5'
+import {type ComponentProps, memo} from 'react'
 
 import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
@@ -20,6 +23,51 @@ import {type DocumentInVariantGroup} from '../types'
 import {getDocumentPreviewTitle} from './getDocumentPreviewTitle'
 import {VariantDocumentBundleChips} from './VariantDocumentBundleChips'
 import {VariantDocumentPreview} from './VariantDocumentPreview'
+
+const styles = stylex.create({
+  // The icons of a status are the 21px glyphs of a text size 1 line
+  icon: {
+    width: primitives['--sanity-font-text-1-icon-size'],
+    height: primitives['--sanity-font-text-1-icon-size'],
+  },
+  status: {
+    display: 'inline-flex',
+    fontSize: primitives['--sanity-font-text-1-icon-size'],
+    lineHeight: 0,
+  },
+  inset: {
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  clip: {
+    minWidth: 0,
+    overflow: 'hidden',
+  },
+  bundleCell: {
+    flex: '0 1 auto',
+    minWidth: 0,
+    overflow: 'hidden',
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  growMin: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  lastEdited: {
+    minWidth: 130,
+  },
+  tip: {
+    padding: primitives['--sanity-space-1'],
+  },
+  searchCell: {
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInlineStart: primitives['--sanity-space-1'],
+    paddingInlineEnd: primitives['--sanity-space-2'],
+  },
+})
 
 // `memoKey` only identifies the row's representative document snapshot — it doesn't change when a
 // *sibling* version is added to or removed from `row.versions`, even though that's exactly what the
@@ -55,13 +103,29 @@ const MemoDocumentType = memo(
     const schemaType = schema.get(type)
 
     return (
-      <Text size={1} as="div" trim={true}>
+      <Text as="div" hasCapsize type="supporting">
         {schemaType?.title || type}
       </Text>
     )
   },
   (prev, next) => prev.type === next.type,
 )
+
+function StatusIcon({
+  icon,
+  testId,
+  tone,
+}: {
+  icon: ComponentProps<typeof ToneIcon>['icon']
+  testId?: string
+  tone: ComponentProps<typeof ToneIcon>['tone']
+}) {
+  return (
+    <span {...stylex.props(styles.status)} data-testid={testId}>
+      <ToneIcon icon={icon} tone={tone} />
+    </span>
+  )
+}
 
 // Per-row validation status, rendered in its own narrow column so every row answers the same
 // question in the same place — a scannable "ready vs. not" rail. A structural column beats an
@@ -85,23 +149,23 @@ function ValidationStatusIndicator({
         portal
         placement="bottom-end"
         content={
-          <Text muted size={1} as="div" trim={true}>
-            <Flex alignItems="center" gap={3} padding={1}>
-              <Icon size={1} icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />} />
+          <Text as="div" color="secondary" hasCapsize type="supporting">
+            <HStack align="center" gap={3} xstyle={styles.tip}>
+              <StatusIcon icon={ErrorOutlineIcon} tone="critical" />
               {t(
                 validationErrorCount === 1
                   ? 'detail.documents.table.validation.error_one'
                   : 'detail.documents.table.validation.error_other',
                 {count: validationErrorCount},
               )}
-            </Flex>
+            </HStack>
           </Text>
         }
       >
-        <Icon
-          size={1}
-          icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
-          data-testid="variant-document-validation-error"
+        <StatusIcon
+          icon={ErrorOutlineIcon}
+          testId="variant-document-validation-error"
+          tone="critical"
         />
       </Tooltip>
     )
@@ -113,15 +177,17 @@ function ValidationStatusIndicator({
         portal
         placement="bottom-end"
         content={
-          <Text muted size={1} as="div" trim={true}>
-            <Box padding={1}>{t('detail.documents.table.validation.validating')}</Box>
+          <Text as="div" color="secondary" hasCapsize type="supporting">
+            <div {...stylex.props(styles.tip)}>
+              {t('detail.documents.table.validation.validating')}
+            </div>
           </Text>
         }
       >
-        <Icon
-          size={1}
-          icon={<ToneIcon icon={ClockIcon} tone="default" />}
-          data-testid="variant-document-validation-validating"
+        <StatusIcon
+          icon={ClockIcon}
+          testId="variant-document-validation-validating"
+          tone="default"
         />
       </Tooltip>
     )
@@ -132,15 +198,15 @@ function ValidationStatusIndicator({
       portal
       placement="bottom-end"
       content={
-        <Text muted size={1} as="div" trim={true}>
-          <Box padding={1}>{t('detail.documents.table.validation.valid')}</Box>
+        <Text as="div" color="secondary" hasCapsize type="supporting">
+          <div {...stylex.props(styles.tip)}>{t('detail.documents.table.validation.valid')}</div>
         </Text>
       }
     >
-      <Icon
-        size={1}
-        icon={<ToneIcon icon={CheckmarkCircleIcon} tone="positive" />}
-        data-testid="variant-document-validation-valid"
+      <StatusIcon
+        icon={CheckmarkCircleIcon}
+        testId="variant-document-validation-valid"
+        tone="positive"
       />
     </Tooltip>
   )
@@ -170,26 +236,22 @@ export const getVariantDocumentTableColumnDefs = (
     sorting: true,
     sortTransform: (row) => getRowBundleSortKey(row, releasesById),
     header: (props) => (
-      <Flex {...props.headerProps} paddingY={3}>
+      <HStack {...props.headerProps} paddingBlock={3}>
         <Headers.SortHeaderButton
           paddingLeft={2}
           text={t('detail.documents.table.appears-in')}
           {...props}
         />
-      </Flex>
+      </HStack>
     ),
     cell: ({cellProps, datum}) => (
-      <Flex
-        alignItems="center"
-        {...cellProps}
-        style={{...cellProps.style, flex: '0 1 auto', minWidth: 0, overflow: 'hidden'}}
-      >
-        <Box style={{minWidth: 0, overflow: 'hidden'}} paddingX={2}>
+      <HStack align="center" {...cellProps} xstyle={styles.bundleCell}>
+        <div {...stylex.props(styles.clip, styles.inset)}>
           {!datum.isLoading && (
             <VariantDocumentBundleChips versions={datum.versions} releasesById={releasesById} />
           )}
-        </Box>
-      </Flex>
+        </div>
+      </HStack>
     ),
   },
   {
@@ -199,20 +261,20 @@ export const getVariantDocumentTableColumnDefs = (
     style: {minWidth: 110, maxWidth: 130},
     sorting: true,
     header: (props) => (
-      <Flex {...props.headerProps} paddingY={3}>
+      <HStack {...props.headerProps} paddingBlock={3}>
         <Headers.SortHeaderButton
           paddingLeft={2}
           text={t('detail.documents.table.type')}
           {...props}
         />
-      </Flex>
+      </HStack>
     ),
     cell: ({cellProps, datum}) => (
-      <Flex alignItems="center" {...cellProps}>
-        <Box paddingX={2}>
+      <HStack align="center" {...cellProps}>
+        <div {...stylex.props(styles.inset)}>
           {!datum.isLoading && <MemoDocumentType type={datum.document._type} />}
-        </Box>
-      </Flex>
+        </div>
+      </HStack>
     ),
   },
   {
@@ -228,25 +290,17 @@ export const getVariantDocumentTableColumnDefs = (
     sorting: true,
     sortTransform: ({document}) => getDocumentPreviewTitle(document).toLowerCase(),
     header: (props) => (
-      <Flex {...props.headerProps} flexBasis="0%" flexGrow={1} paddingY={3}>
+      <HStack {...props.headerProps} paddingBlock={3} xstyle={styles.grow}>
         <Headers.SortHeaderButton
           paddingLeft={2}
           text={t('detail.documents.table.document')}
           {...props}
         />
-      </Flex>
+      </HStack>
     ),
     cell: ({cellProps, datum}) => (
-      <Flex
-        {...cellProps}
-        alignItems="center"
-        flexBasis="0%"
-        flexGrow={1}
-        gap={2}
-        padding={1}
-        paddingRight={2}
-      >
-        <Box flexBasis="0%" flexGrow={1} style={{minWidth: 0}}>
+      <HStack {...cellProps} align="center" gap={2} xstyle={[styles.grow, styles.searchCell]}>
+        <div {...stylex.props(styles.growMin)}>
           {datum.isLoading ? (
             <SanityDefaultPreview isPlaceholder />
           ) : (
@@ -256,8 +310,8 @@ export const getVariantDocumentTableColumnDefs = (
               variantId={variantId}
             />
           )}
-        </Box>
-      </Flex>
+        </div>
+      </HStack>
     ),
   },
   {
@@ -269,30 +323,28 @@ export const getVariantDocumentTableColumnDefs = (
     sorting: true,
     width: 130,
     header: (props) => (
-      <Flex {...props.headerProps} paddingY={3}>
+      <HStack {...props.headerProps} paddingBlock={3}>
         <Headers.SortHeaderButton
           paddingLeft={2}
           text={t('detail.documents.table.last-edited')}
           {...props}
         />
-      </Flex>
+      </HStack>
     ),
     cell: ({cellProps, datum}) => (
-      <Flex
+      <HStack
         {...cellProps}
-        alignItems="center"
-        paddingX={2}
-        paddingY={3}
-        style={{
-          minWidth: 130,
-        }}
+        align="center"
+        paddingBlock={3}
+        paddingInline={2}
+        xstyle={styles.lastEdited}
       >
         {!datum.isLoading && datum.document._updatedAt && (
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="supporting">
             <RelativeTime time={datum.document._updatedAt} useTemporalPhrase minimal />
           </Text>
         )}
-      </Flex>
+      </HStack>
     ),
   },
   {
@@ -304,18 +356,18 @@ export const getVariantDocumentTableColumnDefs = (
     width: 170,
     style: {minWidth: 44, maxWidth: 170},
     header: (props) => (
-      <Flex {...props.headerProps} alignItems="center" paddingX={2} paddingY={3}>
-        <Text muted size={1} truncate={1} weight="medium" as="div" trim={true}>
+      <HStack {...props.headerProps} align="center" paddingBlock={3} paddingInline={2}>
+        <Text as="div" color="secondary" hasCapsize maxLines={1} type="label">
           {t('detail.documents.table.edited-by')}
         </Text>
-      </Flex>
+      </HStack>
     ),
     cell: ({cellProps, datum}) => (
-      <Flex {...cellProps} alignItems="center" paddingX={2} paddingY={3}>
+      <HStack {...cellProps} align="center" paddingBlock={3} paddingInline={2}>
         {!datum.isLoading && (
           <EditedByCell documentId={datum.document._id} revision={datum.document._rev} />
         )}
-      </Flex>
+      </HStack>
     ),
   },
   {
@@ -328,11 +380,11 @@ export const getVariantDocumentTableColumnDefs = (
     style: {minWidth: 44, maxWidth: 44},
     sorting: true,
     sortTransform: (row) => (row.validation.hasError ? 0 : 1),
-    header: (props) => <Flex {...props.headerProps} paddingY={3} />,
+    header: (props) => <HStack {...props.headerProps} paddingBlock={3} />,
     cell: ({cellProps, datum}) => (
-      <Flex {...cellProps} alignItems="center" justifyContent="center" paddingY={3}>
+      <HStack {...cellProps} align="center" justify="center" paddingBlock={3}>
         {!datum.isLoading && <ValidationStatusIndicator datum={datum} t={t} />}
-      </Flex>
+      </HStack>
     ),
   },
 ]

@@ -1,10 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {TranslateIcon} from '@sanity/icons/Translate'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Card, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {ConditionMenu, ConditionMenuButton, type ConditionMenuOption} from '../ConditionMenuButton'
 
 const KEY_OPTIONS: ConditionMenuOption[] = [
@@ -45,12 +47,12 @@ type Story = StoryObj<typeof meta>
 
 function Labelled({caption, children}: {caption: string; children: ReactNode}) {
   return (
-    <Stack gap={2}>
-      <Text muted size={0} weight="medium" as="div" trim={true}>
+    <VStack gap={2}>
+      <Text as="div" color="secondary" hasCapsize size="xsm" weight="medium">
         {caption}
       </Text>
       {children}
-    </Stack>
+    </VStack>
   )
 }
 
@@ -64,8 +66,8 @@ export const Trigger: Story = {
     testId: 'story-condition',
   },
   render: () => (
-    <Card padding={4}>
-      <Stack gap={4} style={{maxWidth: 360}}>
+    <StudioCard padding={4}>
+      <VStack gap={5} style={{maxWidth: 360}}>
         <Labelled caption="empty">
           <ConditionMenuButton
             label="Key"
@@ -126,8 +128,8 @@ export const Trigger: Story = {
             testId="story-loading"
           />
         </Labelled>
-      </Stack>
-    </Card>
+      </VStack>
+    </StudioCard>
   ),
 }
 
@@ -141,29 +143,29 @@ export const OpenMenu: Story = {
     testId: 'story-condition',
   },
   render: () => (
-    <Card padding={4}>
-      <Flex gap={4}>
+    <StudioCard padding={4}>
+      <HStack gap={5}>
         <Labelled caption="keys">
-          <Card padding={1} radius={2} shadow={2} style={{width: 280}}>
+          <StudioCard padding={1} radius={2} shadow={2} style={{width: 280}}>
             <ConditionMenu
               onSelect={noop}
               options={KEY_OPTIONS}
               selected={KEY_OPTIONS[0]}
               testId="story-keys"
             />
-          </Card>
+          </StudioCard>
         </Labelled>
         <Labelled caption="values">
-          <Card padding={1} radius={2} shadow={2} style={{width: 280}}>
+          <StudioCard padding={1} radius={2} shadow={2} style={{width: 280}}>
             <ConditionMenu
               onSelect={noop}
               options={VALUE_OPTIONS}
               selected={VALUE_OPTIONS[1]}
               testId="story-values"
             />
-          </Card>
+          </StudioCard>
         </Labelled>
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   ),
 }
