@@ -1,7 +1,7 @@
 // Generates the static Panda CSS classes behind the responsive layout props of the Studio UI kit
 // (`src/ui-kit/props/*.css.ts`). Every class is a literal `css()` call so the build extracts it
 // into `bundle.css` and rewrites the call to its class name, leaving no Panda runtime behind.
-// Run: `node packages/sanity/scripts/generateUiKitProps.mjs`, then `pnpm exec oxfmt` the output.
+// Run: `pnpm --filter sanity generate:ui-kit-props`, then format the output with oxfmt.
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'

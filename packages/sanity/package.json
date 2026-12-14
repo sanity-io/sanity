@@ -167,6 +167,7 @@
     "build:bundle": "vite build --configLoader runner --config package.bundle.ts",
     "check:release-tags": "node scripts/checkReleaseTags.mjs",
     "coverage": "vitest --coverage",
+    "generate:ui-kit-props": "node scripts/generateUiKitProps.mjs",
     "prepare": "panda codegen",
     "prepublishOnly": "turbo run build",
     "test": "vitest run",
