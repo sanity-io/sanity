@@ -1,18 +1,21 @@
 import {ControlsIcon} from '@sanity/icons/Controls'
-import {Inline} from '@sanity/ui'
-import {Text, Flex, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Flex, Icon, Inline, Text} from '../../../../../../kit'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../i18n/Translate'
 
+const styles = stylex.create({
+  controlsIcon: {
+    display: 'inline',
+    margin: '-0.4375rem',
+    paddingBlock: 0,
+    paddingInline: '0.25rem',
+  },
+})
+
 function PaddedControlsIcon() {
-  return (
-    <Icon
-      muted
-      icon={ControlsIcon}
-      style={{padding: '0 0.25rem', margin: '-0.4375rem', display: 'inline'}}
-    />
-  )
+  return <Icon muted icon={ControlsIcon} xstyle={styles.controlsIcon} />
 }
 
 export function Instructions() {

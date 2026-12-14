@@ -1,8 +1,8 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, type RefAttributes} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {Box, Flex} from '../../../../../../../../kit'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {CustomTextInput} from '../../common/CustomTextInput'
@@ -36,14 +36,14 @@ export function FilterPopoverContentHeader({
     <Box borderBottom flexShrink={0}>
       <Flex
         alignItems="center"
-        className={stylex.props(styles.searchHeaderContentFlex).className}
         flexBasis="0%"
         flexGrow={1}
         padding={1}
+        xstyle={styles.searchHeaderContentFlex}
       >
         <CustomTextInput
           __unstable_disableFocusRing
-          $smallClearButton
+          smallClearButton
           aria-label={ariaInputLabel}
           autoComplete="off"
           border={false}

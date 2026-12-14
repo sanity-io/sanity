@@ -1,10 +1,9 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card, Portal} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {Box} from 'ui5'
 
+import {Box, Card, Portal} from '../../../../../kit'
 import {supportsTouch} from '../../../../util/supportsTouch'
 import {useColorSchemeValue} from '../../../colorScheme'
 import {Filters} from './components/filters/Filters'
@@ -60,13 +59,13 @@ export default function SearchDialogContent({
   return (
     <Portal>
       <FocusLock autoFocus={!supportsTouch} returnFocus>
-        <Box className={stylex.props(styles.searchDialogBox).className}>
+        <Box xstyle={styles.searchDialogBox}>
           <Card
-            className={stylex.props(styles.innerCard).className}
             display="flex"
             height="fill"
             scheme={scheme}
             tone="default"
+            xstyle={styles.innerCard}
           >
             <SearchHeader onClose={onClose} ref={setInputElement} />
             {filtersVisible && (

@@ -1,6 +1,6 @@
-import {TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useState} from 'react'
 
+import {TextInput} from '../../../../../../../../../../kit'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'

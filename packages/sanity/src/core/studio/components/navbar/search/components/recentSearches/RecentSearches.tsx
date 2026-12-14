@@ -1,8 +1,7 @@
-import {Card, useMediaIndex} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useRef} from 'react'
-import {Text, Box} from 'ui5'
 
+import {Box, Card, Text, useMediaIndex} from '../../../../../../../kit'
 import {Button} from '../../../../../../../ui-components/button/Button'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {
@@ -84,8 +83,8 @@ export function RecentSearches({inputElement}: RecentSearchesProps) {
   return (
     <Card
       borderTop={hasRecentSearches || (!hasRecentSearches && !filtersVisible && fullscreen)}
-      className={stylex.props(styles.recentSearchesBox).className}
       flex={1}
+      xstyle={styles.recentSearchesBox}
     >
       {recentSearches.length > 0 ? (
         <>

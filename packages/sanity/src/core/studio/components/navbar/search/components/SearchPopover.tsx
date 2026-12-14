@@ -1,9 +1,8 @@
 import {type StackablePerspective} from '@sanity/client'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {AnimatePresence} from 'motion/react'
 import {lazy, Suspense, useRef} from 'react'
 
-import {useLayer} from '../../../../../../kit'
+import {useClickOutsideEvent, useLayer} from '../../../../../../kit'
 import {useSearchState} from '../contexts/search/useSearchState'
 import {hasSearchableTerms} from '../utils/hasSearchableTerms'
 import {SearchWrapper} from './common/SearchWrapper'

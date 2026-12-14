@@ -1,8 +1,7 @@
 import {type SchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Text} from 'ui5'
 
+import {Card, Text} from '../../../../../../../kit'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {documentTypesTruncated} from '../../utils/documentTypesTruncated'
 

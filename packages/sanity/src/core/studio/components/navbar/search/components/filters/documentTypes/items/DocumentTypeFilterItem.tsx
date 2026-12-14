@@ -1,10 +1,11 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {type SchemaType} from '@sanity/types'
 import {memo, useCallback} from 'react'
-import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
+import {Box} from '../../../../../../../../../kit'
 import {Button} from '../../../../../../../../../ui-components/button/Button'
 import {useSearchState} from '../../../../contexts/search/useSearchState'
+import {type MarginProps, type PaddingProps} from '../../../common/spacingProps'
 
 interface DocumentTypeFilterItemProps extends MarginProps, PaddingProps {
   selected: boolean

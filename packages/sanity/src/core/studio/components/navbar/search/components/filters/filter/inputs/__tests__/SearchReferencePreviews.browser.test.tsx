@@ -106,8 +106,7 @@ describe('search reference previews', () => {
     await expectStable(() => filename.element().getBoundingClientRect().width)
     await takeSnapshot('file reference and empty results')
 
-    const inputElement = input.element()
-    if (inputElement instanceof HTMLElement) inputElement.blur()
+    // The kit autocomplete closes its popup on blur, so the input keeps focus for the snapshot
     await settleChromaticEndState()
   })
 })

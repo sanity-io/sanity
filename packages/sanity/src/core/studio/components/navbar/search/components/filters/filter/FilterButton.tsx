@@ -1,14 +1,9 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Button with specific styling and children behavior.
-  Card,
-  rem,
-  useClickOutsideEvent,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type KeyboardEvent, useCallback, useRef, useState} from 'react'
-import {styled} from 'styled-components'
 
+import {Button, Card, useClickOutsideEvent} from '../../../../../../../../kit'
 import {Popover} from '../../../../../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
@@ -19,33 +14,29 @@ import {FilterLabel} from '../../common/FilterLabel'
 import {FilterPopoverWrapper} from '../common/FilterPopoverWrapper'
 import {FilterPopoverContent} from './FilterPopoverContent'
 
+const styles = stylex.create({
+  container: {
+    alignItems: 'center',
+    display: 'inline-flex',
+    maxWidth: '100%',
+    position: 'relative',
+  },
+  closeCard: {
+    position: 'absolute',
+    right: 0,
+  },
+  closeButton: {
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: primitives['--sanity-radius-2'],
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: primitives['--sanity-radius-2'],
+  },
+})
+
 interface FilterButtonProps {
   filter: SearchFilter
   initialOpen?: boolean
 }
-
-const CloseButton = styled(Button)`
-  border-radius: ${({theme}) =>
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    `0 ${rem(theme.sanity.radius[2])} ${rem(theme.sanity.radius[2])} 0`};
-`
-
-const CloseCard = styled(Card)`
-  position: absolute;
-  right: 0;
-`
-
-const ContainerDiv = styled.div`
-  align-items: center;
-  display: inline-flex;
-  max-width: 100%;
-  position: relative;
-`
-
-const LabelButton = styled(Button)`
-  border: none;
-  width: 100%;
-`
 
 export function FilterButton({filter, initialOpen}: FilterButtonProps) {
   const [open, setOpen] = useState(initialOpen)
@@ -87,6 +78,8 @@ export function FilterButton({filter, initialOpen}: FilterButtonProps) {
     operatorDefinitions: definitions.operators,
   })
 
+  const tone = isValid ? 'primary' : 'default'
+
   return (
     <Popover
       __unstable_margins={[POPOVER_VERTICAL_MARGIN, 0, 0, 0]}
@@ -103,14 +96,14 @@ export function FilterButton({filter, initialOpen}: FilterButtonProps) {
       radius={POPOVER_RADIUS}
       ref={popoverRef}
     >
-      <ContainerDiv>
+      <div {...stylex.props(styles.container)}>
         <Card
           __unstable_focusRing
           display="flex"
           radius={2}
           tone={isValid ? 'primary' : 'transparent'}
         >
-          <LabelButton
+          <Button
             mode="bleed"
             onClick={handleOpen}
             onKeyDown={handleKeyDown}
@@ -118,19 +111,22 @@ export function FilterButton({filter, initialOpen}: FilterButtonProps) {
             paddingRight={fullscreen ? 3 : 5}
             paddingY={fullscreen ? 3 : 2}
             ref={setButtonElement}
+            tone={tone}
+            width="fill"
           >
             <FilterLabel filter={filter} showContent={isValid} />
-          </LabelButton>
+          </Button>
         </Card>
 
         {!fullscreen && (
-          <CloseCard
+          <Card
             __unstable_focusRing
             display="flex"
             radius={2}
             tone={isValid ? 'primary' : 'transparent'}
+            xstyle={styles.closeCard}
           >
-            <CloseButton
+            <Button
               aria-label={t('search.action.remove-filter-aria-label')}
               fontSize={1}
               icon={CloseIcon}
@@ -139,10 +135,12 @@ export function FilterButton({filter, initialOpen}: FilterButtonProps) {
               onKeyDown={handleKeyDown}
               padding={2}
               radius={2}
+              tone={tone}
+              xstyle={styles.closeButton}
             />
-          </CloseCard>
+          </Card>
         )}
-      </ContainerDiv>
+      </div>
     </Popover>
   )
 }

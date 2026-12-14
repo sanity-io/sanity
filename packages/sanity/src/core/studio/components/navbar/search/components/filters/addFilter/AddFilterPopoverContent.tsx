@@ -1,6 +1,7 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, useCallback, useMemo, useState} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {Box, Flex, Text} from '../../../../../../../../kit'
 import {CommandList} from '../../../../../../../components/commandList/CommandList'
 import {
   type CommandListGetItemDisabledCallback,
@@ -20,7 +21,9 @@ interface AddFilterPopoverContentProps {
   onClose: () => void
 }
 
-const POPOVER_STYLES = {width: '300px'}
+const styles = stylex.create({
+  container: {width: 300},
+})
 
 export function AddFilterPopoverContent({onClose}: AddFilterPopoverContentProps) {
   const [inputElement, setInputElement] = useState<HTMLInputElement | null>(null)
@@ -101,7 +104,7 @@ export function AddFilterPopoverContent({onClose}: AddFilterPopoverContentProps)
   )
 
   return (
-    <Flex flexDirection="column" style={POPOVER_STYLES}>
+    <Flex flexDirection="column" xstyle={styles.container}>
       {/* Filter header */}
       <FilterPopoverContentHeader
         ariaInputLabel={t('search.filter-by-title-aria-label')}

@@ -1,7 +1,7 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {type Placement, useClickOutsideEvent} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
 
+import {type PopoverProps, useClickOutsideEvent} from '../../../../../../../../kit'
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
@@ -11,7 +11,7 @@ import {documentTypesTruncated} from '../../../utils/documentTypesTruncated'
 import {FilterPopoverWrapper} from '../common/FilterPopoverWrapper'
 import {DocumentTypesPopoverContent} from './DocumentTypesPopoverContent'
 
-const FALLBACK_PLACEMENTS: Placement[] = ['top-start', 'bottom-start']
+const FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top-start', 'bottom-start']
 
 export function DocumentTypesButton() {
   const [open, setOpen] = useState(false)

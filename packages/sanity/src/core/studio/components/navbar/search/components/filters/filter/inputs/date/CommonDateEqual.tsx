@@ -1,6 +1,6 @@
 import {useCallback} from 'react'
-import {VStack} from 'ui5'
 
+import {VStack} from '../../../../../../../../../../kit'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorDateEqualValue} from '../../../../../definitions/operators/dateOperators'

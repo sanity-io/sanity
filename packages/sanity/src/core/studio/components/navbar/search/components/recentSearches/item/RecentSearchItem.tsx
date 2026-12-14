@@ -1,20 +1,16 @@
 import {ClockIcon} from '@sanity/icons/Clock'
 import {CloseIcon} from '@sanity/icons/Close'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Button with specific styling and children behavior.
-  rem,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, type MarginProps, type PaddingProps, Icon} from 'ui5'
 
+import {Box, Button, Flex, Icon, Text} from '../../../../../../../../kit'
 import {RecentSearchClicked} from '../../../__telemetry__/search.telemetry'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {type RecentSearch, useRecentSearchesStore} from '../../../datastores/recentSearches'
 import {DocumentTypesPill} from '../../common/DocumentTypesPill'
 import {FilterPill} from '../../common/FilterPill'
+import {type MarginProps, type PaddingProps} from '../../common/spacingProps'
 
 export interface RecentSearchesProps extends MarginProps, PaddingProps {
   index: number
@@ -24,33 +20,48 @@ export interface RecentSearchesProps extends MarginProps, PaddingProps {
 
 const DEFAULT_COMBINED_TYPE_COUNT = 40
 
-const RecentSearchItemButton = styled(Button)`
-  border-radius: ${({theme}) => rem(theme.sanity.radius[2]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  cursor: default;
-  width: 100%;
-`
-
-const SearchItemPillsBox = styled(Box)`
-  flex-shrink: 3;
-`
-
-const SearchItemQueryFlex = styled(Flex)`
-  flex-shrink: 2;
-`
-
-const CloseButtonDiv = styled.div`
-  opacity: 0.8;
-  visibility: hidden;
-
-  @media (hover: hover) {
-    ${RecentSearchItemButton}:hover & {
-      visibility: visible;
-    }
-    &:hover {
-      opacity: 0.4;
-    }
-  }
-`
+const styles = stylex.create({
+  button: {
+    cursor: 'default',
+    width: '100%',
+  },
+  clockIcon: {
+    margin: '-0.3125rem -0.375rem',
+  },
+  closeIcon: {
+    margin: '-0.375rem',
+  },
+  // The delete control only shows while the row is hovered, on devices that can hover
+  closeButton: {
+    opacity: {
+      'default': 0.8,
+      ':hover': {
+        'default': 0.8,
+        '@media (hover: hover)': 0.4,
+      },
+    },
+    pointerEvents: 'auto',
+    visibility: {
+      'default': 'hidden',
+      '@media (hover: hover)': {
+        default: 'hidden',
+        [stylex.when.ancestor(':hover')]: 'visible',
+      },
+    },
+  },
+  query: {
+    flexShrink: 2,
+  },
+  pills: {
+    flexShrink: 3,
+  },
+  content: {
+    width: '100%',
+  },
+  queryText: {
+    maxWidth: '100%',
+  },
+})
 
 export function RecentSearchItem({
   index,
@@ -89,18 +100,20 @@ export function RecentSearchItem({
 
   return (
     <Box {...rest}>
-      <RecentSearchItemButton
+      <Button
         mode="bleed"
         onClick={handleClick}
         paddingLeft={3}
         paddingRight={1}
         paddingY={1}
+        justify="flex-start"
         tabIndex={-1}
+        xstyle={[styles.button, stylex.defaultMarker()]}
       >
-        <Flex alignItems="stretch">
+        <Flex alignItems="stretch" xstyle={styles.content}>
           {/* Combination of <Flex> and a zero-width character to ensure icon is optically aligned with adjacent text */}
           <Flex alignItems="flex-start" paddingY={2}>
-            <Icon muted size={1} icon={ClockIcon} style={{margin: '-0.3125rem -0.375rem'}} />
+            <Icon muted size={1} icon={ClockIcon} xstyle={styles.clockIcon} />
             <Text as="div" trim={true}>
               &#8203;
             </Text>
@@ -117,7 +130,7 @@ export function RecentSearchItem({
           >
             {/* Text query */}
             {value.query && (
-              <SearchItemQueryFlex alignItems="center" paddingY={2}>
+              <Flex alignItems="center" paddingY={2} xstyle={styles.query}>
                 <Text
                   muted
                   size={1}
@@ -125,17 +138,17 @@ export function RecentSearchItem({
                   weight="medium"
                   as="div"
                   trim={true}
-                  style={{maxWidth: '100%'}}
+                  xstyle={styles.queryText}
                 >
                   {value.query}
                 </Text>
-              </SearchItemQueryFlex>
+              </Flex>
             )}
             {/* Document type */}
             {value.types.length > 0 && (
-              <SearchItemPillsBox>
+              <Box xstyle={styles.pills}>
                 <DocumentTypesPill availableCharacters={availableCharacters} types={value.types} />
-              </SearchItemPillsBox>
+              </Box>
             )}
             {/* Filters */}
             {value?.filters?.map((filter, i) => {
@@ -146,14 +159,14 @@ export function RecentSearchItem({
 
           {/* TODO: this is neither semantic nor accessible, consider revising */}
           <Flex alignItems="center">
-            <CloseButtonDiv onClick={handleDelete}>
+            <div onClick={handleDelete} {...stylex.props(styles.closeButton)}>
               <Flex padding={2}>
-                <Icon size={1} icon={CloseIcon} style={{margin: '-0.375rem'}} />
+                <Icon size={1} icon={CloseIcon} xstyle={styles.closeIcon} />
               </Flex>
-            </CloseButtonDiv>
+            </div>
           </Flex>
         </Flex>
-      </RecentSearchItemButton>
+      </Button>
     </Box>
   )
 }

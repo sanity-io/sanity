@@ -4,8 +4,8 @@ import {type MouseEvent, useCallback, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {of} from 'rxjs'
 import {useIntentLink} from 'sanity/router'
-import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
+import {Box} from '../../../../../../../../kit'
 import {Tooltip} from '../../../../../../../../ui-components/tooltip/Tooltip'
 import {PreviewCard} from '../../../../../../../components/previewCard/PreviewCard'
 import {type GeneralPreviewLayoutKey} from '../../../../../../../components/previews/types'
@@ -16,6 +16,7 @@ import {useGrantsStore} from '../../../../../../../store/datastores'
 import {useDocumentPresence} from '../../../../../../../store/presence/useDocumentPresence'
 import {getPublishedId} from '../../../../../../../util/draftUtils'
 import {useSearchState} from '../../../contexts/search/useSearchState'
+import {type MarginProps, type PaddingProps} from '../../common/spacingProps'
 import {SearchResultItemPreview} from './SearchResultItemPreview'
 
 export type ItemSelectHandler = (item: Pick<SanityDocumentLike, '_id' | '_type' | 'title'>) => void

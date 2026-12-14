@@ -1,7 +1,6 @@
-import {TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {Box, Flex, TextInput} from '../../../../../../../../../../kit'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorNumberRangeValue} from '../../../../../definitions/operators/common'

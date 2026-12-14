@@ -1,5 +1,4 @@
-import {Text, Container, Flex} from 'ui5'
-
+import {Container, Flex, Text} from '../../../../../../kit'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 
 export function NoResults() {
