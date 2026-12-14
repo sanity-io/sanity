@@ -1,49 +1,57 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type SanityDocument} from '@sanity/types'
-import {type BadgeTone, Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
-import {css, styled} from 'styled-components'
-import {Text, VStack, Box, Flex, Icon} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {getDocumentVariantType} from '../../../util/getDocumentVariantType'
 import {canvasLocaleNamespace} from '../../i18n'
 import {DocumentDiff} from './DocumentDiff/DocumentDiff'
 
-const ChipCard = styled(Card)<{tone: BadgeTone}>((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    --card-fg-color: ${color.button.ghost[props.tone].enabled.fg};
-  `
+const styles = stylex.create({
+  chipPositive: {
+    borderRadius: 9999,
+    color: semantic['--sanity-color-ghost-positive-enabled-fg'],
+  },
+  chipCaution: {
+    borderRadius: 9999,
+    color: semantic['--sanity-color-ghost-caution-enabled-fg'],
+  },
+  details: {
+    marginTop: 12,
+  },
 })
 
-const VersionChip = ({id, showSparkles}: {id: string; showSparkles?: boolean}) => {
+function VersionChip({id, showSparkles}: {id: string; showSparkles?: boolean}) {
   const documentVariantType = getDocumentVariantType(id)
   const badgeTitle = documentVariantType === 'published' ? 'Published' : 'Draft'
   const badgeTone = documentVariantType === 'published' ? 'positive' : 'caution'
 
   return (
-    <ChipCard tone={badgeTone} padding={2} paddingRight={3} radius={'full'}>
-      <Flex gap={2} alignItems="center">
+    <StudioCard
+      tone={badgeTone}
+      padding={2}
+      paddingRight={3}
+      xstyle={badgeTone === 'positive' ? styles.chipPositive : styles.chipCaution}
+    >
+      <HStack gap={2} align="center">
         {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <ReleaseAvatarIcon tone={documentVariantType === 'published' ? 'positive' : 'caution'} />
-        <Text size={1} weight="medium" as="div" trim={true} tone={badgeTone}>
+        <TextWithTone tone={badgeTone} size={1} weight="medium">
           {badgeTitle}
-        </Text>
-        {showSparkles && (
-          <Icon
-            icon={ComposeSparklesIcon}
-            size={1}
-            tone={badgeTone}
-            style={{margin: '-0.375rem'}}
-          />
-        )}
-      </Flex>
-    </ChipCard>
+        </TextWithTone>
+        {showSparkles && <Icon icon={ComposeSparklesIcon} size="sm" />}
+      </HStack>
+    </StudioCard>
   )
 }
 
@@ -63,45 +71,40 @@ export function LinkToCanvasDiff({
       exit={{opacity: 0}}
       transition={{duration: 0.3}}
     >
-      <Card tone="critical" padding={2} radius={3}>
-        <Flex gap={2} alignItems="flex-start">
-          <Box padding={1}>
-            <Icon
-              icon={WarningOutlineIcon}
-              size={2}
-              tone="critical"
-              style={{margin: '-0.4375rem'}}
-            />
-          </Box>
-          <VStack gap={2}>
-            <Box padding={1}>
-              <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
-                {t('dialog.confirm-document-changes.title')}
-              </Text>
-            </Box>
-            <Box padding={1}>
-              <Text size={1} weight="medium" as="div" trim={true} tone="critical">
-                {t('dialog.confirm-document-changes.description')}
-              </Text>
-            </Box>
+      <StudioCard tone="critical" padding={2} radius={3}>
+        <HStack gap={2} align="start">
+          <VStack padding={1}>
+            <Icon icon={WarningOutlineIcon} size="md" color="inherit" />
           </VStack>
-        </Flex>
-      </Card>
-      <Card radius={3} border marginTop={3}>
-        <Box padding={3}>
-          <Flex gap={2} alignItems="center">
+          <VStack gap={2}>
+            <VStack padding={1}>
+              <TextWithTone tone="critical" size={1} weight="semibold">
+                {t('dialog.confirm-document-changes.title')}
+              </TextWithTone>
+            </VStack>
+            <VStack padding={1}>
+              <TextWithTone tone="critical" size={1} weight="medium">
+                {t('dialog.confirm-document-changes.description')}
+              </TextWithTone>
+            </VStack>
+          </VStack>
+        </HStack>
+      </StudioCard>
+      <StudioCard radius={3} border xstyle={styles.details}>
+        <VStack padding={3}>
+          <HStack gap={2} align="center">
             <VersionChip id={originalDocument?._id || ''} />
-            <Icon icon={ArrowRightIcon} size={2} style={{margin: '-0.4375rem'}} />
+            <Icon icon={ArrowRightIcon} size="md" />
             <VersionChip id={mappedDocument?._id || ''} showSparkles />
-          </Flex>
-        </Box>
-        <Card borderBottom />
+          </HStack>
+        </VStack>
+        <StudioCard borderBottom />
         {originalDocument && mappedDocument && (
-          <Box padding={3}>
+          <VStack padding={3}>
             <DocumentDiff baseDocument={originalDocument} document={mappedDocument} />
-          </Box>
+          </VStack>
         )}
-      </Card>
+      </StudioCard>
     </motion.div>
   )
 }

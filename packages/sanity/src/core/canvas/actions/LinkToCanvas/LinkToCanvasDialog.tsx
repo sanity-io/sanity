@@ -1,12 +1,13 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityDocument} from '@sanity/client'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
-import {Card} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {useCallback, useId} from 'react'
-import {Text, Box} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {StudioCard} from '../../../astryx'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {canvasLocaleNamespace} from '../../i18n'
 import {useCanvasTelemetry} from '../../useCanvasTelemetry'
@@ -59,9 +60,9 @@ export const LinkToCanvasDialog = ({
           : undefined
       }
     >
-      <Box padding={3}>
+      <VStack padding={3}>
         {(status === 'validating' || status === 'redirecting') && (
-          <Box paddingY={5}>
+          <VStack paddingBlock={5}>
             <LoadingBlock
               title={
                 status === 'validating'
@@ -70,7 +71,7 @@ export const LinkToCanvasDialog = ({
               }
               showText
             />
-          </Box>
+          </VStack>
         )}
         {(status === 'error' || status === 'missing-document-id') && (
           <motion.div
@@ -79,17 +80,17 @@ export const LinkToCanvasDialog = ({
             exit={{opacity: 0}}
             transition={{duration: 0.3}}
           >
-            <Card border tone="critical" padding={4} radius={3}>
-              <Text size={1} weight="medium" as="div" trim={true} tone="critical">
+            <StudioCard border tone="critical" padding={4} radius={3}>
+              <TextWithTone tone="critical" size={1} weight="medium">
                 {error || t('dialog.link-to-canvas.error')}
-              </Text>
-            </Card>
+              </TextWithTone>
+            </StudioCard>
           </motion.div>
         )}
         {status === 'diff' && response && (
           <LinkToCanvasDiff originalDocument={document} mappedDocument={response.mappedDocument} />
         )}
-      </Box>
+      </VStack>
     </Dialog>
   )
 }

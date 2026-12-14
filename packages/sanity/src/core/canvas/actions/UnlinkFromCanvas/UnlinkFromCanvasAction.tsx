@@ -1,7 +1,7 @@
 import {UnlinkIcon} from '@sanity/icons/Unlink'
-import {useToast} from '@sanity/ui/toast'
 import {lazy, Suspense, useCallback, useState} from 'react'
 
+import {useStudioToast} from '../../../astryx'
 import {
   type DocumentActionComponent,
   type DocumentActionProps,
@@ -24,7 +24,7 @@ export const useUnlinkFromCanvasAction: DocumentActionComponent = (props: Docume
 
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
   const {unlinkCtaClicked, unlinkApproved} = useCanvasTelemetry()
-  const toast = useToast()
+  const toast = useStudioToast()
   const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [status, setStatus] = useState<'loading' | 'error' | 'success' | 'idle'>('idle')
   const [error, setError] = useState<string | null>(null)

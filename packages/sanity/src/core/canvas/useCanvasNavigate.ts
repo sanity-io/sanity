@@ -1,9 +1,9 @@
 import {type Bridge} from '@sanity/message-protocol'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo, useRef} from 'react'
 import {useObservable} from 'react-rx'
 import {map, of} from 'rxjs'
 
+import {useStudioToast} from '../astryx'
 import {useClient} from '../hooks/useClient'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {useComlinkStore, useRenderingContextStore} from '../store/datastores'
@@ -44,7 +44,7 @@ export function useCanvasNavigate(): CanvasNavigate {
     organizationIdRef.current = organizationId
   }, [organizationId])
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation(canvasLocaleNamespace)
 
   const isAvailable$ = useMemo(() => {
