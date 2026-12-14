@@ -2277,6 +2277,9 @@ importers:
 
   packages/@sanity/vision:
     dependencies:
+      '@astryxdesign/core':
+        specifier: 'catalog:'
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
       '@codemirror/autocomplete':
         specifier: ^6.20.4
         version: 6.20.4
@@ -2340,6 +2343,9 @@ importers:
       '@sanity/uuid':
         specifier: ^3.0.3
         version: 3.0.3
+      '@stylexjs/stylex':
+        specifier: 'catalog:'
+        version: 0.19.2
       '@tanstack/react-virtual':
         specifier: ^3.14.32
         version: 3.14.32(react-dom@19.3.1)(react@19.3.1)
@@ -2398,6 +2404,9 @@ importers:
       '@repo/css-modules-kit':
         specifier: workspace:*
         version: link:../../@repo/css-modules-kit
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../@repo/eval-sanity-theme
       '@repo/package.bundle':
         specifier: workspace:*
         version: link:../../@repo/package.bundle

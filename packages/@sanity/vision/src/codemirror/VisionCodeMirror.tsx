@@ -2,7 +2,6 @@ import {history, historyField} from '@codemirror/commands'
 import {forceParsing} from '@codemirror/language'
 import {type EditorState, type Extension, type StateEffect, Transaction} from '@codemirror/state'
 import {type Command, EditorView, type ViewUpdate} from '@codemirror/view'
-import {rem, useTheme} from '@sanity/ui'
 import CodeMirror, {
   EditorSelection,
   type ReactCodeMirrorProps,
@@ -19,8 +18,9 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
+import {useColorSchemeValue} from 'sanity'
 
-import {EDITOR_FONT_SIZE, editorContentPaddingTop} from './editorMetrics'
+import {editorContentPaddingTop} from './editorMetrics'
 import {historyCompartment} from './extensions'
 import {textChanges} from './textChanges'
 import {visionTooltips} from './tooltips'
@@ -33,9 +33,6 @@ import {whitespaceChanges} from './whitespaceChanges'
 const EDITING_IDLE_MS = 1_000
 
 interface EditorRootStyle extends CSSProperties {
-  '--vision-editor-font-size': string
-  '--vision-editor-line-padding-left': string
-  '--vision-editor-content-border-right-width': string
   '--vision-editor-content-padding-top': string
 }
 
@@ -48,15 +45,8 @@ function EditorRoot({
   underHeader: boolean
   children: ReactNode
 }) {
-  const {sanity} = useTheme()
   const style: EditorRootStyle = {
-    '--vision-editor-font-size': `${EDITOR_FONT_SIZE}px`,
-    // The space between the gutters' divider and the text (`redesignEditorTheme`)
-    '--vision-editor-line-padding-left': `${rem(6)}`,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    '--vision-editor-content-border-right-width': `${rem(sanity.space[4])}`,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    '--vision-editor-content-padding-top': editorContentPaddingTop(sanity.space, underHeader),
+    '--vision-editor-content-padding-top': editorContentPaddingTop(underHeader),
   }
 
   return (
@@ -208,8 +198,7 @@ export function VisionCodeMirror({
     },
     [onChange],
   )
-  const sanityTheme = useTheme()
-  const theme = useCodemirrorTheme(sanityTheme)
+  const theme = useCodemirrorTheme(useColorSchemeValue() === 'dark')
   const editorExtensions = useMemo(
     () => [visionTooltips, EditorView.contentAttributes.of({'aria-label': label}), ...extensions],
     [extensions, label],

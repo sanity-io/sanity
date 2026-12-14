@@ -1,4 +1,8 @@
 .editorRoot {
+  --vision-editor-font-size: 16px;
+  /* The space between the gutters' divider and the text (`useCodemirrorTheme`) */
+  --vision-editor-line-padding-left: 0.375rem;
+  --vision-editor-content-border-right-width: var(--sanity-space-4);
   width: 100%;
   box-sizing: border-box;
   height: 100%;

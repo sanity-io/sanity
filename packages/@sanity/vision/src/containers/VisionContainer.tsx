@@ -1,8 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {preloadFeatures} from 'motion/react'
 import {Fragment, type ReactNode, Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
-import {Flex} from 'ui5'
 
 import {DelayedSpinner} from '../components/DelayedSpinner'
 import {useDatasets} from '../hooks/useDatasets'
@@ -41,9 +41,9 @@ export function VisionContainer(props: VisionContainerProps) {
   return (
     <Suspense
       fallback={
-        <Flex alignItems="center" height="100%" justifyContent="center">
+        <HStack align="center" height="100%" justify="center">
           <DelayedSpinner />
-        </Flex>
+        </HStack>
       }
     >
       <LoadedVisionContainer {...props} datasetsPromise={datasetsPromise} />

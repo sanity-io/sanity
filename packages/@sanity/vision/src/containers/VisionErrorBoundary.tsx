@@ -1,10 +1,39 @@
 /* oxlint-disable @sanity/i18n/no-attribute-string-literals */
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
+import {Button} from '@astryxdesign/core/Button'
+import {Code} from '@astryxdesign/core/Code'
+import {Heading} from '@astryxdesign/core/Heading'
+import {VStack} from '@astryxdesign/core/VStack'
+import {media, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {Component, type PropsWithChildren} from 'react'
-import {Heading, Code, Container, VStack, Button} from 'ui5'
 
+import {VisionCard} from '../ui/VisionCard'
 import {clearLocalStorage} from '../util/localStorage'
+
+const styles = stylex.create({
+  root: {
+    height: '100%',
+    paddingInline: primitives['--sanity-space-4'],
+    paddingBlock: {
+      default: primitives['--sanity-space-4'],
+      [media.media0]: primitives['--sanity-space-5'],
+      [media.media1]: primitives['--sanity-space-6'],
+      [media.media2]: primitives['--sanity-space-7'],
+    },
+  },
+  container: {
+    marginInline: 'auto',
+    maxWidth: primitives['--sanity-container-3'],
+  },
+  message: {
+    display: 'block',
+    fontSize: primitives['--sanity-font-code-1-font-size'],
+    lineHeight: primitives['--sanity-font-code-1-line-height'],
+    overflowWrap: 'anywhere',
+    whiteSpace: 'pre-wrap',
+  },
+})
 
 /**
  * @internal
@@ -54,39 +83,32 @@ export class VisionErrorBoundary extends Component<
     const withCacheClear = this.state.numRetries > 0
 
     return (
-      <Card
-        height="fill"
-        overflow="auto"
-        paddingY={[4, 5, 6, 7]}
-        paddingX={4}
-        sizing="border"
-        tone="critical"
-      >
-        <Container size={3}>
-          <VStack gap={4}>
+      <VisionCard overflow="auto" tone="critical" xstyle={styles.root}>
+        <div {...stylex.props(styles.container)}>
+          <VStack gap={5}>
             <div>
               <Button
+                label={withCacheClear ? 'Clear cache and retry' : 'Retry'}
                 onClick={withCacheClear ? this.handleRetryWithCacheClear : this.handleRetryRender}
-                text={withCacheClear ? 'Clear cache and retry' : 'Retry'}
               />
             </div>
 
-            <Heading as="h2" trim>
+            <Heading hasCapsize level={2}>
               An error occurred
             </Heading>
 
-            <Card border radius={2} overflow="auto" padding={4} tone="inherit">
-              <VStack gap={4}>
+            <VisionCard border overflow="auto" padding={4} radius={2} tone="inherit">
+              <VStack gap={5}>
                 {message && (
-                  <Code size={1} trim>
+                  <Code color="inherit" xstyle={styles.message}>
                     <strong>Error: {message}</strong>
                   </Code>
                 )}
               </VStack>
-            </Card>
+            </VisionCard>
           </VStack>
-        </Container>
-      </Card>
+        </div>
+      </VisionCard>
     )
   }
 }

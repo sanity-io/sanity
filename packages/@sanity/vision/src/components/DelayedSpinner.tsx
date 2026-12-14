@@ -1,5 +1,5 @@
+import {Spinner} from '@astryxdesign/core/Spinner'
 import {useEffect, useState} from 'react'
-import {Spinner} from 'ui5'
 
 interface DelayedSpinnerProps {
   delay?: number
@@ -14,12 +14,5 @@ export function DelayedSpinner(props: DelayedSpinnerProps) {
     return () => clearTimeout(timer)
   }, [props.delay])
 
-  return show ? (
-    <Spinner
-      size={4}
-      style={{
-        color: 'var(--sui-foreground-low)',
-      }}
-    />
-  ) : null
+  return show ? <Spinner shade="subtle" size="xl" /> : null
 }
