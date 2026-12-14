@@ -1,10 +1,9 @@
 import {type Schema, type SchemaType} from '@sanity/types'
 import partition from 'lodash-es/partition.js'
 import {type ChangeEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
-import {MenuDivider} from '../../../../../../../../ui-kit'
+import {Box, Flex, MenuDivider, Text, VStack} from '../../../../../../../../ui-kit'
 import {CommandList} from '../../../../../../../components/commandList/CommandList'
 import {
   type CommandListGetItemSelectedCallback,

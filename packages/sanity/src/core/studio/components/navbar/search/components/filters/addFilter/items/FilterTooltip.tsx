@@ -1,9 +1,8 @@
-import {Card} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import uniq from 'lodash-es/uniq.js'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Tooltip} from '../../../../../../../../../ui-components/tooltip/Tooltip'
+import {Card, Flex, Text, VStack} from '../../../../../../../../../ui-kit'
 import {TextWithTone} from '../../../../../../../../components/textWithTone/TextWithTone'
 import {useSchema} from '../../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../../i18n/hooks/useTranslation'

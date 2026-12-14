@@ -1,5 +1,4 @@
-import {Text, Grid, Box} from 'ui5'
-
+import {Box, Grid, Text} from '../../../../../../../../../../../../ui-kit'
 import {useTranslation} from '../../../../../../../../../../../i18n/hooks/useTranslation'
 import {CalendarDay} from './CalendarDay'
 import {customGrid} from './CalendarMonth.css'

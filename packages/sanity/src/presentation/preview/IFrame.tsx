@@ -7,13 +7,12 @@ import {
   type RefAttributes,
   ViewTransition,
 } from 'react'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
 import {
   STUDIO_RESIZE_TRANSITION_TYPE,
   studioViewTransitionClass,
 } from '../../core/viewTransitions/transitionTypes'
+import {iframeElement, iframeOverlay} from './IFrame.css'
 
 /** Switching the preview between the desktop and mobile viewports */
 export const IFRAME_VIEWPORT_TRANSITION = 'sanity-iframe-viewport'
@@ -72,7 +71,8 @@ export function IFrame(props: IFrameProps & RefAttributes<HTMLIFrameElement>) {
   return (
     <>
       <ViewTransition default={IFRAME_VIEWPORT}>
-        <IFrameElement
+        <motion.iframe
+          className={iframeElement}
           style={style}
           animate={animate}
           initial={initial}
@@ -82,20 +82,7 @@ export function IFrame(props: IFrameProps & RefAttributes<HTMLIFrameElement>) {
           variants={variants}
         />
       </ViewTransition>
-      {preventClick && <IFrameOverlay />}
+      {preventClick && <div className={iframeOverlay} />}
     </>
   )
 }
-
-const IFrameElement = motion.create(styled.iframe`
-  box-shadow: 0 0 0 1px var(--card-border-color);
-  border: 0;
-  max-height: 100%;
-  width: 100%;
-`)
-
-const IFrameOverlay = styled(Box)`
-  position: absolute;
-  inset: 0;
-  background: transparent;
-`

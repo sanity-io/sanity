@@ -1,7 +1,6 @@
-import {Select, TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {Box, Flex, Select, TextInput} from '../../../../../../../../../../ui-kit'
 import {type StudioLocaleResourceKeys} from '../../../../../../../../../i18n/bundles/studio'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'

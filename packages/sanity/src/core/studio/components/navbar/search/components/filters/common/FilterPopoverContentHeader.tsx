@@ -1,7 +1,7 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import {type ChangeEvent, type RefAttributes} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {Box, Flex} from '../../../../../../../../ui-kit'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {CustomTextInput} from '../../common/CustomTextInput'

@@ -1,5 +1,3 @@
-import {studioTheme} from '@sanity/ui'
-
 const IS_MAC =
   typeof window != 'undefined' && /Mac|iPod|iPhone|iPad/.test(window.navigator.platform)
 
@@ -9,9 +7,6 @@ export const SEARCH_LIMIT = 1000
 
 export const GLOBAL_SEARCH_KEY = 'k'
 export const GLOBAL_SEARCH_KEY_MODIFIER = IS_MAC ? 'Cmd' : 'Ctrl'
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export const POPOVER_INPUT_PADDING = studioTheme.space[4] // px
 
 // Custom space between buttons and popover content
 export const POPOVER_VERTICAL_MARGIN = 5 // px

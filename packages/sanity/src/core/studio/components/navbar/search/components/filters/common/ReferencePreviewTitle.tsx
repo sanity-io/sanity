@@ -1,8 +1,8 @@
 import {type SchemaType} from '@sanity/types'
-import {Skeleton} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 
+import {Skeleton} from '../../../../../../../../ui-kit'
 import {getPreviewStateObservable} from '../../../../../../../preview/utils/getPreviewStateObservable'
 import {useDocumentPreviewStore} from '../../../../../../../store/datastores'
 

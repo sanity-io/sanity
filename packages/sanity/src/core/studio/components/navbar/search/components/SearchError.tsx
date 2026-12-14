@@ -1,6 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Flex, Box, Icon} from 'ui5'
 
+import {Box, Flex, Icon} from '../../../../../../ui-kit'
 import {TextWithTone} from '../../../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 

@@ -1,7 +1,7 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Fragment} from 'react'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
+import {Box, Flex, Icon, Text, VStack} from '../../../../../../../../ui-kit'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {type SearchFilter} from '../../../types'
 import {getFieldFromFilter} from '../../../utils/filterUtils'

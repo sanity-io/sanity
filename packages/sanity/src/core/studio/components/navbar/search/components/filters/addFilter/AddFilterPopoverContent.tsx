@@ -1,6 +1,6 @@
 import {type ChangeEvent, useCallback, useMemo, useState} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {Box, Flex, Text} from '../../../../../../../../ui-kit'
 import {CommandList} from '../../../../../../../components/commandList/CommandList'
 import {
   type CommandListGetItemDisabledCallback,

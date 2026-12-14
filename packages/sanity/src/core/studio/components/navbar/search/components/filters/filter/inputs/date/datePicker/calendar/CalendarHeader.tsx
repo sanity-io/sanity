@@ -1,11 +1,10 @@
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Inline} from '@sanity/ui'
 import upperFirst from 'lodash-es/upperFirst.js'
 import {useCallback} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../../../../../../../../../../ui-components/button/Button'
+import {Flex, Inline, Text} from '../../../../../../../../../../../../ui-kit'
 import {useDateTimeFormat} from '../../../../../../../../../../../hooks/useDateTimeFormat'
 import {useTranslation} from '../../../../../../../../../../../i18n/hooks/useTranslation'
 import {useCalendar} from './contexts/useDatePicker'

@@ -1,12 +1,11 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {Inline} from '@sanity/ui'
 import {useCallback, useId} from 'react'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../../../ui-components/menuItem/MenuItem'
-import {MenuDivider} from '../../../../../../../../ui-kit'
+import {Inline, MenuDivider} from '../../../../../../../../ui-kit'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {getFilterDefinition} from '../../../definitions/filters'

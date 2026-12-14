@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../../../ui-components/button/Button'
+import {Flex} from '../../../../../../../ui-kit'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../contexts/search/useSearchState'
 import {getFilterKey} from '../../utils/filterUtils'

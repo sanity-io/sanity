@@ -1,8 +1,7 @@
-import {Card, Stack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Code, Text, Eyebrow} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Card, Code, Eyebrow, Stack, Text} from '../../../ui-kit'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
 import {ErrorCard} from '../ErrorCard'
 
