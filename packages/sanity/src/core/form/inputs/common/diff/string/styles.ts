@@ -1,21 +1,7 @@
-import {css, type RuleSet} from 'styled-components'
-
-import {Segment} from './segments'
-
-export function stringDiffContainerStyles(): RuleSet {
-  return css`
-    del${Segment} {
-      opacity: 0.5;
-      text-decoration: line-through;
-
-      &::before {
-        text-decoration: line-through;
-        content: attr(data-text);
-      }
-    }
-
-    ins${Segment} {
-      text-decoration: none;
-    }
-  `
+/**
+ * The deleted and inserted segments style themselves, so a container needs no rules for them. The
+ * function stays for the styled-components containers that still interpolate it.
+ */
+export function stringDiffContainerStyles(): string {
+  return ''
 }

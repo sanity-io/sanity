@@ -1,7 +1,6 @@
-import {Card, type CardTone, Checkbox, Switch} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
-import {Flex, Box} from 'ui5'
 
+import {Card, type CardTone, Checkbox, Switch, Flex, Box} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {FormFieldBaseHeader} from '../components/formField/FormFieldBaseHeader'
@@ -45,7 +44,6 @@ export function BooleanInput(props: BooleanInputProps) {
   const input = (
     <Box padding={3} style={{paddingTop: '0.85rem'}}>
       <LayoutSpecificInput
-        label={schemaType.title}
         {...elementProps}
         checked={checked}
         readOnly={readOnly}

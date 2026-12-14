@@ -235,6 +235,18 @@ describe('Dialog', () => {
   })
 })
 
+describe('Dialog ref', () => {
+  it('passes the ref the dialog element', () => {
+    const ref = {current: null as HTMLDivElement | null}
+    render(
+      <Dialog header="Title" id="dialog" ref={ref}>
+        <p>Body text</p>
+      </Dialog>,
+    )
+    expect(ref.current).toBe(screen.getByRole('dialog', {hidden: true}))
+  })
+})
+
 describe('ToastProvider', () => {
   function PushButton(props: {id?: string; title: string}) {
     const {push} = useToast()

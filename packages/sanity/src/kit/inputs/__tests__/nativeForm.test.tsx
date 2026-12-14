@@ -34,6 +34,17 @@ describe('Select as a native select', () => {
     expect(formData(form)).toEqual([['fruit', 'pear']])
   })
 
+  it('takes muted as a style prop, not a DOM attribute', () => {
+    render(
+      <Select aria-label="Fruit" muted>
+        <option value="apple">Apple</option>
+      </Select>,
+    )
+    const trigger = screen.getByRole('combobox', {name: 'Fruit'})
+    expect(trigger).toHaveTextContent('Apple')
+    expect(trigger).not.toHaveAttribute('muted')
+  })
+
   it('skips a disabled first option for the default, like a native select', () => {
     const {container} = render(
       <form>

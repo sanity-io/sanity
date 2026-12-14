@@ -1,8 +1,8 @@
 import {type Asset} from '@sanity/types'
 import * as stylex from '@stylexjs/stylex'
 import {type KeyboardEvent, type MouseEvent} from 'react'
-import {Spinner, Text, Grid, Flex, Box} from 'ui5'
 
+import {Spinner, Text, Grid, Flex, Box} from '../../../../../kit'
 import {AssetThumb} from './AssetThumb'
 
 const styles = stylex.create({

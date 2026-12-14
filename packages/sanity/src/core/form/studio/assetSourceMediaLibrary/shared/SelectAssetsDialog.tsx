@@ -10,12 +10,11 @@ import {
   type SanityDocument,
   type ValidationMarker,
 } from '@sanity/types'
-import {Card, useTheme} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {validateItem} from '@sanity/validation/_internal'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {Card, useTheme, useToast, Flex, Box} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {useClient} from '../../../../hooks/useClient'
 import {useSchema} from '../../../../hooks/useSchema'
@@ -34,6 +33,18 @@ import {AppDialog} from './Dialog'
 import {Iframe} from './Iframe'
 import {filterMediaValidationMarkers} from './validation'
 
+const styles = stylex.create({
+  frame: {
+    borderTopColor: 'var(--card-border-color)',
+    borderTopStyle: 'solid',
+    borderTopWidth: 1,
+    display: 'flex',
+    height: '100%',
+    overflow: 'hidden',
+    position: 'relative',
+  },
+})
+
 export interface SelectAssetsDialogProps {
   /** Opaque key for Media Library iframe picker state partitioning; usually precomputed in the asset source. */
   pickerPersistenceKey?: string
@@ -51,7 +62,6 @@ export interface SelectAssetsDialogProps {
 export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
   const theme = useTheme()
   const {t} = useTranslation()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const {dark} = theme.sanity.color
   const mediaLibraryIds = useMediaLibraryIds()
 
@@ -199,7 +209,6 @@ export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
       id="media-library-plugin-dialog-select-assets"
       onClose={handleClose}
       onClickOutside={handleClose}
-      open
       ref={ref}
       data-testid="media-library-plugin-dialog-select-assets"
       width={3}
@@ -240,16 +249,7 @@ export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
         </Card>
       }
     >
-      <Box
-        style={{
-          position: 'absolute',
-          inset: 0,
-          borderTop: '1px solid',
-          borderColor: 'var(--card-border-color)',
-          overflow: 'hidden',
-          display: 'flex',
-        }}
-      >
+      <Box xstyle={styles.frame}>
         <Iframe ref={setIframe} src={iframeUrl} />
       </Box>
     </AppDialog>

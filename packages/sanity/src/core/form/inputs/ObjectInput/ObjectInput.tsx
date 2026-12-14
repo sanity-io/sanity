@@ -1,9 +1,9 @@
 import {isKeySegment} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import last from 'lodash-es/last.js'
 import {type FocusEvent, Fragment, memo, useCallback, useMemo, useRef} from 'react'
-import {styled} from 'styled-components'
-import {VStack} from 'ui5'
 
+import {VStack} from '../../../../kit'
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {FormRow} from '../../components/layout/FormRow'
 import {getGridTemplateColumns} from '../../components/layout/getGridTemplateColumns'
@@ -14,13 +14,13 @@ import {FieldGroupTabs} from './fieldGroups/FieldGroupTabs'
 import {AlignedBottomGrid, FieldGroupTabsWrapper} from './ObjectInput.styled'
 import {UnknownFields} from './UnknownFields'
 
-const RootStack = styled(VStack)`
-  /* Disable focus ring for the object block. We instead highlight the left border on the fieldset
-  for level > 0 to signal that you have focused on the object */
-  &:focus {
-    outline: none;
-  }
-`
+const styles = stylex.create({
+  // Disable focus ring for the object block. We instead highlight the left border on the fieldset
+  // for level > 0 to signal that you have focused on the object
+  root: {
+    outlineStyle: {'default': null, ':focus': 'none'},
+  },
+})
 
 /**
  * @hidden
@@ -129,14 +129,15 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
   }
 
   return (
-    <RootStack
+    <VStack
+      xstyle={styles.root}
       gap={6}
       tabIndex={isFocusable ? 0 : undefined}
       onFocus={handleFocus}
       ref={wrapperRef}
     >
       {groups.length > 0 ? (
-        <FieldGroupTabsWrapper $level={level} data-testid="field-groups">
+        <FieldGroupTabsWrapper level={level} data-testid="field-groups">
           <FieldGroupTabs
             path={path}
             groups={groups}
@@ -166,6 +167,6 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
         )}
       </Fragment>
       {renderedUnknownFields}
-    </RootStack>
+    </VStack>
   )
 })

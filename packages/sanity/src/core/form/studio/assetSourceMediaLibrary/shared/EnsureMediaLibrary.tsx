@@ -1,8 +1,7 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
 import {useEffect} from 'react'
-import {Text, VStack, Flex, Icon} from 'ui5'
 
+import {Card, Text, VStack, Flex, Icon} from '../../../../../kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {
   useEnsureMediaLibrary,

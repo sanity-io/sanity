@@ -4,10 +4,10 @@ import {
   type AssetSourceComponentProps,
   type ValidationMarker,
 } from '@sanity/types'
-import {PortalProvider} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type Ref, useCallback, useMemo, useState} from 'react'
-import {Box, Flex, Text} from 'ui5'
 
+import {Box, Flex, PortalProvider, Text} from '../../../../kit'
 import {encodeJsonParams} from '../../../../router/utils/jsonParamsEncoding'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -151,9 +151,9 @@ export function FederatedAssetSourceDialog(props: {
         // Escape is the view's (see FederatedAssetSourceViewProps). Given
         // `onClose`, the Sanity UI dialog would close on every Escape inside it,
         // so the dialog renders its own header and close button instead.
+        __unstable_hideCloseButton
         id={DIALOG_ID}
         onClickOutside={sourceProps.onClose}
-        open
         ref={ref ?? null}
         data-testid="federated-asset-source-dialog"
         // Fills the studio surface (see FullSurfaceAppDialog); the width prop
@@ -161,7 +161,7 @@ export function FederatedAssetSourceDialog(props: {
         // matching the Dialog's DOM.
         width={5}
       >
-        <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column'}}>
+        <div {...stylex.props(styles.surface)}>
           <Flex alignItems="flex-start" padding={3}>
             <Box flexGrow={1} padding={2}>
               <Text id={`${DIALOG_ID}_label`} size={1} weight="semibold">
@@ -178,17 +178,7 @@ export function FederatedAssetSourceDialog(props: {
               />
             </Box>
           </Flex>
-          <Box
-            style={{
-              position: 'relative',
-              flex: 1,
-              minHeight: 0,
-              borderTop: '1px solid',
-              borderColor: 'var(--card-border-color)',
-              overflow: 'hidden',
-              display: 'flex',
-            }}
-          >
+          <Box xstyle={styles.view}>
             {failed ? (
               <Box padding={4}>
                 <Text muted size={1} as="div" trim={true}>
@@ -211,3 +201,22 @@ export function FederatedAssetSourceDialog(props: {
 }
 
 const DIALOG_ID = 'federated-asset-source-dialog'
+
+const styles = stylex.create({
+  surface: {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    position: 'relative',
+  },
+  view: {
+    borderTopColor: 'var(--card-border-color)',
+    borderTopStyle: 'solid',
+    borderTopWidth: 1,
+    display: 'flex',
+    flex: 1,
+    minHeight: 0,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+})

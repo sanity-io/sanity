@@ -10,66 +10,18 @@ import {defineBehavior, forward, raise} from '@portabletext/editor/behaviors'
 import {BehaviorPlugin, EventListenerPlugin} from '@portabletext/editor/plugins'
 import {OneLinePlugin} from '@portabletext/plugin-one-line'
 import {stegaClean} from '@sanity/client/stega'
-import {Card, useRootTheme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type RefObject, useCallback, useEffect, useState} from 'react'
-import {styled} from 'styled-components'
 
+import {sx} from '../../../../../kit'
 import {set, unset} from '../../../patch/patch'
 import {type StringInputProps} from '../../../types/inputProps'
 import {DeletedSegment} from '../../common/diff/string/segments'
-import {stringDiffContainerStyles} from '../../common/diff/string/styles'
 import {UpdateReadOnlyPlugin} from '../../PortableText/PortableTextInput'
 import {useOptimisticDiff} from './diff/useOptimisticDiff'
 import {packageValue} from './packageValue'
-import {
-  responsiveInputPaddingStyle,
-  textInputBaseStyle,
-  textInputFontSizeStyle,
-  type TextInputInputStyleProps,
-  textInputRepresentationStyle,
-  type TextInputRepresentationStyleProps,
-  type TextInputResponsivePaddingStyleProps,
-  textInputRootStyle,
-} from './styles'
+import {styles} from './styles'
 import {unpackageValue} from './unpackageValue'
-
-const INVALID_CLASS_NAME = 'invalid'
-const FONT_SIZE = [2]
-const PADDING = [3]
-const RADIUS = [2]
-const SPACE = [3]
-
-const StyledRoot = styled.div`
-  flex: 1;
-  min-width: 0;
-  display: block;
-  position: relative;
-`
-
-const StyledInput = styled(PortableTextEditable)<
-  TextInputInputStyleProps & TextInputResponsivePaddingStyleProps
->`
-  ${textInputRootStyle}
-  ${textInputBaseStyle}
-  ${responsiveInputPaddingStyle}
-  ${textInputFontSizeStyle}
-  ${stringDiffContainerStyles}
-
-  /* A text value's line breaks show as lines, and long lines wrap */
-  &[data-multiline] {
-    align-items: flex-start;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-`
-
-const StyledEditorRepresentation = styled(Card)<TextInputRepresentationStyleProps>(
-  textInputRepresentationStyle,
-)
-
-const StyledPlaceholder = styled.span<TextInputResponsivePaddingStyleProps>`
-  ${responsiveInputPaddingStyle}
-`
 
 /**
  * This string input implementation is powered by the Portable Text Editor. It's used when inline
@@ -162,8 +114,6 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
     schemaDefinition: defineSchema({}),
   }))
 
-  const rootTheme = useRootTheme()
-
   const diffSegments = diff.type === 'string' ? diff.segments : undefined
 
   // Range decorations are used to render deleted diff segments. However, rendering a range
@@ -177,9 +127,9 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
 
     if (isEntireValuedDeleted && diffSegments) {
       return (
-        <StyledPlaceholder $fontSize={FONT_SIZE} $space={SPACE} $padding={PADDING}>
+        <span {...stylex.props(styles.placeholder)}>
           <DeletedSegment segment={diffSegments[0]} />
-        </StyledPlaceholder>
+        </span>
       )
     }
 
@@ -187,7 +137,7 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
   }, [diff.fromValue, diff.toValue, diffSegments])
 
   return (
-    <StyledRoot>
+    <div {...stylex.props(styles.root, stylex.defaultMarker())}>
       <EditorProvider initialConfig={initialConfig}>
         {!multiline && <OneLinePlugin />}
         <EventListenerPlugin on={handleEditorEvent} />
@@ -201,31 +151,22 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
               : [plainTextPasteBehaviour, plainTextOneLineBehaviour]
           }
         />
-        <StyledInput
-          className={props.validationError ? INVALID_CLASS_NAME : undefined}
-          style={style}
+        <PortableTextEditable
+          {...sx([styles.input, multiline && styles.multiline], undefined, style)}
           renderPlaceholder={props.displayInlineChanges ? renderPlaceholder : undefined}
           rangeDecorations={props.displayInlineChanges ? rangeDecorations : undefined}
-          $fontSize={FONT_SIZE}
-          $space={SPACE}
-          $padding={PADDING}
-          $scheme={rootTheme.scheme}
-          $tone={rootTheme.tone}
-          data-scheme={rootTheme.scheme}
-          data-tone={rootTheme.tone}
           data-testid="string-input-portable-text"
           data-multiline={multiline || undefined}
         />
       </EditorProvider>
-      <StyledEditorRepresentation
-        radius={RADIUS}
-        $scheme={rootTheme.scheme}
-        $tone={rootTheme.tone}
-        data-scheme={rootTheme.scheme}
-        data-tone={rootTheme.tone}
+      <div
+        {...stylex.props(
+          styles.representation,
+          Boolean(props.validationError) && styles.representationInvalid,
+        )}
         data-border
       />
-    </StyledRoot>
+    </div>
   )
 }
 

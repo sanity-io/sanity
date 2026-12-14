@@ -1,7 +1,7 @@
-import {TextInput} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 
+import {TextInput} from '../../../../kit'
 import {sx} from '../../../../kit/sx'
 
 const styles = stylex.create({

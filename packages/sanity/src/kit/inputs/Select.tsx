@@ -63,6 +63,12 @@ const styles = stylex.create({
     textAlign: 'start',
     width: '100%',
   },
+  triggerMuted: {
+    backgroundColor: {
+      'default': semantic['--sanity-color-input-default-enabled-muted-bg'],
+      ':hover': semantic['--sanity-color-input-default-hovered-muted-bg'],
+    },
+  },
   triggerDisabled: {
     backgroundColor: semantic['--sanity-color-input-default-disabled-bg'],
     borderColor: semantic['--sanity-color-input-default-disabled-border'],
@@ -148,6 +154,8 @@ export interface SelectProps extends Omit<
   disabled?: boolean
   fontSize?: Responsive<number>
   gap?: Responsive<number>
+  /** The muted input background, as in v4. */
+  muted?: boolean
   name?: string
   /** `currentTarget` is the hidden native `<select>`, so `.value` and `.name` read as in v4. */
   onChange?: (event: ChangeEvent<HTMLSelectElement>) => void
@@ -267,6 +275,7 @@ export function Select(props: SelectProps) {
     fontSize = 2,
     form,
     gap = 3,
+    muted,
     name,
     onChange,
     padding = 3,
@@ -329,6 +338,7 @@ export function Select(props: SelectProps) {
     (state) => [
       styles.trigger,
       shared.focusRing,
+      muted && styles.triggerMuted,
       state.disabled && styles.triggerDisabled,
       state.readOnly && styles.triggerReadOnly,
       invalid && styles.triggerInvalid,
