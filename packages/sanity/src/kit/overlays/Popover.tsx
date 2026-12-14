@@ -106,14 +106,18 @@ export function Popover(props: PopoverProps) {
     arrow,
     children,
     className,
+    constrainSize: _constrainSize,
     content,
     disabled,
+    fallbackPlacements: _fallbackPlacements,
     matchReferenceWidth,
     modal = false,
     onActivate,
     open = false,
     padding = 0,
     placement = 'bottom',
+    portal: _portal,
+    preventOverflow: _preventOverflow,
     radius = 3,
     referenceElement,
     ref,
@@ -124,6 +128,7 @@ export function Popover(props: PopoverProps) {
     width,
     xstyle,
     zOffset,
+    __unstable_margins: _margins,
     ...rest
   } = props
   const {align, side} = parsePlacement(placement)
@@ -154,6 +159,7 @@ export function Popover(props: PopoverProps) {
         {...sx(surface, className, style)}
         align={align}
         anchor={referenceElement}
+        data-ui="Popover"
         initialFocus="none"
         ref={ref}
         side={side}

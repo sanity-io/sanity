@@ -31,7 +31,7 @@ function makeTools(titles: string[]): Tool[] {
   }))
 }
 
-// The dev test studio's tool menu: roughly 900px of tabs.
+// The dev test studio's tool menu: roughly 1000px of tabs at the kit's text sizes.
 const TOOLS = makeTools([
   'Structure',
   'Presentation',
@@ -110,7 +110,7 @@ function columnWidths() {
 
 // The interactive overflow button; the measurement row's clone carries no id.
 function overflowButton() {
-  return document.querySelector<HTMLElement>('#menu-button')
+  return document.querySelector<HTMLElement>('[data-menu-id="menu-button"]')
 }
 
 /** Horizontal extent of a cluster's children, which may overflow the column. */
@@ -174,7 +174,7 @@ describe('StudioNavbar grid', () => {
   it('lays out by the width of the navbar, not the viewport', async () => {
     // Room to spare, yet narrower than the centered layout's threshold: the side
     // columns hug their content instead of stretching to equal widths.
-    await render(<NavbarFrame width={1500} />)
+    await render(<NavbarFrame width={1600} />)
 
     await expect.element(page.getByRole('link', {name: 'Releases'})).toBeVisible()
     await expectStable(layoutSignature)

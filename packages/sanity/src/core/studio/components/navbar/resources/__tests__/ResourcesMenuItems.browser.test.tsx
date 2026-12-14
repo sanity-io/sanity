@@ -156,7 +156,7 @@ describe.each(['light', 'dark'] as const)('the up-to-date version row in %s mode
     // Not hover: the pointer park in settleChromaticEndState would leave the item and unselect it.
     ;(page.getByRole('menu').element() as HTMLElement).focus()
     await userEvent.keyboard('{ArrowDown}')
-    await expect.element(row).toHaveAttribute('data-selected')
+    await expect.element(row).toHaveAttribute('data-highlighted')
 
     await settleChromaticEndState()
 

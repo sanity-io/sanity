@@ -53,6 +53,26 @@ describe('Popover', () => {
     expect(screen.getByText('Popover content')).toBeInTheDocument()
   })
 
+  it('names its surface Popover and keeps the props it ignores off the DOM', () => {
+    render(
+      <Popover
+        constrainSize
+        content={<p>Popover content</p>}
+        fallbackPlacements={['top']}
+        open
+        portal
+        preventOverflow
+      >
+        <button type="button">Anchor</button>
+      </Popover>,
+    )
+    const surface = screen.getByText('Popover content').closest('[data-ui="Popover"]')
+    expect(surface).toBeInTheDocument()
+    for (const name of ['constrainsize', 'fallbackplacements', 'portal', 'preventoverflow']) {
+      expect(surface).not.toHaveAttribute(name)
+    }
+  })
+
   it('renders nothing while disabled', () => {
     render(
       <Popover content={<p>Popover content</p>} disabled open>

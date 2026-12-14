@@ -6,6 +6,7 @@ import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {ToastProvider} from '../../../../../../kit'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {DiagnosticsDialog} from '../DiagnosticsDialog'
 import {DIAGNOSTICS_FIXTURE} from './diagnosticsFixture'
@@ -24,9 +25,11 @@ const WORKSPACES = createWorkspaceSummaries([
 function DiagnosticsDialogHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <WorkspacesContext.Provider value={WORKSPACES}>
-        <DiagnosticsDialog onClose={noop} />
-      </WorkspacesContext.Provider>
+      <ToastProvider>
+        <WorkspacesContext.Provider value={WORKSPACES}>
+          <DiagnosticsDialog onClose={noop} />
+        </WorkspacesContext.Provider>
+      </ToastProvider>
     </TestWrapper>
   )
 }
