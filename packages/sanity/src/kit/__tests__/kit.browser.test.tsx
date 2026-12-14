@@ -190,6 +190,11 @@ describe('Avatar', () => {
     await expect.element(avatar).toBeVisible()
     expect(getComputedStyle(avatar.element()).borderTopLeftRadius).toBe('50%')
   })
+
+  test('shows its title as the browser tooltip, as v4 did', async () => {
+    void render(<Avatar initials="D" size={2} title="Doug" />)
+    await expect.element(page.getByRole('img', {name: 'Doug'})).toHaveAttribute('title', 'Doug')
+  })
 })
 
 describe('VirtualList', () => {

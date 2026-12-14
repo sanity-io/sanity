@@ -63,3 +63,20 @@ it('commits the surrounding content with the avatar skeleton while the image loa
   // React's image timeout passes, and the sibling arrives together with the avatar
   expect(await skeletonWithSibling).toBe(true)
 })
+
+it('fills the avatar behind the initials with the user colour', async () => {
+  await render(
+    <ColorSchemeProvider scheme="light">
+      <UserColorManagerProvider>
+        <UserAvatar user={{id: 'pGrace', displayName: 'Grace Hopper'}} />
+      </UserColorManagerProvider>
+    </ColorSchemeProvider>,
+  )
+  const avatar = page.getByRole('img', {name: 'Grace Hopper'})
+  await expect.element(avatar).toHaveTextContent('GH')
+
+  const filled = [avatar.element(), ...avatar.element().querySelectorAll('*')].some(
+    (element) => getComputedStyle(element).backgroundColor !== 'rgba(0, 0, 0, 0)',
+  )
+  expect(filled).toBe(true)
+})

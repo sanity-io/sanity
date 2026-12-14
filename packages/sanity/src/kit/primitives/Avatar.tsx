@@ -263,6 +263,7 @@ export function Avatar<E extends ElementType = 'div'>(props: AvatarProps<E>) {
       data-status={status}
       role={title ? 'img' : undefined}
       aria-label={title}
+      title={title}
       {...rest}
       render={(elementProps: Record<string, unknown>) => <Component {...elementProps} />}
       onLoadingStatusChange={

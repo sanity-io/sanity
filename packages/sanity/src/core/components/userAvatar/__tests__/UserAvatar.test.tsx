@@ -253,8 +253,9 @@ describe('UserAvatar', () => {
         </>,
       )
 
+      // jsdom loads no stylesheet, so the sizes are compared by their StyleX classes
       const [legacy, small, medium] = [...container.querySelectorAll(SKELETON)].map(
-        (skeleton) => getComputedStyle(skeleton).width,
+        (skeleton) => skeleton.className,
       )
       expect(legacy).toBe(small)
       expect(legacy).not.toBe(medium)
