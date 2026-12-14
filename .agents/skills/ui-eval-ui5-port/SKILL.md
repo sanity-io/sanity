@@ -145,6 +145,15 @@ that package; never import `sanity` source paths from another package.
   Fonts: `var(--sui-sans)`, `var(--sui-mono)`.
 - Selected/hover states of custom rows: `var(--sanity-color-selectable-<tone>-<state>-<bg|fg|…>)`.
 
+## Shared datasets (test studio, e2e)
+
+- Create test documents as **drafts** with ids you choose and record (`drafts.ui-eval-ui5.<slice>.<name>`), and
+  write every id you create to a file in your working tree as you go.
+- Cleanup deletes **only the exact ids you created and recorded**. Never delete by type, query, time window or
+  prefix match, and never delete documents you didn't create: the datasets are shared with people and other
+  processes.
+- Keep tokens out of logs and command lines: read them from the environment inside scripts.
+
 ## Done check for a slice
 
 Run only on your own VM, one at a time:
