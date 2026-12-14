@@ -5,16 +5,17 @@ import {defineField, defineType, type SanityDocument} from 'sanity'
 import {DocumentPaneContext, StructureToolContext} from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {createMockSanityClient} from '../../../../../test/mocks/mockSanityClient'
-import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
-import {useValuePreview} from '../../../../core/preview/useValuePreview'
-import {createSchema} from '../../../../core/schema/createSchema'
-import {structureUsEnglishLocaleBundle} from '../../../i18n'
-import {type StructureToolContextValue} from '../../../types'
-import {type DocumentPaneContextValue} from '../DocumentPaneContext'
-import {DocumentPaneTitle} from '../DocumentPaneTitle'
+import {createMockSanityClient} from '../../../../test/mocks/mockSanityClient'
+import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {useValuePreview} from '../../../core/preview/useValuePreview'
+import {createSchema} from '../../../core/schema/createSchema'
+import {structureUsEnglishLocaleBundle} from '../../i18n'
+import {type DocumentPaneContextValue} from '../../panes/document/DocumentPaneContext'
+import {type Panes} from '../../structureResolvers/useResolvedPanes'
+import {type StructureToolContextValue} from '../../types'
+import {DocumentTitle, StructureTitle} from './StructureTitle'
 
-vi.mock('../../../../core/preview/useValuePreview', () => ({useValuePreview: vi.fn()}))
+vi.mock('../../../core/preview/useValuePreview', () => ({useValuePreview: vi.fn()}))
 
 const mockUseValuePreview = vi.mocked(useValuePreview)
 
@@ -56,37 +57,33 @@ function paneValue(
   } as DocumentPaneContextValue
 }
 
-async function renderTitle(value: DocumentPaneContextValue) {
+async function renderTitle(value: DocumentPaneContextValue, children: ReactNode = null) {
   const TestProvider = await createTestProvider({
     client: createMockSanityClient() as any,
     resources: [structureUsEnglishLocaleBundle],
   })
-  function Wrapper({children}: {children: ReactNode}) {
+  function Wrapper({children: content}: {children: ReactNode}) {
     return (
       <TestProvider>
         <StructureToolContext.Provider value={structureTool}>
-          {children}
+          {content}
         </StructureToolContext.Provider>
       </TestProvider>
     )
   }
-  const result = render(
-    <DocumentPaneContext.Provider value={value}>
-      <DocumentPaneTitle />
-    </DocumentPaneContext.Provider>,
-    {wrapper: Wrapper},
+  const tree = (next: DocumentPaneContextValue) => (
+    <>
+      {children}
+      <DocumentPaneContext.Provider value={next}>
+        <DocumentTitle />
+      </DocumentPaneContext.Provider>
+    </>
   )
-  return {
-    rerender: (next: DocumentPaneContextValue) =>
-      result.rerender(
-        <DocumentPaneContext.Provider value={next}>
-          <DocumentPaneTitle />
-        </DocumentPaneContext.Provider>,
-      ),
-  }
+  const result = render(tree(value), {wrapper: Wrapper})
+  return {rerender: (next: DocumentPaneContextValue) => result.rerender(tree(next))}
 }
 
-describe('DocumentPaneTitle', () => {
+describe('DocumentTitle', () => {
   beforeEach(() => {
     document.title = 'Sanity Studio'
     mockUseValuePreview.mockReset()
@@ -104,9 +101,28 @@ describe('DocumentPaneTitle', () => {
     await waitFor(() => expect(document.title).toBe('Bar | My Structure Tool'))
   })
 
+  it('takes over from StructureTitle when the document pane has no title of its own', async () => {
+    const resolvedPanes: Panes['resolvedPanes'] = [
+      {id: 'content', type: 'list', title: 'Content'},
+      {
+        id: 'documentEditor',
+        type: 'document',
+        title: '',
+        options: {id: 'author-1', type: 'author'},
+      },
+    ]
+    await renderTitle(paneValue({}), <StructureTitle resolvedPanes={resolvedPanes} />)
+    await waitFor(() => expect(document.title).toBe('Foo | My Structure Tool'))
+  })
+
   it('names the schema type for a new document', async () => {
     await renderTitle(paneValue({displayed: {_id: 'author-1', _type: 'author'}}))
     await waitFor(() => expect(document.title).toBe('New Author | My Structure Tool'))
+  })
+
+  it('falls back to untitled when the preview has no title', async () => {
+    await renderTitle(paneValue({displayed: author('author-1', '')}))
+    await waitFor(() => expect(document.title).toBe('Untitled | My Structure Tool'))
   })
 
   it('leaves only the structure title for a deleted document', async () => {
