@@ -21,11 +21,9 @@ test(`should be able to unpublish a published document`, async ({page, createDra
   const unpublishButton = page.getByTestId('action-unpublish')
   const titleInput = page.getByTestId('field-title').getByTestId('string-input')
 
-  const unpublishModal = page
-    .getByTestId('document-panel-portal')
-    .locator('div')
-    .filter({hasText: 'Unpublish document?Are you'})
-    .nth(1)
+  // The action's dialog holds the confirm dialog, so the matches are nested: the confirm dialog is
+  // the innermost
+  const unpublishModal = page.getByRole('dialog').filter({hasText: 'Unpublish document?'}).last()
 
   await createDraftDocument('/content/book')
   await titleInput.fill(titleA)

@@ -141,8 +141,8 @@ test.describe('maximized document - with enhanced object dialog', () => {
 
     await expect(modal).toBeVisible()
 
-    await expect(page.getByTestId('add-multiple-object-button').nth(1)).toBeVisible()
-    await page.getByTestId('add-multiple-object-button').nth(1).click()
+    await expect(modal.getByTestId('add-multiple-object-button').first()).toBeVisible()
+    await modal.getByTestId('add-multiple-object-button').first().click()
 
     await expect(page.getByRole('menuitem', {name: 'Species'})).toBeVisible()
     await page.getByRole('menuitem', {name: 'Species'}).click()

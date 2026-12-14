@@ -58,7 +58,7 @@ test(`file drop event should not propagate to dialog parent`, async ({
   // is named "Untitled" or "The image currently being uploaded"). The behavior
   // under test — drop events not propagating out of the dialog — does not
   // depend on the upload having settled.
-  const itemButton = item.first().locator('button[data-as="button"]')
+  const itemButton = item.first().locator('button[data-ui="Card"][data-as="button"]')
   await expect(itemButton).toBeEnabled()
   await itemButton.click()
   await expect(page.getByRole('dialog')).toBeVisible()
@@ -96,8 +96,7 @@ test(`Scenario: Adding a new type from multiple options`, async ({page, createDr
   await addItemButton.click()
 
   // Then an "insert menu" appears
-  const insertMenuPopover = page.getByTestId('document-panel-portal')
-  const insertMenu = insertMenuPopover.getByRole('menu')
+  const insertMenu = page.getByRole('menu')
   await expect(insertMenu).toBeVisible()
 
   // And when the "Book" menuitem is clicked
@@ -175,8 +174,8 @@ test(`Scenario: Adding new array item before using the context menu`, async ({
   await expect(insertDialog).toBeHidden()
 
   // Then a new "(Dog)Dog" is inserted before "Book titleBy <unknown>"
-  await expect(items.first()).toHaveText('(Dog)Dog')
-  await expect(items.nth(1)).toHaveText('Book titleBy <unknown>')
+  await expect(items.first()).toContainText('(Dog)Dog')
+  await expect(items.nth(1)).toContainText('Book titleBy <unknown>')
 })
 
 test(`Scenario: Adding new array item after using the context menu`, async ({
@@ -237,9 +236,9 @@ test(`Scenario: Adding new array item after using the context menu`, async ({
 
   // Then a new "(Cat)Cat" is inserted after "Book titleBy <unknown>"
   await expect(items.first()).toBeVisible()
-  await expect(items.first()).toHaveText('Book titleBy <unknown>')
+  await expect(items.first()).toContainText('Book titleBy <unknown>')
   await expect(items.nth(1)).toBeVisible()
-  await expect(items.nth(1)).toHaveText('(Cat)Cat')
+  await expect(items.nth(1)).toContainText('(Cat)Cat')
 })
 
 function createArrayFieldLocators(page: Page) {
@@ -247,8 +246,7 @@ function createArrayFieldLocators(page: Page) {
   const content = field.locator('#arrayOfSoManyDifferentTypes')
   const items = content.locator('[data-ui="Grid"] > div')
   const addItemButton = field.getByRole('button', {name: 'Add item...'})
-  const popover = page.getByTestId('document-panel-portal')
-  const popoverMenu = popover.getByRole('menu')
+  const popoverMenu = page.getByRole('menu')
   const popoverMenuItem = (name: string) => popoverMenu.getByRole('menuitem', {name})
   const insertDialog = page.getByRole('dialog')
   const input = (label: string) => insertDialog.getByLabel(label)

@@ -64,13 +64,10 @@ test.describe('Enhanced Object Dialog - close and reopen', () => {
   }) => {
     const modal = page.getByTestId('nested-object-dialog')
 
-    // Close by clicking on the backdrop area outside the DialogCard.
-    // Sanity UI's useClickOutsideEvent listens for 'mousedown' on document and checks
-    // that the target is within the portal scope but outside the DialogCard ref.
-    // We get the DialogCard bounding box and click to its left, landing on the
-    // backdrop overlay which is within the portal but outside the card.
-    const dialogCard = modal.locator('[data-ui="DialogCard"]')
-    const cardBox = await dialogCard.boundingBox()
+    // Close by clicking on the backdrop area outside the dialog.
+    // The dialog is a native modal `<dialog>` whose box is the card, so a click to the left of its
+    // bounding box lands on the backdrop.
+    const cardBox = await modal.boundingBox()
     await page.mouse.click(cardBox!.x - 30, cardBox!.y + cardBox!.height / 2)
 
     // Ensure that it closes

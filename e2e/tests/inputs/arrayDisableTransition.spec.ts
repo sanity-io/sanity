@@ -35,7 +35,7 @@ test.describe('PR #11775 - disableTransition prop leak', () => {
     const addItemButton = field.getByRole('button', {name: 'Add item...'})
     await addItemButton.click()
 
-    const insertMenu = page.getByTestId('document-panel-portal').getByRole('menu')
+    const insertMenu = page.getByRole('menu')
     await expect(insertMenu).toBeVisible()
 
     // Add a Book item

@@ -1,8 +1,9 @@
 import {type StackablePerspective} from '@sanity/client'
-import {useClickOutsideEvent, useLayer} from '@sanity/ui'
+import {useClickOutsideEvent, useLayer as useLegacyLayer} from '@sanity/ui'
 import {AnimatePresence} from 'motion/react'
 import {lazy, Suspense, useRef} from 'react'
 
+import {useLayer} from '../../../../../astryx'
 import {useSearchState} from '../contexts/search/useSearchState'
 import {hasSearchableTerms} from '../utils/hasSearchableTerms'
 import {SearchWrapper} from './common/SearchWrapper'
@@ -46,7 +47,10 @@ export function SearchPopover({
 }: SearchPopoverProps) {
   const popoverElement = useRef<HTMLDivElement | null>(null)
 
-  const {isTopLayer, zIndex} = useLayer()
+  // The layer's stacking comes from the navbar's layer, which is the gap kit's, while the popovers
+  // under the search still register with the `@sanity/ui` 4 layer stack
+  const {isTopLayer} = useLegacyLayer()
+  const {zIndex} = useLayer()
 
   const {
     onClose: onSearchClose,

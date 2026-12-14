@@ -27,6 +27,33 @@ const styles = stylex.create({
   },
 })
 
+/**
+ * Astryx anchors a popover to an element with CSS anchor positioning, so a `referenceElement` that
+ * is only an object with a `getBoundingClientRect` (the `@sanity/ui` 4 "virtual element": a text
+ * selection, a range) gets a stand-in element placed at its rectangle.
+ */
+function isVirtualElement(reference: HTMLElement): boolean {
+  return !('nodeType' in reference)
+}
+
+function createStandIn(reference: HTMLElement): HTMLElement {
+  const element = document.createElement('div')
+  const rect = reference.getBoundingClientRect()
+  element.setAttribute('aria-hidden', 'true')
+  // Not `visibility: hidden`: the popover is hidden along with an anchor that is
+  Object.assign(element.style, {
+    height: `${rect.height}px`,
+    left: `${rect.left}px`,
+    opacity: '0',
+    pointerEvents: 'none',
+    position: 'fixed',
+    top: `${rect.top}px`,
+    width: `${rect.width}px`,
+  })
+  document.body.append(element)
+  return element
+}
+
 /** @internal */
 export type PopoverProps = {
   /** The element the popover is anchored to. Use `referenceElement` for one you do not render. */
@@ -140,9 +167,14 @@ export function Popover(
   const hide = useEffectEvent(() => hidePopover())
 
   useLayoutEffect(() => {
-    anchorRef.current = referenceElement ?? childElement
+    const standIn =
+      referenceElement && isVirtualElement(referenceElement)
+        ? createStandIn(referenceElement)
+        : null
+    anchorRef.current = standIn ?? referenceElement ?? childElement
     if (open && !disabled) show()
     else hide()
+    return () => standIn?.remove()
   }, [childElement, disabled, open, referenceElement])
 
   const surfaceTone = tone && tone !== 'default' ? themeTone(tone as StateTone) : undefined

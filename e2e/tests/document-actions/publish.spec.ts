@@ -19,8 +19,8 @@ test(`document panel displays correct title for published document`, async ({
   // Ensure the correct title is displayed before publishing.
   await expect(page.getByTestId('document-panel-document-title')).toHaveText(title)
 
-  // Focus the publish button to trigger the tooltip showing the keyboard shortcut
-  await page.getByTestId('action-publish').focus()
+  // Hover the publish button to trigger the tooltip showing the keyboard shortcut
+  await page.getByTestId('action-publish').hover()
 
   // Now look for the tooltip to appear, with platform-aware keyboard shortcuts
   // It'll have a data-testid of 'document-status-bar-hotkeys'

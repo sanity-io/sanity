@@ -136,8 +136,12 @@ test.describe('Array revert changes', () => {
         .nth(1)
         .getByRole('button', {name: 'Item 2 description'}),
     ).toBeVisible()
+    // Reverting also opens the dialog of the restored item. A native dialog sits in the DOM of its
+    // item, so leave out the change bars of its fields
     await expect(
-      page.getByTestId('field-inlineEditingArray').getByTestId('change-bar-wrapper'),
+      page
+        .getByTestId('field-inlineEditingArray')
+        .locator('[data-testid="change-bar-wrapper"]:not(dialog *)'),
     ).toHaveCount(3)
 
     await expect(page.getByTestId('alert-warning')).not.toBeVisible()

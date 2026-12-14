@@ -121,7 +121,7 @@ export function SearchResults({
                   <CommandList
                     activeItemDataAttr="data-hovered"
                     ariaLabel={t('search.search-results-aria-label')}
-                    data-testid="search-results"
+                    testId="search-results"
                     fixedHeight
                     initialIndex={lastActiveIndex}
                     inputElement={inputElement}
