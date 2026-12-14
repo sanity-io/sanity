@@ -59,17 +59,17 @@ function lockfileImporters(name: string): {importer: string; version: string}[] 
 }
 
 const IMPORT_PATTERN = (specifiers: string) =>
-  `(from |import\\(|require\\(|vi\\.mock\\()[[:space:]]*['"](${specifiers})['"]`
+  `(from |import |import\\(|require\\(|vi\\.mock\\()[[:space:]]*['"](${specifiers})(/[^'"]*)?['"]`
 
 const count = (lines: string[], needle: string) =>
   lines.filter((line) => line.includes(needle)).length
 
 /** The plan's zero-traces check (section 5), as counts the rubric can read. */
 export const tracesStep: Step = async (context) => {
-  // Static imports and re-exports, plus `import()`, `require()` and `vi.mock()` specifiers, which a
-  // `from '…'` pattern alone misses
-  const imports = gitGrep(IMPORT_PATTERN('styled-components|@sanity/ui(/[a-z-]+)?'), SOURCE_ROOTS)
-  const ui5Imports = gitGrep(IMPORT_PATTERN('ui5(/[a-z-]+)?'), SOURCE_ROOTS)
+  // Static imports and re-exports, side-effect imports (`import 'x/styles.css'`), and `import()`,
+  // `require()` and `vi.mock()` specifiers, which a `from '…'` pattern alone misses
+  const imports = gitGrep(IMPORT_PATTERN('styled-components|@sanity/ui'), SOURCE_ROOTS)
+  const ui5Imports = gitGrep(IMPORT_PATTERN('ui5'), SOURCE_ROOTS)
   const manifests = gitGrep(`"(styled-components|@sanity/ui)"`, [
     '*package.json',
     'pnpm-workspace.yaml',
