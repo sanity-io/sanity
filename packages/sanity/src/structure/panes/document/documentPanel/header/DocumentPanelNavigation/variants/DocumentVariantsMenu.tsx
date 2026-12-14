@@ -83,7 +83,7 @@ function VersionCount(props: {bundleTitles: string[]}) {
           as="span"
           muted
           size={1}
-          className={stylex.props(styles.versionCount).className}
+          xstyle={styles.versionCount}
           data-testid="variant-version-count"
         >
           {bundleTitles.length}

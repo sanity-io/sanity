@@ -94,27 +94,41 @@ export function VersionInlineBadge(
     icon?: ReactNode
     /** Keep the chip on one line and truncate a long name, as the variant banners do. */
     truncate?: boolean
+    /** StyleX styles from the caller, applied after the chip's own. */
+    xstyle?: stylex.StyleXStyles
   },
 ) {
-  const {$tone, className, icon, truncate, ...rest} = props
+  const {$tone, className, icon, truncate, xstyle, ...rest} = props
   if (!icon && !truncate) {
     return (
       <span
         {...rest}
         className={clsx(
-          stylex.props(badgeStyles.base, badgeStyles[$tone ?? 'default']).className,
+          stylex.props(badgeStyles.base, badgeStyles[$tone ?? 'default'], xstyle).className,
           className,
         )}
       />
     )
   }
-  return <TruncatingInlineBadge {...rest} $tone={$tone} className={className} icon={icon} />
+  return (
+    <TruncatingInlineBadge
+      {...rest}
+      $tone={$tone}
+      className={className}
+      icon={icon}
+      xstyle={xstyle}
+    />
+  )
 }
 
 function TruncatingInlineBadge(
-  props: ComponentProps<'span'> & {$tone?: BadgeTone; icon?: ReactNode},
+  props: ComponentProps<'span'> & {
+    $tone?: BadgeTone
+    icon?: ReactNode
+    xstyle?: stylex.StyleXStyles
+  },
 ) {
-  const {$tone, className, icon, children, title, onPointerEnter, ...rest} = props
+  const {$tone, className, icon, children, title, onPointerEnter, xstyle, ...rest} = props
   const nameRef = useRef<HTMLSpanElement>(null)
   const [truncatedTitle, setTruncatedTitle] = useState<string | undefined>(undefined)
 
@@ -134,7 +148,8 @@ function TruncatingInlineBadge(
       title={title ?? truncatedTitle}
       onPointerEnter={handlePointerEnter}
       className={clsx(
-        stylex.props(badgeStyles.base, badgeStyles[$tone ?? 'default'], styles.chip).className,
+        stylex.props(badgeStyles.base, badgeStyles[$tone ?? 'default'], styles.chip, xstyle)
+          .className,
         className,
       )}
     >

@@ -164,7 +164,7 @@ export function Popover(props: PopoverProps) {
         side={side}
         sideOffset={4}
       >
-        <Layer {...sx(styles.contents)} onActivate={onActivate} zOffset={zOffset}>
+        <Layer xstyle={styles.contents} onActivate={onActivate} zOffset={zOffset}>
           {content}
         </Layer>
         {arrow ? <PopoverArrow {...sx(styles.arrow)} /> : null}

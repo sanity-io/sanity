@@ -136,6 +136,8 @@ export interface VariantMarkProps
    * @defaultValue 'filled'
    */
   fill?: 'filled' | 'outline'
+  /** StyleX styles from the caller, applied after the mark's own. */
+  xstyle?: stylex.StyleXStyles
 }
 
 /**
@@ -146,7 +148,7 @@ export interface VariantMarkProps
  * @internal
  */
 export function VariantMark(props: VariantMarkProps) {
-  const {className, fill = 'filled', ref, size = 'inline', style, ...rest} = props
+  const {className, fill = 'filled', ref, size = 'inline', style, xstyle, ...rest} = props
   const named = rest['aria-label'] !== undefined || rest['aria-labelledby'] !== undefined
   // The glyph opts out of the `[data-sanity-icon]` rules of buttons and menu items, which would
   // repaint it; the mark owns its colour.
@@ -158,7 +160,7 @@ export function VariantMark(props: VariantMarkProps) {
       aria-hidden={named ? undefined : true}
       {...rest}
       {...sx(
-        [styles.variantMark, size === 'row' ? styles.rowSize : styles.inlineSize],
+        [styles.variantMark, size === 'row' ? styles.rowSize : styles.inlineSize, xstyle],
         className,
         style,
       )}

@@ -1,7 +1,6 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {SearchIcon} from '@sanity/icons/Search'
 import {isDeprecatedSchemaType} from '@sanity/types'
-import * as stylex from '@stylexjs/stylex'
 import {
   type ChangeEvent,
   type KeyboardEvent,
@@ -228,7 +227,7 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
 
         {open && (
           <Dialog
-            className={stylex.props(styles.dialog).className}
+            xstyle={styles.dialog}
             header={title}
             id="create-new-document-dialog"
             onClickOutside={handleClose}
@@ -260,7 +259,7 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
   // Popover
   return (
     <Popover
-      className={stylex.props(styles.popover).className}
+      xstyle={styles.popover}
       constrainSize
       onKeyDown={handlePopoverKeyDown}
       open={open}

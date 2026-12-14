@@ -268,7 +268,7 @@ export function Dialog(props: DialogProps) {
         initialFocus={__unstable_autoFocus === false ? 'none' : 'auto'}
         inline={positionValue === 'absolute'}
       >
-        <Layer {...sx(styles.contents)} onActivate={onActivate} zOffset={zOffset}>
+        <Layer xstyle={styles.contents} onActivate={onActivate} zOffset={zOffset}>
           <PortalProvider
             boundaryElement={parentPortal.boundaryElement}
             element={portalHost}

@@ -129,7 +129,7 @@ export function ResourcesButton() {
         id="menu-button-resources"
         onOpen={preloadResourcesDialogs}
         menu={
-          <Menu className={stylex.props(styles.menu).className} data-testid="menu-button-resources">
+          <Menu xstyle={styles.menu} data-testid="menu-button-resources">
             {!isInDashboard && feedbackAvailable && (
               <FeedbackMenuItem onClick={handleOpenFeedback} />
             )}

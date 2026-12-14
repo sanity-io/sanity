@@ -87,7 +87,7 @@ export function Menu(props: MenuProps) {
         sideOffset={4}
       >
         {(state) => (
-          <Layer {...sx(menuStyles.contents)} open={state.open}>
+          <Layer xstyle={menuStyles.contents} open={state.open}>
             {children}
           </Layer>
         )}

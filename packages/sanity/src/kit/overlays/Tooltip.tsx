@@ -141,7 +141,7 @@ export function Tooltip(props: TooltipProps) {
         {(state) => (
           <>
             <Layer
-              {...sx(styles.contents)}
+              xstyle={styles.contents}
               onActivate={onActivate}
               open={state.open}
               zOffset={zOffset}

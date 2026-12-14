@@ -138,6 +138,7 @@ export function MenuItem<E extends ElementType = 'button'>({
   tooltipProps,
   __unstable_subtitle,
   __unstable_space,
+  xstyle,
   ...rest
 }: MenuItemProps<E>) {
   const menuItemContent = useMemo(() => {
@@ -228,7 +229,7 @@ export function MenuItem<E extends ElementType = 'button'>({
       disabled={disabled}
       padding={3}
       ref={ref}
-      xstyle={preview ? styles.withPreview : undefined}
+      xstyle={[preview ? styles.withPreview : undefined, xstyle]}
       {...(rest as KitMenuItemProps)}
     >
       {typeof childrenProp === 'undefined' && typeof renderMenuItem === 'function'

@@ -27,6 +27,7 @@ type BaseButtonProps = Pick<
   | 'tone'
   | 'type'
   | 'width'
+  | 'xstyle'
 > & {
   as?: ElementType
   size?: 'default' | 'large'

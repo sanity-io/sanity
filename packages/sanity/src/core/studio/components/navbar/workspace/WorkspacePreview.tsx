@@ -1,6 +1,6 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import * as stylex from '@stylexjs/stylex'
-import {cloneElement, type ComponentType, isValidElement, type ReactNode, useMemo} from 'react'
+import {type ComponentType, isValidElement, type ReactNode, useMemo} from 'react'
 import {isValidElementType} from 'react-is'
 
 import {Box, Flex, Icon, Text, type IconProps} from '../../../../../kit'
@@ -15,27 +15,27 @@ export const STATE_TITLES = {
 
 type PreviewIconSize = 'small' | 'large'
 
+// The icon is the workspace's own component or element, so there is no class to hand it: the box
+// sizes whatever `svg` or `img` it holds, at any depth, as v4's `Media` did with `svg { … }`.
+// StyleX has no descendant API (`stylex.when` styles the element that carries the style), so the
+// conditions below are descendant selectors on the box: `:is(*)` adds no specificity and the
+// suffix is the target. They live in the same property values as the box's own size, because a
+// later style that sets `width` or `height` on its own replaces every condition of that property.
 const styles = stylex.create({
   media: {
-    borderRadius: '0.25rem',
+    borderRadius: {'default': '0.25rem', ':is(*) svg': 'inherit', ':is(*) img': 'inherit'},
+    display: {'default': null, ':is(*) img': 'block'},
     padding: 0,
   },
   small: {
-    height: 25,
-    width: 25,
+    height: {'default': 25, ':is(*) svg': '100%', ':is(*) img': '100%'},
+    width: {'default': 25, ':is(*) svg': '100%', ':is(*) img': '100%'},
   },
   large: {
-    height: 41,
-    width: 41,
-  },
-  svg: {
-    borderRadius: 'inherit',
-    height: '100%',
-    width: '100%',
+    height: {'default': 41, ':is(*) svg': '100%', ':is(*) img': '100%'},
+    width: {'default': 41, ':is(*) svg': '100%', ':is(*) img': '100%'},
   },
 })
-
-const svgClassName = stylex.props(styles.svg).className
 
 export const WorkspacePreviewIcon = ({
   icon,
@@ -49,19 +49,12 @@ export const WorkspacePreviewIcon = ({
   return <div {...stylex.props(styles.media, styles[size])}>{iconComponent}</div>
 }
 
-// The icon is the workspace's own component or element, so an `svg` descendant selector can't
-// reach it: it gets the class that fills the box instead.
 const createIcon = (iconSource: ComponentType | ReactNode) => {
   if (isValidElementType(iconSource)) {
-    const Component = iconSource as ComponentType<{className?: string}>
-    return <Component className={svgClassName} />
+    const Component = iconSource
+    return <Component />
   }
-  if (isValidElement<{className?: string}>(iconSource)) {
-    if (typeof iconSource.type === 'string' && iconSource.type !== 'svg') return iconSource
-    return cloneElement(iconSource, {
-      className: [iconSource.props.className, svgClassName].filter(Boolean).join(' '),
-    })
-  }
+  if (isValidElement(iconSource)) return iconSource
   return undefined
 }
 

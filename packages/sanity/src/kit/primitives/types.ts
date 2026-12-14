@@ -1,6 +1,8 @@
 import {type StyleXStyles} from '@stylexjs/stylex'
 import {type ComponentProps, type ElementType, type JSX} from 'react'
 
+import {type StyleXArg} from '../sx'
+
 export type TagType = keyof JSX.IntrinsicElements
 
 type PropsOf<E extends ElementType> = E extends TagType
@@ -20,8 +22,11 @@ export type KitProps<Own extends object, E extends ElementType> = Omit<
 
 /** Props every kit component takes. */
 export interface KitOwnProps {
-  /** StyleX styles from the caller, applied after the component's own. */
-  xstyle?: StyleXStyles
+  /**
+   * StyleX styles from the caller, applied after the component's own. A style with a
+   * pseudo-element key (`::before`) is accepted too: `StyleXStyles` rejects it.
+   */
+  xstyle?: StyleXStyles | StyleXArg
 }
 
 /** Card tones and the tone a component can resolve to. `neutral` has the same colours as `default`. */
