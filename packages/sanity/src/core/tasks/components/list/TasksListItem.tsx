@@ -1,14 +1,9 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button as UIButton,
-  Card,
-} from '@sanity/ui'
 import {isThisISOWeek} from 'date-fns/isThisISOWeek'
 import {isToday} from 'date-fns/isToday'
 import {useMemo} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Box, Button as UIButton, Card, Flex, Text, VStack} from '../../../../ui-kit'
 import {useDateTimeFormat, type UseDateTimeFormatOptions} from '../../../hooks/useDateTimeFormat'
 import {type TaskDocument} from '../../types'
 import {TasksUserAvatar} from '../TasksUserAvatar'

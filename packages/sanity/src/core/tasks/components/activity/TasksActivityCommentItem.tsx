@@ -1,7 +1,5 @@
 import {type CurrentUser} from '@sanity/types'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {use} from 'react'
-import {css, styled} from 'styled-components'
 
 import {CommentsListItem} from '../../../comments-v2/components/list/CommentsListItem'
 import {useComments} from '../../../comments-v2/hooks/useComments'
@@ -10,6 +8,7 @@ import {useComments as useCommentsLegacy} from '../../../comments/hooks/useComme
 import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useWorkspace} from '../../../studio/workspace'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
+import {commentListItemRoot} from './TasksActivityCommentItem.css'
 import {ActivityItem} from './TasksActivityItem'
 import {type TaskCommentReply} from './types'
 
@@ -32,20 +31,6 @@ interface TasksActivityCommentItemProps {
   onDelete: (id: string) => void
   onReply: (reply: TaskCommentReply) => void
 }
-
-const CommentListItemRoot = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    [data-ui='CommentsListItem'] {
-      padding-right: ${theme.space[2]}px;
-    }
-
-    // Increase the padding when the comment input is focused
-    [data-ui='CommentInputEditableWrap']:focus-within {
-      padding-bottom: ${theme.space[2]}px;
-    }
-  `
-})
 
 /**
  * Comment thread in the activity log. Picks v1 or v2 from `comments.legacy`.
@@ -74,7 +59,7 @@ function TasksActivityCommentItemV1(props: TasksActivityCommentItemProps) {
 
   return (
     <ActivityItem userId={thread.parentComment.authorId} avatarPaddingTop={3}>
-      <CommentListItemRoot>
+      <div className={commentListItemRoot}>
         <CommentsListItemLegacy
           avatarConfig={COMMENTS_LIST_ITEM_AVATAR_CONFIG}
           canReply
@@ -90,7 +75,7 @@ function TasksActivityCommentItemV1(props: TasksActivityCommentItemProps) {
           parentComment={thread.parentComment}
           replies={thread.replies}
         />
-      </CommentListItemRoot>
+      </div>
     </ActivityItem>
   )
 }
@@ -109,7 +94,7 @@ function TasksActivityCommentItemV2(props: TasksActivityCommentItemProps) {
 
   return (
     <ActivityItem userId={thread.parentComment._system?.createdBy ?? ''} avatarPaddingTop={3}>
-      <CommentListItemRoot>
+      <div className={commentListItemRoot}>
         <CommentsListItem
           avatarConfig={COMMENTS_LIST_ITEM_AVATAR_CONFIG}
           canReply
@@ -126,7 +111,7 @@ function TasksActivityCommentItemV2(props: TasksActivityCommentItemProps) {
           readOnly={readOnly}
           replies={thread.replies}
         />
-      </CommentListItemRoot>
+      </div>
     </ActivityItem>
   )
 }

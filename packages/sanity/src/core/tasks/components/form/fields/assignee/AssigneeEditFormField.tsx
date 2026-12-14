@@ -1,14 +1,8 @@
 import {type Path} from '@sanity/types'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  TextSkeleton,
-} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Tooltip} from '../../../../../../ui-components/tooltip/Tooltip'
+import {Badge, Box, Button, Flex, Text, TextSkeleton} from '../../../../../../ui-kit'
 import {useFormValue} from '../../../../../form/contexts/FormValue'
 import {set} from '../../../../../form/patch/patch'
 import {type PatchEvent} from '../../../../../form/patch/PatchEvent'

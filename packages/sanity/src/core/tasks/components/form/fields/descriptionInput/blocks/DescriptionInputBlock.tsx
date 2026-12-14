@@ -1,6 +1,6 @@
 import {type ReactNode} from 'react'
-import {Text, Box} from 'ui5'
 
+import {Box, Text} from '../../../../../../../ui-kit'
 import {normalText} from './DescriptionInputBlock.css'
 
 interface NormalBlockProps {

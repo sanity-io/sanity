@@ -1,32 +1,26 @@
 import {UserIcon} from '@sanity/icons/User'
 import {type User} from '@sanity/types'
-import {type AvatarSize} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
-import {Icon} from 'ui5'
+import {clsx} from 'clsx'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {type AvatarSize, Icon} from '../../../ui-kit'
 import {AvatarSkeleton, UserAvatar} from '../../components/userAvatar/UserAvatar'
 import {useUser} from '../../store/user/hooks'
+import {avatarBorder, avatarRemoveBg, avatarRoot} from './TasksUserAvatar.css'
 
-const AvatarRoot = styled.div<{$size: AvatarSize; $border?: boolean; $removeBg?: boolean}>(
-  (props) => {
-    const theme = getTheme_v2(props.theme)
-    return css`
-      min-height: ${theme.avatar.sizes[props.$size]?.size}px;
-      min-width: ${theme.avatar.sizes[props.$size]?.size}px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      ${props.$border ? 'box-shadow: inset 0 0 0 1px var(--card-border-color);' : ''};
-      ${props.$removeBg ? '--card-avatar-gray-bg-color: transparent;' : ''}
-      [data-as='button'][data-selected] & [data-ui='Icon'] {
-        --sui-icon-color-muted: light-dark(var(--sui-blue-200), var(--sui-blue-800));
-      }
-    `
-  },
-)
+function AvatarRoot(props: {
+  $size: AvatarSize
+  $border?: boolean
+  $removeBg?: boolean
+  children: React.ReactNode
+}) {
+  const {$size, $border, $removeBg, children} = props
+  return (
+    <div className={clsx(avatarRoot[$size], $border && avatarBorder, $removeBg && avatarRemoveBg)}>
+      {children}
+    </div>
+  )
+}
 
 export function TasksUserAvatar(props: {
   user?: User

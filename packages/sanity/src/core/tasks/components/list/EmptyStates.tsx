@@ -1,8 +1,8 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {use, useCallback} from 'react'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Box, Flex, Text, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
 import {type SidebarTabsIds} from '../../context/navigation/types'

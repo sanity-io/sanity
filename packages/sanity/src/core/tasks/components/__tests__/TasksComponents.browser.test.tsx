@@ -1,5 +1,4 @@
 import {type ObjectSchemaType, type StringSchemaType} from '@sanity/types'
-import {Text} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useMemo} from 'react'
@@ -10,6 +9,7 @@ import {page, server} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
 import {Button} from '../../../../ui-components/button/Button'
+import {Text} from '../../../../ui-kit'
 import {type WorkspaceSummary} from '../../../config/types'
 import {FormValueProvider} from '../../../form/contexts/FormValue'
 import {type ObjectFieldProps} from '../../../form/types/fieldProps'
@@ -60,7 +60,7 @@ vi.mock('../../hooks/useDocumentPreviewValues', () => ({
 function Section(props: {label: string; children: ReactNode; height?: number}) {
   return (
     <div style={{width: 360, height: props.height}}>
-      <Text muted size={0} weight="medium">
+      <Text muted size={0} weight="medium" trim as="div">
         {props.label}
       </Text>
       {props.children}
@@ -276,7 +276,7 @@ const FORM_PROPS = {
   onChange: noop,
   path: [],
   renderDefault: () => (
-    <Text size={2} weight="semibold">
+    <Text size={2} weight="semibold" trim as="div">
       {CREATE_TASK.title}
     </Text>
   ),

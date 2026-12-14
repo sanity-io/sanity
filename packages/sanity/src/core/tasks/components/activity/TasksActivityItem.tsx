@@ -1,5 +1,4 @@
-import {Flex, Box, type Space} from 'ui5'
-
+import {Box, Flex, type Space} from '../../../../ui-kit'
 import {TasksUserAvatar} from '../TasksUserAvatar'
 import {activityChildrenRoot, activityItemChildrenContainer} from './TasksActivityItem.css'
 
