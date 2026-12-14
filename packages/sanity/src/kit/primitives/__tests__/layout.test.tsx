@@ -130,7 +130,7 @@ describe('Box', () => {
 })
 
 describe('Flex, Stack, Grid, Inline, VStack, HStack and Container', () => {
-  test('Box, Flex, Grid, VStack and HStack may shrink below their content, as in ui5', () => {
+  test('Box, Flex, Grid, Stack, VStack and HStack may shrink below their content, as in v4 and ui5', () => {
     const minSize = classesOf(baseStyles.minSize)
     expect(minSize).toHaveLength(2)
     expect(Array.from(firstElement(<Box />).classList)).toEqual(expect.arrayContaining(minSize))
@@ -138,7 +138,7 @@ describe('Flex, Stack, Grid, Inline, VStack, HStack and Container', () => {
     expect(Array.from(firstElement(<Grid />).classList)).toEqual(expect.arrayContaining(minSize))
     expect(Array.from(firstElement(<VStack />).classList)).toEqual(expect.arrayContaining(minSize))
     expect(Array.from(firstElement(<HStack />).classList)).toEqual(expect.arrayContaining(minSize))
-    expect(Array.from(firstElement(<Stack />).classList)).not.toContain(minSize[0])
+    expect(Array.from(firstElement(<Stack />).classList)).toEqual(expect.arrayContaining(minSize))
   })
 
   test('Flex takes the v4 and the ui5 names of the container props, and ui5 wins', () => {
