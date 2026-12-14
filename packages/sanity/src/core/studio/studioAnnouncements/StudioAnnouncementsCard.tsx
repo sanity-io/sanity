@@ -146,7 +146,7 @@ export function StudioAnnouncementsCard({
 
   return (
     <Layer hidden={!isOpen} open={isOpen} xstyle={styles.floating} zOffset={zIndex.popover}>
-      <Card radius={3} shadow={3}>
+      <Card radius={3} shadow={3} tone="default">
         <div data-ui="whats-new-root" {...stylex.props(styles.root, announcementRootMarker)}>
           <Card
             xstyle={styles.card}
