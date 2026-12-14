@@ -213,15 +213,10 @@ export function Event({event, showChangesBy = 'tooltip'}: TimelineItemProps) {
             )}
           </Text>
 
-          <Text
-            as="time"
-            size={1}
-            muted
-            dateTime={timestamp}
-            title={formattedTimestamp}
-            trim={true}
-          >
-            {updatedTimeAgo}
+          <Text size={1} muted as="div" trim={true}>
+            <time dateTime={timestamp} title={formattedTimestamp}>
+              {updatedTimeAgo}
+            </time>
           </Text>
         </VStack>
 

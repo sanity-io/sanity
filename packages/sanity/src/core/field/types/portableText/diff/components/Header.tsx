@@ -20,7 +20,7 @@ const styles = stylex.create({
 
 export function Header({style, children}: {style: string; children: ReactNode}): React.JSX.Element {
   return (
-    <Heading as="h2" size={headingSizes[style]} xstyle={styles.heading}>
+    <Heading as="h2" size={headingSizes[style]} trim={false} xstyle={styles.heading}>
       {children}
     </Heading>
   )

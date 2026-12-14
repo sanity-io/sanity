@@ -8,6 +8,7 @@ import {DiffCard} from './DiffCard'
 
 const styles = stylex.create({
   roundedCard: {
+    display: 'inline',
     borderRadius: primitives['--sanity-radius-1'],
   },
   changeSegment: {
