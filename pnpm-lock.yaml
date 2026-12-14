@@ -1019,9 +1019,6 @@ importers:
       '@sanity/types':
         specifier: workspace:*
         version: link:../../packages/@sanity/types
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util':
         specifier: workspace:*
         version: link:../../packages/@sanity/util
