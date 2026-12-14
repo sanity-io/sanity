@@ -1,5 +1,11 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
-import {defineArrayMember, defineField, defineType, type SanityDocument} from '@sanity/types'
+import {
+  type BlockStyleDefinition,
+  defineArrayMember,
+  defineField,
+  defineType,
+  type SanityDocument,
+} from '@sanity/types'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -7,77 +13,87 @@ import {page, userEvent} from 'vitest/browser'
 import {TestForm} from '../../../../../../../test/browser/TestForm'
 import {isShown, testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Text} from '../../../../../../kit'
 import {PortableTextTablePlugin} from '../TablePlugin'
 
-const SCHEMA_TYPES = [
-  defineType({
-    type: 'document',
-    name: 'test',
-    title: 'Test',
-    fields: [
-      defineField({
-        type: 'array',
-        name: 'body',
-        title: 'Body',
-        of: [
-          defineArrayMember({type: 'block'}),
-          defineArrayMember({
-            type: 'object',
-            name: 'table',
-            title: 'Table',
-            fields: [
-              defineField({type: 'number', name: 'headerRows'}),
-              defineField({
-                type: 'array',
-                name: 'rows',
-                of: [
-                  defineArrayMember({
-                    type: 'object',
-                    name: 'row',
-                    fields: [
-                      defineField({
-                        type: 'array',
-                        name: 'cells',
-                        of: [
-                          defineArrayMember({
-                            type: 'object',
-                            name: 'cell',
-                            fields: [
-                              defineField({
-                                type: 'array',
-                                name: 'value',
-                                of: [defineArrayMember({type: 'block'})],
-                              }),
-                            ],
-                          }),
-                        ],
-                      }),
-                    ],
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ],
-        components: {
-          portableText: {
-            // `plugins.table.enabled` would mount the same plugin through
-            // `Plugins.tsx`; mounting it here keeps the studio's table render
-            // (and its menu) the thing this file archives.
-            plugins: (props) => (
-              <>
-                {props.renderDefault(props)}
-                <PortableTextTablePlugin />
-              </>
-            ),
+function createSchemaTypes(cellStyles?: BlockStyleDefinition[]) {
+  return [
+    defineType({
+      type: 'document',
+      name: 'test',
+      title: 'Test',
+      fields: [
+        defineField({
+          type: 'array',
+          name: 'body',
+          title: 'Body',
+          of: [
+            defineArrayMember({type: 'block'}),
+            defineArrayMember({
+              type: 'object',
+              name: 'table',
+              title: 'Table',
+              fields: [
+                defineField({type: 'number', name: 'headerRows'}),
+                defineField({
+                  type: 'array',
+                  name: 'rows',
+                  of: [
+                    defineArrayMember({
+                      type: 'object',
+                      name: 'row',
+                      fields: [
+                        defineField({
+                          type: 'array',
+                          name: 'cells',
+                          of: [
+                            defineArrayMember({
+                              type: 'object',
+                              name: 'cell',
+                              fields: [
+                                defineField({
+                                  type: 'array',
+                                  name: 'value',
+                                  of: [
+                                    defineArrayMember({
+                                      type: 'block',
+                                      ...(cellStyles ? {styles: cellStyles} : {}),
+                                    }),
+                                  ],
+                                }),
+                              ],
+                            }),
+                          ],
+                        }),
+                      ],
+                    }),
+                  ],
+                }),
+              ],
+            }),
+          ],
+          components: {
+            portableText: {
+              // `plugins.table.enabled` would mount the same plugin through
+              // `Plugins.tsx`; mounting it here keeps the studio's table render
+              // (and its menu) the thing this file archives.
+              plugins: (props) => (
+                <>
+                  {props.renderDefault(props)}
+                  <PortableTextTablePlugin />
+                </>
+              ),
+            },
           },
-        },
-      }),
-    ],
-  }),
-]
+        }),
+      ],
+    }),
+  ]
+}
 
-function cell(key: string, text: string) {
+const SCHEMA_TYPES = createSchemaTypes()
+
+function cell(key: string, text: string, style = 'normal') {
   return {
     _type: 'cell',
     _key: key,
@@ -87,7 +103,7 @@ function cell(key: string, text: string) {
         _key: `${key}-b`,
         children: [{_type: 'span', _key: `${key}-s`, text, marks: []}],
         markDefs: [],
-        style: 'normal',
+        style,
       },
     ],
   }
@@ -184,5 +200,93 @@ describe('Portable Text table plugin', () => {
     await expect.poll(() => isShown(menuElement), {timeout: 5_000}).toBe(false)
     await settleChromaticEndState()
     await takeSnapshot('table-with-header-row')
+  })
+})
+
+const CUSTOM_STYLES: BlockStyleDefinition[] = [
+  {title: 'Normal', value: 'normal'},
+  {
+    title: 'Custom',
+    value: 'custom',
+    // An author's renderer that sets its own weight, as the studio's own text styles do
+    component: ({children}) => (
+      <Text as="div" data-testid="custom-style" trim weight="regular">
+        {children}
+      </Text>
+    ),
+  },
+]
+
+const CUSTOM_STYLE_DOCUMENT: SanityDocument = {
+  ...DOCUMENT,
+  body: [
+    {
+      _type: 'table',
+      _key: 't0',
+      headerRows: 1,
+      rows: [
+        {
+          _type: 'row',
+          _key: 'r0',
+          cells: [cell('c00', 'Planet', 'custom'), cell('c01', 'Moons')],
+        },
+        {
+          _type: 'row',
+          _key: 'r1',
+          cells: [cell('c10', 'Mars', 'custom'), cell('c11', 'Two')],
+        },
+      ],
+    },
+  ],
+}
+
+function CustomStyleHarness() {
+  return (
+    <TestWrapper schemaTypes={createSchemaTypes(CUSTOM_STYLES)}>
+      <TestForm document={CUSTOM_STYLE_DOCUMENT} />
+    </TestWrapper>
+  )
+}
+
+function weightOfText(
+  testId: 'custom-style' | 'text-style--normal',
+  cellText: string,
+): {text: string; cell: string} {
+  const text = Array.from(
+    window.document.querySelectorAll<HTMLElement>(`[data-testid="${testId}"]`),
+  ).find((element) => element.textContent === cellText)
+  const cell = text?.closest('td')
+  if (!text || !cell) throw new Error(`No ${testId} text in a cell for "${cellText}"`)
+  return {text: getComputedStyle(text).fontWeight, cell: getComputedStyle(cell).fontWeight}
+}
+
+describe('Portable Text table header weight', () => {
+  it('gives a custom text style in a header cell the header weight, and leaves body cells alone', async () => {
+    configure({disableAutoSnapshot: true})
+    void render(<CustomStyleHarness />)
+
+    const $field = page.getByTestId('field-body')
+    await expect.element($field.getByText('Mars')).toBeVisible()
+
+    const header = weightOfText('custom-style', 'Planet')
+    const body = weightOfText('custom-style', 'Mars')
+
+    expect(header.cell).not.toBe(body.cell)
+    expect(header.text).toBe(header.cell)
+    expect(body.text).toBe(body.cell)
+  })
+
+  it('gives the built-in normal style in a header cell the header weight too', async () => {
+    configure({disableAutoSnapshot: true})
+    void render(<CustomStyleHarness />)
+
+    await expect.element(page.getByTestId('field-body').getByText('Moons')).toBeVisible()
+
+    const header = weightOfText('text-style--normal', 'Moons')
+    const body = weightOfText('text-style--normal', 'Two')
+
+    expect(header.cell).not.toBe(body.cell)
+    expect(header.text).toBe(header.cell)
+    expect(body.text).toBe(body.cell)
   })
 })

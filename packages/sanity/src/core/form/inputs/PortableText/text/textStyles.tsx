@@ -6,14 +6,6 @@ import {Heading, Text} from '../../../../../kit'
 import {sx} from '../../../../../kit/sx'
 
 const styles = stylex.create({
-  // The table plugin sets the header cells' weight on the `<td>`, but the text component sets its
-  // own, which breaks the inheritance, so text inside a header cell takes the plugin's token.
-  tableHeaderText: {
-    fontWeight: {
-      'default': primitives['--sanity-font-text-weight-regular'],
-      ':is(td[data-pt-plugin-table-header] *)': 'var(--pt-plugin-table-header-weight, 600)',
-    },
-  },
   container: {
     display: 'block',
   },
@@ -62,7 +54,6 @@ export const Normal = ({children, ...rest}: TextStyleProps) => (
     {...(rest as ComponentProps<typeof Text>)}
     as="div"
     trim={true}
-    xstyle={styles.tableHeaderText}
   >
     <TextContainer>{children}</TextContainer>
   </Text>
@@ -131,7 +122,7 @@ export const BlockQuote = ({children, className, style, ...rest}: TextStyleProps
     {...(rest as BlockQuoteStyleProps)}
     {...sx([styles.blockQuote], className, style)}
   >
-    <Text as="p" trim={true} xstyle={styles.tableHeaderText}>
+    <Text as="p" trim={true}>
       {children}
     </Text>
   </blockquote>

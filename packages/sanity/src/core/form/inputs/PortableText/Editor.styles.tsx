@@ -21,6 +21,10 @@ const NUMBER_BEFORE_BULLET = `${EDITOR} > .pt-list-item-number + .pt-list-item-b
 const LIST_AFTER_TEXT = `${EDITOR} > :not(.pt-list-item) + .pt-list-item`
 const TEXT_AFTER_LIST = `${EDITOR} > .pt-list-item + :not(.pt-list-item)`
 const FIRST_CHILD = `${EDITOR} > :first-child`
+// The table plugin sets a header cell's weight on its `<td>`, but a text component sets its own,
+// which breaks the inheritance: any text inside a header cell, custom renderers included, takes
+// the plugin's token (`TablePlugin` provides it).
+const TABLE_HEADER_TEXT = `${EDITOR} td[data-pt-plugin-table-header] [data-ui='Text']`
 
 const space2 = primitives['--sanity-space-2']
 const space3 = primitives['--sanity-space-3']
@@ -135,6 +139,7 @@ const wrapperStyles = stylex.create({
       [`${EDITOR} [data-level='10']:not([data-list-index='1'])`]: 'list-level-10',
     },
     display: {default: null, [EDITOR]: 'block'},
+    fontWeight: {default: null, [TABLE_HEADER_TEXT]: 'var(--pt-plugin-table-header-weight, 600)'},
     position: {default: null, [BLOCK]: 'relative', [NESTED_BLOCK]: 'relative'},
     marginInline: {default: null, [BLOCK]: 'auto'},
     marginTop: {
