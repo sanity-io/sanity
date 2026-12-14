@@ -16,6 +16,7 @@ export function StatusBadge({tone, children, className, ...props}: StatusBadgePr
     <Badge
       {...props}
       {...toneProps}
+      density="compact"
       className={clsx(statusBadge, toneProps.className, className)}
       text={children}
     />

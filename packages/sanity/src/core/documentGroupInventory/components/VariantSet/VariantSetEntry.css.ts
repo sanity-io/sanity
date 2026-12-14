@@ -101,7 +101,7 @@ export const variantSetEntry = css({
     },
   },
 
-  '& .selection-checkbox [data-ui="Checkbox"]:has(input:not(:checked, :indeterminate, :disabled, [readonly]))':
+  '& .selection-checkbox [data-ui="Checkbox"]:has(input:not(:checked, :indeterminate, :disabled))':
     {
       '--sui-border-color': 'var(--selection-checkbox-border)',
     },
@@ -110,21 +110,8 @@ export const variantSetEntry = css({
     cursor: 'not-allowed',
   },
 
-  // A locked selection (a deletion in flight) reads like a disabled checkbox
-  '& .selection-checkbox [data-ui="Checkbox"]:has(input[readonly])': {
-    '--sui-background-color': 'var(--sui-inert-background)',
-    '--sui-border-color': 'var(--sui-separator-low)',
-    'cursor': 'not-allowed',
-  },
-  '& .selection-checkbox [data-ui="Checkbox"]:has(input[readonly]:is(:checked, :indeterminate))': {
-    color: 'var(--sui-inert-foreground)',
-  },
-  '& .selection-checkbox input[readonly]': {
-    cursor: 'not-allowed',
-  },
-
   // UI 5's checkbox: the strong blue fill with an inverted tick
-  '& .selection-checkbox [data-ui="Checkbox"]:has(input:is(:checked, :indeterminate):not(:disabled, [readonly]))':
+  '& .selection-checkbox [data-ui="Checkbox"]:has(input:is(:checked, :indeterminate):not(:disabled))':
     {
       '--sui-background-color': SELECTION.checkboxFill,
       '--sui-border-color': SELECTION.checkboxFill,
@@ -299,7 +286,7 @@ export const variantSetEntry = css({
   },
 
   // A checked box inverts on the blue: the light fill with a blue tick, as on UI 5's own
-  '&[data-current] .selection-checkbox [data-ui="Checkbox"]:has(input:is(:checked, :indeterminate):not(:disabled, [readonly]))':
+  '&[data-current] .selection-checkbox [data-ui="Checkbox"]:has(input:is(:checked, :indeterminate):not(:disabled))':
     {
       '--sui-background-color': SELECTION.checkboxTick,
       '--sui-border-color': SELECTION.checkboxTick,

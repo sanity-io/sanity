@@ -292,6 +292,7 @@ export const CreateVariantPicker: ComponentType<{
           <FilterMenu
             className={createVariantPickerMenu}
             data-testid={testId}
+            gap={0}
             padding={1}
             style={{
               minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--sui-space-3)))`,

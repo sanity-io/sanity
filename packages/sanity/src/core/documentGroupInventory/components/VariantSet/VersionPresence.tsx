@@ -9,6 +9,9 @@ import {type VersionPresence as VersionPresenceList} from '../../utils/groupPres
 /**
  * How many entries the stack shows: up to two avatars, or the count of the rest and the most
  * recently active person. The same limit as the document list row's presence.
+ *
+ * `@sanity/ui` 5's stack counts only the avatars against `maxLength`, and adds the counter on top,
+ * so with more people than fit it is given one avatar fewer.
  */
 const MAX_STACK_LENGTH = 2
 
@@ -34,7 +37,7 @@ export function VersionPresence({presence}: {presence: VersionPresenceList}) {
   return (
     <span className="version-presence" data-testid="version-presence">
       <AvatarStack
-        maxLength={MAX_STACK_LENGTH}
+        maxLength={presence.length > MAX_STACK_LENGTH ? MAX_STACK_LENGTH - 1 : MAX_STACK_LENGTH}
         size={0}
         role="img"
         aria-label={t('document-group.version.presence', {count: presence.length, names})}

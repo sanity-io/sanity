@@ -115,12 +115,4 @@ export const createVariantPickerMenu = css({
     minWidth: 0,
     maxWidth: '100%',
   },
-  '&&& > [data-ui="Stack"]': {
-    display: 'flex',
-    flexDirection: 'column',
-    flex: 1,
-    minHeight: 0,
-    gap: 0,
-    overflow: 'hidden',
-  },
 })

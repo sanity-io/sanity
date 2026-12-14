@@ -2,7 +2,7 @@ import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {type ReleaseDocument} from '@sanity/client'
 import {defineField, defineType} from '@sanity/types'
 import {useSelector} from '@xstate/react'
-import {type ComponentType, useMemo, useRef, useState} from 'react'
+import {type ComponentType, useRef, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {PerspectiveContext} from 'sanity/_singletons'
 import {Box, Text} from 'ui5'
@@ -323,11 +323,10 @@ function ConfirmDeleteDialogHarness({
   selectionRef: ActorRefFromLogic<typeof selectionMachine>
 }) {
   const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
-  const portalElements = useMemo(() => ({[PORTAL_NAME]: portalElement}), [portalElement])
 
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
-      <PortalProvider __unstable_elements={portalElements}>
+      <PortalProvider element={portalElement}>
         <div ref={setPortalElement} />
         {portalElement && (
           <ConfirmDeleteDialog
@@ -1487,10 +1486,14 @@ function rgb(value: string) {
   return color
 }
 
-/** The colour of the 1px border Sanity UI draws as an inset box shadow on the checkbox's box. */
+/** The box `@sanity/ui` 5 paints for a checkbox: the span that holds the check icon and the input. */
+function checkboxBox(checkbox: HTMLInputElement): HTMLElement {
+  return checkbox.closest<HTMLElement>('[data-ui="Checkbox"]')!
+}
+
+/** The colour of the 1px border `@sanity/ui` 5 draws on the checkbox's box. */
 function checkboxBorder(checkbox: HTMLInputElement) {
-  const shadow = getComputedStyle(checkbox.nextElementSibling!).boxShadow
-  return rgb(/(rgba?\([^)]*\)|color\([^)]*\))/.exec(shadow)![1])
+  return rgb(getComputedStyle(checkboxBox(checkbox)).borderTopColor)
 }
 
 /** The background painted behind an element: its own, or the nearest ancestor's. */
@@ -1740,12 +1743,13 @@ describe('Inventory selection', () => {
         [groupCheckbox('Draft'), header('Draft')],
         [rowCheckbox('Draft', 'VIP users'), row],
       ] as const) {
-        const box = getComputedStyle(checkbox.nextElementSibling!)
-        expect(rgb(box.backgroundColor)).toEqual(ui5.checkboxFill)
-        expect(rgb(box.color)).toEqual(ui5.checkboxTick)
-        expect(contrastRatio(rgb(box.backgroundColor), background(element))).toBeGreaterThanOrEqual(
-          3,
-        )
+        // The box fades between fills, so the colours are read once it has settled
+        const box = () => getComputedStyle(checkboxBox(checkbox))
+        await expect.poll(() => rgb(box().backgroundColor)).toEqual(ui5.checkboxFill)
+        expect(rgb(box().color)).toEqual(ui5.checkboxTick)
+        expect(
+          contrastRatio(rgb(box().backgroundColor), background(element)),
+        ).toBeGreaterThanOrEqual(3)
       }
     },
   )
@@ -1802,10 +1806,11 @@ describe('Inventory selection', () => {
       await expect.poll(() => rowCheckbox('Draft', 'VIP users').checked).toBe(true)
       await userEvent.hover(page.getByTestId('chromatic-pointer-park'))
       expectOpen()
-      const box = getComputedStyle(rowCheckbox('Draft', 'VIP users').nextElementSibling!)
-      expect(rgb(box.backgroundColor)).toEqual(ui5.checkboxTick)
-      expect(rgb(box.color)).toEqual(ui5.checkboxFill)
-      expect(contrastRatio(rgb(box.backgroundColor), background(open))).toBeGreaterThanOrEqual(3)
+      // The box fades between fills, so the colours are read once it has settled
+      const box = () => getComputedStyle(checkboxBox(rowCheckbox('Draft', 'VIP users')))
+      await expect.poll(() => rgb(box().backgroundColor)).toEqual(ui5.checkboxTick)
+      expect(rgb(box().color)).toEqual(ui5.checkboxFill)
+      expect(contrastRatio(rgb(box().backgroundColor), background(open))).toBeGreaterThanOrEqual(3)
       // A checked row that is not open keeps the pale blue
       expect(background(other)).toEqual(ui5.checked)
 
@@ -1832,7 +1837,7 @@ describe('Inventory selection', () => {
     const $create = page.getByRole('button', {name: 'Create variant'})
     await expect.element($create).toBeVisible()
     const group = groupCheckbox('Published')
-    const restShadow = getComputedStyle(group.nextElementSibling!).boxShadow
+    expect(getComputedStyle(checkboxBox(group)).outlineStyle).toBe('none')
     ;($create.element() as HTMLButtonElement).focus()
     // The header's collapse toggle, then its checkbox, which shows as focus enters the header
     await userEvent.tab()
@@ -1840,12 +1845,10 @@ describe('Inventory selection', () => {
     await userEvent.tab()
 
     expect(document.activeElement).toBe(group)
-    // The focus ring is more than the 1px inset border it replaces
-    await expect
-      .poll(() => getComputedStyle(group.nextElementSibling!).boxShadow)
-      .not.toBe(restShadow)
-    expect(getComputedStyle(group.nextElementSibling!).boxShadow).not.toMatch(
-      /^\S+ 0px 0px 0px 1px inset$/,
+    // The focus ring is an outline, in a colour of its own, over the quiet border
+    await expect.poll(() => getComputedStyle(checkboxBox(group)).outlineStyle).not.toBe('none')
+    expect(getComputedStyle(checkboxBox(group)).outlineColor).not.toBe(
+      getComputedStyle(checkboxBox(group)).borderTopColor,
     )
   })
 
@@ -1874,8 +1877,10 @@ describe('Inventory selection', () => {
     void render(<SelectionPanel refs={refs} />)
 
     // Mounted and empty before anything is selected, so the first count is announced
-    const $status = page.getByRole('status')
+    // The toaster has a status region of its own, so the inventory's is found by its test id
+    const $status = page.getByTestId('selected-count-status')
     await expect.element($status).toBeInTheDocument()
+    await expect.element($status).toHaveAttribute('role', 'status')
     await expect.element($status).toHaveAttribute('aria-live', 'polite')
     await expect.element($status).toHaveTextContent('')
 

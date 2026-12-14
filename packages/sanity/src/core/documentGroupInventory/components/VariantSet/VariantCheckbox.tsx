@@ -68,10 +68,8 @@ export function VariantCheckbox({
         checked={checked}
         indeterminate={indeterminate}
         tabIndex={tabbable ? undefined : -1}
-        readOnly={locked}
+        disabled={locked}
         onChange={(event) => {
-          // A locked selection reads as checked or not, but never changes
-          if (locked) return
           onChange(event.currentTarget.checked, {
             // A checkbox's change comes from a click, keyboard or pointer, which carries the modifier
             shiftKey: 'shiftKey' in event.nativeEvent && event.nativeEvent.shiftKey === true,
