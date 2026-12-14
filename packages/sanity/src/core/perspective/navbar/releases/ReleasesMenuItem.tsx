@@ -10,7 +10,7 @@ import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
 import {css, styled} from 'styled-components'
 import {Text, Box, Flex, Icon} from 'ui5'
 
-import {MenuItem} from '../../../../kit'
+import {Icon as KitIcon, MenuItem} from '../../../../kit'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -42,11 +42,7 @@ const styles = stylex.create({
    * text colour.
    */
   lockIcon: {
-    '--icon-color': {
-      'default': null,
-      ':is([data-ui="MenuItem"]:is([data-selected], [data-highlighted]) *)': 'var(--card-fg-color)',
-    },
-    'color': {
+    color: {
       'default': null,
       ':is([data-ui="MenuItem"]:is([data-selected], [data-highlighted]) *)': 'var(--card-fg-color)',
     },
@@ -301,10 +297,10 @@ export function ReleasesMenuItem(
         )}
         {isReleaseDocument(release) && isReleaseScheduledOrScheduling(release) && (
           <Box padding={2}>
-            <Icon
+            <KitIcon
               size={1}
               muted
-              className={variantsEnabled ? stylex.props(styles.lockIcon).className : undefined}
+              xstyle={variantsEnabled ? styles.lockIcon : undefined}
               data-testid="release-lock-icon"
               icon={LockIcon}
               style={{margin: '-0.375rem'}}
