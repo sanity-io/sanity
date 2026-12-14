@@ -69,6 +69,44 @@ function PlacementGrid(props: {scheme: 'light' | 'dark'}) {
   )
 }
 
+/**
+ * A popover takes the first placement that fits: `right-start` is asked for next to the right edge, and
+ * falls back to the `bottom-end` it was given (left), or to the opposite side by default (right)
+ */
+function FallbackGrid(props: {scheme: 'light' | 'dark'}) {
+  return (
+    <KitSurface minHeight={420} scheme={props.scheme}>
+      <div style={{display: 'flex', justifyContent: 'flex-end', gap: 24, padding: 48}}>
+        <Popover
+          content={<div className={content}>bottom-end</div>}
+          fallbackPlacements={['bottom-end']}
+          open
+          padding={0}
+          placement="right-start"
+          portal
+        >
+          <button className={trigger} type="button">
+            fallbackPlacements
+          </button>
+        </Popover>
+        <Popover
+          content={<div className={content}>left-start</div>}
+          open
+          padding={0}
+          placement="bottom-start"
+          portal
+        >
+          <button className={trigger} type="button">
+            default fallbacks
+          </button>
+        </Popover>
+      </div>
+    </KitSurface>
+  )
+}
+
+export const PopoverFallbackPlacements: Story = {render: () => <FallbackGrid scheme="light" />}
+
 export const PopoverPlacements: Story = {render: () => <PlacementGrid scheme="light" />}
 
 function NestedPopovers(props: {scheme: 'light' | 'dark'}) {

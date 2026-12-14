@@ -46,10 +46,22 @@ function readExport(file: string, name: string): Record<string, unknown> {
 
 const tones = readExport('../tones.css.ts', 'tone') as Record<string, Style>
 const interactiveTone = readExport('../tones.css.ts', 'interactiveTone') as Record<string, Style>
-const buttonColors = readExport(
-  '../../controls/button/buttonColors.css.ts',
-  'buttonColors',
-) as Record<string, Record<string, Style>>
+
+/** `buttonColors.css.ts` keeps each style in a constant of type `object`, that `css()` reads */
+function readButtonColors(): Record<string, Record<string, Style>> {
+  // Not an inline `new URL('…', import.meta.url)`: Vite would turn that into an asset
+  const file = '../../controls/button/buttonColors.css.ts'
+  const source = readFileSync(new URL(file, import.meta.url), 'utf8')
+  const script = source
+    .replace(/^import .*$/m, '')
+    .replaceAll('export const ', 'const ')
+    .replaceAll(': object = ', ' = ')
+    .replaceAll(' as const', '')
+    .replaceAll('css(', '(')
+  return runInNewContext(`${script}\nbuttonColors`)
+}
+
+const buttonColors = readButtonColors()
 
 function parse(value: string): Rgba {
   const match = /^#([0-9a-f]{6})([0-9a-f]{2})?$/i.exec(value)
@@ -193,11 +205,11 @@ describe('the text colours of a Button state', () => {
         'the %s tone is readable when pressed and selected',
         (tone) => {
           const style = buttonColors[mode][tone]
-          const base = declarationsOf(style)
+          const base = {...declarationsOf(style), ...declarationsOf(style[':where(&)'] as Style)}
           const surface = resolveColor('{colors.surface.default.bg}', scheme, {})
 
           for (const [state, matches] of [
-            ['pressed', (selector: string) => selector.endsWith(':active')],
+            ['pressed', (selector: string) => /:active\)?$/.test(selector)],
             [
               'selected',
               (selector: string) =>
@@ -222,6 +234,32 @@ describe('the text colours of a Button state', () => {
           }
         },
       )
+    })
+  })
+})
+
+describe('the text of a primary card', () => {
+  // The theme's primary surface is the accent's: the accent is never text, so the code and muted
+  // text of the tone come from other surfaces of the theme
+  describe.each(SCHEMES)('in the %s scheme', (scheme) => {
+    const declarations = declarationsOf(tones.primary)
+
+    test('does not take the accent shades the theme gives that surface', () => {
+      expect(declarations['--card-code-fg-color']).not.toBe('{colors.surface.primary.code-fg}')
+      expect(declarations['--card-muted-fg-color']).not.toBe('{colors.surface.primary.muted-fg}')
+    })
+
+    test('is readable', () => {
+      const surface = resolveColor(declarations['--card-bg-color'], scheme, declarations)
+      const codeSurface = resolveColor(declarations['--card-code-bg-color'], scheme, declarations)
+      for (const [role, background] of [
+        ['--card-fg-color', surface],
+        ['--card-muted-fg-color', surface],
+        ['--card-code-fg-color', codeSurface],
+      ] as const) {
+        const ratio = contrast(resolveColor(declarations[role], scheme, declarations), background)
+        expect(ratio, `${role}: ${ratio.toFixed(2)}:1`).toBeGreaterThanOrEqual(MIN_CONTRAST)
+      }
     })
   })
 })

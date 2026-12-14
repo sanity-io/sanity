@@ -1,6 +1,6 @@
 import {cloneElement, type ReactElement, type Ref, useMemo, useState} from 'react'
 
-import {mergeRefs} from '../utils/mergeRefs'
+import {createReferenceRef} from './referenceRef'
 
 type ChildWithRef = ReactElement<{ref?: Ref<HTMLElement>}>
 
@@ -15,7 +15,7 @@ export function useReferenceChild(child: ReactElement | undefined): {
 } {
   const [element, setElement] = useState<HTMLElement | null>(null)
   const childRef = (child as ChildWithRef | undefined)?.props.ref
-  const ref = useMemo(() => mergeRefs(childRef, setElement), [childRef])
+  const ref = useMemo(() => createReferenceRef(childRef, setElement), [childRef])
 
   if (!child) return {element, child}
   return {element, child: cloneElement(child as ChildWithRef, {ref})}

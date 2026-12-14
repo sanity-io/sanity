@@ -132,8 +132,8 @@ const TONES = {
   critical: 'critical',
 }
 
-/** Tones with their own surface tokens; `neutral` uses the default ones */
-const SURFACE = {neutral: 'default'}
+/** Tones with their own surface tokens; `neutral` is the theme's `transparent` (muted) surface */
+const SURFACE = {neutral: 'transparent'}
 
 const BADGE_TONES = ['default', 'neutral', 'primary', 'suggest', 'positive', 'caution', 'critical']
 const BADGE_SOURCE = {neutral: 'default'}
@@ -168,11 +168,24 @@ const SELECTABLE_VARS = {
   'muted-fg': '--card-muted-fg-color',
 }
 
+/**
+ * The theme's `primary` surface is the accent's: its `muted-fg` and `code-fg` are shades of the
+ * accent, and the accent is never text. Text in a primary card that is not `fg` takes the colours of
+ * the neutral surface (muted text) and the card's own `fg` (code), which read on the card as well.
+ */
+const NO_ACCENT_TEXT = {
+  primary: {
+    'muted-fg': '{colors.surface.default.muted-fg}',
+    'code-fg': '{colors.surface.primary.fg}',
+  },
+}
+
 function toneVars(tone) {
   const surface = SURFACE[tone] ?? tone
   const vars = {}
   for (const [token, names] of Object.entries(SURFACE_VARS)) {
-    for (const name of names) vars[name] = `{colors.surface.${surface}.${token}}`
+    const value = NO_ACCENT_TEXT[surface]?.[token] ?? `{colors.surface.${surface}.${token}}`
+    for (const name of names) vars[name] = value
   }
   return vars
 }

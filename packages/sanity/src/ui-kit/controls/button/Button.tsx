@@ -3,6 +3,8 @@ import {type KeyboardEvent, type MouseEvent, type ElementType, type ReactNode} f
 
 import {Spinner} from '../../display/Spinner/Spinner'
 import {flexParentDefs, gapDefs, paddingDefs, shapeDefs} from '../../props'
+import {type KitTone} from '../../theme/types'
+import {useKitTheme} from '../../theme/useKitTheme'
 import {ControlText, type ControlTextWeight} from '../internal/ControlText'
 import {renderIcon} from '../internal/renderIcon'
 import {resolveControlProps} from '../internal/resolveControlProps'
@@ -95,6 +97,15 @@ function preventEnter(event: KeyboardEvent) {
 const LEVEL_MODE = {primary: 'default', secondary: 'ghost', tertiary: 'bleed'} as const
 
 /**
+ * The colours of a button that has no tone of its own are the ones of the surface it is on, as in
+ * `@sanity/ui` v4: a ghost button in a caution card is a caution button. The theme has no button
+ * colours for the neutral surface, which gets the `transparent` ones.
+ */
+function toneOnSurface(surface: KitTone): keyof (typeof buttonColors)['ghost'] {
+  return surface === 'neutral' ? 'transparent' : surface
+}
+
+/**
  * A button with the API of `@sanity/ui` v4 `Button` and the additions of `ui5`'s: `iconStart`,
  * `iconEnd`, `level`, `density`, `pressed` and `fullWidth`. A call that passes any of the `ui5`
  * props gets the `ui5` spacing (`density="regular"`, padding 2) instead of v4's (padding 3).
@@ -156,6 +167,8 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
   const spacing = isUi5 ? (density === 'loose' ? 3 : 2) : 3
   const resolvedMode: ButtonMode = mode ?? (level ? LEVEL_MODE[level] : 'default')
   const resolvedTone = tone === 'neutral' || !tone ? 'default' : tone
+  const surfaceTone = useKitTheme().tone
+  const colorTone = resolvedTone === 'default' ? toneOnSurface(surfaceTone) : resolvedTone
   const isDisabled = Boolean(loading || disabled)
   // Only a `button` is disabled by the attribute: any other element keeps its click handler and
   // its default action (an anchor navigates, on click and on Enter) unless they are blocked here
@@ -202,7 +215,7 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
         button,
         resolvedMode === 'default' && tone === 'neutral'
           ? buttonColors.default.neutral
-          : buttonColors[resolvedMode][resolvedTone],
+          : buttonColors[resolvedMode][colorTone],
         rootProps.className,
         (width === 'fill' || fullWidth) && buttonFill,
       )}

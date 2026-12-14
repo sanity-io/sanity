@@ -1,5 +1,6 @@
 import {type ComponentType, type RefAttributes, useEffect, useSyncExternalStore} from 'react'
 
+import {attachReferenceRef} from '../../ui-kit/overlays/referenceRef'
 import {type TooltipProps} from './Tooltip'
 
 type TooltipComponent = ComponentType<TooltipProps & RefAttributes<HTMLDivElement>>
@@ -67,6 +68,9 @@ export function LazyTooltip(props: TooltipProps & RefAttributes<HTMLDivElement>)
     if (!loaded) void load()
   }, [loaded])
 
-  if (!loaded || !Resolved) return props.children
+  if (!loaded || !Resolved) {
+    // A `Popover` around the tooltip anchors to the child, so the child takes the popover's ref
+    return props.children ? attachReferenceRef(props.children, props) : props.children
+  }
   return <Resolved {...props} />
 }

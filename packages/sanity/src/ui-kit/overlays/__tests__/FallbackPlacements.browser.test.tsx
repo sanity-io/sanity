@@ -1,0 +1,86 @@
+import {describe, expect, it} from 'vitest'
+import {render} from 'vitest-browser-react'
+import {page} from 'vitest/browser'
+
+import {Popover} from '..'
+import {LayerProvider} from '../../layer'
+import {KitProvider} from '../../theme'
+import {type Placement} from '../placement'
+
+function Harness(props: {left: number; fallback?: boolean; placement?: Placement}) {
+  return (
+    <KitProvider scheme="light">
+      <LayerProvider>
+        <Popover
+          constrainSize
+          content={<div style={{width: 240, height: 120}}>content</div>}
+          data-testid="popover"
+          fallbackPlacements={props.fallback === false ? undefined : ['bottom-end']}
+          open
+          placement={props.placement ?? 'right-start'}
+          portal
+        >
+          <button
+            data-testid="reference"
+            style={{position: 'absolute', left: props.left, top: 200, width: 80, height: 30}}
+            type="button"
+          >
+            Reference
+          </button>
+        </Popover>
+      </LayerProvider>
+    </KitProvider>
+  )
+}
+
+describe('Popover fallbackPlacements', () => {
+  it('opens where it asks to when there is room', async () => {
+    await render(<Harness left={100} />)
+
+    await expect.element(page.getByTestId('popover')).toBeVisible()
+    await expect
+      .poll(() => page.getByTestId('popover').element().getAttribute('data-placement'))
+      .toBe('right-start')
+  })
+
+  it('takes the fallback placement it was given, and not the opposite side, when there is none', async () => {
+    await render(<Harness left={1160} />)
+
+    await expect.element(page.getByTestId('popover')).toBeVisible()
+    await expect
+      .poll(() => page.getByTestId('popover').element().getAttribute('data-placement'))
+      .toBe('bottom-end')
+
+    const reference = page.getByTestId('reference').element().getBoundingClientRect()
+    await expect
+      .poll(() => {
+        const popover = page.getByTestId('popover').element().getBoundingClientRect()
+        return {
+          below: Math.round(popover.top - reference.bottom),
+          endAligned: Math.round(popover.right - reference.right),
+        }
+      })
+      .toEqual({below: 4, endAligned: 0})
+  })
+
+  it('falls back to the opposite side by default, as @sanity/ui does', async () => {
+    await render(<Harness fallback={false} left={1160} />)
+
+    await expect.element(page.getByTestId('popover')).toBeVisible()
+    await expect
+      .poll(() => page.getByTestId('popover').element().getAttribute('data-placement'))
+      .toBe('left-start')
+  })
+
+  it('opens to the left of a reference at the edge when it was asked to open below it, as @sanity/ui does', async () => {
+    // The popover does not fit `bottom-start` (it would reach past the edge), nor `top-start`:
+    // `left-start` is the first of the default fallbacks that does. Base UI shifts it along the
+    // reference and keeps it below
+    await render(<Harness fallback={false} left={1160} placement="bottom-start" />)
+
+    await expect.element(page.getByTestId('popover')).toBeVisible()
+    await expect
+      .poll(() => page.getByTestId('popover').element().getAttribute('data-placement'))
+      .toBe('left-start')
+  })
+})
