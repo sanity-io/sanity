@@ -1,7 +1,6 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {PopoverContent} from '../PopoverContent'
 import {type FreeTrialDialog} from '../types'
@@ -65,7 +64,7 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {content: PRIMARY_ONLY, handleClose: NOOP, handleOpenNext: NOOP},
   render: () => (
-    <Card padding={4} style={{maxWidth: 360}}>
+    <Box maxWidth="360px" padding={4} tone="default">
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -80,7 +79,7 @@ export const States: Story = {
           <PopoverContent content={WITH_SECONDARY} handleClose={NOOP} handleOpenNext={NOOP} />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
   // Both CTAs set autoFocus; React commits them in tree order so the last one
   // wins deterministically. Blur it so the snapshot stays focus-neutral.

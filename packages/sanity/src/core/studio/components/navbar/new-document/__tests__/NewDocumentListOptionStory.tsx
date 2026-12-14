@@ -1,7 +1,6 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {NewDocumentListOption} from '../NewDocumentListOption'
@@ -29,14 +28,14 @@ const DISABLED_OPTION: NewDocumentOption = {
 /**
  * Chromatic sentinel for new-document list rows after the ui5 Box
  * migration. Inline vs default padding and permitted vs disabled cards
- * pair Box icon gutters with Card padding — a mix TypeScript will not
+ * pair Box icon gutters with the card padding — a mix TypeScript will not
  * catch. Titles are fixtures (no live templates). `currentUser` only feeds
  * the insufficient-permissions tooltip, which never opens in a snapshot.
  */
 export function NewDocumentListOptionStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
+      <Box maxWidth="360px" padding={4} tone="default">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -72,7 +71,7 @@ export function NewDocumentListOptionStory() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

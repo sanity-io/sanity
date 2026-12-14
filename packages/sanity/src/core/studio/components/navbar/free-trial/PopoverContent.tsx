@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {Heading, Container, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
@@ -15,7 +14,7 @@ interface PopoverContentProps {
 
 export function PopoverContent({content, handleClose, handleOpenNext}: PopoverContentProps) {
   return (
-    <Card radius={3} overflow={'hidden'}>
+    <Box overflow="hidden" radius={3} tone="default">
       <Container size={0}>
         {content.image && (
           <img
@@ -65,6 +64,6 @@ export function PopoverContent({content, handleClose, handleOpenNext}: PopoverCo
           />
         </Flex>
       </Container>
-    </Card>
+    </Box>
   )
 }

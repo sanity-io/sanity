@@ -1,13 +1,14 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {UserIcon} from '@sanity/icons/User'
 import {defineField, defineType} from '@sanity/types'
-import {BoundaryElementProvider, Flex} from '@sanity/ui'
+import {Flex} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {NewDocumentButton} from '../NewDocumentButton'
 import {type NewDocumentOption} from '../types'
 
@@ -62,7 +63,7 @@ function NewDocumentButtonHarness() {
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
       <BoundaryElementProvider element={window.document.body}>
-        <Flex justify="center">
+        <Flex justifyContent="center">
           <NewDocumentButton canCreateDocument loading={false} options={OPTIONS} />
         </Flex>
       </BoundaryElementProvider>

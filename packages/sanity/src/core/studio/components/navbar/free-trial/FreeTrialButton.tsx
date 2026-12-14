@@ -1,8 +1,7 @@
 import {purple, yellow} from '@sanity/color'
 import {BoltIcon} from '@sanity/icons/Bolt'
-import {Card} from '@sanity/ui'
 import {type RefAttributes} from 'react'
-import {Icon} from 'ui5'
+import {Box, Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -24,7 +23,7 @@ const SvgFilledOutline = ({daysLeft, totalDays}: OutlineProps) => {
   const size = radius * 2 + strokeWidth
 
   return (
-    <Card>
+    <Box tone="default">
       <div className={centeredStroke}>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -53,7 +52,7 @@ const SvgFilledOutline = ({daysLeft, totalDays}: OutlineProps) => {
           />
         </svg>
       </div>
-    </Card>
+    </Box>
   )
 }
 
