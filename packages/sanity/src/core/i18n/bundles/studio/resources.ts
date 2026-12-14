@@ -512,6 +512,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Default text in shared loader text / spinner lockup */
   'common.loading': 'Loading',
 
+  /** The accessible label of the button that clears a text input */
+  'common.text-input.clear-button.aria-label': 'Clear',
+
   /** The description of the reconnecting toast, explaining why documents can't be edited */
   'common.reconnecting.toast.description':
     'Documents are read-only until the connection is restored.',
