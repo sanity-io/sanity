@@ -1,10 +1,10 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {useCallback} from 'react'
 import {describe, expect, it} from 'vitest'
 
 import {setupVirtualListEnv} from '../../../../../test/testUtils/setupVirtualListEnv'
+import {KitProvider} from '../../../../ui-kit'
 import {CommandList} from '../CommandList'
 
 const COMMAND_LIST_TEST_ID = 'command-list'
@@ -39,8 +39,7 @@ function TestComponent(props: TestComponentProps) {
   }, [])
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <KitProvider>
       <div style={{height: '400px', position: 'relative'}}>
         <CommandList
           activeItemDataAttr={CUSTOM_ACTIVE_ATTR}
@@ -58,7 +57,7 @@ function TestComponent(props: TestComponentProps) {
           testId={COMMAND_LIST_TEST_ID}
         />
       </div>
-    </ThemeProvider>
+    </KitProvider>
   )
 }
 

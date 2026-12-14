@@ -10,6 +10,6 @@ export const breadcrumbItem = css({maxWidth: '250px'})
  */
 export const breadcrumbSurface = css({
   '[data-ui="PressArea"]:hover > &': {
-    backgroundColor: 'var(--sui-background-low)',
+    backgroundColor: '{colors.bleed.default.hovered.bg}',
   },
 })

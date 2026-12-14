@@ -2,7 +2,6 @@ import {TZDate} from '@date-fns/tz'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {Select} from '@sanity/ui'
 import {format} from '@sanity/util/legacyDateFormat'
 import {addDays} from 'date-fns/addDays'
 import {addMonths} from 'date-fns/addMonths'
@@ -25,10 +24,10 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Text, Flex, Grid, Box, type PaddingProps} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {Box, Flex, Grid, type PaddingProps, Select, Text} from '../../../../../ui-kit'
 import useDialogTimeZone from '../../../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {TimeInput} from '../TimeInput'

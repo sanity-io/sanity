@@ -3,7 +3,7 @@ import {getTheme_v2} from '@sanity/ui/theme'
 import {css, styled} from 'styled-components'
 
 import {focusRingBorderStyle, focusRingStyle} from '../../components/withFocusRing/helpers'
-import {stringDiffContainerStyles} from '../common/diff/string/styles'
+import {stringDiffContainer} from '../common/diff/string/stringDiffContainer.css'
 
 export const Root = styled.div((props) => {
   const {color, input, radius} = getTheme_v2(props.theme)
@@ -61,7 +61,6 @@ export const ExpandedLayer = styled(Layer)`
   }
 `
 
-export const StringDiffContainer = styled.div`
+export const StringDiffContainer = styled.div.attrs({className: stringDiffContainer})`
   height: 100%;
-  ${stringDiffContainerStyles}
 `

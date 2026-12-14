@@ -5,11 +5,10 @@ import {
   isReference,
   isReferenceSchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Code, Text, Box, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Box, Card, Code, Text, VStack} from '../../../../ui-kit'
 import {isDev} from '../../../environment'
 import {useSchema} from '../../../hooks/useSchema'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

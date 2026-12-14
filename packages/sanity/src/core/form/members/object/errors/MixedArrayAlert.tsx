@@ -1,8 +1,8 @@
 import {type Path} from '@sanity/types'
 import isPlainObject from 'lodash-es/isPlainObject.js'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Flex, Text, VStack} from '../../../../../ui-kit'
 import {isDev} from '../../../../environment'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Alert} from '../../../components/Alert'

@@ -1,4 +1,3 @@
-import {TextInput, type TextInputProps} from '@sanity/ui'
 import {
   type ChangeEvent,
   type FocusEvent,
@@ -9,6 +8,8 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
+
+import {TextInput, type TextInputProps} from '../../../../ui-kit'
 
 /**
  * A TextInput that only emit onChange when it has to

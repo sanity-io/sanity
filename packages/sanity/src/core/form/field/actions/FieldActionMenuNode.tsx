@@ -1,7 +1,5 @@
-import {Text, Box} from 'ui5'
-
 import {MenuGroup, type MenuGroupProps} from '../../../../ui-components/menuGroup/MenuGroup'
-import {MenuDivider} from '../../../../ui-kit'
+import {Box, MenuDivider, Text} from '../../../../ui-kit'
 import {
   type DocumentFieldActionGroup,
   type DocumentFieldActionNode,

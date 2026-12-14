@@ -1,5 +1,4 @@
-import {TextInput} from '@sanity/ui'
-
+import {TextInput} from '../../../../../ui-kit'
 import {type StringInputProps} from '../../../types/inputProps'
 
 /**

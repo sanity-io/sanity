@@ -1,30 +1,25 @@
-import {Card, rem} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import {clsx} from 'clsx'
+import {type ComponentProps, type CSSProperties} from 'react'
 
-import {PREVIEW_SIZES} from '../constants'
+import {Box, Card, Flex} from '../../../../ui-kit'
+import {headerFlex, mediaCard, ratioVar, rootBox} from './BlockImagePreview.css'
 
-export const HeaderFlex = styled(Flex).attrs({alignItems: 'center'})`
-  height: ${rem(PREVIEW_SIZES.block.media.height)};
-  white-space: nowrap;
-  position: relative;
-  z-index: 1;
-`
+export function HeaderFlex(props: ComponentProps<typeof Flex>) {
+  return <Flex alignItems="center" {...props} className={clsx(headerFlex, props.className)} />
+}
 
-export const MediaCard = styled(Card)<{$ratio: number}>`
-  overflow: hidden;
-  position: relative;
-  padding-bottom: ${({$ratio}) => $ratio}%;
+export function MediaCard(props: ComponentProps<typeof Card> & {$ratio: number}) {
+  const {$ratio, className, style, ...rest} = props
 
-  & > span {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-  }
-`
+  return (
+    <Card
+      {...rest}
+      className={clsx(mediaCard, className)}
+      style={{...style, [ratioVar]: $ratio} as CSSProperties}
+    />
+  )
+}
 
-export const RootBox = styled(Box).attrs({overflow: 'hidden'})`
-  border-radius: ${({theme}) => theme.sanity.radius[1] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-`
+export function RootBox(props: ComponentProps<typeof Box>) {
+  return <Box overflow="hidden" {...props} className={clsx(rootBox, props.className)} />
+}

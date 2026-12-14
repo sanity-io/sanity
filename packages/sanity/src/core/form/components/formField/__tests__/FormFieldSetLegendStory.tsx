@@ -1,6 +1,5 @@
-import {VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {VStack} from '../../../../../ui-kit'
 import {FormFieldSetLegend} from '../FormFieldSetLegend'
 
 const fieldsetStyle = {border: 0, margin: 0, padding: 0, position: 'relative'} as const

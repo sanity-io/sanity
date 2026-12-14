@@ -1,7 +1,5 @@
-import {Card, type CardTone, Checkbox, Switch} from '@sanity/ui'
-import {Flex, Box} from 'ui5'
-
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {Box, Card, type CardTone, Checkbox, Flex, Switch} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {FormFieldBaseHeader} from '../components/formField/FormFieldBaseHeader'
 import {FormFieldHeaderText} from '../components/formField/FormFieldHeaderText'

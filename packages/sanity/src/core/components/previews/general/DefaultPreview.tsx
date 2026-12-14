@@ -1,15 +1,14 @@
-import {rem, Skeleton, TextSkeleton} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {Box, Flex, Skeleton, Text, TextSkeleton} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {LinearProgress} from '../../progress/LinearProgress'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
+import {root, subtitleSkeleton, titleSkeleton} from './DefaultPreview.css'
 
 /**
  * @hidden
@@ -37,20 +36,6 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const Root = styled(Flex)`
-  height: ${rem(PREVIEW_SIZES.default.media.height)};
-  box-sizing: content-box;
-`
-
-const TitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(160)};
-  width: 80%;
-`
-
-const SubtitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(120)};
-  width: 60%;
-`
 const SKELETON_DELAY = 300
 /**
  * @hidden
@@ -75,9 +60,9 @@ export function DefaultPreview(props: DefaultPreviewProps) {
     const showSubtitleSkeleton = subtitle === undefined || Boolean(subtitle)
 
     return (
-      <Root
+      <Flex
         alignItems="center"
-        className={styles?.placeholder}
+        className={clsx(root, styles?.placeholder)}
         data-testid="default-preview"
         padding={2}
         paddingLeft={media ? 2 : 3}
@@ -101,22 +86,36 @@ export function DefaultPreview(props: DefaultPreviewProps) {
             gap={2}
             flexDirection="column"
           >
-            <TitleSkeleton delay={SKELETON_DELAY} />
-            {showSubtitleSkeleton && <SubtitleSkeleton delay={SKELETON_DELAY} />}
+            <TextSkeleton
+              animated
+              className={titleSkeleton}
+              delay={SKELETON_DELAY}
+              radius={1}
+              size={1}
+            />
+            {showSubtitleSkeleton && (
+              <TextSkeleton
+                animated
+                className={subtitleSkeleton}
+                delay={SKELETON_DELAY}
+                radius={1}
+                size={1}
+              />
+            )}
           </Flex>
 
           <Box flexBasis="auto" flexGrow={0} flexShrink={0} padding={1}>
             {statusNode}
           </Box>
         </Flex>
-      </Root>
+      </Flex>
     )
   }
 
   return (
-    <Root
+    <Flex
       alignItems="center"
-      className={rootClassName}
+      className={clsx(root, rootClassName)}
       data-testid="default-preview"
       padding={2}
       paddingLeft={media ? 2 : 3}
@@ -184,6 +183,6 @@ export function DefaultPreview(props: DefaultPreviewProps) {
 
         {children && <div className={styles?.children}>{children}</div>}
       </Flex>
-    </Root>
+    </Flex>
   )
 }

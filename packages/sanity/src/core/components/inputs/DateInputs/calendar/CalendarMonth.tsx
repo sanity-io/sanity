@@ -1,7 +1,7 @@
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
-import {Text, Grid, Box} from 'ui5'
 
+import {Box, Grid, Text} from '../../../../../ui-kit'
 import {useCurrentLocale} from '../../../../i18n/hooks/useLocale'
 import {CalendarDay} from './CalendarDay'
 import {useWeeksOfMonth} from './utils'

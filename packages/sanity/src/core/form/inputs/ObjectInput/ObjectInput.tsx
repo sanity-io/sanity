@@ -1,9 +1,9 @@
 import {isKeySegment} from '@sanity/types'
+import {clsx} from 'clsx'
 import last from 'lodash-es/last.js'
 import {type FocusEvent, Fragment, memo, useCallback, useMemo, useRef} from 'react'
-import {styled} from 'styled-components'
-import {VStack} from 'ui5'
 
+import {Card, Grid, VStack} from '../../../../ui-kit'
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {FormRow} from '../../components/layout/FormRow'
 import {getGridTemplateColumns} from '../../components/layout/getGridTemplateColumns'
@@ -11,16 +11,13 @@ import {ObjectInputMembers} from '../../members/object/ObjectInputMembers'
 import {useRenderMembers} from '../../members/object/useRenderMembers'
 import {type ObjectInputProps} from '../../types/inputProps'
 import {FieldGroupTabs} from './fieldGroups/FieldGroupTabs'
-import {AlignedBottomGrid, FieldGroupTabsWrapper} from './ObjectInput.styled'
+import {
+  alignedBottomGrid,
+  fieldGroupTabsWrapper,
+  fieldGroupTabsWrapperNested,
+  rootStack,
+} from './ObjectInput.css'
 import {UnknownFields} from './UnknownFields'
-
-const RootStack = styled(VStack)`
-  /* Disable focus ring for the object block. We instead highlight the left border on the fieldset
-  for level > 0 to signal that you have focused on the object */
-  &:focus {
-    outline: none;
-  }
-`
 
 /**
  * @hidden
@@ -129,14 +126,18 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
   }
 
   return (
-    <RootStack
+    <VStack
+      className={rootStack}
       gap={6}
       tabIndex={isFocusable ? 0 : undefined}
       onFocus={handleFocus}
       ref={wrapperRef}
     >
       {groups.length > 0 ? (
-        <FieldGroupTabsWrapper $level={level} data-testid="field-groups">
+        <Card
+          className={clsx(fieldGroupTabsWrapper, level !== 0 && fieldGroupTabsWrapperNested)}
+          data-testid="field-groups"
+        >
           <FieldGroupTabs
             path={path}
             groups={groups}
@@ -145,7 +146,7 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
             // autofocus is taken care of either by focusPath or focusFirstDescendant in the parent component
             shouldAutoFocus={false}
           />
-        </FieldGroupTabsWrapper>
+        </Card>
       ) : null}
 
       <Fragment
@@ -154,18 +155,19 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
         key={selectedGroup?.name}
       >
         {columns ? (
-          <AlignedBottomGrid
+          <Grid
+            className={alignedBottomGrid}
             gridTemplateColumns={getGridTemplateColumns(columns)}
             gap={4}
             marginTop={1}
           >
             {renderObjectMembers()}
-          </AlignedBottomGrid>
+          </Grid>
         ) : (
           renderObjectMembers()
         )}
       </Fragment>
       {renderedUnknownFields}
-    </RootStack>
+    </VStack>
   )
 })

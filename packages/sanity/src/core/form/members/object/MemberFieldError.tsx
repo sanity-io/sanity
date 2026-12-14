@@ -1,6 +1,6 @@
 import {useCallback} from 'react'
-import {Box} from 'ui5'
 
+import {Box} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {InvalidValueInput} from '../../inputs/InvalidValueInput/InvalidValueInput'
 import {PatchEvent} from '../../patch/PatchEvent'

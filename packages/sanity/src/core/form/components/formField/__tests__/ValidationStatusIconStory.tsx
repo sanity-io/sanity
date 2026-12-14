@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {Flex, Text, VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Flex, Text, VStack} from '../../../../../ui-kit'
 import {StatusIcon} from '../ValidationStatusIcon'
 
 const STATUSES = ['error', 'warning', 'info'] as const
