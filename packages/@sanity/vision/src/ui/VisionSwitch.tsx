@@ -1,5 +1,5 @@
 import {Switch, type SwitchProps} from '@astryxdesign/core/Switch'
-import {useCallback} from 'react'
+import {type RefObject, useCallback} from 'react'
 
 /**
  * Astryx's `Switch`, with the test id on the checkbox itself: `Switch` puts the attributes it is
@@ -8,19 +8,19 @@ import {useCallback} from 'react'
  */
 export function VisionSwitch({
   testId,
-  onInputId,
+  inputRef,
   ...props
 }: Omit<SwitchProps, 'data-testid'> & {
   testId?: string
-  /** Called with the id of the checkbox, for a `<label htmlFor>` outside the switch. */
-  onInputId?: (id: string | undefined) => void
+  /** The checkbox itself, for text outside the switch that toggles it on click. */
+  inputRef?: RefObject<HTMLInputElement | null>
 }) {
   const setInput = useCallback(
     (input: HTMLInputElement | null) => {
       if (input && testId) input.dataset.testid = testId
-      onInputId?.(input?.id || undefined)
+      if (inputRef) inputRef.current = input
     },
-    [onInputId, testId],
+    [inputRef, testId],
   )
   return <Switch {...props} ref={setInput} />
 }
