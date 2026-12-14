@@ -24,8 +24,11 @@ export type TextWithToneProps = {
   dimmed?: boolean
   /** Uses the muted text colour of the surrounding card, and no tone. */
   muted?: boolean
-  /** The text size, as a theme text size index (0 to 4). */
-  size?: number
+  /**
+   * The text size, as a theme text size index (0 to 4). A list of sizes, one for each breakpoint,
+   * takes the last one.
+   */
+  size?: number | readonly (number | null | undefined)[]
   weight?: 'regular' | 'medium' | 'semibold' | 'bold'
   /** Truncates the text to this number of lines. */
   truncate?: boolean | number
@@ -64,7 +67,20 @@ const ALIGNMENTS = {left: 'start', center: 'center', right: 'end'} as const
 
 /** @internal */
 export function TextWithTone(props: TextWithToneProps & RefAttributes<HTMLDivElement>) {
-  const {ref, tone, dimmed, muted, size = 2, weight, truncate, align, children, ...rest} = props
+  const {
+    ref,
+    tone,
+    dimmed,
+    muted,
+    size: sizeProp = 2,
+    weight,
+    truncate,
+    align,
+    children,
+    ...rest
+  } = props
+  const size =
+    typeof sizeProp === 'number' ? sizeProp : (sizeProp.findLast((entry) => entry != null) ?? 2)
   const maxLines = typeof truncate === 'number' ? truncate : truncate ? 1 : undefined
   const toneStyle =
     !muted && tone in TONE_STYLES ? TONE_STYLES[tone as keyof typeof TONE_STYLES] : undefined

@@ -51,7 +51,7 @@ interface PopoverDialogProps {
   header?: ReactNode
   onClose: () => void
   referenceElement: PopoverProps['referenceElement']
-  width: PopoverContainerWidth | PopoverContainerWidth[]
+  width: PopoverContainerWidth | PopoverContainerWidth[] | undefined
   containerRef?: Dispatch<SetStateAction<HTMLDivElement | null>>
 }
 

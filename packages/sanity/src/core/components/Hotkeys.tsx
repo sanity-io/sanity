@@ -9,6 +9,14 @@ import {type ComponentProps, type HTMLProps, type RefAttributes} from 'react'
 export type HotkeysProps = {
   /** The names of the keys to render, in order. */
   keys?: string[]
+  /** Not used: the keycaps have their own size. Kept so callers that set it still compile. */
+  fontSize?: number
+  /** Not used: the keycaps have their own padding. */
+  padding?: number
+  /** Not used: the keycaps have their own radius. */
+  radius?: number
+  /** Not used: the keycaps have their own spacing. */
+  space?: number
   /**
    * Whether to make the keys platform-aware (eg `alt` to `option` on Apple devices).
    *
@@ -28,7 +36,15 @@ export type HotkeysProps = {
  * @returns React element
  * @public
  */
-export function Hotkeys({makePlatformAware = true, keys: hotKeys = [], ...props}: HotkeysProps) {
+export function Hotkeys({
+  makePlatformAware = true,
+  keys: hotKeys = [],
+  fontSize: _fontSize,
+  padding: _padding,
+  radius: _radius,
+  space: _space,
+  ...props
+}: HotkeysProps) {
   const keys = (makePlatformAware ? hotKeys.map(platformifyKey) : hotKeys).map(toKbdKey)
   return <Kbd {...(props as Omit<ComponentProps<typeof Kbd>, 'keys'>)} keys={keys.join('+')} />
 }
