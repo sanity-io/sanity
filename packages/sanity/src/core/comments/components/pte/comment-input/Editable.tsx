@@ -243,18 +243,19 @@ export function Editable(props: EditableProps) {
 
   return (
     <div ref={setRootElement}>
-      <Popover
-        {...stylex.props(styles.popover)}
-        arrow={false}
-        constrainSize
-        content={popoverContent}
-        disabled={!mentionsMenuOpen}
-        fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
-        open={mentionsMenuOpen}
-        placement="bottom"
-        ref={popoverRef}
-        referenceElement={cursorElement}
-      />
+      {mentionsMenuOpen && (
+        <Popover
+          {...stylex.props(styles.popover)}
+          arrow={false}
+          constrainSize
+          content={popoverContent}
+          fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
+          open
+          placement="bottom"
+          ref={popoverRef}
+          referenceElement={cursorElement}
+        />
+      )}
       <NodePlugin nodes={nodes} />
       <PortableTextEditable
         data-testid="comment-input-editable"
