@@ -4,5 +4,10 @@
  * Panda treats the CSS file that declares its layers as the generated CSS root, and
  * `removeCascadeLayers()` takes the layers out again, so the rules cascade unlayered like the
  * published `bundle.css`.
+ *
+ * The fonts are imported here, as the published `bundle.css` carries them: the Inter and IBM Plex
+ * Mono `@font-face` rules of the theme package, by relative path because this package does not
+ * depend on it. The `@layer` statement is the only rule that may precede an `@import`.
  */
 @layer reset, base, tokens, recipes, utilities;
+@import '../../eval-sanity-theme/generated/css/fonts.css';

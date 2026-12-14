@@ -11,7 +11,7 @@
  * Left out on purpose, as they need theme colours that a plain stylesheet cannot reference:
  * the `body` background (the studio's root `Card` paints it) and the `code` font family
  * (`KitProvider` and `Code` set it from `{fonts.mono}`). The Inter and IBM Plex Mono
- * `@font-face` rules come from `@repo/eval-sanity-theme/css/fonts.css`, not from here.
+ * `@font-face` rules come from `bundle.css` and `@repo/pandacss/panda.css`, not from here.
  */
 @layer kit.global {
   /* Default to border-box sizing */
