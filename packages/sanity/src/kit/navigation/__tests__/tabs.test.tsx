@@ -199,6 +199,19 @@ describe('Tab extras', () => {
   })
 })
 
+describe('Tab children', () => {
+  it('renders its children as the content, which name the tab', () => {
+    render(
+      <TabList aria-label="Children">
+        <Tab aria-controls="a" id="a" selected>
+          <span>Custom content</span>
+        </Tab>
+      </TabList>,
+    )
+    expect(screen.getByRole('tab', {name: 'Custom content'})).toBeInTheDocument()
+  })
+})
+
 describe('TabPanel', () => {
   it('is a tabpanel paired to its tab by id, hidden with the hidden prop', () => {
     render(<Example />)
