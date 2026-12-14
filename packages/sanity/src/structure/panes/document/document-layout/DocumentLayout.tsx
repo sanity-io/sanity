@@ -38,7 +38,7 @@ import {DocumentActionShortcuts} from '../keyboardShortcuts/DocumentActionShortc
 import {getMenuItems} from '../menuItems'
 import {useCompareVersionsDocuments} from '../useCompareVersionsDocuments'
 import {useDocumentPane} from '../useDocumentPane'
-import {changeConnectorRoot} from './DocumentLayout.css'
+import {changeConnectorRoot} from './DocumentLayout.styles'
 import {DocumentLayoutError} from './DocumentLayoutError'
 import {DocumentLayoutFooter} from './DocumentLayoutFooter'
 

@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
@@ -6,9 +7,9 @@ import {Box, Flex, PressArea} from 'ui5'
 
 import {
   BreadcrumbItemContent,
+  breadcrumbItemStyles,
   SeparatorItem,
 } from '../../core/form/components/breadcrumbs/DialogBreadcrumbs'
-import {breadcrumbItem} from '../../core/form/components/breadcrumbs/DialogBreadcrumbs.css'
 import {getDefaultVariant} from '../../core/perspective/getDefaultVariant'
 import {useDocumentPreviewValues} from '../../core/tasks/hooks/useDocumentPreviewValues'
 import {presentationLocaleNamespace} from '../i18n'
@@ -37,8 +38,9 @@ function MainDocumentCrumb(props: {
 
   return (
     <>
-      <Box className={breadcrumbItem} minWidth="0">
+      <Box {...stylex.props(breadcrumbItemStyles.item)} minWidth="0">
         <PressArea
+          {...stylex.props(breadcrumbItemStyles.press)}
           as={StateLink}
           state={linkState}
           data-testid="presentation-main-document-link"
@@ -85,7 +87,7 @@ export function DocumentBreadcrumb(props: {
         />
       )}
       <Box
-        className={breadcrumbItem}
+        {...stylex.props(breadcrumbItemStyles.item)}
         minWidth="0"
         aria-current="location"
         data-testid="presentation-document-breadcrumb-current"

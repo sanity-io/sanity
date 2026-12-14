@@ -36,7 +36,8 @@ interface Styleable {
   style?: CSSProperties
 }
 
-interface FocusRingProps {
+/** @internal */
+export interface FocusRingProps {
   $border?: boolean
   $radius?: number
 }
