@@ -84,6 +84,8 @@ const styles = stylex.create({
     fontFamily: primitives['--sanity-font-family-sans'],
     maxHeight: '100%',
     overflow: 'hidden',
+    // Absolutely positioned content, like a close button over an image, anchors to the card
+    position: 'relative',
     width: '100%',
   },
   cardHidden: {
