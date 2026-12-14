@@ -14,19 +14,15 @@ function canFocusSearchField(): boolean {
  * Ref callback for the search field of a navbar perspective menu: focuses the field when the menu
  * opens, so the user can type straight away.
  *
- * The menu focuses its selected item one animation frame after it mounts (`useMenuController`), so
- * the field waits two frames to take the focus after that.
+ * The field waits two frames to take the focus, after the popover has shown.
  *
  * Arrow keys typed in the field move into the list from its ends: ArrowDown to the first visible
  * row, ArrowUp to the last. Rows in a hidden section (a footer hidden while filtering) are skipped.
- * The menu keeps its active row as an index that only its own keys move, so the field steers it
- * with keys: Home, then ArrowDown once per row before the target. The menu updates its index
- * synchronously, so the sequence lands on the target, and the menu then focuses it.
  *
- * `@sanity/ui` keeps a menu mounted, hidden with `display: none`, after its first open, so the ref
- * callback does not run again when the menu reopens. An `IntersectionObserver` covers that: each
- * time the hidden field becomes visible again, it takes the focus the same way. A field that is
- * mounted while the menu is still closed cannot take the focus, because it is not rendered.
+ * A menu stays mounted, hidden, after its first open, so the ref callback does not run again when
+ * the menu reopens. An `IntersectionObserver` covers that: each time the hidden field becomes
+ * visible again, it takes the focus the same way. A field that is mounted while the menu is still
+ * closed cannot take the focus, because it is not rendered.
  */
 export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => (() => void) | void {
   return useCallback((element: HTMLInputElement | null) => {
@@ -47,12 +43,8 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
 
     focusAfterMenuSettles()
 
-    let forwarding = false
-    const forward = (key: string) => {
-      element.dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}))
-    }
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (forwarding || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
       if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
       event.preventDefault()
       event.stopPropagation()
@@ -60,7 +52,7 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
       const menu = element.closest('[data-ui="Menu"]')
       const rows = [
         ...(menu?.querySelectorAll<HTMLElement>(
-          '[data-ui="MenuItem"]:not([disabled]):not([data-disabled="true"])',
+          '[role="menuitem"]:not([disabled]):not([aria-disabled="true"])',
         ) ?? []),
       ]
       // A section the menu hides (a footer hidden while filtering), not a wrapper of the menu
@@ -73,18 +65,7 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
       // which rows show
       const visible = laidOut.length > 0 ? laidOut : unhidden
       const target = event.key === 'ArrowDown' ? visible[0] : visible[visible.length - 1]
-      if (!target) return
-      forwarding = true
-      forward('Home')
-      for (let step = rows.indexOf(target); step > 0; step--) forward('ArrowDown')
-      forwarding = false
-      // When the target already was the menu's active row, its index does not change and the menu
-      // does not move the focus: the field hands it over itself, once the menu has had its frame.
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          if (element.ownerDocument.activeElement === element) target.focus()
-        })
-      })
+      target?.focus()
     }
     element.addEventListener('keydown', handleKeyDown)
 
