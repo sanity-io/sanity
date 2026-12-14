@@ -1,7 +1,8 @@
 import {ToggleArrowRightIcon} from '@sanity/icons/ToggleArrowRight'
 import {type ReactNode, useCallback, useEffect, useState} from 'react'
-import {styled} from 'styled-components'
 import {Text, Flex, Box, type MarginProps, Icon, type TextProps} from 'ui5'
+
+import {header, headerButton, iconBox} from './Details.css'
 
 interface DetailsProps extends MarginProps {
   children?: ReactNode
@@ -10,40 +11,6 @@ interface DetailsProps extends MarginProps {
   title?: ReactNode
   tone?: TextProps['tone']
 }
-
-const HeaderButton = styled.button`
-  display: block;
-  -webkit-font-smoothing: inherit;
-  appearance: none;
-  font: inherit;
-  background: none;
-  width: 100%;
-  text-align: left;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  outline: none;
-`
-
-const ToggleArrow = styled(ToggleArrowRightIcon)<{$open: boolean}>`
-  transform: ${(props) => (props.$open ? 'rotate(90deg)' : 'none')};
-`
-
-const Header = styled(Flex)`
-  cursor: default;
-  line-height: 0;
-`
-
-const IconBox = styled(Flex)`
-  & > svg {
-    transform: rotate(0);
-    transition: transform 100ms;
-  }
-
-  &[data-open] > svg {
-    transform: rotate(90deg);
-  }
-`
 
 export function Details(props: DetailsProps) {
   const {children, open: openProp, icon, title = 'Details', tone, ...restProps} = props
@@ -56,18 +23,18 @@ export function Details(props: DetailsProps) {
 
   return (
     <Box {...restProps}>
-      <HeaderButton type="button" onClick={handleToggle}>
-        <Header>
+      <button className={headerButton} type="button" onClick={handleToggle}>
+        <Flex className={header}>
           <Flex alignItems="center">
-            <IconBox data-open={open ? '' : undefined}>
+            <Flex className={iconBox} data-open={open ? '' : undefined}>
               <Icon
                 size={1}
                 muted
-                icon={<ToggleArrow $open={open} />}
+                icon={ToggleArrowRightIcon}
                 tone={tone}
                 style={{margin: '-0.375rem'}}
               />
-            </IconBox>
+            </Flex>
             {icon && <Box marginLeft={1}>{icon}</Box>}
             <Box flexBasis="0%" flexGrow={1} marginLeft={1}>
               <Text truncate={1} size={1} weight="medium" as="div" trim={true} tone={tone}>
@@ -75,8 +42,8 @@ export function Details(props: DetailsProps) {
               </Text>
             </Box>
           </Flex>
-        </Header>
-      </HeaderButton>
+        </Flex>
+      </button>
 
       <Box hidden={!open} marginTop={3}>
         {children}

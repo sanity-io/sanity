@@ -1,5 +1,4 @@
-import {useBoundaryElement} from '@sanity/ui'
-
+import {useBoundaryElement} from '../../../ui-components/boundaryElement/useBoundaryElement'
 import {usePortalBoundary} from '../../components/portalBoundary/usePortalBoundary'
 import {AUTOCOMPLETE_POPOVER_BOUNDARY} from '../inputs/referenceAutocompletePopoverBoundary'
 

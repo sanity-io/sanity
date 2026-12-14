@@ -1,7 +1,6 @@
 import {type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
-import {Badge} from '@sanity/ui'
 import {memo, type ReactNode} from 'react'
-import {Text, Box, Flex, VStack, type TextProps} from 'ui5'
+import {Badge, Text, Box, Flex, VStack, type TextProps} from 'ui5'
 
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -83,9 +82,11 @@ export const FormFieldHeaderText = memo(function FormFieldHeaderText(
           <Flex alignItems="center" className={labelSuffix}>
             {deprecated && (
               <Box marginLeft={2}>
-                <Badge data-testid={`deprecated-badge-${title}`} tone="caution">
-                  {t('form.field.deprecated-label')}
-                </Badge>
+                <Badge
+                  data-testid={`deprecated-badge-${title}`}
+                  text={t('form.field.deprecated-label')}
+                  tone="caution"
+                />
               </Box>
             )}
 

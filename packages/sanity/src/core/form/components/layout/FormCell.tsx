@@ -1,15 +1,16 @@
-import {styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
 
+import {formCell} from './formGutter.css'
 import {type FormArea} from './FormRow'
 
-interface Props {
+interface Props extends ComponentProps<'div'> {
   $area: FormArea
 }
 
 /**
  * @internal
  */
-export const FormCell = styled.div<Props>`
-  grid-area: ${({$area}) => $area};
-  min-width: 0;
-`
+export function FormCell({$area, className, ...props}: Props) {
+  return <div {...props} className={clsx(formCell[$area], className)} />
+}

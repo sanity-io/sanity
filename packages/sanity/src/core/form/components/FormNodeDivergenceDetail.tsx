@@ -1,8 +1,10 @@
 import {type Path} from '@sanity/types'
-import {useClickOutsideEvent, LayerProvider, Portal} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {type ComponentType, type PropsWithChildren, Fragment, useEffect, useRef} from 'react'
 
+import {useClickOutsideEvent} from '../../../ui-components/hooks/useClickOutsideEvent'
+import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
+import {Portal} from '../../../ui-components/portal/Portal'
 import {DivergenceDetail} from '../../divergence/components/DivergenceDetail'
 import {type DivergenceNavigator, selectDivergence} from '../../divergence/divergenceNavigator'
 import {useWorkspace} from '../../studio/workspace'

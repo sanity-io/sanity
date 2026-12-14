@@ -1,6 +1,6 @@
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
-import {Card} from '@sanity/ui'
 import {memo, type PointerEvent, useCallback, useId, useMemo, useState} from 'react'
+import {Box} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
@@ -102,7 +102,7 @@ const RootFieldActionMenuNode = memo(function RootFieldActionMenuNode(props: {
   const {node, onOpen, onClose, open} = props
 
   if (node.type === 'divider') {
-    return <Card borderLeft flex="none" />
+    return <Box borderLeft flexGrow={0} flexShrink={0} />
   }
 
   if (node.type === 'action') {

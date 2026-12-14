@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {type ReactNode, useCallback, useEffect, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
+import {type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useState} from 'react'
 import {Flex, Box} from 'ui5'
 
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
@@ -10,128 +8,18 @@ import {type FormNodePresence} from '../../../presence/types'
 import {calcAvatarStackWidth} from '../../../presence/utils'
 import {FieldActionMenu} from '../../field/actions/FieldActionMenu'
 import {type FieldCommentsProps} from '../../types/fieldProps'
-
-const Root = styled(Flex)<{
-  $floatingCardWidth: number
-  $slotWidth: number
-  $floatingCardVisible: boolean
-}>(({theme, $floatingCardWidth, $slotWidth, $floatingCardVisible}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space} = theme.sanity
-  return css`
-    /* Prevent buttons from taking up extra vertical space */
-    line-height: 1;
-    width: 100%;
-    /* For floating actions menu */
-    position: relative;
-
-    [data-ui='PresenceBox'] {
-      position: absolute;
-      bottom: 0;
-      right: ${$slotWidth + $floatingCardWidth + space[1]}px;
-    }
-    @media (hover: hover) {
-      // If hover is supported, we hide the floating card by default, so only add space for it when it's visible.
-      [data-ui='PresenceBox'] {
-        position: absolute;
-        bottom: 0;
-        right: ${$slotWidth + ($floatingCardVisible ? $floatingCardWidth : 0) + space[1]}px;
-      }
-    }
-  `
-})
-
-const ContentBox = styled(Box)<{
-  $presenceMaxWidth: number
-}>(({theme, $presenceMaxWidth}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space} = theme.sanity
-  return css`
-    max-width: calc(100% - ${$presenceMaxWidth + space[1]}px);
-    min-width: 75%;
-  `
-})
-
-const SlotBox = styled(Box)<{
-  $right: number
-  $fieldActionsVisible: boolean
-}>(({theme, $right, $fieldActionsVisible}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space} = theme.sanity
-  const right = $fieldActionsVisible ? $right + space[1] : $right
-  return css`
-    position: absolute;
-    bottom: 0;
-    right: ${right}px;
-  `
-})
-
-const FieldActionsFloatingCard = styled(Card)`
-  align-items: center;
-  bottom: 0;
-  position: absolute;
-  right: 0;
-  transition: opacity 150ms ease;
-  line-height: 1;
-
-  @media (hover: hover) {
-    // If hover is supported, we hide the floating card by default
-    // and only show it when it has focus within or when the field is hovered or focused.
-    opacity: 0;
-    pointer-events: none;
-
-    [data-ui='FieldActionsFlex'] {
-      opacity: 0;
-    }
-
-    &[data-actions-visible='false']:not(:focus-within) {
-      // Remove the shadow when the field actions are not visible
-      box-shadow: none;
-
-      // Since the field actions always will be present in the DOM (to make them focusable) –
-      // they will always affect the width of the floating card, even when they are not visible.
-      // Therefore, we remove the background of the floating card when the field actions are not visible.
-      background: transparent;
-    }
-
-    // Remove the shadow when the field has comments but no actions
-    &[data-has-comments='true']:not([data-has-actions='true']) {
-      box-shadow: none;
-    }
-
-    // Show the floating card when it has focus within (ie when field actions are focused).
-    &:focus-within {
-      opacity: 1;
-      pointer-events: auto;
-      width: max-content;
-
-      [data-ui='FieldActionsFlex'] {
-        opacity: 1;
-        pointer-events: auto;
-        width: max-content;
-      }
-    }
-  }
-
-  &[data-visible='true'] {
-    opacity: 1;
-    pointer-events: auto;
-    width: max-content;
-  }
-
-  &[data-actions-visible='true'] {
-    [data-ui='FieldActionsFlex'] {
-      opacity: 1;
-      pointer-events: auto;
-      width: max-content;
-    }
-  }
-`
-
-const FieldActionsFlex = styled(Flex)`
-  gap: inherit;
-  transition: opacity 150ms ease;
-`
+import {
+  contentBox,
+  fieldActionsFlex,
+  fieldActionsFloatingCard,
+  floatingCardWidthVar,
+  hoverFloatingCardWidthVar,
+  presenceMaxWidthVar,
+  root,
+  slotBox,
+  slotRightVar,
+  slotWidthVar,
+} from './FormFieldBaseHeader.css'
 
 const MAX_AVATARS = 4
 
@@ -230,33 +118,45 @@ export function FormFieldBaseHeader(props: FormFieldBaseHeaderProps) {
     if (!slot) return null
 
     return (
-      <SlotBox
-        $fieldActionsVisible={Boolean(showFieldActions)}
-        $right={floatingCardWidth}
+      <Box
+        className={slotBox}
         ref={setSlotElement}
+        style={
+          {
+            [slotRightVar]: showFieldActions
+              ? `calc(${floatingCardWidth}px + var(--sui-space-1))`
+              : `${floatingCardWidth}px`,
+          } as CSSProperties
+        }
       >
         {slot}
-      </SlotBox>
+      </Box>
     )
   }, [floatingCardWidth, showFieldActions, slot])
 
   return (
-    <Root
+    <Flex
       alignItems="flex-end"
+      className={root}
       justifyContent="space-between"
-      $floatingCardVisible={shouldShowFloatingCard}
-      $floatingCardWidth={floatingCardWidth}
-      $slotWidth={slotWidth}
+      style={
+        {
+          [slotWidthVar]: `${slotWidth}px`,
+          [floatingCardWidthVar]: `${floatingCardWidth}px`,
+          [hoverFloatingCardWidthVar]: `${shouldShowFloatingCard ? floatingCardWidth : 0}px`,
+        } as CSSProperties
+      }
     >
-      <ContentBox
+      <Box
+        className={contentBox}
         data-ui="fieldHeaderContentBox"
         flexBasis="0%"
         flexGrow={1}
         paddingY={2}
-        $presenceMaxWidth={calcAvatarStackWidth(MAX_AVATARS)}
+        style={{[presenceMaxWidthVar]: `${calcAvatarStackWidth(MAX_AVATARS)}px`} as CSSProperties}
       >
         {content}
-      </ContentBox>
+      </Box>
 
       {presence && presence.length > 0 && (
         <Box data-ui="PresenceBox" flexBasis="auto" flexGrow={0} flexShrink={0}>
@@ -273,31 +173,32 @@ export function FormFieldBaseHeader(props: FormFieldBaseHeaderProps) {
 
       {(hasCommentsButtonOrActions || hasComments) && (
         <TooltipDelayGroupProvider>
-          <FieldActionsFloatingCard
+          <Flex
+            className={fieldActionsFloatingCard}
             data-actions-visible={showFieldActions ? 'true' : 'false'}
             data-has-actions={hasActions ? 'true' : 'false'}
             data-has-comments={hasComments ? 'true' : 'false'}
             data-visible={shouldShowFloatingCard ? 'true' : 'false'}
-            display="flex"
             onBlurCapture={handleBlurCapture}
             onFocusCapture={handleFocusCapture}
             ref={setFloatingCardElement}
-            sizing="border"
+            tone="default"
           >
             {hasActions && (
-              <FieldActionsFlex
+              <Flex
                 alignItems="center"
+                className={fieldActionsFlex}
                 data-ui="FieldActionsFlex"
                 data-testid={inputId ? `field-actions-menu-${inputId}` : `field-actions-menu`}
               >
                 <FieldActionMenu nodes={actions} onMenuOpenChange={setMenuOpen} />
-              </FieldActionsFlex>
+              </Flex>
             )}
 
             {commentButton}
-          </FieldActionsFloatingCard>
+          </Flex>
         </TooltipDelayGroupProvider>
       )}
-    </Root>
+    </Flex>
   )
 }

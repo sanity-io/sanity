@@ -1,12 +1,12 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
-import {Children, type ComponentProps, type ReactNode} from 'react'
-import {Text, Flex, Box, VStack, type TextProps, Icon, type IconProps} from 'ui5'
+import {type ReactNode} from 'react'
+import {Text, Flex, Box, VStack, type BoxProps, type TextProps, Icon, type IconProps} from 'ui5'
 
+import {toneProps} from '../../../ui-components/tones/tones'
 import {suffixBox} from './Alert.css'
 
-interface AlertProps extends Omit<ComponentProps<typeof Card>, 'title'> {
+interface AlertProps extends Omit<BoxProps, 'title' | 'tone'> {
   title: ReactNode
   status?: 'warning' | 'error'
   suffix?: ReactNode
@@ -21,9 +21,9 @@ export function Alert(props: AlertProps) {
   const {children, status = 'warning', suffix, title, ...rest} = props
 
   return (
-    <Card
+    <Box
       radius={2}
-      tone={STATUS_TONES[status]}
+      {...toneProps(STATUS_TONES[status])}
       {...rest}
       data-ui="Alert"
       data-testid={`alert-${status}`}
@@ -57,6 +57,6 @@ export function Alert(props: AlertProps) {
       </Flex>
 
       {suffix && <Box className={suffixBox}>{suffix}</Box>}
-    </Card>
+    </Box>
   )
 }

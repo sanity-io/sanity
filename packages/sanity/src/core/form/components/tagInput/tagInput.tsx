@@ -1,5 +1,4 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, isHTMLElement, rem, type Theme} from '@sanity/ui'
 import {
   type ChangeEvent,
   type FocusEvent,
@@ -13,146 +12,14 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {css, type CSSObject, styled} from 'styled-components'
 import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {isHTMLElement} from '../../../../ui-components/hooks/focus'
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
-import {focusRingBorderStyle, focusRingStyle} from './styles'
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const Root = styled(Card)((props: {theme: Theme}): CSSObject => {
-  const {theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {focusRing, input, radius} = theme.sanity
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const color = theme.sanity.color.input
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const space = rem(theme.sanity.space[1])
-
-  return {
-    'position': 'relative',
-    'borderRadius': `${radius[1]}px`,
-    'color': color.default.enabled.fg,
-    'boxShadow': focusRingBorderStyle({
-      color: color.default.enabled.border,
-      width: input.border.width,
-    }),
-
-    '& > .content': {
-      position: 'relative',
-      lineHeight: '0',
-      margin: `-${space} 0 0 -${space}`,
-    },
-
-    '& > .content > div': {
-      display: 'inline-block',
-      verticalAlign: 'top',
-      padding: `${space} 0 0 ${space}`,
-    },
-
-    // enabled
-    '&:not([data-read-only])': {
-      cursor: 'text',
-    },
-
-    // hovered
-    '@media(hover:hover):not([data-disabled]):not([data-read-only]):hover': {
-      borderColor: color.default.hovered.border,
-    },
-
-    // focused
-    '&:not([data-disabled]):not([data-read-only])[data-focused]': {
-      boxShadow: focusRingStyle({
-        border: {
-          color: color.default.enabled.border,
-          width: input.border.width,
-        },
-        focusRing,
-      }),
-    },
-
-    // disabled
-    '*:disabled + &': {
-      color: color.default.disabled.fg,
-      backgroundColor: color.default.disabled.bg,
-      boxShadow: focusRingBorderStyle({
-        color: color.default.disabled.border,
-        width: input.border.width,
-      }),
-    },
-  }
-})
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const Input = styled.input((props: {theme: Theme}): CSSObject => {
-  const {theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const font = theme.sanity.fonts.text
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const color = theme.sanity.color.input
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const p = theme.sanity.space[2]
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const size = theme.sanity.fonts.text.sizes[2]
-
-  return {
-    'appearance': 'none',
-    'background': 'none',
-    'border': 0,
-    'borderRadius': 0,
-    'outline': 'none',
-    'fontSize': rem(size.fontSize),
-    'lineHeight': `${size.lineHeight / size.fontSize}`,
-    'fontFamily': font.family,
-    'fontWeight': `${font.weights.regular}`,
-    'margin': 0,
-    'display': 'block',
-    'minWidth': '1px',
-    'maxWidth': '100%',
-    'boxSizing': 'border-box',
-    'paddingTop': rem(p - size.ascenderHeight),
-    'paddingRight': rem(p),
-    'paddingBottom': rem(p - size.descenderHeight),
-    'paddingLeft': rem(p),
-
-    // enabled
-    '&:not(:invalid):not(:disabled)': {
-      color: color.default.enabled.fg,
-    },
-
-    // disabled
-    '&:not(:invalid):disabled': {
-      color: color.default.disabled.fg,
-    },
-  }
-})
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const Placeholder = styled(Box)((props: {theme: Theme}) => {
-  const {theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const color = theme.sanity.color.input
-
-  return css`
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    pointer-events: none;
-
-    [data-ui='Text'] {
-      --card-fg-color: ${color.default.enabled.placeholder};
-      --sui-text-color: ${color.default.enabled.placeholder};
-    }
-  `
-})
-
-const TagBox = styled(Box)`
-  // This is needed to make textOverflow="ellipsis" work properly for the Text primitive
-  max-width: 100%;
-`
+import {input, placeholder, root} from './tagInput.css'
 
 export function TagInput(
   props: {
@@ -257,7 +124,8 @@ export function TagInput(
   }, [inputValue])
 
   return (
-    <Root
+    <Box
+      className={root}
       data-disabled={disabled ? '' : undefined}
       data-focused={focused ? '' : undefined}
       data-read-only={readOnly ? '' : undefined}
@@ -266,9 +134,10 @@ export function TagInput(
       overflow="auto"
       padding={1}
       ref={rootRef}
+      tone="default"
     >
       {enabled && (
-        <Placeholder hidden={Boolean(inputValue || value.length)} padding={3}>
+        <Box className={placeholder} hidden={Boolean(inputValue || value.length)} padding={3}>
           <Text truncate={1} as="div" trim={true}>
             {placeholderProp
               ? placeholderProp
@@ -277,12 +146,12 @@ export function TagInput(
                     typeof window !== 'undefined' && 'ontouchstart' in window ? 'touch' : undefined,
                 })}
           </Text>
-        </Placeholder>
+        </Box>
       )}
 
       <div className="content">
         {value.map((tag, tagIndex) => (
-          <TagBox key={`tag-${tagIndex}`}>
+          <Box key={`tag-${tagIndex}`}>
             <Tag
               enabled={enabled}
               index={tagIndex}
@@ -290,12 +159,13 @@ export function TagInput(
               onRemove={handleTagRemove}
               tag={tag}
             />
-          </TagBox>
+          </Box>
         ))}
 
         <div key="tag-input">
-          <Input
+          <input
             {...restProps}
+            className={input}
             disabled={!enabled}
             onBlur={handleInputBlur}
             onChange={handleInputChange}
@@ -307,7 +177,7 @@ export function TagInput(
           />
         </div>
       </div>
-    </Root>
+    </Box>
   )
 }
 
@@ -325,7 +195,7 @@ function Tag(props: {
   }, [index, onRemove])
 
   return (
-    <Card data-ui="Tag" radius={2} tone="transparent">
+    <Box data-ui="Tag" radius={2} {...toneProps('transparent')}>
       <Flex alignItems="center" gap={1}>
         <Box
           flexBasis="0%"
@@ -347,6 +217,6 @@ function Tag(props: {
           />
         )}
       </Flex>
-    </Card>
+    </Box>
   )
 }

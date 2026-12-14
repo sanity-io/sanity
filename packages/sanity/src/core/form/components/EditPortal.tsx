@@ -1,7 +1,8 @@
-import {BoundaryElementProvider, type ResponsiveWidthProps} from '@sanity/ui'
 import {type DragEvent, type ReactNode, useRef, useState} from 'react'
 import {Box} from 'ui5'
 
+import {BoundaryElementProvider} from '../../../ui-components/boundaryElement/BoundaryElementProvider'
+import {type ContainerWidth} from '../../../ui-components/dialog/containerWidth'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {PopoverDialog} from '../../components/popoverDialog/PopoverDialog'
 import {PresenceOverlay} from '../../presence/overlay/PresenceOverlay'
@@ -12,7 +13,7 @@ const PRESENCE_MARGINS: [number, number, number, number] = [0, 0, 1, 0]
 interface SharedProps {
   children?: ReactNode
   header: string
-  width: ResponsiveWidthProps['width']
+  width: ContainerWidth
 }
 export interface DialogProps extends SharedProps {
   type: 'dialog'
