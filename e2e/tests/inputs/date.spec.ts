@@ -1,5 +1,6 @@
 import {expect} from '@playwright/test'
 
+import {selectOptionByName} from '../../helpers/selectOption'
 import {test} from '../../studio-test'
 
 test(`date input shows validation on selecting date from datepicker`, async ({
@@ -13,7 +14,7 @@ test(`date input shows validation on selecting date from datepicker`, async ({
   await page.getByTestId('field-requiredDate').getByTestId('select-date-button').click()
   await page.getByTestId('date-input-dialog').getByTestId('date-input').fill('2023')
   await page.getByTestId('date-input-dialog').getByTestId('date-input').press('Enter')
-  await page.getByTestId('date-input-dialog').getByRole('combobox').selectOption('0')
+  await selectOptionByName(page.getByTestId('date-input-dialog').getByRole('combobox'), 'January')
   await page.getByLabel('Sun Jan 01 2023').click()
 
   await expect(
