@@ -285,6 +285,7 @@
     "@chromatic-com/vitest": "^1.1.0",
     "@pandacss/dev": "catalog:",
     "@pandacss/vite": "catalog:",
+    "@repo/eval-sanity-theme": "workspace:*",
     "@repo/package.bundle": "workspace:*",
     "@repo/pandacss": "workspace:*",
     "@repo/test-config": "workspace:*",

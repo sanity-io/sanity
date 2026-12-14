@@ -8,6 +8,10 @@ export {
   type AssetLimitUpsellContextValue,
 } from '../_singletons/context/AssetLimitContext'
 export {BaseVariantComparisonContext} from '../_singletons/context/BaseVariantComparisonContext'
+export {
+  BoundaryElementContext,
+  type BoundaryElementContextValue,
+} from '../_singletons/context/BoundaryElementContext'
 export {CalendarContext} from '../_singletons/context/CalendarContext'
 export {
   ChangeIndicatorTrackerContextGetSnapshot,
@@ -96,6 +100,7 @@ export {
   LiveUserApplicationContext,
   type LiveUserApplicationContextValue,
 } from '../_singletons/context/LiveUserApplicationContext'
+export {LayerContext, type LayerContextValue} from '../_singletons/context/LayerContext'
 export {LocaleContext, type LocaleContextValue} from '../_singletons/context/LocaleContext'
 export {
   type LoggedOutReason,
@@ -125,6 +130,7 @@ export {
 } from '../_singletons/context/PortableTextMemberItemElementRefsContext'
 export {PortableTextMemberItemsContext} from '../_singletons/context/PortableTextMemberItemsContext'
 export {PortableTextMemberSchemaTypesContext} from '../_singletons/context/PortableTextMemberSchemaTypesContext'
+export {PortalContext, type PortalContextValue} from '../_singletons/context/PortalContext'
 export {PresenceContext} from '../_singletons/context/PresenceContext'
 export {
   PresenceTrackerContextGetSnapshot,

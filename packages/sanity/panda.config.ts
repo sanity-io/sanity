@@ -1,5 +1,7 @@
 import {defineConfig, type Config} from '@pandacss/dev'
 
+import {cardVarsGlobalCss} from './src/ui-components/tones/cardVars'
+
 // The static styles of the studio: `css()` calls in the `.css.ts` modules next to the
 // components, extracted at build time (`panda` in tsdown.config.ts) and shipped as
 // `sanity/bundle.css`. This is the only Panda project in the repository: the dev studios, Storybook
@@ -28,6 +30,8 @@ export default defineConfig({
   strictPropertyValues: true,
   // Lets a studio verify that the static stylesheet loaded, e.g. with auto-updates
   globalCss: {
+    // The v4 `--card-*` variables and the `primary`/`transparent` tones, on the shared Sanity theme
+    ...cardVarsGlobalCss,
     '#sanity': {'--static-css-file-loaded-studio': 'true'},
     // A color scheme change (`startColorSchemeTransition`) crossfades the whole page, with clicks
     // going through to the page underneath rather than the transition's overlay
