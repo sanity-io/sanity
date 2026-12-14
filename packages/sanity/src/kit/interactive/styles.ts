@@ -48,6 +48,9 @@ export const shared = stylex.create({
     '--card-focus-ring-color': semantic['--sanity-color-focus-ring'],
     '--card-code-bg-color': semantic['--sanity-color-surface-default-code-bg'],
     '--card-code-fg-color': semantic['--sanity-color-surface-default-code-fg'],
+    '--card-kbd-bg-color': semantic['--sanity-color-surface-default-kbd-bg'],
+    '--card-kbd-fg-color': semantic['--sanity-color-surface-default-kbd-fg'],
+    '--card-kbd-border-color': semantic['--sanity-color-surface-default-kbd-border'],
   },
   popupSurface: {
     backgroundColor: semantic['--sanity-color-surface-default-bg'],

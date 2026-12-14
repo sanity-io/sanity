@@ -1,5 +1,7 @@
 export {
   Autocomplete,
+  type AutocompleteOpenButtonProps,
+  type AutocompletePopupProps,
   type AutocompleteProps,
   type BaseAutocompleteOption,
 } from './inputs/Autocomplete'

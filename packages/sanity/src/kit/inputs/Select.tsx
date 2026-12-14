@@ -21,9 +21,12 @@ import {
   isValidElement,
   type ReactElement,
   type ReactNode,
+  useMemo,
+  useRef,
+  useState,
 } from 'react'
 
-import {createChangeEvent, stateStyles} from '../interactive/helpers'
+import {emitChange, mergeRefs, stateStyles, useCustomValidity} from '../interactive/helpers'
 import {
   fontSizeStyles,
   gapStyles,
@@ -138,19 +141,21 @@ export interface SelectProps extends Omit<
 > {
   /** StyleX styles from the caller, applied last. */
   xstyle?: stylex.StyleXStyles
+  autoComplete?: string
   children?: ReactNode
   customValidity?: string
-  defaultValue?: string
+  defaultValue?: string | number
   disabled?: boolean
   fontSize?: Responsive<number>
   gap?: Responsive<number>
   name?: string
+  /** `currentTarget` is the hidden native `<select>`, so `.value` and `.name` read as in v4. */
   onChange?: (event: ChangeEvent<HTMLSelectElement>) => void
   padding?: Responsive<number>
   radius?: Responsive<Radius>
   readOnly?: boolean
   required?: boolean
-  value?: string
+  value?: string | number
 }
 
 interface SelectOption {
@@ -225,26 +230,49 @@ function renderItem(option: SelectOption, groupDisabled?: boolean) {
   )
 }
 
+function noop() {}
+
+function flatOptions(entries: SelectEntry[]): SelectOption[] {
+  return entries.flatMap((entry) =>
+    'type' in entry
+      ? entry.items.map((item) => ({...item, disabled: item.disabled || entry.disabled}))
+      : [entry],
+  )
+}
+
+function renderNativeOption(option: SelectOption) {
+  return (
+    <option disabled={option.disabled} key={option.value} value={option.value}>
+      {option.label}
+    </option>
+  )
+}
+
 /**
  * Same props as v4's `Select`: give it `<option>` and `<optgroup>` children and an `onChange` that
- * reads `event.currentTarget.value`. It renders the UI SDK `Select` (a button and a popup list), so
- * `ref` is the trigger button, and the `ChangeEvent` is shaped like the native one rather than
- * dispatched.
+ * reads `event.currentTarget.value`. The UI SDK `Select` (a button and a popup list) is what people
+ * see, and a hidden native `<select>` with the same options is what forms see, so, as natively, the
+ * first option is the value until another is chosen, it submits under `name`, `required` and
+ * `customValidity` set its validity, and `currentTarget` of `onChange` is that `<select>`. `ref` is
+ * the trigger button. `value` and `defaultValue` take numbers, as `<option value={1}>` does.
  */
 export function Select(props: SelectProps) {
   const {
+    autoComplete,
     children,
     className,
     customValidity,
     defaultValue,
     disabled,
     fontSize = 2,
+    form,
     gap = 3,
     name,
     onChange,
     padding = 3,
     radius = 2,
     readOnly,
+    ref,
     required,
     style,
     value,
@@ -252,7 +280,36 @@ export function Select(props: SelectProps) {
     ...triggerProps
   } = props
 
+  const nativeRef = useRef<HTMLSelectElement | null>(null)
+  const triggerRef = useRef<HTMLButtonElement | null>(null)
+  const mergedRef = useMemo(() => mergeRefs(ref, triggerRef), [ref])
+  const [chosen, setChosen] = useState<string | undefined>()
+
   const entries = parseOptions(children)
+  const options = flatOptions(entries)
+  const wanted =
+    value !== undefined
+      ? String(value)
+      : (chosen ?? (defaultValue === undefined ? undefined : String(defaultValue)))
+  const current =
+    options.find((option) => option.value === wanted) ??
+    options.find((option) => !option.disabled) ??
+    options[0]
+  const currentValue = current?.value ?? null
+
+  useCustomValidity(() => nativeRef.current, customValidity)
+  const nativeCallbackRef = useMemo(
+    () => (node: HTMLSelectElement | null) => {
+      nativeRef.current = node
+      const element = node?.form
+      if (!element) return undefined
+      const reset = () => setChosen(undefined)
+      element.addEventListener('reset', reset)
+      return () => element.removeEventListener('reset', reset)
+    },
+    [],
+  )
+
   const items: UiSelectProps['items'] = entries.map((entry) =>
     'type' in entry
       ? {
@@ -288,22 +345,23 @@ export function Select(props: SelectProps) {
   return (
     <UiSelect
       disabled={disabled}
-      defaultValue={defaultValue}
       items={items}
-      name={name}
       onValueChange={(next, details) => {
         if (typeof next !== 'string') return
-        onChange?.(createChangeEvent<HTMLSelectElement>({name, value: next}, details.event))
+        if (value === undefined) setChosen(next)
+        const element = nativeRef.current
+        if (element) emitChange(element, {value: next}, details.event, onChange)
       }}
       readOnly={readOnly}
-      required={required}
-      value={value}
+      value={currentValue}
     >
       <SelectTrigger
         {...triggerProps}
         {...triggerStyles}
         aria-invalid={invalid || undefined}
+        aria-required={required || undefined}
         data-ui="Select"
+        ref={mergedRef}
       >
         <SelectValue {...sx(styles.value)} />
         <span {...sx(styles.chevron)}>
@@ -324,6 +382,30 @@ export function Select(props: SelectProps) {
           ),
         )}
       </SelectContent>
+      <select
+        {...sx(shared.hidden)}
+        aria-hidden="true"
+        autoComplete={autoComplete}
+        disabled={disabled}
+        form={form}
+        name={name}
+        onChange={noop}
+        onInvalid={() => triggerRef.current?.focus()}
+        ref={nativeCallbackRef}
+        required={required}
+        tabIndex={-1}
+        value={currentValue ?? ''}
+      >
+        {entries.map((entry, index) =>
+          'type' in entry ? (
+            <optgroup disabled={entry.disabled} key={`${entry.label}-${index}`} label={entry.label}>
+              {entry.items.map(renderNativeOption)}
+            </optgroup>
+          ) : (
+            renderNativeOption(entry)
+          ),
+        )}
+      </select>
     </UiSelect>
   )
 }

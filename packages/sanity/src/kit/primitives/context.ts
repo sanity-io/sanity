@@ -25,3 +25,11 @@ export function toStateTone(tone: CardTone | StateTone, inherited: StateTone): S
   if (tone === 'transparent') return 'default'
   return tone
 }
+
+/** What a `Tab` reports to its `TabList`: it is `selected`, wherever in the list's tree it renders. */
+export interface TabSelectionValue {
+  /** Marks the tab `id` as selected until the returned function is called. */
+  select: (id: string) => () => void
+}
+
+export const TabSelectionContext = createContext<TabSelectionValue | null>(null)

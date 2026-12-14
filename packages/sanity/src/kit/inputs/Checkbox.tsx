@@ -1,9 +1,23 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {Checkbox as UiCheckbox, CheckboxIndicator} from '@ui-sdk/react/checkbox'
-import {type ChangeEvent, type ComponentProps, type ComponentPropsWithRef} from 'react'
+import {
+  type ChangeEvent,
+  type ComponentProps,
+  type ComponentPropsWithRef,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
-import {createChangeEvent, stateStyles} from '../interactive/helpers'
+import {
+  emitChange,
+  hiddenInputOf,
+  mergeRefs,
+  stateStyles,
+  useCustomValidity,
+} from '../interactive/helpers'
 import {shared} from '../interactive/styles'
 
 const INDETERMINATE = 'indeterminate'
@@ -107,38 +121,58 @@ function IndeterminateIcon() {
 
 /**
  * Same props as v4's `Checkbox`, on the UI SDK `Checkbox`. It renders a button with a hidden native
- * input beside it, so `ref` is the button, and `onChange` gets a `ChangeEvent`-shaped object whose
- * `currentTarget` has the new `checked`, `name` and `value`.
+ * input beside it, so `ref` is the button. `onChange` gets a `ChangeEvent` whose `currentTarget` is
+ * that hidden input holding the new `checked`, with its `name` and `value`.
+ *
+ * `checked` is always the prop (or the state of an uncontrolled checkbox), whatever `indeterminate`
+ * is: a mixed checkbox looks mixed, and a click emits the toggled value of `checked`. It stays mixed
+ * until the caller clears `indeterminate`, as in v4.
  */
 export function Checkbox(props: CheckboxProps) {
   const {
-    checked,
+    checked: checkedProp,
     className,
     customValidity,
     defaultChecked,
     indeterminate,
     onChange,
+    ref,
     style,
     xstyle,
     ...rest
   } = props
   const invalid = Boolean(customValidity)
+  const buttonRef = useRef<HTMLButtonElement | null>(null)
+  const [uncontrolled, setUncontrolled] = useState(defaultChecked ?? false)
+  const checked = checkedProp ?? uncontrolled
+
+  const mergedRef = useMemo(() => mergeRefs(ref, buttonRef), [ref])
+
+  useCustomValidity(() => hiddenInputOf(buttonRef.current), customValidity)
+  useEffect(() => {
+    const input = hiddenInputOf(buttonRef.current)
+    if (!input) return
+    input.checked = checked
+    input.indeterminate = Boolean(indeterminate)
+  })
 
   const handleCheckedChange: NonNullable<ComponentProps<typeof UiCheckbox>['onCheckedChange']> = (
-    nextChecked,
+    _next,
     details,
   ) => {
-    onChange?.(
-      createChangeEvent(
-        {
-          checked: nextChecked === true,
-          indeterminate: nextChecked === 'indeterminate',
-          name: props.name,
-          type: 'checkbox',
-          value: props.value ?? 'on',
-        },
-        details.event,
-      ),
+    const next = !checked
+    if (details.reason !== 'press') {
+      if (checkedProp === undefined) setUncontrolled(defaultChecked ?? false)
+      return
+    }
+    if (checkedProp === undefined) setUncontrolled(next)
+    const input = hiddenInputOf(buttonRef.current)
+    if (!input) return
+    emitChange(
+      input,
+      {checked: next, indeterminate: Boolean(indeterminate)},
+      details.event,
+      onChange,
     )
   }
 
@@ -163,8 +197,8 @@ export function Checkbox(props: CheckboxProps) {
       aria-invalid={invalid || undefined}
       checked={indeterminate ? INDETERMINATE : checked}
       data-ui="Checkbox"
-      defaultChecked={defaultChecked}
       onCheckedChange={handleCheckedChange}
+      ref={mergedRef}
     >
       <CheckboxIndicator {...stateStyles(() => styles.indicator)}>
         {indeterminate ? <IndeterminateIcon /> : <CheckIcon />}

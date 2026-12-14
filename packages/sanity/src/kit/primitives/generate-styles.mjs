@@ -138,6 +138,23 @@ channel({
   keys: ['100%', '50%', 'auto', 'fit-content', 'min-content', 'max-content'],
   value: literal(),
 })
+const containerToken = (k) => `primitives['--sanity-container-${k}']`
+const VIEWPORT_CAP = 'calc(100vw - 16px)'
+// A popup is as wide as its content up to the container width of its `width` step, and never wider
+// than the viewport
+channel({
+  name: 'popupMaxWidth',
+  css: 'maxWidth',
+  keys: [...range(0, 5), 'auto'],
+  value: (k) =>
+    k === 'auto' ? q(VIEWPORT_CAP) : `\`min(\${${containerToken(k)}}, ${VIEWPORT_CAP})\``,
+})
+channel({
+  name: 'containerWidth',
+  css: 'width',
+  keys: [...range(0, 5), 'auto'],
+  value: (k) => (k === 'auto' ? q('auto') : containerToken(k)),
+})
 channel({name: 'minWidth', css: 'minWidth', keys: ['0', '100%'], value: literal()})
 channel({name: 'maxWidth', css: 'maxWidth', keys: ['100%', 'none'], value: literal()})
 channel({
@@ -383,6 +400,63 @@ for (const state of ['selected', 'pressed', 'disabled']) {
 ${STATE_TONES.map((tone) => block(tone, stateVars(tone, state))).join('\n')}
 })`)
 }
+
+tonesParts.push(`export const surfaceTone = stylex.create({
+${TONES.map((tone) =>
+  block(tone, [
+    ...cardVars(tone),
+    ['backgroundColor', sem(`color-surface-${tone}-bg`)],
+    ['color', sem(`color-surface-${tone}-fg`)],
+  ]),
+).join('\n')}
+})`)
+
+const bleedToken = (tone, state, part) => sem(`color-bleed-${tone}-${state}-${part}`)
+
+tonesParts.push(`export const bleedItem = stylex.create({
+${STATE_TONES.map((tone) =>
+  block(tone, [
+    ['--item-icon-color', bleedToken(tone, 'enabled', 'icon')],
+    [
+      'backgroundColor',
+      `{default: ${bleedToken(tone, 'enabled', 'bg')}, ':hover': ${bleedToken(tone, 'hovered', 'bg')}, ':active': ${bleedToken(tone, 'pressed', 'bg')}}`,
+    ],
+    [
+      'color',
+      `{default: ${bleedToken(tone, 'enabled', 'fg')}, ':hover': ${bleedToken(tone, 'hovered', 'fg')}, ':active': ${bleedToken(tone, 'pressed', 'fg')}, ':disabled': ${bleedToken(tone, 'disabled', 'fg')}}`,
+    ],
+  ]),
+).join('\n')}
+})`)
+
+tonesParts.push(`export const bleedSelected = stylex.create({
+${STATE_TONES.map((tone) =>
+  block(tone, [
+    ['--item-icon-color', bleedToken(tone, 'selected', 'icon')],
+    ['backgroundColor', bleedToken(tone, 'selected', 'bg')],
+    ['color', bleedToken(tone, 'selected', 'fg')],
+  ]),
+).join('\n')}
+})`)
+
+tonesParts.push(`export const bleedHighlighted = stylex.create({
+${STATE_TONES.map((tone) =>
+  block(tone, [
+    ['backgroundColor', bleedToken(tone, 'hovered', 'bg')],
+    ['color', bleedToken(tone, 'hovered', 'fg')],
+  ]),
+).join('\n')}
+})`)
+
+tonesParts.push(`export const bleedDisabled = stylex.create({
+${STATE_TONES.map((tone) =>
+  block(tone, [
+    ['--item-icon-color', bleedToken(tone, 'disabled', 'icon')],
+    ['backgroundColor', q('transparent')],
+    ['color', bleedToken(tone, 'disabled', 'fg')],
+  ]),
+).join('\n')}
+})`)
 
 const buttonKey = (mode, tone) => `${mode}_${tone}`
 const buttonCombos = MODES.flatMap((mode) => STATE_TONES.map((tone) => [mode, tone]))

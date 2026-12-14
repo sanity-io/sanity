@@ -1,8 +1,9 @@
 import * as stylex from '@stylexjs/stylex'
 import {Tabs, TabsList} from '@ui-sdk/react/tabs'
-import {Children, type HTMLProps, isValidElement, type ReactNode} from 'react'
+import {type HTMLProps, type ReactNode, use, useCallback, useMemo, useState} from 'react'
 
 import {gapStyles, type Responsive} from '../interactive/responsive'
+import {TabSelectionContext, type TabSelectionValue} from '../primitives/context'
 import {sx} from '../sx'
 
 const MANUAL = 'manual'
@@ -26,36 +27,35 @@ export interface TabListProps extends Omit<HTMLProps<HTMLDivElement>, 'as' | 'he
   gap?: Responsive<number>
 }
 
-function selectedTabId(children: ReactNode): string | null {
-  for (const child of Children.toArray(children)) {
-    if (isValidElement<{id?: string; selected?: boolean}>(child) && child.props.selected) {
-      return child.props.id ?? null
-    }
-  }
-  return null
-}
-
 /**
- * Same props as v4's `TabList`: the `Tab` children say which one is `selected`, and a click or
- * Enter on a tab runs its `onClick`. The tabs, not the list, own the selection, so the UI SDK
- * tabs never change it themselves. Arrow keys move focus only, as in v4.
+ * Same props as v4's `TabList`: the `Tab`s say which one is `selected`, and a click or Enter on a
+ * tab runs its `onClick`. The tabs, not the list, own the selection, so the UI SDK tabs never
+ * change it themselves. Arrow keys move focus only, as in v4. A `Tab` reports itself when it
+ * mounts or changes, so it can sit in a Fragment or inside another component, not only be a direct
+ * child. With several `selected`, the first to report wins.
  */
 export function TabList(props: TabListProps) {
   const {children, className, gap = 1, style, xstyle, ...rest} = props
+  const [selection, setSelection] = useState<readonly string[]>([])
+  const select = useCallback((id: string) => {
+    setSelection((current) => (current.includes(id) ? current : [...current, id]))
+    return () => setSelection((current) => current.filter((candidate) => candidate !== id))
+  }, [])
+  const context = useMemo<TabSelectionValue>(() => ({select}), [select])
 
   return (
     <Tabs
       {...sx(styles.root)}
       activation={MANUAL}
       onValueChange={(_value, details) => details.cancel()}
-      value={selectedTabId(children)}
+      value={selection[0] ?? null}
     >
       <TabsList
         {...rest}
         {...sx([styles.list, gapStyles(gap), xstyle], className, style)}
         data-ui="TabList"
       >
-        {children}
+        <TabSelectionContext value={context}>{children}</TabSelectionContext>
       </TabsList>
     </Tabs>
   )

@@ -1,3 +1,4 @@
+import {Portal as LegacyPortal} from '@sanity/ui'
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
@@ -129,6 +130,41 @@ describe('Tooltip', () => {
   })
 })
 
+describe('Layer registration', () => {
+  function Probe() {
+    const {isTopLayer} = useLayer()
+    return <p>{isTopLayer ? 'parent is top' : 'parent is covered'}</p>
+  }
+
+  it('a tooltip that was never opened does not cover its parent layer', async () => {
+    render(
+      <Layer>
+        <Probe />
+        <Tooltip content="Tip" delay={0}>
+          <button type="button">Hover me</button>
+        </Tooltip>
+      </Layer>,
+    )
+    expect(screen.getByText('parent is top')).toBeInTheDocument()
+
+    await userEvent.hover(screen.getByRole('button', {name: 'Hover me'}))
+    expect(await screen.findByText('parent is covered')).toBeInTheDocument()
+
+    await userEvent.keyboard('{Escape}')
+    expect(await screen.findByText('parent is top')).toBeInTheDocument()
+  })
+
+  it('a closed Layer does not register with its parent', () => {
+    render(
+      <Layer>
+        <Probe />
+        <Layer open={false}>closed</Layer>
+      </Layer>,
+    )
+    expect(screen.getByText('parent is top')).toBeInTheDocument()
+  })
+})
+
 describe('Dialog', () => {
   it('renders the header, body and footer and names itself from the header', () => {
     render(
@@ -170,6 +206,22 @@ describe('Dialog', () => {
     expect(
       screen.queryByRole('button', {hidden: true, name: 'Close dialog'}),
     ).not.toBeInTheDocument()
+  })
+
+  it('renders portals inside itself, kit and @sanity/ui v4, so they stay in the top layer', () => {
+    render(
+      <Dialog header="Title" id="dialog">
+        <Portal>
+          <p>Kit portal</p>
+        </Portal>
+        <LegacyPortal>
+          <p>Legacy portal</p>
+        </LegacyPortal>
+      </Dialog>,
+    )
+    const dialog = screen.getByRole('dialog', {hidden: true})
+    expect(dialog).toContainElement(screen.getByText('Kit portal'))
+    expect(dialog).toContainElement(screen.getByText('Legacy portal'))
   })
 
   it('passes the content ref the scrolling body', () => {

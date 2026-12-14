@@ -1,8 +1,9 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {Textarea} from '@ui-sdk/react/textarea'
-import {type ComponentPropsWithRef} from 'react'
+import {type ComponentPropsWithRef, useMemo, useRef} from 'react'
 
+import {mergeRefs, useCustomValidity} from '../interactive/helpers'
 import {
   fontSizeStyles,
   paddingStyles,
@@ -106,6 +107,7 @@ export function TextArea(props: TextAreaProps) {
     padding = 3,
     radius = 2,
     readOnly,
+    ref,
     style,
     value,
     weight = 'regular',
@@ -113,6 +115,9 @@ export function TextArea(props: TextAreaProps) {
     ...textareaProps
   } = props
   const invalid = Boolean(customValidity)
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null)
+  const mergedRef = useMemo(() => mergeRefs(ref, textareaRef), [ref])
+  useCustomValidity(() => textareaRef.current, customValidity)
 
   return (
     <Textarea
@@ -139,6 +144,7 @@ export function TextArea(props: TextAreaProps) {
       defaultValue={defaultValue === undefined ? undefined : String(defaultValue)}
       disabled={disabled}
       readOnly={readOnly}
+      ref={mergedRef}
       value={value === undefined ? undefined : String(value)}
     />
   )

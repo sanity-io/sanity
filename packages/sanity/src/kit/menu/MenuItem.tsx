@@ -1,16 +1,14 @@
-import {type StyleXStyles} from '@stylexjs/stylex'
 import {MenuItem as UiMenuItem} from '@ui-sdk/react/menu'
-import {type ComponentProps, type ElementType, type ReactNode, use} from 'react'
+import {
+  type ComponentProps,
+  type ComponentPropsWithRef,
+  type ElementType,
+  type ReactNode,
+  use,
+} from 'react'
 
 import {renderIcon, stateStyles} from '../interactive/helpers'
-import {
-  fontSizeStyles,
-  gapStyles,
-  paddingStyles,
-  type Radius,
-  radiusStyles,
-  type Responsive,
-} from '../interactive/responsive'
+import {fontSizeStyles, gapStyles, radiusStyles, type Radius} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {
   bleedDisabledStyle,
@@ -19,43 +17,67 @@ import {
   bleedSelectedStyle,
   type SelectableTone,
 } from '../interactive/tone'
+import {Hotkeys} from '../primitives/Kbd'
+import {layoutStyles, type LayoutProps} from '../primitives/layout'
+import {type Responsive} from '../primitives/responsive'
+import {type KitOwnProps} from '../primitives/types'
 import {sx} from '../sx'
 import {MenuItemsContext} from './context'
 import {menuStyles} from './menuStyles'
 
-/** @public */
-export interface MenuItemProps extends Omit<
-  ComponentProps<typeof UiMenuItem>,
-  'children' | 'onSelect' | 'value'
-> {
-  /** StyleX styles from the caller, applied last. */
-  xstyle?: StyleXStyles
-  /** Renders the item as another element or component, like `as="a"` for a link. */
-  as?: ElementType
+type PaddingProps = Pick<
+  LayoutProps,
+  | 'padding'
+  | 'paddingX'
+  | 'paddingY'
+  | 'paddingTop'
+  | 'paddingRight'
+  | 'paddingBottom'
+  | 'paddingLeft'
+>
+
+/** The props of `MenuItem` that are its own, whatever element `as` renders. */
+export interface MenuItemOwnProps extends KitOwnProps, PaddingProps {
+  /** The UI SDK item props that have no v4 counterpart, passed through. */
+  closeOnSelect?: ComponentProps<typeof UiMenuItem>['closeOnSelect']
+  destructive?: ComponentProps<typeof UiMenuItem>['destructive']
+  /** The text typeahead matches, when `children` aren't plain text. */
+  label?: ComponentProps<typeof UiMenuItem>['label']
   fontSize?: Responsive<number>
   gap?: Responsive<number>
   hotkeys?: string[]
   icon?: ElementType | ReactNode
   iconRight?: ElementType | ReactNode
-  padding?: Responsive<number>
   pressed?: boolean
   radius?: Responsive<Radius>
   selected?: boolean
   text?: ReactNode
   tone?: SelectableTone
-  // Whatever else v4's `as`-typed `MenuItem` takes goes to the rendered element, like `href`.
-  href?: string
-  target?: string
-  rel?: string
 }
+
+type OwnKeys = keyof MenuItemOwnProps | 'as' | 'children' | 'onSelect' | 'value'
+
+/**
+ * Same props as v4's `MenuItem`: its own props, then the props of the element `as` renders, so
+ * `<MenuItem as="a" href="/" />` type checks and `ref` is that element.
+ */
+export type MenuItemProps<E extends ElementType = 'button'> = MenuItemOwnProps &
+  Omit<ComponentPropsWithRef<E>, OwnKeys> & {
+    as?: E
+    children?: ReactNode
+  }
 
 /**
  * Same props as v4's `MenuItem`. Choosing it runs its `onClick` and then closes the menu, like a
- * UI SDK `MenuItem`.
+ * UI SDK `MenuItem`. `children` are custom row content: they render after the `icon` and `text`
+ * row, inside the same padding. The row has `data-selected` while `selected` and `data-pressed`
+ * while `pressed` (v4's `as` other than a button), and the UI SDK's `data-highlighted` while the
+ * keyboard or pointer is on it.
  */
-export function MenuItem(props: MenuItemProps) {
+export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<E>) {
   const {
     as: As,
+    children,
     className,
     disabled,
     fontSize = 1,
@@ -65,6 +87,12 @@ export function MenuItem(props: MenuItemProps) {
     iconRight,
     onClick,
     padding = 3,
+    paddingBottom,
+    paddingLeft,
+    paddingRight,
+    paddingTop,
+    paddingX,
+    paddingY,
     pressed,
     radius = 2,
     selected,
@@ -73,7 +101,7 @@ export function MenuItem(props: MenuItemProps) {
     tone = 'default',
     xstyle,
     ...rest
-  } = props
+  } = props as MenuItemProps<ElementType> & {className?: string; style?: React.CSSProperties}
   const items = use(MenuItemsContext)
 
   const itemStyles = stateStyles<{highlighted: boolean; disabled: boolean}>(
@@ -84,7 +112,15 @@ export function MenuItem(props: MenuItemProps) {
       (selected || pressed) && bleedSelectedStyle(tone),
       state.highlighted && !state.disabled && bleedHighlightedStyle(tone),
       state.disabled && [menuStyles.itemDisabled, bleedDisabledStyle(tone)],
-      paddingStyles(padding),
+      layoutStyles({
+        padding,
+        paddingBottom,
+        paddingLeft,
+        paddingRight,
+        paddingTop,
+        paddingX,
+        paddingY,
+      }),
       radiusStyles(radius),
       fontSizeStyles(fontSize),
       gapStyles(gap),
@@ -96,9 +132,11 @@ export function MenuItem(props: MenuItemProps) {
 
   return (
     <UiMenuItem
+      data-ui="MenuItem"
       {...rest}
       {...itemStyles}
-      data-ui="MenuItem"
+      data-pressed={pressed && As && As !== 'button' ? '' : undefined}
+      data-selected={selected ? '' : undefined}
       disabled={disabled}
       onClick={(event) => {
         onClick?.(event)
@@ -109,15 +147,16 @@ export function MenuItem(props: MenuItemProps) {
       {icon ? <span {...sx(menuStyles.icon)}>{renderIcon(icon)}</span> : null}
       {text === undefined ? null : <span {...sx(menuStyles.text)}>{text}</span>}
       {hotkeys?.length ? (
-        <span {...sx(menuStyles.hotkeys)}>
-          {hotkeys.map((hotkey) => (
-            <kbd key={hotkey} {...sx(menuStyles.kbd)}>
-              {hotkey}
-            </kbd>
-          ))}
-        </span>
+        <Hotkeys fontSize={fontSizeBelow(fontSize)} keys={hotkeys} xstyle={menuStyles.hotkeys} />
       ) : null}
       {iconRight ? <span {...sx(menuStyles.icon)}>{renderIcon(iconRight)}</span> : null}
+      {children}
     </UiMenuItem>
   )
+}
+
+function fontSizeBelow(fontSize: Responsive<number>): Responsive<number> {
+  return Array.isArray(fontSize)
+    ? fontSize.map((size) => (size === null || size === undefined ? size : Math.max(size - 1, 0)))
+    : Math.max((fontSize as number) - 1, 0)
 }

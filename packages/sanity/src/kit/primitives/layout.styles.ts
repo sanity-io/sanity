@@ -959,6 +959,52 @@ const widthDyn = stylex.create({
   }),
 })
 
+const popupMaxWidthStatic = stylex.create({
+  k0: {maxWidth: `min(${primitives['--sanity-container-0']}, calc(100vw - 16px))`},
+  k1: {maxWidth: `min(${primitives['--sanity-container-1']}, calc(100vw - 16px))`},
+  k2: {maxWidth: `min(${primitives['--sanity-container-2']}, calc(100vw - 16px))`},
+  k3: {maxWidth: `min(${primitives['--sanity-container-3']}, calc(100vw - 16px))`},
+  k4: {maxWidth: `min(${primitives['--sanity-container-4']}, calc(100vw - 16px))`},
+  k5: {maxWidth: `min(${primitives['--sanity-container-5']}, calc(100vw - 16px))`},
+  kauto: {maxWidth: 'calc(100vw - 16px)'},
+})
+const popupMaxWidthDyn = stylex.create({
+  r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
+    maxWidth: {
+      default: v0,
+      [media.media0]: v1,
+      [media.media1]: v2,
+      [media.media2]: v3,
+      [media.media3]: v4,
+      [media.media4]: v5,
+      [media.media5]: v6,
+    },
+  }),
+})
+
+const containerWidthStatic = stylex.create({
+  k0: {width: primitives['--sanity-container-0']},
+  k1: {width: primitives['--sanity-container-1']},
+  k2: {width: primitives['--sanity-container-2']},
+  k3: {width: primitives['--sanity-container-3']},
+  k4: {width: primitives['--sanity-container-4']},
+  k5: {width: primitives['--sanity-container-5']},
+  kauto: {width: 'auto'},
+})
+const containerWidthDyn = stylex.create({
+  r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
+    width: {
+      default: v0,
+      [media.media0]: v1,
+      [media.media1]: v2,
+      [media.media2]: v3,
+      [media.media3]: v4,
+      [media.media4]: v5,
+      [media.media5]: v6,
+    },
+  }),
+})
+
 const minWidthStatic = stylex.create({
   k0: {minWidth: '0'},
   k100_: {minWidth: '100%'},
@@ -1990,6 +2036,30 @@ export const channels = {
       'max-content': widthStatic.kmaxncontent,
     },
     dyn: widthDyn.r,
+  },
+  popupMaxWidth: {
+    styles: {
+      '0': popupMaxWidthStatic.k0,
+      '1': popupMaxWidthStatic.k1,
+      '2': popupMaxWidthStatic.k2,
+      '3': popupMaxWidthStatic.k3,
+      '4': popupMaxWidthStatic.k4,
+      '5': popupMaxWidthStatic.k5,
+      'auto': popupMaxWidthStatic.kauto,
+    },
+    dyn: popupMaxWidthDyn.r,
+  },
+  containerWidth: {
+    styles: {
+      '0': containerWidthStatic.k0,
+      '1': containerWidthStatic.k1,
+      '2': containerWidthStatic.k2,
+      '3': containerWidthStatic.k3,
+      '4': containerWidthStatic.k4,
+      '5': containerWidthStatic.k5,
+      'auto': containerWidthStatic.kauto,
+    },
+    dyn: containerWidthDyn.r,
   },
   minWidth: {styles: {'0': minWidthStatic.k0, '100%': minWidthStatic.k100_}, dyn: minWidthDyn.r},
   maxWidth: {

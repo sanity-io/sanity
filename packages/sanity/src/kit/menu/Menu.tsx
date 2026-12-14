@@ -3,8 +3,15 @@ import {Menu as UiMenu, MenuContent} from '@ui-sdk/react/menu'
 import {type HTMLProps, type ReactNode, use, useMemo} from 'react'
 
 import {parsePlacement} from '../interactive/placement'
-import {gapStyles, paddingStyles, radiusStyles, type Responsive} from '../interactive/responsive'
+import {
+  gapStyles,
+  paddingStyles,
+  popupWidthStyles,
+  radiusStyles,
+  type Responsive,
+} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
+import {Layer} from '../overlays/Layer'
 import {sx} from '../sx'
 import {MenuHostContext, MenuItemsContext, type MenuItemsValue} from './context'
 import {menuStyles} from './menuStyles'
@@ -35,7 +42,6 @@ export function Menu(props: MenuProps) {
   const items = useMemo<MenuItemsValue>(() => ({onItemClick}), [onItemClick])
   const popover = host?.popover
   const {align, side} = parsePlacement(popover?.placement)
-  const widthValue = Array.isArray(popover?.width) ? popover.width[0] : popover?.width
 
   const content = (
     <MenuItemsContext value={items}>
@@ -50,7 +56,7 @@ export function Menu(props: MenuProps) {
             popover?.scheme === 'dark' && menuStyles.dark,
             popover?.scheme === 'light' && menuStyles.light,
             popover?.matchReferenceWidth && menuStyles.matchWidth,
-            typeof widthValue === 'number' && menuStyles.width(`${widthValue}px`),
+            popupWidthStyles(popover?.width ?? 'auto'),
             popover?.radius !== undefined && radiusStyles(popover.radius),
             paddingStyles(padding),
             gapStyles(gap),
@@ -61,10 +67,15 @@ export function Menu(props: MenuProps) {
         )}
         align={align}
         data-ui="Menu"
+        finalFocus={host?.disableRestoreFocus ? 'none' : undefined}
         side={side}
         sideOffset={4}
       >
-        {children}
+        {(state) => (
+          <Layer {...sx(menuStyles.contents)} open={state.open}>
+            {children}
+          </Layer>
+        )}
       </MenuContent>
     </MenuItemsContext>
   )

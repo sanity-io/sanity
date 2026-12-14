@@ -1,7 +1,7 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {TabsTab} from '@ui-sdk/react/tabs'
-import {type ElementType, type HTMLProps, type ReactNode} from 'react'
+import {type ElementType, type HTMLProps, type ReactNode, use, useLayoutEffect} from 'react'
 
 import {renderIcon, stateStyles} from '../interactive/helpers'
 import {fontSizeStyles, paddingStyles, type Responsive} from '../interactive/responsive'
@@ -12,6 +12,7 @@ import {
   bleedSelectedStyle,
   type SelectableTone,
 } from '../interactive/tone'
+import {TabSelectionContext} from '../primitives/context'
 import {sx} from '../sx'
 
 const styles = stylex.create({
@@ -81,6 +82,9 @@ export function Tab(props: TabProps) {
     xstyle,
     ...rest
   } = props
+
+  const list = use(TabSelectionContext)
+  useLayoutEffect(() => (selected ? list?.select(id) : undefined), [id, list, selected])
 
   const tabStyles = stateStyles<{disabled: boolean}>(
     (state) => [

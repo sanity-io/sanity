@@ -1,9 +1,17 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {Switch as UiSwitch, SwitchThumb} from '@ui-sdk/react/switch'
-import {type ChangeEvent, type ComponentProps, type ComponentPropsWithRef} from 'react'
+import {
+  type ChangeEvent,
+  type ComponentProps,
+  type ComponentPropsWithRef,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
-import {createChangeEvent, stateStyles} from '../interactive/helpers'
+import {emitChange, hiddenInputOf, mergeRefs, stateStyles} from '../interactive/helpers'
 import {shared} from '../interactive/styles'
 
 const styles = stylex.create({
@@ -57,6 +65,9 @@ const styles = stylex.create({
     backgroundColor: semantic['--sanity-color-selectable-default-selected-fg'],
     transform: `translateX(calc(${primitives['--sanity-size-switch-width']} - ${primitives['--sanity-size-switch-height']}))`,
   },
+  thumbIndeterminate: {
+    transform: `translateX(calc((${primitives['--sanity-size-switch-width']} - ${primitives['--sanity-size-switch-height']}) / 2))`,
+  },
   thumbDisabled: {
     backgroundColor: semantic['--sanity-color-selectable-default-disabled-fg'],
   },
@@ -81,29 +92,50 @@ export interface SwitchProps extends Omit<
 
 /**
  * Same props as v4's `Switch`, on the UI SDK `Switch`. `ref` is the button, and `onChange` gets a
- * `ChangeEvent`-shaped object whose `currentTarget` has the new `checked`, `name` and `value`.
+ * `ChangeEvent` whose `currentTarget` is the hidden native input holding the new `checked`.
+ * `indeterminate` parks the thumb in the middle of the track, and `checked` is still the prop.
  */
 export function Switch(props: SwitchProps) {
   const {
-    checked,
+    checked: checkedProp,
     className,
     defaultChecked,
-    indeterminate: _indeterminate,
+    indeterminate,
     onChange,
+    ref,
     style,
     xstyle,
     ...rest
   } = props
+  const buttonRef = useRef<HTMLButtonElement | null>(null)
+  const [uncontrolled, setUncontrolled] = useState(defaultChecked ?? false)
+  const checked = checkedProp ?? uncontrolled
+  const mergedRef = useMemo(() => mergeRefs(ref, buttonRef), [ref])
+
+  useEffect(() => {
+    const input = hiddenInputOf(buttonRef.current)
+    if (!input) return
+    input.checked = checked
+    input.indeterminate = Boolean(indeterminate)
+  })
 
   const handleCheckedChange: NonNullable<ComponentProps<typeof UiSwitch>['onCheckedChange']> = (
-    nextChecked,
+    _next,
     details,
   ) => {
-    onChange?.(
-      createChangeEvent(
-        {checked: nextChecked, name: props.name, type: 'checkbox', value: props.value ?? 'on'},
-        details.event,
-      ),
+    if (details.reason !== 'press') {
+      if (checkedProp === undefined) setUncontrolled(defaultChecked ?? false)
+      return
+    }
+    const next = !checked
+    if (checkedProp === undefined) setUncontrolled(next)
+    const input = hiddenInputOf(buttonRef.current)
+    if (!input) return
+    emitChange(
+      input,
+      {checked: next, indeterminate: Boolean(indeterminate)},
+      details.event,
+      onChange,
     )
   }
 
@@ -112,7 +144,7 @@ export function Switch(props: SwitchProps) {
       styles.root,
       shared.focusRing,
       !state.disabled && styles.hover,
-      state.checked && styles.checked,
+      state.checked && !indeterminate && styles.checked,
       state.disabled && styles.disabled,
       xstyle,
     ],
@@ -121,7 +153,8 @@ export function Switch(props: SwitchProps) {
   )
   const thumbStyles = stateStyles<{checked: boolean; disabled: boolean}>((state) => [
     styles.thumb,
-    state.checked && styles.thumbChecked,
+    state.checked && !indeterminate && styles.thumbChecked,
+    indeterminate && styles.thumbIndeterminate,
     state.disabled && styles.thumbDisabled,
   ])
 
@@ -130,9 +163,10 @@ export function Switch(props: SwitchProps) {
       {...rest}
       {...rootStyles}
       checked={checked}
+      data-indeterminate={indeterminate ? '' : undefined}
       data-ui="Switch"
-      defaultChecked={defaultChecked}
       onCheckedChange={handleCheckedChange}
+      ref={mergedRef}
     >
       <SwitchThumb {...thumbStyles} />
     </UiSwitch>

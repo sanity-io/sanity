@@ -5,6 +5,11 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {Autocomplete, Select} from '..'
 
+/** The UI SDK list, apart from the native options of the hidden `<select>` beside it. */
+function popup() {
+  return within(screen.getByRole('listbox', {hidden: true}))
+}
+
 describe('Select', () => {
   it('lists the option children and reports the chosen value on a ChangeEvent-shaped object', async () => {
     const onChange = vi.fn()
@@ -19,10 +24,10 @@ describe('Select', () => {
     )
 
     await userEvent.click(screen.getByRole('combobox', {name: 'Fruit'}))
-    const options = screen.getAllByRole('option', {hidden: true})
+    const options = popup().getAllByRole('option', {hidden: true})
     expect(options.map((option) => option.textContent)).toEqual(['Apple', 'Pear', 'Plum'])
 
-    await userEvent.click(screen.getByRole('option', {hidden: true, name: 'Pear'}))
+    await userEvent.click(popup().getByRole('option', {hidden: true, name: 'Pear'}))
 
     expect(onChange).toHaveBeenCalledTimes(1)
     expect(onChange.mock.calls[0]![0].currentTarget).toMatchObject({name: 'fruit', value: 'pear'})
@@ -47,7 +52,7 @@ describe('Select', () => {
     expect(trigger).toHaveTextContent('Beta')
 
     await userEvent.click(trigger)
-    await userEvent.click(screen.getByRole('option', {hidden: true, name: 'Alpha'}))
+    await userEvent.click(popup().getByRole('option', {hidden: true, name: 'Alpha'}))
 
     expect(trigger).toHaveTextContent('Alpha')
   })
@@ -64,7 +69,7 @@ describe('Select', () => {
       </Select>,
     )
     await userEvent.click(screen.getByRole('combobox', {name: 'Pick'}))
-    const groups = screen.getAllByRole('group', {hidden: true})
+    const groups = popup().getAllByRole('group', {hidden: true})
     expect(groups).toHaveLength(2)
     expect(
       within(groups[0]!).getByRole('option', {hidden: true, name: 'Apple'}),

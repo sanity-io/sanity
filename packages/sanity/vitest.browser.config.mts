@@ -137,6 +137,13 @@ export default defineConfig({
       reporter: chromaticEnabled,
     }),
   ],
+  // The StyleX runtime injector that `runtimeInjection` makes every compiled module import is
+  // not in the static imports Vite scans, so on a cold cache it is found while the first test file
+  // loads, and optimizing it reloads the page. Vitest's `deps.optimizer.client.include` does not
+  // reach the browser's optimizer, only this top-level list does.
+  optimizeDeps: {
+    include: ['@stylexjs/stylex/lib/stylex-inject'],
+  },
   resolve: {
     conditions: ['monorepo', ...defaultClientConditions],
     dedupe: ['react', 'react-dom', 'sanity', 'styled-components'],
