@@ -19,7 +19,7 @@ export const dialog = css({
   },
 })
 
-/** `__unstable_hideCloseButton`: `@sanity/ui` 5's dialog always draws the close button. */
+/** `@sanity/ui` 5's dialog always draws its own close button, which the wrapper replaces. */
 export const hideCloseButton = css({
   '& > :first-child > button': {display: 'none'},
 })
@@ -31,4 +31,22 @@ export const dialogContent = css({
 
 export const dialogFooter = css({
   borderTop: '1px solid var(--card-border-color)',
+})
+
+/**
+ * The dialog's own close button, in the corner of the header row. `@sanity/ui` 5's close button
+ * closes the native dialog before the owner has a say, so it is hidden.
+ */
+export const closeButton = css({
+  position: 'absolute',
+  insetBlockStart: 'var(--sui-space-2)',
+  insetInlineEnd: 'var(--sui-space-2)',
+  zIndex: 1,
+})
+
+/** Where the popovers, menus and pickers below the dialog render, inside the modal dialog. */
+export const portalTarget = css({
+  position: 'relative',
+  height: 0,
+  flexShrink: 0,
 })

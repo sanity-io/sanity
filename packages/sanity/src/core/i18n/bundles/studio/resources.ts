@@ -503,6 +503,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Default text for dialog cancel button */
   'common.dialog.cancel-button.text': 'Cancel',
 
+  /** Accessible name of the dialog close button */
+  'common.dialog.close-button.aria-label': 'Close',
+
   /** Default text for dialog confirm button */
   'common.dialog.confirm-button.text': 'Confirm',
 
