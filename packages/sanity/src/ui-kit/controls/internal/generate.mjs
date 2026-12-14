@@ -8,10 +8,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
+import {BREAKPOINTS} from '../../theme/breakpoints.mjs'
+
 const controlsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
-/** Index 0 is the base value, index n applies from `BREAKPOINTS[n]` px up (theme `media`). */
-const BREAKPOINTS = [0, 360, 600, 900, 1200, 1800]
 const TEXT_SIZES = [0, 1, 2, 3, 4]
 const SPACE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 const TONES = ['default', 'primary', 'positive', 'caution', 'critical', 'suggest']
@@ -78,6 +78,29 @@ fs.writeFileSync(
       '`fontSize` of a trimmed text block: one record of classes per breakpoint, keyed by size',
       TEXT_SIZES,
       textSize,
+    ),
+)
+
+// The input of the autocomplete: its font size, and the margin that trims its line to the cap height
+// like the text of the kit. The class sits on the field, which holds the input.
+fs.writeFileSync(
+  path.join(controlsDir, '../autocomplete/autocompleteFontSize.css.ts'),
+  header().replace('controls/internal/generate.mjs', 'controls/internal/generate.mjs') +
+    breakpointMaps(
+      'autocompleteFontSize',
+      '`fontSize` of the autocomplete: the text size of its input, one record of classes per breakpoint',
+      TEXT_SIZES,
+      (size) => {
+        const s = `text.${size}`
+        return {
+          '& [data-ui=AutocompleteInput]': {
+            fontSize: `{fontSizes.${s}}`,
+            lineHeight: `{lineHeights.${s}}`,
+            letterSpacing: `{letterSpacings.${s}}`,
+            marginBlock: `calc(-0.5 * ({sizes.font.${s}.ascender} + {sizes.font.${s}.descender}))`,
+          },
+        }
+      },
     ),
 )
 

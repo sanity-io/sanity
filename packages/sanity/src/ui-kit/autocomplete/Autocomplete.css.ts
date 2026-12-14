@@ -14,8 +14,8 @@ export const autocompleteRoot = css({
 
 /**
  * The field: a text input with its icons and buttons, painted with the theme's input colors
- * (`colors.input.*`, as a text input is). The state selects the colors, `data-size` the text size
- * (the `fontSize` prop). The padding of the field is a prop of the props engine.
+ * (`colors.input.*`, as a text input is). The state selects the colors, `autocompleteFontSize` the
+ * text size (the `fontSize` prop). The padding of the field is a prop of the props engine.
  */
 export const autocompleteField = css({
   'display': 'flex',
@@ -84,54 +84,9 @@ export const autocompleteField = css({
   '&:focus-within:not([data-disabled])': {
     boxShadow: 'inset 0 0 0 1px {colors.focus-ring}, 0 0 0 1px {colors.focus-ring}',
   },
-  '&[data-size="0"]': {
-    '& [data-ui=AutocompleteInput]': {
-      fontSize: '{fontSizes.text.0}',
-      lineHeight: '{lineHeights.text.0}',
-      letterSpacing: '{letterSpacings.text.0}',
-      // Trims the line to the cap height, as the text of the kit is trimmed
-      marginBlock: 'calc(-0.5 * ({sizes.font.text.0.ascender} + {sizes.font.text.0.descender}))',
-    },
-  },
-  '&[data-size="1"]': {
-    '& [data-ui=AutocompleteInput]': {
-      fontSize: '{fontSizes.text.1}',
-      lineHeight: '{lineHeights.text.1}',
-      letterSpacing: '{letterSpacings.text.1}',
-      // Trims the line to the cap height, as the text of the kit is trimmed
-      marginBlock: 'calc(-0.5 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}))',
-    },
-  },
-  '&[data-size="2"]': {
-    '& [data-ui=AutocompleteInput]': {
-      fontSize: '{fontSizes.text.2}',
-      lineHeight: '{lineHeights.text.2}',
-      letterSpacing: '{letterSpacings.text.2}',
-      // Trims the line to the cap height, as the text of the kit is trimmed
-      marginBlock: 'calc(-0.5 * ({sizes.font.text.2.ascender} + {sizes.font.text.2.descender}))',
-    },
-  },
-  '&[data-size="3"]': {
-    '& [data-ui=AutocompleteInput]': {
-      fontSize: '{fontSizes.text.3}',
-      lineHeight: '{lineHeights.text.3}',
-      letterSpacing: '{letterSpacings.text.3}',
-      // Trims the line to the cap height, as the text of the kit is trimmed
-      marginBlock: 'calc(-0.5 * ({sizes.font.text.3.ascender} + {sizes.font.text.3.descender}))',
-    },
-  },
-  '&[data-size="4"]': {
-    '& [data-ui=AutocompleteInput]': {
-      fontSize: '{fontSizes.text.4}',
-      lineHeight: '{lineHeights.text.4}',
-      letterSpacing: '{letterSpacings.text.4}',
-      // Trims the line to the cap height, as the text of the kit is trimmed
-      marginBlock: 'calc(-0.5 * ({sizes.font.text.4.ascender} + {sizes.font.text.4.descender}))',
-    },
-  },
 })
 
-/** The `<input>` itself. The size and the trim come from the field's `data-size` */
+/** The `<input>` itself. The size and the trim come from the field's `autocompleteFontSize` class */
 export const autocompleteInput = css({
   'appearance': 'none',
   'boxSizing': 'border-box',

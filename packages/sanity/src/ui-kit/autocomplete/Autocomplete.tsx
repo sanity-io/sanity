@@ -22,13 +22,13 @@ import {
 import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../core/i18n/localeNamespaces'
 import {Button} from '../controls/button/Button'
+import {ControlText} from '../controls/internal/ControlText'
 import {renderIcon} from '../controls/internal/renderIcon'
 import {popupPortal} from '../layer/Portal.css'
-import {menuItem, menuItemEllipsis, menuItemText} from '../menu/MenuItem.css'
+import {menuItem, menuItemText} from '../menu/MenuItem.css'
 import {PopupLayer, usePopoverParts} from '../menu/MenuPopover'
 import {selectableTone} from '../menu/selectableTone.css'
-import {text as textStyle} from '../menu/text.css'
-import {baseValue, propsClassName, setRef} from '../menu/utils'
+import {baseValue, propsOf, setRef} from '../menu/utils'
 import {
   flexChildDefs,
   gapDefs,
@@ -51,6 +51,7 @@ import {
   autocompleteRoot,
   autocompleteSpinner,
 } from './Autocomplete.css'
+import {autocompleteFontSize} from './autocompleteFontSize.css'
 import {autocompleteReducer, type AutocompleteState} from './autocompleteReducer'
 import {type AutocompleteProps, type BaseAutocompleteOption} from './types'
 
@@ -73,6 +74,23 @@ function keepOpenState(
   details.allowPropagation()
 }
 
+type Scale = number | readonly number[]
+
+/** A responsive value with its `null` and `undefined` entries replaced by the entry before them */
+function fillScale(
+  scale: number | readonly (number | null | undefined)[],
+  fallback: number,
+): Scale {
+  if (typeof scale === 'number') return scale
+  const filled: number[] = []
+  for (const value of scale) filled.push(value ?? filled.at(-1) ?? fallback)
+  return filled
+}
+
+function mapScale(scale: Scale, fn: (value: number) => number): Scale {
+  return typeof scale === 'number' ? fn(scale) : scale.map(fn)
+}
+
 /** The padding around an icon button, and the padding of the button, as for the `padding` of the field */
 function boxPaddingOf(padding: number): number {
   return padding === 0 ? 0 : padding === 1 || padding === 2 ? 1 : padding - 2
@@ -85,28 +103,26 @@ function buttonPaddingOf(padding: number): number {
 function DefaultOption(props: {
   children: string
   disabled?: boolean
-  fontSize: number
-  padding: number | readonly (number | null | undefined)[]
+  fontSize: Scale
+  padding: Scale
   selected?: boolean
 }) {
   const {children, disabled, fontSize, padding, selected} = props
+  const box = propsOf({padding, radius: 2}, {...paddingDefs, ...shapeDefs})
   return (
     <div
-      className={clsx(
-        menuItem,
-        autocompleteDefaultOption,
-        selectableTone.default,
-        propsClassName({padding}, paddingDefs),
-        propsClassName({radius: 2}, shapeDefs),
-      )}
+      className={clsx(menuItem, autocompleteDefaultOption, selectableTone.default, box.className)}
       data-as="button"
       data-disabled={disabled ? '' : undefined}
       data-selected={selected ? '' : undefined}
       data-tone="default"
       data-ui="Card"
+      style={box.style}
     >
-      <span className={clsx(textStyle, menuItemText)} data-size={fontSize}>
-        <span className={menuItemEllipsis}>{children}</span>
+      <span className={menuItemText}>
+        <ControlText size={fontSize} textOverflow="ellipsis" weight="regular">
+          {children}
+        </ControlText>
       </span>
     </div>
   )
@@ -211,8 +227,8 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     }
   }
 
-  const fontSize = baseValue(fontSizeProp) ?? 2
-  const padding = baseValue(paddingProp) ?? 3
+  const fontSize = fillScale(fontSizeProp, 2)
+  const padding = fillScale(paddingProp, 3)
   const filterOption =
     typeof filterOptionProp === 'function' ? filterOptionProp : DEFAULT_FILTER_OPTION
   const renderOption =
@@ -310,9 +326,9 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   }
 
   const handleInputFocus = (event: FocusEvent<HTMLInputElement>) => {
+    onFocus?.(event)
     if (focused) return
     dispatch({type: 'input/focus'})
-    onFocus?.(event)
     if (openOnFocus) dispatchOpen()
   }
 
@@ -453,11 +469,12 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     )
   }
 
-  const paddingClassName = propsClassName({padding}, paddingDefs)
-  const gapClassName = propsClassName({gap: padding}, gapDefs)
-  const boxPaddingClassName = propsClassName({padding: boxPaddingOf(padding)}, paddingDefs)
-  const buttonPadding = buttonPaddingOf(padding)
-  const field = resolveProps({radius, className, style}, shapeDefs)
+  const field = resolveProps(
+    {className, fontSize, gap: padding, padding, radius, style},
+    {...gapDefs, ...paddingDefs, ...shapeDefs, fontSize: autocompleteFontSize},
+  )
+  const boxPadding = propsOf({padding: mapScale(padding, boxPaddingOf)}, paddingDefs)
+  const buttonPadding = mapScale(padding, buttonPaddingOf)
 
   return (
     <div
@@ -489,20 +506,20 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
         value={currentOption ?? null}
       >
         <div
-          className={clsx(autocompleteField, paddingClassName, gapClassName, field.className)}
+          className={clsx(autocompleteField, field.className)}
           data-border={border ? 'true' : 'false'}
           data-disabled={disabled ? '' : undefined}
           data-invalid={customValidity ? '' : undefined}
           data-readonly={readOnly ? '' : undefined}
-          data-size={fontSize}
+          data-size={Array.isArray(fontSize) ? fontSize.join(',') : fontSize}
           data-ui="TextInput"
           ref={setFieldElement}
           style={field.style}
         >
           {prefix && <span className={autocompleteAffix}>{prefix}</span>}
           {icon && (
-            <span className={clsx(textStyle, autocompleteIcon)} data-size={fontSize}>
-              {renderIcon(icon)}
+            <span className={autocompleteIcon}>
+              <ControlText size={fontSize}>{renderIcon(icon)}</ControlText>
             </span>
           )}
           <Combobox.Input
@@ -520,12 +537,17 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
             ref={handleInputRef}
           />
           {loading && (
-            <span className={clsx(textStyle, autocompleteIcon)} data-size={fontSize}>
-              <SpinnerIcon className={autocompleteSpinner} />
+            <span className={autocompleteIcon}>
+              <ControlText size={fontSize}>
+                <SpinnerIcon className={autocompleteSpinner} />
+              </ControlText>
             </span>
           )}
           {showClearButton && (
-            <span className={clsx(autocompleteAffix, boxPaddingClassName)}>
+            <span
+              className={clsx(autocompleteAffix, boxPadding.className)}
+              style={boxPadding.style}
+            >
               <Button
                 aria-label={t('ui-kit.autocomplete.clear-button.aria-label', {
                   defaultValue: 'Clear',
@@ -544,7 +566,11 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
             <span className={autocompleteAffix}>
               {suffix}
               {!suffix && showOpenButton && (
-                <span aria-hidden={querying} className={boxPaddingClassName}>
+                <span
+                  aria-hidden={querying}
+                  className={boxPadding.className}
+                  style={boxPadding.style}
+                >
                   <Button
                     aria-label={t('ui-kit.autocomplete.open-button.aria-label', {
                       defaultValue: 'Open',
