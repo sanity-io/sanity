@@ -1,0 +1,59 @@
+{
+  "$description": "Component tokens, only where v4 studio has a bespoke value. Each cites where the value comes from.",
+  "$type": "dimension",
+  "navbar": {
+    "height": {
+      "$value": {
+        "value": 49,
+        "unit": "px"
+      },
+      "$description": "StudioNavbar: padding 3 around 25px buttons (WorkspaceMenuButton notes 49px)"
+    },
+    "padding": {
+      "$value": "{space.3}",
+      "$description": "StudioNavbar RootCard padding={3}"
+    },
+    "gap": {
+      "$value": "{space.2}",
+      "$description": "StudioNavbar gap"
+    }
+  },
+  "pane-header": {
+    "height": {
+      "$value": {
+        "value": 51,
+        "unit": "px"
+      },
+      "$description": "PaneHeader: transform-origin calc(51px / 2)"
+    },
+    "padding": {
+      "$value": "{space.3}",
+      "$description": "PaneHeader padding={3}"
+    },
+    "title-padding": {
+      "$value": "{space.2}",
+      "$description": "PaneHeader title padding={2}"
+    }
+  },
+  "field": {
+    "gap": {
+      "$value": "{space.6}",
+      "$description": "ObjectInput gap={6} between fields"
+    },
+    "header-gap": {
+      "$value": "{space.2}",
+      "$description": "FormField header gap={2}"
+    },
+    "columns-gap": {
+      "$value": "{space.4}",
+      "$description": "ObjectInput columns gap={4}"
+    }
+  },
+  "button": {
+    "font-weight": {
+      "$type": "fontWeight",
+      "$value": "{font.text.weight.medium}",
+      "$description": "v4 theme.v2.button.textWeight"
+    }
+  }
+}
