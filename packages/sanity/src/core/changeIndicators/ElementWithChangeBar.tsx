@@ -1,16 +1,90 @@
-import {useLayer} from '@sanity/ui'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, use, useMemo} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
 
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
+import {useLayer} from '../astryx'
 import {useTranslation} from '../i18n/hooks/useTranslation'
-import {
-  ChangeBar,
-  ChangeBarButton,
-  ChangeBarMarker,
-  ChangeBarWrapper,
-  FieldWrapper,
-} from './ElementWithChangeBar.styled'
+
+const styles = stylex.create({
+  wrapper: {
+    '--change-bar-offset': primitives['--sanity-space-1'],
+    // The dot brightens while the pointer is over the whole wrapper, not only over the bar
+    '--change-bar-dot-opacity': {
+      'default': 0.5,
+      '@media (hover: hover)': {'default': 0.5, ':hover': 1},
+    },
+    'display': 'flex',
+    'position': 'relative',
+    'zIndex': {
+      'default': null,
+      '@media (hover: hover)': {'default': null, ':hover': 10},
+    },
+  },
+  fieldWrapper: {
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  changeBar: {
+    position: 'relative',
+    opacity: 1,
+    transition: 'opacity 100ms',
+  },
+  marker: {
+    'position': 'absolute',
+    'top': -1,
+    'left': 'var(--change-bar-offset)',
+    'width': 1,
+    'bottom': -1,
+    'backgroundColor': 'var(--card-bg-color)',
+    '::after': {
+      content: '""',
+      display: 'block',
+      position: 'absolute',
+      top: 1,
+      left: 0,
+      width: 1,
+      bottom: 1,
+      backgroundColor: semantic['--sanity-color-badge-caution-dot'],
+      borderRadius: '0.5px',
+      opacity: 'var(--change-bar-dot-opacity)',
+    },
+  },
+  markerFocused: {
+    '::after': {
+      opacity: 1,
+    },
+  },
+  button: {
+    'appearance': 'none',
+    'border': 0,
+    'outline': 0,
+    'display': 'block',
+    'padding': 0,
+    'background': 'transparent',
+    'opacity': 0,
+    'position': 'absolute',
+    'height': '100%',
+    'left': 'calc(-0.25rem + var(--change-bar-offset))',
+    'width': 'calc(1rem - 1px)',
+    'transition': 'opacity 250ms',
+    ':focus': {
+      border: 0,
+      outline: 0,
+    },
+  },
+  buttonInteractive: {
+    cursor: 'pointer',
+    pointerEvents: 'all',
+  },
+  buttonHoverEffect: {
+    opacity: {
+      'default': null,
+      '@media (hover: hover)': {'default': null, ':hover': 0.2},
+    },
+  },
+})
 
 export function ElementWithChangeBar(props: {
   children: ReactNode
@@ -36,23 +110,30 @@ export function ElementWithChangeBar(props: {
   const changeBar = useMemo(
     () =>
       disabled || !isChanged ? null : (
-        <ChangeBar data-testid="change-bar" zIndex={zIndex}>
-          <ChangeBarMarker data-testid="change-bar__marker" />
+        <div {...stylex.props(styles.changeBar)} data-testid="change-bar" style={{zIndex}}>
+          <div
+            {...stylex.props(styles.marker, hasFocus && styles.markerFocused)}
+            data-testid="change-bar__marker"
+          />
           <Tooltip content={t('changes.change-bar.aria-label')} portal disabled={!isInteractive}>
-            <ChangeBarButton
+            <button
+              {...stylex.props(
+                styles.button,
+                withHoverEffect && styles.buttonHoverEffect,
+                isInteractive && styles.buttonInteractive,
+              )}
               aria-label={t('changes.change-bar.aria-label')}
               data-testid="change-bar__button"
               onClick={isReviewChangesOpen ? undefined : onOpenReviewChanges}
               tabIndex={-1}
               type="button"
-              withHoverEffect={withHoverEffect}
-              isInteractive={isInteractive}
             />
           </Tooltip>
-        </ChangeBar>
+        </div>
       ),
     [
       disabled,
+      hasFocus,
       isChanged,
       isInteractive,
       isReviewChangesOpen,
@@ -64,15 +145,19 @@ export function ElementWithChangeBar(props: {
   )
 
   return (
-    <ChangeBarWrapper
+    <div
+      {...stylex.props(styles.wrapper)}
       data-testid="change-bar-wrapper"
-      changed={isChanged}
-      disabled={disabled}
-      hasFocus={hasFocus}
-      isReviewChangeOpen={isReviewChangesOpen}
+      data-change-bar-wrapper=""
+      data-changed={isChanged ? '' : undefined}
+      data-disabled={disabled ? '' : undefined}
+      data-focused={hasFocus ? '' : undefined}
+      data-review-changes-open={isReviewChangesOpen ? '' : undefined}
     >
-      <FieldWrapper data-testid="change-bar__field-wrapper">{children}</FieldWrapper>
+      <div {...stylex.props(styles.fieldWrapper)} data-testid="change-bar__field-wrapper">
+        {children}
+      </div>
       {changeBar}
-    </ChangeBarWrapper>
+    </div>
   )
 }

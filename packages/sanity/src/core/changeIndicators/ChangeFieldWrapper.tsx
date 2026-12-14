@@ -1,8 +1,8 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type Path} from '@sanity/types'
 import * as PathUtils from '@sanity/util/paths'
 import {type ReactNode, type SyntheticEvent, useCallback, use, useMemo, useState} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
-import {Text} from 'ui5'
 
 import {useZIndex} from '../components/zOffsets/useZIndex'
 import {pathToString} from '../field/paths/helpers'
@@ -67,7 +67,7 @@ export const ChangeFieldWrapper = (props: {
       onMouseEnter={onMouseEnter}
     >
       {DEBUG && (
-        <Text weight="medium" size={1} as="div" trim={true}>
+        <Text as="div" type="supporting" weight="medium" hasCapsize>
           {pathToString(path)}
         </Text>
       )}
