@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex'
-import {type ComponentProps} from 'react'
+import {type ComponentProps, memo} from 'react'
 
 import {mergeStyleXProps} from '../mergeStyleXProps'
 import {type FormArea} from './FormRow'
@@ -20,8 +20,8 @@ const styles = stylex.create({
 /**
  * @internal
  */
-export function FormCell({$area, className, style, ...rest}: Props) {
+export const FormCell = memo(function FormCell({$area, className, style, ...rest}: Props) {
   const sx = stylex.props(styles.root, styles[$area])
 
   return <div {...rest} {...mergeStyleXProps(sx, {className, style})} />
-}
+})
