@@ -1,13 +1,13 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
-import {Badge, Button, Card} from '@sanity/ui'
 import {ParentSize} from '@visx/responsive'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, combineLatest, map, type Observable, of} from 'rxjs'
 import {useDocumentStore} from 'sanity'
-import {Spinner, Text, Flex, Grid, VStack, Link} from 'ui5'
+import {Badge, Box, Button, Flex, Grid, Link, Spinner, Text, VStack} from 'ui5'
 
+import {badgeTone} from '../../ui/tones'
 import {CALIBRATION_EXPLAINER, type TrendTag} from './data'
 import {type DebugSource} from './debugData'
 import {commitUrl} from './links'
@@ -85,9 +85,7 @@ function ChangeRow(props: {change: SqrlChange | null; label: string}) {
   }
   return (
     <Flex alignItems="center" gap={2}>
-      <Badge tone={changeTone(change.points)} fontSize={1}>
-        {formatSignedPoints(change.points)}
-      </Badge>
+      <Badge {...badgeTone(changeTone(change.points))}>{formatSignedPoints(change.points)}</Badge>
       <Text size={1} muted as="div" trim={true}>
         {label}
       </Text>
@@ -137,12 +135,13 @@ function PillarBreakdown(props: {latest: SqrlLatest}) {
       gap={2}
     >
       {pillars.map((pillar) => (
-        <Card
+        <Box
           key={pillar.key}
           border
           padding={3}
           radius={2}
           data-testid={`sqrl-pillar-${pillar.key}`}
+          tone="default"
         >
           <VStack gap={2}>
             <Text size={1} muted as="div" trim={true}>
@@ -155,7 +154,7 @@ function PillarBreakdown(props: {latest: SqrlLatest}) {
               {Math.round(pillar.weight * 100)}% of score
             </Text>
           </VStack>
-        </Card>
+        </Box>
       ))}
     </Grid>
   )
@@ -172,7 +171,7 @@ function RegressedInputs(props: {latest: SqrlLatest}) {
     )
   }
   return (
-    <Card tone="critical" border padding={3} radius={2} data-testid="sqrl-regressed-inputs">
+    <Box tone="critical" border padding={3} radius={2} data-testid="sqrl-regressed-inputs">
       <VStack gap={3}>
         <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
           Regressed inputs ({regressed.length})
@@ -202,7 +201,7 @@ function RegressedInputs(props: {latest: SqrlLatest}) {
           reference.
         </Text>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -242,10 +241,7 @@ function BannerHeader(props: {
         {regressedCount > 0 && (
           <Button
             tone="critical"
-            mode="ghost"
-            radius="full"
-            fontSize={0}
-            padding={2}
+            level="secondary"
             text={`${regressedCount} regressed`}
             aria-expanded={expanded}
             aria-controls={BREAKDOWN_ID}
@@ -256,10 +252,8 @@ function BannerHeader(props: {
       </Flex>
       {expandable && (
         <Button
-          mode="bleed"
-          fontSize={1}
-          padding={2}
-          icon={expanded ? ChevronUpIcon : ChevronDownIcon}
+          level="tertiary"
+          iconStart={expanded ? ChevronUpIcon : ChevronDownIcon}
           text={expanded ? 'Hide breakdown' : 'Show breakdown'}
           aria-expanded={expanded}
           aria-controls={BREAKDOWN_ID}
@@ -326,7 +320,7 @@ export function SqrlBanner(props: {
   const regressedCount = regressedInputs(latest?.inputs).length
 
   return (
-    <Card border padding={3} radius={3} data-testid="sqrl-banner">
+    <Box border padding={3} radius={3} data-testid="sqrl-banner" tone="default">
       <VStack gap={3}>
         <BannerHeader
           regressedCount={regressedCount}
@@ -344,20 +338,26 @@ export function SqrlBanner(props: {
           </Flex>
         )}
         {state.status === 'error' && (
-          <Card tone="critical" border padding={3} radius={2}>
+          <Box tone="critical" border padding={3} radius={2}>
             <Text size={1} as="div" trim={true} tone="critical">
               Couldn&apos;t load SQRL scores: {state.message}. Reload the page to try again.
             </Text>
-          </Card>
+          </Box>
         )}
         {state.status === 'ready' && latest === null && (
           <>
-            <Card tone="transparent" border padding={4} radius={2} data-testid="sqrl-empty">
+            <Box
+              className="sanity-tone-transparent"
+              border
+              padding={4}
+              radius={2}
+              data-testid="sqrl-empty"
+            >
               <Text size={1} muted as="div" trim={true}>
                 No SQRL scores yet. CI scores every main commit the nightly benchmark measures; the
                 first score appears here once that run lands.
               </Text>
-            </Card>
+            </Box>
             <Explainer latest={null} />
           </>
         )}
@@ -380,6 +380,6 @@ export function SqrlBanner(props: {
           </>
         )}
       </VStack>
-    </Card>
+    </Box>
   )
 }

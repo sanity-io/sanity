@@ -1,10 +1,9 @@
-import {Card} from '@sanity/ui'
 import {AxisBottom, AxisLeft} from '@visx/axis'
 import {Group} from '@visx/group'
 import {scaleLinear, scaleTime} from '@visx/scale'
 import {Area, LinePath} from '@visx/shape'
 import {useRef, useState} from 'react'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Text, Flex, VStack} from 'ui5'
 
 import {
   CALIBRATION_EXPLAINER,
@@ -1085,7 +1084,7 @@ export function TrendChart(props: {
             pointerEvents: 'none',
           }}
         >
-          <Card radius={2} shadow={2} padding={2}>
+          <Box radius={2} shadow={2} padding={2} tone="default">
             <VStack gap={2}>
               {hovered.map((entry) => (
                 <Flex key={entry.name} alignItems="center" gap={2}>
@@ -1274,7 +1273,7 @@ export function TrendChart(props: {
                   its window, the overlay draws the levels, and repeating the
                   same two labelled rows in every chart's tooltip was noise. */}
             </VStack>
-          </Card>
+          </Box>
         </div>
       )}
       {selected && (

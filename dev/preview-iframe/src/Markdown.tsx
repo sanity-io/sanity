@@ -1,5 +1,4 @@
 import {stegaClean} from '@sanity/client/stega'
-import {Card} from '@sanity/ui'
 import {createDataAttribute} from '@sanity/visual-editing-csm'
 import {registerLanguage} from 'react-refractor'
 import markdown from 'refractor/markdown'
@@ -32,7 +31,7 @@ export function Markdown(): React.JSX.Element {
       {data?.map((item) => {
         const dataAttribute = createDataAttribute({id: item._id, type: item._type})
         return (
-          <Card key={item._id} padding={4}>
+          <Box key={item._id} padding={4} tone="default">
             <VStack gap={4}>
               <Text weight={'bold'} as="div" trim={true}>
                 {item.title}
@@ -46,7 +45,7 @@ export function Markdown(): React.JSX.Element {
                 {stegaClean(item.markdown)}
               </Code>
             </VStack>
-          </Card>
+          </Box>
         )
       })}
     </Box>

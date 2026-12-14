@@ -8,9 +8,6 @@ import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {PackageIcon} from '@sanity/icons/Package'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Badge, Box, Button, Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
-import {Tooltip} from '@sanity/ui/tooltip'
 import {
   type ComponentType,
   type CSSProperties,
@@ -23,8 +20,22 @@ import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useClient, useCurrentUser, useDocumentStore} from 'sanity'
 import {useIntentLink} from 'sanity/router'
-import {Text, Container, Flex, VStack, Icon, Link} from 'ui5'
+import {
+  Badge,
+  Box,
+  Button,
+  Container,
+  Flex,
+  Icon,
+  Link,
+  PressArea,
+  Text,
+  Tooltip,
+  VStack,
+} from 'ui5'
 
+import {badgeTone, surfaceTone} from '../../ui/tones'
+import {useToast} from '../../ui/useToast'
 import {
   BISECT_COMMITS_QUERY,
   BISECT_SESSIONS_QUERY,
@@ -338,7 +349,7 @@ export function ReleasesTool() {
       setAddingRegression(null)
     } catch (err) {
       toast.push({
-        status: 'error',
+        tone: 'critical',
         title: 'Could not add the regression',
         description: err instanceof Error ? err.message : String(err),
       })
@@ -348,7 +359,7 @@ export function ReleasesTool() {
   const handleMarkEol = (major: number) => {
     markLineEol(client, {major, markedBy: userName}).catch((err: unknown) =>
       toast.push({
-        status: 'error',
+        tone: 'critical',
         title: `Could not mark v${major} end of life`,
         description: err instanceof Error ? err.message : String(err),
       }),
@@ -357,7 +368,7 @@ export function ReleasesTool() {
   const handleClearEol = (major: number) => {
     clearLineEol(client, major).catch((err: unknown) =>
       toast.push({
-        status: 'error',
+        tone: 'critical',
         title: `Could not reinstate v${major}`,
         description: err instanceof Error ? err.message : String(err),
       }),
@@ -365,11 +376,11 @@ export function ReleasesTool() {
   }
 
   return (
-    <Box padding={4} style={{overflowY: 'auto', height: '100%'}}>
+    <Box padding={4} overflowY="auto" height="100%">
       <Container size={2}>
         <VStack gap={4}>
           <Flex alignItems="center" gap={3}>
-            <Box flex={1}>
+            <Box flexGrow={1} flexBasis="0%">
               <VStack gap={3}>
                 <Text size={3} weight="semibold" as="div" trim={true}>
                   Studio releases
@@ -382,24 +393,24 @@ export function ReleasesTool() {
               </VStack>
             </Box>
             <Button
-              icon={AddIcon}
+              iconStart={AddIcon}
               text="Add regression"
-              mode="ghost"
+              level="secondary"
               disabled={!tagsLive.data || !commitsLive.data}
               onClick={() => setAddingRegression('')}
             />
           </Flex>
 
-          <Card padding={3} radius={2} tone="transparent" border>
+          <Box padding={3} radius={2} className="sanity-tone-transparent" border>
             <VStack gap={3}>
               <Flex alignItems="center" gap={3}>
-                <Box style={{flexShrink: 0}}>
+                <Box flexShrink={0}>
                   <Flex as={Text} size={1} weight="medium" alignItems="center" gap={2}>
                     <Icon size={1} icon={SanityMonogram} style={{marginRight: '-0.375rem'}} />
                     <span>Test Studio Path</span>
                   </Flex>
                 </Box>
-                <Box flex={1}>
+                <Box flexGrow={1} flexBasis="0%">
                   <ReproPathInput
                     value={previewPathInput}
                     onChange={changePreviewPath}
@@ -407,12 +418,7 @@ export function ReleasesTool() {
                   />
                 </Box>
                 {previewPathInput && (
-                  <Button
-                    mode="ghost"
-                    fontSize={1}
-                    text="Clear"
-                    onClick={() => changePreviewPath('')}
-                  />
+                  <Button level="secondary" text="Clear" onClick={() => changePreviewPath('')} />
                 )}
               </Flex>
               <Text size={0} muted as="div" trim={true}>
@@ -420,14 +426,14 @@ export function ReleasesTool() {
                 test-studio URL and only its path is kept.
               </Text>
             </VStack>
-          </Card>
+          </Box>
 
           {error && (
-            <Card padding={4} radius={3} tone="critical">
+            <Box padding={4} radius={3} tone="critical">
               <Text size={1} as="div" trim={true} tone="critical">
                 Failed to load: {error}
               </Text>
-            </Card>
+            </Box>
           )}
           {!error && tagsLive.data === null && (
             <Text size={1} muted as="div" trim={true}>
@@ -435,11 +441,11 @@ export function ReleasesTool() {
             </Text>
           )}
           {tagsLive.data?.length === 0 && (
-            <Card padding={4} radius={3} tone="transparent" border>
+            <Box padding={4} radius={3} className="sanity-tone-transparent" border>
               <Text size={1} muted as="div" trim={true}>
                 No releases synced yet — the sync-git-metrics workflow populates these.
               </Text>
-            </Card>
+            </Box>
           )}
 
           {lines.map((line) => {
@@ -577,16 +583,14 @@ function ReleaseLineHeader(props: {
 
   if (eol) {
     return (
-      <Card padding={3} radius={2} border tone="transparent">
+      <Box padding={3} radius={2} border className="sanity-tone-transparent">
         <Flex alignItems="center" gap={3} flexWrap="wrap">
           <Box style={{width: 110, flexShrink: 0}}>
             <Text size={2} weight="medium" muted as="div" trim={true}>
               {title}
             </Text>
           </Box>
-          <Badge tone="default" fontSize={0}>
-            end of life
-          </Badge>
+          <Badge density="compact">end of life</Badge>
           <Text size={1} muted as="div" trim={true}>
             {summary}
           </Text>
@@ -596,28 +600,24 @@ function ReleaseLineHeader(props: {
               <RelativeDate dateTime={eol.eolMarkedAt} size={1} muted />
             </Flex>
           )}
-          <Box flex={1} />
+          <Box flexGrow={1} flexBasis="0%" />
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={expanded ? ChevronDownIcon : ChevronRightIcon}
+            level="tertiary"
+            iconStart={expanded ? ChevronDownIcon : ChevronRightIcon}
             text={expanded ? 'Hide releases' : 'Show releases'}
             aria-expanded={expanded}
             onClick={onToggleExpanded}
           />
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={RestoreIcon}
+            level="tertiary"
+            iconStart={RestoreIcon}
             text="Reinstate"
             aria-label={`Reinstate ${title}: remove its end-of-life mark`}
             disabled={!canMark}
             onClick={onClearEol}
           />
         </Flex>
-      </Card>
+      </Box>
     )
   }
 
@@ -629,7 +629,7 @@ function ReleaseLineHeader(props: {
       <Text size={1} muted as="div" trim={true}>
         {summary}
       </Text>
-      <Box flex={1} />
+      <Box flexGrow={1} flexBasis="0%" />
       {onMarkEol && (
         <Tooltip
           content={
@@ -643,14 +643,12 @@ function ReleaseLineHeader(props: {
           }
         >
           <Button
-            mode="bleed"
-            fontSize={0}
-            padding={2}
-            icon={ArchiveIcon}
+            level="tertiary"
+            iconStart={ArchiveIcon}
             text="Mark end of life"
             aria-label={`Mark ${title} end of life`}
-            disabled={!canMark || isLatestLine}
-            onClick={onMarkEol}
+            aria-disabled={!canMark || isLatestLine}
+            onClick={!canMark || isLatestLine ? undefined : onMarkEol}
           />
         </Tooltip>
       )}
@@ -677,7 +675,7 @@ function DeprecatedRunRow(props: {
   const oldest = tags.at(-1)!.tag
   const range = `${oldest} – ${newest}`
   return (
-    <Card padding={2} radius={2} border tone="transparent">
+    <Box padding={2} radius={2} border className="sanity-tone-transparent">
       <VStack gap={2}>
         <Flex alignItems="center" gap={3} flexWrap="wrap">
           <Flex alignItems="center" gap={2}>
@@ -696,17 +694,17 @@ function DeprecatedRunRow(props: {
                 </Box>
               }
             >
-              <Badge tone="caution" fontSize={0}>
-                deprecated
-              </Badge>
+              <PressArea>
+                <Badge tone="caution" density="compact">
+                  deprecated
+                </Badge>
+              </PressArea>
             </Tooltip>
           </Flex>
-          <Box flex={1} />
+          <Box flexGrow={1} flexBasis="0%" />
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={expanded ? ChevronDownIcon : ChevronRightIcon}
+            level="tertiary"
+            iconStart={expanded ? ChevronDownIcon : ChevronRightIcon}
             text={expanded ? 'Hide releases' : 'Show releases'}
             aria-expanded={expanded}
             aria-label={`${expanded ? 'Hide' : 'Show'} the ${pluralize(tags.length, 'deprecated release')} ${range}`}
@@ -715,7 +713,7 @@ function DeprecatedRunRow(props: {
         </Flex>
         {expanded && <VStack gap={2}>{children}</VStack>}
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -826,6 +824,8 @@ function ReleaseRow(props: {
     (entries ?? []).map((entry) => entry.session.result?.severity)
   const worstIntroduced = worstSeverity(severities(regressions?.introduced))
   const worstInherited = worstSeverity(severities(regressions?.inherited))
+  // The introduced count is toned by its worst rated regression, caution while none is rated
+  const introducedTone = worstIntroduced ? SEVERITY_TONE[worstIntroduced] : 'caution'
   // What bugs were IN the release — introduced here or inherited, not the
   // ones it fixed — one badge per severity, worst first, unrated last:
   // "1 critical · 2 major · 1 minor · 1 unrated". Origin is the count
@@ -843,11 +843,11 @@ function ReleaseRow(props: {
   const documentLink = useIntentLink({intent: 'edit', params: {id: tag._id, type: 'gitTag'}})
 
   return (
-    <Card
+    <Box
       padding={collapsed ? 2 : 3}
       radius={2}
       border
-      tone={collapsed ? 'transparent' : 'default'}
+      {...surfaceTone(collapsed ? 'transparent' : 'default')}
     >
       {/* Two deliberate lines rather than one that wraps wherever the width
           runs out: the first is identity (which release, what npm calls it,
@@ -870,7 +870,7 @@ function ReleaseRow(props: {
               </Link>
             </Text>
             {tag.npm?.distTags?.map((distTag) => (
-              <Badge key={distTag} tone="primary" fontSize={0}>
+              <Badge key={distTag} className="sanity-badge-primary" density="compact">
                 {distTag}
               </Badge>
             ))}
@@ -886,9 +886,11 @@ function ReleaseRow(props: {
                   </Box>
                 }
               >
-                <Badge tone="caution" fontSize={0}>
-                  deprecated
-                </Badge>
+                <PressArea>
+                  <Badge tone="caution" density="compact">
+                    deprecated
+                  </Badge>
+                </PressArea>
               </Tooltip>
             )}
             {/* The bugs in the release, next to its name — introduced here
@@ -912,14 +914,19 @@ function ReleaseRow(props: {
                       </Box>
                     }
                   >
-                    <Badge tone={severity ? SEVERITY_TONE[severity] : 'default'} fontSize={0}>
-                      {count} {label}
-                    </Badge>
+                    <PressArea>
+                      <Badge
+                        {...badgeTone(severity ? SEVERITY_TONE[severity] : 'default')}
+                        density="compact"
+                      >
+                        {count} {label}
+                      </Badge>
+                    </PressArea>
                   </Tooltip>
                 )
               })}
           </Flex>
-          <Box flex={1} />
+          <Box flexGrow={1} flexBasis="0%" />
           {typeof tag.npm?.weeklyDownloads === 'number' && (
             <Text size={1} muted as="div" trim={true}>
               {tag.npm.weeklyDownloads.toLocaleString('en-US')}/wk
@@ -928,10 +935,8 @@ function ReleaseRow(props: {
           <RelativeDate dateTime={tag.npm?.publishedAt ?? tag.taggedAt} size={1} muted />
           {onToggleCollapsed && (
             <Button
-              mode="bleed"
-              fontSize={1}
-              padding={2}
-              icon={collapsed ? ChevronRightIcon : ChevronDownIcon}
+              level="tertiary"
+              iconStart={collapsed ? ChevronRightIcon : ChevronDownIcon}
               aria-label={collapsed ? `Show ${tag.tag}'s details` : `Fold ${tag.tag}`}
               aria-expanded={!collapsed}
               onClick={onToggleCollapsed}
@@ -942,12 +947,12 @@ function ReleaseRow(props: {
         {/* The deprecation, in full, once the row is open: the badge on the
             first line only says that it is, this says why — what npm prints */}
         {!collapsed && showDeprecation && tag.npm?.deprecated && (
-          <Card padding={3} radius={2} tone="caution">
+          <Box padding={3} radius={2} tone="caution">
             <Flex as={Text} size={1} alignItems="flex-start" gap={2} tone="caution">
               <Icon size={1} icon={WarningOutlineIcon} style={ICON_IN_FLEX} />
               <span style={{overflowWrap: 'anywhere'}}>Deprecated: {tag.npm.deprecated}</span>
             </Flex>
-          </Card>
+          </Box>
         )}
         {!collapsed && (
           <Flex alignItems="center" gap={3} flexWrap="wrap">
@@ -970,7 +975,7 @@ function ReleaseRow(props: {
                 npmx
               </IconLink>
             </Flex>
-            <Box flex={1} />
+            <Box flexGrow={1} flexBasis="0%" />
             {/* One labelled group for everything about regressions, so the
               counts and the report action read as one thing: the label
               carries the noun, the counts say where a span starts
@@ -999,11 +1004,14 @@ function ReleaseRow(props: {
                   }
                 >
                   <Button
-                    mode="bleed"
-                    tone={worstIntroduced ? SEVERITY_TONE[worstIntroduced] : 'caution'}
-                    fontSize={0}
-                    padding={2}
-                    icon={BugIcon}
+                    level="tertiary"
+                    tone={introducedTone === 'critical' ? 'critical' : undefined}
+                    iconStart={
+                      <Icon
+                        icon={BugIcon}
+                        tone={introducedTone === 'default' ? undefined : introducedTone}
+                      />
+                    }
                     text={`${regressions.introduced.length} introduced`}
                     aria-label={`Show the ${pluralize(regressions.introduced.length, 'regression')} introduced in ${tag.tag}`}
                     onClick={onShowRegressions}
@@ -1025,11 +1033,14 @@ function ReleaseRow(props: {
                   }
                 >
                   <Button
-                    mode="bleed"
-                    tone={worstInherited === 'critical' ? 'critical' : 'caution'}
-                    fontSize={0}
-                    padding={2}
-                    icon={WarningOutlineIcon}
+                    level="tertiary"
+                    tone={worstInherited === 'critical' ? 'critical' : undefined}
+                    iconStart={
+                      <Icon
+                        icon={WarningOutlineIcon}
+                        tone={worstInherited === 'critical' ? 'critical' : 'caution'}
+                      />
+                    }
                     text={`${regressions.inherited.length} inherited`}
                     aria-label={`Show the ${pluralize(regressions.inherited.length, 'regression')} ${tag.tag} inherited from earlier releases`}
                     onClick={onShowRegressions}
@@ -1038,11 +1049,8 @@ function ReleaseRow(props: {
               )}
               {regressions && regressions.fixed.length > 0 && (
                 <Button
-                  mode="bleed"
-                  tone="positive"
-                  fontSize={0}
-                  padding={2}
-                  icon={CheckmarkCircleIcon}
+                  level="tertiary"
+                  iconStart={<Icon icon={CheckmarkCircleIcon} tone="positive" />}
                   text={`${regressions.fixed.length} fixed`}
                   aria-label={`Show the ${pluralize(regressions.fixed.length, 'regression')} fixed in ${tag.tag}`}
                   onClick={onShowRegressions}
@@ -1058,13 +1066,11 @@ function ReleaseRow(props: {
                 }
               >
                 <Button
-                  mode="bleed"
-                  fontSize={0}
-                  padding={2}
-                  icon={AddIcon}
+                  level="tertiary"
+                  iconStart={AddIcon}
                   text="Add"
                   aria-label={`Report a regression introduced in ${tag.tag}`}
-                  disabled={!onAddRegression}
+                  aria-disabled={!onAddRegression}
                   onClick={onAddRegression}
                 />
               </Tooltip>
@@ -1072,6 +1078,6 @@ function ReleaseRow(props: {
           </Flex>
         )}
       </VStack>
-    </Card>
+    </Box>
   )
 }

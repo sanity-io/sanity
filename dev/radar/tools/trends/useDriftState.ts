@@ -1,9 +1,9 @@
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useClient, useDocumentStore} from 'sanity'
 
+import {useToast} from '../../ui/useToast'
 import {ackIsActive, clearAck, type DriftAck, DRIFT_ACK_QUERY, SNOOZE_DAYS, writeAck} from './acks'
 import {type TrendSeries} from './data'
 import {computeDrift, type DriftResult} from './drift'
@@ -91,7 +91,7 @@ export function useDriftState(series: TrendSeries[]): DriftState {
             : undefined,
       }).catch((err: unknown) =>
         toast.push({
-          status: 'error',
+          tone: 'critical',
           title: 'Could not save acknowledgement',
           description: err instanceof Error ? err.message : String(err),
         }),
@@ -99,7 +99,7 @@ export function useDriftState(series: TrendSeries[]): DriftState {
     clear: (entry) =>
       clearAck(client, entry.seriesKey, entry.branch).catch((err: unknown) =>
         toast.push({
-          status: 'error',
+          tone: 'critical',
           title: 'Could not remove acknowledgement',
           description: err instanceof Error ? err.message : String(err),
         }),

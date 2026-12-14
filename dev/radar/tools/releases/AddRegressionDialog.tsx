@@ -1,6 +1,5 @@
-import {Box, Button, Card, Dialog, Select, TextArea, TextInput} from '@sanity/ui'
 import {useMemo, useState} from 'react'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Button, Dialog, Select, Text, TextArea, TextInput, VStack} from 'ui5'
 
 import {type BisectCommit, buildChain} from '../bisect/bisect'
 import {type TagSlice} from '../bisect/data'
@@ -79,8 +78,8 @@ export function AddRegressionDialog(props: {
   const blocked = !selected || !encoded?.ok || description.trim() === ''
 
   return (
-    <Dialog id="releases-add-regression" header="Add regression" width={1} onClose={onClose}>
-      <Box padding={4}>
+    <Dialog id="releases-add-regression" open header="Add regression" size={1} onClose={onClose}>
+      <Dialog.Content>
         <VStack gap={4}>
           <Text size={1} muted as="div" trim={true}>
             Pin a regression on the release that introduced it — for issues found outside a bisect
@@ -93,7 +92,6 @@ export function AddRegressionDialog(props: {
               Introduced in
             </Text>
             <Select
-              fontSize={1}
               aria-label="Introduced in release"
               value={selectedTagName}
               onChange={(event) => setSelectedTagName(event.currentTarget.value)}
@@ -108,13 +106,13 @@ export function AddRegressionDialog(props: {
           </VStack>
 
           {selected && encoded && !encoded.ok && (
-            <Card padding={3} radius={2} tone="caution">
+            <Box padding={3} radius={2} tone="caution">
               <Text size={1} as="div" trim={true} tone="caution">
                 {selected.tag} has no resolvable previous release on the synced mainline
                 (off-mainline cut, or before the sync cutoff) — its regressions can't be recorded
                 here.
               </Text>
-            </Card>
+            </Box>
           )}
           {selected && encoded?.ok && (
             <Text size={1} muted as="div" trim={true}>
@@ -131,7 +129,6 @@ export function AddRegressionDialog(props: {
             </Text>
             <TextArea
               rows={2}
-              fontSize={1}
               placeholder="Describe the regression…"
               value={description}
               onChange={(event) => setDescription(event.currentTarget.value)}
@@ -143,7 +140,6 @@ export function AddRegressionDialog(props: {
               Severity (optional)
             </Text>
             <Select
-              fontSize={1}
               aria-label="Severity"
               value={severity}
               onChange={(event) => setSeverity(event.currentTarget.value)}
@@ -162,7 +158,6 @@ export function AddRegressionDialog(props: {
               Linear issue (optional)
             </Text>
             <TextInput
-              fontSize={1}
               placeholder="e.g. SAPP-1234"
               value={linearIssue}
               onChange={(event) => setLinearIssue(event.currentTarget.value)}
@@ -174,7 +169,6 @@ export function AddRegressionDialog(props: {
               Fixed in (optional)
             </Text>
             <Select
-              fontSize={1}
               aria-label="Fixed in release"
               value={fixedInValid ? fixedIn : ''}
               disabled={!selected}
@@ -188,33 +182,32 @@ export function AddRegressionDialog(props: {
               ))}
             </Select>
           </VStack>
-
-          <Flex gap={2} justifyContent="flex-end">
-            <Button mode="ghost" text="Cancel" onClick={onClose} />
-            <Button
-              tone="critical"
-              text={submitting ? 'Adding…' : 'Add regression'}
-              disabled={blocked || submitting}
-              onClick={() => {
-                if (!selected || !encoded?.ok || submitting) return
-                setSubmitting(true)
-                // On success the tool unmounts this dialog; on failure the
-                // button re-arms next to the error toast
-                void onCreate({
-                  good: {sha: encoded.baseTag.sha, label: encoded.baseTag.tag},
-                  bad: {sha: selected.sha, label: selected.tag},
-                  suspectShas: encoded.suspectShas,
-                  description: description.trim(),
-                  severity: isSeverity(severity) ? severity : undefined,
-                  linearIssue: linearIssue.trim() || undefined,
-                  fixedIn: fixedInValid ? fixedIn : undefined,
-                  createdBy,
-                }).finally(() => setSubmitting(false))
-              }}
-            />
-          </Flex>
         </VStack>
-      </Box>
+      </Dialog.Content>
+      <Dialog.Footer>
+        <Button level="secondary" text="Cancel" onClick={onClose} />
+        <Button
+          tone="critical"
+          text={submitting ? 'Adding…' : 'Add regression'}
+          disabled={blocked || submitting}
+          onClick={() => {
+            if (!selected || !encoded?.ok || submitting) return
+            setSubmitting(true)
+            // On success the tool unmounts this dialog; on failure the
+            // button re-arms next to the error toast
+            void onCreate({
+              good: {sha: encoded.baseTag.sha, label: encoded.baseTag.tag},
+              bad: {sha: selected.sha, label: selected.tag},
+              suspectShas: encoded.suspectShas,
+              description: description.trim(),
+              severity: isSeverity(severity) ? severity : undefined,
+              linearIssue: linearIssue.trim() || undefined,
+              fixedIn: fixedInValid ? fixedIn : undefined,
+              createdBy,
+            }).finally(() => setSubmitting(false))
+          }}
+        />
+      </Dialog.Footer>
     </Dialog>
   )
 }

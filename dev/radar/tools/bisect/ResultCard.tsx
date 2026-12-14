@@ -1,8 +1,7 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {UndoIcon} from '@sanity/icons/Undo'
-import {Badge, Box, Button, Card, TextArea} from '@sanity/ui'
 import {type CSSProperties} from 'react'
-import {Text, Flex, VStack, Link} from 'ui5'
+import {Badge, Box, Button, Flex, Link, Text, TextArea, VStack} from 'ui5'
 
 import {commitUrl, compareUrl} from '../trends/links'
 import {type deriveBisectState} from './bisect'
@@ -59,15 +58,14 @@ export function ResultCard(props: {
       tone="critical"
       heading={
         <Flex alignItems="center" gap={2}>
-          <Badge tone="critical" fontSize={0}>
+          <Badge tone="critical" density="compact">
             first bad commit
           </Badge>
-          <Box flex={1} />
+          <Box flexGrow={1} flexBasis="0%" />
           {onUndo && (
             <Button
-              mode="bleed"
-              fontSize={1}
-              icon={UndoIcon}
+              level="tertiary"
+              iconStart={UndoIcon}
               text="Undo previous mark"
               onClick={onUndo}
             />
@@ -84,8 +82,8 @@ export function ResultCard(props: {
             target="_blank"
             rel="noreferrer"
             aria-label="Open test studio (opens in a new tab)"
-            tone="primary"
-            icon={LaunchIcon}
+            level="primary"
+            iconStart={LaunchIcon}
             text="Open test studio"
           />
         )}
@@ -97,8 +95,8 @@ export function ResultCard(props: {
             target="_blank"
             rel="noreferrer"
             aria-label="Compare on GitHub (opens in a new tab)"
-            mode="ghost"
-            icon={LaunchIcon}
+            level="secondary"
+            iconStart={LaunchIcon}
             text={`Compare ${state.lastGood.sha.slice(0, 7)}…${state.firstBad.sha.slice(0, 7)}`}
           />
         )}
@@ -107,10 +105,9 @@ export function ResultCard(props: {
       </Flex>
       {/* stretch: the toggle matches the textarea's height */}
       <Flex gap={2} alignItems="stretch" flexWrap="wrap">
-        <Box flex={1} style={{minWidth: 220}}>
+        <Box flexGrow={1} flexBasis="0%" minWidth="220px">
           <TextArea
             rows={2}
-            fontSize={1}
             placeholder="Describe the issue…"
             defaultValue={annotations.description ?? ''}
             onBlur={(event) => {
@@ -120,9 +117,8 @@ export function ResultCard(props: {
           />
         </Box>
         <Button
-          mode={annotations.regression ? 'default' : 'ghost'}
+          level={annotations.regression ? 'primary' : 'secondary'}
           tone="critical"
-          fontSize={1}
           text={annotations.regression ? 'Unmark as regression' : 'Mark as regression'}
           onClick={() => onAnnotate({regression: !annotations.regression})}
         />
@@ -131,7 +127,6 @@ export function ResultCard(props: {
           a workaround. Same save-on-blur as the description */}
       <TextArea
         rows={2}
-        fontSize={1}
         placeholder="Notes on the verdict — why this commit, the fix, a workaround…"
         defaultValue={annotations.note ?? ''}
         onBlur={(event) => {
@@ -151,12 +146,10 @@ export function ResultCard(props: {
             return (
               <Button
                 key={severity}
-                mode={selected ? 'default' : 'ghost'}
-                tone={SEVERITY_TONE[severity]}
-                fontSize={0}
-                padding={2}
+                level={selected ? 'primary' : 'secondary'}
+                tone={SEVERITY_TONE[severity] === 'critical' ? 'critical' : undefined}
                 text={SEVERITY_LABEL[severity]}
-                aria-pressed={selected}
+                pressed={selected}
                 onClick={() => onAnnotate({severity: selected ? '' : severity})}
               />
             )
@@ -164,7 +157,7 @@ export function ResultCard(props: {
         </Flex>
       )}
       {state.suspects.length > 0 && (
-        <Card padding={3} radius={2} tone="caution">
+        <Box padding={3} radius={2} tone="caution">
           <VStack gap={3}>
             <Text size={1} weight="semibold" as="div" trim={true} tone="caution">
               {/* Two different reasons the range stays untested: a releases-only
@@ -192,15 +185,14 @@ export function ResultCard(props: {
             {onContinue && (
               <Flex>
                 <Button
-                  tone="primary"
-                  fontSize={1}
+                  level="primary"
                   text="Bisect these commits in a new session"
                   onClick={onContinue}
                 />
               </Flex>
             )}
           </VStack>
-        </Card>
+        </Box>
       )}
     </CommitCard>
   )

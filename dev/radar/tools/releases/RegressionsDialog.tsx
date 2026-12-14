@@ -1,12 +1,12 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Badge, Box, Button, Card, Dialog, Select} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type CSSProperties, useMemo, useState} from 'react'
 import {type SanityClient} from 'sanity'
 import {useLink} from 'sanity/router'
-import {Text, Flex, VStack, Icon, Link} from 'ui5'
+import {Badge, Box, Button, Dialog, Flex, Icon, IconButton, Link, Select, Text, VStack} from 'ui5'
 
+import {badgeTone, surfaceTone} from '../../ui/tones'
+import {useToast} from '../../ui/useToast'
 import {type SessionSummary, type TagSlice} from '../bisect/data'
 import {RelativeDate} from '../bisect/RelativeDate'
 import {deleteSessions, updateResults} from '../bisect/sessions'
@@ -84,11 +84,12 @@ export function RegressionsDialog(props: {
   return (
     <Dialog
       id="releases-regressions"
+      open
       header={`${pluralize(total, 'regression')} in ${tag}`}
-      width={1}
+      size={1}
       onClose={onClose}
     >
-      <Box padding={4}>
+      <Dialog.Content>
         <VStack gap={5}>
           {total === 0 && (
             <Text size={1} muted as="div" trim={true}>
@@ -107,7 +108,7 @@ export function RegressionsDialog(props: {
           )}
           {section(`Fixed in ${tag}`, 'Marked as fixed in this release.', fixed)}
         </VStack>
-      </Box>
+      </Dialog.Content>
     </Dialog>
   )
 }
@@ -146,7 +147,7 @@ function RegressionRow(props: {
     updateResults(client, chainIds, {severity: isSeverity(next) ? next : ''}).catch(
       (err: unknown) =>
         toast.push({
-          status: 'error',
+          tone: 'critical',
           title: 'Could not save the severity',
           description: err instanceof Error ? err.message : String(err),
         }),
@@ -161,7 +162,7 @@ function RegressionRow(props: {
   const setFixedIn = (next: string) => {
     updateResults(client, chainIds, {fixedIn: next}).catch((err: unknown) =>
       toast.push({
-        status: 'error',
+        tone: 'critical',
         title: 'Could not save where it was fixed',
         description: err instanceof Error ? err.message : String(err),
       }),
@@ -177,7 +178,7 @@ function RegressionRow(props: {
     deleteSessions(client, chainIds).catch((err: unknown) => {
       setRemoving(false)
       toast.push({
-        status: 'error',
+        tone: 'critical',
         title: 'Could not remove the regression',
         description: err instanceof Error ? err.message : String(err),
       })
@@ -185,7 +186,7 @@ function RegressionRow(props: {
   }
 
   return (
-    <Card padding={3} radius={2} border tone={confirming ? 'critical' : 'default'}>
+    <Box padding={3} radius={2} border {...surfaceTone(confirming ? 'critical' : 'default')}>
       {/* What it is on top, full width (descriptions often carry a long
           Slack or Linear URL — let it break anywhere rather than run under
           the controls); the controls on a line of their own below */}
@@ -204,22 +205,20 @@ function RegressionRow(props: {
                 {session.description || session.title || session._id}
               </Text>
               {isSeverity(session.result?.severity) && (
-                <Badge tone={SEVERITY_TONE[session.result.severity]} fontSize={0}>
+                <Badge {...badgeTone(SEVERITY_TONE[session.result.severity])} density="compact">
                   {SEVERITY_LABEL[session.result.severity]}
                 </Badge>
               )}
               {chainIds.length > 1 && (
-                <Badge tone="default" fontSize={0}>
-                  {pluralize(chainIds.length, 'linked session')}
-                </Badge>
+                <Badge density="compact">{pluralize(chainIds.length, 'linked session')}</Badge>
               )}
               {!introducedHere && (
-                <Badge tone="critical" fontSize={0}>
+                <Badge tone="critical" density="compact">
                   introduced in {introducedIn}
                 </Badge>
               )}
               {fixedIn && (
-                <Badge tone="positive" fontSize={0}>
+                <Badge tone="positive" density="compact">
                   fixed in {fixedIn}
                 </Badge>
               )}
@@ -296,10 +295,8 @@ function RegressionRow(props: {
           </VStack>
         </Box>
         <Flex alignItems="center" gap={2} justifyContent="flex-end" flexWrap="wrap">
-          <Box style={{flexShrink: 0}}>
+          <Box flexShrink={0}>
             <Select
-              fontSize={1}
-              padding={2}
               value={severity}
               aria-label="Severity"
               onChange={(event) => setSeverity(event.currentTarget.value)}
@@ -312,10 +309,8 @@ function RegressionRow(props: {
               ))}
             </Select>
           </Box>
-          <Box style={{flexShrink: 0}}>
+          <Box flexShrink={0}>
             <Select
-              fontSize={1}
-              padding={2}
               value={fixedIn}
               aria-label="Fixed in release"
               onChange={(event) => setFixedIn(event.currentTarget.value)}
@@ -330,28 +325,24 @@ function RegressionRow(props: {
             </Select>
           </Box>
           {confirming ? (
-            <Flex gap={2} style={{flexShrink: 0}}>
+            <Flex gap={2} flexShrink={0}>
               <Button
-                mode="ghost"
-                fontSize={1}
+                level="secondary"
                 text="Cancel"
                 disabled={removing}
                 onClick={() => setConfirming(false)}
               />
               <Button
                 tone="critical"
-                fontSize={1}
                 text={removing ? 'Removing…' : 'Remove'}
                 disabled={removing}
                 onClick={remove}
               />
             </Flex>
           ) : (
-            <Button
-              mode="bleed"
+            <IconButton
+              level="tertiary"
               tone="critical"
-              fontSize={1}
-              padding={2}
               icon={CloseIcon}
               aria-label={
                 chainIds.length > 1
@@ -368,6 +359,6 @@ function RegressionRow(props: {
           )}
         </Flex>
       </VStack>
-    </Card>
+    </Box>
   )
 }

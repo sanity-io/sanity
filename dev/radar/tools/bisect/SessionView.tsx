@@ -1,13 +1,23 @@
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Badge, Box, Button, Card, Dialog} from '@sanity/ui'
-import {type ToastContextValue, useToast} from '@sanity/ui/toast'
 import {type CSSProperties, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {type SanityClient, useDocumentStore} from 'sanity'
-import {Text, Container, Flex, VStack, Link} from 'ui5'
+import {
+  Badge,
+  Box,
+  Button,
+  Dialog,
+  Text,
+  Container,
+  Flex,
+  VStack,
+  Link,
+  type ToastContextValue,
+} from 'ui5'
 
+import {useToast} from '../../ui/useToast'
 import {commitUrl, compareUrl} from '../trends/links'
 import {
   type BisectCommit,
@@ -48,7 +58,7 @@ const LINK_IN_TEXT: CSSProperties = {color: 'var(--card-link-color)'}
 function toastError(toast: ToastContextValue, title: string) {
   return (err: unknown) =>
     toast.push({
-      status: 'error',
+      tone: 'critical',
       title,
       description: err instanceof Error ? err.message : String(err),
     })
@@ -267,12 +277,12 @@ export function SessionView(props: {
   }
 
   return (
-    <Box padding={4} style={{overflowY: 'auto', height: '100%'}}>
+    <Box padding={4} overflowY="auto" height="100%">
       <Container size={2}>
         <VStack gap={4}>
           <Flex alignItems="center" gap={3}>
-            <Button mode="bleed" icon={ArrowLeftIcon} text="Sessions" onClick={onBack} />
-            <Box flex={1} style={{minWidth: 0}}>
+            <Button level="tertiary" iconStart={ArrowLeftIcon} text="Sessions" onClick={onBack} />
+            <Box flexGrow={1} flexBasis="0%" minWidth="0">
               <VStack gap={2}>
                 <Text size={2} weight="semibold" as="div" trim={true}>
                   {session?.description || session?.title || 'Bisect session'}
@@ -332,9 +342,9 @@ export function SessionView(props: {
             </Box>
             {session && (
               <Button
-                mode="bleed"
+                level="tertiary"
                 tone="critical"
-                icon={TrashIcon}
+                iconStart={TrashIcon}
                 text="Delete session"
                 onClick={() => setConfirmingDelete(true)}
               />
@@ -342,18 +352,18 @@ export function SessionView(props: {
           </Flex>
 
           {dataError && (
-            <Card padding={4} radius={3} tone="critical">
+            <Box padding={4} radius={3} tone="critical">
               <Text size={1} as="div" trim={true} tone="critical">
                 Failed to load: {dataError}
               </Text>
-            </Card>
+            </Box>
           )}
           {live.error && (
-            <Card padding={4} radius={3} tone="critical">
+            <Box padding={4} radius={3} tone="critical">
               <Text size={1} as="div" trim={true} tone="critical">
                 Failed to load session: {live.error}
               </Text>
-            </Card>
+            </Box>
           )}
           {!live.error && session === undefined && (
             <Text size={1} muted as="div" trim={true}>
@@ -361,11 +371,11 @@ export function SessionView(props: {
             </Text>
           )}
           {session === null && (
-            <Card padding={4} radius={3} tone="caution">
+            <Box padding={4} radius={3} tone="caution">
               <Text size={1} as="div" trim={true} tone="caution">
                 This session no longer exists.
               </Text>
-            </Card>
+            </Box>
           )}
           {session && !dataError && !chainResult && (
             <Text size={1} muted as="div" trim={true}>
@@ -379,7 +389,7 @@ export function SessionView(props: {
           )}
 
           {session && chainResult && !chainResult.ok && (
-            <Card padding={4} radius={3} tone="caution">
+            <Box padding={4} radius={3} tone="caution">
               <Text size={1} as="div" trim={true} tone="caution">
                 {chainErrorCopy(
                   chainResult.reason,
@@ -388,17 +398,17 @@ export function SessionView(props: {
                 )}{' '}
                 The session is kept as a record.
               </Text>
-            </Card>
+            </Box>
           )}
 
           {state?.kind === 'inconsistent' && (
-            <Card padding={4} radius={3} tone="caution">
+            <Box padding={4} radius={3} tone="caution">
               {/* The timeline (and its undo control) doesn't render for an
                   inconsistent session, so the resolution the copy asks for has
                   to be offered right here. Undo peels the newest mark; repeat
                   until the conflicting one is gone. */}
               <Flex alignItems="center" gap={3}>
-                <Box flex={1}>
+                <Box flexGrow={1} flexBasis="0%">
                   <Text size={1} as="div" trim={true} tone="caution">
                     Conflicting marks: <code>{state.goodMarkSha.slice(0, 10)}</code> is marked good
                     but is newer than bad-marked <code>{state.badMarkSha.slice(0, 10)}</code>. Undo
@@ -406,10 +416,10 @@ export function SessionView(props: {
                   </Text>
                 </Box>
                 {marks.length > 0 && (
-                  <Button mode="ghost" fontSize={1} text="Undo last mark" onClick={undo} />
+                  <Button level="secondary" text="Undo last mark" onClick={undo} />
                 )}
               </Flex>
-            </Card>
+            </Box>
           )}
 
           {state?.kind === 'active' && <RangeStatus state={state} releasesOnly={releasesOnly} />}
@@ -447,32 +457,29 @@ export function SessionView(props: {
         </VStack>
       </Container>
 
-      {confirmingDelete && (
-        <Dialog
-          id="bisect-delete-session"
-          header="Delete session"
-          width={0}
-          onClose={() => setConfirmingDelete(false)}
-        >
-          <Box padding={4}>
-            <VStack gap={4}>
-              <Text size={1} as="div" trim={true}>
-                Delete “{session?.title ?? sessionId}”? The session, its marks log, and any verdict
-                (including a regression pinned on a release) are permanently removed.
-              </Text>
-              <Flex gap={2} justifyContent="flex-end">
-                <Button mode="ghost" text="Cancel" onClick={() => setConfirmingDelete(false)} />
-                <Button
-                  tone="critical"
-                  text={deleting ? 'Deleting…' : 'Delete'}
-                  disabled={deleting}
-                  onClick={removeSession}
-                />
-              </Flex>
-            </VStack>
-          </Box>
-        </Dialog>
-      )}
+      <Dialog
+        id="bisect-delete-session"
+        open={confirmingDelete}
+        header="Delete session"
+        size={0}
+        onClose={() => setConfirmingDelete(false)}
+      >
+        <Dialog.Content>
+          <Text size={1} as="div" trim={true}>
+            Delete “{session?.title ?? sessionId}”? The session, its marks log, and any verdict
+            (including a regression pinned on a release) are permanently removed.
+          </Text>
+        </Dialog.Content>
+        <Dialog.Footer>
+          <Button level="secondary" text="Cancel" onClick={() => setConfirmingDelete(false)} />
+          <Button
+            tone="critical"
+            text={deleting ? 'Deleting…' : 'Delete'}
+            disabled={deleting}
+            onClick={removeSession}
+          />
+        </Dialog.Footer>
+      </Dialog>
     </Box>
   )
 }
@@ -489,7 +496,7 @@ function RangeStatus(props: {
         <Text size={1} muted as="div" trim={true}>
           The bad commit is between
         </Text>
-        <Badge tone="positive" fontSize={0}>
+        <Badge tone="positive" density="compact">
           <Link href={commitUrl(state.goodBound.sha)} openInNewTab underlined={false}>
             good {state.goodBound.sha.slice(0, 7)}
           </Link>
@@ -497,7 +504,7 @@ function RangeStatus(props: {
         <Text size={1} muted as="div" trim={true}>
           and
         </Text>
-        <Badge tone="critical" fontSize={0}>
+        <Badge tone="critical" density="compact">
           <Link href={commitUrl(state.badBound.sha)} openInNewTab underlined={false}>
             bad {state.badBound.sha.slice(0, 7)}
           </Link>

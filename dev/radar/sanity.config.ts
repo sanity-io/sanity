@@ -1,3 +1,5 @@
+import './ui/ui.css'
+
 import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 

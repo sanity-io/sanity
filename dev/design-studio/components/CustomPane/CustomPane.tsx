@@ -1,10 +1,10 @@
-import {Button, Card} from '@sanity/ui'
+import {type ReactNode} from 'react'
 import {usePaneRouter} from 'sanity/structure'
-import {Code, Flex} from 'ui5'
+import {Box, Button, Code, Flex} from 'ui5'
 
 export function CustomPane(props: any) {
   return (
-    <Card height="fill" tone="transparent">
+    <Box height="100%" className="sanity-tone-transparent">
       <Flex padding={2} gap={1} flexDirection="column">
         <Code language="json" trim>
           {JSON.stringify(props, null, 2)}
@@ -14,7 +14,7 @@ export function CustomPane(props: any) {
         <Item id="baz" />
         <Item id="qux" />
       </Flex>
-    </Card>
+    </Box>
   )
 }
 
@@ -23,13 +23,10 @@ function Item({id}: {id: string}) {
 
   return (
     <Button
-      as={ChildLink}
+      as={ChildLink as (props: {childId: string; children?: ReactNode}) => ReactNode}
       childId={id}
-      text={
-        <>
-          Open <code>{id}</code>
-        </>
-      }
-    />
+    >
+      Open <code>{id}</code>
+    </Button>
   )
 }

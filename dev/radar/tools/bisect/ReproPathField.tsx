@@ -1,6 +1,5 @@
-import {TextInput} from '@sanity/ui'
 import {type ComponentProps} from 'react'
-import {Text, VStack} from 'ui5'
+import {Text, TextInput, VStack} from 'ui5'
 
 import {normalizeReproPath} from './reproPath'
 
@@ -18,7 +17,6 @@ export function ReproPathInput(
   const {value, onChange, ...rest} = props
   return (
     <TextInput
-      fontSize={1}
       placeholder="/test/structure/author;abc"
       // The visible label is a sibling in both call sites, not a <label>
       aria-label="Test studio path"

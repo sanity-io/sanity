@@ -1,10 +1,9 @@
-import {Card} from '@sanity/ui'
 import {AxisBottom, AxisLeft} from '@visx/axis'
 import {Group} from '@visx/group'
 import {scaleLinear, scaleTime} from '@visx/scale'
 import {LinePath} from '@visx/shape'
 import {useState} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {resolveTagPositions, type TrendTag} from './data'
 import {
@@ -155,7 +154,7 @@ export function SqrlChart(props: {
             pointerEvents: 'none',
           }}
         >
-          <Card radius={2} shadow={2} padding={2}>
+          <Box radius={2} shadow={2} padding={2} tone="default">
             <VStack gap={1}>
               <Text size={0} weight="semibold" as="div" trim={true}>
                 SQRL {formatScore(hovered.score)}
@@ -167,7 +166,7 @@ export function SqrlChart(props: {
                 {hovered.sha.slice(0, 7)} · {formatCommitDate(hovered.ms)}
               </Text>
             </VStack>
-          </Card>
+          </Box>
         </div>
       )}
     </div>

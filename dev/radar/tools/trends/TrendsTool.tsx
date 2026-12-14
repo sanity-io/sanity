@@ -17,27 +17,31 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {PackageIcon} from '@sanity/icons/Package'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {
-  Badge,
-  Button,
-  Card,
-  Dialog,
-  PortalProvider,
-  Select,
-  Tab,
-  TabList,
-  TabPanel,
-  useClickOutsideEvent,
-} from '@sanity/ui'
-import {Menu, MenuButton, MenuItem} from '@sanity/ui/menu'
-import {Popover} from '@sanity/ui/popover'
 import {ParentSize} from '@visx/responsive'
 import {type ComponentType, type ReactNode, useEffect, useMemo, useRef, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useDocumentStore} from 'sanity'
-import {Spinner, Text, Container, Box, Flex, Grid, VStack} from 'ui5'
+import {
+  Badge,
+  Box,
+  Button,
+  Container,
+  Dialog,
+  Flex,
+  Grid,
+  IconButton,
+  Menu,
+  Popover,
+  Select,
+  Spinner,
+  Tabs,
+  Text,
+  VStack,
+} from 'ui5'
 
+import {ActionMenu} from '../../ui/ActionMenu'
+import {badgeTone, surfaceTone} from '../../ui/tones'
 import {idSlug} from './acks'
 import {ChartLegend} from './ChartLegend'
 import {
@@ -222,23 +226,13 @@ function InfoButton(props: {
   /** Shown as a second paragraph on charts that draw the calibration line. */
   calibrationNote?: string
 }) {
-  const [open, setOpen] = useState(false)
-  // Popover has no onClickOutside prop (passing it logs an "unknown event
-  // handler" error and never closes); useClickOutsideEvent is the @sanity/ui
-  // idiom, treating the popover content and its trigger button as "inside".
-  const [contentEl, setContentEl] = useState<HTMLDivElement | null>(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
-  useClickOutsideEvent(
-    () => setOpen(false),
-    () => [contentEl, buttonRef.current],
-  )
   return (
-    <Popover
-      open={open}
-      portal
-      constrainSize
-      content={
-        <Box ref={setContentEl} padding={3} style={{maxWidth: 260}}>
+    <Popover>
+      <Popover.Trigger>
+        <IconButton level="tertiary" icon={InfoOutlineIcon} aria-label={props.label} />
+      </Popover.Trigger>
+      <Popover.Content>
+        <Box maxWidth="260px">
           <VStack gap={3}>
             <Text size={1} muted as="div" trim={true}>
               {props.text}
@@ -287,19 +281,7 @@ function InfoButton(props: {
             )}
           </VStack>
         </Box>
-      }
-    >
-      <Button
-        ref={buttonRef}
-        mode="bleed"
-        padding={2}
-        fontSize={1}
-        icon={InfoOutlineIcon}
-        tone="default"
-        aria-label={props.label}
-        selected={open}
-        onClick={() => setOpen((v) => !v)}
-      />
+      </Popover.Content>
     </Popover>
   )
 }
@@ -310,15 +292,6 @@ function BranchPicker(props: {
   onToggle: (branch: string) => void
 }) {
   const {branches, selected, onToggle} = props
-  const [open, setOpen] = useState(false)
-  // See InfoButton: Popover has no onClickOutside; use the @sanity/ui hook.
-  // Hooks run before the early return below to satisfy rules-of-hooks.
-  const [contentEl, setContentEl] = useState<HTMLDivElement | null>(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
-  useClickOutsideEvent(
-    () => setOpen(false),
-    () => [contentEl, buttonRef.current],
-  )
   if (branches.length < 2) return null
 
   const label =
@@ -329,12 +302,17 @@ function BranchPicker(props: {
         : `${selected.length} branches`
 
   return (
-    <Popover
-      open={open}
-      portal
-      constrainSize
-      content={
-        <Box ref={setContentEl} padding={2} style={{maxWidth: 280}}>
+    <Popover>
+      <Popover.Trigger>
+        <Button
+          level="secondary"
+          text={label}
+          iconEnd={ChevronDownIcon}
+          aria-label="Filter by branch"
+        />
+      </Popover.Trigger>
+      <Popover.Content>
+        <Box maxWidth="280px">
           <VStack gap={1}>
             <Box paddingX={2} paddingY={1}>
               <Text size={0} muted as="div" trim={true}>
@@ -347,29 +325,18 @@ function BranchPicker(props: {
               return (
                 <Button
                   key={branch}
-                  mode="bleed"
-                  justify="flex-start"
+                  level="tertiary"
                   disabled={atCap}
-                  selected={checked}
+                  pressed={checked}
                   onClick={() => onToggle(branch)}
                   text={branch}
-                  icon={checked ? CheckmarkIcon : undefined}
+                  iconStart={checked ? CheckmarkIcon : undefined}
                 />
               )
             })}
           </VStack>
         </Box>
-      }
-    >
-      <Button
-        ref={buttonRef}
-        mode="ghost"
-        text={label}
-        icon={ChevronDownIcon}
-        iconRight
-        onClick={() => setOpen((v) => !v)}
-        aria-label="Filter by branch"
-      />
+      </Popover.Content>
     </Popover>
   )
 }
@@ -388,38 +355,30 @@ function AckMenu(props: {
   onUnack: () => void
 }) {
   return (
-    <MenuButton
-      // Slugged: series keys contain spaces/`·`, which are invalid in DOM ids
-      // and split the aria-labelledby reference list
-      id={`ack-card-${idSlug(`${props.seriesKey}-${props.branch}`)}`}
-      button={
-        <Button
-          mode="bleed"
-          padding={2}
-          fontSize={1}
+    <ActionMenu
+      label="Acknowledge this metric"
+      trigger={
+        <IconButton
+          level="tertiary"
           icon={EllipsisVerticalIcon}
           aria-label={props.acked ? 'Acknowledged' : 'Acknowledge'}
         />
       }
-      menu={
-        <Menu>
-          {props.acked ? (
-            <MenuItem text="Reopen" onClick={props.onUnack} />
-          ) : (
-            <>
-              <MenuItem text="Silence" onClick={() => props.onAck('silenced')} />
-              <MenuItem text="Snooze 7 days" onClick={() => props.onAck('snoozed')} />
-              {/* "Mark fixed" only makes sense for a regression — an improvement
-                  has nothing to fix */}
-              {props.direction === 'regression' && (
-                <MenuItem text="Mark fixed" onClick={() => props.onAck('fixed')} />
-              )}
-            </>
+    >
+      {props.acked ? (
+        <Menu.Button text="Reopen" onClick={props.onUnack} />
+      ) : (
+        <>
+          <Menu.Button text="Silence" onClick={() => props.onAck('silenced')} />
+          <Menu.Button text="Snooze 7 days" onClick={() => props.onAck('snoozed')} />
+          {/* "Mark fixed" only makes sense for a regression — an improvement
+              has nothing to fix */}
+          {props.direction === 'regression' && (
+            <Menu.Button text="Mark fixed" onClick={() => props.onAck('fixed')} />
           )}
-        </Menu>
-      }
-      popover={{portal: true}}
-    />
+        </>
+      )}
+    </ActionMenu>
   )
 }
 
@@ -492,13 +451,12 @@ function SeriesCard(props: {
     // silenced chart drops the tint but keeps a muted marker + Un-ack, so it's
     // reversible without opening the feed. `focused` flashes a ring when you
     // deep-link / jump to this chart from the feed.
-    <Card
+    <Box
       id={chartDomId(series.key)}
       border
       padding={3}
       radius={2}
-      tone={badge ? badge.tone : 'default'}
-      // A short pulsing ring when jumped-to / deep-linked (see FOCUS_PULSE_CSS)
+      {...surfaceTone(badge ? badge.tone : 'default')} // A short pulsing ring when jumped-to / deep-linked (see FOCUS_PULSE_CSS)
       className={focused ? 'chart-focus-pulse' : undefined}
     >
       <VStack gap={3}>
@@ -511,7 +469,7 @@ function SeriesCard(props: {
           {/* flexBasis/flexGrow rather than `flex`: this is ui5's Box, which
               (unlike @sanity/ui's) has no `flex` prop — same pair
               RunDetailPopover's header uses. */}
-          <Box flexBasis="0%" flexGrow={1} style={{minWidth: 0}}>
+          <Box flexBasis="0%" flexGrow={1} minWidth="0">
             {/* In the dialog the title lives in the dialog header — repeating it
                 here would only push the plot down. Clicking the grid card's
                 title deep-links to that chart (shareable focus). */}
@@ -566,11 +524,8 @@ function SeriesCard(props: {
             )}
             {onExpand && (
               <Button
-                mode="bleed"
-                padding={2}
-                fontSize={1}
-                icon={ExpandIcon}
-                tone="default"
+                level="tertiary"
+                iconStart={ExpandIcon}
                 aria-label={`Expand ${series.title}`}
                 onClick={onExpand}
               />
@@ -617,12 +572,12 @@ function SeriesCard(props: {
               </Text>
             )}
             {badge && (
-              <Badge tone={badge.tone} fontSize={0} style={{flexShrink: 0}}>
+              <Badge {...badgeTone(badge.tone)} density="compact" style={{flexShrink: 0}}>
                 {badge.label}
               </Badge>
             )}
             {!badge && silenced && (
-              <Badge tone="default" fontSize={0} style={{flexShrink: 0}}>
+              <Badge density="compact" style={{flexShrink: 0}}>
                 acknowledged
               </Badge>
             )}
@@ -647,7 +602,7 @@ function SeriesCard(props: {
         </ParentSize>
         <ChartLegend series={series} drift={overlay} layers={layers} tags={tags} />
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -657,11 +612,11 @@ function SeriesCard(props: {
  */
 function EmptyGroup(props: {children: ReactNode}) {
   return (
-    <Card tone="transparent" border padding={4} radius={2}>
+    <Box className="sanity-tone-transparent" border padding={4} radius={2}>
       <Text size={1} muted as="div" trim={true}>
         {props.children}
       </Text>
-    </Card>
+    </Box>
   )
 }
 
@@ -773,33 +728,28 @@ function SoakPanel(props: {
   }
 
   return (
-    <VStack gap={3}>
-      <TabList gap={1}>
-        {views.map((v) => (
-          <Tab
-            key={v.id}
-            id={`soak-tab-${v.id}`}
-            aria-controls={`soak-panel-${v.id}`}
-            label={v.label}
-            selected={v.id === active.id}
-            onClick={() => setView(v.id)}
-          />
-        ))}
-      </TabList>
-      <TabPanel id={`soak-panel-${active.id}`} aria-labelledby={`soak-tab-${active.id}`}>
-        <VStack gap={3}>
-          <Text size={1} muted as="div" trim={true}>
-            {active.hint}
-          </Text>
-          <ChartGrid
-            series={active.charts}
-            layers={props.layers}
-            tags={props.tags}
-            onExpand={props.onExpand}
-          />
-        </VStack>
-      </TabPanel>
-    </VStack>
+    <Tabs value={active.id} onValueChange={setView}>
+      <VStack gap={3}>
+        <Tabs.List aria-label="Soak views">
+          {views.map((v) => (
+            <Tabs.Tab key={v.id} value={v.id} label={v.label} />
+          ))}
+        </Tabs.List>
+        <Tabs.Panel value={active.id}>
+          <VStack gap={3}>
+            <Text size={1} muted as="div" trim={true}>
+              {active.hint}
+            </Text>
+            <ChartGrid
+              series={active.charts}
+              layers={props.layers}
+              tags={props.tags}
+              onExpand={props.onExpand}
+            />
+          </VStack>
+        </Tabs.Panel>
+      </VStack>
+    </Tabs>
   )
 }
 
@@ -850,46 +800,45 @@ function SettlePanel(props: {
   }
 
   return (
-    <VStack gap={3}>
-      <TabList gap={1}>
-        {views.map((v) => (
-          <Tab
-            key={v.id}
-            id={`settle-tab-${v.id}`}
-            aria-controls={`settle-panel-${v.id}`}
-            label={v.label}
-            selected={v.id === active.id}
-            onClick={() => {
-              props.onViewChange(v.id)
-              // As with the group tabs: a focused chart in another sub-tab
-              // must not linger in the shareable URL once navigated away
-              if (props.chartKey && !v.series.some((entry) => entry.key === props.chartKey)) {
-                props.onLeaveChart()
-              }
-            }}
-          />
-        ))}
-      </TabList>
-      <TabPanel id={`settle-panel-${active.id}`} aria-labelledby={`settle-tab-${active.id}`}>
-        <VStack gap={3}>
-          <Text size={1} muted as="div" trim={true}>
-            {active.hint}
-          </Text>
-          <ChartGrid
-            series={active.series}
-            driftBySeries={props.driftBySeries}
-            silencedBySeries={props.silencedBySeries}
-            baselineBySeries={props.baselineBySeries}
-            drift={props.drift}
-            focusedKey={props.focusedKey}
-            onFocusMetric={props.onFocusMetric}
-            layers={props.layers}
-            tags={props.tags}
-            onExpand={props.onExpand}
-          />
-        </VStack>
-      </TabPanel>
-    </VStack>
+    <Tabs
+      value={active.id}
+      onValueChange={(id) => {
+        props.onViewChange(id)
+        // As with the group tabs: a focused chart in another sub-tab
+        // must not linger in the shareable URL once navigated away
+        const next = views.find((v) => v.id === id)
+        if (props.chartKey && !next?.series.some((entry) => entry.key === props.chartKey)) {
+          props.onLeaveChart()
+        }
+      }}
+    >
+      <VStack gap={3}>
+        <Tabs.List aria-label="Settle views">
+          {views.map((v) => (
+            <Tabs.Tab key={v.id} value={v.id} label={v.label} />
+          ))}
+        </Tabs.List>
+        <Tabs.Panel value={active.id}>
+          <VStack gap={3}>
+            <Text size={1} muted as="div" trim={true}>
+              {active.hint}
+            </Text>
+            <ChartGrid
+              series={active.series}
+              driftBySeries={props.driftBySeries}
+              silencedBySeries={props.silencedBySeries}
+              baselineBySeries={props.baselineBySeries}
+              drift={props.drift}
+              focusedKey={props.focusedKey}
+              onFocusMetric={props.onFocusMetric}
+              layers={props.layers}
+              tags={props.tags}
+              onExpand={props.onExpand}
+            />
+          </VStack>
+        </Tabs.Panel>
+      </VStack>
+    </Tabs>
   )
 }
 
@@ -1002,166 +951,167 @@ function StylesPanel(props: {
   const activeView = views.find((view) => view.id === activeId)
 
   return (
-    <VStack gap={3}>
-      <TabList gap={1}>
-        {tabs.map((tab) => (
-          <Tab
-            key={tab.id}
-            id={`styles-tab-${tab.id}`}
-            aria-controls={`styles-panel-${tab.id}`}
-            label={tab.label}
-            selected={tab.id === activeId}
-            onClick={() => {
-              props.onViewChange(tab.id)
-              if (props.chartKey && !holdsChart(tab.id, props.chartKey)) props.onLeaveChart()
-            }}
-          />
-        ))}
-      </TabList>
-      <TabPanel id={`styles-panel-${activeId}`} aria-labelledby={`styles-tab-${activeId}`}>
-        {activeView ? (
-          <VStack gap={3}>
-            <Text size={1} muted as="div" trim={true}>
-              {activeView.hint}
-            </Text>
-            <Flex gap={6} paddingTop={3} flexDirection="column">
-              {/* The adoption overview score leads the UI view: every scenario's
+    <Tabs
+      value={activeId}
+      onValueChange={(id) => {
+        props.onViewChange(id)
+        if (props.chartKey && !holdsChart(id, props.chartKey)) props.onLeaveChart()
+      }}
+    >
+      <VStack gap={3}>
+        <Tabs.List aria-label="Style migration views">
+          {tabs.map((tab) => (
+            <Tabs.Tab key={tab.id} value={tab.id} label={tab.label} />
+          ))}
+        </Tabs.List>
+        <Tabs.Panel value={activeId}>
+          {activeView ? (
+            <VStack gap={3}>
+              <Text size={1} muted as="div" trim={true}>
+                {activeView.hint}
+              </Text>
+              <Flex gap={6} paddingTop={3} flexDirection="column">
+                {/* The adoption overview score leads the UI view: every scenario's
                   v5 and v4 counts summed per commit, then divided — one number
                   for the whole migration, drawn full width because it is the
                   headline the per-scenario cards below break down. Same
                   SeriesCard as the grid, so it drifts, acks, maximizes and
                   opens runs like every other chart. */}
-              {activeView.id === 'ui5' && overview && (
-                <VStack gap={4}>
-                  <Flex alignItems="baseline" gap={2}>
-                    <Text size={1} weight="semibold" as="div" trim={true}>
-                      Overall adoption
-                    </Text>
-                    <Text size={1} muted as="div" trim={true}>
-                      every scenario summed per commit, Σ v5 ÷ Σ (v5 + v4) · higher is better
-                    </Text>
-                  </Flex>
-                  <SeriesCard
-                    series={overview}
-                    height={200}
-                    drift={props.driftBySeries.get(overview.key)}
-                    silenced={props.silencedBySeries.get(overview.key)}
-                    baseline={props.baselineBySeries.get(overview.key)}
-                    focused={props.focusedKey === overview.key}
-                    onFocus={() => props.onFocusMetric(overview.key)}
-                    onAck={(state) => {
-                      const entry = props.driftBySeries.get(overview.key)
-                      if (entry) props.drift.ack(entry, state)
-                    }}
-                    onUnack={() => {
-                      const entry = props.silencedBySeries.get(overview.key)
-                      if (entry) props.drift.clear(entry)
-                    }}
-                    layers={props.layers}
-                    tags={props.tags}
-                    onExpand={() => props.onExpand(overview.key)}
-                  />
-                </VStack>
-              )}
-              {/* The styled-components and CSS weight totals lead their view
+                {activeView.id === 'ui5' && overview && (
+                  <VStack gap={4}>
+                    <Flex alignItems="baseline" gap={2}>
+                      <Text size={1} weight="semibold" as="div" trim={true}>
+                        Overall adoption
+                      </Text>
+                      <Text size={1} muted as="div" trim={true}>
+                        every scenario summed per commit, Σ v5 ÷ Σ (v5 + v4) · higher is better
+                      </Text>
+                    </Flex>
+                    <SeriesCard
+                      series={overview}
+                      height={200}
+                      drift={props.driftBySeries.get(overview.key)}
+                      silenced={props.silencedBySeries.get(overview.key)}
+                      baseline={props.baselineBySeries.get(overview.key)}
+                      focused={props.focusedKey === overview.key}
+                      onFocus={() => props.onFocusMetric(overview.key)}
+                      onAck={(state) => {
+                        const entry = props.driftBySeries.get(overview.key)
+                        if (entry) props.drift.ack(entry, state)
+                      }}
+                      onUnack={() => {
+                        const entry = props.silencedBySeries.get(overview.key)
+                        if (entry) props.drift.clear(entry)
+                      }}
+                      layers={props.layers}
+                      tags={props.tags}
+                      onExpand={() => props.onExpand(overview.key)}
+                    />
+                  </VStack>
+                )}
+                {/* The styled-components and CSS weight totals lead their view
                   the same way: every scenario page summed per commit, one card
                   per metric, so the whole picture is readable before the
                   breakdown */}
-              {activeView.id !== 'ui5' && viewTotals(activeView).length > 0 && (
-                <VStack gap={4}>
-                  <Flex alignItems="baseline" gap={2}>
-                    <Text size={1} weight="semibold" as="div" trim={true}>
-                      All scenarios
-                    </Text>
-                    <Text size={1} muted as="div" trim={true}>
-                      {activeView.id === 'styled'
-                        ? 'summed over every scenario page per commit; the rule share weighted by rules · lower is better'
-                        : 'summed over every scenario page per commit · lower is better'}
-                    </Text>
-                  </Flex>
-                  <ChartGrid
-                    series={viewTotals(activeView)}
-                    driftBySeries={props.driftBySeries}
-                    silencedBySeries={props.silencedBySeries}
-                    baselineBySeries={props.baselineBySeries}
-                    drift={props.drift}
-                    focusedKey={props.focusedKey}
-                    onFocusMetric={props.onFocusMetric}
-                    layers={props.layers}
-                    tags={props.tags}
-                    onExpand={props.onExpand}
-                  />
-                </VStack>
-              )}
-              {activeView.sections.map((section) => (
-                <VStack key={section.id} gap={4}>
-                  <Flex alignItems="baseline" gap={2}>
-                    <Text size={1} weight="semibold" as="div" trim={true}>
-                      {section.label}
-                    </Text>
-                    <Text size={1} muted as="div" trim={true}>
-                      {section.goal} is better
-                    </Text>
-                  </Flex>
-                  <ChartGrid
-                    series={section.series}
-                    driftBySeries={props.driftBySeries}
-                    silencedBySeries={props.silencedBySeries}
-                    baselineBySeries={props.baselineBySeries}
-                    drift={props.drift}
-                    focusedKey={props.focusedKey}
-                    onFocusMetric={props.onFocusMetric}
-                    layers={props.layers}
-                    tags={props.tags}
-                    onExpand={props.onExpand}
-                  />
-                </VStack>
-              ))}
-            </Flex>
-          </VStack>
-        ) : (
-          <VStack gap={3}>
-            <Text size={1} muted as="div" trim={true}>
-              The migration week by week: each bar is the median of that week&apos;s runs, an empty
-              week had no run. Every scenario summed first, then each scenario on its own. Click a
-              bar to open the week&apos;s newest run.
-            </Text>
-            <Flex gap={6} paddingTop={3} flexDirection="column">
-              {weeklySections.map((section) => (
-                <VStack key={section.id} gap={4}>
-                  <Flex alignItems="baseline" gap={2}>
-                    <Text size={1} weight="semibold" as="div" trim={true}>
-                      {section.title}
-                    </Text>
-                    {section.note && (
-                      <Text size={1} muted as="div" trim={true}>
-                        {section.note}
+                {activeView.id !== 'ui5' && viewTotals(activeView).length > 0 && (
+                  <VStack gap={4}>
+                    <Flex alignItems="baseline" gap={2}>
+                      <Text size={1} weight="semibold" as="div" trim={true}>
+                        All scenarios
                       </Text>
-                    )}
-                  </Flex>
-                  <Grid
-                    gridTemplateColumns={['repeat(1, minmax(0, 1fr))', 'repeat(2, minmax(0, 1fr))']}
-                    gap={3}
-                  >
-                    {section.cards.map((chart) => (
-                      <WeeklyCard
-                        key={`${section.id}:${chart.label}`}
-                        title={`${section.title} · ${chart.title}`}
-                        description={chart.description}
-                        series={chart.series}
-                        variant={chart.variant}
-                        goal={chart.goal}
-                        tags={props.tags}
-                      />
-                    ))}
-                  </Grid>
-                </VStack>
-              ))}
-            </Flex>
-          </VStack>
-        )}
-      </TabPanel>
-    </VStack>
+                      <Text size={1} muted as="div" trim={true}>
+                        {activeView.id === 'styled'
+                          ? 'summed over every scenario page per commit; the rule share weighted by rules · lower is better'
+                          : 'summed over every scenario page per commit · lower is better'}
+                      </Text>
+                    </Flex>
+                    <ChartGrid
+                      series={viewTotals(activeView)}
+                      driftBySeries={props.driftBySeries}
+                      silencedBySeries={props.silencedBySeries}
+                      baselineBySeries={props.baselineBySeries}
+                      drift={props.drift}
+                      focusedKey={props.focusedKey}
+                      onFocusMetric={props.onFocusMetric}
+                      layers={props.layers}
+                      tags={props.tags}
+                      onExpand={props.onExpand}
+                    />
+                  </VStack>
+                )}
+                {activeView.sections.map((section) => (
+                  <VStack key={section.id} gap={4}>
+                    <Flex alignItems="baseline" gap={2}>
+                      <Text size={1} weight="semibold" as="div" trim={true}>
+                        {section.label}
+                      </Text>
+                      <Text size={1} muted as="div" trim={true}>
+                        {section.goal} is better
+                      </Text>
+                    </Flex>
+                    <ChartGrid
+                      series={section.series}
+                      driftBySeries={props.driftBySeries}
+                      silencedBySeries={props.silencedBySeries}
+                      baselineBySeries={props.baselineBySeries}
+                      drift={props.drift}
+                      focusedKey={props.focusedKey}
+                      onFocusMetric={props.onFocusMetric}
+                      layers={props.layers}
+                      tags={props.tags}
+                      onExpand={props.onExpand}
+                    />
+                  </VStack>
+                ))}
+              </Flex>
+            </VStack>
+          ) : (
+            <VStack gap={3}>
+              <Text size={1} muted as="div" trim={true}>
+                The migration week by week: each bar is the median of that week&apos;s runs, an
+                empty week had no run. Every scenario summed first, then each scenario on its own.
+                Click a bar to open the week&apos;s newest run.
+              </Text>
+              <Flex gap={6} paddingTop={3} flexDirection="column">
+                {weeklySections.map((section) => (
+                  <VStack key={section.id} gap={4}>
+                    <Flex alignItems="baseline" gap={2}>
+                      <Text size={1} weight="semibold" as="div" trim={true}>
+                        {section.title}
+                      </Text>
+                      {section.note && (
+                        <Text size={1} muted as="div" trim={true}>
+                          {section.note}
+                        </Text>
+                      )}
+                    </Flex>
+                    <Grid
+                      gridTemplateColumns={[
+                        'repeat(1, minmax(0, 1fr))',
+                        'repeat(2, minmax(0, 1fr))',
+                      ]}
+                      gap={3}
+                    >
+                      {section.cards.map((chart) => (
+                        <WeeklyCard
+                          key={`${section.id}:${chart.label}`}
+                          title={`${section.title} · ${chart.title}`}
+                          description={chart.description}
+                          series={chart.series}
+                          variant={chart.variant}
+                          goal={chart.goal}
+                          tags={props.tags}
+                        />
+                      ))}
+                    </Grid>
+                  </VStack>
+                ))}
+              </Flex>
+            </VStack>
+          )}
+        </Tabs.Panel>
+      </VStack>
+    </Tabs>
   )
 }
 
@@ -1189,17 +1139,11 @@ function MaximizedChartDialog(props: {
 }) {
   const {series, onClose, ...rest} = props
   return (
-    // width={4} rather than "fill": on a very wide monitor a full-viewport plot
+    // size={4} rather than the widest: on a very wide monitor a full-viewport plot
     // stretches ~90 days across 2500px, which reads as a flat line no matter
     // what the metric did. Dialog owns Escape and the focus trap.
-    <Dialog
-      id="chart-maximize"
-      header={series.title}
-      width={4}
-      onClose={onClose}
-      onClickOutside={onClose}
-    >
-      <Box padding={3}>
+    <Dialog id="chart-maximize" open header={series.title} size={4} onClose={onClose}>
+      <Dialog.Content>
         {/* No border/padding duplication: the card renders inside the dialog's
             own content box.
 
@@ -1209,14 +1153,13 @@ function MaximizedChartDialog(props: {
             This keeps ~420px of plot, which is what the original 460 was chosen
             to give, while still fitting the legend without scrolling. */}
         <SeriesCard series={series} height={560} expanded {...rest} />
-      </Box>
+      </Dialog.Content>
     </Dialog>
   )
 }
 
 export function TrendsTool() {
   const documentStore = useDocumentStore()
-  const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
   const [showHelp, setShowHelp] = useState(false)
   // Source and range persist in the URL so a debug view survives reload and
   // is shareable; an unknown source falls back to live. Demo/debug data is
@@ -1590,9 +1533,9 @@ export function TrendsTool() {
   }, [drift.silenced, driftBySeries])
 
   return (
-    <PortalProvider element={portalElement}>
+    <>
       <style dangerouslySetInnerHTML={{__html: FOCUS_PULSE_CSS}} />
-      <Card ref={setPortalElement} height="fill" overflow="auto">
+      <Box height="100%" overflow="auto" tone="default">
         <Container size={3} padding={4}>
           <VStack gap={4}>
             <Flex alignItems="flex-start" justifyContent="space-between" gap={3}>
@@ -1601,13 +1544,10 @@ export function TrendsTool() {
                   Studio performance trends
                 </Text>
                 <Button
-                  mode="bleed"
-                  padding={2}
-                  fontSize={1}
-                  icon={HelpCircleIcon}
-                  tone="default"
+                  level="tertiary"
+                  iconStart={HelpCircleIcon}
                   text="How to read this"
-                  selected={showHelp}
+                  pressed={showHelp}
                   onClick={() => setShowHelp((v) => !v)}
                 />
               </Flex>
@@ -1621,9 +1561,6 @@ export function TrendsTool() {
                     value={source}
                     onChange={(event) => setSourceParam(event.currentTarget.value)}
                     aria-label="Data source"
-                    fontSize={1}
-                    padding={2}
-                    radius={2}
                   >
                     <option value="live">Live data</option>
                     {DEBUG_SOURCES.map((debugSource) => (
@@ -1657,7 +1594,7 @@ export function TrendsTool() {
             {/* How-to-read is opt-in — returning viewers don't need the wall
                 of text, first-timers are one click away */}
             {showHelp && (
-              <Card tone="primary" border padding={3} radius={2}>
+              <Box className="sanity-tone-primary" border padding={3} radius={2}>
                 <VStack gap={3}>
                   <Text
                     size={1}
@@ -1697,15 +1634,15 @@ export function TrendsTool() {
                     <code>dev/radar/sqrl/README.md</code>.
                   </Text>
                 </VStack>
-              </Card>
+              </Box>
             )}
 
             {error && (
-              <Card tone="critical" border padding={3} radius={2}>
+              <Box tone="critical" border padding={3} radius={2}>
                 <Text size={1} as="div" trim={true} tone="critical">
                   Couldn't load benchmark runs: {error}. Reload the page to try again.
                 </Text>
-              </Card>
+              </Box>
             )}
             {loading && (
               <Flex alignItems="center" justifyContent="center" padding={6}>
@@ -1717,12 +1654,12 @@ export function TrendsTool() {
               </Flex>
             )}
             {!error && !loading && series.length === 0 && (
-              <Card tone="transparent" border padding={4} radius={2}>
+              <Box className="sanity-tone-transparent" border padding={4} radius={2}>
                 <Text size={1} muted as="div" trim={true}>
                   No benchmark runs in this range. Try a longer range, or wait for the daily
                   benchmark (one run per day from main).
                 </Text>
-              </Card>
+              </Box>
             )}
 
             {/* The one always-pinned signal: what needs attention right now.
@@ -1733,171 +1670,163 @@ export function TrendsTool() {
                 Each tab badges its count of active regressions (same drift
                 state as the feed, so they always agree). */}
             {activeTab && (
-              <VStack gap={3}>
-                <TabList gap={1}>
-                  {tabs.map((tab) => {
-                    const count = regressionsByGroup.get(tab.id) ?? 0
-                    return (
-                      <Tab
-                        key={tab.id}
-                        id={`group-tab-${tab.id}`}
-                        aria-controls={`group-panel-${tab.id}`}
-                        icon={GROUP_ICONS[tab.id]}
-                        label={
-                          <Flex alignItems="center" gap={2}>
-                            <span>{tab.title}</span>
-                            {count > 0 && (
-                              <Badge
-                                tone="caution"
-                                fontSize={0}
-                                aria-label={`${count} metric${count === 1 ? '' : 's'} to review`}
-                              >
-                                {count}
-                              </Badge>
-                            )}
-                          </Flex>
-                        }
-                        selected={tab.id === activeTab.id}
-                        onClick={() => {
-                          setTabParam(tab.id)
-                          // Don't let a focused chart from another tab linger
-                          // in shareable URLs once the user navigates away
-                          if (chartParam && groupById.get(chartParam) !== tab.id) setChartParam('')
-                        }}
-                      />
-                    )
-                  })}
-                </TabList>
-                <TabPanel
-                  id={`group-panel-${activeTab.id}`}
-                  aria-labelledby={`group-tab-${activeTab.id}`}
-                >
-                  <VStack gap={3}>
-                    <Text size={1} muted as="div" trim={true}>
-                      {activeTab.description}
-                    </Text>
-                    {activeTab.id === 'engine' ? (
-                      <EngineConfidencePanel
-                        runs={engineRunsInRange}
-                        series={engineSeries}
-                        detail={engineRunsInRange.length > 0 ? engineDetail : null}
-                        loading={engineLoading}
-                        error={engineError}
-                        tags={tags}
-                        cardId={chartDomId}
-                        focusedKey={focusedKey}
-                      />
-                    ) : activeTab.id === 'soak' ? (
-                      <SoakPanel
-                        slopes={soakSlopes}
-                        endValues={soakEndValues}
-                        latest={latestSoak}
-                        layers={layers}
-                        tags={tags}
-                        onExpand={expandMetric}
-                      />
-                    ) : activeTab.id === 'settle' ? (
-                      <SettlePanel
-                        series={series.filter((entry) => entry.group === 'settle')}
-                        driftBySeries={driftBySeries}
-                        silencedBySeries={silencedBySeries}
-                        baselineBySeries={baselineBySeries}
-                        drift={drift}
-                        focusedKey={focusedKey}
-                        onFocusMetric={focusMetric}
-                        layers={layers}
-                        tags={tags}
-                        onExpand={expandMetric}
-                        view={settleViewParam}
-                        onViewChange={setSettleViewParam}
-                        chartKey={chartParam}
-                        onLeaveChart={() => setChartParam('')}
-                      />
-                    ) : activeTab.id === 'styles' ? (
-                      <StylesPanel
-                        series={styleSeries}
-                        aggregate={visibleAggregate}
-                        driftBySeries={driftBySeries}
-                        silencedBySeries={silencedBySeries}
-                        baselineBySeries={baselineBySeries}
-                        drift={drift}
-                        focusedKey={focusedKey}
-                        onFocusMetric={focusMetric}
-                        layers={layers}
-                        tags={tags}
-                        onExpand={expandMetric}
-                        view={stylesViewParam}
-                        onViewChange={setStylesViewParam}
-                        chartKey={chartParam}
-                        onLeaveChart={() => setChartParam('')}
-                      />
-                    ) : activeTab.id === 'vitals' || activeTab.id === 'navigation' ? (
-                      metricSections.length === 0 ? (
-                        <EmptyGroup>
-                          {activeTab.id === 'vitals'
-                            ? 'No Web Vitals data in this range — try a longer range.'
-                            : 'No soft-navigation data in this range — try a longer range.'}
-                        </EmptyGroup>
-                      ) : (
-                        // The extra top padding separates the first section
-                        // header from the tab description it would otherwise hug.
-                        <Flex gap={6} paddingTop={3} flexDirection="column">
-                          {metricSections.map((section) => (
-                            <VStack key={section.vital} gap={4}>
-                              <Flex alignItems="baseline" gap={2}>
-                                <Text size={1} weight="semibold" as="div" trim={true}>
-                                  {section.vital}
-                                </Text>
-                                {section.name && (
-                                  <Text size={1} muted as="div" trim={true}>
-                                    {section.name}
-                                  </Text>
-                                )}
-                              </Flex>
-                              <ChartGrid
-                                layers={layers}
-                                series={section.series}
-                                driftBySeries={driftBySeries}
-                                silencedBySeries={silencedBySeries}
-                                baselineBySeries={baselineBySeries}
-                                drift={drift}
-                                focusedKey={focusedKey}
-                                onFocusMetric={focusMetric}
-                                tags={tags}
-                                onExpand={expandMetric}
-                              />
-                            </VStack>
-                          ))}
-                        </Flex>
+              <Tabs
+                value={activeTab.id}
+                onValueChange={(id) => {
+                  setTabParam(id)
+                  // Don't let a focused chart from another tab linger
+                  // in shareable URLs once the user navigates away
+                  if (chartParam && groupById.get(chartParam) !== id) setChartParam('')
+                }}
+              >
+                <VStack gap={3}>
+                  <Tabs.List aria-label="Metric groups">
+                    {tabs.map((tab) => {
+                      const count = regressionsByGroup.get(tab.id) ?? 0
+                      return (
+                        <Tabs.Tab
+                          key={tab.id}
+                          value={tab.id}
+                          icon={GROUP_ICONS[tab.id]}
+                          label={count > 0 ? `${tab.title} (${count})` : tab.title}
+                          tone={count > 0 ? 'caution' : undefined}
+                          aria-label={
+                            count > 0
+                              ? `${tab.title}, ${count} metric${count === 1 ? '' : 's'} to review`
+                              : undefined
+                          }
+                        />
                       )
-                    ) : (
-                      <ChartGrid
-                        layers={layers}
-                        series={
-                          activeTab.id === 'environment'
-                            ? calibrationHasPoints
-                              ? environmentSeries
-                              : []
-                            : series.filter((entry) => entry.group === activeTab.id)
-                        }
-                        emptyMessage={`No ${activeTab.title.toLowerCase()} data in this range — try a longer range.`}
-                        driftBySeries={driftBySeries}
-                        silencedBySeries={silencedBySeries}
-                        baselineBySeries={baselineBySeries}
-                        drift={drift}
-                        focusedKey={focusedKey}
-                        onFocusMetric={focusMetric}
-                        tags={tags}
-                        onExpand={expandMetric}
-                      />
-                    )}
-                  </VStack>
-                </TabPanel>
-              </VStack>
+                    })}
+                  </Tabs.List>
+                  <Tabs.Panel value={activeTab.id}>
+                    <VStack gap={3}>
+                      <Text size={1} muted as="div" trim={true}>
+                        {activeTab.description}
+                      </Text>
+                      {activeTab.id === 'engine' ? (
+                        <EngineConfidencePanel
+                          runs={engineRunsInRange}
+                          series={engineSeries}
+                          detail={engineRunsInRange.length > 0 ? engineDetail : null}
+                          loading={engineLoading}
+                          error={engineError}
+                          tags={tags}
+                          cardId={chartDomId}
+                          focusedKey={focusedKey}
+                        />
+                      ) : activeTab.id === 'soak' ? (
+                        <SoakPanel
+                          slopes={soakSlopes}
+                          endValues={soakEndValues}
+                          latest={latestSoak}
+                          layers={layers}
+                          tags={tags}
+                          onExpand={expandMetric}
+                        />
+                      ) : activeTab.id === 'settle' ? (
+                        <SettlePanel
+                          series={series.filter((entry) => entry.group === 'settle')}
+                          driftBySeries={driftBySeries}
+                          silencedBySeries={silencedBySeries}
+                          baselineBySeries={baselineBySeries}
+                          drift={drift}
+                          focusedKey={focusedKey}
+                          onFocusMetric={focusMetric}
+                          layers={layers}
+                          tags={tags}
+                          onExpand={expandMetric}
+                          view={settleViewParam}
+                          onViewChange={setSettleViewParam}
+                          chartKey={chartParam}
+                          onLeaveChart={() => setChartParam('')}
+                        />
+                      ) : activeTab.id === 'styles' ? (
+                        <StylesPanel
+                          series={styleSeries}
+                          aggregate={visibleAggregate}
+                          driftBySeries={driftBySeries}
+                          silencedBySeries={silencedBySeries}
+                          baselineBySeries={baselineBySeries}
+                          drift={drift}
+                          focusedKey={focusedKey}
+                          onFocusMetric={focusMetric}
+                          layers={layers}
+                          tags={tags}
+                          onExpand={expandMetric}
+                          view={stylesViewParam}
+                          onViewChange={setStylesViewParam}
+                          chartKey={chartParam}
+                          onLeaveChart={() => setChartParam('')}
+                        />
+                      ) : activeTab.id === 'vitals' || activeTab.id === 'navigation' ? (
+                        metricSections.length === 0 ? (
+                          <EmptyGroup>
+                            {activeTab.id === 'vitals'
+                              ? 'No Web Vitals data in this range — try a longer range.'
+                              : 'No soft-navigation data in this range — try a longer range.'}
+                          </EmptyGroup>
+                        ) : (
+                          // The extra top padding separates the first section
+                          // header from the tab description it would otherwise hug.
+                          <Flex gap={6} paddingTop={3} flexDirection="column">
+                            {metricSections.map((section) => (
+                              <VStack key={section.vital} gap={4}>
+                                <Flex alignItems="baseline" gap={2}>
+                                  <Text size={1} weight="semibold" as="div" trim={true}>
+                                    {section.vital}
+                                  </Text>
+                                  {section.name && (
+                                    <Text size={1} muted as="div" trim={true}>
+                                      {section.name}
+                                    </Text>
+                                  )}
+                                </Flex>
+                                <ChartGrid
+                                  layers={layers}
+                                  series={section.series}
+                                  driftBySeries={driftBySeries}
+                                  silencedBySeries={silencedBySeries}
+                                  baselineBySeries={baselineBySeries}
+                                  drift={drift}
+                                  focusedKey={focusedKey}
+                                  onFocusMetric={focusMetric}
+                                  tags={tags}
+                                  onExpand={expandMetric}
+                                />
+                              </VStack>
+                            ))}
+                          </Flex>
+                        )
+                      ) : (
+                        <ChartGrid
+                          layers={layers}
+                          series={
+                            activeTab.id === 'environment'
+                              ? calibrationHasPoints
+                                ? environmentSeries
+                                : []
+                              : series.filter((entry) => entry.group === activeTab.id)
+                          }
+                          emptyMessage={`No ${activeTab.title.toLowerCase()} data in this range — try a longer range.`}
+                          driftBySeries={driftBySeries}
+                          silencedBySeries={silencedBySeries}
+                          baselineBySeries={baselineBySeries}
+                          drift={drift}
+                          focusedKey={focusedKey}
+                          onFocusMetric={focusMetric}
+                          tags={tags}
+                          onExpand={expandMetric}
+                        />
+                      )}
+                    </VStack>
+                  </Tabs.Panel>
+                </VStack>
+              </Tabs>
             )}
           </VStack>
         </Container>
-      </Card>
+      </Box>
       {/* The maximized chart. Rendered last, outside the scroll container: it's
           a Dialog, and it gets the same per-series drift/baseline/ack props the
           grid card gets, so maximizing is always a superset of the card and
@@ -1921,6 +1850,6 @@ export function TrendsTool() {
           onClose={closeMaximized}
         />
       )}
-    </PortalProvider>
+    </>
   )
 }

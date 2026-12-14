@@ -1,6 +1,5 @@
-import {Badge, Card} from '@sanity/ui'
 import {useFormValue} from 'sanity'
-import {Text, Flex, VStack} from 'ui5'
+import {Badge, Box, Flex, Text, VStack} from 'ui5'
 
 import {platformConfig, type Platform} from '../schemaTypes/documents/socialPost'
 
@@ -24,7 +23,7 @@ export function CharacterCount(props: any) {
   }
 
   return (
-    <Card shadow={1} padding={3} radius={2}>
+    <Box shadow={1} padding={3} radius={2} tone="default">
       <VStack gap={3}>
         <Flex gap={3} flexDirection="row" alignItems="center" flexWrap="wrap">
           {platformsToDisplay.map((platform: Platform) => {
@@ -41,15 +40,15 @@ export function CharacterCount(props: any) {
                 <Text size={1} weight="medium" as="div" trim={true}>
                   {label}
                 </Text>
-                <Badge tone={isOverLimit ? 'critical' : 'default'}>
+                <Badge tone={isOverLimit ? 'critical' : undefined}>
                   {text.length}/{limit}
                 </Badge>
-                {platformSetting?.body && <Badge tone="primary">Overridden</Badge>}
+                {platformSetting?.body && <Badge tone="suggest">Overridden</Badge>}
               </Flex>
             )
           })}
         </Flex>
       </VStack>
-    </Card>
+    </Box>
   )
 }

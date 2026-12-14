@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
 import {type CSSProperties, type ReactNode} from 'react'
-import {Text, Flex, VStack, Link} from 'ui5'
+import {Box, Text, Flex, VStack, Link} from 'ui5'
 
+import {surfaceTone} from '../../ui/tones'
 import {commitUrl, prUrl} from '../trends/links'
 import {AuthorAvatar} from './AuthorAvatar'
 import {type BisectCommit} from './bisect'
@@ -22,7 +22,7 @@ export function CommitCard(props: {
 }) {
   const {commit, tone, heading, children} = props
   return (
-    <Card padding={4} radius={3} border tone={tone}>
+    <Box padding={4} radius={3} border {...surfaceTone(tone ?? 'default')}>
       <VStack gap={3}>
         {heading}
         <Text size={2} weight="medium" as="div" trim={true}>
@@ -63,6 +63,6 @@ export function CommitCard(props: {
         </Flex>
         {children}
       </VStack>
-    </Card>
+    </Box>
   )
 }

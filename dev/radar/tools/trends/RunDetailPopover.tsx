@@ -3,12 +3,12 @@ import {CloseIcon} from '@sanity/icons/Close'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {RobotIcon} from '@sanity/icons/Robot'
-import {Badge, Button, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
-import {Popover} from '@sanity/ui/popover'
 import {useEffect, useRef, useState} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, Box, VStack} from 'ui5'
+import {Badge, Box, Button, Flex, IconButton, Text, VStack} from 'ui5'
 
+import {useClickOutsideEvent, useGlobalKeyDown} from '../../ui/hooks'
+import {Popover} from '../../ui/Popover'
 import {
   CALIBRATION_EXPLAINER,
   formatValue,
@@ -129,11 +129,10 @@ export function RunDetailPopover(props: {
       ? `minute ${Math.round(point.date.getTime() / 60_000)} of the run`
       : point.date.toISOString().slice(0, 10)
 
-  // Popover has no built-in dismissal, so wire up the three affordances a user
-  // expects: Escape, the close button (below), and a click outside. The @sanity/ui
-  // hooks are the idiomatic path — useClickOutsideEvent already ignores the click
-  // that opened the popover, and treats the reference (the clicked dot's anchor)
-  // as "inside" so re-clicking a dot doesn't fight the dismissal.
+  // The controlled Popover has no built-in dismissal, so wire up the three affordances a
+  // user expects: Escape, the close button (below), and a click outside. The click that
+  // opened the popover is over before the hook listens, and the reference (the clicked
+  // dot's anchor) counts as "inside" so re-clicking a dot doesn't fight the dismissal.
   useGlobalKeyDown((event) => {
     if (event.key === 'Escape') onClose()
   })
@@ -149,17 +148,15 @@ export function RunDetailPopover(props: {
   return (
     <Popover
       open
-      portal
       placement="top"
-      fallbackPlacements={['bottom', 'right', 'left']}
       referenceElement={referenceElement}
       // A drifted chart tints its card caution/positive, and the popover would
       // otherwise inherit that tone through the theme context — making run
       // details look like a warning about themselves. The run detail is neutral
       // information; the flag belongs to the card, not to this panel.
-      tone="default"
+      className="sanity-tone-default"
       content={
-        <Box ref={setContentEl} padding={4} style={{width: 320, maxWidth: '92vw'}}>
+        <Box ref={setContentEl} padding={4} width="320px" maxWidth="92vw">
           <VStack gap={4}>
             {/* Header: series title as a quiet eyebrow, close button aligned */}
             <Flex alignItems="flex-start" gap={3}>
@@ -168,11 +165,9 @@ export function RunDetailPopover(props: {
                   {series.title}
                 </Text>
               </Box>
-              <Button
+              <IconButton
                 ref={closeButtonRef}
-                mode="bleed"
-                padding={2}
-                fontSize={1}
+                level="tertiary"
                 icon={CloseIcon}
                 aria-label="Close"
                 onClick={onClose}
@@ -223,7 +218,7 @@ export function RunDetailPopover(props: {
               {/* An INP from too few interactions is a weak estimate — say so
                   where the number is read, not in a separate chart */}
               {point.interactions !== undefined && point.interactions < INP_MIN_INTERACTIONS && (
-                <Badge tone="caution" fontSize={0}>
+                <Badge tone="caution" density="compact">
                   Low confidence: only {point.interactions} interactions (a reliable INP needs{' '}
                   {INP_MIN_INTERACTIONS})
                 </Badge>
@@ -284,7 +279,7 @@ export function RunDetailPopover(props: {
                         {releaseContext.previous.tag}
                       </Text>
                       {releaseContext.previous.distTags?.includes('latest') && (
-                        <Badge tone="primary" fontSize={0}>
+                        <Badge className="sanity-badge-primary" density="compact">
                           latest
                         </Badge>
                       )}
@@ -378,9 +373,8 @@ export function RunDetailPopover(props: {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`${link.label} (opens in a new tab)`}
-                      mode="ghost"
-                      fontSize={1}
-                      icon={LaunchIcon}
+                      level="secondary"
+                      iconStart={LaunchIcon}
                       text={link.label}
                     />
                   ))}
@@ -391,9 +385,8 @@ export function RunDetailPopover(props: {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`Scenario source at this commit (opens in a new tab)`}
-                      mode="ghost"
-                      fontSize={1}
-                      icon={LaunchIcon}
+                      level="secondary"
+                      iconStart={LaunchIcon}
                       text="Scenario"
                     />
                   )}
@@ -411,9 +404,8 @@ export function RunDetailPopover(props: {
                   href={compareHref}
                   target="_blank"
                   rel="noreferrer"
-                  mode="ghost"
-                  fontSize={1}
-                  icon={LaunchIcon}
+                  level="secondary"
+                  iconStart={LaunchIcon}
                   text="Compare with previous run"
                   aria-label="GitHub compare view of the commits between the previous run's commit and this one (opens in a new tab)"
                 />
@@ -423,10 +415,8 @@ export function RunDetailPopover(props: {
                     as the tooltip so a denied clipboard is still recoverable. */}
                 {abCommand && (
                   <Button
-                    mode="ghost"
-                    fontSize={1}
-                    icon={abCopy.state === 'copied' ? CheckmarkIcon : CopyIcon}
-                    tone={abCopy.state === 'copied' ? 'positive' : 'default'}
+                    level="secondary"
+                    iconStart={abCopy.state === 'copied' ? CheckmarkIcon : CopyIcon}
                     text={
                       abCopy.state === 'copied'
                         ? 'Copied — paste in a terminal'
@@ -444,10 +434,8 @@ export function RunDetailPopover(props: {
                     dispatch / bisect recipe from perf/bench/README.md */}
                 {documentType === 'benchRun' && (
                   <Button
-                    mode="ghost"
-                    fontSize={1}
-                    icon={promptCopy.state === 'copied' ? CheckmarkIcon : RobotIcon}
-                    tone={promptCopy.state === 'copied' ? 'positive' : 'default'}
+                    level="secondary"
+                    iconStart={promptCopy.state === 'copied' ? CheckmarkIcon : RobotIcon}
                     text={
                       promptCopy.state === 'copied'
                         ? 'Copied'
@@ -466,11 +454,9 @@ export function RunDetailPopover(props: {
             )}
 
             {/* Divider before the footer action so it reads as a distinct row */}
-            <Box style={{borderTop: '1px solid var(--card-border-color)'}} paddingTop={3}>
+            <Box borderTop paddingTop={3}>
               <Flex alignItems="center" justifyContent="space-between" gap={2}>
-                <Badge tone="default" fontSize={0}>
-                  {documentType}
-                </Badge>
+                <Badge density="compact">{documentType}</Badge>
                 <Button
                   as="a"
                   href={documentLink.href}
@@ -478,9 +464,7 @@ export function RunDetailPopover(props: {
                     documentLink.onClick?.(event)
                     onClose()
                   }}
-                  mode="ghost"
-                  tone="primary"
-                  fontSize={1}
+                  level="secondary"
                   text="Open document"
                 />
               </Flex>

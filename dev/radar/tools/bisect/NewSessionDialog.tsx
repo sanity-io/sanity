@@ -1,7 +1,21 @@
-import {Badge, Box, Button, Card, Checkbox, Dialog, Select, TextArea, TextInput} from '@sanity/ui'
 import {type CSSProperties, useMemo, useState} from 'react'
-import {Text, Flex, VStack, Link} from 'ui5'
+import {
+  Badge,
+  Box,
+  Button,
+  Checkbox,
+  Dialog,
+  Flex,
+  Link,
+  PressArea,
+  Select,
+  Text,
+  TextArea,
+  TextInput,
+  VStack,
+} from 'ui5'
 
+import {badgeTone, surfaceTone} from '../../ui/tones'
 import {compareUrl} from '../trends/links'
 import {AuthorAvatar} from './AuthorAvatar'
 import {type BisectCommit, buildChain, chainErrorCopy} from './bisect'
@@ -68,8 +82,8 @@ export function NewSessionDialog(props: {
   const blocked = !good || !bad || !chainCheck?.ok
 
   return (
-    <Dialog id="bisect-new-session" header="Start bisect" width={1} onClose={onClose}>
-      <Box padding={4}>
+    <Dialog id="bisect-new-session" open header="Start bisect" size={1} onClose={onClose}>
+      <Dialog.Content>
         <VStack gap={5}>
           <VStack gap={3}>
             <Text size={1} weight="medium" as="div" trim={true}>
@@ -77,7 +91,6 @@ export function NewSessionDialog(props: {
             </Text>
             <TextArea
               rows={2}
-              fontSize={1}
               placeholder="What is broken, in a sentence or two"
               value={description}
               onChange={(event) => setDescription(event.currentTarget.value)}
@@ -108,17 +121,16 @@ export function NewSessionDialog(props: {
           />
 
           {good && bad && isSwapped && (
-            <Card padding={3} radius={2} tone="caution">
+            <Box padding={3} radius={2} tone="caution">
               <Flex alignItems="center" gap={3}>
-                <Box flex={1}>
+                <Box flexGrow={1} flexBasis="0%">
                   <Text size={1} as="div" trim={true} tone="caution">
                     Good ({shortLabel(good)}) is newer than bad ({shortLabel(bad)}) — the endpoints
                     look swapped.
                   </Text>
                 </Box>
                 <Button
-                  mode="ghost"
-                  fontSize={1}
+                  level="secondary"
                   text="Swap endpoints"
                   onClick={() => {
                     setGood(bad)
@@ -126,14 +138,14 @@ export function NewSessionDialog(props: {
                   }}
                 />
               </Flex>
-            </Card>
+            </Box>
           )}
           {good && bad && chainCheck && !chainCheck.ok && !isSwapped && (
-            <Card padding={3} radius={2} tone="caution">
+            <Box padding={3} radius={2} tone="caution">
               <Text size={1} as="div" trim={true} tone="caution">
                 {chainErrorCopy(chainCheck.reason, shortLabel(good), shortLabel(bad))}
               </Text>
-            </Card>
+            </Box>
           )}
           {good && bad && chainCheck?.ok && (
             <Text size={1} muted as="div" trim={true}>
@@ -164,31 +176,30 @@ export function NewSessionDialog(props: {
               Bisect released versions only
             </Text>
           </Flex>
-
-          <Flex gap={2} justifyContent="flex-end">
-            <Button mode="ghost" text="Cancel" onClick={onClose} />
-            <Button
-              tone="primary"
-              text={submitting ? 'Starting…' : 'Start bisecting'}
-              disabled={blocked || submitting}
-              onClick={() => {
-                if (!good || !bad || submitting) return
-                setSubmitting(true)
-                // On success the tool unmounts this dialog; on failure the
-                // button re-arms next to the error toast
-                void onCreate({
-                  good,
-                  bad,
-                  releasesOnly,
-                  reproPath,
-                  description: description.trim() || undefined,
-                  createdBy,
-                }).finally(() => setSubmitting(false))
-              }}
-            />
-          </Flex>
         </VStack>
-      </Box>
+      </Dialog.Content>
+      <Dialog.Footer>
+        <Button level="secondary" text="Cancel" onClick={onClose} />
+        <Button
+          level="primary"
+          text={submitting ? 'Starting…' : 'Start bisecting'}
+          disabled={blocked || submitting}
+          onClick={() => {
+            if (!good || !bad || submitting) return
+            setSubmitting(true)
+            // On success the tool unmounts this dialog; on failure the
+            // button re-arms next to the error toast
+            void onCreate({
+              good,
+              bad,
+              releasesOnly,
+              reproPath,
+              description: description.trim() || undefined,
+              createdBy,
+            }).finally(() => setSubmitting(false))
+          }}
+        />
+      </Dialog.Footer>
     </Dialog>
   )
 }
@@ -210,7 +221,7 @@ function EndpointPicker(props: {
   return (
     <VStack gap={3}>
       <Flex alignItems="center" gap={2}>
-        <Badge tone={tone} fontSize={0}>
+        <Badge {...badgeTone(tone)} density="compact">
           {badge}
         </Badge>
         <Text size={1} weight="medium" as="div" trim={true}>
@@ -219,9 +230,9 @@ function EndpointPicker(props: {
       </Flex>
 
       {value ? (
-        <Card padding={3} radius={2} tone={tone} border>
+        <Box padding={3} radius={2} {...surfaceTone(tone)} border>
           <Flex alignItems="center" gap={3}>
-            <Box flex={1} style={{minWidth: 0}}>
+            <Box flexGrow={1} flexBasis="0%" minWidth="0">
               <VStack gap={2}>
                 <Text size={1} as="div" trim={true} tone={tone}>
                   <code>{value.sha.slice(0, 10)}</code>
@@ -260,13 +271,12 @@ function EndpointPicker(props: {
                 )}
               </VStack>
             </Box>
-            <Button mode="bleed" fontSize={1} text="Change" onClick={() => onChange(null)} />
+            <Button level="tertiary" text="Change" onClick={() => onChange(null)} />
           </Flex>
-        </Card>
+        </Box>
       ) : (
         <VStack gap={3}>
           <Select
-            fontSize={1}
             value=""
             onChange={(event) => {
               const tag = tags.find((candidate) => candidate.tag === event.currentTarget.value)
@@ -281,7 +291,6 @@ function EndpointPicker(props: {
             ))}
           </Select>
           <TextInput
-            fontSize={1}
             placeholder="…or search commits by sha or subject"
             value={query}
             onChange={(event) => setQuery(event.currentTarget.value)}
@@ -293,37 +302,30 @@ function EndpointPicker(props: {
               </Text>
             )}
             {results.map((commit) => (
-              <Card
-                key={commit._id}
-                as="button"
-                padding={2}
-                radius={2}
-                onClick={() => onChange({sha: commit.sha})}
-                style={{textAlign: 'left'}}
-              >
-                <Flex alignItems="center" gap={2}>
-                  <Box style={{flexShrink: 0}}>
-                    <Badge fontSize={0}>{commit.sha.slice(0, 7)}</Badge>
+              <PressArea key={commit._id} onClick={() => onChange({sha: commit.sha})}>
+                <Flex alignItems="center" gap={2} padding={2} radius={2}>
+                  <Box flexShrink={0}>
+                    <Badge density="compact">{commit.sha.slice(0, 7)}</Badge>
                   </Box>
                   {/* flex + minWidth 0 so the ellipsis truncates the subject
                       instead of letting it overlap its siblings */}
-                  <Box flex={1} style={{minWidth: 0}}>
+                  <Box flexGrow={1} flexBasis="0%" minWidth="0">
                     <Text size={1} truncate={1} as="div" trim={true}>
                       {commit.subject}
                     </Text>
                   </Box>
                   {!commit.testStudioUrl && (
-                    <Box style={{flexShrink: 0}}>
+                    <Box flexShrink={0}>
                       <Text size={0} muted as="div" trim={true}>
                         no preview build
                       </Text>
                     </Box>
                   )}
-                  <Box style={{flexShrink: 0}}>
-                    <RelativeDate dateTime={commit.committedAt} size={0} muted />
+                  <Box flexShrink={0}>
+                    <RelativeDate dateTime={commit.committedAt} size={0} muted inButton />
                   </Box>
                 </Flex>
-              </Card>
+              </PressArea>
             ))}
           </VStack>
         </VStack>
