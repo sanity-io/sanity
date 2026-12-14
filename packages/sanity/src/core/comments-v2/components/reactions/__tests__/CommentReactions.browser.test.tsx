@@ -1,6 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
 import {type CurrentUser} from '@sanity/types'
-import {Card, Text} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text} from '../../../../../ui-kit'
 import {COMMENT_REACTION_OPTIONS} from '../../../constants'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
 import {type CommentReactionItem, type CommentReactionOption} from '../../../types'
@@ -63,7 +63,7 @@ function ReactionsPartsHarness() {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={SCHEMA_TYPES}>
       <Card padding={4} style={{maxWidth: 320}}>
-        <Text muted size={1} weight="medium">
+        <Text muted size={1} weight="medium" trim as="div">
           emoji menu
         </Text>
         <Card padding={1} radius={3} border style={{maxWidth: 240}}>
@@ -71,7 +71,7 @@ function ReactionsPartsHarness() {
         </Card>
       </Card>
       <Card padding={4} style={{maxWidth: 320}}>
-        <Text muted size={1} weight="medium">
+        <Text muted size={1} weight="medium" trim as="div">
           users tooltip
         </Text>
         <CommentReactionsUsersTooltip

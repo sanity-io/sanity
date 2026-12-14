@@ -1,8 +1,8 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Fragment, useMemo} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {Box, Flex, Icon, Text} from '../../../ui-kit'
 
 export interface CommentBreadcrumbsProps {
   titlePath: string[]

@@ -1,7 +1,7 @@
 import {memo} from 'react'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Box, Flex, Icon, Text} from '../../../../ui-kit'
 import {getChangeDetails, NoWrap, UserName, useUpdatedTimeAgo} from './helpers'
 import {type FieldChange} from './helpers/parseTransactions'
 

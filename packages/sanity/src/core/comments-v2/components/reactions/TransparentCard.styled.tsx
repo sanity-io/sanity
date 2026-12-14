@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
 
+import {Card} from '../../../../ui-kit'
 import {transparentCard} from './TransparentCard.css'
 
 /**

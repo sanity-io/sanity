@@ -1,7 +1,6 @@
-import {Card, Text} from '@sanity/ui'
 import {use, useCallback, useMemo} from 'react'
-import {Spinner, Flex} from 'ui5'
 
+import {Card, Flex, Spinner, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
@@ -50,7 +49,7 @@ export function TasksStudioSidebar() {
       // The feature check failed, so whether the plan has tasks is unknown: fail closed, like a
       // failed check disables comments
       return (
-        <Text muted size={1}>
+        <Text muted size={1} trim as="div">
           {t('panel.unavailable.text')}
         </Text>
       )

@@ -1,6 +1,6 @@
 import {type ReactNode} from 'react'
-import {Text} from 'ui5'
 
+import {Text} from '../../../../../ui-kit'
 import {normalText} from './NormalBlock.css'
 
 interface NormalBlockProps {

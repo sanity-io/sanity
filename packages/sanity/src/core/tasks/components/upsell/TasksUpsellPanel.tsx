@@ -1,5 +1,4 @@
-import {Container, Box} from 'ui5'
-
+import {Box, Container} from '../../../../ui-kit'
 import {UpsellPanel} from '../../../studio/upsell/UpsellPanel'
 import {useTasksUpsell} from '../../context/upsell/useTasksUpsell'
 

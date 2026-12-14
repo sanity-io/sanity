@@ -1,24 +1,20 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {TextSkeleton} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
 import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Flex, Icon, Text, TextSkeleton} from '../../../../ui-kit'
 import {useSchema} from '../../../hooks/useSchema'
 import {getDefaultVariant} from '../../../perspective/getDefaultVariant'
 import {usePerspective} from '../../../perspective/usePerspective'
 import {useDocumentPreviewValues} from '../../hooks/useDocumentPreviewValues'
+import {styledIntentLink} from './DocumentPreview.css'
 
-const StyledIntentLink = styled(IntentLink)((props) => {
-  const theme = getTheme_v2(props.theme)
+function StyledIntentLink(props: ComponentProps<typeof IntentLink>) {
+  const {className, ...rest} = props
+  return <IntentLink {...rest} className={clsx(styledIntentLink, className)} />
+}
 
-  return `
-  text-decoration: underline;
-  text-decoration-color: ${theme.color.input.default.enabled.border};
-  text-underline-offset: 2px;
-`
-})
 export function DocumentPreview({
   documentId,
   documentType,
@@ -45,7 +41,7 @@ export function DocumentPreview({
     <Flex alignItems="center" gap={2}>
       <Icon icon={DocumentIcon} size={1} style={{margin: '-0.375rem'}} />
       {isLoading ? (
-        <TextSkeleton size={1} muted />
+        <TextSkeleton size={1} />
       ) : (
         <Text
           size={1}

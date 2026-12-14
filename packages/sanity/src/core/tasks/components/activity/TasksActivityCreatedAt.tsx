@@ -1,8 +1,7 @@
-import {TextSkeleton} from '@sanity/ui'
 import {memo} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Flex, Text, TextSkeleton} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useUser} from '../../../store/user/hooks'
 import {tasksLocaleNamespace} from '../../i18n'

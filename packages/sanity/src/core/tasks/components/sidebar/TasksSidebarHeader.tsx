@@ -1,14 +1,10 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {CloseIcon} from '@sanity/icons/Close'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button as UIButton,
-} from '@sanity/ui'
 import {use, useCallback} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Box, Button as UIButton, Flex, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
 import {useTasksNavigation} from '../../context/navigation/useTasksNavigation'

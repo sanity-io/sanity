@@ -1,7 +1,7 @@
 import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {use, useCallback, useMemo, useRef, useState} from 'react'
 
+import {Card} from '../../../../ui-kit'
 import {
   CommentInput,
   type CommentInputHandle,

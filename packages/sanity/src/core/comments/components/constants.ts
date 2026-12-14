@@ -1,3 +1,3 @@
-import {type FlexProps} from 'ui5'
+import {type FlexProps} from '../../../ui-kit'
 
 export const FLEX_GAP: FlexProps['gap'] = 3

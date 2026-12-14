@@ -7,61 +7,24 @@ import {
 } from '@portabletext/editor'
 import {NodePlugin} from '@portabletext/editor/plugins'
 import {isPortableTextSpan, isPortableTextTextBlock} from '@sanity/types'
-import {useClickOutsideEvent} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {dequal as isEqual} from 'dequal/lite'
 import {type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {css, styled} from 'styled-components'
 
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import {useClickOutsideEvent} from '../../../../../ui-kit'
 import {useInitialSelection} from '../../../../form/inputs/PortableText/hooks/useInitialSelection'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../../i18n'
 import {MentionsMenu, type MentionsMenuHandle} from '../../mentions/MentionsMenu'
 import {MentionInlineBlock} from '../blocks/MentionInlineBlock'
 import {type CommentInputRenderBlock} from './CommentInput'
+import {mentionsPopover, placeholderWrapper} from './Editable.css'
 import {useCommentInput} from './useCommentInput'
 import {useCursorElement} from './useCursorElement'
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom', 'top']
 const INLINE_STYLE: React.CSSProperties = {outline: 'none'}
 const EMPTY_ARRAY: [] = []
-
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-wrap: nowrap;
-    display: block;
-  `
-})
-
-const StyledPopover = styled(Popover)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space, radius} = theme.sanity
-
-  return css`
-    &[data-placement='bottom'] {
-      transform: translateY(${space[1]}px);
-    }
-
-    &[data-placement='top'] {
-      transform: translateY(-${space[1]}px);
-    }
-
-    [data-ui='Popover__wrapper'] {
-      border-radius: ${radius[3]}px;
-      display: flex;
-      flex-direction: column;
-      overflow: clip;
-      overflow: hidden;
-      position: relative;
-      width: 300px; // todo: improve
-    }
-  `
-})
 
 interface EditableProps {
   focusLock?: boolean
@@ -115,7 +78,7 @@ export function Editable(props: EditableProps) {
   })
 
   const renderPlaceholder = useCallback(
-    () => <PlaceholderWrapper>{placeholder}</PlaceholderWrapper>,
+    () => <span className={placeholderWrapper}>{placeholder}</span>,
     [placeholder],
   )
 
@@ -261,8 +224,9 @@ export function Editable(props: EditableProps) {
 
   return (
     <div ref={setRootElement}>
-      <StyledPopover
+      <Popover
         arrow={false}
+        className={mentionsPopover}
         constrainSize
         content={popoverContent}
         disabled={!mentionsMenuOpen}
