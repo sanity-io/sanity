@@ -16,7 +16,7 @@
   },
   "scripts": {
     "extract-seed": "node src/extract-seed.ts",
-    "generate": "node src/generate.ts",
+    "generate": "tsx src/generate.ts",
     "seed-tokens": "node src/seed-tokens.ts",
     "test": "vitest run"
   },
@@ -29,7 +29,10 @@
     "@repo/tsconfig": "workspace:*",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "react": "catalog:",
+    "react-dom": "catalog:",
+    "tsx": "^4.23.15",
     "vitest": "catalog:"
   },
   "peerDependencies": {

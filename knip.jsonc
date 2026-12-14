@@ -209,6 +209,15 @@
     "packages/@repo/utils": {
       "project": ["src/**/*.ts"],
     },
+    "packages/@repo/eval-sanity-theme": {
+      "ignoreDependencies": [
+        // Imported only by the generated generated/css/fonts.css, and knip doesn't parse CSS
+        "@fontsource-variable/inter",
+        "@fontsource/ibm-plex-mono",
+        // extract-seed resolves it through packages/sanity, so the seed is the palette v4 uses
+        "@sanity/color",
+      ],
+    },
     "examples/studios/movies-studio": {
       "ignoreFiles": ["resolveProductionUrl.ts"],
     },
