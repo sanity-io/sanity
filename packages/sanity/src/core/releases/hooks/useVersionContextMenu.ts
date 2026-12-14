@@ -1,6 +1,7 @@
-import {useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
 import {type MouseEvent, type RefObject, useCallback, useMemo, useRef, useState} from 'react'
 
+import {useClickOutsideEvent} from '../../../ui-components/hooks/useClickOutsideEvent'
+import {useGlobalKeyDown} from '../../../ui-components/hooks/useGlobalKeyDown'
 import {useToast} from '../../../ui-components/toast/useToast'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {type TargetPerspective} from '../../perspective/types'

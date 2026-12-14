@@ -1,7 +1,7 @@
 import {type EditableReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {useState} from 'react'
+import {Box} from 'ui5'
 import {afterEach, beforeEach, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -38,9 +38,9 @@ function ReleaseFormHarness({initialValue}: {initialValue: EditableReleaseDocume
   const [value, setValue] = useState(initialValue)
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 560}}>
+      <Box tone="default" padding={4} style={{maxWidth: 560}}>
         <ReleaseForm onChange={setValue} value={value} />
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

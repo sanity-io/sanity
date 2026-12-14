@@ -1,20 +1,14 @@
-// oxlint-disable-next-line no-restricted-imports -- Bundle Button requires more fine-grained styling than studio button
-import {Button} from '@sanity/ui'
 import {useCallback} from 'react'
 import {useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
 
+import {Button} from '../../ui-components/button/Button'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {ReleaseAvatarIcon} from '../releases/components/ReleaseAvatar'
 import {SCHEDULES_TOOL_NAME} from '../schedules/constants'
 import {ToolLink} from '../studio/components/navbar/tools/ToolLink'
-import {oversizedButtonStyle} from './styles'
+import {oversizedButton} from './styles.css'
 import {usePerspective} from './usePerspective'
-
-const OversizedButton = styled(ToolLink)`
-  ${oversizedButtonStyle}
-`
 
 /**
  * The releases-tool control in the classic navbar pill.
@@ -33,16 +27,17 @@ export function ReleasesToolLink(): React.JSX.Element {
   return (
     <Tooltip content={t('release.navbar.tooltip')}>
       <Button
-        as={OversizedButton}
+        aria-label={t('release.navbar.tooltip')}
+        as={ToolLink}
+        className={oversizedButton}
         name={SCHEDULES_TOOL_NAME}
         data-as="a"
-        fontSize={2}
         icon={<ReleaseAvatarIcon size="small" release={selectedPerspective} fontSize={2} />}
         mode="bleed"
-        padding={2}
         radius="full"
         data-testid="releases-tool-link"
         selected={activeToolName === SCHEDULES_TOOL_NAME}
+        tooltipProps={null}
       />
     </Tooltip>
   )

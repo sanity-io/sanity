@@ -1,26 +1,24 @@
-import {
-  type Button, // oxlint-disable-line no-restricted-imports
-} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
 
-import {ChipButton, ChipButtonContainer} from './documentHeader/styles'
+import {Button} from '../../../ui-components/button/Button'
+import {chip, chipContainer} from './Chip.css'
 
 /**
  * @internal
  */
 export function Chip(props: ComponentProps<typeof Button>) {
-  const {ref, ...rest} = props
+  const {ref, className, ...rest} = props
   return (
-    <ChipButtonContainer>
-      <ChipButton
+    <span className={chipContainer}>
+      <Button
         ref={ref}
         paddingY={2}
         paddingLeft={2}
-        paddingRight={3}
-        gap={2}
         radius="full"
         {...rest}
+        className={clsx(chip, className)}
       />
-    </ChipButtonContainer>
+    </span>
   )
 }

@@ -170,17 +170,6 @@ describe('ReleaseMetadataForm', () => {
     const reviewerFieldset = reviewer.closest('fieldset')
     expect(reviewerFieldset).toBeInstanceOf(HTMLFieldSetElement)
     expect(align).toContainElement(reviewerFieldset)
-
-    const cssText = [...document.styleSheets]
-      .flatMap((sheet) => [...sheet.cssRules])
-      .map((rule) => rule.cssText)
-      .join('\n')
-      .replaceAll(/\s+/g, '')
-    expect(cssText).not.toContain(
-      'margin-inline:calc((var(--formGutterSize)+var(--formGutterGap))*-1)',
-    )
-    expect(cssText).toContain('margin-block-start:calc(var(--sui-space-2)*-1)')
-    expect(cssText).toContain('gap:calc(var(--sui-space-5)-var(--sui-space-2))')
   })
 
   it('defaults a missing key once on create, then leaves a cleared value omitted', async () => {
@@ -383,11 +372,13 @@ describe('ReleaseMetadataForm', () => {
       />,
     )
 
+    const errorIcons = await within(await screen.findByTestId('field-reviewNote')).findAllByTestId(
+      'input-validation-icon-error',
+    )
+    expect(errorIcons.length).toBeGreaterThan(0)
+    // The message is in the status icon's tooltip, which only mounts while it is open
+    await userEvent.hover(errorIcons[0]!)
     expect(await screen.findByText('Release metadata validation failed')).toBeInTheDocument()
-    expect(
-      within(screen.getByTestId('field-reviewNote')).getAllByTestId('input-validation-icon-error')
-        .length,
-    ).toBeGreaterThan(0)
     expect(onValidityChange).toHaveBeenCalledWith(false)
     expect(onValidityChange).not.toHaveBeenCalledWith(true)
     expect(error).toHaveBeenCalledWith('Release metadata validation failed', expect.anything())

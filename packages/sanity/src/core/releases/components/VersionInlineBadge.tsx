@@ -1,7 +1,7 @@
-import {type BadgeTone} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, type PointerEvent, type ReactNode, useRef, useState} from 'react'
 
+import {type BadgeTone} from '../../../ui-components/tones/tones'
 import {
   versionInlineBadge,
   versionInlineBadgeChip,

@@ -1,23 +1,22 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
-// oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
-import {Button, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
-import {styled} from 'styled-components'
 import {Box, Flex} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases.telemetry'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
-import {oversizedButtonStyle} from '../../styles'
+import {oversizedButton} from '../../styles.css'
 import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {useGetDefaultPerspective} from '../../useGetDefaultPerspective'
 import {useSetPerspective} from '../../useSetPerspective'
@@ -33,10 +32,6 @@ import {
 } from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
-
-const OversizedButton = styled(Button)`
-  ${oversizedButtonStyle}
-`
 
 // Opened from the menu, so the dialog (form, date handling) is fetched on first use rather
 // than with the navbar. Opening the menu starts the fetch, so the chunk is normally there by
@@ -203,13 +198,14 @@ export function ReleasesMenu({
           variantsEnabled ? (
             <ReleasesMenuChip fullWidth={fullWidth} />
           ) : (
-            <OversizedButton
+            <Button
               aria-label={t('release.navbar.open-releases')}
+              className={oversizedButton}
               data-testid="global-perspective-menu-button"
               iconRight={ChevronDownIcon}
               mode="bleed"
-              padding={2}
               radius="full"
+              tooltipProps={null}
             />
           )
         }
@@ -238,11 +234,9 @@ export function ReleasesMenu({
               <TextInput
                 aria-label={filterPlaceholder}
                 data-testid="global-perspective-filter"
-                fontSize={1}
                 icon={SearchIcon}
                 onChange={handleFilterChange}
                 placeholder={filterPlaceholder}
-                radius={2}
                 ref={focusSearchField}
                 value={filterQuery}
               />

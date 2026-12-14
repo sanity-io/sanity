@@ -1,7 +1,6 @@
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Flex, VStack, Eyebrow} from 'ui5'
+import {Box, Flex, VStack, Eyebrow} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
@@ -60,7 +59,8 @@ export function ReleaseTypeMenuSection({
   const labelWithinStack = showStackLine && releaseTypeOffset > 0 && lastIndex >= releaseTypeOffset
 
   return (
-    <Card
+    <Box
+      tone="default"
       borderBottom={!variantsEnabled}
       padding={variantsEnabled ? undefined : 1}
       paddingX={variantsEnabled ? 2 : undefined}
@@ -70,7 +70,6 @@ export function ReleaseTypeMenuSection({
       <VStack gap={1}>
         <ReleasesMenuLabelIndicator
           $withinRange={labelWithinStack}
-          paddingLeft={2}
           paddingTop={3}
           paddingBottom={1}
         >
@@ -93,6 +92,6 @@ export function ReleaseTypeMenuSection({
           ))}
         </Flex>
       </VStack>
-    </Card>
+    </Box>
   )
 }

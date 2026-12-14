@@ -1,12 +1,15 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
-// oxlint-disable-next-line no-restricted-imports -- the label is an animated node; the studio Button types `text` as a string
-import {Button as UIButton, Card, type ButtonProps as UIButtonProps} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type MouseEvent, useCallback} from 'react'
-import {Text, VStack} from 'ui5'
+import {
+  type ComponentPropsWithoutRef,
+  type MouseEvent,
+  type RefAttributes,
+  useCallback,
+} from 'react'
+import {Flex, Text, VStack} from 'ui5'
 
-import {Button} from '../../../ui-components/button/Button'
+import {Button, type ButtonProps} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {truncateString} from '../../util/unicodeString'
@@ -17,6 +20,7 @@ import {
   perspectiveButtonCardInline,
   perspectiveButtonClear,
   perspectiveButtonDivider,
+  perspectiveButtonLabelFullWidth,
   perspectiveButtonTrigger,
   perspectiveButtonTriggerFullWidth,
 } from './GlobalPerspectiveButton.css'
@@ -49,7 +53,7 @@ type GlobalPerspectiveButtonProps = {
    */
   pickerLabel?: string
   /** Icon rendered before the label. */
-  icon: UIButtonProps['icon']
+  icon: ButtonProps['icon']
   /**
    * Clears a non-default perspective. When omitted, the chip is the default
    * selection and the remove control stays hidden.
@@ -61,7 +65,8 @@ type GlobalPerspectiveButtonProps = {
    * measured width and clip it.
    */
   fullWidth?: boolean
-} & Omit<UIButtonProps, 'children' | 'icon' | 'iconRight' | 'mode' | 'text' | 'width'>
+} & Omit<ComponentPropsWithoutRef<'button'>, 'children' | 'title'> &
+  RefAttributes<HTMLButtonElement>
 
 /**
  * Shared chip for the global perspective pickers (releases and variants).
@@ -104,16 +109,18 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
   )
 
   return (
-    <Card
+    <Flex
       border
       className={clsx(
         perspectiveButtonCard,
         fullWidth ? perspectiveButtonCardFullWidth : perspectiveButtonCardInline,
       )}
       data-ui="GlobalPerspectiveButton"
-      display="flex"
-      flex="none"
+      flexBasis="auto"
+      flexGrow={0}
+      flexShrink={0}
       radius="full"
+      tone="default"
     >
       <Tooltip
         content={
@@ -131,20 +138,35 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
         portal
         disabled={menuOpen || (!pickerLabel && !showFullText)}
       >
-        <UIButton
+        <Button
           {...buttonProps}
           aria-label={showFullText ? uncutText : buttonProps['aria-label']}
           className={clsx(perspectiveButtonTrigger, fullWidth && perspectiveButtonTriggerFullWidth)}
-          gap={2}
           icon={icon}
           iconRight={ChevronDownIcon}
           justify={fullWidth ? 'flex-start' : undefined}
           mode="bleed"
-          padding={2}
           ref={ref}
-          radius={0}
-          text={fullWidth ? text : <AnimatedTextWidth text={label}>{label}</AnimatedTextWidth>}
-        />
+          tooltipProps={null}
+        >
+          {fullWidth ? (
+            <Text
+              className={perspectiveButtonLabelFullWidth}
+              size={1}
+              trim
+              truncate={1}
+              weight="medium"
+            >
+              {text}
+            </Text>
+          ) : (
+            <AnimatedTextWidth text={label}>
+              <Text size={1} trim weight="medium">
+                {label}
+              </Text>
+            </AnimatedTextWidth>
+          )}
+        </Button>
       </Tooltip>
 
       {handleClearPerspective ? (
@@ -162,6 +184,6 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
           />
         </>
       ) : null}
-    </Card>
+    </Flex>
   )
 }

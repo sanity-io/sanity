@@ -1,10 +1,10 @@
-import {Button, Card} from '@sanity/ui'
 import {Box, Flex, Text} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {Button} from '../../../../ui-components/button/Button'
 import {LayerProvider} from '../../../../ui-components/layer/LayerProvider'
 import {Chip} from '../Chip'
 import {ReleaseAvatar, ReleaseAvatarIcon} from '../ReleaseAvatar'
@@ -12,18 +12,17 @@ import {ReleaseAvatar, ReleaseAvatarIcon} from '../ReleaseAvatar'
 function ReleaseAvatarHarness() {
   return (
     <LayerProvider>
-      <Card padding={4}>
+      <Box tone="default" padding={4}>
         <Flex flexDirection="column" gap={4} alignItems="flex-start">
-          {/* The releases tool link in the navbar: an icon-only v4 button. */}
+          {/* The releases tool link in the navbar: an icon-only button. */}
           <Button
             data-testid="icon-button"
-            fontSize={2}
-            padding={2}
             radius="full"
             mode="bleed"
             icon={<ReleaseAvatarIcon size="small" release="drafts" fontSize={2} />}
+            tooltipProps={null}
           />
-          {/* The document header version chip: a v4 button with icon and text. */}
+          {/* The document header version chip: a button with icon and text. */}
           <Chip
             data-testid="chip"
             mode="bleed"
@@ -31,7 +30,7 @@ function ReleaseAvatarHarness() {
             icon={<ReleaseAvatarIcon release="drafts" />}
             text="Drafts"
           />
-          {/* A v4 button whose icon is the padded `ReleaseAvatar` box. */}
+          {/* A button whose icon is the padded `ReleaseAvatar` box. */}
           <Button
             data-testid="avatar-button"
             mode="bleed"
@@ -50,7 +49,7 @@ function ReleaseAvatarHarness() {
             <ReleaseAvatarIcon release="drafts" />
           </Box>
         </Flex>
-      </Card>
+      </Box>
     </LayerProvider>
   )
 }
@@ -73,7 +72,7 @@ function glyphIn(hostTestId: string): SVGElement {
 }
 
 describe('ReleaseAvatarIcon', () => {
-  test('is centred by the v4 Text a v4 Button wraps its icon in', async () => {
+  test('is centred in a button, with and without a label', async () => {
     const {settleChromaticEndState} = testHelpers()
     void render(<ReleaseAvatarHarness />)
     await expect.element(page.getByTestId('icon-button')).toBeVisible()
@@ -83,12 +82,11 @@ describe('ReleaseAvatarIcon', () => {
 
     expectVerticallyCentered(glyphIn('icon-button'), iconButton)
     expectVerticallyCentered(glyphIn('chip'), chip)
-    expect(getComputedStyle(glyphIn('icon-button')).display).toBe('inline')
 
     await settleChromaticEndState()
   })
 
-  test('keeps the padded avatar box the same size inside a v4 Text', async () => {
+  test('keeps the padded avatar box the same size inside a button', async () => {
     const {settleChromaticEndState} = testHelpers()
     void render(<ReleaseAvatarHarness />)
     await expect.element(page.getByTestId('avatar-button')).toBeVisible()
@@ -101,7 +99,7 @@ describe('ReleaseAvatarIcon', () => {
     await settleChromaticEndState()
   })
 
-  test('lays itself out as a block when no v4 Text owns the layout', async () => {
+  test('lays itself out as a block on its own', async () => {
     const {settleChromaticEndState} = testHelpers()
     void render(<ReleaseAvatarHarness />)
     await expect.element(page.getByTestId('standalone')).toBeVisible()

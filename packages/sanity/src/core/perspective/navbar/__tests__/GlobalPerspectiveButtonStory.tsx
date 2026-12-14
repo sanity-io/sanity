@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Flex, Text} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {VariantMark} from '../../../variants/components/VariantMark'
@@ -20,7 +19,7 @@ function handleClearPerspective() {
 export function GlobalPerspectiveButtonStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
+      <Box tone="default" padding={4} style={{maxWidth: 360}}>
         <Flex alignItems="flex-start" flexDirection="column" gap={5}>
           <Flex alignItems="flex-start" flexDirection="column" gap={2}>
             <Text as="div" muted size={1} trim={true} weight="medium">
@@ -43,7 +42,7 @@ export function GlobalPerspectiveButtonStory() {
             </div>
           </Flex>
         </Flex>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

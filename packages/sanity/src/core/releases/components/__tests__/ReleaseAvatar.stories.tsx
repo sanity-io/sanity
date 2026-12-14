@@ -1,7 +1,7 @@
-import {type BadgeTone, Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack, Flex} from 'ui5'
+import {Box, Text, VStack, Flex} from 'ui5'
 
+import {type BadgeTone} from '../../../../ui-components/tones/tones'
 import {
   activeASAPRelease,
   activeCardinalityOneRelease,
@@ -28,7 +28,7 @@ type Story = StoryObj<typeof meta>
 export const AllVariants: Story = {
   args: {releaseType: 'asap'},
   render: () => (
-    <Card padding={4}>
+    <Box tone="default" padding={4}>
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -73,6 +73,6 @@ export const AllVariants: Story = {
           </VStack>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

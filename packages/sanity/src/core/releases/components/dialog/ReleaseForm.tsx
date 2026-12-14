@@ -1,11 +1,6 @@
 import {type EditableReleaseDocument, type ReleaseType} from '@sanity/client'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- fine-grained control needed
-  Button,
-  TabPanel,
-} from '@sanity/ui'
 import {addHours} from 'date-fns/addHours'
 import {startOfHour} from 'date-fns/startOfHour'
 import {
@@ -19,9 +14,11 @@ import {
 } from 'react'
 import {Text, Flex, VStack, Icon} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {TabPanel} from '../../../../ui-components/tabPanel/TabPanel'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../../../studio/constants'
@@ -189,8 +186,8 @@ export function ReleaseForm(props: {
             id={menuButtonId}
             ref={setMenuButton}
             button={
-              <Button mode="ghost">
-                <Flex justifyContent="space-between" alignItems="center">
+              <Button mode="ghost" tooltipProps={null}>
+                <Flex flexGrow={1} justifyContent="space-between" alignItems="center">
                   <ReleaseTypeOption
                     text={t(`release.type.${releaseType}`)}
                     releaseType={releaseType}
