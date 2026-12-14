@@ -127,6 +127,15 @@ export function Tooltip(
   const visibility = useOverlayVisibility(open)
   const handleFocus = useSuppressedFocus()
 
+  // A tooltip that is disabled while open closes: Base UI sees no pointer events from a disabled
+  // trigger, so the open state would otherwise outlive the pointer and show the tooltip again when
+  // it is enabled. `@sanity/ui` closes on the leave it gets while disabled.
+  if (open && (disabled || !content)) {
+    setOpen(false)
+    // The popup is gone (a disabled tooltip renders no portal), so nothing reports its exit
+    visibility.onOpenChangeComplete(false)
+  }
+
   // A tooltip that is not in a delay group closes as soon as the pointer moves over anything but
   // its reference, whatever opened it. Base UI keeps a tooltip that focus opened until the blur, so
   // a script's focus on a button (a drawer's first one) would leave it open under a pointer that
