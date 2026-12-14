@@ -1,22 +1,43 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
 import {RestoreIcon} from '@sanity/icons/Restore'
+import * as stylex from '@stylexjs/stylex'
 import {format} from 'date-fns/format'
-import {use} from 'react'
+import {type ReactNode, use} from 'react'
 import {EventsContext} from 'sanity/_singletons'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {textStyles} from '../textStyles'
 import {useDocumentPane} from '../useDocumentPane'
 
-const StatusText = styled(Text)`
-  color: var(--card-muted-fg-color);
+const styles = stylex.create({
+  root: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  icon: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  text: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  emphasis: {
+    color: 'var(--card-fg-color)',
+    fontStyle: 'normal',
+    fontWeight: 500,
+  },
+})
 
-  em {
-    color: var(--card-fg-color);
-    font-weight: 500;
-    font-style: normal;
-  }
-`
+function Emphasis({children}: {children?: ReactNode}) {
+  return <em {...stylex.props(styles.emphasis)}>{children}</em>
+}
+
+const TRANSLATE_COMPONENTS = {em: Emphasis}
 
 export function RevisionStatusLine(): React.JSX.Element {
   const {displayed, revisionNotFound} = useDocumentPane()
@@ -35,6 +56,7 @@ export function RevisionStatusLine(): React.JSX.Element {
       <Translate
         t={t}
         i18nKey="document-status.revision-from"
+        components={TRANSLATE_COMPONENTS}
         values={{
           date: format(new Date(date), `MMM d, yyyy '@' pp`),
         }}
@@ -44,21 +66,19 @@ export function RevisionStatusLine(): React.JSX.Element {
   }
 
   return (
-    <>
-      <Flex flexBasis="0%" flexGrow={1} gap={3} padding={2}>
-        <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-          <Icon muted size={1} icon={RestoreIcon} style={{margin: '-0.375rem'}} />
-        </Box>
-        <Box flexBasis="0%" flexGrow={1}>
-          <StatusText size={1} truncate={1} forwardedAs="div" trim={true}>
-            {revisionNotFound ? (
-              <Translate t={t} i18nKey="document-status.revision-not-found" />
-            ) : (
-              message.text
-            )}
-          </StatusText>
-        </Box>
-      </Flex>
-    </>
+    <HStack gap={3} padding={2} xstyle={styles.root}>
+      <div {...stylex.props(styles.icon)}>
+        <Icon icon={RestoreIcon} size="md" xstyle={textStyles.muted} style={{margin: -2}} />
+      </div>
+      <div {...stylex.props(styles.text)}>
+        <Text type="supporting" color="inherit" as="div" maxLines={1} xstyle={textStyles.muted}>
+          {revisionNotFound ? (
+            <Translate t={t} i18nKey="document-status.revision-not-found" />
+          ) : (
+            message.text
+          )}
+        </Text>
+      </div>
+    </HStack>
   )
 }
