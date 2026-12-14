@@ -87,6 +87,7 @@ export function RunDetailPopover(props: {
       : releaseContextAt(tags, point.date.getTime())
   const measuredTag = series.xKind === 'minute' ? undefined : point.releaseTag
   const [contentEl, setContentEl] = useState<HTMLDivElement | null>(null)
+  const [popoverEl, setPopoverEl] = useState<HTMLDivElement | null>(null)
   // "What landed between this point and the previous one?" — the GitHub
   // compare view answers it directly. Guarded by the full-sha shape so a
   // 'unknown' or malformed sha never builds a dead link.
@@ -136,7 +137,8 @@ export function RunDetailPopover(props: {
   useGlobalKeyDown((event) => {
     if (event.key === 'Escape') onClose()
   })
-  useClickOutsideEvent(onClose, () => [contentEl, referenceElement])
+  // The popover element, not only its content: it scrolls, so its scrollbar is inside too
+  useClickOutsideEvent(onClose, () => [popoverEl, referenceElement])
 
   // Move focus into the popover once it mounts so keyboard users land inside
   // it (not stranded on the chart behind it); focus is restored to the chart
@@ -148,6 +150,7 @@ export function RunDetailPopover(props: {
   return (
     <Popover
       open
+      ref={setPopoverEl}
       placement="top"
       referenceElement={referenceElement}
       // A drifted chart tints its card caution/positive, and the popover would
