@@ -29,7 +29,6 @@ export const menuStyles = stylex.create({
     outlineStyle: 'none',
     textAlign: 'start',
     textDecoration: 'none',
-    width: '100%',
   },
   itemDisabled: {
     cursor: 'not-allowed',
