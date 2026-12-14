@@ -109,6 +109,17 @@ describe('Tooltip', () => {
     await waitFor(() => expect(tooltip).toHaveAttribute('hidden'))
   })
 
+  it('takes an open delay without a close delay', async () => {
+    render(
+      <Tooltip content="Delayed" delay={{open: 0}}>
+        <button type="button">Delayed anchor</button>
+      </Tooltip>,
+    )
+    const tooltip = screen.getByText('Delayed').closest('[data-slot="tooltip-content"]')!
+    await userEvent.hover(screen.getByRole('button', {name: /Delayed anchor/}))
+    await waitFor(() => expect(tooltip).not.toHaveAttribute('hidden'))
+  })
+
   it('stays closed while disabled or without content', async () => {
     render(
       <>
