@@ -25,11 +25,17 @@ const styles = stylex.create({
     position: 'absolute',
     right: 0,
   },
+  // v4's icon button is 25px wide: the kit's icon box is wider, which would cover the label
   closeButton: {
+    alignItems: 'center',
     borderBottomLeftRadius: 0,
     borderBottomRightRadius: primitives['--sanity-radius-2'],
     borderTopLeftRadius: 0,
     borderTopRightRadius: primitives['--sanity-radius-2'],
+    display: 'flex',
+    height: 25,
+    justifyContent: 'center',
+    width: 25,
   },
 })
 
@@ -133,7 +139,7 @@ export function FilterButton({filter, initialOpen}: FilterButtonProps) {
               mode="bleed"
               onClick={handleRemove}
               onKeyDown={handleKeyDown}
-              padding={2}
+              padding={0}
               radius={2}
               tone={tone}
               xstyle={styles.closeButton}

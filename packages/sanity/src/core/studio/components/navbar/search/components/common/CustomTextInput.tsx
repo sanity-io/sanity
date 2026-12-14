@@ -1,7 +1,8 @@
 import * as stylex from '@stylexjs/stylex'
-import {type RefAttributes} from 'react'
+import {type ElementType, isValidElement, type RefAttributes} from 'react'
+import {isValidElementType} from 'react-is'
 
-import {Box, TextInput, type TextInputProps} from '../../../../../../../kit'
+import {Box, TextInput, type TextInputProps, useMediaIndex} from '../../../../../../../kit'
 
 const styles = stylex.create({
   box: {
@@ -15,6 +16,11 @@ const styles = stylex.create({
       ':is(*) > div': 'transparent',
       ':is(*) > div:hover': 'transparent',
     },
+    // v4 draws no border at all when `border` is off, and trims its padding by the border width
+    borderWidth: {
+      'default': null,
+      ':is(*) > div': 0,
+    },
   },
   fieldBackground: {
     backgroundColor: {
@@ -22,6 +28,15 @@ const styles = stylex.create({
       ':is(*) > div': 'var(--card-bg2-color)',
       ':is(*) > div:hover': 'var(--card-bg2-color)',
     },
+  },
+  // A field icon is the icon of the text size, trimmed as v4 trims the icon of a text input
+  icon1: {
+    fontSize: 21,
+    margin: '-0.375rem',
+  },
+  icon2: {
+    fontSize: 25,
+    margin: '-0.4375rem',
   },
   clearButton: {
     backgroundColor: {
@@ -60,13 +75,33 @@ interface CustomTextInputProps extends TextInputProps {
   smallClearButton?: boolean
 }
 
+/**
+ * The kit text field trims the text's leading off its padding only for a single font size, so a
+ * responsive `fontSize` is resolved here, as v4 resolves it from the breakpoint.
+ */
+function useFieldFontSize(fontSize: TextInputProps['fontSize']): number | undefined {
+  const mediaIndex = useMediaIndex()
+  if (fontSize === undefined || typeof fontSize === 'number') return fontSize
+  const value = fontSize[Math.min(mediaIndex, fontSize.length - 1)]
+  return typeof value === 'number' ? value : undefined
+}
+
+function renderFieldIcon(icon: TextInputProps['icon'], fontSize: number | undefined) {
+  if (!icon || isValidElement(icon) || !isValidElementType(icon)) return icon
+  const Icon = icon as ElementType
+  return <Icon {...stylex.props(fontSize === 1 ? styles.icon1 : styles.icon2)} />
+}
+
 export function CustomTextInput(props: CustomTextInputProps & RefAttributes<HTMLInputElement>) {
-  const {ref, background, smallClearButton, xstyle, ...rest} = props
+  const {ref, background, fontSize: fontSizeProp, icon, smallClearButton, xstyle, ...rest} = props
+  const fontSize = useFieldFontSize(fontSizeProp)
 
   return (
     <Box xstyle={styles.box}>
       <TextInput
         {...rest}
+        fontSize={fontSize}
+        icon={renderFieldIcon(icon, fontSize)}
         ref={ref}
         xstyle={[
           styles.field,

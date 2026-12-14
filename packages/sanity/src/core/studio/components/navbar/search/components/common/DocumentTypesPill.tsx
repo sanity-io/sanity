@@ -18,7 +18,7 @@ export function DocumentTypesPill({availableCharacters, types}: TypePillsProps) 
   )
 
   return (
-    <Card border padding={2} radius={2}>
+    <Card border padding={2} radius={2} tone="default">
       <Text muted size={1} as="div" trim={true}>
         {title}
       </Text>
