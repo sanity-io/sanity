@@ -1,6 +1,6 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {type ReactNode, useCallback, useMemo} from 'react'
+import {type MouseEvent, type ReactNode, useCallback, useMemo} from 'react'
 import {
   type PreviewProps,
   type PerspectiveStack,
@@ -99,7 +99,7 @@ export function DocumentListRow({
           {preview}
         </DocumentLinkCard>
       ) : (
-        <PreviewCard __unstable_focusRing as="div" radius={2} tone="inherit">
+        <PreviewCard focusRing as="div" radius={2} tone="inherit">
           {preview}
         </PreviewCard>
       )}
@@ -175,12 +175,12 @@ function DocumentLinkCard({
   const telemetry = useVisionTelemetry()
   return (
     <PreviewCard
-      __unstable_focusRing
+      focusRing
       as="a"
       data-as="a"
       data-testid="vision-document-list-link"
       href={href}
-      onClick={(event) => {
+      onClick={(event: MouseEvent<HTMLElement>) => {
         telemetry.documentOpened('document-list')
         onClick(event)
       }}

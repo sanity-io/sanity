@@ -28,7 +28,7 @@ export function IncomingReferencePreview(props: IncomingReferencePreviewProps) {
 
   return (
     <PreviewCard
-      __unstable_focusRing
+      focusRing
       as={ChildLink}
       childId={publishedId}
       childParameters={{

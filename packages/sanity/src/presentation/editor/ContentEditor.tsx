@@ -90,7 +90,7 @@ export function ContentEditor(props: {
 
   const mainDocumentLink = (
     <PreviewCard
-      __unstable_focusRing
+      focusRing
       as={StateLink}
       state={mainDocumentLinkState}
       data-as="a"

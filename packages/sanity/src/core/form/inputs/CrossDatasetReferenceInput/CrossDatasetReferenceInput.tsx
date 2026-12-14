@@ -337,7 +337,7 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                       paddingRight={3}
                       radius={2}
                       tone="inherit"
-                      __unstable_focusRing
+                      focusRing
                       tabIndex={0}
                       onFocus={handleFocus}
                       onBlur={elementProps.onBlur}
@@ -357,7 +357,7 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                       paddingRight={3}
                       radius={2}
                       tone="inherit"
-                      __unstable_focusRing
+                      focusRing
                       tabIndex={0}
                       onFocus={handleFocus}
                       onBlur={elementProps.onBlur}
