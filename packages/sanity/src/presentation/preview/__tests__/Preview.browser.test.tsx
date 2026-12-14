@@ -35,7 +35,9 @@ const PRESENTATION_CONTEXT: PresentationContextValue = {
   searchParams: {},
 }
 
-async function startPreviewUrlActor() {
+async function startPreviewUrlActor(
+  allowOrigins: URLPattern[] = [new URLPattern(INITIAL_URL.origin)],
+) {
   const actor = createActor(
     previewUrlMachine.provide({
       actors: {
@@ -43,7 +45,7 @@ async function startPreviewUrlActor() {
           of<PermissionCheckResult>({granted: true, reason: 'Matching grant'}),
         ),
         'resolve initial url': fromPromise(async () => INITIAL_URL),
-        'resolve allow patterns': fromPromise(async (): Promise<URLPattern[]> => []),
+        'resolve allow patterns': fromPromise(async (): Promise<URLPattern[]> => allowOrigins),
         'resolve preview mode': fromPromise(
           async (): Promise<PreviewUrlPreviewMode | false> => false,
         ),
@@ -71,19 +73,31 @@ const openPreviewUrlRef = createActor(openPreviewUrlMachine, {
 
 type PreviewUrlRef = Awaited<ReturnType<typeof startPreviewUrlActor>>
 
-function PreviewHarness(props: {previewUrlRef: PreviewUrlRef}) {
+function PreviewHarness(props: {
+  previewUrlRef: PreviewUrlRef
+  previewUrl?: string
+  onRefresh?: (fallback: () => void) => void
+}) {
   return (
     <TestWrapper schemaTypes={[]} i18nBundles={[presentationUsEnglishLocaleBundle]}>
       <PresentationContext value={PRESENTATION_CONTEXT}>
         <PresentationNavigateContext value={() => {}}>
-          <PreviewWithViewport previewUrlRef={props.previewUrlRef} />
+          <PreviewWithViewport
+            previewUrlRef={props.previewUrlRef}
+            previewUrl={props.previewUrl}
+            onRefresh={props.onRefresh}
+          />
         </PresentationNavigateContext>
       </PresentationContext>
     </TestWrapper>
   )
 }
 
-function PreviewWithViewport(props: {previewUrlRef: PreviewUrlRef}) {
+function PreviewWithViewport(props: {
+  previewUrlRef: PreviewUrlRef
+  previewUrl?: string
+  onRefresh?: (fallback: () => void) => void
+}) {
   const [viewport, setViewport] = useState<PresentationViewport>('desktop')
   const workspace = useWorkspace()
   // The header only reads the base path of the active workspace
@@ -102,12 +116,13 @@ function PreviewWithViewport(props: {previewUrlRef: PreviewUrlRef}) {
         loadersConnection="connected"
         navigatorEnabled={false}
         onPathChange={() => {}}
-        onRefresh={() => {}}
+        onRefresh={props.onRefresh ?? (() => {})}
         openPopup={() => {}}
         openPreviewUrlRef={openPreviewUrlRef}
         overlaysConnection="connected"
         perspective="drafts"
         presentationRef={presentationRef}
+        previewUrl={props.previewUrl}
         previewUrlRef={props.previewUrlRef}
         setViewport={setViewport}
         targetOrigin={INITIAL_URL.origin}
@@ -223,5 +238,43 @@ describe('Preview viewport', () => {
 
     await expect.poll(iframeWidth).toBe(375)
     expect(transitions).toEqual([])
+  })
+})
+
+describe('Preview refresh validation', () => {
+  test('reloads the iframe when previewUrl is allowed', async () => {
+    const previewUrlRef = await startPreviewUrlActor()
+    await render(
+      <PreviewHarness
+        previewUrlRef={previewUrlRef}
+        previewUrl="/refreshed"
+        onRefresh={(fallback) => fallback()}
+      />,
+    )
+
+    await page.getByRole('button', {name: 'Refresh preview'}).click()
+
+    expect(getIframe().src).toBe(`${INITIAL_URL.origin}/refreshed`)
+  })
+
+  test.each([
+    'https://evil.com/phish',
+    'javascript:alert(1)',
+    'data:text/html,<script>alert(1)</script>',
+  ])('does not assign iframe.src on refresh when previewUrl is %s', async (untrustedUrl) => {
+    const previewUrlRef = await startPreviewUrlActor()
+    await render(
+      <PreviewHarness
+        previewUrlRef={previewUrlRef}
+        previewUrl={untrustedUrl}
+        onRefresh={(fallback) => fallback()}
+      />,
+    )
+
+    const initialSrc = getIframe().src
+
+    await page.getByRole('button', {name: 'Refresh preview'}).click()
+
+    expect(getIframe().src).toBe(initialSrc)
   })
 })
