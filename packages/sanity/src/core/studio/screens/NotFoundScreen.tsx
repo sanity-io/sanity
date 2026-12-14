@@ -1,12 +1,11 @@
 /* oxlint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
-import {Card, Inline} from '@sanity/ui'
 import {Heading, VStack, Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 
 export function NotFoundScreen(props: {onNavigateToDefaultWorkspace: () => void}) {
   return (
-    <Card height="fill" sizing="border" tone="caution" display="flex">
+    <Flex height="100%" tone="caution">
       <Flex
         flexDirection="row"
         justifyContent="center"
@@ -18,15 +17,15 @@ export function NotFoundScreen(props: {onNavigateToDefaultWorkspace: () => void}
           <Heading as="h1" trim>
             Workspace not found
           </Heading>
-          <Inline>
+          <Flex flexWrap="wrap" alignItems="center">
             <Button
               text="Go to default workspace"
               onClick={props.onNavigateToDefaultWorkspace}
               mode="ghost"
             />
-          </Inline>
+          </Flex>
         </VStack>
       </Flex>
-    </Card>
+    </Flex>
   )
 }

@@ -1,8 +1,7 @@
 import {RequestAccessForm} from '@sanity/access-ui'
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
 import {useSyncObservable} from 'react-rx'
-import {Container, Flex} from 'ui5'
+import {Box, Container, Flex} from 'ui5'
 
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
@@ -31,7 +30,7 @@ export function RequestAccessScreen() {
   if (!client || !projectId) return <LoadingBlock />
 
   return (
-    <Card height="fill">
+    <Box tone="default" height="100%">
       <Flex alignItems="center" height="100%" justifyContent="center" padding={4}>
         <Container size={0}>
           <RequestAccessForm
@@ -46,6 +45,6 @@ export function RequestAccessScreen() {
           />
         </Container>
       </Flex>
-    </Card>
+    </Box>
   )
 }

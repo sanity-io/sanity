@@ -1,16 +1,15 @@
 /* oxlint-disable i18next/no-literal-string */
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
-import {Text, Container, Flex, Box, Icon} from 'ui5'
+import {Box, Container, Flex, Icon, Text} from 'ui5'
 
 export function ToolNotFoundScreen(props: {toolName: string}) {
   const {toolName} = props
 
   return (
-    <Card height="fill">
+    <Box tone="default" height="100%">
       <Flex alignItems="center" height="100%" justifyContent="center" padding={4}>
         <Container size={0}>
-          <Card padding={4} radius={2} shadow={1} tone="caution">
+          <Box padding={4} radius={2} shadow={1} tone="caution">
             <Flex>
               <Icon
                 muted
@@ -33,9 +32,9 @@ export function ToolNotFoundScreen(props: {toolName: string}) {
                 </Text>
               </Flex>
             </Flex>
-          </Card>
+          </Box>
         </Container>
       </Flex>
-    </Card>
+    </Box>
   )
 }

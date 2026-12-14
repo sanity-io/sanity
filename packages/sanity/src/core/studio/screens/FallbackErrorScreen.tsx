@@ -1,7 +1,7 @@
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
-import {Heading, Code, Text, Container, VStack, Flex} from 'ui5'
+import {Box, Code, Container, Flex, Heading, Text, VStack} from 'ui5'
 
+import {toneProps} from '../../../ui-components/tones/tones'
 import {ErrorActions} from '../../components/errorActions/ErrorActions'
 import {isDev, isProd} from '../../environment'
 import {isClientRequestError} from '../requestErrors/classify'
@@ -30,14 +30,14 @@ export function FallbackErrorScreen(props: {
   const showRequestErrorTip = isDev && isClientRequestError(error)
 
   return (
-    <Card
+    <Box
+      tone="default"
       data-testid="studio-error-screen"
       data-error={message || heading}
-      height="fill"
+      height="100%"
       overflow="auto"
       paddingY={[4, 5, 6, 7]}
       paddingX={4}
-      sizing="border"
     >
       <Flex alignItems="center" height="100%">
         <Container size={3}>
@@ -56,7 +56,7 @@ export function FallbackErrorScreen(props: {
                 </Text>
               )}
               {isDev && (
-                <Card border radius={2} overflow="auto" padding={4} tone="critical">
+                <Box border radius={2} overflow="auto" padding={4} tone="critical">
                   <VStack gap={4}>
                     {message && (
                       <Code
@@ -80,10 +80,10 @@ export function FallbackErrorScreen(props: {
                       </Code>
                     )}
                   </VStack>
-                </Card>
+                </Box>
               )}
               {showRequestErrorTip && (
-                <Card border radius={2} padding={4} tone="caution">
+                <Box border radius={2} padding={4} tone="caution">
                   <VStack gap={3}>
                     <Text size={1} weight="medium" as="div" trim={true} tone="caution">
                       Developer tip
@@ -93,22 +93,28 @@ export function FallbackErrorScreen(props: {
                       session expiry) shouldn&apos;t reach this screen. Handle the error where you
                       issue the request, or delegate it to the Studio&apos;s built-in error UI:
                     </Text>
-                    <Card border radius={1} overflow="auto" padding={3} tone="transparent">
+                    <Box
+                      border
+                      radius={1}
+                      overflow="auto"
+                      padding={3}
+                      {...toneProps('transparent')}
+                    >
                       <Code size={1} trim>
                         {TIP_SNIPPET}
                       </Code>
-                    </Card>
+                    </Box>
                     <Text size={1} muted as="div" trim={true} tone="caution">
                       This tip is only shown in development.
                     </Text>
                   </VStack>
-                </Card>
+                </Box>
               )}
             </VStack>
             <ErrorActions error={error} eventId={eventId} onRetry={onReset} size="large" />
           </VStack>
         </Container>
       </Flex>
-    </Card>
+    </Box>
   )
 }

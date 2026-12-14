@@ -1,9 +1,8 @@
 import {getProviderTitle} from '@sanity/access-ui'
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
 import {useObservable} from 'react-rx'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
@@ -21,7 +20,7 @@ export function NotAuthenticatedScreen() {
   const providerHelp = providerTitle ? ` through ${providerTitle}` : ''
 
   return (
-    <Card height="fill">
+    <Box tone="default" height="100%">
       <Dialog
         id="not-authorized-dialog"
         header="Not authorized"
@@ -50,6 +49,6 @@ export function NotAuthenticatedScreen() {
           </Text>
         </VStack>
       </Dialog>
-    </Card>
+    </Box>
   )
 }
