@@ -10,6 +10,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import {createPortal} from 'react-dom'
 
 import {type Placement, toAstryxPlacement} from '../_shared/placement'
 import {spacePx} from '../_shared/space'
@@ -23,6 +24,9 @@ const styles = stylex.create({
     maxWidth: '100%',
   },
 })
+
+/** A stand-in for an element: all a popover needs of it is where it is. */
+type VirtualElement = Pick<HTMLElement, 'getBoundingClientRect'>
 
 /** @internal */
 export type PopoverProps = {
@@ -48,7 +52,11 @@ export type PopoverProps = {
   placement?: Placement
   /** Popovers render in the top layer, so there is no portal to pick. */
   portal?: boolean | string
-  referenceElement?: HTMLElement | null
+  /**
+   * An element, or a virtual one that only has a `getBoundingClientRect()` (a text cursor): the
+   * popover anchors to a hidden box placed at that rectangle.
+   */
+  referenceElement?: HTMLElement | VirtualElement | null
   tone?: StateTone | 'transparent'
   /**
    * A container width index (`0` to `5`), or `auto`. A list of them, one for each breakpoint, takes
@@ -115,6 +123,8 @@ export function Popover(
   } = props
   const anchorRef = useRef<Element | null>(null)
   const [childElement, setChildElement] = useState<HTMLElement | null>(null)
+  const virtualAnchorRef = useRef<HTMLDivElement | null>(null)
+  const isVirtualReference = Boolean(referenceElement) && !(referenceElement instanceof Element)
   const {placement, alignment} = toAstryxPlacement(placementProp)
   const width = Array.isArray(widthProp) ? (widthProp.at(-1) ?? 'auto') : widthProp
 
@@ -137,10 +147,20 @@ export function Popover(
   const hide = useEffectEvent(() => hidePopover())
 
   useLayoutEffect(() => {
-    anchorRef.current = referenceElement ?? childElement
+    const virtualAnchor = virtualAnchorRef.current
+    if (isVirtualReference && referenceElement && virtualAnchor) {
+      const rect = referenceElement.getBoundingClientRect()
+      virtualAnchor.style.left = `${rect.left}px`
+      virtualAnchor.style.top = `${rect.top}px`
+      virtualAnchor.style.width = `${rect.width}px`
+      virtualAnchor.style.height = `${rect.height}px`
+      anchorRef.current = virtualAnchor
+    } else {
+      anchorRef.current = referenceElement instanceof Element ? referenceElement : childElement
+    }
     if (open && !disabled) show()
     else hide()
-  }, [childElement, disabled, open, referenceElement])
+  }, [childElement, disabled, isVirtualReference, open, referenceElement])
 
   const surfaceTone = tone && tone !== 'default' ? themeTone(tone as StateTone) : undefined
   const surface: CSSProperties | undefined =
@@ -176,6 +196,17 @@ export function Popover(
   return (
     <>
       {children ? withElementRef(children, {}, setChildElement) : null}
+      {isVirtualReference
+        ? createPortal(
+            // Transparent, not `visibility: hidden`: a popover is hidden while its anchor is
+            <div
+              aria-hidden="true"
+              ref={virtualAnchorRef}
+              style={{opacity: 0, pointerEvents: 'none', position: 'fixed'}}
+            />,
+            document.body,
+          )
+        : null}
       {renderPopover(body, {placement, alignment})}
     </>
   )

@@ -40,26 +40,16 @@ const PlaceholderWrapper = styled.span((props) => {
 
 const StyledPopover = styled(Popover)(({theme}) => {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space, radius} = theme.sanity
+  const {radius} = theme.sanity
 
   return css`
-    &[data-placement='bottom'] {
-      transform: translateY(${space[1]}px);
-    }
-
-    &[data-placement='top'] {
-      transform: translateY(-${space[1]}px);
-    }
-
-    [data-ui='Popover__wrapper'] {
-      border-radius: ${radius[3]}px;
-      display: flex;
-      flex-direction: column;
-      overflow: clip;
-      overflow: hidden;
-      position: relative;
-      width: 300px; // todo: improve
-    }
+    border-radius: ${radius[3]}px;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    overflow: hidden;
+    position: relative;
+    width: 300px; // todo: improve
   `
 })
 

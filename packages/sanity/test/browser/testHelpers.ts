@@ -569,7 +569,8 @@ export function testHelpers() {
     getFocusedPortableTextInput: async (testId: string) => {
       const $pteField = page.getByTestId(testId)
       await expect.element($pteField).toBeVisible()
-      const $pteTextbox = $pteField.getByRole('textbox')
+      // The editor is the field's first textbox: dialogs and popovers of nested inputs render in place, after it
+      const $pteTextbox = $pteField.getByRole('textbox').first()
       await expect.element($pteTextbox).toBeVisible()
       await activatePTInputOverlay(testId)
       await $pteTextbox.element().focus()
@@ -583,7 +584,8 @@ export function testHelpers() {
     getFocusedPortableTextEditor: async (testId: string) => {
       const $pteField = page.getByTestId(testId)
       await expect.element($pteField).toBeVisible()
-      const $pteTextbox = $pteField.getByRole('textbox')
+      // The editor is the field's first textbox: dialogs and popovers of nested inputs render in place, after it
+      const $pteTextbox = $pteField.getByRole('textbox').first()
       await expect.element($pteTextbox).toBeVisible()
       await activatePTInputOverlay(testId)
       await $pteTextbox.element().focus()
