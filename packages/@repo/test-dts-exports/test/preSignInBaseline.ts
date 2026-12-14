@@ -74,10 +74,6 @@ export const PRE_SIGN_IN_BASELINE: Readonly<Record<string, {readonly reason: str
     reason:
       'A custom input, which the test studio config reaches through static imports, renders members from …/lazy.',
   },
-  'dev/test-studio/schema/standard/portableText/customPlugins.tsx': {
-    reason:
-      'Portable Text plugins, which the test studio config reaches through static imports, read the z-index from …/lazy.',
-  },
   'dev/test-studio/schema/standard/portableText/customWithDefaults.ts': {
     reason:
       'A Portable Text schema type, which the test studio config reaches through static imports, builds on the default decorators and annotations from …/lazy.',
