@@ -347,7 +347,7 @@ export function Popover(
     <>
       {referenceElement ? children : child}
       {inline}
-      {!portal && !container ? null : popover}
+      {disabled || (!portal && !container) ? null : popover}
     </>
   )
 }
