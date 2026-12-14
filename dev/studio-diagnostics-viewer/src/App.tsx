@@ -1,7 +1,6 @@
-import {Box, Button, Card, TextArea} from '@sanity/ui'
 import {lazy, Suspense, type SyntheticEvent, useCallback, useId, useRef, useState} from 'react'
 import {type StudioDiagnostics} from 'sanity'
-import {Heading, Text, Flex, VStack} from 'ui5'
+import {Box, Button, Flex, Heading, Text, TextArea, VStack} from 'ui5'
 
 // Loaded on demand so the initial paste screen doesn't carry the sanity
 // package; the report and the parser share the same lazy chunk. Module-scope
@@ -67,7 +66,7 @@ export function App() {
         <VStack gap={5}>
           <ViewerHeader />
 
-          <Card border padding={[4, 5]} radius={3} shadow={1}>
+          <Box border padding={[4, 5]} radius={3} shadow={1} tone="default">
             <form onSubmit={handleSubmit}>
               <VStack gap={4}>
                 <VStack gap={3}>
@@ -87,7 +86,6 @@ export function App() {
                   <TextArea
                     autoFocus
                     data-testid="diagnostics-input"
-                    fontSize={1}
                     id={inputId}
                     placeholder={'{\n  "diagnosticVersion": 1,\n  ...\n}'}
                     ref={inputRef}
@@ -96,25 +94,19 @@ export function App() {
                 </VStack>
 
                 {error ? (
-                  <Card padding={3} radius={2} tone="critical">
+                  <Box padding={3} radius={2} tone="critical">
                     <Text size={1} as="div" trim={true} tone="critical">
                       {error}
                     </Text>
-                  </Card>
+                  </Box>
                 ) : null}
 
                 <Flex justifyContent="flex-end">
-                  <Button
-                    loading={parsing}
-                    mode="default"
-                    text="View diagnostics"
-                    tone="primary"
-                    type="submit"
-                  />
+                  <Button loading={parsing} level="primary" text="View diagnostics" type="submit" />
                 </Flex>
               </VStack>
             </form>
-          </Card>
+          </Box>
         </VStack>
       </Box>
     </main>
@@ -123,11 +115,11 @@ export function App() {
 
 function ReportLoadingState() {
   return (
-    <Card padding={4} radius={2}>
+    <Box padding={4} radius={2} tone="default">
       <Text muted size={1} as="div" trim={true}>
         Loading report…
       </Text>
-    </Card>
+    </Box>
   )
 }
 

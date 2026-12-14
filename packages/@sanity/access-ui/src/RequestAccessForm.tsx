@@ -1,6 +1,5 @@
 import {type SanityClient} from '@sanity/client'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Avatar, Button, Card, TextArea} from '@sanity/ui'
 import {
   type ReactNode,
   type SubmitEvent,
@@ -12,7 +11,7 @@ import {
 } from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {catchError, combineLatest, defer, of} from 'rxjs'
-import {Spinner, Text, Flex, Box, VStack} from 'ui5'
+import {Avatar, Box, Button, Flex, Spinner, Text, TextArea, VStack} from 'ui5'
 
 import {
   fetchAccessRequestStatus,
@@ -94,7 +93,7 @@ export function RequestAccessForm(props: RequestAccessFormProps) {
   const loadPromise = useObservablePromise(load$)
 
   return (
-    <Card border height="fill" overflow="hidden" radius={3} tone="default">
+    <Box border height="100%" overflow="hidden" radius={3} tone="default">
       <Suspense
         fallback={
           <Flex alignItems="center" height="100%" justifyContent="center" padding={5}>
@@ -112,7 +111,7 @@ export function RequestAccessForm(props: RequestAccessFormProps) {
           onRetry={() => setLoad$(createLoad())}
         />
       </Suspense>
-    </Card>
+    </Box>
   )
 }
 
@@ -390,23 +389,26 @@ function RequestAccessFormContent(
 
         {state.view === 'blocked' || state.view === 'sso-enforced' ? (
           <VStack gap={4}>
-            <Card border padding={3} radius={2} role="alert" tone="caution">
+            <Box border padding={3} radius={2} role="alert" tone="caution">
               <Text as="p" muted size={1} trim={true} tone="caution">
                 {state.message}
               </Text>
-            </Card>
+            </Box>
             {state.view === 'sso-enforced' && state.redirectUrl ? (
               <Button
                 as="a"
                 href={state.redirectUrl}
-                iconRight={LaunchIcon}
-                mode="ghost"
-                text={labels.ssoSignInCta}
-                width="fill"
-              />
+                iconEnd={LaunchIcon}
+                level="secondary"
+                fullWidth
+              >
+                <ButtonLabel>{labels.ssoSignInCta}</ButtonLabel>
+              </Button>
             ) : null}
             {state.view === 'blocked' && state.retryable ? (
-              <Button mode="ghost" onClick={onRetry} text={labels.retry} width="fill" />
+              <Button level="secondary" onClick={onRetry} fullWidth>
+                <ButtonLabel>{labels.retry}</ButtonLabel>
+              </Button>
             ) : null}
           </VStack>
         ) : null}
@@ -424,7 +426,6 @@ function RequestAccessFormContent(
               <TextArea
                 aria-label={labels.noteAriaLabel}
                 disabled={isSubmitting}
-                fontSize={1}
                 maxLength={MAX_ACCESS_REQUEST_NOTE_LENGTH}
                 onChange={(event) => setNote(event.currentTarget.value)}
                 placeholder={labels.notePlaceholder}
@@ -436,19 +437,15 @@ function RequestAccessFormContent(
               </Text>
             </VStack>
             {submitFailed ? (
-              <Card border padding={3} radius={2} role="alert" tone="critical">
+              <Box border padding={3} radius={2} role="alert" tone="critical">
                 <Text as="p" muted size={1} trim={true} tone="critical">
                   {labels.submitFailedMessage}
                 </Text>
-              </Card>
+              </Box>
             ) : null}
-            <Button
-              disabled={isSubmitting}
-              loading={isSubmitting}
-              text={labels.submit}
-              type="submit"
-              width="fill"
-            />
+            <Button disabled={isSubmitting} loading={isSubmitting} type="submit" fullWidth>
+              <ButtonLabel>{labels.submit}</ButtonLabel>
+            </Button>
           </VStack>
         ) : null}
 
@@ -456,10 +453,14 @@ function RequestAccessFormContent(
       </Flex>
 
       {currentUser ? (
-        <Card borderTop padding={3}>
+        <Box borderTop padding={3} tone="default">
           <Flex alignItems="center" flexDirection="column" gap={3}>
             <Flex alignItems="center" gap={2} justifyContent="center">
-              <Avatar initials={getInitials(currentUser)} size={0} src={currentUser.profileImage} />
+              <Avatar
+                name={currentUser.name ?? currentUser.email ?? '?'}
+                size={0}
+                src={currentUser.profileImage}
+              />
               <Box>
                 <Text muted size={1} truncate={1} as="div" trim={true}>
                   {currentUser.email ?? currentUser.name}
@@ -468,22 +469,25 @@ function RequestAccessFormContent(
               </Box>
             </Flex>
             {onSignOut ? (
-              <Button
-                fontSize={0}
-                mode="bleed"
-                onClick={onSignOut}
-                padding={2}
-                textWeight="regular"
-              >
+              <Button level="tertiary" onClick={onSignOut}>
                 <Text muted size={1} as="div" trim={true}>
                   {labels.wrongAccount} <strong>{labels.signOut}</strong>
                 </Text>
               </Button>
             ) : null}
           </Flex>
-        </Card>
+        </Box>
       ) : null}
     </Flex>
+  )
+}
+
+/** The label of a button whose text is a node: `Button`'s `text` prop only takes a string. */
+function ButtonLabel({children}: {children: ReactNode}) {
+  return (
+    <Text as="span" size={1} weight="medium" trim={true}>
+      {children}
+    </Text>
   )
 }
 
@@ -494,15 +498,4 @@ function getRequestUrl(): string | undefined {
   const url = new URL(window.location.href)
   url.hash = ''
   return url.toString()
-}
-
-function getInitials(user: AccessUser): string | undefined {
-  const source = user.name ?? user.email
-  if (!source) return undefined
-  const parts = source.trim().split(/\s+/)
-  const initials = parts
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join('')
-  return initials ? initials.toUpperCase() : undefined
 }

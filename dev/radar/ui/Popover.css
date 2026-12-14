@@ -1,0 +1,34 @@
+/*
+ * The surface of a controlled popover on the native Popover API: the UA's border, padding and
+ * `Canvas` colours reset, painted with the `--card-*` colours it inherits (or the tone class it
+ * is given). It fades and scales in like `@sanity/ui` 5's own popovers.
+ */
+.radar-popover {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100dvh - 2rem);
+  max-width: calc(100dvw - 2rem);
+  margin: 0;
+  border: none;
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.9;
+  transition: none;
+  background-color: var(--card-bg-color);
+  color: var(--card-fg-color);
+}
+
+.radar-popover:popover-open {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  transition: var(--sui-fade-in-transition);
+
+  @starting-style {
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.9;
+  }
+}

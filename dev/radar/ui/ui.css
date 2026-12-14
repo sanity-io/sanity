@@ -1,0 +1,4 @@
+/* A surface that opens something on click; the focusable control inside it stays the keyboard path */
+.radar-clickable {
+  cursor: pointer;
+}

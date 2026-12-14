@@ -1,6 +1,4 @@
 import {type SanityClient} from '@sanity/client'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {Activity, type ReactNode, StrictMode, Suspense, use, useEffect, useState} from 'react'
@@ -16,23 +14,20 @@ declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean | undefined
 }
 
-const theme = buildTheme()
 const USER_EMAIL = 'rosti@example.com'
 
 function formUi(props: Partial<RequestAccessFormProps> = {}) {
   return (
-    <ThemeProvider theme={theme}>
-      <RequestAccessForm
-        client={props.client ?? createClientStub()}
-        resourceId="project-a"
-        currentUser={{
-          name: 'Rosti',
-          email: USER_EMAIL,
-          provider: 'google',
-        }}
-        {...props}
-      />
-    </ThemeProvider>
+    <RequestAccessForm
+      client={props.client ?? createClientStub()}
+      resourceId="project-a"
+      currentUser={{
+        name: 'Rosti',
+        email: USER_EMAIL,
+        provider: 'google',
+      }}
+      {...props}
+    />
   )
 }
 
@@ -588,14 +583,14 @@ describe('RequestAccessForm behind a suspending host', () => {
     }
 
     root.render(
-      <ThemeProvider theme={theme}>
+      <>
         <UnrelatedUpdates />
         <Suspense fallback={null}>
           <HostCheck>
             <RequestAccessForm client={client} resourceId="project-a" />
           </HostCheck>
         </Suspense>
-      </ThemeProvider>,
+      </>,
     )
 
     expect(await screen.findByRole('form', {name: 'Request access'}, {timeout: 2000})).toBeVisible()

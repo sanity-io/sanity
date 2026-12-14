@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Spinner, Text, Flex, Box, VStack} from 'ui5'
+import {Box, Flex, Spinner, Text, VStack} from 'ui5'
 
 import {useQuery} from './loader'
 
@@ -55,7 +54,7 @@ export function FieldGroups(): React.JSX.Element {
     <Box paddingX={4}>
       {data?.map((item) => {
         return (
-          <Card key={item._id} padding={4}>
+          <Box key={item._id} padding={4} tone="default">
             <VStack gap={4}>
               <Text weight={'bold'} as="div" trim={true}>
                 {item.field1 || 'N/A'}
@@ -102,7 +101,7 @@ export function FieldGroups(): React.JSX.Element {
                 ))}
               </Flex>
             </VStack>
-          </Card>
+          </Box>
         )
       })}
     </Box>

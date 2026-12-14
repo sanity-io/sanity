@@ -1,14 +1,14 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Badge, type BadgeTone, Button, Card} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useDocumentStore} from 'sanity'
 import {InlineCode} from 'sanity/i18n'
-import {Text, Container, Flex, Box, VStack, Link} from 'ui5'
+import {Badge, Box, Button, Container, Flex, Link, Text, VStack} from 'ui5'
 
+import {badgeTone, type SurfaceTone} from '../../ui/tones'
 import {formatValue, scenarioDisplayName} from '../trends/data'
 import {ciRunUrl, commitUrl, dispatchRunsUrl} from '../trends/links'
 import {
@@ -22,7 +22,7 @@ import {
 // Display order: problems first
 const VERDICTS: ComparisonVerdict[] = ['regression', 'improvement', 'inconclusive', 'neutral']
 
-const VERDICT_TONE: Record<ComparisonVerdict, BadgeTone> = {
+const VERDICT_TONE: Record<ComparisonVerdict, SurfaceTone> = {
   regression: 'critical',
   improvement: 'positive',
   neutral: 'default',
@@ -71,7 +71,7 @@ export function ComparisonsTool() {
   const live = useObservable(live$, {runs: null, error: null})
 
   return (
-    <Box padding={4} style={{overflowY: 'auto', height: '100%'}}>
+    <Box padding={4} overflowY="auto" height="100%">
       <Container size={2}>
         <VStack gap={4}>
           <VStack gap={3}>
@@ -83,14 +83,14 @@ export function ComparisonsTool() {
               stored when its run completes. Dispatch one from a trend point&apos;s &quot;Copy A/B
               vs previous run&quot; button, or directly:
             </Text>
-            <Card padding={3} radius={2} tone="transparent" border>
+            <Box padding={3} radius={2} className="sanity-tone-transparent" border>
               <Text size={1} as="div" trim={true}>
                 <InlineCode>
                   gh workflow run bench.yml -R sanity-io/sanity -f ab_from=&lt;sha&gt; -f
                   ab_to=&lt;sha&gt;
                 </InlineCode>
               </Text>
-            </Card>
+            </Box>
             {/* A dispatched run takes ~30 minutes to land here; the runs list
                 is where to watch it in the meantime */}
             <Flex>
@@ -100,20 +100,19 @@ export function ComparisonsTool() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Dispatched bench runs on GitHub (opens in a new tab)"
-                mode="ghost"
-                fontSize={1}
-                icon={LaunchIcon}
+                level="secondary"
+                iconStart={LaunchIcon}
                 text="Dispatched runs"
               />
             </Flex>
           </VStack>
 
           {live.error && (
-            <Card padding={4} radius={3} tone="critical">
+            <Box padding={4} radius={3} tone="critical">
               <Text size={1} as="div" trim={true} tone="critical">
                 Failed to load comparisons: {live.error}
               </Text>
-            </Card>
+            </Box>
           )}
           {!live.error && live.runs === null && (
             <Text size={1} muted as="div" trim={true}>
@@ -121,11 +120,11 @@ export function ComparisonsTool() {
             </Text>
           )}
           {live.runs?.length === 0 && (
-            <Card padding={4} radius={3} tone="transparent" border>
+            <Box padding={4} radius={3} className="sanity-tone-transparent" border>
               <Text size={1} muted as="div" trim={true}>
                 No comparisons stored yet.
               </Text>
-            </Card>
+            </Box>
           )}
 
           {live.runs?.map((run) => (
@@ -149,14 +148,12 @@ function ComparisonCard(props: {run: ComparisonRun; expanded: boolean; onToggle:
   const toSha = run.git?.sha
 
   return (
-    <Card padding={4} radius={3} border>
+    <Box padding={4} radius={3} border tone="default">
       <VStack gap={4}>
         <Flex alignItems="center" gap={3} flexWrap="wrap">
           <Button
-            mode="bleed"
-            padding={2}
-            fontSize={1}
-            icon={expanded ? ChevronDownIcon : ChevronRightIcon}
+            level="tertiary"
+            iconStart={expanded ? ChevronDownIcon : ChevronRightIcon}
             aria-label={expanded ? 'Collapse metric details' : 'Expand metric details'}
             aria-expanded={expanded}
             onClick={onToggle}
@@ -171,7 +168,7 @@ function ComparisonCard(props: {run: ComparisonRun; expanded: boolean; onToggle:
             </Flex>
           </Box>
           {VERDICTS.filter((verdict) => counts[verdict] > 0).map((verdict) => (
-            <Badge key={verdict} tone={VERDICT_TONE[verdict]} fontSize={0}>
+            <Badge key={verdict} {...badgeTone(VERDICT_TONE[verdict])} density="compact">
               {VERDICT_MARK[verdict]} {counts[verdict]} {verdict}
             </Badge>
           ))}
@@ -185,9 +182,8 @@ function ComparisonCard(props: {run: ComparisonRun; expanded: boolean; onToggle:
               target="_blank"
               rel="noreferrer"
               aria-label="CI run (opens in a new tab)"
-              mode="ghost"
-              fontSize={1}
-              icon={LaunchIcon}
+              level="secondary"
+              iconStart={LaunchIcon}
               text="Run"
             />
           )}
@@ -207,7 +203,7 @@ function ComparisonCard(props: {run: ComparisonRun; expanded: boolean; onToggle:
             </VStack>
           ))}
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -239,7 +235,7 @@ function MetricRow(props: {metric: ComparisonMetric}) {
 
   return (
     <Flex alignItems="center" gap={3} flexWrap="wrap">
-      <Box style={{width: 220}}>
+      <Box width="220px">
         <Text size={1} truncate={1} as="div" trim={true}>
           {metric.label}
         </Text>
@@ -260,7 +256,7 @@ function MetricRow(props: {metric: ComparisonMetric}) {
           <Text size={1} muted as="div" trim={true}>
             Δ {sign(comparison.diff)} [{sign(comparison.lo)}, {sign(comparison.hi)}]
           </Text>
-          <Badge tone={VERDICT_TONE[comparison.verdict]} fontSize={0}>
+          <Badge {...badgeTone(VERDICT_TONE[comparison.verdict])} density="compact">
             {VERDICT_MARK[comparison.verdict]} {comparison.verdict}
           </Badge>
         </>

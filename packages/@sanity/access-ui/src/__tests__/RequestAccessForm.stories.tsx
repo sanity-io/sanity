@@ -1,7 +1,6 @@
 import {type SanityClient} from '@sanity/client'
-import {Card, Stack, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Grid} from 'ui5'
+import {Box, Grid, Text, VStack} from 'ui5'
 
 import {RequestAccessForm} from '../RequestAccessForm'
 import {type AccessRequestEligibilityState, type AccessUser} from '../types'
@@ -72,14 +71,14 @@ export const States: Story = {
   render: () => (
     <Grid gap={4} gridTemplateColumns="repeat(3, minmax(0, 1fr))">
       {galleryStates.map(({client, label, user}) => (
-        <Stack key={label} gap={2}>
+        <VStack key={label} gap={2}>
           <Text muted size={0} weight="medium">
             {label}
           </Text>
-          <Card style={{height: 460}}>
+          <Box height="460px">
             <RequestAccessForm client={client} currentUser={user} resourceId={RESOURCE_ID} />
-          </Card>
-        </Stack>
+          </Box>
+        </VStack>
       ))}
     </Grid>
   ),

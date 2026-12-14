@@ -5,10 +5,10 @@ import {CloseIcon} from '@sanity/icons/Close'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {PlayIcon} from '@sanity/icons/Play'
 import {UndoIcon} from '@sanity/icons/Undo'
-import {Badge, type BadgeTone, Box, Button, Card} from '@sanity/ui'
 import {type CSSProperties, type ReactNode, useMemo, useState} from 'react'
-import {Text, Flex, VStack, Link} from 'ui5'
+import {Badge, Box, Button, Flex, Link, Text, VStack} from 'ui5'
 
+import {badgeTone, type SurfaceTone} from '../../ui/tones'
 import {commitUrl, compareUrl} from '../trends/links'
 import {AuthorAvatar} from './AuthorAvatar'
 import {
@@ -29,7 +29,7 @@ import {type ResultAnnotations} from './sessions'
 import {pluralize} from './text'
 
 interface RowBadge {
-  tone: BadgeTone
+  tone: SurfaceTone
   label: string
 }
 
@@ -214,23 +214,21 @@ function GapGroup(props: {
   const {entry, expanded, onToggle, children} = props
   return (
     <VStack gap={1}>
-      <Card padding={2} radius={2} tone="neutral">
+      <Box padding={2} radius={2} tone="neutral">
         <Flex alignItems="center" gap={2}>
-          <Box style={{width: 96, flexShrink: 0}}>
-            <Badge tone={GAP_ZONE[entry.zone].tone} fontSize={0}>
+          <Box width="96px" flexShrink={0}>
+            <Badge {...badgeTone(GAP_ZONE[entry.zone].tone)} density="compact">
               {GAP_ZONE[entry.zone].label}
             </Badge>
           </Box>
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={expanded ? ChevronDownIcon : ChevronRightIcon}
+            level="tertiary"
+            iconStart={expanded ? ChevronDownIcon : ChevronRightIcon}
             text={pluralize(entry.count, 'commit')}
             aria-expanded={expanded}
             onClick={onToggle}
           />
-          <Box flex={1} />
+          <Box flexGrow={1} flexBasis="0%" />
           <Text size={1} muted as="div" trim={true}>
             <Link
               href={compareUrl(entry.baseSha, entry.newestSha)}
@@ -242,7 +240,7 @@ function GapGroup(props: {
             </Link>
           </Text>
         </Flex>
-      </Card>
+      </Box>
       {expanded && (
         <Box paddingLeft={4}>
           <VStack gap={1}>{children}</VStack>
@@ -292,15 +290,14 @@ function TestCard(props: {
           >
             {headingText}
           </Text>
-          <Box flex={1} />
+          <Box flexGrow={1} flexBasis="0%" />
           {heading.kind === 'picked' ? (
-            <Button mode="bleed" fontSize={1} text="Cancel" onClick={heading.onCancel} />
+            <Button level="tertiary" text="Cancel" onClick={heading.onCancel} />
           ) : (
             heading.onUndo && (
               <Button
-                mode="bleed"
-                fontSize={1}
-                icon={UndoIcon}
+                level="tertiary"
+                iconStart={UndoIcon}
                 text="Undo previous mark"
                 onClick={heading.onUndo}
               />
@@ -323,40 +320,32 @@ function TestCard(props: {
             target="_blank"
             rel="noreferrer"
             aria-label="Open test studio (opens in a new tab)"
-            tone="primary"
-            icon={LaunchIcon}
+            level="primary"
+            iconStart={LaunchIcon}
             text="Open test studio"
           />
         )}
         <CommandChip command={`git checkout ${commit.sha.slice(0, 10)}`} />
         {version && <InstallChip version={version} />}
-        <Box flex={1} />
+        <Box flexGrow={1} flexBasis="0%" />
         <Flex alignItems="center" gap={2}>
           <Text size={1} muted as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
             Mark as
           </Text>
           <Button
-            mode="ghost"
-            tone="positive"
-            fontSize={1}
-            icon={CheckmarkIcon}
+            level="secondary"
+            iconStart={CheckmarkIcon}
             text="Good"
             onClick={() => onMark(commit.sha, 'good')}
           />
           <Button
-            mode="ghost"
+            level="secondary"
             tone="critical"
-            fontSize={1}
-            icon={CloseIcon}
+            iconStart={CloseIcon}
             text="Bad"
             onClick={() => onMark(commit.sha, 'bad')}
           />
-          <Button
-            mode="ghost"
-            fontSize={1}
-            text="Skip"
-            onClick={() => onMark(commit.sha, 'skip')}
-          />
+          <Button level="secondary" text="Skip" onClick={() => onMark(commit.sha, 'skip')} />
         </Flex>
       </Flex>
     </CommitCard>
@@ -366,10 +355,10 @@ function TestCard(props: {
 function CommitRow(props: {commit: BisectCommit; badge: RowBadge; onPick?: () => void}) {
   const {commit, badge, onPick} = props
   return (
-    <Card padding={2} radius={2}>
+    <Box padding={2} radius={2} tone="default">
       <Flex alignItems="center" gap={2}>
-        <Box style={{width: 96, flexShrink: 0}}>
-          <Badge tone={badge.tone} fontSize={0}>
+        <Box width="96px" flexShrink={0}>
+          <Badge {...badgeTone(badge.tone)} density="compact">
             {badge.label}
           </Badge>
         </Box>
@@ -384,7 +373,7 @@ function CommitRow(props: {commit: BisectCommit; badge: RowBadge; onPick?: () =>
             <code>{commit.sha.slice(0, 7)}</code>
           </Link>
         </Text>
-        <Box flex={1} style={{minWidth: 0}}>
+        <Box flexGrow={1} flexBasis="0%" minWidth="0">
           <Text size={1} muted truncate={1} as="div" trim={true}>
             <Link href={commitUrl(commit.sha)} openInNewTab underlined={false} style={LINK_IN_TEXT}>
               {commit.subject}
@@ -393,16 +382,14 @@ function CommitRow(props: {commit: BisectCommit; badge: RowBadge; onPick?: () =>
         </Box>
         {onPick && (
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={PlayIcon}
+            level="tertiary"
+            iconStart={PlayIcon}
             text="Test"
             aria-label={`Test ${commit.sha.slice(0, 7)}`}
             onClick={onPick}
           />
         )}
       </Flex>
-    </Card>
+    </Box>
   )
 }

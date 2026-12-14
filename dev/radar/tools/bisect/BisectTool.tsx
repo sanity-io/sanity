@@ -1,14 +1,14 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {EnterRightIcon} from '@sanity/icons/EnterRight'
-import {Badge, Box, Button, Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type CSSProperties, type SVGProps, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useClient, useCurrentUser, useDocumentStore} from 'sanity'
 import {InlineCode} from 'sanity/i18n'
-import {Text, Container, Flex, VStack, Icon, Link} from 'ui5'
+import {Badge, Box, Button, Text, Container, Flex, VStack, Icon, Link} from 'ui5'
 
+import {badgeTone} from '../../ui/tones'
+import {useToast} from '../../ui/useToast'
 import {compareTagsSemverDesc, regressionsByTag, withoutEolLines} from '../releases/releaseInfo'
 import {RELEASE_LINES_QUERY, type ReleaseLineSlice} from '../releases/releaseLines'
 import {commitUrl, prUrl} from '../trends/links'
@@ -206,7 +206,7 @@ export function BisectTool() {
       setSessionId(id, 'push')
     } catch (err) {
       toast.push({
-        status: 'error',
+        tone: 'critical',
         title: 'Could not create bisect session',
         description: err instanceof Error ? err.message : String(err),
       })
@@ -251,11 +251,11 @@ export function BisectTool() {
   }
 
   return (
-    <Box padding={4} style={{overflowY: 'auto', height: '100%'}}>
+    <Box padding={4} overflowY="auto" height="100%">
       <Container size={2}>
         <VStack gap={4}>
           <Flex alignItems="center" gap={3}>
-            <Box flex={1}>
+            <Box flexGrow={1} flexBasis="0%">
               <VStack gap={3}>
                 <Text size={3} weight="semibold" as="div" trim={true}>
                   Bisect
@@ -268,20 +268,20 @@ export function BisectTool() {
               </VStack>
             </Box>
             <Button
-              icon={AddIcon}
+              iconStart={AddIcon}
               text="Start bisect"
-              tone="primary"
+              level="primary"
               disabled={!commitsLive.data}
               onClick={() => setCreating(true)}
             />
           </Flex>
 
           {error && (
-            <Card padding={4} radius={3} tone="critical">
+            <Box padding={4} radius={3} tone="critical">
               <Text size={1} as="div" trim={true} tone="critical">
                 Failed to load: {error}
               </Text>
-            </Card>
+            </Box>
           )}
           {!error && sessions === null && (
             <Text size={1} muted as="div" trim={true}>
@@ -289,11 +289,11 @@ export function BisectTool() {
             </Text>
           )}
           {sessions?.length === 0 && (
-            <Card padding={4} radius={3} tone="transparent" border>
+            <Box padding={4} radius={3} className="sanity-tone-transparent" border>
               <Text size={1} muted as="div" trim={true}>
                 No bisect sessions yet.
               </Text>
-            </Card>
+            </Box>
           )}
 
           {roots.map((session) => (
@@ -372,10 +372,10 @@ function SessionTree(props: {
               // A "down and right" arrow in the gutter, level with the child's
               // heading, says "narrows down the one above" without words
               <Flex key={child._id} alignItems="flex-start" gap={1}>
-                <Box paddingTop={3} style={{flexShrink: 0}}>
+                <Box paddingTop={3} flexShrink={0}>
                   <Icon size={1} muted icon={EnterRightIcon} style={{margin: '-0.375rem'}} />
                 </Box>
-                <Box flex={1} style={{minWidth: 0}}>
+                <Box flexGrow={1} flexBasis="0%" minWidth="0">
                   <SessionTree
                     session={child}
                     childrenOf={childrenOf}
@@ -394,9 +394,9 @@ function SessionTree(props: {
     </VStack>
   )
   return depth === 0 ? (
-    <Card padding={1} radius={3} border>
+    <Box padding={1} radius={3} border tone="default">
       {body}
-    </Card>
+    </Box>
   ) : (
     body
   )
@@ -452,13 +452,13 @@ function SessionRow(props: {
   // convenience around it
   const stop = (event: {stopPropagation: () => void}) => event.stopPropagation()
   return (
-    <Card padding={3} radius={2} onClick={onOpen} style={{cursor: 'pointer'}}>
+    <Box padding={3} radius={2} onClick={onOpen} className="radar-clickable" tone="default">
       <Flex alignItems="center" gap={3} flexWrap="wrap">
-        <Box flex={1} style={{minWidth: 0}}>
+        <Box flexGrow={1} flexBasis="0%" minWidth="0">
           <VStack gap={2}>
             {/* The heading (see above), then the verdict note: what and why */}
             <Flex alignItems="center" gap={2}>
-              <Box flex={1} style={{minWidth: 0}}>
+              <Box flexGrow={1} flexBasis="0%" minWidth="0">
                 <Text size={1} weight="medium" truncate={1} as="div" trim={true}>
                   <a
                     href={`?session=${encodeURIComponent(session._id)}`}
@@ -488,7 +488,7 @@ function SessionRow(props: {
                     <Text size={1} muted as="div" trim={true}>
                       Affected
                     </Text>
-                    <Badge tone="primary" fontSize={0}>
+                    <Badge className="sanity-badge-primary" density="compact">
                       {activeRange.from}
                     </Badge>
                     {activeRange.to !== activeRange.from && (
@@ -496,24 +496,24 @@ function SessionRow(props: {
                         <Text size={1} muted as="div" trim={true}>
                           –
                         </Text>
-                        <Badge tone="primary" fontSize={0}>
+                        <Badge className="sanity-badge-primary" density="compact">
                           {activeRange.to}
                         </Badge>
                       </>
                     )}
                     {activeRange.fixedIn ? (
-                      <Badge tone="positive" fontSize={0}>
+                      <Badge tone="positive" density="compact">
                         fixed in {activeRange.fixedIn}
                       </Badge>
                     ) : (
-                      <Badge tone="caution" fontSize={0}>
+                      <Badge tone="caution" density="compact">
                         not fixed yet
                       </Badge>
                     )}
                   </>
                 )}
                 {severity && (
-                  <Badge tone={SEVERITY_TONE[severity]} fontSize={0}>
+                  <Badge {...badgeTone(SEVERITY_TONE[severity])} density="compact">
                     {SEVERITY_LABEL[severity]}
                   </Badge>
                 )}
@@ -537,12 +537,12 @@ function SessionRow(props: {
           // The verdict as a commit line: label above, then merge glyph,
           // sha, subject (both to the commit) and the PR — the same pieces
           // CommitCard shows, folded onto one line
-          <Box style={{maxWidth: '50%', minWidth: 0}}>
+          <Box maxWidth="50%" minWidth="0">
             <VStack gap={2}>
               <Text size={0} muted as="div" trim={true}>
                 Identified
               </Text>
-              <Card padding={2} radius={2} border tone="transparent">
+              <Box padding={2} radius={2} border className="sanity-tone-transparent">
                 <Flex alignItems="center" gap={2}>
                   <Icon size={1} muted icon={GitMergeIcon} style={{margin: '-0.375rem'}} />
                   <Text size={1} as="div" trim={true}>
@@ -557,7 +557,7 @@ function SessionRow(props: {
                     </Link>
                   </Text>
                   {subject && (
-                    <Box flex={1} style={{minWidth: 0}}>
+                    <Box flexGrow={1} flexBasis="0%" minWidth="0">
                       <Text size={1} truncate={1} as="div" trim={true}>
                         <Link
                           href={commitUrl(firstBadSha)}
@@ -585,16 +585,16 @@ function SessionRow(props: {
                     </Text>
                   )}
                 </Flex>
-              </Card>
+              </Box>
             </VStack>
           </Box>
         ) : (
-          <Badge tone="caution" fontSize={0}>
+          <Badge tone="caution" density="compact">
             {pluralize(session.markCount ?? 0, 'mark')}
           </Badge>
         )}
       </Flex>
-    </Card>
+    </Box>
   )
 }
 

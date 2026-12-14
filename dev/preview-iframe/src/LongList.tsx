@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {Heading, Text, Flex, Box, VStack} from 'ui5'
 
 import {useQuery} from './loader'
@@ -39,7 +38,7 @@ export function LongList(): React.JSX.Element {
         </Heading>
       </Box>
       {data.objectArrayWithPrefinedStringField.map((item, i) => (
-        <Card key={item._key} padding={4} shadow={2} radius={2}>
+        <Box key={item._key} padding={4} shadow={2} radius={2} tone="default">
           <Flex alignItems="flex-start" justifyContent="space-between" gap={3}>
             <VStack gap={2}>
               <Text as="div" trim={true}>
@@ -56,7 +55,7 @@ export function LongList(): React.JSX.Element {
               {i + 1}
             </Text>
           </Flex>
-        </Card>
+        </Box>
       ))}
     </Flex>
   )

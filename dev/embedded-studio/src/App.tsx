@@ -1,9 +1,24 @@
-import {Button, Card, studioTheme, ThemeProvider, usePrefersDark} from '@sanity/ui'
-import {useCallback, useMemo, useState} from 'react'
+import {useCallback, useMemo, useState, useSyncExternalStore} from 'react'
 import {type StudioThemeColorSchemeKey, StudioLayout, Studio, StudioProvider} from 'sanity'
-import {Flex} from 'ui5'
+import {Box, Button, Flex} from 'ui5'
 
 import config from '../sanity.config'
+
+const DARK_QUERY = '(prefers-color-scheme: dark)'
+
+function subscribeToPrefersDark(onChange: () => void) {
+  const query = window.matchMedia(DARK_QUERY)
+  query.addEventListener('change', onChange)
+  return () => query.removeEventListener('change', onChange)
+}
+
+function usePrefersDark(): boolean {
+  return useSyncExternalStore(
+    subscribeToPrefersDark,
+    () => window.matchMedia(DARK_QUERY).matches,
+    () => false,
+  )
+}
 
 export function App() {
   const prefersDark = usePrefersDark()
@@ -32,42 +47,33 @@ export function App() {
   }, [])
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider scheme={_scheme} theme={studioTheme}>
-      <Flex flexDirection="column" height="100%" overflow="hidden">
-        <Card>
-          <Flex gap={1} padding={2}>
-            <Button
-              fontSize={1}
-              mode="ghost"
-              onClick={handleSetLayoutVariant}
-              padding={2}
-              selected={variant === 'layout'}
-              text="StudioLayout"
-              tone="primary"
-            />
-            <Button
-              fontSize={1}
-              mode="ghost"
-              onClick={handleSetStudioVariant}
-              padding={2}
-              selected={variant === 'studio'}
-              text="Studio"
-              tone="primary"
-            />
-          </Flex>
-        </Card>
-
-        <Flex flexDirection="column" flexBasis="0%" flexGrow={1}>
-          {variant === 'layout' && (
-            <StudioProvider config={config} onSchemeChange={handleSchemeChange}>
-              <StudioLayout />
-            </StudioProvider>
-          )}
-
-          {variant === 'studio' && <Studio config={config} onSchemeChange={handleSchemeChange} />}
+    <Flex flexDirection="column" height="100%" overflow="hidden" style={{colorScheme: _scheme}}>
+      <Box tone="default">
+        <Flex gap={1} padding={2}>
+          <Button
+            level="secondary"
+            onClick={handleSetLayoutVariant}
+            pressed={variant === 'layout'}
+            text="StudioLayout"
+          />
+          <Button
+            level="secondary"
+            onClick={handleSetStudioVariant}
+            pressed={variant === 'studio'}
+            text="Studio"
+          />
         </Flex>
+      </Box>
+
+      <Flex flexDirection="column" flexBasis="0%" flexGrow={1}>
+        {variant === 'layout' && (
+          <StudioProvider config={config} onSchemeChange={handleSchemeChange}>
+            <StudioLayout />
+          </StudioProvider>
+        )}
+
+        {variant === 'studio' && <Studio config={config} onSchemeChange={handleSchemeChange} />}
       </Flex>
-    </ThemeProvider>
+    </Flex>
   )
 }

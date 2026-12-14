@@ -1,14 +1,13 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Badge, Button, Card, useClickOutsideEvent} from '@sanity/ui'
-import {Popover} from '@sanity/ui/popover'
 import {AxisBottom, AxisLeft} from '@visx/axis'
 import {Group} from '@visx/group'
 import {ParentSize} from '@visx/responsive'
 import {scaleBand, scaleLinear} from '@visx/scale'
 import {Bar} from '@visx/shape'
 import {useRef, useState} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
+import {Badge, Box, Flex, IconButton, Popover, Text, VStack} from 'ui5'
 
+import {badgeTone} from '../../ui/tones'
 import {
   formatTick,
   formatValue,
@@ -322,7 +321,7 @@ export function WeeklyBars(props: {
             pointerEvents: 'none',
           }}
         >
-          <Card radius={2} shadow={2} padding={2}>
+          <Box radius={2} shadow={2} padding={2} tone="default">
             <VStack gap={2}>
               <Text size={0} muted as="div" trim={true}>
                 week of {weekLabel(hovered.weekStart)}
@@ -360,7 +359,7 @@ export function WeeklyBars(props: {
                 </>
               )}
             </VStack>
-          </Card>
+          </Box>
         </div>
       )}
       {selected?.latest && (
@@ -427,53 +426,35 @@ export function WeeklyCard(props: {
   // A move in the metric's good direction is the positive badge — for a
   // share that should climb, up is good; for a count that should sink, down is
   const improved = wow ? (goal === 'higher' ? wow.delta > 0 : wow.delta < 0) : false
-  const [infoOpen, setInfoOpen] = useState(false)
-  const [infoEl, setInfoEl] = useState<HTMLDivElement | null>(null)
-  const infoButtonRef = useRef<HTMLButtonElement>(null)
-  useClickOutsideEvent(
-    () => setInfoOpen(false),
-    () => [infoEl, infoButtonRef.current],
-  )
 
   return (
-    <Card
+    <Box
       id={domId}
       border
       padding={3}
       radius={2}
       className={focused ? 'chart-focus-pulse' : undefined}
+      tone="default"
     >
       <VStack gap={3}>
         <Flex alignItems="center" justifyContent="space-between" gap={3}>
-          <Box flexBasis="0%" flexGrow={1} style={{minWidth: 0}}>
+          <Box flexBasis="0%" flexGrow={1} minWidth="0">
             <Text size={1} weight="medium" as="div" trim={true}>
               {title}
             </Text>
           </Box>
           <Flex alignItems="center" gap={2} flexShrink={0}>
-            <Popover
-              open={infoOpen}
-              portal
-              constrainSize
-              content={
-                <Box ref={setInfoEl} padding={3} style={{maxWidth: 260}}>
+            <Popover>
+              <Popover.Trigger>
+                <IconButton level="tertiary" icon={InfoOutlineIcon} aria-label={`About ${title}`} />
+              </Popover.Trigger>
+              <Popover.Content>
+                <Box maxWidth="260px">
                   <Text size={1} muted as="div" trim={true}>
                     {description}
                   </Text>
                 </Box>
-              }
-            >
-              <Button
-                ref={infoButtonRef}
-                mode="bleed"
-                padding={2}
-                fontSize={1}
-                icon={InfoOutlineIcon}
-                tone="default"
-                aria-label={`About ${title}`}
-                selected={infoOpen}
-                onClick={() => setInfoOpen((value) => !value)}
-              />
+              </Popover.Content>
             </Popover>
           </Flex>
         </Flex>
@@ -489,7 +470,11 @@ export function WeeklyCard(props: {
               {formatValue(latest.value, series.unit)}
             </Text>
             {wow && wow.delta !== 0 && (
-              <Badge tone={improved ? 'positive' : 'caution'} fontSize={0} style={{flexShrink: 0}}>
+              <Badge
+                {...badgeTone(improved ? 'positive' : 'caution')}
+                density="compact"
+                style={{flexShrink: 0}}
+              >
                 {wow.delta > 0 ? '↑' : '↓'} {formatDelta(wow.delta, series.unit, {signed: false})}{' '}
                 vs previous week
               </Badge>
@@ -559,6 +544,6 @@ export function WeeklyCard(props: {
           </Text>
         </Flex>
       </VStack>
-    </Card>
+    </Box>
   )
 }

@@ -1,24 +1,24 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Button, Card} from '@sanity/ui'
-import {Menu, MenuButton, MenuItem} from '@sanity/ui/menu'
-import {useToast} from '@sanity/ui/toast'
-import {useId, useState} from 'react'
-import {Text, Flex} from 'ui5'
+import {useState} from 'react'
+import {Box, Button, Flex, IconButton, Menu, Text} from 'ui5'
+
+import {ActionMenu} from '../../ui/ActionMenu'
+import {useToast} from '../../ui/useToast'
 
 function useCopyToClipboard() {
   const toast = useToast()
   return (command: string) => {
     if (typeof navigator === 'undefined' || !navigator.clipboard) {
-      toast.push({status: 'error', title: 'Clipboard is not available'})
+      toast.push({tone: 'critical', title: 'Clipboard is not available'})
       return
     }
     void navigator.clipboard
       .writeText(command)
-      .then(() => toast.push({status: 'success', title: 'Copied to clipboard'}))
+      .then(() => toast.push({tone: 'positive', title: 'Copied to clipboard'}))
       .catch((err: unknown) =>
         toast.push({
-          status: 'error',
+          tone: 'critical',
           title: 'Could not copy to clipboard',
           description: err instanceof Error ? err.message : String(err),
         }),
@@ -34,21 +34,19 @@ export function CommandChip(props: {command: string}) {
   const {command} = props
   const copy = useCopyToClipboard()
   return (
-    <Card padding={1} paddingLeft={2} radius={2} tone="transparent" border>
+    <Box padding={1} paddingLeft={2} radius={2} border className="sanity-tone-transparent">
       <Flex alignItems="center" gap={1}>
         <Text size={1} muted as="div" trim={true}>
           <code>{command}</code>
         </Text>
-        <Button
-          mode="bleed"
-          fontSize={0}
-          padding={2}
+        <IconButton
+          level="tertiary"
           icon={CopyIcon}
           aria-label="Copy command to clipboard"
           onClick={() => copy(command)}
         />
       </Flex>
-    </Card>
+    </Box>
   )
 }
 
@@ -82,7 +80,6 @@ function PnpmLogo() {
 export function InstallChip(props: {version: string}) {
   const {version} = props
   const copy = useCopyToClipboard()
-  const menuId = useId()
   const [pm, setPm] = useState<'npm' | 'pnpm'>(() =>
     typeof localStorage !== 'undefined' && localStorage.getItem('metricsBisectPm') === 'npm'
       ? 'npm'
@@ -94,49 +91,42 @@ export function InstallChip(props: {version: string}) {
     if (typeof localStorage !== 'undefined') localStorage.setItem('metricsBisectPm', next)
   }
   return (
-    <Card padding={1} radius={2} tone="transparent" border>
+    <Box padding={1} radius={2} border className="sanity-tone-transparent">
       <Flex alignItems="center" gap={1}>
-        <MenuButton
-          id={menuId}
-          button={
+        <ActionMenu
+          label="Package manager"
+          trigger={
             <Button
-              mode="bleed"
-              fontSize={0}
-              padding={2}
-              icon={pm === 'pnpm' ? PnpmLogo : NpmLogo}
-              iconRight={ChevronDownIcon}
+              level="tertiary"
+              iconStart={pm === 'pnpm' ? PnpmLogo : NpmLogo}
+              iconEnd={ChevronDownIcon}
               aria-label="Package manager"
             />
           }
-          menu={
-            <Menu>
-              <MenuItem
-                icon={PnpmLogo}
-                text="pnpm"
-                pressed={pm === 'pnpm'}
-                onClick={() => select('pnpm')}
-              />
-              <MenuItem
-                icon={NpmLogo}
-                text="npm"
-                pressed={pm === 'npm'}
-                onClick={() => select('npm')}
-              />
-            </Menu>
-          }
-        />
+        >
+          <Menu.Button
+            start={<PnpmLogo />}
+            text="pnpm"
+            current={pm === 'pnpm'}
+            onClick={() => select('pnpm')}
+          />
+          <Menu.Button
+            start={<NpmLogo />}
+            text="npm"
+            current={pm === 'npm'}
+            onClick={() => select('npm')}
+          />
+        </ActionMenu>
         <Text size={1} muted as="div" trim={true}>
           <code>{command}</code>
         </Text>
-        <Button
-          mode="bleed"
-          fontSize={0}
-          padding={2}
+        <IconButton
+          level="tertiary"
           icon={CopyIcon}
           aria-label="Copy install command to clipboard"
           onClick={() => copy(command)}
         />
       </Flex>
-    </Card>
+    </Box>
   )
 }

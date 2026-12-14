@@ -1,12 +1,12 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Badge, Button, Card} from '@sanity/ui'
-import {MenuButton, Menu, MenuItem} from '@sanity/ui/menu'
 import {useState} from 'react'
-import {Text, Flex, Box, VStack, type TextProps} from 'ui5'
+import {Badge, Box, Button, Flex, Menu, Text, type TextProps, VStack} from 'ui5'
 
-import {idSlug, SNOOZE_DAYS} from './acks'
+import {ActionMenu} from '../../ui/ActionMenu'
+import {badgeTone, surfaceTone} from '../../ui/tones'
+import {SNOOZE_DAYS} from './acks'
 import {formatValue} from './data'
 import {baselineDetail, deltaLabel, type DriftResult, noiseLabel} from './drift'
 import {backlinksFor} from './links'
@@ -25,14 +25,17 @@ function DriftRow(props: {
   const worst = entry.baseline
   return (
     <Flex alignItems="center" gap={2} flexWrap="wrap">
-      <Badge tone={entry.direction === 'regression' ? 'critical' : 'positive'} fontSize={0}>
+      <Badge
+        {...badgeTone(entry.direction === 'regression' ? 'critical' : 'positive')}
+        density="compact"
+      >
         {/* Arrow = which way the value moved; word = what that means for
             the metric (a UI v5 share that fell is a "↓ regression") */}
         {entry.baseline.delta > 0 ? '↑' : '↓'} {entry.direction}
       </Badge>
       {/* The metric name navigates to its chart (one pushed history entry, so
           Back returns) — looks like a button, behaves like a link */}
-      <Button mode="bleed" padding={1} onClick={onFocus} title="Go to chart" text={entry.title} />
+      <Button level="tertiary" onClick={onFocus} title="Go to chart" text={entry.title} />
       {showBranch && (
         <Text size={1} muted as="div" trim={true} tone={tone}>
           ({entry.branch})
@@ -57,36 +60,30 @@ function DriftRow(props: {
           rel="noreferrer"
           aria-label={`${link.label} (opens in a new tab)`}
         >
-          <Badge fontSize={0} tone="primary">
-            <Flex alignItems="center" gap={1}>
-              <LaunchIcon />
-              {link.label}
-            </Flex>
-          </Badge>
+          <Badge
+            className="sanity-badge-primary"
+            density="compact"
+            iconStart={LaunchIcon}
+            text={link.label}
+          />
         </Box>
       ))}
       <Box flexBasis="0%" flexGrow={1} />
       {acked ? (
-        <Button mode="bleed" fontSize={0} padding={2} text="Reopen" onClick={onClear} />
+        <Button level="tertiary" text="Reopen" onClick={onClear} />
       ) : (
-        <MenuButton
-          // Slugged: series keys contain spaces/`·`, which are invalid in DOM
-          // ids and split the aria-labelledby reference list
-          id={`ack-${idSlug(`${entry.seriesKey}-${entry.branch}`)}`}
-          button={<Button mode="bleed" fontSize={0} padding={2} text="Acknowledge" />}
-          menu={
-            <Menu>
-              <MenuItem text="Silence" onClick={() => onAck('silenced')} />
-              <MenuItem text={`Snooze ${SNOOZE_DAYS} days`} onClick={() => onAck('snoozed')} />
-              {/* "Mark fixed" only for regressions — an improvement has nothing
-                  to fix */}
-              {entry.direction === 'regression' && (
-                <MenuItem text="Mark fixed" onClick={() => onAck('fixed')} />
-              )}
-            </Menu>
-          }
-          popover={{portal: true}}
-        />
+        <ActionMenu
+          label={`Acknowledge ${entry.title}`}
+          trigger={<Button level="tertiary" text="Acknowledge" />}
+        >
+          <Menu.Button text="Silence" onClick={() => onAck('silenced')} />
+          <Menu.Button text={`Snooze ${SNOOZE_DAYS} days`} onClick={() => onAck('snoozed')} />
+          {/* "Mark fixed" only for regressions — an improvement has nothing
+              to fix */}
+          {entry.direction === 'regression' && (
+            <Menu.Button text="Mark fixed" onClick={() => onAck('fixed')} />
+          )}
+        </ActionMenu>
       )}
     </Flex>
   )
@@ -122,8 +119,10 @@ export function DriftFeed(props: {
         : `${active.length} improvement${active.length === 1 ? '' : 's'}`
 
   return (
-    <Card
-      tone={active.length === 0 ? 'default' : regressionCount > 0 ? 'caution' : 'positive'}
+    <Box
+      {...surfaceTone(
+        active.length === 0 ? 'default' : regressionCount > 0 ? 'caution' : 'positive',
+      )}
       border
       padding={3}
       radius={2}
@@ -131,8 +130,7 @@ export function DriftFeed(props: {
       <VStack gap={expanded ? 3 : 0}>
         {/* The whole header row is the expander */}
         <Button
-          mode="bleed"
-          padding={0}
+          level="tertiary"
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
           title={expanded ? 'Collapse' : 'Expand'}
@@ -172,9 +170,7 @@ export function DriftFeed(props: {
         {expanded && silenced.length > 0 && (
           <VStack gap={2}>
             <Button
-              mode="bleed"
-              fontSize={1}
-              padding={2}
+              level="tertiary"
               text={
                 showAcked
                   ? `Hide ${silenced.length} acknowledged`
@@ -200,6 +196,6 @@ export function DriftFeed(props: {
           </VStack>
         )}
       </VStack>
-    </Card>
+    </Box>
   )
 }

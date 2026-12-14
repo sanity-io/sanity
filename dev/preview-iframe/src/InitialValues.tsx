@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {Heading, Text, Flex, Box, VStack} from 'ui5'
 
 import {useQuery} from './loader'
@@ -40,7 +39,7 @@ export function InitialValues(): React.JSX.Element {
         </Heading>
       </Box>
       {data.map((item, i) => (
-        <Card key={item._id} padding={4} shadow={2} radius={2}>
+        <Box key={item._id} padding={4} shadow={2} radius={2} tone="default">
           <Flex alignItems="flex-start" justifyContent="space-between" gap={3}>
             <VStack gap={2}>
               <Heading as="h1" size={1} trim>
@@ -54,7 +53,7 @@ export function InitialValues(): React.JSX.Element {
               {i + 1}
             </Text>
           </Flex>
-        </Card>
+        </Box>
       ))}
     </Flex>
   )

@@ -1,8 +1,8 @@
 import {CATALOGUE_SUITE_IDS, type CatalogueSuiteStatus} from '@repo/utils/engine-confidence'
-import {Badge, Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Spinner, Text, Flex, Grid, VStack} from 'ui5'
+import {Badge, Box, Flex, Grid, Spinner, Text, VStack} from 'ui5'
 
+import {badgeTone} from '../../ui/tones'
 import {type TrendSeries, type TrendTag} from './data'
 import {
   type CatalogueGridRow,
@@ -47,7 +47,13 @@ function hasPoints(series: TrendSeries | undefined): series is TrendSeries {
 
 function NotMeasuredCard(props: {title: string; reason: string}) {
   return (
-    <Card border padding={3} radius={2} tone="transparent" data-testid="engine-not-measured">
+    <Box
+      border
+      padding={3}
+      radius={2}
+      className="sanity-tone-transparent"
+      data-testid="engine-not-measured"
+    >
       <VStack gap={3}>
         <Text size={1} weight="medium" as="div" trim={true}>
           {props.title}
@@ -56,7 +62,7 @@ function NotMeasuredCard(props: {title: string; reason: string}) {
           Not measured: {props.reason}
         </Text>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -65,13 +71,13 @@ function LatestWeekSummary(props: {run: EngineConfidenceRunSummary}) {
   const {score, studioScore, knownBugs} = run
   const targets = score.targets ?? []
   return (
-    <Card border padding={3} radius={2} data-testid="engine-latest-week">
+    <Box border padding={3} radius={2} data-testid="engine-latest-week" tone="default">
       <VStack gap={3}>
         <Flex alignItems="center" gap={2} flexWrap="wrap">
           <Text size={1} weight="medium" as="div" trim={true}>
             Latest week {run.isoWeek}
           </Text>
-          <Badge fontSize={0} tone="primary">
+          <Badge density="compact" className="sanity-badge-primary">
             config v{run.config.version}
           </Badge>
         </Flex>
@@ -115,7 +121,7 @@ function LatestWeekSummary(props: {run: EngineConfidenceRunSummary}) {
           </VStack>
         )}
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -159,7 +165,7 @@ function WorstFilesTable(props: {detail: EngineConfidenceDetail}) {
     )
   }
   return (
-    <Card border radius={2} overflow="auto">
+    <Box border radius={2} overflow="auto" tone="default">
       <table style={{width: '100%', borderCollapse: 'collapse'}} data-testid="engine-worst-files">
         <thead>
           <tr>
@@ -177,7 +183,7 @@ function WorstFilesTable(props: {detail: EngineConfidenceDetail}) {
             <tr key={file.path} style={ROW_BORDER}>
               <td style={{padding: '6px 8px'}}>
                 <Flex alignItems="center" gap={2}>
-                  <Badge fontSize={0}>{file.target}</Badge>
+                  <Badge density="compact">{file.target}</Badge>
                   <Text size={1} as="div" trim={true}>
                     {file.path.replace(/^packages\//, '')}
                   </Text>
@@ -193,7 +199,7 @@ function WorstFilesTable(props: {detail: EngineConfidenceDetail}) {
           ))}
         </tbody>
       </table>
-    </Card>
+    </Box>
   )
 }
 
@@ -201,7 +207,7 @@ function CatalogueRowTitle(props: {row: CatalogueGridRow}) {
   const {row} = props
   return (
     <Flex alignItems="center" gap={2}>
-      <Badge fontSize={0} tone={row.severity === 'S1' ? 'critical' : 'caution'}>
+      <Badge density="compact" {...badgeTone(row.severity === 'S1' ? 'critical' : 'caution')}>
         {row.severity}
       </Badge>
       <Text size={1} weight="medium" as="div" trim={true}>
@@ -237,7 +243,7 @@ function CatalogueTable(props: {detail: EngineConfidenceDetail}) {
     )
   }
   return (
-    <Card border radius={2} overflow="auto">
+    <Box border radius={2} overflow="auto" tone="default">
       <table style={{width: '100%', borderCollapse: 'collapse'}} data-testid="engine-catalogue">
         <thead>
           <tr>
@@ -258,8 +264,8 @@ function CatalogueTable(props: {detail: EngineConfidenceDetail}) {
                 return (
                   <CellText key={cell.suite}>
                     <Badge
-                      fontSize={0}
-                      tone={presentation.tone}
+                      density="compact"
+                      {...badgeTone(presentation.tone)}
                       data-status={cell.status}
                       aria-label={`${row.id} ${cell.suite}: ${presentation.label}`}
                     >
@@ -272,7 +278,7 @@ function CatalogueTable(props: {detail: EngineConfidenceDetail}) {
           ))}
         </tbody>
       </table>
-    </Card>
+    </Box>
   )
 }
 
@@ -305,11 +311,11 @@ export function EngineConfidencePanel(props: {
 
   if (error) {
     return (
-      <Card tone="critical" border padding={3} radius={2}>
+      <Box tone="critical" border padding={3} radius={2}>
         <Text size={1} as="div" trim={true} tone="critical">
           Couldn&apos;t load engine confidence runs: {error}.
         </Text>
-      </Card>
+      </Box>
     )
   }
   if (loading) {
@@ -325,12 +331,12 @@ export function EngineConfidencePanel(props: {
   }
   if (latest === undefined) {
     return (
-      <Card tone="transparent" border padding={4} radius={2}>
+      <Box className="sanity-tone-transparent" border padding={4} radius={2}>
         <Text size={1} muted as="div" trim={true}>
           No engine confidence runs in this range. The score is computed once a week from main; try
           a longer range, or use <code>?source=demo</code> to see the tab with sample data.
         </Text>
-      </Card>
+      </Box>
     )
   }
 
