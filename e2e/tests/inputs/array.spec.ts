@@ -22,7 +22,7 @@ test(`file drop event should not propagate to dialog parent`, async ({
     timeout: 40000,
   })
   const list = page.getByTestId('field-arrayOfMultipleTypes').locator('#arrayOfMultipleTypes')
-  const item = list.locator('[data-ui="Grid"] > div')
+  const item = list.locator('[data-index]')
 
   const dataTransfer = await createFileDataTransferHandle(
     {page},
@@ -245,7 +245,7 @@ test(`Scenario: Adding new array item after using the context menu`, async ({
 function createArrayFieldLocators(page: Page) {
   const field = page.getByTestId('field-arrayOfSoManyDifferentTypes')
   const content = field.locator('#arrayOfSoManyDifferentTypes')
-  const items = content.locator('[data-ui="Grid"] > div')
+  const items = content.locator('[data-index]')
   const addItemButton = field.getByRole('button', {name: 'Add item...'})
   const popover = page.getByTestId('document-panel-portal')
   const popoverMenu = popover.getByRole('menu')

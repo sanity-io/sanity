@@ -35,7 +35,7 @@ test.describe('Cookie auth: cross-tab sync', () => {
     await page1.getByText('Sign out').click()
 
     // Page1 should show the login screen
-    // The login screen heading is matched by its data-ui attribute and text
+    // The login screen heading is matched by its role and name
     await expect(page1.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
 
     // Page2 should also show login screen via BroadcastChannel sync
