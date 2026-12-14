@@ -1,7 +1,7 @@
 import {type SchemaTypeDefinition} from '@sanity/types'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
-import {Card, Text, VStack} from '../../../../../../kit'
+import {Button, Card, MenuButton, Text, VStack} from '../../../../../../kit'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {CopyToDraftsMenuItem} from '../CopyToDraftsMenuItem'
 
@@ -16,7 +16,8 @@ const ARTICLE_SCHEMA: SchemaTypeDefinition[] = [
 
 /**
  * Chromatic sentinel for the copy-to-drafts menu row: Box padding around
- * the drafts ReleaseAvatar inside a MenuItem. The live-edit / drafts-disabled
+ * the drafts ReleaseAvatar inside a MenuItem. The menu opens from its button (the story's `play`
+ * presses it), as a kit `Menu` is a popup in the top layer. The live-edit / drafts-disabled
  * path renders nothing and is omitted (the CSF `play` asserts the row is
  * present). Grid harness for the co-located Storybook CSF file.
  */
@@ -28,15 +29,19 @@ export function CopyToDraftsMenuItemStory() {
           <Text muted size={1} weight="medium" as="div" trim={true}>
             copy version to drafts
           </Text>
-          <Card padding={1} radius={2} shadow={2}>
-            <Menu>
-              <CopyToDraftsMenuItem
-                documentType="article"
-                fromRelease="rActive"
-                onClick={() => Promise.resolve()}
-              />
-            </Menu>
-          </Card>
+          <MenuButton
+            id="copy-to-drafts-menu"
+            button={<Button mode="ghost" text="Open menu" />}
+            menu={
+              <Menu>
+                <CopyToDraftsMenuItem
+                  documentType="article"
+                  fromRelease="rActive"
+                  onClick={() => Promise.resolve()}
+                />
+              </Menu>
+            }
+          />
         </VStack>
       </Card>
     </TestWrapper>

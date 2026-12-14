@@ -23,7 +23,7 @@ import {shared} from '../interactive/styles'
 import {Layer} from '../overlays/Layer'
 import {usePopupContainer} from '../overlays/Portal'
 import {sx, type StyleXArg} from '../sx'
-import {type MenuItemsValue} from './context'
+import {type MenuItemsValue, type MenuPopoverOptions} from './context'
 import {menuStyles} from './menuStyles'
 
 const TEXT_FIELD_SELECTOR = 'input, textarea, [contenteditable]:not([contenteditable="false"])'
@@ -46,7 +46,7 @@ function keepTextFieldKeys(event: KeyboardEvent<HTMLElement>) {
 /** @public */
 export interface MenuProps extends Omit<
   HTMLProps<HTMLDivElement>,
-  'as' | 'height' | 'list' | 'role' | 'tabIndex' | 'ref'
+  'as' | 'height' | 'list' | 'popover' | 'role' | 'tabIndex' | 'ref'
 > {
   /** StyleX styles from the caller, applied last. */
   xstyle?: StyleXStyles
@@ -74,6 +74,20 @@ export interface MenuProps extends Omit<
   padding?: Responsive<number>
   /** v4's `shouldFocus`: the UI SDK moves focus into the menu itself, so it is ignored. */
   shouldFocus?: 'first' | 'last' | null
+  /**
+   * For a menu that no `MenuButton` opens, such as a context menu a caller opens at a point:
+   * whether it is open. Escape, an outside press and choosing an item ask to close it through
+   * `onOpenChange`. Without `open`, a menu outside a `MenuButton` renders open in place.
+   */
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  /**
+   * Where a menu without a `MenuButton` opens: an element, or a point `{x, y}` in the viewport.
+   * Read on every check, so the menu follows a moving element.
+   */
+  anchor?: Element | {x: number; y: number} | null
+  /** The popup options a `MenuButton`'s `popover` takes, for a menu without a `MenuButton`. */
+  popover?: MenuPopoverOptions
 }
 
 /**
@@ -91,15 +105,19 @@ export function Menu(props: MenuProps) {
     header,
     list,
     onItemClick,
+    onOpenChange,
+    open,
     padding = 1,
     shouldFocus: _shouldFocus,
     style,
     xstyle,
+    anchor,
+    popover: ownPopover,
     ...rest
   } = props
   const host = use(KitMenuHostContext)
   const items = useMemo<MenuItemsValue>(() => ({onItemClick}), [onItemClick])
-  const popover = host?.popover
+  const popover = host ? host.popover : ownPopover
   const sectioned = Boolean(header || footer || list)
   const {align, side} = parsePlacement(popover?.placement)
   const container = usePopupContainer(popover?.portal)
@@ -129,6 +147,7 @@ export function Menu(props: MenuProps) {
           style,
         )}
         align={align}
+        anchor={host ? undefined : anchor}
         container={container}
         finalFocus={host?.disableRestoreFocus ? 'none' : undefined}
         side={side}
@@ -167,8 +186,14 @@ export function Menu(props: MenuProps) {
 
   if (host) return content
 
+  const controlled = open !== undefined
   return (
-    <UiMenu dismissible={false} modal={false} open>
+    <UiMenu
+      dismissible={controlled}
+      modal={false}
+      onOpenChange={onOpenChange ? (nextOpen) => onOpenChange(nextOpen) : undefined}
+      open={controlled ? open : true}
+    >
       {content}
     </UiMenu>
   )

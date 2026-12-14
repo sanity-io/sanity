@@ -1,4 +1,5 @@
 import {type EditableReleaseDocument, type ReleaseDocument} from '@sanity/client'
+import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, useCallback, useId, useRef, useState} from 'react'
 
 import {Card, Flex, Text, TextArea, TextInput, VStack, useToast} from '../../../../kit'
@@ -15,6 +16,10 @@ import {useReleaseCustomMetadataFields} from '../../metadata/useReleaseCustomMet
 import {useReleaseOperations} from '../../store/useReleaseOperations'
 import {useCanEditRelease} from '../../tool/detail/useCanEditRelease'
 import {ReleaseMetadataForm} from './ReleaseMetadataForm'
+
+const styles = stylex.create({
+  description: {resize: 'none'},
+})
 
 /**
  * Explicit edit surface for a release's title + description. The detail page is a read-only display
@@ -125,6 +130,7 @@ export function EditReleaseDialog({
                 setMetadata((current) => ({...current, description}))
               }}
               rows={6}
+              xstyle={styles.description}
               value={getDescriptionText(metadata.description)}
             />
           </VStack>

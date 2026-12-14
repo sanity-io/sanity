@@ -1,7 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {memo, type RefObject} from 'react'
 
-import {Popover} from '../../../../../ui-components/popover/Popover'
 import {type UseScheduledDraftMenuActionsReturn} from '../../../../singleDocRelease/hooks/useScheduledDraftMenuActions'
 import {type ReleaseDetailLinkLocation} from '../../../__telemetry__/releases.telemetry'
 import {type CopyToDraftsOptions} from '../../../hooks/useCopyToDrafts'
@@ -16,8 +15,10 @@ export interface VersionContextMenuPopoverProps {
   contextMenu: VersionContextMenuState
   /** The popover ref returned by `useVersionContextMenu`. */
   popoverRef: RefObject<HTMLDivElement | null>
-  /** The element the menu popover is positioned relative to. */
-  referenceElement: HTMLElement | null
+  /** The element the context menu was opened on. The menu opens at the pointer, not at it. */
+  referenceElement?: HTMLElement | null
+  /** Closes the menu: Escape, a press outside it and choosing an item ask for it. */
+  onClose?: () => void
   documentGroupId: string
   documentType: string
   /** Where the menu is opened, reported when "View release" is followed */
@@ -51,8 +52,8 @@ export interface VersionContextMenuPopoverProps {
 }
 
 /**
- * Renders the version context menu in a popover positioned where the context
- * menu was opened. Use together with `useVersionContextMenu` and
+ * Renders the version context menu at the point where the context menu was
+ * opened. Use together with `useVersionContextMenu` and
  * `VersionContextMenuDialogs`.
  *
  * @internal
@@ -63,7 +64,7 @@ export const VersionContextMenuPopover = memo(function VersionContextMenuPopover
   const {
     contextMenu,
     popoverRef,
-    referenceElement,
+    onClose,
     documentGroupId,
     versionId,
     documentType,
@@ -85,43 +86,38 @@ export const VersionContextMenuPopover = memo(function VersionContextMenuPopover
     releaseLinkLocation,
   } = props
 
+  // The menu and its permission checks only exist while it is open
+  if (!contextMenu.open) return null
+
   return (
-    <Popover
-      animate={false}
-      content={
-        <VersionContextMenu
-          documentGroupId={documentGroupId}
-          releaseLinkLocation={releaseLinkLocation}
-          releases={releases}
-          releasesLoading={releasesLoading}
-          fromRelease={bundleId}
-          versionId={versionId}
-          onDiscard={onDiscard}
-          onCreateRelease={onCreateRelease}
-          onCopyToDrafts={onCopyToDrafts}
-          disabled={disabled}
-          onCreateVersion={onCreateVersion}
-          locked={locked}
-          type={documentType}
-          isGoingToUnpublish={isGoingToUnpublish}
-          release={release}
-          isScheduledDraft={isScheduledDraft}
-          scheduledDraftMenuActions={scheduledDraftMenuActions}
-          isDiscardable={isDiscardable}
-        />
-      }
-      fallbackPlacements={[]}
-      open={contextMenu.open}
-      portal={portal}
-      placement="bottom-start"
-      ref={popoverRef}
-      referenceElement={referenceElement}
-      zOffset={10}
-      style={
-        contextMenu.open
-          ? {transform: `translate(${contextMenu.translate.x}px, ${contextMenu.translate.y}px)`}
-          : undefined
-      }
+    <VersionContextMenu
+      menuProps={{
+        anchor: contextMenu.point,
+        onOpenChange: (open) => {
+          if (!open) onClose?.()
+        },
+        open: true,
+        popover: {placement: 'bottom-start', portal},
+        ref: popoverRef,
+      }}
+      documentGroupId={documentGroupId}
+      releaseLinkLocation={releaseLinkLocation}
+      releases={releases}
+      releasesLoading={releasesLoading}
+      fromRelease={bundleId}
+      versionId={versionId}
+      onDiscard={onDiscard}
+      onCreateRelease={onCreateRelease}
+      onCopyToDrafts={onCopyToDrafts}
+      disabled={disabled}
+      onCreateVersion={onCreateVersion}
+      locked={locked}
+      type={documentType}
+      isGoingToUnpublish={isGoingToUnpublish}
+      release={release}
+      isScheduledDraft={isScheduledDraft}
+      scheduledDraftMenuActions={scheduledDraftMenuActions}
+      isDiscardable={isDiscardable}
     />
   )
 })

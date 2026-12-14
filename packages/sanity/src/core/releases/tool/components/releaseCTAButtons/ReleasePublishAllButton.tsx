@@ -27,7 +27,13 @@ interface ReleasePublishAllButtonProps {
   release: ReleaseDocument
   documents: DocumentInRelease[]
   disabled?: boolean
+  /**
+   * Renders the menu item only. The dialog it opens belongs beside the menu, as the menu closes
+   * with its item: render a `dialogOnly` button there, opened by `onConfirmDialogOpen`.
+   */
   isMenuItem?: boolean
+  /** Renders the confirm dialog only, open from the start. */
+  dialogOnly?: boolean
   onConfirmDialogOpen?: () => void
   onConfirmDialogClose?: () => void
 }
@@ -37,6 +43,7 @@ export const ReleasePublishAllButton = ({
   documents,
   disabled,
   isMenuItem = false,
+  dialogOnly = false,
   onConfirmDialogOpen,
   onConfirmDialogClose,
 }: ReleasePublishAllButtonProps) => {
@@ -54,7 +61,7 @@ export const ReleasePublishAllButton = ({
   } = document
 
   const [publishBundleStatus, setPublishBundleStatus] = useState<'idle' | 'confirm' | 'publishing'>(
-    'idle',
+    dialogOnly ? 'confirm' : 'idle',
   )
   const [shouldUpdateDrafts, setShouldUpdateDrafts] = useState(false)
 
@@ -289,10 +296,14 @@ export const ReleasePublishAllButton = ({
   }, [documents.length, hasDocumentValidationErrors, isValidatingDocuments, publishPermission, t])
 
   const handleInitialPublish = useCallback(() => {
+    if (isMenuItem) {
+      onConfirmDialogOpen?.()
+      return
+    }
     setShouldUpdateDrafts(false)
     setPublishBundleStatus('confirm')
     onConfirmDialogOpen?.()
-  }, [onConfirmDialogOpen])
+  }, [isMenuItem, onConfirmDialogOpen])
 
   const sharedProps = useMemo(
     () => ({
@@ -317,6 +328,8 @@ export const ReleasePublishAllButton = ({
     ],
   )
 
+  if (dialogOnly) return <>{confirmPublishDialog}</>
+
   return (
     <>
       {isMenuItem ? (
@@ -340,7 +353,7 @@ export const ReleasePublishAllButton = ({
           tone="positive"
         />
       )}
-      {confirmPublishDialog}
+      {!isMenuItem && confirmPublishDialog}
     </>
   )
 }

@@ -107,10 +107,10 @@ export const VersionChip = memo(function VersionChip(props: {
   }, [selected])
 
   const {
+    closeContextMenu,
     contextMenu,
     handleContextMenu,
     popoverRef,
-    referenceElement,
     setReferenceElement,
     dialogState,
     closeDialog,
@@ -168,7 +168,7 @@ export const VersionChip = memo(function VersionChip(props: {
         releaseLinkLocation="document_header"
         contextMenu={contextMenu}
         popoverRef={popoverRef}
-        referenceElement={referenceElement}
+        onClose={closeContextMenu}
         documentGroupId={documentGroupId}
         versionId={versionId}
         documentType={documentType}

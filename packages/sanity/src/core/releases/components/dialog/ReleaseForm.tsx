@@ -184,7 +184,7 @@ export function ReleaseForm(props: {
             ref={setMenuButton}
             button={
               <Button mode="ghost">
-                <Flex justifyContent="space-between" alignItems="center">
+                <Flex flexGrow={1} justifyContent="space-between" alignItems="center">
                   <ReleaseTypeOption
                     text={t(`release.type.${releaseType}`)}
                     releaseType={releaseType}

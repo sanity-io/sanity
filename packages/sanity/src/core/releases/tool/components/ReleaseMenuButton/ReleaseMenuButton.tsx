@@ -1,16 +1,15 @@
 import {type ReleaseDocument, type SingleActionResult} from '@sanity/client'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type SetStateAction, useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {type SetStateAction, useCallback, useEffect, useId, useMemo, useState} from 'react'
 import {RouterContext} from 'sanity/_singletons'
 import {useRouter} from 'sanity/router'
 
-import {Flex, MenuDivider, Text, useClickOutsideEvent, useToast} from '../../../../../kit'
+import {Flex, MenuButton, MenuDivider, Text, useToast} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
-import {Popover} from '../../../../../ui-components/popover/Popover'
 import {type ReleaseActionDescription} from '../../../../config/releases/actions'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate, type TranslateComponentMap} from '../../../../i18n/Translate'
@@ -27,6 +26,8 @@ import {useReleaseOperations} from '../../../store/useReleaseOperations'
 import {createReleaseId} from '../../../util/createReleaseId'
 import {getReleaseIdFromReleaseDocumentId} from '../../../util/getReleaseIdFromReleaseDocumentId'
 import {type DocumentInRelease} from '../../detail/types'
+import {ReleasePublishAllButton} from '../releaseCTAButtons/ReleasePublishAllButton'
+import {ReleaseScheduleButton} from '../releaseCTAButtons/ReleaseScheduleButton'
 import {DuplicateReleaseToastLink} from './DuplicateReleaseToastLink'
 import {RELEASE_ACTION_MAP, type ReleaseAction} from './releaseActions'
 import {ReleaseMenu} from './ReleaseMenu'
@@ -72,9 +73,7 @@ export const ReleaseMenuButton = ({
   const {selectedReleaseId} = usePerspective()
   const setPerspective = useSetPerspective()
 
-  const popoverRef = useRef<HTMLDivElement | null>(null)
-  const releaseMenuRef = useRef<HTMLDivElement | null>(null)
-  const [openPopover, setOpenPopover] = useState(false)
+  const menuButtonId = useId()
 
   const customActions = useCustomReleaseActions(release, documents ?? [])
   const [customActionDescriptions, setCustomActionDescriptions] = useState<
@@ -295,38 +294,20 @@ export const ReleaseMenuButton = ({
     handleConfirmAction,
   ])
 
-  const closePopover = useCallback(() => {
-    setOpenPopover(false)
-  }, [])
-
-  const handleOnButtonClick = useCallback(() => {
-    if (openPopover) closePopover()
-    else setOpenPopover(true)
-  }, [closePopover, openPopover])
-
-  useClickOutsideEvent(
-    () => {
-      if (!isActionPublishOrSchedule) {
-        closePopover()
-      }
-    },
-    () => [popoverRef.current, releaseMenuRef.current],
-  )
-
   const handleSetSelectedAction = useCallback(
     (action: SetStateAction<ReleaseAction | undefined>) => {
-      if (!action) closePopover()
       setSelectedAction(action)
     },
-    [closePopover],
+    [],
   )
+
+  const handleDialogClose = useCallback(() => setSelectedAction(undefined), [])
 
   // Create menu items for custom actions
   const customActionMenuItems = useMemo(() => {
     const handleOnActionClick = (action: ReleaseActionDescription) => () => {
       if (action.onHandle) {
         action.onHandle()
-        closePopover()
       }
     }
 
@@ -341,7 +322,7 @@ export const ReleaseMenuButton = ({
         tooltipProps={action.title ? {content: action.title} : undefined}
       />
     ))
-  }, [customActionDescriptions, isPerformingOperation, closePopover])
+  }, [customActionDescriptions, isPerformingOperation])
 
   const hasCustomActions = customActions.length > 0
 
@@ -355,9 +336,21 @@ export const ReleaseMenuButton = ({
           onActions={handleCustomActionsUpdate}
         />
       )}
-      <Popover
-        content={
-          <Menu ref={releaseMenuRef}>
+      <MenuButton
+        id={menuButtonId}
+        button={
+          <Button
+            disabled={releaseMenuDisabled || isPerformingOperation}
+            icon={EllipsisHorizontalIcon}
+            loading={isPerformingOperation}
+            mode="bleed"
+            tooltipProps={{content: t('menu.tooltip')}}
+            aria-label={t('menu.label')}
+            data-testid="release-menu-button"
+          />
+        }
+        menu={
+          <Menu>
             <ReleaseMenu
               ignoreCTA={ignoreCTA}
               release={release}
@@ -373,25 +366,24 @@ export const ReleaseMenuButton = ({
             )}
           </Menu>
         }
-        open={openPopover}
-        ref={popoverRef}
-        constrainSize={false}
-        fallbackPlacements={['top-end']}
-        portal
-        tone="default"
-        placement="bottom"
-      >
-        <Button
-          disabled={releaseMenuDisabled || isPerformingOperation}
-          icon={EllipsisHorizontalIcon}
-          loading={isPerformingOperation}
-          mode="bleed"
-          tooltipProps={{content: t('menu.tooltip')}}
-          aria-label={t('menu.label')}
-          data-testid="release-menu-button"
-          onClick={handleOnButtonClick}
+        popover={{placement: 'bottom', portal: true}}
+      />
+      {selectedAction === 'publish' && (
+        <ReleasePublishAllButton
+          dialogOnly
+          release={release}
+          documents={documents ?? []}
+          onConfirmDialogClose={handleDialogClose}
         />
-      </Popover>
+      )}
+      {selectedAction === 'schedule' && (
+        <ReleaseScheduleButton
+          dialogOnly
+          release={release}
+          documents={documents ?? []}
+          onConfirmDialogClose={handleDialogClose}
+        />
+      )}
       {confirmActionDialog}
     </>
   )

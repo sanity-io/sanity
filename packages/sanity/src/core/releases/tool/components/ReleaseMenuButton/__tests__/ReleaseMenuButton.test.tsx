@@ -4,7 +4,6 @@ import {userEvent} from '@testing-library/user-event'
 import {useRouter} from 'sanity/router'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
-import {findByDataUi} from '../../../../../../../test/setup/customQueries'
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {
   activeASAPRelease,
@@ -658,9 +657,9 @@ describe('ReleaseMenuButton', () => {
 
         expect(duplicateReleaseMock).not.toHaveBeenCalled()
         expect(screen.queryByTestId('confirm-duplicate-dialog')).not.toBeInTheDocument()
-        expect(await findByDataUi(document.body, 'Toast')).toHaveTextContent(
-          'This workspace is limited to 1 release',
-        )
+        expect(
+          await screen.findByText('This workspace is limited to 1 release'),
+        ).toBeInTheDocument()
       })
 
       describe('when duplication fails', () => {
