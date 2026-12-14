@@ -43,8 +43,13 @@ function VariantRow(props: {
           {mark ? (
             <Icon icon={mark} size={1} style={MENU_ICON_STYLE} />
           ) : (
-            // Default has no mark; an empty slot keeps its title in the column
-            <Icon icon={<span />} size={1} style={MENU_ICON_STYLE} />
+            // Default has no mark; a hidden one keeps its title in the column
+            <Icon
+              aria-hidden
+              icon={<VariantMark size="row" />}
+              size={1}
+              style={{...MENU_ICON_STYLE, visibility: 'hidden'}}
+            />
           )}
         </Box>
         <Text
