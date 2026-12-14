@@ -5,7 +5,7 @@ import {
   buttonTextWeight,
   textAlign as textAlignClasses,
   textBase,
-  textMuted,
+  textColor,
   textOverflow,
   textWeight as textWeightClasses,
 } from './ControlText.css'
@@ -44,7 +44,7 @@ export function ControlText(props: ControlTextProps) {
         textBase,
         className,
         weight ? textWeightClasses[weight] : buttonTextWeight,
-        muted && textMuted,
+        muted ? textColor.muted : textColor.fg,
         align && textAlignClasses[align],
       )}
     >

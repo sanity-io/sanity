@@ -90,12 +90,13 @@ const unionProps = {
     },
   },
   shape: {
-    // Doubled so that a `button` Card's own `border: 0` reset never wins, like v4
-    border: {values: [true, false], css: (v) => ({'&&': {border: borderValue(v)}})},
-    borderTop: {values: [true, false], css: (v) => ({'&&': {borderTop: borderValue(v)}})},
-    borderRight: {values: [true, false], css: (v) => ({'&&': {borderRight: borderValue(v)}})},
-    borderBottom: {values: [true, false], css: (v) => ({'&&': {borderBottom: borderValue(v)}})},
-    borderLeft: {values: [true, false], css: (v) => ({'&&': {borderLeft: borderValue(v)}})},
+    // One class each: a `button` Card's `border: 0` reset is `:where()`, so a call site's own
+    // `&&` override of the border also wins over this class
+    border: {values: [true, false], css: (v) => ({border: borderValue(v)})},
+    borderTop: {values: [true, false], css: (v) => ({borderTop: borderValue(v)})},
+    borderRight: {values: [true, false], css: (v) => ({borderRight: borderValue(v)})},
+    borderBottom: {values: [true, false], css: (v) => ({borderBottom: borderValue(v)})},
+    borderLeft: {values: [true, false], css: (v) => ({borderLeft: borderValue(v)})},
     radius: {
       values: [0, 1, 2, 3, 4, 5, 6, 'full'],
       css: (v) => ({borderRadius: v === 'full' ? '9999px' : `{radii.${v}}`}),

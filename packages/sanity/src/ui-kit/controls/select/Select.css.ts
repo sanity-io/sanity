@@ -30,11 +30,14 @@ export const select = css({
   '@media (hover: hover)': {
     '&:not(:disabled):hover': {
       backgroundColor: '{colors.input.default.hovered.bg}',
-      boxShadow: 'inset 0 0 0 {sizes.size.border-width} {colors.input.default.hovered.border}',
       color: '{colors.input.default.hovered.fg}',
     },
+    // The focus ring is the box shadow of a focused select, hovered or not
+    '&:not(:disabled):not(:focus):hover': {
+      boxShadow: 'inset 0 0 0 {sizes.size.border-width} {colors.input.default.hovered.border}',
+    },
   },
-  '&&:not(:disabled):focus': {
+  '&:not(:disabled):focus': {
     boxShadow:
       'inset 0 0 0 {sizes.focus-ring.width} {colors.focus-ring}, inset 0 0 0 {sizes.size.border-width} {colors.input.default.enabled.border}',
   },

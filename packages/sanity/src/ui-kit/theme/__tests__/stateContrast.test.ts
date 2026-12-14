@@ -198,7 +198,11 @@ describe('the text colours of a Button state', () => {
 
           for (const [state, matches] of [
             ['pressed', (selector: string) => selector.endsWith(':active')],
-            ['selected', (selector: string) => selector.includes('[data-selected]')],
+            [
+              'selected',
+              (selector: string) =>
+                selector.includes('[data-selected]') && !selector.includes(':not([data-selected])'),
+            ],
           ] as const) {
             const stateBlock = findState(style, matches)
             expect(Object.keys(stateBlock)).toContain('--card-bg-color')

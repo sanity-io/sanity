@@ -26,8 +26,12 @@ export const checkered = css({
 /**
  * What a Card rendered as a `button` or an `a` adds: the native look reset, and the cursor and focus
  * ring box-shadow. These selectors are one attribute more specific than a class, as in v4, so a
- * `shadow` prop does not replace the focus ring and a `border` prop is read after `border: 0`.
+ * `shadow` prop does not replace the focus ring. The `border: 0` reset has no specificity
+ * (`:where()`), so the one-class rules of the `border` props, and a call site's override, win.
  */
+// Panda's selector type wants `&` at an end of the key
+const buttonBorderReset: object = {':where(&[data-as="button"])': {border: '0'}}
+
 export const button = css({
   '&[data-as="button"]': {
     '--card-focus-ring-box-shadow': 'none',
@@ -35,13 +39,13 @@ export const button = css({
     'outline': 'none',
     'font': 'inherit',
     'textAlign': 'inherit',
-    'border': '0',
     'cursor': 'default',
     'boxShadow': 'var(--card-focus-ring-box-shadow)',
     'width': '[-webkit-fill-available]',
     '@supports (width: stretch)': {width: '[stretch]'},
     '@supports (width: -moz-available)': {width: '[-moz-available]'},
   },
+  ...buttonBorderReset,
   '&[data-as="a"]': {
     outline: 'none',
     textDecoration: 'none',

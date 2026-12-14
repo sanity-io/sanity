@@ -4,280 +4,280 @@ import {css} from '#styled-system/css'
 /** `border`: one record of classes per breakpoint, keyed by value */
 export const border = [
   {
-    true: css({'&&': {border: '{sizes.size.border-width} solid var(--card-border-color)'}}),
-    false: css({'&&': {border: '0'}}),
+    true: css({border: '{sizes.size.border-width} solid var(--card-border-color)'}),
+    false: css({border: '0'}),
   },
   {
     true: css({
       '@media screen and (min-width: 360px)': {
-        '&&': {border: '{sizes.size.border-width} solid var(--card-border-color)'},
+        border: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 360px)': {'&&': {border: '0'}}}),
+    false: css({'@media screen and (min-width: 360px)': {border: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 600px)': {
-        '&&': {border: '{sizes.size.border-width} solid var(--card-border-color)'},
+        border: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 600px)': {'&&': {border: '0'}}}),
+    false: css({'@media screen and (min-width: 600px)': {border: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 900px)': {
-        '&&': {border: '{sizes.size.border-width} solid var(--card-border-color)'},
+        border: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 900px)': {'&&': {border: '0'}}}),
+    false: css({'@media screen and (min-width: 900px)': {border: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1200px)': {
-        '&&': {border: '{sizes.size.border-width} solid var(--card-border-color)'},
+        border: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1200px)': {'&&': {border: '0'}}}),
+    false: css({'@media screen and (min-width: 1200px)': {border: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1800px)': {
-        '&&': {border: '{sizes.size.border-width} solid var(--card-border-color)'},
+        border: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1800px)': {'&&': {border: '0'}}}),
+    false: css({'@media screen and (min-width: 1800px)': {border: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 2400px)': {
-        '&&': {border: '{sizes.size.border-width} solid var(--card-border-color)'},
+        border: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 2400px)': {'&&': {border: '0'}}}),
+    false: css({'@media screen and (min-width: 2400px)': {border: '0'}}),
   },
 ] as const
 
 /** `borderTop`: one record of classes per breakpoint, keyed by value */
 export const borderTop = [
   {
-    true: css({'&&': {borderTop: '{sizes.size.border-width} solid var(--card-border-color)'}}),
-    false: css({'&&': {borderTop: '0'}}),
+    true: css({borderTop: '{sizes.size.border-width} solid var(--card-border-color)'}),
+    false: css({borderTop: '0'}),
   },
   {
     true: css({
       '@media screen and (min-width: 360px)': {
-        '&&': {borderTop: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderTop: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 360px)': {'&&': {borderTop: '0'}}}),
+    false: css({'@media screen and (min-width: 360px)': {borderTop: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 600px)': {
-        '&&': {borderTop: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderTop: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 600px)': {'&&': {borderTop: '0'}}}),
+    false: css({'@media screen and (min-width: 600px)': {borderTop: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 900px)': {
-        '&&': {borderTop: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderTop: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 900px)': {'&&': {borderTop: '0'}}}),
+    false: css({'@media screen and (min-width: 900px)': {borderTop: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1200px)': {
-        '&&': {borderTop: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderTop: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1200px)': {'&&': {borderTop: '0'}}}),
+    false: css({'@media screen and (min-width: 1200px)': {borderTop: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1800px)': {
-        '&&': {borderTop: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderTop: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1800px)': {'&&': {borderTop: '0'}}}),
+    false: css({'@media screen and (min-width: 1800px)': {borderTop: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 2400px)': {
-        '&&': {borderTop: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderTop: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 2400px)': {'&&': {borderTop: '0'}}}),
+    false: css({'@media screen and (min-width: 2400px)': {borderTop: '0'}}),
   },
 ] as const
 
 /** `borderRight`: one record of classes per breakpoint, keyed by value */
 export const borderRight = [
   {
-    true: css({'&&': {borderRight: '{sizes.size.border-width} solid var(--card-border-color)'}}),
-    false: css({'&&': {borderRight: '0'}}),
+    true: css({borderRight: '{sizes.size.border-width} solid var(--card-border-color)'}),
+    false: css({borderRight: '0'}),
   },
   {
     true: css({
       '@media screen and (min-width: 360px)': {
-        '&&': {borderRight: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderRight: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 360px)': {'&&': {borderRight: '0'}}}),
+    false: css({'@media screen and (min-width: 360px)': {borderRight: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 600px)': {
-        '&&': {borderRight: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderRight: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 600px)': {'&&': {borderRight: '0'}}}),
+    false: css({'@media screen and (min-width: 600px)': {borderRight: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 900px)': {
-        '&&': {borderRight: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderRight: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 900px)': {'&&': {borderRight: '0'}}}),
+    false: css({'@media screen and (min-width: 900px)': {borderRight: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1200px)': {
-        '&&': {borderRight: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderRight: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1200px)': {'&&': {borderRight: '0'}}}),
+    false: css({'@media screen and (min-width: 1200px)': {borderRight: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1800px)': {
-        '&&': {borderRight: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderRight: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1800px)': {'&&': {borderRight: '0'}}}),
+    false: css({'@media screen and (min-width: 1800px)': {borderRight: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 2400px)': {
-        '&&': {borderRight: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderRight: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 2400px)': {'&&': {borderRight: '0'}}}),
+    false: css({'@media screen and (min-width: 2400px)': {borderRight: '0'}}),
   },
 ] as const
 
 /** `borderBottom`: one record of classes per breakpoint, keyed by value */
 export const borderBottom = [
   {
-    true: css({'&&': {borderBottom: '{sizes.size.border-width} solid var(--card-border-color)'}}),
-    false: css({'&&': {borderBottom: '0'}}),
+    true: css({borderBottom: '{sizes.size.border-width} solid var(--card-border-color)'}),
+    false: css({borderBottom: '0'}),
   },
   {
     true: css({
       '@media screen and (min-width: 360px)': {
-        '&&': {borderBottom: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderBottom: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 360px)': {'&&': {borderBottom: '0'}}}),
+    false: css({'@media screen and (min-width: 360px)': {borderBottom: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 600px)': {
-        '&&': {borderBottom: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderBottom: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 600px)': {'&&': {borderBottom: '0'}}}),
+    false: css({'@media screen and (min-width: 600px)': {borderBottom: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 900px)': {
-        '&&': {borderBottom: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderBottom: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 900px)': {'&&': {borderBottom: '0'}}}),
+    false: css({'@media screen and (min-width: 900px)': {borderBottom: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1200px)': {
-        '&&': {borderBottom: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderBottom: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1200px)': {'&&': {borderBottom: '0'}}}),
+    false: css({'@media screen and (min-width: 1200px)': {borderBottom: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1800px)': {
-        '&&': {borderBottom: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderBottom: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1800px)': {'&&': {borderBottom: '0'}}}),
+    false: css({'@media screen and (min-width: 1800px)': {borderBottom: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 2400px)': {
-        '&&': {borderBottom: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderBottom: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 2400px)': {'&&': {borderBottom: '0'}}}),
+    false: css({'@media screen and (min-width: 2400px)': {borderBottom: '0'}}),
   },
 ] as const
 
 /** `borderLeft`: one record of classes per breakpoint, keyed by value */
 export const borderLeft = [
   {
-    true: css({'&&': {borderLeft: '{sizes.size.border-width} solid var(--card-border-color)'}}),
-    false: css({'&&': {borderLeft: '0'}}),
+    true: css({borderLeft: '{sizes.size.border-width} solid var(--card-border-color)'}),
+    false: css({borderLeft: '0'}),
   },
   {
     true: css({
       '@media screen and (min-width: 360px)': {
-        '&&': {borderLeft: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderLeft: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 360px)': {'&&': {borderLeft: '0'}}}),
+    false: css({'@media screen and (min-width: 360px)': {borderLeft: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 600px)': {
-        '&&': {borderLeft: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderLeft: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 600px)': {'&&': {borderLeft: '0'}}}),
+    false: css({'@media screen and (min-width: 600px)': {borderLeft: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 900px)': {
-        '&&': {borderLeft: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderLeft: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 900px)': {'&&': {borderLeft: '0'}}}),
+    false: css({'@media screen and (min-width: 900px)': {borderLeft: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1200px)': {
-        '&&': {borderLeft: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderLeft: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1200px)': {'&&': {borderLeft: '0'}}}),
+    false: css({'@media screen and (min-width: 1200px)': {borderLeft: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 1800px)': {
-        '&&': {borderLeft: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderLeft: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 1800px)': {'&&': {borderLeft: '0'}}}),
+    false: css({'@media screen and (min-width: 1800px)': {borderLeft: '0'}}),
   },
   {
     true: css({
       '@media screen and (min-width: 2400px)': {
-        '&&': {borderLeft: '{sizes.size.border-width} solid var(--card-border-color)'},
+        borderLeft: '{sizes.size.border-width} solid var(--card-border-color)',
       },
     }),
-    false: css({'@media screen and (min-width: 2400px)': {'&&': {borderLeft: '0'}}}),
+    false: css({'@media screen and (min-width: 2400px)': {borderLeft: '0'}}),
   },
 ] as const
 

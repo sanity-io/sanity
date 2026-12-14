@@ -166,16 +166,20 @@ function buttonStateVars(mode, tone, state) {
 }
 
 function buttonColor(mode, tone) {
+  // The state rules exclude each other, so that none of them has to beat another by specificity:
+  // selected, then pressed, then hovered, then enabled. A call site's `&&` rule is then not met by
+  // a kit rule it has to outweigh
   const enabled = "&:not([data-disabled='true'])"
+  const notSelected = ':not([data-selected])'
   return {
     ...buttonStateVars(mode, tone, 'enabled'),
     '&:disabled, &[data-disabled="true"]': buttonStateVars(mode, tone, 'disabled'),
     '@media (hover: hover)': {
-      [`${enabled}:hover`]: buttonStateVars(mode, tone, 'hovered'),
+      [`${enabled}${notSelected}:not(:active):hover`]: buttonStateVars(mode, tone, 'hovered'),
     },
-    [`${enabled}[data-hovered]`]: buttonStateVars(mode, tone, 'hovered'),
-    [`&&${enabled.slice(1)}:active`]: buttonStateVars(mode, tone, 'pressed'),
-    [`&&${enabled.slice(1)}[data-selected]`]: buttonStateVars(mode, tone, 'selected'),
+    [`${enabled}${notSelected}:not(:active)[data-hovered]`]: buttonStateVars(mode, tone, 'hovered'),
+    [`${enabled}${notSelected}:active`]: buttonStateVars(mode, tone, 'pressed'),
+    [`${enabled}[data-selected]`]: buttonStateVars(mode, tone, 'selected'),
   }
 }
 

@@ -18,8 +18,13 @@ export const unanchored = css({
 export const popup = css({
   display: 'flex',
   flexDirection: 'column',
-  width: 'max-content',
   minWidth: 'min-content',
+})
+
+// The popover is as wide as its content, unless it has a `width` or is as wide as its reference:
+// exactly one of `popupFitContent`, the width classes and `popupMatchWidth` is on the popup
+export const popupFitContent = css({
+  width: 'max-content',
 })
 
 // `constrainSize`, and `preventOverflow`, keep the popover inside its boundary. The margins
@@ -31,9 +36,7 @@ export const popupConstrained = css({
 
 // `matchReferenceWidth`: the popover is as wide as its reference, and no wider than the room
 export const popupMatchWidth = css({
-  '&&': {
-    width: 'var(--anchor-width)',
-  },
+  width: 'var(--anchor-width)',
 })
 
 // A popover that is not constrained still must not outgrow the viewport it is shown in

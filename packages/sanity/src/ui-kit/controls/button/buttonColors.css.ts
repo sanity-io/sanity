@@ -21,7 +21,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.solid.default.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.solid.default.hovered.bg}',
           '--card-fg-color': '{colors.solid.default.hovered.fg}',
           '--card-border-color': '{colors.solid.default.hovered.border}',
@@ -29,14 +29,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.solid.default.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.solid.default.hovered.bg}',
         '--card-fg-color': '{colors.solid.default.hovered.fg}',
         '--card-border-color': '{colors.solid.default.hovered.border}',
         '--card-muted-fg-color': '{colors.solid.default.hovered.muted-fg}',
         '--card-icon-color': '{colors.solid.default.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.solid.default.pressed.bg}',
         '--card-fg-color': '{colors.solid.default.pressed.fg}',
         '--card-border-color': '{colors.solid.default.pressed.border}',
@@ -46,7 +46,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.solid.default.selected.bg}',
         '--card-fg-color': '{colors.solid.default.selected.fg}',
         '--card-border-color': '{colors.solid.default.selected.border}',
@@ -71,7 +71,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.solid.primary.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.solid.primary.hovered.bg}',
           '--card-fg-color': '{colors.solid.primary.hovered.fg}',
           '--card-border-color': '{colors.solid.primary.hovered.border}',
@@ -79,14 +79,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.solid.primary.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.solid.primary.hovered.bg}',
         '--card-fg-color': '{colors.solid.primary.hovered.fg}',
         '--card-border-color': '{colors.solid.primary.hovered.border}',
         '--card-muted-fg-color': '{colors.solid.primary.hovered.muted-fg}',
         '--card-icon-color': '{colors.solid.primary.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.solid.primary.pressed.bg}',
         '--card-fg-color': '{colors.solid.primary.pressed.fg}',
         '--card-border-color': '{colors.solid.primary.pressed.border}',
@@ -96,7 +96,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.solid.primary.selected.bg}',
         '--card-fg-color': '{colors.solid.primary.selected.fg}',
         '--card-border-color': '{colors.solid.primary.selected.border}',
@@ -121,7 +121,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.solid.positive.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.solid.positive.hovered.bg}',
           '--card-fg-color': '{colors.solid.positive.hovered.fg}',
           '--card-border-color': '{colors.solid.positive.hovered.border}',
@@ -129,14 +129,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.solid.positive.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.solid.positive.hovered.bg}',
         '--card-fg-color': '{colors.solid.positive.hovered.fg}',
         '--card-border-color': '{colors.solid.positive.hovered.border}',
         '--card-muted-fg-color': '{colors.solid.positive.hovered.muted-fg}',
         '--card-icon-color': '{colors.solid.positive.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.solid.positive.pressed.bg}',
         '--card-fg-color': '{colors.solid.positive.pressed.fg}',
         '--card-border-color': '{colors.solid.positive.pressed.border}',
@@ -146,7 +146,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.solid.positive.selected.bg}',
         '--card-fg-color': '{colors.solid.positive.selected.fg}',
         '--card-border-color': '{colors.solid.positive.selected.border}',
@@ -171,7 +171,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.solid.caution.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.solid.caution.hovered.bg}',
           '--card-fg-color': '{colors.solid.caution.hovered.fg}',
           '--card-border-color': '{colors.solid.caution.hovered.border}',
@@ -179,14 +179,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.solid.caution.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.solid.caution.hovered.bg}',
         '--card-fg-color': '{colors.solid.caution.hovered.fg}',
         '--card-border-color': '{colors.solid.caution.hovered.border}',
         '--card-muted-fg-color': '{colors.solid.caution.hovered.muted-fg}',
         '--card-icon-color': '{colors.solid.caution.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.solid.caution.pressed.bg}',
         '--card-fg-color': '{colors.solid.caution.pressed.fg}',
         '--card-border-color': '{colors.solid.caution.pressed.border}',
@@ -196,7 +196,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.solid.caution.selected.bg}',
         '--card-fg-color': '{colors.solid.caution.selected.fg}',
         '--card-border-color': '{colors.solid.caution.selected.border}',
@@ -221,7 +221,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.solid.critical.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.solid.critical.hovered.bg}',
           '--card-fg-color': '{colors.solid.critical.hovered.fg}',
           '--card-border-color': '{colors.solid.critical.hovered.border}',
@@ -229,14 +229,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.solid.critical.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.solid.critical.hovered.bg}',
         '--card-fg-color': '{colors.solid.critical.hovered.fg}',
         '--card-border-color': '{colors.solid.critical.hovered.border}',
         '--card-muted-fg-color': '{colors.solid.critical.hovered.muted-fg}',
         '--card-icon-color': '{colors.solid.critical.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.solid.critical.pressed.bg}',
         '--card-fg-color': '{colors.solid.critical.pressed.fg}',
         '--card-border-color': '{colors.solid.critical.pressed.border}',
@@ -246,7 +246,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.solid.critical.selected.bg}',
         '--card-fg-color': '{colors.solid.critical.selected.fg}',
         '--card-border-color': '{colors.solid.critical.selected.border}',
@@ -271,7 +271,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.solid.suggest.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.solid.suggest.hovered.bg}',
           '--card-fg-color': '{colors.solid.suggest.hovered.fg}',
           '--card-border-color': '{colors.solid.suggest.hovered.border}',
@@ -279,14 +279,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.solid.suggest.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.solid.suggest.hovered.bg}',
         '--card-fg-color': '{colors.solid.suggest.hovered.fg}',
         '--card-border-color': '{colors.solid.suggest.hovered.border}',
         '--card-muted-fg-color': '{colors.solid.suggest.hovered.muted-fg}',
         '--card-icon-color': '{colors.solid.suggest.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.solid.suggest.pressed.bg}',
         '--card-fg-color': '{colors.solid.suggest.pressed.fg}',
         '--card-border-color': '{colors.solid.suggest.pressed.border}',
@@ -296,7 +296,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.solid.suggest.selected.bg}',
         '--card-fg-color': '{colors.solid.suggest.selected.fg}',
         '--card-border-color': '{colors.solid.suggest.selected.border}',
@@ -323,7 +323,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.ghost.default.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.ghost.default.hovered.bg}',
           '--card-fg-color': '{colors.ghost.default.hovered.fg}',
           '--card-border-color': '{colors.ghost.default.hovered.border}',
@@ -331,14 +331,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.ghost.default.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.ghost.default.hovered.bg}',
         '--card-fg-color': '{colors.ghost.default.hovered.fg}',
         '--card-border-color': '{colors.ghost.default.hovered.border}',
         '--card-muted-fg-color': '{colors.ghost.default.hovered.muted-fg}',
         '--card-icon-color': '{colors.ghost.default.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.ghost.default.pressed.bg}',
         '--card-fg-color': '{colors.ghost.default.pressed.fg}',
         '--card-border-color': '{colors.ghost.default.pressed.border}',
@@ -348,7 +348,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.ghost.default.selected.bg}',
         '--card-fg-color': '{colors.ghost.default.selected.fg}',
         '--card-border-color': '{colors.ghost.default.selected.border}',
@@ -373,7 +373,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.ghost.primary.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.ghost.primary.hovered.bg}',
           '--card-fg-color': '{colors.ghost.primary.hovered.fg}',
           '--card-border-color': '{colors.ghost.primary.hovered.border}',
@@ -381,14 +381,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.ghost.primary.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.ghost.primary.hovered.bg}',
         '--card-fg-color': '{colors.ghost.primary.hovered.fg}',
         '--card-border-color': '{colors.ghost.primary.hovered.border}',
         '--card-muted-fg-color': '{colors.ghost.primary.hovered.muted-fg}',
         '--card-icon-color': '{colors.ghost.primary.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.ghost.primary.pressed.bg}',
         '--card-fg-color': '{colors.ghost.primary.pressed.fg}',
         '--card-border-color': '{colors.ghost.primary.pressed.border}',
@@ -398,7 +398,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.ghost.primary.selected.bg}',
         '--card-fg-color': '{colors.ghost.primary.selected.fg}',
         '--card-border-color': '{colors.ghost.primary.selected.border}',
@@ -423,7 +423,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.ghost.positive.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.ghost.positive.hovered.bg}',
           '--card-fg-color': '{colors.ghost.positive.hovered.fg}',
           '--card-border-color': '{colors.ghost.positive.hovered.border}',
@@ -431,14 +431,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.ghost.positive.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.ghost.positive.hovered.bg}',
         '--card-fg-color': '{colors.ghost.positive.hovered.fg}',
         '--card-border-color': '{colors.ghost.positive.hovered.border}',
         '--card-muted-fg-color': '{colors.ghost.positive.hovered.muted-fg}',
         '--card-icon-color': '{colors.ghost.positive.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.ghost.positive.pressed.bg}',
         '--card-fg-color': '{colors.ghost.positive.pressed.fg}',
         '--card-border-color': '{colors.ghost.positive.pressed.border}',
@@ -449,7 +449,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.ghost.positive.selected.bg}',
         '--card-fg-color': '{colors.ghost.positive.selected.fg}',
         '--card-border-color': '{colors.ghost.positive.selected.border}',
@@ -475,7 +475,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.ghost.caution.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.ghost.caution.hovered.bg}',
           '--card-fg-color': '{colors.ghost.caution.hovered.fg}',
           '--card-border-color': '{colors.ghost.caution.hovered.border}',
@@ -483,14 +483,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.ghost.caution.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.ghost.caution.hovered.bg}',
         '--card-fg-color': '{colors.ghost.caution.hovered.fg}',
         '--card-border-color': '{colors.ghost.caution.hovered.border}',
         '--card-muted-fg-color': '{colors.ghost.caution.hovered.muted-fg}',
         '--card-icon-color': '{colors.ghost.caution.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.ghost.caution.pressed.bg}',
         '--card-fg-color': '{colors.ghost.caution.pressed.fg}',
         '--card-border-color': '{colors.ghost.caution.pressed.border}',
@@ -501,7 +501,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.ghost.caution.selected.bg}',
         '--card-fg-color': '{colors.ghost.caution.selected.fg}',
         '--card-border-color': '{colors.ghost.caution.selected.border}',
@@ -527,7 +527,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.ghost.critical.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.ghost.critical.hovered.bg}',
           '--card-fg-color': '{colors.ghost.critical.hovered.fg}',
           '--card-border-color': '{colors.ghost.critical.hovered.border}',
@@ -535,14 +535,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.ghost.critical.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.ghost.critical.hovered.bg}',
         '--card-fg-color': '{colors.ghost.critical.hovered.fg}',
         '--card-border-color': '{colors.ghost.critical.hovered.border}',
         '--card-muted-fg-color': '{colors.ghost.critical.hovered.muted-fg}',
         '--card-icon-color': '{colors.ghost.critical.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.ghost.critical.pressed.bg}',
         '--card-fg-color': '{colors.ghost.critical.pressed.fg}',
         '--card-border-color': '{colors.ghost.critical.pressed.border}',
@@ -552,7 +552,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.ghost.critical.selected.bg}',
         '--card-fg-color': '{colors.ghost.critical.selected.fg}',
         '--card-border-color': '{colors.ghost.critical.selected.border}',
@@ -577,7 +577,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.ghost.suggest.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.ghost.suggest.hovered.bg}',
           '--card-fg-color': '{colors.ghost.suggest.hovered.fg}',
           '--card-border-color': '{colors.ghost.suggest.hovered.border}',
@@ -585,14 +585,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.ghost.suggest.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.ghost.suggest.hovered.bg}',
         '--card-fg-color': '{colors.ghost.suggest.hovered.fg}',
         '--card-border-color': '{colors.ghost.suggest.hovered.border}',
         '--card-muted-fg-color': '{colors.ghost.suggest.hovered.muted-fg}',
         '--card-icon-color': '{colors.ghost.suggest.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.ghost.suggest.pressed.bg}',
         '--card-fg-color': '{colors.ghost.suggest.pressed.fg}',
         '--card-border-color': '{colors.ghost.suggest.pressed.border}',
@@ -602,7 +602,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.ghost.suggest.selected.bg}',
         '--card-fg-color': '{colors.ghost.suggest.selected.fg}',
         '--card-border-color': '{colors.ghost.suggest.selected.border}',
@@ -629,7 +629,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.bleed.default.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.bleed.default.hovered.bg}',
           '--card-fg-color': '{colors.bleed.default.hovered.fg}',
           '--card-border-color': '{colors.bleed.default.hovered.border}',
@@ -637,14 +637,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.bleed.default.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.bleed.default.hovered.bg}',
         '--card-fg-color': '{colors.bleed.default.hovered.fg}',
         '--card-border-color': '{colors.bleed.default.hovered.border}',
         '--card-muted-fg-color': '{colors.bleed.default.hovered.muted-fg}',
         '--card-icon-color': '{colors.bleed.default.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.bleed.default.pressed.bg}',
         '--card-fg-color': '{colors.bleed.default.pressed.fg}',
         '--card-border-color': '{colors.bleed.default.pressed.border}',
@@ -654,7 +654,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.bleed.default.selected.bg}',
         '--card-fg-color': '{colors.bleed.default.selected.fg}',
         '--card-border-color': '{colors.bleed.default.selected.border}',
@@ -679,7 +679,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.bleed.primary.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.bleed.primary.hovered.bg}',
           '--card-fg-color': '{colors.bleed.primary.hovered.fg}',
           '--card-border-color': '{colors.bleed.primary.hovered.border}',
@@ -687,14 +687,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.bleed.primary.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.bleed.primary.hovered.bg}',
         '--card-fg-color': '{colors.bleed.primary.hovered.fg}',
         '--card-border-color': '{colors.bleed.primary.hovered.border}',
         '--card-muted-fg-color': '{colors.bleed.primary.hovered.muted-fg}',
         '--card-icon-color': '{colors.bleed.primary.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.bleed.primary.pressed.bg}',
         '--card-fg-color': '{colors.bleed.primary.pressed.fg}',
         '--card-border-color': '{colors.bleed.primary.pressed.border}',
@@ -704,7 +704,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.bleed.primary.selected.bg}',
         '--card-fg-color': '{colors.bleed.primary.selected.fg}',
         '--card-border-color': '{colors.bleed.primary.selected.border}',
@@ -729,7 +729,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.bleed.positive.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.bleed.positive.hovered.bg}',
           '--card-fg-color': '{colors.bleed.positive.hovered.fg}',
           '--card-border-color': '{colors.bleed.positive.hovered.border}',
@@ -737,14 +737,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.bleed.positive.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.bleed.positive.hovered.bg}',
         '--card-fg-color': '{colors.bleed.positive.hovered.fg}',
         '--card-border-color': '{colors.bleed.positive.hovered.border}',
         '--card-muted-fg-color': '{colors.bleed.positive.hovered.muted-fg}',
         '--card-icon-color': '{colors.bleed.positive.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.bleed.positive.pressed.bg}',
         '--card-fg-color': '{colors.bleed.positive.pressed.fg}',
         '--card-border-color': '{colors.bleed.positive.pressed.border}',
@@ -755,7 +755,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.bleed.positive.selected.bg}',
         '--card-fg-color': '{colors.bleed.positive.selected.fg}',
         '--card-border-color': '{colors.bleed.positive.selected.border}',
@@ -781,7 +781,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.bleed.caution.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.bleed.caution.hovered.bg}',
           '--card-fg-color': '{colors.bleed.caution.hovered.fg}',
           '--card-border-color': '{colors.bleed.caution.hovered.border}',
@@ -789,14 +789,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.bleed.caution.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.bleed.caution.hovered.bg}',
         '--card-fg-color': '{colors.bleed.caution.hovered.fg}',
         '--card-border-color': '{colors.bleed.caution.hovered.border}',
         '--card-muted-fg-color': '{colors.bleed.caution.hovered.muted-fg}',
         '--card-icon-color': '{colors.bleed.caution.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.bleed.caution.pressed.bg}',
         '--card-fg-color': '{colors.bleed.caution.pressed.fg}',
         '--card-border-color': '{colors.bleed.caution.pressed.border}',
@@ -806,7 +806,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.bleed.caution.selected.bg}',
         '--card-fg-color': '{colors.bleed.caution.selected.fg}',
         '--card-border-color': '{colors.bleed.caution.selected.border}',
@@ -831,7 +831,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.bleed.critical.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.bleed.critical.hovered.bg}',
           '--card-fg-color': '{colors.bleed.critical.hovered.fg}',
           '--card-border-color': '{colors.bleed.critical.hovered.border}',
@@ -839,14 +839,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.bleed.critical.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.bleed.critical.hovered.bg}',
         '--card-fg-color': '{colors.bleed.critical.hovered.fg}',
         '--card-border-color': '{colors.bleed.critical.hovered.border}',
         '--card-muted-fg-color': '{colors.bleed.critical.hovered.muted-fg}',
         '--card-icon-color': '{colors.bleed.critical.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.bleed.critical.pressed.bg}',
         '--card-fg-color': '{colors.bleed.critical.pressed.fg}',
         '--card-border-color': '{colors.bleed.critical.pressed.border}',
@@ -856,7 +856,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.bleed.critical.selected.bg}',
         '--card-fg-color': '{colors.bleed.critical.selected.fg}',
         '--card-border-color': '{colors.bleed.critical.selected.border}',
@@ -881,7 +881,7 @@ export const buttonColors = {
         '--card-icon-color': '{colors.bleed.suggest.disabled.icon}',
       },
       '@media (hover: hover)': {
-        "&:not([data-disabled='true']):hover": {
+        "&:not([data-disabled='true']):not([data-selected]):not(:active):hover": {
           '--card-bg-color': '{colors.bleed.suggest.hovered.bg}',
           '--card-fg-color': '{colors.bleed.suggest.hovered.fg}',
           '--card-border-color': '{colors.bleed.suggest.hovered.border}',
@@ -889,14 +889,14 @@ export const buttonColors = {
           '--card-icon-color': '{colors.bleed.suggest.hovered.icon}',
         },
       },
-      "&:not([data-disabled='true'])[data-hovered]": {
+      "&:not([data-disabled='true']):not([data-selected]):not(:active)[data-hovered]": {
         '--card-bg-color': '{colors.bleed.suggest.hovered.bg}',
         '--card-fg-color': '{colors.bleed.suggest.hovered.fg}',
         '--card-border-color': '{colors.bleed.suggest.hovered.border}',
         '--card-muted-fg-color': '{colors.bleed.suggest.hovered.muted-fg}',
         '--card-icon-color': '{colors.bleed.suggest.hovered.icon}',
       },
-      "&&:not([data-disabled='true']):active": {
+      "&:not([data-disabled='true']):not([data-selected]):active": {
         '--card-bg-color': '{colors.bleed.suggest.pressed.bg}',
         '--card-fg-color': '{colors.bleed.suggest.pressed.fg}',
         '--card-border-color': '{colors.bleed.suggest.pressed.border}',
@@ -906,7 +906,7 @@ export const buttonColors = {
         '--card-link-fg-color': 'var(--card-fg-color)',
         '--card-accent-fg-color': 'var(--card-fg-color)',
       },
-      "&&:not([data-disabled='true'])[data-selected]": {
+      "&:not([data-disabled='true'])[data-selected]": {
         '--card-bg-color': '{colors.bleed.suggest.selected.bg}',
         '--card-fg-color': '{colors.bleed.suggest.selected.fg}',
         '--card-border-color': '{colors.bleed.suggest.selected.border}',
