@@ -15,6 +15,7 @@ import {
 } from '../../../../../../kit'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
+import {useFocusSearchOnOpen} from '../../../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
 import {type UserWithPermission} from '../../../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
@@ -78,6 +79,18 @@ function MentionsMenu({onSelect, value = ''}: {onSelect: SelectItemHandler; valu
   const [searchTerm, setSearchTerm] = useState<string>('')
   const {mentionOptions} = useMentionUser()
   const inputRef = useRef<HTMLInputElement | null>(null)
+  const focusSearchOnOpen = useFocusSearchOnOpen()
+  const setInput = useCallback(
+    (element: HTMLInputElement | null) => {
+      inputRef.current = element
+      const cleanup = focusSearchOnOpen(element)
+      return () => {
+        inputRef.current = null
+        cleanup?.()
+      }
+    },
+    [focusSearchOnOpen],
+  )
   const {t} = useTranslation(tasksLocaleNamespace)
   const noAssigneeOption: UserWithPermission = {
     id: '',
@@ -155,13 +168,12 @@ function MentionsMenu({onSelect, value = ''}: {onSelect: SelectItemHandler; valu
     <div onKeyDown={handleKeyDown}>
       <TextInput
         placeholder={t('form.input.assignee.search.placeholder')}
-        autoFocus
         border={false}
         onChange={handleSearchChange}
         value={searchTerm}
         fontSize={1}
         icon={UserIcon}
-        ref={inputRef}
+        ref={setInput}
         name="assigneeSearch"
         autoComplete="off"
       />

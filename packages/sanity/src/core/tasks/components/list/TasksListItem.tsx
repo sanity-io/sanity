@@ -16,6 +16,10 @@ const styles = stylex.create({
     width: '100%',
     maxWidth: '100%',
   },
+  // Lets the title shrink and show its ellipsis in a narrow sidebar
+  titleText: {
+    minWidth: 0,
+  },
   taskDetailsRoot: {
     /* Checkbox width is 17px and first row gap is 12px. */
     marginLeft: 29,
@@ -102,8 +106,21 @@ export function TasksListItem(props: TasksListItemProps) {
         </Box>
 
         <Flex flexBasis="0%" flexGrow={1}>
-          <Button xstyle={styles.titleButton} onClick={onSelect} mode="bleed" padding={2}>
-            <Text size={1} truncate={1} weight="semibold" as="div" trim={true}>
+          <Button
+            xstyle={styles.titleButton}
+            onClick={onSelect}
+            mode="bleed"
+            padding={2}
+            justify="flex-start"
+          >
+            <Text
+              size={1}
+              truncate={1}
+              weight="semibold"
+              as="div"
+              trim={true}
+              xstyle={styles.titleText}
+            >
               {title || 'Untitled'}
             </Text>
           </Button>
