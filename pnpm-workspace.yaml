@@ -34,7 +34,7 @@ catalog:
   '@playwright/test': 1.65.2
   '@sanity/client': ^8.18.0
   '@sanity/migrate': ^8.0.6
-  '@sanity/pandacss-tsdown-plugin': ^0.4.1
+  '@sanity/pandacss-tsdown-plugin': ^0.4.2
   '@sanity/schema-descriptor-utils': 1.4.0
   '@sanity/sdk': ^3.20.0
   '@sanity/sdk-react': ^3.20.0
