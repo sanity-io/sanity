@@ -1,10 +1,9 @@
 /* oxlint-disable i18next/no-literal-string */
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {useCallback, useId, useState} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {StatusButton} from '../../../../components/StatusButton'
 import {getCollectedConfigWarnings} from '../../../../config/configWarnings'
 import {useSchema} from '../../../../hooks/useSchema'

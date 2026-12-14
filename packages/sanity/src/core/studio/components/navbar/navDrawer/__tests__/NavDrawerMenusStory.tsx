@@ -1,11 +1,10 @@
 import {DashboardIcon} from '@sanity/icons/Dashboard'
 import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {MasterDetailIcon} from '@sanity/icons/MasterDetail'
-import {Card} from '@sanity/ui'
 import {RouterProvider} from 'sanity/router'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../../ui-kit'
 import {type Tool} from '../../../../../config/types'
 import {ColorSchemeProvider} from '../../../../colorScheme'
 import {createRouter} from '../../../../router/router'

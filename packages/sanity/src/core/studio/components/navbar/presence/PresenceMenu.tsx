@@ -1,12 +1,11 @@
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {UsersIcon} from '@sanity/icons/Users'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, Box, VStack} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
-import {MenuDivider} from '../../../../../ui-kit'
+import {Box, MenuDivider, Text, VStack} from '../../../../../ui-kit'
 import {StatusButton} from '../../../../components/StatusButton'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useGlobalPresence} from '../../../../store/presence/useGlobalPresence'

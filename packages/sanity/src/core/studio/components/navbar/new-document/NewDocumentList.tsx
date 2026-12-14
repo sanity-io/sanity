@@ -1,7 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
 import {useCallback} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {Flex, Text} from '../../../../../ui-kit'
 import {CommandList} from '../../../../components/commandList/CommandList'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

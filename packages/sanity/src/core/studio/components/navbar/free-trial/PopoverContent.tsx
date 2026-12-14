@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {Heading, Container, Flex, Box} from 'ui5'
-
 import {Button} from '../../../../../ui-components/button/Button'
+import {Box, Card, Container, Flex, Heading} from '../../../../../ui-kit'
 import {UpsellDescriptionSerializer} from '../../../upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
 import {type TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'
 import {image} from './PopoverContent.css'

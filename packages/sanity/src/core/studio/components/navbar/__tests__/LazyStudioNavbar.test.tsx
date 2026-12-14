@@ -1,9 +1,8 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen} from '@testing-library/react'
 import {type ReactNode, Suspense} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {KitProvider} from '../../../../../ui-kit'
 import {StudioNavbar} from '../LazyStudioNavbar'
 
 // Keeps the navbar chunk pending until the test resolves it, so both states are observable.
@@ -17,13 +16,11 @@ const studioNavbarModule = vi.hoisted(() => {
 
 vi.mock('../StudioNavbar.lazy', () => studioNavbarModule.promise)
 
-const theme = buildTheme()
-
 function wrapper({children}: {children: ReactNode}) {
   return (
-    <ThemeProvider theme={theme}>
+    <KitProvider>
       <Suspense fallback={<div data-testid="ancestor-fallback" />}>{children}</Suspense>
-    </ThemeProvider>
+    </KitProvider>
   )
 }
 

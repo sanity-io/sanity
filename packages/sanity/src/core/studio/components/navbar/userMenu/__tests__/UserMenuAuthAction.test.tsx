@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode} from 'react'
@@ -9,6 +7,7 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createMockSanityClientAsClient} from '../../../../../../../test/mocks/mockSanityClient'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
+import {LayerProvider, KitProvider} from '../../../../../../ui-kit'
 import {prepareConfig} from '../../../../../config/prepareConfig'
 import {type WorkspaceOptions, type WorkspaceSummary} from '../../../../../config/types'
 import {_createLegacyAuthStore} from '../../../../../store/auth/legacy/createLegacyAuthStore'
@@ -37,7 +36,6 @@ vi.mock('../../../../unclaimedProject/useUnclaimedProject', async (importOrigina
 }))
 vi.mock('../../../../workspace', () => ({useWorkspace: mockUseWorkspace}))
 
-const theme = buildTheme()
 const CLAIM_URL = 'https://www.sanity.io/manage/claim/claim-token'
 const PROJECT_ID = 'test-project'
 const SECOND_PROJECT_ID = 'second-project'
@@ -93,13 +91,13 @@ function setActiveWorkspace(projectId: string) {
 }
 
 const wrapper = ({children}: {children: ReactNode}) => (
-  <ThemeProvider theme={theme}>
+  <KitProvider>
     <LayerProvider>
       <WorkspacesContext.Provider value={workspaces}>
         <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
       </WorkspacesContext.Provider>
     </LayerProvider>
-  </ThemeProvider>
+  </KitProvider>
 )
 
 function renderAction(layout: 'drawer' | 'menu') {
@@ -258,7 +256,7 @@ describe('UserMenuAuthAction', () => {
 
     const {container} = render(<UserMenuAuthAction layout="drawer" />, {wrapper})
 
-    expect(container).toBeEmptyDOMElement()
+    expect(container.querySelector('[data-ui="KitProvider"]')).toBeEmptyDOMElement()
   })
 
   describe('sign out', () => {
@@ -386,7 +384,7 @@ describe('UserMenuAuthAction', () => {
 
         const {container} = render(<UserMenuAuthAction layout="drawer" />, {wrapper})
 
-        expect(container).toBeEmptyDOMElement()
+        expect(container.querySelector('[data-ui="KitProvider"]')).toBeEmptyDOMElement()
       },
     )
   })

@@ -1,10 +1,22 @@
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
 import {DownloadIcon} from '@sanity/icons/Download'
-import {Badge, type BadgeTone, Box, Card, Switch} from '@sanity/ui'
 import {type ReactNode, useState} from 'react'
-import {Heading, Text, Flex, Grid, type GapProps, type TextProps, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {
+  Badge,
+  type BadgeTone,
+  Box,
+  Card,
+  Flex,
+  type GapProps,
+  Grid,
+  Heading,
+  Switch,
+  Text,
+  type TextProps,
+  VStack,
+} from '../../../../../ui-kit'
 import {LISTENER_WARNING_THRESHOLD} from '../../../../network/listenerCountWarning'
 import {type StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
 import {type StyleSheetDiagnostic} from '../../../diagnostics/getStylesDiagnostics'
