@@ -98,7 +98,7 @@ export function Portal(props: PortalProps): ReactPortal | null {
   const element = resolvePortalElement(portal, name)
   if (element) return createPortal(children, element)
   return createPortal(
-    <KitRoot scheme={root.scheme} tone={root.tone} syncDocument={false} xstyle={styles.contents}>
+    <KitRoot scheme={root.ownScheme} tone={root.tone} syncDocument={false} xstyle={styles.contents}>
       {children}
     </KitRoot>,
     document.body,

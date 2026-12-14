@@ -67,7 +67,7 @@ export function KitRoot(props: KitRootProps) {
   }, [scheme, syncDocument])
 
   const value = useMemo(
-    () => ({version: 0 as const, scheme: scheme ?? 'light', tone}),
+    () => ({version: 0 as const, scheme: scheme ?? 'light', ownScheme: scheme, tone}),
     [scheme, tone],
   )
   const toneStyle = tone === 'inherit' ? undefined : cardTone[tone === 'neutral' ? 'default' : tone]

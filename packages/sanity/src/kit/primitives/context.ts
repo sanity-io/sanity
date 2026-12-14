@@ -3,7 +3,10 @@ import {type CardTone, type ColorScheme, type StateTone} from './types'
 /** What `useRootTheme()` reads: the scheme and tone the studio root was rendered with. */
 export interface KitRootValue {
   version: 0
+  /** The scheme the root renders: its `scheme`, or `light` when it follows the system */
   scheme: ColorScheme
+  /** The `scheme` the root was given, `undefined` when it follows the system */
+  ownScheme?: ColorScheme
   tone: CardTone
 }
 

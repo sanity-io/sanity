@@ -145,6 +145,22 @@ describe('a portal outside the root', () => {
     // The wrapper takes no part in layout
     expect(getComputedStyle(outside.closest('[data-ui="KitRoot"]')!).display).toBe('contents')
   })
+
+  test('follows the system scheme when the root it was opened from does', async () => {
+    void render(
+      <Stage>
+        <PortalProvider>
+          <Portal>
+            <div data-testid="outside-system">Outside</div>
+          </Portal>
+        </PortalProvider>
+      </Stage>,
+    )
+    await wait()
+    const wrapper = byId('outside-system').closest('[data-ui="KitRoot"]')
+    expect(wrapper?.parentElement).toBe(document.body)
+    expect(wrapper).not.toHaveAttribute('data-scheme')
+  })
 })
 
 describe('the keyboard row of a virtual list', () => {
