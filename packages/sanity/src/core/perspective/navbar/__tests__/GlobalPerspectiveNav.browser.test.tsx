@@ -1,10 +1,9 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {configure} from '@chromatic-com/vitest'
 import {UsersIcon} from '@sanity/icons/Users'
-import {BoundaryElementProvider, Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
 import {route, RouterProvider} from 'sanity/router'
-import {Flex} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -12,6 +11,7 @@ import {page} from 'vitest/browser'
 import {expectStable} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../ui-components/button/Button'
+import {BoundaryElementProvider, StudioCard} from '../../../astryx'
 import {GlobalPerspectiveNav} from '../GlobalPerspectiveNav'
 import {ReleasesNav} from '../releases/ReleasesNav'
 import {VariantsStudioNavbarFallback} from '../variants/VariantsStudioNavbarLayout'
@@ -26,7 +26,7 @@ const router = route.create('/', [
 configure({disableAutoSnapshot: true})
 
 /**
- * The open popover of the releases menu: `@sanity/ui` keeps closed menus mounted and hidden,
+ * The open popover of the releases menu: closed menus stay mounted and hidden,
  * so the open one is picked by visibility.
  */
 async function openReleasesMenu(): Promise<HTMLElement> {
@@ -36,8 +36,8 @@ async function openReleasesMenu(): Promise<HTMLElement> {
   let popover: HTMLElement | undefined
   await expect
     .poll(() => {
-      popover = [...document.querySelectorAll<HTMLElement>('[data-ui="MenuButton__popover"]')].find(
-        (element) => element.checkVisibility(),
+      popover = [...document.querySelectorAll<HTMLElement>('[data-ui="Popover"]')].find((element) =>
+        element.checkVisibility(),
       )
       return popover
     })
@@ -88,12 +88,12 @@ describe('GlobalPerspectiveNav', () => {
   // The pickers must fit the row those buttons set, so enabling variants keeps the navbar height.
   function NavbarRow(props: {children?: ReactNode; testId: string}) {
     return (
-      <Card data-testid={props.testId} padding={3}>
-        <Flex alignItems="center" gap={1} justifyContent="flex-end">
+      <StudioCard data-testid={props.testId} padding={3}>
+        <HStack align="center" gap={1} justify="end">
           <Button icon={UsersIcon} mode="bleed" tooltipProps={null} />
           {props.children}
-        </Flex>
-      </Card>
+        </HStack>
+      </StudioCard>
     )
   }
 

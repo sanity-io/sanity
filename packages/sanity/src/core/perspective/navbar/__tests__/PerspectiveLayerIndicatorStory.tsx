@@ -1,9 +1,10 @@
-import {Card} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type RefObject} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Caption} from '../../../../ui-components/__tests__/storyLayout'
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {StudioCard} from '../../../astryx'
 import {
   activeASAPRelease,
   activeUndecidedRelease,
@@ -27,14 +28,14 @@ const SCROLL_REF: RefObject<ScrollElement> = {current: null}
 
 function ReleasesMenu({range}: {range: LayerRange}) {
   return (
-    <Card radius={3} shadow={2}>
+    <StudioCard radius={3} shadow={2}>
       <Menu>
-        <Card borderBottom padding={1}>
+        <StudioCard borderBottom padding={1}>
           <VStack gap={1}>
             <ReleasesMenuItem rangePosition={getRangePosition(range, 0)} release={PUBLISHED} />
             <ReleasesMenuItem rangePosition={getRangePosition(range, 1)} release={LATEST} />
           </VStack>
-        </Card>
+        </StudioCard>
         <ReleaseTypeMenuSection
           currentGlobalBundleMenuItemRef={SCROLL_REF}
           range={range}
@@ -48,7 +49,7 @@ function ReleasesMenu({range}: {range: LayerRange}) {
           releaseType="undecided"
         />
       </Menu>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -63,22 +64,18 @@ function ReleasesMenu({range}: {range: LayerRange}) {
 export function PerspectiveLayerIndicatorStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 320}}>
+      <StudioCard padding={4} style={{maxWidth: 320}}>
         <VStack gap={5}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
-              drafts perspective (labels outside range)
-            </Text>
+            <Caption weight="medium">drafts perspective (labels outside range)</Caption>
             <ReleasesMenu range={RANGE_TO_DRAFTS} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
-              range down to undecided (first / within / last)
-            </Text>
+            <Caption weight="medium">range down to undecided (first / within / last)</Caption>
             <ReleasesMenu range={RANGE_TO_UNDECIDED} />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

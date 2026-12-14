@@ -1,25 +1,104 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
-// oxlint-disable-next-line no-restricted-imports -- the label is an animated node; the studio Button types `text` as a string
-import {Button as UIButton, Card, type ButtonProps as UIButtonProps} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
-import {type MouseEvent, useCallback} from 'react'
-import {Text, VStack} from 'ui5'
+import {type ComponentProps, type MouseEvent, useCallback} from 'react'
 
-import {Button} from '../../../ui-components/button/Button'
+import {Button, type ButtonProps} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {truncateString} from '../../util/unicodeString'
 import {AnimatedTextWidth} from './AnimatedTextWidth'
-import {
-  perspectiveButtonCard,
-  perspectiveButtonCardFullWidth,
-  perspectiveButtonCardInline,
-  perspectiveButtonClear,
-  perspectiveButtonDivider,
-  perspectiveButtonTrigger,
-  perspectiveButtonTriggerFullWidth,
-} from './GlobalPerspectiveButton.css'
+
+/** Large enough that the 31px controls become a pill. */
+const PILL_RADIUS = '9999px'
+
+/**
+ * The height of the controls in the pill. With the border the chip is 33px tall, as tall as the
+ * classic releases pill.
+ */
+const PILL_HEIGHT = '31px'
+
+const styles = stylex.create({
+  // Centers the trigger and the clear control in the pill, and clips their hover fill to it. The
+  // clip also cuts off a square focus ring at the corners, so each control rounds the corners that
+  // meet the pill. The chip stays as wide as the trigger, including when it is not a flex item.
+  card: {
+    alignItems: 'center',
+    borderRadius: PILL_RADIUS,
+    display: 'flex',
+    flex: 'none',
+    overflow: 'hidden',
+    width: 'fit-content',
+  },
+  // In the navbar row, whose buttons are 25px tall. Like the classic releases pill, the 33px chip
+  // overhangs them by 4px above and below, into the navbar's padding, so it does not make the
+  // navbar taller.
+  cardInline: {
+    marginBlock: -4,
+  },
+  // The chip fills its parent instead of fitting the trigger. The nav drawer stacks these chips,
+  // so they keep their full height there instead of overhanging their neighbours.
+  cardFullWidth: {
+    width: '100%',
+  },
+  divider: {
+    alignSelf: 'stretch',
+    backgroundColor: 'var(--card-border-color)',
+    flex: 'none',
+    height: PILL_HEIGHT,
+    width: 1,
+  },
+  clear: {
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: PILL_RADIUS,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: PILL_RADIUS,
+    height: PILL_HEIGHT,
+    paddingInline: 2,
+  },
+  clearIcon: {
+    transform: 'scale(0.65)',
+  },
+  // The left corners follow the pill. The right corners do too when this is the only control: a
+  // clear button beside it keeps that edge square.
+  trigger: {
+    borderBottomLeftRadius: PILL_RADIUS,
+    borderTopLeftRadius: PILL_RADIUS,
+    height: PILL_HEIGHT,
+    paddingInlineEnd: 4,
+    paddingInlineStart: 6,
+  },
+  triggerOnly: {
+    borderBottomRightRadius: PILL_RADIUS,
+    borderTopRightRadius: PILL_RADIUS,
+  },
+  // The trigger takes the width the clear control leaves
+  triggerFullWidth: {
+    flex: 1,
+    minWidth: 0,
+  },
+  // The label takes the rest of the row and may shrink below its text, so a long label truncates
+  // with an ellipsis and the caret stays at the far edge
+  fullWidthLabel: {
+    flex: 1,
+    minWidth: 0,
+    overflow: 'hidden',
+    textAlign: 'start',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+  tooltipContent: {
+    maxWidth: '300px',
+  },
+})
+
+function ClearIcon() {
+  return <CloseIcon {...stylex.props(styles.clearIcon)} />
+}
 
 /**
  * The longest label the chip shows, in characters. A longer one is cut with an ellipsis, so a long
@@ -49,7 +128,7 @@ type GlobalPerspectiveButtonProps = {
    */
   pickerLabel?: string
   /** Icon rendered before the label. */
-  icon: UIButtonProps['icon']
+  icon: ButtonProps['icon']
   /**
    * Clears a non-default perspective. When omitted, the chip is the default
    * selection and the remove control stays hidden.
@@ -61,7 +140,10 @@ type GlobalPerspectiveButtonProps = {
    * measured width and clip it.
    */
   fullWidth?: boolean
-} & Omit<UIButtonProps, 'children' | 'icon' | 'iconRight' | 'mode' | 'text' | 'width'>
+} & Omit<
+  ComponentProps<typeof Button>,
+  'children' | 'icon' | 'iconRight' | 'mode' | 'text' | 'tooltipProps' | 'width'
+>
 
 /**
  * Shared chip for the global perspective pickers (releases and variants).
@@ -103,27 +185,27 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
     [handleClearPerspective],
   )
 
+  const triggerClassName = stylex.props(
+    styles.trigger,
+    !handleClearPerspective && styles.triggerOnly,
+    fullWidth && styles.triggerFullWidth,
+  ).className
+
   return (
-    <Card
+    <StudioCard
       border
-      className={clsx(
-        perspectiveButtonCard,
-        fullWidth ? perspectiveButtonCardFullWidth : perspectiveButtonCardInline,
-      )}
       data-ui="GlobalPerspectiveButton"
-      display="flex"
-      flex="none"
-      radius="full"
+      xstyle={[styles.card, fullWidth ? styles.cardFullWidth : styles.cardInline]}
     >
       <Tooltip
         content={
-          <VStack gap={2} style={{maxWidth: FULL_TEXT_TOOLTIP_MAX_WIDTH}}>
+          <VStack gap={2} xstyle={styles.tooltipContent}>
             {pickerLabel ? (
-              <Text size={1} as="div" muted trim={true}>
+              <Text as="div" color="secondary" hasCapsize type="supporting">
                 {pickerLabel}
               </Text>
             ) : null}
-            <Text size={1} as="div" trim={true} weight={pickerLabel ? 'medium' : undefined}>
+            <Text as="div" hasCapsize type="supporting" weight={pickerLabel ? 'medium' : undefined}>
               {uncutText}
             </Text>
           </VStack>
@@ -131,30 +213,34 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
         portal
         disabled={menuOpen || (!pickerLabel && !showFullText)}
       >
-        <UIButton
+        <Button
           {...buttonProps}
           aria-label={showFullText ? uncutText : buttonProps['aria-label']}
-          className={clsx(perspectiveButtonTrigger, fullWidth && perspectiveButtonTriggerFullWidth)}
-          gap={2}
+          className={clsx(triggerClassName, buttonProps.className)}
           icon={icon}
           iconRight={ChevronDownIcon}
           justify={fullWidth ? 'flex-start' : undefined}
           mode="bleed"
-          padding={2}
           ref={ref}
-          radius={0}
-          text={fullWidth ? text : <AnimatedTextWidth text={label}>{label}</AnimatedTextWidth>}
-        />
+          text={label}
+          tooltipProps={null}
+        >
+          {fullWidth ? (
+            <span {...stylex.props(styles.fullWidthLabel)}>{text}</span>
+          ) : (
+            <AnimatedTextWidth text={label}>{label}</AnimatedTextWidth>
+          )}
+        </Button>
       </Tooltip>
 
       {handleClearPerspective ? (
         <>
-          <div aria-hidden className={perspectiveButtonDivider} />
+          <div aria-hidden {...stylex.props(styles.divider)} />
           <Button
             aria-label={clearLabel}
-            className={perspectiveButtonClear}
+            className={stylex.props(styles.clear).className}
             data-testid="global-perspective-button-clear"
-            icon={CloseIcon}
+            icon={ClearIcon}
             mode="bleed"
             onClick={handleClear}
             onMouseDown={handleClearMouseDown}
@@ -162,6 +248,6 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
           />
         </>
       ) : null}
-    </Card>
+    </StudioCard>
   )
 }

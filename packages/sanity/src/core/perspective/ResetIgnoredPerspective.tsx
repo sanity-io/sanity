@@ -1,7 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useEffectEvent} from 'react'
-import {Text} from 'ui5'
 
+import {useStudioToast} from '../astryx'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {type IgnoredPerspectiveReason} from './resolveStickyPerspectiveName'
 import {useSetPerspective} from './useSetPerspective'
@@ -27,7 +26,7 @@ export function ResetIgnoredPerspective({
   perspective: string | undefined
   ignored: IgnoredPerspectiveReason | undefined
 }) {
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation()
   const setPerspective = useSetPerspective()
 
@@ -40,11 +39,7 @@ export function ResetIgnoredPerspective({
       toast.push({
         id: `ignored-perspective-toast-${name}`,
         status: 'warning',
-        title: (
-          <Text muted size={1} as="div">
-            {t(titleKey, {name})}
-          </Text>
-        ),
+        title: t(titleKey, {name}),
         duration: 10000,
       })
     },
