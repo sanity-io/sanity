@@ -123,6 +123,9 @@ that package; never import `sanity` source paths from another package.
 - The v5 Toaster's live region repeats toast text: use `getAllByText(...)[0]` or scope the query.
 - ui5 `Menu.Button` always renders `role="menuitem"` (no `menuitemradio`); selection is `aria-checked`. Don't override the role: the wrappers' arrow-key navigation depends on it.
 - v5 `Box` has no `tone="inherit"`: omit `tone`.
+- v5 `Box tone` paints ui5's surface; where the studio's own CSS relies on v4's painted surface (`--card-bg-color` on the element itself, muted surfaces), use `className={toneClassName(tone)}` instead.
+- `Layer` sets `position: relative` inline; a sticky layer needs `Box position="sticky"` with the layer's z-index (see `StickyLayer` in `structure/components/pane`).
+- `PressArea` can't render a `div`: non-interactive surfaces stay `Box`.
 
 ## Colours, spacing and type in `.css.ts`
 
