@@ -1,13 +1,12 @@
-import {Text, TextInput} from '@sanity/ui'
 import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Eyebrow} from 'ui5'
 
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../../../../ui-components/menuButton/useMenuOverflow'
+import {Box, Eyebrow, Flex, Text, TextInput} from '../../../../../../../ui-kit'
 import {documentNavigationMenu, menuSectionLabel} from './DocumentNavigationMenu.css'
 
 /** @internal */
@@ -129,7 +128,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
             // this menu's tighter search field: 8px below the field, as the first row is
             <Box paddingBottom={2} paddingTop={1} paddingX={2}>
               <Box data-testid={`${testId}-no-matches`} padding={2}>
-                <Text muted size={1}>
+                <Text muted size={1} as="div" trim>
                   {t('navbar.filter.no-matches', {filter: filterQuery.trim()})}
                 </Text>
               </Box>

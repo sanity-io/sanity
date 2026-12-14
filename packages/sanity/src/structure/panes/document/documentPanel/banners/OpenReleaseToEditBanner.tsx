@@ -1,7 +1,6 @@
 import {useCallback, useMemo} from 'react'
 import {useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex, type TextProps} from 'ui5'
 
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
@@ -13,6 +12,7 @@ import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/ut
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {getVersionFromId, isVersionId} from '../../../../../core/util/draftUtils'
 import {isCardinalityOneRelease} from '../../../../../core/util/releaseUtils'
+import {Flex, Text, type TextProps} from '../../../../../ui-kit'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {Banner} from './Banner'
 

@@ -7,7 +7,6 @@ import {
   usePerspective,
 } from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, VStack} from 'ui5'
 
 import {VersionChip} from '../../../../../../core/releases/components/documentHeader/VersionChip'
 import {ReleaseTitle} from '../../../../../../core/releases/components/ReleaseTitle'
@@ -18,6 +17,7 @@ import {getReleaseTone} from '../../../../../../core/releases/util/getReleaseTon
 import {isGoingToUnpublish} from '../../../../../../core/releases/util/isGoingToUnpublish'
 import {isReleaseScheduledOrScheduling} from '../../../../../../core/releases/util/util'
 import {getDraftId, getPublishedId, getVersionId} from '../../../../../../core/util/draftUtils'
+import {Text, VStack} from '../../../../../../ui-kit'
 import {useDocumentPerspectiveList} from '../../../../../hooks/useDocumentPerspectiveList'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {useDocumentPaneInfo} from '../../../useDocumentPaneInfo'

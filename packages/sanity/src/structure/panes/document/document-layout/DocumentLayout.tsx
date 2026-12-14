@@ -1,4 +1,3 @@
-import {DialogProvider, type DialogProviderProps, useElementSize} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
@@ -10,7 +9,6 @@ import {
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
 
 import {ChangeConnectorRoot} from '../../../../core/changeIndicators/overlay/ChangeConnectorRoot'
 import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
@@ -19,6 +17,7 @@ import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldAct
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
 import {useDocumentIdStack} from '../../../../core/hooks/useDocumentIdStack'
 import {useGlobalCopyPasteElementHandler} from '../../../../core/hooks/useGlobalCopyPasteElementHandler'
+import {DialogProvider, type DialogProviderProps, Flex, useElementSize} from '../../../../ui-kit'
 import {Pane} from '../../../components/pane/Pane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'

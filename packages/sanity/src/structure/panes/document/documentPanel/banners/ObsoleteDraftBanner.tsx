@@ -4,12 +4,12 @@ import {useTelemetry} from '@sanity/telemetry/react'
 import {type ComponentType, useCallback, useState} from 'react'
 import {type ObjectSchemaType, usePerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
 
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
 import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
 import {Button} from '../../../../../ui-components/button/Button'
+import {Flex, Text} from '../../../../../ui-kit'
 import {useDiffViewRouter} from '../../../../diffView/hooks/useDiffViewRouter'
 import {
   DISCARD_CHANGES_DISABLED_REASON,

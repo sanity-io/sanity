@@ -1,9 +1,7 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useState} from 'react'
 import {type SystemBundle, type TargetPerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, type TextProps} from 'ui5'
 
 import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
@@ -13,6 +11,7 @@ import {LATEST} from '../../../../../core/releases/util/const'
 import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {isAgentBundleName} from '../../../../../core/store/agent/createAgentBundlesStore'
+import {Text, type TextProps, useToast} from '../../../../../ui-kit'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {Banner} from './Banner'
 

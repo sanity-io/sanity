@@ -1,9 +1,17 @@
-import {type ButtonMode, type ButtonTone, Card, type CardTone} from '@sanity/ui'
 import {type ComponentType, type ElementType, type ReactNode} from 'react'
 import {useWorkspace} from 'sanity'
-import {Box, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {
+  Box,
+  type ButtonMode,
+  type ButtonTone,
+  Card,
+  type CardTone,
+  Flex,
+  Icon,
+  type Space,
+} from '../../../../../ui-kit'
 import {contentTruncatesChips} from './Banner.css'
 
 interface BannerProps {
@@ -26,7 +34,7 @@ interface BannerProps {
   truncateChips?: boolean
   icon?: ComponentType
   tone?: CardTone
-  paddingY?: number
+  paddingY?: Space
 }
 
 /** The narrowest the text gets before the actions move under it */

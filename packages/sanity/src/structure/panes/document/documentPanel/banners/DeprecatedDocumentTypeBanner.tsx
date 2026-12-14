@@ -1,8 +1,8 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {isDeprecatedSchemaType} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
+import {Text} from '../../../../../ui-kit'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPaneInfo} from '../../useDocumentPaneInfo'
 import {Banner} from './Banner'

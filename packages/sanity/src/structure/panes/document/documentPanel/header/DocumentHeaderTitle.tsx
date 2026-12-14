@@ -1,7 +1,7 @@
 import {useCallback, useMemo, type MouseEvent, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, PressArea, Text} from 'ui5'
 
+import {Flex, PressArea, Text} from '../../../../../ui-kit'
 import {usePane} from '../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'

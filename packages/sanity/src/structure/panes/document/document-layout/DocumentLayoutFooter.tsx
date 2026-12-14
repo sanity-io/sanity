@@ -1,8 +1,8 @@
-import {DialogProvider, type DialogProviderProps, PortalProvider} from '@sanity/ui'
 import {type Dispatch, type SetStateAction, useMemo} from 'react'
 
 import {useZIndex} from '../../../../core/components/zOffsets/useZIndex'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {DialogProvider, type DialogProviderProps, PortalProvider} from '../../../../ui-kit'
 import {PaneFooter} from '../../../components/pane/PaneFooter'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../constants'
 import {DocumentStatusBar} from '../statusBar/DocumentStatusBar'
