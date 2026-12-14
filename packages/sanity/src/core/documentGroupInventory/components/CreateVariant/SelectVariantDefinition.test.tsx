@@ -5,6 +5,7 @@ import {afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SystemVariant} from '../../../variants/types'
 import {MIN_MENU_WIDTH} from './CreateVariantPicker'
+import {minMenuWidthVar} from './CreateVariantPicker.css'
 import {SelectVariantDefinition} from './SelectVariantDefinition'
 
 function definition(id: string, title: string): SystemVariant {
@@ -83,7 +84,7 @@ describe('SelectVariantDefinition', () => {
 
     // In rem, so the floor grows with the reader's font size
     expect(MIN_MENU_WIDTH).toMatch(/rem$/)
-    expect(menu.style.minWidth).toContain(MIN_MENU_WIDTH)
+    expect(menu.style.getPropertyValue(minMenuWidthVar)).toBe(MIN_MENU_WIDTH)
   })
 
   it('starts empty, with the hint and a variant mark', () => {

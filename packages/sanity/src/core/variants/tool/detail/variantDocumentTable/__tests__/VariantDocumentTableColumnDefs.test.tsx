@@ -29,21 +29,6 @@ vi.mock('../../../../components/RelativeTime', () => ({
   RelativeTime: vi.fn(() => null),
 }))
 
-vi.mock('@sanity/ui', async (importOriginal) => ({
-  ...(await importOriginal()),
-  Text: ({
-    children,
-    size: _size,
-    ...rest
-  }: {children: React.ReactNode; size?: number} & Record<string, unknown>) => (
-    <span data-ui="Text" {...rest}>
-      {children}
-    </span>
-  ),
-  Flex: ({children}: {children: React.ReactNode}) => <div data-ui="Flex">{children}</div>,
-  Box: ({children}: {children: React.ReactNode}) => <div data-ui="Box">{children}</div>,
-}))
-
 vi.mock('../../../../../../ui-components/toneIcon/ToneIcon', () => ({
   ToneIcon: ({icon: _icon, tone: _tone, ...props}: Record<string, unknown>) => <span {...props} />,
 }))
