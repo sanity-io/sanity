@@ -1,5 +1,4 @@
 import {type ArraySchemaType} from '@sanity/types'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type ReactNode} from 'react'
@@ -55,11 +54,6 @@ function createDefaultProps(schemaType: ArraySchemaType) {
   }
 }
 
-function Wrapper({children}: {children: ReactNode}) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  return <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
-}
-
 describe('ArrayOfObjectsFunctions', () => {
   it('renders enabled "Add item" button when no max constraint', () => {
     const schemaType = createMockSchemaType()
@@ -69,7 +63,6 @@ describe('ArrayOfObjectsFunctions', () => {
       <ArrayValidationProvider schemaType={schemaType} itemCount={1}>
         <ArrayOfObjectsFunctions {...props} />
       </ArrayValidationProvider>,
-      {wrapper: Wrapper},
     )
 
     const button = screen.getByTestId('add-single-object-button')
@@ -85,12 +78,11 @@ describe('ArrayOfObjectsFunctions', () => {
       <ArrayValidationProvider schemaType={schemaType} itemCount={3}>
         <ArrayOfObjectsFunctions {...props} />
       </ArrayValidationProvider>,
-      {wrapper: Wrapper},
     )
 
     const button = screen.getByTestId('add-max-reached-object-button')
     expect(button).toBeInTheDocument()
-    expect(button).toBeDisabled()
+    expect(button).toHaveAttribute('aria-disabled', 'true')
   })
 
   it('does not call onItemAppend when max is reached', async () => {
@@ -102,7 +94,6 @@ describe('ArrayOfObjectsFunctions', () => {
       <ArrayValidationProvider schemaType={schemaType} itemCount={3}>
         <ArrayOfObjectsFunctions {...props} />
       </ArrayValidationProvider>,
-      {wrapper: Wrapper},
     )
 
     const button = screen.getByTestId('add-max-reached-object-button')

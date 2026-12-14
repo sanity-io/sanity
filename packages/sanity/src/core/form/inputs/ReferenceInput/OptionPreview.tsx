@@ -1,5 +1,5 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReferenceSchemaType} from '@sanity/types'
-import {Flex} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type RenderPreviewCallback} from '../../types/renderCallback'
@@ -23,11 +23,11 @@ export function OptionPreview(props: {
 
   if (!refType) {
     return (
-      <Flex gap={2} padding={1} flexDirection="column">
+      <VStack gap={2} padding={1}>
         {t('inputs.reference.error.invalid-search-result-type-title', {
           returnedType: type,
         })}
-      </Flex>
+      </VStack>
     )
   }
   return (

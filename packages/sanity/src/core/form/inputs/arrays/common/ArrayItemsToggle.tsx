@@ -1,16 +1,19 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 
-const Rule = styled.div`
-  flex: 1;
-  height: 1px;
-  background-color: var(--card-border-color);
-`
+const styles = stylex.create({
+  rule: {
+    flex: 1,
+    height: '1px',
+    backgroundColor: `var(--card-border-color, ${semantic['--sanity-color-surface-default-border']})`,
+  },
+})
 
 interface ArrayItemsToggleProps {
   expanded: boolean
@@ -23,8 +26,8 @@ export function ArrayItemsToggle(props: ArrayItemsToggleProps) {
   const {t} = useTranslation()
 
   return (
-    <Flex alignItems="center" gap={2} data-testid="array-items-toggle">
-      <Rule />
+    <HStack align="center" gap={2} data-testid="array-items-toggle">
+      <div {...stylex.props(styles.rule)} />
       <Button
         aria-expanded={expanded}
         iconRight={expanded ? ChevronUpIcon : ChevronDownIcon}
@@ -36,7 +39,7 @@ export function ArrayItemsToggle(props: ArrayItemsToggleProps) {
             : t('inputs.array.action.show-all-items', {count: totalCount})
         }
       />
-      <Rule />
-    </Flex>
+      <div {...stylex.props(styles.rule)} />
+    </HStack>
   )
 }

@@ -1,5 +1,4 @@
 import {type ArraySchemaType, type FormNodeValidation, type Path} from '@sanity/types'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode} from 'react'
@@ -85,12 +84,7 @@ function createProps(options: RenderOptions) {
 }
 
 function renderListArrayInput(options: RenderOptions) {
-  return render(<ListArrayInput {...createProps(options)} />, {
-    wrapper: ({children}: {children: ReactNode}) => (
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
-    ),
-  })
+  return render(<ListArrayInput {...createProps(options)} />)
 }
 
 function renderedMemberKeys(): string[] {

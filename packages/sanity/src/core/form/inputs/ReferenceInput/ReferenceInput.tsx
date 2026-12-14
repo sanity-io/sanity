@@ -1,5 +1,5 @@
-import {useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {uuid} from '@sanity/uuid'
 import {
   type FocusEvent,
@@ -10,9 +10,9 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {useClickOutsideEvent, useStudioToast} from '../../../astryx'
 import {ReferenceInputPreviewCard} from '../../../components/previewCard/PreviewCard'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
@@ -23,6 +23,7 @@ import {isNonNullable} from '../../../util/isNonNullable'
 import {Alert} from '../../components/Alert'
 import {useDidUpdate} from '../../hooks/useDidUpdate'
 import {set, setIfMissing, unset} from '../../patch/patch'
+import {textToneStyles} from '../arrays/common/typography'
 import {useArrayItemRootElementRef} from '../arrays/common/useArrayItemRootElementRef'
 import {AutocompleteContainer} from './AutocompleteContainer'
 import {CreateButton} from './CreateButton'
@@ -77,7 +78,7 @@ export function ReferenceInput(props: ReferenceInputProps) {
     schemaType,
   })
 
-  const {push} = useToast()
+  const {push} = useStudioToast()
   const {t} = useTranslation()
 
   const {searchState, handleQueryChange} = useSearchMachine<ReferenceSearchHit>({
@@ -387,15 +388,15 @@ export function ReferenceInput(props: ReferenceInputProps) {
                 data-testid="alert-nonexistent-document"
                 title={t('inputs.reference.error.nonexistent-document-title')}
                 suffix={
-                  <Flex padding={2} flexDirection="column">
+                  <VStack padding={2}>
                     <Button
                       text={t('inputs.reference.error.nonexistent-document.clear-button-label')}
                       onClick={handleClear}
                     />
-                  </Flex>
+                  </VStack>
                 }
               >
-                <Text size={1} as="div" trim={true} tone="caution">
+                <Text display="block" type="supporting" hasCapsize xstyle={textToneStyles.caution}>
                   <Translate
                     i18nKey="inputs.reference.error.nonexistent-document-description"
                     t={t}
@@ -418,10 +419,10 @@ export function ReferenceInput(props: ReferenceInputProps) {
                 placeholder={t('inputs.reference.search-placeholder')}
                 onKeyDown={handleAutocompleteKeyDown}
                 readOnly={loadableReferenceInfo.isLoading || readOnly}
+                filterOption={NO_FILTER}
                 onQueryChange={handleQueryChange}
                 searchString={searchState.searchString}
                 onChange={handleChange}
-                filterOption={NO_FILTER}
                 renderOption={renderOption as any}
                 renderValue={renderValue}
                 openButton={{onClick: handleAutocompleteOpenButtonClick}}

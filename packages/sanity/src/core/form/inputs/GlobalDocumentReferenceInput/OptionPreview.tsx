@@ -1,11 +1,13 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type GlobalDocumentReferenceSchemaType} from '@sanity/types'
-import {TextSkeleton} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {type Observable} from 'rxjs'
-import {Text, Flex} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Alert} from '../../components/Alert'
+import {mutedStyles} from '../arrays/common/typography'
+import {ReferenceTextSkeleton} from '../ReferenceInput/ReferenceTextSkeleton'
 import {GlobalDocumentReferencePreview} from './GlobalDocumentReferencePreview'
 import {type GlobalDocumentReferenceInfo} from './types'
 import {useReferenceInfo} from './useReferenceInfo'
@@ -30,23 +32,18 @@ export function OptionPreview(props: {
   const {t} = useTranslation()
 
   if (isLoading) {
-    return (
-      <Flex gap={2} padding={1} flexDirection="column">
-        <TextSkeleton style={{maxWidth: 320}} radius={1} animated />
-        <TextSkeleton style={{maxWidth: 200}} radius={1} size={1} animated />
-      </Flex>
-    )
+    return <ReferenceTextSkeleton />
   }
 
   if (error) {
     return (
-      <Flex gap={2} padding={1} flexDirection="column">
+      <VStack gap={2} padding={1}>
         <Alert title={t('inputs.reference.error.failed-to-load-document-title')}>
-          <Text muted size={1} as="div" trim={true} tone="caution">
+          <Text display="block" type="supporting" hasCapsize xstyle={mutedStyles.text}>
             {error.message}
           </Text>
         </Alert>
-      </Flex>
+      </VStack>
     )
   }
 
@@ -56,20 +53,20 @@ export function OptionPreview(props: {
 
   if (referenceInfo.availability?.reason === 'PERMISSION_DENIED') {
     return (
-      <Flex gap={2} padding={1} flexDirection="column">
+      <VStack gap={2} padding={1}>
         {t('inputs.reference.error.missing-read-permissions-description')}
-      </Flex>
+      </VStack>
     )
   }
 
   const refType = props.referenceType.to.find((toEntry) => toEntry.type === referenceInfo.type)
   if (!refType) {
     return (
-      <Flex gap={2} padding={1} flexDirection="column">
+      <VStack gap={2} padding={1}>
         {t('inputs.reference.error.invalid-search-result-type-title', {
           returnedType: referenceInfo.type,
         })}
-      </Flex>
+      </VStack>
     )
   }
   return (

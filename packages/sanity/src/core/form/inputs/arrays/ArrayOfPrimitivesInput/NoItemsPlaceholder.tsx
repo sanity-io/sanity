@@ -1,8 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type ArraySchemaType, type FormNodeValidation} from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
-import {Text} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {mutedStyles} from '../common/typography'
 
 /**
  * Shows a placeholder for an empty array of primitives.
@@ -19,14 +20,14 @@ export function NoItemsPlaceholder({
   const {t} = useTranslation()
 
   const hasErrors = validation?.some((v) => v.level === 'error')
-  const tone: CardTone | undefined = hasErrors ? 'critical' : undefined
+  const tone: 'critical' | undefined = hasErrors ? 'critical' : undefined
 
   return (
-    <Card padding={3} border radius={2} tone={tone}>
-      <Text align="center" muted size={1} as="div" trim={true} tone={tone}>
+    <StudioCard padding={3} border radius={2} tone={tone}>
+      <Text display="block" type="supporting" justify="center" hasCapsize xstyle={mutedStyles.text}>
         {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         {schemaType.placeholder || t('inputs.array.no-items-label')}
       </Text>
-    </Card>
+    </StudioCard>
   )
 }

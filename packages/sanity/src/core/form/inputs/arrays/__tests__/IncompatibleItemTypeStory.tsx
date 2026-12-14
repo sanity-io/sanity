@@ -1,8 +1,20 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {IncompatibleItemType} from '../ArrayOfObjectsInput/List/IncompatibleItemType'
+import {mutedStyles} from '../common/typography'
+
+const styles = stylex.create({
+  page: {
+    maxWidth: 420,
+  },
+  narrow: {
+    maxWidth: 240,
+  },
+})
 
 /**
  * Chromatic sentinel for incompatible array-item chrome after the ui5 Box
@@ -15,32 +27,50 @@ import {IncompatibleItemType} from '../ArrayOfObjectsInput/List/IncompatibleItem
 export function IncompatibleItemTypeStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <StudioCard padding={4} xstyle={styles.page}>
         <VStack gap={5}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              display="block"
+              type="supporting"
+              weight="medium"
+              xstyle={mutedStyles.text}
+              hasCapsize
+            >
               object value
             </Text>
             <IncompatibleItemType value={{_type: 'legacyBlock', title: 'Legacy block'}} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              display="block"
+              type="supporting"
+              weight="medium"
+              xstyle={mutedStyles.text}
+              hasCapsize
+            >
               string value
             </Text>
             <IncompatibleItemType value="legacy-string-item" />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              display="block"
+              type="supporting"
+              weight="medium"
+              xstyle={mutedStyles.text}
+              hasCapsize
+            >
               long type name (ellipsis)
             </Text>
-            <div style={{maxWidth: 240}}>
+            <div {...stylex.props(styles.narrow)}>
               <IncompatibleItemType
                 value={{_type: 'legacyMarketingHeroBannerWithCallToActionBlock', title: 'Legacy'}}
               />
             </div>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

@@ -1,9 +1,14 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {type Reference, type ReferenceSchemaType} from '@sanity/types'
-import {Badge, Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, Fragment, type ReactNode} from 'react'
-import {Text, Box, Flex, VStack, Icon, type TextProps} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {type PreviewLayoutKey} from '../../../components/previews/types'
@@ -12,9 +17,42 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {SanityDefaultPreview} from '../../../preview/components/SanityDefaultPreview'
 import {type RenderPreviewCallback} from '../../types/renderCallback'
+import {iconSizeStyles, mutedStyles} from '../arrays/common/typography'
 import {ReferencePreview} from './ReferencePreview'
 import {type ReferenceInfo} from './types'
 import {type Loadable} from './useReferenceInfo'
+
+const styles = stylex.create({
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  message: {
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+  padding1: {
+    padding: primitives['--sanity-space-1'],
+  },
+  padding2: {
+    padding: primitives['--sanity-space-2'],
+  },
+  icon: {
+    margin: '-0.4375rem',
+  },
+  smallIcon: {
+    margin: '-0.375rem',
+  },
+  messageText: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    marginInlineStart: primitives['--sanity-space-3'],
+    minWidth: 0,
+  },
+  messageBody: {
+    marginTop: primitives['--sanity-space-3'],
+  },
+})
 
 export function PreviewReferenceValue(props: {
   layout?: PreviewLayoutKey
@@ -23,9 +61,8 @@ export function PreviewReferenceValue(props: {
   type: ReferenceSchemaType
   value: Reference
   showTypeLabel?: boolean
-  tone?: TextProps['tone']
 }) {
-  const {layout = 'default', referenceInfo, renderPreview, type, value, showTypeLabel, tone} = props
+  const {layout = 'default', referenceInfo, renderPreview, type, value, showTypeLabel} = props
   const {t} = useTranslation()
 
   // Treat missing result as loading — EMPTY_STATE and deferred lag can yield
@@ -47,7 +84,6 @@ export function PreviewReferenceValue(props: {
           documentId={value._ref}
           actualType={value._strengthenOnPublish?.type}
           declaredTypes={type.to.map((toType) => toType.name)}
-          tone={tone}
         />
       )
     }
@@ -61,19 +97,21 @@ export function PreviewReferenceValue(props: {
       : value
 
     return (
-      <Flex alignItems="center">
-        <Box flexBasis="0%" flexGrow={1}>
+      <HStack align="center">
+        <div {...stylex.props(styles.grow)}>
           {renderPreview({
             layout,
             schemaType: refType,
             value: stub,
             skipVisibilityCheck: true,
           })}
-        </Box>
-        <Box>
-          <Inline gap={4}>{showTypeLabel && <Badge>{refType.title}</Badge>}</Inline>
-        </Box>
-      </Flex>
+        </div>
+        <div>
+          <HStack align="center" gap={5}>
+            {showTypeLabel && <Badge label={refType.title} />}
+          </HStack>
+        </div>
+      </HStack>
     )
   }
 
@@ -83,18 +121,18 @@ export function PreviewReferenceValue(props: {
   const insufficientPermissions = availability.reason === 'PERMISSION_DENIED'
   if (insufficientPermissions || notFound) {
     return (
-      <Inline gap={2}>
-        <Box padding={1}>
-          <Flex alignItems="center">
-            <Box flexBasis="0%" flexGrow={1} paddingY={2}>
-              <Text muted as="div" trim={true} tone={tone}>
+      <HStack align="center" gap={2}>
+        <div {...stylex.props(styles.padding1)}>
+          <HStack align="center">
+            <div {...stylex.props(styles.grow, styles.message)}>
+              <Text display="block" hasCapsize xstyle={mutedStyles.text}>
                 {t('inputs.reference.error.document-unavailable-title')}
               </Text>
-            </Box>
-          </Flex>
-        </Box>
+            </div>
+          </HStack>
+        </div>
         {insufficientPermissions || notFound ? (
-          <Box>
+          <div>
             <Tooltip
               portal
               content={
@@ -119,11 +157,15 @@ export function PreviewReferenceValue(props: {
                 )
               }
             >
-              <Icon icon={HelpCircleIcon} muted style={{margin: '-0.4375rem'}} />
+              <Icon
+                icon={HelpCircleIcon}
+                size="md"
+                xstyle={[iconSizeStyles.size2, mutedStyles.text, styles.icon]}
+              />
             </Tooltip>
-          </Box>
+          </div>
         ) : null}
-      </Inline>
+      </HStack>
     )
   }
 
@@ -139,7 +181,6 @@ export function PreviewReferenceValue(props: {
         // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
         actualType={refTypeName || '<unknown>'}
         declaredTypes={type.to.map((toType) => toType.name)}
-        tone={tone}
       />
     )
   }
@@ -159,20 +200,24 @@ export function PreviewReferenceValue(props: {
 function UnavailableMessage(props: {icon: ComponentType; children: ReactNode; title: ReactNode}) {
   const MessageIcon = props.icon
   return (
-    <Flex>
-      <Icon size={1} icon={MessageIcon} muted style={{margin: '-0.375rem'}} />
-      <Box flexBasis="0%" flexGrow={1} marginLeft={3}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+    <HStack>
+      <Icon
+        icon={MessageIcon}
+        size="md"
+        xstyle={[iconSizeStyles.size1, mutedStyles.text, styles.smallIcon]}
+      />
+      <div {...stylex.props(styles.messageText)}>
+        <Text display="block" type="supporting" weight="medium" hasCapsize>
           {props.title}
         </Text>
 
-        <Box marginTop={3}>
-          <Text as="p" muted size={1} trim={true}>
+        <div {...stylex.props(styles.messageBody)}>
+          <Text as="p" type="supporting" xstyle={mutedStyles.text} hasCapsize>
             {props.children}
           </Text>
-        </Box>
-      </Box>
-    </Flex>
+        </div>
+      </div>
+    </HStack>
   )
 }
 
@@ -180,32 +225,30 @@ function InvalidType({
   declaredTypes,
   documentId,
   actualType,
-  tone,
 }: {
   documentId: string
   actualType: string
   declaredTypes: string[]
-  tone?: TextProps['tone']
 }) {
   const {t} = useTranslation()
 
   return (
-    <Flex alignItems="center" justifyContent="flex-start">
-      <Box padding={1}>
-        <Flex alignItems="center">
-          <Box flexBasis="0%" flexGrow={1} paddingY={2}>
-            <Text muted as="div" trim={true} tone={tone}>
+    <HStack align="center" justify="start">
+      <div {...stylex.props(styles.padding1)}>
+        <HStack align="center">
+          <div {...stylex.props(styles.grow, styles.message)}>
+            <Text display="block" hasCapsize xstyle={mutedStyles.text}>
               {t('inputs.reference.error.invalid-type-title')}
             </Text>
-          </Box>
-        </Flex>
-      </Box>
-      <Box>
+          </div>
+        </HStack>
+      </div>
+      <div>
         <Tooltip
           portal
           content={
             <VStack gap={3}>
-              <Text size={1} as="div" trim={true}>
+              <Text display="block" type="supporting" hasCapsize>
                 <Translate
                   t={t}
                   i18nKey="inputs.reference.error.invalid-type-description"
@@ -217,12 +260,16 @@ function InvalidType({
             </VStack>
           }
         >
-          <Box padding={2}>
-            <Icon icon={HelpCircleIcon} muted style={{margin: '-0.4375rem'}} />
-          </Box>
+          <div {...stylex.props(styles.padding2)}>
+            <Icon
+              icon={HelpCircleIcon}
+              size="md"
+              xstyle={[iconSizeStyles.size2, mutedStyles.text, styles.icon]}
+            />
+          </div>
         </Tooltip>
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 }
 
