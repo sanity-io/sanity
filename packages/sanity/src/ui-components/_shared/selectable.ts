@@ -32,24 +32,33 @@ const styles = stylex.create({
 
 export const selectableStyle = styles.root
 
-/**
- * The custom properties `selectableStyle` reads, for a kind, a tone and whether the element is
- * selected. A selected element keeps its selected colours on hover and press.
- */
+export interface SelectableState {
+  /** A selected element keeps its selected colours on hover and press. */
+  selected?: boolean
+  /** A pressed element, such as a menu item whose menu is open, shows its pressed colours. */
+  pressed?: boolean
+  /** A disabled element keeps its disabled colours on hover and press. */
+  disabled?: boolean
+  /** Leaves the element without a background or border until it is hovered, pressed or selected. */
+  transparent?: boolean
+}
+
+/** The custom properties `selectableStyle` reads, for a kind, a tone and a state. */
 export function selectableVars(
   kind: SelectableKind,
   tone: StateTone,
-  selected = false,
+  {selected = false, pressed: isPressed = false, disabled = false, transparent = false}: SelectableState = {},
 ): CSSProperties {
   const base = `--sanity-color-${kind}-${themeTone(tone)}`
-  const resting = selected ? 'selected' : 'enabled'
-  const hovered = selected ? 'selected' : 'hovered'
-  const pressed = selected ? 'selected' : 'pressed'
+  const resting = disabled ? 'disabled' : selected ? 'selected' : isPressed ? 'pressed' : 'enabled'
+  const hovered = disabled ? 'disabled' : selected ? 'selected' : isPressed ? 'pressed' : 'hovered'
+  const pressed = disabled ? 'disabled' : selected ? 'selected' : 'pressed'
+  const flat = transparent && resting === 'enabled'
 
   return {
-    '--_sel-bg': `var(${base}-${resting}-bg)`,
+    '--_sel-bg': flat ? 'transparent' : `var(${base}-${resting}-bg)`,
     '--_sel-fg': `var(${base}-${resting}-fg)`,
-    '--_sel-border': `var(${base}-${resting}-border)`,
+    '--_sel-border': flat ? 'transparent' : `var(${base}-${resting}-border)`,
     '--_sel-icon': `var(${base}-${resting}-icon)`,
     '--_sel-hovered-bg': `var(${base}-${hovered}-bg)`,
     '--_sel-hovered-fg': `var(${base}-${hovered}-fg)`,

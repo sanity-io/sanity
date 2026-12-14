@@ -1,11 +1,9 @@
 import {usePopover} from '@astryxdesign/core/Popover'
 import * as stylex from '@stylexjs/stylex'
 import {
-  cloneElement,
   type CSSProperties,
   type HTMLProps,
   type ReactNode,
-  type Ref,
   type RefAttributes,
   useEffectEvent,
   useLayoutEffect,
@@ -16,6 +14,7 @@ import {
 import {type Placement, toAstryxPlacement} from '../_shared/placement'
 import {spacePx} from '../_shared/space'
 import {type StateTone, themeTone} from '../_shared/tones'
+import {withElementRef} from '../_shared/withElementRef'
 
 const styles = stylex.create({
   content: {
@@ -62,25 +61,6 @@ export type PopoverProps = {
   radius?: number | number[]
   shadow?: number | number[]
   __unstable_margins?: unknown
-}
-
-function setRef<T>(ref: Ref<T> | undefined, value: T | null) {
-  if (typeof ref === 'function') ref(value)
-  else if (ref) (ref as {current: T | null}).current = value
-}
-
-/** Clones `element` with a ref that reports to `onElement` and to the ref it already had. */
-function withElementRef(
-  element: React.JSX.Element,
-  onElement: (element: HTMLElement | null) => void,
-) {
-  const ownRef = (element.props as {ref?: Ref<HTMLElement>}).ref
-  return cloneElement(element as React.ReactElement<{ref?: Ref<HTMLElement>}>, {
-    ref: (node: HTMLElement | null) => {
-      onElement(node)
-      setRef(ownRef, node)
-    },
-  })
 }
 
 /**
@@ -184,7 +164,7 @@ export function Popover(
 
   return (
     <>
-      {children ? withElementRef(children, setChildElement) : null}
+      {children ? withElementRef(children, {}, setChildElement) : null}
       {renderPopover(body, {placement, alignment})}
     </>
   )
