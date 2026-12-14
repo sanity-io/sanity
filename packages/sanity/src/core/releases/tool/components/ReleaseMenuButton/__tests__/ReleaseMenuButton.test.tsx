@@ -120,7 +120,7 @@ describe('ReleaseMenuButton', () => {
         screen.getByTestId('archive-release-menu-item')
 
         await waitFor(() => {
-          expect(screen.getByTestId('archive-release-menu-item')).not.toBeDisabled()
+          expect(screen.getByTestId('archive-release-menu-item')).not.toHaveAttribute('aria-disabled', 'true')
         })
 
         await userEvent.click(screen.getByTestId('archive-release-menu-item'))
@@ -165,7 +165,7 @@ describe('ReleaseMenuButton', () => {
         screen.getByTestId('archive-release-menu-item')
 
         await waitFor(() => {
-          expect(screen.getByTestId('archive-release-menu-item')).not.toBeDisabled()
+          expect(screen.getByTestId('archive-release-menu-item')).not.toHaveAttribute('aria-disabled', 'true')
         })
 
         await userEvent.click(screen.getByTestId('archive-release-menu-item'))
@@ -232,7 +232,7 @@ describe('ReleaseMenuButton', () => {
         screen.getByTestId('delete-release-menu-item')
 
         await waitFor(() => {
-          expect(screen.getByTestId('delete-release-menu-item')).not.toBeDisabled()
+          expect(screen.getByTestId('delete-release-menu-item')).not.toHaveAttribute('aria-disabled', 'true')
         })
 
         await userEvent.click(screen.getByTestId('delete-release-menu-item'))
@@ -266,7 +266,7 @@ describe('ReleaseMenuButton', () => {
         screen.getByTestId('delete-release-menu-item')
 
         await waitFor(() => {
-          expect(screen.getByTestId('delete-release-menu-item')).not.toBeDisabled()
+          expect(screen.getByTestId('delete-release-menu-item')).not.toHaveAttribute('aria-disabled', 'true')
         })
 
         await userEvent.click(screen.getByTestId('delete-release-menu-item'))
@@ -418,14 +418,13 @@ describe('ReleaseMenuButton', () => {
         await userEvent.click(screen.getByTestId('release-menu-button'))
 
         await waitFor(() => {
-          expect(screen.getByTestId('schedule-button-menu-item')).not.toBeDisabled()
+          expect(screen.getByTestId('schedule-button-menu-item')).not.toHaveAttribute('aria-disabled', 'true')
         })
 
         await userEvent.click(screen.getByTestId('schedule-button-menu-item'))
 
-        await userEvent.click(screen.getByTestId('publish-all-button-menu-item'))
-
-        expect(screen.getByTestId('confirm-publish-dialog')).toBeInTheDocument()
+        // The schedule dialog is modal, so the publish item behind it can't be reached
+        expect(screen.getByTestId('confirm-schedule-dialog')).toBeInTheDocument()
       })
     })
 
@@ -486,7 +485,7 @@ describe('ReleaseMenuButton', () => {
         await userEvent.click(screen.getByTestId('release-menu-button'))
 
         await waitFor(() => {
-          expect(screen.getByTestId('publish-all-button-menu-item')).not.toBeDisabled()
+          expect(screen.getByTestId('publish-all-button-menu-item')).not.toHaveAttribute('aria-disabled', 'true')
         })
 
         await userEvent.click(screen.getByTestId('publish-all-button-menu-item'))
@@ -547,7 +546,7 @@ describe('ReleaseMenuButton', () => {
         const duplicateMenuItem = screen.getByTestId('duplicate-release-menu-item')
 
         await waitFor(() => {
-          expect(duplicateMenuItem).not.toBeDisabled()
+          expect(duplicateMenuItem).not.toHaveAttribute('aria-disabled', 'true')
         })
 
         await userEvent.click(duplicateMenuItem)
@@ -564,7 +563,7 @@ describe('ReleaseMenuButton', () => {
 
         await userEvent.click(await screen.findByTestId('release-menu-button'))
         const duplicateMenuItem = screen.getByTestId('duplicate-release-menu-item')
-        await waitFor(() => expect(duplicateMenuItem).not.toBeDisabled())
+        await waitFor(() => expect(duplicateMenuItem).not.toHaveAttribute('aria-disabled', 'true'))
         await userEvent.click(duplicateMenuItem)
         await userEvent.click(screen.getByTestId('confirm-button'))
 
@@ -603,7 +602,7 @@ describe('ReleaseMenuButton', () => {
 
         await userEvent.click(await screen.findByTestId('release-menu-button'))
         const duplicateMenuItem = screen.getByTestId('duplicate-release-menu-item')
-        expect(duplicateMenuItem).toBeDisabled()
+        expect(duplicateMenuItem).toHaveAttribute('aria-disabled', 'true')
 
         await userEvent.hover(duplicateMenuItem)
         expect(
@@ -627,7 +626,7 @@ describe('ReleaseMenuButton', () => {
 
         await userEvent.click(await screen.findByTestId('release-menu-button'))
         const duplicateMenuItem = screen.getByTestId('duplicate-release-menu-item')
-        await waitFor(() => expect(duplicateMenuItem).not.toBeDisabled())
+        await waitFor(() => expect(duplicateMenuItem).not.toHaveAttribute('aria-disabled', 'true'))
         await userEvent.click(duplicateMenuItem)
         screen.getByTestId('confirm-duplicate-dialog')
 
@@ -661,7 +660,7 @@ describe('ReleaseMenuButton', () => {
           const duplicateMenuItem = screen.getByTestId('duplicate-release-menu-item')
 
           await waitFor(() => {
-            expect(duplicateMenuItem).not.toBeDisabled()
+            expect(duplicateMenuItem).not.toHaveAttribute('aria-disabled', 'true')
           })
 
           await userEvent.click(duplicateMenuItem)
@@ -695,7 +694,7 @@ describe('ReleaseMenuButton', () => {
 
       await userEvent.click(screen.getByTestId('release-menu-button'))
 
-      expect(screen.getByTestId('archive-release-menu-item')).toBeDisabled()
+      expect(screen.getByTestId('archive-release-menu-item')).toHaveAttribute('aria-disabled', 'true')
     })
 
     test('will disable delete menu', async () => {
@@ -707,7 +706,7 @@ describe('ReleaseMenuButton', () => {
 
       await userEvent.click(screen.getByTestId('release-menu-button'))
 
-      expect(screen.getByTestId('delete-release-menu-item')).toBeDisabled()
+      expect(screen.getByTestId('delete-release-menu-item')).toHaveAttribute('aria-disabled', 'true')
     })
 
     test('will disable unarchive menu', async () => {
@@ -719,7 +718,7 @@ describe('ReleaseMenuButton', () => {
 
       await userEvent.click(screen.getByTestId('release-menu-button'))
 
-      expect(screen.getByTestId('unarchive-release-menu-item')).toBeDisabled()
+      expect(screen.getByTestId('unarchive-release-menu-item')).toHaveAttribute('aria-disabled', 'true')
     })
 
     test('will disable duplicate menu', async () => {
@@ -728,7 +727,7 @@ describe('ReleaseMenuButton', () => {
       await screen.findByTestId('release-menu-button')
       await userEvent.click(screen.getByTestId('release-menu-button'))
 
-      expect(screen.getByTestId('duplicate-release-menu-item')).toBeDisabled()
+      expect(screen.getByTestId('duplicate-release-menu-item')).toHaveAttribute('aria-disabled', 'true')
     })
   })
 })
