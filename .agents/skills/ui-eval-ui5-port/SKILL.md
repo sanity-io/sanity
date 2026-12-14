@@ -121,6 +121,8 @@ that package; never import `sanity` source paths from another package.
 - A v4 `Card` with `onClick`/`role="button"` is interactive: use `SelectableCard`, not `Box`.
 - The studio `Popover`/`Tooltip` wrappers unmount their content while closed: tests open them first.
 - The v5 Toaster's live region repeats toast text: use `getAllByText(...)[0]` or scope the query.
+- ui5 `Menu.Button` always renders `role="menuitem"` (no `menuitemradio`); selection is `aria-checked`. Don't override the role: the wrappers' arrow-key navigation depends on it.
+- v5 `Box` has no `tone="inherit"`: omit `tone`.
 
 ## Colours, spacing and type in `.css.ts`
 
@@ -145,7 +147,7 @@ that package; never import `sanity` source paths from another package.
 Run only on your own VM, one at a time:
 
 ```bash
-rg -n "from '(styled-components|@sanity/ui(/[a-z-]+)?)'" <your dirs>      # must be empty
+rg -n "(from |import\()'(styled-components|@sanity/ui(/[a-z-]+)?)'" <your dirs>   # must be empty (catches vi.mock dynamic imports too)
 pnpm css:types                                   # once, so .module.css typings exist
 pnpm exec oxlint --disable-nested-config --quiet packages/<package>   # lint + types (AGENTS.md); filter output to your dirs
 pnpm vitest run --project=sanity <your dirs>     # after a build, see AGENTS.md
