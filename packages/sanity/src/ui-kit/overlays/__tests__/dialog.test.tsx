@@ -47,6 +47,29 @@ describe('Dialog', () => {
     expect(screen.getByRole('dialog')).toBeTruthy()
   })
 
+  test('leaves an aria-hidden the page sets next to it while it is open', async () => {
+    // A sibling of the dialog's portal, which is the set Base UI marks
+    const decorative = document.createElement('span')
+    document.body.append(decorative)
+    try {
+      render(
+        <Dialog header="Title" id="dialog">
+          <button type="button">inside</button>
+        </Dialog>,
+      )
+      // oxlint-disable-next-line testing-library/no-unnecessary-act -- lets the observer see what Base UI marks
+      await act(async () => {})
+      expect(decorative).not.toHaveAttribute('aria-hidden')
+
+      await act(async () => {
+        decorative.setAttribute('aria-hidden', 'true')
+      })
+      expect(decorative).toHaveAttribute('aria-hidden', 'true')
+    } finally {
+      decorative.remove()
+    }
+  })
+
   test('puts the page behind it back in the tree when a dialog opens above another', async () => {
     render(
       <>
