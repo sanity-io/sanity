@@ -62,7 +62,7 @@ const styles = stylex.create({
     'outline': 0,
     'display': 'block',
     'padding': 0,
-    'background': 'transparent',
+    'backgroundColor': 'transparent',
     'opacity': 0,
     'position': 'absolute',
     'height': '100%',
@@ -80,8 +80,8 @@ const styles = stylex.create({
   },
   buttonHoverEffect: {
     opacity: {
-      'default': null,
-      '@media (hover: hover)': {'default': null, ':hover': 0.2},
+      'default': 0,
+      '@media (hover: hover)': {'default': 0, ':hover': 0.2},
     },
   },
 })
