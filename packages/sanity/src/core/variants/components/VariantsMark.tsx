@@ -41,3 +41,30 @@ export function VariantsMark(props: ComponentProps<'svg'>) {
     </svg>
   )
 }
+
+/**
+ * One variant's rhombus as an icon component, at the size `VariantMark` draws in rows: the same
+ * `@sanity/icons` path in the standard 25-unit box, scaled down about its centre, so it sits in a
+ * menu's icon column like any icon while matching the variant marks on list rows.
+ *
+ * @internal
+ */
+export function VariantRowIcon(props: ComponentProps<'svg'>) {
+  return (
+    <svg
+      data-sanity-icon="variant-row"
+      fill="none"
+      height="1em"
+      viewBox="0 0 25 25"
+      width="1em"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <path
+        d={RHOMBUS_PATH}
+        fill="currentColor"
+        transform="translate(12.5 12.5) scale(0.72) translate(-12.5 -12.5)"
+      />
+    </svg>
+  )
+}

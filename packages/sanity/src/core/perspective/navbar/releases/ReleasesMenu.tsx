@@ -1,7 +1,6 @@
 import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {RhombusFilledIcon} from '@sanity/icons/RhombusFilled'
 import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
@@ -23,7 +22,7 @@ import {isReleaseDocument} from '../../../releases/store/types'
 import {useActiveReleases} from '../../../releases/store/useActiveReleases'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {VariantMark} from '../../../variants/components/VariantMark'
-import {VariantsMark} from '../../../variants/components/VariantsMark'
+import {VariantRowIcon, VariantsMark} from '../../../variants/components/VariantsMark'
 import {isVariantId} from '../../../variants/types'
 import {DEFAULT_VARIANT_TYPE_KEY} from '../../../variants/util/variantType'
 import {oversizedButtonStyle} from '../../styles'
@@ -282,7 +281,7 @@ export function ReleasesMenu({
   // Each dimension keeps one mark on its row and on its full list's back row, so the two read as
   // one place: the variant mark, and the calendar the release links in the footer use
   // Marks as icon components, so they sit in the menu's icon column like every other icon
-  const variantMark = RhombusFilledIcon
+  const variantMark = VariantRowIcon
   // A picked release shows its own type icon, as a picked variant shows its rhombus; with none
   // picked, an empty ring says nothing is applied
   const releaseMark = isReleaseDocument(selectedPerspective) ? (
