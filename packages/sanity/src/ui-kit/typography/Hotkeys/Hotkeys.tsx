@@ -1,9 +1,8 @@
 import {clsx} from 'clsx'
 import {type ComponentPropsWithRef} from 'react'
 
-import {gapDefs, type Radius, type Responsive, type Space} from '../../props'
+import {gapDefs, type Radius, type Responsive, type Space, resolveProps} from '../../props'
 import {KBD} from '../KBD/KBD'
-import {resolveKitProps} from '../resolveKitProps'
 import {type TextSize} from '../types'
 import {defaultGap, hotkeys} from './Hotkeys.css'
 
@@ -27,7 +26,7 @@ export interface HotkeysProps extends Omit<ComponentPropsWithRef<'kbd'>, 'childr
 export function Hotkeys({fontSize, gap, keys, padding, radius, className, ...props}: HotkeysProps) {
   if (!keys || keys.length === 0) return null
 
-  const resolved = resolveKitProps({gap}, defs)
+  const resolved = resolveProps({gap}, defs)
 
   return (
     <kbd

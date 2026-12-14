@@ -20,7 +20,7 @@ import {
   TextSkeleton,
   VisuallyHidden,
 } from '..'
-import {Schemes} from '../../typography/__tests__/Schemes'
+import {KitSchemes} from '../../theme/__tests__/KitStory'
 import {Link} from '../../typography/Link/Link'
 import {Text} from '../../typography/Text/Text'
 
@@ -71,7 +71,7 @@ type Story = StoryObj<typeof meta>
 
 export const Icons: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         <div style={row}>
           {ICON_SIZES.map((size) => (
@@ -95,13 +95,13 @@ export const Icons: Story = {
           <Icon icon={AddIcon} size={2} trim style={{outline: '1px dashed magenta'}} />
         </div>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const Badges: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         <div style={row}>
           {BADGE_TONES.map((tone) => (
@@ -124,13 +124,13 @@ export const Badges: Story = {
           </Badge>
         </div>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const Avatars: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         <div style={row}>
           {AVATAR_COLORS.map((color) => (
@@ -170,13 +170,13 @@ export const Avatars: Story = {
           <AvatarCounter count={12} size={3} />
         </div>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const Skeletons: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={{...column, justifyItems: 'stretch', width: 280}}>
         <Skeleton animated radius={3} style={{height: 48}} />
         <Skeleton radius={3} style={{height: 24}} />
@@ -187,13 +187,13 @@ export const Skeletons: Story = {
         <HeadingSkeleton animated radius={1} size={3} />
         <CodeSkeleton animated radius={1} size={2} />
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const BreadcrumbsAndVisuallyHidden: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         <Breadcrumbs>
           <Text size={1}>
@@ -234,6 +234,6 @@ export const BreadcrumbsAndVisuallyHidden: Story = {
           <VisuallyHidden>Only a screen reader reads this.</VisuallyHidden>
         </Text>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }

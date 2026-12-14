@@ -20,26 +20,36 @@ come only from the shared Sanity theme (`@repo/eval-sanity-theme`, wired as the 
    https://base-ui.com/llms.txt plus each Base UI component page before using it.
 2. **Tokens, never raw values.** Use theme tokens in `css()`: `'{spacing.2}'`, `'{radii.2}'`,
    `'{colors.surface.default.bg}'`, `'{colors.solid.primary.enabled.bg}'`, `'{fonts.sans}'`,
-   `'{fontSizes.text.1}'`, `'{shadows.elevation.2}'`, `'{zIndex.popover}'`. The full list is in
-   `packages/sanity/styled-system/tokens/index.js` (or the Panda MCP `get_tokens` /
-   `get_semantic_tokens`, cwd `packages/sanity`). Never invent a token name, never hard-code a
-   colour. `hash: true` hashes the CSS variable names too, so never write `var(--sanity-…)` by
+   `'{fontSizes.text.1}'`, `'{shadows.elevation.2}'`, `'{zIndex.popover}'`. The names and values
+   are in `@repo/eval-sanity-theme/generated/panda/preset.ts` and
+   `@repo/eval-sanity-theme/generated/resolved.json` (or the Panda MCP `get_tokens` /
+   `get_semantic_tokens`, cwd `packages/sanity`). Do not read them from
+   `packages/sanity/styled-system/tokens/index.js`: under `hash: true` it holds empty values for
+   the semantic colours and shadows, and hashed `var()`s for the spacing. Never invent a token
+   name, never hard-code a colour. `hash: true` hashes the CSS variable names too, so never write `var(--sanity-…)` by
    hand: reference tokens through `{…}` or `token()` from `#styled-system/tokens`.
 3. **`panda.config.ts` is frozen** except for theme tokens. No `staticCss`, no config recipes, no
    new conditions. Responsive values use literal `@media screen and (min-width: …px)` keys.
+   A nested selector key must start or end with `&` (`'& > span'`, `'[data-open] &'`): a key
+   Panda cannot place relative to the class is dropped with a warning.
 4. **No Panda runtime.** Every `css()`/`cva()`/`sva()` call must be statically resolvable (the
    build warns otherwise). Prop-driven variants are objects of literal `css()` calls (see
    `props/`), or custom properties set inline and read by one static class.
 5. **Contexts live in `src/_singletons`** (lint rule). Put each kit context in
-   `src/_singletons/context/<Name>Context.ts` like the existing ones, add it to
-   `src/_exports/_singletons.ts`, and import it from `'sanity/_singletons'` as the existing code
-   does. Then regenerate the exports snapshot:
-   `pnpm vitest run --project=sanity packages/sanity/test/exports.test.ts -u`.
+   `src/_singletons/context/Kit<Name>Context.ts` (every kit context is named `Kit*`), add it to
+   `src/_exports/_singletons.ts`, and import it from `'sanity/_singletons'`, never relatively.
+   `ui-kit/index.ts` keeps its single `oxc/no-barrel-file` line disable for that reason. Then
+   build the workspace dependencies (`pnpm --filter "sanity^..." run build`) and regenerate the
+   exports snapshot: `node_modules/.bin/vitest run --project=sanity packages/sanity/test/exports.test.ts -u`.
+   The test fails to load without those dependencies built.
 6. React 19: `ref` is a prop, no `forwardRef`, no `displayName`, no `useContext` (use `use()`).
 7. `className` and `style` always merge, never clobber. Every component renders a `data-ui`
    attribute with its v4/v5 name (`data-ui="Card"`) because existing `.css.ts` selectors and tests
    key on it.
 8. Do not weaken the linter, do not edit `.oxlintrc.json`.
+9. **Call binaries as `node_modules/.bin/<bin>`** (`oxlint`, `oxfmt`, `vitest`, `tsc`, `panda`).
+   `pnpm exec` and `pnpm vitest` run an install first, which rewrites `pnpm-workspace.yaml`:
+   `git checkout pnpm-workspace.yaml` after any `pnpm` command.
 
 ## API: drop-in for the call sites
 
@@ -52,6 +62,16 @@ import change. Measured prop usage across the repo decides the shape:
 | `Card`, `Stack`, `Inline`, `Badge`, `Button`, `TextInput`, `TextArea`, `Select`, `Checkbox`, `Switch`, `Radio`, `Label`, `Avatar`, `AvatarStack`, `AvatarCounter`, `Skeleton`, `TextSkeleton`, `KBD`, `Hotkeys`, `Breadcrumbs`, `Popover`, `Tooltip`, `TooltipDelayGroupProvider`, `Dialog`, `DialogProvider`, `Menu`, `MenuItem`, `MenuDivider`, `MenuGroup`, `MenuButton`, `Tab`, `TabList`, `TabPanel`, `Autocomplete`, `Layer`, `LayerProvider`, `Portal`, `PortalProvider`, `BoundaryElementProvider`, `ErrorBoundary`, `useToast`, `ToastProvider` | `@sanity/ui` v4, as used in the repo | `Button` also accepts v5's `iconStart`/`iconEnd`. Responsive arrays and the 0–9 space scale everywhere                                                                                                                                                          |
 | `useClickOutsideEvent`, `useGlobalKeyDown`, `useMediaIndex`, `useElementSize`, `usePrefersDark`, `usePrefersReducedMotion`, `useLayer`, `usePortal`, `useBoundaryElement`, `focusFirstDescendant`, `focusLastDescendant`, `isHTMLElement`, `rem`                                                                                                                                                                                                                                                                                                         | `@sanity/ui` v4                      | Plain TypeScript                                                                                                                                                                                                                                                |
 | `KitProvider`, `useKitTheme`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | new                                  | Replaces `ThemeProvider`/`useTheme_v2`/`studioTheme`/`buildTheme` for the studio: sets `data-scheme` and `color-scheme`, the root `--card-*` variables, and gives JS a mirror of the numeric scales (space, radius, media, container, font sizes, avatar sizes) |
+
+### Porting notes
+
+- A port of v4 `<Text>` adds `trim` and `as="div"`: v4's `Text` is a trimmed block, the kit's follows
+  ui5's, an untrimmed `span`.
+- A port of a ui5 `Button` passes `padding` and `density` (or `level`) explicitly. The kit `Button`
+  guesses v4 or ui5 spacing from which props are present (padding 3 for v4, 2 for ui5), and a call
+  that passes none of the ui5 props gets v4's.
+- Stories and tests render under `KitProvider` (`theme/__tests__/KitStory.tsx` has the light and
+  dark surfaces, with a `LayerProvider` and a portal element inside the provider).
 
 Where Studio's own wrappers exist (`src/ui-components`: `Button`, `Dialog`, `MenuItem`, `Popover`,
 `Tooltip`, `Tab`, `MenuButton`, `MenuGroup`, …), they keep their API and are reimplemented on the
@@ -82,9 +102,24 @@ disabled from `colors.selectable.*` / `colors.solid|ghost|bleed.*`.
 ## Layering
 
 `Layer`/`LayerProvider`/`useLayer` keep v4's z-offset stacking (`zOffset`, `isTopLayer` for
-Escape handling). Base UI popups render into the element from `usePortal()` (`PortalProvider`),
-falling back to `document.body`, and take their z-index from the layer context, so popovers inside
-dialogs stack above the dialog.
+Escape handling). `useLayer()` throws without a `LayerProvider`, as v4's does: the studio mounts one
+at its root, and so must a story or a test that renders a bare `Menu`. Base UI popups render into
+the element from `usePortal()` (`PortalProvider`), falling back to `document.body`, inside a
+`LayerProvider` of their own (`zOffset` 400 for a popover or a menu, 600 for a dialog, 200 for a
+tooltip). So a menu in a dialog stacks above the dialog, a submenu above its menu, and Escape
+and outside presses only reach the layer that is on top (`isTopLayer`).
+
+Popups that do not trap focus (popover, menu, autocomplete) are anchored to a plain element, with no
+Base UI trigger. The focus guards Base UI renders for them would leave dead Tab stops, so
+`layer/Portal.css.ts` (`popupPortal`) and `KitProvider` hide them. A modal `Dialog` keeps its guards.
+
+Fonts: the Inter and IBM Plex Mono `@font-face` rules and their woff2 files are part of the built
+package (`lib/fonts.css`, `lib/fonts/`, emitted by `bundledFonts()` in `tsdown.config.ts` and
+imported by `lib/index.js`). The source entry imports `@repo/eval-sanity-theme/css/fonts.css`.
+
+Labels: the kit's own accessible names (`Close dialog`, `Clear`, `Open`, `Loading...`) are studio
+locale keys (`ui-kit.*` in the `studio` namespace), with the English text as the default value so
+that a component renders in a test without a `LocaleProvider`.
 
 ## Props engine (`props/`)
 

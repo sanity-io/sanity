@@ -1,7 +1,10 @@
 import {clsx} from 'clsx'
-import {type HTMLProps, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {MenuContext, type MenuContextValue} from 'sanity/_singletons'
+import {type HTMLProps, useCallback, useEffect, useMemo, useRef} from 'react'
+import {KitMenuContext, type MenuContextValue} from 'sanity/_singletons'
 
+import {useClickOutsideEvent} from '../hooks/useClickOutsideEvent'
+import {useGlobalKeyDown} from '../hooks/useGlobalKeyDown'
+import {useLayer} from '../layer/useLayer'
 import {
   gapDefs,
   paddingDefs,
@@ -10,11 +13,9 @@ import {
   type Responsive,
   type Space,
 } from '../props'
-import {useLayer} from './layerContract'
 import {menu as menuStyle, menuStack} from './Menu.css'
-import {isTopMenu, pushMenu} from './menuStack'
 import {useMenuController} from './useMenuController'
-import {propsClassName, setRef, useClickOutside, useGlobalKeyDown} from './utils'
+import {propsClassName, setRef} from './utils'
 
 /** @public */
 export interface MenuOwnProps extends PaddingProps {
@@ -72,9 +73,6 @@ export function Menu(props: MenuProps) {
 
   const rootElementRef = useRef<HTMLDivElement | null>(null)
   const {isTopLayer} = useLayer()
-  const [menuId] = useState(() => Symbol('menu'))
-
-  useEffect(() => pushMenu(menuId), [menuId])
 
   const {
     activeElement,
@@ -105,24 +103,13 @@ export function Menu(props: MenuProps) {
     onItemSelect?.(activeIndex)
   }, [activeIndex, onItemSelect])
 
-  useClickOutside(
-    isTopLayer && onClickOutside
-      ? (event) => {
-          if (isTopMenu(menuId)) onClickOutside(event)
-        }
-      : undefined,
-    () => [rootElementRef.current],
-  )
+  useClickOutsideEvent(isTopLayer && onClickOutside, () => [rootElementRef.current])
 
-  useGlobalKeyDown(
-    isTopLayer
-      ? (event) => {
-          if (event.key !== 'Escape' || !isTopMenu(menuId)) return
-          event.stopPropagation()
-          onEscape?.()
-        }
-      : undefined,
-  )
+  useGlobalKeyDown((event) => {
+    if (!isTopLayer || event.key !== 'Escape') return
+    event.stopPropagation()
+    onEscape?.()
+  })
 
   const value = useMemo<MenuContextValue>(
     () => ({
@@ -165,7 +152,7 @@ export function Menu(props: MenuProps) {
   const gapClassName = propsClassName({gap}, gapDefs)
 
   return (
-    <MenuContext value={value}>
+    <KitMenuContext value={value}>
       <div
         data-ui="Menu"
         {...rest}
@@ -178,6 +165,6 @@ export function Menu(props: MenuProps) {
       >
         <div className={clsx(menuStack, gapClassName)}>{children}</div>
       </div>
-    </MenuContext>
+    </KitMenuContext>
   )
 }

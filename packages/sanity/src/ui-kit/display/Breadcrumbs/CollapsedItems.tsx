@@ -1,9 +1,11 @@
-import {Popover} from '@base-ui/react/popover'
 import {clsx} from 'clsx'
-import {type CSSProperties, type ReactElement} from 'react'
+import {type CSSProperties, type ReactElement, useState} from 'react'
 
-import {Text} from '../../typography/Text/Text'
-import {expand, hiddenItems, item, popup, positioner} from './Breadcrumbs.css'
+import {Button} from '../../controls/button/Button'
+import {useClickOutsideEvent} from '../../hooks/useClickOutsideEvent'
+import {useGlobalKeyDown} from '../../hooks/useGlobalKeyDown'
+import {Popover} from '../../overlays/popover/Popover'
+import {expand, hiddenItems, item} from './Breadcrumbs.css'
 
 interface CollapsedItemsProps {
   /** The class and inline style of the list, which carry the `gap` of the breadcrumbs */
@@ -16,7 +18,7 @@ interface CollapsedItemsProps {
 
 /**
  * The button that stands in for the collapsed items of `Breadcrumbs`, and the popover that lists
- * them. Loaded on demand, so Base UI's popover stays out of the chunks that render before it.
+ * them. Loaded on demand, so the popover stays out of the chunks that render before it.
  */
 export default function CollapsedItems({
   className,
@@ -25,26 +27,42 @@ export default function CollapsedItems({
   open,
   style,
 }: CollapsedItemsProps) {
+  const [buttonElement, setButtonElement] = useState<HTMLButtonElement | null>(null)
+  const [popoverElement, setPopoverElement] = useState<HTMLDivElement | null>(null)
+
+  useClickOutsideEvent(open && (() => onOpenChange(false)), () => [buttonElement, popoverElement])
+  useGlobalKeyDown((event) => {
+    if (open && event.key === 'Escape') onOpenChange(false)
+  })
+
   return (
-    <Popover.Root open={open} onOpenChange={onOpenChange}>
-      <Popover.Trigger className={expand} data-ui="BreadcrumbsExpand">
-        <Text as="span" size={1} trim>
-          …
-        </Text>
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Positioner className={positioner} side="top" sideOffset={4}>
-          <Popover.Popup className={popup} data-ui="BreadcrumbsPopup">
-            <ol className={clsx(hiddenItems, className)} style={style}>
-              {items.map((hiddenItem, index) => (
-                <li key={index} className={item}>
-                  {hiddenItem}
-                </li>
-              ))}
-            </ol>
-          </Popover.Popup>
-        </Popover.Positioner>
-      </Popover.Portal>
-    </Popover.Root>
+    <Popover
+      content={
+        <ol className={clsx(hiddenItems, className)} style={style}>
+          {items.map((hiddenItem, index) => (
+            <li key={index} className={item}>
+              {hiddenItem}
+            </li>
+          ))}
+        </ol>
+      }
+      data-ui="BreadcrumbsPopup"
+      open={open}
+      placement="top"
+      ref={setPopoverElement}
+      shadow={2}
+    >
+      <Button
+        className={expand}
+        data-ui="BreadcrumbsExpand"
+        fontSize={1}
+        mode="bleed"
+        onClick={() => onOpenChange(!open)}
+        padding={1}
+        ref={setButtonElement}
+        selected={open}
+        text="…"
+      />
+    </Popover>
   )
 }

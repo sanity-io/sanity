@@ -4,7 +4,8 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {useState} from 'react'
 
-import {Row, withScheme} from '../../menu/__tests__/storyHelpers'
+import {Row} from '../../menu/__tests__/storyHelpers'
+import {withKitScheme} from '../../theme/__tests__/KitStory'
 import {Tab} from '../Tab'
 import {TabList} from '../TabList'
 import {TabPanel} from '../TabPanel'
@@ -77,21 +78,21 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Light: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   render: () => <TabsExample />,
 }
 
 export const Dark: Story = {
-  decorators: [withScheme('dark')],
+  decorators: [withKitScheme('dark')],
   render: () => <TabsExample />,
 }
 
 export const TonesLight: Story = {
-  decorators: [withScheme('light')],
+  decorators: [withKitScheme('light')],
   render: () => <Tones />,
 }
 
 export const TonesDark: Story = {
-  decorators: [withScheme('dark')],
+  decorators: [withKitScheme('dark')],
   render: () => <Tones />,
 }

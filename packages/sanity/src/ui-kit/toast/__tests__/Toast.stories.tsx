@@ -2,7 +2,8 @@ import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {useEffect} from 'react'
 
 import {type ToastParams, ToastProvider, useToast} from '..'
-import {buttons, canvas} from './ToastStory.css'
+import {KitSurface} from '../../theme/__tests__/KitStory'
+import {buttons} from './ToastStory.css'
 
 const ALL_STATUSES: ToastParams[] = [
   {
@@ -93,12 +94,12 @@ function PushButtons() {
 
 function Showcase(props: {scheme: 'light' | 'dark'; toasts: ToastParams[]}) {
   return (
-    <div className={canvas} data-scheme={props.scheme} style={{colorScheme: props.scheme}}>
+    <KitSurface minHeight={600} scheme={props.scheme}>
       <ToastProvider paddingY={7}>
         The toasts are pinned to the bottom right of the window.
         <PushToasts toasts={props.toasts} />
       </ToastProvider>
-    </div>
+    </KitSurface>
   )
 }
 
@@ -137,10 +138,10 @@ export const CountingDown: Story = {
 /** Push toasts yourself: the default duration is 5 seconds, and pushing an `id` again updates its toast. */
 export const Playground: Story = {
   render: () => (
-    <div className={canvas} data-scheme="light" style={{colorScheme: 'light'}}>
+    <KitSurface minHeight={600} scheme="light">
       <ToastProvider paddingY={7}>
         <PushButtons />
       </ToastProvider>
-    </div>
+    </KitSurface>
   ),
 }

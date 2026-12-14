@@ -1,9 +1,11 @@
-import {render, screen} from '@testing-library/react'
+import {act, render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type Ref, useRef} from 'react'
 import {describe, expect, test, vi} from 'vitest'
 
 import {Dialog, DialogProvider, Popover} from '..'
+import {FallbackLocaleProvider} from '../../../core/i18n/components/LocaleProvider'
+import {getFallbackI18nInstance} from '../../../core/i18n/fallback'
 import {LayerProvider} from '../../layer'
 
 describe('Dialog', () => {
@@ -37,6 +39,23 @@ describe('Dialog', () => {
 
     rerender(<Dialog __unstable_hideCloseButton header="Title" id="dialog" onClose={() => {}} />)
     expect(screen.queryByRole('button', {name: 'Close dialog'})).toBeNull()
+  })
+
+  test('labels the close button from the studio locale when there is one', async () => {
+    const i18next = getFallbackI18nInstance()
+    await i18next.loadNamespaces('studio')
+    i18next.addResource('en-US', 'studio', 'ui-kit.dialog.close-button.aria-label', 'Dismiss')
+
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the translations suspend until the namespace is ready
+    await act(async () => {
+      render(
+        <FallbackLocaleProvider>
+          <Dialog header="Title" id="dialog" onClose={() => {}} />
+        </FallbackLocaleProvider>,
+      )
+    })
+
+    expect(screen.getByRole('button', {name: 'Dismiss'})).toBeTruthy()
   })
 
   test('calls onClose from the close button', async () => {

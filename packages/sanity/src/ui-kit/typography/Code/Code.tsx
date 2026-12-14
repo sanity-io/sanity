@@ -1,9 +1,8 @@
 import {clsx} from 'clsx'
 import {type ComponentPropsWithRef, lazy, Suspense} from 'react'
 
-import {marginDefs, type MarginProps, type Responsive} from '../../props'
+import {marginDefs, type MarginProps, type Responsive, resolveProps} from '../../props'
 import {codeSize} from '../fontSize.css'
-import {resolveKitProps} from '../resolveKitProps'
 import {type CodeSize, type FontWeight} from '../types'
 import {
   codeBase,
@@ -48,7 +47,7 @@ export function Code({
   weight = 'regular',
   ...props
 }: CodeProps) {
-  const {className, rest, style} = resolveKitProps({...props, size}, defs)
+  const {className, rest, style} = resolveProps({...props, size}, defs)
   const Component = inline ? 'span' : 'pre'
 
   return (

@@ -2807,6 +2807,16 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'tree-editing-dialog.sidebar.action.expand': 'Expand',
   /** Label to open the sidebar */
   'tree-editing-dialog.sidebar.action.open': 'Open sidebar',
+  /** Accessible label of the button that clears the value of an autocomplete */
+  'ui-kit.autocomplete.clear-button.aria-label': 'Clear',
+  /** Accessible label of the button that opens the results of an autocomplete */
+  'ui-kit.autocomplete.open-button.aria-label': 'Open',
+  /** Accessible label of the button that closes a dialog */
+  'ui-kit.dialog.close-button.aria-label': 'Close dialog',
+  /** Accessible label of a spinner that has no label of its own */
+  'ui-kit.spinner.aria-label': 'Loading...',
+  /** Accessible label of the button that clears a text input */
+  'ui-kit.text-input.clear-button.aria-label': 'Clear',
   /** Label for action to claim a project created through unauthenticated provisioning */
   'user-menu.action.claim-project': 'Claim this project',
   /** Label for the button showed after trial ended */

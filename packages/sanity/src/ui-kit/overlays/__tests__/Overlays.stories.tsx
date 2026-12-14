@@ -2,7 +2,7 @@ import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {userEvent, within} from 'storybook/test'
 
 import {Dialog, Popover, Tooltip, TooltipDelayGroupProvider} from '..'
-import {StoryFrame} from './StoryFrame'
+import {KitSurface} from '../../theme/__tests__/KitStory'
 import {content, muted, row, trigger} from './StoryFrame.css'
 
 /**
@@ -29,7 +29,7 @@ function PopoverContent() {
 
 function OpenPopover(props: {scheme: 'light' | 'dark'; arrow?: boolean}) {
   return (
-    <StoryFrame scheme={props.scheme}>
+    <KitSurface minHeight={520} scheme={props.scheme}>
       <div className={row} style={{minHeight: 260, justifyContent: 'center'}}>
         <Popover arrow={props.arrow} content={<PopoverContent />} open placement="bottom" portal>
           <button className={trigger} type="button">
@@ -37,7 +37,7 @@ function OpenPopover(props: {scheme: 'light' | 'dark'; arrow?: boolean}) {
           </button>
         </Popover>
       </div>
-    </StoryFrame>
+    </KitSurface>
   )
 }
 
@@ -47,7 +47,7 @@ export const PopoverWithArrow: Story = {render: () => <OpenPopover arrow scheme=
 
 function PlacementGrid(props: {scheme: 'light' | 'dark'}) {
   return (
-    <StoryFrame scheme={props.scheme}>
+    <KitSurface minHeight={520} scheme={props.scheme}>
       <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 96, padding: 96}}>
         {(['top', 'right', 'bottom', 'left'] as const).map((placement) => (
           <div key={placement} style={{display: 'flex', justifyContent: 'center'}}>
@@ -65,7 +65,7 @@ function PlacementGrid(props: {scheme: 'light' | 'dark'}) {
           </div>
         ))}
       </div>
-    </StoryFrame>
+    </KitSurface>
   )
 }
 
@@ -73,7 +73,7 @@ export const PopoverPlacements: Story = {render: () => <PlacementGrid scheme="li
 
 function NestedPopovers(props: {scheme: 'light' | 'dark'}) {
   return (
-    <StoryFrame scheme={props.scheme}>
+    <KitSurface minHeight={520} scheme={props.scheme}>
       <div
         style={{
           minHeight: 280,
@@ -105,7 +105,7 @@ function NestedPopovers(props: {scheme: 'light' | 'dark'}) {
           </button>
         </Popover>
       </div>
-    </StoryFrame>
+    </KitSurface>
   )
 }
 
@@ -114,7 +114,7 @@ export const PopoverInPopoverDark: Story = {render: () => <NestedPopovers scheme
 
 function TooltipStory(props: {scheme: 'light' | 'dark'}) {
   return (
-    <StoryFrame scheme={props.scheme}>
+    <KitSurface minHeight={520} scheme={props.scheme}>
       <div className={row} style={{minHeight: 200, justifyContent: 'center'}}>
         <TooltipDelayGroupProvider delay={{open: 0, close: 0}}>
           <Tooltip content="Tooltip content" portal>
@@ -124,7 +124,7 @@ function TooltipStory(props: {scheme: 'light' | 'dark'}) {
           </Tooltip>
         </TooltipDelayGroupProvider>
       </div>
-    </StoryFrame>
+    </KitSurface>
   )
 }
 
@@ -143,7 +143,7 @@ export const TooltipDark: Story = {
 
 function DialogStory(props: {scheme: 'light' | 'dark'; withPopups?: boolean}) {
   return (
-    <StoryFrame scheme={props.scheme}>
+    <KitSurface minHeight={520} scheme={props.scheme}>
       <Dialog
         footer={
           <div className={row} style={{justifyContent: 'flex-end', padding: 12}}>
@@ -178,7 +178,7 @@ function DialogStory(props: {scheme: 'light' | 'dark'; withPopups?: boolean}) {
           ) : null}
         </div>
       </Dialog>
-    </StoryFrame>
+    </KitSurface>
   )
 }
 

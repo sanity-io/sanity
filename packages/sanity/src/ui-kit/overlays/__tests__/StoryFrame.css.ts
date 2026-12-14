@@ -1,20 +1,5 @@
 import {css} from '#styled-system/css'
 
-// The canvas the overlay stories render on. `KitProvider` is another worker's area, so the story
-// sets the scheme and the surface colours itself.
-export const frame = css({
-  'boxSizing': 'border-box',
-  'minHeight': '100vh',
-  'padding': '{spacing.5}',
-  'backgroundColor': '{colors.surface.default.bg}',
-  'color': '{colors.surface.default.fg}',
-  'fontFamily': '{fonts.sans}',
-  'fontSize': '{fontSizes.text.1}',
-  'lineHeight': '{lineHeights.text.1}',
-  '&[data-scheme="light"]': {colorScheme: 'light'},
-  '&[data-scheme="dark"]': {colorScheme: 'dark'},
-})
-
 export const row = css({
   display: 'flex',
   flexWrap: 'wrap',

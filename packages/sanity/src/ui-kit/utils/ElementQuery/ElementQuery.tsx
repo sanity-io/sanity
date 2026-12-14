@@ -1,6 +1,6 @@
 import {type ComponentProps, useImperativeHandle, useLayoutEffect, useRef} from 'react'
 
-import {MEDIA} from '../scales'
+import {kitScales} from '../../theme/tokens'
 
 /**
  * Props of {@link ElementQuery}.
@@ -42,7 +42,7 @@ function setBreakpointAttribute(element: HTMLElement, name: string, indices: num
  * @public
  */
 export function ElementQuery(props: ElementQueryProps) {
-  const {children, media = MEDIA, ref: forwardedRef, ...restProps} = props
+  const {children, media = kitScales.media, ref: forwardedRef, ...restProps} = props
   const ref = useRef<HTMLDivElement | null>(null)
 
   useLayoutEffect(() => {

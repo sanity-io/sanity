@@ -1,8 +1,8 @@
 import {clsx} from 'clsx'
 import {type ElementType, type ReactNode} from 'react'
 
+import {Spinner} from '../../display/Spinner/Spinner'
 import {flexParentDefs, gapDefs, paddingDefs, shapeDefs} from '../../props'
-import {ControlSpinner} from '../internal/ControlSpinner'
 import {ControlText, type ControlTextWeight} from '../internal/ControlText'
 import {renderIcon} from '../internal/renderIcon'
 import {resolveControlProps} from '../internal/resolveControlProps'
@@ -191,7 +191,7 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
     >
       {loading && (
         <div className={buttonLoading} data-ui="ButtonLoading">
-          <ControlSpinner />
+          <Spinner />
         </div>
       )}
       {hasContent && (

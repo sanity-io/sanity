@@ -1,7 +1,7 @@
 import {type ReactNode, use, useCallback, useEffect, useMemo, useReducer} from 'react'
 import {KitLayerContext, type LayerContextValue} from 'sanity/_singletons'
 
-import {useLayerMediaIndex} from './useLayerMediaIndex'
+import {useMediaIndex} from '../hooks/useMediaIndex'
 
 /** @internal */
 export type {LayerContextValue}
@@ -71,7 +71,7 @@ export function LayerProvider(props: LayerProviderProps): React.JSX.Element {
   const level = (parent?.level ?? 0) + 1
 
   const zOffset = toArray(zOffsetProp)
-  const mediaIndex = Math.min(useLayerMediaIndex(), zOffset.length - 1)
+  const mediaIndex = Math.min(useMediaIndex(), zOffset.length - 1)
   const offset = zOffset[mediaIndex] ?? 0
   const zIndex = parent ? parent.zIndex + offset : offset
 

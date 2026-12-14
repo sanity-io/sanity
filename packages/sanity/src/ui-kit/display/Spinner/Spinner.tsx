@@ -1,7 +1,9 @@
 import {SpinnerIcon} from '@sanity/icons/Spinner'
 import {clsx} from 'clsx'
-import {type ComponentProps} from 'react'
+import {type ComponentProps, use} from 'react'
+import {LocaleContext} from 'sanity/_singletons'
 
+import {studioLocaleNamespace} from '../../../core/i18n/localeNamespaces'
 import {type Responsive} from '../../props'
 import {type IconSize, type Tone} from '../../typography'
 import {Icon} from '../Icon/Icon'
@@ -16,15 +18,26 @@ export interface SpinnerProps extends Omit<ComponentProps<'svg'>, 'ref'> {
   tone?: Tone
 }
 
+const DEFAULT_LABEL = 'Loading...'
+
 /**
  * Indicates that something is loading for an indeterminate amount of time.
  * @public
  */
 export function Spinner({className, size = 2, ...props}: SpinnerProps) {
+  // Not `useTranslation()`: a spinner is what the locale providers show while the studio strings
+  // load (`LoadingBlock`), so it must not suspend on them itself
+  const i18next = use(LocaleContext)?.__internal.i18next
+  const label = i18next
+    ? i18next.t('ui-kit.spinner.aria-label', {
+        defaultValue: DEFAULT_LABEL,
+        ns: studioLocaleNamespace,
+      })
+    : DEFAULT_LABEL
+
   return (
     <Icon
-      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- ui5's Spinner has this same untranslated default, which call sites override with `aria-label`
-      aria-label="Loading..."
+      aria-label={label}
       role="status"
       {...props}
       className={clsx(spinner, className)}

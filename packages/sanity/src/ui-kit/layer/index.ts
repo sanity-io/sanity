@@ -3,7 +3,7 @@ export type {
   BoundaryElementContextValue,
   BoundaryElementProviderProps,
 } from './BoundaryElementProvider'
-export {LAYER_MEDIA, LAYER_Z_OFFSET} from './constants'
+export {LAYER_Z_OFFSET} from './constants'
 export {Layer} from './Layer'
 export type {LayerProps} from './Layer'
 export {LayerProvider} from './LayerProvider'

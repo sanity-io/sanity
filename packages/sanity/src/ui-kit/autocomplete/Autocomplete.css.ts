@@ -169,28 +169,6 @@ export const autocompleteAffix = css({
   flexShrink: '0',
 })
 
-/** The clear and open buttons: icon buttons that bleed into the field */
-export const autocompleteButton = css({
-  'appearance': 'none',
-  'boxSizing': 'border-box',
-  'display': 'block',
-  'flexShrink': '0',
-  'margin': '0',
-  'border': '0',
-  'font': 'inherit',
-  'outline': 'none',
-  'cursor': 'default',
-  'backgroundColor': 'var(--card-bg-color)',
-  'color': 'var(--card-fg-color)',
-  '&:focus-visible': {
-    boxShadow:
-      'inset 0 0 0 {sizes.focus-ring.width} var(--card-focus-ring-color), inset 0 0 0 calc({sizes.focus-ring.width} * 2) var(--card-bg-color)',
-  },
-  '&[data-disabled]': {
-    cursor: 'not-allowed',
-  },
-})
-
 export const autocompleteSpinner = css({
   'animation': `${spin} 1s linear infinite`,
   '@media (prefers-reduced-motion: reduce)': {

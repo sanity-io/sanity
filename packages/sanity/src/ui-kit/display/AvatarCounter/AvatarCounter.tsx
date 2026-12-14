@@ -1,9 +1,8 @@
 import {clsx} from 'clsx'
 import {type ComponentPropsWithRef} from 'react'
 
-import {type Responsive} from '../../props'
+import {type Responsive, resolveProps} from '../../props'
 import {Label} from '../../typography/Label/Label'
-import {resolveKitProps} from '../../typography/resolveKitProps'
 import {type AvatarSize} from '../Avatar/Avatar'
 import {avatarSize} from '../avatarSize.css'
 import {counter} from './AvatarCounter.css'
@@ -27,7 +26,7 @@ function labelSize(size: AvatarSize): 0 | 1 | 3 | 5 {
  * @public
  */
 export function AvatarCounter({count, size = 1, ...props}: AvatarCounterProps) {
-  const {className, rest, style} = resolveKitProps({...props, size}, defs)
+  const {className, rest, style} = resolveProps({...props, size}, defs)
   const sizes = Array.isArray(size) ? size : [size]
 
   return (

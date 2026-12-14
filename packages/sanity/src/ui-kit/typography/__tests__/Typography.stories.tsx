@@ -17,7 +17,7 @@ import {
   type Tone,
 } from '..'
 import {Icon} from '../../display/Icon/Icon'
-import {Schemes} from './Schemes'
+import {KitSchemes} from '../../theme/__tests__/KitStory'
 
 registerLanguage(json)
 
@@ -46,7 +46,7 @@ type Story = StoryObj<typeof meta>
 
 export const TextSizes: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         {TEXT_SIZES.map((size) => (
           <Text key={size} size={size}>
@@ -55,13 +55,13 @@ export const TextSizes: Story = {
         ))}
         <Text size={[0, 2, 4]}>Responsive size [0, 2, 4]</Text>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const TextWeightsAndColors: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         {WEIGHTS.map((weight) => (
           <Text key={weight} weight={weight}>
@@ -72,13 +72,13 @@ export const TextWeightsAndColors: Story = {
         <Text muted>Muted</Text>
         <Text accent>Accent</Text>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const TextTones: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         {TONES.map((tone) => (
           <div key={tone} style={row}>
@@ -90,13 +90,13 @@ export const TextTones: Story = {
           </div>
         ))}
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const TextTrim: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         {TEXT_SIZES.map((size) => (
           <div key={size} style={row}>
@@ -109,13 +109,13 @@ export const TextTrim: Story = {
           </div>
         ))}
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const TextAlignAndTruncate: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div
         style={{
           ...column,
@@ -147,13 +147,13 @@ export const TextAlignAndTruncate: Story = {
           The v4 spelling: textOverflow ellipsis, one line only
         </Text>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const TextDescendants: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         <Text as="p">
           Text with <code>inline code</code>, a <a href="#anchor">link</a>, <strong>strong</strong>{' '}
@@ -163,13 +163,13 @@ export const TextDescendants: Story = {
           The same at size 1, with <code>code</code> and a <a href="#anchor">link</a>.
         </Text>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const Headings: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         {HEADING_SIZES.map((size) => (
           <Heading key={size} size={size}>
@@ -183,13 +183,13 @@ export const Headings: Story = {
           Medium weight
         </Heading>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const LabelsAndEyebrows: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         {HEADING_SIZES.map((size) => (
           <Label key={size} size={size}>
@@ -206,13 +206,13 @@ export const LabelsAndEyebrows: Story = {
           Muted critical eyebrow
         </Eyebrow>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const CodeBlocks: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         {TEXT_SIZES.map((size) => (
           <Code inline key={size} size={size}>
@@ -226,13 +226,13 @@ export const CodeBlocks: Story = {
           {'const muted = true'}
         </Code>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }
 
 export const LinksAndKeys: Story = {
   render: () => (
-    <Schemes>
+    <KitSchemes>
       <div style={column}>
         <Text>
           <Link href="#a">Underlined link</Link> and{' '}
@@ -248,6 +248,6 @@ export const LinksAndKeys: Story = {
           <Hotkeys keys={['Ctrl', 'Shift', 'P']} />
         </div>
       </div>
-    </Schemes>
+    </KitSchemes>
   ),
 }

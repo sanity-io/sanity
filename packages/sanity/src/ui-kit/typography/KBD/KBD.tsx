@@ -1,8 +1,14 @@
 import {clsx} from 'clsx'
 import {type ComponentPropsWithRef} from 'react'
 
-import {paddingDefs, type PaddingProps, type Radius, type Responsive, shapeDefs} from '../../props'
-import {resolveKitProps} from '../resolveKitProps'
+import {
+  paddingDefs,
+  type PaddingProps,
+  type Radius,
+  type Responsive,
+  shapeDefs,
+  resolveProps,
+} from '../../props'
 import {Text} from '../Text/Text'
 import {type TextSize} from '../types'
 import {kbd, label, padded} from './KBD.css'
@@ -24,8 +30,8 @@ export interface KBDProps
  * @public
  */
 export function KBD({children, fontSize = 0, padding = 1, radius = 2, text, ...props}: KBDProps) {
-  const {className, rest, style} = resolveKitProps({...props, radius}, defs)
-  const {className: paddingClassName} = resolveKitProps({padding}, defs)
+  const {className, rest, style} = resolveProps({...props, radius}, defs)
+  const {className: paddingClassName} = resolveProps({padding}, defs)
 
   return (
     <kbd data-ui="KBD" {...rest} className={clsx(kbd, className)} style={style}>

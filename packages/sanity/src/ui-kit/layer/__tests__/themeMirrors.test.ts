@@ -2,7 +2,8 @@ import {sanityThemePreset} from '@repo/eval-sanity-theme/panda/preset.ts'
 import {describe, expect, test} from 'vitest'
 
 import {CONTAINER_SIZES} from '../../overlays/containerSizes'
-import {LAYER_MEDIA, LAYER_Z_OFFSET} from '../constants'
+import {kitScales} from '../../theme/tokens'
+import {LAYER_Z_OFFSET} from '../constants'
 
 type TokenGroup = {value?: string | number} & {
   [key: string]: TokenGroup | string | number | undefined
@@ -26,9 +27,9 @@ describe('theme mirrors', () => {
     })
   })
 
-  test('the layer media breakpoints are the sizes.media tokens', () => {
+  test('the kit media breakpoints are the sizes.media tokens', () => {
     const media = (tokens.sizes as Record<string, unknown>).media as Record<string, {value: string}>
-    expect(LAYER_MEDIA).toEqual(
+    expect([...kitScales.media]).toEqual(
       Object.keys(media)
         .sort()
         .map((key) => px(media[key].value)),

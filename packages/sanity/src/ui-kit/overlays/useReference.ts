@@ -1,6 +1,6 @@
 import {cloneElement, type ReactElement, type Ref, useMemo, useState} from 'react'
 
-import {mergeRefs} from './mergeRefs'
+import {mergeRefs} from '../utils/mergeRefs'
 
 type ChildWithRef = ReactElement<{ref?: Ref<HTMLElement>}>
 

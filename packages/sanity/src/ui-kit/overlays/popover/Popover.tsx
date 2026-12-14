@@ -14,8 +14,9 @@ import {LAYER_Z_OFFSET} from '../../layer/constants'
 import {type LayerProps} from '../../layer/Layer'
 import {LayerProvider} from '../../layer/LayerProvider'
 import {usePortalContainer} from '../../layer/Portal'
+import {popupPortal} from '../../layer/Portal.css'
 import {useLayer} from '../../layer/useLayer'
-import {overflowDefs, paddingDefs, shapeDefs, sizeDefs} from '../../props'
+import {overflowDefs, paddingDefs, shapeDefs, sizeDefs, resolveProps} from '../../props'
 import {containerWidthToPx} from '../containerSizes'
 import {
   CLIPPING_ANCESTORS,
@@ -25,7 +26,6 @@ import {
 } from '../placement'
 import {arrow as arrowClass, animated, column, surface} from '../popup.css'
 import {arrowStyle, PopupArrowGraphic} from '../PopupArrow'
-import {resolvePropClasses} from '../resolvePropClasses'
 import {type PopupTone, usePopupToneClass} from '../usePopupTone'
 import {useReferenceChild} from '../useReference'
 import {
@@ -193,13 +193,13 @@ export function Popover(
   const avoidCollisions = constrainSize || preventOverflow
   const toneClass = usePopupToneClass(tone, anchor)
 
-  const {className: popupSizeClass, style: popupSizeStyle} = resolvePropClasses(
+  const {className: popupSizeClass, style: popupSizeStyle} = resolveProps(
     {width: matchReferenceWidth ? undefined : containerWidthToPx(toArray(width), null)},
     sizeDefs,
   )
-  const shape = resolvePropClasses({radius: toArray(radius), shadow: toArray(shadow)}, shapeDefs)
-  const overflowProps = resolvePropClasses({overflow}, overflowDefs)
-  const paddingProps = resolvePropClasses({padding: toArray(padding)}, paddingDefs)
+  const shape = resolveProps({radius: toArray(radius), shadow: toArray(shadow)}, shapeDefs)
+  const overflowProps = resolveProps({overflow}, overflowDefs)
+  const paddingProps = resolveProps({padding: toArray(padding)}, paddingDefs)
 
   const positionerStyle = {
     marginTop: margins[0] || undefined,
@@ -224,7 +224,7 @@ export function Popover(
         details.allowPropagation()
       }}
     >
-      <PopoverPrimitive.Portal container={container ?? undefined}>
+      <PopoverPrimitive.Portal className={popupPortal} container={container ?? undefined}>
         <LayerProvider zOffset={zOffset}>
           {modal ? <ModalOverlay /> : null}
           <PopoverLayer

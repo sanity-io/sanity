@@ -9,8 +9,10 @@ import {
   useRef,
 } from 'react'
 
+import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
+import {studioLocaleNamespace} from '../../../core/i18n/localeNamespaces'
 import {paddingDefs, shapeDefs} from '../../props'
-import {Button, type ButtonOwnProps} from '../button/Button'
+import {Button, type ButtonOwnProps, type ButtonProps} from '../button/Button'
 import {ControlText, type ControlTextWeight} from '../internal/ControlText'
 import {textWeight} from '../internal/ControlText.css'
 import {inputFontSize, inputGap, inputPadding} from '../internal/inputMetrics.css'
@@ -96,6 +98,17 @@ function clearButtonPadding(padding: number): number {
 
 function mapScale(scale: ControlScale, fn: (value: number) => number): ControlScale {
   return typeof scale === 'number' ? fn(scale) : scale.map(fn)
+}
+
+/** The button that clears the input. Translates its label, which `clearButton` may override. */
+function ClearButton(props: ButtonProps) {
+  const {t} = useTranslation(studioLocaleNamespace)
+  return (
+    <Button
+      aria-label={t('ui-kit.text-input.clear-button.aria-label', {defaultValue: 'Clear'})}
+      {...props}
+    />
+  )
 }
 
 /**
@@ -208,9 +221,7 @@ export function TextInput(props: TextInputProps) {
             className={clsx(fieldClearBox, clearBoxPadding.className)}
             data-ui="TextInput__clear"
           >
-            <Button
-              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- `@sanity/ui` v4 hardcodes this label too; localising it is a call site concern (`clearButton={{'aria-label': …}}`)
-              aria-label="Clear"
+            <ClearButton
               data-qa="clear-button"
               fontSize={fontSize}
               icon={CloseIcon}
