@@ -4,7 +4,7 @@ import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
-import {KitRoot, LayerProvider, ToastProvider} from '../../../../kit'
+import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {FallbackErrorScreen} from '../FallbackErrorScreen'
 
 const {settleChromaticEndState} = testHelpers()
@@ -22,15 +22,11 @@ function fixtureError(message: string, extra?: Record<string, unknown>): Error {
 // Storybook/Chromatic build is a production build and never shows them.
 function FallbackErrorScreenHarness({error}: {error: Error}) {
   return (
-    <KitRoot scheme="light">
-      <ToastProvider>
-        <LayerProvider>
-          <div style={{height: 900}}>
-            <FallbackErrorScreen error={error} eventId="evt_fixture_01" onReset={noop} />
-          </div>
-        </LayerProvider>
-      </ToastProvider>
-    </KitRoot>
+    <TestWrapper schemaTypes={[]}>
+      <div style={{height: 900}}>
+        <FallbackErrorScreen error={error} eventId="evt_fixture_01" onReset={noop} />
+      </div>
+    </TestWrapper>
   )
 }
 

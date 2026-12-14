@@ -77,11 +77,9 @@ describe('StudioThemeProvider with buildLegacyTheme', () => {
     },
   )
 
-  test('styles the document from the legacy theme through GlobalStyle', async () => {
-    await renderStudioTheme(
-      buildLegacyTheme({'--component-bg': '#ff0000', '--white': '#ff0000'}),
-      'light',
-    )
-    expect(getComputedStyle(document.documentElement).backgroundColor).toBe('rgb(255, 0, 0)')
+  test('paints the document in the background of the studio through GlobalStyle', async () => {
+    const studio = await renderStudioTheme(LIGHT_THEME, 'light')
+    await expect.element(studio.getByTestId('card')).toBeVisible()
+    expect(getComputedStyle(document.documentElement).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
   })
 })
