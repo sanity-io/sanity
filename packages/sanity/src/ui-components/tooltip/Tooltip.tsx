@@ -1,7 +1,16 @@
 import {HStack} from '@astryxdesign/core/HStack'
 import {Tooltip as AstryxTooltip} from '@astryxdesign/core/Tooltip'
-import {type CSSProperties, type HTMLAttributes, type ReactNode, type RefAttributes} from 'react'
+import {
+  type CSSProperties,
+  type HTMLAttributes,
+  type ReactNode,
+  type RefAttributes,
+  useCallback,
+  useRef,
+} from 'react'
+import {createPortal} from 'react-dom'
 
+import {usePortal} from '../../core/astryx'
 import {Hotkeys} from '../../core/components/Hotkeys'
 import {type Delay, type Placement, resolveDelay, toAstryxPlacement} from '../_shared/placement'
 import {TOOLTIP_DELAY_PROPS} from './constants'
@@ -35,6 +44,7 @@ export type TooltipProps = {
 }
 
 const NO_SHRINK: CSSProperties = {flexGrow: 0, flexShrink: 0}
+const CONTENTS: CSSProperties = {display: 'contents'}
 
 /**
  * Customized Astryx <Tooltip> with limited layout options and support for showing hotkeys.
@@ -60,6 +70,12 @@ export function Tooltip(
     placement: placementProp = 'bottom',
   } = props
   const isWarm = useTooltipGroupWarm()
+  const portal = usePortal()
+  const anchorRef = useRef<HTMLElement | null>(null)
+  const setWrapper = useCallback((wrapper: HTMLElement | null) => {
+    anchorRef.current =
+      wrapper?.firstElementChild instanceof HTMLElement ? wrapper.firstElementChild : null
+  }, [])
   const {placement, alignment} = toAstryxPlacement(placementProp)
   const {open, close} = resolveDelay(delay)
 
@@ -85,18 +101,32 @@ export function Tooltip(
       )
   }
 
-  return (
+  const tooltip = (
     <AstryxTooltip
       alignment={alignment}
+      anchorRef={anchorRef}
       content={tooltipContent}
       delay={isWarm ? 0 : open}
+      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- an Astryx string-enum prop, not text
+      focusTrigger="always"
       hideDelay={close}
       hasHoverIndication={false}
       isEnabled={isEnabled}
       onOpenChange={noteTooltipOpenChange}
       placement={placement}
-    >
-      {children}
-    </AstryxTooltip>
+    />
+  )
+
+  // Astryx renders the trigger's hidden description (a copy of the tooltip's text, until the tooltip
+  // first opens) next to the trigger. That puts the text of every tooltip into the text of whatever
+  // holds the trigger, and into text queries on it. The tooltip is mounted apart from the trigger
+  // instead, in the portal element as the `@sanity/ui` 4 tooltip was.
+  return (
+    <>
+      <div ref={setWrapper} style={CONTENTS}>
+        {children}
+      </div>
+      {portal.element ? createPortal(tooltip, portal.element) : tooltip}
+    </>
   )
 }

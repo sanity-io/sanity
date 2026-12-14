@@ -14,11 +14,13 @@ import {
   useCallback,
   useEffect,
   useEffectEvent,
+  useMemo,
   useState,
 } from 'react'
+import {createPortal} from 'react-dom'
 import {useTranslation} from 'react-i18next'
 
-import {PortalProvider} from '../../core/astryx'
+import {PortalProvider, usePortal} from '../../core/astryx'
 import {focusFirstDescendant} from '../../core/astryx/hooks/focus'
 import {PortalBoundaryProvider} from '../../core/components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../core/components/portalBoundary/usePortalBoundary'
@@ -68,6 +70,13 @@ const styles = stylex.create({
     paddingInlineStart: primitives['--sanity-space-1'],
   },
 })
+
+/**
+ * The name of the portal element dialogs render into. A dialog's own `PortalProvider` points at the
+ * dialog (for the `@sanity/ui` 4 portals that must sit above it), so a dialog opened inside it
+ * reads where the outermost dialog went instead and ends up beside it, as on `@sanity/ui` 4.
+ */
+const DIALOG_HOST = '__sanity_dialog_host'
 
 type DialogWidth = 'auto' | number | ('auto' | number)[]
 
@@ -161,6 +170,12 @@ export function Dialog({
   } & RefAttributes<HTMLDivElement>) {
   const {t} = useTranslation()
   const isTopLayer = useIsTopLayer()
+  const portal = usePortal()
+  const dialogHost = portal.elements?.[DIALOG_HOST] ?? portal.element
+  const portalElements = useMemo(
+    () => ({...portal.elements, [DIALOG_HOST]: dialogHost}),
+    [portal.elements, dialogHost],
+  )
   // The dialog sits in the top layer and positions against the viewport, so the boundary the
   // surrounding surface declared still holds for what it portals: declare it for its own portal
   const portalBoundary = usePortalBoundary()
@@ -217,7 +232,7 @@ export function Dialog({
     >
       {/* A modal dialog sits in the top layer, above anything the `@sanity/ui` 4 portals put in
           `document.body` (an autocomplete's list, say): they render inside the dialog instead */}
-      <PortalProvider element={dialogElement ?? undefined}>
+      <PortalProvider element={dialogElement ?? undefined} __unstable_elements={portalElements}>
         <PortalBoundaryProvider element={portalBoundary} portalElement={dialogElement}>
           <div {...stylex.props(styles.card)} data-ui="DialogCard">
             {header ? (
@@ -280,11 +295,16 @@ export function Dialog({
   )
 
   // A caller that asks for a scheme gets it for the dialog and everything in it, whatever the page's
-  return scheme ? (
+  const themed = scheme ? (
     <Theme theme={sanityTheme} mode={scheme}>
       {dialog}
     </Theme>
   ) : (
     dialog
   )
+
+  // The dialog sits in the top layer wherever it is in the document, so it goes to the portal
+  // element like the `@sanity/ui` 4 dialog did: the surface that owns a portal (a document pane)
+  // contains its dialogs, and a field's DOM holds none of the dialogs its items open
+  return dialogHost ? createPortal(themed, dialogHost) : themed
 }

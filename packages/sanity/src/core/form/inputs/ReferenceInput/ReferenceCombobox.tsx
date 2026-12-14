@@ -311,6 +311,10 @@ export function ReferenceCombobox<Option extends ReferenceComboboxOption>(
   })
   const {setHighlightedIndex} = combobox
   const fieldProps = combobox.getFieldProps()
+  // The options are named after their field and value (`author-option-authorA`), as the
+  // `@sanity/ui` 4 autocomplete named them, so a result can be told from its value
+  const optionId = (option: Option) => `${id}-option-${option.value}`
+  const highlightedOption = expanded ? options[combobox.highlightedIndex] : undefined
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const nextQuery = event.currentTarget.value
@@ -381,6 +385,7 @@ export function ReferenceCombobox<Option extends ReferenceComboboxOption>(
                 data-ui="AutocompleteOption"
                 {...stylex.props(styles.option)}
                 {...combobox.getOptionProps(index)}
+                id={optionId(option)}
               >
                 {cloneElement(renderOption(option), {
                   disabled: loading,
@@ -415,6 +420,7 @@ export function ReferenceCombobox<Option extends ReferenceComboboxOption>(
         <input
           {...inputProps}
           {...fieldProps}
+          aria-activedescendant={highlightedOption ? optionId(highlightedOption) : undefined}
           autoCapitalize="off"
           autoComplete="off"
           autoCorrect="off"
