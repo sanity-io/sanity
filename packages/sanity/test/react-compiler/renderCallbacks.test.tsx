@@ -1,6 +1,6 @@
 import {join} from 'node:path'
 
-import {defineSchema, EditorProvider} from '@portabletext/editor'
+import {defineSchema, EditorProvider, type RangeDecoration} from '@portabletext/editor'
 import {createPortableTextMemberSchemaTypes} from '@portabletext/sanity-bridge'
 import {
   type ArraySchemaType,
@@ -8,14 +8,15 @@ import {
   defineField,
   defineType,
   type ObjectSchemaType,
+  type Path,
   type PortableTextBlock,
   type PortableTextObject,
   type PortableTextTextBlock,
   type SchemaType,
 } from '@sanity/types'
-import {render, screen} from '@testing-library/react'
+import {render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {type ComponentType, type ReactNode, Suspense} from 'react'
+import {type ComponentType, type ReactNode, Suspense, useEffect} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useMiddlewareComponents} from '../../src/core/config/components/useMiddlewareComponents'
@@ -34,12 +35,14 @@ import {Annotation} from '../../src/core/form/inputs/PortableText/object/Annotat
 import {BlockObject} from '../../src/core/form/inputs/PortableText/object/BlockObject'
 import {InlineObject} from '../../src/core/form/inputs/PortableText/object/InlineObject'
 import {PortableTextEditorPlugins} from '../../src/core/form/inputs/PortableText/object/Plugins'
+import {usePresenceCursorDecorations} from '../../src/core/form/inputs/PortableText/presence-cursors/usePresenceCursorDecorations'
 import {Decorator} from '../../src/core/form/inputs/PortableText/text/Decorator'
 import {ListItem} from '../../src/core/form/inputs/PortableText/text/ListItem'
 import {Style} from '../../src/core/form/inputs/PortableText/text/Style'
 import {TextBlock} from '../../src/core/form/inputs/PortableText/text/TextBlock'
 import {createPatchChannel} from '../../src/core/form/patch/PatchChannel'
 import {DocumentFieldActionsProvider} from '../../src/core/form/studio/contexts/DocumentFieldActions'
+import {PresenceProvider} from '../../src/core/form/studio/contexts/Presence'
 import {FormBuilder} from '../../src/core/form/studio/FormBuilder'
 import {FormProvider} from '../../src/core/form/studio/FormProvider'
 import {
@@ -49,7 +52,10 @@ import {
   type PortableTextPluginsProps,
 } from '../../src/core/form/types/blockProps'
 import {type ObjectInputProps, type StringInputProps} from '../../src/core/form/types/inputProps'
+import {type FormNodePresence} from '../../src/core/presence/types'
 import {createSchema} from '../../src/core/schema/createSchema'
+import {ColorSchemeProvider} from '../../src/core/studio/colorScheme'
+import {UserColorManagerProvider} from '../../src/core/user-color/provider'
 import {PreviewHeader} from '../../src/presentation/preview/PreviewHeader'
 import {createTestProvider} from '../testUtils/TestProvider'
 import {
@@ -64,6 +70,19 @@ const SRC_ROOT = join(import.meta.dirname, '../../src')
 
 const NOOP = () => undefined
 const EMPTY_RENDER = () => <span data-testid="noop-render" />
+
+const PRESENCE_FIELD_PATH: Path = ['body']
+
+function PresenceCursorDecorationsObserver(props: {
+  onDecorations: (decorations: RangeDecoration[]) => void
+}) {
+  const {onDecorations} = props
+  const decorations = usePresenceCursorDecorations({path: PRESENCE_FIELD_PATH})
+  useEffect(() => {
+    onDecorations(decorations)
+  }, [decorations, onDecorations])
+  return null
+}
 
 function SelectedAnnotationsObserver() {
   const {annotations} = useSelectedAnnotations()
@@ -1016,6 +1035,59 @@ describe('React Compiler render callback harness', () => {
 
       expect(screen.getByTestId('overridden-child')).toHaveTextContent('custom-child')
       expect(screen.queryByText('original-child')).not.toBeInTheDocument()
+    })
+  })
+
+  describe('Portable Text range decorations under React Compiler', () => {
+    it('usePresenceCursorDecorations: the cursor component survives compiled re-renders', async () => {
+      // The editor calls a range decoration's `component` as a plain function while it renders a
+      // leaf, inside a branch its own memo cache can skip, the way this host calls `render`.
+      const TestProvider = await createTestProvider()
+      const spanPath: Path = [{_key: 'block'}, 'children', {_key: 'span'}]
+      const presence: FormNodePresence = {
+        lastActiveAt: '2024-01-01T00:00:00.000Z',
+        path: [...PRESENCE_FIELD_PATH, ...spanPath],
+        selection: {
+          anchor: {offset: 2, path: spanPath},
+          backward: false,
+          focus: {offset: 2, path: spanPath},
+        },
+        sessionId: 'session-remote',
+        user: {displayName: 'Remote User', id: 'remote-user'},
+      }
+      let decorations: RangeDecoration[] = []
+
+      render(
+        <TestProvider>
+          <PresenceProvider presence={[presence]}>
+            <PresenceCursorDecorationsObserver
+              onDecorations={(next) => {
+                decorations = next
+              }}
+            />
+          </PresenceProvider>
+        </TestProvider>,
+      )
+      await waitFor(() => expect(decorations).toHaveLength(1))
+
+      render(
+        <TestProvider>
+          <ColorSchemeProvider scheme="light">
+            <UserColorManagerProvider>
+              <CompiledRenderCallbackHost
+                render={decorations[0].component}
+                renderProps={{children: <span data-testid="decorated-span">text</span>}}
+              />
+            </UserColorManagerProvider>
+          </ColorSchemeProvider>
+        </TestProvider>,
+      )
+      await userEvent.click(screen.getByTestId('compiler-rerender'))
+      expect(screen.getByTestId('compiler-callback-host')).toHaveAttribute(
+        'data-rerender-count',
+        '1',
+      )
+      expect(screen.getByTestId('decorated-span')).toHaveTextContent('text')
     })
   })
 })
