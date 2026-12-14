@@ -15,19 +15,27 @@ const styles = stylex.create({
   },
   added: {
     backgroundColor: 'light-dark(#fcf3bb, #3b220c)',
-    borderBottom: '2px solid light-dark(#f7d455, #653a0b)',
+    borderBottomWidth: 2,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'light-dark(#f7d455, #653a0b)',
   },
   addedHovered: {
     backgroundColor: 'light-dark(#f9e994, #653a0b)',
-    borderBottom: '2px solid light-dark(#f9bc15, #965908)',
+    borderBottomWidth: 2,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'light-dark(#f9bc15, #965908)',
   },
   addedNested: {
     backgroundColor: 'light-dark(#f9e994, #653a0b)',
-    borderBottom: '2px solid light-dark(#f9bc15, #965908)',
+    borderBottomWidth: 2,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'light-dark(#f9bc15, #965908)',
   },
   authoring: {
     backgroundColor: 'light-dark(#fcf3bb, #3b220c)',
-    borderBottom: '2px solid light-dark(#f7d455, #653a0b)',
+    borderBottomWidth: 2,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'light-dark(#f7d455, #653a0b)',
   },
 })
 

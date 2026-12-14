@@ -16,7 +16,9 @@ import {stringifyErrorDetails, useCopyErrorDetails} from './useCopyErrorDetails'
 
 const styles = stylex.create({
   header: {
-    borderBottom: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: semantic['--sanity-color-surface-default-border'],
     flex: 'none',
     padding: primitives['--sanity-space-3'],
   },
@@ -29,11 +31,15 @@ const styles = stylex.create({
     paddingTop: primitives['--sanity-space-4'],
   },
   footer: {
-    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: semantic['--sanity-color-surface-default-border'],
     flex: 'none',
   },
   details: {
-    border: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: semantic['--sanity-color-surface-default-border'],
     borderRadius: primitives['--sanity-radius-2'],
     overflow: 'hidden',
   },

@@ -65,7 +65,7 @@ export const layoutStyles = stylex.create({
   block: {display: 'block'},
   /** Visible to assistive technology only */
   visuallyHidden: {
-    border: 0,
+    borderWidth: 0,
     clip: 'rect(0, 0, 0, 0)',
     height: 1,
     margin: -1,

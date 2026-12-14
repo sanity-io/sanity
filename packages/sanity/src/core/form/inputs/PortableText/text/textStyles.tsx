@@ -57,7 +57,7 @@ const styles = stylex.create({
       bottom: '-4px',
       width: '3px',
       // The style select lists the quote in a menu item, which sets no card border colour
-      background: `var(--card-border-color, ${semantic['--sanity-color-selectable-default-enabled-border']})`,
+      backgroundColor: `var(--card-border-color, ${semantic['--sanity-color-selectable-default-enabled-border']})`,
     },
   },
 })

@@ -14,12 +14,16 @@ const styles = stylex.create({
     overflow: 'hidden',
   },
   header: {
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
     flex: 'none',
     padding: primitives['--sanity-space-3'],
   },
   footer: {
-    borderTop: '1px solid var(--card-border-color)',
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
     flex: 'none',
   },
   body: {

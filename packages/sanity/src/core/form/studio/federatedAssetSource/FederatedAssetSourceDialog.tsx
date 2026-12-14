@@ -43,7 +43,9 @@ const styles = stylex.create({
     flexShrink: 0,
   },
   body: {
-    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: semantic['--sanity-color-surface-default-border'],
     display: 'flex',
     flex: 1,
     minHeight: 0,

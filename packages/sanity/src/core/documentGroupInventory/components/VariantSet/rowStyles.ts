@@ -23,7 +23,9 @@ export const rowStyles = stylex.create({
     'paddingBlock': primitives['--sanity-space-3'],
     'alignItems': 'center',
     // Between rows. The first row's line is its header's bottom border.
-    'borderBlockStart': {'default': null, ':not(:first-child)': `1px solid ${BORDER}`},
+    'borderBlockStartWidth': {'default': null, ':not(:first-child)': 1},
+    'borderBlockStartStyle': {'default': null, ':not(:first-child)': 'solid'},
+    'borderBlockStartColor': {'default': null, ':not(:first-child)': BORDER},
     // The text column keeps at least 140px with the presence and mark columns and its gap
     '--version-text-min': '140px',
     '--version-lines-min':
@@ -76,7 +78,9 @@ export const rowStyles = stylex.create({
       [stylex.when.descendant(':checked', checkMarker)]: SELECTION.checkedHeaderBackground,
     },
     // The header's bottom edge is the first row's top line, unless the group is collapsed
-    borderBlockEnd: {'default': `1px solid ${BORDER}`, ':is([data-collapsed])': null},
+    borderBlockEndWidth: {'default': 1, ':is([data-collapsed])': null},
+    borderBlockEndStyle: {'default': 'solid', ':is([data-collapsed])': null},
+    borderBlockEndColor: {'default': BORDER, ':is([data-collapsed])': null},
   },
   // A collapsed group that holds the open version keeps a pale blue band
   headerOpenInside: {
@@ -185,7 +189,8 @@ export const rowStyles = stylex.create({
     margin: 0,
     padding: 0,
     borderWidth: 0,
-    background: 'none',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
     inset: 0,
     opacity: 0,
   },

@@ -56,7 +56,9 @@ const styles = stylex.create({
     flexShrink: 0,
   },
   section: {
-    borderTop: '1px solid var(--card-border-color)',
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
   },
   // A section's label starts where its rows' text does, past the icon slot every row of these menus
   // reserves: 45px from the row's edge (the menu item's padding, icon slot and gap), so 53px from

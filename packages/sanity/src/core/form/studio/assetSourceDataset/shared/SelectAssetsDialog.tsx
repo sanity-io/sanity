@@ -38,7 +38,9 @@ const styles = stylex.create({
     margin: '-0.375rem',
   },
   loadMore: {
-    borderTop: '1px solid var(--card-border-color)',
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
     bottom: 0,
     position: 'sticky',
     zIndex: 200,

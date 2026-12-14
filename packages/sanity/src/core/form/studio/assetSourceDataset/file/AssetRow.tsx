@@ -110,7 +110,7 @@ const styles = stylex.create({
     },
     'appearance': 'none',
     'backgroundColor': 'transparent',
-    'border': 0,
+    'borderWidth': 0,
     'borderRadius': primitives['--sanity-radius-3'],
     'color': 'inherit',
     'cursor': 'pointer',

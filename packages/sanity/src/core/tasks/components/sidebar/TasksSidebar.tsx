@@ -37,7 +37,9 @@ const styles = stylex.create({
     animationTimingFunction: 'ease-out',
   },
   header: {
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
   },
   content: {
     flexBasis: '0%',

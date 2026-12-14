@@ -48,7 +48,9 @@ const styles = stylex.create({
     overflow: 'auto',
   },
   header: {
-    borderBottom: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: semantic['--sanity-color-surface-default-border'],
     flex: 'none',
     padding: primitives['--sanity-space-3'],
   },
@@ -57,7 +59,9 @@ const styles = stylex.create({
   },
   footer: {
     alignItems: 'center',
-    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: semantic['--sanity-color-surface-default-border'],
     display: 'flex',
     flex: 'none',
     gap: primitives['--sanity-space-3'],

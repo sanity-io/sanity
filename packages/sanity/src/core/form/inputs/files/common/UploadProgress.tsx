@@ -38,7 +38,7 @@ const styles = stylex.create({
     width: '100%',
   },
   code: {
-    background: 'var(--card-code-bg-color)',
+    backgroundColor: 'var(--card-code-bg-color)',
     color: 'var(--card-code-fg-color)',
     display: 'block',
     maxWidth: 200,

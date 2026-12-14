@@ -31,7 +31,9 @@ const styles = stylex.create({
     gap: primitives['--sanity-space-2'],
     paddingInline: primitives['--sanity-space-4'],
     paddingBlock: primitives['--sanity-space-3'],
-    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: semantic['--sanity-color-surface-default-border'],
   },
 })
 

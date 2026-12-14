@@ -63,8 +63,9 @@ const styles = stylex.create({
   },
   ghostButton: {
     appearance: 'none',
-    background: 'none',
-    border: 0,
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    borderWidth: 0,
     bottom: 0,
     left: 0,
     margin: 0,

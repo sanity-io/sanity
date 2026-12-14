@@ -23,7 +23,7 @@ const styles = stylex.create({
     width: '100%',
   },
   overlay: {
-    background: 'transparent',
+    backgroundColor: 'transparent',
     inset: 0,
     position: 'absolute',
   },

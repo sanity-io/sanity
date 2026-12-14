@@ -42,7 +42,9 @@ const styles = stylex.create({
     position: 'relative',
   },
   frame: {
-    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: semantic['--sanity-color-surface-default-border'],
     display: 'flex',
     inset: 0,
     overflow: 'hidden',
