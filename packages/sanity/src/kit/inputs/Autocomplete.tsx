@@ -49,6 +49,9 @@ const styles = stylex.create({
     minWidth: 'var(--anchor-width, 0)',
     padding: primitives['--sanity-space-1'],
   },
+  contentMatchWidth: {
+    width: 'var(--anchor-width, auto)',
+  },
   option: {
     borderRadius: primitives['--sanity-radius-2'],
     boxSizing: 'border-box',
@@ -150,6 +153,8 @@ export interface AutocompleteProps<Option extends BaseAutocompleteOption = BaseA
    * `Popover` a boundary for the same reason.
    */
   popupBoundary?: HTMLElement | null
+  /** As v4's popover `matchReferenceWidth`: the popup is exactly as wide as its anchor. */
+  matchReferenceWidth?: boolean
   /** The element of the popup that holds the list, for v4's `renderPopover` content ref. */
   popupRef?: Ref<HTMLDivElement>
   prefix?: ReactNode
@@ -262,6 +267,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     padding = 3,
     popupAnchor,
     popupBoundary,
+    matchReferenceWidth,
     popupRef,
     prefix,
     radius = 2,
@@ -404,7 +410,13 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       </div>
       {popup === null || popup === undefined || popup === false ? null : (
         <AutocompleteContent
-          {...sx([shared.popupSurface, shared.surfaceVars, shared.popupMotion, styles.content])}
+          {...sx([
+            shared.popupSurface,
+            shared.surfaceVars,
+            shared.popupMotion,
+            styles.content,
+            matchReferenceWidth && styles.contentMatchWidth,
+          ])}
           anchor={popupAnchor}
           collisionPadding={popupBoundary ? collisionPadding : undefined}
           ref={popupRef}

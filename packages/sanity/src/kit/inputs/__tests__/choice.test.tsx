@@ -177,3 +177,29 @@ describe('Autocomplete', () => {
     expect(screen.getByTestId('option-alpha')).toBeInTheDocument()
   })
 })
+
+describe('Autocomplete matchReferenceWidth', () => {
+  async function popupClasses(matchReferenceWidth: boolean) {
+    const {unmount} = render(
+      <Autocomplete
+        aria-label="Search"
+        id="search"
+        matchReferenceWidth={matchReferenceWidth}
+        options={[{value: 'alpha'}]}
+      />,
+    )
+    await userEvent.type(screen.getByRole('combobox', {name: 'Search'}), 'a')
+    const popup = screen
+      .getByRole('option', {hidden: true})
+      .closest('[data-slot="autocomplete-content"]')
+    const classes = new Set(popup?.className.split(' '))
+    unmount()
+    return classes
+  }
+
+  it('adds the anchor width to the popup, as the v4 popover option did', async () => {
+    const plain = await popupClasses(false)
+    const matched = await popupClasses(true)
+    expect([...matched].filter((name) => !plain.has(name))).not.toHaveLength(0)
+  })
+})

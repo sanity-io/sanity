@@ -73,6 +73,7 @@ export function ReferenceAutocomplete(
       ref={ref}
       renderPopup={renderPopup}
       popupAnchor={referenceElement}
+      matchReferenceWidth
       popupBoundary={popoverBoundary}
       popupRef={portalRef}
       autoFocus={autoFocus}
