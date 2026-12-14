@@ -43,16 +43,9 @@ export function BooleanInput(props: BooleanInputProps) {
           disabled={readOnly}
           readOnly={readOnly}
           indeterminate={indeterminate}
-          style={{margin: -4}}
         />
       ) : (
-        <Switch
-          {...elementProps}
-          checked={checked}
-          disabled={readOnly}
-          readOnly={readOnly}
-          style={{margin: -4}}
-        />
+        <Switch {...elementProps} checked={checked} disabled={readOnly} readOnly={readOnly} />
       )}
     </Box>
   )
