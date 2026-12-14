@@ -38,7 +38,7 @@ interface PopoverDialogProps {
   header?: ReactNode
   onClose: () => void
   referenceElement: PopoverProps['referenceElement']
-  width: Responsive<number | 'auto'>
+  width: Responsive<number | 'auto'> | undefined
   containerRef?: Dispatch<SetStateAction<HTMLDivElement | null>>
 }
 

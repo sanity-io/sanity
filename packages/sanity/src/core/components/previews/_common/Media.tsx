@@ -3,7 +3,7 @@ import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, isValidElement, type ReactNode} from 'react'
 import {isValidElementType} from 'react-is'
 
-import {sx, Text} from '../../../../kit'
+import {sx, type StyleXArg, Text} from '../../../../kit'
 import {PREVIEW_SIZES} from '../constants'
 import {type PreviewLayoutKey, type PreviewMediaDimensions, type PreviewProps} from '../types'
 
@@ -66,9 +66,11 @@ const styles = stylex.create({
     maxWidth: {'default': null, ':is(*) svg:not([data-sanity-icon])': '1em'},
     maxHeight: {'default': null, ':is(*) svg:not([data-sanity-icon])': '1em'},
   },
-  iconSize: (size: number) => ({
-    fontSize: {'default': null, ':is(*) svg[data-sanity-icon]': `calc(${size} / 16 * 1em)`},
-  }),
+  // The icon sizes of `PREVIEW_SIZES`. They are static styles because a dynamic style's custom
+  // property doesn't inherit, so it never reaches the `svg` below the wrapper.
+  icon15: {fontSize: {'default': null, ':is(*) svg[data-sanity-icon]': 'calc(15 / 16 * 1em)'}},
+  icon21: {fontSize: {'default': null, ':is(*) svg[data-sanity-icon]': 'calc(21 / 16 * 1em)'}},
+  icon25: {fontSize: {'default': null, ':is(*) svg[data-sanity-icon]': 'calc(25 / 16 * 1em)'}},
   border: {
     position: 'absolute',
     left: 0,
@@ -82,6 +84,12 @@ const styles = stylex.create({
     pointerEvents: 'none',
   },
 })
+
+const ICON_STYLES: Record<number, StyleXArg> = {
+  15: styles.icon15,
+  21: styles.icon21,
+  25: styles.icon25,
+}
 
 const RADIUS_STYLES = [styles.radius0, styles.radius1, styles.radius2, styles.radius3]
 
@@ -119,7 +127,7 @@ export function Media(props: MediaProps) {
           RADIUS_STYLES[Math.min(Math.max(radius, 0), RADIUS_STYLES.length - 1)],
           responsive ? styles.responsive : styles.fixed(size),
           styles.svgMax,
-          styles.iconSize(PREVIEW_SIZES[layout].icon),
+          ICON_STYLES[PREVIEW_SIZES[layout].icon],
         ],
         classNames?.media,
       )}

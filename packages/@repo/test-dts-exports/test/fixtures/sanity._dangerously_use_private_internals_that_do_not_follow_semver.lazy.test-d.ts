@@ -1420,7 +1420,7 @@ describe('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/la
     expectTypeOf<typeof ReferenceInputOptionsProvider>().toBeFunction()
   })
   test('ReferenceInputPreviewCard', () => {
-    expectTypeOf<typeof ReferenceInputPreviewCard>().not.toBeNever()
+    expectTypeOf<typeof ReferenceInputPreviewCard>().toBeFunction()
   })
   test('RelativeTime', () => {
     expectTypeOf<typeof RelativeTime>().toBeFunction()

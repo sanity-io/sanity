@@ -27,9 +27,15 @@ export type HotkeysProps = KitHotkeysProps & {
  * @returns React element
  * @public
  */
-export function Hotkeys({makePlatformAware = true, keys: hotKeys = [], ...props}: HotkeysProps) {
+export function Hotkeys({
+  makePlatformAware = true,
+  keys: hotKeys = [],
+  // The keycaps are the smallest text size, as in v4, where the kit's default is one size larger
+  fontSize = 0,
+  ...props
+}: HotkeysProps) {
   const keys = makePlatformAware ? hotKeys.map(platformifyKey) : hotKeys
-  return <KitHotkeys {...props} keys={keys} />
+  return <KitHotkeys {...props} fontSize={fontSize} keys={keys} />
 }
 
 /**
