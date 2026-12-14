@@ -35,6 +35,10 @@ const styles = stylex.create({
     cursor: 'pointer',
   },
   disabled: {cursor: 'default'},
+  // v4 makes a button card as wide as the space it has, not as wide as its content
+  buttonFill: {
+    width: stylex.firstThatWorks('stretch', '-webkit-fill-available', '-moz-available'),
+  },
   light: {colorScheme: 'light'},
   dark: {colorScheme: 'dark'},
 })
@@ -92,7 +96,8 @@ export function Card<E extends ElementType = 'div'>(props: CardProps<E>) {
   const interactive = isInteractive(as)
   const nativeDisabled = typeof as === 'string' && FORM_TAGS.has(as)
 
-  const card: StyleXArg[] = [styles.card]
+  const card: StyleXArg[] = [baseStyles.minSize, styles.card]
+  if (as === 'button') card.push(styles.buttonFill)
   if (tone !== 'inherit') card.push(cardTone[tone === 'neutral' ? 'default' : tone])
   if (scheme) card.push(styles[scheme])
   if (muted) card.push(styles.muted)

@@ -92,8 +92,6 @@ const styles = stylex.create({
   },
 
   row: {
-    display: 'block',
-    width: '100%',
     textAlign: 'left',
     cursor: 'pointer',
   },
