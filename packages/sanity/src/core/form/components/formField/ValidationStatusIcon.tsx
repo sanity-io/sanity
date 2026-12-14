@@ -2,8 +2,8 @@ import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import * as stylex from '@stylexjs/stylex'
-import {Icon, type IconProps} from 'ui5'
 
+import {Icon, type IconProps} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 
 const styles = stylex.create({

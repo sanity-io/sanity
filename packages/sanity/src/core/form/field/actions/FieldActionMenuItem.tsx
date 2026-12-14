@@ -1,7 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {useCallback} from 'react'
-import {Text} from 'ui5'
 
+import {Text} from '../../../../kit'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {TooltipOfDisabled} from '../../../components/TooltipOfDisabled'
 import {type DocumentFieldActionItem} from '../../../config/document/fieldActions/types'

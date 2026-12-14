@@ -1,8 +1,8 @@
 import {type FormNodeValidation} from '@sanity/types'
-import {type Placement} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
-import {Text, Box, Flex, VStack, type TextProps, Icon} from 'ui5'
 
+import {Box, Flex, Text, type TextProps, VStack} from '../../../../kit'
+import {type Placement} from '../../../../kit/interactive/placement'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useListFormat} from '../../../hooks/useListFormat'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -53,7 +53,7 @@ export function FormFieldValidationStatus(props: FormFieldValidationStatusProps)
   return (
     <Tooltip
       content={
-        <VStack className={stylex.props(styles.styledStack).className} gap={3}>
+        <VStack gap={3} xstyle={styles.styledStack}>
           {showSummary && <FormFieldValidationSummary validation={validation} />}
 
           {!showSummary && (

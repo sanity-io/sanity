@@ -1,7 +1,7 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, type ResponsiveWidthProps, useGlobalKeyDown} from '@sanity/ui'
 import {isEqual} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {
   type DragEvent,
   type ReactNode,
@@ -13,9 +13,13 @@ import {
   useState,
 } from 'react'
 import {EnhancedObjectDialogScrollContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
+import {
+  BoundaryElementProvider,
+  Box,
+  type DialogProps as KitDialogProps,
+  useGlobalKeyDown,
+} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {PopoverDialog} from '../../components/popoverDialog/PopoverDialog'
@@ -34,31 +38,23 @@ import {useFormBuilder} from '../useFormBuilder'
 import {DialogBreadcrumbs} from './breadcrumbs/DialogBreadcrumbs'
 
 /**
- * Styled Dialog component that conditionally hides the dialog card and backdrop.
- * Used to keep non-top dialogs in the DOM but hidden from view.
+ * Keeps a non-top dialog in the DOM, but hides its card. Its backdrop hides itself when the dialog
+ * carries `data-dialog-hidden`.
  */
-const StyledDialog = styled(Dialog)<{$isHidden: boolean}>`
-  ${(props) =>
-    props.$isHidden &&
-    `
-    /* Hide the backdrop (the semi-transparent overlay) */
-    background: transparent !important;
-
-    /* Hide the dialog card */
-    [data-ui='DialogCard'] {
-      opacity: 0 !important;
-      pointer-events: none !important;
-      transform: scale(0.95) !important;
-    }
-  `}
-`
+const styles = stylex.create({
+  hidden: {
+    opacity: 0,
+    pointerEvents: 'none',
+    transform: 'scale(0.95)',
+  },
+})
 
 const PRESENCE_MARGINS: [number, number, number, number] = [0, 0, 1, 0]
 
 interface SharedProps {
   children?: ReactNode
   header: string
-  width: ResponsiveWidthProps['width']
+  width: KitDialogProps['width']
 }
 interface DialogProps extends SharedProps {
   type: 'dialog'
@@ -239,8 +235,9 @@ export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JS
           scrollElement={documentScrollElement}
           containerElement={containerElement}
         >
-          <StyledDialog
-            $isHidden={!isTop}
+          <Dialog
+            className={isTop ? undefined : stylex.props(styles.hidden).className}
+            data-dialog-hidden={isTop ? undefined : ''}
             __unstable_autoFocus={isTop ? props.autofocus : false}
             contentRef={handleContentRef}
             data-testid="nested-object-dialog"
@@ -262,7 +259,7 @@ export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JS
             <BoundaryElementProvider element={documentScrollElement}>
               {contents}
             </BoundaryElementProvider>
-          </StyledDialog>
+          </Dialog>
         </VirtualizerScrollInstanceProvider>
       </EnhancedObjectDialogScrollContext>
     )

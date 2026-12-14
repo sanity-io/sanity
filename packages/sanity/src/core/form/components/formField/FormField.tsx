@@ -1,8 +1,11 @@
+import {components} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type Path, type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {type HTMLProps, memo, type ReactNode, use} from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
-import {Box, VStack} from 'ui5'
 
+import {Box} from '../../../../kit'
+import {sx} from '../../../../kit/sx'
 import {type DocumentFieldActionNode} from '../../../config/document/fieldActions/types'
 import {type FormNodePresence} from '../../../presence/types'
 import {useFieldActions} from '../../field/actions/useFieldActions'
@@ -15,6 +18,15 @@ import {FormFieldBaseHeader} from './FormFieldBaseHeader'
 import {FormFieldHeaderText} from './FormFieldHeaderText'
 
 const EMPTY_ARRAY: never[] = []
+
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    boxSizing: 'border-box',
+    gap: components['--sanity-field-header-gap'],
+  },
+})
 
 /** @internal */
 export interface FormFieldProps {
@@ -70,12 +82,14 @@ export const FormField = memo(function FormField(
     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     __internal_comments: comments,
     children,
+    className,
     changedFromBaseVariant = false,
     description,
     inputId,
     level,
     path,
     readOnly,
+    style,
     title,
     validation,
     deprecated,
@@ -97,12 +111,12 @@ export const FormField = memo(function FormField(
           />
         }
       >
-        <VStack
+        <div
           {...restProps}
+          {...sx(styles.root, className, style)}
           data-level={level}
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
-          gap={2}
         >
           {/*
         NOTE: It’s not ideal to hide validation, presence and description when there's no `title`.
@@ -134,7 +148,7 @@ export const FormField = memo(function FormField(
             />
           )}
           <Box>{children}</Box>
-        </VStack>
+        </div>
       </FormRow>
     </FormNodeDivergenceDetail>
   )

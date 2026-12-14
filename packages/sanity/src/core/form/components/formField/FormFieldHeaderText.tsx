@@ -1,9 +1,8 @@
 import {type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
-import {Badge} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {memo, type ReactNode} from 'react'
-import {Text, Box, Flex, VStack, type TextProps} from 'ui5'
 
+import {Badge, Box, Flex, Text, type TextProps, VStack} from '../../../../kit'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {createDescriptionId} from '../../members/common/createDescriptionId'
@@ -90,7 +89,7 @@ export const FormFieldHeaderText = memo(function FormFieldHeaderText(
         )}
 
         {(deprecated || hasValidations) && (
-          <Flex alignItems="center" className={stylex.props(styles.labelSuffix).className}>
+          <Flex alignItems="center" xstyle={styles.labelSuffix}>
             {deprecated && (
               <Box marginLeft={2}>
                 <Badge data-testid={`deprecated-badge-${title}`} tone="caution">

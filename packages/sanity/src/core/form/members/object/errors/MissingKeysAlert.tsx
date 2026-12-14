@@ -1,8 +1,8 @@
 import {type Path} from '@sanity/types'
 import {randomKey} from '@sanity/util/content'
 import {useCallback} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
+import {Flex, Text, VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {isDev} from '../../../../environment'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

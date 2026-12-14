@@ -1,7 +1,13 @@
 import {ToggleArrowRightIcon} from '@sanity/icons/ToggleArrowRight'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useEffect, useState} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, type MarginProps, Icon, type TextProps} from 'ui5'
+
+import {Box, Flex, Icon, type LayoutProps, Text, type TextProps} from '../../../kit'
+
+type MarginProps = Pick<
+  LayoutProps,
+  'margin' | 'marginX' | 'marginY' | 'marginTop' | 'marginRight' | 'marginBottom' | 'marginLeft'
+>
 
 interface DetailsProps extends MarginProps {
   children?: ReactNode
@@ -11,39 +17,32 @@ interface DetailsProps extends MarginProps {
   tone?: TextProps['tone']
 }
 
-const HeaderButton = styled.button`
-  display: block;
-  -webkit-font-smoothing: inherit;
-  appearance: none;
-  font: inherit;
-  background: none;
-  width: 100%;
-  text-align: left;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  outline: none;
-`
-
-const ToggleArrow = styled(ToggleArrowRightIcon)<{$open: boolean}>`
-  transform: ${(props) => (props.$open ? 'rotate(90deg)' : 'none')};
-`
-
-const Header = styled(Flex)`
-  cursor: default;
-  line-height: 0;
-`
-
-const IconBox = styled(Flex)`
-  & > svg {
-    transform: rotate(0);
-    transition: transform 100ms;
-  }
-
-  &[data-open] > svg {
-    transform: rotate(90deg);
-  }
-`
+const styles = stylex.create({
+  headerButton: {
+    display: 'block',
+    WebkitFontSmoothing: 'inherit',
+    appearance: 'none',
+    font: 'inherit',
+    background: 'none',
+    width: '100%',
+    textAlign: 'left',
+    borderWidth: 0,
+    margin: 0,
+    padding: 0,
+    outline: 'none',
+  },
+  header: {
+    cursor: 'default',
+    lineHeight: 0,
+  },
+  arrow: {
+    transform: 'rotate(0)',
+    transition: 'transform 100ms',
+  },
+  arrowOpen: {
+    transform: 'rotate(90deg)',
+  },
+})
 
 export function Details(props: DetailsProps) {
   const {children, open: openProp, icon, title = 'Details', tone, ...restProps} = props
@@ -56,18 +55,19 @@ export function Details(props: DetailsProps) {
 
   return (
     <Box {...restProps}>
-      <HeaderButton type="button" onClick={handleToggle}>
-        <Header>
+      <button type="button" onClick={handleToggle} {...stylex.props(styles.headerButton)}>
+        <Flex xstyle={styles.header}>
           <Flex alignItems="center">
-            <IconBox data-open={open ? '' : undefined}>
+            <Flex data-open={open ? '' : undefined}>
               <Icon
                 size={1}
                 muted
-                icon={<ToggleArrow $open={open} />}
+                icon={ToggleArrowRightIcon}
                 tone={tone}
                 style={{margin: '-0.375rem'}}
+                xstyle={[styles.arrow, open && styles.arrowOpen]}
               />
-            </IconBox>
+            </Flex>
             {icon && <Box marginLeft={1}>{icon}</Box>}
             <Box flexBasis="0%" flexGrow={1} marginLeft={1}>
               <Text truncate={1} size={1} weight="medium" as="div" trim={true} tone={tone}>
@@ -75,8 +75,8 @@ export function Details(props: DetailsProps) {
               </Text>
             </Box>
           </Flex>
-        </Header>
-      </HeaderButton>
+        </Flex>
+      </button>
 
       <Box hidden={!open} marginTop={3}>
         {children}

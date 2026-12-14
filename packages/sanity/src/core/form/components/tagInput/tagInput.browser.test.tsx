@@ -1,30 +1,9 @@
-import {readFileSync} from 'node:fs'
-import {createRequire} from 'node:module'
-import {dirname, join} from 'node:path'
+import {describe, expect, test} from 'vitest'
+import {render} from 'vitest-browser-react'
+import {page} from 'vitest/browser'
 
-import {studioTheme, ThemeProvider} from '@sanity/ui'
-import {render, screen} from '@testing-library/react'
-import {afterAll, beforeAll, describe, expect, it, vi} from 'vitest'
-
+import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {TagInput} from './tagInput'
-
-vi.mock('../../../i18n/hooks/useTranslation', () => ({
-  useTranslation: () => ({t: (key: string) => key}),
-}))
-
-// The paddings under test are `ui5` utility classes, and the jsdom suite loads no stylesheet, so
-// `getComputedStyle` would report `0px` on both sides and the assertions below would not
-// distinguish the regression from the fix. Load the stylesheet for this file; its `node` export
-// condition is a no-op shim, hence the path through the package manifest.
-const ui5Styles = document.createElement('style')
-beforeAll(() => {
-  const ui5Manifest = createRequire(import.meta.url).resolve('ui5/package.json')
-  ui5Styles.textContent = readFileSync(join(dirname(ui5Manifest), 'dist/styles.css'), 'utf8')
-  document.head.append(ui5Styles)
-})
-afterAll(() => {
-  ui5Styles.remove()
-})
 
 // Reproduces https://github.com/sanity-io/sanity/issues/13429
 //
@@ -38,19 +17,13 @@ afterAll(() => {
 // spacing. That button is only rendered when `enabled = !disabled && !readOnly`.
 // When `readOnly` is true the button disappears but the Box keeps its
 // left-only padding, so the text sits flush against the left edge.
-function renderTag({readOnly}: {readOnly: boolean}) {
-  return render(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <TagInput readOnly={readOnly} value={[{value: 'Robert De Niro'}]} />
-    </ThemeProvider>,
-  )
-}
-
+//
+// The paddings are StyleX classes, and the jsdom suite loads no stylesheet, so this runs in a
+// real browser.
 function getTagBox(tagValue: string): HTMLElement {
   // The Text primitive wrapping the tag value is a descendant of the padding
   // Box that we care about. Walk up to that Box.
-  const textEl = screen.getByText(tagValue)
+  const textEl = page.getByText(tagValue).element()
   const box = textEl.closest('[data-ui="Box"]') as HTMLElement | null
   if (!box) {
     throw new Error(`Could not find [data-ui="Box"] ancestor of "${tagValue}"`)
@@ -59,11 +32,14 @@ function getTagBox(tagValue: string): HTMLElement {
 }
 
 describe('TagInput tag padding (regression: #13429)', () => {
-  it('renders symmetric horizontal padding on the tag text box when readOnly', () => {
-    renderTag({readOnly: true})
+  test('renders symmetric horizontal padding on the tag text box when readOnly', async () => {
+    await render(
+      <TestWrapper schemaTypes={[]}>
+        <TagInput readOnly value={[{value: 'Robert De Niro'}]} />
+      </TestWrapper>,
+    )
 
-    const box = getTagBox('Robert De Niro')
-    const style = window.getComputedStyle(box)
+    const style = window.getComputedStyle(getTagBox('Robert De Niro'))
     const left = style.paddingLeft
     const right = style.paddingRight
 
@@ -78,19 +54,17 @@ describe('TagInput tag padding (regression: #13429)', () => {
     expect(right).toBe(left)
   })
 
-  it('also renders symmetric horizontal padding when disabled', () => {
+  test('also renders symmetric horizontal padding when disabled', async () => {
     // `enabled = !disabled && !readOnly` — the disabled branch has the same
     // structural issue as readOnly (remove button hidden, so the Box needs
     // its own right-side padding to keep the text centered).
-    render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
+    await render(
+      <TestWrapper schemaTypes={[]}>
         <TagInput disabled value={[{value: 'Robert De Niro'}]} />
-      </ThemeProvider>,
+      </TestWrapper>,
     )
 
-    const box = getTagBox('Robert De Niro')
-    const style = window.getComputedStyle(box)
+    const style = window.getComputedStyle(getTagBox('Robert De Niro'))
     expect(style.paddingRight).toBe(style.paddingLeft)
   })
 })
