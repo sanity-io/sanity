@@ -102,9 +102,7 @@ describe('FileInput with empty state', () => {
       render: (inputProps) => <BaseFileInput {...inputProps} readOnly />,
     })
 
-    expect(
-      screen.queryByTestId(fileBrowseTestId('test-source'))!.getAttribute('data-disabled'),
-    ).toBe('true')
+    expect(screen.queryByTestId(fileBrowseTestId('test-source'))).toBeDisabled()
   })
 
   it('does not allow for browsing when input is readOnly', async () => {
@@ -118,9 +116,7 @@ describe('FileInput with empty state', () => {
       render: (inputProps) => <BaseFileInput {...inputProps} readOnly />,
     })
 
-    expect(
-      screen.queryByTestId(fileBrowseTestId('test-source'))!.getAttribute('data-disabled'),
-    ).toBe('true')
+    expect(screen.queryByTestId(fileBrowseTestId('test-source'))).toBeDisabled()
   })
 
   it('does not allow for upload when input is readOnly', async () => {
@@ -206,9 +202,7 @@ describe('FileInput with asset', () => {
     await userEvent.click(screen.queryByTestId('options-menu-button')!)
 
     await waitFor(() => {
-      expect(
-        screen.queryByTestId(fileBrowseTestId('test-source'))!.getAttribute('data-disabled'),
-      ).toBe('')
+      expect(screen.queryByTestId(fileBrowseTestId('test-source'))).toBeDisabled()
     })
   })
 

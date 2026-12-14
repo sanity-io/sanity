@@ -33,6 +33,7 @@ type ButtonElementProps = {
   'onKeyDown'?: (event: KeyboardEvent<HTMLElement>) => void
   'disabled'?: boolean
   'aria-disabled'?: boolean
+  'selected'?: boolean
 }
 
 type MenuElementProps = {id?: string}
@@ -108,6 +109,9 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
       id,
       'onClick': handleClick,
       'onKeyDown': handleKeyDown,
+      // A button component shows it is pressed while its menu is open, as it did for the
+      // `@sanity/ui` menu button. An element name takes no such prop.
+      ...(typeof button.type === 'string' ? null : {selected: open || buttonProps.selected}),
     },
     setButtonElement,
   )

@@ -124,21 +124,15 @@ describe('WorkspaceMenuButton', () => {
     expect(probeSubscriptions.count).toBe(0)
   })
 
-  it('pre-renders the closed menu content on hover without subscribing its auth probes', async () => {
+  it('subscribes the hover preload alone, and renders no menu content, while the menu stays closed', async () => {
     await renderButton()
 
     await userEvent.hover(screen.getByRole('button', {name: /Workspace A/}))
 
-    // Hover is intent to open: the menu content pre-renders hidden
-    // (`<Activity>`), so the item probe observables get created…
-    expect(await screen.findByTestId('manage-menu')).toBeInTheDocument()
-    expect(screen.getByText('Workspace B')).toBeInTheDocument()
-
-    // …but the only subscriptions are the hover preload's, one per workspace.
-    // Why: with an initialValue, react-rx skips its render-phase warm-up
-    // (react-rx#506). The subscription waits for commit, and hidden
-    // Activity defers commit until the menu opens.
-    // Without the warm-up skip each hidden item would subscribe too.
+    // The menu mounts when it opens: hover renders none of its content, so the item probes are
+    // never created and the only subscriptions are the hover preload's, one per workspace.
+    expect(screen.queryByTestId('manage-menu')).not.toBeInTheDocument()
+    expect(screen.queryByText('Workspace B')).not.toBeInTheDocument()
     expect(probeSubscriptions.count).toBe(2)
   })
 
@@ -152,11 +146,12 @@ describe('WorkspaceMenuButton', () => {
     await waitFor(() => expect(probeSubscriptions.count).toBe(2))
   })
 
-  it('settles the project name from the visible button while the menu is still closed', async () => {
+  it('settles the project name from the visible button before the menu opens', async () => {
     await renderButton()
 
-    // Hover is intent to open, so the closed menu content pre-renders hidden.
-    await userEvent.hover(screen.getByRole('button', {name: /Workspace A/}))
+    // The name is read for the button, so it is already settled when the menu mounts: the menu
+    // shows it at once, with no pending state, from the one subscription the button made.
+    await openMenuItem('Workspace B')
 
     expect(await screen.findByTestId('project-name')).toHaveTextContent('Sanity Studio Test Data')
     expect(screen.queryByTestId('project-name-pending')).not.toBeInTheDocument()
