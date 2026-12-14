@@ -512,7 +512,10 @@
                 "textWeight",
                 "showChangesBy",
                 "$area",
-                "maxHeight"
+                "maxHeight",
+                "maxWidth",
+                "minHeight",
+                "position"
               ]
             }
           }

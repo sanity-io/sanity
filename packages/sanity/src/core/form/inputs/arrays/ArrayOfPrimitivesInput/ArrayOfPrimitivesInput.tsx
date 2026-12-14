@@ -1,8 +1,8 @@
-import {Card, type CardTone} from '@sanity/ui'
 import get from 'lodash-es/get.js'
 import {PureComponent} from 'react'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {ArrayOfPrimitivesItem} from '../../../members/array/items/ArrayOfPrimitivesItem'
 import {type ArrayOfPrimitivesMember} from '../../../store/types/members'
@@ -180,7 +180,7 @@ export class ArrayOfPrimitivesInput extends PureComponent<ArrayOfPrimitivesInput
 
     // Compute tone for array container based on validation errors
     const hasErrors = validation?.some((v) => v.level === 'error')
-    const errorTone: CardTone | undefined = hasErrors ? 'critical' : undefined
+    const errorTone = hasErrors ? 'critical' : undefined
 
     return (
       <ArrayValidationProvider schemaType={schemaType} itemCount={members.length}>
@@ -204,7 +204,7 @@ export class ArrayOfPrimitivesInput extends PureComponent<ArrayOfPrimitivesInput
                 >
                   {({collapsible, expanded, onToggle, visibleMembers}) => (
                     <>
-                      <Card padding={1} border tone={errorTone}>
+                      <Box padding={1} border {...toneProps(errorTone ?? 'default')}>
                         <List
                           onItemMove={this.handleSortEnd}
                           onItemMoveStart={this.handleItemMoveStart}
@@ -255,7 +255,7 @@ export class ArrayOfPrimitivesInput extends PureComponent<ArrayOfPrimitivesInput
                             </Item>
                           ))}
                         </List>
-                      </Card>
+                      </Box>
                       {collapsible && (
                         <ArrayItemsToggle
                           expanded={expanded}

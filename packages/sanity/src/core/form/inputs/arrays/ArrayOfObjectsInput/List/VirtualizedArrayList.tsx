@@ -1,5 +1,4 @@
 import {type DragStartEvent} from '@dnd-kit/core'
-import {Card, type CardTone, useTheme} from '@sanity/ui'
 import {
   defaultRangeExtractor,
   elementScroll,
@@ -8,14 +7,18 @@ import {
   type VirtualizerOptions,
 } from '@tanstack/react-virtual'
 import {useCallback, useLayoutEffect, useRef, useState} from 'react'
-import {type GapProps, type PaddingProps} from 'ui5'
+import {Box, type Radius, type Space} from 'ui5'
 
+import {type CardTone, toneProps} from '../../../../../../ui-components/tones/tones'
 import {ArrayOfObjectsItem} from '../../../../members/array/items/ArrayOfObjectsItem'
 import {type ArrayOfObjectsInputProps} from '../../../../types/inputProps'
 import {type ObjectItem} from '../../../../types/itemProps'
 import {Item, List} from '../../common/list'
 import {ErrorItem} from './ErrorItem'
 import {useVirtualizerScrollInstance} from './useVirtualizerScrollInstance'
+
+/** The pixel values of the `--sui-space-N` steps, for the virtualizer's geometry. */
+const SPACE = [0, 4, 8, 12, 20, 32, 52, 84, 136, 220] as const
 
 interface VirtualizedArrayListProps<Item extends ObjectItem> {
   members: ArrayOfObjectsInputProps<Item>['members']
@@ -35,9 +38,9 @@ interface VirtualizedArrayListProps<Item extends ObjectItem> {
   renderInput: ArrayOfObjectsInputProps<Item>['renderInput']
   renderItem: ArrayOfObjectsInputProps<Item>['renderItem']
   renderPreview: ArrayOfObjectsInputProps<Item>['renderPreview']
-  listGridGap: number
-  paddingY: number
-  radius: number
+  listGridGap: Space
+  paddingY: Space
+  radius: Radius
   tone?: CardTone
 }
 
@@ -72,8 +75,6 @@ export function VirtualizedArrayList<Item extends ObjectItem>(
     tone,
   } = props
 
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space} = useTheme().sanity
   const {scrollElement, containerElement} = useVirtualizerScrollInstance()
   const parentRef = useRef<HTMLDivElement>(null)
 
@@ -199,7 +200,7 @@ export function VirtualizedArrayList<Item extends ObjectItem>(
     estimateSize,
     // Item offsets and the total size must include the gap the list renders between items, so the
     // list's geometry doesn't change with which items happen to be rendered
-    gap: space[listGridGap],
+    gap: SPACE[listGridGap],
     getScrollElement: useCallback(() => resolvedScrollElement, [resolvedScrollElement]),
     observeElementOffset,
     rangeExtractor,
@@ -218,14 +219,14 @@ export function VirtualizedArrayList<Item extends ObjectItem>(
   const items = virtualizer.getVirtualItems()
 
   return (
-    <Card
+    <Box
       ref={parentRef}
       border
-      tone={tone}
+      {...toneProps(tone ?? 'default')}
       radius={radius}
       style={{
         boxSizing: 'border-box',
-        height: `${virtualizer.getTotalSize() + space[paddingY] * 2}px`,
+        height: `${virtualizer.getTotalSize() + SPACE[paddingY] * 2}px`,
         width: '100%',
         position: 'relative',
         // The virtualizer positions the rows itself. If the browser picks a row as its scroll
@@ -236,8 +237,8 @@ export function VirtualizedArrayList<Item extends ObjectItem>(
     >
       <List
         axis="y"
-        gap={listGridGap as GapProps['gap']}
-        paddingY={paddingY as PaddingProps['paddingY']}
+        gap={listGridGap}
+        paddingY={paddingY}
         items={memberKeys}
         onItemMove={onItemMove}
         onItemMoveStart={onItemMoveStart}
@@ -286,6 +287,6 @@ export function VirtualizedArrayList<Item extends ObjectItem>(
           )
         })}
       </List>
-    </Card>
+    </Box>
   )
 }

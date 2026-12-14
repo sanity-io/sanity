@@ -1,9 +1,8 @@
 import {type ArraySchemaType} from '@sanity/types'
-import {Checkbox} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
 import startCase from 'lodash-es/startCase.js'
 import {useMemo} from 'react'
-import {Text, Grid, Flex, Box} from 'ui5'
+import {Box, Checkbox, Flex, Grid, Text} from 'ui5'
 
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {set, unset} from '../../../patch/patch'
@@ -96,11 +95,10 @@ export function ArrayOfPrimitiveOptionsInput(props: ArrayOfPrimitivesInputProps)
             // oxlint-disable-next-line no-array-index-key
             <Flex key={index} alignItems="center" as="label">
               <Checkbox
-                disabled={disabled}
+                disabled={disabled || readOnly}
                 checked={checked}
                 onChange={(e) => handleChange(e.currentTarget.checked, option.value)}
                 onFocus={() => onIndexFocus(index)}
-                readOnly={readOnly}
               />
 
               <Box padding={2}>

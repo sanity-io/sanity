@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {IncompatibleItemType} from '../ArrayOfObjectsInput/List/IncompatibleItemType'
 
 /**
@@ -15,7 +15,7 @@ import {IncompatibleItemType} from '../ArrayOfObjectsInput/List/IncompatibleItem
 export function IncompatibleItemTypeStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box padding={4} maxWidth="420px" {...toneProps('default')}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -40,7 +40,7 @@ export function IncompatibleItemTypeStory() {
             </div>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

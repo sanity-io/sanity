@@ -1,10 +1,10 @@
-import {Card, type CardTone} from '@sanity/ui'
-import {type ComponentProps, type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import {clsx} from 'clsx'
+import {type ReactNode} from 'react'
+import {Box, Flex, type FlexProps} from 'ui5'
 
+import {type CardTone, toneProps} from '../../../../../ui-components/tones/tones'
 import {DragHandle} from '../common/DragHandle'
-import {MOVING_ITEM_CLASS_NAME} from '../common/list'
+import {dragHandleCard, root} from './CellLayout.css'
 
 interface RowLayoutProps {
   tone?: CardTone
@@ -15,63 +15,13 @@ interface RowLayoutProps {
   footer?: ReactNode
   selected?: boolean
   children?: ReactNode
+  readOnly?: boolean
 }
-
-const FooterFlex = styled(Flex)`
-  min-height: 33px;
-`
-const PresenceFlex = styled(Flex)`
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 33px;
-`
-
-const DragHandleCard = styled(Card)`
-  position: absolute;
-  top: 0;
-  left: 0;
-`
-const Root = styled(Card)`
-  /* Until Card is migrated, this is needed to keep its display styling from overriding Flex */
-  &&:not([hidden]) {
-    display: flex;
-  }
-
-  transition: border-color 250ms;
-  box-sizing: border-box;
-  position: relative;
-
-  @media (hover: hover) {
-    ${DragHandleCard} {
-      opacity: 0;
-    }
-
-    &:hover,
-    &:focus-within {
-      ${DragHandleCard} {
-        opacity: 1;
-      }
-    }
-  }
-
-  .${MOVING_ITEM_CLASS_NAME} & {
-    box-shadow:
-      0 0 0 0,
-      0 8px 17px 2px var(--card-shadow-umbra-color),
-      0 3px 14px 2px var(--card-shadow-penumbra-color),
-      0 5px 5px -3px var(--card-shadow-ambient-color);
-  }
-
-  &[aria-selected='true'] {
-    box-shadow: 0 0 0 2px var(--card-focus-ring-color);
-  }
-`
 
 /**
  * Use this to get the layout for grid items
  */
-export function CellLayout(props: RowLayoutProps & ComponentProps<typeof Root>) {
+export function CellLayout(props: RowLayoutProps & Omit<FlexProps, 'tone' | 'children'>) {
   const {
     validation,
     selected,
@@ -82,45 +32,40 @@ export function CellLayout(props: RowLayoutProps & ComponentProps<typeof Root>) 
     menu,
     footer,
     readOnly,
+    className,
     ...rest
   } = props
+  const rootToneProps = toneProps(tone ?? 'default')
 
   return (
-    <Root
-      forwardedAs={Flex}
+    <Flex
       flexDirection="column"
       border
-      selected={selected}
       aria-selected={selected}
       radius={1}
-      tone={tone}
+      {...rootToneProps}
       {...rest}
+      className={clsx(root, rootToneProps.className, className)}
     >
       {children}
 
       {dragHandle && (
-        <DragHandleCard
-          margin={1}
-          radius={2}
-          display="flex"
-          tone="inherit"
-          data-ui="DragHandleCard"
-        >
-          <DragHandle $grid mode="ghost" readOnly={!!readOnly} />
-        </DragHandleCard>
+        <Flex margin={1} radius={2} className={dragHandleCard} data-ui="DragHandleCard">
+          <DragHandle grid mode="ghost" readOnly={!!readOnly} />
+        </Flex>
       )}
 
       {presence && (
-        <PresenceFlex alignItems="center" marginX={1}>
+        <Flex alignItems="center" height="33px" marginX={1} position="absolute" right={0} top={0}>
           {presence}
-        </PresenceFlex>
+        </Flex>
       )}
 
-      <FooterFlex alignItems="center" paddingX={1} justifyContent="space-between">
+      <Flex alignItems="center" justifyContent="space-between" minHeight="33px" paddingX={1}>
         <Flex>{validation}</Flex>
         <Box>{footer}</Box>
         {menu}
-      </FooterFlex>
-    </Root>
+      </Flex>
+    </Flex>
   )
 }

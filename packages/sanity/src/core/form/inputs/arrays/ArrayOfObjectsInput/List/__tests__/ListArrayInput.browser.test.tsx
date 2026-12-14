@@ -128,7 +128,7 @@ describe('list array input', () => {
     const content = document.querySelector<HTMLElement>('[data-ui="ArrayInput__content"]')!
     const rows = () => [...content.querySelectorAll<HTMLElement>('[data-index]')]
     await expect.poll(() => rows().length).toBeLessThan(7)
-    const listCard = rows()[0].parentElement!.closest<HTMLElement>('[data-ui="Card"]')!
+    const listCard = rows()[0].parentElement!.closest<HTMLElement>('[data-ui="Box"]')!
 
     expect(getComputedStyle(listCard).overflowAnchor).toBe('none')
 

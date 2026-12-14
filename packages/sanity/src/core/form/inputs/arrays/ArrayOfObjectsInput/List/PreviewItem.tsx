@@ -2,13 +2,14 @@ import {AddDocumentIcon} from '@sanity/icons/AddDocument'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type SchemaType, type UploadState} from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
 import {useCallback, useImperativeHandle, useMemo, useRef, useState} from 'react'
 import {Box} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {SelectableCard} from '../../../../../../ui-components/selectableCard/SelectableCard'
+import {type CardTone} from '../../../../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../../../components/contextMenuButton/ContextMenuButton'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
@@ -274,7 +275,7 @@ export function PreviewItem<Item extends ObjectItem = ObjectItem>(props: Preview
       selected={open}
       readOnly={!!readOnly}
     >
-      <Card
+      <SelectableCard
         as="button"
         type="button"
         tone="inherit"
@@ -302,7 +303,7 @@ export function PreviewItem<Item extends ObjectItem = ObjectItem>(props: Preview
         })}
 
         {resolvingInitialValue && <LoadingBlock fill />}
-      </Card>
+      </SelectableCard>
     </RowLayout>
   )
 

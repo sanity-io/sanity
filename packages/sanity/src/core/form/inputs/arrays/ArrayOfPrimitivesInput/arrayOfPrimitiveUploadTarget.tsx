@@ -3,13 +3,13 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type SchemaType} from '@sanity/types'
-import {Card, Inline, Layer} from '@sanity/ui'
 import sortBy from 'lodash-es/sortBy.js'
 import {type ComponentType, type ReactNode, type RefAttributes, useCallback, useState} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, Icon} from 'ui5'
+import {Box, type BoxProps, Flex, Icon, Text} from 'ui5'
 
+import {Layer} from '../../../../../ui-components/layer/Layer'
 import {useToast} from '../../../../../ui-components/toast/useToast'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {type FIXME} from '../../../../FIXME'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {withFocusRing} from '../../../components/withFocusRing/withFocusRing'
@@ -20,6 +20,7 @@ import {
 } from '../../../studio/uploads/types'
 import {type UploadEvent} from '../../../types/event'
 import {type FileInfo, fileTarget} from '../../files/common/fileTarget/fileTarget'
+import {overlay, root} from './arrayOfPrimitiveUploadTarget.css'
 
 export interface UploadTargetProps {
   types: SchemaType[]
@@ -32,10 +33,6 @@ interface UploadTask {
   file: File
   uploaderCandidates: ResolvedUploader[]
 }
-
-const Root = styled.div`
-  position: relative;
-`
 
 function getUploadCandidates(
   types: SchemaType[],
@@ -122,7 +119,7 @@ function uploadTarget<Props>(
     const handleFilesOut = useCallback(() => setHoveringFiles([]), [])
 
     return (
-      <Root>
+      <div className={root}>
         <FileTarget
           {...rest}
           ref={forwardedRef}
@@ -131,40 +128,26 @@ function uploadTarget<Props>(
           onFilesOut={handleFilesOut}
         >
           {resolveUploader && hoveringFiles.length > 0 && (
-            <Overlay zOffset={10}>
+            <Layer zOffset={10} className={overlay} style={{position: 'absolute'}}>
               <DropMessage
                 hoveringFiles={hoveringFiles}
                 types={types}
                 resolveUploader={resolveUploader}
               />
-            </Overlay>
+            </Layer>
           )}
           {children}
         </FileTarget>
-      </Root>
+      </div>
     )
   }
 }
 
-const StyledCard = styled(Card)`
-  height: 100%;
-`
+function TargetBox(props: BoxProps) {
+  return <Box height="100%" {...toneProps('default')} {...props} />
+}
 
-export const UploadTargetCard = withFocusRing(uploadTarget(StyledCard))
-
-const Overlay = styled(Layer)`
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background-color: var(--card-bg-color);
-  opacity: 0.8;
-`
+export const UploadTargetCard = withFocusRing(uploadTarget(TargetBox))
 
 interface DropMessageProps {
   hoveringFiles: FileLike[]
@@ -184,7 +167,7 @@ function DropMessage(props: DropMessageProps) {
     <>
       {acceptedFiles.length > 0 ? (
         <>
-          <Inline gap={2}>
+          <Flex alignItems="center" flexWrap="wrap" gap={2}>
             <Icon icon={UploadIcon} style={{margin: '-0.4375rem'}} />
             {multiple
               ? t('inputs.files.common.drop-message.drop-to-upload-multi', {
@@ -192,29 +175,29 @@ function DropMessage(props: DropMessageProps) {
                 })
               : t('inputs.files.common.drop-message.drop-to-upload')}
             <Text as="div" trim={true} />
-          </Inline>
+          </Flex>
           {rejectedFilesCount > 0 && (
             <Box marginTop={4}>
-              <Inline gap={2}>
+              <Flex alignItems="center" flexWrap="wrap" gap={2}>
                 <Icon muted size={1} icon={AccessDeniedIcon} style={{margin: '-0.375rem'}} />
                 <Text muted size={1} as="div" trim={true}>
                   {t('inputs.files.common.drop-message.drop-to-upload.rejected-file-message', {
                     count: rejectedFilesCount,
                   })}
                 </Text>
-              </Inline>
+              </Flex>
             </Box>
           )}
         </>
       ) : (
-        <Inline gap={2}>
+        <Flex alignItems="center" flexWrap="wrap" gap={2}>
           <Icon icon={AccessDeniedIcon} style={{margin: '-0.4375rem'}} />
           <Text as="div" trim={true}>
             {t('inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message', {
               count: hoveringFiles.length,
             })}
           </Text>
-        </Inline>
+        </Flex>
       )}
     </>
   )

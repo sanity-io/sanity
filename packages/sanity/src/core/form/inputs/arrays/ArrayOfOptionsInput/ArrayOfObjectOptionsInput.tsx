@@ -1,8 +1,7 @@
 import {type ArraySchemaType, isKeyedObject} from '@sanity/types'
-import {Card, Checkbox} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
 import {useCallback, useMemo} from 'react'
-import {Grid, Flex, Box} from 'ui5'
+import {Box, Checkbox, Flex, Grid} from 'ui5'
 
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {IncompatibleItemType} from '../../../members/array/IncompatibleItemType'
@@ -123,11 +122,10 @@ export function ArrayOfObjectOptionsInput(props: ArrayOfObjectsInputProps) {
             // oxlint-disable-next-line no-array-index-key
             <Flex key={index} alignItems="center" as="label">
               <Checkbox
-                disabled={disabled}
+                disabled={disabled || readOnly}
                 checked={checked}
                 onChange={(e) => handleChange(e.currentTarget.checked, option)}
                 onFocus={() => handleItemFocus(index)}
-                readOnly={readOnly}
               />
               <Box flexBasis="0%" flexGrow={1} marginLeft={2}>
                 {optionType ? (
@@ -137,9 +135,9 @@ export function ArrayOfObjectOptionsInput(props: ArrayOfObjectsInputProps) {
                     value: option,
                   })
                 ) : (
-                  <Card tone="caution" radius={2}>
+                  <Box tone="caution" radius={2}>
                     <IncompatibleItemType value={option} onFocus={() => handleItemFocus(index)} />
-                  </Card>
+                  </Box>
                 )}
               </Box>
             </Flex>
