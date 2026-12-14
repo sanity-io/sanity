@@ -127,9 +127,11 @@ export function useBoundaryFit(options: {
       if (!anchor) return
       const anchorRect = anchor.getBoundingClientRect()
 
-      const hidden = referenceBoundary
-        ? isOutside(anchorRect, visibleRect(referenceBoundary))
-        : false
+      // An anchor with no box has no position to be outside of (it is not laid out yet, or not at
+      // all, as in jsdom, where every rectangle is empty)
+      const hasBox = anchorRect.width > 0 || anchorRect.height > 0
+      const hidden =
+        referenceBoundary && hasBox ? isOutside(anchorRect, visibleRect(referenceBoundary)) : false
 
       let nextPlacement = placement
       let maxHeight: number | undefined
