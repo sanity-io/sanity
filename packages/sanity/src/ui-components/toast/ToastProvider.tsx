@@ -10,30 +10,33 @@ const TONES = {
 } as const satisfies Record<NonNullable<ToastParams['status']>, ToasterParams['tone']>
 
 /**
- * The text of a node, for a toast title. `<Translate>` elements resolve through their own `t`
- * (markup tags dropped); other elements contribute the text of their children.
+ * The text of a node when it is plain text all the way down (strings, numbers, and elements whose
+ * children are plain text), or `null` when reducing it would lose something: a `<Translate>`, or a
+ * component that renders its own text.
  */
-function nodeText(node: ReactNode): string {
+function plainText(node: ReactNode): string | null {
   if (node === null || node === undefined || typeof node === 'boolean') return ''
   if (typeof node === 'string' || typeof node === 'number') return String(node)
-  if (Array.isArray(node)) return node.map(nodeText).join('')
-  if (
-    !isValidElement<{children?: ReactNode; i18nKey?: string; t?: unknown; values?: unknown}>(node)
-  ) {
-    return ''
+  if (Array.isArray(node)) {
+    let text = ''
+    for (const child of node) {
+      const childText = plainText(child)
+      if (childText === null) return null
+      text += childText
+    }
+    return text
   }
-  const {children, i18nKey, t, values} = node.props
-  if (typeof t === 'function' && typeof i18nKey === 'string') {
-    return String(t(i18nKey, values)).replace(/<[^>]*>/g, '')
+  if (isValidElement<{children?: ReactNode}>(node) && typeof node.type === 'string') {
+    return plainText(node.props.children)
   }
-  return nodeText(children)
+  return null
 }
 
 /**
  * `@sanity/ui` 5 types `title` and `description` as strings: its screen reader announcement and
- * the dismiss button's label interpolate them, so a node there reads as `[object Object]`. Titles
- * are passed as text for that reason. Descriptions stay nodes, because studio descriptions carry
- * markup and links that text would lose; their announcement is the remaining v5 gap.
+ * the dismiss button's label interpolate them, so a node there reads as `[object Object]`. A title
+ * that is plain text in markup is passed as that text. Other nodes (translations, components) and
+ * descriptions stay nodes, so they render as written; their announcement is the remaining v5 gap.
  */
 function toToasterParams({
   description,
@@ -41,9 +44,10 @@ function toToasterParams({
   title,
   ...rest
 }: ToastParams): ToasterParams & {title: string} {
+  const titleText = typeof title === 'string' ? title : plainText(title)
   return {
     ...rest,
-    title: typeof title === 'string' ? title : nodeText(title),
+    title: titleText ?? (title as string),
     description: description as string | undefined,
     tone: status ? TONES[status] : undefined,
   }

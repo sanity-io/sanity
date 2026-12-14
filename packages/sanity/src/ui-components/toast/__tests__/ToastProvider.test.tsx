@@ -73,6 +73,19 @@ describe('ToastProvider', () => {
     ).toBeInTheDocument()
   })
 
+  it('keeps a component title as a node, so it renders its own text', async () => {
+    function ReleaseTitle() {
+      return <span data-testid="component-title">Release published</span>
+    }
+    const {pushes} = renderToasts()
+
+    await act(async () => {
+      pushes[0].push({title: <ReleaseTitle />})
+    })
+
+    expect(screen.getAllByTestId('component-title')[0]).toHaveTextContent('Release published')
+  })
+
   it('updates the toast that has the same id', async () => {
     const {pushes} = renderToasts()
 
