@@ -79,9 +79,7 @@ describe('VideoInput - local tests', () => {
     ).not.toBeInTheDocument()
 
     const browseButton = screen.getByTestId(videoBrowseTestId)
-    const flexContainer = browseButton.closest('[data-ui="Flex"]')
-    expect(flexContainer).toBeInTheDocument()
-    expect(flexContainer).toHaveClass('sui-justify-content-flex-end')
+    expect(getComputedStyle(browseButton.parentElement!).justifyContent).toBe('flex-end')
   })
 
   it('StudioVideoInput hides upload when disableNew is true', async () => {
