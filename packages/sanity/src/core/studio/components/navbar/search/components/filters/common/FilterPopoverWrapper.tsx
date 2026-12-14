@@ -50,7 +50,7 @@ export function FilterPopoverWrapper({
 
   return (
     <>
-      <div onClick={onClose} {...stylex.props(styles.hiddenOverlay)} />
+      <div aria-hidden="true" onClick={onClose} {...stylex.props(styles.hiddenOverlay)} />
       <FocusLock autoFocus={false} returnFocus>
         <Card
           display="flex"

@@ -160,7 +160,7 @@ export function RecentSearchItem({
 
           {/* TODO: this is neither semantic nor accessible, consider revising */}
           <Flex alignItems="center">
-            <div onClick={handleDelete} {...stylex.props(styles.closeButton)}>
+            <div aria-hidden="true" onClick={handleDelete} {...stylex.props(styles.closeButton)}>
               <Flex padding={2}>
                 <Icon size={1} icon={CloseIcon} xstyle={styles.closeIcon} />
               </Flex>

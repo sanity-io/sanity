@@ -12,7 +12,8 @@ import {SearchPopover} from '../SearchPopover'
 
 // Recent searches are read from the preferences API through the App SDK, which these tests don't
 // mount. Hand the list in directly.
-const {storedSearch} = vi.hoisted(() => ({
+const {setStoredSearch, storedSearch} = vi.hoisted(() => ({
+  setStoredSearch: vi.fn(),
   storedSearch: {
     recentSearches: [
       {
@@ -34,7 +35,7 @@ vi.mock('../../datastores/useStoredSearch', () => ({
   RECENT_SEARCH_VERSION: 3,
   useStoredSearch: (): [StoredSearch, (value: StoredSearch) => void] => [
     storedSearch,
-    () => undefined,
+    setStoredSearch,
   ],
 }))
 
@@ -86,6 +87,23 @@ describe('search popover', () => {
     await expect.element(first).not.toHaveAttribute('data-hovered')
 
     await settleChromaticEndState()
+  })
+
+  it('shows the delete control of a recent search on hover and removes the search with it', async () => {
+    setStoredSearch.mockClear()
+    await render(<SearchPopoverHarness />)
+
+    const row = page.getByRole('button', {name: /Ada Lovelace/})
+    await expect.element(row).toBeVisible()
+    const remove = row.element().querySelector('div[aria-hidden="true"]')
+    if (!(remove instanceof HTMLElement)) throw new Error('Expected the delete control')
+
+    await userEvent.hover(row)
+    await expect.poll(() => getComputedStyle(remove).visibility).toBe('visible')
+
+    await userEvent.click(page.elementLocator(remove))
+    expect(setStoredSearch).toHaveBeenCalledTimes(1)
+    expect(setStoredSearch.mock.calls[0][0].recentSearches).toHaveLength(1)
   })
 
   it('closes the add filter menu on the first Escape and the search on the second', async () => {
