@@ -39,6 +39,23 @@ describe('a kit LayerProvider', () => {
     expect(read()).toEqual({kit: 700, legacy: 700})
   })
 
+  test('stacks on a surrounding v4 layer that is higher than the kit layers above it', () => {
+    render(
+      <ThemeProvider theme={theme}>
+        <LayerProvider zOffset={100}>
+          {/* A plugin's v4 dialog, inside a kit pane */}
+          <LegacyLayerProvider zOffset={500}>
+            <LayerProvider zOffset={10}>
+              <Probe />
+            </LayerProvider>
+          </LegacyLayerProvider>
+        </LayerProvider>
+      </ThemeProvider>,
+    )
+
+    expect(read()).toEqual({kit: 610, legacy: 610})
+  })
+
   test('follows an offset per breakpoint with the same one in v4', () => {
     render(
       <ThemeProvider theme={theme}>

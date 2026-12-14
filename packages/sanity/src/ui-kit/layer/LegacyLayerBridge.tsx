@@ -59,6 +59,19 @@ function getLegacyLayerContext(): Context<unknown> | undefined {
 }
 
 /**
+ * The `@sanity/ui` v4 layer around this point, if there is one: a kit layer inside a v4 dialog of a
+ * plugin stacks on that dialog's z-index, not only on the kit layers above it.
+ *
+ * @internal
+ */
+export function useLegacyParentLayer(): {level: number; zIndex: number} | null {
+  const context = getLegacyLayerContext()
+  // `use` may be called conditionally; the context exists for the life of the page once it does
+  const value = context ? use(context) : null
+  return isLegacyLayerValue(value) ? value : null
+}
+
+/**
  * Transitional, until the `@sanity/ui` v4 providers leave the studio root: what is below a kit layer
  * gets the same layer from `useLayer()` of `@sanity/ui` v4, so that a v4 `Popover` in a pane, a
  * dialog or a menu of the kit (a custom input of a plugin, say) stacks above it instead of at the

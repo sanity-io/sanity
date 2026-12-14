@@ -2,7 +2,7 @@ import {type ReactNode, use, useCallback, useEffect, useMemo, useReducer} from '
 import {KitLayerContext, type LayerContextValue} from 'sanity/_singletons'
 
 import {useMediaIndexWhen} from '../hooks/useMediaIndex'
-import {LegacyLayerBridge} from './LegacyLayerBridge'
+import {LegacyLayerBridge, useLegacyParentLayer} from './LegacyLayerBridge'
 
 /** @internal */
 export type {LayerContextValue}
@@ -77,6 +77,7 @@ function toArray(value: number | number[] | undefined): number[] {
 export function LayerProvider(props: LayerProviderProps): React.JSX.Element {
   const {active = true, children, zOffset: zOffsetProp = 0} = props
   const parent = use(KitLayerContext)
+  const legacyParent = useLegacyParentLayer()
   const parentRegisterChild = parent?.registerChild
   const level = (parent?.level ?? 0) + 1
 
@@ -85,7 +86,9 @@ export function LayerProvider(props: LayerProviderProps): React.JSX.Element {
   // parent needs to follow it: the closed overlays of a page are all inactive layers
   const mediaIndex = Math.min(useMediaIndexWhen(active && zOffset.length > 1), zOffset.length - 1)
   const offset = zOffset[mediaIndex] ?? 0
-  const zIndex = parent ? parent.zIndex + offset : offset
+  // Inside a v4 layer of a plugin (a dialog, say) the kit layer stacks on whichever is higher
+  const parentZIndex = Math.max(parent?.zIndex ?? 0, legacyParent?.zIndex ?? 0)
+  const zIndex = parent || legacyParent ? parentZIndex + offset : offset
 
   const [{childLayers, childrenWithoutLevel}, dispatch] = useReducer(
     layerReducer,
@@ -118,7 +121,11 @@ export function LayerProvider(props: LayerProviderProps): React.JSX.Element {
 
   return (
     <KitLayerContext value={value}>
-      <LegacyLayerBridge active={active} level={level} zIndex={zIndex}>
+      <LegacyLayerBridge
+        active={active}
+        level={Math.max(level, (legacyParent?.level ?? 0) + 1)}
+        zIndex={zIndex}
+      >
         {children}
       </LegacyLayerBridge>
     </KitLayerContext>
