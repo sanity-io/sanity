@@ -1,3 +1,4 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {
   type PrepareViewOptions,
   type SanityDocument,
@@ -13,7 +14,6 @@ import {
   useWorkspace,
 } from 'sanity'
 import {PreviewCardContext} from 'sanity/_singletons'
-import {Flex} from 'ui5'
 
 import {DocumentVersionsFlyoutList} from '../../../core/components/documentStatus/DocumentVersionsFlyoutList'
 import {DocumentVersionsStatus} from '../../../core/components/documentStatus/DocumentVersionsStatus'
@@ -140,7 +140,7 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
 
   const status = isLoading ? null : (
     <TooltipDelayGroupProvider>
-      <Flex alignItems="center" gap={3}>
+      <HStack align="center" gap={3}>
         {/* With the flyout on, it is the row's only overlay: who is editing shows on its rows */}
         {presence && presence.length > 0 && (
           <DocumentPreviewPresence presence={presence} tooltip={!versionsLinkChildId} />
@@ -152,7 +152,7 @@ export function PaneItemPreview(props: PaneItemPreviewProps) {
         ) : (
           <DocumentVersionsStatusIndicator documentVersions={versions} />
         )}
-      </Flex>
+      </HStack>
     </TooltipDelayGroupProvider>
   )
 

@@ -1,10 +1,21 @@
-import {Flex, Box} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 
 import {DashboardLink} from '../../../../core/components/DashboardLink'
 import {PreviewCard} from '../../../../core/components/previewCard/PreviewCard'
 import {CrossDatasetReferencePreview} from '../../../../core/form/inputs/CrossDatasetReferenceInput/CrossDatasetReferencePreview'
 import {type CrossDatasetIncomingReference} from '../types'
 import {type CrossDatasetIncomingReferenceDocument} from './getCrossDatasetIncomingReferences'
+
+const styles = stylex.create({
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  preview: {
+    flex: 1,
+  },
+})
 
 export function CrossDatasetIncomingReferenceDocumentPreview({
   type,
@@ -15,16 +26,16 @@ export function CrossDatasetIncomingReferenceDocumentPreview({
 }) {
   const studioUrl = type?.studioUrl?.({id: document.id, type: document.type})
   return (
-    <Flex key={document.id} gap={1} alignItems="center">
-      <Box flexBasis="0%" flexGrow={1}>
+    <HStack key={document.id} align="center" gap={1}>
+      <div {...stylex.props(styles.grow)}>
         <PreviewCard
           data-as={studioUrl ? 'a' : 'div'}
-          flex={1}
           radius={2}
           paddingRight={studioUrl ? 3 : 0}
           tone="inherit"
-          __unstable_focusRing
+          focusRing
           tabIndex={0}
+          xstyle={styles.preview}
           {...(studioUrl
             ? {href: studioUrl, target: '_blank', rel: 'noopener noreferrer', as: DashboardLink}
             : {})}
@@ -50,7 +61,7 @@ export function CrossDatasetIncomingReferenceDocumentPreview({
             showTypeLabel={false}
           />
         </PreviewCard>
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 }

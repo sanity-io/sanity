@@ -1,13 +1,16 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddIcon} from '@sanity/icons/Add'
 import {type SanityDocument, type SchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {Suspense, use, useCallback, useEffect, useMemo, useState} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
+import {StudioCard, useStudioToast} from '../../../core/astryx'
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
@@ -26,6 +29,25 @@ import {getIncomingReferences} from './getIncomingReferences'
 import {IncomingReferenceDocument} from './IncomingReferenceDocument'
 import {INCOMING_REFERENCES_ITEM_HEIGHT, IncomingReferencesListContainer} from './shared'
 import {type IncomingReferencesOptions, type IncomingReferenceType} from './types'
+
+const styles = stylex.create({
+  root: {
+    marginBottom: primitives['--sanity-space-2'],
+  },
+  title: {
+    paddingBlock: primitives['--sanity-space-2'],
+    paddingInline: 0,
+  },
+  empty: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: primitives['--sanity-space-2'],
+    display: {
+      'default': null,
+      ':not([hidden])': 'flex',
+    },
+  },
+})
 
 export function IncomingReferencesType({
   type,
@@ -133,7 +155,7 @@ function IncomingReferencesTypeList({
   const [isAdding, setIsAdding] = useState(false)
   const [newReferenceId, setNewReferenceId] = useState<string | null>(null)
   const {editState} = useDocumentPane()
-  const toast = useToast()
+  const toast = useStudioToast()
   const handleAdd = useCallback(() => {
     setIsAdding((p) => !p)
   }, [])
@@ -214,17 +236,17 @@ function IncomingReferencesTypeList({
   )
 
   return (
-    <Flex gap={2} marginBottom={2} flexDirection="column">
+    <VStack gap={2} xstyle={styles.root}>
       {shouldRenderTitle && (
-        <Box paddingY={2} paddingX={0}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+        <div {...stylex.props(styles.title)}>
+          <Text as="div" hasCapsize type="label">
             {type.title || schemaType?.title}
           </Text>
-        </Box>
+        </div>
       )}
-      <Card radius={2} padding={1} border tone="default">
+      <StudioCard border padding={1} radius={2} tone="default">
         {documents.length > 0 ? (
-          <IncomingReferencesListContainer $itemCount={documents.length}>
+          <IncomingReferencesListContainer itemCount={documents.length}>
             <CommandList
               activeItemDataAttr="data-hovered"
               ariaLabel={t('incoming-references-input.list-label', {
@@ -242,18 +264,11 @@ function IncomingReferencesTypeList({
             />
           </IncomingReferencesListContainer>
         ) : (
-          <>
-            <Flex
-              alignItems="center"
-              justifyContent="center"
-              padding={2}
-              hidden={isAdding || Boolean(newReferenceId)}
-            >
-              <Text size={1} muted as="div" trim={true}>
-                {t('incoming-references-input.no-items')}
-              </Text>
-            </Flex>
-          </>
+          <div {...stylex.props(styles.empty)} hidden={isAdding || Boolean(newReferenceId)}>
+            <Text as="div" color="secondary" hasCapsize type="supporting">
+              {t('incoming-references-input.no-items')}
+            </Text>
+          </div>
         )}
 
         {newReferenceId && (
@@ -269,7 +284,7 @@ function IncomingReferencesTypeList({
             fieldName={fieldName}
           />
         )}
-      </Card>
+      </StudioCard>
       {onLinkDocument ? (
         <Button
           size="large"
@@ -289,6 +304,6 @@ function IncomingReferencesTypeList({
           fieldName={fieldName}
         />
       )}
-    </Flex>
+    </VStack>
   )
 }

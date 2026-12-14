@@ -1,13 +1,14 @@
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
-import {styled} from 'styled-components'
-import {Text, Box} from 'ui5'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListItemContext} from '../../../core/components/commandList/types'
 import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'
 import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
-import {paneCommandList} from '../../components/pane/PaneCommandList.css'
+import {paneCommandList} from '../../components/pane/PaneCommandList.styles'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {usePaneLayout} from '../../components/pane/usePaneLayout'
 import {PaneItem} from '../../components/paneItem/PaneItem'
@@ -23,26 +24,29 @@ interface ListPaneContentProps {
   title: string
 }
 
-const DividerContainer = styled(Box)`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0.75rem 0 0.25rem 0;
-`
-
-const Divider = styled.hr`
-  flex: 1;
-  background-color: var(--card-border-color);
-  height: 1px;
-  margin: 0;
-  border: none;
-`
-
-const DividerTitle = styled(Text)`
-  padding-bottom: 0.75rem;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-`
+const styles = stylex.create({
+  dividerContainer: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '1rem',
+    margin: '0.75rem 0 0.25rem 0',
+  },
+  divider: {
+    flex: 1,
+    backgroundColor: 'var(--card-border-color)',
+    height: 1,
+    margin: 0,
+    borderWidth: 0,
+  },
+  dividerTitle: {
+    paddingBottom: '0.75rem',
+    paddingLeft: '0.5rem',
+    paddingRight: '0.5rem',
+  },
+  itemWrapper: {
+    marginBottom: primitives['--sanity-space-1'],
+  },
+})
 
 interface DividerItemProps {
   item: PaneListItemDivider
@@ -51,13 +55,20 @@ interface DividerItemProps {
 function DividerItem({item}: DividerItemProps) {
   const {title: dividerTitle} = useI18nText(item)
   return (
-    <DividerContainer>
-      <DividerTitle weight="semibold" muted size={1} forwardedAs="div" trim={true}>
+    <div {...stylex.props(styles.dividerContainer)}>
+      <Text
+        as="div"
+        color="secondary"
+        hasCapsize
+        type="supporting"
+        weight="semibold"
+        xstyle={styles.dividerTitle}
+      >
         {dividerTitle}
-      </DividerTitle>
+      </Text>
 
-      <Divider />
-    </DividerContainer>
+      <hr {...stylex.props(styles.divider)} />
+    </div>
   )
 }
 
@@ -98,9 +109,9 @@ export function ListPaneContent(props: ListPaneContentProps) {
 
       if (item.type === 'divider') {
         return (
-          <Box key={`divider-${itemIndex}`} marginBottom={1}>
-            {item.title ? <DividerItem item={item} /> : <Divider />}
-          </Box>
+          <div key={`divider-${itemIndex}`} {...stylex.props(styles.itemWrapper)}>
+            {item.title ? <DividerItem item={item} /> : <hr {...stylex.props(styles.divider)} />}
+          </div>
         )
       }
 

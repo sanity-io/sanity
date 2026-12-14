@@ -1,9 +1,17 @@
-import {type CardTone} from '@sanity/ui'
-import {Box} from 'ui5'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {type StudioCardTone} from '../../../core/astryx'
 import {Pane} from '../../components/pane/Pane'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {PaneHeader} from '../../components/pane/PaneHeader'
+
+const styles = stylex.create({
+  content: {
+    paddingBlock: primitives['--sanity-space-5'],
+    paddingInline: primitives['--sanity-space-4'],
+  },
+})
 
 /**
  * @internal
@@ -15,7 +23,7 @@ export function ErrorPane(props: {
   minWidth?: number
   paneKey: string
   title?: React.ReactNode
-  tone?: CardTone
+  tone?: StudioCardTone
 }) {
   const {
     children,
@@ -37,9 +45,7 @@ export function ErrorPane(props: {
     >
       <PaneHeader title={title} />
       <PaneContent overflow="auto">
-        <Box paddingX={4} paddingY={5}>
-          {children}
-        </Box>
+        <div {...stylex.props(styles.content)}>{children}</div>
       </PaneContent>
     </Pane>
   )

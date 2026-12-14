@@ -1,11 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Path, type SanityDocument} from '@sanity/types'
-import {
-  BoundaryElementProvider,
-  Card,
-  Container as UiContainer,
-  DialogProvider,
-  PortalProvider,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {
   type ComponentType,
@@ -21,9 +17,8 @@ import {
 import {type EditStateFor, type TargetPerspective, useWorkspace} from 'sanity'
 import {CommentsEnabledContext, ReviewChangesContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Text} from 'ui5'
 
+import {BoundaryElementProvider, PortalProvider, StudioCard} from '../../../core/astryx'
 import {ChangeIndicatorsTracker} from '../../../core/changeIndicators/tracker'
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
 import {PortalBoundaryProvider} from '../../../core/components/portalBoundary/PortalBoundaryProvider'
@@ -47,17 +42,76 @@ import {pickDocumentLayoutComponent} from '../../panes/document/document-layout/
 import {usePathSyncChannel} from '../hooks/usePathSyncChannel'
 import {type PathSyncChannel} from '../types/pathSyncChannel'
 import {findRelease} from '../utils/findRelease'
-import {readOnlyPane} from './DiffViewPane.css'
-import {missingVersion} from './EmptyDiffViewPane.css'
 import {Scroller} from './Scroller'
 
-const DiffViewPaneLayout = styled(Card)`
-  position: relative;
-  grid-area: var(--grid-area);
-`
+const styles = stylex.create({
+  layout: {
+    position: 'relative',
+    gridArea: 'var(--grid-area)',
+  },
+  container: {
+    boxSizing: 'border-box',
+    width: 'auto',
+    maxWidth: primitives['--sanity-container-1'],
+    marginInline: 'auto',
+    padding: primitives['--sanity-space-4'],
+  },
+  // A side whose version no longer exists: its message, centred in the pane.
+  missingVersion: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '100%',
+    padding: '2rem',
+    textAlign: 'center',
+  },
+})
 
-const Container = styled(UiContainer)`
-  width: auto;
+/**
+ * A side of the comparison view is for reading. The form is read-only, which disables its
+ * controls but still draws them; here they go, so a side shows content only. Text stays
+ * selectable, references still open in a new tab, and collapsed items still open to be read.
+ *
+ * The controls and the marks belong to the form inputs, which StyleX cannot reach from here, so
+ * this is a scoped style element, written with theme tokens.
+ */
+const READ_ONLY_PANE_SELECTOR = '[data-diff-view-read-only]'
+const READ_ONLY_PANE_CSS = `
+  /* Disabled controls: array Add item and drag handles, item and field menus, the text toolbar */
+  ${READ_ONLY_PANE_SELECTOR} button[data-disabled="true"] {
+    display: none;
+  }
+  /* Portable Text's full-screen editor is still enabled when read-only */
+  ${READ_ONLY_PANE_SELECTOR} [data-testid="fullscreen-button-expand"] {
+    display: none;
+  }
+  /* The text area sets resize on its own [data-as] attribute, so this matches it too to win */
+  ${READ_ONLY_PANE_SELECTOR} textarea,
+  ${READ_ONLY_PANE_SELECTOR} textarea[data-as="textarea"] {
+    resize: none;
+  }
+  /* The field marks say which fields differ; the change bar beside a field would open a history
+     this view does not have */
+  ${READ_ONLY_PANE_SELECTOR} [data-testid="change-bar"] {
+    display: none;
+  }
+  /* What differs from the Reference: added text in green and removed text in red, whoever made
+     the change and whatever release it is in. User colours leave out green and red, so these
+     never read as a person. */
+  ${READ_ONLY_PANE_SELECTOR} ins {
+    background-color: light-dark(${primitives['--sanity-palette-green-100']}, ${primitives['--sanity-palette-green-900']});
+    color: light-dark(${primitives['--sanity-palette-green-700']}, ${primitives['--sanity-palette-green-200']});
+  }
+  ${READ_ONLY_PANE_SELECTOR} del {
+    background-color: light-dark(${primitives['--sanity-palette-red-100']}, ${primitives['--sanity-palette-red-900']});
+    color: light-dark(${primitives['--sanity-palette-red-700']}, ${primitives['--sanity-palette-red-200']});
+  }
+  /* The inputs draw removed text at half opacity, which halves its contrast, worst in dark mode.
+     Here the red and the strikethrough already mark it, so it keeps full contrast. Tripled to win
+     over the inputs' own two-class rule. */
+  ${READ_ONLY_PANE_SELECTOR}${READ_ONLY_PANE_SELECTOR}${READ_ONLY_PANE_SELECTOR} del {
+    opacity: 1;
+  }
 `
 
 interface DiffViewPaneProps {
@@ -121,14 +175,14 @@ export function DiffViewPane({
           containerElement={containerElement}
         >
           <BoundaryElementProvider element={boundaryElement}>
-            <DiffViewPaneLayout
-              className={variantsEnabled ? readOnlyPane : undefined}
-              ref={setBoundaryElement}
-              style={{
-                '--grid-area': `${role}-document`,
-              }}
+            <StudioCard
               borderLeft={role === 'next'}
+              data-diff-view-read-only={variantsEnabled ? '' : undefined}
+              ref={setBoundaryElement}
+              style={{'--grid-area': `${role}-document`} as CSSProperties}
+              xstyle={styles.layout}
             >
+              {variantsEnabled && <style>{READ_ONLY_PANE_CSS}</style>}
               <Scroller
                 ref={ref}
                 style={
@@ -143,28 +197,26 @@ export function DiffViewPane({
                     escape dialogs use it as their boundary, see PortalBoundaryProvider. */}
                 <PortalBoundaryProvider element={boundaryElement} portalElement={portalElement}>
                   <PortalProvider element={portalElement}>
-                    <DialogProvider position="absolute">
-                      <Container ref={containerElement} padding={4} width={1}>
-                        {/* Each pane renders exactly the document its URL id points at — a variant
+                    <div ref={containerElement} {...stylex.props(styles.container)}>
+                      {/* Each pane renders exactly the document its URL id points at — a variant
                           version id carries its opaque scope in the id itself — so the globally
                           selected perspective and variant must not leak into the pane's form.
                           Scope the perspective to the pane's own bundle, with no variant
                           selected. */}
-                        <PerspectiveProvider selectedPerspectiveName={perspectiveName(documentId)}>
-                          <Suspense fallback={<LoadingBlock showText />}>
-                            <CommentsEnabledContext value={false}>
-                              {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
-                              <DocumentLayout documentId={documentId} documentType={documentType} />
-                            </CommentsEnabledContext>
-                          </Suspense>
-                        </PerspectiveProvider>
-                      </Container>
-                    </DialogProvider>
+                      <PerspectiveProvider selectedPerspectiveName={perspectiveName(documentId)}>
+                        <Suspense fallback={<LoadingBlock showText />}>
+                          <CommentsEnabledContext value={false}>
+                            {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
+                            <DocumentLayout documentId={documentId} documentType={documentType} />
+                          </CommentsEnabledContext>
+                        </Suspense>
+                      </PerspectiveProvider>
+                    </div>
                   </PortalProvider>
                 </PortalBoundaryProvider>
               </Scroller>
               <div data-testid="diffView-document-panel-portal" ref={setPortalElement} />
-            </DiffViewPaneLayout>
+            </StudioCard>
           </BoundaryElementProvider>
         </VirtualizerScrollInstanceProvider>
       </ChangeIndicatorsTracker>
@@ -336,8 +388,8 @@ function pickVersion(
 function MissingVersion() {
   const {t} = useTranslation(structureLocaleNamespace)
   return (
-    <div className={missingVersion}>
-      <Text muted size={1} data-testid="diff-view-missing-version">
+    <div {...stylex.props(styles.missingVersion)}>
+      <Text color="secondary" data-testid="diff-view-missing-version" type="supporting">
         {t('compare-versions.missing-version')}
       </Text>
     </div>

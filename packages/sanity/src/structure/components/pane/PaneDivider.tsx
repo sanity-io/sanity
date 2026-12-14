@@ -1,54 +1,47 @@
-import {Layer} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
-import {styled} from 'styled-components'
 
+import {Layer} from '../../../core/astryx'
 import {usePaneLayout} from './usePaneLayout'
 
-const Root = styled(Layer)`
-  position: relative;
-  width: 1px;
-  min-width: 1px;
-
-  &:before {
-    content: '';
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 1px;
-    background-color: var(--card-border-color);
-  }
-
-  &:not([data-disabled]) {
-    cursor: ew-resize;
-    width: 9px;
-    min-width: 9px;
-    margin: 0 -4px;
-
-    &:before {
-      left: 4px;
-    }
-
-    &:after {
-      content: '';
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 9px;
-      bottom: 0;
-      background-color: var(--card-border-color);
-      opacity: 0;
-      transition: opacity 150ms;
-    }
-
-    &[data-dragging]:after,
-    &:hover:after {
-      opacity: 0.2;
-    }
-  }
-`
+const styles = stylex.create({
+  root: {
+    'position': 'relative',
+    'width': 1,
+    'minWidth': 1,
+    '::before': {
+      content: '""',
+      display: 'block',
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      bottom: 0,
+      width: 1,
+      backgroundColor: 'var(--card-border-color)',
+    },
+  },
+  // The 9px grab area is centred on the 1px line. The hover and drag highlight is the border
+  // colour at 20% on the divider itself, so it needs no pseudo element of its own.
+  enabled: {
+    'cursor': 'ew-resize',
+    'width': 9,
+    'minWidth': 9,
+    'marginBlock': 0,
+    'marginInline': -4,
+    'backgroundColor': {
+      'default': 'transparent',
+      ':hover': 'color-mix(in srgb, var(--card-border-color) 20%, transparent)',
+    },
+    'transitionProperty': 'background-color',
+    'transitionDuration': '150ms',
+    '::before': {
+      left: 4,
+    },
+  },
+  dragging: {
+    backgroundColor: 'color-mix(in srgb, var(--card-border-color) 20%, transparent)',
+  },
+})
 
 /**
  *
@@ -103,7 +96,12 @@ export function PaneDivider({
   )
 
   return (
-    <Root
+    <Layer
+      {...stylex.props(
+        styles.root,
+        !disabled && styles.enabled,
+        !disabled && dragging && styles.dragging,
+      )}
       data-disabled={disabled ? '' : undefined}
       data-dragging={dragging ? '' : undefined}
       onMouseDown={handleMouseDown}

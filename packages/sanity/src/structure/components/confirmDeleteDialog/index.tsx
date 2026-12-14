@@ -1,11 +1,19 @@
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps, useCallback, useId, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'
 import {structureLocaleNamespace} from '../../i18n'
 import {ConfirmDeleteDialog, type ConfirmDeleteDialogProps} from './ConfirmDeleteDialog'
+
+const styles = stylex.create({
+  message: {
+    padding: primitives['--sanity-space-4'],
+  },
+})
 
 type ArgType<T> = T extends (arg: infer U) => unknown ? U : never
 type ErrorInfo = ArgType<ComponentProps<typeof ErrorBoundary>['onCatch']>
@@ -31,11 +39,11 @@ function ConfirmDeleteDialogContainer(props: ConfirmDeleteDialogProps) {
       }}
       onClose={props.onCancel}
     >
-      <Box padding={4}>
-        <Text size={1} as="div" trim={true}>
+      <div {...stylex.props(styles.message)}>
+        <Text as="div" hasCapsize type="supporting">
           {t('confirm-delete-dialog.error.message.text')}
         </Text>
-      </Box>
+      </div>
     </Dialog>
   ) : (
     <ErrorBoundary onCatch={setError}>

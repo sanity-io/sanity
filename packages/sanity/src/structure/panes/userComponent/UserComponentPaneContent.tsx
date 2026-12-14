@@ -1,8 +1,15 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Box} from 'ui5'
 
 import {usePane} from '../../components/pane/usePane'
-import {root} from './UserComponentPaneContent.css'
+
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+    height: '100%',
+    overflow: 'auto',
+  },
+})
 
 interface UserComponentPaneContentProps {
   children: ReactNode
@@ -13,8 +20,8 @@ export function UserComponentPaneContent(props: UserComponentPaneContentProps) {
   const {collapsed} = usePane()
 
   return (
-    <Box className={root} hidden={collapsed} height="100%" overflow="auto">
+    <div {...stylex.props(styles.root)} hidden={collapsed}>
       {children}
-    </Box>
+    </div>
   )
 }

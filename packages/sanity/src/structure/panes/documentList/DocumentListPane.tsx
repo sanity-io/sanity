@@ -1,12 +1,13 @@
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {SearchIcon} from '@sanity/icons/Search'
 import {SpinnerIcon} from '@sanity/icons/Spinner'
-import {TextInput} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useActorRef, useSelector} from '@xstate/react'
 import {Activity, memo, useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey, useClient, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {keyframes, styled} from 'styled-components'
-import {Box, VStack} from 'ui5'
 
 import {useReconnectingToast} from '../../../core/hooks/useReconnectingToast'
 import {useSchema} from '../../../core/hooks/useSchema'
@@ -41,47 +42,34 @@ export type DocumentListPaneProps = BaseStructureToolPaneProps<'documentList'> &
   layout?: GeneralPreviewLayoutKey
 }
 
-const rotate = keyframes`
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-`
+const rotate = stylex.keyframes({
+  from: {transform: 'rotate(0deg)'},
+  to: {transform: 'rotate(360deg)'},
+})
 
-const fadeIn = keyframes`
-  0% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.1;
-  }
-  100% {
-    opacity: 0.4;
-  }
-`
-
-const SizedSpinnerIcon = styled(SpinnerIcon)`
-  height: round(1em, 2px);
-  width: round(1em, 2px);
-`
-
-const AnimatedSpinnerIcon = styled(SizedSpinnerIcon)`
-  animation: ${rotate} 500ms linear infinite;
-`
-
-const SubtleSpinnerIcon = styled(SizedSpinnerIcon)`
-  animation: ${rotate} 1500ms linear infinite;
-  opacity: 0.4;
-`
-
-const DelayedSubtleSpinnerIcon = styled(SizedSpinnerIcon)`
-  animation:
-    ${rotate} 1500ms linear infinite,
-    ${fadeIn} 1000ms linear;
-  opacity: 0.4;
-`
+const styles = stylex.create({
+  search: {
+    paddingInline: primitives['--sanity-space-3'],
+    paddingBottom: primitives['--sanity-space-3'],
+  },
+  spinnerIcon: {
+    height: 'round(1em, 2px)',
+    width: 'round(1em, 2px)',
+  },
+  spinning: {
+    animationName: rotate,
+    animationDuration: '500ms',
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+  },
+  subtle: {
+    animationName: rotate,
+    animationDuration: '1500ms',
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+    opacity: 0.4,
+  },
+})
 
 /**
  * @internal
@@ -211,8 +199,8 @@ export const DocumentListPane = memo(function DocumentListPane(props: DocumentLi
   const isLoading = documentListIsLoading || releases.loading
 
   const handleQueryChange = useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      searchActorRef.send({type: 'input changed', value: event.currentTarget.value})
+    (value: string) => {
+      searchActorRef.send({type: 'input changed', value})
     },
     [searchActorRef],
   )
@@ -262,10 +250,10 @@ export const DocumentListPane = memo(function DocumentListPane(props: DocumentLi
 
   const textInputIcon = useMemo(() => {
     if (loadingVariant === 'spinner') {
-      return AnimatedSpinnerIcon
+      return <SpinnerIcon {...stylex.props(styles.spinnerIcon, styles.spinning)} />
     }
     if (searchInputValue && loadingVariant === 'subtle') {
-      return SubtleSpinnerIcon
+      return <SpinnerIcon {...stylex.props(styles.spinnerIcon, styles.subtle)} />
     }
     return SearchIcon
   }, [loadingVariant, searchInputValue])
@@ -274,28 +262,20 @@ export const DocumentListPane = memo(function DocumentListPane(props: DocumentLi
 
   return (
     <Activity mode={collapsed ? 'hidden' : 'visible'}>
-      <Box data-testid="document-list-search" paddingX={3} paddingBottom={3}>
+      <div data-testid="document-list-search" {...stylex.props(styles.search)}>
         <VStack gap={3}>
           <TextInput
-            aria-label={t('panes.document-list-pane.search-input.aria-label')}
             autoComplete="off"
-            border={false}
-            clearButton={Boolean(searchQuery)}
-            fontSize={[2, 2, 1]}
-            icon={textInputIcon}
-            iconRight={
-              !connected || (loadingVariant === 'subtle' && !searchInputValue)
-                ? DelayedSubtleSpinnerIcon
-                : null
-            }
+            hasClear={Boolean(searchQuery)}
+            hasSpellCheck={false}
+            isLabelHidden
+            isLoading={!connected || (loadingVariant === 'subtle' && !searchInputValue)}
+            label={t('panes.document-list-pane.search-input.aria-label')}
             onChange={handleQueryChange}
-            onClear={handleClearSearch}
             onKeyDown={handleSearchKeyDown}
-            padding={2}
             placeholder={t('panes.document-list-pane.search-input.placeholder')}
-            radius={2}
             ref={setSearchInputElement}
-            spellCheck={false}
+            startIcon={textInputIcon}
             value={searchInputValue}
           />
           {trimmedSearchQuery && (
@@ -306,7 +286,7 @@ export const DocumentListPane = memo(function DocumentListPane(props: DocumentLi
             />
           )}
         </VStack>
-      </Box>
+      </div>
       <DocumentListPaneContent
         key={paneKey}
         childItemId={childItemId}

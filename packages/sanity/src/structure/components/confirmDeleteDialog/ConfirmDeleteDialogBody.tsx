@@ -1,29 +1,119 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {UnknownIcon} from '@sanity/icons/Unknown'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
+import {StudioCard, useStudioToast} from '../../../core/astryx'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
 import {Button} from '../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../i18n'
-import {
-  ChevronWrapper,
-  CrossDatasetReferencesDetails,
-  CrossDatasetReferencesSummary,
-  DocumentIdFlex,
-  OtherReferenceCount,
-  Table,
-} from './ConfirmDeleteDialogBody.styles'
+import {OtherReferenceCount} from './OtherReferenceCount'
 import {ReferencePreviewLink} from './ReferencePreviewLink'
 import {type ReferringDocuments} from './useReferringDocuments'
 import {VersionsPreviewList} from './VersionsPreviewList'
+
+const styles = stylex.create({
+  icon: {
+    width: primitives['--sanity-font-text-1-icon-size'],
+    height: primitives['--sanity-font-text-1-icon-size'],
+    margin: '-0.375rem',
+  },
+  mutedIcon: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  cautionIcon: {
+    color: 'var(--card-icon-color)',
+  },
+  noShrink: {
+    flex: 'none',
+  },
+  autoFlex: {
+    flex: '1 1 auto',
+  },
+  cautionMessage: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    marginLeft: primitives['--sanity-space-3'],
+  },
+  chevronWrapper: {
+    marginLeft: 'auto',
+    transform: {
+      default: null,
+      [stylex.when.ancestor(':is([open])')]: 'rotate(180deg)',
+    },
+  },
+  details: {
+    flex: 'none',
+  },
+  detailsBordered: {
+    borderTop: '1px solid var(--card-shadow-outline-color)',
+  },
+  summary: {
+    'listStyle': 'none',
+    '::-webkit-details-marker': {
+      display: 'none',
+    },
+  },
+  summaryCard: {
+    marginTop: primitives['--sanity-space-0'],
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+  summaryCardSpaced: {
+    marginTop: primitives['--sanity-space-2'],
+  },
+  summaryRow: {
+    paddingInline: primitives['--sanity-space-3'],
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+  tableWrapper: {
+    overflow: 'auto',
+    paddingTop: primitives['--sanity-space-2'],
+  },
+  table: {
+    width: '100%',
+    textAlign: 'left',
+    paddingBlock: 0,
+    paddingInline: primitives['--sanity-space-2'],
+    borderCollapse: 'collapse',
+  },
+  th: {
+    padding: primitives['--sanity-space-1'],
+  },
+  td: {
+    paddingBlock: 0,
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  alignEnd: {
+    textAlign: 'right',
+  },
+  projectIdLabel: {
+    minWidth: '5rem',
+  },
+  documentIdRow: {
+    minHeight: 33,
+  },
+  previewUnavailable: {
+    padding: primitives['--sanity-space-2'],
+  },
+  listItemCount: {
+    padding: primitives['--sanity-space-3'],
+  },
+  list: {
+    margin: 0,
+    padding: 0,
+    listStyle: 'none',
+  },
+})
 
 type DeletionConfirmationDialogBodyProps = Required<ReferringDocuments> & {
   documentTitle: React.ReactNode
@@ -70,7 +160,7 @@ export function ConfirmDeleteDialogBody({
   documentVersions,
 }: DeletionConfirmationDialogBodyProps) {
   const schema = useSchema()
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation(structureLocaleNamespace)
 
   const renderPreviewItem = useCallback(
@@ -82,7 +172,7 @@ export function ConfirmDeleteDialogBody({
 
       return (
         // Padding added to match the ReferencePreviewLink styling
-        <Box padding={2}>
+        <div {...stylex.props(styles.previewUnavailable)}>
           <SanityDefaultPreview
             icon={UnknownIcon}
             title={t('confirm-delete-dialog.preview-item.preview-unavailable.title')}
@@ -91,15 +181,15 @@ export function ConfirmDeleteDialogBody({
             })}
             layout="default"
           />
-        </Box>
+        </div>
       )
     },
     [schema, t, onReferenceLinkClick],
   )
   const confirmationMessage = useCallback(
     () => (
-      <VStack gap={4}>
-        <Text as="p" size={1} trim={true}>
+      <VStack gap={5}>
+        <Text as="p" hasCapsize type="supporting">
           <Translate
             t={t}
             i18nKey="confirm-delete-dialog.confirmation.text"
@@ -137,22 +227,19 @@ export function ConfirmDeleteDialogBody({
   })
 
   return (
-    <Flex flexDirection="column" gap={4}>
+    <VStack gap={5}>
       {confirmationMessage()}
       <div>
-        <Card borderTop padding={1} />
-        <Card padding={3} radius={2} tone="caution" flex="none">
-          <Flex>
+        <StudioCard borderTop padding={1} />
+        <StudioCard padding={3} radius={2} tone="caution" xstyle={styles.noShrink}>
+          <HStack>
             <Icon
               aria-hidden="true"
-              size={1}
-              muted
               icon={WarningOutlineIcon}
-              tone="caution"
-              style={{margin: '-0.375rem'}}
+              xstyle={[styles.icon, styles.cautionIcon]}
             />
-            <Box flexBasis="0%" flexGrow={1} marginLeft={3}>
-              <Text size={1} as="div" trim={true} tone="caution">
+            <div {...stylex.props(styles.cautionMessage)}>
+              <Text as="div" color="inherit" hasCapsize type="supporting">
                 <Translate
                   i18nKey="confirm-delete-dialog.referring-document-count.text"
                   components={{DocumentTitle}}
@@ -161,13 +248,13 @@ export function ConfirmDeleteDialogBody({
                   values={{count: totalCount}}
                 />
               </Text>
-            </Box>
-          </Flex>
-        </Card>
+            </div>
+          </HStack>
+        </StudioCard>
       </div>
 
-      <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-        <Text size={1} as="div" trim={true}>
+      <div {...stylex.props(styles.noShrink)}>
+        <Text as="div" hasCapsize type="supporting">
           <Translate
             i18nKey="confirm-delete-dialog.referring-documents-descriptor.text"
             t={t}
@@ -176,48 +263,47 @@ export function ConfirmDeleteDialogBody({
             componentProps={{documentTitle}}
           />
         </Text>
-      </Box>
-      <Card radius={2} shadow={1} flex="auto" padding={1}>
-        <Flex flexDirection="column">
+      </div>
+      <StudioCard padding={1} radius={2} shadow={1} xstyle={styles.autoFlex}>
+        <VStack>
           {internalReferences.totalCount > 0 && (
-            <VStack as="ul" gap={2} data-testid="internal-references">
+            <VStack as="ul" gap={2} data-testid="internal-references" xstyle={styles.list}>
               {internalReferences?.references.map((item) => (
-                <Box key={item._id} as="li">
-                  {renderPreviewItem(item)}
-                </Box>
+                <li key={item._id}>{renderPreviewItem(item)}</li>
               ))}
 
               {internalReferences.totalCount > internalReferences.references.length && (
-                <Box as="li" padding={3}>
+                <li {...stylex.props(styles.listItemCount)}>
                   <OtherReferenceCount {...internalReferences} />
-                </Box>
+                </li>
               )}
             </VStack>
           )}
 
           {crossDatasetReferences.totalCount > 0 && (
-            <CrossDatasetReferencesDetails
+            <details
               data-testid="cross-dataset-references"
-              style={{
+              {...stylex.props(
+                stylex.defaultMarker(),
+                styles.details,
                 // only add the border if needed
-                borderTop:
-                  internalReferences.totalCount > 0
-                    ? '1px solid var(--card-shadow-outline-color)'
-                    : undefined,
-              }}
+                internalReferences.totalCount > 0 && styles.detailsBordered,
+              )}
             >
-              <CrossDatasetReferencesSummary>
-                <Card
+              <summary {...stylex.props(styles.summary)}>
+                <StudioCard
                   as="a"
-                  marginTop={internalReferences.totalCount > 0 ? 2 : 0}
                   radius={2}
                   shadow={1}
-                  paddingY={1}
+                  xstyle={[
+                    styles.summaryCard,
+                    internalReferences.totalCount > 0 && styles.summaryCardSpaced,
+                  ]}
                 >
-                  <Flex alignItems="center" gap={3} paddingX={3} paddingY={1}>
-                    <Icon size={1} muted icon={DocumentsIcon} style={{margin: '-0.375rem'}} />
+                  <HStack align="center" gap={3} xstyle={styles.summaryRow}>
+                    <Icon icon={DocumentsIcon} xstyle={[styles.icon, styles.mutedIcon]} />
                     <VStack gap={2}>
-                      <Text truncate={1} size={1} as="div" trim={true}>
+                      <Text as="div" hasCapsize maxLines={1} type="supporting">
                         {t('confirm-delete-dialog.cdr-summary.title', {
                           count: normalizedDatasetNames.length,
                           documentCount: t('confirm-delete-dialog.cdr-summary.document-count', {
@@ -225,47 +311,39 @@ export function ConfirmDeleteDialogBody({
                           }),
                         })}
                       </Text>
-                      <Text
-                        title={datasetSubtitle}
-                        truncate={1}
-                        size={1}
-                        muted
-                        as="div"
-                        trim={true}
-                      >
+                      <Text as="div" color="secondary" hasCapsize maxLines={1} type="supporting">
                         {datasetSubtitle}
                       </Text>
                     </VStack>
-                    <ChevronWrapper>
-                      <Icon muted size={1} icon={ChevronDownIcon} style={{margin: '-0.375rem'}} />
-                    </ChevronWrapper>
-                  </Flex>
-                </Card>
-              </CrossDatasetReferencesSummary>
+                    <div {...stylex.props(styles.chevronWrapper)}>
+                      <Icon icon={ChevronDownIcon} xstyle={[styles.icon, styles.mutedIcon]} />
+                    </div>
+                  </HStack>
+                </StudioCard>
+              </summary>
 
-              <Box overflow="auto" paddingTop={2}>
-                <Table>
+              <div {...stylex.props(styles.tableWrapper)}>
+                <table {...stylex.props(styles.table)}>
                   <thead>
                     <tr>
-                      <th>
+                      <th {...stylex.props(styles.th)}>
                         <Text
-                          muted
-                          size={1}
-                          style={{minWidth: '5rem'}}
-                          weight="medium"
                           as="div"
-                          trim={true}
+                          color="secondary"
+                          hasCapsize
+                          type="label"
+                          xstyle={styles.projectIdLabel}
                         >
                           {t('confirm-delete-dialog.cdr-table.project-id.label')}
                         </Text>
                       </th>
-                      <th>
-                        <Text muted size={1} weight="medium" as="div" trim={true}>
+                      <th {...stylex.props(styles.th)}>
+                        <Text as="div" color="secondary" hasCapsize type="label">
                           {t('confirm-delete-dialog.cdr-table.dataset.label')}
                         </Text>
                       </th>
-                      <th>
-                        <Text muted size={1} weight="medium" as="div" trim={true}>
+                      <th {...stylex.props(styles.th, styles.alignEnd)}>
+                        <Text as="div" color="secondary" hasCapsize type="label">
                           {t('confirm-delete-dialog.cdr-table.document-id.label')}
                         </Text>
                       </th>
@@ -278,19 +356,30 @@ export function ConfirmDeleteDialogBody({
                       })
                       .map(({projectId, datasetName, documentId: referenceId}, index) => (
                         <tr key={`${documentId}-${index}`}>
-                          <td>
-                            <Text size={1} as="div" trim={true}>
+                          <td {...stylex.props(styles.td)}>
+                            <Text as="div" hasCapsize type="supporting">
                               {projectId}
                             </Text>
                           </td>
-                          <td>
-                            <Text size={1} as="div" trim={true}>
+                          <td {...stylex.props(styles.td)}>
+                            <Text as="div" hasCapsize type="supporting">
                               {datasetName || 'unavailable'}
                             </Text>
                           </td>
-                          <td>
-                            <DocumentIdFlex alignItems="center" gap={2} justifyContent="flex-end">
-                              <Text truncate={1} size={1} as="div" trim={true}>
+                          <td {...stylex.props(styles.td, styles.alignEnd)}>
+                            <HStack
+                              align="center"
+                              gap={2}
+                              justify="end"
+                              xstyle={styles.documentIdRow}
+                            >
+                              <Text
+                                as="div"
+                                hasCapsize
+                                hasTruncateTooltip={false}
+                                maxLines={1}
+                                type="supporting"
+                              >
                                 {referenceId || 'unavailable'}
                               </Text>
                               {referenceId && (
@@ -314,21 +403,21 @@ export function ConfirmDeleteDialogBody({
                                   }}
                                 />
                               )}
-                            </DocumentIdFlex>
+                            </HStack>
                           </td>
                         </tr>
                       ))}
                   </tbody>
-                </Table>
+                </table>
 
                 <OtherReferenceCount {...crossDatasetReferences} />
-              </Box>
-            </CrossDatasetReferencesDetails>
+              </div>
+            </details>
           )}
-        </Flex>
-      </Card>
-      <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-        <Text size={1} as="div" trim={true}>
+        </VStack>
+      </StudioCard>
+      <div {...stylex.props(styles.noShrink)}>
+        <Text as="div" hasCapsize type="supporting">
           <Translate
             i18nKey="confirm-delete-dialog.referential-integrity-disclaimer.text"
             t={t}
@@ -337,7 +426,7 @@ export function ConfirmDeleteDialogBody({
             componentProps={{documentTitle}}
           />
         </Text>
-      </Box>
-    </Flex>
+      </div>
+    </VStack>
   )
 }
