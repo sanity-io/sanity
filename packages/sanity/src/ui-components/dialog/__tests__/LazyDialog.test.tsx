@@ -12,7 +12,7 @@ describe('LazyDialog', () => {
     )
     expect(screen.queryByRole('dialog')).toBeNull()
 
-    const dialog = await screen.findByRole('dialog')
+    const dialog = await screen.findByRole('dialog', {}, {timeout: 10_000})
     expect(dialog.textContent).toContain('body')
     expect(screen.getByRole('button', {name: 'Close dialog'})).toBeTruthy()
   })

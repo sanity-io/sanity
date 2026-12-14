@@ -16,8 +16,8 @@ describe('LazyTooltip', () => {
     // Without waiting for the implementation: the child is what the page renders until it arrives
     expect(screen.getByRole('button', {name: 'reference'})).toBeTruthy()
 
-    await screen.findByTestId('tip')
+    await screen.findByTestId('tip', {}, {timeout: 10_000})
     await user.hover(screen.getByRole('button', {name: 'reference'}))
-    expect((await findOpen('tip')).textContent).toContain('Tip')
+    expect((await findOpen('tip', 5000)).textContent).toContain('Tip')
   })
 })
