@@ -95,7 +95,13 @@ function FormFieldValidationStatusItem(props: {validation: FormNodeValidation}) 
   return (
     <HStack>
       <div {...stylex.props(styles.itemIcon)}>
-        <StatusIcon size={1} status={validation.level} style={{margin: '-0.375rem'}} />
+        {/* The tooltip stays mounted while closed: its icons must not repeat the field's test id */}
+        <StatusIcon
+          data-testid={`input-validation-item-icon-${validation.level}`}
+          size={1}
+          status={validation.level}
+          style={{margin: '-0.375rem'}}
+        />
       </div>
       <div {...stylex.props(styles.itemText)}>
         <Text type="supporting" color="primary" display="block" hasCapsize>

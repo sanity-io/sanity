@@ -86,6 +86,8 @@ type BaseButtonProps = {
   justify?: CSSProperties['justifyContent']
   loading?: boolean
   mode?: ButtonMode
+  /** Not used: Astryx sizes the button. Accepted so that a spread of v4 props stays off the DOM. */
+  padding?: number
   /** `@sanity/ui` 4 spacing index of the vertical padding. */
   paddingY?: number
   /** `@sanity/ui` 4 spacing index of the leading padding. */
@@ -155,6 +157,7 @@ export function Button({
   ref,
   size = 'default',
   mode = 'default',
+  padding: _padding,
   paddingY,
   paddingLeft,
   tone = 'default',

@@ -49,6 +49,8 @@ export function StatusButton(
     'aria-label': label,
     mode = 'bleed',
     tone,
+    // A button with an `href` renders as an anchor by itself
+    'forwardedAs': _forwardedAs,
     // `text` and `icon` stay in `restProps` so the ButtonWithText | IconButton
     // union stays correlated when spread onto the styled component.
     ...restProps

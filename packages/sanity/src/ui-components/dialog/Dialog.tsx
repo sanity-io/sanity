@@ -1,6 +1,7 @@
 import {Dialog as AstryxDialog, DialogHeader} from '@astryxdesign/core/Dialog'
 import {Text} from '@astryxdesign/core/Text'
 import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import {PortalProvider} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {
   type CSSProperties,
@@ -9,8 +10,10 @@ import {
   type ReactNode,
   type Ref,
   type RefAttributes,
+  useCallback,
   useEffect,
   useEffectEvent,
+  useState,
 } from 'react'
 import {useTranslation} from 'react-i18next'
 
@@ -142,6 +145,15 @@ export function Dialog({
   } & RefAttributes<HTMLDivElement>) {
   const {t} = useTranslation()
   const isTopLayer = useIsTopLayer()
+  const [dialogElement, setDialogElement] = useState<HTMLDialogElement | null>(null)
+  const handleRef = useCallback(
+    (element: HTMLDialogElement | null) => {
+      setDialogElement(element)
+      if (typeof ref === 'function') ref(element as HTMLDivElement | null)
+      else if (ref) ref.current = element as HTMLDivElement | null
+    },
+    [ref],
+  )
 
   const activate = useEffectEvent(() => onActivate?.())
   useEffect(() => {
@@ -170,66 +182,70 @@ export function Dialog({
       // `form` keeps the `dialog` role (`required` makes it an `alertdialog`) and lets Astryx's layer
       // stack own Escape, while the backdrop click stays with `onClickOutside`.
       purpose="form"
-      ref={ref as Ref<HTMLDialogElement> | undefined}
+      ref={handleRef}
       width={toDialogWidth(width)}
       xstyle={animate ? undefined : styles.still}
     >
-      {header ? (
-        <div {...stylex.props(styles.header)}>
-          <DialogHeader
-            hasDivider={false}
-            onOpenChange={
-              __unstable_hideCloseButton || !onClose
-                ? undefined
-                : (isOpen: boolean) => {
-                    if (!isOpen) onClose()
-                  }
-            }
-            title={header}
-          />
-        </div>
-      ) : null}
-      <div
-        {...stylex.props(styles.body, padding ? styles.padded : null)}
-        data-ui="DialogContent"
-        ref={contentRef}
-        style={{
-          height: bodyHeight,
-          minHeight: bodyHeight === undefined ? 'min-content' : undefined,
-        }}
-      >
-        {children}
-      </div>
-      {hasFooterButtons ? (
-        <div {...stylex.props(styles.footer)}>
-          {footer?.description ? (
-            <div {...stylex.props(styles.description)}>
-              <Text type="supporting" color="secondary" display="block">
-                {footer.description}
-              </Text>
-            </div>
-          ) : null}
-          {onClose ? (
-            <Button
-              data-testid="cancel-button"
-              mode="bleed"
-              onClick={onClose}
-              text={t('common.dialog.cancel-button.text')}
-              tone="default"
-              {...footer.cancelButton}
+      {/* A modal dialog sits in the top layer, above anything the `@sanity/ui` 4 portals put in
+          `document.body` (an autocomplete's list, say): they render inside the dialog instead */}
+      <PortalProvider element={dialogElement ?? undefined}>
+        {header ? (
+          <div {...stylex.props(styles.header)}>
+            <DialogHeader
+              hasDivider={false}
+              onOpenChange={
+                __unstable_hideCloseButton || !onClose
+                  ? undefined
+                  : (isOpen: boolean) => {
+                      if (!isOpen) onClose()
+                    }
+              }
+              title={header}
             />
-          ) : null}
-          {footer.confirmButton ? (
-            <Button
-              data-testid="confirm-button"
-              mode="default"
-              text={t('common.dialog.confirm-button.text')}
-              tone="critical"
-              {...footer.confirmButton}
-            />
-          ) : null}
+          </div>
+        ) : null}
+        <div
+          {...stylex.props(styles.body, padding ? styles.padded : null)}
+          data-ui="DialogContent"
+          ref={contentRef}
+          style={{
+            height: bodyHeight,
+            minHeight: bodyHeight === undefined ? 'min-content' : undefined,
+          }}
+        >
+          {children}
         </div>
-      ) : null}
+        {hasFooterButtons ? (
+          <div {...stylex.props(styles.footer)}>
+            {footer?.description ? (
+              <div {...stylex.props(styles.description)}>
+                <Text type="supporting" color="secondary" display="block">
+                  {footer.description}
+                </Text>
+              </div>
+            ) : null}
+            {onClose ? (
+              <Button
+                data-testid="cancel-button"
+                mode="bleed"
+                onClick={onClose}
+                text={t('common.dialog.cancel-button.text')}
+                tone="default"
+                {...footer.cancelButton}
+              />
+            ) : null}
+            {footer.confirmButton ? (
+              <Button
+                data-testid="confirm-button"
+                mode="default"
+                text={t('common.dialog.confirm-button.text')}
+                tone="critical"
+                {...footer.confirmButton}
+              />
+            ) : null}
+          </div>
+        ) : null}
+      </PortalProvider>
     </AstryxDialog>
   )
 }

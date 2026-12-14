@@ -43,6 +43,11 @@ const styles = stylex.create({
       opacity: 0,
     },
   },
+  // A nested dialog sits inside its parent's DOM, and `pointer-events` is inherited through the top
+  // layer, so the top-most dialog has to take its events back from a hidden parent
+  topDialog: {
+    pointerEvents: 'auto',
+  },
   container: {
     minHeight: 'min(calc(100vh - 200px), 500px)',
   },
@@ -235,7 +240,7 @@ export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JS
           containerElement={containerElement}
         >
           <Dialog
-            {...stylex.props(!isTop && styles.hiddenDialog)}
+            {...stylex.props(isTop ? styles.topDialog : styles.hiddenDialog)}
             __unstable_autoFocus={isTop ? props.autofocus : false}
             contentRef={handleContentRef}
             data-testid="nested-object-dialog"

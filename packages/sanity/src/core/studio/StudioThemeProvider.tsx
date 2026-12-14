@@ -11,6 +11,13 @@ import {getDefaultTheme, type StudioTheme} from '../theme'
 import {useActiveWorkspace} from './activeWorkspaceMatcher/useActiveWorkspace'
 import {useColorSchemeValue} from './colorScheme'
 
+/**
+ * Where toasts sit, as `ToastProvider paddingY={7}` placed them in v4: 84px clear of the bottom
+ * edge, above the document footer and its actions, and 20px (v4's default `padding={4}`) from the
+ * side. Astryx stacks toasts at the bottom end of the viewport by default, over those actions.
+ */
+const STUDIO_TOAST_CONFIG = {position: 'bottomEnd', inset: {bottom: 84, end: 20}} as const
+
 interface StudioThemeProviderProps {
   children: ReactNode
 }
@@ -82,7 +89,7 @@ export function StudioAstryxRoot({children}: {children: ReactNode}) {
   return (
     <Theme theme={sanityTheme} mode={scheme}>
       {/* Astryx's overlay root: toasts get their viewport here instead of a fallback one */}
-      <AstryxLayerProvider>{children}</AstryxLayerProvider>
+      <AstryxLayerProvider toast={STUDIO_TOAST_CONFIG}>{children}</AstryxLayerProvider>
     </Theme>
   )
 }

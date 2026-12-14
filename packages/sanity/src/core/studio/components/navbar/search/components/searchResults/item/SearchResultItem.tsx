@@ -112,7 +112,6 @@ export function SearchResultItem({
       <PreviewCard
         as={disabledAction ? undefined : 'a'}
         data-as="a"
-        flex={1}
         href={disabledAction || disableIntentLink ? undefined : href}
         onClick={handleClick}
         radius={2}
