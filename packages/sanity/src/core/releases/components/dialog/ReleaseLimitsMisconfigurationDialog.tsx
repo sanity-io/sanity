@@ -1,5 +1,6 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useCallback} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -33,8 +34,8 @@ export function ReleaseLimitsMisconfigurationDialog(
         },
       }}
     >
-      <VStack gap={4}>
-        <Text as="div" trim={true}>
+      <VStack gap={5}>
+        <Text as="div" hasCapsize>
           {t('releases.upsell.misconfiguration.message')}
         </Text>
       </VStack>

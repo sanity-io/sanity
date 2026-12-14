@@ -1,11 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type EditableReleaseDocument, type ReleaseType} from '@sanity/client'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- fine-grained control needed
-  Button,
-  TabPanel,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {addHours} from 'date-fns/addHours'
 import {startOfHour} from 'date-fns/startOfHour'
 import {
@@ -17,8 +17,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, VStack, Icon} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
@@ -34,6 +34,26 @@ import {ReleaseAvatar} from '../ReleaseAvatar'
 import {ScheduleDatePicker} from '../ScheduleDatePicker'
 import {ReleaseMetadataForm} from './ReleaseMetadataForm'
 import {TitleDescriptionForm} from './TitleDescriptionForm'
+
+const styles = stylex.create({
+  tooltip: {
+    maxWidth: 320 - 16,
+  },
+  trigger: {
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  triggerContent: {
+    alignItems: 'center',
+    display: 'flex',
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  panel: {
+    flex: 1,
+    outline: 'none',
+  },
+})
 
 /** @internal */
 export function ReleaseForm(props: {
@@ -160,43 +180,48 @@ export function ReleaseForm(props: {
   return (
     <VStack gap={5}>
       <VStack gap={4}>
-        <Flex gap={2} alignItems="center">
-          <Text as="label" htmlFor={menuButtonId} trim={true}>
-            {t('release.dialog.tooltip.title')}
-          </Text>
-          <Text muted size={1} as="div" trim={true}>
-            <Tooltip
-              content={
-                <VStack gap={3} style={{maxWidth: 320 - 16}}>
-                  <Text size={1} as="div" trim={true}>
-                    {t('release.dialog.tooltip.description')}
-                  </Text>
-                  <Text muted size={1} as="div" trim={true}>
-                    {t('release.dialog.tooltip.note')}
-                  </Text>
-                </VStack>
-              }
-              delay={0}
-              placement="right-start"
-              portal
-            >
-              <Icon muted size={1} icon={InfoOutlineIcon} />
-            </Tooltip>
-          </Text>
-        </Flex>
+        <HStack gap={2} align="center">
+          <label htmlFor={menuButtonId}>
+            <Text as="div" hasCapsize>
+              {t('release.dialog.tooltip.title')}
+            </Text>
+          </label>
+          <Tooltip
+            content={
+              <VStack gap={3} xstyle={styles.tooltip}>
+                <Text as="div" hasCapsize type="supporting">
+                  {t('release.dialog.tooltip.description')}
+                </Text>
+                <Text as="div" color="secondary" hasCapsize type="supporting">
+                  {t('release.dialog.tooltip.note')}
+                </Text>
+              </VStack>
+            }
+            delay={0}
+            placement="right-start"
+            portal
+          >
+            <Icon color="secondary" icon={InfoOutlineIcon} size="md" />
+          </Tooltip>
+        </HStack>
         <VStack gap={3}>
           <MenuButton
             id={menuButtonId}
             ref={setMenuButton}
             button={
-              <Button mode="ghost">
-                <Flex justifyContent="space-between" alignItems="center">
+              <Button
+                className={stylex.props(styles.trigger).className}
+                mode="ghost"
+                text={t(`release.type.${releaseType}`)}
+                tooltipProps={null}
+              >
+                <span {...stylex.props(styles.triggerContent)}>
                   <ReleaseTypeOption
                     text={t(`release.type.${releaseType}`)}
                     releaseType={releaseType}
                   />
-                  <Icon size={1} icon={ChevronDownIcon} />
-                </Flex>
+                  <Icon icon={ChevronDownIcon} size="md" />
+                </span>
               </Button>
             }
             popover={{
@@ -222,23 +247,23 @@ export function ReleaseForm(props: {
               </Menu>
             }
           />
-          <Flex gap={1}>
+          <HStack gap={1}>
             {releaseType === 'scheduled' && (
-              <TabPanel
+              <div
                 aria-labelledby="release-timing-at-time-tab"
-                flex={1}
                 id="release-timing-at-time"
-                style={{outline: 'none'}}
+                role="tabpanel"
                 tabIndex={-1}
+                {...stylex.props(styles.panel)}
               >
                 <ScheduleDatePicker
                   value={intendedPublishAt ? new Date(intendedPublishAt) : undefined}
                   onChange={handleBundlePublishAtCalendarChange}
                   timeZoneScope={CONTENT_RELEASES_TIME_ZONE_SCOPE}
                 />
-              </TabPanel>
+              </div>
             )}
-          </Flex>
+          </HStack>
         </VStack>
       </VStack>
       <TitleDescriptionForm release={value} onChange={handleTitleDescriptionChange} />
@@ -257,10 +282,10 @@ const ReleaseTypeOption: ComponentType<{
   text: string
   releaseType: ReleaseType
 }> = ({releaseType, text}) => (
-  <Flex gap={3} alignItems="center">
+  <HStack gap={3} align="center">
     <ReleaseAvatar padding={1} releaseType={releaseType} />
-    <Text as="div" trim={true}>
+    <Text as="div" color="inherit" hasCapsize>
       {text}
     </Text>
-  </Flex>
+  </HStack>
 )

@@ -1,37 +1,34 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Caption} from '../../../../ui-components/__tests__/storyLayout'
+import {StudioCard} from '../../../astryx'
 import {FilterNoMatches} from '../FilterNoMatches'
 
 /**
- * Chromatic sentinel for the perspective-menu empty-filter chrome: muted ui5
- * Text inside Box padding. Short and long queries pin wrapping of the
+ * Chromatic sentinel for the perspective-menu empty-filter chrome: muted
+ * text inside padding. Short and long queries pin wrapping of the
  * interpolated filter string. Copy is a locale fixture — no live search.
  */
 export function FilterNoMatchesStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 320}}>
+      <StudioCard padding={4} style={{maxWidth: 320}}>
         <VStack gap={5}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
-              short query
-            </Text>
-            <Card radius={3} shadow={2}>
+            <Caption weight="medium">short query</Caption>
+            <StudioCard radius={3} shadow={2}>
               <FilterNoMatches filter="zzzz" />
-            </Card>
+            </StudioCard>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
-              long query
-            </Text>
-            <Card radius={3} shadow={2}>
+            <Caption weight="medium">long query</Caption>
+            <StudioCard radius={3} shadow={2}>
               <FilterNoMatches filter="Norwegian market with extra words" />
-            </Card>
+            </StudioCard>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

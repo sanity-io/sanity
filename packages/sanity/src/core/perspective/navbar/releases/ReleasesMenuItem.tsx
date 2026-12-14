@@ -1,17 +1,18 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {EyeClosedIcon} from '@sanity/icons/EyeClosed'
 import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {LockIcon} from '@sanity/icons/Lock'
-// oxlint-disable-next-line no-restricted-imports -- custom use for Button not supported by ui-components
-import {Button} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {MenuItem, type MenuItemProps} from '../../../../ui-components/menuItem/MenuItem'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
-import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
@@ -33,7 +34,107 @@ import {
   usePerspectiveDetailLink,
 } from '../PerspectiveDetailLink'
 import {ReleasesMenuItemIndicator} from './ReleasesLayerIndicator'
-import {releasesMenuLockIcon} from './ReleasesMenu.css'
+
+/** The row the pointer is over, or the keyboard is on, or that the menu marks. */
+const ACTIVE_ROW = ':is(:hover, :focus, [data-hovered])'
+
+const styles = stylex.create({
+  // The release icon needs a background to visually sit on top of the line indicator: the colour
+  // of the row it is in
+  avatar: {
+    backgroundColor: {
+      default: 'var(--card-bg-color)',
+      [stylex.when.ancestor(':is([data-selected], [data-pressed])')]: 'var(--_sel-bg)',
+      [stylex.when.ancestor(':is(:hover, :focus)')]: 'var(--_sel-hovered-bg)',
+    },
+  },
+  // In the variants beta's menu, on the selected fill (the selected release, or the row under the
+  // pointer or keyboard focus) the release icon takes the row's text colour, like the row's other
+  // icons
+  avatarOnSelected: {
+    '--release-avatar-color': {
+      default: null,
+      [stylex.when.ancestor(':is([data-selected])')]: 'currentColor',
+    },
+  },
+  iconBox: {
+    borderRadius: '50%',
+    flex: 'none',
+    position: 'relative',
+    zIndex: 1,
+  },
+  iconBoxVariants: {
+    // The column starts 6px from the row's edge, where the icon column of every other menu row
+    // starts (the menu item's 4px padding and 2px here), and its centre is where the layer line
+    // runs (`releasesMenuVariantsLayout`). It starts on the first text line: the text has 8px
+    // above it
+    padding: '2px 2px 0',
+  },
+  iconBoxClassic: {
+    paddingBlock: 8,
+    paddingInline: 12,
+  },
+  excluded: {
+    opacity: 0,
+  },
+  texts: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    maxWidth: 200,
+    paddingBlock: 8,
+    paddingRight: 8,
+  },
+  textsExcluded: {
+    opacity: 0.5,
+  },
+  title: {
+    color: 'inherit',
+    minWidth: 0,
+  },
+  trailing: {
+    flex: 'none',
+  },
+  trailingCentered: {
+    alignSelf: 'center',
+  },
+  // The layer toggle is a div in the row's button: a button cannot hold a button
+  toggle: {
+    alignItems: 'center',
+    backgroundColor: 'inherit',
+    borderRadius: 3,
+    color: 'inherit',
+    cursor: 'default',
+    display: 'flex',
+    justifyContent: 'center',
+    opacity: {
+      default: 0,
+      [stylex.when.ancestor(ACTIVE_ROW)]: 1,
+    },
+    padding: 8,
+  },
+  toggleExcluded: {
+    opacity: 1,
+  },
+  errorIcon: {
+    color: semantic['--sanity-color-badge-critical-icon'],
+    margin: '-0.375rem',
+  },
+  lock: {
+    padding: 8,
+  },
+  lockIcon: {
+    color: 'var(--card-muted-fg-color)',
+    margin: '-0.375rem',
+  },
+  // On the selected fill the muted grey almost vanishes into the accent colour, so the lock takes
+  // the row's text colour
+  lockIconVariants: {
+    color: {
+      default: 'var(--card-muted-fg-color)',
+      [stylex.when.ancestor(':is([data-selected])')]: 'inherit',
+    },
+  },
+})
 
 export interface LayerRange {
   lastIndex: number
@@ -44,60 +145,13 @@ export interface LayerRange {
   }
 }
 
-const ToggleLayerButton = styled(Button)<{$visible: boolean}>(
-  ({$visible}) => css`
-    --card-fg-color: inherit;
-    --card-icon-color: inherit;
-
-    background-color: inherit;
-    opacity: ${$visible ? 0 : 1};
-
-    @media (hover: hover) {
-      &:not([data-disabled='true']):hover {
-        --card-fg-color: inherit;
-        --card-icon-color: inherit;
-      }
-    }
-
-    [data-ui='MenuItem']:hover &,
-    [data-ui='MenuItem'][data-hovered] & {
-      opacity: 1;
-    }
-  `,
-)
-
-type rangePosition = 'first' | 'within' | 'last' | undefined
-const IconWrapperBox = styled(Box)<{$isExcluded: boolean; $variantsLayout: boolean}>(
-  ({$isExcluded, $variantsLayout}) => css`
-    position: relative;
-    z-index: 1;
-    border-radius: 50%;
-    /* background-color: var(--card-background-color);  */
-    opacity: ${$isExcluded ? 0 : 1};
-    // The icon needs a white background to visually sit on top of the line indicator
-    & svg {
-      background-color: var(--card-bg-color);
-    }
-    /* In the variants beta's menu, on the selected fill (the selected release, or the row under
-       the pointer or keyboard focus) the release icon takes the row's text colour, like the row's
-       other icons. The avatar sets its colour inline on the svg, so only !important beats it. */
-    ${
-      $variantsLayout &&
-      css`
-        [data-ui='MenuItem'][data-selected] & svg {
-          --card-icon-color: var(--card-fg-color) !important;
-          --icon-color: var(--card-fg-color) !important;
-        }
-      `
-    }
-  `,
-)
+export type RangePosition = 'first' | 'within' | 'last' | undefined
 
 function lastSpace(space: number | number[] | undefined, fallback: number): number {
   return (Array.isArray(space) ? space.at(-1) : space) ?? fallback
 }
 
-export function getRangePosition(range: LayerRange, index: number): rangePosition {
+export function getRangePosition(range: LayerRange, index: number): RangePosition {
   const {lastIndex} = range
 
   if (lastIndex === 0) return undefined
@@ -111,7 +165,7 @@ export function getRangePosition(range: LayerRange, index: number): rangePositio
 export function ReleasesMenuItem(
   props: {
     release: ReleaseDocument | 'published' | typeof LATEST
-    rangePosition: rangePosition
+    rangePosition: RangePosition
     menuItemProps?: ReleasesNavMenuItemPropsGetter
     /** Called when the release's detail link is followed. Without it, the release has no link. */
     onNavigateToRelease?: () => void
@@ -178,65 +232,49 @@ export function ReleasesMenuItem(
   const hasDetailLink = isReleaseDocument(release) && onNavigateToRelease !== undefined
 
   const menuItemContent = (
-    <Flex alignItems="flex-start" gap={1}>
+    <HStack align="start" gap={1}>
       {variantsEnabled ? (
-        <IconWrapperBox
-          $isExcluded={isReleasePerspectiveExcluded}
-          $variantsLayout
-          flexBasis="auto"
-          flexGrow={0}
-          flexShrink={0}
+        <div
           data-testid="release-indicator-icon"
-          // The column starts 6px from the row's edge, where the icon column of every other menu
-          // row starts (the menu item's 4px padding and 2px here), and its centre is where the
-          // layer line runs (`releasesMenuVariantsLayout`). It starts on the first text line: the
-          // text has 8px above it
-          style={{padding: '2px 2px 0'}}
+          {...stylex.props(
+            styles.iconBox,
+            styles.iconBoxVariants,
+            isReleasePerspectiveExcluded && styles.excluded,
+            styles.avatarOnSelected,
+          )}
         >
           <MenuLeadingColumn>
-            <ReleaseAvatarIcon size="small" release={release} />
+            <ReleaseAvatarIcon size="small" release={release} xstyle={styles.avatar} />
           </MenuLeadingColumn>
-        </IconWrapperBox>
+        </div>
       ) : (
-        <IconWrapperBox
-          $isExcluded={isReleasePerspectiveExcluded}
-          $variantsLayout={false}
-          flexBasis="auto"
-          flexGrow={0}
-          flexShrink={0}
+        <div
           data-testid="release-indicator-icon"
-          paddingX={3}
-          paddingY={2}
+          {...stylex.props(
+            styles.iconBox,
+            styles.iconBoxClassic,
+            isReleasePerspectiveExcluded && styles.excluded,
+          )}
         >
-          <ReleaseAvatarIcon size="small" release={release} fontSize={2} />
-        </IconWrapperBox>
+          <ReleaseAvatarIcon size="small" release={release} fontSize={2} xstyle={styles.avatar} />
+        </div>
       )}
-      <Flex
-        flexBasis="0%"
-        flexGrow={1}
-        paddingY={2}
-        paddingRight={2}
-        gap={2}
-        style={{
-          opacity: isReleasePerspectiveExcluded ? 0.5 : undefined,
-          maxWidth: '200px',
-        }}
-        flexDirection="column"
-      >
-        <Flex gap={3} alignItems="center">
+      <VStack gap={2} xstyle={[styles.texts, isReleasePerspectiveExcluded && styles.textsExcluded]}>
+        <HStack align="center" gap={3}>
           {isReleaseDocument(release) ? (
             <ReleaseTitle
               title={release.metadata.title}
               fallback={t('release.placeholder-untitled-release')}
-              textProps={{size: 1, weight: 'medium', style: {minWidth: 0}}}
+              textProps={{size: 1, weight: 'medium'}}
             />
           ) : (
             <Text
-              size={1}
-              weight="medium"
-              style={{minWidth: 0, color: 'inherit'}}
               as="div"
-              trim={true}
+              color="inherit"
+              hasCapsize
+              type="supporting"
+              weight="medium"
+              xstyle={styles.title}
             >
               {isDraftPerspective(release)
                 ? t('release.navbar.drafts')
@@ -246,58 +284,52 @@ export function ReleasesMenuItem(
           {isReleaseDocument(release) &&
             typeof release.error !== 'undefined' &&
             release.state === 'active' && (
-              <Box style={{margin: '-0.375rem'}}>
-                <Icon
-                  size={1}
-                  data-testid="release-error-icon"
-                  icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
-                />
-              </Box>
+              <Icon
+                data-testid="release-error-icon"
+                icon={ErrorOutlineIcon}
+                size="md"
+                xstyle={styles.errorIcon}
+              />
             )}
-        </Flex>
+        </HStack>
         {isReleaseDocument(release) &&
           release.metadata.releaseType === 'scheduled' &&
           (release.publishAt || release.metadata.intendedPublishAt) && (
             // Muted on hover menu items is not working properly, the text is not readable when hovered
-            <Text muted size={1} as="div" trim style={{color: 'inherit'}}>
+            <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={styles.title}>
               {formatPublishDate(release)}
             </Text>
           )}
-      </Flex>
+      </VStack>
       {/* With variants, centred on the row, so the lock and the layer toggle sit between the title
       and date lines */}
-      <Box
-        flexBasis="auto"
-        flexGrow={0}
-        flexShrink={0}
-        style={variantsEnabled ? {alignSelf: 'center'} : undefined}
-      >
+      <div {...stylex.props(styles.trailing, variantsEnabled && styles.trailingCentered)}>
         {canReleaseBeExcluded && (
           <Tooltip portal content={t('release.layer.hide')} placement="bottom">
-            <ToggleLayerButton
-              $visible={!isReleasePerspectiveExcluded}
-              forwardedAs="div"
-              icon={isReleasePerspectiveExcluded ? EyeClosedIcon : EyeOpenIcon}
-              mode="bleed"
-              onClick={handleToggleReleaseVisibility}
-              padding={2}
+            <div
               data-testid="release-toggle-visibility"
-            />
+              onClick={handleToggleReleaseVisibility}
+              {...stylex.props(
+                styles.toggle,
+                isReleasePerspectiveExcluded && styles.toggleExcluded,
+              )}
+            >
+              <Icon icon={isReleasePerspectiveExcluded ? EyeClosedIcon : EyeOpenIcon} size="md" />
+            </div>
           </Tooltip>
         )}
         {isReleaseDocument(release) && isReleaseScheduledOrScheduling(release) && (
-          <Box className={variantsEnabled ? releasesMenuLockIcon : undefined} padding={2}>
+          <div {...stylex.props(styles.lock)}>
             <Icon
-              size={1}
-              muted
               data-testid="release-lock-icon"
               icon={LockIcon}
-              style={{margin: '-0.375rem'}}
+              size="md"
+              xstyle={[styles.lockIcon, variantsEnabled && styles.lockIconVariants]}
             />
-          </Box>
+          </div>
         )}
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 
   // The getter is public API typed for `@sanity/ui`'s menu item, whose props the studio menu item
@@ -336,10 +368,10 @@ export function ReleasesMenuItem(
 
   return (
     <ReleasesMenuItemIndicator
-      $isDefaultPerspective={isDefaultPerspective && joinsSectionBelow}
-      $first={rangePosition === 'first'}
-      $last={rangePosition === 'last'}
-      $inRange={Boolean(rangePosition)}
+      isDefaultPerspective={isDefaultPerspective && joinsSectionBelow}
+      first={rangePosition === 'first'}
+      last={rangePosition === 'last'}
+      inRange={Boolean(rangePosition)}
       data-detail-link-row={hasDetailLink ? '' : undefined}
       data-stack-line={rangePosition ? 'true' : undefined}
       ref={ref}
@@ -352,6 +384,7 @@ export function ReleasesMenuItem(
         // the link's box ends: the link sits 8px from the row's edge, as the row sits from the
         // menu's edge, and the space the item reserves stays under the link
         paddingRight={lastSpace(getterPaddingRight, hasDetailLink ? 2 : 1)}
+        className={stylex.props(stylex.defaultMarker()).className}
         pressed={active}
         selected={active}
         data-testid={`release-${releaseId}`}

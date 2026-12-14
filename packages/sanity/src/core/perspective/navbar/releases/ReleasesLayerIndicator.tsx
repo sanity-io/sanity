@@ -1,132 +1,132 @@
-import {css, styled} from 'styled-components'
-import {Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type CSSProperties, type HTMLProps, type ReactNode, type RefAttributes} from 'react'
 
 // Without variants: the centre of the release avatar. The variants beta's menu sets
 // `--releases-indicator-left` to 16px, the centre of its 21px leading column less half the line's
 // width (`releasesMenuVariantsLayout`).
 const INDICATOR_LEFT_OFFSET = 20
 const INDICATOR_WIDTH = 1
-const INDICATOR_COLOR_VAR_NAME = '--card-border-color'
 const INDICATOR_BOTTOM_OFFSET = 4
+const INDICATOR_IN_RANGE_HEIGHT = 16.5
 
-export const ReleasesMenuItemIndicator = styled.div<{
-  $inRange: boolean
-  $last: boolean
-  $first: boolean
-  $isDefaultPerspective: boolean
-}>(
-  ({$inRange, $last, $first, $isDefaultPerspective}) => css`
-    position: relative;
+const itemStyles = stylex.create({
+  // The line runs through the row as two pseudo-elements of the row's wrapper, which is as tall as
+  // the menu item it holds: the part above the dot, and the part below it. The part below goes on
+  // into the gap under the row, to meet the next row's line.
+  root: {
+    '::before': {
+      backgroundColor: 'var(--card-border-color)',
+      borderBottomLeftRadius: 'var(--ind-before-radius, 0)',
+      borderBottomRightRadius: 'var(--ind-before-radius, 0)',
+      content: '""',
+      display: 'var(--ind-before-display, none)',
+      height: INDICATOR_IN_RANGE_HEIGHT,
+      left: `var(--releases-indicator-left, ${INDICATOR_LEFT_OFFSET}px)`,
+      paddingBottom: 'var(--ind-before-padding, 0)',
+      pointerEvents: 'none',
+      position: 'absolute',
+      top: 0,
+      width: INDICATOR_WIDTH,
+    },
+    '::after': {
+      backgroundColor: 'var(--card-border-color)',
+      borderTopLeftRadius: 'var(--ind-after-radius, 0)',
+      borderTopRightRadius: 'var(--ind-after-radius, 0)',
+      bottom: 'var(--ind-after-bottom, 0)',
+      content: '""',
+      display: 'var(--ind-after-display, none)',
+      left: `var(--releases-indicator-left, ${INDICATOR_LEFT_OFFSET}px)`,
+      marginTop: 'var(--ind-after-margin-top, 0)',
+      pointerEvents: 'none',
+      position: 'absolute',
+      top: INDICATOR_IN_RANGE_HEIGHT,
+      width: INDICATOR_WIDTH,
+    },
+    'position': 'relative',
+  },
+})
 
-    --indicator-left: var(--releases-indicator-left, ${INDICATOR_LEFT_OFFSET}px);
-    --indicator-width: ${INDICATOR_WIDTH}px;
-    --indicator-color: var(${INDICATOR_COLOR_VAR_NAME});
-    --indicator-bottom: ${INDICATOR_BOTTOM_OFFSET}px;
+const labelStyles = stylex.create({
+  // 4px padding + 33px release indicator width + 4px gap. The variants beta's menu starts the
+  // label where its release titles start, 33px (releasesMenuVariantsLayout).
+  root: {
+    paddingBottom: 4,
+    paddingLeft: 'var(--releases-label-indent, 41px)',
+    paddingTop: 12,
+    position: 'relative',
+  },
+  withinRange: {
+    '::before': {
+      backgroundColor: 'var(--card-border-color)',
+      bottom: -INDICATOR_BOTTOM_OFFSET,
+      content: '""',
+      display: 'block',
+      left: `var(--releases-indicator-left, ${INDICATOR_LEFT_OFFSET}px)`,
+      position: 'absolute',
+      top: -8,
+      width: INDICATOR_WIDTH,
+    },
+  },
+})
 
-    --indicator-in-range-height: 16.5px;
+/** The stack line through a release row: the row's lines and the gap under it. */
+export function ReleasesMenuItemIndicator({
+  children,
+  first,
+  inRange,
+  isDefaultPerspective,
+  last,
+  style,
+  ...rest
+}: {
+  children?: ReactNode
+  inRange: boolean
+  last: boolean
+  first: boolean
+  isDefaultPerspective: boolean
+} & Omit<HTMLProps<HTMLDivElement>, 'children'> &
+  RefAttributes<HTMLDivElement>) {
+  const lineStyle: CSSProperties = {}
+  if (inRange) {
+    // The first row has no line above its dot, and the last none below it. The line below the
+    // first row starts 3px above the dot's centre to round its top end.
+    Object.assign(lineStyle, {
+      '--ind-before-display': first ? 'none' : 'block',
+      '--ind-after-display': last ? 'none' : 'block',
+      '--ind-after-bottom': last
+        ? undefined
+        : isDefaultPerspective
+          ? `calc(${INDICATOR_BOTTOM_OFFSET}px * -1 - 12px)`
+          : `${-INDICATOR_BOTTOM_OFFSET}px`,
+      '--ind-after-margin-top': first ? '-3px' : undefined,
+      '--ind-after-radius': first ? `${INDICATOR_WIDTH}px` : undefined,
+      // dot diameter (5px) - 1.6px stroke divided by 2
+      '--ind-before-padding': last ? '1.7px' : undefined,
+      '--ind-before-radius': last ? `${INDICATOR_WIDTH}px` : undefined,
+    })
+  }
 
-    ${
-      $inRange &&
-      !$last &&
-      css`
-        &:after {
-          content: '';
-          display: block;
-          position: absolute;
-          left: var(--indicator-left);
-          bottom: -var(--indicator-bottom);
-          width: var(--indicator-width);
-          height: ${
-            $isDefaultPerspective
-              ? 'calc(var(--indicator-bottom) + 12px)'
-              : 'var(--indicator-bottom)'
-          };
-          background-color: var(--card-border-color);
-        }
-      `
-    }
+  return (
+    <div
+      {...rest}
+      {...stylex.props(itemStyles.root, stylex.defaultMarker())}
+      style={{...lineStyle, ...style}}
+    >
+      {children}
+    </div>
+  )
+}
 
-    ${
-      $inRange &&
-      css`
-        > [data-ui='MenuItem'] {
-          position: relative;
-
-          &:before,
-          &:after {
-            content: '';
-            display: block;
-            position: absolute;
-            left: var(--indicator-left);
-            width: var(--indicator-width);
-            background-color: var(--card-border-color);
-          }
-
-          &:before {
-            top: 0;
-            height: var(--indicator-in-range-height);
-          }
-
-          &:after {
-            top: var(--indicator-in-range-height);
-            bottom: 0;
-          }
-        }
-      `
-    }
-
-    ${
-      $first &&
-      css`
-        > [data-ui='MenuItem']:after {
-          margin-top: -3px;
-          border-top-left-radius: ${INDICATOR_WIDTH}px;
-          border-top-right-radius: ${INDICATOR_WIDTH}px;
-        }
-        > [data-ui='MenuItem']:before {
-          display: none;
-        }
-      `
-    }
-
-    ${
-      $last &&
-      css`
-        > [data-ui='MenuItem']:before {
-          // dot diameter (5px) - 1.6px stroke divided by 2
-          padding-bottom: 1.7px;
-          border-bottom-left-radius: ${INDICATOR_WIDTH}px;
-          border-bottom-right-radius: ${INDICATOR_WIDTH}px;
-        }
-        > [data-ui='MenuItem']:after {
-          display: none;
-        }
-      `
-    }
-  `,
-)
-
-export const ReleasesMenuLabelIndicator = styled(Box)<{$withinRange: boolean}>(
-  ({$withinRange}) => css`
-    position: relative;
-    // 4px padding + 33px release indicator width + 4px gap. The variants beta's menu starts the
-    // label where its release titles start, 33px (releasesMenuVariantsLayout).
-    padding-left: var(--releases-label-indent, 41px);
-
-    ${
-      $withinRange &&
-      css`
-        &:before {
-          content: '';
-          display: block;
-          position: absolute;
-          left: var(--releases-indicator-left, ${INDICATOR_LEFT_OFFSET}px);
-          top: -8px;
-          bottom: -${INDICATOR_BOTTOM_OFFSET}px;
-          width: ${INDICATOR_WIDTH}px;
-          background-color: var(${INDICATOR_COLOR_VAR_NAME});
-        }
-      `
-    }
-  `,
-)
+export function ReleasesMenuLabelIndicator({
+  children,
+  withinRange,
+}: {
+  children?: ReactNode
+  withinRange: boolean
+}) {
+  return (
+    <div {...stylex.props(labelStyles.root, withinRange && labelStyles.withinRange)}>
+      {children}
+    </div>
+  )
+}

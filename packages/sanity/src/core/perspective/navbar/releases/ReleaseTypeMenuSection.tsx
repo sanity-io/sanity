@@ -1,9 +1,11 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Flex, VStack, Eyebrow} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {textStyles} from '../../../releases/textStyles'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'
 import {type ReleaseId, type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {usePerspective} from '../../usePerspective'
@@ -11,6 +13,19 @@ import {MenuSectionDivider} from '../MenuSectionDivider'
 import {ReleasesMenuLabelIndicator} from './ReleasesLayerIndicator'
 import {getRangePosition, ReleasesMenuItem, type LayerRange} from './ReleasesMenuItem'
 import {type ScrollElement} from './useScrollIndicatorVisibility'
+
+const styles = stylex.create({
+  classic: {
+    borderBottomColor: 'var(--card-border-color)',
+    borderBottomStyle: 'solid',
+    borderBottomWidth: 1,
+    padding: 4,
+  },
+  variants: {
+    paddingBlock: 4,
+    paddingInline: 8,
+  },
+})
 
 const RELEASE_TYPE_LABELS: Record<ReleaseType, string> = {
   asap: 'release.type.asap',
@@ -60,25 +75,15 @@ export function ReleaseTypeMenuSection({
   const labelWithinStack = showStackLine && releaseTypeOffset > 0 && lastIndex >= releaseTypeOffset
 
   return (
-    <Card
-      borderBottom={!variantsEnabled}
-      padding={variantsEnabled ? undefined : 1}
-      paddingX={variantsEnabled ? 2 : undefined}
-      paddingY={variantsEnabled ? 1 : undefined}
-    >
+    <div {...stylex.props(variantsEnabled ? styles.variants : styles.classic)}>
       {showDivider && <MenuSectionDivider placement="start" />}
       <VStack gap={1}>
-        <ReleasesMenuLabelIndicator
-          $withinRange={labelWithinStack}
-          paddingLeft={2}
-          paddingTop={3}
-          paddingBottom={1}
-        >
-          <Eyebrow muted size={1} as="div" trim>
+        <ReleasesMenuLabelIndicator withinRange={labelWithinStack}>
+          <Text as="div" color="secondary" hasCapsize type="label" xstyle={textStyles.eyebrow}>
             {t(RELEASE_TYPE_LABELS[releaseType])}
-          </Eyebrow>
+          </Text>
         </ReleasesMenuLabelIndicator>
-        <Flex flexDirection="column" gap={1}>
+        <VStack gap={1}>
           {releases.map((release, index) => (
             <ReleasesMenuItem
               key={release._id}
@@ -91,8 +96,8 @@ export function ReleaseTypeMenuSection({
               onNavigateToRelease={onNavigateToRelease}
             />
           ))}
-        </Flex>
+        </VStack>
       </VStack>
-    </Card>
+    </div>
   )
 }

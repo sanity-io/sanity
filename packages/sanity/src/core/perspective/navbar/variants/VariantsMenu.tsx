@@ -1,12 +1,15 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddIcon} from '@sanity/icons/Add'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SearchIcon} from '@sanity/icons/Search'
-import {TextInput} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
-import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
+import {Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -14,7 +17,6 @@ import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOve
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
-import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {VariantDetailLinkClicked} from '../../../variants/__telemetry__/variants.telemetry'
@@ -45,7 +47,64 @@ import {
 } from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {AudienceMenuItemContent} from './AudienceMenuItemContent'
-import {variantMenuItemRow, variantsMenu} from './VariantsMenu.css'
+
+const styles = stylex.create({
+  // Caps the menu to the popover height and scrolls the list section. `--perspective-menu-viewport-
+  // inset` is the space kept on each side: both widths subtract it twice so the menu fits a phone.
+  menu: {
+    '--perspective-menu-viewport-inset': '12px',
+    'display': 'flex',
+    'flex': 1,
+    'flexDirection': 'column',
+    'maxHeight': '100%',
+    'maxWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'minHeight': 0,
+    'minWidth': 'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'overflow': 'hidden',
+  },
+  // 4px below the field plus the list's 4px top padding: an 8px gap to the first row
+  filter: {
+    flexShrink: 0,
+    paddingBlockEnd: 4,
+    paddingBlockStart: 8,
+    paddingInline: 8,
+  },
+  scroller: {
+    flexGrow: 1,
+    flexShrink: 1,
+    minHeight: 0,
+    overflowY: 'auto',
+  },
+  // Menu items are flex children with min-height: 0, so they collapse when they sit directly in
+  // the scroller. Keep them in a column that sizes to its content.
+  list: {
+    flexShrink: 0,
+    paddingBlockStart: 4,
+    paddingInline: 8,
+  },
+  listWithFooter: {
+    paddingBlockEnd: 4,
+  },
+  // With the footer hidden by a filter, the last row is 8px from the menu's bottom
+  listFiltering: {
+    paddingBlockEnd: 8,
+  },
+  // 8px below the last row: the menu's bottom inset
+  footer: {
+    flexShrink: 0,
+    paddingBlockEnd: 8,
+    paddingBlockStart: 4,
+    paddingInline: 8,
+  },
+  // Positions a variant's detail link over its menu item
+  row: {
+    position: 'relative',
+  },
+  mismatchIcon: {
+    color: semantic['--sanity-color-badge-critical-icon'],
+    margin: '-0.375rem',
+  },
+})
 
 function VariantMenuItem(props: {
   isSelected: boolean
@@ -80,8 +139,9 @@ function VariantMenuItem(props: {
               mismatches.length > 0 ? (
                 <Icon
                   data-testid="variant-condition-mismatch"
-                  icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
-                  size={1}
+                  icon={ErrorOutlineIcon}
+                  size="md"
+                  xstyle={styles.mismatchIcon}
                 />
               ) : undefined
             }
@@ -94,11 +154,11 @@ function VariantMenuItem(props: {
   )
 
   return (
-    <div className={variantMenuItemRow} data-detail-link-row="">
+    <div data-detail-link-row="" {...stylex.props(styles.row, stylex.defaultMarker())}>
       {mismatchMessage ? (
         <Tooltip
           content={
-            <Text muted size={1} as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="supporting">
               {mismatchMessage}
             </Text>
           }
@@ -206,10 +266,6 @@ export function VariantsMenu({
     [setVariant, typeKey],
   )
 
-  const handleFilterChange = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
-    setFilterQuery(event.currentTarget.value)
-  }, [])
-
   const handleMenuClose = useCallback(() => {
     resetMenuWidth()
     setFilterQuery('')
@@ -256,7 +312,7 @@ export function VariantsMenu({
         ref={triggerRef}
         menu={
           <Menu
-            className={variantsMenu}
+            className={stylex.props(styles.menu).className}
             data-testid={
               typeKey === DEFAULT_VARIANT_TYPE_KEY
                 ? 'variants-nav-menu'
@@ -267,41 +323,25 @@ export function VariantsMenu({
             style={menuStyle}
           >
             {/* 4px below the field plus the list's 4px top padding: an 8px gap to the first row */}
-            <Box flexShrink={0} paddingX={2} paddingTop={2} paddingBottom={1}>
+            <div {...stylex.props(styles.filter)}>
               <TextInput
-                aria-label={t('navbar.variant.filter-placeholder')}
-                fontSize={1}
-                icon={SearchIcon}
-                onChange={handleFilterChange}
+                isLabelHidden
+                label={t('navbar.variant.filter-placeholder')}
+                onChange={setFilterQuery}
                 placeholder={t('navbar.variant.filter-placeholder')}
-                radius={2}
                 ref={focusSearchField}
+                size="sm"
+                startIcon={SearchIcon}
                 value={filterQuery}
               />
-            </Box>
+            </div>
             {filteredVariants.length === 0 ? (
               <FilterNoMatches filter={filterQuery.trim()} variantsEnabled />
             ) : (
-              <Flex
-                {...stylex.props(menuOverflowScroller)}
-                flexDirection="column"
-                flexGrow={1}
-                flexShrink={1}
-                minHeight="0"
-                overflowY="auto"
-                ref={scrollerRef}
-              >
-                {/* Menu items are flex children with min-height: 0, so they collapse
-                when they sit directly in this scroller. Keep them in a column
-                that sizes to its content. */}
-                <Flex
-                  flexDirection="column"
-                  flexShrink={0}
+              <VStack ref={scrollerRef} xstyle={[menuOverflowScroller, styles.scroller]}>
+                <VStack
                   gap={1}
-                  paddingX={2}
-                  paddingTop={1}
-                  // With the footer hidden by a filter, the last row is 8px from the menu's bottom
-                  paddingBottom={isFiltering ? 2 : 1}
+                  xstyle={[styles.list, isFiltering ? styles.listFiltering : styles.listWithFooter]}
                 >
                   {filteredVariants.map((variant) =>
                     isDefaultVariant(variant) ? (
@@ -332,13 +372,12 @@ export function VariantsMenu({
                       />
                     ),
                   )}
-                </Flex>
-              </Flex>
+                </VStack>
+              </VStack>
             )}
-            {/* 8px below the last row: the menu's bottom inset */}
-            <Box flexShrink={0} paddingX={2} paddingTop={1} paddingBottom={2} hidden={isFiltering}>
+            <div hidden={isFiltering} {...stylex.props(styles.footer)}>
               <MenuSectionDivider placement="start" />
-              <Flex flexDirection="column" gap={1}>
+              <VStack gap={1}>
                 <MenuItem
                   as="a"
                   data-testid="view-all"
@@ -352,8 +391,8 @@ export function VariantsMenu({
                     <NewVariantMenuItem onCreate={handleNewAudience} />
                   </Suspense>
                 )}
-              </Flex>
-            </Box>
+              </VStack>
+            </div>
           </Menu>
         }
         popover={{
@@ -363,8 +402,6 @@ export function VariantsMenu({
           overflow: 'hidden',
           placement: 'bottom-end',
           portal: true,
-          // @ts-expect-error PopoverProps doesn't include `style`, but the Popover implementation accepts it via React.HTMLProps<HTMLDivElement>
-          style: {overflow: 'hidden'} as React.CSSProperties,
           tone: 'default',
           zOffset: 3000,
         }}

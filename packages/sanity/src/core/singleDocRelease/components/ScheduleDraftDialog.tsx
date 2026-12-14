@@ -1,20 +1,27 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {format} from 'date-fns/format'
 import {isBefore} from 'date-fns/isBefore'
 import {isValid} from 'date-fns/isValid'
 import {parse} from 'date-fns/parse'
 import {startOfMinute} from 'date-fns/startOfMinute'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {StudioCard} from '../../astryx'
 import {MONTH_PICKER_VARIANT} from '../../components/inputs/DateInputs/calendar/Calendar'
 import {type CalendarLabels} from '../../components/inputs/DateInputs/calendar/types'
 import {DateTimeInput} from '../../components/inputs/DateInputs/DateTimeInput'
+import {TextWithTone} from '../../components/textWithTone/TextWithTone'
 import {getCalendarLabels} from '../../form/inputs/DateInputs/utils'
 import {useTimeZone} from '../../hooks/useTimeZone'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../../studio/constants'
+
+const layout = stylex.create({
+  marginBottom4: {marginBottom: 4},
+})
 
 interface ScheduleDraftDialogProps {
   onClose: () => void
@@ -89,14 +96,14 @@ export function ScheduleDraftDialog(props: ScheduleDraftDialogProps): React.JSX.
         },
       }}
     >
-      <Flex gap={4} paddingX={4} paddingBottom={4} paddingTop={1} flexDirection="column">
-        <Text size={1} muted as="div" trim={true}>
+      <VStack gap={5} paddingInline={5} paddingBlockStart={1} paddingBlockEnd={5}>
+        <Text as="div" hasCapsize type="supporting" color="secondary">
           {t('schedule-publish-dialog.description')}
         </Text>
 
         <label>
           <VStack gap={3}>
-            <Text size={1} weight="semibold" as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" weight="semibold">
               {t('release.schedule-dialog.select-publish-date-label')}
             </Text>
             <DateTimeInput
@@ -118,13 +125,19 @@ export function ScheduleDraftDialog(props: ScheduleDraftDialogProps): React.JSX.
         </label>
 
         {_isScheduledDateInPast && (
-          <Card marginBottom={1} padding={2} radius={2} shadow={1} tone="critical">
-            <Text size={1} as="div" trim={true} tone="critical">
+          <StudioCard
+            padding={2}
+            radius={2}
+            shadow={1}
+            tone="critical"
+            xstyle={layout.marginBottom4}
+          >
+            <TextWithTone tone="critical" size={1}>
               {t('release.schedule-dialog.publish-date-in-past-warning')}
-            </Text>
-          </Card>
+            </TextWithTone>
+          </StudioCard>
         )}
-      </Flex>
+      </VStack>
     </Dialog>
   )
 }

@@ -1,16 +1,25 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
 import {type ReleaseDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {releasesLocaleNamespace} from '../../i18n'
 import {ConfirmScheduledDraftsDialog} from './ConfirmScheduledDraftsDialog'
 import {type Mode} from './queryParamUtils'
+
+const layout = stylex.create({
+  boxLayout: {padding: 4, marginBottom: 20, flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  flexLayout: {flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+})
 
 interface ConfirmActiveScheduledDraftsBannerProps {
   releases: ReleaseDocument[]
@@ -58,30 +67,30 @@ export function ConfirmActiveScheduledDraftsBanner({
 
   return (
     <>
-      <Box flexBasis="auto" flexGrow={0} flexShrink={0} padding={1} marginBottom={4}>
-        <Card radius={3} paddingX={2} paddingY={2} tone="caution">
-          <Flex alignItems="center" gap={3} paddingX={2}>
+      <div {...stylex.props(layout.boxLayout)}>
+        <StudioCard paddingX={2} paddingY={2} radius={3} tone="caution">
+          <HStack align="center" gap={3} paddingInline={2}>
             <Icon
-              size={0}
-              style={{margin: '-0.3125rem'}}
               icon={WarningOutlineIcon}
-              tone="caution"
+              size="sm"
+              color="warning"
+              style={{margin: '-0.3125rem'}}
             />
-            <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2} paddingY={2}>
-              <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+            <HStack align="center" gap={2} paddingBlock={2} xstyle={layout.flexBasis0FlexGrow1}>
+              <TextWithTone tone="caution" size={1} weight="medium">
                 <Translate
                   t={t}
                   i18nKey="banner.confirm-active-scheduled-drafts"
                   values={{count: activeScheduledDrafts.length}}
                 />
-              </Text>
-            </Flex>
-            <Flex flexBasis="auto" flexGrow={0} flexShrink={0}>
+              </TextWithTone>
+            </HStack>
+            <HStack xstyle={layout.flexLayout}>
               <Button text={buttonText} mode="bleed" tone="caution" onClick={handleClick} />
-            </Flex>
-          </Flex>
-        </Card>
-      </Box>
+            </HStack>
+          </HStack>
+        </StudioCard>
+      </div>
 
       {isDialogOpen && (
         <ConfirmScheduledDraftsDialog

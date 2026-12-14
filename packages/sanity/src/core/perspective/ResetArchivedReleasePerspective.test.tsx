@@ -32,9 +32,8 @@ vi.mock('./useSetPerspective', () => ({
   useSetPerspective: vi.fn(() => mockedSetPerspective),
 }))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: vi.fn(() => ({push: toastPush})),
+vi.mock('../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(() => ({push: toastPush})),
 }))
 
 vi.mock('../i18n/hooks/useTranslation', () => ({
@@ -49,10 +48,7 @@ const publishedCardinalityOneRelease: ReleaseDocument = {
 
 function getChildI18nKey(node: ReactNode): string | undefined {
   if (!isValidElement(node)) return undefined
-  // oxlint-disable-next-line testing-library/no-node-access -- toast payload is not mounted; inspect Translate props
-  const child = (node.props as {children?: ReactNode}).children
-  if (!isValidElement(child)) return undefined
-  return (child.props as {i18nKey?: string}).i18nKey
+  return (node.props as {i18nKey?: string}).i18nKey
 }
 
 describe('ResetArchivedReleasePerspective', () => {

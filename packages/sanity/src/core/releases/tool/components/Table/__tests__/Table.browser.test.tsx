@@ -1,13 +1,18 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 import {useState} from 'react'
-import {Text, Flex} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 
+import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {Table} from '../Table'
 import {Headers} from '../TableHeader'
 import {type Column} from '../types'
+
+const layout = stylex.create({
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+})
 
 interface Datum {
   id: string
@@ -30,16 +35,16 @@ function createColumns(showRowActions: boolean): Column<Datum>[] {
     width: null,
     style: showRowActions ? {minWidth: 200} : undefined,
     header: (props) => (
-      <Flex {...props.headerProps} flexBasis="0%" flexGrow={1} paddingY={3}>
+      <HStack paddingBlock={3} {...props.headerProps} xstyle={layout.flexBasis0FlexGrow1}>
         <Headers.BasicHeader text="Title" />
-      </Flex>
+      </HStack>
     ),
     cell: ({cellProps, datum}) => (
-      <Flex alignItems="center" flexBasis="0%" flexGrow={1} paddingX={2} {...cellProps}>
-        <Text size={1} as="div" trim={true}>
+      <HStack align="center" paddingInline={2} {...cellProps} xstyle={layout.flexBasis0FlexGrow1}>
+        <Text as="div" hasCapsize type="supporting">
           {datum.title}
         </Text>
-      </Flex>
+      </HStack>
     ),
   }
 
@@ -53,60 +58,58 @@ function createColumns(showRowActions: boolean): Column<Datum>[] {
       id: 'when',
       width: 280,
       header: (props) => (
-        <Flex {...props.headerProps} paddingY={3}>
+        <HStack paddingBlock={3} {...props.headerProps}>
           <Headers.BasicHeader text="When" />
-        </Flex>
+        </HStack>
       ),
       cell: ({cellProps}) => (
-        <Flex alignItems="center" paddingX={2} {...cellProps}>
-          <Text size={1} as="div" trim={true}>
+        <HStack align="center" paddingInline={2} {...cellProps}>
+          <Text as="div" hasCapsize type="supporting">
             As soon as possible
           </Text>
-        </Flex>
+        </HStack>
       ),
     },
     {
       id: 'edited',
       width: 150,
       header: (props) => (
-        <Flex {...props.headerProps} paddingY={3}>
+        <HStack paddingBlock={3} {...props.headerProps}>
           <Headers.BasicHeader text="Edited" />
-        </Flex>
+        </HStack>
       ),
       cell: ({cellProps}) => (
-        <Flex alignItems="center" paddingX={2} {...cellProps}>
-          <Text size={1} as="div" trim={true}>
+        <HStack align="center" paddingInline={2} {...cellProps}>
+          <Text as="div" hasCapsize type="supporting">
             5 days ago
           </Text>
-        </Flex>
+        </HStack>
       ),
     },
     {
       id: 'error',
       width: 40,
-      header: ({headerProps}) => <Flex {...headerProps} paddingY={3} />,
-      cell: ({cellProps}) => <Flex {...cellProps} paddingX={2} paddingY={3} />,
+      header: ({headerProps}) => <HStack paddingBlock={3} {...headerProps} />,
+      cell: ({cellProps}) => <HStack paddingInline={2} paddingBlock={3} {...cellProps} />,
     },
     {
       id: 'documents',
       width: 120,
       header: (props) => (
-        <Flex {...props.headerProps} paddingY={3}>
+        <HStack paddingBlock={3} {...props.headerProps}>
           <Headers.BasicHeader text="Documents" />
-        </Flex>
+        </HStack>
       ),
       cell: ({cellProps}) => (
-        <Flex alignItems="center" paddingX={2} {...cellProps}>
-          <Text size={1} as="div" trim={true}>
+        <HStack align="center" paddingInline={2} {...cellProps}>
+          <Text as="div" hasCapsize type="supporting">
             12
           </Text>
-        </Flex>
+        </HStack>
       ),
     },
   ]
 }
-
-const theme = buildTheme()
 
 const renderRowActions = () => (
   <button
@@ -123,7 +126,7 @@ function TableHarness({containerWidth, showRowActions = false}: TableHarnessProp
   const columns = createColumns(showRowActions)
 
   return (
-    <ThemeProvider theme={theme}>
+    <TestWrapper schemaTypes={[]}>
       <div
         ref={setScrollContainer}
         data-testid="table-scroll-container"
@@ -139,7 +142,7 @@ function TableHarness({containerWidth, showRowActions = false}: TableHarnessProp
           rowActions={showRowActions ? renderRowActions : undefined}
         />
       </div>
-    </ThemeProvider>
+    </TestWrapper>
   )
 }
 

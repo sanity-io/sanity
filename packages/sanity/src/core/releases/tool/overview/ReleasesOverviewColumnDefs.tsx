@@ -1,13 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
-import {Text, Flex, Icon} from 'ui5'
 
-import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../../astryx'
 import {RelativeTime} from '../../../components/RelativeTime'
 import {getIsScheduledDateInPast} from '../../util/getIsScheduledDateInPast'
 import {getPublishDateFromRelease} from '../../util/util'
@@ -19,6 +21,11 @@ import {ReleaseDocumentsCounter} from './columnCells/ReleaseDocumentsCounter'
 import {ReleaseNameCell} from './columnCells/ReleaseName'
 import {type Mode} from './queryParamUtils'
 import {type TableRelease} from './ReleasesOverview'
+
+const layout = stylex.create({
+  pill: {borderRadius: '9999px'},
+  flexLayout: {paddingLeft: 52, flexBasis: '0%', flexGrow: 1},
+})
 
 export const RELEASES_OVERVIEW_TITLE_COLUMN_MIN_WIDTH = 200
 
@@ -48,16 +55,14 @@ export const releasesOverviewColumnDefs: (
         width: null,
         style: RELEASES_OVERVIEW_TITLE_COLUMN_STYLE,
         header: (props) => (
-          <Flex
+          <HStack
+            paddingBlock={3}
+            paddingInlineEnd={2}
             {...props.headerProps}
-            flexBasis="0%"
-            flexGrow={1}
-            paddingLeft={6}
-            paddingRight={2}
-            paddingY={3}
+            xstyle={layout.flexLayout}
           >
             <Headers.SortHeaderButton {...props} text={t('table-header.title')} />
-          </Flex>
+          </HStack>
         ),
         cell: ReleaseNameCell,
       },
@@ -77,17 +82,17 @@ export const releasesOverviewColumnDefs: (
         },
         width: 280,
         header: (props) => (
-          <Flex {...props.headerProps} paddingY={3}>
+          <HStack paddingBlock={3} {...props.headerProps}>
             <Headers.SortHeaderButton text={t('table-header.when')} {...props} />
-          </Flex>
+          </HStack>
         ),
         cell: ({cellProps, datum: release}) => {
           if (release.isLoading) return null
 
           return (
-            <Flex {...cellProps} alignItems="center" paddingX={2} paddingY={3} gap={2}>
+            <HStack align="center" gap={2} paddingInline={2} paddingBlock={3} {...cellProps}>
               <ReleaseTime release={release} />
-            </Flex>
+            </HStack>
           )
         },
       },
@@ -124,13 +129,13 @@ export const releasesOverviewColumnDefs: (
         },
         width: 250,
         header: (props) => (
-          <Flex {...props.headerProps} paddingY={3}>
+          <HStack paddingBlock={3} {...props.headerProps}>
             <Headers.SortHeaderButton text={t('table-header.published-at')} {...props} />
-          </Flex>
+          </HStack>
         ),
         cell: ({cellProps, datum: release}) => (
-          <Flex {...cellProps} alignItems="center" paddingX={2} paddingY={3} gap={2}>
-            <Text muted size={1} as="div" trim={true}>
+          <HStack align="center" gap={2} paddingInline={2} paddingBlock={3} {...cellProps}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               {release.publishedAt ? (
                 // Assuming releases are not updated after archiving.
                 // If we realize this is miss leading for customers and they have edited the release after archiving
@@ -140,7 +145,7 @@ export const releasesOverviewColumnDefs: (
                 '-'
               )}
             </Text>
-          </Flex>
+          </HStack>
         ),
       },
       'archived',
@@ -159,13 +164,13 @@ export const releasesOverviewColumnDefs: (
         },
         width: 250,
         header: (props) => (
-          <Flex {...props.headerProps} paddingY={3}>
+          <HStack paddingBlock={3} {...props.headerProps}>
             <Headers.SortHeaderButton text={t('table-header.archivedAt')} {...props} />
-          </Flex>
+          </HStack>
         ),
         cell: ({cellProps, datum: release}) => (
-          <Flex {...cellProps} alignItems="center" paddingX={2} paddingY={3} gap={2}>
-            <Text muted size={1} as="div" trim={true}>
+          <HStack align="center" gap={2} paddingInline={2} paddingBlock={3} {...cellProps}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               {release.state === 'archived' ? (
                 // Assuming releases are not updated after archiving.
                 // If we later realize this is miss leading for customers and they have edited the release after archiving
@@ -175,7 +180,7 @@ export const releasesOverviewColumnDefs: (
                 '-'
               )}
             </Text>
-          </Flex>
+          </HStack>
         ),
       },
       'archived',
@@ -186,22 +191,22 @@ export const releasesOverviewColumnDefs: (
         sorting: true,
         width: 150,
         header: (props) => (
-          <Flex {...props.headerProps} paddingY={3}>
+          <HStack paddingBlock={3} {...props.headerProps}>
             <Headers.SortHeaderButton text={t('table-header.edited')} {...props} />
-          </Flex>
+          </HStack>
         ),
         cell: ({datum: {documentsMetadata, _updatedAt}, cellProps}) => {
           const updatedAtDate = documentsMetadata?.updatedAt ?? _updatedAt
           return (
-            <Flex {...cellProps} alignItems="center" gap={2} paddingX={2} paddingY={3}>
-              <Text muted size={1} as="div" trim={true}>
+            <HStack align="center" gap={2} paddingInline={2} paddingBlock={3} {...cellProps}>
+              <Text as="div" hasCapsize type="supporting" color="secondary">
                 {updatedAtDate ? (
                   <RelativeTime time={updatedAtDate} useTemporalPhrase minimal />
                 ) : (
                   '-'
                 )}
               </Text>
-            </Flex>
+            </HStack>
           )
         },
       },
@@ -212,54 +217,56 @@ export const releasesOverviewColumnDefs: (
         id: 'error',
         sorting: false,
         width: 40,
-        header: ({headerProps}) => <Flex {...headerProps} paddingY={3} />,
+        header: ({headerProps}) => <HStack paddingBlock={3} {...headerProps} />,
         cell: ({datum, cellProps}) => {
           const {error, state} = datum
           const hasError = typeof error !== 'undefined' && state === 'active'
           const hasWarning = state === 'active' && getIsScheduledDateInPast(datum)
 
           return (
-            <Flex
-              {...cellProps}
-              alignItems="center"
+            <HStack
+              align="center"
               gap={2}
-              paddingX={2}
-              paddingY={3}
+              paddingInline={2}
+              paddingBlock={3}
+              {...cellProps}
               data-testid="error-indicator"
             >
               {hasError && (
                 <Tooltip
                   content={
-                    <Text size={1} as="div" trim={true}>
+                    <Text as="div" hasCapsize type="supporting">
                       {t('failed-publish-title')}
                     </Text>
                   }
                   portal
                 >
                   <Icon
-                    size={1}
+                    icon={ErrorOutlineIcon}
+                    color="error"
+                    size="md"
                     style={{margin: '-0.375rem'}}
-                    icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
                   />
                 </Tooltip>
               )}
               {hasWarning && (
                 <Tooltip
                   content={
-                    <Text size={1} as="div" trim={true}>
+                    <Text as="div" hasCapsize type="supporting">
                       {t('passed-intended-publish-date')}
                     </Text>
                   }
                   portal
                 >
                   <Icon
-                    size={1}
+                    icon={WarningOutlineIcon}
+                    color="warning"
+                    size="md"
                     style={{margin: '-0.375rem'}}
-                    icon={<ToneIcon icon={WarningOutlineIcon} tone="caution" />}
                   />
                 </Tooltip>
               )}
-            </Flex>
+            </HStack>
           )
         },
       },
@@ -271,16 +278,16 @@ export const releasesOverviewColumnDefs: (
         sorting: false,
         width: 120,
         header: ({headerProps}) => (
-          <Flex {...headerProps} paddingY={3}>
+          <HStack paddingBlock={3} {...headerProps}>
             <Headers.BasicHeader text={t('table-header.documents')} />
-          </Flex>
+          </HStack>
         ),
         cell: ({
           datum: {isDeleted, state, finalDocumentStates, documentsMetadata, _id},
           cellProps,
         }) => {
           return (
-            <Flex {...cellProps} alignItems="center" paddingX={2} paddingY={3} gap={2}>
+            <HStack align="center" gap={2} paddingInline={2} paddingBlock={3} {...cellProps}>
               {state === 'active' && <ReleaseColumnValidationLoading releaseId={_id} />}
 
               {/**
@@ -290,22 +297,22 @@ export const releasesOverviewColumnDefs: (
                * However we should still gives a visual indicator of that instead of showing nothing
                */}
               {state === 'scheduled' && (
-                <Card
+                <StudioCard
                   padding={0}
-                  radius="full"
                   tone="neutral"
                   style={{
                     background: 'transparent',
                   }}
+                  xstyle={layout.pill}
                 >
-                  <Flex gap={2}>
-                    <Text size={1} as="div" trim={true}>
+                  <HStack gap={2}>
+                    <Text as="div" hasCapsize type="supporting">
                       <Tooltip content={t('summary.all-documents-validated')}>
-                        <Icon size={1} style={{margin: '-0.375rem'}} icon={CheckmarkCircleIcon} />
+                        <Icon icon={CheckmarkCircleIcon} size="md" style={{margin: '-0.375rem'}} />
                       </Tooltip>
                     </Text>
-                  </Flex>
-                </Card>
+                  </HStack>
+                </StudioCard>
               )}
 
               {!isDeleted && (
@@ -319,7 +326,7 @@ export const releasesOverviewColumnDefs: (
                   />
                 </>
               )}
-            </Flex>
+            </HStack>
           )
         },
       },

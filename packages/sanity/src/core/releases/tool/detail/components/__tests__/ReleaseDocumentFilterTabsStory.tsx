@@ -1,8 +1,9 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {createMockDocument} from '../../../../__fixtures__/documentInRelease.fixture'
 import {FILTER_TAB_CONFIGS} from '../../releaseDocumentActions'
 import {type DocumentInRelease} from '../../types'
@@ -26,11 +27,11 @@ const DOCUMENTS: DocumentInRelease[] = [
 export function ReleaseDocumentFilterTabsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
-        <VStack gap={5}>
+      <StudioCard padding={4}>
+        <VStack gap={8}>
           {FILTER_TAB_CONFIGS.map(({key}) => (
             <VStack gap={2} key={key}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
                 {key} selected
               </Text>
               <ReleaseDocumentFilterTabs
@@ -42,7 +43,7 @@ export function ReleaseDocumentFilterTabsStory() {
             </VStack>
           ))}
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

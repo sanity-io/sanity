@@ -1,7 +1,9 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ReleaseAvatar} from '../../../components/ReleaseAvatar'
 import {ReleaseTitle} from '../../../components/ReleaseTitle'
@@ -11,8 +13,8 @@ export function ReleasePreviewCard({release}: {release: ReleaseDocument}) {
   const {t} = useTranslation()
 
   return (
-    <Card border padding={1} radius={2}>
-      <Flex gap={3} padding={3}>
+    <StudioCard padding={1} border radius={2}>
+      <HStack gap={3} padding={3}>
         <ReleaseAvatar release={release} padding={0} />
         <VStack gap={2}>
           <ReleaseTitle
@@ -20,11 +22,11 @@ export function ReleasePreviewCard({release}: {release: ReleaseDocument}) {
             fallback={t('release.placeholder-untitled-release')}
             textProps={{weight: 'medium', size: 1}}
           />
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             <ReleaseTime release={release} />
           </Text>
         </VStack>
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }

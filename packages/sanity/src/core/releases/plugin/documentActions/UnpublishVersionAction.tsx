@@ -1,9 +1,9 @@
 import {RevertIcon} from '@sanity/icons/Revert'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
 
+import {useStudioToast} from '../../../astryx'
 import {InsufficientPermissionsMessage} from '../../../components/InsufficientPermissionsMessage'
 import {
   type DocumentActionComponent,
@@ -33,7 +33,7 @@ export const useUnpublishVersionAction: DocumentActionComponent = (
   const {t} = useTranslation(releasesLocaleNamespace)
   const isAlreadyUnpublished = version ? isGoingToUnpublish(version) : false
   const {revertUnpublishVersion} = useVersionOperations()
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t: coreT} = useTranslation()
 
   const targetDocumentState = useTargetDocumentState(id)

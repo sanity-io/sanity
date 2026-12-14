@@ -1,15 +1,15 @@
-import {Card} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
 import {createMemoryHistory} from 'history'
 import {type ReactNode, useMemo, useState} from 'react'
 import {type Observable, of} from 'rxjs'
 import {route, RouterProvider} from 'sanity/router'
-import {VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {expectTextShown, testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {type WorkspaceSummary} from '../../../../config/types'
 import {useClient} from '../../../../hooks/useClient'
 import {studioDefaultLocaleResources} from '../../../../i18n/bundles/studio'
@@ -117,7 +117,7 @@ function ChromeHarness({children}: {children: ReactNode}) {
       schemaTypes={[]}
     >
       <DetailProviders>
-        <Card padding={4}>{children}</Card>
+        <StudioCard padding={4}>{children}</StudioCard>
       </DetailProviders>
     </TestWrapper>
   )
@@ -205,7 +205,7 @@ describe('release detail chrome', () => {
     const {settleChromaticEndState} = testHelpers()
     void render(
       <ChromeHarness>
-        <VStack gap={4}>
+        <VStack gap={5}>
           <ArchivedReleaseBanner release={archivedScheduledRelease} />
           <ArchivedReleaseBanner release={publishedASAPRelease} />
         </VStack>
@@ -311,7 +311,7 @@ describe('release detail chrome', () => {
     const {settleChromaticEndState} = testHelpers()
     void render(
       <ChromeHarness>
-        <VStack gap={4}>
+        <VStack gap={5}>
           <div style={{display: 'flex', height: 180, justifyContent: 'flex-end'}}>
             <ReleaseDashboardActivityPanel events={failedEvents} release={activeASAPRelease} show />
           </div>

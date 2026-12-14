@@ -1,14 +1,16 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReleaseType} from '@sanity/client'
 import {BoltIcon} from '@sanity/icons/Bolt'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {DotIcon} from '@sanity/icons/Dot'
 import SparkleIcon from '@sanity/icons/Sparkle'
-import {type BadgeTone} from '@sanity/ui'
-import {clsx} from 'clsx'
-import {type CSSProperties, use} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps, use} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
-import {Flex, Icon, type IconProps as UIIconProps, type Space} from 'ui5'
 
+import {spacePx} from '../../../ui-components/_shared/space'
+import {type StateTone, themeTone} from '../../../ui-components/_shared/tones'
 import {BoltSmallIcon} from '../../components/temporary-icons/BoltSmall'
 import {CircleSmallIcon} from '../../components/temporary-icons/CircleSmall'
 import {CircleXsIcon} from '../../components/temporary-icons/CircleXs'
@@ -22,14 +24,43 @@ import {isReleaseDocument} from '../store/types'
 import {RELEASE_TYPES_TONES} from '../util/const'
 import {getReleaseTone} from '../util/getReleaseTone'
 import {isDraftPerspective} from '../util/util'
-import {releaseAvatarIcon} from './ReleaseAvatar.css'
+
+type IconXStyle = ComponentProps<typeof Icon>['xstyle']
 
 interface IconProps {
   'data-testid': string
-  'className': UIIconProps['className']
-  'style': UIIconProps['style']
-  'size': UIIconProps['size']
+  'xstyle': IconXStyle
+  'size': 'sm' | 'md' | 'lg'
 }
+
+// The tone colours the glyph. The negative margins trim the glyph's box to its visible size.
+const styles = stylex.create({
+  default: {color: `var(--release-avatar-color, ${semantic['--sanity-color-badge-default-icon']})`},
+  primary: {color: `var(--release-avatar-color, ${semantic['--sanity-color-badge-primary-icon']})`},
+  suggest: {color: `var(--release-avatar-color, ${semantic['--sanity-color-badge-suggest-icon']})`},
+  positive: {
+    color: `var(--release-avatar-color, ${semantic['--sanity-color-badge-positive-icon']})`,
+  },
+  caution: {color: `var(--release-avatar-color, ${semantic['--sanity-color-badge-caution-icon']})`},
+  critical: {
+    color: `var(--release-avatar-color, ${semantic['--sanity-color-badge-critical-icon']})`,
+  },
+  // A block, so that the glyph has no line box of its own to leave a gap under it. The negative
+  // margins trim the glyph's box to its visible size.
+  trim: {display: 'block', margin: '-0.375rem'},
+  trimLarge: {display: 'block', margin: '-0.4375rem'},
+  box: {
+    borderRadius: 3,
+    display: 'flex',
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  boxPadding: (padding: string) => ({padding}),
+})
+
+/** The glyph sizes of `fontSize` 0, 1 and 2, as the text sizes they were drawn at. */
+const ICON_SIZES = ['sm', 'md', 'lg'] as const
 type IconSize = 'default' | 'small'
 function renderReleaseTypeIcon(
   releaseType: ReleaseType,
@@ -75,27 +106,27 @@ type ReleaseAvatarIconProps =
       tone?: never
       releaseType?: never
       size?: IconSize
-      fontSize?: UIIconProps['size']
-      className?: string
+      fontSize?: 0 | 1 | 2
+      xstyle?: IconXStyle
     }
   | {
       releaseType: ReleaseType
       tone?: never
       release?: never
       size?: IconSize
-      fontSize?: UIIconProps['size']
-      className?: string
+      fontSize?: 0 | 1 | 2
+      xstyle?: IconXStyle
     }
   | {
       /**
        * @deprecated - Prefer `release` or `releaseType`.
        */
-      tone: BadgeTone
+      tone: StateTone
       release?: never
       releaseType?: never
       size?: IconSize
-      fontSize?: UIIconProps['size']
-      className?: string
+      fontSize?: 0 | 1 | 2
+      xstyle?: IconXStyle
     }
 
 /** @internal */
@@ -106,7 +137,7 @@ export const ReleaseAvatarIcon = ({
   releaseType,
   size = 'default',
   fontSize = 1,
-  className = '',
+  xstyle,
 }: ReleaseAvatarIconProps) => {
   // Read the context directly rather than `useWorkspace()`: the icon also renders outside a
   // workspace (e.g. in isolated tests), where it falls back to main's icons.
@@ -124,13 +155,12 @@ export const ReleaseAvatarIcon = ({
 
   const iconProps: IconProps = {
     'data-testid': `release-avatar-${resolvedTone}`,
-    'className': clsx(releaseAvatarIcon, className),
-    'style': {
-      '--card-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
-      '--sui-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
-      'margin': fontSize === 2 ? '-0.4375rem' : '-0.375rem',
-    },
-    'size': fontSize,
+    'xstyle': [
+      styles[themeTone(resolvedTone)],
+      fontSize === 2 ? styles.trimLarge : styles.trim,
+      xstyle,
+    ],
+    'size': ICON_SIZES[fontSize],
   }
   if (isAgentBundleName(release)) return <Icon icon={SparkleIcon} {...iconProps} />
 
@@ -170,13 +200,12 @@ export function ReleaseAvatar({
   padding = 3,
   ...iconProps
 }: ReleaseAvatarIconProps & {
-  padding?: Space
+  /** A `@sanity/ui` 4 spacing index. */
+  padding?: number
 }): React.JSX.Element {
-  // A flex container blockifies the glyph even when a v4 `Text` ancestor makes it inline (see
-  // `ReleaseAvatar.css.ts`), so the padded box keeps the same size in both contexts.
   return (
-    <Flex flexBasis="auto" flexGrow={0} flexShrink={0} padding={padding} style={{borderRadius: 3}}>
+    <div {...stylex.props(styles.box, styles.boxPadding(spacePx(padding)))}>
       <ReleaseAvatarIcon {...iconProps} />
-    </Flex>
+    </div>
   )
 }

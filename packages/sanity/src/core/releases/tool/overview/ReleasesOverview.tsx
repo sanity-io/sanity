@@ -1,8 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {type ButtonMode, Card, Inline, useMediaIndex} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {isSameDay} from 'date-fns/isSameDay'
 import {AnimatePresence, motion} from 'motion/react'
 import {
@@ -15,10 +17,10 @@ import {
   useState,
 } from 'react'
 import {useRouter} from 'sanity/router'
-import {Box, Flex} from 'ui5'
 
-import {Button} from '../../../../ui-components/button/Button'
+import {Button, type ButtonMode} from '../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {StudioCard, useMediaIndex} from '../../../astryx'
 import {CalendarFilter} from '../../../components/inputs/DateFilters/calendar/CalendarFilter'
 import useDialogTimeZone from '../../../hooks/useDialogTimeZone'
 import {useTimeZone} from '../../../hooks/useTimeZone'
@@ -66,6 +68,14 @@ import {ScheduledDraftsEmptyState} from './ScheduledDraftsEmptyState'
 import {scheduledDraftsOverviewColumnDefs} from './ScheduledDraftsOverviewColumnDefs'
 import {SchedulesUpsell} from './SchedulesUpsell'
 import {useTimezoneAdjustedDateTimeRange} from './useTimezoneAdjustedDateTimeRange'
+
+const layout = stylex.create({
+  flexLayout: {flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+  flexnone: {flex: 'none'},
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  tableScroller: {overflow: 'auto'},
+  tableOffset: {marginTop: 12},
+})
 
 const MotionButton = motion.create(Button)
 
@@ -476,11 +486,11 @@ export function ReleasesOverview() {
 
   const renderCalendarFilter = useMemo(
     () => (
-      <Flex flexBasis="auto" flexGrow={0} flexShrink={0}>
-        <Card borderRight flex="none" disabled>
+      <HStack xstyle={layout.flexLayout}>
+        <StudioCard borderRight disabled xstyle={layout.flexnone}>
           {calendarFilterContent}
-        </Card>
-      </Flex>
+        </StudioCard>
+      </HStack>
     ),
     [calendarFilterContent],
   )
@@ -532,14 +542,14 @@ export function ReleasesOverview() {
   }
 
   return (
-    <Flex flexDirection="row" flexBasis="0%" flexGrow={1} style={{height: '100%'}}>
-      <Flex flexBasis="0%" flexGrow={1}>
+    <HStack style={{height: '100%'}} xstyle={layout.flexBasis0FlexGrow1}>
+      <HStack xstyle={layout.flexBasis0FlexGrow1}>
         {showCalendar && renderCalendarFilter}
 
-        <Flex flexDirection="column" flexBasis="0%" flexGrow={1} style={{position: 'relative'}}>
-          <Card flex="none" padding={3}>
-            <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={3} flexWrap="wrap">
-              <Inline>
+        <VStack style={{position: 'relative'}} xstyle={layout.flexBasis0FlexGrow1}>
+          <StudioCard padding={3} xstyle={layout.flexnone}>
+            <HStack align="center" gap={3} wrap="wrap" xstyle={layout.flexBasis0FlexGrow1}>
+              <HStack wrap="wrap">
                 {!showCalendar && (
                   <CalendarPopover content={calendarFilterContent} asDialog={isNarrowViewport} />
                 )}
@@ -552,23 +562,17 @@ export function ReleasesOverview() {
                   isReleasesEnabled={isReleasesEnabled}
                   isDraftModelEnabled={isDraftModelEnabled}
                 />
-              </Inline>
+              </HStack>
 
-              <Flex flexBasis="0%" flexGrow={1} gap={1} style={narrowFilterStyle}>
+              <HStack gap={1} style={narrowFilterStyle} xstyle={layout.flexBasis0FlexGrow1}>
                 {loadingOrHasReleases &&
                   (releaseFilterDate ? (
                     <DateFilterButton filterDate={releaseFilterDate} onClear={clearFilterDate} />
                   ) : (
                     currentArchivedPicker
                   ))}
-              </Flex>
-              <Flex
-                flexBasis="auto"
-                flexGrow={0}
-                flexShrink={0}
-                gap={2}
-                style={narrowTimezoneStyle}
-              >
+              </HStack>
+              <HStack gap={2} style={narrowTimezoneStyle} xstyle={layout.flexLayout}>
                 <Button
                   icon={EarthGlobeIcon}
                   mode="bleed"
@@ -577,9 +581,9 @@ export function ReleasesOverview() {
                 />
                 {DialogTimeZone && <DialogTimeZone {...dialogProps} />}
                 {loadingOrHasReleases && createReleaseButton}
-              </Flex>
-            </Flex>
-          </Card>
+              </HStack>
+            </HStack>
+          </StudioCard>
           {showReleaseNotFound && (
             <ReleaseNotFoundBanner onDismiss={handleDismissReleaseNotFound} />
           )}
@@ -602,10 +606,9 @@ export function ReleasesOverview() {
           {hasNoReleases ? (
             renderNoReleasesEmptyState()
           ) : (
-            <Box
+            <div
               ref={setScrollContainerRef}
-              marginTop={hasBannerAboveTable ? 0 : 3}
-              overflow="auto"
+              {...stylex.props(layout.tableScroller, !hasBannerAboveTable && layout.tableOffset)}
             >
               <Table<TableRelease>
                 // Resets the table's search and sort, which it only takes from `defaultSort` when it
@@ -623,10 +626,10 @@ export function ReleasesOverview() {
                 scrollContainerRef={scrollContainerRef}
                 hideTableInlinePadding
               />
-            </Box>
+            </div>
           )}
-        </Flex>
-      </Flex>
+        </VStack>
+      </HStack>
       {isCreateReleaseDialogOpen && (
         <CreateReleaseDialog
           onCancel={() => setIsCreateReleaseDialogOpen(false)}
@@ -634,6 +637,6 @@ export function ReleasesOverview() {
           origin="release-plugin"
         />
       )}
-    </Flex>
+    </HStack>
   )
 }

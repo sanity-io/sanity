@@ -1,9 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
+import * as stylex from '@stylexjs/stylex'
 import {format} from 'date-fns/format'
 import {isValid} from 'date-fns/isValid'
 import {parse} from 'date-fns/parse'
 import {useCallback, useMemo} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {MONTH_PICKER_VARIANT} from '../../components/inputs/DateInputs/calendar/Calendar'
@@ -13,6 +14,10 @@ import {getCalendarLabels} from '../../form/inputs/DateInputs'
 import useDialogTimeZone from '../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../hooks/useTimeZone'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
+
+const layout = stylex.create({
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+})
 
 interface ScheduleDatePickerProps {
   value: Date | undefined
@@ -48,7 +53,7 @@ export const ScheduleDatePicker = ({value, onChange, timeZoneScope}: ScheduleDat
   const calendarLabels: CalendarLabels = useMemo(() => getCalendarLabels(t), [t])
 
   return (
-    <Flex flexBasis="0%" flexGrow={1} justifyContent="space-between">
+    <HStack justify="between" xstyle={layout.flexBasis0FlexGrow1}>
       <DateTimeInput
         selectTime
         monthPickerVariant={MONTH_PICKER_VARIANT.carousel}
@@ -71,6 +76,6 @@ export const ScheduleDatePicker = ({value, onChange, timeZoneScope}: ScheduleDat
         onClick={dialogTimeZoneShow}
       />
       {DialogTimeZone && <DialogTimeZone {...dialogProps} />}
-    </Flex>
+    </HStack>
   )
 }

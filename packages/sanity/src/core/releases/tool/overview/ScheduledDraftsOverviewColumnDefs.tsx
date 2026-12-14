@@ -1,6 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
-import {Flex} from 'ui5'
 
 import {type SystemVariant} from '../../../variants/types'
 import {getPublishDateFromRelease} from '../../util/util'
@@ -34,9 +34,9 @@ export const scheduledDraftsOverviewColumnDefs: (
             width: 180,
             style: {minWidth: 120, maxWidth: 180},
             header: (props) => (
-              <Flex {...props.headerProps} paddingX={2} paddingY={3}>
+              <HStack paddingInline={2} paddingBlock={3} {...props.headerProps}>
                 <Headers.BasicHeader text={t('table-header.variant')} />
-              </Flex>
+              </HStack>
             ),
             cell: ({cellProps, datum}) => (
               <ScheduledDraftVariantCell
@@ -55,9 +55,9 @@ export const scheduledDraftsOverviewColumnDefs: (
       width: null,
       style: {flex: 1},
       header: (props) => (
-        <Flex {...props.headerProps} paddingLeft={2} paddingRight={2} paddingY={3}>
+        <HStack paddingBlock={3} paddingInlineStart={2} paddingInlineEnd={2} {...props.headerProps}>
           <Headers.BasicHeader text={t('table-header.document')} />
-        </Flex>
+        </HStack>
       ),
       cell: ScheduledDraftDocumentPreview,
     },
@@ -75,7 +75,7 @@ export const scheduledDraftsOverviewColumnDefs: (
         : {}),
       width: 300,
       header: (props) => (
-        <Flex {...props.headerProps} paddingY={3} paddingX={2}>
+        <HStack paddingInline={2} paddingBlock={3} {...props.headerProps}>
           <Headers.SortHeaderButton
             {...props}
             text={
@@ -86,7 +86,7 @@ export const scheduledDraftsOverviewColumnDefs: (
                   : t('table-header.scheduled-for')
             }
           />
-        </Flex>
+        </HStack>
       ),
       cell: ScheduledDraftMetadataCell,
     },
@@ -94,7 +94,7 @@ export const scheduledDraftsOverviewColumnDefs: (
       id: 'warning',
       sorting: false,
       width: 40,
-      header: ({headerProps}) => <Flex {...headerProps} paddingY={3} />,
+      header: ({headerProps}) => <HStack paddingBlock={3} {...headerProps} />,
       cell: ScheduledDraftWarningCell,
     },
   ]

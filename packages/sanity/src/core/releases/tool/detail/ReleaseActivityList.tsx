@@ -1,7 +1,7 @@
+import * as stylex from '@stylexjs/stylex'
 import {useVirtualizer} from '@tanstack/react-virtual'
 import {AnimatePresence} from 'motion/react'
 import {useEffect, useMemo, useRef} from 'react'
-import {Box} from 'ui5'
 
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {
@@ -11,8 +11,13 @@ import {
   isTranslogEvent,
   type ReleaseEvent,
 } from './events/types'
-import {virtualContainer} from './ReleaseActivityList.css'
 import {ReleaseActivityListItem} from './ReleaseActivityListItem'
+
+const layout = stylex.create({
+  paddingInline12: {paddingInline: 12},
+  virtualContainer: {height: '100%', overflow: 'scroll'},
+  paddingBlock20: {paddingBlock: 20},
+})
 
 const estimateSize = (event: ReleaseEvent | undefined) => {
   if (!event) {
@@ -94,11 +99,10 @@ export const ReleaseActivityList = ({
   }, [listEvents.length, hasMore, loadMore, virtualItems])
 
   return (
-    <Box
-      className={virtualContainer}
+    <div
       id="virtualizer-container"
       ref={virtualizerContainerRef}
-      paddingX={3}
+      {...stylex.props(layout.virtualContainer, layout.paddingInline12)}
     >
       <div
         style={{
@@ -126,9 +130,9 @@ export const ReleaseActivityList = ({
                 }}
               >
                 {isLoaderRow ? (
-                  <Box paddingY={4}>
+                  <div {...stylex.props(layout.paddingBlock20)}>
                     <LoadingBlock fill />
-                  </Box>
+                  </div>
                 ) : (
                   <ReleaseActivityListItem
                     event={event}
@@ -141,6 +145,6 @@ export const ReleaseActivityList = ({
           })}
         </AnimatePresence>
       </div>
-    </Box>
+    </div>
   )
 }

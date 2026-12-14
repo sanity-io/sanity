@@ -1,9 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {format} from 'date-fns/format'
 import {isBefore} from 'date-fns/isBefore'
 import {isValid} from 'date-fns/isValid'
@@ -11,16 +14,16 @@ import {parse} from 'date-fns/parse'
 import {startOfMinute} from 'date-fns/startOfMinute'
 import {dequal as isEqual} from 'dequal/lite'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {Text, Flex, VStack, Icon, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
-import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {type TooltipProps} from '../../../../../ui-components/tooltip/Tooltip'
+import {StudioCard, useStudioToast} from '../../../../astryx'
 import {MONTH_PICKER_VARIANT} from '../../../../components/inputs/DateInputs/calendar/Calendar'
 import {type CalendarLabels} from '../../../../components/inputs/DateInputs/calendar/types'
 import {DateTimeInput} from '../../../../components/inputs/DateInputs/DateTimeInput'
+import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'
 import {TimeZoneButton} from '../../../../components/timeZone/timeZoneButton/TimeZoneButton'
 import TimeZoneButtonElementQuery from '../../../../components/timeZone/timeZoneButton/TimeZoneButtonElementQuery'
 import {getCalendarLabels} from '../../../../form/inputs/DateInputs/utils'
@@ -34,6 +37,10 @@ import {useReleaseOperations} from '../../../store/useReleaseOperations'
 import {useReleasePermissions} from '../../../store/useReleasePermissions'
 import {isReleaseScheduledOrScheduling} from '../../../util/util'
 import {type DocumentInRelease} from '../../detail/types'
+
+const layout = stylex.create({
+  marginBottom4: {marginBottom: 4},
+})
 
 interface ReleaseScheduleButtonProps {
   release: ReleaseDocument
@@ -52,7 +59,7 @@ export const ReleaseScheduleButton = ({
   onConfirmDialogOpen,
   onConfirmDialogClose,
 }: ReleaseScheduleButtonProps) => {
-  const toast = useToast()
+  const toast = useStudioToast()
   const {schedule, updateRelease} = useReleaseOperations()
   const {checkWithPermissionGuard} = useReleasePermissions()
 
@@ -132,7 +139,7 @@ export const ReleaseScheduleButton = ({
         closable: true,
         status: 'info',
         title: (
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             <Translate
               t={t}
               i18nKey="toast.schedule.success"
@@ -150,7 +157,7 @@ export const ReleaseScheduleButton = ({
       toast.push({
         status: 'error',
         title: (
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             <Translate
               t={t}
               i18nKey="toast.schedule.error"
@@ -241,16 +248,22 @@ export const ReleaseScheduleButton = ({
       >
         <VStack gap={3}>
           {_isScheduledDateInPast && (
-            <Card marginBottom={1} padding={2} radius={2} shadow={1} tone="critical">
-              <Text size={1} as="div" trim={true} tone="critical">
+            <StudioCard
+              padding={2}
+              radius={2}
+              shadow={1}
+              tone="critical"
+              xstyle={layout.marginBottom4}
+            >
+              <TextWithTone tone="critical" size={1}>
                 {tCore('release.schedule-dialog.publish-date-in-past-warning')}
-              </Text>
-            </Card>
+              </TextWithTone>
+            </StudioCard>
           )}
           <VStack gap={3}>
-            <Flex alignItems="center" justifyContent="space-between" gap={2}>
+            <HStack align="center" justify="between" gap={2}>
               <label>
-                <Text size={1} weight="semibold" as="div" trim={true}>
+                <Text as="div" hasCapsize type="supporting" weight="semibold">
                   {tCore('release.schedule-dialog.select-publish-date-label')}
                 </Text>
               </label>
@@ -272,7 +285,7 @@ export const ReleaseScheduleButton = ({
                   timeZoneScope={CONTENT_RELEASES_TIME_ZONE_SCOPE}
                 />
               </TimeZoneButtonElementQuery>
-            </Flex>
+            </HStack>
             <DateTimeInput
               selectTime
               monthPickerVariant={MONTH_PICKER_VARIANT.carousel}
@@ -288,7 +301,7 @@ export const ReleaseScheduleButton = ({
               timeZoneScope={CONTENT_RELEASES_TIME_ZONE_SCOPE}
             />
           </VStack>
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             <Translate
               t={t}
               i18nKey="schedule-dialog.confirm-description"
@@ -362,22 +375,18 @@ export const ReleaseScheduleButton = ({
   // TODO: this is a duplicate of logic in ReleasePublishAllButton
   const scheduleTooltipContent = useMemo(() => {
     return (
-      <Text muted size={1} as="div" trim={true}>
-        <Flex alignItems="center" gap={3} padding={1}>
-          <Flex style={{marginInline: '-0.375rem'}}>
+      <Text as="div" hasCapsize type="supporting" color="secondary">
+        <HStack align="center" gap={3} padding={1}>
+          <HStack style={{marginInline: '-0.375rem'}}>
             <Icon
-              size={1}
-              icon={
-                <ToneIcon
-                  icon={ErrorOutlineIcon}
-                  tone={isValidatingDocuments ? 'default' : 'critical'}
-                />
-              }
+              color={isValidatingDocuments ? 'secondary' : 'error'}
+              icon={ErrorOutlineIcon}
+              size="md"
             />
-          </Flex>
+          </HStack>
 
           {tooltipText}
-        </Flex>
+        </HStack>
       </Text>
     )
   }, [isValidatingDocuments, tooltipText])

@@ -1,8 +1,8 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {isValidationErrorMarker} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 
+import {useStudioToast} from '../../../astryx'
 import {
   type DocumentActionComponent,
   type DocumentActionDescription,
@@ -34,7 +34,7 @@ export const useSchedulePublishAction: DocumentActionComponent = (
   const {id, type, draft} = props
   const {t} = useTranslation(singleDocReleaseNamespace)
   const {createScheduledDraft, rescheduleScheduledDraft} = useScheduleDraftOperations()
-  const toast = useToast()
+  const toast = useStudioToast()
   const {enabled: singleDocReleaseEnabled, mode} = useSingleDocReleaseEnabled()
   const {handleOpenDialog: handleOpenUpsellDialog} = useSingleDocReleaseUpsell()
   const perspective = usePerspective()

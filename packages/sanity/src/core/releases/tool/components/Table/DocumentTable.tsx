@@ -1,5 +1,10 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {CheckboxInput} from '@astryxdesign/core/CheckboxInput'
+import {HStack} from '@astryxdesign/core/HStack'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Badge, Card, Checkbox, TextInput, useMediaIndex} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type CSSProperties,
   type MouseEvent,
@@ -10,9 +15,10 @@ import {
   useState,
 } from 'react'
 import {DocumentTableSelectionContext} from 'sanity/_singletons'
-import {Container, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {StudioCard, useMediaIndex} from '../../../../astryx'
+import {containerStyles} from '../containerStyles'
 import {Table} from './Table'
 import {type TableSort} from './TableProvider'
 import {
@@ -21,6 +27,16 @@ import {
   type HeaderProps,
   type InjectedTableProps,
 } from './types'
+
+const layout = stylex.create({
+  flexLayout: {flexBasis: '0%', flexGrow: 1, height: '100%', overflow: 'hidden'},
+  flexnone: {flex: 'none'},
+  paddingInline8: {paddingInline: 8},
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  boxLayout: {flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+  flex1: {flex: 1},
+  searchFixed: {flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
+})
 
 const TABLE_CARD_STYLE: CSSProperties = {
   height: '100%',
@@ -63,15 +79,15 @@ function SelectHeader({headerProps}: HeaderProps) {
     useDocumentTableSelection()
 
   return (
-    <Flex {...headerProps} alignItems="center" justifyContent="center" paddingY={3}>
-      <Checkbox
-        aria-label={labels.selectAll}
-        checked={allSelected}
+    <HStack align="center" justify="center" paddingBlock={3} {...headerProps}>
+      <CheckboxInput
         data-testid={selectAllTestId}
-        indeterminate={someSelected && !allSelected}
+        isLabelHidden
+        label={labels.selectAll}
         onChange={toggleAll}
+        value={someSelected && !allSelected ? 'indeterminate' : allSelected}
       />
-    </Flex>
+    </HStack>
   )
 }
 
@@ -89,16 +105,17 @@ function SelectCell(props: {
   const key = datum.isLoading ? null : rowKey(datum)
 
   return (
-    <Flex {...cellProps} alignItems="center" justifyContent="center" paddingX={2}>
+    <HStack align="center" justify="center" paddingInline={2} {...cellProps}>
       {key !== null && selectableKeys.has(key) && (
-        <Checkbox
-          aria-label={labels.selectRow}
-          checked={selectedKeys.has(key)}
+        <CheckboxInput
+          isLabelHidden
+          label={labels.selectRow}
           onChange={() => toggleRow(key)}
           onClick={stopPropagation}
+          value={selectedKeys.has(key)}
         />
       )}
-    </Flex>
+    </HStack>
   )
 }
 
@@ -299,28 +316,30 @@ export function DocumentTable<Row extends object>({
   const showBulkToolbar = Boolean(selection) && selectedVisibleCount > 0
 
   return (
-    <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%" overflow="hidden">
+    <VStack xstyle={layout.flexLayout}>
       {/* Command lane (zone 1). Fixed height so the browse↔bulk swap never shifts the rows. Idle:
           filter tabs lead from the left (aligned with the columns), search is right-aligned. On
           selection: selected count + Clear on the left, caller's bulk actions on the right.
           container[3] + paddingX={2} aligns the lane with the table's row content below. */}
       {showCommandLane && (
-        <Card flex="none" borderBottom paddingY={2}>
-          <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
-            <Box paddingX={2}>
-              <Flex alignItems="center" gap={3} style={{minHeight: commandLaneMinHeight}}>
+        <StudioCard paddingY={2} borderBottom xstyle={layout.flexnone}>
+          <div {...stylex.props(containerStyles.size3Static)}>
+            <div {...stylex.props(layout.paddingInline8)}>
+              <HStack align="center" gap={3} style={{minHeight: commandLaneMinHeight}}>
                 {showBulkToolbar && selection ? (
                   <>
-                    <Badge data-testid="document-table-selected-count" fontSize={1} tone="primary">
-                      {selection.labels.selectedCount(selectedVisibleCount)}
-                    </Badge>
+                    <Badge
+                      data-testid="document-table-selected-count"
+                      label={selection.labels.selectedCount(selectedVisibleCount)}
+                      variant="info"
+                    />
                     <Button
                       data-testid="document-table-clear-selection"
                       mode="bleed"
                       onClick={clearSelection}
                       text={selection.labels.clear}
                     />
-                    <Box flexBasis="0%" flexGrow={1} />
+                    <div {...stylex.props(layout.flexBasis0FlexGrow1)} />
                     {selection.renderActions({
                       selectedKeys: selectedKeyList,
                       compact: compactBulkActions,
@@ -330,48 +349,51 @@ export function DocumentTable<Row extends object>({
                 ) : (
                   <>
                     {filterTabs && (
-                      <Box
-                        flexBasis="0%"
-                        flexGrow={1}
+                      <div
                         style={filterTabsScroll ? FILTER_TABS_STYLE : undefined}
+                        {...stylex.props(layout.flexBasis0FlexGrow1)}
                       >
                         {filterTabs}
-                      </Box>
+                      </div>
                     )}
                     {/* With filter tabs, search is a fixed-width control pinned to the right (tabs
                         lead from the left). Without them, it fills the lane so it doesn't strand a
                         wide empty gutter — e.g. the variants overview, which has no filter tabs. */}
-                    <Box
-                      {...(filterTabs
-                        ? {flexBasis: 'auto', flexGrow: 0, flexShrink: 0}
-                        : {flexBasis: '0%', flexGrow: 1})}
+                    <div
+                      {...stylex.props(
+                        filterTabs ? layout.searchFixed : layout.flexBasis0FlexGrow1,
+                      )}
                       style={filterTabs ? SEARCH_INPUT_STYLE : undefined}
                     >
                       <TextInput
-                        aria-label={searchPlaceholder}
-                        clearButton={Boolean(searchTerm)}
                         data-testid={searchTestId}
-                        fontSize={1}
-                        icon={SearchIcon}
-                        onChange={(event) => setSearchTerm(event.currentTarget.value)}
-                        onClear={() => setSearchTerm('')}
+                        hasClear={Boolean(searchTerm)}
+                        isLabelHidden
+                        label={searchPlaceholder}
+                        onChange={setSearchTerm}
                         placeholder={searchPlaceholder}
+                        size="sm"
+                        startIcon={SearchIcon}
                         value={searchTerm}
                       />
-                    </Box>
+                    </div>
                     {commandLaneActions ? (
-                      <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                        {commandLaneActions}
-                      </Box>
+                      <div {...stylex.props(layout.boxLayout)}>{commandLaneActions}</div>
                     ) : null}
                   </>
                 )}
-              </Flex>
-            </Box>
-          </Container>
-        </Card>
+              </HStack>
+            </div>
+          </div>
+        </StudioCard>
       )}
-      <Card data-testid={id} flex={1} id={id} ref={setScrollContainerRef} style={TABLE_CARD_STYLE}>
+      <StudioCard
+        data-testid={id}
+        id={id}
+        ref={setScrollContainerRef}
+        style={TABLE_CARD_STYLE}
+        xstyle={layout.flex1}
+      >
         <DocumentTableSelectionContext.Provider value={selectionContext}>
           <Table<Row>
             columnDefs={amalgamatedColumnDefs}
@@ -384,7 +406,7 @@ export function DocumentTable<Row extends object>({
             scrollContainerRef={scrollContainerRef}
           />
         </DocumentTableSelectionContext.Provider>
-      </Card>
-    </Flex>
+      </StudioCard>
+    </VStack>
   )
 }

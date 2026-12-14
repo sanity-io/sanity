@@ -1,12 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {type EditableReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {type FormEvent, useCallback, useState} from 'react'
-import {Box, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {StudioCard, useStudioToast} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useSetPerspective} from '../../../perspective/useSetPerspective'
 import {
@@ -27,6 +27,10 @@ import {getReleaseIdFromReleaseDocumentId} from '../../util/getReleaseIdFromRele
 import {getReleaseDefaults} from '../../util/util'
 import {ReleaseForm} from './ReleaseForm'
 
+const layout = stylex.create({
+  paddingBottom20: {paddingBottom: 20},
+})
+
 interface CreateReleaseDialogProps {
   onCancel: () => void
   onSubmit: (createdReleaseId: string) => void
@@ -35,7 +39,7 @@ interface CreateReleaseDialogProps {
 
 export function CreateReleaseDialog(props: CreateReleaseDialogProps): React.JSX.Element {
   const {onCancel, onSubmit, origin} = props
-  const toast = useToast()
+  const toast = useStudioToast()
   const {createRelease} = useReleaseOperations()
   const setPerspective = useSetPerspective()
   const {t} = useTranslation()
@@ -152,16 +156,16 @@ export function CreateReleaseDialog(props: CreateReleaseDialogProps): React.JSX.
       width={1}
       padding={false}
     >
-      <Card padding={4} borderTop>
+      <StudioCard padding={4} borderTop>
         <form onSubmit={handleOnSubmit}>
-          <Box paddingBottom={4}>
+          <div {...stylex.props(layout.paddingBottom20)}>
             <ReleaseForm
               onChange={handleOnChange}
               onValidityChange={handleValidityChange}
               value={release}
             />
-          </Box>
-          <Flex justifyContent="flex-end" paddingTop={5}>
+          </div>
+          <HStack justify="end" paddingBlockStart={8}>
             <Button
               size="large"
               disabled={isSubmitting || invalid}
@@ -170,9 +174,9 @@ export function CreateReleaseDialog(props: CreateReleaseDialogProps): React.JSX.
               loading={isSubmitting}
               data-testid="submit-release-button"
             />
-          </Flex>
+          </HStack>
         </form>
-      </Card>
+      </StudioCard>
     </Dialog>
   )
 }

@@ -1,10 +1,11 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
-import {type BadgeTone} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type CSSProperties, useCallback, useEffect, useRef, useState} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {type StateTone} from '../../../../ui-components/_shared/tones'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {useStudioToast} from '../../../astryx'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {useDocumentOperationEvent} from '../../../hooks/useDocumentOperationEvent'
@@ -20,7 +21,7 @@ import {useArchivedReleases} from '../../store/useArchivedReleases'
 import {getReleaseIdFromReleaseDocumentId} from '../../util/getReleaseIdFromReleaseDocumentId'
 import {getReleaseTone} from '../../util/getReleaseTone'
 
-function ToneLabel({children, tone}: {children?: React.ReactNode; tone?: BadgeTone}) {
+function ToneLabel({children, tone}: {children?: React.ReactNode; tone?: StateTone}) {
   return (
     <span
       style={
@@ -67,7 +68,7 @@ export function UnpublishVersionDialog(props: {
   // operation this replaced threw in that case.
   const canUnpublish = Boolean(scopeId) && !unpublish.disabled
   const [isUnpublishing, setIsUnpublishing] = useState(false)
-  const toast = useToast()
+  const toast = useStudioToast()
   const {data} = useActiveReleases()
   const {data: archivedReleases} = useArchivedReleases()
 
@@ -152,13 +153,13 @@ export function UnpublishVersionDialog(props: {
         },
       }}
     >
-      <Flex gap={4} paddingX={4} paddingBottom={4} flexDirection="column">
+      <VStack gap={5} paddingInline={5} paddingBlockEnd={5}>
         {schemaType ? (
           <Preview value={{_id: documentVersionId}} schemaType={schemaType} />
         ) : (
           <LoadingBlock />
         )}
-        <Text muted size={1} as="div" trim={true}>
+        <Text as="div" hasCapsize type="supporting" color="secondary">
           <Translate
             t={t}
             i18nKey="unpublish-dialog.description.to-draft"
@@ -169,10 +170,10 @@ export function UnpublishVersionDialog(props: {
             componentProps={{tone}}
           />
         </Text>
-        <Text muted size={1} as="div" trim={true}>
+        <Text as="div" hasCapsize type="supporting" color="secondary">
           {t('unpublish-dialog.description.lost-changes')}
         </Text>
-      </Flex>
+      </VStack>
     </Dialog>
   )
 }

@@ -1,5 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactElement, type ReactNode} from 'react'
-import {Text, type TextProps, Box} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {getReleaseTitleDetails} from '../util/getReleaseTitleDetails'
@@ -12,16 +14,32 @@ export interface ReleaseTitleDetails {
 }
 
 /** @internal */
+export interface ReleaseTitleTextProps {
+  /** `0` is the smallest and `1` the supporting text size. Defaults to the body size. */
+  size?: 0 | 1
+  weight?: 'regular' | 'medium' | 'semibold' | 'bold'
+  muted?: boolean
+}
+
+/** @internal */
 export interface ReleaseTitleProps {
   title: string | undefined
   fallback: string
   enableTooltip?: boolean
   tooltipMaxWidth?: string
   children?: (details: ReleaseTitleDetails) => ReactElement
-  textProps?: Omit<TextProps<'div'>, 'children' | 'as'>
+  textProps?: ReleaseTitleTextProps
 }
 
 const DEFAULT_TOOLTIP_MAX_WIDTH = '300px'
+
+const WEIGHTS = {regular: 'normal', medium: 'medium', semibold: 'semibold', bold: 'bold'} as const
+
+const styles = stylex.create({
+  inherit: {color: 'inherit', minWidth: 0},
+  muted: {color: 'var(--card-muted-fg-color)'},
+  tooltip: (maxWidth: string) => ({maxWidth}),
+})
 
 /** @internal */
 export function ReleaseTitle(props: ReleaseTitleProps): ReactNode {
@@ -31,7 +49,16 @@ export function ReleaseTitle(props: ReleaseTitleProps): ReactNode {
   const renderedContent: ReactElement = children ? (
     children({displayTitle, fullTitle, isTruncated})
   ) : (
-    <Text {...textProps} as="div" trim={true} style={{color: 'inherit', ...textProps?.style}}>
+    <Text
+      as="div"
+      color="inherit"
+      hasCapsize
+      hasTruncateTooltip={false}
+      size={textProps?.size === 0 ? 'xsm' : undefined}
+      type={textProps?.size === undefined ? 'body' : 'supporting'}
+      weight={textProps?.weight ? WEIGHTS[textProps.weight] : undefined}
+      xstyle={[styles.inherit, textProps?.muted && styles.muted]}
+    >
       {displayTitle}
     </Text>
   )
@@ -40,11 +67,11 @@ export function ReleaseTitle(props: ReleaseTitleProps): ReactNode {
     return (
       <Tooltip
         content={
-          <Box style={{maxWidth: tooltipMaxWidth ?? DEFAULT_TOOLTIP_MAX_WIDTH}}>
-            <Text size={1} as="div" trim={true}>
+          <VStack xstyle={styles.tooltip(tooltipMaxWidth ?? DEFAULT_TOOLTIP_MAX_WIDTH)}>
+            <Text as="div" hasCapsize type="supporting">
               {fullTitle}
             </Text>
-          </Box>
+          </VStack>
         }
       >
         {renderedContent}

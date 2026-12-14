@@ -196,7 +196,7 @@ describe('ReleasesNav', () => {
 
     expect(screen.getByRole('link', {name: 'active Release'})).toHaveAttribute(
       'href',
-      '/intent/release',
+      '/intent/release/id=rActive/',
     )
     expect(screen.queryByTestId('global-perspective-button-clear')).toBeNull()
   })

@@ -1,12 +1,13 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {AddIcon} from '@sanity/icons/Add'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {type CSSProperties, useCallback, useEffect, useMemo, useState} from 'react'
-import {Text, Container, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard, useStudioToast} from '../../../astryx'
 import {getDocumentVersionType} from '../../../config/document/useConfiguredDocumentActionIds'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'
@@ -18,6 +19,7 @@ import {AddedVersion} from '../../__telemetry__/releases.telemetry'
 import {releasesLocaleNamespace} from '../../i18n'
 import {useReleaseOperations} from '../../store/useReleaseOperations'
 import {getReleaseIdFromReleaseDocumentId} from '../../util/getReleaseIdFromReleaseDocumentId'
+import {containerStyles} from '../components/containerStyles'
 import {DocumentTable} from '../components/Table/DocumentTable'
 import {Table} from '../components/Table/Table'
 import {AddDocumentSearch, type AddedDocument} from './AddDocumentSearch'
@@ -27,6 +29,10 @@ import {getDocumentTableColumnDefs} from './documentTable/DocumentTableColumnDef
 import {searchDocumentRelease} from './documentTable/searchDocumentRelease'
 import {type DocumentFilterType, documentMatchesFilter} from './releaseDocumentActions'
 import {type DocumentInRelease} from './types'
+
+const layout = stylex.create({
+  flex1: {flex: 1},
+})
 
 export type DocumentInReleaseDetail = DocumentInRelease & {
   // TODO: Get this value from the document, it can be calculated by checking if there is a corresponding document with no version attached
@@ -62,7 +68,7 @@ const isBundleDocumentRow = (
 export function ReleaseSummary(props: ReleaseSummaryProps) {
   const {documents, isLoading = false, release} = props
   const [scrollContainerRef, setScrollContainerRef] = useState<HTMLDivElement | null>(null)
-  const toast = useToast()
+  const toast = useStudioToast()
   const {createVersion} = useReleaseOperations()
   const telemetry = useTelemetry()
 
@@ -221,30 +227,29 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
 
   if (isCardinalityOne && hasNoDocuments) {
     return (
-      <Flex
-        flexDirection="column"
-        alignItems="center"
-        justifyContent="center"
-        padding={5}
+      <VStack
+        align="center"
+        justify="center"
+        padding={8}
         style={FULL_HEIGHT_STYLE}
         data-testid="cardinality-one-empty-state"
       >
         <VStack gap={3} style={{textAlign: 'center', maxWidth: '300px'}}>
-          <Text size={1} weight="semibold" as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" weight="semibold">
             {t('summary.no-documents-cardinality-one.title')}
           </Text>
-          <Text size={1} muted as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             {t('summary.no-documents-cardinality-one.description')}
           </Text>
         </VStack>
-      </Flex>
+      </VStack>
     )
   }
 
   // Old (non-variant) path: Add-document lives at the end of the list.
   const addDocumentFooter = release.state === 'active' && (
-    <Container size={3}>
-      <Card padding={3}>
+    <VStack xstyle={containerStyles.size3}>
+      <StudioCard padding={3}>
         <Button
           icon={AddIcon}
           disabled={isLoading}
@@ -252,8 +257,8 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
           onClick={handleAddDocumentClick}
           text={t('action.add-document')}
         />
-      </Card>
-    </Container>
+      </StudioCard>
+    </VStack>
   )
 
   // New (DocumentTable) path: one action lane. Activity + Share (icons) sit alongside Add document
@@ -283,7 +288,7 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
     (isLoading || tableData.length > 0)
 
   return (
-    <Flex flexDirection="column" style={FULL_HEIGHT_STYLE}>
+    <VStack style={FULL_HEIGHT_STYLE}>
       {variantsEnabled ? (
         <DocumentTable<DocumentInReleaseDetail>
           alwaysShowCommandLane
@@ -323,12 +328,12 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
           />
-          <Card
+          <StudioCard
+            borderTop
             ref={setScrollContainerRef}
             data-testid="document-table-card"
-            flex={1}
-            borderTop
             style={SCROLL_CONTAINER_STYLE}
+            xstyle={layout.flex1}
           >
             <div style={FIT_CONTENT_STYLE}>
               <Table<DocumentInReleaseDetail>
@@ -344,7 +349,7 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
                 defaultSort={{column: 'search', direction: 'asc'}}
               />
             </div>
-          </Card>
+          </StudioCard>
           {addDocumentFooter}
         </>
       )}
@@ -354,6 +359,6 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
         releaseId={releaseId}
         idsInRelease={documents.map(({document}) => document._id)}
       />
-    </Flex>
+    </VStack>
   )
 }

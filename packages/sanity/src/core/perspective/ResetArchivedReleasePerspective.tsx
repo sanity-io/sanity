@@ -1,8 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useEffectEvent} from 'react'
-import {Text} from 'ui5'
 
+import {useStudioToast} from '../astryx'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {Translate} from '../i18n/Translate'
 import {useArchivedReleases} from '../releases/store/useArchivedReleases'
@@ -43,7 +42,7 @@ function getToastTitleAndDescription(archived: ReleaseDocument): {
  * @internal
  */
 export function ResetArchivedReleasePerspective() {
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation()
   const {data: archivedReleases, loading} = useArchivedReleases()
   const {selectedPerspectiveName} = usePerspective()
@@ -69,19 +68,13 @@ export function ResetArchivedReleasePerspective() {
         id: `bundle-deleted-toast-${perspectiveName}`,
         status: 'warning',
         title: (
-          <Text muted size={1} as="div" trim={true}>
-            <Translate
-              t={t}
-              i18nKey={title}
-              values={{title: archived.metadata?.title || perspectiveName}}
-            />
-          </Text>
+          <Translate
+            t={t}
+            i18nKey={title}
+            values={{title: archived.metadata?.title || perspectiveName}}
+          />
         ),
-        description: description && (
-          <Text muted size={1} as="div" trim={true}>
-            <Translate t={t} i18nKey={description} />
-          </Text>
-        ),
+        description: description && <Translate t={t} i18nKey={description} />,
         duration: 10000,
       })
     },

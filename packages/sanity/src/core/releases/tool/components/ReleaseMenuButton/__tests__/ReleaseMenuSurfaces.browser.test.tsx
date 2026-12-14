@@ -1,11 +1,11 @@
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {VStack} from '@astryxdesign/core/VStack'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {studioDefaultLocaleResources} from '../../../../../i18n/bundles/studio'
 import {activeASAPRelease} from '../../../../__fixtures__/release.fixture'
 import {releasesUsEnglishLocaleBundle} from '../../../../i18n'
@@ -18,12 +18,12 @@ function MenuHarness() {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[]}
     >
-      <Card padding={4}>
-        <VStack gap={4}>
+      <StudioCard padding={4}>
+        <VStack gap={5}>
           <DuplicateReleaseToastLink actionResult={{releaseId: activeASAPRelease._id}} />
           <ReleaseMenuButton documentsCount={1} release={activeASAPRelease} />
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

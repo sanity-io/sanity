@@ -1,13 +1,14 @@
+import {Text} from '@astryxdesign/core/Text'
 import {CloseIcon} from '@sanity/icons/Close'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useMemo, useState} from 'react'
-import {Box, Eyebrow} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {StudioCard} from '../../../../astryx'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
 import {InsufficientPermissionsMessage} from '../../../../components/InsufficientPermissionsMessage'
 import {useConfiguredDocumentActionIds} from '../../../../config/document/useConfiguredDocumentActionIds'
@@ -24,8 +25,14 @@ import {DiscardVersionDialog} from '../../../components/dialog/DiscardVersionDia
 import {UnpublishVersionDialog} from '../../../components/dialog/UnpublishVersionDialog'
 import {useDocumentVersions} from '../../../hooks/useDocumentVersions'
 import {releasesLocaleNamespace} from '../../../i18n'
+import {textStyles} from '../../../textStyles'
 import {isGoingToUnpublish} from '../../../util/isGoingToUnpublish'
 import {type BundleDocumentRow} from '../ReleaseSummary'
+
+const layout = stylex.create({
+  displayflex: {display: 'flex'},
+  padding12PaddingBottom8: {padding: 12, paddingBottom: 8},
+})
 
 interface UnpublishMenuItemProps {
   hasPermission: boolean
@@ -192,7 +199,7 @@ const DocumentActionsInner = memo(
 
     return (
       <>
-        <Card tone="default" display="flex">
+        <StudioCard tone="default" xstyle={layout.displayflex}>
           <MenuButton
             id="document-actions"
             button={<ContextMenuButton />}
@@ -213,11 +220,17 @@ const DocumentActionsInner = memo(
                 {showUnpublish && (
                   <>
                     {showDiscardVersion && <MenuDivider />}
-                    <Box padding={3} paddingBottom={2}>
-                      <Eyebrow size={1} as="div" trim>
+                    <div {...stylex.props(layout.padding12PaddingBottom8)}>
+                      <Text
+                        as="div"
+                        color="secondary"
+                        hasCapsize
+                        type="label"
+                        xstyle={textStyles.eyebrow}
+                      >
                         {t('menu.group.when-releasing')}
-                      </Eyebrow>
-                    </Box>
+                      </Text>
+                    </div>
                     {variantId ? (
                       <VariantUnpublishMenuItem
                         {...unpublishMenuItemProps}
@@ -236,7 +249,7 @@ const DocumentActionsInner = memo(
               </Menu>
             }
           />
-        </Card>
+        </StudioCard>
         {showDiscardDialog && (
           <DiscardVersionDialog
             isGoingToUnpublish={isGoingToUnpublish(document.document)}

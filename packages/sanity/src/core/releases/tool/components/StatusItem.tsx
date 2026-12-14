@@ -1,24 +1,33 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Text, Box, Flex} from 'ui5'
+
+import {StudioCard} from '../../../astryx'
+
+const layout = stylex.create({
+  padding4: {padding: 4},
+  text: {padding: 8},
+  textWithAvatar: {paddingLeft: 4},
+})
 
 export function StatusItem(props: {avatar?: ReactNode; text: ReactNode; testId?: string}) {
   const {avatar, text, testId} = props
 
   return (
-    <Card data-testid={testId}>
-      <Flex>
+    <StudioCard data-testid={testId}>
+      <HStack>
         {avatar && (
-          <Box padding={1}>
+          <div {...stylex.props(layout.padding4)}>
             <div style={{margin: -1}}>{avatar}</div>
-          </Box>
+          </div>
         )}
-        <Box padding={2} paddingLeft={avatar ? 1 : undefined}>
-          <Text muted size={1} as="div" trim={true}>
+        <div {...stylex.props(layout.text, avatar ? layout.textWithAvatar : null)}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             {text}
           </Text>
-        </Box>
-      </Flex>
-    </Card>
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }

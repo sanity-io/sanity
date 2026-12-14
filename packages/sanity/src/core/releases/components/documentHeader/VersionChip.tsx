@@ -2,11 +2,11 @@ import {type ReleaseDocument} from '@sanity/client'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {LockIcon} from '@sanity/icons/Lock'
 import {UnlockIcon} from '@sanity/icons/Unlock'
-import {type BadgeTone} from '@sanity/ui'
 import {memo, type ReactNode, useEffect, useMemo, useRef} from 'react'
 import {useObservable} from 'react-rx'
 import scrollIntoView from 'scroll-into-view-if-needed'
 
+import {type StateTone} from '../../../../ui-components/_shared/tones'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {INITIAL_COMPANION_DOCS} from '../../../canvas/store/createCanvasCompanionDocsStore'
 import {useCanvasCompanionDocsStore} from '../../../canvas/store/useCanvasCompanionDocsStore'
@@ -51,7 +51,7 @@ export const VersionChip = memo(function VersionChip(props: {
   // if the VersionChip itself is contained in a portal (e.g., as in the NonReleaseVersionSelect)
   // there is no need to also make the context menu a portal (and it also breaks useClickOutside)
   contextMenuPortal?: boolean
-  tone: BadgeTone
+  tone: StateTone
   locked?: boolean
   onCopyToDraftsComplete?: () => void
   contextValues: {

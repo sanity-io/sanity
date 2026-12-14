@@ -117,8 +117,6 @@ export function NonReleaseVersionsSelect(props: {
         >
           <Chip
             mode="bleed"
-            fontSize={1}
-            muted
             selected={nonReleaseDropdownOpen}
             iconRight={nonReleaseDropdownOpen ? ChevronUpIcon : ChevronDownIcon}
             ref={setPopoverReferenceElement}

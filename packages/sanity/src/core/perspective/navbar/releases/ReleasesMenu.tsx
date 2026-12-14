@@ -1,13 +1,12 @@
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
-// oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
-import {Button, TextInput} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
-import {clsx} from 'clsx'
-import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
-import {styled} from 'styled-components'
-import {Box, Flex} from 'ui5'
+import {lazy, Suspense, useCallback, useState} from 'react'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow'
@@ -18,7 +17,7 @@ import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
-import {oversizedButtonStyle} from '../../styles'
+import {oversizedButtonStyles} from '../../oversizedButtonStyles'
 import {type ReleasesNavMenuItemPropsGetter} from '../../types'
 import {useGetDefaultPerspective} from '../../useGetDefaultPerspective'
 import {useSetPerspective} from '../../useSetPerspective'
@@ -27,17 +26,51 @@ import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {ReleasesList} from './ReleasesList'
-import {
-  globalPerspectiveMenu,
-  releasesMenuItemIcon,
-  releasesMenuVariantsLayout,
-} from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
 
-const OversizedButton = styled(Button)`
-  ${oversizedButtonStyle}
-`
+/**
+ * Keeps the filter pinned and scrolls the release list once the menu is full.
+ *
+ * `--perspective-menu-viewport-inset` is the space kept on each side. Both widths subtract it
+ * twice so the menu fits a phone.
+ */
+const styles = stylex.create({
+  menu: {
+    '--perspective-menu-viewport-inset': '12px',
+    'display': 'flex',
+    'flexDirection': 'column',
+    'maxWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'minWidth': 'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'overflow': 'hidden',
+  },
+  // The variants beta's menu layout: the layer line runs through the centre of the 21px leading
+  // column of each row, and section labels start where release titles start.
+  variantsLayout: {
+    '--releases-indicator-left': '16px',
+    '--releases-label-indent': '33px',
+  },
+  filter: {
+    flexShrink: 0,
+  },
+  filterClassic: {
+    borderBottomColor: semantic['--sanity-color-surface-default-border'],
+    borderBottomStyle: 'solid',
+    borderBottomWidth: 1,
+    padding: 8,
+  },
+  filterVariants: {
+    paddingBlockEnd: 4,
+    paddingBlockStart: 8,
+    paddingInline: 8,
+  },
+  scroller: {
+    overflowY: 'auto',
+  },
+  trigger: {
+    borderRadius: '9999px',
+  },
+})
 
 // Opened from the menu, so the dialog (form, date handling) is fetched on first use rather
 // than with the navbar. Opening the menu starts the fetch, so the chunk is normally there by
@@ -84,13 +117,7 @@ function ReleasesMenuChip({
       fullText={fullTitle}
       fullWidth={fullWidth}
       handleClearPerspective={canClearPerspective ? handleClearPerspective : undefined}
-      icon={
-        <ReleaseAvatarIcon
-          release={selectedPerspective}
-          size="small"
-          className={releasesMenuItemIcon}
-        />
-      }
+      icon={<ReleaseAvatarIcon release={selectedPerspective} size="small" />}
       text={displayTitle}
       pickerLabel={pickerLabel}
       {...rest}
@@ -182,10 +209,6 @@ export function ReleasesMenu({
     setCreateBundleDialogOpen(false)
   }, [])
 
-  const handleFilterChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    setFilterQuery(event.currentTarget.value)
-  }, [])
-
   const handleMenuClose = useCallback(() => {
     resetRangeVisibility()
     resetMenuWidth()
@@ -204,13 +227,13 @@ export function ReleasesMenu({
           variantsEnabled ? (
             <ReleasesMenuChip fullWidth={fullWidth} />
           ) : (
-            <OversizedButton
+            <Button
               aria-label={t('release.navbar.open-releases')}
+              className={stylex.props(oversizedButtonStyles.root, styles.trigger).className}
               data-testid="global-perspective-menu-button"
-              iconRight={ChevronDownIcon}
+              icon={ChevronDownIcon}
               mode="bleed"
-              padding={2}
-              radius="full"
+              tooltipProps={null}
             />
           )
         }
@@ -220,7 +243,9 @@ export function ReleasesMenu({
         ref={triggerRef}
         menu={
           <Menu
-            className={clsx(globalPerspectiveMenu, variantsEnabled && releasesMenuVariantsLayout)}
+            className={
+              stylex.props(styles.menu, variantsEnabled && styles.variantsLayout).className
+            }
             data-testid="release-menu"
             ref={menuRef}
             padding={0}
@@ -228,32 +253,28 @@ export function ReleasesMenu({
           >
             {/* With variants: 4px below the field, the rule, then the first section's 4px top
             padding, an 8px gap to the first row */}
-            <Box
-              flexShrink={0}
-              borderBottom={!variantsEnabled}
-              padding={variantsEnabled ? undefined : 2}
-              paddingX={variantsEnabled ? 2 : undefined}
-              paddingTop={variantsEnabled ? 2 : undefined}
-              paddingBottom={variantsEnabled ? 1 : undefined}
+            <div
+              {...stylex.props(
+                styles.filter,
+                variantsEnabled ? styles.filterVariants : styles.filterClassic,
+              )}
             >
               <TextInput
-                aria-label={filterPlaceholder}
                 data-testid="global-perspective-filter"
-                fontSize={1}
-                icon={SearchIcon}
-                onChange={handleFilterChange}
+                isLabelHidden
+                label={filterPlaceholder}
+                onChange={setFilterQuery}
                 placeholder={filterPlaceholder}
-                radius={2}
                 ref={focusSearchField}
+                size="sm"
+                startIcon={SearchIcon}
                 value={filterQuery}
               />
               {variantsEnabled && <MenuSectionDivider placement="end" />}
-            </Box>
-            <Flex
-              {...stylex.props(variantsEnabled && menuOverflowScroller)}
-              flexDirection="column"
-              overflowY="auto"
+            </div>
+            <VStack
               ref={variantsEnabled ? menuScrollerRef : undefined}
+              xstyle={[styles.scroller, variantsEnabled && menuOverflowScroller]}
             >
               <ReleasesList
                 areReleasesEnabled={areReleasesEnabled}
@@ -267,7 +288,7 @@ export function ReleasesMenu({
                 onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
                 variantsEnabled={variantsEnabled}
               />
-            </Flex>
+            </VStack>
           </Menu>
         }
         popover={{
@@ -276,8 +297,7 @@ export function ReleasesMenu({
           fallbackPlacements: ['bottom-end'],
           placement: 'bottom-end',
           portal: true,
-          // @ts-expect-error PopoverProps doesn't include `style`, but the Popover implementation accepts it via React.HTMLProps<HTMLDivElement>
-          style: {overflow: 'hidden'} as React.CSSProperties,
+          overflow: 'hidden',
           tone: 'default',
           zOffset: 3000,
         }}

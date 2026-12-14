@@ -1,7 +1,6 @@
-import {useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type MouseEvent, type RefObject, useCallback, useMemo, useRef, useState} from 'react'
 
+import {useClickOutsideEvent, useGlobalKeyDown, useStudioToast} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {type TargetPerspective} from '../../perspective/types'
 import {useSetPerspective} from '../../perspective/useSetPerspective'
@@ -174,7 +173,7 @@ export function useVersionContextMenu(
   const [dialogState, setDialogState] = useState<VersionContextMenuDialogState>('idle')
 
   const {createVersion} = useVersionOperations()
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation()
   const {onSetScheduledDraftPerspective} = useSingleDocRelease()
   const setPerspective = useSetPerspective()

@@ -1,9 +1,11 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {useStudioToast} from '../../astryx'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {useSchema} from '../../hooks/useSchema'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -12,6 +14,11 @@ import {Preview} from '../../preview/components/Preview'
 import {getErrorMessage} from '../../util/getErrorMessage'
 import {useScheduledDraftDocument} from '../hooks/useScheduledDraftDocument'
 import {useScheduleDraftOperations} from '../hooks/useScheduleDraftOperations'
+
+const layout = stylex.create({
+  marginBottom8: {marginBottom: 8},
+  paddingInline8: {paddingInline: 8},
+})
 
 interface PublishScheduledDraftDialogProps {
   onClose: () => void
@@ -27,7 +34,7 @@ export function PublishScheduledDraftDialog(
 ): React.JSX.Element {
   const {onClose, release, documentType} = props
   const {t} = useTranslation()
-  const toast = useToast()
+  const toast = useStudioToast()
   const schema = useSchema()
   const operations = useScheduleDraftOperations()
   const [isPublishing, setIsPublishing] = useState(false)
@@ -99,18 +106,18 @@ export function PublishScheduledDraftDialog(
         },
       }}
     >
-      <Flex gap={3} paddingX={3} marginBottom={2} flexDirection="column">
+      <VStack gap={3} paddingInline={3} xstyle={layout.marginBottom8}>
         {schemaType && firstDocument ? (
           <Preview value={firstDocument} schemaType={schemaType} />
         ) : (
           <LoadingBlock />
         )}
-        <Box paddingX={2}>
-          <Text size={1} muted as="div" trim={true}>
+        <div {...stylex.props(layout.paddingInline8)}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             {t('release.dialog.publish-scheduled-draft.body')}
           </Text>
-        </Box>
-      </Flex>
+        </div>
+      </VStack>
     </Dialog>
   )
 }

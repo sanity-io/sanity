@@ -1,11 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
 import {useEffect, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'
@@ -23,8 +27,17 @@ import {ReleaseDashboardHeader} from './ReleaseDashboardHeader'
 import {ReleaseSummary} from './ReleaseSummary'
 import {useReleaseDocuments} from './useReleaseDocuments'
 
+const layout = stylex.create({
+  padding12: {padding: 12},
+  flexLayout: {flexBasis: '0%', flexGrow: 1, height: '100%', overflow: 'hidden'},
+  flexnone: {flex: 'none'},
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  flexLayout2: {flexBasis: '0%', flexGrow: 1, height: '100%'},
+  flex1Overflowauto: {flex: 1, overflow: 'auto'},
+})
+
 export type ReleaseInspector = 'activity'
-const MotionCard = motion.create(Card)
+const MotionCard = motion.create(StudioCard)
 
 export function ReleaseDetail() {
   const router = useRouter()
@@ -72,7 +85,7 @@ export function ReleaseDetail() {
   const detailContent = useMemo(() => {
     if (bundleDocumentsError) {
       return (
-        <Box padding={3}>
+        <div {...stylex.props(layout.padding12)}>
           <MotionCard
             initial={{opacity: 0}}
             animate={{opacity: 1}}
@@ -80,24 +93,19 @@ export function ReleaseDetail() {
             padding={4}
             radius={4}
           >
-            <Flex gap={3}>
-              <Icon
-                size={1}
-                style={{margin: '-0.375rem'}}
-                icon={ErrorOutlineIcon}
-                tone="critical"
-              />
-              <VStack gap={4}>
-                <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
+            <HStack gap={3}>
+              <Icon icon={ErrorOutlineIcon} size="md" color="error" style={{margin: '-0.375rem'}} />
+              <VStack gap={5}>
+                <TextWithTone tone="critical" size={1} weight="semibold">
                   {t('loading-release-documents.error.title')}
-                </Text>
-                <Text size={1} as="div" trim={true} tone="critical">
+                </TextWithTone>
+                <TextWithTone tone="critical" size={1}>
                   {t('loading-release-documents.error.description')}
-                </Text>
+                </TextWithTone>
               </VStack>
-            </Flex>
+            </HStack>
           </MotionCard>
-        </Box>
+        </div>
       )
     }
     if (!releaseInDetail) return null
@@ -122,26 +130,19 @@ export function ReleaseDetail() {
       // position:relative anchors the beta activity overlay to the whole detail pane, so the
       // right-anchored drawer covers the top action rail (Run release + menu) too — not just the
       // content below it.
-      <Flex
-        flexDirection="column"
-        flexBasis="0%"
-        flexGrow={1}
-        height="100%"
-        overflow="hidden"
-        style={{position: 'relative'}}
-      >
-        <Card flex="none">
+      <VStack style={{position: 'relative'}} xstyle={layout.flexLayout}>
+        <StudioCard xstyle={layout.flexnone}>
           <ReleaseDashboardHeader
             documents={results}
             release={releaseInDetail}
             inspector={inspector}
             setInspector={setInspector}
           />
-        </Card>
+        </StudioCard>
 
-        <Flex flexBasis="0%" flexGrow={1}>
-          <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-            <Card flex={1} overflow="auto">
+        <HStack xstyle={layout.flexBasis0FlexGrow1}>
+          <VStack xstyle={layout.flexLayout2}>
+            <StudioCard xstyle={layout.flex1Overflowauto}>
               <ReleaseDashboardDetails
                 release={releaseInDetail}
                 documents={results}
@@ -149,7 +150,7 @@ export function ReleaseDetail() {
                 loading={documentsLoading}
               />
               {detailContent}
-            </Card>
+            </StudioCard>
 
             {/* In beta the footer's action cluster moved to the top rail and its Created status
                 moved into the properties panel, so the footer is dropped entirely. */}
@@ -160,7 +161,7 @@ export function ReleaseDetail() {
                 events={releaseEvents.events}
               />
             )}
-          </Flex>
+          </VStack>
 
           {/* Production: activity is an in-flow panel that pushes the content column aside. */}
           {!variantsEnabled && (
@@ -170,7 +171,7 @@ export function ReleaseDetail() {
               show={inspector === 'activity'}
             />
           )}
-        </Flex>
+        </HStack>
 
         {/* Beta: activity floats as a right-anchored drawer over the entire pane (covering the
             rail), rather than pushing the layout. */}
@@ -183,7 +184,7 @@ export function ReleaseDetail() {
             onClose={() => setInspector(undefined)}
           />
         )}
-      </Flex>
+      </VStack>
     )
   }
 

@@ -1,8 +1,9 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {activeCardinalityOneRelease} from '../../../__fixtures__/release.fixture'
 import {ConfirmActiveScheduledDraftsBanner} from '../ConfirmActiveScheduledDraftsBanner'
 import {DraftsDisabledBanner} from '../DraftsDisabledBanner'
@@ -30,16 +31,16 @@ type Story = StoryObj<typeof meta>
 export const CautionBanners: Story = {
   args: {onDismiss: () => null},
   render: () => (
-    <Card padding={4}>
-      <VStack gap={5}>
+    <StudioCard padding={4}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
             not found
           </Text>
           <ReleaseNotFoundBanner onDismiss={() => null} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
             drafts mode disabled
           </Text>
           <DraftsDisabledBanner
@@ -49,7 +50,7 @@ export const CautionBanners: Story = {
           />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
             scheduled drafts disabled
           </Text>
           <DraftsDisabledBanner
@@ -59,7 +60,7 @@ export const CautionBanners: Story = {
           />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
             confirm active scheduled drafts
           </Text>
           <ConfirmActiveScheduledDraftsBanner
@@ -70,6 +71,6 @@ export const CautionBanners: Story = {
           />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

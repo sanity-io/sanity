@@ -1,6 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback} from 'react'
 
+import {useStudioToast} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../studio/workspace'
 import {useActiveReleases} from '../store/useActiveReleases'
@@ -50,7 +50,7 @@ export function useWorkspaceReleaseLimit(): WorkspaceReleaseLimit {
  * @internal
  */
 export function useWorkspaceReleaseLimitGuard(): () => boolean {
-  const toast = useToast()
+  const toast = useStudioToast()
   const {status, message} = useWorkspaceReleaseLimit()
 
   return useCallback(() => {

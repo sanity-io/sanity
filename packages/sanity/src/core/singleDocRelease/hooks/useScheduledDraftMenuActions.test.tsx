@@ -51,15 +51,11 @@ const mockOperations = {
 // Mock toast push function
 const mockToastPush = vi.fn()
 
-vi.mock('@sanity/ui/toast', async () => {
-  const actual = await vi.importActual('@sanity/ui/toast')
-  return {
-    ...actual,
-    useToast: () => ({
-      push: mockToastPush,
-    }),
-  }
-})
+vi.mock('../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: () => ({
+    push: mockToastPush,
+  }),
+}))
 
 // Type the mocked functions properly
 const mockUseScheduleDraftOperations = useScheduleDraftOperations as MockedFunction<

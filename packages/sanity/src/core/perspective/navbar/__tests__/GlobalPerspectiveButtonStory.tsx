@@ -1,7 +1,8 @@
-import {Card} from '@sanity/ui'
-import {Flex, Text} from 'ui5'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Caption} from '../../../../ui-components/__tests__/storyLayout'
+import {StudioCard} from '../../../astryx'
 import {VariantMark} from '../../../variants/components/VariantMark'
 import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 
@@ -20,20 +21,16 @@ function handleClearPerspective() {
 export function GlobalPerspectiveButtonStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
-        <Flex alignItems="flex-start" flexDirection="column" gap={5}>
-          <Flex alignItems="flex-start" flexDirection="column" gap={2}>
-            <Text as="div" muted size={1} trim={true} weight="medium">
-              No selection
-            </Text>
+      <StudioCard padding={4} style={{maxWidth: 360}}>
+        <VStack align="start" gap={5}>
+          <VStack align="start" gap={2}>
+            <Caption weight="medium">No selection</Caption>
             <div data-testid="global-perspective-button-idle">
               <GlobalPerspectiveButton icon={<VariantMark />} text="Default" />
             </div>
-          </Flex>
-          <Flex alignItems="flex-start" flexDirection="column" gap={2}>
-            <Text as="div" muted size={1} trim={true} weight="medium">
-              Selected
-            </Text>
+          </VStack>
+          <VStack align="start" gap={2}>
+            <Caption weight="medium">Selected</Caption>
             <div data-testid="global-perspective-button-selected">
               <GlobalPerspectiveButton
                 handleClearPerspective={handleClearPerspective}
@@ -41,9 +38,9 @@ export function GlobalPerspectiveButtonStory() {
                 text="Norwegian market"
               />
             </div>
-          </Flex>
-        </Flex>
-      </Card>
+          </VStack>
+        </VStack>
+      </StudioCard>
     </TestWrapper>
   )
 }
