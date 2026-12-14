@@ -1,7 +1,8 @@
 import {Menu as UiMenu, MenuTrigger} from '@ui-sdk/react/menu'
 import {type ReactNode, type Ref, useMemo} from 'react'
+import {KitMenuHostContext} from 'sanity/_singletons'
 
-import {MenuHostContext, type MenuHostValue, type MenuPopoverOptions} from './context'
+import {type MenuHostValue, type MenuPopoverOptions} from './context'
 
 /** @public */
 export interface MenuButtonProps {
@@ -47,7 +48,7 @@ export function MenuButton(props: MenuButtonProps): ReactNode {
       }}
     >
       <MenuTrigger id={id} ref={ref} render={button} />
-      <MenuHostContext value={host}>{menu}</MenuHostContext>
+      <KitMenuHostContext value={host}>{menu}</KitMenuHostContext>
     </UiMenu>
   )
 }

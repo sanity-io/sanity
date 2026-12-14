@@ -1,6 +1,6 @@
 import {use} from 'react'
+import {KitRootContext} from 'sanity/_singletons'
 
-import {KitRootContext} from '../primitives/context'
 import {primitiveTokens, semanticTokens} from '../primitives/tokens'
 import {type CardTone, type ColorScheme} from '../primitives/types'
 import {themeValues} from './theme.values'

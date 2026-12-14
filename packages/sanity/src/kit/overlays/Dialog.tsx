@@ -9,8 +9,6 @@ import {
   DialogTitle,
 } from '@ui-sdk/react/dialog'
 import {
-  // oxlint-disable-next-line eslint/no-restricted-imports -- the kit is imported relatively into the one `sanity` bundle, so its contexts cannot be duplicated
-  createContext,
   type ForwardedRef,
   type HTMLProps,
   type ReactNode,
@@ -19,6 +17,7 @@ import {
   useMemo,
   useState,
 } from 'react'
+import {KitDialogContext} from 'sanity/_singletons'
 
 import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {
@@ -224,7 +223,7 @@ export function Dialog(props: DialogProps) {
     zOffset: zOffsetProp,
     ...rest
   } = props
-  const context = use(DialogContext)
+  const context = use(KitDialogContext)
   const parentPortal = usePortal()
   const [portalHost] = useState(createPortalHost)
   const position = positionProp ?? context.position ?? 'fixed'
@@ -301,9 +300,6 @@ export interface DialogContextValue {
   zOffset?: number | number[]
 }
 
-/** @internal */
-export const DialogContext = createContext<DialogContextValue>({version: 0.0})
-
 /** @beta */
 export interface DialogProviderProps {
   children?: ReactNode
@@ -318,10 +314,10 @@ export function DialogProvider(props: DialogProviderProps) {
     () => ({position, version: 0.0, zOffset}),
     [position, zOffset],
   )
-  return <DialogContext value={value}>{children}</DialogContext>
+  return <KitDialogContext value={value}>{children}</KitDialogContext>
 }
 
 /** @beta */
 export function useDialog(): DialogContextValue {
-  return use(DialogContext)
+  return use(KitDialogContext)
 }

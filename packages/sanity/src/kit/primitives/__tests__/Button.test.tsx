@@ -204,6 +204,19 @@ describe('Badge and Avatar', () => {
     expect(container.querySelector('[data-ui="AvatarStack"]')?.children).toHaveLength(3)
     expect(container.querySelector('[data-ui="AvatarCounter"]')).toHaveTextContent('7')
   })
+
+  test('textOverflow="ellipsis" puts the text alone in an inner box that can be cut', () => {
+    const {rerender} = render(<Button text="A long label" textOverflow="ellipsis" />)
+    const label = screen.getByText('A long label')
+    expect(label.children).toHaveLength(0)
+    expect(label.parentElement?.textContent).toBe('A long label')
+    expect(label.parentElement).not.toBe(screen.getByRole('button'))
+
+    rerender(<Button text="A long label" />)
+    expect(screen.getByText('A long label').parentElement).toBe(
+      screen.getByRole('button').firstElementChild,
+    )
+  })
 })
 
 describe('KitRoot', () => {

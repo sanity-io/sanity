@@ -5,13 +5,12 @@ import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {LockIcon} from '@sanity/icons/Lock'
 // oxlint-disable-next-line no-restricted-imports -- custom use for Button not supported by ui-components
 import {Button} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports -- custom use for MenuItem not supported by ui-components
-import {MenuItem} from '@sanity/ui/menu'
 import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
 import {css, styled} from 'styled-components'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {MenuItem} from '../../../../kit'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -45,11 +44,11 @@ const styles = stylex.create({
   lockIcon: {
     '--icon-color': {
       'default': null,
-      ':is([data-ui="MenuItem"][data-selected] *)': 'var(--card-fg-color)',
+      ':is([data-ui="MenuItem"]:is([data-selected], [data-highlighted]) *)': 'var(--card-fg-color)',
     },
     'color': {
       'default': null,
-      ':is([data-ui="MenuItem"][data-selected] *)': 'var(--card-fg-color)',
+      ':is([data-ui="MenuItem"]:is([data-selected], [data-highlighted]) *)': 'var(--card-fg-color)',
     },
   },
 })
@@ -103,7 +102,7 @@ const IconWrapperBox = styled(Box)<{$isExcluded: boolean; $variantsLayout: boole
     ${
       $variantsLayout &&
       css`
-        [data-ui='MenuItem'][data-selected] & svg {
+        [data-ui='MenuItem']:is([data-selected], [data-highlighted]) & svg {
           --card-icon-color: var(--card-fg-color) !important;
           --icon-color: var(--card-fg-color) !important;
         }

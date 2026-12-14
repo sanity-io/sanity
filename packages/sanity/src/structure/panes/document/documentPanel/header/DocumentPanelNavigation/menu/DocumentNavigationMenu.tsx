@@ -11,10 +11,8 @@ import {useMenuOverflow} from '../../../../../../../ui-components/menuButton/use
 
 const styles = stylex.create({
   /**
-   * Caps the menu to the popover height. The list section scrolls on its own, and the menu
-   * scrolls when the popover is too short for both, with `stickyFilter` keeping the filter in
-   * view (the menu's inner `Stack` is not reachable to turn it into a flex column). The values
-   * win over `Box`'s `min-width`.
+   * Caps the menu to the popover height: the menu's `header` keeps the filter in view and its
+   * `list` section scrolls on its own.
    *
    * `--perspective-menu-viewport-inset` is the space kept on each side, as in the navbar
    * perspective menus. Both widths subtract it twice so the menu fits a phone.
@@ -27,18 +25,6 @@ const styles = stylex.create({
     '--perspective-menu-viewport-inset': '12px',
     'minWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
     'maxWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
-    'flexGrow': 1,
-    'flexShrink': 1,
-    'flexBasis': '0%',
-    'minHeight': 0,
-    'maxHeight': '100%',
-  },
-  /** Keeps the filter field in view while the menu scrolls. */
-  stickyFilter: {
-    position: 'sticky',
-    top: 0,
-    zIndex: 1,
-    backgroundColor: 'var(--card-bg-color)',
   },
   /**
    * A section's label starts where its rows' text does, past the icon slot every row of these
@@ -107,7 +93,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
   const {t} = useTranslation()
   const menuId = useId()
   const focusSearchField = useFocusSearchOnOpen()
-  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
+  const {scrollerRef} = useMenuOverflow()
 
   const visibleSections = sections.filter((section) => section.items.length > 0)
   const hasMatches = Boolean(leadingItems) || visibleSections.length > 0
@@ -123,46 +109,41 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
       button={button}
       id={menuId}
       onClose={handleClose}
-      onOpen={scrollListToSelection}
       menu={
-        <Menu xstyle={styles.documentNavigationMenu} data-testid={testId} gap={0} padding={1}>
-          <Box xstyle={styles.stickyFilter} flexShrink={0} padding={1}>
-            <TextInput
-              aria-label={filterPlaceholder}
-              fontSize={1}
-              onChange={handleFilterChange}
-              placeholder={filterPlaceholder}
-              radius={2}
-              ref={focusSearchField}
-              value={filterQuery}
-            />
-          </Box>
+        <Menu
+          data-testid={testId}
+          gap={0}
+          header={
+            <Box padding={1}>
+              <TextInput
+                aria-label={filterPlaceholder}
+                fontSize={1}
+                onChange={handleFilterChange}
+                placeholder={filterPlaceholder}
+                radius={2}
+                ref={focusSearchField}
+                value={filterQuery}
+              />
+            </Box>
+          }
+          list={{ref: scrollerRef, xstyle: menuOverflowStyles.scroller}}
+          padding={1}
+          xstyle={styles.documentNavigationMenu}
+        >
           {hasMatches ? (
-            <Flex
-              xstyle={menuOverflowStyles.scroller}
-              flexDirection="column"
-              flexGrow={1}
-              flexShrink={1}
-              minHeight="0"
-              overflowY="auto"
-              ref={scrollerRef}
-            >
-              {/* Menu items are flex children with min-height: 0, so they collapse when they sit
-              directly in this scroller. Keep them in a column that sizes to its content. The 4px
-              top, with the search field's 4px, puts the first row 8px below the field. The 4px
-              bottom, with the menu's own 4px, puts the last row 8px above the menu's edge. */}
-              <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingY={1}>
-                {leadingItems}
-                {visibleSections.map((section) => (
-                  <MenuSection
-                    key={section.key}
-                    label={section.label}
-                    testId={`${testId}-section-${section.key}`}
-                  >
-                    {section.items}
-                  </MenuSection>
-                ))}
-              </Flex>
+            // The 4px top, with the search field's 4px, puts the first row 8px below the field. The
+            // 4px bottom, with the menu's own 4px, puts the last row 8px above the menu's edge.
+            <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingY={1}>
+              {leadingItems}
+              {visibleSections.map((section) => (
+                <MenuSection
+                  key={section.key}
+                  label={section.label}
+                  testId={`${testId}-section-${section.key}`}
+                >
+                  {section.items}
+                </MenuSection>
+              ))}
             </Flex>
           ) : (
             // The two boxes of the navbar menus' `FilterNoMatches`, with paddings that account for

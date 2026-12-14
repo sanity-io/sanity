@@ -66,6 +66,16 @@ describe('MenuButton', () => {
     expect(onOpen).toHaveBeenCalledTimes(1)
   })
 
+  it('gives its id to the button, which the menu is labelled by, as v4 does', async () => {
+    render(<Example />)
+    const button = screen.getByRole('button', {name: 'Actions'})
+    expect(button).toHaveAttribute('id', 'actions')
+
+    await userEvent.click(button)
+
+    expect(screen.getByRole('menu', {hidden: true})).toHaveAttribute('aria-labelledby', 'actions')
+  })
+
   it('forwards a ref to the button element', () => {
     const ref = {current: null as HTMLButtonElement | null}
     render(<MenuButton button={<button type="button">Actions</button>} id="actions" ref={ref} />)
@@ -273,6 +283,56 @@ describe('MenuItem children', () => {
     const item = screen.getByRole('menuitem', {hidden: true})
     expect(item.textContent).toMatch(/Own text.*Custom content/)
     expect(screen.getByTestId('own-icon')).toBeInTheDocument()
+  })
+})
+
+describe('MenuItem role', () => {
+  it('takes the role of its caller, for the rows of a single choice', () => {
+    render(
+      <Menu>
+        <MenuItem aria-checked role="menuitemradio" text="Chosen" />
+        <MenuItem text="Plain" />
+      </Menu>,
+    )
+    expect(screen.getByRole('menuitemradio', {hidden: true, checked: true})).toHaveTextContent(
+      'Chosen',
+    )
+    expect(screen.getByRole('menuitem', {hidden: true})).toHaveTextContent('Plain')
+  })
+})
+
+describe('Menu with a header, a list and a footer', () => {
+  it('pins the header and footer around a list region that holds the items', () => {
+    const listRef = vi.fn()
+    render(
+      <Menu
+        footer={<span>Footer</span>}
+        header={<input aria-label="Filter" />}
+        list={{ref: listRef}}
+      >
+        <MenuItem text="One" />
+      </Menu>,
+    )
+    const menu = screen.getByRole('menu', {hidden: true})
+    const list = menu.querySelector('[data-ui="MenuList"]')
+    expect(list).toContainElement(screen.getByRole('menuitem', {hidden: true}))
+    expect(list?.querySelector('input')).toBeNull()
+    expect(menu.querySelector('[data-ui="MenuHeader"]')).toContainElement(
+      screen.getByLabelText('Filter', {selector: 'input'}),
+    )
+    expect(menu.querySelector('[data-ui="MenuFooter"]')).toHaveTextContent('Footer')
+    expect(listRef).toHaveBeenCalledWith(list)
+  })
+
+  it('leaves the items directly in the menu without them', () => {
+    render(
+      <Menu>
+        <MenuItem text="One" />
+      </Menu>,
+    )
+    const menu = screen.getByRole('menu', {hidden: true})
+    expect(menu).toContainElement(screen.getByRole('menuitem', {hidden: true}))
+    expect(menu.querySelector('[data-ui="MenuList"]')).toBeNull()
   })
 })
 

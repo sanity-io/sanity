@@ -26,7 +26,6 @@ export {TabList, type TabListProps} from './navigation/TabList'
 export {TabPanel, type TabPanelProps} from './navigation/TabPanel'
 export {
   Dialog,
-  DialogContext,
   type DialogContextValue,
   type DialogPosition,
   type DialogProps,
@@ -61,7 +60,6 @@ export {
 export {
   type Delay,
   Tooltip,
-  TooltipDelayGroupContext,
   type TooltipDelayGroupContextValue,
   TooltipDelayGroupProvider,
   type TooltipDelayGroupProviderProps,
@@ -190,3 +188,7 @@ export type {Responsive} from './primitives/responsive'
 export type {CardTone, ColorScheme, KitOwnProps, KitProps, StateTone} from './primitives/types'
 export type {FontWeight, TextAlign, TextTone, TypographyOwnProps} from './primitives/typography'
 export {sx, type StyleXArg} from './sx'
+export {
+  KitDialogContext as DialogContext,
+  KitTooltipDelayGroupContext as TooltipDelayGroupContext,
+} from 'sanity/_singletons'

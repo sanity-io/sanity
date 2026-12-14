@@ -82,6 +82,12 @@ const styles = stylex.create({
     '::after': {content: '""', display: 'block', height: 0},
   },
   grow: {flexGrow: 1, flexShrink: 1},
+  ellipsis: {
+    display: 'block',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
   alignLeft: {textAlign: 'left'},
   alignCenter: {textAlign: 'center'},
   alignRight: {textAlign: 'right'},
@@ -136,6 +142,11 @@ export interface ButtonOwnProps
   space?: Responsive<number>
   text?: ReactNode
   textAlign?: 'left' | 'right' | 'center'
+  /**
+   * `ellipsis` keeps the text on one line and cuts what doesn't fit, so the icons stay at the
+   * button's edges. The text takes the width the icons leave.
+   */
+  textOverflow?: 'ellipsis'
   textWeight?: FontWeight
   tone?: ButtonTone
   type?: 'button' | 'reset' | 'submit'
@@ -218,6 +229,7 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
     muted,
     radius = 2,
     textAlign,
+    textOverflow,
     textWeight: weight,
     width,
     padding = 3,
@@ -277,6 +289,7 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
   sizeStyles(textBox, 'text', fontSize, false)
   textBox.push(textTrim[`s${size}` as keyof typeof textTrim])
   if (weight) textBox.push(textWeight[weight])
+  if (textOverflow === 'ellipsis') textBox.push(styles.grow)
   if (textAlign) {
     textBox.push(
       styles.grow,
@@ -307,7 +320,7 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
   const label =
     text === null || text === undefined || text === false ? null : (
       <span key="text" {...sx(textBox)}>
-        {text}
+        {textOverflow === 'ellipsis' ? <span {...sx(styles.ellipsis)}>{text}</span> : text}
       </span>
     )
 

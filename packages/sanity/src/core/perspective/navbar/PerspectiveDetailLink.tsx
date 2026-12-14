@@ -18,11 +18,12 @@ import {Box, Flex, IconButton, type PaddingProps} from 'ui5'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 
 /**
- * The link shows on the active row only: the row whose menu item the menu marks `data-selected`
- * (under the pointer or with keyboard focus), or whose link is hovered (hovering the link ends the
+ * The link shows on the active row only: the row whose menu item is `data-selected` or, as the menu
+ * marks the item under the pointer or with keyboard focus, `data-highlighted`, or whose link is hovered (hovering the link ends the
  * item's own hover, since the link lies outside it) or has keyboard focus.
  */
-const ROW_ITEM_SELECTED = ':is([data-detail-link-row]:has([data-ui="MenuItem"][data-selected]) *)'
+const ROW_ITEM_SELECTED =
+  ':is([data-detail-link-row]:has([data-ui="MenuItem"]:is([data-selected], [data-highlighted])) *)'
 
 const styles = stylex.create({
   /**

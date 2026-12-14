@@ -128,7 +128,7 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
 
   async function close() {
     await userEvent.keyboard('{Escape}')
-    await expect.element(page.getByTestId('picker')).not.toBeVisible()
+    await expect.element(page.getByTestId('picker')).not.toBeInTheDocument()
   }
 
   /** Leaves the list scrolled so a row is cut in half at its top. */
@@ -160,7 +160,7 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
     await open()
     list().scrollTop = list().scrollHeight
     await page.getByRole('menuitemradio', {name: 'Option 20'}).click()
-    await expect.element(page.getByTestId('picker')).not.toBeVisible()
+    await expect.element(page.getByTestId('picker')).not.toBeInTheDocument()
     await open()
     scrollToHalfRow()
     await close()

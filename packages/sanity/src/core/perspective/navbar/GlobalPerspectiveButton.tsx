@@ -1,10 +1,9 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-// oxlint-disable-next-line no-restricted-imports -- the label is an animated node; the studio Button types `text` as a string
-import {Button as UIButton, Card, type ButtonProps as UIButtonProps} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
 import {Text, VStack} from 'ui5'
 
+import {Button as KitButton, Card, type ButtonProps as KitButtonProps} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -123,7 +122,7 @@ type GlobalPerspectiveButtonProps = {
    */
   pickerLabel?: string
   /** Icon rendered before the label. */
-  icon: UIButtonProps['icon']
+  icon: KitButtonProps['icon']
   /**
    * Clears a non-default perspective. When omitted, the chip is the default
    * selection and the remove control stays hidden.
@@ -135,7 +134,7 @@ type GlobalPerspectiveButtonProps = {
    * measured width and clip it.
    */
   fullWidth?: boolean
-} & Omit<UIButtonProps, 'children' | 'icon' | 'iconRight' | 'mode' | 'text' | 'width'>
+} & Omit<KitButtonProps, 'children' | 'icon' | 'iconRight' | 'mode' | 'text' | 'width'>
 
 /**
  * Shared chip for the global perspective pickers (releases and variants).
@@ -180,13 +179,11 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
   return (
     <Card
       border
-      className={
-        stylex.props(styles.card, fullWidth ? styles.cardFullWidth : styles.cardInline).className
-      }
       data-ui="GlobalPerspectiveButton"
       display="flex"
       flex="none"
       radius="full"
+      xstyle={[styles.card, fullWidth ? styles.cardFullWidth : styles.cardInline]}
     >
       <Tooltip
         content={
@@ -204,10 +201,9 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
         portal
         disabled={menuOpen || (!pickerLabel && !showFullText)}
       >
-        <UIButton
+        <KitButton
           {...buttonProps}
           aria-label={showFullText ? uncutText : buttonProps['aria-label']}
-          className={stylex.props(styles.trigger, fullWidth && styles.triggerFullWidth).className}
           gap={2}
           icon={icon}
           iconRight={ChevronDownIcon}
@@ -217,6 +213,8 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
           ref={ref}
           radius={0}
           text={fullWidth ? text : <AnimatedTextWidth text={label}>{label}</AnimatedTextWidth>}
+          textOverflow={fullWidth ? 'ellipsis' : undefined}
+          xstyle={[styles.trigger, fullWidth && styles.triggerFullWidth]}
         />
       </Tooltip>
 

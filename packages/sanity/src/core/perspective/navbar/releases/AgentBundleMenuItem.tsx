@@ -1,10 +1,9 @@
 import {SparkleIcon} from '@sanity/icons/Sparkle'
-// oxlint-disable-next-line no-restricted-imports -- MenuItem with custom children not supported by ui-components
-import {MenuItem} from '@sanity/ui/menu'
 import * as stylex from '@stylexjs/stylex'
 import {memo, useCallback} from 'react'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {MenuItem} from '../../../../kit'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type AgentBundle} from '../../../store/agent/createAgentBundlesStore'
@@ -20,7 +19,7 @@ const styles = stylex.create({
   agentBundleIcon: {
     '--sui-icon-color': {
       'default': 'var(--card-badge-suggest-icon-color)',
-      ':is([data-ui="MenuItem"]:hover *, [data-ui="MenuItem"][data-hovered] *, [data-ui="MenuItem"][data-selected] *, [data-ui="MenuItem"][data-pressed] *)':
+      ':is([data-ui="MenuItem"]:hover *, [data-ui="MenuItem"][data-hovered] *, [data-ui="MenuItem"]:is([data-selected], [data-highlighted]) *, [data-ui="MenuItem"][data-pressed] *)':
         'var(--card-icon-color)',
     },
     'margin': -6,
