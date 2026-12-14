@@ -1,4 +1,4 @@
-import {fireEvent, render, screen, waitFor} from '@testing-library/react'
+import {render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, test, vi} from 'vitest'
 
@@ -101,10 +101,10 @@ describe('Tooltip', () => {
     await user.tab()
     await findOpen('tip')
 
-    fireEvent.mouseMove(screen.getByRole('button', {name: 'reference'}))
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
     expect(queryOpen('tip')).not.toBeNull()
 
-    fireEvent.mouseMove(screen.getByText('elsewhere'))
+    await user.hover(screen.getByText('elsewhere'))
     await waitFor(() => expect(queryOpen('tip')).toBeNull())
     expect(screen.getByRole('button', {name: 'reference'})).toHaveFocus()
   })
