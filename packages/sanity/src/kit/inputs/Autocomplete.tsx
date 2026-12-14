@@ -9,7 +9,7 @@ import {
   AutocompleteList,
   AutocompleteTrigger,
 } from '@ui-sdk/react/autocomplete'
-import {type ElementType, type HTMLProps, type ReactNode, useRef, useState} from 'react'
+import {type ElementType, type HTMLProps, type ReactNode, type Ref, useState} from 'react'
 
 import {fieldStyles} from '../interactive/fieldStyles'
 import {renderIcon, stateStyles} from '../interactive/helpers'
@@ -68,6 +68,27 @@ export interface BaseAutocompleteOption {
 }
 
 /** @public */
+export type AutocompleteOpenButtonProps = Omit<
+  HTMLProps<HTMLButtonElement>,
+  'as' | 'children' | 'ref' | 'type'
+>
+
+/** @public */
+export interface AutocompletePopupProps<
+  Option extends BaseAutocompleteOption = BaseAutocompleteOption,
+> {
+  /** `true` when there is at least one option to list. */
+  hasOptions: boolean
+  /** The `listbox` of the options that match the query. Render it where the options should go. */
+  list: ReactNode
+  loading: boolean
+  /** The options that match the query, in the order of the list. */
+  options: Option[]
+  /** What was typed since the last selection, or `null`. */
+  query: string | null
+}
+
+/** @public */
 export interface AutocompleteProps<Option extends BaseAutocompleteOption = BaseAutocompleteOption> {
   /** StyleX styles from the caller, applied last. */
   xstyle?: stylex.StyleXStyles
@@ -82,17 +103,31 @@ export interface AutocompleteProps<Option extends BaseAutocompleteOption = BaseA
   onChange?: (value: string) => void
   onQueryChange?: (query: string | null) => void
   onSelect?: (value: string) => void
-  /** @beta */
-  openButton?: boolean | {'aria-label'?: string}
+  /** @beta The button that opens the list. Its `onClick` runs along with the toggle. */
+  openButton?: boolean | AutocompleteOpenButtonProps
   /** @beta */
   openOnFocus?: boolean
   options?: Option[]
   padding?: Responsive<number>
+  /**
+   * Where the popup is positioned, when not against the field: v4's `renderPopover` positioned its
+   * `Popover` against any element.
+   */
+  popupAnchor?: HTMLElement | null
+  /** The element of the popup that holds the list, for v4's `renderPopover` content ref. */
+  popupRef?: Ref<HTMLDivElement>
   prefix?: ReactNode
   radius?: Responsive<Radius>
   renderOption?: (option: Option) => React.JSX.Element
+  /**
+   * Replaces what the popup shows, in place of v4's `renderPopover`: put `list` among your own
+   * content (a "no results" message, say) and return `null` to leave the popup out, as v4 did with
+   * `hidden`, for example while `loading`. The popup surface and its position stay the kit's.
+   */
+  renderPopup?: (props: AutocompletePopupProps<Option>) => ReactNode
   renderValue?: (value: string, option?: Option) => string
   suffix?: ReactNode
+  /** The selected option's `value`. Leave it out and the autocomplete keeps the selection itself. */
   value?: string
 }
 
@@ -130,9 +165,11 @@ function defaultFilter<Option extends BaseAutocompleteOption>(query: string, opt
 
 /**
  * Same props as v4's `Autocomplete` (`options`, `renderOption`, `renderValue`, `value`, `onChange`,
- * `onQueryChange`, `filterOption`), on the UI SDK `Autocomplete`. The `listBox`, `popover`,
- * `renderPopover` and `relatedElements` props have no equivalent: the suggestions are a top layer
- * popup the UI SDK positions itself.
+ * `onQueryChange`, `filterOption`), on the UI SDK `Autocomplete`. A selection fills the field with
+ * the option's `renderValue` text and runs `onChange` and `onSelect` with its `value`, whether
+ * `value` is controlled or not. `renderPopover`, `listBox`, `popover` and `relatedElements` have no
+ * equivalent: `renderPopup`, `popupAnchor` and `popupRef` shape the popup the UI SDK positions
+ * itself in the top layer.
  */
 export function Autocomplete<Option extends BaseAutocompleteOption>(
   props: AutocompleteProps<Option> & AutocompleteInputProps,
@@ -155,20 +192,24 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     openOnFocus,
     options = [],
     padding = 3,
+    popupAnchor,
+    popupRef,
     prefix,
     radius = 2,
     readOnly,
     renderOption,
+    renderPopup,
     renderValue = identity,
     style,
     suffix,
-    value = '',
+    value: valueProp,
     xstyle,
     ...inputProps
   } = props
 
   const [query, setQuery] = useState<string | null>(null)
-  const highlighted = useRef<string | null>(null)
+  const [selected, setSelected] = useState(valueProp ?? '')
+  const value = valueProp ?? selected
 
   const selectedOption = options.find((option) => option.value === value)
   const shownValue = value ? renderValue(value, selectedOption) : ''
@@ -184,20 +225,25 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     onQueryChange?.(next)
   }
 
-  const handleValueChange = (nextText: string, details: {reason: string}) => {
+  const handleValueChange = (
+    nextText: string,
+    details: {reason: string; item?: {value: string; label: string}},
+  ) => {
     if (details.reason === 'item-press') {
-      const option =
-        options.find((candidate) => candidate.value === highlighted.current) ??
-        options.find((candidate) => renderValue(candidate.value, candidate) === nextText)
-      if (!option) return
+      const picked = details.item?.value
+      if (picked === undefined) return
+      setSelected(picked)
       updateQuery(null)
-      onChange?.(option.value)
-      onSelect?.(option.value)
+      onChange?.(picked)
+      onSelect?.(picked)
       return
     }
     if (details.reason === 'input-change' || details.reason === 'clear-press') {
       updateQuery(nextText)
-      if (nextText === '') onChange?.('')
+      if (nextText === '') {
+        setSelected('')
+        onChange?.('')
+      }
     }
   }
 
@@ -215,13 +261,38 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
 
   const openButtonProps = typeof openButton === 'object' ? openButton : undefined
 
+  const list = (
+    <AutocompleteList>
+      {filtered.map((option) => (
+        <AutocompleteItem
+          key={option.value}
+          label={renderValue(option.value, option)}
+          value={option.value}
+          {...stateStyles<{highlighted: boolean; disabled: boolean}>((state) => [
+            styles.option,
+            state.highlighted && styles.optionHighlighted,
+            state.disabled && styles.optionDisabled,
+          ])}
+        >
+          {renderOption ? renderOption(option) : renderValue(option.value, option)}
+        </AutocompleteItem>
+      ))}
+    </AutocompleteList>
+  )
+  const popup = renderPopup
+    ? renderPopup({
+        hasOptions: filtered.length > 0,
+        list,
+        loading: Boolean(loading),
+        options: filtered,
+        query,
+      })
+    : list
+
   return (
     <UiAutocomplete
       disabled={disabled}
       filter={false}
-      onHighlight={(next) => {
-        highlighted.current = next
-      }}
       onValueChange={handleValueChange}
       openOnFocus={openOnFocus}
       readOnly={readOnly}
@@ -239,36 +310,22 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
             id={id}
           />
           {openButton ? (
-            <AutocompleteTrigger
-              {...sx(styles.trigger)}
-              aria-label={openButtonProps?.['aria-label']}
-            >
+            <AutocompleteTrigger {...openButtonProps} {...sx(styles.trigger)}>
               <ChevronDownIcon />
             </AutocompleteTrigger>
           ) : null}
         </div>
         {suffix ? <span {...sx(fieldStyles.affix)}>{suffix}</span> : null}
       </div>
-      <AutocompleteContent
-        {...sx([shared.popupSurface, shared.surfaceVars, shared.popupMotion, styles.content])}
-      >
-        <AutocompleteList>
-          {filtered.map((option) => (
-            <AutocompleteItem
-              key={option.value}
-              label={renderValue(option.value, option)}
-              value={option.value}
-              {...stateStyles<{highlighted: boolean; disabled: boolean}>((state) => [
-                styles.option,
-                state.highlighted && styles.optionHighlighted,
-                state.disabled && styles.optionDisabled,
-              ])}
-            >
-              {renderOption ? renderOption(option) : renderValue(option.value, option)}
-            </AutocompleteItem>
-          ))}
-        </AutocompleteList>
-      </AutocompleteContent>
+      {popup === null || popup === undefined || popup === false ? null : (
+        <AutocompleteContent
+          {...sx([shared.popupSurface, shared.surfaceVars, shared.popupMotion, styles.content])}
+          anchor={popupAnchor}
+          ref={popupRef}
+        >
+          {popup}
+        </AutocompleteContent>
+      )}
     </UiAutocomplete>
   )
 }

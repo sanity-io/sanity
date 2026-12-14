@@ -1,4 +1,10 @@
-export {Autocomplete, type AutocompleteProps, type BaseAutocompleteOption} from './Autocomplete'
+export {
+  Autocomplete,
+  type AutocompleteOpenButtonProps,
+  type AutocompletePopupProps,
+  type AutocompleteProps,
+  type BaseAutocompleteOption,
+} from './Autocomplete'
 export {Checkbox, type CheckboxProps} from './Checkbox'
 export {Radio, type RadioProps} from './Radio'
 export {Select, type SelectProps} from './Select'
