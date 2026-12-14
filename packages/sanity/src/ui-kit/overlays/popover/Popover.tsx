@@ -1,13 +1,13 @@
 import {Popover as PopoverPrimitive} from '@base-ui/react/popover'
 import {clsx} from 'clsx'
 import {
+  Activity,
   type CSSProperties,
   type HTMLProps,
   type ReactElement,
   type ReactNode,
   type Ref,
   useImperativeHandle,
-  useState,
 } from 'react'
 
 import {useBoundaryElement} from '../../layer/BoundaryElementProvider'
@@ -30,6 +30,7 @@ import {
 } from '../placement'
 import {arrow as arrowClass, animated, column, surface} from '../popup.css'
 import {arrowStyle, PopupArrowGraphic} from '../PopupArrow'
+import {useOverlayVisibility} from '../useOverlayVisibility'
 import {useReferenceChild} from '../useReference'
 import {useReferenceHidden} from '../useReferenceHidden'
 import {
@@ -39,6 +40,7 @@ import {
   popupMatchWidth,
   popupUnconstrained,
   positioner as positionerClass,
+  unanchored as unanchoredClass,
 } from './Popover.css'
 
 /** @beta */
@@ -140,8 +142,12 @@ function toArray<T>(value: T | T[] | undefined): T[] {
 /**
  * Displays content on top of, and positioned against, another element: the single `children`
  * element, or `referenceElement`. It is controlled through `open` only and never closes itself:
- * Escape and outside presses reach the caller's own handlers untouched. Once opened, its content
- * stays mounted while the popover is closed, as in `@sanity/ui`, but outside the layer stack.
+ * Escape and outside presses reach the caller's own handlers untouched. Its content is rendered
+ * from the first render and stays mounted while the popover is closed, as in `@sanity/ui`, under a
+ * hidden `Activity` and outside the layer stack, so a closed popover has no effects running.
+ *
+ * Without a reference, the popover is not positioned: it renders at the place its own `style`
+ * gives it (`position: absolute`, so `bottom`, `left`, … apply), for a floating card.
  *
  * @public
  */
@@ -190,8 +196,8 @@ export function Popover(
   const anchor = referenceElement ?? childElement
   const isOpen = !!open && !disabled
   const portalTheme = usePortalTheme(tone, scheme)
-  const [hasOpened, setHasOpened] = useState(false)
-  if (isOpen && !hasOpened) setHasOpened(true)
+  const visibility = useOverlayVisibility(isOpen)
+  const isUnanchored = referenceElement === undefined && !children
   const referenceHidden = useReferenceHidden(
     anchor,
     referenceBoundaryProp ?? boundaryElement,
@@ -230,10 +236,41 @@ export function Popover(
     ...style,
   } as CSSProperties
 
+  const popupClassName = clsx(
+    surface,
+    popupClass,
+    avoidCollisions ? popupConstrained : popupUnconstrained,
+    matchReferenceWidth ? popupMatchWidth : undefined,
+    animate ? animated : undefined,
+    portalTheme.className,
+    shape.className,
+    popupSizeClass,
+    className,
+  )
+
+  const popupContent = (
+    <>
+      <div className={clsx(column, overflowProps.className)} data-ui="Popover__wrapper">
+        <div className={clsx(column, paddingProps.className)} style={paddingProps.style}>
+          {content}
+        </div>
+      </div>
+      {arrow && !isUnanchored ? (
+        <PopoverPrimitive.Arrow
+          className={arrowClass}
+          style={arrowStyle(ARROW_WIDTH, ARROW_HEIGHT)}
+        >
+          <PopupArrowGraphic width={ARROW_WIDTH} height={ARROW_HEIGHT} />
+        </PopoverPrimitive.Arrow>
+      ) : null}
+    </>
+  )
+
   const popover = (
     <PopoverPrimitive.Root
       open={isOpen}
       modal={false}
+      onOpenChangeComplete={visibility.onOpenChangeComplete}
       onOpenChange={(_nextOpen, details) => {
         // The caller owns when a popover closes. Base UI would also stop an Escape key press from
         // reaching the listeners of the window, which the caller's handlers may use.
@@ -244,60 +281,55 @@ export function Popover(
       <PopoverPrimitive.Portal
         className={popupPortal}
         container={container ?? undefined}
-        keepMounted={hasOpened}
+        keepMounted
       >
         <PortalThemeProvider theme={portalTheme.theme}>
           <LayerProvider active={isOpen} zOffset={zOffset}>
             {modal && isOpen ? <ModalOverlay /> : null}
-            <PopoverLayer
-              align={align}
-              anchor={anchor}
-              avoidCollisions={avoidCollisions}
-              fallbackPlacements={fallbackPlacements}
-              floatingBoundary={floatingBoundary}
-              positionerStyle={positionerStyle}
-              referenceHidden={referenceHidden}
-              side={side}
-              placement={placement}
-            >
-              <PopoverPrimitive.Popup
-                data-ui="Popover"
-                render={(popupProps, state) => (
-                  <div {...popupProps} data-placement={joinPlacement(state.side, state.align)} />
-                )}
-                {...portalTheme.attributes}
-                {...rest}
-                className={clsx(
-                  surface,
-                  popupClass,
-                  avoidCollisions ? popupConstrained : popupUnconstrained,
-                  matchReferenceWidth ? popupMatchWidth : undefined,
-                  animate ? animated : undefined,
-                  portalTheme.className,
-                  shape.className,
-                  popupSizeClass,
-                  className,
-                )}
-                finalFocus={false}
-                initialFocus={false}
-                ref={ref}
-                style={popupStyle}
-              >
-                <div className={clsx(column, overflowProps.className)} data-ui="Popover__wrapper">
-                  <div className={clsx(column, paddingProps.className)} style={paddingProps.style}>
-                    {content}
-                  </div>
-                </div>
-                {arrow ? (
-                  <PopoverPrimitive.Arrow
-                    className={arrowClass}
-                    style={arrowStyle(ARROW_WIDTH, ARROW_HEIGHT)}
+            <Activity mode={visibility.mode}>
+              {isUnanchored ? (
+                <UnanchoredPopup
+                  {...portalTheme.attributes}
+                  {...rest}
+                  className={clsx(popupClassName, unanchoredClass)}
+                  ref={ref}
+                  style={popupStyle}
+                >
+                  {popupContent}
+                </UnanchoredPopup>
+              ) : (
+                <PopoverLayer
+                  align={align}
+                  anchor={anchor}
+                  avoidCollisions={avoidCollisions}
+                  fallbackPlacements={fallbackPlacements}
+                  floatingBoundary={floatingBoundary}
+                  positionerStyle={positionerStyle}
+                  referenceHidden={referenceHidden}
+                  side={side}
+                  placement={placement}
+                >
+                  <PopoverPrimitive.Popup
+                    data-ui="Popover"
+                    render={(popupProps, state) => (
+                      <div
+                        {...popupProps}
+                        data-placement={joinPlacement(state.side, state.align)}
+                      />
+                    )}
+                    {...portalTheme.attributes}
+                    {...rest}
+                    className={popupClassName}
+                    finalFocus={false}
+                    initialFocus={false}
+                    ref={ref}
+                    style={popupStyle}
                   >
-                    <PopupArrowGraphic width={ARROW_WIDTH} height={ARROW_HEIGHT} />
-                  </PopoverPrimitive.Arrow>
-                ) : null}
-              </PopoverPrimitive.Popup>
-            </PopoverLayer>
+                    {popupContent}
+                  </PopoverPrimitive.Popup>
+                </PopoverLayer>
+              )}
+            </Activity>
           </LayerProvider>
         </PortalThemeProvider>
       </PopoverPrimitive.Portal>
@@ -311,6 +343,16 @@ export function Popover(
       {portal === false && !container ? null : popover}
     </>
   )
+}
+
+/**
+ * The popup of a popover that has no reference, so Base UI has nothing to position it against. It
+ * is the floating element itself: the caller's `style` places it, as in `@sanity/ui`.
+ */
+function UnanchoredPopup(props: HTMLProps<HTMLDivElement>) {
+  const {style, ...rest} = props
+  const {zIndex} = useLayer()
+  return <div data-ui="Popover" {...rest} style={{zIndex, ...style}} />
 }
 
 function ModalOverlay() {

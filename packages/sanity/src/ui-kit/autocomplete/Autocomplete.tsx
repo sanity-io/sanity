@@ -471,7 +471,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
             <Combobox.Positioner
               anchor={popoverParts.anchorElement ?? fieldElement}
               {...popoverParts.positioner}
-              style={{zIndex}}
+              style={{...popoverParts.positioner.style, zIndex}}
             >
               <Combobox.Popup
                 {...popoverParts.popup}

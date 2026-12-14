@@ -84,6 +84,13 @@ export interface FlexParentOwnProps {
   wrap?: Responsive<FlexWrap>
 }
 
+/**
+ * The props of a flex container, under the name `ui5` gives them
+ *
+ * @internal
+ */
+export type FlexParentProps = FlexParentOwnProps
+
 /** @internal */
 export interface GridParentOwnProps {
   alignItems?: Responsive<FlexAlign>

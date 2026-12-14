@@ -275,8 +275,7 @@ export function ReleasesMenu({
           fallbackPlacements: ['bottom-end'],
           placement: 'bottom-end',
           portal: true,
-          // @ts-expect-error PopoverProps doesn't include `style`, but the Popover implementation accepts it via React.HTMLProps<HTMLDivElement>
-          style: {overflow: 'hidden'} as React.CSSProperties,
+          style: {overflow: 'hidden'},
           tone: 'default',
           zOffset: 3000,
         }}

@@ -31,7 +31,9 @@ export const menuPopup = css({
     transition: 'none',
   },
   '&[data-overflow=auto]': {overflow: 'auto'},
-  '&[data-constrain-size]': {maxHeight: 'var(--available-height)'},
+  '&[data-constrain-size]': {
+    maxHeight: 'calc(var(--available-height) - var(--kit-popover-margin-y, 0px))',
+  },
   '&[data-match-width]': {width: 'var(--anchor-width)', maxWidth: 'var(--anchor-width)'},
   '&[data-radius="0"]': {borderRadius: '{radii.0}'},
   '&[data-radius="1"]': {borderRadius: '{radii.1}'},

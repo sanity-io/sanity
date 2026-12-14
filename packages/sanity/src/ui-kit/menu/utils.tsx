@@ -2,6 +2,7 @@ import {type CSSProperties, type Ref} from 'react'
 
 import {resolveProps} from '../props'
 import {type PropDefs} from '../props/resolve'
+import {type MenuTone} from './types'
 
 /** @internal */
 export function setRef<T>(ref: Ref<T> | undefined, value: T | null): void | (() => void) {
@@ -22,6 +23,11 @@ export function baseValue<T>(
     (value as readonly (T | null | undefined)[]).find((v) => v !== null && v !== undefined) ??
     undefined
   )
+}
+
+/** The tone a selectable row paints in: a disabled row and `neutral` are `default` */
+export function toneOf(tone: MenuTone, disabled?: boolean): Exclude<MenuTone, 'neutral'> {
+  return disabled || tone === 'neutral' ? 'default' : tone
 }
 
 /** @internal */

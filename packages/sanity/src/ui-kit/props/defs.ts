@@ -54,7 +54,8 @@ export interface GapProps {
   columnGap?: Responsive<Space | 'inherit'>
 }
 
-type Overflow = 'visible' | 'hidden' | 'auto' | 'scroll' | 'clip'
+/** @internal */
+export type Overflow = 'visible' | 'hidden' | 'auto' | 'scroll' | 'clip'
 
 /** @internal */
 export interface OverflowProps {

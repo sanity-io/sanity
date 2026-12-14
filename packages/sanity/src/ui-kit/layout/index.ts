@@ -13,6 +13,7 @@ export {
   type FlexDirection,
   type FlexJustify,
   type FlexParentOwnProps,
+  type FlexParentProps,
   type FlexWrap,
   type GridParentOwnProps,
   type Polymorphic,
