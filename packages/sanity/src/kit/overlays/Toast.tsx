@@ -22,6 +22,7 @@ import {
 
 import {stateStyles} from '../interactive/helpers'
 import {shared} from '../interactive/styles'
+import {layoutStyles} from '../primitives/layout'
 import {sx} from '../sx'
 
 const styles = stylex.create({
@@ -130,6 +131,7 @@ export interface ToastProviderProps {
   padding?: number | number[]
   paddingX?: number | number[]
   paddingY?: number | number[]
+  /** Accepted for v4 call sites and ignored: the toast region renders in the browser's top layer. */
   zOffset?: number | number[]
 }
 
@@ -140,7 +142,7 @@ const DEFAULT_DURATION = 4000
  * the top layer, bottom centre.
  */
 export function ToastProvider(props: ToastProviderProps) {
-  const {children, closeLabel} = props
+  const {children, closeLabel, gap, padding, paddingX, paddingY} = props
   const [toaster] = useState(() => createToaster())
 
   useEffect(
@@ -170,7 +172,12 @@ export function ToastProvider(props: ToastProviderProps) {
   return (
     <ToastContext value={value}>
       {children}
-      <ToastRegion {...sx(styles.region)} align="center" side="bottom" toaster={toaster}>
+      <ToastRegion
+        {...sx([styles.region, layoutStyles({gap, padding, paddingX, paddingY})])}
+        align="center"
+        side="bottom"
+        toaster={toaster}
+      >
         {() => (
           <UiToast
             {...stateStyles<{type?: string}>((state) => [

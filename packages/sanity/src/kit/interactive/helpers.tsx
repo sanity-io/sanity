@@ -27,13 +27,18 @@ export function renderIcon(icon: ElementType | ReactNode): ReactNode {
 /** Sets every ref to the node: a callback ref for components that take several refs. */
 export function mergeRefs<T>(...refs: Array<Ref<T> | undefined>): RefCallback<T> {
   return (node) => {
+    // Returning a cleanup makes React 19 skip the `null` call on detach, so the cleanup detaches
+    // every ref itself: its own cleanup, or `null` for a callback ref without one or an object ref
     const cleanups: Array<() => void> = []
     for (const ref of refs) {
       if (typeof ref === 'function') {
         const cleanup = ref(node)
-        if (typeof cleanup === 'function') cleanups.push(cleanup)
+        cleanups.push(typeof cleanup === 'function' ? cleanup : () => ref(null))
       } else if (ref) {
         ref.current = node
+        cleanups.push(() => {
+          ref.current = null
+        })
       }
     }
     return () => {
