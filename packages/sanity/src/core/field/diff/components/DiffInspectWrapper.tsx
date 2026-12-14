@@ -4,6 +4,7 @@ import {VStack} from '@astryxdesign/core/VStack'
 import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {
+  type CSSProperties,
   type ElementType,
   type HTMLAttributes,
   type ReactNode,
@@ -14,6 +15,7 @@ import {
 } from 'react'
 
 import {StudioCard} from '../../../astryx'
+import {type CardLayoutInput, resolveCardLayout} from '../../../astryx/card/cardLayout'
 import {mutedStyles} from '../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {pathToString} from '../../paths/helpers'
@@ -34,8 +36,23 @@ const styles = stylex.create({
   },
 })
 
+/**
+ * The layout props of the `Box` the wrapper used to be. Only these were ever passed: the spacing
+ * ones take a `@sanity/ui` 4 space index, or one for each breakpoint.
+ */
+type DiffInspectWrapperLayoutProps = Pick<
+  CardLayoutInput,
+  | 'padding'
+  | 'paddingX'
+  | 'paddingY'
+  | 'paddingTop'
+  | 'paddingRight'
+  | 'paddingBottom'
+  | 'paddingLeft'
+> & {display?: CSSProperties['display']}
+
 /** @internal */
-export interface DiffInspectWrapperProps {
+export interface DiffInspectWrapperProps extends DiffInspectWrapperLayoutProps {
   children: ReactNode
   change: FieldChangeNode
   as?: ElementType
@@ -47,7 +64,23 @@ export interface DiffInspectWrapperProps {
 export function DiffInspectWrapper(
   props: DiffInspectWrapperProps & Omit<HTMLAttributes<HTMLElement>, 'children'>,
 ): React.JSX.Element {
-  const {children, as: Element = 'div', change, className, style, xstyle, ...restProps} = props
+  const {
+    children,
+    as: Element = 'div',
+    change,
+    className,
+    display,
+    padding,
+    paddingBottom,
+    paddingLeft,
+    paddingRight,
+    paddingTop,
+    paddingX,
+    paddingY,
+    style,
+    xstyle,
+    ...restProps
+  } = props
   const isHovering = useRef(false)
   const [isInspecting, setIsInspecting] = useState(false)
 
@@ -67,7 +100,16 @@ export function DiffInspectWrapper(
     return () => window.removeEventListener('keydown', onKeyDown, false)
   }, [toggleInspect])
 
-  const sx = stylex.props(xstyle)
+  const layout = resolveCardLayout({
+    padding,
+    paddingX,
+    paddingY,
+    paddingTop,
+    paddingRight,
+    paddingBottom,
+    paddingLeft,
+  })
+  const sx = stylex.props(...layout.styles, xstyle)
 
   return (
     <Element
@@ -75,7 +117,7 @@ export function DiffInspectWrapper(
       onMouseLeave={handleMouseLeave}
       {...restProps}
       className={[className, sx.className].filter(Boolean).join(' ') || undefined}
-      style={{...sx.style, ...style}}
+      style={{display, ...layout.vars, ...sx.style, ...style}}
     >
       {isInspecting ? <DiffInspector change={change} /> : children}
     </Element>

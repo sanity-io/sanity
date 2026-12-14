@@ -1,6 +1,6 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type ObjectSchemaType} from '@sanity/types'
-import {useMemo} from 'react'
+import {type ComponentProps, useMemo} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -34,7 +34,11 @@ const TO = {_id: 'article-1', _type: 'article', title: 'New title'}
 
 // A single changed field produces one FieldChangeNode with its diff component
 // resolved, the same node `FieldChange` hands to the wrapper.
-function DiffInspectWrapperHarness() {
+function DiffInspectWrapperHarness({
+  layout,
+}: {
+  layout?: Pick<ComponentProps<typeof DiffInspectWrapper>, 'display' | 'padding' | 'paddingX'>
+}) {
   const schema = useSchema()
   const change = useMemo(() => {
     const schemaType = schema.get('article') as ObjectSchemaType
@@ -47,7 +51,7 @@ function DiffInspectWrapperHarness() {
 
   return (
     <StudioCard padding={4} style={{maxWidth: 480}}>
-      <DiffInspectWrapper change={change} data-testid="diff-inspect-wrapper">
+      <DiffInspectWrapper change={change} data-testid="diff-inspect-wrapper" {...layout}>
         <DiffComponent diff={change.diff} schemaType={change.schemaType as ObjectSchemaType} />
       </DiffInspectWrapper>
     </StudioCard>
@@ -55,6 +59,27 @@ function DiffInspectWrapperHarness() {
 }
 
 describe('DiffInspectWrapper', () => {
+  it('lays itself out by the spacing and display props of the box it replaced', async () => {
+    void render(
+      <TestWrapper schemaTypes={SCHEMA_TYPES}>
+        <LocaleProvider>
+          <DiffInspectWrapperHarness layout={{display: 'flex', padding: 3, paddingX: 5}} />
+        </LocaleProvider>
+      </TestWrapper>,
+    )
+
+    const wrapper = page.getByTestId('diff-inspect-wrapper')
+    await expect.element(wrapper).toBeVisible()
+    const style = getComputedStyle(wrapper.element())
+    expect(style.display).toBe('flex')
+    // The space scale of the theme: index 3 is 12px, index 5 is 32px
+    expect(style.paddingTop).toBe('12px')
+    expect(style.paddingBottom).toBe('12px')
+    expect(style.paddingLeft).toBe('32px')
+    expect(style.paddingRight).toBe('32px')
+    expect(wrapper.element().hasAttribute('padding')).toBe(false)
+  })
+
   it('swaps the diff for the raw inspector on Meta+I while hovered', async () => {
     void render(
       <TestWrapper schemaTypes={SCHEMA_TYPES}>
