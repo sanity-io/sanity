@@ -6,6 +6,7 @@ import {type RootTheme} from '@sanity/ui/theme'
 import {type ReactNode} from 'react'
 import {ColorSchemeSetValueContext, ColorSchemeValueContext} from 'sanity/_singletons'
 
+import {LayerProvider as StudioLayerProvider} from '../astryx/layer/LayerProvider'
 import {getDefaultTheme, type StudioTheme} from '../theme'
 import {useActiveWorkspace} from './activeWorkspaceMatcher/useActiveWorkspace'
 import {useColorSchemeValue} from './colorScheme'
@@ -47,7 +48,9 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
           <ThemeProvider scheme={scheme} theme={getThemeValues(theme)}>
             {/* Nested under the root one in `StudioProvider`: only overrides the scheme */}
             <Theme theme={sanityTheme} mode={scheme}>
-              <LayerProvider>{children}</LayerProvider>
+              <LayerProvider>
+                <StudioLayerProvider>{children}</StudioLayerProvider>
+              </LayerProvider>
             </Theme>
           </ThemeProvider>
         </ColorSchemeValueContext.Provider>
@@ -57,7 +60,9 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
 
   return (
     <ThemeProvider theme={getThemeValues(theme)}>
-      <LayerProvider>{children}</LayerProvider>
+      <LayerProvider>
+        <StudioLayerProvider>{children}</StudioLayerProvider>
+      </LayerProvider>
     </ThemeProvider>
   )
 }
