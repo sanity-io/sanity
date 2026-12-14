@@ -1,12 +1,13 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
+import {clsx} from 'clsx'
 import {type ComponentType, type ReactNode, useCallback, useEffect, useId, useRef} from 'react'
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
 import {Box, Text} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
 import {Translate} from '../../../i18n/Translate'
@@ -258,14 +259,13 @@ export const CreateVariant: ComponentType<Props> = ({
 
   return (
     <Box flexShrink={0} padding={2}>
-      <Card
+      <Box
         border
-        className={createVariantCard}
+        className={clsx(createVariantCard, toneClassName('transparent'))}
         data-testid="create-variant-form"
         padding={4}
         radius={3}
         ref={cardRef}
-        tone="transparent"
       >
         <CreateVariantInfoTooltipContext value={setInfoTooltipShown}>
           <div className={createVariantStack}>
@@ -322,7 +322,7 @@ export const CreateVariant: ComponentType<Props> = ({
             </div>
           </div>
         </CreateVariantInfoTooltipContext>
-      </Card>
+      </Box>
     </Box>
   )
 }

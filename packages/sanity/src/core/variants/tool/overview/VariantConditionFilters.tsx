@@ -3,7 +3,7 @@ import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CloseIcon} from '@sanity/icons/Close'
 import {FilterIcon} from '@sanity/icons/Filter'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, TextInput, useClickOutsideEvent} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {
   type ComponentType,
   type KeyboardEvent,
@@ -14,15 +14,28 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
+import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../ui-components/popover/Popover'
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionIcon} from '../detail/variantConditionIcons'
 import {type ConditionFacet} from '../util'
+import {
+  addFilterContent,
+  addFilterDimensions,
+  addFilterSearch,
+  chipIcon,
+  chipsMeasure,
+  chipText,
+  filterRule,
+  filtersBarInline,
+} from './VariantConditionFilters.css'
 
 // Condition keys are authored strings ("brand", "market", …); present them title-cased.
 function facetLabel(key: string): string {
@@ -86,22 +99,20 @@ function AddFilterMenu({
   // Master-detail: dimensions on the left, the selected dimension's values on the right — both panes
   // visible at once, so choosing a dimension and toggling its values needs no back-and-forth.
   const content = (
-    <VStack
+    <Flex
       aria-label={t('overview.filter.add')}
-      gap={0}
+      className={addFilterContent}
+      flexDirection="column"
       id={contentId}
       onKeyDown={handleKeyDown}
       role="dialog"
-      style={{width: 520}}
     >
-      <Box padding={2} style={{borderBottom: '1px solid var(--card-border-color)'}}>
+      <Box className={addFilterSearch} padding={2}>
         <TextInput
           aria-label={t('overview.filter.find-dimension')}
-          fontSize={1}
           icon={SearchIcon}
           onChange={(event) => setQuery(event.currentTarget.value)}
           placeholder={t('overview.filter.find-dimension')}
-          radius={2}
           ref={searchInputRef}
           value={query}
         />
@@ -109,7 +120,7 @@ function AddFilterMenu({
       <Flex>
         {/* Left: dimensions — icon + label grouped left (flex-start); the highlighted row and the
             live value pane convey the drill, so no trailing chevron is needed. */}
-        <Box style={{width: 240, borderRight: '1px solid var(--card-border-color)'}}>
+        <Box className={addFilterDimensions}>
           <Flex padding={2} gap={1} flexDirection="column">
             {matchingFacets.length === 0 ? (
               <Box padding={3}>
@@ -139,7 +150,7 @@ function AddFilterMenu({
         </Box>
         {/* Right: values of the selected dimension — a muted header names the dimension, then the
             values (text left, selected checkmark pinned right via space-between). */}
-        <Box style={{flex: 1}}>
+        <Box flexBasis="0%" flexGrow={1} flexShrink={1}>
           {activeFacet ? (
             <Flex
               aria-labelledby={`${contentId}-values`}
@@ -186,7 +197,7 @@ function AddFilterMenu({
           )}
         </Box>
       </Flex>
-    </VStack>
+    </Flex>
   )
 
   return (
@@ -243,27 +254,13 @@ function FilterChip({
   const {t} = useTranslation(variantsLocaleNamespace)
   const ChipIcon = chip.icon
   const body = (
-    <Card border padding={1} radius={2} style={{flex: 'none'}} tone="primary">
+    <Box border className={toneClassName('primary')} flexShrink={0} padding={1} radius={2}>
       <Flex alignItems="center" gap={2}>
         <Box paddingLeft={1}>
-          <Icon
-            icon={ChipIcon}
-            size={1}
-            style={{
-              '--sui-icon-color': 'var(--card-icon-color)',
-              'margin': '-0.375rem',
-              'display': 'block',
-            }}
-          />
+          <Icon className={chipIcon} icon={ChipIcon} size={1} />
         </Box>
         {!iconOnly && (
-          <Text
-            muted
-            size={1}
-            style={{whiteSpace: 'nowrap', color: 'var(--card-muted-fg-color)'}}
-            as="div"
-            trim={true}
-          >
+          <Text className={chipText} muted size={1} as="div" trim={true}>
             {chip.label}
           </Text>
         )}
@@ -276,7 +273,7 @@ function FilterChip({
           tooltipProps={{content: t('overview.filter.remove-value')}}
         />
       </Flex>
-    </Card>
+    </Box>
   )
 
   // Collapsed chips are just an icon; the tooltip carries the dimension + value.
@@ -289,7 +286,7 @@ function FilterChip({
       }
       portal
     >
-      <Box style={{flex: 'none'}}>{body}</Box>
+      <Box flexShrink={0}>{body}</Box>
     </Tooltip>
   ) : (
     body
@@ -329,8 +326,10 @@ function ActiveChips({
     <Box
       flexBasis="0%"
       flexGrow={1}
+      minWidth="0"
+      overflow="hidden"
+      position="relative"
       ref={containerRef}
-      style={{minWidth: 0, overflow: 'hidden', position: 'relative'}}
     >
       <Flex alignItems="center" gap={2} flexWrap="nowrap">
         {chips.map((chip) => (
@@ -343,19 +342,7 @@ function ActiveChips({
         ))}
       </Flex>
       {/* Hidden, always-expanded copy — measured to decide whether the visible chips must collapse. */}
-      <Flex
-        aria-hidden
-        gap={2}
-        ref={measureRef}
-        style={{
-          left: 0,
-          pointerEvents: 'none',
-          position: 'absolute',
-          top: 0,
-          visibility: 'hidden',
-        }}
-        flexWrap="nowrap"
-      >
+      <Flex aria-hidden className={chipsMeasure} flexWrap="nowrap" gap={2} ref={measureRef}>
         {chips.map((chip) => (
           <FilterChip
             chip={chip}
@@ -417,22 +404,25 @@ export function VariantConditionFilters({
   return (
     // Fill the lane when there are chips (so Clear pins right and the chips zone can measure its
     // available width); shrink to content when there are none, so the empty bar stays compact.
-    <Card border padding={1} radius={2} style={hasActive ? undefined : {display: 'inline-flex'}}>
+    <Box
+      border
+      className={clsx(toneClassName(), !hasActive && filtersBarInline)}
+      padding={1}
+      radius={2}
+    >
       <Flex alignItems="center" gap={2} flexWrap="nowrap">
         <Icon icon={FilterIcon} muted size={1} marginRight={-1} />
 
-        <Box style={{flex: 'none'}}>
+        <Box flexShrink={0}>
           <AddFilterMenu facets={facets} onToggleValue={toggleValue} value={value} />
         </Box>
 
         {hasActive && (
           <>
             {/* Thin rule separating the add control from the active-value chips. */}
-            <Box
-              style={{flex: 'none', width: 1, height: 20, background: 'var(--card-border-color)'}}
-            />
+            <Box className={filterRule} />
             <ActiveChips chips={activeChips} onRemove={toggleValue} />
-            <Box style={{flex: 'none'}}>
+            <Box flexShrink={0}>
               <Button
                 icon={CloseIcon}
                 mode="bleed"
@@ -444,6 +434,6 @@ export function VariantConditionFilters({
           </>
         )}
       </Flex>
-    </Card>
+    </Box>
   )
 }

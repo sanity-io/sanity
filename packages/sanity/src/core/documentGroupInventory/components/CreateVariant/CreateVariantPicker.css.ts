@@ -50,21 +50,23 @@ export const createVariantPickerSelect = css({
     minWidth: 0,
     height: '2.0625rem',
     paddingBlock: 0,
-  },
-  '&& > span': {
-    paddingBlock: 0,
+    paddingInline: 'var(--sui-space-3)',
+    justifyContent: 'flex-start',
   },
   /*
-   * The select's 1px edge is the button's `--card-border-color`, about 1.25:1 against the card in
-   * both schemes, and its fill is barely darker than the card, so nothing marked the field (WCAG
-   * 1.4.11 asks 3:1 for a component's boundary). The edge takes the muted foreground instead, the
-   * chevron's colour (about 4.5:1 light, 5.3:1 dark). Four classes beat the button's own hover and
-   * pressed rules, which set the border colour again; the focus ring replaces the edge as before,
-   * and a disabled select keeps its disabled border.
+   * The select's 1px edge is the button's `--sui-border-color`, a low separator that barely marks
+   * the field (WCAG 1.4.11 asks 3:1 for a component's boundary). The edge takes the muted
+   * foreground instead, the chevron's colour (about 4.5:1 light, 5.3:1 dark). A disabled select
+   * keeps its disabled border.
    */
   '&&&&:not(:disabled)': {
-    '--card-border-color': 'var(--card-muted-fg-color)',
+    '--sui-border-color': 'var(--card-muted-fg-color)',
   },
+})
+
+/** A section's heading in the menu, in capitals. */
+export const createVariantPickerSectionLabel = css({
+  textTransform: 'uppercase',
 })
 
 /**

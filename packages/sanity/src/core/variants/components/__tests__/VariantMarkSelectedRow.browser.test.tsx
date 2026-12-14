@@ -1,8 +1,8 @@
 import {configure} from '@chromatic-com/vitest'
-import {Card} from '@sanity/ui'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 
+import {SelectableCard} from '../../../../ui-components/selectableCard/SelectableCard'
 import {VariantMark} from '../VariantMark'
 
 // Checked by computed colour, not archived
@@ -20,7 +20,7 @@ function resolve(element: Element, value: string): string {
 
 function SelectedRow({inStatusSlot}: {inStatusSlot: boolean}) {
   return (
-    <Card as="button" selected data-testid="row" padding={2}>
+    <SelectableCard selected data-testid="row" padding={2}>
       {inStatusSlot ? (
         // The document list row's status slot, as `DocumentVersionsStatusIndicator` renders it
         <div data-status="variant">
@@ -29,7 +29,7 @@ function SelectedRow({inStatusSlot}: {inStatusSlot: boolean}) {
       ) : (
         <VariantMark size="inline" />
       )}
-    </Card>
+    </SelectableCard>
   )
 }
 

@@ -1,8 +1,9 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Skeleton} from '@sanity/ui'
 import {StateLink} from 'sanity/router'
 import {Text, Flex, Box, VStack} from 'ui5'
 
+import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
+import {PreviewCard} from '../../../components/previewCard/PreviewCard'
 import {useTranslation, type UseTranslationResponse} from '../../../i18n/hooks/useTranslation'
 import {Headers} from '../../../releases/tool/components/Table/TableHeader'
 import {type Column, type VisibleColumn} from '../../../releases/tool/components/Table/types'
@@ -74,7 +75,7 @@ const VariantTitleCell: VisibleColumn<TableVariant>['cell'] = ({cellProps, datum
   return (
     <Box {...cellProps} flexBasis="0%" flexGrow={1} paddingLeft={3} paddingRight={2} paddingY={1}>
       <Flex alignItems="center" gap={3}>
-        <Card
+        <PreviewCard
           as={StateLink}
           state={{variantId: encodedVariantId}}
           onClick={() => telemetry.log(VariantDetailLinkClicked, {location: 'variants_overview'})}
@@ -87,7 +88,7 @@ const VariantTitleCell: VisibleColumn<TableVariant>['cell'] = ({cellProps, datum
           <Flex alignItems="center" gap={3}>
             {/* min-width: 0 lets the flex child shrink below its content width so a long name
                 truncates with a trailing ellipsis instead of overflowing on narrow viewports. */}
-            <Flex flexBasis="0%" flexGrow={1} gap={2} style={{minWidth: 0}} flexDirection="column">
+            <Flex flexBasis="0%" flexGrow={1} gap={2} minWidth="0" flexDirection="column">
               <Text
                 size={1}
                 truncate={1}
@@ -110,7 +111,7 @@ const VariantTitleCell: VisibleColumn<TableVariant>['cell'] = ({cellProps, datum
               </Text>
             </Flex>
           </Flex>
-        </Card>
+        </PreviewCard>
         {mismatches.length > 0 ? (
           <Box paddingTop={2}>
             <ConditionMismatchIndicator mismatches={mismatches} />

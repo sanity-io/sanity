@@ -1,11 +1,13 @@
-import {Card} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {Text, Box, VStack} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionsText, getVariantTitle} from '../../tool/util'
 import {type SystemVariant} from '../../types'
+import {preview} from './MigrateVariantConditionsDialog.css'
 
 const MIGRATION_DOCUMENTATION_URL =
   'https://www.sanity.io/docs/content-variants/migrating-variant-conditions'
@@ -60,7 +62,7 @@ export function MigrateVariantConditionsDialog(props: {
           <Text muted size={1} weight="medium" as="div" trim={true}>
             {t('migration.dialog.preview-label', {count})}
           </Text>
-          <Card border radius={2} overflow="auto" style={{maxHeight: 240}}>
+          <Box border className={clsx(preview, toneClassName())} radius={2} overflow="auto">
             <VStack data-testid="migrate-variant-conditions-preview">
               {variants.map((variant) => (
                 <Box key={variant._id} paddingX={3} paddingY={2}>
@@ -76,7 +78,7 @@ export function MigrateVariantConditionsDialog(props: {
                 </Box>
               ))}
             </VStack>
-          </Card>
+          </Box>
         </VStack>
       </VStack>
     </Dialog>

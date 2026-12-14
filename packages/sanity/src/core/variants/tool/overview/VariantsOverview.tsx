@@ -1,12 +1,12 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import {use, useCallback, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Container, Flex, VStack} from 'ui5'
+import {Box, Text, Container, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useToast} from '../../../../ui-components/toast/useToast'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {DocumentTable} from '../../../releases/tool/components/Table/DocumentTable'
 import {VariantsToolFiltered} from '../../__telemetry__/variants.telemetry'
@@ -215,7 +215,7 @@ export function VariantsOverview(): React.JSX.Element {
           aligns with the table's row content below. */}
       <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
         <Flex flexDirection="column" paddingX={3}>
-          <Card flex="none" paddingBottom={4} paddingTop={5}>
+          <Box flexShrink={0} paddingBottom={4} paddingTop={5}>
             <Flex alignItems="flex-start" gap={4} justifyContent="space-between">
               <VStack gap={2}>
                 <Text as="h1" size={4} weight="bold" trim={true}>
@@ -236,7 +236,7 @@ export function VariantsOverview(): React.JSX.Element {
                 )}
               </Flex>
             </Flex>
-          </Card>
+          </Box>
 
           {!betaFeedback.bannerDismissed && (
             <VariantsBetaBanner
@@ -246,11 +246,11 @@ export function VariantsOverview(): React.JSX.Element {
           )}
 
           {error && (
-            <Card flex="none" marginBottom={4} padding={3} tone="critical">
+            <Box className={toneClassName('critical')} flexShrink={0} marginBottom={4} padding={3}>
               <Text size={1} as="div" trim={true} tone="critical">
                 {t('overview.error')}
               </Text>
-            </Card>
+            </Box>
           )}
         </Flex>
       </Container>

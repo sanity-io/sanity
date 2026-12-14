@@ -1,9 +1,9 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import {useCallback, useEffect, useMemo} from 'react'
 import {useRouter} from 'sanity/router'
 import {Text, Container, Flex, Box, VStack} from 'ui5'
 
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {DetailBackButton, DetailIdentity} from '../../../components/detailLayout'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {RelativeTime} from '../../../components/RelativeTime'
@@ -24,6 +24,7 @@ import {
 import {VariantConditionsMigrationBanner} from '../VariantConditionsMigrationBanner'
 import {groupVariantDocumentsByGroup} from './groupVariantDocumentsByGroup'
 import {VariantActionRail} from './VariantActionRail'
+import {descriptionBox, descriptionText} from './VariantDetail.css'
 import {VariantDocumentsEmptyState} from './VariantDocumentsEmptyState'
 import {VariantDocumentsTable} from './VariantDocumentsTable'
 import {VariantTargeting, type VariantTargetingCondition} from './VariantTargeting'
@@ -88,11 +89,11 @@ export function VariantDetail() {
   if (!variant) {
     return (
       <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-        <Card borderBottom flex="none" padding={3}>
+        <Box borderBottom className={toneClassName()} flexShrink={0} padding={3}>
           <DetailBackButton onClick={() => router.navigate({})} text={t('detail.back')} />
-        </Card>
+        </Box>
         <Box padding={4}>
-          <Card border padding={4} radius={3}>
+          <Box border className={toneClassName()} padding={4} radius={3}>
             <VStack gap={3}>
               <Text size={2} weight="semibold" as="div" trim={true}>
                 {t('detail.not-found.title')}
@@ -101,7 +102,7 @@ export function VariantDetail() {
                 {t('detail.not-found.description')}
               </Text>
             </VStack>
-          </Card>
+          </Box>
         </Box>
       </Flex>
     )
@@ -115,7 +116,7 @@ export function VariantDetail() {
           definition in one column with its targeting below. No borderBottom:
           the command lane below already carries a divider, and the table's own row lines are enough —
           a header border here would double-line the filter tabs (and Releases has none). */}
-      <Card flex="none" paddingY={3}>
+      <Box className={toneClassName()} flexShrink={0} paddingY={3}>
         {/* container[3] so the header aligns with the table's row content below (the shared Table
             centers rows at container[3]) instead of spreading edge-to-edge on wide screens. */}
         <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
@@ -159,13 +160,13 @@ export function VariantDetail() {
                     <RelativeTime minimal time={variant._createdAt} useTemporalPhrase />
                   </Text>
                   {description && (
-                    <Box style={{maxWidth: 560}}>
+                    <Box className={descriptionBox}>
                       <Text
+                        className={descriptionText}
                         data-testid="variant-description-display"
                         muted
                         size={2}
                         as="div"
-                        style={{whiteSpace: 'pre-wrap'}}
                       >
                         {description}
                       </Text>
@@ -189,9 +190,9 @@ export function VariantDetail() {
             </VStack>
           </Box>
         </Container>
-      </Card>
+      </Box>
       <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%" overflow="hidden">
-        <Card flex="none" paddingY={2}>
+        <Box className={toneClassName()} flexShrink={0} paddingY={2}>
           <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
             <Box paddingX={2}>
               <Flex alignItems="center" data-testid="variant-documents-heading" gap={2}>
@@ -204,7 +205,7 @@ export function VariantDetail() {
               </Flex>
             </Box>
           </Container>
-        </Card>
+        </Box>
         {variantDocumentsError ? (
           <Box padding={4}>
             <Text muted size={1} as="div" trim={true}>

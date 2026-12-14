@@ -1,10 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Badge} from '@sanity/ui'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex, Box, VStack} from 'ui5'
+import {Badge, Text, Flex, Box, VStack} from 'ui5'
 
+import {badgeToneProps} from '../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../../../releases/__telemetry__/releases.telemetry'
@@ -15,6 +15,7 @@ import {getReleaseIdFromReleaseDocumentId} from '../../../../releases/util/getRe
 import {variantsLocaleNamespace} from '../../../i18n'
 import {getSortedRowBundles, type ReleaseLaneKind} from '../releaseLane'
 import {type VariantDocumentVersion} from '../types'
+import {clipped, releaseBadge} from './VariantDocumentBundleChips.css'
 
 // Only one chip fits comfortably in the fixed-width cell; the rest collapse into a "+N" badge
 // whose hover tooltip lists them, so the row never crops or scrolls horizontally.
@@ -74,18 +75,11 @@ function ReleaseBundleChip({release}: {release: ReleaseDocument}) {
           {/* Constrain to a single line so a long release name truncates with an ellipsis instead
               of wrapping into a tall, heavy two-line filled badge that dominates the row. */}
           <Badge
-            radius={2}
-            style={{
-              maxWidth: '100%',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
+            {...badgeToneProps('primary')}
+            className={releaseBadge}
+            text={displayTitle}
             title={displayTitle}
-            tone="primary"
-          >
-            {displayTitle}
-          </Badge>
+          />
         </IntentLink>
       )}
     </ReleaseTitle>
@@ -96,11 +90,7 @@ function VisibleChip({chip, label}: {chip: ResolvedChip; label: string}) {
   if (chip.kind === 'release' && chip.release) {
     return <ReleaseBundleChip release={chip.release} />
   }
-  return (
-    <Badge radius={2} tone={getChipTone(chip.kind)}>
-      {label}
-    </Badge>
-  )
+  return <Badge {...badgeToneProps(getChipTone(chip.kind))} text={label} />
 }
 
 export function VariantDocumentBundleChips({
@@ -127,9 +117,9 @@ export function VariantDocumentBundleChips({
   const overflow = chips.slice(MAX_VISIBLE_CHIPS)
 
   return (
-    <Flex alignItems="center" gap={2} style={{overflow: 'hidden'}} flexWrap="nowrap">
+    <Flex alignItems="center" className={clipped} gap={2} flexWrap="nowrap">
       {visible.map((chip) => (
-        <Box key={chip.key} style={{overflow: 'hidden'}}>
+        <Box className={clipped} key={chip.key}>
           <VisibleChip chip={chip} label={getLabel(chip)} />
         </Box>
       ))}
@@ -155,9 +145,7 @@ export function VariantDocumentBundleChips({
           placement="bottom-start"
           portal
         >
-          <Badge data-testid="variant-bundle-chips-overflow" radius={2} tone="default">
-            {`+${overflow.length}`}
-          </Badge>
+          <Badge data-testid="variant-bundle-chips-overflow" text={`+${overflow.length}`} />
         </Tooltip>
       )}
     </Flex>

@@ -1,12 +1,11 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {type ReleaseDocument} from '@sanity/client'
 import {defineField, defineType} from '@sanity/types'
-import {Card, PortalProvider} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, useMemo, useRef, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {PerspectiveContext} from 'sanity/_singletons'
-import {Text} from 'ui5'
+import {Box, Text} from 'ui5'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -22,11 +21,13 @@ import {
 
 import {isShown, testHelpers} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {PortalProvider} from '../../../../ui-components/portal/PortalProvider'
 import {
   STATUS_MARKS,
   type StatusMarkName,
   statusMarkGeometry,
 } from '../../../../ui-components/statusMark/statusMarkGeometry'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {type WorkspaceOptions} from '../../../config/types'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
@@ -197,25 +198,37 @@ const REFERRING_DOCUMENTS: ReferringDocuments = {
 const COMPONENTS: DocumentGroupInventoryComponents = {
   DocTitle: ({document}) => <>{document._id === PUBLISHED_ID ? 'Ursula K. Le Guin' : 'Untitled'}</>,
   ReferencePreviewLink: ({value}) => (
-    <Card padding={2} radius={2} data-testid={`reference-${value._id}`}>
+    <Box className={toneClassName()} padding={2} radius={2} data-testid={`reference-${value._id}`}>
       <Text size={1} as="div" trim={true}>
         {value._id}
       </Text>
-    </Card>
+    </Box>
   ),
   VersionsPreviewList: ({documentVersions}) => (
-    <Card padding={3} radius={2} border data-testid="versions-preview-list">
+    <Box
+      className={toneClassName()}
+      padding={3}
+      radius={2}
+      border
+      data-testid="versions-preview-list"
+    >
       <Text size={1} as="div" trim={true}>
         {documentVersions.join(', ')}
       </Text>
-    </Card>
+    </Box>
   ),
   CompareVersionsAction: () => (
-    <Card padding={2} radius={2} border data-testid="compare-versions-action">
+    <Box
+      className={toneClassName()}
+      padding={2}
+      radius={2}
+      border
+      data-testid="compare-versions-action"
+    >
       <Text size={1} as="div" trim={true}>
         Compare versions
       </Text>
-    </Card>
+    </Box>
   ),
 }
 
@@ -295,9 +308,9 @@ afterEach(() => {
 function PanelFrame({children}: {children: React.ReactNode}) {
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
-      <Card border radius={3} style={{width: 'fit-content'}}>
+      <Box className={toneClassName()} border radius={3} style={{width: 'fit-content'}}>
         <Container>{children}</Container>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }
@@ -355,7 +368,12 @@ const CreateVariantHarness: ComponentType<{
   )
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
-      <Card border radius={3} style={{display: 'flex', width, height: 480}}>
+      <Box
+        className={toneClassName()}
+        border
+        radius={3}
+        style={{display: 'flex', width, height: 480}}
+      >
         <Container>
           {perspective ? (
             <PerspectiveContext.Provider value={perspective}>{form}</PerspectiveContext.Provider>
@@ -364,7 +382,7 @@ const CreateVariantHarness: ComponentType<{
           )}
           <Body />
         </Container>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }
@@ -1306,9 +1324,15 @@ function SelectionPanel({
   return (
     // The sets hold variant rows, which carry their marks only with Content Variants on
     <TestWrapper schemaTypes={SCHEMA_TYPES} betaFeatures={VARIANTS_ON}>
-      <Card
-        scheme={scheme}
-        style={{display: 'flex', flexDirection: 'column', width: 300, height: 600}}
+      <Box
+        className={toneClassName()}
+        style={{
+          colorScheme: scheme,
+          display: 'flex',
+          flexDirection: 'column',
+          width: 300,
+          height: 600,
+        }}
         data-testid="selection-panel"
       >
         <Container>
@@ -1317,7 +1341,7 @@ function SelectionPanel({
             <SelectionSets selectionRef={refs.selectionRef} onOpen={onOpen} openId={openId} />
           </Body>
         </Container>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }
@@ -2057,7 +2081,7 @@ describe('Inventory selection', () => {
     const paused: string[] = []
     void render(
       <TestWrapper schemaTypes={SCHEMA_TYPES}>
-        <Card style={{width: 300}}>
+        <Box className={toneClassName()} style={{width: 300}}>
           <DocumentGroupEntry
             variant={IN_SCHEDULED_RELEASE}
             releases={SELECTION_RELEASES}
@@ -2068,7 +2092,7 @@ describe('Inventory selection', () => {
               </button>
             }
           />
-        </Card>
+        </Box>
       </TestWrapper>,
     )
 

@@ -1,7 +1,6 @@
-import {type BadgeTone} from '@sanity/ui'
-
 import {StatusMark} from '../../../../ui-components/statusMark/StatusMark'
 import {type StatusMarkName} from '../../../../ui-components/statusMark/statusMarkGeometry'
+import {type BadgeTone} from '../../../../ui-components/tones/tones'
 
 /**
  * A cell of the shared leading column: a group's status mark (the Published disc, the Draft ring,

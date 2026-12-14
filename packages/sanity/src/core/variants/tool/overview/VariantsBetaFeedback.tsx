@@ -1,16 +1,17 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {FeedbackIcon} from '@sanity/icons/Feedback'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Card} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {Flex, Icon, Text} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {STUDIO_DSN} from '../../../error/sentry/sentryErrorReporter'
 import {StudioFeedbackDialog} from '../../../feedback/components/StudioFeedbackDialog'
 import {useFeedbackTelemetry} from '../../../feedback/hooks/useFeedbackTelemetry'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
+import {linkButton} from './VariantsBetaFeedback.css'
 
 /**
  * The `source` tag on feedback sent from the Variants tool. The version inventory sends
@@ -72,25 +73,25 @@ export function VariantsBetaBanner(props: {onDismiss: () => void; onFeedback: ()
   const {t} = useTranslation(variantsLocaleNamespace)
 
   return (
-    <Card
+    <Box
+      className={toneClassName('suggest')}
       data-testid="variants-beta-banner"
-      flex="none"
+      flexShrink={0}
       marginBottom={3}
       paddingLeft={3}
       paddingRight={1}
       paddingY={1}
       radius={3}
-      tone="suggest"
     >
       <Flex alignItems="center" gap={3}>
         <Icon icon={InfoOutlineIcon} muted size={0} tone="suggest" />
-        <Flex flexGrow={1} paddingY={2} style={{minWidth: 0}}>
+        <Flex flexGrow={1} minWidth="0" paddingY={2}>
           <Text size={1}>
             {t('overview.beta-banner.text')}{' '}
             <button
+              className={linkButton}
               data-testid="variants-beta-banner-feedback"
               onClick={onFeedback}
-              style={LINK_BUTTON_STYLE}
               type="button"
             >
               {t('overview.beta-banner.feedback-link')}
@@ -107,21 +108,9 @@ export function VariantsBetaBanner(props: {onDismiss: () => void; onFeedback: ()
           tooltipProps={{content: t('overview.beta-banner.dismiss')}}
         />
       </Flex>
-    </Card>
+    </Box>
   )
 }
-
-/** A link in the sentence that acts as a button: it opens a dialog, it does not navigate. */
-const LINK_BUTTON_STYLE = {
-  appearance: 'none',
-  background: 'none',
-  border: 0,
-  color: 'inherit',
-  cursor: 'pointer',
-  font: 'inherit',
-  padding: 0,
-  textDecoration: 'underline',
-} as const
 
 /**
  * The header icon that opens the feedback dialog once the banner is dismissed.

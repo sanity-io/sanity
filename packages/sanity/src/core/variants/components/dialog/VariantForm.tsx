@@ -4,7 +4,6 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {type Path} from '@sanity/mutate'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card, TextArea, TextInput} from '@sanity/ui'
 import {randomKey} from '@sanity/util/content'
 import {
   type ChangeEvent,
@@ -17,9 +16,11 @@ import {
   useState,
 } from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex, Box, VStack} from 'ui5'
+import {Text, Flex, Box, TextArea, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
@@ -52,6 +53,7 @@ import {
   getConditionKeyOptions,
   getConditionValueOptions,
 } from './conditionSuggestions'
+import {priorityInput} from './VariantForm.css'
 
 interface ConditionRow {
   id: string
@@ -427,10 +429,10 @@ export function VariantForm(props: {
           : undefined
       }
       data-testid="variant-form-priority"
-      fontSize={2}
       id={priorityId}
       inputMode="decimal"
       onChange={handlePriorityChange}
+      padding={3}
       type="number"
       value={priorityInput}
     />
@@ -449,9 +451,9 @@ export function VariantForm(props: {
           aria-required="true"
           customValidity={titleCustomValidity}
           data-testid="variant-form-title"
-          fontSize={2}
           id={titleId}
           onChange={handleTitleChange}
+          padding={3}
           placeholder={t('dialog.create.variant-title.placeholder')}
           value={typeof value.metadata?.title === 'string' ? value.metadata.title : ''}
         />
@@ -483,7 +485,6 @@ export function VariantForm(props: {
         </Text>
         <TextArea
           data-testid="variant-form-description"
-          fontSize={1}
           id={descriptionId}
           onChange={handleDescriptionChange}
           placeholder={t('dialog.create.description.placeholder')}
@@ -511,7 +512,13 @@ export function VariantForm(props: {
 
       {/* The targeting reads the way the detail page shows it: one Targeting block, each condition
           a sentence ("Audience is members") joined by "and", and the priority as its last line. */}
-      <Card border data-testid="variant-form-targeting" padding={4} radius={3}>
+      <Box
+        border
+        className={toneClassName()}
+        data-testid="variant-form-targeting"
+        padding={4}
+        radius={3}
+      >
         <VStack gap={4}>
           <Text as="h2" size={1} weight="semibold" trim={true}>
             {t('detail.targeting.title')}
@@ -712,7 +719,7 @@ export function VariantForm(props: {
                 {t('dialog.create.priority.label')}
               </Text>
               {/* Wide enough for a negative decimal such as -1000.5 beside the browser's spin buttons */}
-              <Box flexShrink={0} style={{width: 120}}>
+              <Box className={priorityInput} flexShrink={0}>
                 {priorityField}
               </Box>
               <Text
@@ -737,7 +744,7 @@ export function VariantForm(props: {
             )}
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </VStack>
   )
 }
