@@ -482,7 +482,10 @@ describe('VariantDetail', () => {
     })
     expect(consoleError).toHaveBeenCalledWith(error)
     expect(mockNavigate).not.toHaveBeenCalled()
-    expect(screen.getByRole('heading', {level: 1, name: 'Alpha audience'})).toBeInTheDocument()
+    // The confirm dialog is still open, and a modal dialog hides the page behind it
+    expect(
+      screen.getByRole('heading', {level: 1, name: 'Alpha audience', hidden: true}),
+    ).toBeInTheDocument()
 
     consoleError.mockRestore()
   })
