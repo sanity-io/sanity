@@ -19,6 +19,7 @@ import {perspectiveContextValueMock} from '../../src/core/perspective/__mocks__/
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
 import {ActiveWorkspaceMatcherProvider} from '../../src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherProvider'
 import {CopyPasteProvider} from '../../src/core/studio/copyPaste/CopyPasteProvider'
+import {V4ThemeBridge} from '../../src/core/studio/transitional/V4ThemeBridge'
 import {type UpsellData, type UpsellDataResult} from '../../src/core/studio/upsell/types'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {route} from '../../src/router/route'
@@ -125,27 +126,29 @@ export async function createTestProvider({
         <ResourceCacheProvider>
           <ToastProvider>
             <LayerProvider>
-              <WorkspaceProvider workspace={workspace}>
-                <ActiveWorkspaceMatcherProvider
-                  activeWorkspace={activeWorkspace}
-                  setActiveWorkspace={noop}
-                  history={history}
-                >
-                  <ResolvedPanesProvider value={resolvedPanes}>
-                    <CopyPasteProvider>
-                      <ResourceCacheProvider>
-                        <AddonDatasetContext.Provider value={addonDatasetContextValue}>
-                          <PerspectiveContext.Provider value={perspectiveContextValueMock}>
-                            <DocumentLimitUpsellProvider>
-                              <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
-                            </DocumentLimitUpsellProvider>
-                          </PerspectiveContext.Provider>
-                        </AddonDatasetContext.Provider>
-                      </ResourceCacheProvider>
-                    </CopyPasteProvider>
-                  </ResolvedPanesProvider>
-                </ActiveWorkspaceMatcherProvider>
-              </WorkspaceProvider>
+              <V4ThemeBridge scheme="light">
+                <WorkspaceProvider workspace={workspace}>
+                  <ActiveWorkspaceMatcherProvider
+                    activeWorkspace={activeWorkspace}
+                    setActiveWorkspace={noop}
+                    history={history}
+                  >
+                    <ResolvedPanesProvider value={resolvedPanes}>
+                      <CopyPasteProvider>
+                        <ResourceCacheProvider>
+                          <AddonDatasetContext.Provider value={addonDatasetContextValue}>
+                            <PerspectiveContext.Provider value={perspectiveContextValueMock}>
+                              <DocumentLimitUpsellProvider>
+                                <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
+                              </DocumentLimitUpsellProvider>
+                            </PerspectiveContext.Provider>
+                          </AddonDatasetContext.Provider>
+                        </ResourceCacheProvider>
+                      </CopyPasteProvider>
+                    </ResolvedPanesProvider>
+                  </ActiveWorkspaceMatcherProvider>
+                </WorkspaceProvider>
+              </V4ThemeBridge>
             </LayerProvider>
           </ToastProvider>
         </ResourceCacheProvider>

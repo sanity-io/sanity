@@ -20,6 +20,7 @@ import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/Chang
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
+import {V4ThemeBridge} from '../../src/core/studio/transitional/V4ThemeBridge'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {UserColorManagerProvider} from '../../src/core/user-color/provider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
@@ -141,46 +142,48 @@ const TestWrapperContents = (
     <RouterProvider router={router} state={{}} onNavigate={noop}>
       <ToastProvider>
         <LayerProvider>
-          <WorkspaceProvider workspace={mockWorkspace}>
-            {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
-            <ResourceProvider
-              projectId={mockWorkspace.projectId}
-              dataset={mockWorkspace.dataset}
-              requestTagPrefix="studio"
-              fallback={null}
-            >
-              <ResourceCacheProvider>
-                <AssetLimitUpsellProvider>
-                  <CopyPasteProvider>
-                    <ColorSchemeProvider>
-                      <UserColorManagerProvider>
-                        <StyledChangeConnectorRoot
-                          isReviewChangesOpen={false}
-                          onOpenReviewChanges={noop}
-                          onSetFocus={noop}
-                        >
-                          <PerspectiveProvider
-                            selectedPerspectiveName={undefined}
-                            excludedPerspectives={EMPTY_ARRAY}
+          <V4ThemeBridge scheme="light">
+            <WorkspaceProvider workspace={mockWorkspace}>
+              {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
+              <ResourceProvider
+                projectId={mockWorkspace.projectId}
+                dataset={mockWorkspace.dataset}
+                requestTagPrefix="studio"
+                fallback={null}
+              >
+                <ResourceCacheProvider>
+                  <AssetLimitUpsellProvider>
+                    <CopyPasteProvider>
+                      <ColorSchemeProvider>
+                        <UserColorManagerProvider>
+                          <StyledChangeConnectorRoot
+                            isReviewChangesOpen={false}
+                            onOpenReviewChanges={noop}
+                            onSetFocus={noop}
                           >
-                            <PaneLayout height="fill">
-                              <Pane id="test-pane">
-                                <PaneContent>
-                                  <Box tone="default" padding={3}>
-                                    {children}
-                                  </Box>
-                                </PaneContent>
-                              </Pane>
-                            </PaneLayout>
-                          </PerspectiveProvider>
-                        </StyledChangeConnectorRoot>
-                      </UserColorManagerProvider>
-                    </ColorSchemeProvider>
-                  </CopyPasteProvider>
-                </AssetLimitUpsellProvider>
-              </ResourceCacheProvider>
-            </ResourceProvider>
-          </WorkspaceProvider>
+                            <PerspectiveProvider
+                              selectedPerspectiveName={undefined}
+                              excludedPerspectives={EMPTY_ARRAY}
+                            >
+                              <PaneLayout height="fill">
+                                <Pane id="test-pane">
+                                  <PaneContent>
+                                    <Box tone="default" padding={3}>
+                                      {children}
+                                    </Box>
+                                  </PaneContent>
+                                </Pane>
+                              </PaneLayout>
+                            </PerspectiveProvider>
+                          </StyledChangeConnectorRoot>
+                        </UserColorManagerProvider>
+                      </ColorSchemeProvider>
+                    </CopyPasteProvider>
+                  </AssetLimitUpsellProvider>
+                </ResourceCacheProvider>
+              </ResourceProvider>
+            </WorkspaceProvider>
+          </V4ThemeBridge>
         </LayerProvider>
       </ToastProvider>
     </RouterProvider>
