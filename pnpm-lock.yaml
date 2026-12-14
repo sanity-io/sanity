@@ -2745,6 +2745,9 @@ importers:
       '@pandacss/vite':
         specifier: 'catalog:'
         version: 2.6.0(@emnapi/core@1.11.2)(@emnapi/runtime@1.11.3)(vite@8.4.1)
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../@repo/eval-sanity-theme
       '@repo/package.bundle':
         specifier: workspace:*
         version: link:../@repo/package.bundle
