@@ -1,10 +1,9 @@
-import {white} from '@sanity/color'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Box, Flex} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {type UpsellData} from './types'
@@ -13,33 +12,32 @@ import {
   UpsellDescriptionSerializer,
 } from './upsellDescriptionSerializer/UpsellDescriptionSerializer'
 
-/**
- * Absolute positioned button to close the dialog.
- */
-const StyledButton = styled(Button)(({theme}) => {
-  const {space} = getTheme_v2(theme)
-  return `
-      position: absolute;
-      top: ${space[3]}px;
-      right: ${space[3]}px;
-      z-index: 20;
-      background: transparent;
-      border-radius: 9999px;
-      box-shadow: none;
-      color: ${white.hex};
-      --card-fg-color: ${white.hex};
-      :hover {
-        --card-fg-color: ${white.hex};
-      }
-    `
+const styles = stylex.create({
+  // Absolute positioned button to close the dialog, white over the image. It sets the colour
+  // variables the button reads, so the icon is white at rest and on hover
+  closeButton: {
+    '--card-fg-color': primitives['--sanity-palette-white'],
+    '--card-icon-color': primitives['--sanity-palette-white'],
+    'backgroundColor': 'transparent',
+    'borderRadius': 9999,
+    'boxShadow': 'none',
+    'color': primitives['--sanity-palette-white'],
+    'position': 'absolute',
+    'right': primitives['--sanity-space-3'],
+    'top': primitives['--sanity-space-3'],
+    'zIndex': 20,
+  },
+  // The dialog's card isn't positioned, so the close button anchors to this box, which is the
+  // card's top edge
+  content: {
+    position: 'relative',
+  },
+  image: {
+    height: 200,
+    objectFit: 'cover',
+    width: '100%',
+  },
 })
-
-const Image = styled.img`
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  height: 200px;
-`
 
 /** @internal */
 export interface UpsellDialogProps {
@@ -103,22 +101,31 @@ export function UpsellDialog(props: UpsellDialogProps) {
         },
       }}
     >
-      <StyledButton
-        icon={CloseIcon}
-        mode="bleed"
-        tone="default"
-        onClick={onClose}
-        tabIndex={-1}
-        tooltipProps={null}
-      />
-      {data.image && <Image src={data.image.asset.url} alt={data.image.asset.altText ?? ''} />}
-      <Box padding={3} marginTop={data.image ? 2 : 0} paddingTop={data.image ? 0 : 4}>
-        <Flex gap={4} paddingBottom={2} flexDirection="column">
-          <UpsellDescriptionSerializer
-            blocks={data.descriptionText}
-            interpolation={interpolation}
+      <Box xstyle={styles.content}>
+        <Button
+          xstyle={styles.closeButton}
+          icon={CloseIcon}
+          mode="bleed"
+          tone="default"
+          onClick={onClose}
+          tabIndex={-1}
+          tooltipProps={null}
+        />
+        {data.image && (
+          <img
+            src={data.image.asset.url}
+            alt={data.image.asset.altText ?? ''}
+            {...stylex.props(styles.image)}
           />
-        </Flex>
+        )}
+        <Box padding={3} marginTop={data.image ? 2 : 0} paddingTop={data.image ? 0 : 4}>
+          <Flex gap={4} paddingBottom={2} flexDirection="column">
+            <UpsellDescriptionSerializer
+              blocks={data.descriptionText}
+              interpolation={interpolation}
+            />
+          </Flex>
+        </Box>
       </Box>
     </Dialog>
   )

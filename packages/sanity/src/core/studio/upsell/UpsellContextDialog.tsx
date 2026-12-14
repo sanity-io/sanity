@@ -1,7 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {lazy, Suspense, use, useEffect} from 'react'
-import {Box} from 'ui5'
 
+import {Box, useToast} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {type UpsellContextValue} from '../../hooks/useUpsellContext'
