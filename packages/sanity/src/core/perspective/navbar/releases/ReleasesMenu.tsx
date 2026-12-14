@@ -6,7 +6,7 @@ import {Button, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
-import {Box, Flex, Icon} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -253,9 +253,7 @@ export function ReleasesMenu({
   // Each dimension keeps one mark on its row and on its full list's back row, so the two read as
   // one place: the variant mark, and the calendar the release links in the footer use
   const variantMark = <VariantMark size="row" />
-  const releaseMark = (
-    <Icon icon={CalendarIcon} size={1} style={{color: 'var(--card-muted-fg-color)'}} />
-  )
+  const releaseMark = CalendarIcon
   // With variants, the first view shows Published and Drafts and puts the releases behind their
   // row; a search lists every match
   const listSection: 'all' | 'system' | 'releases' = !variantsEnabled
