@@ -1,8 +1,6 @@
-/* oxlint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
-import {Card, Inline} from '@sanity/ui'
-import {Heading, VStack, Flex} from 'ui5'
-
 import {Button} from '../../../ui-components/button/Button'
+/* oxlint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
+import {Card, Flex, Heading, Inline, VStack} from '../../../ui-kit'
 
 export function NotFoundScreen(props: {onNavigateToDefaultWorkspace: () => void}) {
   return (

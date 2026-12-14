@@ -1,10 +1,16 @@
-/* oxlint-disable no-restricted-imports */
-import {Badge} from '@sanity/ui'
-import {MenuItem as UIMenuItem, type MenuItemProps as UIMenuItemProps} from '@sanity/ui/menu'
 import {type ElementType, type ReactNode, useMemo} from 'react'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
+import {
+  Badge,
+  Box,
+  Flex,
+  Icon,
+  type IconProps,
+  MenuItem as UIMenuItem,
+  type MenuItemProps as UIMenuItemProps,
+  Text,
+} from '../../ui-kit'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 import {previewWrapper, subtitleText} from './MenuItem.css'
 

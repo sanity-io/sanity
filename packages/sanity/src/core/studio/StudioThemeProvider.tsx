@@ -1,10 +1,15 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
+import {
+  LayerProvider as LegacyLayerProvider,
+  ThemeProvider as LegacyThemeProvider,
+} from '@sanity/ui'
 import {type RootTheme} from '@sanity/ui/theme'
 import {type ReactNode} from 'react'
 import {ColorSchemeSetValueContext, ColorSchemeValueContext} from 'sanity/_singletons'
 
+import {KitProvider, LayerProvider, PortalProvider} from '../../ui-kit'
 import {getDefaultTheme, type StudioTheme} from '../theme'
 import {useActiveWorkspace} from './activeWorkspaceMatcher/useActiveWorkspace'
+import {useColorSchemeValue} from './colorScheme'
 
 interface StudioThemeProviderProps {
   children: ReactNode
@@ -31,6 +36,24 @@ function getThemeValues(theme: StudioTheme): RootTheme {
   }
 }
 
+/**
+ * The Studio UI kit's root: its scheme (`data-scheme`), layers and portals. It sits inside the
+ * `@sanity/ui` v4 provider, which keeps serving the trees that are not ported to the kit yet.
+ */
+function KitRoot({children, scheme}: {children: ReactNode; scheme: 'light' | 'dark'}) {
+  return (
+    <KitProvider scheme={scheme}>
+      <LayerProvider>
+        <PortalProvider>{children}</PortalProvider>
+      </LayerProvider>
+    </KitProvider>
+  )
+}
+
+function ResolvedKitRoot({children}: {children: ReactNode}) {
+  return <KitRoot scheme={useColorSchemeValue()}>{children}</KitRoot>
+}
+
 /** @internal */
 export function StudioThemeProvider({children}: StudioThemeProviderProps) {
   const theme = useActiveWorkspace().activeWorkspace.theme
@@ -40,17 +63,21 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
     return (
       <ColorSchemeSetValueContext.Provider value={false}>
         <ColorSchemeValueContext.Provider value={scheme}>
-          <ThemeProvider scheme={scheme} theme={getThemeValues(theme)}>
-            <LayerProvider>{children}</LayerProvider>
-          </ThemeProvider>
+          <LegacyThemeProvider scheme={scheme} theme={getThemeValues(theme)}>
+            <LegacyLayerProvider>
+              <KitRoot scheme={scheme}>{children}</KitRoot>
+            </LegacyLayerProvider>
+          </LegacyThemeProvider>
         </ColorSchemeValueContext.Provider>
       </ColorSchemeSetValueContext.Provider>
     )
   }
 
   return (
-    <ThemeProvider theme={getThemeValues(theme)}>
-      <LayerProvider>{children}</LayerProvider>
-    </ThemeProvider>
+    <LegacyThemeProvider theme={getThemeValues(theme)}>
+      <LegacyLayerProvider>
+        <ResolvedKitRoot>{children}</ResolvedKitRoot>
+      </LegacyLayerProvider>
+    </LegacyThemeProvider>
   )
 }

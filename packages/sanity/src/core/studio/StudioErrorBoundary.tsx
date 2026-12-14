@@ -1,8 +1,8 @@
-import {type ErrorBoundaryProps} from '@sanity/ui'
 import {type ReactNode, useCallback, useState} from 'react'
 import {useHotModuleReload} from 'use-hot-module-reload'
 
 import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
+import {type ErrorBoundaryProps} from '../../ui-kit'
 import {SchemaError} from '../config/SchemaError'
 import {errorReporter} from '../error/errorReporter'
 import {isImportError} from '../error/isImportError'

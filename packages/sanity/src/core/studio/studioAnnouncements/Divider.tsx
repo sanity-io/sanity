@@ -1,16 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
-const Hr = styled.hr<{$show: boolean}>`
-  height: 1px;
-  background: var(--card-border-color);
-  width: 100%;
-  opacity: ${({$show}) => ($show ? 1 : 0)};
-  transition: opacity 0.3s ease;
-  margin: 0;
-  border: none;
-`
+import {Box} from '../../../ui-kit'
+import {hr} from './Divider.css'
 
 interface DividerProps {
   parentRef: React.RefObject<HTMLDivElement | null>
@@ -55,7 +46,7 @@ export function Divider({parentRef}: DividerProps): React.JSX.Element {
   return (
     <Box paddingBottom={4}>
       <Box paddingY={3} paddingX={3}>
-        <Hr ref={itemRef} $show={show} />
+        <hr ref={itemRef} className={hr} data-show={show ? '' : undefined} />
       </Box>
     </Box>
   )

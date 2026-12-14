@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import {useState} from 'react'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Card, Flex} from '../../../ui-kit'
 import {Button} from '../../button/Button'
 import {ConfirmPopover, type ConfirmPopoverProps} from '../ConfirmPopover'
 

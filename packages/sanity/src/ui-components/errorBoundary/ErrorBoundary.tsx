@@ -1,10 +1,10 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  ErrorBoundary as UIErrorBoundary,
-  type ErrorBoundaryProps as UIErrorBoundaryProps,
-} from '@sanity/ui'
 import {useCallback, use} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
+
+import {
+  ErrorBoundary as UIErrorBoundary,
+  type ErrorBoundaryProps as UIErrorBoundaryProps,
+} from '../../ui-kit'
 
 export type ErrorBoundaryProps = UIErrorBoundaryProps
 

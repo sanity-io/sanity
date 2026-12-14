@@ -1,12 +1,17 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Badge, Card} from '@sanity/ui'
-import {type ThemeColorStateToneKey} from '@sanity/ui/theme'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Icon} from 'ui5'
+import {type ComponentProps} from 'react'
 
+import {Badge, Card, Flex, Icon, Text} from '../../../ui-kit'
 import {ToneIcon} from '../ToneIcon'
 
-const TONES: ThemeColorStateToneKey[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES: ComponentProps<typeof ToneIcon>['tone'][] = [
+  'default',
+  'primary',
+  'positive',
+  'caution',
+  'critical',
+]
 
 /**
  * The studio's `ui-components` ToneIcon, which colors an icon via the

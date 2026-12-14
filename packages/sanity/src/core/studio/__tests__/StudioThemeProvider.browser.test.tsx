@@ -1,10 +1,10 @@
-/* oxlint-disable no-deprecated -- the legacy theme is deprecated, and these tests keep it working as on v6 */
-import {Card, Text} from '@sanity/ui'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 
 import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+/* oxlint-disable no-deprecated -- the legacy theme is deprecated, and these tests keep it working as on v6 */
+import {Card, Text} from '../../../ui-kit'
 import {type WorkspaceSummary} from '../../config/types'
 import {buildLegacyTheme} from '../../theme/_legacy/theme'
 import {type StudioTheme} from '../../theme/types'
@@ -42,7 +42,9 @@ async function renderStudioTheme(theme: StudioTheme, userScheme: 'light' | 'dark
           <StudioThemeProvider>
             <GlobalStyle />
             <Card data-testid="card" padding={3}>
-              <Text>Legacy theme</Text>
+              <Text as="div" trim>
+                Legacy theme
+              </Text>
               <span data-testid="light-dark" style={{color: 'light-dark(red, blue)'}} />
             </Card>
             <SchemeProbe />

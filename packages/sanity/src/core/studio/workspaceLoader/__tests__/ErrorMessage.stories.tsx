@@ -1,6 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 
+import {Card} from '../../../../ui-kit'
 import {ErrorMessage, type ErrorMessageProps} from '../ErrorMessage'
 
 const PATH: ErrorMessageProps['path'] = [

@@ -1,7 +1,6 @@
-import {type ThemeColorStateToneKey} from '@sanity/ui/theme'
 import {type CSSProperties} from 'react'
 
-type Tone = ThemeColorStateToneKey
+type Tone = 'default' | 'primary' | 'positive' | 'caution' | 'critical'
 
 export const ToneIcon = ({
   tone,

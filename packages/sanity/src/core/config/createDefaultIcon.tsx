@@ -1,7 +1,8 @@
 import {COLOR_HUES, hues} from '@sanity/color'
 import {darken, hasBadContrast, lighten, readableColor} from 'color2k'
 import {useState} from 'react'
-import {useTheme} from 'styled-components'
+
+import {useKitTheme} from '../../ui-kit'
 
 function pseudoRandomNumber(seed: string) {
   const hashCode = seed
@@ -13,13 +14,10 @@ function pseudoRandomNumber(seed: string) {
 const possibleTints = ['300', '400', '500', '600', '700'] as const
 
 function DefaultIcon({title, subtitle}: {title: string; subtitle: string}): React.JSX.Element {
-  const theme = useTheme()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fontFamily = theme.sanity.fonts.text.family
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fontWeight = theme.sanity.fonts.text.weights.medium
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fontSize = `${theme.sanity.fonts.text.sizes[1].fontSize}px`
+  const {font} = useKitTheme()
+  const fontFamily = font.family.sans
+  const fontWeight = font.text.weights.medium
+  const fontSize = `${font.text.sizes[1].fontSize}px`
 
   const [rng1] = useState(() => pseudoRandomNumber(`${title} ${subtitle}`))
 

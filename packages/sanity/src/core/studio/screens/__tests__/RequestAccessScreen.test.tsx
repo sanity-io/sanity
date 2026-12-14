@@ -6,6 +6,7 @@ import {userEvent} from '@testing-library/user-event'
 import {Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitProvider} from '../../../../ui-kit'
 import {RequestAccessScreen} from '../RequestAccessScreen'
 
 vi.mock('../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
@@ -28,7 +29,6 @@ function makeClient(projectId: string, stateResponse: unknown = {state: 'eligibl
   return client as unknown as SanityClient
 }
 
-const theme = buildTheme()
 const currentUser = {
   name: 'Test User',
   email: 'test@example.com',
@@ -44,8 +44,11 @@ async function renderScreen() {
   // oxlint-disable-next-line testing-library/no-unnecessary-act -- see doc comment
   await act(async () => {
     render(
-      <ThemeProvider theme={theme}>
-        <RequestAccessScreen />
+      // `RequestAccessForm` of `@sanity/access-ui` renders `@sanity/ui` v4 components
+      <ThemeProvider theme={buildTheme()}>
+        <KitProvider>
+          <RequestAccessScreen />
+        </KitProvider>
       </ThemeProvider>,
     )
   })
