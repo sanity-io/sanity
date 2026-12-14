@@ -45,7 +45,7 @@ export function sanityStylex({entry}: SanityStylexOptions = {}) {
   }
   const plugin = createVitePlugin((_options: undefined, meta) => {
     const raw = unpluginFactory(
-      {...sharedStylexOptions, dev: true, runtimeInjection: true, devMode: 'off'},
+      {...sharedStylexOptions, dev: false, runtimeInjection: true, devMode: 'off'},
       meta,
     )
     const {transform, ...rest} = raw
