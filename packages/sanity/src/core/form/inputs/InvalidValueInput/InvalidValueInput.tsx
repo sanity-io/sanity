@@ -1,9 +1,13 @@
-import {Card} from '@sanity/ui'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import isPlainObject from 'lodash-es/isPlainObject.js'
 import {useCallback, useImperativeHandle, useMemo, type RefAttributes} from 'react'
-import {Code, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
 import {isDev} from '../../../environment'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
@@ -13,6 +17,26 @@ import {set, unset} from '../../patch/patch'
 import {PatchEvent} from '../../patch/PatchEvent'
 import {converters as CONVERTERS, type ValueConverter} from './converters'
 import {UntypedValueInput} from './UntypedValueInput'
+
+const styles = stylex.create({
+  codeBlock: {
+    minWidth: 0,
+  },
+  suffix: {
+    display: 'flex',
+    flexDirection: 'column',
+    padding: primitives['--sanity-space-2'],
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  currentType: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-2'],
+    marginTop: primitives['--sanity-space-2'],
+  },
+})
 
 interface Converter extends ValueConverter {
   from: string
@@ -78,18 +102,25 @@ export function InvalidValueInput(props: InvalidValueProps & RefAttributes<{focu
   }
 
   const suffix = (
-    <Flex padding={2} flexDirection="column">
+    <div {...stylex.props(styles.suffix)}>
       <Button
         onClick={handleClearClick}
         tone="critical"
         text={t('inputs.invalid-value.reset-button.text')}
       />
-    </Flex>
+    </div>
   )
 
   return (
     <Alert status="error" suffix={suffix} title={t('inputs.invalid-value.title')}>
-      <Text as="p" muted size={1} trim={true} tone="critical">
+      <Text
+        as="p"
+        type="supporting"
+        color="inherit"
+        display="block"
+        hasCapsize
+        xstyle={styles.muted}
+      >
         {t('inputs.invalid-value.description')}
       </Text>
 
@@ -101,7 +132,14 @@ export function InvalidValueInput(props: InvalidValueProps & RefAttributes<{focu
       >
         <VStack gap={3}>
           {validTypes.length === 1 && (
-            <Text as="p" muted size={1} trim={true} tone="critical">
+            <Text
+              as="p"
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.muted}
+            >
               <Translate
                 t={t}
                 i18nKey="inputs.invalid-value.details.description"
@@ -113,13 +151,27 @@ export function InvalidValueInput(props: InvalidValueProps & RefAttributes<{focu
           )}
 
           {validTypes.length === 1 && (
-            <Text as="p" muted size={1} trim={true} tone="critical">
+            <Text
+              as="p"
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.muted}
+            >
               {t('inputs.invalid-value.details.possible-reason')}
             </Text>
           )}
 
           {validTypes.length !== 1 && (
-            <Text as="p" muted size={1} trim={true} tone="critical">
+            <Text
+              as="p"
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.muted}
+            >
               {t('inputs.invalid-value.details.multi-type-description')}
             </Text>
           )}
@@ -127,15 +179,17 @@ export function InvalidValueInput(props: InvalidValueProps & RefAttributes<{focu
           {validTypes.length !== 1 && (
             <VStack as="ul" gap={2}>
               {validTypes.map((validType) => (
-                <Text key={validType} as="li" trim={true} tone="critical">
-                  <code>{validType}</code>
-                </Text>
+                <li key={validType}>
+                  <Text type="body" color="inherit" display="block" hasCapsize>
+                    <code>{validType}</code>
+                  </Text>
+                </li>
               ))}
             </VStack>
           )}
 
-          <Flex marginTop={2} gap={2} flexDirection="column">
-            <Text size={1} weight="medium" as="div" trim={true} tone="critical">
+          <div {...stylex.props(styles.currentType)}>
+            <Text type="label" color="inherit" display="block" hasCapsize>
               <Translate
                 t={t}
                 i18nKey="inputs.invalid-value.current-type"
@@ -145,12 +199,16 @@ export function InvalidValueInput(props: InvalidValueProps & RefAttributes<{focu
               />
             </Text>
 
-            <Card border padding={2} radius={2} tone="inherit">
-              <Code language="json" size={1} trim>
-                {JSON.stringify(value, null, 2)}
-              </Code>
-            </Card>
-          </Flex>
+            <CodeBlock
+              code={JSON.stringify(value, null, 2)}
+              language="json"
+              size="sm"
+              hasCopyButton={false}
+              hasLanguageLabel={false}
+              xstyle={styles.codeBlock}
+              width="100%"
+            />
+          </div>
 
           {converters.length > 0 && (
             <VStack gap={1}>

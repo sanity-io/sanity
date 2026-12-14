@@ -1,45 +1,77 @@
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type StringDiffSegment} from '@sanity/diff'
-import {type BadgeTone, type ButtonTone} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type PropsWithChildren} from 'react'
-import {styled} from 'styled-components'
 
 import {RELEASE_TYPES_TONES} from '../../../../../releases/util/const'
 import {getReleaseTone} from '../../../../../releases/util/getReleaseTone'
 import {type ProvenanceDiffAnnotation} from '../../../../store/types/diff'
 
-interface StyledSegmentProps {
-  $tone?: ButtonTone
-}
+type SegmentTone =
+  | 'default'
+  | 'neutral'
+  | 'primary'
+  | 'positive'
+  | 'caution'
+  | 'critical'
+  | 'suggest'
 
-export const Segment = styled.span<StyledSegmentProps>`
-  ${({theme, $tone}) => {
-    if (typeof $tone === 'undefined') {
-      return undefined
-    }
-
-    const {color} = getTheme_v2(theme)
-
-    return {
-      backgroundColor: color.button.bleed[$tone]?.pressed?.bg,
-      color: color.button.bleed[$tone]?.pressed?.fg,
-      textDecoration: 'none',
-    }
-  }}
-`
+const styles = stylex.create({
+  segment: {
+    textDecoration: 'none',
+  },
+  deleted: {
+    '::before': {
+      content: 'attr(data-text)',
+      textDecoration: 'line-through',
+    },
+    'opacity': 0.5,
+    'textDecoration': 'line-through',
+  },
+  inserted: {
+    textDecoration: 'none',
+  },
+  default: {
+    backgroundColor: semantic['--sanity-color-bleed-default-pressed-bg'],
+    color: semantic['--sanity-color-bleed-default-pressed-fg'],
+  },
+  neutral: {
+    backgroundColor: semantic['--sanity-color-bleed-default-pressed-bg'],
+    color: semantic['--sanity-color-bleed-default-pressed-fg'],
+  },
+  primary: {
+    backgroundColor: semantic['--sanity-color-bleed-primary-pressed-bg'],
+    color: semantic['--sanity-color-bleed-primary-pressed-fg'],
+  },
+  positive: {
+    backgroundColor: semantic['--sanity-color-bleed-positive-pressed-bg'],
+    color: semantic['--sanity-color-bleed-positive-pressed-fg'],
+  },
+  caution: {
+    backgroundColor: semantic['--sanity-color-bleed-caution-pressed-bg'],
+    color: semantic['--sanity-color-bleed-caution-pressed-fg'],
+  },
+  critical: {
+    backgroundColor: semantic['--sanity-color-bleed-critical-pressed-bg'],
+    color: semantic['--sanity-color-bleed-critical-pressed-fg'],
+  },
+  suggest: {
+    backgroundColor: semantic['--sanity-color-bleed-suggest-pressed-bg'],
+    color: semantic['--sanity-color-bleed-suggest-pressed-fg'],
+  },
+})
 
 interface SegmentProps {
   segment: StringDiffSegment<ProvenanceDiffAnnotation>
 }
 
 export const DeletedSegment: ComponentType<SegmentProps> = ({segment}) => (
-  <Segment
-    as="del"
+  <del
+    {...stylex.props(styles.segment, styles.critical, styles.deleted)}
     data-text={segment.text}
     contentEditable={false}
     aria-hidden
     inert
-    $tone="critical"
   />
 )
 
@@ -47,14 +79,16 @@ export const InsertedSegment: ComponentType<PropsWithChildren<SegmentProps>> = (
   children,
   segment,
 }) => {
+  const tone = segmentTone(segment)
+
   return (
-    <Segment as="ins" $tone={segmentTone(segment)}>
-      {children}
-    </Segment>
+    <ins {...stylex.props(styles.segment, styles.inserted, tone && styles[tone])}>{children}</ins>
   )
 }
 
-function segmentTone(segment: StringDiffSegment<ProvenanceDiffAnnotation>): BadgeTone | undefined {
+function segmentTone(
+  segment: StringDiffSegment<ProvenanceDiffAnnotation>,
+): SegmentTone | undefined {
   if (
     segment.action !== 'unchanged' &&
     typeof segment.annotation.provenance.bundle !== 'undefined'

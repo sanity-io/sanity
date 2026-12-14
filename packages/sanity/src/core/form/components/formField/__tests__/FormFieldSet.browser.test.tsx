@@ -61,9 +61,8 @@ function intersects(a: DOMRect, b: DOMRect): boolean {
 function legendRows() {
   return Array.from(document.querySelectorAll('legend button')).map((button) => {
     const glyph = button.querySelector('path')?.getBoundingClientRect()
-    const label = Array.from(button.querySelectorAll('[data-ui="Text"]')).find(
-      (element) => !element.querySelector('svg'),
-    )
+    // The label follows the box that holds the chevron
+    const label = button.lastElementChild
     return {
       label: label?.textContent ?? '',
       glyph,

@@ -1,26 +1,38 @@
+import {components, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {isKeySegment} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import last from 'lodash-es/last.js'
 import {type FocusEvent, Fragment, memo, useCallback, useMemo, useRef} from 'react'
-import {styled} from 'styled-components'
-import {VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {EMPTY_ARRAY} from '../../../util/empty'
+import {ColumnsGrid} from '../../components/layout/ColumnsGrid'
 import {FormRow} from '../../components/layout/FormRow'
-import {getGridTemplateColumns} from '../../components/layout/getGridTemplateColumns'
 import {ObjectInputMembers} from '../../members/object/ObjectInputMembers'
 import {useRenderMembers} from '../../members/object/useRenderMembers'
 import {type ObjectInputProps} from '../../types/inputProps'
 import {FieldGroupTabs} from './fieldGroups/FieldGroupTabs'
-import {AlignedBottomGrid, FieldGroupTabsWrapper} from './ObjectInput.styled'
 import {UnknownFields} from './UnknownFields'
 
-const RootStack = styled(VStack)`
-  /* Disable focus ring for the object block. We instead highlight the left border on the fieldset
-  for level > 0 to signal that you have focused on the object */
-  &:focus {
-    outline: none;
-  }
-`
+const styles = stylex.create({
+  // Disable focus ring for the object block. We instead highlight the left border on the fieldset
+  // for level > 0 to signal that you have focused on the object
+  rootStack: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: components['--sanity-field-gap'],
+    outline: 'none',
+  },
+  // The negative margins here removes the extra space between the tabs and the fields when inside
+  // of a grid
+  fieldGroupTabs: {
+    marginBottom: 0,
+    paddingBottom: primitives['--sanity-space-4'],
+  },
+  fieldGroupTabsNested: {
+    marginBottom: `calc(${primitives['--sanity-space-5']} * -1)`,
+  },
+})
 
 /**
  * @hidden
@@ -129,14 +141,17 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
   }
 
   return (
-    <RootStack
-      gap={6}
+    <div
+      {...stylex.props(styles.rootStack)}
       tabIndex={isFocusable ? 0 : undefined}
       onFocus={handleFocus}
       ref={wrapperRef}
     >
       {groups.length > 0 ? (
-        <FieldGroupTabsWrapper $level={level} data-testid="field-groups">
+        <StudioCard
+          data-testid="field-groups"
+          xstyle={[styles.fieldGroupTabs, level !== 0 && styles.fieldGroupTabsNested]}
+        >
           <FieldGroupTabs
             path={path}
             groups={groups}
@@ -145,7 +160,7 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
             // autofocus is taken care of either by focusPath or focusFirstDescendant in the parent component
             shouldAutoFocus={false}
           />
-        </FieldGroupTabsWrapper>
+        </StudioCard>
       ) : null}
 
       <Fragment
@@ -154,18 +169,14 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
         key={selectedGroup?.name}
       >
         {columns ? (
-          <AlignedBottomGrid
-            gridTemplateColumns={getGridTemplateColumns(columns)}
-            gap={4}
-            marginTop={1}
-          >
+          <ColumnsGrid columns={columns} align="end" gap={4} marginTop={1}>
             {renderObjectMembers()}
-          </AlignedBottomGrid>
+          </ColumnsGrid>
         ) : (
           renderObjectMembers()
         )}
       </Fragment>
       {renderedUnknownFields}
-    </RootStack>
+    </div>
   )
 })

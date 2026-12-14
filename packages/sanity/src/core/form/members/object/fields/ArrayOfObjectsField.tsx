@@ -5,7 +5,6 @@ import {
   type Path,
   type SchemaType,
 } from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import noop from 'lodash-es/noop.js'
 import {
   type FocusEvent,
@@ -18,6 +17,7 @@ import {
 } from 'react'
 import {tap} from 'rxjs/operators'
 
+import {useStudioToast} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useResolveInitialValueForType} from '../../../../store/document/useResolveInitialValueForType'
 import {useDidUpdate} from '../../../hooks/useDidUpdate'
@@ -177,7 +177,7 @@ export function ArrayOfObjectsField(props: {
   )
   const resolveInitialValue = useResolveInitialValueForType()
 
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation()
 
   const handleCollapse = useCallback(() => {

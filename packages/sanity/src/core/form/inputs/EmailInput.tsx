@@ -1,6 +1,5 @@
-import {TextInput} from '@sanity/ui'
-
 import {type StringInputProps} from '../types/inputProps'
+import {NativeTextField} from './common/nativeControls'
 
 /**
  *
@@ -16,6 +15,11 @@ export type EmailInputProps = StringInputProps
 export function EmailInput(props: EmailInputProps) {
   const {validationError, elementProps} = props
   return (
-    <TextInput {...elementProps} type="email" inputMode="email" customValidity={validationError} />
+    <NativeTextField
+      {...elementProps}
+      type="email"
+      inputMode="email"
+      customValidity={validationError}
+    />
   )
 }

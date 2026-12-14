@@ -1,6 +1,5 @@
-import {TextInput} from '@sanity/ui'
-
 import {type StringInputProps} from '../types/inputProps'
+import {NativeTextField} from './common/nativeControls'
 
 /**
  *
@@ -17,7 +16,7 @@ export function TelephoneInput(props: TelephoneInputProps) {
   const {schemaType, validationError, value, elementProps} = props
 
   return (
-    <TextInput
+    <NativeTextField
       type="tel"
       inputMode="tel"
       customValidity={validationError}

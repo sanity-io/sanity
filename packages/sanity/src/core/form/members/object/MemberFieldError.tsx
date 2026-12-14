@@ -1,5 +1,4 @@
 import {useCallback} from 'react'
-import {Box} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {InvalidValueInput} from '../../inputs/InvalidValueInput/InvalidValueInput'
@@ -45,5 +44,5 @@ export function MemberFieldError(props: {member: FieldError}) {
   if (member.error.type === 'MIXED_ARRAY') {
     return <MixedArrayAlert onChange={handleChange} error={member.error} path={member.path} />
   }
-  return <Box>{t('member-field-error.unexpected-error', {error: props.member.error.type})}</Box>
+  return <div>{t('member-field-error.unexpected-error', {error: props.member.error.type})}</div>
 }

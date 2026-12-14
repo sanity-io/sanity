@@ -1,13 +1,54 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
-import {Badge} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo, type ReactNode} from 'react'
-import {Text, Box, Flex, VStack, type TextProps} from 'ui5'
 
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {createDescriptionId} from '../../members/common/createDescriptionId'
-import {labelSuffix} from './FormFieldHeaderText.css'
 import {FormFieldValidationStatus} from './FormFieldValidationStatus'
+
+const styles = stylex.create({
+  titleRow: {
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+  label: {
+    display: 'flex',
+    minWidth: 0,
+  },
+  untitled: {
+    color: semantic['--sanity-color-surface-default-muted-fg'],
+  },
+  suffix: {
+    marginLeft: primitives['--sanity-space-2'],
+  },
+  // Prevent the block size of appended elements (such as the deprecated field badge) affecting
+  // the intrinsic block size of the label, while still allowing the inline size (width) to
+  // expand naturally to fit its content.
+  labelSuffix: {
+    height: 0,
+    overflow: 'visible',
+  },
+  toneDefault: {color: semantic['--sanity-color-surface-default-fg']},
+  tonePrimary: {color: semantic['--sanity-color-badge-primary-fg']},
+  tonePositive: {color: semantic['--sanity-color-badge-positive-fg']},
+  toneCaution: {color: semantic['--sanity-color-badge-caution-fg']},
+  toneCritical: {color: semantic['--sanity-color-badge-critical-fg']},
+  toneSuggest: {color: semantic['--sanity-color-badge-suggest-fg']},
+})
+
+const TONE_STYLES = {
+  default: styles.toneDefault,
+  primary: styles.tonePrimary,
+  positive: styles.tonePositive,
+  caution: styles.toneCaution,
+  critical: styles.toneCritical,
+  suggest: styles.toneSuggest,
+} as const
 
 /** @internal */
 export interface FormFieldHeaderTextProps {
@@ -28,7 +69,7 @@ export interface FormFieldHeaderTextProps {
    * Additional content to be rendered alongside the title
    */
   suffix?: ReactNode
-  tone?: TextProps['tone']
+  tone?: 'default' | 'primary' | 'positive' | 'caution' | 'critical' | 'suggest'
   /**
    * The CSS anchor name of the title row, so the start gutter can line a mark up with it.
    */
@@ -56,52 +97,58 @@ export const FormFieldHeaderText = memo(function FormFieldHeaderText(
   const {t} = useTranslation()
   const hasValidations = validation.length > 0
 
+  const toneStyle = tone ? TONE_STYLES[tone] : undefined
+
   return (
     <VStack gap={3}>
-      <Flex
-        alignItems="center"
-        paddingY={1}
+      <HStack
+        align="center"
+        xstyle={styles.titleRow}
         style={labelAnchorName ? {anchorName: labelAnchorName} : undefined}
       >
-        <Flex alignItems="center">
-          <Text as="label" htmlFor={inputId} weight="medium" size={1} trim={true} tone={tone}>
-            {title || (
-              <span style={{color: 'var(--card-muted-fg-color)'}}>
-                {t('form.field.untitled-field-label')}
-              </span>
-            )}
-          </Text>
-        </Flex>
+        <HStack align="center">
+          <label htmlFor={inputId} {...stylex.props(styles.label)}>
+            <Text type="label" display="block" hasCapsize xstyle={toneStyle}>
+              {title || (
+                <span {...stylex.props(styles.untitled)}>
+                  {t('form.field.untitled-field-label')}
+                </span>
+              )}
+            </Text>
+          </label>
+        </HStack>
 
         {suffix && (
-          <Box marginLeft={2} data-testid="form-field-suffix">
+          <div {...stylex.props(styles.suffix)} data-testid="form-field-suffix">
             {suffix}
-          </Box>
+          </div>
         )}
 
         {(deprecated || hasValidations) && (
-          <Flex alignItems="center" className={labelSuffix}>
+          <HStack align="center" xstyle={styles.labelSuffix}>
             {deprecated && (
-              <Box marginLeft={2}>
-                <Badge data-testid={`deprecated-badge-${title}`} tone="caution">
-                  {t('form.field.deprecated-label')}
-                </Badge>
-              </Box>
+              <div {...stylex.props(styles.suffix)}>
+                <Badge
+                  data-testid={`deprecated-badge-${title}`}
+                  variant="warning"
+                  label={t('form.field.deprecated-label')}
+                />
+              </div>
             )}
 
             {hasValidations && (
-              <Box marginLeft={2}>
+              <div {...stylex.props(styles.suffix)}>
                 <FormFieldValidationStatus
                   data-testid={`input-validation-icon-error`}
                   fontSize={1}
                   placement="top"
                   validation={validation}
                 />
-              </Box>
+              </div>
             )}
-          </Flex>
+          </HStack>
         )}
-      </Flex>
+      </HStack>
 
       {deprecated && (
         <TextWithTone data-testid={`deprecated-message-${title}`} tone="caution" size={1}>
@@ -111,12 +158,11 @@ export const FormFieldHeaderText = memo(function FormFieldHeaderText(
 
       {description && (
         <Text
-          muted
-          size={1}
+          type="supporting"
           id={createDescriptionId(inputId, description)}
-          as="div"
-          trim={true}
-          tone={tone}
+          display="block"
+          hasCapsize
+          xstyle={toneStyle}
         >
           {description}
         </Text>

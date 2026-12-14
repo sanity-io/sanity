@@ -951,5 +951,5 @@ function suspenseWarnings(warn: Mock) {
 }
 
 function removeClasses(html: string) {
-  return html.replace(/\s+class=".*?"|\s+data-testid="string-input"/g, '')
+  return html.replace(/\s+class=".*?"|\s+data-style-src=".*?"|\s+data-testid="string-input"/g, '')
 }

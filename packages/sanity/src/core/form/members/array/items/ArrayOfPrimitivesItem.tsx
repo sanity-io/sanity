@@ -1,5 +1,5 @@
+import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {isBooleanSchemaType, isNumberSchemaType, type SchemaType} from '@sanity/types'
-import {rem, Skeleton} from '@sanity/ui'
 import {type ChangeEvent, type FocusEvent, useCallback, useMemo, useRef, useState} from 'react'
 
 import {type FIXME} from '../../../../FIXME'
@@ -261,7 +261,9 @@ const PRIMITIVE_ITEM_COMPONENTS: readonly FormNodeComponentKey[] = ['item', 'inp
 
 function PrimitiveItemBestEffortFallback() {
   return (
-    <Skeleton data-testid="custom-item-fallback" radius={1} animated style={{height: rem(35)}} />
+    <div data-testid="custom-item-fallback">
+      <Skeleton radius={1} height="2.1875rem" />
+    </div>
   )
 }
 

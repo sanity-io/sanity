@@ -1,8 +1,7 @@
-import {BoundaryElementProvider, type ResponsiveWidthProps} from '@sanity/ui'
 import {type DragEvent, type ReactNode, useRef, useState} from 'react'
-import {Box} from 'ui5'
 
-import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {Dialog, type DialogProps as UIDialogProps} from '../../../ui-components/dialog/Dialog'
+import {BoundaryElementProvider} from '../../astryx'
 import {PopoverDialog} from '../../components/popoverDialog/PopoverDialog'
 import {PresenceOverlay} from '../../presence/overlay/PresenceOverlay'
 import {VirtualizerScrollInstanceProvider} from '../inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
@@ -12,7 +11,7 @@ const PRESENCE_MARGINS: [number, number, number, number] = [0, 0, 1, 0]
 interface SharedProps {
   children?: ReactNode
   header: string
-  width: ResponsiveWidthProps['width']
+  width: UIDialogProps['width']
 }
 export interface DialogProps extends SharedProps {
   type: 'dialog'
@@ -47,7 +46,7 @@ export function EditPortal(props: PopoverProps | DialogProps): React.JSX.Element
 
   const contents = (
     <PresenceOverlay margins={PRESENCE_MARGINS}>
-      <Box ref={containerElement}>{children}</Box>
+      <div ref={containerElement}>{children}</div>
     </PresenceOverlay>
   )
 

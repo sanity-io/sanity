@@ -1,10 +1,11 @@
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo, type PointerEvent, useCallback, useId, useMemo, useState} from 'react'
 
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
+import {StudioCard} from '../../../astryx'
 import {
   type DocumentFieldActionGroup,
   type DocumentFieldActionNode,
@@ -18,6 +19,12 @@ export interface FieldActionMenuProps {
   nodes: DocumentFieldActionNode[]
   onMenuOpenChange: (open: boolean) => void
 }
+
+const styles = stylex.create({
+  divider: {
+    flex: 'none',
+  },
+})
 
 const STATUS_BUTTON_TOOLTIP_PROPS: ButtonProps['tooltipProps'] = {
   placement: 'top',
@@ -102,7 +109,7 @@ const RootFieldActionMenuNode = memo(function RootFieldActionMenuNode(props: {
   const {node, onOpen, onClose, open} = props
 
   if (node.type === 'divider') {
-    return <Card borderLeft flex="none" />
+    return <StudioCard borderLeft xstyle={styles.divider} />
   }
 
   if (node.type === 'action') {

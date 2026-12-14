@@ -1,14 +1,39 @@
-import {Card, type CardTone, Checkbox, Switch} from '@sanity/ui'
-import {Flex, Box} from 'ui5'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {FormFieldBaseHeader} from '../components/formField/FormFieldBaseHeader'
 import {FormFieldHeaderText} from '../components/formField/FormFieldHeaderText'
 import {FormFieldStatus} from '../components/formField/FormFieldStatus'
 import {useFieldActions} from '../field/actions/useFieldActions'
 import {type BooleanInputProps} from '../types/inputProps'
-import {centerAlignedBox} from './BooleanInput.css'
+import {NativeCheckbox, NativeSwitch} from './common/nativeControls'
+
+const styles = stylex.create({
+  row: {
+    display: 'flex',
+  },
+  control: {
+    padding: primitives['--sanity-space-3'],
+    paddingTop: '0.85rem',
+  },
+  header: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+  centerAlignedBox: {
+    alignSelf: 'center',
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-3'],
+  },
+  controlInput: {
+    margin: '-4px',
+  },
+})
 
 /**
  * @hidden
@@ -31,34 +56,36 @@ export function BooleanInput(props: BooleanInputProps) {
   const indeterminate = typeof value !== 'boolean'
   const checked = value || false
 
-  const LayoutSpecificInput = layout === 'checkbox' ? Checkbox : Switch
+  const LayoutSpecificInput = layout === 'checkbox' ? NativeCheckbox : NativeSwitch
 
   const hasErrors = readOnly ? false : validation?.some((v) => v.level === 'error')
-  const tone: CardTone | undefined = hasErrors ? 'critical' : readOnly ? 'transparent' : undefined
+  const tone: 'critical' | 'transparent' | undefined = hasErrors
+    ? 'critical'
+    : readOnly
+      ? 'transparent'
+      : undefined
 
   const input = (
-    <Box padding={3} style={{paddingTop: '0.85rem'}}>
+    <div {...stylex.props(styles.control)}>
       <LayoutSpecificInput
-        label={schemaType.title}
         {...elementProps}
         checked={checked}
         readOnly={readOnly}
         indeterminate={indeterminate}
-        style={{margin: -4}}
+        style={undefined}
+        className={stylex.props(styles.controlInput).className}
       />
-    </Box>
+    </div>
   )
 
   return (
-    <Card border data-testid="boolean-input" radius={2} tone={tone}>
-      <Flex style={props.elementProps.style}>
+    <StudioCard border data-testid="boolean-input" radius={2} tone={tone}>
+      <div {...stylex.props(styles.row)} style={props.elementProps.style}>
         {readOnly ? <Tooltip content={t('inputs.boolean.disabled')}>{input}</Tooltip> : input}
-        <Box
-          flexBasis="0%"
-          flexGrow={1}
+        <div
+          {...stylex.props(styles.header)}
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
-          paddingY={2}
         >
           <FormFieldBaseHeader
             __internal_comments={comments}
@@ -79,13 +106,13 @@ export function BooleanInput(props: BooleanInputProps) {
               />
             }
           />
-        </Box>
-        <Box className={centerAlignedBox} paddingX={3} paddingY={1}>
+        </div>
+        <div {...stylex.props(styles.centerAlignedBox)}>
           <FormFieldStatus maxAvatars={1} position="top">
             {/*<FieldPresence maxAvatars={1} presence={presence} />*/}
           </FormFieldStatus>
-        </Box>
-      </Flex>
-    </Card>
+        </div>
+      </div>
+    </StudioCard>
   )
 }
