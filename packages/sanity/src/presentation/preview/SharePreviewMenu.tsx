@@ -51,7 +51,7 @@ export interface SharePreviewMenuProps {
   variant: string | undefined
 }
 
-// Keep in sync with the `height`/`width` in `SharePreviewMenu.css.ts`
+// Keep in sync with the `height`/`width` of `styles.styledSanityMonogram`
 const QrCodeLogoSize = 24
 const QrCodeLogoPadding = 16
 const QrSize = 224
