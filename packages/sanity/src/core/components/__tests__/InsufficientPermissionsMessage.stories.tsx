@@ -1,9 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type CurrentUser} from '@sanity/types'
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../astryx'
 import {
   InsufficientPermissionsMessage,
   type InsufficientPermissionsMessageProps,
@@ -59,18 +61,25 @@ export const States: Story = {}
 export const AllContexts: Story = {
   render: () => (
     <TestWrapper schemaTypes={[]}>
-      <Flex gap={4} wrap="wrap">
+      <HStack gap={5} wrap="wrap">
         {CONTEXTS.map((context) => (
-          <Card key={context} padding={4} radius={2} shadow={1} style={{width: 300}}>
-            <Stack gap={3}>
-              <Text muted size={0} weight="medium" as="div" trim={true}>
+          <StudioCard key={context} padding={4} radius={2} shadow={1} style={{width: 300}}>
+            <VStack gap={3}>
+              <Text
+                as="div"
+                type="supporting"
+                size="xsm"
+                weight="medium"
+                color="secondary"
+                hasCapsize
+              >
                 {context}
               </Text>
               <InsufficientPermissionsMessage context={context} currentUser={editor} />
-            </Stack>
-          </Card>
+            </VStack>
+          </StudioCard>
         ))}
-      </Flex>
+      </HStack>
     </TestWrapper>
   ),
 }

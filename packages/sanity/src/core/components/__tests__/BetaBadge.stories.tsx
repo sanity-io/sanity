@@ -1,7 +1,9 @@
-import {Card, Flex, Inline, Stack} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
+import {StudioCard} from '../../astryx'
 import {BetaBadge} from '../BetaBadge'
 
 const LABELS = ['Beta', 'Alpha', 'New', 'Experimental']
@@ -29,30 +31,30 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5} padding={4}>
-      <Flex align="center" gap={3}>
+    <VStack gap={8} padding={5}>
+      <HStack align="center" gap={3}>
         {LABELS.map((label) => (
           <BetaBadge key={label}>{label}</BetaBadge>
         ))}
-      </Flex>
-      <Flex align="center" gap={3}>
+      </HStack>
+      <HStack align="center" gap={3}>
         {FONT_SIZES.map((fontSize) => (
-          <Stack gap={3} key={fontSize} style={{textAlign: 'center'}}>
+          <VStack gap={3} key={fontSize} style={{textAlign: 'center'}}>
             <BetaBadge fontSize={fontSize} />
-            <Text muted size={0} as="div" trim={true}>
+            <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
               fontSize {fontSize}
             </Text>
-          </Stack>
+          </VStack>
         ))}
-      </Flex>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 320}}>
-        <Inline gap={2}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+      </HStack>
+      <StudioCard padding={3} radius={2} shadow={1} style={{maxWidth: 320}}>
+        <HStack gap={2} wrap="wrap">
+          <Text as="div" type="label" color="inherit" hasCapsize>
             Content Releases
           </Text>
           <BetaBadge />
-        </Inline>
-      </Card>
-    </Stack>
+        </HStack>
+      </StudioCard>
+    </VStack>
   ),
 }

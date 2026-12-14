@@ -1,8 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {TemplatePreview} from '../TemplatePreview'
 
 /**
@@ -25,12 +26,12 @@ type Story = StoryObj<typeof meta>
 function Labelled({label, children}: {label: string; children: React.ReactNode}) {
   return (
     <VStack gap={2}>
-      <Text muted size={1} weight="medium" as="div" trim={true}>
+      <Text as="div" type="label" color="secondary" hasCapsize>
         {label}
       </Text>
-      <Card border padding={2} radius={2} tone="inherit">
+      <StudioCard border padding={2} radius={2} tone="inherit">
         {children}
-      </Card>
+      </StudioCard>
     </VStack>
   )
 }
@@ -45,8 +46,8 @@ function ComponentSubtitle() {
 
 export const States: Story = {
   render: () => (
-    <Card padding={4} style={{maxWidth: 420}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 420}}>
+      <VStack gap={8}>
         <Labelled label="title only">
           <TemplatePreview title={<>Article</>} />
         </Labelled>
@@ -78,6 +79,6 @@ export const States: Story = {
           />
         </Labelled>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

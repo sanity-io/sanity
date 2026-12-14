@@ -1,18 +1,21 @@
-import {type ResponsiveWidthProps, Flex, Stack, TextInput} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {useState} from 'react'
-import {Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {type PopoverContainerWidth} from '../PopoverContainer'
 import {PopoverDialog} from '../PopoverDialog'
 
-function PopoverDialogStory(props: {width: ResponsiveWidthProps['width']}) {
+function PopoverDialogStory(props: {width: PopoverContainerWidth | PopoverContainerWidth[]}) {
   const [referenceElement, setReferenceElement] = useState<HTMLButtonElement | null>(null)
   const [open, setOpen] = useState(true)
   const [title, setTitle] = useState('Anna Karenina')
 
   return (
-    <Flex align="flex-start" justify="center" paddingTop={4} style={{minHeight: 360}}>
+    <HStack align="start" justify="center" paddingBlockStart={5} style={{minHeight: 360}}>
       <Button
         mode="ghost"
         onClick={() => setOpen(true)}
@@ -26,21 +29,21 @@ function PopoverDialogStory(props: {width: ResponsiveWidthProps['width']}) {
           referenceElement={referenceElement}
           width={props.width}
         >
-          <Stack gap={4}>
-            <Stack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+          <VStack gap={5}>
+            <VStack gap={2}>
+              <Text as="div" type="label" color="secondary" hasCapsize>
                 Title
               </Text>
-              <TextInput onChange={(event) => setTitle(event.currentTarget.value)} value={title} />
-            </Stack>
-            <Flex gap={2} justify="flex-end">
+              <TextInput isLabelHidden label="Title" onChange={setTitle} value={title} />
+            </VStack>
+            <HStack gap={2} justify="end">
               <Button mode="bleed" onClick={() => setOpen(false)} text="Cancel" />
               <Button onClick={() => setOpen(false)} text="Save" tone="primary" />
-            </Flex>
-          </Stack>
+            </HStack>
+          </VStack>
         </PopoverDialog>
       )}
-    </Flex>
+    </HStack>
   )
 }
 

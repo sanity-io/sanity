@@ -1,8 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Box, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Icon, Text} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {TextWithTone} from '../../textWithTone/TextWithTone'
 import {PreviewCard} from '../PreviewCard'
 
@@ -17,24 +20,32 @@ const AUTHORS = ['Leo Tolstoy', 'Jane Austen', 'Fyodor Dostoevsky', 'Virginia Wo
 
 function Row(props: {title: string; status?: string}) {
   return (
-    <Flex align="center" gap={3} padding={2}>
+    <HStack align="center" gap={3} padding={2}>
       <Icon
-        muted
-        size={1}
+        color="secondary"
+        size="sm"
         icon={DocumentIcon}
         style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
       />
-      <Box flex={1}>
-        <Text size={1} truncate={1} as="div" trim={true} style={{color: 'inherit'}}>
+      <div style={{flex: 1}}>
+        <Text
+          as="div"
+          type="supporting"
+          color="inherit"
+          hasCapsize
+          maxLines={1}
+          hasTruncateTooltip={false}
+          style={{color: 'inherit'}}
+        >
           {props.title}
         </Text>
-      </Box>
+      </div>
       {props.status && (
         <TextWithTone size={0} tone="caution">
           {props.status}
         </TextWithTone>
       )}
-    </Flex>
+    </HStack>
   )
 }
 
@@ -62,21 +73,28 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5} padding={4}>
-      <Stack gap={3} style={{maxWidth: 320}}>
+    <VStack gap={8} padding={5}>
+      <VStack gap={3} style={{maxWidth: 320}}>
         {STATES.map(({label, props}) => (
-          <Stack gap={2} key={label}>
-            <Text muted size={0} weight="medium" as="div" trim={true}>
+          <VStack gap={2} key={label}>
+            <Text
+              as="div"
+              type="supporting"
+              size="xsm"
+              weight="medium"
+              color="secondary"
+              hasCapsize
+            >
               {label}
             </Text>
             <PreviewCard padding={1} radius={2} {...props}>
               <Row status="Unpublished" title="Anna Karenina" />
             </PreviewCard>
-          </Stack>
+          </VStack>
         ))}
-      </Stack>
-      <Card border overflow="hidden" radius={2} style={{maxWidth: 320}}>
-        <Stack gap={0}>
+      </VStack>
+      <StudioCard border overflow="hidden" radius={2} style={{maxWidth: 320}}>
+        <VStack gap={0}>
           {AUTHORS.map((author, index) => (
             <PreviewCard
               as="button"
@@ -91,8 +109,8 @@ export const AllVariants: Story = {
               <Row status={index === 2 ? 'Draft' : undefined} title={author} />
             </PreviewCard>
           ))}
-        </Stack>
-      </Card>
-    </Stack>
+        </VStack>
+      </StudioCard>
+    </VStack>
   ),
 }

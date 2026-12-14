@@ -1,12 +1,14 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type User} from '@sanity/types'
-import {type AvatarSize, type AvatarStatus, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
-import {UserAvatar} from '../UserAvatar'
+import {StudioCard} from '../../../astryx'
+import {type AvatarSize, type AvatarStatus, UserAvatar} from '../UserAvatar'
 
 const ada: User = {id: 'ada', displayName: 'Ada Lovelace', email: 'ada@example.com'}
 const grace: User = {id: 'grace', displayName: 'Grace Hopper', email: 'grace@example.com'}
@@ -28,12 +30,12 @@ const adaWithImage: User = {...ada, imageUrl: PIXEL}
 
 function Labelled(props: {label: string; children: ReactNode}) {
   return (
-    <Stack gap={2} style={{textAlign: 'center'}}>
-      <Flex justify="center">{props.children}</Flex>
-      <Text muted size={0} as="div" trim={true}>
+    <VStack gap={2} style={{textAlign: 'center'}}>
+      <HStack justify="center">{props.children}</HStack>
+      <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
         {props.label}
       </Text>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -72,22 +74,22 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5}>
-      <Flex align="center" gap={4}>
+    <VStack gap={8}>
+      <HStack align="center" gap={5}>
         {SIZES.map((size) => (
           <Labelled key={size} label={`size ${size}`}>
             <UserAvatar size={size} user={grace} />
           </Labelled>
         ))}
-      </Flex>
-      <Flex align="center" gap={3} wrap="wrap">
+      </HStack>
+      <HStack align="center" gap={3} wrap="wrap">
         {ROSTER.map((user) => (
           <Labelled key={user.id} label={user.displayName ?? user.id}>
             <UserAvatar size={2} user={user} />
           </Labelled>
         ))}
-      </Flex>
-      <Flex align="center" gap={4}>
+      </HStack>
+      <HStack align="center" gap={5}>
         <Labelled label="two names">
           <UserAvatar size={2} user={ada} />
         </Labelled>
@@ -97,8 +99,8 @@ export const AllVariants: Story = {
         <Labelled label="imageUrl">
           <UserAvatar size={2} user={adaWithImage} />
         </Labelled>
-      </Flex>
-      <Flex align="center" gap={4}>
+      </HStack>
+      <HStack align="center" gap={5}>
         <Labelled label="no status">
           <UserAvatar size={2} user={ada} />
         </Labelled>
@@ -107,27 +109,34 @@ export const AllVariants: Story = {
             <UserAvatar size={2} status={status} user={ada} />
           </Labelled>
         ))}
-      </Flex>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 420}}>
-        <Flex align="center" gap={4} justify="space-between">
-          <Stack gap={2}>
-            <Text muted size={0} weight="medium" as="div" trim={true}>
+      </HStack>
+      <StudioCard padding={3} radius={2} shadow={1} style={{maxWidth: 420}}>
+        <HStack align="center" gap={5} justify="between">
+          <VStack gap={2}>
+            <Text
+              as="div"
+              type="supporting"
+              size="xsm"
+              weight="medium"
+              color="secondary"
+              hasCapsize
+            >
               Book
             </Text>
-            <Text size={2} weight="semibold" as="div" trim={true}>
+            <Text as="div" type="body" weight="semibold" color="inherit" hasCapsize>
               Anna Karenina
             </Text>
-          </Stack>
-          <Flex align="center">
+          </VStack>
+          <HStack align="center">
             {ROSTER.map((user, index) => (
               <div key={user.id} style={{marginLeft: index === 0 ? 0 : -6}}>
                 <UserAvatar size={1} status={index < 2 ? 'editing' : 'online'} user={user} />
               </div>
             ))}
-          </Flex>
-        </Flex>
-      </Card>
-    </Stack>
+          </HStack>
+        </HStack>
+      </StudioCard>
+    </VStack>
   ),
 }
 
@@ -138,9 +147,9 @@ export const AllVariants: Story = {
 export const WithTooltip: Story = {
   args: {size: 2, user: katherine, withTooltip: true},
   render: (args) => (
-    <Flex align="center" justify="center" style={{minHeight: 160}}>
+    <HStack align="center" justify="center" style={{minHeight: 160}}>
       <UserAvatar {...args} />
-    </Flex>
+    </HStack>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)

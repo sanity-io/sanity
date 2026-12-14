@@ -1,7 +1,9 @@
-import {Card, Flex, Stack} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
+import {StudioCard} from '../../astryx'
 import {Hotkeys} from '../Hotkeys'
 
 const SHORTCUTS: {label: string; keys: string[]}[] = [
@@ -38,17 +40,17 @@ export const Default: Story = {}
  */
 export const Legend: Story = {
   render: () => (
-    <Card padding={3} radius={2} shadow={1} style={{maxWidth: 320}}>
-      <Stack gap={3}>
+    <StudioCard padding={3} radius={2} shadow={1} style={{maxWidth: 320}}>
+      <VStack gap={3}>
         {SHORTCUTS.map(({label, keys}) => (
-          <Flex align="center" gap={4} justify="space-between" key={label}>
-            <Text size={1} as="div" trim={true}>
+          <HStack align="center" gap={5} justify="between" key={label}>
+            <Text as="div" type="supporting" color="inherit" hasCapsize>
               {label}
             </Text>
             <Hotkeys keys={keys} makePlatformAware={false} />
-          </Flex>
+          </HStack>
         ))}
-      </Stack>
-    </Card>
+      </VStack>
+    </StudioCard>
   ),
 }
