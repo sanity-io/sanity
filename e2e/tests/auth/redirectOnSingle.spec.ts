@@ -43,9 +43,7 @@ test.describe('redirectOnSingle', () => {
 
       await page.goto(`${BASE_URL}/${path}`)
 
-      await expect(
-        page.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-      ).toBeVisible()
+      await expect(page.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
     })
   }
 
@@ -68,9 +66,7 @@ test.describe('redirectOnSingle', () => {
       await page.getByText('Sign out').click()
 
       // After logout, the login screen should appear — NOT a redirect to the provider.
-      await expect(
-        page.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-      ).toBeVisible()
+      await expect(page.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
 
       // Verify the URL stayed on localhost (no redirect to auth provider)
       expect(page.url()).toContain('localhost:3340')

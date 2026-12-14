@@ -105,7 +105,7 @@ test.describe('In PTE - references in popover', () => {
     ).not.toBeVisible()
 
     // Wait for the reference link card to be ready - it wraps the preview and handles the click
-    const referenceLink = page.getByTestId('popover-edit-dialog').locator('[data-as="a"]').first()
+    const referenceLink = page.getByTestId('popover-edit-dialog').getByRole('link').first()
     await expect(referenceLink).toBeVisible()
 
     // Click on the link to open the referenced document
