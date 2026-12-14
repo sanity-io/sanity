@@ -11,6 +11,8 @@ describe('PaneHeaderActionButton', () => {
     const wrapper = await createTestProvider({resources: [structureUsEnglishLocaleBundle]})
     const node: _PaneMenuItem = {
       type: 'item',
+      key: 'edit-author',
+      icon: undefined,
       title: 'Edit author',
       intent: {type: 'edit', params: {id: 'author-1', type: 'author'}},
       onAction: () => undefined,
