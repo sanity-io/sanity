@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -23,13 +22,13 @@ const STYLE_TITLES: Record<string, string> = {
 function TextStylesHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={5} style={{maxWidth: 560}}>
+      <Box padding={5} style={{maxWidth: 560}} tone="default">
         <VStack gap={4}>
           {Object.entries(TEXT_STYLES).map(([style, StyleComponent]) => (
             <StyleComponent key={style}>{STYLE_TITLES[style]} text style</StyleComponent>
           ))}
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

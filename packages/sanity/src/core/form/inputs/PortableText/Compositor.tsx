@@ -21,17 +21,24 @@ import {DndProvider, useDropPosition} from '@portabletext/plugin-dnd'
 import {ListIndexProvider, useListIndex} from '@portabletext/plugin-list-index'
 import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {type Path, type PortableTextBlock, type PortableTextTextBlock} from '@sanity/types'
-import {
-  BoundaryElementProvider,
-  Portal,
-  PortalProvider,
-  useBoundaryElement,
-  usePortal,
-} from '@sanity/ui'
 import {toString as pathToString} from '@sanity/util/paths'
-import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
+import {
+  type CSSProperties,
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {Box} from 'ui5'
 
+import {BoundaryElementProvider} from '../../../../ui-components/boundaryElement/BoundaryElementProvider'
+import {useBoundaryElement} from '../../../../ui-components/boundaryElement/useBoundaryElement'
+import {Layer} from '../../../../ui-components/layer/Layer'
+import {Portal} from '../../../../ui-components/portal/Portal'
+import {PortalProvider} from '../../../../ui-components/portal/PortalProvider'
+import {usePortal} from '../../../../ui-components/portal/usePortal'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../../components/portalBoundary/usePortalBoundary'
@@ -47,12 +54,13 @@ import {
 import {pathToAnchorIdent} from '../../utils/pathToAnchorIdent'
 import {UploadTargetCard} from '../files/common/uploadTarget/UploadTargetCard'
 import {BlockObjectFallback, TextBlockFallback} from './BlockFallback'
-import {ExpandedLayer, Root, StringDiffContainer} from './Compositor.styles'
+import {expandedLayer, root, stringDiffContainer} from './Compositor.css'
 import {useSetPortableTextMemberItemElementRef} from './contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
 import {SelectedAnnotationsProvider} from './contexts/SelectedAnnotationsContext'
 import {Editor} from './Editor'
 import {type PortableTextInputHotkeys, useHotkeys} from './hooks/useHotKeys'
+import {useIsDarkColorScheme} from './hooks/useIsDarkColorScheme'
 import {useTrackFocusPath} from './hooks/useTrackFocusPath'
 import {Annotation} from './object/Annotation'
 import {BlockObject} from './object/BlockObject'
@@ -84,6 +92,9 @@ interface InputProps extends ArrayOfObjectsInputProps<PortableTextBlock> {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   renderCustomMarkers?: RenderCustomMarkers
 }
+
+// `Layer` positions itself inline, which wins over the class of the expanded layer
+const LAYER_POSITION: CSSProperties = {position: 'absolute'}
 
 /** @internal */
 export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunctions'>): ReactNode {
@@ -650,7 +661,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
         tabIndex={-1}
         types={schemaTypes.portableText.of}
       >
-        <StringDiffContainer>
+        <div className={stringDiffContainer}>
           <Editor
             ariaDescribedBy={ariaDescribedBy}
             elementRef={elementRef}
@@ -671,7 +682,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
             scrollElement={scrollElement}
             setScrollElement={setScrollElement}
           />
-        </StringDiffContainer>
+        </div>
       </UploadTargetCard>
     ),
 
@@ -701,6 +712,11 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
   )
 
   const portal = usePortal()
+  const isDark = useIsDarkColorScheme()
+  const blendModeStyle = useMemo(
+    () => ({'--pt-blend-mode': isDark ? 'screen' : 'multiply'}) as CSSProperties,
+    [isDark],
+  )
   const portalElements = useMemo(
     () => ({
       collapsed: wrapperElement,
@@ -740,13 +756,21 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                     isChanged={changed}
                     path={path}
                   >
-                    <Root
+                    <div
+                      className={root}
                       data-focused={editorFocused ? '' : undefined}
                       data-read-only={readOnly ? '' : undefined}
+                      style={blendModeStyle}
                     >
                       <Box data-wrapper="" ref={setWrapperRef}>
                         <Portal __unstable_name={isFullscreen ? 'expanded' : 'collapsed'}>
-                          {isFullscreen ? <ExpandedLayer>{editorNode}</ExpandedLayer> : editorNode}
+                          {isFullscreen ? (
+                            <Layer className={expandedLayer} style={LAYER_POSITION}>
+                              {editorNode}
+                            </Layer>
+                          ) : (
+                            editorNode
+                          )}
                           <AnnotationObjectEditModal
                             annotationOpeningRef={annotationOpeningRef}
                             focused={focused}
@@ -760,7 +784,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                         </Portal>
                       </Box>
                       <div data-border="" />
-                    </Root>
+                    </div>
                   </ChangeIndicator>
                 </ActivateOnFocus>
               </BoundaryElementProvider>
@@ -809,7 +833,7 @@ function TextBlockShell(props: {
   const {attributes, block, children, path: blockPath} = props
   const listIndex = useListIndex(blockPath)
   // `level` is optional even on list items; default it to 1 so `data-level` is
-  // always present for `Editor.styles`' `[data-level][data-list-index]`
+  // always present for `Editor.css`' `[data-level][data-list-index]`
   // ordered-list counter.
   const level = block.listItem !== undefined ? (block.level ?? 1) : block.level
   return (

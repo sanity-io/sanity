@@ -1,17 +1,13 @@
 import {useEditor} from '@portabletext/editor'
 import {isActiveStyle} from '@portabletext/editor/selectors'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  MenuItem,
-} from '@sanity/ui/menu'
-import {memo, type MouseEvent, type ReactNode, useCallback, useMemo} from 'react'
-import {styled} from 'styled-components'
+import {memo, type ReactNode, useCallback, useMemo} from 'react'
 import {Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {
@@ -24,6 +20,7 @@ import {
   Heading6,
   Normal,
 } from '../text/textStyles'
+import {blockStyleItem} from './BlockStyleSelect.css'
 import {useActiveStyleKeys, useFocusBlock} from './hooks'
 import {type BlockStyleItem} from './types'
 import {useApplicableSchema} from './useApplicableSchema'
@@ -35,16 +32,6 @@ interface BlockStyleSelectProps {
   items: BlockStyleItem[]
   boundaryElement: HTMLDivElement | null
 }
-
-const StyledMenuItem = styled(MenuItem)`
-  /* Change the border color variable used by BlockQuote
-  to make the border visible when the MenuItem is selected */
-  &[data-selected] {
-    [data-option='blockquote'] {
-      --card-border-color: var(--card-muted-fg-color);
-    }
-  }
-`
 
 const MENU_POPOVER_PROPS: MenuButtonProps['popover'] = {
   constrainSize: true,
@@ -62,8 +49,6 @@ const TEXT_STYLE_OPTIONS: Record<string, (title: ReactNode) => ReactNode> = {
   normal: (title) => <Normal>{title}</Normal>,
   blockquote: (title) => <BlockQuote data-option="blockquote">{title}</BlockQuote>,
 }
-
-const preventDefault = (event: MouseEvent<HTMLButtonElement>) => event.preventDefault()
 
 const emptyStyle: BlockStyleItem = {
   key: 'style-none',
@@ -172,7 +157,6 @@ export const BlockStyleSelect = memo(function BlockStyleSelect(
         iconRight={ChevronDownIcon}
         justify="space-between"
         mode="bleed"
-        onClick={preventDefault}
         text={menuButtonText}
         width="fill"
       />
@@ -186,14 +170,14 @@ export const BlockStyleSelect = memo(function BlockStyleSelect(
         {items.map((item) => {
           const itemDisabled = _disabled || !applicable.styles.has(item.style)
           return (
-            <StyledMenuItem
+            <MenuItem
+              className={blockStyleItem}
               disabled={itemDisabled}
               key={item.key}
               pressed={activeItems.includes(item)}
               onClick={itemDisabled ? undefined : () => handleChange(item)}
-            >
-              {renderOption(item)}
-            </StyledMenuItem>
+              renderMenuItem={() => renderOption(item)}
+            />
           )
         })}
       </Menu>

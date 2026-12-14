@@ -7,6 +7,7 @@ import {
   type UploadState,
 } from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
+import {clsx} from 'clsx'
 import {
   type MouseEvent,
   type PropsWithChildren,
@@ -18,6 +19,7 @@ import {
 } from 'react'
 import {Flex, Box, type PaddingProps} from 'ui5'
 
+import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'
 import {pathToString} from '../../../../field/paths/helpers'
@@ -42,6 +44,7 @@ import {
 import {useFormBuilder} from '../../../useFormBuilder'
 import {ReviewChangesHighlightBlock} from '../_common/ReviewChangesHighlightBlock'
 import {StyledChangeIndicatorWithProvidedFullPath} from '../_common/StyledChangeIndicatorWithProvidedFullPath'
+import {TooltipBox} from '../_common/TooltipBox'
 import {BlockActions} from '../BlockActions'
 import {type SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
@@ -50,13 +53,13 @@ import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
 import {
-  BlockActionsInner,
-  BlockActionsOuter,
-  ChangeIndicatorWrapper,
-  PreviewContainer,
-  Root,
-  TooltipBox,
-} from './BlockObject.styles'
+  blockActionsInner,
+  blockActionsOuter,
+  changeIndicatorWrapper,
+  changeIndicatorWrapperHidden,
+  previewContainer,
+  root,
+} from './BlockObject.css'
 import {BlockObjectActionsMenu} from './BlockObjectActionsMenu'
 import {ObjectEditModal} from './modals/ObjectEditModal'
 
@@ -320,7 +323,7 @@ export function BlockObject(props: BlockObjectProps) {
   return (
     <Box ref={setRef} contentEditable={false}>
       <Flex paddingBottom={1} marginY={3} style={debugRender()}>
-        <PreviewContainer {...innerPaddingProps}>
+        <Box className={previewContainer} {...innerPaddingProps}>
           <Box flexBasis="0%" flexGrow={1}>
             <Tooltip
               placement="top"
@@ -336,8 +339,8 @@ export function BlockObject(props: BlockObjectProps) {
           </Box>
 
           {blockActionsEnabled && (
-            <BlockActionsOuter contentEditable={false} marginRight={3}>
-              <BlockActionsInner>
+            <Box className={blockActionsOuter} contentEditable={false} marginRight={3}>
+              <Flex className={blockActionsInner}>
                 {focused && (
                   <BlockActions
                     block={value}
@@ -345,13 +348,16 @@ export function BlockObject(props: BlockObjectProps) {
                     renderBlockActions={renderBlockActions}
                   />
                 )}
-              </BlockActionsInner>
-            </BlockActionsOuter>
+              </Flex>
+            </Box>
           )}
 
           {changeIndicatorVisible && (
-            <ChangeIndicatorWrapper
-              $hasChanges={memberItem.member.item.changed}
+            <div
+              className={clsx(
+                changeIndicatorWrapper,
+                !memberItem.member.item.changed && changeIndicatorWrapperHidden,
+              )}
               contentEditable={false}
             >
               <StyledChangeIndicatorWithProvidedFullPath
@@ -360,10 +366,10 @@ export function BlockObject(props: BlockObjectProps) {
                 path={memberItem.member.item.path}
                 withHoverEffect={false}
               />
-            </ChangeIndicatorWrapper>
+            </div>
           )}
-          {changeHovered && <ReviewChangesHighlightBlock $fullScreen={Boolean(isFullscreen)} />}
-        </PreviewContainer>
+          {changeHovered && <ReviewChangesHighlightBlock fullScreen={Boolean(isFullscreen)} />}
+        </Box>
       </Flex>
     </Box>
   )
@@ -421,8 +427,9 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
 
   return (
     <>
-      <Root
+      <Box
         aria-label={t('inputs.portable-text.block.aria-label')}
+        className={clsx(toneClassName(tone), root)}
         data-focused={focused ? '' : undefined}
         data-image-preview={isImagePreview ? '' : undefined}
         data-invalid={hasError ? '' : undefined}
@@ -431,10 +438,8 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
         data-selected={selected ? '' : undefined}
         data-testid="pte-block-object"
         data-warning={hasWarning ? '' : undefined}
-        flex={1}
         onDoubleClick={handleDoubleClickToOpen}
         padding={isImagePreview ? 0 : 1}
-        tone={tone}
       >
         {renderPreview({
           actions: (
@@ -454,7 +459,7 @@ export const DefaultBlockObjectComponent = (props: BlockProps) => {
           skipVisibilityCheck: true,
           value,
         })}
-      </Root>
+      </Box>
       {open && (
         <ObjectEditModal
           floatingBoundary={__unstable_floatingBoundary}

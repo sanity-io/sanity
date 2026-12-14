@@ -1,5 +1,4 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {BoundaryElementProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
 import {
   type ComponentProps,
   type ReactNode,
@@ -13,13 +12,16 @@ import FocusLock from 'react-focus-lock'
 import {type PortableTextEditorElement} from 'sanity/_singletons'
 import {Text, Flex, Box} from 'ui5'
 
+import {BoundaryElementProvider} from '../../../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {Button} from '../../../../../../ui-components/button/Button'
 import {toContainerPixels} from '../../../../../../ui-components/dialog/containerWidth'
-import {type PopoverProps} from '../../../../../../ui-components/popover/Popover'
+import {useClickOutsideEvent} from '../../../../../../ui-components/hooks/useClickOutsideEvent'
+import {useGlobalKeyDown} from '../../../../../../ui-components/hooks/useGlobalKeyDown'
+import {Popover, type PopoverProps} from '../../../../../../ui-components/popover/Popover'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
 import {PresenceOverlay} from '../../../../../presence/overlay/PresenceOverlay'
 import {VirtualizerScrollInstanceProvider} from '../../../arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
-import {ContentHeaderBox, ContentScrollerBox, RootPopover} from './PopoverModal.styles'
+import {contentHeaderBox, contentScrollerBox, rootPopover} from './PopoverModal.css'
 import {type ModalWidth} from './types'
 
 interface PopoverEditDialogProps {
@@ -53,7 +55,8 @@ const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top', 
 export function PopoverEditDialog(props: PopoverEditDialogProps): ReactNode {
   const {floatingBoundary, referenceBoundary, referenceElement, width = 1} = props
   return (
-    <RootPopover
+    <Popover
+      className={rootPopover}
       content={<Content {...props} />}
       constrainSize
       data-testid="popover-edit-dialog"
@@ -121,7 +124,7 @@ function Content(props: PopoverEditDialogProps) {
       setBoundaryElement(null)
       return
     }
-    setBoundaryElement(contentElement.closest<HTMLElement>('[data-ui="Popover__wrapper"]'))
+    setBoundaryElement(contentElement.closest<HTMLElement>('[data-ui-popover-frame]'))
   }, [contentElement])
 
   // react-focus-lock reclaims focus *toward* whitelisted elements, so whitelist only this
@@ -144,7 +147,13 @@ function Content(props: PopoverEditDialogProps) {
       <BoundaryElementProvider element={boundaryElement}>
         <FocusLock autoFocus whiteList={handleFocusLockWhiteList}>
           <Flex as={NoopContainer} ref={containerElement} flexDirection="column" height="100%">
-            <ContentHeaderBox flexBasis="auto" flexGrow={0} flexShrink={0} padding={1}>
+            <Box
+              className={contentHeaderBox}
+              flexBasis="auto"
+              flexGrow={0}
+              flexShrink={0}
+              padding={1}
+            >
               <Flex alignItems="center">
                 <Box flexBasis="0%" flexGrow={1} padding={2}>
                   <Text weight="medium" as="div" trim={true}>
@@ -161,8 +170,8 @@ function Content(props: PopoverEditDialogProps) {
                   data-testid="close-popover-edit-dialog-button"
                 />
               </Flex>
-            </ContentHeaderBox>
-            <ContentScrollerBox flexBasis="0%" flexGrow={1}>
+            </Box>
+            <Box className={contentScrollerBox} flexBasis="0%" flexGrow={1}>
               <PresenceOverlay margins={[0, 0, 1, 0]}>
                 <Box padding={3} ref={setContentElement}>
                   {/* The popover owns the boundary for the form nodes it shows: a lazy input
@@ -170,7 +179,7 @@ function Content(props: PopoverEditDialogProps) {
                   <Suspense fallback={<LoadingBlock showText />}>{props.children}</Suspense>
                 </Box>
               </PresenceOverlay>
-            </ContentScrollerBox>
+            </Box>
           </Flex>
         </FocusLock>
       </BoundaryElementProvider>

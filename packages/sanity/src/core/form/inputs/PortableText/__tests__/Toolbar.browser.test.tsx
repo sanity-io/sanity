@@ -162,7 +162,7 @@ describe('Portable Text Input', () => {
         const openMenuText = () =>
           Array.from(
             window.document.querySelectorAll<HTMLElement>(
-              '[data-ui="MenuButton__popover"] [data-ui="Menu"]',
+              '[data-ui-menu-popover] [data-ui="Menu"]',
             ),
           )
             .filter((menu) => menu.checkVisibility())
@@ -320,7 +320,7 @@ describe('Portable Text Input', () => {
         await page.getByTestId('block-style-select').click()
 
         // Assertion: block style dropdown should be visible. Closed
-        // `@sanity/ui` menus stay mounted (`display: none`), so a raw
+        // Menus stay mounted (`display: none`), so a raw
         // querySelector is not enough for a deterministic Chromatic end state.
         await expect.element(page.getByRole('menuitem', {name: 'Normal'})).toBeVisible()
         await settleChromaticEndState()
@@ -346,7 +346,7 @@ describe('Portable Text Input', () => {
         await page.getByTestId('block-style-select').click()
 
         // Assertion: block style dropdown should be visible. Closed
-        // `@sanity/ui` menus stay mounted (`display: none`), so a raw
+        // Menus stay mounted (`display: none`), so a raw
         // querySelector is not enough for a deterministic Chromatic end state.
         await expect.element(page.getByRole('menuitem', {name: 'Normal'})).toBeVisible()
         await settleChromaticEndState()
@@ -417,7 +417,7 @@ describe('Portable Text Input', () => {
         await userEvent.click(nestedStyleSelect)
 
         // Assertion: nested block style dropdown should be visibly open. Closed
-        // `@sanity/ui` menus stay mounted (`display: none`), so a raw
+        // Menus stay mounted (`display: none`), so a raw
         // querySelector / role match on a hidden item is not enough for Chromatic.
         await expect
           .poll(() =>

@@ -294,7 +294,8 @@ describe('Portable Text Input', () => {
       )
 
       const $portableTextInput = page.getByTestId('field-body')
-      const $pteTextbox = $portableTextInput.getByRole('textbox')
+      // The edit popover of the inline object sits in the field too, after the editable
+      const $pteTextbox = $portableTextInput.getByRole('textbox').first()
       await expect.element($pteTextbox).not.toHaveFocus()
 
       // Wait for the input to be visible and then focus it directly

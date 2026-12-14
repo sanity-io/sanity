@@ -1,7 +1,8 @@
 import {type EditorSelection, PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
 import {type ObjectSchemaType, type Path, type PortableTextTextBlock} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
-import {type ReactNode, useCallback, useEffect, useMemo, useState} from 'react'
+import {clsx} from 'clsx'
+import {type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useState} from 'react'
 import {Text, Flex, Box, type PaddingProps} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
@@ -28,6 +29,7 @@ import {
 import {useFormBuilder} from '../../../useFormBuilder'
 import {ReviewChangesHighlightBlock} from '../_common/ReviewChangesHighlightBlock'
 import {StyledChangeIndicatorWithProvidedFullPath} from '../_common/StyledChangeIndicatorWithProvidedFullPath'
+import {TooltipBox} from '../_common/TooltipBox'
 import {BlockActions} from '../BlockActions'
 import {type SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
@@ -37,16 +39,22 @@ import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
 import {TEXT_STYLE_PADDING} from './constants'
 import {
-  BlockActionsInner,
-  BlockActionsOuter,
-  ChangeIndicatorWrapper,
-  ListPrefixWrapper,
-  TextBlockWrapper,
-  TextFlex,
-  TextRoot,
-  TooltipBox,
-} from './TextBlock.styles'
+  blockActionsInner,
+  blockActionsOuter,
+  changeIndicatorWrapper,
+  changeIndicatorWrapperHidden,
+  listPrefixWrapper,
+  textBlockWrapper,
+  textFlex,
+  textRoot,
+  textRootLevel,
+} from './TextBlock.css'
 import {TextContainer} from './textStyles'
+
+/** The number and bullet markers cycle through three styles, and the counters stop at level 10. */
+function levelIndex(level: number | undefined): number {
+  return Math.min(Math.max(level || 1, 1), textRootLevel.length) - 1
+}
 
 export interface TextBlockProps {
   children: ReactNode
@@ -188,20 +196,24 @@ export function TextBlock(props: TextBlockProps) {
 
   const text = useMemo(() => {
     return (
-      <TextFlex alignItems="flex-start" $level={value?.level}>
+      <Flex
+        alignItems="flex-start"
+        className={textFlex}
+        style={{'--pt-text-level': value?.level || 0} as CSSProperties}
+      >
         {listItem && (
-          <ListPrefixWrapper contentEditable={false}>
+          <div className={listPrefixWrapper} contentEditable={false}>
             <Text data-list-prefix="" as="div" trim={true}>
               <span>
                 <TextContainer />
               </span>
             </Text>
-          </ListPrefixWrapper>
+          </div>
         )}
         <div data-text="" style={debugRender()}>
           {children}
         </div>
-      </TextFlex>
+      </Flex>
     )
   }, [listItem, value.level, children])
 
@@ -343,7 +355,7 @@ export function TextBlock(props: TextBlockProps) {
       ref={setRef}
       style={debugRender()}
     >
-      <TextBlockWrapper data-testid="text-block__wrapper">
+      <Box className={textBlockWrapper} data-testid="text-block__wrapper">
         <FormNodeDivergenceDetail path={path} readOnly={readOnly}>
           <Flex flexBasis="0%" flexGrow={1} {...innerPaddingProps}>
             <Box flexBasis="0%" flexGrow={1} style={{anchorName: anchorIdent}}>
@@ -353,8 +365,8 @@ export function TextBlock(props: TextBlockProps) {
                 placement="top"
                 portal="editor"
               >
-                <TextRoot
-                  $level={value.level || 1}
+                <div
+                  className={clsx(textRoot, textRootLevel[levelIndex(value.level)])}
                   data-error={hasError ? '' : undefined}
                   data-list-item={listItem}
                   data-markers={hasMarkers ? '' : undefined}
@@ -364,13 +376,13 @@ export function TextBlock(props: TextBlockProps) {
                   spellCheck={spellCheck}
                 >
                   {renderBlock && renderBlock(componentProps)}
-                </TextRoot>
+                </div>
               </Tooltip>
             </Box>
 
             {blockActionsEnabled && (
-              <BlockActionsOuter contentEditable={false} marginRight={3}>
-                <BlockActionsInner>
+              <Box className={blockActionsOuter} contentEditable={false} marginRight={3}>
+                <Flex className={blockActionsInner}>
                   {focused && (
                     <BlockActions
                       block={value}
@@ -378,14 +390,18 @@ export function TextBlock(props: TextBlockProps) {
                       renderBlockActions={renderBlockActions}
                     />
                   )}
-                </BlockActionsInner>
-              </BlockActionsOuter>
+                </Flex>
+              </Box>
             )}
 
             {changeIndicatorVisible && (
-              <ChangeIndicatorWrapper
-                // Use current memberItem when available for accurate data, fallback to cached for stability
-                $hasChanges={(memberItem ?? memberItemRef).member.item.changed}
+              <div
+                className={clsx(
+                  changeIndicatorWrapper,
+                  // Use current memberItem when available for accurate data, fallback to cached for stability
+                  !(memberItem ?? memberItemRef).member.item.changed &&
+                    changeIndicatorWrapperHidden,
+                )}
                 contentEditable={false}
               >
                 <StyledChangeIndicatorWithProvidedFullPath
@@ -394,14 +410,14 @@ export function TextBlock(props: TextBlockProps) {
                   path={(memberItem ?? memberItemRef).member.item.path}
                   withHoverEffect={false}
                 />
-              </ChangeIndicatorWrapper>
+              </div>
             )}
             {(changeHovered || isFocusedDivergence) && (
-              <ReviewChangesHighlightBlock $fullScreen={Boolean(isFullscreen)} />
+              <ReviewChangesHighlightBlock fullScreen={Boolean(isFullscreen)} />
             )}
           </Flex>
         </FormNodeDivergenceDetail>
-      </TextBlockWrapper>
+      </Box>
     </Box>
   )
 }

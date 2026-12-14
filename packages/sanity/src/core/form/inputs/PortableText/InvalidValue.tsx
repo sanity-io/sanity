@@ -1,13 +1,9 @@
 import {type InvalidValueResolution} from '@portabletext/editor'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Card,
-} from '@sanity/ui'
 import {useCallback} from 'react'
 import {Code, Text, Box, Flex, Grid, VStack} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {
@@ -63,17 +59,13 @@ export function InvalidValue(props: InvalidValueProps) {
               />
               {/* @todo: use plain string */}
               {!readOnly && (
-                <Button
-                  onClick={handleAction}
-                  text={
-                    <Translate
-                      t={t}
-                      i18nKey={resolution.i18n.action}
-                      values={resolution.i18n.values}
-                    />
-                  }
-                  tone="caution"
-                />
+                <Button onClick={handleAction} tone="caution" tooltipProps={null}>
+                  <Translate
+                    t={t}
+                    i18nKey={resolution.i18n.action}
+                    values={resolution.i18n.values}
+                  />
+                </Button>
               )}
             </Grid>
           )}
@@ -93,11 +85,11 @@ export function InvalidValue(props: InvalidValueProps) {
           <Translate t={t} i18nKey={resolution.i18n.description} values={resolution.i18n.values} />
         </Text>
 
-        <Card border overflow="auto" padding={2} tone="inherit">
+        <Box border overflow="auto" padding={2}>
           <Code language="json" trim>
             {JSON.stringify(resolution.item, null, 2)}
           </Code>
-        </Card>
+        </Box>
       </VStack>
     </Alert>
   )

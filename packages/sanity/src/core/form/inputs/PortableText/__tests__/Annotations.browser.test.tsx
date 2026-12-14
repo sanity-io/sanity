@@ -265,15 +265,14 @@ describe('Portable Text Input', () => {
       await new Promise((r) => setTimeout(r, 1000))
       await userEvent.keyboard('{Escape}')
       await new Promise((r) => setTimeout(r, 1000))
-      // Assertion: escape closes the toolbar popover. Popovers keep their content mounted while
-      // closed, so this asserts on visibility rather than on the element being removed.
-      await expect.element($toolbarPopover).not.toBeVisible()
+      // Assertion: escape closes the toolbar popover. A closed popover unmounts its content.
+      await expectPopoverAbsentOrHidden()
 
       // End state for the archive: pointer parked (not on the toolbar Link
       // button clicked earlier), editor still focused, popover still closed.
       await settleChromaticEndState()
       await expect.element($pte).toHaveFocus()
-      await expect.element($toolbarPopover).not.toBeVisible()
+      await expectPopoverAbsentOrHidden()
     })
 
     it(
@@ -472,6 +471,8 @@ describe('Portable Text Input', () => {
       } = testHelpers()
       void render(<AnnotationsHarness />)
       const $pte = await getFocusedPortableTextEditor('field-body')
+      // The edit popover opens in the field, so the field has two textboxes from then on
+      const pteElement = $pte.element()
 
       await insertPortableText('Fullscreen link', $pte)
       await extendPortableTextSelection('link', {reverse: true})
@@ -479,7 +480,7 @@ describe('Portable Text Input', () => {
 
       const $linkInput = page.getByTestId('popover-edit-dialog').getByLabelText('Link')
       await expect.element($linkInput).toBeVisible()
-      const $link = page.elementLocator($pte.element().querySelector('span[data-link]')!)
+      const $link = page.elementLocator(pteElement.querySelector('span[data-link]')!)
       await expect.element($link).toMatchTextContent(/^link$/)
       await $linkInput.fill('https://www.sanity.io')
       await page.getByLabelText('Expand editor').click()

@@ -8,18 +8,20 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card, PortalProvider, TextInput, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useMemo, useState} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {PortalProvider} from '../../../../../ui-components/portal/PortalProvider'
+import {usePortal} from '../../../../../ui-components/portal/usePortal'
+import {TextInput} from '../../../../../ui-components/textInput/TextInput'
 import {useSchema} from '../../../../hooks/useSchema'
 import {PortableTextMemberSchemaTypesProvider} from '../contexts/PortableTextMemberSchemaTypes'
-import {ToolbarCard} from '../Editor.styles'
 import {type PortableTextInputHotkeys} from '../hooks/useHotKeys'
 import {PopoverEditDialog} from '../object/modals/PopoverModal'
 import {Toolbar} from '../toolbar/Toolbar'
+import {ToolbarCard} from '../ToolbarCard'
 
 const SCHEMA_TYPES = [
   defineType({
@@ -66,8 +68,8 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
             <Text muted size={1} weight="medium" as="div" trim={true}>
               toolbar (wide)
             </Text>
-            <Card border radius={1}>
-              <ToolbarCard shadow={1}>
+            <Box border radius={1} tone="default">
+              <ToolbarCard>
                 <Toolbar
                   collapsible
                   hotkeys={NO_HOTKEYS}
@@ -76,15 +78,15 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
                   onToggleFullscreen={noop}
                 />
               </ToolbarCard>
-            </Card>
+            </Box>
           </VStack>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
               toolbar collapsed below 400px
             </Text>
             <div style={{maxWidth: 360}}>
-              <Card border radius={1}>
-                <ToolbarCard shadow={1}>
+              <Box border radius={1} tone="default">
+                <ToolbarCard>
                   <Toolbar
                     collapsible
                     hotkeys={NO_HOTKEYS}
@@ -93,7 +95,7 @@ function Toolbars({schemaType}: {schemaType: ArraySchemaType<PortableTextBlock>}
                     onToggleFullscreen={noop}
                   />
                 </ToolbarCard>
-              </Card>
+              </Box>
             </div>
           </VStack>
         </VStack>
@@ -112,11 +114,18 @@ function PopoverModal() {
   return (
     <PortalProvider __unstable_elements={portalElements} element={portal.element}>
       <div ref={setBoundaryElement} style={{minHeight: 320, position: 'relative'}}>
-        <Card border padding={3} radius={2} ref={setReferenceElement} style={{maxWidth: 240}}>
+        <Box
+          border
+          padding={3}
+          radius={2}
+          ref={setReferenceElement}
+          style={{maxWidth: 240}}
+          tone="default"
+        >
           <Text size={1} as="div" trim={true}>
             Image block
           </Text>
-        </Card>
+        </Box>
         {referenceElement && (
           <PopoverEditDialog
             floatingBoundary={boundaryElement}
@@ -152,7 +161,7 @@ function EditorChrome() {
   const schemaType = documentType.fields[0].type as ArraySchemaType<PortableTextBlock>
 
   return (
-    <Card padding={4} style={{maxWidth: 640}}>
+    <Box padding={4} style={{maxWidth: 640}} tone="default">
       <VStack gap={5}>
         <Toolbars schemaType={schemaType} />
         <VStack gap={2}>
@@ -162,7 +171,7 @@ function EditorChrome() {
           <PopoverModal />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 

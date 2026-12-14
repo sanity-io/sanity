@@ -1,9 +1,11 @@
-import {Card, PortalProvider, TextInput, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useMemo} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {PortalProvider} from '../../../../../../../ui-components/portal/PortalProvider'
+import {usePortal} from '../../../../../../../ui-components/portal/usePortal'
+import {TextInput} from '../../../../../../../ui-components/textInput/TextInput'
 import {DefaultEditDialog} from '../DialogModal'
 
 function ObjectEditDialog() {
@@ -12,7 +14,7 @@ function ObjectEditDialog() {
 
   return (
     <PortalProvider __unstable_elements={portalElements} element={portal.element}>
-      <Card padding={4} style={{minHeight: 420, maxWidth: 640}}>
+      <Box padding={4} style={{minHeight: 420, maxWidth: 640}} tone="default">
         <DefaultEditDialog autoFocus={false} onClose={noop} title="Edit Image" width={1}>
           <VStack gap={4}>
             <VStack gap={2}>
@@ -29,7 +31,7 @@ function ObjectEditDialog() {
             </VStack>
           </VStack>
         </DefaultEditDialog>
-      </Card>
+      </Box>
     </PortalProvider>
   )
 }

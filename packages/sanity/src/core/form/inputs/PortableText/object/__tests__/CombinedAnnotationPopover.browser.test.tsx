@@ -8,10 +8,9 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useEffect, useMemo, useRef, useState} from 'react'
-import {Text} from 'ui5'
+import {Box, Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -120,9 +119,9 @@ function CombinedAnnotationToolbar() {
     <EditorProvider initialConfig={initialConfig}>
       <SelectedAnnotationsProvider>
         <div ref={setBoundaryElement} style={{paddingTop: 120}}>
-          <Card border padding={4} radius={2}>
+          <Box border padding={4} radius={2} tone="default">
             <AnnotatedText />
-          </Card>
+          </Box>
         </div>
         <CombinedAnnotationPopover
           annotationOpeningRef={annotationOpeningRef}
