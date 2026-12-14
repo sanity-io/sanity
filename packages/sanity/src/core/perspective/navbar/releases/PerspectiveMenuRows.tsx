@@ -4,6 +4,8 @@ import {Card} from '@sanity/ui'
 import {type JSX} from 'react'
 import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
+
 /**
  * The footer menu items' icon style, so the menu's own rows put their marks in the same column.
  *
@@ -86,47 +88,6 @@ export function PerspectiveMenuSummaryRow(props: {
 }
 
 /**
- * The heading of a dimension's full list, with the way back to the menu's first view: the chevron,
- * then the dimension's mark and name as on its row, in the same columns as the menu items.
- *
- * @internal
- */
-export function PerspectiveMenuBackRow(props: {
-  /** The dimension's mark, as on its row in the first view. */
-  mark: IconProps['icon']
-  label: string
-  onBack: () => void
-  testId: string
-}): JSX.Element {
-  const {label, mark, onBack, testId} = props
-  return (
-    <Card
-      as="button"
-      data-testid={testId}
-      onClick={onBack}
-      paddingLeft={3}
-      paddingRight={3}
-      paddingY={3}
-      radius={2}
-      style={{width: '100%', textAlign: 'left'}}
-      type="button"
-    >
-      <Flex alignItems="center" gap={2}>
-        <Box paddingRight={1}>
-          <Icon icon={ChevronLeftIcon} size={1} style={MENU_ICON_STYLE} />
-        </Box>
-        <Box paddingRight={1}>
-          <Icon icon={mark} size={1} style={MENU_ICON_STYLE} />
-        </Box>
-        <Text as="div" size={1} trim weight="medium" style={{color: 'var(--card-fg-color)'}}>
-          {label}
-        </Text>
-      </Flex>
-    </Card>
-  )
-}
-
-/**
  * A dimension's heading in the menu's first view: its icon and name, over the group of its current
  * value, its links and its create action. The icon is the dimension's (the calendar for releases,
  * two rhombi for variants), not one value's.
@@ -164,6 +125,61 @@ export function PerspectiveMenuGroupHeading(props: {
       >
         {label}
       </Text>
+    </Flex>
+  )
+}
+
+/**
+ * The title bar of a dimension's full list, above its search: a back button, the dimension's icon
+ * and name, and how many there are. It reads as the view's header, not as a row of the list.
+ *
+ * @internal
+ */
+export function PerspectiveMenuViewHeader(props: {
+  backLabel: string
+  count?: number
+  icon: IconProps['icon']
+  /** The icon's colour, when the dimension has its own (the variant colour); else the menu's. */
+  iconColor?: string
+  label: string
+  onBack: () => void
+  testId: string
+}): JSX.Element {
+  const {backLabel, count, icon, iconColor, label, onBack, testId} = props
+  return (
+    <Flex alignItems="center" data-testid={testId} gap={2}>
+      <Button
+        aria-label={backLabel}
+        data-testid={`${testId}-back`}
+        icon={ChevronLeftIcon}
+        mode="ghost"
+        onClick={onBack}
+        tooltipProps={{content: backLabel}}
+      />
+      <Box paddingLeft={1}>
+        <Icon
+          icon={icon}
+          size={1}
+          style={iconColor ? {...MENU_ICON_STYLE, color: iconColor} : MENU_ICON_STYLE}
+        />
+      </Box>
+      <Box flexBasis="0%" flexGrow={1} minWidth="0">
+        <Text
+          as="div"
+          size={1}
+          trim
+          truncate={1}
+          weight="semibold"
+          style={{color: 'var(--card-fg-color)'}}
+        >
+          {label}
+        </Text>
+      </Box>
+      {count !== undefined && (
+        <Text as="div" muted size={1} trim style={{color: 'var(--card-muted-fg-color)'}}>
+          {count}
+        </Text>
+      )}
     </Flex>
   )
 }

@@ -1,3 +1,4 @@
+import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
@@ -18,6 +19,8 @@ import {CreateReleaseMenuItem} from '../../../releases/components/CreateReleaseM
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
+import {useActiveReleases} from '../../../releases/store/useActiveReleases'
+import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {VariantMark} from '../../../variants/components/VariantMark'
 import {VariantsMark} from '../../../variants/components/VariantsMark'
 import {isVariantId} from '../../../variants/types'
@@ -32,9 +35,9 @@ import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {
-  PerspectiveMenuBackRow,
   PerspectiveMenuGroupHeading,
   PerspectiveMenuSummaryRow,
+  PerspectiveMenuViewHeader,
 } from './PerspectiveMenuRows'
 import {ReleasesList} from './ReleasesList'
 import {
@@ -50,7 +53,12 @@ import {
   NewVariantDefinitionMenuItem,
   ViewVariantDefinitionsMenuItem,
 } from './VariantDefinitionMenuItems'
-import {useSelectedVariantTitle, useVariantRows, VariantMenuSection} from './VariantMenuSection'
+import {
+  DefaultVariantMark,
+  useSelectedVariantTitle,
+  useVariantRows,
+  VariantMenuSection,
+} from './VariantMenuSection'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const OversizedButton = styled(Button)`
@@ -261,6 +269,10 @@ export function ReleasesMenu({
   const {displayTitle: perspectiveTitle, selectedPerspective} = useReleasesLabel()
   const selectedReleaseTitle = isReleaseDocument(selectedPerspective) ? perspectiveTitle : undefined
   const variantMatchCount = useVariantRows(view === 'root' ? filterQuery : '').length
+  // Counts for the full lists' title bars: variant definitions (Default aside) and releases
+  const variantDefinitionCount = Math.max(useVariantRows('').length - 1, 0)
+  const {data: activeReleases} = useActiveReleases()
+  const releaseCount = activeReleases.filter((release) => !isCardinalityOneRelease(release)).length
   const isFiltering = filterQuery.trim().length > 0
   // Each dimension keeps one mark on its row and on its full list's back row, so the two read as
   // one place: the variant mark, and the calendar the release links in the footer use
@@ -321,6 +333,26 @@ export function ReleasesMenu({
           >
             {/* With variants: 4px below the field, the rule, then the first section's 4px top
             padding, an 8px gap to the first row */}
+            {variantsEnabled && view !== 'root' && (
+              // The list's title bar, above its search: it names where you are and how to go back
+              <Box flexShrink={0} paddingX={2} paddingTop={2}>
+                <PerspectiveMenuViewHeader
+                  backLabel={t('release.navbar.back')}
+                  count={view === 'variant' ? variantDefinitionCount : releaseCount}
+                  icon={view === 'variant' ? <VariantsMark /> : CalendarIcon}
+                  iconColor={
+                    view === 'variant' ? 'var(--card-badge-suggest-icon-color)' : undefined
+                  }
+                  label={
+                    view === 'variant'
+                      ? t('navbar.variant.menu.section-variant')
+                      : t('release.navbar.section-release')
+                  }
+                  onBack={() => openView('root')}
+                  testId={`perspective-menu-header-${view}`}
+                />
+              </Box>
+            )}
             <Box
               flexShrink={0}
               borderBottom={!variantsEnabled}
@@ -341,21 +373,6 @@ export function ReleasesMenu({
               />
               {variantsEnabled && <MenuSectionDivider placement="end" />}
             </Box>
-            {/* Pinned under the search, so the way back stays in view while the list scrolls */}
-            {variantsEnabled && view !== 'root' && (
-              <Box flexShrink={0} paddingX={2} paddingBottom={1}>
-                <PerspectiveMenuBackRow
-                  mark={view === 'variant' ? <VariantsMark /> : CalendarIcon}
-                  label={
-                    view === 'variant'
-                      ? t('navbar.variant.menu.section-variant')
-                      : t('release.navbar.section-release')
-                  }
-                  onBack={() => openView('root')}
-                  testId={`perspective-menu-back-${view}`}
-                />
-              </Box>
-            )}
             <Flex
               className={
                 variantsEnabled ? clsx(menuOverflowScroller, releasesMenuScroller) : undefined
@@ -396,15 +413,12 @@ export function ReleasesMenu({
                         testId="perspective-menu-variant-group"
                       />
                       <PerspectiveMenuSummaryRow
-                        mark={variantMark}
-                        markHidden={!variantTitle}
+                        mark={variantTitle ? variantMark : <DefaultVariantMark />}
                         onOpen={() => openView('variant')}
                         testId="perspective-menu-variant-row"
                         value={variantTitle ?? t('navbar.variant.default')}
                       />
-                      <ViewVariantDefinitionsMenuItem
-                        text={t('navbar.variant.menu.all-variant-definitions')}
-                      />
+                      <ViewVariantDefinitionsMenuItem iconRight={ArrowTopRightIcon} />
                       <NewVariantDefinitionMenuItem onCreate={handleCreateVariantDefinition} />
                     </VStack>
                   </Box>
@@ -424,8 +438,14 @@ export function ReleasesMenu({
                           testId="perspective-menu-release-row"
                           value={selectedReleaseTitle ?? t('release.navbar.no-release')}
                         />
-                        <ViewContentReleasesMenuItem text={t('release.menu.all-releases')} />
-                        <ScheduledDraftsMenuItem text={t('release.menu.scheduled-drafts-short')} />
+                        <ViewContentReleasesMenuItem
+                          iconRight={ArrowTopRightIcon}
+                          text={t('release.menu.view-releases-short')}
+                        />
+                        <ScheduledDraftsMenuItem
+                          iconRight={ArrowTopRightIcon}
+                          text={t('release.menu.view-scheduled-drafts-short')}
+                        />
                         <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
                       </VStack>
                     </Box>

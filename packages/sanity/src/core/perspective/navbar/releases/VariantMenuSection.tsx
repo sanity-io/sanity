@@ -1,6 +1,6 @@
 // oxlint-disable-next-line no-restricted-imports -- variant rows lay out their own content (mark and title), which the ui-components MenuItem does not take
 import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
-import {useCallback, useMemo, type JSX} from 'react'
+import {type CSSProperties, useCallback, useMemo, type JSX} from 'react'
 import {Box, Flex, Icon, Text} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -14,6 +14,23 @@ import {usePerspective} from '../../usePerspective'
 import {useSetVariant} from '../../useSetVariant'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {MENU_ICON_STYLE} from './PerspectiveMenuRows'
+
+/** The muted colour Default's mark takes, set on the mark itself over the variant colour. */
+const DEFAULT_MARK_STYLE = {
+  'color': 'var(--card-muted-fg-color)',
+  '--sui-icon-color': 'var(--card-muted-fg-color)',
+  '--card-icon-color': 'var(--card-muted-fg-color)',
+} as CSSProperties
+
+/**
+ * Default's mark: the variant rhombus in grey. Default is a version like the variants, the base
+ * every variant starts from and falls back to, so it shares their mark, muted.
+ *
+ * @internal
+ */
+export function DefaultVariantMark(): JSX.Element {
+  return <VariantMark size="row" style={DEFAULT_MARK_STYLE} />
+}
 
 function VariantRow(props: {
   id: string | undefined
@@ -40,17 +57,7 @@ function VariantRow(props: {
     >
       <Flex alignItems="center" gap={2}>
         <Box paddingRight={1}>
-          {mark ? (
-            <Icon icon={mark} size={1} style={MENU_ICON_STYLE} />
-          ) : (
-            // Default has no mark; a hidden one keeps its title in the column
-            <Icon
-              aria-hidden
-              icon={<VariantMark size="row" />}
-              size={1}
-              style={{...MENU_ICON_STYLE, visibility: 'hidden'}}
-            />
-          )}
+          <Icon icon={mark ?? <DefaultVariantMark />} size={1} style={MENU_ICON_STYLE} />
         </Box>
         <Text
           as="div"

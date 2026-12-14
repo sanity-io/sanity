@@ -1751,8 +1751,6 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'navbar.variant.menu.view-variant-definitions': 'View variant definitions',
   /** Heading of the Variant section in the navbar perspective menu: the variant the whole studio shows */
   'navbar.variant.menu.section-variant': 'Variant',
-  /** Link in the navbar menu's Variant group to the Variants tool */
-  'navbar.variant.menu.all-variant-definitions': 'All variant definitions',
   /** Placeholder of the search field in the navbar menu's full list of variants */
   'navbar.variant.menu.search-variants': 'Search variants…',
   /** Row below the first variants in the navbar perspective menu; shows the rest. `count` is how many more */
@@ -1763,12 +1761,14 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'release.navbar.section-release': 'Release',
   /** Value of the Release row in the navbar perspective menu when no release is picked */
   'release.navbar.no-release': 'None',
+  /** Back button in the title bar of the navbar menu's full lists */
+  'release.navbar.back': 'Back',
   /** Placeholder of the navbar menu's search when it finds versions, variants and releases */
   'release.navbar.filter-placeholder-with-variants': 'Search versions, variants and releases…',
-  /** Link in the navbar menu's Release group to the releases tool */
-  'release.menu.all-releases': 'All releases',
-  /** Link in the navbar menu's Release group to the scheduled drafts */
-  'release.menu.scheduled-drafts-short': 'Scheduled drafts',
+  /** Link in the navbar menu's Release group to the releases tool, which leaves the menu */
+  'release.menu.view-releases-short': 'View releases',
+  /** Link in the navbar menu's Release group to the scheduled drafts, which leaves the menu */
+  'release.menu.view-scheduled-drafts-short': 'View scheduled drafts',
   /** Placeholder of the search field in the navbar menu's full list of releases */
   'release.navbar.search-releases': 'Search releases…',
   /** Tooltip label of the navbar chip when it names a release and a variant */
