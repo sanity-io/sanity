@@ -94,9 +94,11 @@ function getChildren(children: ReactNode | (() => ReactNode)): ReactNode {
 const FOCUS_RING = `var(--card-focus-ring-color, ${semantic['--sanity-color-focus-ring']})`
 
 const styles = stylex.create({
+  // A fieldset's min-inline-size defaults to min-content, so it wouldn't shrink with the form
   root: {
     borderWidth: 0,
     margin: 0,
+    minWidth: 0,
     padding: 0,
   },
   content: {
@@ -127,6 +129,8 @@ const styles = stylex.create({
   },
   // Anchors the collapsible legend's hit area (see FormFieldSetLegend) to the whole row
   headerRow: {
+    alignItems: 'center',
+    display: 'flex',
     position: 'relative',
   },
   // Keeps interactive header items above the legend's hit area

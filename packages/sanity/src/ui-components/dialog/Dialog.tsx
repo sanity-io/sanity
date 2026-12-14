@@ -18,6 +18,12 @@ import {useIsTopLayer} from '../_shared/overlayEvents'
 import {Button, type LooseButtonProps} from '../button/Button'
 
 const styles = stylex.create({
+  still: {
+    '::backdrop': {
+      animationName: 'none',
+    },
+    'animationName': 'none',
+  },
   body: {
     boxSizing: 'border-box',
     flex: '1 1 auto',
@@ -52,10 +58,13 @@ type DialogWidth = 'auto' | number | ('auto' | number)[]
 
 /** @internal */
 export type DialogProps = {
-  /** Whether the dialog takes the focus when it opens. Astryx focuses its title or first control. */
+  /**
+   * Ignored: a native modal dialog always moves the focus into itself when it opens, and Astryx
+   * focuses its title or first control.
+   */
   __unstable_autoFocus?: boolean
   __unstable_hideCloseButton?: boolean
-  /** Dialogs animate in with Astryx's own motion. */
+  /** Set to `false` to open without Astryx's entrance motion. */
   animate?: boolean
   contentRef?: Ref<HTMLDivElement>
   header?: ReactNode
@@ -110,6 +119,7 @@ function toDialogWidth(width: DialogWidth | undefined): string | undefined {
  */
 export function Dialog({
   ref,
+  animate = true,
   bodyHeight,
   children,
   contentRef,
@@ -162,6 +172,7 @@ export function Dialog({
       purpose="form"
       ref={ref as Ref<HTMLDialogElement> | undefined}
       width={toDialogWidth(width)}
+      xstyle={animate ? undefined : styles.still}
     >
       {header ? (
         <div {...stylex.props(styles.header)}>

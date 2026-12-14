@@ -35,9 +35,13 @@ import {DialogBreadcrumbs} from './breadcrumbs/DialogBreadcrumbs'
 const styles = stylex.create({
   // Keeps non-top dialogs in the DOM, with their state, but hides the dialog card and backdrop
   hiddenDialog: {
-    backgroundColor: 'transparent',
-    opacity: 0,
-    pointerEvents: 'none',
+    'backgroundColor': 'transparent',
+    'opacity': 0,
+    'pointerEvents': 'none',
+    // A native modal dialog's backdrop ignores the dialog's own opacity
+    '::backdrop': {
+      opacity: 0,
+    },
   },
   container: {
     minHeight: 'min(calc(100vh - 200px), 500px)',
