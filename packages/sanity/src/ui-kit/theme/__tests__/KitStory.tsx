@@ -1,5 +1,3 @@
-import '@repo/eval-sanity-theme/css/fonts.css'
-
 import {type Decorator} from '@storybook/react-vite'
 import {type ReactNode, useState} from 'react'
 

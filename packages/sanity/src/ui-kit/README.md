@@ -113,9 +113,11 @@ Popups that do not trap focus (popover, menu, autocomplete) are anchored to a pl
 Base UI trigger. The focus guards Base UI renders for them would leave dead Tab stops, so
 `layer/Portal.css.ts` (`popupPortal`) and `KitProvider` hide them. A modal `Dialog` keeps its guards.
 
-Fonts: the Inter and IBM Plex Mono `@font-face` rules and their woff2 files are part of the built
-package (`lib/fonts.css`, `lib/fonts/`, emitted by `bundledFonts()` in `tsdown.config.ts` and
-imported by `lib/index.js`). The source entry imports `@repo/eval-sanity-theme/css/fonts.css`.
+Fonts: the Inter and IBM Plex Mono `@font-face` rules are the first rules of the built
+`lib/bundle.css` (the woff2 files are in `lib/fonts/`, referenced relative to it), put there by
+`bundledFonts()` in `tsdown.config.ts`. No JS file imports a font stylesheet: a bare `.css` file
+cannot be `require()`d. Apps that resolve the package to its sources get the same rules from
+`@repo/pandacss/panda.css`, which imports the theme's `generated/css/fonts.css` by relative path.
 
 Labels: the kit's own accessible names (`Close dialog`, `Clear`, `Open`, `Loading...`) are studio
 locale keys (`ui-kit.*` in the `studio` namespace), with the English text as the default value so

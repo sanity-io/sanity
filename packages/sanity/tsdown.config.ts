@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
-import {dirname, posix, resolve} from 'node:path'
+import {dirname, resolve} from 'node:path'
 
 import {defineConfig, deprecatedExports} from '@repo/tsdown.config'
 import {type TsdownPlugin} from 'tsdown'
@@ -8,29 +8,25 @@ import {type TsdownPlugin} from 'tsdown'
 import pkg from './package.json' with {type: 'json'}
 
 const FONTS_SPECIFIER = '@repo/eval-sanity-theme/css/fonts.css'
-const FONTS_IMPORT = new RegExp(
-  `^import\\s+["']${FONTS_SPECIFIER.replaceAll('/', '\\/')}["'];?\\n`,
-  'm',
-)
-const FONTS_FILE = 'fonts.css'
 const FONTS_DIR = 'fonts'
+const STYLESHEET = 'bundle.css'
 
 /**
- * Ships the theme's fonts with the package. `@repo/eval-sanity-theme` is private and unpublished,
- * so the built entry cannot import its stylesheet; and tsdown's own CSS handling would copy the
- * `@font-face` rules to a `lib/style.css` that nothing imports, with `url()`s of files it does not
- * emit. This reads the stylesheet and the `@fontsource` stylesheets it imports, emits one
- * `lib/fonts.css` that references only the woff2 files (every browser the package supports reads
- * them), copies those to `lib/fonts/`, and rewrites the entry's import to the emitted file.
+ * Ships the theme's fonts with the package, inside `lib/bundle.css`. `@repo/eval-sanity-theme` is
+ * private and unpublished, so no built file can import its stylesheet, and a bare `.css` file in
+ * `lib/` that a JS file imports cannot be `require()`d: only `sanity/bundle.css`, through its
+ * conditional export with a Node shim, can. This reads the theme's stylesheet and the `@fontsource`
+ * stylesheets it imports, prepends their `@font-face` rules to the `bundle.css` asset (woff2
+ * only: every browser the package supports reads it) and copies the woff2 files to `lib/fonts/`,
+ * which the rules reference relative to `bundle.css`.
  */
 function bundledFonts(): TsdownPlugin {
   const fonts = new Map<string, Buffer>()
-  let stylesheet = ''
+  let fontFaces = ''
 
   function collect() {
     fonts.clear()
-    const themeRequire = createRequire(import.meta.url)
-    const entry = themeRequire.resolve(FONTS_SPECIFIER)
+    const entry = createRequire(import.meta.url).resolve(FONTS_SPECIFIER)
     const entryRequire = createRequire(entry)
     const sheets: string[] = []
 
@@ -54,7 +50,8 @@ function bundledFonts(): TsdownPlugin {
         }),
       )
     }
-    stylesheet = `${sheets.join('\n')}\n`
+    if (fonts.size === 0) throw new Error(`bundledFonts(): no woff2 files found in ${entry}`)
+    fontFaces = `${sheets.join('\n')}\n`
   }
 
   return {
@@ -62,23 +59,14 @@ function bundledFonts(): TsdownPlugin {
     buildStart() {
       collect()
     },
-    renderChunk(code, chunk) {
-      if (!code.includes(FONTS_SPECIFIER)) return null
-      if (/\.d\.[cm]?ts$/.test(chunk.fileName)) {
-        // A stylesheet import says nothing about types, and the private package is not installable
-        return {code: code.replace(FONTS_IMPORT, ''), map: null}
+    generateBundle(_options, bundle) {
+      const stylesheet = bundle[STYLESHEET]
+      if (stylesheet?.type !== 'asset') {
+        this.error(
+          `bundledFonts(): ${STYLESHEET} is not in the bundle yet. It is emitted by the Panda CSS plugin, which has to run before this one.`,
+        )
       }
-      const relative = posix.relative(posix.dirname(chunk.fileName), FONTS_FILE)
-      return {
-        code: code.replaceAll(
-          FONTS_SPECIFIER,
-          relative.startsWith('.') ? relative : `./${relative}`,
-        ),
-        map: null,
-      }
-    },
-    generateBundle() {
-      this.emitFile({type: 'asset', fileName: FONTS_FILE, source: stylesheet})
+      stylesheet.source = `${fontFaces}\n${String(stylesheet.source)}`
       for (const [name, source] of fonts) {
         this.emitFile({type: 'asset', fileName: `${FONTS_DIR}/${name}`, source})
       }
@@ -145,9 +133,7 @@ const config = await defineConfig({
   // The entry points import each other through `sanity/...` self-references (e.g.
   // `sanity/_singletons`), which must stay external so they resolve through the exports map at
   // runtime instead of being inlined into every chunk that imports them
-  // The theme's font stylesheet is not bundled: `bundledFonts()` below emits it, and the woff2
-  // files it names, into `lib/` and points the entry's import at it
-  deps: {neverBundle: [/^sanity(\/|$)/, FONTS_SPECIFIER]},
+  deps: {neverBundle: [/^sanity(\/|$)/]},
   // Emits `lib/analyze-data.md` (LLM-friendly module/chunk breakdown). Opt-in because analysis
   // adds work to the tsdown build. Usage: `pnpm analyze:sanity` from the repo root (see AGENTS.md).
   bundleAnalyzer: process.env.ENABLE_BUNDLE_ANALYZER === 'true',
