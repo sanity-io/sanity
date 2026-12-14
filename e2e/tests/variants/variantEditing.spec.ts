@@ -6,6 +6,7 @@ import {
   openDocumentGroupInventory,
 } from '../../helpers/documentGroupInventory'
 import {expectSavedStatus} from '../../helpers/documentStatusAssertions'
+import {expectToastText} from '../../helpers/toast'
 import {
   createRunId,
   createVariantDefinition,
@@ -447,7 +448,7 @@ test.describe('Variants editing', () => {
     await expect(getInventoryVersion(page, 'Draft', variant.title)).toHaveAttribute('data-current')
 
     await page.getByTestId('action-publish').click()
-    await expect(page.getByText('Version was published').filter({visible: true})).toBeVisible()
+    await expectToastText(page, 'Version was published')
 
     // The variant is published, and its draft is gone: the form shows the published variant, and
     // the inventory holds a placeholder for the draft the first edit will create

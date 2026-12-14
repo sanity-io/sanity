@@ -35,15 +35,11 @@ test.describe('Cookie auth: cross-tab sync', () => {
     await page1.getByText('Sign out').click()
 
     // Page1 should show the login screen
-    // The login screen heading is matched by its data-ui attribute and text
-    await expect(
-      page1.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    // The login screen heading is matched by its role and name
+    await expect(page1.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
 
     // Page2 should also show login screen via BroadcastChannel sync
-    await expect(
-      page2.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page2.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
   })
 
   test('login after logout syncs across tabs via BroadcastChannel', async ({context}) => {
@@ -67,12 +63,8 @@ test.describe('Cookie auth: cross-tab sync', () => {
     await page2.getByText('Sign out').click()
 
     // Both tabs should show the login screen
-    await expect(
-      page2.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
-    await expect(
-      page1.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page2.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
+    await expect(page1.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
 
     // 4. Simulate login in page1 by navigating back to the studio.
     //    With cookie auth, the server sets the cookie during the provider redirect,
@@ -100,8 +92,6 @@ test.describe('Cookie auth: cross-tab sync', () => {
     await page.getByText('Sign out').click()
 
     // Should show the login screen
-    await expect(
-      page.locator('[data-ui="Heading"]:has-text("Choose login provider")'),
-    ).toBeVisible()
+    await expect(page.getByRole('heading', {name: 'Choose login provider'})).toBeVisible()
   })
 })

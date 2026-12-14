@@ -10,13 +10,13 @@ withDefaultClient((context) => {
       await page.goto('/content/input-debug;inspectorsTest;inspectors-test')
 
       // Click to open inspector
-      await page
-        .locator('[data-ui="StatusButton"][aria-label="Custom inspector"]')
-        .click({timeout: 0})
+      await page.getByRole('button', {name: 'Custom inspector', exact: true}).click({timeout: 0})
 
       // Expect button to be selected and inspector to be visible
       await expect(
-        page.locator('[data-ui="StatusButton"][aria-label="Custom inspector"][data-selected]'),
+        page
+          .getByRole('button', {name: 'Custom inspector', exact: true})
+          .and(page.locator('[data-selected]')),
       ).toBeVisible()
       await expect(page.locator('aside[data-ui="DocumentInspectorPanel"]')).toBeVisible()
       await expect(page.locator('aside[data-ui="DocumentInspectorPanel"] h1')).toContainText(
@@ -28,7 +28,7 @@ withDefaultClient((context) => {
 
       expect(
         await page
-          .locator('[data-ui="StatusButton"][aria-label="Custom inspector"]')
+          .getByRole('button', {name: 'Custom inspector', exact: true})
           .evaluate((el) => el.getAttribute('data-selected')),
       ).toBe(null)
     })
@@ -48,11 +48,13 @@ withDefaultClient((context) => {
       await page.goto(`/content/input-debug;validationTest;${id}`)
 
       // Click to open inspector
-      await page.locator('[data-ui="StatusButton"][aria-label="Validation"]').click({timeout: 0})
+      await page.getByRole('button', {name: 'Validation', exact: true}).click({timeout: 0})
 
       // Expect button to be selected and inspector to be visible
       await expect(
-        page.locator('[data-ui="StatusButton"][aria-label="Validation"][data-selected]'),
+        page
+          .getByRole('button', {name: 'Validation', exact: true})
+          .and(page.locator('[data-selected]')),
       ).toBeVisible()
       await expect(page.locator('aside[data-ui="DocumentInspectorPanel"]')).toBeVisible()
       await expect(page.locator('aside[data-ui="DocumentInspectorPanel"] h1')).toContainText(
