@@ -1,6 +1,6 @@
-import {Card, type CardTone, Checkbox, Switch} from '@sanity/ui'
-import {Flex, Box} from 'ui5'
+import {Checkbox, Flex, Box, Switch} from 'ui5'
 
+import {type CardTone, toneProps} from '../../../ui-components/tones/tones'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {FormFieldBaseHeader} from '../components/formField/FormFieldBaseHeader'
@@ -31,26 +31,27 @@ export function BooleanInput(props: BooleanInputProps) {
   const indeterminate = typeof value !== 'boolean'
   const checked = value || false
 
-  const LayoutSpecificInput = layout === 'checkbox' ? Checkbox : Switch
-
   const hasErrors = readOnly ? false : validation?.some((v) => v.level === 'error')
   const tone: CardTone | undefined = hasErrors ? 'critical' : readOnly ? 'transparent' : undefined
 
   const input = (
     <Box padding={3} style={{paddingTop: '0.85rem'}}>
-      <LayoutSpecificInput
-        label={schemaType.title}
-        {...elementProps}
-        checked={checked}
-        readOnly={readOnly}
-        indeterminate={indeterminate}
-        style={{margin: -4}}
-      />
+      {layout === 'checkbox' ? (
+        <Checkbox
+          {...elementProps}
+          checked={checked}
+          disabled={readOnly}
+          readOnly={readOnly}
+          indeterminate={indeterminate}
+        />
+      ) : (
+        <Switch {...elementProps} checked={checked} disabled={readOnly} readOnly={readOnly} />
+      )}
     </Box>
   )
 
   return (
-    <Card border data-testid="boolean-input" radius={2} tone={tone}>
+    <Box border data-testid="boolean-input" radius={2} {...toneProps(tone ?? 'default')}>
       <Flex style={props.elementProps.style}>
         {readOnly ? <Tooltip content={t('inputs.boolean.disabled')}>{input}</Tooltip> : input}
         <Box
@@ -86,6 +87,6 @@ export function BooleanInput(props: BooleanInputProps) {
           </FormFieldStatus>
         </Box>
       </Flex>
-    </Card>
+    </Box>
   )
 }

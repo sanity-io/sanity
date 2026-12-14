@@ -1,7 +1,8 @@
 import {isBooleanSchemaType, isNumberSchemaType, type SchemaType} from '@sanity/types'
-import {rem, Skeleton} from '@sanity/ui'
 import {type ChangeEvent, type FocusEvent, useCallback, useMemo, useRef, useState} from 'react'
 
+import {rem} from '../../../../../ui-components/hooks/units'
+import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {type FIXME} from '../../../../FIXME'
 import {useCopyPaste} from '../../../../studio/copyPaste/CopyPasteProvider'
 import {FormNodeDivergenceDetail} from '../../../components/FormNodeDivergenceDetail'

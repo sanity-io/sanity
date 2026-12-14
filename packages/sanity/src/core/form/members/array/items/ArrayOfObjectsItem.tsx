@@ -1,9 +1,10 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type Path} from '@sanity/types'
-import {rem, Skeleton} from '@sanity/ui'
 import {useCallback, useMemo, useRef} from 'react'
 import {tap} from 'rxjs/operators'
 
+import {rem} from '../../../../../ui-components/hooks/units'
+import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {useToast} from '../../../../../ui-components/toast/useToast'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

@@ -110,11 +110,9 @@ vi.mock('@sanity/ui/autocomplete', async (importOriginal) => {
 })
 
 // Mock `useBoundaryElement` so we can drive the hook under test without rendering a real
-// `BoundaryElementProvider` (which would require importing from the mocked module and trips
-// hoisting inside `importOriginal`).
-vi.mock('@sanity/ui', async (importOriginal) => ({
-  ...((await importOriginal()) as Record<string, unknown>),
-  useBoundaryElement: () => ({version: 0.0, element: mockBoundaryElement}),
+// `BoundaryElementProvider`.
+vi.mock('../../../../ui-components/boundaryElement/useBoundaryElement', () => ({
+  useBoundaryElement: () => ({element: mockBoundaryElement}),
 }))
 
 vi.mock('../../../i18n/hooks/useTranslation', () => ({

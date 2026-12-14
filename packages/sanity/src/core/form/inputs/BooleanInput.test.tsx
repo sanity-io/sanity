@@ -65,7 +65,8 @@ it('renders the boolean input field', async () => {
   const input = result.container.querySelector('input[id="booleanTest"]')
   expect(input).toBeDefined()
   expect(input).toHaveAttribute('type', 'checkbox')
-  expect(input).toBePartiallyChecked()
+  // `@sanity/ui` 5's switch has no mixed state: an unset value reads as off
+  expect(input).not.toBeChecked()
 })
 
 describe('Mouse accessibility', () => {
@@ -238,7 +239,7 @@ describe('Validation', () => {
     })
 
     const card = result.container.querySelector('[data-testid="boolean-input"]')
-    expect(card).toHaveAttribute('data-tone', 'critical')
+    expect(card?.className).toContain('sui-tone-critical')
   })
 
   it('does not apply critical tone when there are no validation errors', async () => {
@@ -248,6 +249,6 @@ describe('Validation', () => {
     })
 
     const card = result.container.querySelector('[data-testid="boolean-input"]')
-    expect(card).not.toHaveAttribute('data-tone', 'critical')
+    expect(card?.className ?? '').not.toContain('sui-tone-critical')
   })
 })

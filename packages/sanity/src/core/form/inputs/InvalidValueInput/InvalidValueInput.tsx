@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import isPlainObject from 'lodash-es/isPlainObject.js'
 import {useCallback, useImperativeHandle, useMemo, type RefAttributes} from 'react'
-import {Code, Text, Flex, VStack} from 'ui5'
+import {Box, Code, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {isDev} from '../../../environment'
@@ -145,11 +144,11 @@ export function InvalidValueInput(props: InvalidValueProps & RefAttributes<{focu
               />
             </Text>
 
-            <Card border padding={2} radius={2} tone="inherit">
+            <Box border padding={2} radius={2}>
               <Code language="json" size={1} trim>
                 {JSON.stringify(value, null, 2)}
               </Code>
-            </Card>
+            </Box>
           </Flex>
 
           {converters.length > 0 && (

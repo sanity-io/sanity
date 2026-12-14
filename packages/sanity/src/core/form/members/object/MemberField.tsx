@@ -1,6 +1,7 @@
-import {rem, Skeleton} from '@sanity/ui'
 import {memo} from 'react'
 
+import {rem} from '../../../../ui-components/hooks/units'
+import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
 import {type FIXME} from '../../../FIXME'
 import {FormRow} from '../../components/layout/FormRow'
 import {type FieldMember} from '../../store/types/members'

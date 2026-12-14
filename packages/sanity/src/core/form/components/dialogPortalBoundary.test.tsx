@@ -8,12 +8,13 @@
  * #14661 / #14726 happened, so these tests mount the real wrappers under a pane-shaped surface
  * and let them portal for real.
  */
-import {BoundaryElementProvider, PortalProvider} from '@sanity/ui'
 import {render, waitFor} from '@testing-library/react'
 import {type ReactNode, useLayoutEffect, useMemo, useState} from 'react'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {BoundaryElementProvider} from '../../../ui-components/boundaryElement/BoundaryElementProvider'
+import {PortalProvider} from '../../../ui-components/portal/PortalProvider'
 import {PortalBoundaryProvider} from '../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../components/portalBoundary/usePortalBoundary'
 import {useReferenceAutocompletePopoverBoundary} from '../hooks/useReferenceAutocompletePopoverBoundary'
@@ -153,6 +154,13 @@ const wrappers: Record<string, (children: ReactNode, anchor: HTMLElement) => Rea
   ),
 }
 
+/** The wrappers that open in the browser's top layer, and so stay in place in the DOM. */
+const TOP_LAYER_WRAPPERS = new Set([
+  'PopoverEditDialog (PTE annotation / inline object popover)',
+  'EditPortal popover (array item)',
+  'EnhancedObjectDialog popover (tree editing)',
+])
+
 describe('dialogs keep the pane as boundary for popovers that escape them', () => {
   beforeEach(() => {
     capture.current = null
@@ -161,6 +169,7 @@ describe('dialogs keep the pane as boundary for popovers that escape them', () =
   })
 
   for (const [name, renderWrapper] of Object.entries(wrappers)) {
+    const portals = !TOP_LAYER_WRAPPERS.has(name)
     test(name, async () => {
       const wrapper = await createTestProvider()
 
@@ -187,11 +196,14 @@ describe('dialogs keep the pane as boundary for popovers that escape them', () =
       })
       expect(capture.current?.portalBoundary).toBe(pane.scroller)
 
-      // The dialog really portaled out of the pane's DOM subtree — the case a containment test
-      // between pane and input gets wrong.
-      const probe = capture.current!.probe
-      expect(pane.scroller!.contains(probe)).toBe(false)
-      expect(pane.portal!.contains(probe)).toBe(true)
+      // A dialog really portaled out of the pane's DOM subtree — the case a containment test
+      // between pane and input gets wrong. A popover opens in the browser's top layer instead, and
+      // stays where it is in the DOM.
+      if (portals) {
+        const probe = capture.current!.probe
+        expect(pane.scroller!.contains(probe)).toBe(false)
+        expect(pane.portal!.contains(probe)).toBe(true)
+      }
     })
   }
 })

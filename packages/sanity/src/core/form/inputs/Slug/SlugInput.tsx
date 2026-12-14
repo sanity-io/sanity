@@ -7,12 +7,12 @@ import {
   type SlugSourceFn,
   type SlugValue,
 } from '@sanity/types'
-import {Card, TextInput} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {type FormEvent, useCallback, useImperativeHandle, useMemo, useRef} from 'react'
-import {Box, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useGetFormValue} from '../../contexts/GetFormValue'
 import {useDidUpdate} from '../../hooks/useDidUpdate'
@@ -176,9 +176,11 @@ export function SlugInput(props: SlugInputProps) {
       </Flex>
 
       {generateState?.status === 'error' && (
-        <Card padding={2} tone="critical">
-          {generateState.error.message}
-        </Card>
+        <Box padding={2} tone="critical">
+          <Text as="div" tone="critical">
+            {generateState.error.message}
+          </Text>
+        </Box>
       )}
     </VStack>
   )

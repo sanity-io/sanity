@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {Text, VStack, Box} from 'ui5'
 
@@ -31,7 +30,7 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {title: 'Incompatible value'},
   render: () => (
-    <Card padding={4} style={{maxWidth: 480}}>
+    <Box maxWidth="480px" padding={4} tone="default">
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -72,6 +71,6 @@ export const States: Story = {
           </Details>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

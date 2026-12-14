@@ -1,7 +1,7 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {isKeySegment, type Path, type SchemaType} from '@sanity/types'
 // oxlint-disable-next-line no-restricted-imports
-import {Badge, Button, Inline, useElementSize} from '@sanity/ui'
+import {Button} from '@sanity/ui'
 // oxlint-disable-next-line no-restricted-imports
 import {MenuItem} from '@sanity/ui/menu'
 import {isEqual} from '@sanity/util/paths'
@@ -14,8 +14,9 @@ import {
   type RefAttributes,
 } from 'react'
 import {EnhancedObjectDialogScrollContext} from 'sanity/_singletons'
-import {Text, Box, Flex, PressArea} from 'ui5'
+import {Badge, Text, Box, Flex, PressArea} from 'ui5'
 
+import {useElementSize} from '../../../../ui-components/hooks/useElementSize'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {useFormValue} from '../../contexts/FormValue'
@@ -29,14 +30,6 @@ import {breadcrumbItem, breadcrumbSurface} from './DialogBreadcrumbs.css'
 
 const MAX_LENGTH = 5
 const SEPARATOR = '/'
-
-// Inline styles to replace styled-components
-const rootInlineStyle: React.CSSProperties = {
-  flexWrap: 'nowrap',
-  overflow: 'hidden',
-  minWidth: 0,
-  width: '100%',
-}
 
 const overflowButtonStyle: React.CSSProperties = {
   maxHeight: '1rem',
@@ -97,7 +90,7 @@ export function BreadcrumbItemContent({
       <Flex alignItems="center" style={{minWidth: 0}}>
         {index !== undefined && (
           <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-            <Badge>#{index}</Badge>
+            <Badge text={`#${index}`} />
           </Box>
         )}
         <Box
@@ -197,7 +190,7 @@ function BreadcrumbMenuItem({
   return (
     <MenuItem padding={1} onClick={handleClick}>
       <Flex alignItems="center" style={{minWidth: 0, maxWidth: '250px'}}>
-        {siblingInfo && <Badge>#{siblingInfo.index}</Badge>}
+        {siblingInfo && <Badge text={`#${siblingInfo.index}`} />}
         <Box
           paddingLeft={siblingInfo?.index ? 1 : 0}
           paddingY={1}
@@ -337,7 +330,7 @@ export function DialogBreadcrumbs({
     // Collapsed items - render as "..." menu
     if (Array.isArray(item)) {
       return (
-        <Inline key={key}>
+        <Flex key={key} alignItems="center">
           <MenuButton
             id="breadcrumb-overflow-menu-button"
             button={
@@ -381,7 +374,7 @@ export function DialogBreadcrumbs({
             }
           />
           {showSeparator && <SeparatorItem>{SEPARATOR}</SeparatorItem>}
-        </Inline>
+        </Flex>
       )
     }
 
@@ -390,12 +383,13 @@ export function DialogBreadcrumbs({
     const isLast = index === items.length - 1
 
     return (
-      <Inline
+      <Flex
         key={key}
-        flex={isLast ? 1 : undefined}
-        style={{
-          minWidth: 0,
-        }}
+        alignItems="center"
+        flexBasis={isLast ? '0%' : undefined}
+        flexGrow={isLast ? 1 : undefined}
+        flexShrink={isLast ? 1 : undefined}
+        minWidth="0"
       >
         <BreadcrumbButton
           itemPath={item.path}
@@ -406,13 +400,20 @@ export function DialogBreadcrumbs({
           onPathSelect={handlePathSelect}
         />
         {showSeparator && <SeparatorItem>{SEPARATOR}</SeparatorItem>}
-      </Inline>
+      </Flex>
     )
   })
 
   return (
-    <Inline ref={setRootElement} style={rootInlineStyle}>
+    <Flex
+      alignItems="center"
+      flexWrap="nowrap"
+      minWidth="0"
+      overflow="hidden"
+      ref={setRootElement}
+      width="100%"
+    >
       {nodes}
-    </Inline>
+    </Flex>
   )
 }

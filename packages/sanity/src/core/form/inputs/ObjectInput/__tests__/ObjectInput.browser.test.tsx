@@ -1,8 +1,7 @@
 import {defineField, defineType, type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -58,7 +57,7 @@ function ObjectInputHarness() {
 function UnknownFieldsHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 560}}>
+      <Box maxWidth="560px" padding={4} tone="default">
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
             unknown object fields
@@ -73,7 +72,7 @@ function UnknownFieldsHarness() {
             }}
           />
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

@@ -1,5 +1,4 @@
-import {TextInput} from '@sanity/ui'
-
+import {TextInput} from '../../../ui-components/textInput/TextInput'
 import {type StringInputProps} from '../types/inputProps'
 import {getValidationRule} from '../utils/getValidationRule'
 

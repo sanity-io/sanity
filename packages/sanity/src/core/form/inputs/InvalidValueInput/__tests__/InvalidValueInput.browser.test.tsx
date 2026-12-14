@@ -1,7 +1,6 @@
 import {defineField, defineType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -23,7 +22,7 @@ const SCHEMA = [
 function InvalidValueInputHarness() {
   return (
     <TestWrapper schemaTypes={SCHEMA}>
-      <Card padding={4} style={{maxWidth: 560}}>
+      <Box maxWidth="560px" padding={4} tone="default">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -47,7 +46,7 @@ function InvalidValueInputHarness() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

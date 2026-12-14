@@ -18,8 +18,12 @@ async function renderMark(compared: string | undefined) {
   )
 }
 
+/**
+ * The words of the tooltip. The tooltip's content is not in the DOM while it is closed, and the
+ * mark's accessible name says the same.
+ */
 function tooltipText(): string {
-  return screen.getAllByTestId('base-variant-diff-tooltip')[0].textContent ?? ''
+  return screen.getAllByTestId('base-variant-diff-mark')[0].getAttribute('aria-label') ?? ''
 }
 
 describe('FormBaseVariantDiffIndicator tooltip', () => {

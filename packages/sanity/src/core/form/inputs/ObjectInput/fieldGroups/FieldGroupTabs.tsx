@@ -1,12 +1,13 @@
 import {type FormNodeValidation, type Path} from '@sanity/types'
-import {ElementQuery, Select, TabList} from '@sanity/ui'
 import {type ChangeEvent, memo, useCallback} from 'react'
-import {styled} from 'styled-components'
+import {Select} from 'ui5'
 
+import {TabList} from '../../../../../ui-components/tabList/TabList'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {StatusIcon} from '../../../components/formField/ValidationStatusIcon'
 import {type FormFieldGroup} from '../../../store/types/fieldGroup'
 import {useChildValidation} from '../../../studio/contexts/Validation'
+import {root} from './FieldGroupTabs.css'
 import {getFieldGroupValidationLevel} from './getFieldGroupValidationLevel'
 import {GroupOption, GroupTab} from './GroupTab'
 
@@ -18,23 +19,6 @@ interface FieldGroupTabsProps {
   shouldAutoFocus?: boolean
   path: Path
 }
-
-const Root = styled(ElementQuery)`
-  /* Hide on small screens */
-  &[data-eq-max~='0'] [data-ui='TabList'] {
-    display: none;
-  }
-
-  /* Hide on medium to large screens */
-  [data-ui='Select'] {
-    display: none;
-  }
-
-  /* Show on small screens */
-  &[data-eq-max~='0'] [data-ui='Select'] {
-    display: block;
-  }
-`
 
 /* For medium to large screens, use TabList and Tab from Sanity UI  */
 const GroupTabs = ({
@@ -105,38 +89,38 @@ const GroupSelect = ({
   const {t} = useTranslation()
 
   return (
-    <Select
-      aria-label={t('inputs.object.field-group-tabs.aria-label')}
-      autoFocus={shouldAutoFocus}
-      data-testid="field-group-select"
-      disabled={disabled}
-      fontSize={2}
-      muted
-      onChange={handleSelect}
-      value={groups.find((g) => g.selected)?.name}
-    >
-      {groups.map((group) => {
-        const title = group.i18n?.title
-          ? t(group.i18n.title.key, {ns: group.i18n.title.ns})
-          : group.title || group.name
-        const validationLevel = getFieldGroupValidationLevel(group, path, validation)
-        const validationText = validationLevel
-          ? ` (${t(`inputs.object.field-group-tabs.validation-${validationLevel}`)})`
-          : undefined
+    <div data-ui="FieldGroupSelect">
+      <Select
+        aria-label={t('inputs.object.field-group-tabs.aria-label')}
+        autoFocus={shouldAutoFocus}
+        data-testid="field-group-select"
+        disabled={disabled}
+        onChange={handleSelect}
+        value={groups.find((g) => g.selected)?.name}
+      >
+        {groups.map((group) => {
+          const title = group.i18n?.title
+            ? t(group.i18n.title.key, {ns: group.i18n.title.ns})
+            : group.title || group.name
+          const validationLevel = getFieldGroupValidationLevel(group, path, validation)
+          const validationText = validationLevel
+            ? ` (${t(`inputs.object.field-group-tabs.validation-${validationLevel}`)})`
+            : undefined
 
-        return (
-          <GroupOption
-            key={`${inputId}-${group.name}-tab`}
-            aria-controls={`${inputId}-field-group-fields`}
-            disabled={group.disabled}
-            name={group.name}
-            iconRight={validationText}
-            selected={Boolean(group.selected)}
-            title={title}
-          />
-        )
-      })}
-    </Select>
+          return (
+            <GroupOption
+              key={`${inputId}-${group.name}-tab`}
+              aria-controls={`${inputId}-field-group-fields`}
+              disabled={group.disabled}
+              name={group.name}
+              iconRight={validationText}
+              selected={Boolean(group.selected)}
+              title={title}
+            />
+          )
+        })}
+      </Select>
+    </div>
   )
 }
 
@@ -154,9 +138,9 @@ export const FieldGroupTabs = memo(function FieldGroupTabs({
   const validation = useChildValidation(props.path, true)
 
   return (
-    <Root data-testid="field-group-root">
+    <div className={root} data-testid="field-group-root">
       <GroupTabs {...props} disabled={disabled} onClick={handleClick} validation={validation} />
       <GroupSelect {...props} disabled={disabled} onSelect={handleClick} validation={validation} />
-    </Root>
+    </div>
   )
 })

@@ -395,8 +395,7 @@ declare module '@sanity/types' {
      * and bolder, but will adapt to what the current `@sanity/ui` theme has defined
      * as actual values for weight "bold" and `size={3}`.
      * ```ts
-     * import {Text} from '@sanity/ui'
-     *
+     * // `Text` is the text component of the Sanity UI package your studio uses
      * const LeadStyle = (props: BlockStyleProps) => (
      *   <Text weight="bold" size={3}>
      *     {props.children}

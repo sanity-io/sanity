@@ -1,20 +1,22 @@
 import {ResetIcon} from '@sanity/icons/Reset'
 import {isTitledListValue, type TitledListValue} from '@sanity/types'
-import {Card, type CardTone, Radio, Select} from '@sanity/ui'
 import capitalize from 'lodash-es/capitalize.js'
 import {
   type ChangeEvent,
+  type ComponentProps,
   type FocusEvent,
   useCallback,
   useId,
   useMemo,
   type RefAttributes,
 } from 'react'
-import {Text, Box, Flex, type TextProps} from 'ui5'
+import {Radio, Select, Text, Box, Flex, type TextProps} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {type CardTone, toneProps} from '../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../changeIndicators/ChangeIndicator'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
+import {useCustomValidity} from '../hooks/useCustomValidity'
 import {set, unset} from '../patch/patch'
 import {PatchEvent} from '../patch/PatchEvent'
 import {type StringInputProps} from '../types/inputProps'
@@ -108,9 +110,11 @@ export function SelectInput(props: StringInputProps) {
       customValidity={validationError}
     />
   ) : (
-    <Card tone={tone} radius={2}>
-      <Select
+    // The wrapper holds the anchor name, as the select sets its own
+    <Box radius={2} style={elementProps.style} {...toneProps(tone ?? 'default')}>
+      <ValidatedSelect
         {...elementProps}
+        style={undefined}
         customValidity={validationError}
         value={optionValueFromItem(currentItem)}
         readOnly={readOnly}
@@ -121,13 +125,34 @@ export function SelectInput(props: StringInputProps) {
             {item.title}
           </option>
         ))}
-      </Select>
-    </Card>
+      </ValidatedSelect>
+    </Box>
   )
   return (
     <ChangeIndicator path={path} isChanged={changed} hasFocus={!!focused}>
       {content}
     </ChangeIndicator>
+  )
+}
+
+function ValidatedSelect({
+  customValidity,
+  readOnly,
+  ref,
+  ...props
+}: Omit<ComponentProps<typeof Select>, 'hasError'> & {
+  customValidity?: string
+  readOnly?: boolean
+}) {
+  const selectRef = useCustomValidity(ref, customValidity)
+
+  return (
+    <Select
+      {...props}
+      disabled={props.disabled || readOnly}
+      hasError={Boolean(customValidity)}
+      ref={selectRef}
+    />
   )
 }
 
@@ -156,7 +181,7 @@ function RadioSelect(
   const showClearButton = !readOnly && value
 
   return (
-    <Card border paddingY={2} paddingX={3} radius={2} tone={tone}>
+    <Box border paddingY={2} paddingX={3} radius={2} {...toneProps(tone ?? 'default')}>
       <Flex
         alignItems={isHorizontal ? 'center' : 'flex-end'}
         gap={3}
@@ -194,7 +219,7 @@ function RadioSelect(
           />
         )}
       </Flex>
-    </Card>
+    </Box>
   )
 }
 
@@ -216,15 +241,16 @@ function RadioSelectItem(
     onChange(item)
   }, [item, onChange])
   const checked = value === item
+  const radioRef = useCustomValidity(ref, customValidity)
   return (
     <Flex as="label" alignItems="center">
       <Radio
-        ref={ref}
+        ref={radioRef}
         checked={checked}
+        disabled={readOnly}
         onChange={handleChange}
         onFocus={onFocus}
         readOnly={readOnly}
-        customValidity={customValidity}
         name={inputId}
       />
 
