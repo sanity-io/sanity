@@ -13,7 +13,7 @@ import {getDefaultVariant} from '../../getDefaultVariant'
 import {usePerspective} from '../../usePerspective'
 import {useSetVariant} from '../../useSetVariant'
 import {MenuSectionDivider} from '../MenuSectionDivider'
-import {MENU_ICON_STYLE} from './PerspectiveMenuRows'
+import {MENU_ICON_STYLE, MenuMarkSlot} from './PerspectiveMenuRows'
 
 /** The muted colour Default's mark takes, set on the mark itself over the variant colour. */
 const DEFAULT_MARK_STYLE = {
@@ -56,9 +56,9 @@ function VariantRow(props: {
       selected={isSelected}
     >
       <Flex alignItems="center" gap={2}>
-        <Box paddingRight={1}>
+        <MenuMarkSlot>
           <Icon icon={mark ?? <DefaultVariantMark />} size={1} style={MENU_ICON_STYLE} />
-        </Box>
+        </MenuMarkSlot>
         <Text
           as="div"
           size={1}

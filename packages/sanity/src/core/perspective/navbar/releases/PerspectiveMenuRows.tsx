@@ -1,7 +1,7 @@
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Card} from '@sanity/ui'
-import {type JSX} from 'react'
+import {type JSX, type ReactNode} from 'react'
 import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
@@ -11,6 +11,20 @@ import {Button} from '../../../../ui-components/button/Button'
  *
  * @internal
  */
+/**
+ * One fixed width for every mark in the menu's own rows, so a variant rhombus, a calendar or an
+ * empty slot all start the title at the same place.
+ *
+ * @internal
+ */
+export function MenuMarkSlot(props: {children: ReactNode}): JSX.Element {
+  return (
+    <Flex flexShrink={0} justifyContent="center" style={{width: 17}}>
+      {props.children}
+    </Flex>
+  )
+}
+
 export const MENU_ICON_STYLE = {
   marginInline: '-0.375rem',
   marginBlock: '-0.5rem',
@@ -54,14 +68,14 @@ export function PerspectiveMenuSummaryRow(props: {
       type="button"
     >
       <Flex alignItems="center" gap={2}>
-        <Box paddingRight={1}>
+        <MenuMarkSlot>
           <Icon
             aria-hidden={markHidden}
             icon={mark}
             size={1}
             style={markHidden ? {...MENU_ICON_STYLE, visibility: 'hidden'} : MENU_ICON_STYLE}
           />
-        </Box>
+        </MenuMarkSlot>
         {label && (
           <Box flexShrink={0} style={{width: 64}}>
             <Text as="div" size={1} trim style={{color: 'var(--card-muted-fg-color)'}}>
