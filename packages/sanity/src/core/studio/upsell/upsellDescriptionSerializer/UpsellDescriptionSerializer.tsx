@@ -4,95 +4,108 @@ import {
   type PortableTextMarkComponentProps,
   type PortableTextTypeComponentProps,
 } from '@portabletext/react'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {Icon as IconWrapper, type IconSymbol} from '@sanity/icons'
 import {LinkIcon} from '@sanity/icons/Link'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, use, useEffect, useMemo, useState} from 'react'
 import {UpsellDescriptionSerializerContext} from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
-import {Heading, Text, Flex, Box, Icon} from 'ui5'
 
+import {Box, Card, Flex, Heading, Icon, Text} from '../../../../kit'
 import {interpolateTemplate} from '../../../util/interpolateTemplate'
 import {transformBlocks} from './helpers'
 
 /** @hidden @alpha */
 export type InterpolationProp = {[key: string]: string | number}
 
-const Divider = styled(Box)`
-  height: 1px;
-  background: var(--card-border-color);
-  width: 100%;
-`
-
-const SerializerContainer = styled.div`
-  /* Remove margin top of first element */
-  > div:first-child {
-    margin-top: 0;
-  }
-  /* Remove margin bottom to last box. */
-  > [data-ui='Box']:last-child {
-    margin-bottom: 0;
-  }
-`
-
-const IconTextContainer = styled(Text)((props) => {
-  if (props.accent) {
-    return `
-    --card-icon-color: var(--card-accent-fg-color);
-    `
-  }
-  return ``
+// A block is a direct child of the serializer's container. v4 reached it from the container with
+// `> div:first-child` and `> [data-ui='Box']:last-child`; the first and last block carry their own
+// `:first-child` and `:last-child` conditions instead, inside the same property as the block's
+// margin, because a later style that sets `marginTop` on its own would replace them.
+const styles = stylex.create({
+  divider: {
+    backgroundColor: 'var(--card-border-color)',
+    height: 1,
+    width: '100%',
+  },
+  blockNormal: {
+    marginBottom: {'default': primitives['--sanity-space-4'], ':last-child': 0},
+  },
+  blockSpaced: {
+    marginTop: {'default': primitives['--sanity-space-4'], ':first-child': 0},
+    marginBottom: {'default': primitives['--sanity-space-4'], ':last-child': 0},
+  },
+  dividerBlock: {
+    marginTop: {'default': primitives['--sanity-space-3'], ':first-child': 0},
+    marginBottom: {'default': primitives['--sanity-space-3'], ':last-child': 0},
+  },
+  iconAndText: {
+    marginTop: {'default': primitives['--sanity-space-2'], ':first-child': 0},
+  },
+  noShrink: {flexShrink: 0},
+  accentSpan: {
+    '--card-icon-color': 'var(--card-accent-fg-color)',
+    'color': 'var(--card-accent-fg-color)',
+  },
+  semiboldSpan: {
+    fontWeight: primitives['--sanity-font-text-weight-semibold'],
+  },
+  strong: {
+    fontWeight: primitives['--sanity-font-text-weight-bold'],
+  },
+  listItem: {
+    display: 'list-item',
+    paddingTop: '0.5rem',
+    paddingBottom: '0.5rem',
+  },
+  image: {
+    borderRadius: primitives['--sanity-radius-3'],
+    objectFit: 'cover',
+    width: '100%',
+  },
+  link: {
+    borderRadius: 1,
+    boxShadow: {
+      'default': null,
+      ':focus-visible': '0 0 0 1px var(--card-bg-color), 0 0 0 3px var(--card-focus-ring-color)',
+    },
+    fontWeight: 600,
+    outline: 'none',
+    textDecoration: {
+      'default': 'none',
+      '@media (hover: hover)': {'default': 'none', ':hover': 'underline'},
+    },
+  },
+  linkAccentColor: {color: 'var(--card-link-color)'},
+  linkTextColor: {color: 'var(--card-muted-fg-color)'},
+  // What the text around an icon did to it in v4: `[data-sanity-icon]` took the text's colour for
+  // icons, a baseline alignment and an inline display, and its paths a non-scaling stroke
+  inlineIcon: {
+    color: 'var(--card-icon-color)',
+    display: 'inline',
+    maxWidth: 'none',
+    verticalAlign: 'baseline',
+    vectorEffect: {'default': null, ':is(*) path': 'non-scaling-stroke'},
+  },
+  inlineIconStartFlush: {marginLeft: 0},
+  inlineIconEndFlush: {marginRight: 0},
+  linkIcon: {marginLeft: 2},
+  // The SVG markup of a dynamic icon is fetched, so its elements have no class to carry a style:
+  // the conditions are descendant selectors on the container, in the property they set
+  dynamicIcon: {
+    fontSize: 'calc(21 / 16 * 1rem)',
+    lineHeight: 0,
+    minWidth: 'calc(21 / 16 * 1rem - 0.375rem)',
+    display: 'inline',
+    // `:is(*)` adds no specificity, the rest of the key selects the fetched SVG
+    height: {'default': null, ':is(*) > svg': '1em'},
+    width: {'default': null, ':is(*) > svg': '1em'},
+    margin: {'default': null, ':is(*) > svg': '-0.375rem'},
+    stroke: {'default': null, ':is(*) > svg *[stroke]': 'currentColor'},
+  },
+  dynamicIconInline: {display: 'inline-block'},
 })
-
-const AccentSpan = styled.span`
-  color: var(--card-accent-fg-color);
-  --card-icon-color: var(--card-accent-fg-color);
-`
-
-const SemiboldSpan = styled.span(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {weights} = theme.sanity.fonts.text
-
-  return css`
-    font-weight: ${weights.semibold};
-  `
-})
-
-interface InlineIconProps {
-  $hasTextLeft: boolean
-  $hasTextRight: boolean
-}
-const InlineIcon = styled(IconWrapper)<InlineIconProps>`
-  &[data-sanity-icon] {
-    /* Forces the icon to leave the necessary space to the right or left it has surrounding text */
-    margin-left: ${(props) => (props.$hasTextLeft ? '0' : '')};
-    margin-right: ${(props) => (props.$hasTextRight ? '0' : '')};
-  }
-`
-
-const Link = styled.a<{$useTextColor: boolean}>`
-  font-weight: 600;
-  color: ${(props) => (props.$useTextColor ? 'var(--card-muted-fg-color) !important' : '')};
-`
-
-const DynamicIconContainer = styled.span<{$inline: boolean}>`
-  display: ${({$inline}) => ($inline ? 'inline-block' : 'inline')};
-  font-size: calc(21 / 16 * 1rem) !important;
-  min-width: calc(21 / 16 * 1rem - 0.375rem);
-  line-height: 0;
-  > svg {
-    height: 1em;
-    width: 1em;
-    display: inline;
-    font-size: 1em !important;
-    margin: -0.375rem !important;
-    *[stroke] {
-      stroke: currentColor;
-    }
-  }
-`
 
 const DynamicIcon = (props: {icon: {url: string}; inline?: boolean}) => {
   const [__html, setHtml] = useState('')
@@ -119,14 +132,19 @@ const DynamicIcon = (props: {icon: {url: string}; inline?: boolean}) => {
     }
   }, [props.icon.url])
 
-  return <DynamicIconContainer $inline={!!props.inline} dangerouslySetInnerHTML={{__html}} />
+  return (
+    <span
+      {...stylex.props(styles.dynamicIcon, props.inline && styles.dynamicIconInline)}
+      dangerouslySetInnerHTML={{__html}}
+    />
+  )
 }
 
 function NormalBlock(props: {children: ReactNode}) {
   const {children} = props
 
   return (
-    <Box paddingX={2} marginBottom={4}>
+    <Box paddingX={2} xstyle={styles.blockNormal}>
       <Text size={1} muted as="div" trim={true}>
         {children}
       </Text>
@@ -137,7 +155,7 @@ function NormalBlock(props: {children: ReactNode}) {
 function H2Block(props: {children: ReactNode}) {
   const {children} = props
   return (
-    <Box paddingX={2} marginY={4}>
+    <Box paddingX={2} xstyle={styles.blockSpaced}>
       <Heading size={2} as="h2" trim>
         {children}
       </Heading>
@@ -148,7 +166,7 @@ function H2Block(props: {children: ReactNode}) {
 function H3Block(props: {children: ReactNode}) {
   const {children} = props
   return (
-    <Box paddingX={2} marginY={4}>
+    <Box paddingX={2} xstyle={styles.blockSpaced}>
       <Heading size={1} as="h3" trim>
         {children}
       </Heading>
@@ -156,24 +174,14 @@ function H3Block(props: {children: ReactNode}) {
   )
 }
 
-const Image = styled.img((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    object-fit: cover;
-    width: 100%;
-    border-radius: ${theme.radius[3]}px;
-  `
-})
-
 function ImageBlock(
   props: PortableTextTypeComponentProps<{
     image?: {url: string}
   }>,
 ) {
   return (
-    <Box paddingX={2} marginY={4}>
-      <Image src={props.value.image?.url} />
+    <Box paddingX={2} xstyle={styles.blockSpaced}>
+      <img src={props.value.image?.url} alt="" {...stylex.props(styles.image)} />
     </Box>
   )
 }
@@ -216,11 +224,9 @@ function Interpolated({children}: {children?: ReactNode}) {
   return interpolateChildren(children, interpolation)
 }
 
-const LIST_ITEM_STYLE = {display: 'list-item', padding: '0.5rem 0'} as const
-
 function ListItem({children}: {children?: ReactNode}) {
   return (
-    <Text as="li" size={1} muted style={LIST_ITEM_STYLE} trim={true}>
+    <Text as="li" size={1} muted xstyle={styles.listItem} trim={true}>
       <Interpolated>{children}</Interpolated>
     </Text>
   )
@@ -257,42 +263,52 @@ function LinkMark(props: PortableTextMarkComponentProps<LinkMarkValue>) {
   const href = value?.href
 
   return (
-    <Link
+    <a
       href={href}
       rel="noopener noreferrer"
       target="_blank"
-      $useTextColor={Boolean(value?.useTextColor)}
+      {...stylex.props(
+        styles.link,
+        value?.useTextColor ? styles.linkTextColor : styles.linkAccentColor,
+      )}
       onClick={onLinkClick && href ? () => onLinkClick({url: href, linkTitle: text}) : undefined}
     >
       {children}
-      {value?.showIcon && <LinkIcon style={{marginLeft: '2px'}} />}
-    </Link>
+      {value?.showIcon && (
+        <Icon icon={LinkIcon} size={1} trim xstyle={[styles.inlineIcon, styles.linkIcon]} />
+      )}
+    </a>
   )
 }
 
 function InlineIconBlock(props: PortableTextTypeComponentProps<InlineIconValue>) {
   const {value} = props
   const children = value.sanityIcon ? (
-    <InlineIcon
-      symbol={value.sanityIcon}
-      $hasTextLeft={Boolean(value.hasTextLeft)}
-      $hasTextRight={Boolean(value.hasTextRight)}
+    <Icon
+      icon={<IconWrapper symbol={value.sanityIcon} />}
+      size={1}
+      trim
+      xstyle={[
+        styles.inlineIcon,
+        value.hasTextLeft && styles.inlineIconStartFlush,
+        value.hasTextRight && styles.inlineIconEndFlush,
+      ]}
     />
   ) : (
     <>{value.icon?.url && <DynamicIcon icon={value.icon} inline />}</>
   )
 
   if (value.accent) {
-    return <AccentSpan>{children}</AccentSpan>
+    return <span {...stylex.props(styles.accentSpan)}>{children}</span>
   }
   return children
 }
 
 function DividerBlock() {
   return (
-    <Box marginY={3}>
+    <Box xstyle={styles.dividerBlock}>
       <Box paddingY={3}>
-        <Divider />
+        <Box xstyle={styles.divider} />
       </Box>
     </Box>
   )
@@ -307,15 +323,15 @@ function IconAndTextBlock(props: PortableTextTypeComponentProps<IconAndTextValue
       paddingX={2}
       paddingTop={1}
       paddingBottom={2}
-      marginTop={2}
       gap={2}
+      xstyle={styles.iconAndText}
     >
-      <Flex gap={2} style={{flexShrink: 0}}>
+      <Flex gap={2} xstyle={styles.noShrink}>
         {(props.value.sanityIcon || props.value.icon?.url) && (
           <Icon
             size={1}
             tone={props.value.accent ? 'suggest' : undefined}
-            style={props.value.sanityIcon ? {margin: '-0.375rem'} : undefined}
+            trim={Boolean(props.value.sanityIcon)}
             icon={
               props.value.sanityIcon ? (
                 <IconWrapper symbol={props.value.sanityIcon} />
@@ -384,20 +400,20 @@ const components: PortableTextComponents = {
   },
   marks: {
     strong: ({children}) => (
-      <strong>
+      <strong {...stylex.props(styles.strong)}>
         <Interpolated>{children}</Interpolated>
       </strong>
     ),
     semibold: ({children}) => (
-      <SemiboldSpan>
+      <span {...stylex.props(styles.semiboldSpan)}>
         <Interpolated>{children}</Interpolated>
-      </SemiboldSpan>
+      </span>
     ),
     link: LinkMark,
     accent: ({children}) => (
-      <AccentSpan>
+      <span {...stylex.props(styles.accentSpan)}>
         <Interpolated>{children}</Interpolated>
-      </AccentSpan>
+      </span>
     ),
   },
   types: {
@@ -430,7 +446,7 @@ export function UpsellDescriptionSerializer(props: DescriptionSerializerProps) {
 
   return (
     <Card tone="default">
-      <SerializerContainer>
+      <div>
         <UpsellDescriptionSerializerContext.Provider value={contextValue}>
           <PortableText
             value={value}
@@ -439,7 +455,7 @@ export function UpsellDescriptionSerializer(props: DescriptionSerializerProps) {
             onMissingComponent={false}
           />
         </UpsellDescriptionSerializerContext.Provider>
-      </SerializerContainer>
+      </div>
     </Card>
   )
 }
