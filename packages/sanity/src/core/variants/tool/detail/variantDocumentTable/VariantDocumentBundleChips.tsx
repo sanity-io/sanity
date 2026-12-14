@@ -1,5 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {clsx} from 'clsx'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
 import {Badge, Text, Flex, Box, VStack} from 'ui5'
@@ -16,6 +17,8 @@ import {variantsLocaleNamespace} from '../../../i18n'
 import {getSortedRowBundles, type ReleaseLaneKind} from '../releaseLane'
 import {type VariantDocumentVersion} from '../types'
 import {clipped, releaseBadge} from './VariantDocumentBundleChips.css'
+
+const PRIMARY_BADGE = badgeToneProps('primary')
 
 // Only one chip fits comfortably in the fixed-width cell; the rest collapse into a "+N" badge
 // whose hover tooltip lists them, so the row never crops or scrolls horizontally.
@@ -75,8 +78,8 @@ function ReleaseBundleChip({release}: {release: ReleaseDocument}) {
           {/* Constrain to a single line so a long release name truncates with an ellipsis instead
               of wrapping into a tall, heavy two-line filled badge that dominates the row. */}
           <Badge
-            {...badgeToneProps('primary')}
-            className={releaseBadge}
+            {...PRIMARY_BADGE}
+            className={clsx(PRIMARY_BADGE.className, releaseBadge)}
             text={displayTitle}
             title={displayTitle}
           />
