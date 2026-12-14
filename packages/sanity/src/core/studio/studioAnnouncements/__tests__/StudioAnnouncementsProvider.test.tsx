@@ -196,8 +196,7 @@ describe('StudioAnnouncementsProvider', () => {
 
       await waitFor(
         () => {
-          const element = screen.queryByText("What's new")
-          expect(element).not.toBeVisible()
+          expect(screen.queryByText("What's new")).not.toBeInTheDocument()
         },
         {timeout: 3000},
       )
@@ -246,11 +245,11 @@ describe('StudioAnnouncementsProvider', () => {
       expect(screen.getByText(mockAnnouncements[1].title)).toBeInTheDocument()
       const closeButton = screen.getByLabelText('Dismiss announcements')
       await userEvent.click(closeButton)
-      // The card renders in a popover, which keeps its content mounted (hidden) while closed.
+      // The card renders in a popover, which is not mounted while closed.
       await waitFor(() => {
-        expect(screen.getByText("What's new")).not.toBeVisible()
+        expect(screen.queryByText("What's new")).not.toBeInTheDocument()
       })
-      expect(screen.getByText(mockAnnouncements[1].title)).not.toBeVisible()
+      expect(screen.queryByText(mockAnnouncements[1].title)).not.toBeInTheDocument()
 
       // Dismissing the card calls telemetry with the seen and dismiss logs
       expect(mockLog).toHaveBeenCalledTimes(2)
@@ -281,17 +280,17 @@ describe('StudioAnnouncementsProvider', () => {
       expect(screen.getByText(mockAnnouncements[1].title)).toBeInTheDocument()
       const cardButton = screen.getByLabelText('Open announcements')
       await userEvent.click(cardButton)
-      // The card renders in a popover, which keeps its content mounted (hidden) while closed.
+      // The card renders in a popover, which is not mounted while closed.
       await waitFor(() => {
-        expect(screen.getByText("What's new")).not.toBeVisible()
+        expect(screen.queryByText("What's new")).not.toBeInTheDocument()
       })
       // The dismissed card keeps its own copy of the title mounted, so look inside the dialog.
       expect(within(screen.getByRole('dialog')).getByText(mockAnnouncements[1].title)).toBeVisible()
 
       const closeButton = screen.getByLabelText('Close dialog')
       await userEvent.click(closeButton)
-      expect(screen.getByText("What's new")).not.toBeVisible()
-      expect(screen.getByText(mockAnnouncements[1].title)).not.toBeVisible()
+      expect(screen.queryByText("What's new")).not.toBeInTheDocument()
+      expect(screen.queryByText(mockAnnouncements[1].title)).not.toBeInTheDocument()
 
       expect(mockLog).toHaveBeenCalledTimes(4)
       expect(mockLog).toHaveBeenCalledWith(ProductAnnouncementCardSeen, {
@@ -347,7 +346,7 @@ describe('StudioAnnouncementsProvider', () => {
       // The card closes even if we open it from somewhere else. Its popover keeps the content
       // mounted (hidden) while closed.
       await waitFor(() => {
-        expect(screen.getByText("What's new")).not.toBeVisible()
+        expect(screen.queryByText("What's new")).not.toBeInTheDocument()
       })
       // The dismissed card keeps its own copy of the titles mounted, so look inside the dialog.
       const dialog = within(screen.getByRole('dialog'))

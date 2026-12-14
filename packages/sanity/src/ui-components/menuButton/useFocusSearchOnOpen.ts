@@ -20,9 +20,10 @@ function canFocusSearchField(): boolean {
  * row, ArrowUp to the last. Rows in a hidden section (a footer hidden while filtering) are skipped.
  *
  * A menu stays mounted, hidden, after its first open, so the ref callback does not run again when
- * the menu reopens. An `IntersectionObserver` covers that: each time the hidden field becomes
- * visible again, it takes the focus the same way. A field that is mounted while the menu is still
- * closed cannot take the focus, because it is not rendered.
+ * the menu reopens. The popover's `toggle` event covers that: each time the menu opens again, the
+ * field takes the focus the same way (a field outside a popover uses an `IntersectionObserver`).
+ * A field that is mounted while the menu is still closed cannot take the focus, because it is not
+ * rendered.
  */
 export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => (() => void) | void {
   return useCallback((element: HTMLInputElement | null) => {
@@ -52,7 +53,7 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
       const menu = element.closest('[data-ui="Menu"]')
       const rows = [
         ...(menu?.querySelectorAll<HTMLElement>(
-          '[role^="menuitem"]:not([disabled]):not([aria-disabled="true"])',
+          '[role^="menuitem"]:not([disabled]):not([aria-disabled="true"]):not([data-menu-navigation="skip"])',
         ) ?? []),
       ]
       // A section the menu hides (a footer hidden while filtering), not a wrapper of the menu
@@ -69,8 +70,24 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
     }
     element.addEventListener('keydown', handleKeyDown)
 
-    // Only a change from hidden to visible is an open. The observer also reports the starting state
-    // and repeated visible states, and a focus scheduled by those could land after the menu closed.
+    // The popover that holds the menu says when it opens and closes: that is an open. A field that
+    // is not in a popover has only its visibility to go by, where only a change from hidden to
+    // visible is an open (the observer also reports the starting state and repeated visible
+    // states, and a focus scheduled by those could land after the menu closed).
+    const popover = element.closest<HTMLElement>('[popover]')
+    if (popover) {
+      const handleToggle = (event: Event) => {
+        if ((event as Event & {newState?: string}).newState === 'open') focusAfterMenuSettles()
+        else cancelPending()
+      }
+      popover.addEventListener('toggle', handleToggle)
+      return () => {
+        popover.removeEventListener('toggle', handleToggle)
+        element.removeEventListener('keydown', handleKeyDown)
+        cancelPending()
+      }
+    }
+
     let wasVisible = false
     const observer = new IntersectionObserver((entries) => {
       const visible = entries.some((entry) => entry.isIntersecting)

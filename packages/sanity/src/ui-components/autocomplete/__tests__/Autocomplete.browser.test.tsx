@@ -126,7 +126,8 @@ describe('Autocomplete', () => {
       expect(document.getElementById(activeId()!)).not.toBeNull()
 
       // The active option is gone with the replaced options: the input no longer points at it
-      await userEvent.click(page.getByRole('button', {name: 'Replace'}))
+      // Programmatically: a pointer click would take the focus off the input, which closes the list
+      ;(page.getByRole('button', {name: 'Replace'}).element() as HTMLElement).click()
       await expect.element(page.getByRole('option', {name: 'Tromso'})).toBeVisible()
       const after = activeId()
       expect(after === null || document.getElementById(after) !== null).toBe(true)

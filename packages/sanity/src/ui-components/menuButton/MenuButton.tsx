@@ -204,6 +204,7 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
   const triggerProps = {
     'aria-expanded': expanded,
     'aria-haspopup': 'menu',
+    'data-ui': 'MenuButton',
     'data-selected': expanded ? '' : undefined,
     // A button component (not a DOM element) draws its pressed state from `selected`
     ...(typeof button.type === 'string' ? {} : {selected: expanded}),
@@ -226,6 +227,7 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
           popover?.matchReferenceWidth && matchesReferenceWidth,
           popover?.className,
         )}
+        data-ui-menu-popover=""
         onBeforeToggle={handleBeforeToggle}
         onClick={handleMenuClick}
         onKeyDownCapture={handleMenuNavigationKeys}

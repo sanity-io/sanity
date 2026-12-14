@@ -681,7 +681,7 @@ describe('ReleasesOverview', () => {
       it('opens the timezone selector', async () => {
         await userEvent.click(screen.getByText('SCT (Sanity/Oslo)'))
 
-        within(getByDataUi(document.body, 'DialogCard')).getByText('Select time zone')
+        within(screen.getByRole('dialog')).getByText('Select time zone')
       })
 
       it('shows dates with timezone abbreviation when it is not the locale', async () => {
@@ -748,14 +748,13 @@ describe('ReleasesOverview', () => {
         expect(filterButton).toBeInTheDocument()
         await userEvent.click(filterButton)
 
-        const dialog = getByDataUi(document.body, 'DialogCard')
+        const dialog = screen.getByRole('dialog')
         expect(dialog).toBeInTheDocument()
       })
 
       it('hides the timezone text and shows only the icon', () => {
-        // Narrow viewports move the label into a tooltip, and tooltip content stays mounted
-        // (hidden) while the tooltip is closed.
-        expect(screen.getByText('SCT (Sanity/Oslo)')).not.toBeVisible()
+        // Narrow viewports move the label into a tooltip, which is not mounted while it is closed.
+        expect(screen.queryByText('SCT (Sanity/Oslo)')).not.toBeInTheDocument()
       })
     })
 

@@ -156,6 +156,7 @@ export function PerspectiveDetailLink(
           aria-label={ariaLabel}
           as="a"
           className={detailLink}
+          data-menu-navigation="skip"
           data-testid={testId}
           href={href}
           onClick={onClick}
