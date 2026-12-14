@@ -1,7 +1,10 @@
-import {LayerProvider, ThemeProvider, useBoundaryElement} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {useState} from 'react'
+import {
+  KitRoot,
+  LayerProvider,
+  useBoundaryElement,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {type VisionExperience, VisionExperienceContext} from '../store/VisionActorContext'
@@ -17,7 +20,7 @@ vi.mock('sanity/i18n', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// The kit reads media queries, which jsdom does not implement
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -40,7 +43,6 @@ vi.stubGlobal(
   },
 )
 
-const theme = buildTheme()
 const EXPERIENCE: VisionExperience = {layout: 'columns'}
 
 /** Renders the test id of the boundary element its overlays would be kept inside */
@@ -79,14 +81,14 @@ afterEach(() => {
 describe('SplitWithBottomPanel', () => {
   it('keeps the overlays of each pane inside that pane', () => {
     render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <LayerProvider>
           <VisionExperienceContext value={EXPERIENCE}>
             <Pane name="request" />
             <Pane name="response" />
           </VisionExperienceContext>
         </LayerProvider>
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     for (const name of ['request', 'response']) {
@@ -100,14 +102,14 @@ describe('SplitWithBottomPanel', () => {
 
   it("names each pane's divider after its own details panel", () => {
     render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <LayerProvider>
           <VisionExperienceContext value={EXPERIENCE}>
             <Pane name="request" />
             <Pane name="response" />
           </VisionExperienceContext>
         </LayerProvider>
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     expect(screen.getByTestId('vision-request-split-handle').getAttribute('aria-label')).toBe(
@@ -158,13 +160,13 @@ function renderPane({minMainHeight}: {minMainHeight?: number} = {}) {
     },
   )
   render(
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <LayerProvider>
         <VisionExperienceContext value={EXPERIENCE}>
           <ControlledPane minMainHeight={minMainHeight} />
         </VisionExperienceContext>
       </LayerProvider>
-    </ThemeProvider>,
+    </KitRoot>,
   )
   return {
     handle: screen.getByTestId('vision-response-split-handle'),

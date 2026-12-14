@@ -1,10 +1,17 @@
 import {ArrowDownIcon} from '@sanity/icons/ArrowDown'
 import {ArrowUpIcon} from '@sanity/icons/ArrowUp'
 import {RestoreIcon} from '@sanity/icons/Restore'
-import {Card, Stack} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
+import {
+  Box,
+  Button,
+  Card,
+  Flex,
+  IconButton,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionExportSnippetId} from '../../store/types'
@@ -104,6 +111,7 @@ export function ExportSnippetsSettings() {
         </Stack>
         <Flex>
           <Button
+            padding={2}
             data-testid="vision-settings-export-snippets-reset"
             disabled={isDefault}
             iconStart={RestoreIcon}

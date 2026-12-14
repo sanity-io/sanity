@@ -44,7 +44,10 @@ const asTrack = (value: string | number | boolean): string =>
 const asColumns = (value: string | number | boolean): string =>
   typeof value === 'number' ? `repeat(${value}, minmax(0, 1fr))` : String(value)
 
-/** A CSS grid with the kit's layout props. */
+/**
+ * A CSS grid with the kit's layout props.
+ * @internal
+ */
 export function Grid<E extends ElementType = 'div'>(props: GridProps<E>) {
   const {
     autoRows,

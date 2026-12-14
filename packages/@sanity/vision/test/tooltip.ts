@@ -1,8 +1,8 @@
-/** The ui5 tooltip a trigger opens: the one its `interestfor` names, which stays mounted while closed */
+/** The tooltip that names or describes a trigger, which stays mounted while closed */
 export function tooltipOf(trigger: Element): HTMLElement | null {
-  const id = trigger.getAttribute('interestfor')
-  if (!id || trigger.getAttribute('aria-describedby') !== id) return null
-  return document.getElementById(id)
+  const id = trigger.getAttribute('aria-describedby') ?? trigger.getAttribute('aria-labelledby')
+  const tooltip = id ? document.getElementById(id) : null
+  return tooltip?.getAttribute('role') === 'tooltip' ? tooltip : null
 }
 
 /** The text of an element, leaving out the closed tooltips mounted inside it */

@@ -172,6 +172,19 @@ describe('Badge and Avatar', () => {
     expect(className('primary')).not.toBe(className('positive'))
   })
 
+  test('Badge names its tone in `data-tone`, but for `default`, so code and tests can tell them apart', () => {
+    const toneOf = (tone: React.ComponentProps<typeof Badge>['tone']) => {
+      const {container, unmount} = render(<Badge tone={tone}>x</Badge>)
+      const value = container.querySelector('[data-ui="Badge"]')?.getAttribute('data-tone')
+      unmount()
+      return value
+    }
+    expect(toneOf('critical')).toBe('critical')
+    expect(toneOf('neutral')).toBe('neutral')
+    expect(toneOf('default')).toBeNull()
+    expect(toneOf(undefined)).toBeNull()
+  })
+
   test('Avatar shows the initials of a person without a picture, and names itself with its title', () => {
     render(<Avatar initials="AB" title="Ada B" color="purple" />)
     const avatar = screen.getByRole('img', {name: 'Ada B'})

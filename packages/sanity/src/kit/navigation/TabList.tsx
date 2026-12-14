@@ -37,6 +37,7 @@ export interface TabListProps extends Omit<HTMLProps<HTMLDivElement>, 'as' | 'he
  * change it themselves. Arrow keys move focus only, as in v4. A `Tab` reports itself when it
  * mounts or changes, so it can sit in a Fragment or inside another component, not only be a direct
  * child. With several `selected`, the first to report wins.
+ * @internal
  */
 export function TabList(props: TabListProps) {
   const {children, className, flex, gap = 1, style, xstyle, ...rest} = props

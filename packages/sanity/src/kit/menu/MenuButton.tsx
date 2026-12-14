@@ -4,7 +4,7 @@ import {KitMenuHostContext} from 'sanity/_singletons'
 
 import {type MenuHostValue, type MenuPopoverOptions} from './context'
 
-/** @public */
+/** @internal */
 export interface MenuButtonProps {
   /** @beta Leaves focus where it is when the menu closes, instead of returning it to the button. */
   __unstable_disableRestoreFocusOnClose?: boolean
@@ -26,6 +26,7 @@ export interface MenuButtonProps {
  * working. The UI SDK handles the keyboard, focus and dismissal, so the button's own `onClick` and
  * `onKeyDown` only run alongside it. A button that is a component (a `Button`) gets `selected`
  * while the menu is open.
+ * @internal
  */
 export function MenuButton(props: MenuButtonProps): ReactNode {
   const {

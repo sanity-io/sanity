@@ -1,11 +1,11 @@
 import {DatabaseIcon} from '@sanity/icons/Database'
-import {Button} from '@sanity/ui'
 import {Fragment, type ReactNode, useMemo} from 'react'
 import {usePerspective} from 'sanity'
 import {
   getDefaultVariant,
   getVariantTitle,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {Button} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../../i18n'

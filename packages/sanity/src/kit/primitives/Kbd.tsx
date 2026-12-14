@@ -61,7 +61,10 @@ export interface HotkeysOwnProps extends KitOwnProps {
 
 export type HotkeysProps = HotkeysOwnProps & Omit<HTMLProps<HTMLElement>, 'as' | 'size' | 'ref'>
 
-/** The keys of a keyboard shortcut, each as a `KBD`. */
+/**
+ * The keys of a keyboard shortcut, each as a `KBD`.
+ * @internal
+ */
 export function Hotkeys(props: HotkeysProps) {
   const {fontSize, gap = 1, padding, radius, keys, xstyle, className, style, ...rest} = props
   const all: StyleXArg[] = [styles.hotkeys]

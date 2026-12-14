@@ -7,6 +7,7 @@ export type ClickOutsideElements = (HTMLElement | null | (HTMLElement | null)[])
  * Calls `listener` when the mouse goes down outside of every element `elementsArg` returns. Pass
  * `false` or `undefined` to turn it off, for example while a popover is closed. When
  * `boundaryElement` returns an element, only presses inside it count.
+ * @internal
  */
 export function useClickOutsideEvent(
   listener: ClickOutsideListener | false | undefined,

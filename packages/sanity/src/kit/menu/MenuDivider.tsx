@@ -14,7 +14,10 @@ export interface MenuDividerProps extends Omit<
   xstyle?: StyleXStyles
 }
 
-/** A line between groups of menu items. */
+/**
+ * A line between groups of menu items.
+ * @internal
+ */
 export function MenuDivider(props: MenuDividerProps) {
   const {className, style, xstyle, ...rest} = props
   return (

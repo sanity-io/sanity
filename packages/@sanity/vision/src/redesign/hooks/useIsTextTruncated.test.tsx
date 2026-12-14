@@ -1,7 +1,9 @@
-import {Text, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, render, waitFor} from '@testing-library/react'
 import {useState} from 'react'
+import {
+  KitRoot,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useIsTextTruncated} from './useIsTextTruncated'
@@ -29,18 +31,16 @@ class ResizeObserverMock implements ResizeObserver {
 
 /** jsdom lays nothing out: every span reports this content width inside a box of `clientWidth` */
 let layout = {scrollWidth: 0, clientWidth: 0}
-const theme = buildTheme()
-
 function Title({title}: {title: string}) {
   const [element, setElement] = useState<HTMLDivElement | null>(null)
   const truncated = useIsTextTruncated(element)
   return (
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <Text ref={setElement} textOverflow="ellipsis">
         {title}
       </Text>
       <output data-testid="truncated">{String(truncated)}</output>
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 
@@ -48,7 +48,7 @@ describe('useIsTextTruncated', () => {
   beforeEach(() => {
     ResizeObserverMock.instances = []
     vi.stubGlobal('ResizeObserver', ResizeObserverMock)
-    // @sanity/ui's ThemeProvider reads the color scheme preference
+    // The kit reads media queries, which jsdom does not implement
     vi.stubGlobal('matchMedia', (media: string) => ({
       matches: false,
       media,

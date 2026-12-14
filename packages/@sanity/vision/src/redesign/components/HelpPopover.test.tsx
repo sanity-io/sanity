@@ -105,19 +105,21 @@ describe('HelpPopover', () => {
     })
     expect(document.activeElement).toBe(button())
 
-    expect(await open()).toBe(dialog)
-    expect(document.activeElement).toBe(dialog)
+    // The content mounts each time it opens, and takes focus then
+    const reopened = await open()
+    expect(reopened).not.toBe(dialog)
+    expect(document.activeElement).toBe(reopened)
   })
 
   it('closes on a click outside, and stays open on a click inside', async () => {
     renderHelp()
     const dialog = await open()
     await act(async () => {
-      fireEvent.pointerDown(within(dialog).getByText('First paragraph'))
+      fireEvent.mouseDown(within(dialog).getByText('First paragraph'))
     })
     expect(isOpen()).toBe(true)
     await act(async () => {
-      fireEvent.pointerDown(screen.getByTestId('elsewhere'))
+      fireEvent.mouseDown(screen.getByTestId('elsewhere'))
     })
     expect(isOpen()).toBe(false)
   })

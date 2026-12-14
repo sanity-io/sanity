@@ -1,13 +1,10 @@
 import {type ClientPerspective, ClientError} from '@sanity/client'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, render, screen} from '@testing-library/react'
+import {KitRoot} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {prefixApiVersion} from '../util/prefixApiVersion'
 import {QueryErrorDialog} from './QueryErrorDialog'
-
-const theme = buildTheme()
 
 const sanityMocks = vi.hoisted(() => ({
   releasesApiVersion: 'v2099-01-01',
@@ -54,14 +51,14 @@ function renderDialog({
   variant?: string
 } = {}) {
   return render(
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <QueryErrorDialog
         apiVersion={apiVersion}
         error={error}
         perspective={perspective}
         variant={variant}
       />
-    </ThemeProvider>,
+    </KitRoot>,
   )
 }
 

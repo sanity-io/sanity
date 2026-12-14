@@ -43,7 +43,7 @@ function keepTextFieldKeys(event: KeyboardEvent<HTMLElement>) {
   if (editsText) event.stopPropagation()
 }
 
-/** @public */
+/** @internal */
 export interface MenuProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'height' | 'list' | 'popover' | 'role' | 'tabIndex' | 'ref'
@@ -95,6 +95,7 @@ export interface MenuProps extends Omit<
  * in place, which only suits tests and stories. The focus props of v4's `Menu` (`shouldFocus`,
  * `onEscape`, `onClickOutside`, `registerElement`, `originElement`) have no equivalent: the UI SDK
  * moves focus into the menu and closes it itself.
+ * @internal
  */
 export function Menu(props: MenuProps) {
   const {

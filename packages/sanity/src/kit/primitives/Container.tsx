@@ -47,7 +47,10 @@ export type ContainerProps<E extends ElementType = 'div'> = KitProps<ContainerOw
 
 const MARGIN_PROPS = ['margin', 'marginX', 'marginLeft', 'marginRight']
 
-/** A centred column no wider than the container width at the current breakpoint. */
+/**
+ * A centred column no wider than the container width at the current breakpoint.
+ * @internal
+ */
 export function Container<E extends ElementType = 'div'>(props: ContainerProps<E>) {
   const {width, size, ...rest} = props as ContainerOwnProps & Record<string, unknown>
   const container: StyleXArg[] = [styles.container]

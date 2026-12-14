@@ -29,7 +29,10 @@ export interface KitOwnProps {
   xstyle?: StyleXStyles | StyleXArg
 }
 
-/** Card tones and the tone a component can resolve to. `neutral` has the same colours as `default`. */
+/**
+ * Card tones and the tone a component can resolve to. `neutral` has the same colours as `default`.
+ * @internal
+ */
 export type CardTone =
   | 'default'
   | 'transparent'

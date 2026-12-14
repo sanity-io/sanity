@@ -1,11 +1,19 @@
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card, Select, Stack, TextArea} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {dequal} from 'dequal/lite'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
+import {
+  Box,
+  Button,
+  Card,
+  Flex,
+  Select,
+  Stack,
+  Text,
+  TextArea,
+  useToast,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -91,6 +99,7 @@ function HiddenDiffFieldsSetting() {
       />
       <Flex>
         <Button
+          padding={2}
           data-testid="vision-settings-hidden-diff-fields-reset"
           disabled={dequal(hiddenFields, DEFAULT_HIDDEN_DIFF_FIELDS)}
           iconStart={RestoreIcon}
@@ -391,6 +400,7 @@ export function SettingsPanel() {
               {confirmClear ? (
                 <>
                   <Button
+                    padding={2}
                     data-testid="vision-clear-storage-confirm"
                     iconStart={TrashIcon}
                     onClick={handleClearStorage}
@@ -398,6 +408,7 @@ export function SettingsPanel() {
                     tone="critical"
                   />
                   <Button
+                    padding={2}
                     // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                     level="tertiary"
                     onClick={() => setConfirmClear(false)}
@@ -406,6 +417,7 @@ export function SettingsPanel() {
                 </>
               ) : (
                 <Button
+                  padding={2}
                   data-testid="vision-clear-storage"
                   iconStart={TrashIcon}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy

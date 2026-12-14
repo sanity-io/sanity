@@ -318,7 +318,10 @@ function buildThemeV2(tone: string, dark: boolean): KitThemeV2 {
   }
 }
 
-/** What `useTheme()` returns, in the shape `@sanity/ui` v4's theme has under `sanity`. */
+/**
+ * What `useTheme()` returns, in the shape `@sanity/ui` v4's theme has under `sanity`.
+ * @internal
+ */
 export interface KitTheme {
   sanity: Omit<KitThemeV2, 'color' | 'font' | 'shadow' | '_resolved' | '_version'> & {
     _version: 0
@@ -365,13 +368,19 @@ function useThemeState(): {tone: string; dark: boolean} {
   }
 }
 
-/** The theme of the studio root, in the shape of `@sanity/ui` v4's `useTheme()`. */
+/**
+ * The theme of the studio root, in the shape of `@sanity/ui` v4's `useTheme()`.
+ * @internal
+ */
 export function useTheme(): KitTheme {
   const {tone, dark} = useThemeState()
   return resolveTheme(tone, dark).theme
 }
 
-/** The theme of the studio root, in the shape of `@sanity/ui` v4's `useTheme_v2()`. */
+/**
+ * The theme of the studio root, in the shape of `@sanity/ui` v4's `useTheme_v2()`.
+ * @internal
+ */
 export function useTheme_v2(): KitThemeV2 {
   const {tone, dark} = useThemeState()
   return resolveTheme(tone, dark).v2

@@ -5,9 +5,13 @@ import {useCopyToClipboard} from './useCopyToClipboard'
 
 const toastMocks = vi.hoisted(() => ({push: vi.fn()}))
 
-vi.mock('@sanity/ui/toast', () => ({
-  useToast: () => toastMocks,
-}))
+vi.mock(
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    useToast: () => toastMocks,
+  }),
+)
 
 function CopyButton() {
   const copy = useCopyToClipboard()

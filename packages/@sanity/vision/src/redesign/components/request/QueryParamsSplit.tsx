@@ -1,8 +1,12 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Label} from '@sanity/ui'
 import {type ReactNode, useCallback, useLayoutEffect, useRef, useState, ViewTransition} from 'react'
+import {
+  Box,
+  Flex,
+  Label,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {useContentSize} from '../../hooks/useContentSize'
@@ -149,7 +153,7 @@ export function QueryParamsSplit(props: QueryParamsSplitProps) {
                       data-testid="vision-params-invalid"
                       tone="critical"
                     >
-                      <Text size={1}>
+                      <Text as="span" size={1}>
                         <WarningOutlineIcon />
                       </Text>
                     </VisionTooltipTarget>

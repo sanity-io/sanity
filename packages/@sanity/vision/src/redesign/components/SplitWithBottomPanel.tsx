@@ -1,4 +1,3 @@
-import {BoundaryElementProvider} from '@sanity/ui'
 import {
   type Dispatch,
   type ReactNode,
@@ -11,8 +10,12 @@ import {
   useState,
   ViewTransition,
 } from 'react'
+import {
+  BoundaryElementProvider,
+  Box,
+  Flex,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {type VisionPanelTab} from '../../__telemetry__/vision.telemetry'

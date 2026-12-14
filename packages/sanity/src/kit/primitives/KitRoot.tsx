@@ -43,6 +43,7 @@ export interface KitRootProps extends KitOwnProps {
  * custom properties of the default tone and the ones every tone shares (focus ring, shadows,
  * badge colours, the code font), the base font and colours, and the colour scheme of the theme's
  * `light-dark()` colours. It also loads the theme's fonts.
+ * @internal
  */
 export function KitRoot(props: KitRootProps) {
   const {

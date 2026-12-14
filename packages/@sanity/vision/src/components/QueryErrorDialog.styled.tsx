@@ -1,4 +1,7 @@
-import {Code, type CodeProps} from 'ui5'
+import {
+  Code,
+  type CodeProps,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import * as styles from './QueryErrorDialog.module.css'
 

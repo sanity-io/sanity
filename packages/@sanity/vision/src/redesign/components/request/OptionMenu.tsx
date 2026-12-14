@@ -1,7 +1,5 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Button, type ButtonProps, Card, Label, TextInput} from '@sanity/ui'
-import {Menu, MenuButton, type MenuButtonProps, MenuItem} from '@sanity/ui/menu'
 import {
   type ChangeEvent,
   type FocusEvent,
@@ -15,11 +13,23 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Box, Flex, Text, VStack} from 'ui5'
+import {
+  Box,
+  Button,
+  Card,
+  Flex,
+  Label,
+  Menu,
+  MenuButton,
+  MenuItem,
+  Text,
+  KitTextInput as TextInput,
+  VStack,
+  type ButtonProps,
+  type MenuButtonProps,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
-import {cx} from '../../util/cx'
 import * as redesignStyles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
 import * as styles from './OptionMenu.module.css'
 
 const OPTION_MENU_POPOVER = {
@@ -95,7 +105,6 @@ export function OptionMenuButton({
   foldRef,
 }: OptionMenuButtonProps) {
   const [open, setOpen] = useState(false)
-  const menuRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const [foldHeight, setFoldHeight] = useState<number | undefined>(undefined)
   const hasSearch = searchPlaceholder !== undefined
@@ -134,8 +143,8 @@ export function OptionMenuButton({
   // where the popover has put the menu, or on how tall the viewport lets it be.
   useLayoutEffect(() => {
     if (!open || !foldRef) return
-    const menu = menuRef.current
     const fold = foldRef.current
+    const menu = fold?.closest<HTMLElement>('[data-ui="Menu"]')
     if (!menu || !fold || menu.offsetHeight === 0) return
     // The popover scales in, so the rectangles are scaled back to layout pixels
     const menuRect = menu.getBoundingClientRect()
@@ -167,7 +176,7 @@ export function OptionMenuButton({
       id={id}
       menu={
         <Menu
-          className={cx(redesignStyles.popoverScroll, themeStyles.themeTokens)}
+          className={redesignStyles.popoverScroll}
           data-testid={`${testId}-menu`}
           gap={0}
           onFocus={handleMenuFocus}
@@ -175,7 +184,6 @@ export function OptionMenuButton({
           onPointerDownCapture={handleMenuPointer}
           onPointerMoveCapture={handleMenuPointer}
           padding={0}
-          ref={menuRef}
           // Width is inline so it wins over the menu's own `min-width: 0`. Display stays the
           // component's: a stylesheet `display` ties `@sanity/ui`'s `:not([hidden])` rule and
           // loses in a production build.
@@ -334,7 +342,7 @@ export function OptionMenuItem({
 export function OptionMenuNoMatches({children}: {children: string}) {
   return (
     <Box padding={2}>
-      <Text muted size={1}>
+      <Text as="span" muted size={1}>
         {children}
       </Text>
     </Box>

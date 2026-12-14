@@ -1,13 +1,18 @@
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Card, Stack} from '@sanity/ui'
+import {
+  Box,
+  Button,
+  Card,
+  Flex,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {useCopyToClipboard} from '../hooks/useCopyToClipboard'
 import {HighlightedCode} from './HighlightedCode'
 import * as styles from './redesign.module.css'
-import * as themeStyles from './themeTokens.module.css'
 import {VisionDialog} from './VisionDialog'
 
 export interface ExportCodeDialogProps {
@@ -48,7 +53,7 @@ export function ExportCodeDialog({
       onClose={onClose}
       width={2}
     >
-      <Box className={themeStyles.themeTokens} padding={4}>
+      <Box padding={4}>
         <Stack gap={4}>
           <Text data-testid={`${id}-source`} muted size={1} as="div" trim={true}>
             {note}
@@ -84,6 +89,7 @@ export function ExportCodeDialog({
               </Card>
               <Flex justifyContent="flex-end">
                 <Button
+                  padding={2}
                   iconStart={CopyIcon}
                   // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"

@@ -64,7 +64,10 @@ export function splitFlexProps(props: object): {
   return {flexStyles, rest}
 }
 
-/** A flex container (`display: flex`) with the kit's layout props. */
+/**
+ * A flex container (`display: flex`) with the kit's layout props.
+ * @internal
+ */
 export function Flex<E extends ElementType = 'div'>(props: FlexProps<E>) {
   const {flexStyles, rest} = splitFlexProps(props)
   return layoutElement('Flex', 'div', [baseStyles.minSize, styles.flex, ...flexStyles], rest)

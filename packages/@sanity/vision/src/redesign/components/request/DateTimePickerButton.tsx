@@ -1,18 +1,21 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Box, LayerProvider, useClickOutsideEvent, useLayer} from '@sanity/ui'
-import {Popover, type PopoverProps} from '@sanity/ui/popover'
 import {type KeyboardEvent, type ReactNode, useState} from 'react'
 import FocusLock from 'react-focus-lock'
 import {
+  Box,
   DatePicker,
+  Flex,
+  IconButton,
+  LayerProvider,
+  Popover,
   getCalendarLabels,
+  type PopoverProps,
+  useClickOutsideEvent,
+  useLayer,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, IconButton} from 'ui5'
 
-import {cx} from '../../util/cx'
 import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionTooltip} from '../VisionTooltip'
 
 /** The calendar shows and picks times in the local time zone; nothing stores a choice for it */
@@ -82,7 +85,7 @@ export function DateTimePickerButton(props: DateTimePickerButtonProps) {
         <LayerProvider zOffset={1000}>
           <Popover
             animate
-            className={cx(styles.popoverScroll, themeStyles.themeTokens)}
+            className={styles.popoverScroll}
             constrainSize
             fallbackPlacements={FALLBACK_PLACEMENTS}
             content={

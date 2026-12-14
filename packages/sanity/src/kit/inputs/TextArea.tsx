@@ -94,7 +94,10 @@ export interface TextAreaProps extends Omit<
   weight?: 'regular' | 'medium' | 'semibold' | 'bold'
 }
 
-/** A multiline text input. Same props as v4's `TextArea`, on the UI SDK `Textarea`. */
+/**
+ * A multiline text input. Same props as v4's `TextArea`, on the UI SDK `Textarea`.
+ * @internal
+ */
 export function TextArea(props: TextAreaProps) {
   const {
     __unstable_disableFocusRing,

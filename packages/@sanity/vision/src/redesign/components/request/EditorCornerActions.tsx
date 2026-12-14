@@ -1,7 +1,12 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
+import {
+  Button,
+  Flex,
+  IconButton,
+  VisuallyHidden,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, VisuallyHidden, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {VISION_SHORTCUTS} from '../../util/shortcuts'
@@ -38,6 +43,7 @@ export function EditorCornerActions(props: EditorCornerActionsProps) {
           placement="bottom"
         >
           <Button
+            padding={2}
             aria-label={formatLabel}
             data-testid={`${testIdPrefix}-format`}
             iconStart={PrettifyIcon}

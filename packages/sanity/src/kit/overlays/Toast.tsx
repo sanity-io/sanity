@@ -107,7 +107,7 @@ export interface ToastContextValue {
   push: (params: ToastParams) => string
 }
 
-/** @public */
+/** @internal */
 export function useToast(): ToastContextValue {
   const value = use(KitToastContext)
   if (!value) throw new Error('useToast(): missing context value')
@@ -132,6 +132,7 @@ const DEFAULT_DURATION = 4000
 /**
  * Same `useToast().push()` as v4. The provider creates a UI SDK toaster and renders its region in
  * the top layer, bottom right as in v4.
+ * @internal
  */
 export function ToastProvider(props: ToastProviderProps) {
   const {children, closeLabel, gap, padding, paddingX, paddingY} = props

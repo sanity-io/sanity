@@ -42,6 +42,7 @@ export {
   type LayerProviderProps,
   useLayer,
 } from './overlays/Layer'
+export type {Placement} from './interactive/placement'
 export {Popover, type PopoverProps, type PopoverWidth} from './overlays/Popover'
 export {
   Portal,

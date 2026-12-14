@@ -41,7 +41,10 @@ function SpinnerIcon(props: SVGProps<SVGSVGElement>) {
   )
 }
 
-/** An indeterminate loading indicator, as large as the icon of a text size. */
+/**
+ * An indeterminate loading indicator, as large as the icon of a text size.
+ * @internal
+ */
 export function Spinner(props: SpinnerProps) {
   const {muted, size = 1, xstyle, className, style, ...rest} = props
   return (

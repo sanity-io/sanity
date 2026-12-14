@@ -1,8 +1,12 @@
 import {useVirtualizer} from '@tanstack/react-virtual'
 import {type KeyboardEvent, type ReactNode, useEffect, useRef, useState} from 'react'
 import {useDataset} from 'sanity'
+import {
+  Box,
+  Flex,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../../i18n'
 import {
@@ -81,7 +85,7 @@ function Empty() {
   const {t} = useTranslation(visionLocaleNamespace)
   return (
     <Notice>
-      <Text muted size={1}>
+      <Text as="span" muted size={1}>
         {t('vision.result.documents.empty')}
       </Text>
     </Notice>
@@ -245,8 +249,10 @@ function Guidance({action, problem}: {action: ReactNode; problem: DocumentListPr
   return (
     <Notice>
       <Flex flexDirection="column" gap={3}>
-        <Text size={1}>{reason}</Text>
-        <Text size={1}>
+        <Text as="span" size={1}>
+          {reason}
+        </Text>
+        <Text as="span" size={1}>
           <code className={styles.shape}>{DOCUMENT_LIST_SHAPE}</code>
         </Text>
         {action}

@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {Spinner} from 'ui5'
+import {Spinner} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 interface DelayedSpinnerProps {
   delay?: number
@@ -14,12 +14,5 @@ export function DelayedSpinner(props: DelayedSpinnerProps) {
     return () => clearTimeout(timer)
   }, [props.delay])
 
-  return show ? (
-    <Spinner
-      size={4}
-      style={{
-        color: 'var(--sui-foreground-low)',
-      }}
-    />
-  ) : null
+  return show ? <Spinner muted size={4} /> : null
 }

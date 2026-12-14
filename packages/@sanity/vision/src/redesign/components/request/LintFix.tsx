@@ -1,10 +1,15 @@
 import {type SanityClient} from '@sanity/client'
-import {Button, Card, Stack} from '@sanity/ui'
 import JSON5 from 'json5'
 import {useCallback, useMemo} from 'react'
 import {type Schema, useSchema} from 'sanity'
+import {
+  Button,
+  Card,
+  Flex,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Button as Ui5Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -150,7 +155,8 @@ export function LintFix({tab, params, findings, client, agent, onApplyFixes}: Li
               </Text>
               {status.lastAttempt && (
                 <Flex>
-                  <Ui5Button
+                  <Button
+                    padding={2}
                     data-testid="vision-lint-fix-open-anyway"
                     // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                     level="secondary"

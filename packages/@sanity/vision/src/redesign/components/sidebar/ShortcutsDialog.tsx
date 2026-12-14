@@ -1,6 +1,11 @@
-import {Stack} from '@sanity/ui'
+import {
+  Box,
+  Flex,
+  Hotkeys,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Hotkeys} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {useVisionActor} from '../../store/VisionActorContext'
@@ -9,7 +14,6 @@ import {
   VISION_SHORTCUT_LIST,
   VISION_TAB_SHORTCUT_LIST,
 } from '../../util/shortcuts'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionDialog} from '../VisionDialog'
 
 const VSCODE_TAB_KEYS = VISION_TAB_SHORTCUT_LIST.map(({vscodeKeys}) => vscodeKeys.join('+')).join(
@@ -42,7 +46,7 @@ export function ShortcutsDialog() {
       onClose={close}
       width={0}
     >
-      <Box className={themeStyles.themeTokens} padding={4}>
+      <Box padding={4}>
         <Stack gap={4}>
           {[...VISION_SHORTCUT_LIST, ...VISION_TAB_SHORTCUT_LIST].map((shortcut) => (
             <ShortcutRow

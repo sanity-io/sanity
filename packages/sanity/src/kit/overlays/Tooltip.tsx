@@ -59,7 +59,7 @@ const styles = stylex.create({
 /** @public */
 export type Delay = number | {open: number; close?: number}
 
-/** @public */
+/** @internal */
 export interface TooltipProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'children' | 'content' | 'ref'
@@ -123,6 +123,7 @@ function triggerType(
  * the next tooltip at once while another is open, for every tooltip. Inside a
  * `TooltipDelayGroupProvider`, as in v4, the group's delay replaces the tooltip's own `delay`, and
  * the tooltip reports its open state to the group.
+ * @internal
  */
 export function Tooltip(props: TooltipProps) {
   const {
@@ -263,6 +264,7 @@ const NO_GROUP_ACTIVITY = () => {}
  * Gives the tooltips inside it one delay, as v4 does: it replaces the `delay` of each of them, and
  * `useTooltipDelayGroup()` tells which one is open. The UI SDK opens the next tooltip at once after
  * another one for every tooltip, with or without a provider, so unlike v4's it has no timers.
+ * @internal
  */
 export function TooltipDelayGroupProvider(props: TooltipDelayGroupProviderProps) {
   const {children, delay} = props

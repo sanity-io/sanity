@@ -1,8 +1,14 @@
+import {Component, type PropsWithChildren} from 'react'
 /* oxlint-disable @sanity/i18n/no-attribute-string-literals */
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
-import {Component, type PropsWithChildren} from 'react'
-import {Heading, Code, Container, VStack, Button} from 'ui5'
+import {
+  Button,
+  Card,
+  Code,
+  Container,
+  Heading,
+  VStack,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {clearLocalStorage} from '../util/localStorage'
 
@@ -66,6 +72,7 @@ export class VisionErrorBoundary extends Component<
           <VStack gap={4}>
             <div>
               <Button
+                padding={2}
                 onClick={withCacheClear ? this.handleRetryWithCacheClear : this.handleRetryRender}
                 text={withCacheClear ? 'Clear cache and retry' : 'Retry'}
               />

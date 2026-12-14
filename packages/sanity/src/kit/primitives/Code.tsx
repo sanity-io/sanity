@@ -20,11 +20,13 @@ export interface CodeOwnProps extends TypographyOwnProps {
   inline?: boolean
 }
 
+/** @internal */
 export type CodeProps<E extends ElementType = 'pre'> = KitProps<CodeOwnProps, E>
 
 /**
  * Monospace code. `size` is 0 to 4. With a `language` and a string for children, the code is
  * highlighted, once the highlighter has loaded.
+ * @internal
  */
 export function Code<E extends ElementType = 'pre'>(props: CodeProps<E>) {
   const {language, inline, ...rest} = props as CodeOwnProps & Record<string, unknown>

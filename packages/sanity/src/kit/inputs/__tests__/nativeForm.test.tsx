@@ -3,7 +3,7 @@ import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
-import {Checkbox, Select, Switch, TextArea, TextInput} from '..'
+import {Autocomplete, Checkbox, Select, Switch, TextArea, TextInput} from '..'
 
 /** The UI SDK list, apart from the native options of the hidden `<select>` beside it. */
 function popup() {
@@ -418,6 +418,17 @@ describe('text inputs set custom validity on the native control', () => {
 
     rerender(<TextArea aria-label="Notes" customValidity="" />)
     expect(textarea.validity.valid).toBe(true)
+  })
+
+  it('Autocomplete', () => {
+    const {rerender} = render(
+      <Autocomplete aria-label="Type" customValidity="Required" id="type" options={[]} />,
+    )
+    const input = screen.getByRole('combobox', {name: 'Type'}) as HTMLInputElement
+    expect(input.validationMessage).toBe('Required')
+
+    rerender(<Autocomplete aria-label="Type" customValidity="" id="type" options={[]} />)
+    expect(input.validity.valid).toBe(true)
   })
 
   it('TextInput keeps the caller ref', () => {

@@ -75,6 +75,7 @@ function isInteractive(as: ElementType | undefined): boolean {
  * icons in it (and any CSS that reads `var(--card-fg-color)`) follow. `tone="inherit"` (the
  * default) keeps the colours of the card above. As a button or link it also reacts to hover, press
  * and `selected`, in the colours of the tone's selectable states.
+ * @internal
  */
 export function Card<E extends ElementType = 'div'>(props: CardProps<E>) {
   const {

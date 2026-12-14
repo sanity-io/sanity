@@ -1,9 +1,12 @@
 import {JsonInspector} from '@rexxars/react-json-inspector'
 import {LinkIcon} from '@sanity/icons/Link'
-import {rem, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import LRU from 'quick-lru'
 import {createContext, type CSSProperties, type ReactNode, use, useMemo} from 'react'
 import {useDataset} from 'sanity'
+import {
+  rem,
+  useTheme_v2 as useThemeV2,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {IntentLink} from 'sanity/router'
 
 import {HighlightedCode} from '../redesign/components/HighlightedCode'

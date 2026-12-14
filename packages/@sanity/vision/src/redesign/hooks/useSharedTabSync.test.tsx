@@ -32,10 +32,13 @@ vi.mock('sanity/i18n', async (importOriginal) => ({
   ...(await importOriginal()),
   useTranslation: () => ({t: (key: string) => key}),
 }))
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: () => ({push: mocks.toast}),
-}))
+vi.mock(
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    useToast: () => ({push: mocks.toast}),
+  }),
+)
 
 const defaults = {
   datasets: ['production'],

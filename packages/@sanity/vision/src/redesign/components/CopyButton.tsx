@@ -1,8 +1,11 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {useEffect, useState} from 'react'
+import {
+  IconButton,
+  VisuallyHidden,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {VisuallyHidden, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {VisionTooltip} from './VisionTooltip'
