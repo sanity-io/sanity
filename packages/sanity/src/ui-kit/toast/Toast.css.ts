@@ -129,6 +129,7 @@ const textBox = css.raw({
   'lineHeight': '{lineHeights.text.1}',
   'letterSpacing': '{letterSpacings.text.1}',
   'transform': 'translateY({sizes.font.text.1.descender})',
+  '& strong': {fontWeight: '{fontWeights.text.bold}'},
   '&::before': {
     content: '""',
     display: 'block',
