@@ -9,7 +9,7 @@ import {
   type PerspectiveContextValue,
   usePerspective,
 } from 'sanity'
-import {CopyPasteContext, PaneRouterContext, PerspectiveContext} from 'sanity/_singletons'
+import {PaneRouterContext, PerspectiveContext} from 'sanity/_singletons'
 import {route, RouterProvider, type RouterState} from 'sanity/router'
 import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -34,13 +34,11 @@ vi.mock('../../../../core/releases/hooks/useDocumentVersions', async (importOrig
 }))
 vi.mock('../../../../core/store/events/useEventsStore', () => ({useEventsStore: vi.fn()}))
 // The pane's form state needs the whole document store. The wrapper tests only need the perspective
-// the pane renders in, and the copy and paste context the pane reads.
+// the pane renders in.
 vi.mock('../DocumentPaneProvider', async () => {
   const {usePerspective: usePanePerspective} = await import('sanity')
-  const {useCopyPaste} = await import('../../../../core/studio/copyPaste/CopyPasteProvider')
   return {
     DocumentPaneProvider: function DocumentPaneProvider() {
-      useCopyPaste()
       const {selectedPerspectiveName} = usePanePerspective()
       return <output data-testid="pane-perspective">{selectedPerspectiveName ?? 'drafts'}</output>
     },
@@ -138,41 +136,30 @@ interface PaneOptions {
   outerPerspective?: Partial<PerspectiveContextValue>
   /** Wraps the children in the provider under test, to read the perspective it exposes. */
   documentPerspective?: boolean
-  /** Hides the test provider's copy and paste context, as for a consumer that renders none. */
-  withoutCopyPaste?: boolean
 }
 
 function perspectiveAround(overrides: Partial<PerspectiveContextValue>): PerspectiveContextValue {
   return {...perspectiveContextValueMock, ...overrides}
 }
 
-function paneWrapper({
-  params,
-  variant,
-  outerPerspective = {},
-  documentPerspective,
-  withoutCopyPaste,
-}: PaneOptions) {
+function paneWrapper({params, variant, outerPerspective = {}, documentPerspective}: PaneOptions) {
   const router = route.create('/', [route.intents('/intent')])
   const routerState: RouterState = {_searchParams: variant ? [['variant', variant]] : []}
   const perspective = perspectiveAround(outerPerspective)
   const paneRouterValue = paneRouter(params)
 
   return function PaneWrapper({children}: {children: ReactNode}) {
-    const content = documentPerspective ? (
-      <DocumentPerspectiveProvider documentId="doc-1">{children}</DocumentPerspectiveProvider>
-    ) : (
-      children
-    )
     return (
       <TestProvider>
         <RouterProvider router={router} state={routerState} onNavigate={noop}>
           <PerspectiveContext.Provider value={perspective}>
             <PaneRouterContext.Provider value={paneRouterValue}>
-              {withoutCopyPaste ? (
-                <CopyPasteContext.Provider value={null}>{content}</CopyPasteContext.Provider>
+              {documentPerspective ? (
+                <DocumentPerspectiveProvider documentId="doc-1">
+                  {children}
+                </DocumentPerspectiveProvider>
               ) : (
-                content
+                children
               )}
             </PaneRouterContext.Provider>
           </PerspectiveContext.Provider>
@@ -245,11 +232,8 @@ const PANE: DocumentPaneProviderProps = {
   pane: {id: 'doc-1', type: 'document', title: 'Article', options: {id: 'doc-1', type: 'article'}},
 }
 
-function renderPane(
-  params: Record<string, string | undefined>,
-  options: Pick<PaneOptions, 'withoutCopyPaste'> = {},
-) {
-  render(<DocumentPaneProviderWrapper {...PANE} />, {wrapper: paneWrapper({params, ...options})})
+function renderPane(params: Record<string, string | undefined>) {
+  render(<DocumentPaneProviderWrapper {...PANE} />, {wrapper: paneWrapper({params})})
 }
 
 function panePerspective() {
@@ -281,14 +265,6 @@ describe('the perspective a document pane renders in', () => {
     renderPane({scheduledDraft: SCHEDULED_DRAFT, historyVersion: HISTORY_VERSION})
 
     expect(panePerspective()).toBe(HISTORY_VERSION)
-  })
-})
-
-describe('a document pane rendered through the public provider', () => {
-  it('provides copy and paste without a `CopyPasteProvider` around it', () => {
-    renderPane({}, {withoutCopyPaste: true})
-
-    expect(panePerspective()).toBe('drafts')
   })
 })
 
