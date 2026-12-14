@@ -56,6 +56,16 @@ come only from the shared Sanity theme (`@repo/eval-sanity-theme`, wired as the 
     rule, or `:where()` for a reset. `typography/__tests__/CallSiteOverride.browser.test.tsx` checks
     it for `Link`, `Text` and `Button`.
 
+11. **No `!important`, and no `!` suffix, in a `css()` value.** With `hash: true`, `@pandacss/transformer`
+    (2.6.0) rewrites such a call to a class name it hashed together with the `!` and wrote without
+    one (`color: 'red !important'` becomes `sanity-qDfwn`), where `panda cssgen` and the bundle have
+    the rule as `.sanity-hihALq\!`. The rule is in `bundle.css` and no element has its class, so the
+    declaration silently never applies (checked with `panda cssgen` and with `pnpm --filter sanity
+    build`: the runtime `css()` returns `sanity-hihALq!`, only the static rewrite is wrong).
+    `panda.config.ts` is frozen, so win by specificity instead: `&&`, an id or `:is()`. The kit's
+    rules sit at one class (see 10), which is why `&&` is enough. `__tests__/noImportant.test.ts`
+    fails on a `.css.ts` in `ui-kit` or `ui-components` that has one.
+
 ## API: drop-in for the call sites
 
 The kit keeps the props the studio's call sites already pass, so porting a call site is mostly an
@@ -100,7 +110,15 @@ About 140 existing `.css.ts` files read v4's card variables (`--card-bg-color`,
 `Card` re-sets them for its `tone`, from the theme's `colors.surface.<tone>.*`, `colors.badge.*`
 and palette tokens. These names are literal (not Panda tokens), so they survive `hash: true`.
 Interactive Cards and Buttons switch their own `bg`/`fg`/`border` on hover, pressed, selected and
-disabled from `colors.selectable.*` / `colors.solid|ghost|bleed.*`. A Card is interactive when its
+disabled from `colors.selectable.*` / `colors.solid|ghost|bleed.*`. In a `primary` card (the accent's
+surface) the theme's `muted-fg` and `code-fg` are shades of the accent, which is never text:
+`--card-muted-fg-color` is the default surface's, `--card-code-fg-color` the card's own `fg`
+(`NO_ACCENT_TEXT` in `theme/generateTokens.mjs`). A `Button` with no tone of its
+own takes the tone of the `Card` it is in, as v4's does (a ghost button in a caution card is a
+caution button); in a `transparent` (neutral) card it takes the `transparent` colours of
+`buttonColors`, a ghost button one step off the card and a bleed button the card itself, because
+the theme has no button colours for that surface. The states of a button sit at the specificity of
+one class (`:where()`), so a call site's `&&` overrides any of them, hovered included. A Card is interactive when its
 effective `data-as` is `button` or `a`: a pane row that passes a link component as `as` also passes
 `data-as="a"`, and gets the same colours and focus ring as a native anchor. The pressed and
 selected states also set `--card-link-color`, `--card-link-fg-color`, `--card-accent-fg-color` and
@@ -116,6 +134,19 @@ badges and avatars, `color-scheme`), resolved from the `scheme` and `tone` props
 `Card` or `KitProvider` the popup is declared in. `portal={false}` renders a popup in place instead
 of in a portal. A `Popover` renders in place unless `portal` is set, as in `@sanity/ui`: `portal`
 (or a name) portals it. `Tooltip`, `Dialog`, `Menu` and `Autocomplete` portal by default.
+
+A `Popover` takes the first of `placement` and `fallbackPlacements` that fits, as v4's Floating UI
+`flip` does (`overlays/fallbackPlacement.ts`, because Base UI can only flip to the opposite side).
+Without `fallbackPlacements` it tries v4's defaults for its placement (`DEFAULT_FALLBACK_PLACEMENTS`),
+so a `bottom-start` popover at the right edge opens to the left of its reference, not shifted below.
+Base UI is given the placement that fits and only shifts it. A `Popover` whose child is a `Tooltip`
+(or the `ui-components` `LazyTooltip`) is anchored to the element the tooltip wraps: the popover hands
+the tooltip a `ref` made by `createReferenceRef` (`overlays/referenceRef.ts`), which the tooltip
+answers with the element of its own child instead of attaching it to its popup.
+
+A `Card` renders one tree whatever its tone does: the context provider is always there, so a tone
+that flips between `inherit` and an explicit one (or a scheme that flips) never remounts what is
+inside it.
 
 `--sui-*` variables (from `ui5/styles.css`) are not provided: port them to tokens.
 
