@@ -1,4 +1,3 @@
-import {LayerProvider} from '@sanity/ui'
 import {lazy, memo, Suspense, use, useEffect, useMemo, useState} from 'react'
 import {isSanityDefinedAction, usePerspective} from 'sanity'
 import {TasksModePromiseContext} from 'sanity/_singletons'
@@ -7,6 +6,7 @@ import {Text, Flex, VStack} from 'ui5'
 import {Hotkeys} from '../../../../core/components/Hotkeys'
 import {usePausedScheduledDraft} from '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft'
 import {Button} from '../../../../ui-components/button/Button'
+import {LayerProvider} from '../../../../ui-components/layer/LayerProvider'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {

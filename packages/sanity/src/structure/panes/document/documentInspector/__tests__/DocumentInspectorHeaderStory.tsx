@@ -1,9 +1,9 @@
 import {CommentIcon} from '@sanity/icons/Comment'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {DocumentInspectorHeader} from '../DocumentInspectorHeader'
 
 const NOOP = () => undefined
@@ -23,7 +23,7 @@ const WRAPPING_TITLE =
 export function DocumentInspectorHeaderStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box padding={4} style={{maxWidth: 420}} tone="default">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -83,15 +83,15 @@ export function DocumentInspectorHeaderStory() {
               onClose={NOOP}
               title="Review changes"
             >
-              <Card padding={3} tone="transparent">
+              <Box padding={3} {...toneProps('transparent')}>
                 <Text muted size={1} as="div" trim={true}>
                   Compare this draft with the published document.
                 </Text>
-              </Card>
+              </Box>
             </DocumentInspectorHeader>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

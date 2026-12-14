@@ -1,10 +1,10 @@
-import {useClickOutsideEvent, useGlobalKeyDown, useLayer} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports
-import {Popover} from '@sanity/ui/popover'
 import {useCallback, useRef} from 'react'
 import {type DocumentActionPopoverDialogProps} from 'sanity'
 
-import {POPOVER_FALLBACK_PLACEMENTS} from './constants'
+import {useClickOutsideEvent} from '../../../../../ui-components/hooks/useClickOutsideEvent'
+import {useGlobalKeyDown} from '../../../../../ui-components/hooks/useGlobalKeyDown'
+import {useLayer} from '../../../../../ui-components/layer/useLayer'
+import {Popover} from '../../../../../ui-components/popover/Popover'
 
 export function PopoverDialog(props: {
   dialog: DocumentActionPopoverDialogProps
@@ -15,11 +15,8 @@ export function PopoverDialog(props: {
   return (
     <Popover
       content={<PopoverDialogContent dialog={dialog} />}
-      fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
       open
       placement="top"
-      portal
-      preventOverflow
       referenceElement={referenceElement}
     />
   )
@@ -27,7 +24,7 @@ export function PopoverDialog(props: {
 
 /**
  * Popover rendered by custom document actions of dialog type `popover`.
- * As these are user configurable with public facing APIs, internal studio ui-components are not used.
+ * Its content is user configurable through a public API.
  */
 function PopoverDialogContent(props: {dialog: DocumentActionPopoverDialogProps}) {
   const {dialog} = props

@@ -1,6 +1,5 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Card} from '@sanity/ui'
 import {type ReactNode, useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box, VStack, Icon} from 'ui5'
@@ -45,9 +44,9 @@ export function DocumentInspectorErrorBoundary(props: DocumentInspectorErrorBoun
           title={t('document-inspector.error.title')}
         />
 
-        <Card flex={1} overflow="auto" padding={3}>
+        <Box flexBasis="0%" flexGrow={1} overflow="auto" padding={3} tone="default">
           <VStack gap={3}>
-            <Card padding={3} radius={2} tone="critical">
+            <Box padding={3} radius={2} tone="critical">
               <Flex gap={3}>
                 <Icon
                   size={1}
@@ -65,7 +64,7 @@ export function DocumentInspectorErrorBoundary(props: DocumentInspectorErrorBoun
                   </Text>
                 </Flex>
               </Flex>
-            </Card>
+            </Box>
 
             <Box>
               <Button
@@ -76,7 +75,7 @@ export function DocumentInspectorErrorBoundary(props: DocumentInspectorErrorBoun
               />
             </Box>
           </VStack>
-        </Card>
+        </Box>
       </Flex>
     )
   }
