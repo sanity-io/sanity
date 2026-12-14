@@ -1,8 +1,38 @@
 import {Tab as AstryxTab} from '@astryxdesign/core/TabList'
+import * as stylex from '@stylexjs/stylex'
 import {type HTMLProps, type ReactNode, type RefAttributes} from 'react'
 
 import {renderIcon} from '../_shared/icon'
 import {type StateTone} from '../_shared/tones'
+
+const styles = stylex.create({
+  content: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 'var(--spacing-1)',
+  },
+  // Astryx reserves the semibold width of a label with a hidden second copy of the text, which a
+  // tab's text content then repeats. Generated content reserves the same width and stays out of
+  // the text content.
+  label: {
+    'display': 'inline-grid',
+    'textAlign': 'center',
+    '::after': {
+      content: 'attr(data-label)',
+      gridRowStart: 1,
+      gridColumnStart: 1,
+      alignSelf: 'center',
+      visibility: 'hidden',
+      pointerEvents: 'none',
+      fontWeight: 'var(--font-weight-semibold)',
+    },
+  },
+  labelText: {
+    gridRowStart: 1,
+    gridColumnStart: 1,
+    alignSelf: 'center',
+  },
+})
 
 /**
  * @internal
@@ -51,13 +81,25 @@ export function Tab({
 }: TabProps &
   Omit<HTMLProps<HTMLButtonElement>, 'as' | 'size' | 'label' | 'id'> &
   RefAttributes<HTMLButtonElement>) {
+  const content =
+    label || iconRight ? (
+      <span {...stylex.props(styles.content)}>
+        {label ? (
+          <span {...stylex.props(styles.label)} data-label={label}>
+            <span {...stylex.props(styles.labelText)}>{label}</span>
+          </span>
+        ) : null}
+        {iconRight}
+      </span>
+    ) : null
+
   return (
     <AstryxTab
       {...(props as Record<string, unknown>)}
-      endContent={iconRight}
+      endContent={content}
       icon={renderIcon(icon)}
       id={id}
-      label={label}
+      label=""
       onClick={onClick as never}
       panelId={ariaControls}
       ref={ref}
