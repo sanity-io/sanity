@@ -74,9 +74,9 @@ type DialogWidth = 'auto' | number | ('auto' | number)[]
 /** @internal */
 export type DialogProps = {
   /**
-   * Whether to focus the first focusable element when the dialog opens, as the `@sanity/ui` 4
-   * dialog did (default `true`). Astryx focuses the dialog title, and this moves the focus on from
-   * there, unless a control inside the dialog already has it.
+   * Whether a title that holds controls hands the focus to the first of them when the dialog opens
+   * (default `true`). Astryx focuses the dialog title itself, which the `@sanity/ui` 4 dialog did
+   * not: it focused its first control.
    */
   __unstable_autoFocus?: boolean
   __unstable_hideCloseButton?: boolean
@@ -181,14 +181,12 @@ export function Dialog({
 
   useEffect(() => {
     if (!autoFocus || !dialogElement) return
-    const active = dialogElement.ownerDocument.activeElement
-    const isOnTitle =
-      active instanceof HTMLElement &&
-      dialogElement.contains(active) &&
-      active.matches('[data-autofocus="dialog-title"]')
-    if (isOnTitle || active === dialogElement || !dialogElement.contains(active)) {
-      focusFirstDescendant(dialogElement)
-    }
+    // Astryx focuses the title when the dialog opens. A title that holds controls (the breadcrumbs
+    // of an object dialog) hands the focus to the first of them, as the `@sanity/ui` 4 dialog,
+    // which focused its first control, did. The dialog's own close button is not part of the title,
+    // so it never takes the focus.
+    const title = dialogElement.querySelector<HTMLElement>('[data-autofocus="dialog-title"]')
+    if (title && document.activeElement === title) focusFirstDescendant(title)
   }, [autoFocus, dialogElement])
 
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
