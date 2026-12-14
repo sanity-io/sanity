@@ -26,4 +26,9 @@ export type KitTone =
 export interface KitTheme extends KitScales {
   scheme: KitScheme
   tone: KitTone
+  /**
+   * Set by a `Card` that renders as a `button` or an `a`, for what is below it: the variables of
+   * its states reach everything inside, so a nested `Card` sets its own again.
+   */
+  interactive?: boolean
 }

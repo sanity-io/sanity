@@ -8,11 +8,11 @@ const cache = new Map<string, KitTheme>()
  * changes identity without a reason.
  * @internal
  */
-export function getKitTheme(scheme: KitScheme, tone: KitTone): KitTheme {
-  const key = `${scheme}:${tone}`
+export function getKitTheme(scheme: KitScheme, tone: KitTone, interactive = false): KitTheme {
+  const key = `${scheme}:${tone}:${interactive}`
   let theme = cache.get(key)
   if (!theme) {
-    theme = {...kitScales, scheme, tone}
+    theme = interactive ? {...kitScales, scheme, tone, interactive} : {...kitScales, scheme, tone}
     cache.set(key, theme)
   }
   return theme

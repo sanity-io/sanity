@@ -1,4 +1,5 @@
 import {render, screen} from '@testing-library/react'
+import {type ComponentProps} from 'react'
 import {describe, expect, test} from 'vitest'
 
 import * as free from '../../props/free.css'
@@ -472,6 +473,63 @@ describe('Card', () => {
     expectClasses(classesOf('anchor'), button, interactiveTone.default)
     expectNoClasses(classesOf('div'), button)
     expect(screen.getByTestId('div').getAttribute('data-selected')).toBe('')
+  })
+
+  test.each(['a', 'button'] as const)(
+    'a component in `as` with data-as="%s" gets the states and the focus ring of that element',
+    (dataAs) => {
+      function LinkComponent(props: ComponentProps<'a'>) {
+        return <a {...props} />
+      }
+      render(
+        <>
+          <Card
+            as={LinkComponent}
+            data-as={dataAs}
+            data-testid="component"
+            selected
+            __unstable_focusRing
+          />
+          <Card as={dataAs} data-testid="native" selected __unstable_focusRing />
+        </>,
+      )
+
+      expect(screen.getByTestId('component').getAttribute('data-as')).toBe(dataAs)
+      expect(classesOf('component').toSorted()).toEqual(classesOf('native').toSorted())
+      expectClasses(classesOf('component'), button, interactiveTone.default, focusRing)
+    },
+  )
+
+  test('a Card of the scheme and tone of the Card above declares neither again', () => {
+    render(
+      <KitProvider scheme="dark">
+        <Card data-testid="outer" tone="primary">
+          <Card data-testid="same" tone="inherit" />
+          <Card data-testid="other" tone="critical" />
+        </Card>
+      </KitProvider>,
+    )
+
+    expectClasses(classesOf('outer'), toneClass.primary)
+    expectNoClasses(classesOf('same'), toneClass.primary, schemeClass.dark, schemeVars)
+    expect(screen.getByTestId('same').getAttribute('data-tone')).toBe('primary')
+    expectClasses(classesOf('other'), toneClass.critical, schemeClass.dark)
+  })
+
+  test('a Card inside an interactive Card sets its tone again, whatever the tone', () => {
+    render(
+      <KitProvider scheme="light">
+        <Card as="button" data-testid="outer" selected>
+          <Card data-testid="inner">
+            <Card data-testid="innermost" />
+          </Card>
+        </Card>
+      </KitProvider>,
+    )
+
+    expectClasses(classesOf('inner'), toneClass.default, schemeClass.light)
+    // The inner Card is not interactive: what is below it inherits its variables again
+    expectNoClasses(classesOf('innermost'), toneClass.default, schemeClass.light)
   })
 
   test('takes ref as a prop and merges className and style', () => {
