@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
 
 import {render, screen} from '@testing-library/react'
 import {describe, expect, test} from 'vitest'
@@ -64,7 +65,8 @@ describe('the style files of the components with a display prop', () => {
   ]
 
   test.each(FILES)('%s sets display on no element of its own', (file) => {
-    const lines = readFileSync(new URL(file, import.meta.url), 'utf8').split('\n')
+    const lines = readFileSync(join(import.meta.dirname, file), 'utf8').split('\n')
+    expect(lines.length).toBeGreaterThan(3)
     const displays = lines.filter((line) => /\bdisplay\b\s*:/.test(line))
 
     // The wrappers an `Inline` puts around its children are not its own element

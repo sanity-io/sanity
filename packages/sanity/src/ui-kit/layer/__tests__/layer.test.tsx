@@ -212,4 +212,26 @@ describe('Layer', () => {
     expect(onActivate).toHaveBeenCalledTimes(1)
     expect(onActivate).toHaveBeenCalledWith({activeElement: screen.getByLabelText('field')})
   })
+  test('an inactive layer has a z-index but does not stop the layer above it from being the top layer', () => {
+    function Host(props: {active: boolean}) {
+      return (
+        <LayerProvider zOffset={10}>
+          <Probe id="parent" />
+          <LayerProvider active={props.active} zOffset={5}>
+            <Probe id="child" />
+          </LayerProvider>
+        </LayerProvider>
+      )
+    }
+    const {rerender} = render(<Host active={false} />)
+
+    expect(readZ('child')).toBe(15)
+    expect(screen.getByTestId('parent').dataset.top).toBe('true')
+
+    rerender(<Host active />)
+    expect(screen.getByTestId('parent').dataset.top).toBe('false')
+
+    rerender(<Host active={false} />)
+    expect(screen.getByTestId('parent').dataset.top).toBe('true')
+  })
 })

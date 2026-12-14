@@ -1,3 +1,6 @@
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+
 import {act, render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {StrictMode, useEffect} from 'react'
@@ -306,4 +309,18 @@ describe('duration', () => {
     expect(texts()).toEqual([])
     expect(onClose).not.toHaveBeenCalled()
   })
+})
+
+describe('the part of the toast that loads first', () => {
+  test.each(['ToastProvider.tsx', 'toastController.ts', 'useToast.ts', 'types.ts', 'index.ts'])(
+    '%s imports neither Base UI nor the renderer, but through the lazy entry',
+    (file) => {
+      const source = readFileSync(join(import.meta.dirname, '..', file), 'utf8')
+
+      expect(source).not.toMatch(/from '@base-ui/)
+      expect(source).not.toMatch(/from '\.\/ToastRenderer'/)
+      expect(source).not.toMatch(/from '\.\.\/(?:layer|hooks)/)
+      if (file === 'ToastProvider.tsx') expect(source).toContain("import('./ToastRenderer.lazy')")
+    },
+  )
 })

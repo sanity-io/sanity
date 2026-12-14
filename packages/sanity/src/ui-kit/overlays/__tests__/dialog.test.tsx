@@ -7,6 +7,7 @@ import {Dialog, DialogProvider, Popover} from '..'
 import {FallbackLocaleProvider} from '../../../core/i18n/components/LocaleProvider'
 import {getFallbackI18nInstance} from '../../../core/i18n/fallback'
 import {LayerProvider} from '../../layer'
+import {KitProvider} from '../../theme'
 
 describe('Dialog', () => {
   test('renders a modal dialog labelled by its header, in a portal, with its content and footer', () => {
@@ -216,5 +217,20 @@ describe('Dialog', () => {
     expect(root).toBe(screen.getByRole('dialog'))
     expect(root.classList.contains('custom')).toBe(true)
     expect(root.style.color).toBe('red')
+  })
+  test('renders in place for `portal={false}`, with the scheme of where it is declared', () => {
+    render(
+      <KitProvider scheme="dark">
+        <div data-testid="host">
+          <Dialog id="dialog" portal={false}>
+            body
+          </Dialog>
+        </div>
+      </KitProvider>,
+    )
+
+    const dialog = screen.getByRole('dialog')
+    expect(screen.getByTestId('host').contains(dialog)).toBe(true)
+    expect(dialog.dataset.scheme).toBe('dark')
   })
 })

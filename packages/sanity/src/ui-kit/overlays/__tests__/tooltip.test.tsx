@@ -160,4 +160,18 @@ describe('TooltipGroup', () => {
     expect(screen.queryByTestId('tip')).toBeNull()
     expect(await screen.findByTestId('tip', {}, {timeout: 2000})).toBeTruthy()
   })
+  test('renders in place for `portal={false}`', async () => {
+    const user = userEvent.setup()
+    render(
+      <div data-testid="host">
+        <Tooltip content="Tip" data-testid="tip" portal={false}>
+          <button type="button">reference</button>
+        </Tooltip>
+      </div>,
+    )
+
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    const tip = await screen.findByTestId('tip')
+    expect(screen.getByTestId('host').contains(tip)).toBe(true)
+  })
 })
