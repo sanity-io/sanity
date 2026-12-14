@@ -1,7 +1,13 @@
-import {type HTMLProps, type ReactNode, useMemo, type RefAttributes} from 'react'
-import {styled} from 'styled-components'
+import {
+  type CSSProperties,
+  type ElementType,
+  type HTMLProps,
+  type ReactNode,
+  type RefAttributes,
+} from 'react'
 
 import {Button, type ButtonProps} from '../../ui-components/button/Button'
+import {dotColorVar, statusButton, statusDot} from './StatusButton.css'
 
 /**
  * @hidden
@@ -14,24 +20,6 @@ export type StatusButtonProps = ButtonProps & {
   mode?: ButtonProps['mode']
   iconRight?: undefined
 }
-
-const StyledButton = styled(Button)`
-  position: relative;
-  /* The children in button is rendered inside a span, we need to absolutely position it. */
-  & > span:nth-child(2) {
-    position: absolute;
-    top: 6px;
-    right: 6px;
-    padding: 0;
-  }
-`
-
-const Dot = styled.div({
-  width: 4,
-  height: 4,
-  borderRadius: 3,
-  boxShadow: '0 0 0 1px var(--card-bg-color)',
-})
 
 /**
  * @hidden
@@ -46,26 +34,33 @@ export function StatusButton(
     ref,
     'disabled': disabledProp,
     'aria-label': label,
+    forwardedAs,
     mode = 'bleed',
     tone,
     // `text` and `icon` stay in `restProps` so the ButtonWithText | IconButton
-    // union stays correlated when spread onto the styled component.
+    // union stays correlated when spread onto the button.
     ...restProps
   } = props
 
-  const dotStyle = useMemo(() => ({backgroundColor: `var(--card-badge-${tone}-dot-color)`}), [tone])
   const disabled = Boolean(disabledProp)
 
   return (
-    <StyledButton
-      data-ui="StatusButton"
-      {...restProps}
-      aria-label={label}
-      disabled={disabled}
-      mode={mode}
-      ref={ref}
+    <span
+      className={statusButton}
+      style={
+        tone ? ({[dotColorVar]: `var(--card-badge-${tone}-dot-color)`} as CSSProperties) : undefined
+      }
     >
-      {tone && <Dot style={dotStyle} />}
-    </StyledButton>
+      <Button
+        data-ui="StatusButton"
+        {...restProps}
+        {...(forwardedAs ? {as: forwardedAs as ElementType} : undefined)}
+        aria-label={label}
+        disabled={disabled}
+        mode={mode}
+        ref={ref}
+      />
+      {tone && <span aria-hidden="true" className={statusDot} />}
+    </span>
   )
 }

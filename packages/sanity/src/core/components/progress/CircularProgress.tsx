@@ -1,40 +1,7 @@
-import {hues} from '@sanity/color'
-import {type Theme} from '@sanity/ui'
-import {css, styled} from 'styled-components'
+import {backgroundCircle, circularProgress, progressCircle} from './CircularProgress.css'
 
 const SIZE = 43
 const STROKE_WIDTH = 3
-
-const Root = styled.svg`
-  width: ${SIZE}px;
-  height: ${SIZE}px;
-  transform: rotate(-90deg);
-`
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const BgCircle = styled.circle(({theme}: {theme: Theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {color} = theme.sanity
-
-  return css`
-    fill: none;
-    stroke: ${hues.gray[color.dark ? 900 : 100].hex};
-    stroke-width: ${STROKE_WIDTH}px;
-  `
-})
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const ProgressCircle = styled.circle(({theme}: {theme: Theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {color} = theme.sanity
-
-  return css`
-    fill: none;
-    stroke: ${hues.blue[color.dark ? 400 : 500].hex};
-    stroke-width: ${STROKE_WIDTH}px;
-    transition: stroke-dashoffset 75ms;
-  `
-})
 
 /**
  * @hidden
@@ -52,17 +19,25 @@ export function CircularProgress(props: {
   const viewBox = `${SIZE / 2} ${SIZE / 2} ${SIZE} ${SIZE}`
 
   return (
-    <Root viewBox={viewBox}>
-      <BgCircle cx={SIZE} cy={SIZE} r={radius} />
-      <ProgressCircle
+    <svg className={circularProgress} height={SIZE} viewBox={viewBox} width={SIZE}>
+      <circle
+        className={backgroundCircle}
         cx={SIZE}
         cy={SIZE}
         r={radius}
+        strokeWidth={STROKE_WIDTH}
+      />
+      <circle
+        className={progressCircle}
+        cx={SIZE}
+        cy={SIZE}
+        r={radius}
+        strokeWidth={STROKE_WIDTH}
         style={{
           strokeDasharray: circ,
           strokeDashoffset: `${offset}px`,
         }}
       />
-    </Root>
+    </svg>
   )
 }

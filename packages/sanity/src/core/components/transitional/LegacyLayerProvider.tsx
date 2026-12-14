@@ -1,6 +1,6 @@
-import {LayerProvider} from '@sanity/ui'
 import {type ReactNode} from 'react'
 
+import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
 import {type ZIndexContextValue} from '../zOffsets/types'
 import {useZIndex} from '../zOffsets/useZIndex'
 
@@ -19,7 +19,9 @@ export function LegacyLayerProvider({
   zOffset: ZIndexContextValueKey
 }) {
   const zIndex = useZIndex()
-  const zOffset = zIndex[zOffsetKey]
+  const offset = zIndex[zOffsetKey]
+  // The layer does not take an offset per breakpoint, so a responsive offset uses its first value
+  const zOffset = Array.isArray(offset) ? offset[0] : offset
 
   return <LayerProvider zOffset={zOffset}>{children}</LayerProvider>
 }

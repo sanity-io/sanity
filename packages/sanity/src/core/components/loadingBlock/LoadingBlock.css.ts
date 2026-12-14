@@ -11,18 +11,15 @@ const fadeIn = keyframes({
   to: {opacity: 1},
 })
 
-// The root is a plain `div`, or a `Layer` when `fill` is set: `Layer`'s own static rule sets
-// `position: relative` (0,1,0), which `cardFill` overrides, so the root classes are doubled.
-// The spinner and the label stack in flow, so the gap keeps them apart in every frame.
+// The root is a plain `div`, or a `Layer` when `fill` is set. The spinner and the label stack in
+// flow, so the gap keeps them apart in every frame.
 export const card = css({
-  '&&': {
-    alignItems: 'center',
-    boxSizing: 'border-box',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: 'var(--sui-space-3)',
-    justifyContent: 'center',
-  },
+  alignItems: 'center',
+  boxSizing: 'border-box',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 'var(--sui-space-3)',
+  justifyContent: 'center',
 })
 
 export const cardFill = css({
