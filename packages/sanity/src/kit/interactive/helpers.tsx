@@ -47,19 +47,42 @@ function resolve<S, V>(value: Resolvable<V>, state: S): V | undefined {
   return typeof value === 'function' ? (value as (state: S) => V | undefined)(state) : value
 }
 
+function sameState<S>(a: S, b: S): boolean {
+  if (Object.is(a, b)) return true
+  if (typeof a !== 'object' || typeof b !== 'object' || !a || !b) return false
+  const keys = Object.keys(a)
+  return (
+    keys.length === Object.keys(b).length &&
+    keys.every((key) =>
+      Object.is((a as Record<string, unknown>)[key], (b as Record<string, unknown>)[key]),
+    )
+  )
+}
+
 /**
  * The `className` and `style` of a UI SDK part whose styles depend on its state. UI SDK parts take
  * both as functions of the state, so a StyleX condition that would need an attribute selector is
- * a plain JS condition instead.
+ * a plain JS condition instead. `compute` runs once per state: the part asks for `className` and
+ * `style` separately, and both read the same result.
  */
 export function stateStyles<S>(
   compute: (state: S) => StyleXArg | readonly StyleXArg[],
   className?: Resolvable<string>,
   style?: Resolvable<CSSProperties>,
 ): {className: (state: S) => string | undefined; style: (state: S) => CSSProperties | undefined} {
+  let last: {state: S; own: ReturnType<typeof sx>} | undefined
+  const own = (state: S) => {
+    if (!last || !sameState(last.state, state)) last = {state, own: sx(compute(state))}
+    return last.own
+  }
   return {
-    className: (state) => sx(compute(state), resolve(className, state)).className,
-    style: (state) => sx(compute(state), undefined, resolve(style, state)).style,
+    className: (state) =>
+      [own(state).className, resolve(className, state)].filter(Boolean).join(' ') || undefined,
+    style: (state) => {
+      const callerStyle = resolve(style, state)
+      const ownStyle = own(state).style
+      return ownStyle || callerStyle ? {...ownStyle, ...callerStyle} : undefined
+    },
   }
 }
 

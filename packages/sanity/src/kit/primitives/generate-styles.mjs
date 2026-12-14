@@ -384,6 +384,63 @@ ${STATE_TONES.map((tone) => block(tone, stateVars(tone, state))).join('\n')}
 })`)
 }
 
+tonesParts.push(`export const surfaceTone = stylex.create({
+${TONES.map((tone) =>
+  block(tone, [
+    ...cardVars(tone),
+    ['backgroundColor', sem(`color-surface-${tone}-bg`)],
+    ['color', sem(`color-surface-${tone}-fg`)],
+  ]),
+).join('\n')}
+})`)
+
+const bleedToken = (tone, state, part) => sem(`color-bleed-${tone}-${state}-${part}`)
+
+tonesParts.push(`export const bleedItem = stylex.create({
+${STATE_TONES.map((tone) =>
+  block(tone, [
+    ['--item-icon-color', bleedToken(tone, 'enabled', 'icon')],
+    [
+      'backgroundColor',
+      `{default: ${bleedToken(tone, 'enabled', 'bg')}, ':hover': ${bleedToken(tone, 'hovered', 'bg')}, ':active': ${bleedToken(tone, 'pressed', 'bg')}}`,
+    ],
+    [
+      'color',
+      `{default: ${bleedToken(tone, 'enabled', 'fg')}, ':hover': ${bleedToken(tone, 'hovered', 'fg')}, ':active': ${bleedToken(tone, 'pressed', 'fg')}, ':disabled': ${bleedToken(tone, 'disabled', 'fg')}}`,
+    ],
+  ]),
+).join('\n')}
+})`)
+
+tonesParts.push(`export const bleedSelected = stylex.create({
+${STATE_TONES.map((tone) =>
+  block(tone, [
+    ['--item-icon-color', bleedToken(tone, 'selected', 'icon')],
+    ['backgroundColor', bleedToken(tone, 'selected', 'bg')],
+    ['color', bleedToken(tone, 'selected', 'fg')],
+  ]),
+).join('\n')}
+})`)
+
+tonesParts.push(`export const bleedHighlighted = stylex.create({
+${STATE_TONES.map((tone) =>
+  block(tone, [
+    ['backgroundColor', bleedToken(tone, 'hovered', 'bg')],
+    ['color', bleedToken(tone, 'hovered', 'fg')],
+  ]),
+).join('\n')}
+})`)
+
+tonesParts.push(`export const bleedDisabled = stylex.create({
+${STATE_TONES.map((tone) =>
+  block(tone, [
+    ['--item-icon-color', bleedToken(tone, 'disabled', 'icon')],
+    ['backgroundColor', q('transparent')],
+    ['color', bleedToken(tone, 'disabled', 'fg')],
+  ]),
+).join('\n')}
+})`)
+
 const buttonKey = (mode, tone) => `${mode}_${tone}`
 const buttonCombos = MODES.flatMap((mode) => STATE_TONES.map((tone) => [mode, tone]))
 
