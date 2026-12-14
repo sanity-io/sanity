@@ -1,8 +1,5 @@
-import {white} from '@sanity/color'
 import {CloseIcon} from '@sanity/icons/Close'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {styled} from 'styled-components'
 import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
@@ -12,34 +9,7 @@ import {
   type InterpolationProp,
   UpsellDescriptionSerializer,
 } from './upsellDescriptionSerializer/UpsellDescriptionSerializer'
-
-/**
- * Absolute positioned button to close the dialog.
- */
-const StyledButton = styled(Button)(({theme}) => {
-  const {space} = getTheme_v2(theme)
-  return `
-      position: absolute;
-      top: ${space[3]}px;
-      right: ${space[3]}px;
-      z-index: 20;
-      background: transparent;
-      border-radius: 9999px;
-      box-shadow: none;
-      color: ${white.hex};
-      --card-fg-color: ${white.hex};
-      :hover {
-        --card-fg-color: ${white.hex};
-      }
-    `
-})
-
-const Image = styled.img`
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  height: 200px;
-`
+import {closeButton, image} from './UpsellDialog.css'
 
 /** @internal */
 export interface UpsellDialogProps {
@@ -103,7 +73,8 @@ export function UpsellDialog(props: UpsellDialogProps) {
         },
       }}
     >
-      <StyledButton
+      <Button
+        className={closeButton}
         icon={CloseIcon}
         mode="bleed"
         tone="default"
@@ -111,7 +82,9 @@ export function UpsellDialog(props: UpsellDialogProps) {
         tabIndex={-1}
         tooltipProps={null}
       />
-      {data.image && <Image src={data.image.asset.url} alt={data.image.asset.altText ?? ''} />}
+      {data.image && (
+        <img className={image} src={data.image.asset.url} alt={data.image.asset.altText ?? ''} />
+      )}
       <Box padding={3} marginTop={data.image ? 2 : 0} paddingTop={data.image ? 0 : 4}>
         <Flex gap={4} paddingBottom={2} flexDirection="column">
           <UpsellDescriptionSerializer

@@ -3,30 +3,17 @@ import {generateHelpUrl} from '@sanity/generate-help-url'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type SchemaValidationProblemGroup} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Breadcrumbs} from '@sanity/ui/breadcrumbs'
 import capitalize from 'lodash-es/capitalize.js'
-import {useMemo} from 'react'
-import {styled} from 'styled-components'
+import {Fragment, useMemo} from 'react'
 import {Text, VStack, Flex, Box, type TextProps, Icon, Link} from 'ui5'
 
 import {getTypeInfo} from './getTypeInfo'
+import {errorMessageText, segmentSpan} from './SchemaProblemGroups.css'
 
 const TONES: Record<'error' | 'warning', TextProps['tone']> = {
   error: 'critical',
   warning: 'caution',
 }
-
-const SegmentSpan = styled.code`
-  && {
-    background: none;
-    color: inherit;
-  }
-`
-
-const ErrorMessageText = styled(Text)`
-  white-space: pre-line;
-`
 
 export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProblemGroup[]}) {
   const {problemGroups} = props
@@ -48,9 +35,10 @@ export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProbl
       {items.map(({group, problem}, i) => {
         const isError = problem.severity === 'error'
         const schemaType = getTypeInfo(group)
+        const pathItems = getPathItems(group.path)
         return (
           // oxlint-disable-next-line no-array-index-key
-          <Card key={i} border padding={4} radius={2} tone={TONES[problem.severity]}>
+          <Box key={i} border padding={4} radius={2} tone={TONES[problem.severity]}>
             <Flex>
               <Flex marginRight={3}>
                 <Icon
@@ -73,70 +61,47 @@ export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProbl
               </Box>
             </Flex>
             <Box marginTop={4}>
-              <Card border overflow="auto" padding={2} tone="inherit">
-                <Breadcrumbs
-                  separator={
-                    <Text muted size={1} as="div" trim={true} tone={TONES[problem.severity]}>
-                      &rarr;
-                    </Text>
-                  }
-                >
-                  {group.path.map((segment, j) => {
-                    if (segment.kind === 'type') {
-                      const text = `${_renderSegmentName(
-                        segment.name || `<anonymous ${segment.type}>`,
-                      )}:${segment.type}`
-                      return (
+              <Box border overflow="auto" padding={2}>
+                <Flex alignItems="center" gap={2}>
+                  {pathItems.map((item, j) => (
+                    // oxlint-disable-next-line no-array-index-key
+                    <Fragment key={j}>
+                      {j > 0 && (
+                        <Text muted size={1} as="div" trim={true} tone={TONES[problem.severity]}>
+                          &rarr;
+                        </Text>
+                      )}
+                      <Box minWidth="0">
                         <Text
-                          // oxlint-disable-next-line no-array-index-key
-                          key={j}
-                          title={text}
+                          title={item}
                           size={1}
                           truncate={1}
                           as="div"
                           trim={true}
                           tone={TONES[problem.severity]}
                         >
-                          <SegmentSpan>{text}</SegmentSpan>
+                          <code className={segmentSpan}>{item}</code>
                         </Text>
-                      )
-                    }
-
-                    if (segment.kind === 'property') {
-                      return (
-                        <Text
-                          // oxlint-disable-next-line no-array-index-key
-                          key={j}
-                          title={segment.name}
-                          size={1}
-                          truncate={1}
-                          as="div"
-                          trim={true}
-                          tone={TONES[problem.severity]}
-                        >
-                          <SegmentSpan>{segment.name}</SegmentSpan>
-                        </Text>
-                      )
-                    }
-
-                    return null
-                  })}
-                </Breadcrumbs>
-              </Card>
+                      </Box>
+                    </Fragment>
+                  ))}
+                </Flex>
+              </Box>
             </Box>
 
             <Box as="ul" marginTop={4}>
               <Box as="li">
                 <VStack gap={3}>
-                  <ErrorMessageText
+                  <Text
+                    className={errorMessageText}
                     muted
                     size={1}
-                    forwardedAs="div"
+                    as="div"
                     trim={true}
                     tone={TONES[problem.severity]}
                   >
                     {problem.message}
-                  </ErrorMessageText>
+                  </Text>
 
                   {problem.helpId && (
                     <Text size={1} as="div" trim={true}>
@@ -153,11 +118,25 @@ export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProbl
                 </VStack>
               </Box>
             </Box>
-          </Card>
+          </Box>
         )
       })}
     </VStack>
   )
+}
+
+function getPathItems(path: SchemaValidationProblemGroup['path']): string[] {
+  const items: string[] = []
+  for (const segment of path) {
+    if (segment.kind === 'type') {
+      items.push(
+        `${_renderSegmentName(segment.name || `<anonymous ${segment.type}>`)}:${segment.type}`,
+      )
+    } else if (segment.kind === 'property') {
+      items.push(segment.name)
+    }
+  }
+  return items
 }
 
 function _renderSegmentName(str: string) {

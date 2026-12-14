@@ -1,10 +1,9 @@
 import {FaceHappyIcon} from '@sanity/icons/FaceHappy'
 import {FaceIndifferentIcon} from '@sanity/icons/FaceIndifferent'
 import {FaceSadIcon} from '@sanity/icons/FaceSad'
-import {Card, Switch, TextArea} from '@sanity/ui'
 import {type ChangeEvent, type ClipboardEvent, useCallback, use, useId, useState} from 'react'
 import {FeedbackContext} from 'sanity/_singletons'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Switch, Text, TextArea, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
@@ -207,7 +206,7 @@ export function FeedbackDialog(props: FeedbackDialogProps) {
       width={1}
       padding={false}
     >
-      <Card paddingX={4} paddingY={5} borderTop onPaste={handlePaste}>
+      <Box tone="default" paddingX={4} paddingY={5} borderTop onPaste={handlePaste}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text size={1} weight="medium" as="div" trim={true}>
@@ -238,7 +237,6 @@ export function FeedbackDialog(props: FeedbackDialogProps) {
             </Text>
             <TextArea
               id={messageId}
-              fontSize={1}
               rows={4}
               value={message}
               onChange={handleMessageChange}
@@ -284,9 +282,9 @@ export function FeedbackDialog(props: FeedbackDialogProps) {
             </VStack>
           )}
         </VStack>
-      </Card>
+      </Box>
 
-      <Card padding={3} borderTop>
+      <Box tone="default" padding={3} borderTop>
         <Flex gap={2} justifyContent="flex-end">
           <Button mode="ghost" text={t('feedback.cancel')} onClick={handleDismiss} />
           <Button
@@ -297,7 +295,7 @@ export function FeedbackDialog(props: FeedbackDialogProps) {
             loading={submitting}
           />
         </Flex>
-      </Card>
+      </Box>
     </Dialog>
   )
 }

@@ -1,5 +1,4 @@
 import {COLOR_HUES, type ColorHueKey, type ColorTintKey, hues} from '@sanity/color'
-import {type ThemeColorSchemeKey} from '@sanity/ui'
 import {Observable} from 'rxjs'
 import {shareReplay} from 'rxjs/operators'
 
@@ -11,8 +10,7 @@ export interface UserColorManagerOptions {
   userStore?: {me: Observable<{id: string} | null>}
   colors?: Record<UserColorHue, UserColor>
   currentUserColor?: UserColorHue
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  scheme: ThemeColorSchemeKey
+  scheme: 'light' | 'dark'
 }
 
 const DEFAULT_CURRENT_USER_HUE: ColorHueKey = 'purple'
@@ -25,8 +23,7 @@ const defaultHues: ColorHueKey[] = COLOR_HUES.filter(
   (hue) => !USER_COLOR_EXCLUDE_HUES.includes(hue),
 )
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const getTints = (scheme: ThemeColorSchemeKey): Record<string, ColorTintKey> => {
+const getTints = (scheme: 'light' | 'dark'): Record<string, ColorTintKey> => {
   const isDarkScheme = scheme === 'dark'
 
   return {
@@ -36,8 +33,7 @@ const getTints = (scheme: ThemeColorSchemeKey): Record<string, ColorTintKey> => 
   }
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const getDefaultColors = (scheme: ThemeColorSchemeKey): Record<string, UserColor> => {
+const getDefaultColors = (scheme: 'light' | 'dark'): Record<string, UserColor> => {
   const {background, border, text} = getTints(scheme)
 
   return defaultHues.reduce(
@@ -55,8 +51,7 @@ const getDefaultColors = (scheme: ThemeColorSchemeKey): Record<string, UserColor
   )
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const getAnonymousColor = (scheme: ThemeColorSchemeKey): UserColor => {
+const getAnonymousColor = (scheme: 'light' | 'dark'): UserColor => {
   const {background, border, text} = getTints(scheme)
 
   return {

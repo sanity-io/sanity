@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Heading, Text, Container, VStack} from 'ui5'
+import {Box, Container, Heading, Text, VStack} from 'ui5'
 
 export const ERROR_TITLE = 'Dev server stopped'
 const ERROR_DESCRIPTION =
@@ -12,14 +11,13 @@ const ERROR_DESCRIPTION =
  */
 export function DevServerStoppedErrorScreen(): ReactNode {
   return (
-    <Card
+    <Box
       data-testid="studio-error-screen"
       data-error="Dev server stopped"
-      height="fill"
+      height="100%"
       overflow="auto"
       paddingY={[4, 5, 6, 7]}
       paddingX={4}
-      sizing="border"
       tone="critical"
     >
       <Container size={3}>
@@ -28,15 +26,15 @@ export function DevServerStoppedErrorScreen(): ReactNode {
             {ERROR_TITLE}
           </Heading>
 
-          <Card border radius={2} overflow="auto" padding={4} tone="inherit">
+          <Box border radius={2} overflow="auto" padding={4}>
             <VStack gap={4}>
               <Text size={2} as="div" trim={true} tone="critical">
                 {ERROR_DESCRIPTION}
               </Text>
             </VStack>
-          </Card>
+          </Box>
         </VStack>
       </Container>
-    </Card>
+    </Box>
   )
 }

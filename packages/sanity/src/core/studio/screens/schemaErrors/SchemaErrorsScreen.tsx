@@ -1,10 +1,10 @@
 import {type Schema} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useEffect} from 'react'
-import {Heading, Code, Text, Container, Flex, Grid, VStack} from 'ui5'
+import {Box, Code, Container, Flex, Grid, Heading, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useToast} from '../../../../ui-components/toast/useToast'
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {type SchemaErrorContext} from '../../../config/SchemaError'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCopyToClipboard} from '../../hooks/useCopyToClipboard'
@@ -79,14 +79,14 @@ export function SchemaErrorsScreen({schema, context}: SchemaErrorsScreenProps) {
   }
 
   return (
-    <Card
+    <Box
+      tone="default"
       data-testid="studio-error-screen"
       data-error="Schema errors"
-      height="fill"
+      height="100%"
       overflow="auto"
       paddingY={[4, 5, 6, 7]}
       paddingX={4}
-      sizing="border"
     >
       <Container size={1}>
         <VStack gap={5}>
@@ -103,11 +103,11 @@ export function SchemaErrorsScreen({schema, context}: SchemaErrorsScreenProps) {
             />
           </Flex>
           {context && (
-            <Card
+            <Box
               border
               padding={4}
               radius={2}
-              tone="transparent"
+              {...toneProps('transparent')}
               data-testid="schema-error-location"
             >
               <VStack gap={3}>
@@ -130,11 +130,11 @@ export function SchemaErrorsScreen({schema, context}: SchemaErrorsScreenProps) {
                   />
                 </Grid>
               </VStack>
-            </Card>
+            </Box>
           )}
           <SchemaProblemGroups problemGroups={groupsWithErrors} />
         </VStack>
       </Container>
-    </Card>
+    </Box>
   )
 }

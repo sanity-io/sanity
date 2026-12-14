@@ -1,8 +1,7 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {type UpsellData, type UpsellDataResult} from '../types'
 import {UpsellPanel} from '../UpsellPanel'
@@ -77,7 +76,7 @@ const UPSELL_WITH_IMAGE = settled({...UPSELL_DATA, image: FIXTURE_IMAGE})
  */
 export function UpsellPanelStory() {
   return (
-    <Card padding={4} style={{maxWidth: 560}}>
+    <Box tone="default" padding={4} maxWidth="560px">
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -98,6 +97,6 @@ export function UpsellPanelStory() {
           <UpsellPanel align="center" border={false} upsell={UPSELL} />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }

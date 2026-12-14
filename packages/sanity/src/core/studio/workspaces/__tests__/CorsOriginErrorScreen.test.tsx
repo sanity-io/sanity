@@ -1,7 +1,6 @@
 import {render, screen, within} from '@testing-library/react'
 import {describe, expect, it} from 'vitest'
 
-import {V4ThemeBridge} from '../../transitional/V4ThemeBridge'
 import {CorsOriginErrorScreen} from '../CorsOriginErrorScreen'
 
 const CORS_DOCS_URL = 'https://www.sanity.io/docs/cors'
@@ -12,14 +11,12 @@ function renderScreen(
     Pick<Parameters<typeof CorsOriginErrorScreen>[0], 'origin'>,
 ) {
   return render(
-    <V4ThemeBridge scheme="light">
-      <CorsOriginErrorScreen
-        isStaging={false}
-        primaryProjectId="abc123"
-        projectId="abc123"
-        {...props}
-      />
-    </V4ThemeBridge>,
+    <CorsOriginErrorScreen
+      isStaging={false}
+      primaryProjectId="abc123"
+      projectId="abc123"
+      {...props}
+    />,
   )
 }
 

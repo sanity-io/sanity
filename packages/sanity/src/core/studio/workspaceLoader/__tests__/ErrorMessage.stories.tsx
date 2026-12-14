@@ -1,5 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
+import {Box} from 'ui5'
 
 import {ErrorMessage, type ErrorMessageProps} from '../ErrorMessage'
 
@@ -23,9 +23,9 @@ const meta = {
   args: {error: ERROR, message: ERROR.message, path: PATH},
   decorators: [
     (Story) => (
-      <Card padding={4} style={{maxWidth: 520}}>
+      <Box tone="default" padding={4} maxWidth="520px">
         <Story />
-      </Card>
+      </Box>
     ),
   ],
 } satisfies Meta<typeof ErrorMessage>

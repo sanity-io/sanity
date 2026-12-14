@@ -1,5 +1,4 @@
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {useEffect} from 'react'
 import {Code, Text, Flex, Box} from 'ui5'
@@ -32,9 +31,9 @@ export function ErrorMessage({error, message, path, stack}: ErrorMessageProps) {
         </Text>
       </Flex>
 
-      <Card tone="critical" overflow="auto" padding={4}>
+      <Box tone="critical" overflow="auto" padding={4}>
         <Code trim>{message}</Code>
-      </Card>
+      </Box>
 
       <Flex as="ul" flexDirection="column" gap={2}>
         {path.map(({name, type}, index) => (

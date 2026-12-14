@@ -1,12 +1,12 @@
-import {AvatarCounter, type AvatarPosition} from '@sanity/ui'
 import sortBy from 'lodash-es/sortBy.js'
 import uniqBy from 'lodash-es/uniqBy.js'
 import {memo, useCallback, use, useId, useMemo, useState} from 'react'
 import {FormFieldPresenceContext} from 'sanity/_singletons'
+import {AvatarCounter, Flex} from 'ui5'
 
-import {UserAvatar} from '../components/userAvatar/UserAvatar'
+import {type AvatarPosition, UserAvatar} from '../components/userAvatar/UserAvatar'
 import {AVATAR_DISTANCE, AVATAR_SIZE, DEFAULT_MAX_AVATARS_FIELDS} from './constants'
-import {FlexWrapper, InnerBox} from './FieldPresence.styled'
+import {flexWrapper, innerBox} from './FieldPresence.css'
 import {usePresenceReporter} from './overlay/tracker'
 import {PresenceTooltip} from './PresenceTooltip'
 import {type FormNodePresence} from './types'
@@ -54,10 +54,10 @@ export const FieldPresenceInner = memo(function FieldPresenceInner({
   ].filter(Boolean)
 
   return (
-    <FlexWrapper>
+    <Flex className={flexWrapper}>
       <div />
 
-      <InnerBox flexDirection="row-reverse">
+      <Flex className={innerBox} flexDirection="row-reverse">
         {avatars.map(
           (av, i) =>
             av && (
@@ -76,8 +76,8 @@ export const FieldPresenceInner = memo(function FieldPresenceInner({
               </div>
             ),
         )}
-      </InnerBox>
-    </FlexWrapper>
+      </Flex>
+    </Flex>
   )
 })
 
@@ -112,7 +112,11 @@ export function FieldPresence(props: FieldPresenceProps) {
 
   return (
     <PresenceTooltip items={uniquePresence}>
-      <FlexWrapper ref={setElement} style={{minHeight: AVATAR_SIZE, minWidth: AVATAR_SIZE}} />
+      <Flex
+        className={flexWrapper}
+        ref={setElement}
+        style={{minHeight: AVATAR_SIZE, minWidth: AVATAR_SIZE}}
+      />
     </PresenceTooltip>
   )
 }

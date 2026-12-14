@@ -1,7 +1,5 @@
-import {AvatarStack} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {useMemo} from 'react'
-import {css, styled} from 'styled-components'
+import {AvatarStack, Box} from 'ui5'
 
 import {Tooltip, type TooltipProps} from '../../ui-components/tooltip/Tooltip'
 import {UserAvatar} from '../components/userAvatar/UserAvatar'
@@ -38,14 +36,6 @@ const VARIANTS_PRESENCE_MENU_POPOVER_PROPS: TooltipProps = {
   placement: 'left',
   portal: true,
 }
-
-const AvatarStackBox = styled.div((props) => {
-  const {space} = getTheme_v2(props.theme)
-
-  return css`
-    margin: ${0 - space[1]}px;
-  `
-})
 
 /**
  * @hidden
@@ -96,7 +86,7 @@ export function DocumentPreviewPresence(props: DocumentPreviewPresenceProps) {
   }, [releases, t, uniquePresence])
 
   const avatars = (
-    <AvatarStackBox>
+    <Box margin={-1}>
       <AvatarStack maxLength={2} aria-label={tooltipContent} size={0}>
         {uniquePresence.map((item) => (
           // With Variants on, the tooltip and the stack's `aria-label` name everyone, so each avatar
@@ -105,7 +95,7 @@ export function DocumentPreviewPresence(props: DocumentPreviewPresenceProps) {
           <UserAvatar hideTitle={isVariantsEnabled} key={item.user.id} size={0} user={item.user} />
         ))}
       </AvatarStack>
-    </AvatarStackBox>
+    </Box>
   )
 
   if (!tooltip) {

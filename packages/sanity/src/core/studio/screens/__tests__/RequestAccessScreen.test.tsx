@@ -41,6 +41,7 @@ const currentUser = {
 async function renderScreen() {
   // oxlint-disable-next-line testing-library/no-unnecessary-act -- see doc comment
   await act(async () => {
+    // `RequestAccessForm` from `@sanity/access-ui` still renders `@sanity/ui` 4 components
     render(
       <V4ThemeBridge scheme="light">
         <RequestAccessScreen />

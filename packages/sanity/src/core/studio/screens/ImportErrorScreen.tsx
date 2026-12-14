@@ -1,11 +1,10 @@
 /* oxlint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Card, Inline} from '@sanity/ui'
 import {useEffect, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {of, take, timer} from 'rxjs'
 import {map} from 'rxjs/operators'
-import {Heading, Code, Text, Container, VStack, Flex} from 'ui5'
+import {Box, Code, Container, Flex, Heading, Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {isDev} from '../../environment'
@@ -37,14 +36,14 @@ export function ImportErrorScreen(props: {error: Error; eventId?: string; autoRe
   }, [autoReload, countdownSeconds])
 
   return (
-    <Card
+    <Box
+      tone="default"
       data-testid="studio-error-screen"
       data-error={error.message || 'Import error'}
-      height="fill"
+      height="100%"
       overflow="auto"
       paddingY={[4, 5, 6, 7]}
       paddingX={4}
-      sizing="border"
     >
       <Flex alignItems="center" height="100%">
         <Container size={3}>
@@ -57,7 +56,7 @@ export function ImportErrorScreen(props: {error: Error; eventId?: string; autoRe
                 An error occurred during dynamic import.
               </Text>
               {isDev && (
-                <Card border radius={2} overflow="auto" padding={4} tone="critical">
+                <Box border radius={2} overflow="auto" padding={4} tone="critical">
                   <VStack gap={4}>
                     {error.message && (
                       <Code
@@ -81,14 +80,14 @@ export function ImportErrorScreen(props: {error: Error; eventId?: string; autoRe
                       </Code>
                     )}
                   </VStack>
-                </Card>
+                </Box>
               )}
               {autoReload ? (
                 <Text muted as="div" trim={true}>
                   Reloading {countdownSeconds <= 0 ? 'now' : `in ${countdownSeconds}s`}…
                 </Text>
               ) : null}
-              <Inline gap={3}>
+              <Flex gap={3} flexWrap="wrap" alignItems="center">
                 <Button
                   onClick={reloadStudio}
                   text={autoReload ? 'Reload now' : 'Reload'}
@@ -96,11 +95,11 @@ export function ImportErrorScreen(props: {error: Error; eventId?: string; autoRe
                   icon={SyncIcon}
                   size="large"
                 />
-              </Inline>
+              </Flex>
             </VStack>
           </VStack>
         </Container>
       </Flex>
-    </Card>
+    </Box>
   )
 }

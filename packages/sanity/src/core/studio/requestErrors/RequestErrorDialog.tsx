@@ -1,10 +1,10 @@
 /* eslint-disable i18next/no-literal-string */
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card} from '@sanity/ui'
 import {type ReactNode, startTransition, useCallback, useEffect, useState} from 'react'
 import {Text, VStack, Flex, Box, Icon, Link} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {toneProps} from '../../../ui-components/tones/tones'
 import {classifyStall, type StallKind} from '../../network/classifyStall'
 import {getMeasuredApiProtocol} from '../../network/isUsingLegacyHttp'
 import {snapshot} from '../../network/listenerLedger'
@@ -80,7 +80,7 @@ function NetworkTroubleshooting() {
   )
 
   return (
-    <Card border radius={2} padding={3} tone="transparent">
+    <Box border radius={2} padding={3} {...toneProps('transparent')}>
       <VStack gap={3}>
         <Text size={1} weight="medium" as="div" trim={true}>
           Troubleshooting
@@ -95,7 +95,7 @@ function NetworkTroubleshooting() {
           ))}
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 

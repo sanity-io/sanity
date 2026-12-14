@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {NotFoundScreen} from '../NotFoundScreen'
 import {NoToolsScreen} from '../NoToolsScreen'
@@ -25,7 +24,7 @@ type Story = StoryObj<typeof meta>
 
 export const States: Story = {
   render: () => (
-    <Card padding={4}>
+    <Box tone="default" padding={4}>
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -52,6 +51,6 @@ export const States: Story = {
           </div>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

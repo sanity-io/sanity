@@ -2,13 +2,13 @@
 import {type AuthProvider, type AuthProviderResponse, type SanityClient} from '@sanity/client'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Badge, Card} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {type Observable} from 'rxjs'
-import {Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
+import {Badge, Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
+import {badgeToneProps} from '../../../../ui-components/tones/tones'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {type LegacyAuthConfig} from '../../../config/auth/types'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -196,7 +196,7 @@ export function createLoginComponent({
     // dead-end chooser.
     if (providers.length === 0) {
       return (
-        <Card padding={4} radius={2} shadow={1} tone="caution">
+        <Box padding={4} radius={2} shadow={1} tone="caution">
           <Flex>
             <Box>
               <Icon
@@ -242,7 +242,7 @@ export function createLoginComponent({
               </Text>
             </Flex>
           </Flex>
-        </Card>
+        </Box>
       )
     }
 
@@ -290,9 +290,11 @@ export function createLoginComponent({
 function LastUsedProviderButton(props: {href: string; provider: AuthProvider}) {
   return (
     <Flex flexDirection="column" style={{width: '100%'}}>
-      <Badge radius={2} tone="primary" style={{alignSelf: 'start', marginBottom: '8px'}}>
-        Last used
-      </Badge>
+      <Badge
+        {...badgeToneProps('primary')}
+        text="Last used"
+        style={{alignSelf: 'start', marginBottom: '8px'}}
+      />
       <ProviderButton autoFocus tone="primary" {...props} />
       <Text size={0} align="center" style={{margin: '13px 0 13px 0'}} as="div" trim={true}>
         OR
