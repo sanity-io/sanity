@@ -42,7 +42,7 @@ import {
 import {SPACE_VARS} from '../../../../astryx/card/responsive'
 import {restrictToParentElementWithMargins} from './dndkit-modifier/restrictToParentElementWithMargins'
 
-export const MOVING_ITEM_CLASS_NAME = 'moving'
+const MOVING_ITEM_CLASS_NAME = 'moving'
 
 const styles = stylex.create({
   grid: {

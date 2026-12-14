@@ -16,7 +16,7 @@ const styles = stylex.create({
  *
  * @internal
  */
-export function TimeZoneButtonElementQuery(
+function TimeZoneButtonElementQuery(
   props: Omit<HTMLProps<HTMLDivElement>, 'ref'> & RefAttributes<HTMLDivElement>,
 ) {
   const {className, style, ...rest} = props
