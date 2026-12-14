@@ -74,6 +74,9 @@ export const tracesStep: Step = async (context) => {
     '*package.json',
     'pnpm-workspace.yaml',
   ]).filter((line) => !line.includes('node_modules'))
+  const ui5Manifests = gitGrep(`"ui5"`, ['*package.json', 'pnpm-workspace.yaml']).filter(
+    (line) => !line.includes('node_modules'),
+  )
   const built = Object.fromEntries(
     BUILT_ROOTS.map((root) => [
       root,
@@ -85,6 +88,7 @@ export const tracesStep: Step = async (context) => {
   const lockfile = {
     'styled-components': lockfileImporters('styled-components'),
     '@sanity/ui': lockfileImporters('@sanity/ui'),
+    'ui5': lockfileImporters('ui5'),
   }
   const summary = {
     imports: {
@@ -96,11 +100,13 @@ export const tracesStep: Step = async (context) => {
     manifestEntries: {
       'styled-components': count(manifests, '"styled-components"'),
       '@sanity/ui': count(manifests, '"@sanity/ui"'),
+      'ui5': ui5Manifests.length,
     },
     lockfileImporters: {
       'styled-components': lockfile['styled-components'].length,
       '@sanity/ui': lockfile['@sanity/ui'].length,
       '@sanity/ui versions': [...new Set(lockfile['@sanity/ui'].map((entry) => entry.version))],
+      'ui5': lockfile.ui5.length,
     },
     builtFilesWithStyledComponents: Object.fromEntries(
       Object.entries(built).map(([root, files]) => [root, files?.length ?? null]),
@@ -111,6 +117,7 @@ export const tracesStep: Step = async (context) => {
     imports: imports.slice(0, 2000),
     ui5Imports: ui5Imports.slice(0, 2000),
     manifests,
+    ui5Manifests,
     lockfile,
     built,
   })
