@@ -1,10 +1,11 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card, Portal} from '@sanity/ui'
+import {Card} from '@sanity/ui'
 import {motion, type Transition, type Variants} from 'motion/react'
 import {type RefObject, useState} from 'react'
 import FocusLock from 'react-focus-lock'
 import {styled} from 'styled-components'
 
+import {Portal} from '../../../../../../ui-kit'
 import {supportsTouch} from '../../../../../util/supportsTouch'
 import {
   POPOVER_INPUT_PADDING,

@@ -4,12 +4,12 @@ import {
   Button, // Button with specific styling and children behavior.
   Card,
   rem,
-  useClickOutsideEvent,
 } from '@sanity/ui'
 import {type KeyboardEvent, useCallback, useRef, useState} from 'react'
 import {styled} from 'styled-components'
 
 import {Popover} from '../../../../../../../../ui-components/popover/Popover'
+import {useClickOutsideEvent} from '../../../../../../../../ui-kit'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
 import {useSearchState} from '../../../contexts/search/useSearchState'
