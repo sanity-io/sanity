@@ -83,4 +83,52 @@ describe('resolvePlacement', () => {
     )
     expect(resolvePlacement({...options, popup: {width: 100, height: 203}, reference})).toBe('top')
   })
+
+  describe('when no placement fits on both axes', () => {
+    // A 400x400 boundary, a 60x30 trigger at (10, 260) and a 240x350 popup, as in Floating UI's
+    // `flip` of `@sanity/ui` v4: below and above the trigger the popup is short of room along its own
+    // side (above it by 98px), left of it too, and right of it it only sticks out along the side,
+    // which `shift` fixes
+    const small = {top: 0, left: 0, right: 400, bottom: 400}
+    const trigger = {top: 260, left: 10, right: 70, bottom: 290}
+    const big = {width: 240, height: 350}
+
+    test('takes the placement that fits along its own side over the one that sticks out the least', () => {
+      expect(
+        resolvePlacement({
+          boundary: small,
+          fallbackPlacements: ['top-start', 'left-start', 'right-start'],
+          placement: 'bottom-start',
+          popup: big,
+          reference: trigger,
+        }),
+      ).toBe('right-start')
+    })
+
+    test('among those, takes the one that sticks out the least where it extends to', () => {
+      // Both fit along their own side; `right-start` sticks out 214px past the bottom, `right-end` 64px
+      // past the top
+      expect(
+        resolvePlacement({
+          boundary: small,
+          fallbackPlacements: ['right-end', 'right-start'],
+          placement: 'left-start',
+          popup: big,
+          reference: trigger,
+        }),
+      ).toBe('right-end')
+    })
+
+    test('falls back to the least overflow in total when nothing fits along its own side', () => {
+      expect(
+        resolvePlacement({
+          boundary: {top: 0, left: 0, right: 400, bottom: 400},
+          fallbackPlacements: ['top-start'],
+          placement: 'bottom-start',
+          popup: {width: 240, height: 700},
+          reference: trigger,
+        }),
+      ).toBe('top-start')
+    })
+  })
 })

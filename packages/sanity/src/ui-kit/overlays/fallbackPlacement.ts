@@ -60,10 +60,36 @@ function overflowOf(rect: Rect, boundary: Rect, padding: number): Record<Side, n
 }
 
 /**
- * The placement the popup takes: the first of `placement` and `fallbackPlacements` that fits, as the
- * `flip` middleware of Floating UI (what `@sanity/ui` v4 used) chooses it. A placement fits when the
- * popup does not stick out of the boundary on the side it is placed on, nor along that side. When
- * none fits, the one that sticks out the least wins (`bestFit`).
+ * The side of a placement the popup extends towards along its alignment axis, the one Floating UI's
+ * `flip` reads second (`getAlignmentSides`): `shift` can move the popup away from it.
+ */
+function extensionSide(placement: Placement, reference: Rect, popup: Size): Side {
+  const {side, align} = splitPlacement(placement)
+  const vertical = side === 'top' || side === 'bottom'
+  let sideOfEnd: Side
+  let referenceLength: number
+  let popupLength: number
+  if (vertical) {
+    sideOfEnd = align === 'start' ? 'right' : 'left'
+    referenceLength = reference.right - reference.left
+    popupLength = popup.width
+  } else {
+    sideOfEnd = align === 'start' ? 'bottom' : 'top'
+    referenceLength = reference.bottom - reference.top
+    popupLength = popup.height
+  }
+  if (referenceLength <= popupLength) return sideOfEnd
+  const opposite: Record<Side, Side> = {top: 'bottom', bottom: 'top', left: 'right', right: 'left'}
+  return opposite[sideOfEnd]
+}
+
+/**
+ * The placement the popup takes, as the `flip` middleware of Floating UI (what `@sanity/ui` v4 used)
+ * chooses it: the first of `placement` and `fallbackPlacements` that fits, which is when the popup
+ * sticks out of the boundary neither on the side it is placed on nor at either end along that side.
+ * When none does, the placements that at least fit on their own side come first, the one that sticks
+ * out the least at the end it extends towards winning: `shift` brings the rest into view. When no
+ * placement fits on its own side the one that sticks out the least in total wins (`bestFit`).
  *
  * Base UI has no list of fallback placements: it can only flip to the opposite side, then to the
  * other axis. So the kit decides, and gives Base UI the placement that fits.
@@ -90,8 +116,12 @@ export function resolvePlacement(options: {
   } = options
 
   const candidates = [placement, ...fallbackPlacements.filter((fallback) => fallback !== placement)]
-  let best = placement
-  let bestOverflow = Number.POSITIVE_INFINITY
+  const measured: {
+    candidate: Placement
+    extension: number
+    fitsOnSide: boolean
+    total: number
+  }[] = []
 
   for (const candidate of candidates) {
     const overflow = overflowOf(
@@ -108,13 +138,20 @@ export function resolvePlacement(options: {
     ]
     if (checked.every((value) => value <= 0)) return candidate
 
-    const total = checked.reduce((sum, value) => sum + Math.max(0, value), 0)
-    if (total < bestOverflow) {
-      best = candidate
-      bestOverflow = total
-    }
+    measured.push({
+      candidate,
+      extension: overflow[extensionSide(candidate, reference, popup)],
+      fitsOnSide: overflow[side] <= 0,
+      total: checked.reduce((sum, value) => sum + Math.max(0, value), 0),
+    })
   }
-  return best
+
+  const fitsOnSide = measured
+    .filter((entry) => entry.fitsOnSide)
+    .toSorted((a, b) => a.extension - b.extension)
+  if (fitsOnSide[0]) return fitsOnSide[0].candidate
+
+  return measured.toSorted((a, b) => a.total - b.total)[0]?.candidate ?? placement
 }
 
 function intersect(a: Rect, b: Rect): Rect {

@@ -1,3 +1,4 @@
+import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -89,5 +90,52 @@ describe('Tooltip fallbackPlacements', () => {
     await open()
 
     await expect.poll(placementOf).toBe('top')
+  })
+})
+
+function BoundaryHarness() {
+  const [boundary, setBoundary] = useState<HTMLElement | null>(null)
+  return (
+    <KitProvider scheme="light">
+      <LayerProvider>
+        <div
+          data-testid="boundary"
+          ref={setBoundary}
+          style={{position: 'absolute', left: 100, top: 100, width: 400, height: 400}}
+        >
+          <Tooltip
+            boundaryElement={boundary}
+            content={<div style={{width: 240, height: 350}}>Tip</div>}
+            data-testid="tooltip"
+            placement="bottom-start"
+            portal
+          >
+            <button
+              data-testid="reference"
+              style={{position: 'absolute', left: 10, top: 260, width: 60, height: 30}}
+              type="button"
+            >
+              Reference
+            </button>
+          </Tooltip>
+        </div>
+      </LayerProvider>
+    </KitProvider>
+  )
+}
+
+describe('Tooltip in a boundary where no placement fits on both axes', () => {
+  it('takes the placement that fits along its own side and shifts it into view, as @sanity/ui does', async () => {
+    await render(<BoundaryHarness />)
+    await open()
+
+    await expect.poll(placementOf).toBe('right-start')
+    await expect
+      .poll(() => {
+        const tooltip = page.getByTestId('tooltip').element().getBoundingClientRect()
+        const boundary = page.getByTestId('boundary').element().getBoundingClientRect()
+        return tooltip.top >= boundary.top && tooltip.bottom <= boundary.bottom
+      })
+      .toBe(true)
   })
 })
