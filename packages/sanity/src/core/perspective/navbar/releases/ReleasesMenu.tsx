@@ -47,7 +47,6 @@ import {
   releasesMenuScroller,
   releasesMenuVariantsLayout,
 } from './ReleasesMenu.css'
-import {ScheduledDraftsMenuItem} from './ScheduledDraftsMenuItem'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
 import {
@@ -452,13 +451,11 @@ export function ReleasesMenu({
                           testId="perspective-menu-release-row"
                           value={selectedReleaseTitle ?? t('release.navbar.no-release')}
                         />
+                        {/* One link to the Releases page, whose tabs hold releases and scheduled
+                        drafts */}
                         <ViewContentReleasesMenuItem
                           icon={ArrowTopRightIcon}
-                          text={t('release.menu.view-all-releases')}
-                        />
-                        <ScheduledDraftsMenuItem
-                          icon={ArrowTopRightIcon}
-                          text={t('release.menu.view-all-scheduled-drafts')}
+                          text={t('release.menu.view-all-scheduled-content')}
                         />
                         <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
                       </VStack>

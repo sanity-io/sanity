@@ -1767,10 +1767,8 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'release.navbar.back': 'Back',
   /** Placeholder of the navbar menu's search when it finds versions, variants and releases */
   'release.navbar.filter-placeholder-with-variants': 'Search versions, variants and releases…',
-  /** Link in the navbar menu's Release group to the releases tool, which leaves the menu */
-  'release.menu.view-all-releases': 'View all releases',
-  /** Link in the navbar menu's Release group to the scheduled drafts, which leaves the menu */
-  'release.menu.view-all-scheduled-drafts': 'View all scheduled drafts',
+  /** Link in the navbar menu's Release group to the Releases page (releases and scheduled drafts), which leaves the menu */
+  'release.menu.view-all-scheduled-content': 'View all scheduled content',
   /** Placeholder of the search field in the navbar menu's full list of releases */
   'release.navbar.search-releases': 'Search releases…',
   /** Tooltip label of the navbar chip when it names a release and a variant */
