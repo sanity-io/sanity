@@ -1,7 +1,6 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SearchIcon} from '@sanity/icons/Search'
-import {TextInput} from '@sanity/ui'
 import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
@@ -13,6 +12,7 @@ import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOve
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -268,11 +268,9 @@ export function VariantsMenu({
             <Box flexShrink={0} paddingX={2} paddingTop={2} paddingBottom={1}>
               <TextInput
                 aria-label={t('navbar.variant.filter-placeholder')}
-                fontSize={1}
                 icon={SearchIcon}
                 onChange={handleFilterChange}
                 placeholder={t('navbar.variant.filter-placeholder')}
-                radius={2}
                 ref={focusSearchField}
                 value={filterQuery}
               />

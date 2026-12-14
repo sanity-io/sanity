@@ -27,9 +27,8 @@ export const detailLinkContainer = css({
 /**
  * Only the link takes the pointer, so the container's padding still belongs to the menu item.
  *
- * A ui5 tertiary button paints `--backdrop` at rest, which only a ui5 surface defines. These menus
- * are `@sanity/ui` v4, so the variable resolves to an unrelated colour further up the page.
- * Instead the button draws its own box from its text colour: a 1px border and a faint fill, so it
+ * A ui5 tertiary button paints `--backdrop` at rest, which only a ui5 surface defines, so the
+ * variable can resolve to an unrelated colour further up the page. Instead the button draws its own box from its text colour: a 1px border and a faint fill, so it
  * reads as a separate button on the row rather than part of the row's own click target. Both mix
  * `currentColor`, so the box follows the arrow onto every row state (hovered, selected) in light
  * and dark mode, and ui5's hover still blends its grey into the fill. Doubled to beat
@@ -37,13 +36,15 @@ export const detailLinkContainer = css({
  *
  * While the menu marks the row's item selected, the arrow takes the item's text colour,
  * `--detail-link-selected-fg`, at rest and on hover: ui5's hover would otherwise mix its own
- * foreground back in. A `@sanity/ui` menu marks its active item selected (the one under the
- * pointer or keyboard focus), not only the selected perspective, so this follows the attribute.
+ * foreground back in. The link sits beside the menu item, not in it, so it does not inherit the
+ * colour the item takes. The menu marks its active item selected (the one under the pointer or
+ * keyboard focus), not only the selected perspective, so this follows the attribute.
  */
 export const detailLink = css({
   '&&': {
     '--background-color': 'color-mix(in srgb, currentColor 8%, transparent)',
     '--border-color': 'color-mix(in srgb, currentColor 30%, transparent)',
+    '--detail-link-selected-fg': 'var(--sanity-color-selectable-default-selected-fg)',
     'pointerEvents': 'auto',
   },
   '[data-detail-link-row]:has([data-ui-menu-item]:is([data-selected], :hover, :focus-visible)) &&':

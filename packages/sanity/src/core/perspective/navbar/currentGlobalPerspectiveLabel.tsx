@@ -1,11 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-// oxlint-disable-next-line no-restricted-imports -- Bundle Button requires more fine-grained styling than studio button
-import {Button} from '@sanity/ui'
-import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {useIntentLink} from 'sanity/router'
 import {Text, Box} from 'ui5'
 
+import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../releases/__telemetry__/releases.telemetry'
 import {ReleaseTitle} from '../../releases/components/ReleaseTitle'
@@ -15,17 +14,36 @@ import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseI
 import {isDraftPerspective, isPublishedPerspective} from '../../releases/util/util'
 import {isAgentBundleName} from '../../store/agent/createAgentBundlesStore'
 import {useAgentBundles} from '../../store/agent/useAgentBundles'
-import {oversizedButtonStyle} from '../styles'
+import {oversizedButton, truncatingButtonLabel} from '../styles.css'
 import {type TargetPerspective} from '../types'
 import {AnimatedTextWidth} from './AnimatedTextWidth'
 
-const OversizedButton = styled(IntentLink)`
-  ${oversizedButtonStyle}
-`
+function ReleasesLinkButton({displayTitle, releaseId}: {displayTitle: string; releaseId: string}) {
+  const telemetry = useTelemetry()
+  const {href, onClick} = useIntentLink({
+    intent: RELEASES_INTENT,
+    params: {id: releaseId},
+    onClick: () => telemetry.log(ReleaseDetailLinkClicked, {location: 'navbar_label'}),
+  })
+
+  return (
+    <Button
+      as="a"
+      className={clsx(oversizedButton, truncatingButtonLabel)}
+      data-as="a"
+      href={href}
+      mode="bleed"
+      onClick={onClick}
+      radius="full"
+      rel="noopener noreferrer"
+      style={{maxWidth: '180px'}}
+      text={displayTitle}
+    />
+  )
+}
 
 const ReleasesLink = ({selectedPerspective}: {selectedPerspective: ReleaseDocument}) => {
   const {t} = useTranslation()
-  const telemetry = useTelemetry()
 
   return (
     <ReleaseTitle
@@ -33,18 +51,9 @@ const ReleasesLink = ({selectedPerspective}: {selectedPerspective: ReleaseDocume
       fallback={t('release.placeholder-untitled-release')}
     >
       {({displayTitle}) => (
-        <Button
-          as={OversizedButton}
-          data-as="a"
-          rel="noopener noreferrer"
-          intent={RELEASES_INTENT}
-          params={{id: getReleaseIdFromReleaseDocumentId(selectedPerspective._id)}}
-          onClick={() => telemetry.log(ReleaseDetailLinkClicked, {location: 'navbar_label'})}
-          mode="bleed"
-          padding={2}
-          radius="full"
-          style={{maxWidth: '180px'}}
-          text={displayTitle}
+        <ReleasesLinkButton
+          displayTitle={displayTitle}
+          releaseId={getReleaseIdFromReleaseDocumentId(selectedPerspective._id)}
         />
       )}
     </ReleaseTitle>

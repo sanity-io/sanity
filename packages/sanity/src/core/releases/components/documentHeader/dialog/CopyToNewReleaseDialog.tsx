@@ -1,6 +1,5 @@
 import {type EditableReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {Text, Box, Flex} from 'ui5'
 
@@ -181,11 +180,11 @@ export function CopyToNewReleaseDialog(props: {
 
       <Box paddingX={5} paddingY={3}>
         {isScheduledDateInPast && (
-          <Card padding={3} marginBottom={3} radius={2} shadow={1} tone="critical">
+          <Box padding={3} marginBottom={3} radius={2} shadow={1} tone="critical">
             <Text size={1} as="div" trim={true} tone="critical">
               {t('release.schedule-dialog.publish-date-in-past-warning')}
             </Text>
-          </Card>
+          </Box>
         )}
         <ReleaseForm
           onChange={handleOnChange}

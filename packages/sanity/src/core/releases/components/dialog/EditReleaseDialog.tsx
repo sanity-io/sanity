@@ -1,10 +1,11 @@
 import {type EditableReleaseDocument, type ReleaseDocument} from '@sanity/client'
-import {Card, TextArea, TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useId, useRef, useState} from 'react'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {TextArea} from '../../../../ui-components/textArea/TextArea'
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
 import {useToast} from '../../../../ui-components/toast/useToast'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getDescriptionText} from '../../../util/getDescriptionText'
@@ -97,7 +98,7 @@ export function EditReleaseDialog({
       padding={false}
       width={1}
     >
-      <Card padding={4} borderTop>
+      <Box tone="default" padding={4} borderTop>
         <VStack gap={5}>
           <VStack gap={3}>
             <Text as="label" htmlFor={titleId} size={1} weight="medium" trim={true}>
@@ -150,7 +151,7 @@ export function EditReleaseDialog({
             text={t('release.dialog.edit.confirm')}
           />
         </Flex>
-      </Card>
+      </Box>
     </Dialog>
   )
 }

@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type RefObject} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {Menu} from '../../../../ui-components/menu/Menu'
@@ -27,14 +26,14 @@ const SCROLL_REF: RefObject<ScrollElement> = {current: null}
 
 function ReleasesMenu({range}: {range: LayerRange}) {
   return (
-    <Card radius={3} shadow={2}>
+    <Box tone="default" radius={3} shadow={2}>
       <Menu>
-        <Card borderBottom padding={1}>
+        <Box tone="default" borderBottom padding={1}>
           <VStack gap={1}>
             <ReleasesMenuItem rangePosition={getRangePosition(range, 0)} release={PUBLISHED} />
             <ReleasesMenuItem rangePosition={getRangePosition(range, 1)} release={LATEST} />
           </VStack>
-        </Card>
+        </Box>
         <ReleaseTypeMenuSection
           currentGlobalBundleMenuItemRef={SCROLL_REF}
           range={range}
@@ -48,7 +47,7 @@ function ReleasesMenu({range}: {range: LayerRange}) {
           releaseType="undecided"
         />
       </Menu>
-    </Card>
+    </Box>
   )
 }
 
@@ -63,7 +62,7 @@ function ReleasesMenu({range}: {range: LayerRange}) {
 export function PerspectiveLayerIndicatorStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 320}}>
+      <Box tone="default" padding={4} style={{maxWidth: 320}}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -78,7 +77,7 @@ export function PerspectiveLayerIndicatorStory() {
             <ReleasesMenu range={RANGE_TO_UNDECIDED} />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

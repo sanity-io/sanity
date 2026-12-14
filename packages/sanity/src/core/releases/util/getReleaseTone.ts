@@ -1,5 +1,4 @@
-import {type BadgeTone} from '@sanity/ui'
-
+import {type BadgeTone} from '../../../ui-components/tones/tones'
 import {type TargetPerspective} from '../../perspective/types'
 import {isAgentBundleName} from '../../store/agent/createAgentBundlesStore'
 import {isPausedCardinalityOneRelease} from '../../util/releaseUtils'

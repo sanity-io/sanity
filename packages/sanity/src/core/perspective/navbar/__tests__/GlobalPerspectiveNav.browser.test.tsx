@@ -1,16 +1,16 @@
 import {configure} from '@chromatic-com/vitest'
 import {UsersIcon} from '@sanity/icons/Users'
-import {BoundaryElementProvider, Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
 import {route, RouterProvider} from 'sanity/router'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {expectStable} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {Button} from '../../../../ui-components/button/Button'
 import {GlobalPerspectiveNav} from '../GlobalPerspectiveNav'
 import {ReleasesNav} from '../releases/ReleasesNav'
@@ -88,12 +88,12 @@ describe('GlobalPerspectiveNav', () => {
   // The pickers must fit the row those buttons set, so enabling variants keeps the navbar height.
   function NavbarRow(props: {children?: ReactNode; testId: string}) {
     return (
-      <Card data-testid={props.testId} padding={3}>
+      <Box tone="default" data-testid={props.testId} padding={3}>
         <Flex alignItems="center" gap={1} justifyContent="flex-end">
           <Button icon={UsersIcon} mode="bleed" tooltipProps={null} />
           {props.children}
         </Flex>
-      </Card>
+      </Box>
     )
   }
 

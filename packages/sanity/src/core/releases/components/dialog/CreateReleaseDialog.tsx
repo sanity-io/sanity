@@ -1,6 +1,5 @@
 import {type EditableReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import {type FormEvent, useCallback, useState} from 'react'
 import {Box, Flex} from 'ui5'
 
@@ -152,7 +151,7 @@ export function CreateReleaseDialog(props: CreateReleaseDialogProps): React.JSX.
       width={1}
       padding={false}
     >
-      <Card padding={4} borderTop>
+      <Box tone="default" padding={4} borderTop>
         <form onSubmit={handleOnSubmit}>
           <Box paddingBottom={4}>
             <ReleaseForm
@@ -172,7 +171,7 @@ export function CreateReleaseDialog(props: CreateReleaseDialogProps): React.JSX.
             />
           </Flex>
         </form>
-      </Card>
+      </Box>
     </Dialog>
   )
 }

@@ -1,7 +1,6 @@
 import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {type DefinedTelemetryLog} from '@sanity/telemetry'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useTheme_v2} from '@sanity/ui'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -139,14 +138,6 @@ export function PerspectiveDetailLink(
     ...paddingProps
   } = props
   const {href, onClick} = useIntentLink({intent, params, onClick: onNavigate})
-  const {color} = useTheme_v2()
-  // The link sits beside the menu item, not in it, so it does not inherit the colour the item
-  // takes when the menu marks it selected (the active item, under the pointer or keyboard focus).
-  // The link's styles read the same theme value from this variable while the item is selected.
-  const linkStyle = {
-    '--detail-link-selected-fg': color.selectable.default.selected.fg,
-  } as CSSProperties
-
   return (
     // Centred on the row, like the menu item's own right icon
     <Flex alignItems="center" className={detailLinkContainer} style={style} {...paddingProps}>
@@ -167,7 +158,6 @@ export function PerspectiveDetailLink(
           // The link sits in a `role="menu"`, whose children must be menu items; the menu's own
           // arrow-key handling still skips it, since it is not one of the menu's registered items
           role="menuitem"
-          style={linkStyle}
           // Menu items leave the tab order to the menu; the right arrow key reaches the link
           tabIndex={-1}
         />
