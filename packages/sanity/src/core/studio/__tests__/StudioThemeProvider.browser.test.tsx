@@ -1,10 +1,10 @@
 /* oxlint-disable no-deprecated -- the legacy theme is deprecated, and these tests keep it working as on v6 */
-import {Card, Text} from '@sanity/ui'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 
 import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {Card, Text} from '../../../kit'
 import {type WorkspaceSummary} from '../../config/types'
 import {buildLegacyTheme} from '../../theme/_legacy/theme'
 import {type StudioTheme} from '../../theme/types'

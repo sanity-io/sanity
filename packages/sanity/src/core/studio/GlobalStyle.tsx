@@ -1,86 +1,83 @@
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type ComponentType} from 'react'
-import {createGlobalStyle, css} from 'styled-components'
-
-import {useWorkspace} from './workspace'
 
 const SCROLLBAR_SIZE = 12 // px
 const SCROLLBAR_BORDER_SIZE = 4 // px
 
-// Construct a resize handle icon as a data URI, to be displayed in browsers that support the `::-webkit-resizer` selector.
-function buildResizeHandleDataUri(hexColor: string) {
-  const encodedStrokeColor = encodeURIComponent(hexColor)
-  const encodedSvg = `%3Csvg width='9' height='9' viewBox='0 0 9 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 8L8 1' stroke='${encodedStrokeColor}' stroke-linecap='round'/%3E%3Cpath d='M5 8L8 5' stroke='${encodedStrokeColor}' stroke-linecap='round'/%3E%3C/svg%3E%0A`
-  return `url("data:image/svg+xml,${encodedSvg}")`
-}
+// The resize handle is drawn with gradients, as a data URI image cannot read the theme's
+// `light-dark()` colours. Two diagonal strokes, the shorter one nearer the corner.
+const RESIZE_HANDLE_IMAGE = `linear-gradient(
+  135deg,
+  transparent calc(50% - 0.5px),
+  ${semantic['--sanity-color-surface-default-icon']} calc(50% - 0.5px),
+  ${semantic['--sanity-color-surface-default-icon']} calc(50% + 0.5px),
+  transparent calc(50% + 0.5px),
+  transparent calc(50% + 2.33px),
+  ${semantic['--sanity-color-surface-default-icon']} calc(50% + 2.33px),
+  ${semantic['--sanity-color-surface-default-icon']} calc(50% + 3.33px),
+  transparent calc(50% + 3.33px)
+)`
+
+const GLOBAL_STYLE = `
+  ::-webkit-resizer {
+    background-image: ${RESIZE_HANDLE_IMAGE};
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: 9px 9px;
+  }
+
+  ::-webkit-scrollbar {
+    width: ${SCROLLBAR_SIZE}px;
+    height: ${SCROLLBAR_SIZE}px;
+  }
+
+  ::-webkit-scrollbar-corner {
+    background-color: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-clip: content-box;
+    background-color: var(--card-border-color, ${semantic['--sanity-color-surface-default-border']});
+    border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--card-muted-fg-color, ${semantic['--sanity-color-surface-default-muted-fg']});
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::selection {
+    background-color: color-mix(in srgb, ${semantic['--sanity-color-focus-ring']} 30%, transparent);
+  }
+
+  html {
+    background-color: ${semantic['--sanity-color-surface-default-bg']};
+  }
+
+  body {
+    scrollbar-gutter: stable;
+  }
+
+  #sanity {
+    font-family: ${primitives['--sanity-font-family-sans']};
+  }
+
+  b {
+    font-weight: ${primitives['--sanity-font-text-weight-medium']};
+  }
+
+  strong {
+    font-weight: ${primitives['--sanity-font-text-weight-medium']};
+  }
+`
 
 export const GlobalStyle: ComponentType = () => {
-  const {
-    advancedVersionControl: {enabled: advancedVersionControlEnabled},
-  } = useWorkspace()
-
-  return <GlobalStyleSheet $documentEditorGutterEnabled={advancedVersionControlEnabled} />
+  return (
+    <style href="sanity-studio-global-style" precedence="default">
+      {GLOBAL_STYLE}
+    </style>
+  )
 }
-
-interface Props {
-  $documentEditorGutterEnabled: boolean
-}
-
-const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
-  const {color, font} = getTheme_v2(theme)
-
-  return css`
-    ::-webkit-resizer {
-      background-image: ${buildResizeHandleDataUri(color.icon)};
-      background-repeat: no-repeat;
-      background-position: bottom right;
-    }
-
-    ::-webkit-scrollbar {
-      width: ${SCROLLBAR_SIZE}px;
-      height: ${SCROLLBAR_SIZE}px;
-    }
-
-    ::-webkit-scrollbar-corner {
-      background-color: transparent;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background-clip: content-box;
-      background-color: var(--card-border-color, ${color.border});
-      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background-color: var(--card-muted-fg-color, ${color.muted.fg});
-    }
-
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-
-    *::selection {
-      background-color: ${rgba(color.focusRing, 0.3)};
-    }
-
-    html {
-      background-color: ${color.bg};
-    }
-
-    body {
-      scrollbar-gutter: stable;
-    }
-
-    #sanity {
-      font-family: ${font.text.family};
-    }
-
-    b {
-      font-weight: ${font.text.weights.medium};
-    }
-
-    strong {
-      font-weight: ${font.text.weights.medium};
-    }
-  `
-})

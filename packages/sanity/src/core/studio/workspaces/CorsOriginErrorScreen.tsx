@@ -1,10 +1,9 @@
 /* eslint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card} from '@sanity/ui'
-import {type ReactNode, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Heading, Text, Flex, VStack, Grid, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentPropsWithoutRef, type ReactNode, useMemo} from 'react'
 
+import {Box, Card, Flex, Grid, Heading, Text, VStack} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {isProd} from '../../environment'
 
@@ -41,27 +40,27 @@ interface CorsOriginErrorScreenProps {
   withCredentials?: boolean
 }
 
-const CenteredContainer = styled(Flex)`
-  min-height: 100vh;
-  box-sizing: border-box;
-`
+const styles = stylex.create({
+  centered: {
+    minHeight: '100vh',
+    boxSizing: 'border-box',
+  },
+  content: {
+    width: '100%',
+    maxWidth: 640,
+  },
+  helpLink: {
+    color: 'var(--card-link-fg-color)',
+    textDecoration: 'none',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.25em',
+  },
+})
 
-const ContentWrapper = styled(Box)`
-  width: 100%;
-  max-width: 640px;
-`
-
-const HelpLink = styled.a`
-  color: var(--card-link-fg-color);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-
-  &:hover {
-    text-decoration: underline;
-  }
-`
+function HelpLink(props: ComponentPropsWithoutRef<'a'>) {
+  return <a {...props} {...stylex.props(styles.helpLink)} />
+}
 
 // Mirror of the manage-side validation for registering a Studio host. If
 // the user's origin would be rejected by the registration form, we hide
@@ -80,13 +79,7 @@ function DocsHelpLink(props: DocsHelpLinkProps) {
   const {children, href, testId} = props
   return (
     <Text size={1} as="div" trim={true}>
-      <HelpLink
-        data-testid={testId}
-        href={href}
-        rel="noopener noreferrer"
-        style={{textDecoration: 'none'}}
-        target="_blank"
-      >
+      <HelpLink data-testid={testId} href={href} rel="noopener noreferrer" target="_blank">
         {children}
       </HelpLink>
     </Text>
@@ -151,8 +144,8 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
   if (allowed && !withCredentials) {
     return (
       <Card data-testid="studio-error-screen" data-error="CORS credentials disabled" height="fill">
-        <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-          <ContentWrapper paddingBottom={5}>
+        <Flex alignItems="center" justifyContent="center" padding={4} xstyle={styles.centered}>
+          <Box paddingBottom={5} xstyle={styles.content}>
             <VStack gap={5}>
               <Heading as="h1" size={2} trim>
                 Enable credentials for this Studio
@@ -183,16 +176,16 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
                 </DocsHelpLink>
               </Flex>
             </VStack>
-          </ContentWrapper>
-        </CenteredContainer>
+          </Box>
+        </Flex>
       </Card>
     )
   }
 
   return (
     <Card data-testid="studio-error-screen" data-error="CORS origin error" height="fill">
-      <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-        <ContentWrapper paddingBottom={5}>
+      <Flex alignItems="center" justifyContent="center" padding={4} xstyle={styles.centered}>
+        <Box paddingBottom={5} xstyle={styles.content}>
           <VStack gap={5}>
             <Heading as="h1" size={2} trim>
               Connect this Studio to your project
@@ -286,8 +279,8 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
               </DocsHelpLink>
             </Flex>
           </VStack>
-        </ContentWrapper>
-      </CenteredContainer>
+        </Box>
+      </Flex>
     </Card>
   )
 }

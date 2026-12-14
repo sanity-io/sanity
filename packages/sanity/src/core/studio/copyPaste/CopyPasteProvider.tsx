@@ -1,12 +1,12 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {isIndexSegment, isKeySegment, type Path, type PathSegment} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import * as PathUtils from '@sanity/util/paths'
 import flatten from 'lodash-es/flatten.js'
 import last from 'lodash-es/last.js'
 import {type ReactNode, useCallback, use, useMemo, useState} from 'react'
 import {CopyPasteContext} from 'sanity/_singletons'
 
+import {useToast} from '../../../kit'
 import {getValueAtPath} from '../../field/paths/helpers'
 import {insert, set, setIfMissing} from '../../form/patch/patch'
 import {PatchEvent} from '../../form/patch/PatchEvent'

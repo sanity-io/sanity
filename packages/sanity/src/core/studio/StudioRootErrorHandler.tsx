@@ -1,7 +1,7 @@
-import {useToast} from '@sanity/ui/toast'
 import {type ReactNode, useCallback, useEffect, useState} from 'react'
 import {useHotModuleReload} from 'use-hot-module-reload'
 
+import {useToast} from '../../kit'
 import {SchemaError} from '../config/SchemaError'
 import {errorReporter} from '../error/errorReporter'
 import {isImportError} from '../error/isImportError'

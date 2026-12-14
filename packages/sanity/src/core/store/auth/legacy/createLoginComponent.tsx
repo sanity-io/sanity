@@ -2,12 +2,11 @@
 import {type AuthProvider, type AuthProviderResponse, type SanityClient} from '@sanity/client'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Badge, Card} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {type Observable} from 'rxjs'
-import {Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
 
+import {Badge, Box, Card, Flex, Heading, Icon, Link, Text, VStack} from '../../../../kit'
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {type LegacyAuthConfig} from '../../../config/auth/types'
