@@ -1,8 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../../core/astryx'
+import {textStyles} from '../../../textStyles'
 import {FormHeader} from '../FormHeader'
 
 const NOOP = () => undefined
@@ -31,10 +33,17 @@ const authorTypeWithDescription: ObjectSchemaType = {
 export function FormHeaderStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
+      <StudioCard padding={4}>
         <VStack gap={5}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               titled, 640
             </Text>
             <div style={{width: 640}}>
@@ -42,7 +51,14 @@ export function FormHeaderStory() {
             </div>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               titled, 500
             </Text>
             <div style={{width: 500}}>
@@ -50,7 +66,14 @@ export function FormHeaderStory() {
             </div>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               titled, 360
             </Text>
             <div style={{width: 360}}>
@@ -58,7 +81,14 @@ export function FormHeaderStory() {
             </div>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               untitled fallback
             </Text>
             <div style={{width: 640}}>
@@ -66,7 +96,14 @@ export function FormHeaderStory() {
             </div>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               clickable title
             </Text>
             <div style={{width: 640}}>
@@ -79,7 +116,14 @@ export function FormHeaderStory() {
             </div>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               singleton hides type
             </Text>
             <div style={{width: 640}}>
@@ -87,7 +131,14 @@ export function FormHeaderStory() {
             </div>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               type with description icon
             </Text>
             <div style={{width: 640}}>
@@ -99,7 +150,7 @@ export function FormHeaderStory() {
             </div>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

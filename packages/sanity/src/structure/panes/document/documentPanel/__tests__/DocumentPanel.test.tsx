@@ -1,4 +1,3 @@
-import {PortalProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type ReactElement} from 'react'
@@ -7,6 +6,7 @@ import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
+import {PortalProvider} from '../../../../../core/astryx'
 import {perspectiveContextValueMock} from '../../../../__mocks__/usePerspective.mock'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../i18n'
@@ -52,7 +52,7 @@ const portalBoundaryCapture = vi.hoisted(() => ({current: null as HTMLElement | 
 vi.mock('../documentViews/FormView', async () => {
   const {useState} = await import('react')
   const {createPortal} = await import('react-dom')
-  const {usePortal} = await import('@sanity/ui')
+  const {usePortal} = await import('../../../../../core/astryx')
   const {usePortalBoundary} =
     await import('../../../../../core/components/portalBoundary/usePortalBoundary')
 
@@ -84,7 +84,7 @@ const ANCESTOR_PORTAL_ELEMENT = vi.hoisted(() => 'test-ancestor-portal')
 
 // Portals by name, as `ConfirmDeleteDialog` in the document group inspector does.
 vi.mock('../../documentInspector/DocumentInspectorPanel', async () => {
-  const {Portal} = await import('@sanity/ui')
+  const {Portal} = await import('../../../../../core/astryx')
   const {DOCUMENT_PANEL_PORTAL_ELEMENT} = await import('../../../../constants')
 
   return {

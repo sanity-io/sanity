@@ -1,5 +1,5 @@
+import * as stylex from '@stylexjs/stylex'
 import {Suspense, useCallback} from 'react'
-import {Box} from 'ui5'
 
 import {Resizable} from '../../../../core/components/resizer/Resizable'
 import {usePane} from '../../../components/pane/usePane'
@@ -7,6 +7,13 @@ import {useStructureTool} from '../../../useStructureTool'
 import {DOCUMENT_INSPECTOR_MAX_WIDTH, DOCUMENT_INSPECTOR_MIN_WIDTH} from '../constants'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentInspectorErrorBoundary} from './DocumentInspectorErrorBoundary'
+
+const styles = stylex.create({
+  aside: (flexGrow: number | undefined) => ({
+    flexBasis: '0%',
+    flexGrow,
+  }),
+})
 
 interface DocumentInspectorPanelProps {
   documentId: string
@@ -57,8 +64,8 @@ export function DocumentInspectorPanel(
   }
 
   return (
-    <Box as="aside" data-ui="DocumentInspectorPanel" flexBasis="0%" flexGrow={flex}>
+    <aside data-ui="DocumentInspectorPanel" {...stylex.props(styles.aside(flex))}>
       {element}
-    </Box>
+    </aside>
   )
 }

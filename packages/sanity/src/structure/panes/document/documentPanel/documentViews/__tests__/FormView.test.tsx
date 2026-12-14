@@ -1,9 +1,9 @@
-import {focusFirstDescendant} from '@sanity/ui'
 import {render, type RenderResult, screen} from '@testing-library/react'
 import {Subject} from 'rxjs'
 import {test as baseTest, describe, expect, type Mock, type MockedFunction, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
+import {focusFirstDescendant} from '../../../../../../core/astryx/hooks/focus'
 import {type PatchChannel, type PatchMsg} from '../../../../../../core/form/patch/PatchChannel'
 import {createObservableBufferedDocument} from '../../../../../../core/store/document/buffered-doc/createObservableBufferedDocument'
 import {type DocumentMutationEvent} from '../../../../../../core/store/document/buffered-doc/types'
@@ -22,13 +22,10 @@ const mockDocumentStore = {
   pair: {documentEvents: () => documentEvents},
 }
 
-vi.mock('@sanity/ui', async (importOriginal) => {
-  const ui = (await importOriginal()) as Record<string, unknown>
-  return {
-    ...ui,
-    focusFirstDescendant: vi.fn(),
-  }
-})
+vi.mock('../../../../../../core/astryx/hooks/focus', () => ({
+  focusFirstDescendant: vi.fn(),
+  focusLastDescendant: vi.fn(),
+}))
 
 vi.mock('sanity', async (importOriginal) => {
   const sanity = (await importOriginal()) as Record<string, unknown>
@@ -121,7 +118,7 @@ function buildDocumentPaneValue(overrides: Partial<DocumentPaneValue> = {}): Doc
 
 interface FormViewFixtures {
   /**
-   * The mocked `focusFirstDescendant` from `@sanity/ui`. Call history is
+   * The mocked `focusFirstDescendant`. Call history is
    * cleared before each test and again on teardown.
    */
   focusFirstDescendantSpy: Mock<typeof focusFirstDescendant>
