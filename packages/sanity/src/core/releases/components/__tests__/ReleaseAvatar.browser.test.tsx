@@ -1,19 +1,15 @@
-import {Button, Card, LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
-import {Box, Flex, Text} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {Box, Button, Card, Flex, KitProvider, LayerProvider, Text} from '../../../../ui-kit'
 import {Chip} from '../Chip'
 import {ReleaseAvatar, ReleaseAvatarIcon} from '../ReleaseAvatar'
 
-const theme = buildTheme()
-
 function ReleaseAvatarHarness() {
   return (
-    <ThemeProvider theme={theme}>
+    <KitProvider>
       <LayerProvider>
         <Card padding={4}>
           <Flex flexDirection="column" gap={4} alignItems="flex-start">
@@ -55,7 +51,7 @@ function ReleaseAvatarHarness() {
           </Flex>
         </Card>
       </LayerProvider>
-    </ThemeProvider>
+    </KitProvider>
   )
 }
 

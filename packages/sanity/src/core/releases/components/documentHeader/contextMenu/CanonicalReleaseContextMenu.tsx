@@ -4,11 +4,10 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {memo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Spinner} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
-import {MenuDivider} from '../../../../../ui-kit'
+import {MenuDivider, Spinner} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'
 import {

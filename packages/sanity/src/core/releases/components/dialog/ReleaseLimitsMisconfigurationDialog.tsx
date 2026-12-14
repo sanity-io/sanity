@@ -1,7 +1,7 @@
 import {useCallback} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {Text, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 
 interface ReleaseLimitsMisconfigurationDialogProps {

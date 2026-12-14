@@ -3,12 +3,17 @@ import {BoltIcon} from '@sanity/icons/Bolt'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {DotIcon} from '@sanity/icons/Dot'
 import SparkleIcon from '@sanity/icons/Sparkle'
-import {type BadgeTone} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type CSSProperties, use} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
-import {Flex, Icon, type IconProps as UIIconProps, type Space} from 'ui5'
 
+import {
+  type BadgeTone,
+  Flex,
+  Icon,
+  type IconProps as UIIconProps,
+  type Space,
+} from '../../../ui-kit'
 import {BoltSmallIcon} from '../../components/temporary-icons/BoltSmall'
 import {CircleSmallIcon} from '../../components/temporary-icons/CircleSmall'
 import {CircleXsIcon} from '../../components/temporary-icons/CircleXs'
