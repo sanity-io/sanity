@@ -211,7 +211,13 @@ const dashboardAuthStores = new WeakSet<AuthStore>()
  * @internal
  */
 export function isDashboardAuthStore(store: AuthStore): boolean {
-  return dashboardAuthStores.has(store)
+  if (dashboardAuthStores.has(store)) return true
+  const prototype: unknown = Object.getPrototypeOf(store)
+  return (
+    typeof prototype === 'object' &&
+    prototype !== null &&
+    dashboardAuthStores.has(prototype as AuthStore)
+  )
 }
 
 /**
