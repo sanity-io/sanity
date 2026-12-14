@@ -49,7 +49,25 @@ const COMMENT: CommentDocument = {
 
 const MENTION_OPTIONS = {data: [], loading: false, error: null}
 
-function ListItemHarness({isSelected = false}: {isSelected?: boolean}) {
+const REPLY: CommentDocument = {
+  ...COMMENT,
+  _id: 'reply',
+  parentCommentId: 'comment',
+  message: [
+    {
+      ...MESSAGE[0],
+      children: [{_type: 'span', _key: 'span', marks: [], text: 'Agreed'}],
+    },
+  ],
+}
+
+function ListItemHarness({
+  isSelected = false,
+  replies = [],
+}: {
+  isSelected?: boolean
+  replies?: CommentDocument[]
+}) {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={[]}>
       <LocaleProvider>
@@ -65,7 +83,7 @@ function ListItemHarness({isSelected = false}: {isSelected?: boolean}) {
             onReply={noop}
             onStatusChange={noop}
             parentComment={COMMENT}
-            replies={[]}
+            replies={replies}
           />
         </div>
       </LocaleProvider>
@@ -90,6 +108,19 @@ describe('Comments', () => {
 
       await userEvent.unhover($item)
       await expect.poll(() => getComputedStyle(contextMenu()!).opacity).toBe('0')
+    })
+
+    it('reveals only the parent comment actions while the thread is hovered', async () => {
+      void render(<ListItemHarness replies={[REPLY]} />)
+      await expect.element(page.getByText('Agreed')).toBeVisible()
+      const replyMenu = () => document.querySelector<HTMLElement>('[data-root-menu="false"]')
+
+      await userEvent.hover(page.getByText('Looks good to me'))
+      await expect.poll(() => getComputedStyle(contextMenu()!).opacity).toBe('1')
+      expect(getComputedStyle(replyMenu()!).opacity).toBe('0')
+
+      await userEvent.hover(page.getByText('Agreed'))
+      await expect.poll(() => getComputedStyle(replyMenu()!).opacity).toBe('1')
     })
 
     it('highlights the selected thread', async () => {

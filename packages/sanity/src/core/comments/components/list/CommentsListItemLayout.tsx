@@ -101,10 +101,6 @@ const styles = stylex.create({
         'default': 0,
         ':focus-within': 1,
         [stylex.when.ancestor(':hover')]: 1,
-        [stylex.when.ancestor(
-          ':is([data-hovered="true"]:not([data-active="true"]))',
-          threadCardMarker,
-        )]: 1,
       },
     },
     position: {'default': null, '@media (hover: hover)': 'absolute'},
@@ -113,6 +109,21 @@ const styles = stylex.create({
     transform: {
       'default': null,
       '@media (hover: hover)': `translate(${primitives['--sanity-space-1']}, calc(${primitives['--sanity-space-1']} * -1))`,
+    },
+  },
+  // Hovering the thread reveals only the parent comment's menu, not the replies' menus.
+  contextMenuBoxRoot: {
+    opacity: {
+      'default': null,
+      '@media (hover: hover)': {
+        'default': 0,
+        ':focus-within': 1,
+        [stylex.when.ancestor(':hover')]: 1,
+        [stylex.when.ancestor(
+          ':is([data-hovered="true"]:not([data-active="true"]))',
+          threadCardMarker,
+        )]: 1,
+      },
     },
   },
   contextMenuBoxOpen: {
@@ -402,7 +413,11 @@ export function CommentsListItemLayout(props: CommentsListItemLayoutProps) {
             <Box
               data-root-menu={isParent ? 'true' : 'false'}
               onClick={stopPropagation}
-              xstyle={[styles.contextMenuBox, menuOpen && styles.contextMenuBoxOpen]}
+              xstyle={[
+                styles.contextMenuBox,
+                isParent && styles.contextMenuBoxRoot,
+                menuOpen && styles.contextMenuBoxOpen,
+              ]}
             >
               <CommentsListItemContextMenu
                 canDelete={canDelete}
