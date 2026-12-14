@@ -123,10 +123,10 @@ export function Tab(props: TabProps) {
 
   const tab = (
     <TabsTab
+      data-ui="Tab"
       {...rest}
       {...tabStyles}
       aria-disabled={disabled || undefined}
-      data-ui="Tab"
       disabled={disabled}
       id={id}
       // A disabled UI SDK tab stays focusable, so it is still a button that can be clicked.

@@ -19,9 +19,9 @@ export function MenuDivider(props: MenuDividerProps) {
   const {className, style, xstyle, ...rest} = props
   return (
     <MenuSeparator
+      data-ui="MenuDivider"
       {...rest}
       {...sx([menuStyles.separator, xstyle], className, style)}
-      data-ui="MenuDivider"
     />
   )
 }

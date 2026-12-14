@@ -1,9 +1,15 @@
+import * as stylex from '@stylexjs/stylex'
 import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {Menu, MenuButton, MenuDivider, MenuGroup, MenuItem} from '..'
+import {popupWidthStyles, radiusStyles} from '../../interactive/responsive'
+import {LayerProvider, PortalProvider, useLayer} from '../../overlays'
+import {classesOf} from '../../primitives/__tests__/testUtils'
 import {Button} from '../../primitives/Button'
+
+const darkScheme = stylex.create({dark: {colorScheme: 'dark'}})
 
 beforeAll(() => {
   // jsdom has no layout, so it has no scrollIntoView, which the menu calls on the highlighted item
@@ -283,6 +289,123 @@ describe('MenuGroup', () => {
     await userEvent.click(more)
 
     expect(await screen.findByRole('menuitem', {hidden: true, name: 'Nested'})).toBeInTheDocument()
+  })
+})
+
+describe('MenuGroup submenu', () => {
+  function Status(props: {name: string}) {
+    const {isTopLayer} = useLayer()
+    return <span data-testid={props.name}>{isTopLayer ? 'top' : 'covered'}</span>
+  }
+
+  function openSubmenu(group: React.JSX.Element) {
+    render(
+      <MenuButton
+        button={<button type="button">Actions</button>}
+        id="actions"
+        menu={<Menu>{group}</Menu>}
+      />,
+    )
+    return userEvent.click(screen.getByRole('button', {name: 'Actions'}))
+  }
+
+  it('takes the popup options of a menu: width, radius and scheme', async () => {
+    await openSubmenu(
+      <MenuGroup popover={{radius: 3, scheme: 'dark', width: 1}} text="More">
+        <MenuItem text="Nested" />
+      </MenuGroup>,
+    )
+    await userEvent.click(screen.getByRole('menuitem', {hidden: true, name: 'More'}))
+    await screen.findByRole('menuitem', {hidden: true, name: 'Nested'})
+
+    const submenu = screen.getAllByRole('menu', {hidden: true}).at(-1)!
+    const classes = submenu.className.split(' ')
+    expect(classes).toEqual(expect.arrayContaining(classesOf(popupWidthStyles(1))))
+    expect(classes).toEqual(expect.arrayContaining(classesOf(radiusStyles(3))))
+    expect(classes).toEqual(expect.arrayContaining(classesOf(darkScheme.dark)))
+  })
+
+  it('follows the portal element of its menu', async () => {
+    const target = document.createElement('div')
+    document.body.append(target)
+    render(
+      <PortalProvider element={target}>
+        <MenuButton
+          button={<button type="button">Actions</button>}
+          id="actions"
+          menu={
+            <Menu>
+              <MenuGroup text="More">
+                <MenuItem text="Nested" />
+              </MenuGroup>
+            </Menu>
+          }
+          popover={{portal: true}}
+        />
+      </PortalProvider>,
+    )
+    await userEvent.click(screen.getByRole('button', {name: 'Actions'}))
+    await userEvent.click(screen.getByRole('menuitem', {hidden: true, name: 'More'}))
+    const nested = await screen.findByRole('menuitem', {hidden: true, name: 'Nested'})
+    expect(target).toContainElement(nested)
+    target.remove()
+  })
+
+  it('counts as an open layer only while it is open', async () => {
+    function Example() {
+      return (
+        <LayerProvider>
+          <MenuButton
+            button={<button type="button">Actions</button>}
+            id="actions"
+            menu={
+              <Menu>
+                <MenuItem>
+                  <Status name="menu" />
+                </MenuItem>
+                <MenuGroup text="More">
+                  <MenuItem text="Nested" />
+                </MenuGroup>
+              </Menu>
+            }
+          />
+        </LayerProvider>
+      )
+    }
+    render(<Example />)
+    await userEvent.click(screen.getByRole('button', {name: 'Actions'}))
+    expect(screen.getByTestId('menu')).toHaveTextContent('top')
+
+    await userEvent.click(screen.getByRole('menuitem', {hidden: true, name: 'More'}))
+    await screen.findByRole('menuitem', {hidden: true, name: 'Nested'})
+    expect(screen.getByTestId('menu')).toHaveTextContent('covered')
+
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(screen.getByTestId('menu')).toHaveTextContent('top'))
+  })
+
+  it('lets a caller replace data-ui on the group and the menu', async () => {
+    render(
+      <MenuButton
+        button={<button type="button">Actions</button>}
+        id="actions"
+        menu={
+          <Menu data-ui="MyMenu">
+            <MenuDivider data-ui="MyDivider" />
+            <MenuGroup data-ui="MyGroup" text="More">
+              <MenuItem text="Nested" />
+            </MenuGroup>
+          </Menu>
+        }
+      />,
+    )
+    await userEvent.click(screen.getByRole('button', {name: 'Actions'}))
+    expect(screen.getByRole('menu', {hidden: true})).toHaveAttribute('data-ui', 'MyMenu')
+    expect(screen.getByRole('separator', {hidden: true})).toHaveAttribute('data-ui', 'MyDivider')
+    expect(screen.getByRole('menuitem', {hidden: true, name: 'More'})).toHaveAttribute(
+      'data-ui',
+      'MyGroup',
+    )
   })
 })
 

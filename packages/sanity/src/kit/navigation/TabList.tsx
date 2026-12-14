@@ -55,9 +55,9 @@ export function TabList(props: TabListProps) {
       value={selection[0] ?? null}
     >
       <TabsList
+        data-ui="TabList"
         {...rest}
         {...sx([styles.list, gapStyles(gap), layoutStyles({flex}), xstyle], className, style)}
-        data-ui="TabList"
       >
         <KitTabSelectionContext value={context}>{children}</KitTabSelectionContext>
       </TabsList>
