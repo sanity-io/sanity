@@ -59,6 +59,15 @@ export type TooltipProps = {
 const POPOVER_HINT = 'hint'
 const DISABLED_CONTROL = '[aria-disabled="true"], :disabled'
 
+/** Adds an id to a space separated list of ids, once. */
+function mergeIds(existing: unknown, id: string | undefined): string | undefined {
+  const ids = typeof existing === 'string' ? existing.split(/\s+/).filter(Boolean) : []
+  if (id && !ids.includes(id)) ids.push(id)
+  return ids.length > 0 ? ids.join(' ') : undefined
+}
+
+const FOCUSABLE_CONTROL = 'button, a[href], input, select, textarea, [tabindex]'
+
 /** Runs `own` after the handler the trigger element already had, if any. */
 function chain<E extends SyntheticEvent<HTMLElement>>(
   own: (event: E) => void,
@@ -146,6 +155,23 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
     }
   }, [anchorName, trigger, visible])
 
+  // The description belongs to the control that has the focus. Where the trigger is a wrapper
+  // around it (the span of a `Button` with a tooltip), the control gets the id as well.
+  useLayoutEffect(() => {
+    if (!visible || trigger.matches(FOCUSABLE_CONTROL)) return undefined
+    const control = trigger.querySelector(FOCUSABLE_CONTROL)
+    if (!control) return undefined
+    const before = control.getAttribute('aria-describedby')
+    control.setAttribute('aria-describedby', mergeIds(before, id) ?? id)
+    return () => {
+      const ids = (control.getAttribute('aria-describedby') ?? '')
+        .split(/\s+/)
+        .filter((item) => item && item !== id)
+      if (ids.length > 0) control.setAttribute('aria-describedby', ids.join(' '))
+      else control.removeAttribute('aria-describedby')
+    }
+  }, [id, trigger, visible])
+
   const tooltipRef = useMemo(
     () =>
       composeRefs<HTMLDivElement>((node) => {
@@ -165,7 +191,7 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
 
   const childProps = children.props
   const triggerProps: Record<string, unknown> = {
-    'aria-describedby': visible ? id : childProps['aria-describedby'],
+    'aria-describedby': mergeIds(childProps['aria-describedby'], visible ? id : undefined),
     'onPointerEnter': chain((event: PointerEvent<HTMLElement>) => {
       if (event.pointerType !== 'touch') setEngaged(event.currentTarget)
     }, childProps.onPointerEnter),
@@ -175,8 +201,11 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
       if (event.target instanceof Element && event.target.closest(DISABLED_CONTROL)) return
       disengage()
     }, childProps.onPointerDown),
+    // The focused element may sit inside the trigger (a button in the span that carries a tooltip
+    // for a disabled control), and it is the one that is `:focus-visible`
     'onFocus': chain((event: FocusEvent<HTMLElement>) => {
-      if (event.currentTarget.matches(':focus-visible')) setEngaged(event.currentTarget)
+      const focused = event.target instanceof Element ? event.target : event.currentTarget
+      if (focused.matches(':focus-visible')) setEngaged(event.currentTarget)
     }, childProps.onFocus),
     'onBlur': chain(disengage, childProps.onBlur),
   }
