@@ -1,16 +1,17 @@
 import {ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {useState} from 'react'
+import {type ReactNode, useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../test/browser/testHelpers'
+import {getOffsetsTo} from '../../changeIndicators/helpers/getOffsetsTo'
 import {PopoverDialog} from './PopoverDialog'
 
 const theme = buildTheme()
 
-function Harness() {
+function Harness(props: {children?: ReactNode}) {
   const [referenceElement, setReferenceElement] = useState<HTMLButtonElement | null>(null)
 
   return (
@@ -25,7 +26,7 @@ function Harness() {
           referenceElement={referenceElement}
           width={1}
         >
-          <div>popover body</div>
+          {props.children ?? <div>popover body</div>}
         </PopoverDialog>
       )}
     </ThemeProvider>
@@ -70,5 +71,41 @@ describe('PopoverDialog', () => {
     // the helper fails if any tooltip shows within the tooltip open delay.
     await settleChromaticEndState()
     expect(document.activeElement).toBe(document.body)
+  })
+
+  it('scrolls its content in the wrapper, and connector offsets follow the scroll', async () => {
+    await render(
+      <Harness>
+        <div style={{height: window.innerHeight * 2, position: 'relative'}}>
+          <div
+            data-testid="marker"
+            style={{height: 20, position: 'absolute', top: window.innerHeight, width: 20}}
+          />
+        </div>
+      </Harness>,
+    )
+    await expect.element(page.getByTestId('popover-dialog')).toBeVisible()
+
+    const popup = document.querySelector<HTMLElement>('[data-ui="Popover"]')!
+    const wrapper = popup.querySelector<HTMLElement>('[data-ui="Popover__wrapper"]')!
+    const marker = page.getByTestId('marker').element() as HTMLElement
+
+    expect(getComputedStyle(wrapper).overflowY).toBe('auto')
+    expect(getComputedStyle(wrapper).scrollbarGutter).toContain('stable')
+    await expect.poll(() => wrapper.scrollHeight > wrapper.clientHeight).toBe(true)
+    expect(marker.offsetParent).not.toBeNull()
+
+    const visualTop = () => marker.getBoundingClientRect().top - popup.getBoundingClientRect().top
+    for (const scrollTop of [0, 150, 400]) {
+      wrapper.scrollTop = scrollTop
+      await expect.poll(() => wrapper.scrollTop).toBe(scrollTop)
+      const {rect} = getOffsetsTo(marker, popup)
+      expect(Math.abs(rect.top - visualTop())).toBeLessThanOrEqual(1)
+      // The header sticks to the top of the scroller
+      const header = page.getByText('Edit item').element().getBoundingClientRect()
+      const scroller = wrapper.getBoundingClientRect()
+      expect(header.top).toBeGreaterThanOrEqual(scroller.top)
+      expect(header.top).toBeLessThan(scroller.top + 48)
+    }
   })
 })
