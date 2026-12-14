@@ -5,12 +5,11 @@ import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {LockIcon} from '@sanity/icons/Lock'
 // oxlint-disable-next-line no-restricted-imports -- custom use for Button not supported by ui-components
 import {Button} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports -- custom use for MenuItem not supported by ui-components
-import {MenuItem} from '@sanity/ui/menu'
 import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
 import {css, styled} from 'styled-components'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {MenuItem, type MenuItemProps} from '../../../../ui-components/menuItem/MenuItem'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -93,6 +92,10 @@ const IconWrapperBox = styled(Box)<{$isExcluded: boolean; $variantsLayout: boole
     }
   `,
 )
+
+function lastSpace(space: number | number[] | undefined, fallback: number): number {
+  return (Array.isArray(space) ? space.at(-1) : space) ?? fallback
+}
 
 export function getRangePosition(range: LayerRange, index: number): rangePosition {
   const {lastIndex} = range
@@ -297,6 +300,18 @@ export function ReleasesMenuItem(
     </Flex>
   )
 
+  // The getter is public API typed for `@sanity/ui`'s menu item, whose props the studio menu item
+  // does not all take, and whose spacing may be a list for each breakpoint: the row takes the last
+  // entry
+  const {
+    padding: getterPadding,
+    paddingRight: getterPaddingRight,
+    ...getterProps
+  } = (props.menuItemProps?.({perspective: release}) ?? {}) as Partial<MenuItemProps> & {
+    padding?: number | number[]
+    paddingRight?: number | number[]
+  }
+
   return (
     <ReleasesMenuItemIndicator
       $isDefaultPerspective={isDefaultPerspective && joinsSectionBelow}
@@ -310,18 +325,19 @@ export function ReleasesMenuItem(
       <MenuItem
         {...detailLinkMenuItemProps}
         onClick={handleOnReleaseClick}
-        padding={1}
+        padding={lastSpace(getterPadding, 1)}
         // With a link at the row's end, the item ends its content 8px from the row's edge, where
         // the link's box ends: the link sits 8px from the row's edge, as the row sits from the
         // menu's edge, and the space the item reserves stays under the link
-        paddingRight={hasDetailLink ? 2 : 1}
+        paddingRight={lastSpace(getterPaddingRight, hasDetailLink ? 2 : 1)}
         pressed={active}
         selected={active}
         data-testid={`release-${releaseId}`}
-        {...props.menuItemProps?.({perspective: release})}
-      >
-        {hasDetailLink ? renderWithDetailLinkSpace(menuItemContent) : menuItemContent}
-      </MenuItem>
+        renderMenuItem={() =>
+          hasDetailLink ? renderWithDetailLinkSpace(menuItemContent) : menuItemContent
+        }
+        {...getterProps}
+      />
       {hasDetailLink && (
         <PerspectiveDetailLink
           {...detailLinkProps}

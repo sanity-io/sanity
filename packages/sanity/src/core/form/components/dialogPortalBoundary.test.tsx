@@ -1,12 +1,13 @@
 /**
- * Dialogs render their content into the hosting pane's portal — outside the pane's DOM
- * subtree — and shadow the ambient `BoundaryElementProvider` with their own scroll box (#12721).
+ * Dialogs shadow the ambient `BoundaryElementProvider` with their own scroll box (#12721).
  * Popovers that may escape the dialog (reference results, the array insert menu) must still
  * resolve to the pane's declared portal boundary from inside every dialog implementation.
  *
  * A DOM containment test between pane and input fails this by construction, which is how
- * #14661 / #14726 happened, so these tests mount the real wrappers under a pane-shaped surface
- * and let them portal for real.
+ * #14661 / #14726 happened, so these tests mount the real wrappers under a pane-shaped surface.
+ * Astryx dialogs and popovers render in place, as a native `<dialog>` or popover in the top layer,
+ * instead of in the hosting pane's portal element, so the pane's portal is no longer where they
+ * land.
  */
 import {render, waitFor} from '@testing-library/react'
 import {type ReactNode, useLayoutEffect, useMemo, useState} from 'react'
@@ -187,11 +188,12 @@ describe('dialogs keep the pane as boundary for popovers that escape them', () =
       })
       expect(capture.current?.portalBoundary).toBe(pane.scroller)
 
-      // The dialog really portaled out of the pane's DOM subtree — the case a containment test
-      // between pane and input gets wrong.
+      // The dialog escapes the pane in the top layer (a native dialog or popover), where the
+      // pane's overflow and stacking cannot reach it, yet it renders in the DOM subtree of the
+      // pane: only the declared boundary tells popovers inside it which box to stay within, which
+      // is what a containment test between pane and input cannot see.
       const probe = capture.current!.probe
-      expect(pane.scroller!.contains(probe)).toBe(false)
-      expect(pane.portal!.contains(probe)).toBe(true)
+      expect(probe.closest('dialog, [popover]')).not.toBeNull()
     })
   }
 })

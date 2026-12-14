@@ -13,7 +13,9 @@ import {
   usePresenceReportedValues,
 } from '../../../presence/overlay/tracker'
 import {type FormNodePresence} from '../../../presence/types'
+import {ColorSchemeProvider} from '../../../studio/colorScheme'
 import {useWorkspace} from '../../../studio/workspace'
+import {UserColorManagerProvider} from '../../../user-color/provider'
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {createPatchChannel} from '../../patch/PatchChannel'
 import {useFormState} from '../../store/useFormState'
@@ -170,10 +172,15 @@ function Harness({
 }) {
   return (
     <TestProvider>
-      <PresenceTracker>
-        <ReportedValuesProbe onReported={onReported} />
-        <FormBuilderHarness presence={presenceProp} />
-      </PresenceTracker>
+      {/* The presence tooltip mounts its avatars with the field, which colour from the manager */}
+      <ColorSchemeProvider scheme="light">
+        <UserColorManagerProvider>
+          <PresenceTracker>
+            <ReportedValuesProbe onReported={onReported} />
+            <FormBuilderHarness presence={presenceProp} />
+          </PresenceTracker>
+        </UserColorManagerProvider>
+      </ColorSchemeProvider>
     </TestProvider>
   )
 }

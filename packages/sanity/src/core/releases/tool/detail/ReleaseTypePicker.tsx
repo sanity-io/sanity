@@ -1,6 +1,7 @@
+import {TabList} from '@astryxdesign/core/TabList'
 import {type ReleaseType} from '@sanity/client'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {Card, TabList, useClickOutsideEvent} from '@sanity/ui'
+import {Card, useClickOutsideEvent} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
 import {isBefore} from 'date-fns/isBefore'
 import {startOfMinute} from 'date-fns/startOfMinute'
@@ -33,6 +34,15 @@ import {
 } from '../../util/util'
 import {ReleaseTime} from '../components/ReleaseTime'
 import {ReleaseDateInput} from './ReleaseDateInput'
+
+// Each tab reports its own click, so the list's change callback has nothing to add
+const NOOP = () => {}
+
+const RELEASE_TYPE_TAB_IDS: Record<ReleaseType, string> = {
+  asap: 'release-timing-asap-tab',
+  scheduled: 'release-timing-at-time-tab',
+  undecided: 'release-timing-undecided-tab',
+}
 
 // The Schedule value reads as plain text (matching the other property values), but stays clickable
 // to open the picker: a flush, chrome-free button that only underlines on hover — no pill, and its
@@ -219,7 +229,7 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
 
   const popoverContent = (
     <VStack gap={1}>
-      <TabList gap={0.5}>
+      <TabList role="tablist" value={RELEASE_TYPE_TAB_IDS[releaseType]} onChange={NOOP}>
         <Tab
           aria-controls="release-timing-asap"
           id="release-timing-asap-tab"

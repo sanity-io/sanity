@@ -40,10 +40,10 @@ describe('VariantReleaseLane', () => {
 
     // createTestProvider loads i18n asynchronously; wait for the lane to mount.
     await screen.findByTestId('variant-release-lane')
-    expect(screen.getByText('All (4)')).toBeInTheDocument()
-    expect(screen.getByText('Published (2)')).toBeInTheDocument()
-    expect(screen.getByText('Draft (1)')).toBeInTheDocument()
-    expect(screen.getByText('Summer launch (1)')).toBeInTheDocument()
+    expect(screen.getByRole('tab', {name: 'All (4)'})).toBeInTheDocument()
+    expect(screen.getByRole('tab', {name: 'Published (2)'})).toBeInTheDocument()
+    expect(screen.getByRole('tab', {name: 'Draft (1)'})).toBeInTheDocument()
+    expect(screen.getByRole('tab', {name: 'Summer launch (1)'})).toBeInTheDocument()
   })
 
   it('calls onSelectLane with the segment id when a segment is clicked', async () => {

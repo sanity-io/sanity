@@ -4,6 +4,7 @@ import {
   type CSSProperties,
   type ElementType,
   type HTMLProps,
+  type MouseEvent,
   type ReactElement,
   type ReactNode,
   type RefAttributes,
@@ -29,6 +30,9 @@ const styles = stylex.create({
   rounded: {
     borderRadius: '9999px',
   },
+  dimmed: {
+    opacity: 0.5,
+  },
   themed: {
     borderStyle: 'solid',
     borderWidth: '1px',
@@ -44,13 +48,37 @@ const styles = stylex.create({
   }),
 })
 
+const withoutDestinationCache = new Map<ElementType, ElementType>()
+
+/**
+ * Astryx renders a link as `as` only with a destination, and hands it the `href` (and a `to`) it
+ * resolved. A caller's own link component, or a plain anchor with no destination, owns its
+ * destination, so the one Astryx hands over is dropped.
+ */
+function withoutDestination(element: ElementType): ElementType {
+  let wrapped = withoutDestinationCache.get(element)
+  if (!wrapped) {
+    const Element = element
+    wrapped = function WithoutDestination({
+      href: _href,
+      to: _to,
+      ...rest
+    }: Record<string, unknown>) {
+      return <Element {...rest} />
+    }
+    withoutDestinationCache.set(element, wrapped)
+  }
+  return wrapped
+}
+
 /** @internal */
 export type ButtonMode = 'default' | 'ghost' | 'bleed'
 
 type BaseButtonProps = {
   /**
-   * With an `href`, the component the link renders as (a router link). An element name has no
-   * effect: a button with an `href` renders an anchor.
+   * The element or component the button renders as, such as `'a'` or a router link that resolves
+   * its own destination. With an `href`, it is the component the anchor renders as, and an element
+   * name has no effect: a button with an `href` renders an anchor.
    */
   as?: ElementType
   icon?: IconLike
@@ -159,30 +187,49 @@ export function Button({
     (typeof tooltipProps?.content === 'string' ? tooltipProps.content : undefined) ??
     ''
 
+  const href = (rest as {href?: string}).href
+  // A button that renders as an element or component of the caller's, which finds its destination
+  // itself. Astryx renders a disabled link as a button, so a disabled one is kept apart from it
+  // and stays a link that does nothing.
+  const rendersAsElement = as !== undefined && !href
+  const onClick = rest.onClick
+  const handleClick = rendersAsElement
+    ? (event: MouseEvent<HTMLButtonElement>) => {
+        if (disabled) {
+          event.preventDefault()
+          event.stopPropagation()
+          return
+        }
+        onClick?.(event)
+      }
+    : onClick
   const xstyle = [
     styles.root,
     themed && selectableStyle,
     themed && styles.themed,
     width === 'fill' && styles.fill,
     radius === 'full' && styles.rounded,
+    rendersAsElement && disabled && styles.dimmed,
     paddingY !== undefined && styles.paddingY(spacePx(paddingY)),
     paddingLeft !== undefined && styles.paddingLeft(spacePx(paddingLeft)),
     justify !== undefined && styles.justify(justify),
   ]
 
-  const href = (rest as {href?: string}).href
   const button = (
     <AstryxButton
       {...(rest as Record<string, unknown>)}
-      as={href ? (as as never) : undefined}
+      aria-disabled={rendersAsElement && disabled ? true : rest['aria-disabled']}
+      as={rendersAsElement ? withoutDestination(as) : href ? (as as never) : undefined}
       className={className}
       data-selected={selected ? '' : undefined}
       endContent={renderIcon(iconRight) as ReactElement<never> | undefined}
+      href={rendersAsElement ? '' : href}
       icon={renderIcon(icon)}
-      isDisabled={disabled}
+      isDisabled={rendersAsElement ? undefined : disabled}
       isIconOnly={iconOnly && Boolean(icon)}
       isLoading={loading}
       label={label}
+      onClick={handleClick}
       ref={ref}
       size={size === 'large' ? 'lg' : 'md'}
       style={{

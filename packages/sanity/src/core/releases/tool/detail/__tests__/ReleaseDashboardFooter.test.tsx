@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react'
+import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {describe, expect, test} from 'vitest'
 
@@ -102,7 +102,11 @@ describe('ReleaseDashboardFooter', () => {
     test('shows the unarchive button', async () => {
       await renderTest({release: archivedScheduledRelease})
 
-      expect(screen.getByTestId('release-dashboard-footer-actions').children.length).toEqual(1)
+      // An archived release has no action button, only the menu button that holds the unarchive row.
+      // The menu button brings its own tooltip and popover nodes along, so count buttons.
+      const actions = within(screen.getByTestId('release-dashboard-footer-actions'))
+      expect(actions.getAllByRole('button')).toHaveLength(1)
+      expect(actions.getByTestId('release-menu-button')).toBeInTheDocument()
     })
   })
 })

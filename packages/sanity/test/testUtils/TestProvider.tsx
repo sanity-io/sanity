@@ -1,3 +1,6 @@
+import {LayerProvider as AstryxLayerProvider} from '@astryxdesign/core/Layer'
+import {Theme} from '@astryxdesign/core/theme'
+import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
 import {type SanityClient} from '@sanity/client'
 import {LayerProvider, studioTheme, ThemeProvider} from '@sanity/ui'
 import {ToastProvider} from '@sanity/ui/toast'
@@ -124,42 +127,48 @@ export async function createTestProvider({
     <RouterProvider router={router} state={routerState} onNavigate={noop}>
       {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
       <ThemeProvider theme={studioTheme}>
-        <LocaleProviderBase
-          locales={locales}
-          i18next={i18next}
-          projectId="test"
-          workspaceName="test"
-        >
-          <ResourceCacheProvider>
-            <ToastProvider>
-              <LayerProvider>
-                <StudioLayerProvider>
-                  <WorkspaceProvider workspace={workspace}>
-                    <ActiveWorkspaceMatcherProvider
-                      activeWorkspace={activeWorkspace}
-                      setActiveWorkspace={noop}
-                      history={history}
-                    >
-                      <ResolvedPanesProvider value={resolvedPanes}>
-                        <CopyPasteProvider>
-                          <ResourceCacheProvider>
-                            <AddonDatasetContext.Provider value={addonDatasetContextValue}>
-                              <PerspectiveContext.Provider value={perspectiveContextValueMock}>
-                                <DocumentLimitUpsellProvider>
-                                  <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
-                                </DocumentLimitUpsellProvider>
-                              </PerspectiveContext.Provider>
-                            </AddonDatasetContext.Provider>
-                          </ResourceCacheProvider>
-                        </CopyPasteProvider>
-                      </ResolvedPanesProvider>
-                    </ActiveWorkspaceMatcherProvider>
-                  </WorkspaceProvider>
-                </StudioLayerProvider>
-              </LayerProvider>
-            </ToastProvider>
-          </ResourceCacheProvider>
-        </LocaleProviderBase>
+        <Theme theme={sanityTheme} mode="light">
+          <AstryxLayerProvider>
+            <LocaleProviderBase
+              locales={locales}
+              i18next={i18next}
+              projectId="test"
+              workspaceName="test"
+            >
+              <ResourceCacheProvider>
+                <ToastProvider>
+                  <LayerProvider>
+                    <StudioLayerProvider>
+                      <WorkspaceProvider workspace={workspace}>
+                        <ActiveWorkspaceMatcherProvider
+                          activeWorkspace={activeWorkspace}
+                          setActiveWorkspace={noop}
+                          history={history}
+                        >
+                          <ResolvedPanesProvider value={resolvedPanes}>
+                            <CopyPasteProvider>
+                              <ResourceCacheProvider>
+                                <AddonDatasetContext.Provider value={addonDatasetContextValue}>
+                                  <PerspectiveContext.Provider value={perspectiveContextValueMock}>
+                                    <DocumentLimitUpsellProvider>
+                                      <AssetLimitUpsellProvider>
+                                        {children}
+                                      </AssetLimitUpsellProvider>
+                                    </DocumentLimitUpsellProvider>
+                                  </PerspectiveContext.Provider>
+                                </AddonDatasetContext.Provider>
+                              </ResourceCacheProvider>
+                            </CopyPasteProvider>
+                          </ResolvedPanesProvider>
+                        </ActiveWorkspaceMatcherProvider>
+                      </WorkspaceProvider>
+                    </StudioLayerProvider>
+                  </LayerProvider>
+                </ToastProvider>
+              </ResourceCacheProvider>
+            </LocaleProviderBase>
+          </AstryxLayerProvider>
+        </Theme>
       </ThemeProvider>
     </RouterProvider>
   )
