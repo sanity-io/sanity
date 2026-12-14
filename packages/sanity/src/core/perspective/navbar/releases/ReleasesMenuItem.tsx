@@ -130,7 +130,6 @@ export function ReleasesMenuItem(
       {variantsEnabled ? (
         <Box
           className={iconWrapper}
-          data-excluded={isReleasePerspectiveExcluded ? '' : undefined}
           data-variants-layout=""
           flexBasis="auto"
           flexGrow={0}
@@ -140,7 +139,7 @@ export function ReleasesMenuItem(
           // row starts (the menu item's 4px padding and 2px here), and its centre is where the
           // layer line runs (`releasesMenuVariantsLayout`). It starts on the first text line: the
           // text has 8px above it
-          style={{padding: '2px 2px 0'}}
+          style={{opacity: isReleasePerspectiveExcluded ? 0 : 1, padding: '2px 2px 0'}}
         >
           <MenuLeadingColumn>
             <ReleaseAvatarIcon size="small" release={release} />
@@ -149,13 +148,13 @@ export function ReleasesMenuItem(
       ) : (
         <Box
           className={iconWrapper}
-          data-excluded={isReleasePerspectiveExcluded ? '' : undefined}
           flexBasis="auto"
           flexGrow={0}
           flexShrink={0}
           data-testid="release-indicator-icon"
           paddingX={3}
           paddingY={2}
+          style={{opacity: isReleasePerspectiveExcluded ? 0 : 1}}
         >
           <ReleaseAvatarIcon size="small" release={release} fontSize={2} />
         </Box>

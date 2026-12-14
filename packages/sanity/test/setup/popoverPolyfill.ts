@@ -49,6 +49,16 @@ if (typeof HTMLElement !== 'undefined' && !('showPopover' in HTMLElement.prototy
     },
   })
 
+  // The element an invoker's `popovertarget` names, which the `@sanity/ui` 5 menu's triggers read to
+  // open their menu and submenu on a click
+  Object.defineProperty(HTMLElement.prototype, 'popoverTargetElement', {
+    configurable: true,
+    get(this: HTMLElement) {
+      const id = this.getAttribute('popovertarget')
+      return id ? this.ownerDocument.getElementById(id) : null
+    },
+  })
+
   const matches = Element.prototype.matches
   Object.assign(Element.prototype, {
     matches(this: Element, selectors: string) {

@@ -1,7 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {clsx} from 'clsx'
-import {useIntentLink} from 'sanity/router'
+import {IntentLink} from 'sanity/router'
 import {Text, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
@@ -20,20 +20,17 @@ import {AnimatedTextWidth} from './AnimatedTextWidth'
 
 function ReleasesLinkButton({displayTitle, releaseId}: {displayTitle: string; releaseId: string}) {
   const telemetry = useTelemetry()
-  const {href, onClick} = useIntentLink({
-    intent: RELEASES_INTENT,
-    params: {id: releaseId},
-    onClick: () => telemetry.log(ReleaseDetailLinkClicked, {location: 'navbar_label'}),
-  })
+  // The studio button types the props of an HTML button, which an `IntentLink` has more of
+  const intentLinkProps = {intent: RELEASES_INTENT, params: {id: releaseId}}
 
   return (
     <Button
-      as="a"
+      {...intentLinkProps}
+      as={IntentLink}
       className={clsx(oversizedButton, truncatingButtonLabel)}
       data-as="a"
-      href={href}
       mode="bleed"
-      onClick={onClick}
+      onClick={() => telemetry.log(ReleaseDetailLinkClicked, {location: 'navbar_label'})}
       radius="full"
       rel="noopener noreferrer"
       style={{maxWidth: '180px'}}

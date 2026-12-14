@@ -3,7 +3,6 @@ import {BoltIcon} from '@sanity/icons/Bolt'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {DotIcon} from '@sanity/icons/Dot'
 import SparkleIcon from '@sanity/icons/Sparkle'
-import {clsx} from 'clsx'
 import {type CSSProperties, use} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
 import {Flex, Icon, type IconProps as UIIconProps, type Space} from 'ui5'
@@ -22,7 +21,6 @@ import {isReleaseDocument} from '../store/types'
 import {RELEASE_TYPES_TONES} from '../util/const'
 import {getReleaseTone} from '../util/getReleaseTone'
 import {isDraftPerspective} from '../util/util'
-import {releaseAvatarIcon} from './ReleaseAvatar.css'
 
 interface IconProps {
   'data-testid': string
@@ -124,7 +122,7 @@ export const ReleaseAvatarIcon = ({
 
   const iconProps: IconProps = {
     'data-testid': `release-avatar-${resolvedTone}`,
-    'className': clsx(releaseAvatarIcon, className),
+    className,
     'style': {
       '--card-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
       '--sui-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
@@ -172,8 +170,8 @@ export function ReleaseAvatar({
 }: ReleaseAvatarIconProps & {
   padding?: Space
 }): React.JSX.Element {
-  // A flex container blockifies the glyph even when a v4 `Text` ancestor makes it inline (see
-  // `ReleaseAvatar.css.ts`), so the padded box keeps the same size in both contexts.
+  // A flex container blockifies the glyph even inside an inline ancestor, so the padded box keeps
+  // the same size wherever it sits.
   return (
     <Flex flexBasis="auto" flexGrow={0} flexShrink={0} padding={padding} style={{borderRadius: 3}}>
       <ReleaseAvatarIcon {...iconProps} />

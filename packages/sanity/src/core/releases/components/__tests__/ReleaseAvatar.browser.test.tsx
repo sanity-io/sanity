@@ -72,7 +72,7 @@ function glyphIn(hostTestId: string): SVGElement {
 }
 
 describe('ReleaseAvatarIcon', () => {
-  test('is centred by the v4 Text a v4 Button wraps its icon in', async () => {
+  test('is centred in a button, with and without a label', async () => {
     const {settleChromaticEndState} = testHelpers()
     void render(<ReleaseAvatarHarness />)
     await expect.element(page.getByTestId('icon-button')).toBeVisible()
@@ -82,12 +82,11 @@ describe('ReleaseAvatarIcon', () => {
 
     expectVerticallyCentered(glyphIn('icon-button'), iconButton)
     expectVerticallyCentered(glyphIn('chip'), chip)
-    expect(getComputedStyle(glyphIn('icon-button')).display).toBe('inline')
 
     await settleChromaticEndState()
   })
 
-  test('keeps the padded avatar box the same size inside a v4 Text', async () => {
+  test('keeps the padded avatar box the same size inside a button', async () => {
     const {settleChromaticEndState} = testHelpers()
     void render(<ReleaseAvatarHarness />)
     await expect.element(page.getByTestId('avatar-button')).toBeVisible()
@@ -100,7 +99,7 @@ describe('ReleaseAvatarIcon', () => {
     await settleChromaticEndState()
   })
 
-  test('lays itself out as a block when no v4 Text owns the layout', async () => {
+  test('lays itself out as a block on its own', async () => {
     const {settleChromaticEndState} = testHelpers()
     void render(<ReleaseAvatarHarness />)
     await expect.element(page.getByTestId('standalone')).toBeVisible()
