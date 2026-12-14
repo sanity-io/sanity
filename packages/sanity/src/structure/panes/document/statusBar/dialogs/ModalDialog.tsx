@@ -4,7 +4,7 @@ import {VStack} from '@astryxdesign/core/VStack'
 import {useEffect, useRef, useState} from 'react'
 import {type DocumentActionModalDialogProps} from 'sanity'
 
-import {focusFirstDescendant} from '../../../../../core/astryx'
+import {focusFirstDescendant, PortalProvider} from '../../../../../core/astryx'
 import {LegacyLayerProvider} from '../../../../../core/components/transitional/LegacyLayerProvider'
 import {DEFAULT_DIALOG_WIDTH, DIALOG_WIDTH_TO_UI_WIDTH} from './constants'
 
@@ -34,6 +34,10 @@ export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
     }
   }, [isShown])
 
+  // The dialog is modal: everything outside it is inert, so what the extension's content or footer
+  // portals (a select's or an autocomplete's list) has to open inside it
+  const [dialogElement, setDialogElement] = useState<HTMLDialogElement | null>(null)
+
   const showCloseButton = dialog.showCloseButton !== false
   const hasHeader = Boolean(dialog.header) || showCloseButton
 
@@ -45,40 +49,43 @@ export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
           if (!isOpen) dialog.onClose()
         }}
         padding={0}
+        ref={setDialogElement}
         width={
           dialog.width === undefined ? DEFAULT_DIALOG_WIDTH : DIALOG_WIDTH_TO_UI_WIDTH[dialog.width]
         }
       >
-        <Layout
-          header={
-            hasHeader ? (
-              <DialogHeader
-                title={dialog.header}
-                onOpenChange={
-                  showCloseButton
-                    ? (isOpen: boolean) => {
-                        if (!isOpen) dialog.onClose()
-                      }
-                    : undefined
-                }
-              />
-            ) : undefined
-          }
-          content={
-            <LayoutContent padding={5}>
-              <div ref={contentRef}>{isShown ? dialog.content : null}</div>
-            </LayoutContent>
-          }
-          footer={
-            dialog.footer ? (
-              <LayoutFooter hasDivider padding={0}>
-                <VStack paddingInline={5} paddingBlock={3}>
-                  {dialog.footer}
-                </VStack>
-              </LayoutFooter>
-            ) : undefined
-          }
-        />
+        <PortalProvider element={dialogElement}>
+          <Layout
+            header={
+              hasHeader ? (
+                <DialogHeader
+                  title={dialog.header}
+                  onOpenChange={
+                    showCloseButton
+                      ? (isOpen: boolean) => {
+                          if (!isOpen) dialog.onClose()
+                        }
+                      : undefined
+                  }
+                />
+              ) : undefined
+            }
+            content={
+              <LayoutContent padding={5}>
+                <div ref={contentRef}>{isShown ? dialog.content : null}</div>
+              </LayoutContent>
+            }
+            footer={
+              dialog.footer ? (
+                <LayoutFooter hasDivider padding={0}>
+                  <VStack paddingInline={5} paddingBlock={3}>
+                    {dialog.footer}
+                  </VStack>
+                </LayoutFooter>
+              ) : undefined
+            }
+          />
+        </PortalProvider>
       </Dialog>
     </LegacyLayerProvider>
   )
