@@ -44,12 +44,18 @@ const styles = stylex.create({
   },
   hover: {
     backgroundColor: {
-      'default': null,
-      ':hover': semantic['--sanity-color-selectable-default-hovered-bg'],
+      'default': semantic['--sanity-color-selectable-default-enabled-bg'],
+      ':hover': {
+        'default': null,
+        '@media (hover: hover)': semantic['--sanity-color-selectable-default-hovered-bg'],
+      },
     },
     borderColor: {
-      'default': null,
-      ':hover': semantic['--sanity-color-selectable-default-hovered-border'],
+      'default': semantic['--sanity-color-selectable-default-enabled-border'],
+      ':hover': {
+        'default': null,
+        '@media (hover: hover)': semantic['--sanity-color-selectable-default-hovered-border'],
+      },
     },
   },
   checked: {
@@ -195,13 +201,13 @@ export function Checkbox(props: CheckboxProps) {
 
   return (
     <UiCheckbox
+      data-ui="Checkbox"
       {...rest}
       data-read-only={readOnly ? '' : undefined}
       disabled={disabled || readOnly}
       {...stateful}
       aria-invalid={invalid || undefined}
       checked={indeterminate ? INDETERMINATE : checked}
-      data-ui="Checkbox"
       onCheckedChange={handleCheckedChange}
       ref={mergedRef}
     >

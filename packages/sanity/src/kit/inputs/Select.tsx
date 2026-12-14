@@ -267,8 +267,10 @@ function renderNativeOption(option: SelectOption) {
  * reads `event.currentTarget.value`. The UI SDK `Select` (a button and a popup list) is what people
  * see, and a hidden native `<select>` with the same options is what forms see, so, as natively, the
  * first option is the value until another is chosen, it submits under `name`, `required` and
- * `customValidity` set its validity, and `currentTarget` of `onChange` is that `<select>`. `ref` is
- * the trigger button. `value` and `defaultValue` take numbers, as `<option value={1}>` does.
+ * `customValidity` set its validity, and `currentTarget` of `onChange` is that `<select>`. As in v4,
+ * a read-only select disables that `<select>`: it has no validity and submits nothing, and only the
+ * trigger keeps the read-only look. `ref` is the trigger button. `value` and `defaultValue` take
+ * numbers, as `<option value={1}>` does.
  */
 export function Select(props: SelectProps) {
   const {
@@ -373,11 +375,11 @@ export function Select(props: SelectProps) {
       value={currentValue}
     >
       <SelectTrigger
+        data-ui="Select"
         {...triggerProps}
         {...triggerStyles}
         aria-invalid={invalid || undefined}
         aria-required={required || undefined}
-        data-ui="Select"
         ref={mergedRef}
       >
         <SelectValue {...sx(styles.value)} />
@@ -403,7 +405,7 @@ export function Select(props: SelectProps) {
         {...sx(shared.hidden)}
         aria-hidden="true"
         autoComplete={autoComplete}
-        disabled={disabled}
+        disabled={disabled || readOnly}
         form={form}
         name={name}
         onChange={noop}

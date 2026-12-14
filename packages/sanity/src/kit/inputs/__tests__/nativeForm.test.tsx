@@ -190,6 +190,65 @@ describe('Select as a native select', () => {
     expect(container.querySelector('form')!.checkValidity()).toBe(false)
   })
 
+  it('disables the native select while read-only, as v4 does: no validity, no form entry, out of the tab order', () => {
+    const {container} = render(
+      <form>
+        <Select aria-label="Fruit" name="fruit" readOnly required>
+          <option value="">None</option>
+          <option value="apple">Apple</option>
+        </Select>
+        <input aria-label="After" />
+      </form>,
+    )
+    const form = container.querySelector('form')!
+    const select = container.querySelector('select')!
+    const trigger = screen.getByRole('combobox', {name: 'Fruit'})
+
+    expect(select).toBeDisabled()
+    expect(select).toHaveAttribute('tabindex', '-1')
+    expect(form.checkValidity()).toBe(true)
+    expect(formData(form)).toEqual([])
+    expect(trigger).toHaveAttribute('data-readonly')
+  })
+
+  it('submits and validates again once it is no longer read-only', () => {
+    const options = (
+      <>
+        <option value="">None</option>
+        <option value="apple">Apple</option>
+      </>
+    )
+    const {container, rerender} = render(
+      <form>
+        <Select aria-label="Fruit" name="fruit" readOnly required>
+          {options}
+        </Select>
+      </form>,
+    )
+    const form = container.querySelector('form')!
+    expect(form.checkValidity()).toBe(true)
+
+    rerender(
+      <form>
+        <Select aria-label="Fruit" name="fruit" required>
+          {options}
+        </Select>
+      </form>,
+    )
+    expect(container.querySelector('select')).toBeEnabled()
+    expect(form.checkValidity()).toBe(false)
+    expect(formData(form)).toEqual([['fruit', '']])
+  })
+
+  it('lets a caller replace data-ui on the trigger', () => {
+    render(
+      <Select aria-label="Fruit" data-ui="Mine">
+        <option value="apple">Apple</option>
+      </Select>,
+    )
+    expect(screen.getByRole('combobox', {name: 'Fruit'})).toHaveAttribute('data-ui', 'Mine')
+  })
+
   it('leaves no editable text control behind while read-only', () => {
     const editableText =
       'input:not([type="hidden"], [readonly], [disabled]), textarea:not([readonly], [disabled]), [contenteditable="true"]'
