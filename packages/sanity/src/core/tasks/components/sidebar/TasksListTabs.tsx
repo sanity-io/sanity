@@ -1,7 +1,7 @@
-import {TabList} from '@sanity/ui'
 import {useCallback, useMemo, type CSSProperties} from 'react'
 import {Text} from 'ui5'
 
+import {TabList} from '../../../../kit'
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type SidebarTabsIds} from '../../context/navigation/types'

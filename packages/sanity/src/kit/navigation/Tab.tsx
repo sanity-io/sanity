@@ -80,6 +80,7 @@ export interface TabProps extends Omit<
  */
 export function Tab(props: TabProps) {
   const {
+    children,
     className,
     disabled,
     focused: _focused,
@@ -132,6 +133,7 @@ export function Tab(props: TabProps) {
     >
       {icon ? <span {...sx(styles.icon)}>{renderIcon(icon)}</span> : null}
       {label}
+      {children}
       {iconRight ? <span {...sx(styles.icon)}>{renderIcon(iconRight)}</span> : null}
     </TabsTab>
   )
