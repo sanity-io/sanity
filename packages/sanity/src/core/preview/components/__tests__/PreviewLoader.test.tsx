@@ -1,7 +1,5 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {defineField, defineType, type SchemaType} from '@sanity/types'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen, within} from '@testing-library/react'
 import {type ComponentType, isValidElement, lazy, type ReactNode} from 'react'
 import {assert, beforeEach, describe, expect, it, vi} from 'vitest'
@@ -27,8 +25,6 @@ vi.mock('react-i18next', async (importOriginal) => ({
 vi.mock('../_extractUploadState', () => ({
   _extractUploadState: () => null,
 }))
-
-const theme = buildTheme()
 
 // Mock component that captures the media prop for testing
 let capturedMedia: unknown
@@ -289,14 +285,12 @@ describe('PreviewLoader', () => {
       vi.mocked(useValuePreview).mockReturnValue({isLoading: false, value: {title: 'Test Title'}})
 
       render(
-        <ThemeProvider theme={theme}>
-          <PreviewLoader
-            component={SanityDefaultPreview}
-            schemaType={schemaType}
-            value={{_id: 'test', _type: 'testDoc'}}
-            skipVisibilityCheck
-          />
-        </ThemeProvider>,
+        <PreviewLoader
+          component={SanityDefaultPreview}
+          schemaType={schemaType}
+          value={{_id: 'test', _type: 'testDoc'}}
+          skipVisibilityCheck
+        />,
       )
 
       // oxlint-disable-next-line testing-library/no-node-access -- the icon is an <svg> without a role or test id
@@ -341,15 +335,13 @@ describe('PreviewLoader', () => {
       // oxlint-disable-next-line testing-library/no-unnecessary-act -- the lazy preview suspends during mount, and React only resumes work that suspended inside an awaited async `act`
       const mounted = act(async () => {
         render(
-          <ThemeProvider theme={theme}>
-            <PreviewLoader
-              component={LazyPreview}
-              schemaType={schemaType}
-              status={<span data-testid="preview-status" />}
-              value={{_id: 'test', _type: 'testDoc'}}
-              skipVisibilityCheck
-            />
-          </ThemeProvider>,
+          <PreviewLoader
+            component={LazyPreview}
+            schemaType={schemaType}
+            status={<span data-testid="preview-status" />}
+            value={{_id: 'test', _type: 'testDoc'}}
+            skipVisibilityCheck
+          />,
         )
       })
       return {mounted, resolve: (component: LoadedPreview) => resolveComponent(component)}
