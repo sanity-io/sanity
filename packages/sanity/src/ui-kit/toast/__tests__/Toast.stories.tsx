@@ -2,7 +2,7 @@ import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {useEffect} from 'react'
 
 import {type ToastParams, ToastProvider, useToast} from '..'
-import {canvas} from './ToastStory.css'
+import {buttons, canvas} from './ToastStory.css'
 
 const ALL_STATUSES: ToastParams[] = [
   {
@@ -59,6 +59,38 @@ function PushToasts(props: {toasts: ToastParams[]}) {
   return null
 }
 
+const STATUSES = ['info', 'success', 'warning', 'error'] as const
+
+function PushButtons() {
+  const {push} = useToast()
+  return (
+    <div className={buttons}>
+      {STATUSES.map((status) => (
+        <button
+          key={status}
+          onClick={() =>
+            push({
+              status,
+              title: `A ${status} toast`,
+              description: 'It closes by itself after 5 seconds, or with the button.',
+              closable: true,
+            })
+          }
+          type="button"
+        >
+          Push {status}
+        </button>
+      ))}
+      <button
+        onClick={() => push({id: 'same', title: `Pushed with an id, ${Date.now()}`})}
+        type="button"
+      >
+        Push with the same id
+      </button>
+    </div>
+  )
+}
+
 function Showcase(props: {scheme: 'light' | 'dark'; toasts: ToastParams[]}) {
   return (
     <div className={canvas} data-scheme={props.scheme} style={{colorScheme: props.scheme}}>
@@ -100,4 +132,15 @@ export const Dark: Story = {
 /** Toasts with a duration draw a bar that fills while they are open. */
 export const CountingDown: Story = {
   render: () => <Showcase scheme="light" toasts={COUNTING_DOWN} />,
+}
+
+/** Push toasts yourself: the default duration is 5 seconds, and pushing an `id` again updates its toast. */
+export const Playground: Story = {
+  render: () => (
+    <div className={canvas} data-scheme="light" style={{colorScheme: 'light'}}>
+      <ToastProvider paddingY={7}>
+        <PushButtons />
+      </ToastProvider>
+    </div>
+  ),
 }

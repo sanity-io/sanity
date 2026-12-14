@@ -22,7 +22,8 @@ const progress = keyframes({
   to: {transform: 'scaleX(1)'},
 })
 
-// A toast is a card in the colours of its status. The `--card-*` variables are the contract that
+// A toast is a card in the colours of its status (`info` is the card tone v4 calls neutral, which
+// the theme draws as `transparent`; a toast without a status is a default card). The `--card-*` variables are the contract that
 // the descriptions rendered inside it read, like `Card` sets them for its tone. The close button
 // and the loading bar take their colours from the `--toast-*` variables.
 export const toastBase = css({
@@ -30,7 +31,6 @@ export const toastBase = css({
   'boxSizing': 'border-box',
   'overflow': 'clip',
   'width': '100%',
-  'paddingBottom': '1px',
   'pointerEvents': 'auto',
   'outline': 'none',
   'backgroundColor': 'var(--card-bg-color)',
@@ -57,6 +57,29 @@ export const toastBase = css({
 
 export const tone = {
   info: css({
+    '--card-bg-color': '{colors.surface.transparent.bg}',
+    '--card-fg-color': '{colors.surface.transparent.fg}',
+    '--card-border-color': '{colors.surface.transparent.border}',
+    '--card-icon-color': '{colors.surface.transparent.icon}',
+    '--card-muted-bg-color': '{colors.surface.transparent.muted-bg}',
+    '--card-muted-fg-color': '{colors.surface.transparent.muted-fg}',
+    '--card-link-color': '{colors.surface.transparent.link}',
+    '--card-link-fg-color': '{colors.surface.transparent.link}',
+    '--card-code-bg-color': '{colors.surface.transparent.code-bg}',
+    '--card-code-fg-color': '{colors.surface.transparent.code-fg}',
+    '--card-accent-fg-color': '{colors.surface.transparent.accent-fg}',
+    '--card-backdrop-color': '{colors.surface.transparent.backdrop}',
+    '--card-skeleton-color-from': '{colors.surface.transparent.skeleton-from}',
+    '--card-skeleton-color-to': '{colors.surface.transparent.skeleton-to}',
+    '--toast-bar-color': '{colors.solid.default.enabled.bg}',
+    '--toast-close-fg': '{colors.bleed.default.enabled.icon}',
+    '--toast-close-bg': 'transparent',
+    '--toast-close-hovered-fg': '{colors.bleed.default.hovered.icon}',
+    '--toast-close-hovered-bg': '{colors.surface.transparent.muted-bg}',
+    '--toast-close-pressed-fg': '{colors.bleed.default.pressed.icon}',
+    '--toast-close-pressed-bg': '{colors.bleed.default.pressed.bg}',
+  }),
+  default: css({
     '--card-bg-color': '{colors.surface.default.bg}',
     '--card-fg-color': '{colors.surface.default.fg}',
     '--card-border-color': '{colors.surface.default.border}',
@@ -73,9 +96,9 @@ export const tone = {
     '--card-skeleton-color-to': '{colors.surface.default.skeleton-to}',
     '--toast-bar-color': '{colors.solid.default.enabled.bg}',
     '--toast-close-fg': '{colors.bleed.default.enabled.icon}',
-    '--toast-close-bg': '{colors.bleed.default.enabled.bg}',
+    '--toast-close-bg': 'transparent',
     '--toast-close-hovered-fg': '{colors.bleed.default.hovered.icon}',
-    '--toast-close-hovered-bg': '{colors.bleed.default.hovered.bg}',
+    '--toast-close-hovered-bg': '{colors.surface.default.muted-bg}',
     '--toast-close-pressed-fg': '{colors.bleed.default.pressed.icon}',
     '--toast-close-pressed-bg': '{colors.bleed.default.pressed.bg}',
   }),
@@ -96,9 +119,9 @@ export const tone = {
     '--card-skeleton-color-to': '{colors.surface.positive.skeleton-to}',
     '--toast-bar-color': '{colors.solid.positive.enabled.bg}',
     '--toast-close-fg': '{colors.bleed.positive.enabled.icon}',
-    '--toast-close-bg': '{colors.bleed.positive.enabled.bg}',
+    '--toast-close-bg': 'transparent',
     '--toast-close-hovered-fg': '{colors.bleed.positive.hovered.icon}',
-    '--toast-close-hovered-bg': '{colors.bleed.positive.hovered.bg}',
+    '--toast-close-hovered-bg': '{colors.surface.positive.muted-bg}',
     '--toast-close-pressed-fg': '{colors.bleed.positive.pressed.icon}',
     '--toast-close-pressed-bg': '{colors.bleed.positive.pressed.bg}',
   }),
@@ -119,9 +142,9 @@ export const tone = {
     '--card-skeleton-color-to': '{colors.surface.caution.skeleton-to}',
     '--toast-bar-color': '{colors.solid.caution.enabled.bg}',
     '--toast-close-fg': '{colors.bleed.caution.enabled.icon}',
-    '--toast-close-bg': '{colors.bleed.caution.enabled.bg}',
+    '--toast-close-bg': 'transparent',
     '--toast-close-hovered-fg': '{colors.bleed.caution.hovered.icon}',
-    '--toast-close-hovered-bg': '{colors.bleed.caution.hovered.bg}',
+    '--toast-close-hovered-bg': '{colors.surface.caution.muted-bg}',
     '--toast-close-pressed-fg': '{colors.bleed.caution.pressed.icon}',
     '--toast-close-pressed-bg': '{colors.bleed.caution.pressed.bg}',
   }),
@@ -142,9 +165,9 @@ export const tone = {
     '--card-skeleton-color-to': '{colors.surface.critical.skeleton-to}',
     '--toast-bar-color': '{colors.solid.critical.enabled.bg}',
     '--toast-close-fg': '{colors.bleed.critical.enabled.icon}',
-    '--toast-close-bg': '{colors.bleed.critical.enabled.bg}',
+    '--toast-close-bg': 'transparent',
     '--toast-close-hovered-fg': '{colors.bleed.critical.hovered.icon}',
-    '--toast-close-hovered-bg': '{colors.bleed.critical.hovered.bg}',
+    '--toast-close-hovered-bg': '{colors.surface.critical.muted-bg}',
     '--toast-close-pressed-fg': '{colors.bleed.critical.pressed.icon}',
     '--toast-close-pressed-bg': '{colors.bleed.critical.pressed.bg}',
   }),
@@ -163,20 +186,38 @@ export const content = css({
   minWidth: 0,
   overflowX: 'auto',
   padding: '{spacing.3}',
-  fontSize: '{fontSizes.text.1}',
-  lineHeight: '{lineHeights.text.1}',
-  letterSpacing: '{letterSpacings.text.1}',
 })
 
-export const title = css({
-  margin: 0,
-  fontSize: 'inherit',
+// Both lines are trimmed to the height between the baseline and the cap height, the way v4's
+// `Text` is: the `::before` and `::after` boxes pull the line box in by the font's ascender and
+// descender, and the translation puts the glyphs back on the line.
+const textBox = css.raw({
+  'position': 'relative',
+  'margin': 0,
+  'padding': '1px 0',
+  'fontSize': '{fontSizes.text.1}',
+  'lineHeight': '{lineHeights.text.1}',
+  'letterSpacing': '{letterSpacings.text.1}',
+  'transform': 'translateY({sizes.font.text.1.descender})',
+  '&::before': {
+    content: '""',
+    display: 'block',
+    height: 0,
+    marginTop: 'calc(-1 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}) - 1px)',
+  },
+  '&::after': {
+    content: '""',
+    display: 'block',
+    height: 0,
+    marginBottom: '-1px',
+  },
+})
+
+export const title = css(textBox, {
   fontWeight: '{fontWeights.text.medium}',
-  lineHeight: 'inherit',
 })
 
-export const description = css({
-  margin: 0,
+export const description = css(textBox, {
   color: 'var(--card-muted-fg-color)',
   fontWeight: '{fontWeights.text.regular}',
 })
@@ -190,14 +231,16 @@ export const closeButton = css({
   'alignItems': 'center',
   'justifyContent': 'center',
   'boxSizing': 'border-box',
+  'width': '{sizes.font.text.2.icon-size}',
+  'height': '{sizes.font.text.2.icon-size}',
   'margin': 0,
-  'padding': '{spacing.2}',
+  'padding': 0,
   'border': 0,
-  'borderRadius': '{radii.3}',
+  'borderRadius': '{radii.2}',
   'backgroundColor': 'var(--toast-close-bg)',
   'color': 'var(--toast-close-fg)',
   'font': 'inherit',
-  'fontSize': '{sizes.font.text.2.icon-size}',
+  'fontSize': '{sizes.font.text.1.icon-size}',
   'cursor': 'pointer',
   'outline': 'none',
   'WebkitTapHighlightColor': 'transparent',

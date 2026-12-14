@@ -173,7 +173,7 @@ function ToastView(props: {toast: ToastItem; onDismiss: (id: string) => void}) {
 
   return (
     <Toast.Root
-      className={clsx(toastBase, tone[status ?? 'info'])}
+      className={clsx(toastBase, tone[status ?? 'default'])}
       data-has-duration={hasDuration ? '' : undefined}
       data-status={status}
       data-ui="Toast"

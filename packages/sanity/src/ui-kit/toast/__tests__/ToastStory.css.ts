@@ -12,3 +12,9 @@ export const canvas = css({
   fontSize: '{fontSizes.text.1}',
   lineHeight: '{lineHeights.text.1}',
 })
+
+export const buttons = css({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: '{spacing.3}',
+})
