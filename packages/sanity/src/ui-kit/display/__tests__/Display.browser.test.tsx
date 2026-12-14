@@ -23,6 +23,8 @@ describe('Breadcrumbs collapsed items', () => {
       </KitProvider>,
     )
 
+    // The expand button of the lazily loaded popover replaces a placeholder that cannot be clicked
+    await expect.poll(() => document.querySelector('[data-ui="BreadcrumbsExpand"]')).not.toBeNull()
     await userEvent.click(page.getByRole('button', {name: '…'}))
     const popup = () => document.querySelector<HTMLElement>('[data-ui="BreadcrumbsPopup"]')!
     await expect.poll(() => popup()?.getBoundingClientRect().height ?? 0).toBeGreaterThan(0)
