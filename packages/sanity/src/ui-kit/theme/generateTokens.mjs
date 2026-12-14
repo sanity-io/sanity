@@ -132,8 +132,8 @@ const TONES = {
   critical: 'critical',
 }
 
-/** Tones with their own surface tokens; `neutral` uses the default ones */
-const SURFACE = {neutral: 'default'}
+/** Tones with their own surface tokens; `neutral` is the theme's `transparent` (muted) surface */
+const SURFACE = {neutral: 'transparent'}
 
 const BADGE_TONES = ['default', 'neutral', 'primary', 'suggest', 'positive', 'caution', 'critical']
 const BADGE_SOURCE = {neutral: 'default'}
