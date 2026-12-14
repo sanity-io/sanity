@@ -3,9 +3,8 @@ import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
 import {useMemo} from 'react'
 
-import {Button} from '../../../../../ui-components/button/Button'
 import {type Tool} from '../../../../config/types'
-import {ToolLink} from './ToolLink'
+import {ToolButton} from './ToolButton'
 
 const styles = stylex.create({
   list: {
@@ -38,8 +37,7 @@ export function ToolVerticalMenu(props: ToolVerticalMenuProps) {
 
           return (
             <VStack key={tool.name} as="li" xstyle={styles.item}>
-              <Button
-                as={ToolLink}
+              <ToolButton
                 name={tool.name}
                 justify="flex-start"
                 mode="bleed"
