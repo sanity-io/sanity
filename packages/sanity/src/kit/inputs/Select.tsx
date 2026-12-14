@@ -1,0 +1,314 @@
+import {SelectIcon} from '@sanity/icons/Select'
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {
+  Select as UiSelect,
+  SelectContent,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectItemIndicator,
+  type SelectProps as UiSelectProps,
+  SelectTrigger,
+  SelectValue,
+} from '@ui-sdk/react/select'
+import {
+  type ChangeEvent,
+  Children,
+  type ComponentPropsWithRef,
+  Fragment,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
+
+import {createChangeEvent, stateStyles} from '../interactive/helpers'
+import {
+  fontSizeStyles,
+  gapStyles,
+  paddingStyles,
+  type Radius,
+  radiusStyles,
+  type Responsive,
+} from '../interactive/responsive'
+import {shared} from '../interactive/styles'
+import {sx} from '../sx'
+
+const styles = stylex.create({
+  trigger: {
+    alignItems: 'center',
+    appearance: 'none',
+    backgroundColor: {
+      default: semantic['--sanity-color-input-default-enabled-bg'],
+      ':hover': semantic['--sanity-color-input-default-hovered-bg'],
+    },
+    borderColor: {
+      default: semantic['--sanity-color-input-default-enabled-border'],
+      ':hover': semantic['--sanity-color-input-default-hovered-border'],
+    },
+    borderStyle: 'solid',
+    borderWidth: primitives['--sanity-size-border-width'],
+    boxSizing: 'border-box',
+    color: semantic['--sanity-color-input-default-enabled-fg'],
+    cursor: 'default',
+    display: 'flex',
+    fontFamily: primitives['--sanity-font-family-sans'],
+    fontWeight: primitives['--sanity-font-text-weight-regular'],
+    justifyContent: 'space-between',
+    margin: 0,
+    textAlign: 'start',
+    width: '100%',
+  },
+  triggerDisabled: {
+    backgroundColor: semantic['--sanity-color-input-default-disabled-bg'],
+    borderColor: semantic['--sanity-color-input-default-disabled-border'],
+    color: semantic['--sanity-color-input-default-disabled-fg'],
+  },
+  triggerReadOnly: {
+    backgroundColor: semantic['--sanity-color-input-default-read-only-bg'],
+    borderColor: semantic['--sanity-color-input-default-read-only-border'],
+  },
+  triggerInvalid: {
+    backgroundColor: semantic['--sanity-color-input-invalid-enabled-bg'],
+    borderColor: semantic['--sanity-color-input-invalid-enabled-border'],
+  },
+  value: {
+    flex: 1,
+    minWidth: 0,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+  placeholder: {
+    color: semantic['--sanity-color-input-default-enabled-placeholder'],
+  },
+  chevron: {
+    color: semantic['--sanity-color-surface-default-icon'],
+    display: 'flex',
+    flexShrink: 0,
+  },
+  content: {
+    boxSizing: 'border-box',
+    minWidth: 'var(--anchor-width, 0)',
+    padding: primitives['--sanity-space-1'],
+  },
+  item: {
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+    borderRadius: primitives['--sanity-radius-2'],
+    boxSizing: 'border-box',
+    color: semantic['--sanity-color-bleed-default-enabled-fg'],
+    cursor: 'default',
+    display: 'flex',
+    fontSize: primitives['--sanity-font-text-1-font-size'],
+    gap: primitives['--sanity-space-2'],
+    justifyContent: 'space-between',
+    lineHeight: primitives['--sanity-font-text-1-line-height'],
+    padding: primitives['--sanity-space-2'],
+  },
+  itemHighlighted: {
+    backgroundColor: semantic['--sanity-color-bleed-default-hovered-bg'],
+    color: semantic['--sanity-color-bleed-default-hovered-fg'],
+  },
+  itemSelected: {
+    backgroundColor: semantic['--sanity-color-bleed-default-selected-bg'],
+    color: semantic['--sanity-color-bleed-default-selected-fg'],
+  },
+  itemDisabled: {
+    color: semantic['--sanity-color-bleed-default-disabled-fg'],
+  },
+  groupLabel: {
+    color: semantic['--sanity-color-surface-default-muted-fg'],
+    fontSize: primitives['--sanity-font-text-0-font-size'],
+    fontWeight: primitives['--sanity-font-text-weight-medium'],
+    lineHeight: primitives['--sanity-font-text-0-line-height'],
+    padding: primitives['--sanity-space-2'],
+    textTransform: 'uppercase',
+  },
+  indicator: {
+    display: 'flex',
+  },
+})
+
+/** @public */
+export interface SelectProps
+  extends Omit<
+    ComponentPropsWithRef<'button'>,
+    'as' | 'onChange' | 'value' | 'defaultValue' | 'type' | 'children'
+  > {
+  children?: ReactNode
+  customValidity?: string
+  defaultValue?: string
+  disabled?: boolean
+  fontSize?: Responsive<number>
+  gap?: Responsive<number>
+  name?: string
+  onChange?: (event: ChangeEvent<HTMLSelectElement>) => void
+  padding?: Responsive<number>
+  radius?: Responsive<Radius>
+  readOnly?: boolean
+  required?: boolean
+  value?: string
+}
+
+interface SelectOption {
+  disabled?: boolean
+  label: string
+  value: string
+}
+
+type SelectEntry =
+  | SelectOption
+  | {type: 'group'; disabled?: boolean; items: SelectOption[]; label: string}
+
+function textOf(node: ReactNode): string {
+  if (node === null || node === undefined || typeof node === 'boolean') return ''
+  if (typeof node === 'string' || typeof node === 'number') return String(node)
+  if (Array.isArray(node)) return node.map(textOf).join('')
+  if (isValidElement<{children?: ReactNode}>(node)) return textOf(node.props.children)
+  return ''
+}
+
+function toOption(element: ReactElement<ComponentPropsWithRef<'option'>>): SelectOption {
+  const label = textOf(element.props.children)
+  return {
+    disabled: element.props.disabled,
+    label,
+    value: element.props.value === undefined ? label : String(element.props.value),
+  }
+}
+
+/** Reads the `<option>` and `<optgroup>` children v4's `Select` took into data for the UI SDK. */
+function parseOptions(children: ReactNode, entries: SelectEntry[] = []): SelectEntry[] {
+  for (const child of Children.toArray(children)) {
+    if (!isValidElement<{children?: ReactNode}>(child)) continue
+    if (child.type === Fragment) {
+      parseOptions(child.props.children, entries)
+    } else if (child.type === 'option') {
+      entries.push(toOption(child as ReactElement<ComponentPropsWithRef<'option'>>))
+    } else if (child.type === 'optgroup') {
+      const group = child as ReactElement<ComponentPropsWithRef<'optgroup'>>
+      const items = parseOptions(group.props.children).filter(
+        (entry): entry is SelectOption => !('type' in entry),
+      )
+      entries.push({disabled: group.props.disabled, items, label: group.props.label ?? '', type: 'group'})
+    }
+  }
+  return entries
+}
+
+function renderItem(option: SelectOption, groupDisabled?: boolean) {
+  return (
+    <SelectItem
+      key={option.value}
+      value={option.value}
+      disabled={option.disabled || groupDisabled}
+      {...stateStyles<{highlighted: boolean; selected: boolean; disabled: boolean}>((state) => [
+        styles.item,
+        state.highlighted && styles.itemHighlighted,
+        state.selected && styles.itemSelected,
+        state.disabled && styles.itemDisabled,
+      ])}
+    >
+      {option.label}
+      <SelectItemIndicator {...sx(styles.indicator)}>
+        <CheckmarkIcon />
+      </SelectItemIndicator>
+    </SelectItem>
+  )
+}
+
+/**
+ * Same props as v4's `Select`: give it `<option>` and `<optgroup>` children and an `onChange` that
+ * reads `event.currentTarget.value`. It renders the UI SDK `Select` (a button and a popup list), so
+ * `ref` is the trigger button, and the `ChangeEvent` is shaped like the native one rather than
+ * dispatched.
+ */
+export function Select(props: SelectProps) {
+  const {
+    children,
+    className,
+    customValidity,
+    defaultValue,
+    disabled,
+    fontSize = 2,
+    gap = 3,
+    name,
+    onChange,
+    padding = 3,
+    radius = 2,
+    readOnly,
+    required,
+    style,
+    value,
+    ...triggerProps
+  } = props
+
+  const entries = parseOptions(children)
+  const items: UiSelectProps<string>['items'] = entries.map((entry) =>
+    'type' in entry
+      ? {
+          type: 'group' as const,
+          items: entry.items.map(({disabled: itemDisabled, label, value: itemValue}) => ({
+            disabled: itemDisabled || entry.disabled,
+            label,
+            value: itemValue,
+          })),
+          label: entry.label,
+        }
+      : entry,
+  )
+  const invalid = Boolean(customValidity)
+
+  const triggerStyles = stateStyles<{disabled: boolean; readOnly: boolean}>(
+    (state) => [
+      styles.trigger,
+      shared.focusRing,
+      state.disabled && styles.triggerDisabled,
+      state.readOnly && styles.triggerReadOnly,
+      invalid && styles.triggerInvalid,
+      paddingStyles(padding),
+      radiusStyles(radius),
+      fontSizeStyles(fontSize),
+      gapStyles(gap),
+    ],
+    className,
+    style,
+  )
+
+  return (
+    <UiSelect
+      disabled={disabled}
+      defaultValue={defaultValue}
+      items={items}
+      name={name}
+      onValueChange={(next, details) => {
+        if (typeof next !== 'string') return
+        onChange?.(createChangeEvent<HTMLSelectElement>({name, value: next}, details.event))
+      }}
+      readOnly={readOnly}
+      required={required}
+      value={value}
+    >
+      <SelectTrigger {...triggerProps} {...triggerStyles} aria-invalid={invalid || undefined} data-ui="Select">
+        <SelectValue {...sx(styles.value)} />
+        <span {...sx(styles.chevron)}>
+          <SelectIcon />
+        </span>
+      </SelectTrigger>
+      <SelectContent {...sx([shared.popupSurface, shared.surfaceVars, shared.popupMotion, styles.content])}>
+        {entries.map((entry, index) =>
+          'type' in entry ? (
+            <SelectGroup key={`${entry.label}-${index}`}>
+              <SelectGroupLabel {...sx(styles.groupLabel)}>{entry.label}</SelectGroupLabel>
+              {entry.items.map((option) => renderItem(option, entry.disabled))}
+            </SelectGroup>
+          ) : (
+            renderItem(entry)
+          ),
+        )}
+      </SelectContent>
+    </UiSelect>
+  )
+}

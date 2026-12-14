@@ -1,5 +1,7 @@
+export * from './Autocomplete'
 export * from './Checkbox'
 export * from './Radio'
+export * from './Select'
 export * from './Switch'
 export * from './TextArea'
 export * from './TextInput'
