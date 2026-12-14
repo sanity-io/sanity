@@ -106,46 +106,46 @@ export function Tooltip(props: TooltipProps) {
 
   if (!children) return null
 
+  const isDisabled = disabled || content === undefined || content === null || content === false
+
   return (
-    <UiTooltip
-      closeDelay={closeDelay}
-      delay={openDelay}
-      disabled={disabled || content === undefined || content === null || content === false}
-    >
+    <UiTooltip closeDelay={closeDelay} delay={openDelay} disabled={isDisabled}>
       <TooltipTrigger render={children} />
-      <TooltipContent
-        {...rest}
-        {...sx(
-          [
-            styles.content,
-            shared.surfaceVars,
-            animate && shared.popupMotion,
-            scheme === 'dark' && styles.dark,
-            scheme === 'light' && styles.light,
-            paddingStyles(padding),
-            xstyle,
-          ],
-          className,
-          style,
-        )}
-        align={align}
-        side={side}
-        sideOffset={4}
-      >
-        {(state) => (
-          <>
-            <Layer
-              xstyle={styles.contents}
-              onActivate={onActivate}
-              open={state.open}
-              zOffset={zOffset}
-            >
-              {content}
-            </Layer>
-            {arrow ? <TooltipArrow {...sx(styles.arrow)} /> : null}
-          </>
-        )}
-      </TooltipContent>
+      {isDisabled ? null : (
+        <TooltipContent
+          {...rest}
+          {...sx(
+            [
+              styles.content,
+              shared.surfaceVars,
+              animate && shared.popupMotion,
+              scheme === 'dark' && styles.dark,
+              scheme === 'light' && styles.light,
+              paddingStyles(padding),
+              xstyle,
+            ],
+            className,
+            style,
+          )}
+          align={align}
+          side={side}
+          sideOffset={4}
+        >
+          {(state) => (
+            <>
+              <Layer
+                xstyle={styles.contents}
+                onActivate={onActivate}
+                open={state.open}
+                zOffset={zOffset}
+              >
+                {content}
+              </Layer>
+              {arrow ? <TooltipArrow {...sx(styles.arrow)} /> : null}
+            </>
+          )}
+        </TooltipContent>
+      )}
     </UiTooltip>
   )
 }

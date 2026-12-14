@@ -52,11 +52,22 @@ const renderPresence = async (
   })
 }
 
+// A tooltip's content stays mounted while it is closed and names its trigger, so the avatar stack
+// is not the only element labelled with the text. The stack is the one that carries it as its own
+// `aria-label`.
+const getAvatarStack = (name: string | RegExp) => {
+  const stack = screen
+    .queryAllByLabelText(name)
+    .find((element) => element.hasAttribute('aria-label'))
+  if (!stack) throw new Error(`No avatar stack labelled ${String(name)}`)
+  return stack
+}
+
 describe('DocumentPreviewPresence', () => {
   it('does not claim a published live-edit document is in an Untitled release', async () => {
     await renderPresence('thesis-1')
 
-    expect(screen.getByLabelText('Nancy Du is editing this document right now')).toBeInTheDocument()
+    expect(getAvatarStack('Nancy Du is editing this document right now')).toBeInTheDocument()
     expect(screen.queryByLabelText(/Untitled/)).not.toBeInTheDocument()
     expect(screen.queryByLabelText(/release right now/)).not.toBeInTheDocument()
   })
@@ -64,14 +75,14 @@ describe('DocumentPreviewPresence', () => {
   it('does not claim a draft is in an Untitled release', async () => {
     await renderPresence('drafts.thesis-1')
 
-    expect(screen.getByLabelText('Nancy Du is editing this document right now')).toBeInTheDocument()
+    expect(getAvatarStack('Nancy Du is editing this document right now')).toBeInTheDocument()
   })
 
   it('names the release when presence is on a version document', async () => {
     await renderPresence('versions.rASAP.thesis-1')
 
     expect(
-      screen.getByLabelText(
+      getAvatarStack(
         'Nancy Du is editing this document in the "active asap Release" release right now',
       ),
     ).toBeInTheDocument()
@@ -81,9 +92,7 @@ describe('DocumentPreviewPresence', () => {
     await renderPresence('versions.missing.thesis-1')
 
     expect(
-      screen.getByLabelText(
-        'Nancy Du is editing this document in the "Untitled" release right now',
-      ),
+      getAvatarStack('Nancy Du is editing this document in the "Untitled" release right now'),
     ).toBeInTheDocument()
   })
 
@@ -102,17 +111,19 @@ describe('DocumentPreviewPresence', () => {
   it('says who is editing in a tooltip on hover', async () => {
     await renderPresence('drafts.thesis-1')
 
-    await userEvent.hover(screen.getByLabelText('Nancy Du is editing this document right now'))
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument()
 
-    expect(
-      await screen.findByText('Nancy Du is editing this document right now'),
-    ).toBeInTheDocument()
+    await userEvent.hover(getAvatarStack('Nancy Du is editing this document right now'))
+
+    expect(await screen.findByRole('tooltip')).toHaveTextContent(
+      'Nancy Du is editing this document right now',
+    )
   })
 
   it('opens no tooltip when the tooltip is off, as on a list row with the versions flyout', async () => {
     await renderPresence('drafts.thesis-1', {tooltip: false})
 
-    await userEvent.hover(screen.getByLabelText('Nancy Du is editing this document right now'))
+    await userEvent.hover(getAvatarStack('Nancy Du is editing this document right now'))
     // Longer than the tooltip's open delay
     await new Promise((resolve) => setTimeout(resolve, 700))
 

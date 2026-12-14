@@ -422,7 +422,10 @@ describe('VersionContextMenu', () => {
     await flushMicrotasksThisIsACodeSmell()
 
     await waitFor(() => {
-      expect(screen.getByTestId('copy-version-to-release-button-group')).toBeDisabled()
+      expect(screen.getByTestId('copy-version-to-release-button-group')).toHaveAttribute(
+        'aria-disabled',
+        'true',
+      )
     })
   })
 })

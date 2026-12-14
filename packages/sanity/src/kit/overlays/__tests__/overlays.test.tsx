@@ -96,6 +96,31 @@ describe('Popover', () => {
     reference.remove()
   })
 
+  it('anchors to its child without turning it into a trigger', () => {
+    render(
+      <>
+        <Popover content={<p>One</p>} open>
+          <div data-testid="label" id="label-id">
+            Label
+          </div>
+        </Popover>
+        <Popover content={<p>Two</p>} open>
+          <input aria-label="Search" id="search-id" />
+        </Popover>
+      </>,
+    )
+
+    const label = screen.getByTestId('label')
+    expect(label).toHaveAttribute('id', 'label-id')
+    expect(label).not.toHaveAttribute('role')
+    expect(label).not.toHaveAttribute('tabindex')
+    const search = screen.getByRole('textbox', {name: 'Search'})
+    expect(search).toHaveAttribute('id', 'search-id')
+    expect(search).not.toHaveAttribute('type', 'button')
+    expect(screen.getByText('One')).toBeInTheDocument()
+    expect(screen.getByText('Two')).toBeInTheDocument()
+  })
+
   it('gives the content its own layer', async () => {
     function Content() {
       const {isTopLayer} = useLayer()
@@ -154,10 +179,10 @@ describe('Tooltip', () => {
     )
     await userEvent.hover(screen.getByRole('button', {name: 'One'}))
     await userEvent.hover(screen.getByRole('button', {name: 'Two'}))
-    expect(
-      screen.getByText('Disabled tip').closest('[data-slot="tooltip-content"]'),
-    ).toHaveAttribute('hidden')
-    expect(document.querySelectorAll('[data-slot="tooltip-content"]:not([hidden])')).toHaveLength(0)
+    // A tooltip that can't open mounts no content, so it doesn't name its trigger either
+    expect(screen.queryByText('Disabled tip')).not.toBeInTheDocument()
+    expect(document.querySelectorAll('[data-slot="tooltip-content"]')).toHaveLength(0)
+    expect(screen.getByRole('button', {name: 'One'})).toBeInTheDocument()
   })
 })
 
@@ -410,6 +435,32 @@ describe('Portal', () => {
       </Portal>,
     )
     expect(document.body).toContainElement(screen.getByText('Body portal'))
+    target.remove()
+  })
+
+  it('reaches the portal a Dialog opened from, through outer', () => {
+    const target = document.createElement('div')
+    document.body.append(target)
+
+    function Where() {
+      const {element, outer} = usePortal()
+      return (
+        <span>
+          {element === target ? 'surface' : 'dialog host'}, outer{' '}
+          {outer?.element === target ? 'surface' : 'none'}
+        </span>
+      )
+    }
+
+    render(
+      <PortalProvider element={target}>
+        <Dialog header="Title" id="outer-dialog" onClose={vi.fn()}>
+          <Where />
+        </Dialog>
+      </PortalProvider>,
+    )
+
+    expect(screen.getByText('dialog host, outer surface')).toBeInTheDocument()
     target.remove()
   })
 

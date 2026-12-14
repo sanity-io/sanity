@@ -3,6 +3,7 @@ import {userEvent} from '@testing-library/user-event'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {Menu, MenuButton, MenuDivider, MenuGroup, MenuItem} from '..'
+import {Button} from '../../primitives/Button'
 
 beforeAll(() => {
   // jsdom has no layout, so it has no scrollIntoView, which the menu calls on the highlighted item
@@ -66,14 +67,36 @@ describe('MenuButton', () => {
     expect(onOpen).toHaveBeenCalledTimes(1)
   })
 
-  it('gives its id to the button, which the menu is labelled by, as v4 does', async () => {
+  it('gives the button its id, and labels the menu with it', async () => {
     render(<Example />)
     const button = screen.getByRole('button', {name: 'Actions'})
     expect(button).toHaveAttribute('id', 'actions')
+    expect(button).toHaveAttribute('data-ui', 'MenuButton')
 
     await userEvent.click(button)
+    expect(screen.getByRole('menu', {hidden: true})).toHaveAccessibleName('Actions')
+  })
 
-    expect(screen.getByRole('menu', {hidden: true})).toHaveAttribute('aria-labelledby', 'actions')
+  it('marks a button component selected while the menu is open', async () => {
+    render(
+      <MenuButton
+        button={<Button text="Actions" />}
+        id="actions"
+        menu={
+          <Menu>
+            <MenuItem text="Copy" />
+          </Menu>
+        }
+      />,
+    )
+    const button = screen.getByRole('button', {name: 'Actions'})
+    expect(button).not.toHaveAttribute('data-selected')
+
+    await userEvent.click(button)
+    expect(button).toHaveAttribute('data-selected')
+
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(button).not.toHaveAttribute('data-selected'))
   })
 
   it('forwards a ref to the button element', () => {
@@ -271,8 +294,22 @@ describe('MenuDivider', () => {
   })
 })
 
+describe('MenuItem role', () => {
+  it('keeps a role the caller gives it', () => {
+    render(
+      <Menu>
+        <MenuItem aria-checked role="menuitemradio" text="Choice" />
+      </Menu>,
+    )
+    expect(screen.getByRole('menuitemradio', {hidden: true, name: 'Choice'})).toHaveAttribute(
+      'aria-checked',
+      'true',
+    )
+  })
+})
+
 describe('MenuItem children', () => {
-  it('renders its children after the icon and text row, as v4 does', () => {
+  it('renders its children after the icon and text row', () => {
     render(
       <Menu>
         <MenuItem icon={() => <svg data-testid="own-icon" />} text="Own text">
@@ -281,8 +318,46 @@ describe('MenuItem children', () => {
       </Menu>,
     )
     const item = screen.getByRole('menuitem', {hidden: true})
-    expect(item.textContent).toMatch(/Own text.*Custom content/)
+    expect(item).toHaveTextContent('Own text')
+    expect(item).toHaveTextContent('Custom content')
     expect(screen.getByTestId('own-icon')).toBeInTheDocument()
+    expect(item.textContent).toBe('Own textCustom content')
+  })
+})
+
+describe('a text field in a Menu', () => {
+  it('takes typed text instead of the menu looking for an item by name', async () => {
+    const onKeyDown = vi.fn()
+    render(
+      <Menu>
+        <input aria-label="Search" onKeyDown={onKeyDown} />
+        <MenuItem text="Danish" />
+        <MenuItem text="German" />
+      </Menu>,
+    )
+    const search = screen.getByRole('textbox', {hidden: true, name: 'Search'})
+
+    await userEvent.type(search, 'ger')
+
+    expect(search).toHaveValue('ger')
+    expect(search).toHaveFocus()
+    expect(onKeyDown).toHaveBeenCalledTimes(3)
+  })
+
+  it('leaves the arrow keys to the menu', async () => {
+    render(
+      <Menu>
+        <input aria-label="Search" />
+        <MenuItem text="Danish" />
+      </Menu>,
+    )
+    const search = screen.getByRole('textbox', {hidden: true, name: 'Search'})
+    await userEvent.click(search)
+    await userEvent.keyboard('{ArrowDown}')
+
+    expect(screen.getByRole('menuitem', {hidden: true, name: 'Danish'})).toHaveAttribute(
+      'data-highlighted',
+    )
   })
 })
 

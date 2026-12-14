@@ -96,6 +96,7 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
     paddingY,
     pressed,
     radius = 2,
+    role,
     selected,
     style,
     text,
@@ -104,7 +105,6 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
     ...rest
   } = props as MenuItemProps<ElementType> & {className?: string; style?: React.CSSProperties}
   const tone = toneProp === 'neutral' ? 'default' : toneProp
-  const itemRole = (rest as {role?: string}).role
   const items = use(KitMenuItemsContext)
 
   const itemStyles = stateStyles<{highlighted: boolean; disabled: boolean}>(
@@ -145,7 +145,7 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
         onClick?.(event)
         if (!event.defaultPrevented) items?.onItemClick?.()
       }}
-      render={itemRole ? renderWithRole(As, itemRole) : As ? <As /> : undefined}
+      render={role ? renderWithRole(As, role) : As ? <As /> : undefined}
     >
       {icon ? <span {...sx(menuStyles.icon)}>{renderIcon(icon)}</span> : null}
       {text === undefined ? null : <span {...sx(menuStyles.text)}>{text}</span>}

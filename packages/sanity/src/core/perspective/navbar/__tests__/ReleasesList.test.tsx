@@ -282,7 +282,12 @@ describe('ReleasesList', () => {
         {wrapper},
       )
       await flushMicrotasksThisIsACodeSmell()
-      await waitFor(() => expect(screen.getByTestId('create-new-release-button')).toBeDisabled())
+      await waitFor(() =>
+        expect(screen.getByTestId('create-new-release-button')).toHaveAttribute(
+          'aria-disabled',
+          'true',
+        ),
+      )
     })
   })
 
@@ -313,10 +318,12 @@ describe('ReleasesList', () => {
       await flushMicrotasksThisIsACodeSmell()
 
       const createReleaseButton = screen.getByTestId('create-new-release-button')
-      expect(createReleaseButton).toBeDisabled()
+      expect(createReleaseButton).toHaveAttribute('aria-disabled', 'true')
 
       await userEvent.hover(createReleaseButton)
-      expect(await screen.findByText('This workspace is limited to 2 releases')).toBeInTheDocument()
+      expect(await screen.findByRole('tooltip')).toHaveTextContent(
+        'This workspace is limited to 2 releases',
+      )
     })
   })
 })

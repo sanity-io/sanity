@@ -10,10 +10,6 @@ import {
   type ButtonProps,
   type ButtonTone,
 } from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- the `VersionModeHeader` component needs more control over how the `MenuItem` component is rendered
-  MenuItem,
-} from '@sanity/ui/menu'
 import * as stylex from '@stylexjs/stylex'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
@@ -41,6 +37,7 @@ import {
   getVersionId,
   isSystemBundleName,
 } from '../../../../core/util/draftUtils'
+import {MenuItem} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {structureLocaleNamespace} from '../../../i18n'

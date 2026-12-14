@@ -41,6 +41,13 @@ const legalReviewField = defineField({
   },
 })
 
+/** The kit `Select` keeps its form value in a hidden native select next to its trigger. */
+function nativeSelectIn(field: HTMLElement): HTMLSelectElement {
+  const select = field.querySelector('select')
+  if (!select) throw new Error('No select in the field')
+  return select
+}
+
 describe('CopyToNewReleaseDialog metadata fields', () => {
   beforeEach(() => {
     localStorage.clear()
@@ -109,7 +116,7 @@ describe('CopyToNewReleaseDialog metadata fields', () => {
       {wrapper},
     )
 
-    const select = within(await screen.findByTestId('field-legalReview')).getByRole('combobox')
+    const select = nativeSelectIn(await screen.findByTestId('field-legalReview'))
     await waitFor(() => expect(select).toHaveValue('0'))
     await waitFor(() => expect(screen.getByTestId('confirm-button')).toBeEnabled())
     await act(async () => {
@@ -153,7 +160,7 @@ describe('CopyToNewReleaseDialog metadata fields', () => {
     await waitFor(() => {
       expect(screen.getByTestId('release-form-title')).toHaveValue('Kept title')
     })
-    const select = within(await screen.findByTestId('field-legalReview')).getByRole('combobox')
+    const select = nativeSelectIn(await screen.findByTestId('field-legalReview'))
     await waitFor(() => expect(select).toHaveValue('1'))
     await act(async () => {
       await new Promise((resolve) => setTimeout(resolve, 50))

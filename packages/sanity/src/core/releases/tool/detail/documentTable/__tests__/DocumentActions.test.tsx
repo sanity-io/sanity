@@ -191,7 +191,7 @@ describe('DocumentActions', () => {
     it('enables unpublish for a non-variant row with a published document', async () => {
       await renderDocumentActions()
 
-      expect(getUnpublishMenuItem()).toBeEnabled()
+      expect(getUnpublishMenuItem()).not.toHaveAttribute('aria-disabled', 'true')
     })
 
     it('disables unpublish for a non-variant row with no published document', async () => {
@@ -202,7 +202,7 @@ describe('DocumentActions', () => {
         } as unknown as BundleDocumentRow,
       })
 
-      expect(getUnpublishMenuItem()).toBeDisabled()
+      expect(getUnpublishMenuItem()).toHaveAttribute('aria-disabled', 'true')
       expect(
         screen.getByText('There is no published version of this document.'),
       ).toBeInTheDocument()
@@ -214,7 +214,7 @@ describe('DocumentActions', () => {
       setDocumentVersions([baseReleaseVersion, variantPublishedSibling])
       await renderDocumentActions({document: variantDocumentRow})
 
-      expect(getUnpublishMenuItem()).toBeEnabled()
+      expect(getUnpublishMenuItem()).not.toHaveAttribute('aria-disabled', 'true')
     })
 
     it('disables unpublish for a variant row with no published sibling, even when the base document is published', async () => {
@@ -226,7 +226,7 @@ describe('DocumentActions', () => {
         } as unknown as BundleDocumentRow,
       })
 
-      expect(getUnpublishMenuItem()).toBeDisabled()
+      expect(getUnpublishMenuItem()).toHaveAttribute('aria-disabled', 'true')
       expect(
         screen.getByText('There is no published version of this document.'),
       ).toBeInTheDocument()
@@ -237,7 +237,7 @@ describe('DocumentActions', () => {
       setDocumentVersions([variantPublishedSibling], true)
       await renderDocumentActions({document: variantDocumentRow})
 
-      expect(getUnpublishMenuItem()).toBeDisabled()
+      expect(getUnpublishMenuItem()).toHaveAttribute('aria-disabled', 'true')
       expect(
         screen.queryByText('There is no published version of this document.'),
       ).not.toBeInTheDocument()
@@ -251,7 +251,7 @@ describe('DocumentActions', () => {
         } as unknown as BundleDocumentRow,
       })
 
-      expect(getUnpublishMenuItem()).toBeDisabled()
+      expect(getUnpublishMenuItem()).toHaveAttribute('aria-disabled', 'true')
       expect(screen.getByText('This document is already unpublished.')).toBeInTheDocument()
     })
 
@@ -270,7 +270,7 @@ describe('DocumentActions', () => {
     it('explains a denied discard version with the roles message', async () => {
       await renderDocumentActions()
 
-      expect(getDiscardMenuItem()).toBeDisabled()
+      expect(getDiscardMenuItem()).toHaveAttribute('aria-disabled', 'true')
       expect(
         screen.getByText('You do not have permission to discard changes in this document.'),
       ).toBeInTheDocument()
@@ -279,7 +279,7 @@ describe('DocumentActions', () => {
     it('explains a denied unpublish with the roles message', async () => {
       await renderDocumentActions()
 
-      expect(getUnpublishMenuItem()).toBeDisabled()
+      expect(getUnpublishMenuItem()).toHaveAttribute('aria-disabled', 'true')
       expect(
         screen.getByText('You do not have permission to unpublish this document.'),
       ).toBeInTheDocument()
@@ -290,7 +290,7 @@ describe('DocumentActions', () => {
       mockUseDocumentPairPermissions.mockReturnValue([undefined, true])
       await renderDocumentActions()
 
-      expect(getUnpublishMenuItem()).toBeDisabled()
+      expect(getUnpublishMenuItem()).toHaveAttribute('aria-disabled', 'true')
       expect(screen.queryByText('Insufficient permissions')).not.toBeInTheDocument()
     })
   })

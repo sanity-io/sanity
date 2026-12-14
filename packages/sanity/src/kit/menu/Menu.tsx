@@ -26,6 +26,23 @@ import {sx, type StyleXArg} from '../sx'
 import {type MenuItemsValue} from './context'
 import {menuStyles} from './menuStyles'
 
+const TEXT_FIELD_SELECTOR = 'input, textarea, [contenteditable]:not([contenteditable="false"])'
+const CARET_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'Backspace', 'Delete', 'End', 'Home'])
+
+/**
+ * The UI SDK menu looks for an item by name as the user types, and swallows the keys. A text field
+ * in the menu, like the search of a long list, has to keep the keys that edit its text, so they
+ * stop here and never reach the menu. The arrow keys up and down, Enter, Tab and Escape still do.
+ */
+function keepTextFieldKeys(event: KeyboardEvent<HTMLElement>) {
+  const target = event.target
+  if (!(target instanceof Element) || !target.matches(TEXT_FIELD_SELECTOR)) return
+  const {altKey, ctrlKey, key, metaKey} = event
+  const editsText =
+    ((key.length === 1 || key === 'Dead') && !ctrlKey && !metaKey && !altKey) || CARET_KEYS.has(key)
+  if (editsText) event.stopPropagation()
+}
+
 /** @public */
 export interface MenuProps extends Omit<
   HTMLProps<HTMLDivElement>,
@@ -57,27 +74,6 @@ export interface MenuProps extends Omit<
   padding?: Responsive<number>
   /** v4's `shouldFocus`: the UI SDK moves focus into the menu itself, so it is ignored. */
   shouldFocus?: 'first' | 'last' | null
-}
-
-/**
- * A text field in the header keeps the keys it edits with. The menu would take them for typeahead
- * (typing "a" moves the focus to the item that starts with "a") and for item shortcuts, and the
- * field would never see the character. Arrow keys up and down, Enter, Tab and Escape still reach
- * the menu, which closes on Escape and moves on the arrows.
- */
-function keepTextKeys(event: KeyboardEvent<HTMLElement>) {
-  const target = event.target
-  if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return
-  const {altKey, ctrlKey, key, metaKey} = event
-  const editsText =
-    ((key.length === 1 || key === 'Dead') && !ctrlKey && !metaKey && !altKey) ||
-    key === 'Backspace' ||
-    key === 'Delete' ||
-    key === 'Home' ||
-    key === 'End' ||
-    key === 'ArrowLeft' ||
-    key === 'ArrowRight'
-  if (editsText) event.stopPropagation()
 }
 
 /**
@@ -139,11 +135,11 @@ export function Menu(props: MenuProps) {
         sideOffset={4}
       >
         {(state) => (
-          <Layer xstyle={menuStyles.contents} open={state.open}>
+          <Layer xstyle={menuStyles.contents} onKeyDown={keepTextFieldKeys} open={state.open}>
             {sectioned ? (
               <>
                 {header ? (
-                  <div data-ui="MenuHeader" onKeyDown={keepTextKeys} {...sx(menuStyles.pinned)}>
+                  <div data-ui="MenuHeader" {...sx(menuStyles.pinned)}>
                     {header}
                   </div>
                 ) : null}

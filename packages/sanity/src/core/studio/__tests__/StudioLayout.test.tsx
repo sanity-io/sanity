@@ -39,7 +39,8 @@ vi.mock('sanity/router', () => ({
   useRouterState: vi.fn(),
 }))
 
-vi.mock('sanity/_singletons', () => ({
+vi.mock('sanity/_singletons', async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   MountedToolsContext: {
     Provider: ({children}: {children: React.ReactNode}) => <>{children}</>,
   },
