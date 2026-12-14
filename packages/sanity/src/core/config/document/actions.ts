@@ -1,6 +1,5 @@
 import {type ComponentType, type ReactNode} from 'react'
 
-import {type ButtonTone} from '../../../kit'
 import {type EditStateFor} from '../../store/document/document-pair/editState'
 import {type MapDocument} from '../../store/document/document-pair/operations/types'
 import {type ActionComponent, type GroupableActionDescription} from '../types'
@@ -140,7 +139,7 @@ export interface DuplicateDocumentActionComponent
  * @beta */
 export interface DocumentActionConfirmDialogProps {
   type: 'confirm'
-  tone?: ButtonTone
+  tone?: 'default' | 'neutral' | 'primary' | 'suggest' | 'positive' | 'caution' | 'critical'
   message: ReactNode
   onConfirm: () => void
   onCancel: () => void

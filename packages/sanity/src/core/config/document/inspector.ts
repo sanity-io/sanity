@@ -1,7 +1,5 @@
 import {type ComponentType} from 'react'
 
-import {type ButtonTone} from '../../../kit'
-
 /** @hidden @beta */
 export interface DocumentInspectorProps {
   documentId: string
@@ -24,9 +22,9 @@ export interface DocumentInspectorMenuItem {
   hotkeys?: string[]
   icon?: ComponentType
   showAsAction?: boolean
-  status?: ButtonTone
+  status?: 'default' | 'neutral' | 'primary' | 'suggest' | 'positive' | 'caution' | 'critical'
   title: string
-  tone?: ButtonTone
+  tone?: 'default' | 'neutral' | 'primary' | 'suggest' | 'positive' | 'caution' | 'critical'
 }
 
 /** @hidden @beta */
