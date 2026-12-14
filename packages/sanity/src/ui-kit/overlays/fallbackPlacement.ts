@@ -199,10 +199,16 @@ function getBoundary(boundaryElement: Element | null, positioner: Element): Rect
 function getPopupSize(popup: HTMLElement): Size {
   // Layout sizes: an enter transition scales the popup, which `getBoundingClientRect()` reports
   const wrapper = popup.querySelector<HTMLElement>('[data-ui="Popover__wrapper"]')
+  if (!wrapper) {
+    // A tooltip has no wrapper and is as narrow as the room Base UI measured for the side it is on
+    // (`max-width`), which wraps its content: measure it as wide as its content wants to be
+    const {maxWidth} = popup.style
+    popup.style.maxWidth = 'none'
+    const size = {width: popup.offsetWidth, height: popup.offsetHeight}
+    popup.style.maxWidth = maxWidth
+    return size
+  }
   const {offsetWidth: width, offsetHeight: height} = popup
-  // A tooltip has no wrapper: what does not fit its `max-width` overflows the popup itself
-  if (!wrapper)
-    return {width: Math.max(width, popup.scrollWidth), height: Math.max(height, popup.scrollHeight)}
   return {
     width: Math.max(width, width - wrapper.clientWidth + wrapper.scrollWidth),
     height: Math.max(height, height - wrapper.clientHeight + wrapper.scrollHeight),
@@ -217,7 +223,11 @@ function getPopupSize(popup: HTMLElement): Size {
  *
  * @internal
  */
-export function useFallbackPlacement(options: {
+export function useFallbackPlacement(options: FallbackPlacementOptions): Placement {
+  return useFallbackPlacementState(options).placement
+}
+
+interface FallbackPlacementOptions {
   boundary: Element | null
   fallbackPlacements: Placement[] | undefined
   placement: Placement
@@ -225,7 +235,18 @@ export function useFallbackPlacement(options: {
   popupSelector?: string
   positioner: RefObject<HTMLElement | null>
   reference: Pick<Element, 'getBoundingClientRect'> | null
-}): Placement {
+}
+
+/**
+ * `useFallbackPlacement`, and whether the placement is the one measured for the popup yet. Until it
+ * is, a popup that shows is on the side that was asked for, which may be the one with no room.
+ *
+ * @internal
+ */
+export function useFallbackPlacementState(options: FallbackPlacementOptions): {
+  placement: Placement
+  settled: boolean
+} {
   const {
     boundary,
     fallbackPlacements,
@@ -248,10 +269,24 @@ export function useFallbackPlacement(options: {
     const fallbacks = fallbackKey ? (fallbackKey.split(',') as Placement[]) : []
 
     let frame = 0
+    let idleFrame = 0
     const update = () => {
       const size = getPopupSize(popup)
-      // A popup that is not painted has no size to place
-      if (size.width === 0 && size.height === 0) return
+      // A popup that is not painted has no size to place. If it still has none a frame later there
+      // is no layout to wait for (a test DOM), and nothing to show in the wrong place
+      if (size.width === 0 && size.height === 0) {
+        cancelAnimationFrame(idleFrame)
+        idleFrame = requestAnimationFrame(() => {
+          idleFrame = requestAnimationFrame(() => {
+            const idle = getPopupSize(popup)
+            if (idle.width === 0 && idle.height === 0) {
+              setResolved((current) => (current?.key === key ? current : {key, placement}))
+            }
+          })
+        })
+        return
+      }
+      cancelAnimationFrame(idleFrame)
       const next = resolvePlacement({
         boundary: getBoundary(boundary, element),
         fallbackPlacements: fallbacks,
@@ -276,11 +311,15 @@ export function useFallbackPlacement(options: {
     document.addEventListener('scroll', schedule, {capture: true, passive: true})
     return () => {
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(idleFrame)
       observer.disconnect()
       window.removeEventListener('resize', schedule)
       document.removeEventListener('scroll', schedule, {capture: true})
     }
   }, [boundary, fallbackKey, key, placement, popupSelector, positioner, reference])
 
-  return resolved?.key === key ? resolved.placement : placement
+  if (fallbackKey === undefined) return {placement, settled: true}
+  return resolved?.key === key
+    ? {placement: resolved.placement, settled: true}
+    : {placement, settled: false}
 }

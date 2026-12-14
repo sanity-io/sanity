@@ -139,3 +139,18 @@ describe('Tooltip in a boundary where no placement fits on both axes', () => {
       .toBe(true)
   })
 })
+
+describe('Tooltip while its placement is measured', () => {
+  it('is not shown squeezed on a side that has no room', async () => {
+    // Left of a reference at the edge of the window there is no room: the tooltip would be as wide as
+    // the room it has there until the side it falls back to is measured
+    await render(<Harness left={12} placement="left" />)
+    await userEvent.tab()
+    await expect.element(page.getByTestId('tooltip')).toBeVisible()
+
+    const tooltip = page.getByTestId('tooltip').element().getBoundingClientRect()
+    expect(tooltip.width).toBeGreaterThanOrEqual(200)
+    expect(tooltip.height).toBeLessThan(100)
+    expect(placementOf()).not.toMatch(/^left/)
+  })
+})
