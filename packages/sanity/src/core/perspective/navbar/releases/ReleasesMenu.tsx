@@ -5,7 +5,7 @@ import {Button, TextInput} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
-import {Box, Flex} from 'ui5'
+import {Box} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -31,9 +31,8 @@ import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
 
 const styles = stylex.create({
   /**
-   * Scrolls the release list once the menu is full. `Menu` is a `Box` whose `min-width` these win
-   * over; its own `overflow: auto` does the scrolling, with `stickyFilter` keeping the filter
-   * pinned (the menu's inner `Stack` is not reachable to turn it into a flex column).
+   * Scrolls the release list once the menu is full: the menu's `header` keeps the filter pinned
+   * and its `list` region scrolls.
    *
    * `--perspective-menu-viewport-inset` is the space kept on each side. Both widths subtract it
    * twice so the menu fits a phone.
@@ -50,13 +49,6 @@ const styles = stylex.create({
   variantsLayout: {
     '--releases-indicator-left': '16px',
     '--releases-label-indent': '33px',
-  },
-  /** Keeps the filter field in view while the menu scrolls. */
-  stickyFilter: {
-    position: 'sticky',
-    top: 0,
-    zIndex: 1,
-    backgroundColor: 'var(--card-bg-color)',
   },
   menuItemIcon: {
     display: 'inline',
@@ -163,12 +155,13 @@ export function ReleasesMenu({
   const {handleOpenDialog: handleOpenReleasesUpsellDialog, mode: releasesUpsellMode} =
     useReleasesUpsell()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
-  const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
+  const {scrollerRef} = useMenuOverflow()
   // The same focus-on-open as every searchable perspective menu (the document header's too)
   const focusSearchField = useFocusSearchOnOpen()
   // The list pins Published and Drafts to its top and the actions to its bottom. Its scroll padding
   // is their height plus the list's 4px, so a row scrolled into view (the selected release when
   // the menu opens, or by the keyboard) stops clear of them instead of under them.
+  const [pinnedHeights, setPinnedHeights] = useState({top: 0, bottom: 0})
   const menuScrollerRef = useCallback(
     (element: HTMLDivElement | null) => {
       const releaseOverflow = scrollerRef(element)
@@ -176,8 +169,11 @@ export function ReleasesMenu({
       const pinnedHeight = (edge: 'top' | 'bottom') =>
         element.querySelector<HTMLElement>(`[data-menu-pinned="${edge}"]`)?.offsetHeight ?? 0
       const updateScrollPadding = () => {
-        element.style.scrollPaddingTop = `${pinnedHeight('top') + 4}px`
-        element.style.scrollPaddingBottom = `${pinnedHeight('bottom') + 4}px`
+        const top = pinnedHeight('top')
+        const bottom = pinnedHeight('bottom')
+        setPinnedHeights((current) =>
+          current.top === top && current.bottom === bottom ? current : {top, bottom},
+        )
       }
       const resizeObserver = new ResizeObserver(updateScrollPadding)
       resizeObserver.observe(element)
@@ -193,8 +189,7 @@ export function ReleasesMenu({
   const handleOpen = useCallback(() => {
     lockMenuWidth()
     preloadCreateReleaseDialog()
-    if (variantsEnabled) scrollListToSelection()
-  }, [lockMenuWidth, scrollListToSelection, variantsEnabled])
+  }, [lockMenuWidth])
 
   const {isRangeVisible, resetRangeVisibility, setScrollContainer, scrollElementRef} =
     useScrollIndicatorVisibility()
@@ -255,54 +250,57 @@ export function ReleasesMenu({
             data-testid="release-menu"
             ref={menuRef}
             gap={0}
+            header={
+              /* With variants: 4px below the field, the rule, then the first section's 4px top
+              padding, an 8px gap to the first row */
+              <Box
+                borderBottom={!variantsEnabled}
+                padding={variantsEnabled ? undefined : 2}
+                paddingX={variantsEnabled ? 2 : undefined}
+                paddingTop={variantsEnabled ? 2 : undefined}
+                paddingBottom={variantsEnabled ? 1 : undefined}
+              >
+                <TextInput
+                  aria-label={filterPlaceholder}
+                  data-testid="global-perspective-filter"
+                  fontSize={1}
+                  icon={SearchIcon}
+                  onChange={handleFilterChange}
+                  placeholder={filterPlaceholder}
+                  radius={2}
+                  ref={focusSearchField}
+                  value={filterQuery}
+                />
+                {variantsEnabled && <MenuSectionDivider placement="end" />}
+              </Box>
+            }
+            list={
+              variantsEnabled
+                ? {
+                    ref: menuScrollerRef,
+                    style: {
+                      scrollPaddingTop: pinnedHeights.top + 4,
+                      scrollPaddingBottom: pinnedHeights.bottom + 4,
+                    },
+                    xstyle: menuOverflowStyles.scroller,
+                  }
+                : {}
+            }
             padding={0}
             style={menuStyle}
           >
-            {/* With variants: 4px below the field, the rule, then the first section's 4px top
-            padding, an 8px gap to the first row */}
-            <Box
-              className={stylex.props(styles.stickyFilter).className}
-              flexShrink={0}
-              borderBottom={!variantsEnabled}
-              padding={variantsEnabled ? undefined : 2}
-              paddingX={variantsEnabled ? 2 : undefined}
-              paddingTop={variantsEnabled ? 2 : undefined}
-              paddingBottom={variantsEnabled ? 1 : undefined}
-            >
-              <TextInput
-                aria-label={filterPlaceholder}
-                data-testid="global-perspective-filter"
-                fontSize={1}
-                icon={SearchIcon}
-                onChange={handleFilterChange}
-                placeholder={filterPlaceholder}
-                radius={2}
-                ref={focusSearchField}
-                value={filterQuery}
-              />
-              {variantsEnabled && <MenuSectionDivider placement="end" />}
-            </Box>
-            <Flex
-              className={
-                variantsEnabled ? stylex.props(menuOverflowStyles.scroller).className : undefined
-              }
-              flexDirection="column"
-              overflowY="auto"
-              ref={variantsEnabled ? menuScrollerRef : undefined}
-            >
-              <ReleasesList
-                areReleasesEnabled={areReleasesEnabled}
-                filterQuery={filterQuery}
-                setScrollContainer={setScrollContainer}
-                isRangeVisible={isRangeVisible}
-                scrollElementRef={scrollElementRef}
-                selectedPerspectiveName={selectedPerspectiveName}
-                handleOpenBundleDialog={handleOpenBundleDialog}
-                menuItemProps={menuItemProps}
-                onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
-                variantsEnabled={variantsEnabled}
-              />
-            </Flex>
+            <ReleasesList
+              areReleasesEnabled={areReleasesEnabled}
+              filterQuery={filterQuery}
+              setScrollContainer={setScrollContainer}
+              isRangeVisible={isRangeVisible}
+              scrollElementRef={scrollElementRef}
+              selectedPerspectiveName={selectedPerspectiveName}
+              handleOpenBundleDialog={handleOpenBundleDialog}
+              menuItemProps={menuItemProps}
+              onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
+              variantsEnabled={variantsEnabled}
+            />
           </Menu>
         }
         popover={{

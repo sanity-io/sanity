@@ -66,6 +66,16 @@ describe('MenuButton', () => {
     expect(onOpen).toHaveBeenCalledTimes(1)
   })
 
+  it('gives its id to the button, which the menu is labelled by, as v4 does', async () => {
+    render(<Example />)
+    const button = screen.getByRole('button', {name: 'Actions'})
+    expect(button).toHaveAttribute('id', 'actions')
+
+    await userEvent.click(button)
+
+    expect(screen.getByRole('menu', {hidden: true})).toHaveAttribute('aria-labelledby', 'actions')
+  })
+
   it('forwards a ref to the button element', () => {
     const ref = {current: null as HTMLButtonElement | null}
     render(<MenuButton button={<button type="button">Actions</button>} id="actions" ref={ref} />)
@@ -301,7 +311,7 @@ describe('Menu with a header, a list and a footer', () => {
     const menu = screen.getByRole('menu', {hidden: true})
     const list = menu.querySelector('[data-ui="MenuList"]')
     expect(list).toContainElement(screen.getByRole('menuitem', {hidden: true}))
-    expect(list).not.toContainElement(screen.getByLabelText('Filter', {selector: 'input'}))
+    expect(list?.querySelector('input')).toBeNull()
     expect(menu.querySelector('[data-ui="MenuHeader"]')).toContainElement(
       screen.getByLabelText('Filter', {selector: 'input'}),
     )
@@ -315,9 +325,9 @@ describe('Menu with a header, a list and a footer', () => {
         <MenuItem text="One" />
       </Menu>,
     )
-    expect(
-      screen.getByRole('menu', {hidden: true}).querySelector('[data-ui="MenuList"]'),
-    ).toBeNull()
+    const menu = screen.getByRole('menu', {hidden: true})
+    expect(menu).toContainElement(screen.getByRole('menuitem', {hidden: true}))
+    expect(menu.querySelector('[data-ui="MenuList"]')).toBeNull()
   })
 })
 

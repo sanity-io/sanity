@@ -1,6 +1,14 @@
 import {type StyleXStyles} from '@stylexjs/stylex'
 import {Menu as UiMenu, MenuContent} from '@ui-sdk/react/menu'
-import {type HTMLProps, type ReactNode, type Ref, use, useMemo} from 'react'
+import {
+  type CSSProperties,
+  type HTMLProps,
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref,
+  use,
+  useMemo,
+} from 'react'
 import {KitMenuHostContext, KitMenuItemsContext} from 'sanity/_singletons'
 
 import {parsePlacement} from '../interactive/placement'
@@ -40,12 +48,35 @@ export interface MenuProps extends Omit<
     ref?: Ref<HTMLDivElement>
     /** StyleX styles for the list, such as a `maxHeight`. */
     xstyle?: StyleXArg
+    /** Inline styles for the list, for values measured at run time such as `scrollPaddingTop`. */
+    style?: CSSProperties
   }
   /** Runs when an item is clicked, before the menu closes. */
   onItemClick?: () => void
   padding?: Responsive<number>
   /** v4's `shouldFocus`: the UI SDK moves focus into the menu itself, so it is ignored. */
   shouldFocus?: 'first' | 'last' | null
+}
+
+/**
+ * A text field in the header keeps the keys it edits with. The menu would take them for typeahead
+ * (typing "a" moves the focus to the item that starts with "a") and for item shortcuts, and the
+ * field would never see the character. Arrow keys up and down, Enter, Tab and Escape still reach
+ * the menu, which closes on Escape and moves on the arrows.
+ */
+function keepTextKeys(event: KeyboardEvent<HTMLElement>) {
+  const target = event.target
+  if (!(target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)) return
+  const {altKey, ctrlKey, key, metaKey} = event
+  const editsText =
+    ((key.length === 1 || key === 'Dead') && !ctrlKey && !metaKey && !altKey) ||
+    key === 'Backspace' ||
+    key === 'Delete' ||
+    key === 'Home' ||
+    key === 'End' ||
+    key === 'ArrowLeft' ||
+    key === 'ArrowRight'
+  if (editsText) event.stopPropagation()
 }
 
 /**
@@ -109,14 +140,14 @@ export function Menu(props: MenuProps) {
             {sectioned ? (
               <>
                 {header ? (
-                  <div data-ui="MenuHeader" {...sx(menuStyles.pinned)}>
+                  <div data-ui="MenuHeader" onKeyDown={keepTextKeys} {...sx(menuStyles.pinned)}>
                     {header}
                   </div>
                 ) : null}
                 <div
                   data-ui="MenuList"
                   ref={list?.ref}
-                  {...sx([menuStyles.list, gapStyles(gap), list?.xstyle])}
+                  {...sx([menuStyles.list, gapStyles(gap), list?.xstyle], undefined, list?.style)}
                 >
                   {children}
                 </div>

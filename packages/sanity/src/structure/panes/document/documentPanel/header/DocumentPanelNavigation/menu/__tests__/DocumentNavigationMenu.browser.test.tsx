@@ -217,7 +217,7 @@ describe('DocumentNavigationMenu: reopening a scrolled list', () => {
 
   async function close() {
     await userEvent.keyboard('{Escape}')
-    await expect.element(page.getByTestId('pill-menu')).not.toBeVisible()
+    await expect.element(page.getByTestId('pill-menu')).not.toBeInTheDocument()
   }
 
   /** Leaves the list scrolled so a row is cut in half at its top. */

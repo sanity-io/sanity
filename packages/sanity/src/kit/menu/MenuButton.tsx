@@ -46,7 +46,7 @@ export function MenuButton(props: MenuButtonProps): ReactNode {
         else onClose?.()
       }}
     >
-      <MenuTrigger data-menu-id={id} ref={ref} render={button} />
+      <MenuTrigger data-menu-id={id} id={id} ref={ref} render={button} />
       <KitMenuHostContext value={host}>{menu}</KitMenuHostContext>
     </UiMenu>
   )
