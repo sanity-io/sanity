@@ -8,7 +8,7 @@ import {
   Text,
   Tooltip,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {fn, expect, screen, userEvent, within} from 'storybook/test'
+import {expect, fn, screen, userEvent, waitFor, within} from 'storybook/test'
 
 import {HighlightedCode} from '../HighlightedCode'
 import {GenerateQueryButton} from './GenerateQueryButton'
@@ -83,6 +83,7 @@ export const InTooltip: Story = {
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)
     await userEvent.hover(canvas.getByRole('button', {name: 'Generate'}))
-    await expect(await screen.findByText('Uses AI credits')).toBeVisible()
+    // The tooltip's content is mounted while it is closed, and shows once the hover delay passes
+    await waitFor(() => expect(screen.getByText('Uses AI credits')).toBeVisible())
   },
 }
