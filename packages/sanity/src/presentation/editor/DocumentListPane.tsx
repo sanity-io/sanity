@@ -19,7 +19,7 @@ import {
   type StructureDocumentPaneParams,
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
-import {root, rootLayout, wrappedCode} from './DocumentListPane.css'
+import {rootLayout, wrappedCode} from './DocumentListPane.css'
 
 /**
  * Visual page order seeds the list; `refs` then appends any documents visual
@@ -92,6 +92,9 @@ export function DocumentListPane(props: {
       schemaTypeName: '',
       title: t('document-list-pane.document-list.title'),
       type: 'documentList',
+      // The structure list caps its pane at 350px; the pane drops an infinite cap, so the list fills
+      // the Presentation split
+      currentMaxWidth: Infinity,
       menuItemGroups: [{id: 'sorting'}],
       menuItems: [
         {
@@ -170,7 +173,7 @@ export function DocumentListPane(props: {
             searchParams={searchParams}
             refs={refs}
           >
-            <Flex className={root} flexDirection="column" flexBasis="0%" flexGrow={1}>
+            <Flex flexDirection="column" flexBasis="0%" flexGrow={1}>
               <StructureDocumentListPane
                 index={0}
                 itemId="$root"

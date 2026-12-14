@@ -780,16 +780,20 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
   )
 }
 
-function DropIndicator() {
+/** @internal */
+export function DropIndicator() {
   return (
     <div
       className="pt-drop-indicator"
       contentEditable={false}
       style={{
         position: 'absolute',
-        width: '100%',
-        height: 1,
-        borderBottom: '1px solid currentColor',
+        // The geometry lives here, not in Editor.css.ts: a class rule cannot beat inline styles
+        // without `!important`, which Panda does not emit. A nested block or a container sets
+        // `--pt-drop-indicator-width` instead.
+        width: 'var(--pt-drop-indicator-width, calc(100% - 2 * var(--pt-gutter) + 2px))',
+        height: 0,
+        border: '1px solid var(--card-focus-ring-color)',
         zIndex: 5,
       }}
     >

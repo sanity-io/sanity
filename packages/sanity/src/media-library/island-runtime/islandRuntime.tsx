@@ -1,4 +1,9 @@
 import {
+  LayerProvider as LegacyLayerProvider,
+  ThemeProvider as LegacyThemeProvider,
+} from '@sanity/ui'
+import {buildTheme} from '@sanity/ui/theme'
+import {
   Component,
   type ComponentType,
   type ErrorInfo,
@@ -39,6 +44,8 @@ import {defaultLocale} from '../../core/i18n/locales'
  */
 // Islands deliberately render with the plain UI kit bundled into the config app's remote;
 // `ui-components` would couple the runtime to Studio-only context the island does not synthesize.
+// The only `@sanity/ui` (v4) imports are the two providers below: custom inputs are third-party code
+// that still reads `useTheme()` and `useLayer()`.
 import {
   Button,
   Card,
@@ -51,6 +58,9 @@ import {
   TextArea,
   TextInput,
 } from '../../ui-kit'
+
+/** Module-level so every mount shares one theme object (hosts push `scheme` as plain data). */
+const islandTheme = buildTheme()
 
 interface IslandProps {
   scheme?: 'light' | 'dark'
@@ -512,26 +522,35 @@ export function mountIsland(
       : normalizedProps
     root.render(
       <RootErrorBoundary>
-        <KitProvider scheme={current.scheme ?? 'light'}>
-          {/* Synthesized FormBuilder context: LayerProvider (useLayer),
-              ChangeIndicatorsTracker (useChangeIndicatorsReporter throws
-              without it), LocaleContext from the host-pushed locale,
-              DocumentIdContext from the snapshot's _id, and the form-value
-              contexts backing useFormValue. */}
-          <LayerProvider>
-            <ChangeIndicatorsTracker>
-              <LocaleContext.Provider value={buildLocaleContextValue(current.locale)}>
-                <DocumentIdContext.Provider value={documentIdContextValue(current.documentValue)}>
-                  <IslandFormValueProviders value={current.documentValue}>
-                    <IslandErrorBoundary>
-                      <Input {...inputProps} />
-                    </IslandErrorBoundary>
-                  </IslandFormValueProviders>
-                </DocumentIdContext.Provider>
-              </LocaleContext.Provider>
-            </ChangeIndicatorsTracker>
-          </LayerProvider>
-        </KitProvider>
+        {/* The external-input boundary: custom inputs are third-party code that still uses
+            `@sanity/ui` v4 hooks (`useTheme`, `useLayer`, Popover, …), so they get v4's providers.
+            The kit providers below serve the island's own rendering (error card, leaf inputs). */}
+        <LegacyThemeProvider theme={islandTheme} scheme={current.scheme ?? 'light'}>
+          <LegacyLayerProvider>
+            <KitProvider scheme={current.scheme ?? 'light'}>
+              {/* Synthesized FormBuilder context: LayerProvider (useLayer),
+                  ChangeIndicatorsTracker (useChangeIndicatorsReporter throws
+                  without it), LocaleContext from the host-pushed locale,
+                  DocumentIdContext from the snapshot's _id, and the form-value
+                  contexts backing useFormValue. */}
+              <LayerProvider>
+                <ChangeIndicatorsTracker>
+                  <LocaleContext.Provider value={buildLocaleContextValue(current.locale)}>
+                    <DocumentIdContext.Provider
+                      value={documentIdContextValue(current.documentValue)}
+                    >
+                      <IslandFormValueProviders value={current.documentValue}>
+                        <IslandErrorBoundary>
+                          <Input {...inputProps} />
+                        </IslandErrorBoundary>
+                      </IslandFormValueProviders>
+                    </DocumentIdContext.Provider>
+                  </LocaleContext.Provider>
+                </ChangeIndicatorsTracker>
+              </LayerProvider>
+            </KitProvider>
+          </LegacyLayerProvider>
+        </LegacyThemeProvider>
       </RootErrorBoundary>,
     )
   }
