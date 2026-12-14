@@ -25,8 +25,10 @@ async function dialogColors() {
   const dialog = page.getByRole('dialog')
   await expect.element(dialog).toBeVisible()
   const content = page.getByTestId('content').element()
+  const dialogStyle = getComputedStyle(dialog.element())
   return {
-    colorScheme: getComputedStyle(dialog.element()).colorScheme,
+    colorScheme: dialogStyle.colorScheme,
+    background: luminance(dialogStyle.backgroundColor),
     text: luminance(getComputedStyle(content).color),
   }
 }
@@ -50,6 +52,9 @@ describe('Dialog scheme', () => {
   it('follows the page without a scheme', async () => {
     await render(<Harness />)
     const colors = await dialogColors()
-    expect(['light', 'dark']).toContain(colors.colorScheme)
+    // Without a scheme the dialog leaves `color-scheme` to the page, which computes to `light dark`
+    // when the page follows the system. What matters is the paint: readable text on its own surface
+    expect(['light', 'dark', 'light dark']).toContain(colors.colorScheme)
+    expect(Math.abs(colors.text - colors.background)).toBeGreaterThan(0.5)
   })
 })
