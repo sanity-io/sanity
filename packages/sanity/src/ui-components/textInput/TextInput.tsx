@@ -6,8 +6,7 @@ import {
   isValidElement,
   type MouseEvent,
   type ReactNode,
-  useEffect,
-  useImperativeHandle,
+  useCallback,
   useRef,
 } from 'react'
 import {
@@ -19,6 +18,7 @@ import {
 
 import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {Button} from '../button/Button'
+import {useCustomValidity} from '../hooks/useCustomValidity'
 import {
   borderless,
   clearSlot,
@@ -107,22 +107,27 @@ export function TextInput({
   ...rest
 }: TextInputProps) {
   const {t} = useTranslation()
-  const inputRef = useRef<HTMLInputElement>(null)
-  useImperativeHandle(ref, () => inputRef.current as HTMLInputElement, [])
-  useEffect(() => {
-    inputRef.current?.setCustomValidity(customValidity || '')
-  }, [customValidity])
+  const inputRef = useRef<HTMLInputElement | null>(null)
+  const customValidityRef = useCustomValidity<HTMLInputElement>(customValidity, ref)
+  const setInputRef = useCallback(
+    (node: HTMLInputElement | null) => {
+      inputRef.current = node
+      customValidityRef(node)
+    },
+    [customValidityRef],
+  )
 
   const resolvedDensity = density ?? densityFromPadding(padding)
   const showClear = Boolean(clearButton) && !disabled && !readOnly
   const iconNode = icon ? renderIcon(icon) : null
   const iconRightNode = !showClear && iconRight ? renderIcon(iconRight) : null
-  const hasSlots = Boolean(iconNode || iconRightNode || showClear || prefix || suffix)
 
+  // The input sits at the same place in the tree whichever slots are around it, so toggling a slot
+  // never replaces the element: focus, selection, validity and refs stay with it.
   const element = (
     <UITextInput
       {...rest}
-      className={clsx(!border && borderless, hasSlots && input, className)}
+      className={clsx(!border && borderless, input, className)}
       data-has-icon={iconNode ? '' : undefined}
       data-has-icon-right={iconRightNode || showClear ? '' : undefined}
       data-has-prefix={prefix ? '' : undefined}
@@ -131,11 +136,9 @@ export function TextInput({
       disabled={disabled}
       hasError={hasError || Boolean(customValidity)}
       readOnly={readOnly}
-      ref={inputRef}
+      ref={setInputRef}
     />
   )
-
-  if (!hasSlots) return element
 
   const clearProps = typeof clearButton === 'object' ? clearButton : undefined
   const handleClearMouseDown = (event: MouseEvent) => {
@@ -152,12 +155,12 @@ export function TextInput({
 
   return (
     <span className={root} data-ui="TextInput__root">
-      {prefix && <span className={prefixBox}>{prefix}</span>}
+      {prefix ? <span className={prefixBox}>{prefix}</span> : null}
       <span className={field}>
-        {iconNode && <span className={iconSlot}>{iconNode}</span>}
+        {iconNode ? <span className={iconSlot}>{iconNode}</span> : null}
         {element}
-        {iconRightNode && <span className={iconRightSlot}>{iconRightNode}</span>}
-        {showClear && (
+        {iconRightNode ? <span className={iconRightSlot}>{iconRightNode}</span> : null}
+        {showClear ? (
           <span className={clearSlot}>
             <Button
               aria-label={t('common.text-input.clear-button.aria-label')}
@@ -170,9 +173,9 @@ export function TextInput({
               tooltipProps={null}
             />
           </span>
-        )}
+        ) : null}
       </span>
-      {suffix && <span className={suffixBox}>{suffix}</span>}
+      {suffix ? <span className={suffixBox}>{suffix}</span> : null}
     </span>
   )
 }

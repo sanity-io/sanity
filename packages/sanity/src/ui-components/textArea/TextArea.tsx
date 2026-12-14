@@ -1,5 +1,6 @@
-import {useEffect, useImperativeHandle, useRef} from 'react'
 import {TextArea as UITextArea, type TextAreaProps as UITextAreaProps} from 'ui5'
+
+import {useCustomValidity} from '../hooks/useCustomValidity'
 
 /**
  * `@sanity/ui` 5's `TextArea` with `customValidity`. Its type size, radius and spacing are fixed:
@@ -14,11 +15,7 @@ export type TextAreaProps = UITextAreaProps & {
 
 /** @internal */
 export function TextArea({customValidity, hasError, ref, ...props}: TextAreaProps) {
-  const areaRef = useRef<HTMLTextAreaElement>(null)
-  useImperativeHandle(ref, () => areaRef.current as HTMLTextAreaElement, [])
-  useEffect(() => {
-    areaRef.current?.setCustomValidity(customValidity || '')
-  }, [customValidity])
+  const areaRef = useCustomValidity<HTMLTextAreaElement>(customValidity, ref)
 
   return <UITextArea {...props} hasError={hasError || Boolean(customValidity)} ref={areaRef} />
 }
