@@ -84,6 +84,22 @@ describe('useMenuOverflow', () => {
     expect(scroller.scrollTop).toBe(37)
   })
 
+  it('keeps the list where it is when the pointer has moved on before the row takes the focus', async () => {
+    const scroller = await openMenu()
+    scroller.scrollTop = 37
+    await expect.poll(() => scroller.scrollTop).toBe(37)
+
+    // The menu focuses a row a frame after the pointer enters it: by then the pointer is on the
+    // gap below it
+    const row = rowCutAtBottom(scroller)
+    row.dispatchEvent(new MouseEvent('mouseover', {bubbles: true}))
+    row.parentElement!.dispatchEvent(new MouseEvent('mouseover', {bubbles: true}))
+
+    await expect.poll(() => document.activeElement).toBe(row)
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    expect(scroller.scrollTop).toBe(37)
+  })
+
   it('still scrolls to the row the keyboard moves to', async () => {
     const scroller = await openMenu()
     const row = rowCutAtBottom(scroller)
