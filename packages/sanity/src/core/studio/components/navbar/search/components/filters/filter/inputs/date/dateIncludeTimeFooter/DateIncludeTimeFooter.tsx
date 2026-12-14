@@ -1,8 +1,14 @@
 import {Switch} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {Text, Flex, VStack} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../../i18n/hooks/useTranslation'
-import {timeLabelText} from './DateIncludeTimeFooter.css'
+
+const styles = stylex.create({
+  timeLabelText: {
+    cursor: 'default',
+  },
+})
 
 interface DateIncludeTimeFooterProps {
   onChange: () => void
@@ -15,7 +21,7 @@ export function DateIncludeTimeFooter({onChange, value}: DateIncludeTimeFooterPr
     <Flex alignItems="center" gap={2} justifyContent="flex-end" marginTop={1}>
       <VStack>
         <Text
-          className={timeLabelText}
+          className={stylex.props(styles.timeLabelText).className}
           muted
           onClick={onChange}
           size={1}

@@ -1,11 +1,19 @@
 import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {Heading, Container, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {UpsellDescriptionSerializer} from '../../../upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
 import {type TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'
-import {image} from './PopoverContent.css'
 import {type FreeTrialDialog} from './types'
+
+const styles = stylex.create({
+  image: {
+    objectFit: 'cover',
+    width: '100%',
+    height: 180,
+  },
+})
 
 interface PopoverContentProps {
   content: FreeTrialDialog
@@ -19,7 +27,7 @@ export function PopoverContent({content, handleClose, handleOpenNext}: PopoverCo
       <Container size={0}>
         {content.image && (
           <img
-            className={image}
+            {...stylex.props(styles.image)}
             src={content.image.asset.url}
             alt={content.image.asset.altText ?? ''}
           />

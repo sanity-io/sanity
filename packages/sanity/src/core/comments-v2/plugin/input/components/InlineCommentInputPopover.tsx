@@ -1,5 +1,6 @@
 import {type CurrentUser} from '@sanity/types'
 import {BoundaryElementProvider, useClickOutsideEvent, usePortal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useRef} from 'react'
 import {Flex} from 'ui5'
 
@@ -10,7 +11,12 @@ import {
   type CommentInputProps,
 } from '../../../components/pte/comment-input/CommentInput'
 import {hasCommentMessageValue} from '../../../helpers'
-import {rootStack} from './InlineCommentInputPopover.css'
+
+const styles = stylex.create({
+  rootStack: {
+    width: 250,
+  },
+})
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom', 'top']
 
@@ -73,7 +79,12 @@ export function InlineCommentInputPopover(props: InlineCommentInputPopoverProps)
 
   const content = (
     <BoundaryElementProvider element={boundaryElement}>
-      <Flex className={rootStack} padding={2} ref={contentElementRef} flexDirection="column">
+      <Flex
+        className={stylex.props(styles.rootStack).className}
+        padding={2}
+        ref={contentElementRef}
+        flexDirection="column"
+      >
         <CommentInput
           currentUser={currentUser}
           focusLock

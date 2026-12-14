@@ -1,7 +1,17 @@
+import * as stylex from '@stylexjs/stylex'
 import {useIntentLink} from 'sanity/router'
 
 import {type ReferenceInputOptions} from '../../../core/form/studio/contexts/ReferenceInputOptions'
-import {link} from './EditReferenceLinkComponent.css'
+
+const styles = stylex.create({
+  link: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '0%',
+    textDecoration: 'none',
+    color: 'inherit',
+  },
+})
 
 export const EditReferenceLinkComponent: ReferenceInputOptions['EditReferenceLinkComponent'] = ({
   children,
@@ -17,7 +27,7 @@ export const EditReferenceLinkComponent: ReferenceInputOptions['EditReferenceLin
   })
 
   return (
-    <a className={link} href={href} target="_blank" rel="noopener noreferrer">
+    <a {...stylex.props(styles.link)} href={href} target="_blank" rel="noopener noreferrer">
       {children}
     </a>
   )

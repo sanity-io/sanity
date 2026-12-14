@@ -6,6 +6,7 @@ import {
   Button as SanityUIButton,
   useClickOutsideEvent,
 } from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {Text, Flex, Icon} from 'ui5'
 
@@ -22,7 +23,12 @@ import {
 import {hasCommentMessageValue} from '../../helpers'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentMessage} from '../../types'
-import {contentStack} from './CommentsFieldButton.css'
+
+const styles = stylex.create({
+  contentStack: {
+    width: 320,
+  },
+})
 
 interface CommentsFieldButtonProps {
   count: number
@@ -135,7 +141,12 @@ export function CommentsFieldButton(props: CommentsFieldButtonProps) {
     )
 
     const content = (
-      <Flex className={contentStack} padding={2} gap={4} flexDirection="column">
+      <Flex
+        className={stylex.props(styles.contentStack).className}
+        padding={2}
+        gap={4}
+        flexDirection="column"
+      >
         <CommentInput
           currentUser={currentUser}
           focusLock

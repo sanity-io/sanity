@@ -2,11 +2,12 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
 import {Box, Flex} from 'ui5'
 
+import {specificity} from '../../../../kit/specificity.stylex'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
@@ -26,13 +27,50 @@ import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {ReleasesList} from './ReleasesList'
-import {
-  globalPerspectiveMenu,
-  releasesMenuItemIcon,
-  releasesMenuVariantsLayout,
-} from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
+
+const styles = stylex.create({
+  /**
+   * Scrolls the release list once the menu is full. `Menu` is a `Box` whose `min-width` these win
+   * over; its own `overflow: auto` does the scrolling, with `stickyFilter` keeping the filter
+   * pinned (the menu's inner `Stack` is not reachable to turn it into a flex column).
+   *
+   * `--perspective-menu-viewport-inset` is the space kept on each side. Both widths subtract it
+   * twice so the menu fits a phone.
+   */
+  globalPerspectiveMenu: {
+    '--perspective-menu-viewport-inset': '12px',
+    'minWidth': {
+      default: null,
+      [specificity.outrank]:
+        'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    },
+    'maxWidth': {
+      default: null,
+      [specificity.outrank]:
+        'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    },
+  },
+  /**
+   * The variants beta's menu layout: the layer line runs through the centre of the 21px leading
+   * column of each row, and section labels start where release titles start.
+   */
+  variantsLayout: {
+    '--releases-indicator-left': '16px',
+    '--releases-label-indent': '33px',
+  },
+  /** Keeps the filter field in view while the menu scrolls. */
+  stickyFilter: {
+    position: 'sticky',
+    top: 0,
+    zIndex: 1,
+    backgroundColor: 'var(--card-bg-color)',
+  },
+  menuItemIcon: {
+    display: {default: null, [specificity.outrank]: 'inline'},
+  },
+})
 
 const OversizedButton = styled(Button)`
   ${oversizedButtonStyle}
@@ -87,7 +125,7 @@ function ReleasesMenuChip({
         <ReleaseAvatarIcon
           release={selectedPerspective}
           size="small"
-          className={releasesMenuItemIcon}
+          className={stylex.props(styles.menuItemIcon).className}
         />
       }
       text={displayTitle}
@@ -219,7 +257,10 @@ export function ReleasesMenu({
         ref={triggerRef}
         menu={
           <Menu
-            className={clsx(globalPerspectiveMenu, variantsEnabled && releasesMenuVariantsLayout)}
+            className={
+              stylex.props(styles.globalPerspectiveMenu, variantsEnabled && styles.variantsLayout)
+                .className
+            }
             data-testid="release-menu"
             ref={menuRef}
             padding={0}
@@ -228,6 +269,7 @@ export function ReleasesMenu({
             {/* With variants: 4px below the field, the rule, then the first section's 4px top
             padding, an 8px gap to the first row */}
             <Box
+              className={stylex.props(styles.stickyFilter).className}
               flexShrink={0}
               borderBottom={!variantsEnabled}
               padding={variantsEnabled ? undefined : 2}

@@ -1,9 +1,11 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {UserIcon} from '@sanity/icons/User'
 import {Badge, TextInput, VirtualList} from '@sanity/ui'
 import {
   // oxlint-disable-next-line no-restricted-imports
   MenuItem,
 } from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import deburr from 'lodash-es/deburr.js'
 import {type ChangeEvent, type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {Text, Container, Flex, Box} from 'ui5'
@@ -16,7 +18,19 @@ import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useMentionUser} from '../../../../context/mentionUser/useMentionUser'
 import {tasksLocaleNamespace} from '../../../../i18n'
 import {TasksUserAvatar} from '../../../TasksUserAvatar'
-import {mentionUserMenuItemText, styledMenu} from './AssigneeSelectionMenu.css'
+
+const styles = stylex.create({
+  styledMenu: {
+    width: 308,
+    borderRadius: 3,
+  },
+  mentionUserMenuItemText: {
+    '--sui-text-color': {
+      'default': null,
+      ':is([data-ui="MenuItem"]:not([data-disabled])[data-selected] *)': `light-dark(${primitives['--sanity-palette-white']}, ${primitives['--sanity-palette-black']})`,
+    },
+  },
+})
 
 type SelectItemHandler = (id: string) => void
 
@@ -34,7 +48,7 @@ function MentionUserMenuItem(props: {
         <Flex alignItems="center" gap={2} flexBasis="0%" flexGrow={1}>
           <TasksUserAvatar user={user.id ? user : undefined} size={1} />
           <Text
-            className={mentionUserMenuItemText}
+            className={stylex.props(styles.mentionUserMenuItemText).className}
             size={1}
             truncate={1}
             title={user.displayName}
@@ -184,7 +198,7 @@ export function AssigneeSelectionMenu(props: {
       button={menuButton}
       id="assign-user-menu"
       menu={
-        <Menu className={styledMenu}>
+        <Menu className={stylex.props(styles.styledMenu).className}>
           <MentionsMenu onSelect={onSelect} value={value} />
         </Menu>
       }

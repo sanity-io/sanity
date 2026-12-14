@@ -6,6 +6,7 @@ import {
   DialogProvider,
   PortalProvider,
 } from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {
   type ComponentType,
@@ -47,9 +48,64 @@ import {pickDocumentLayoutComponent} from '../../panes/document/document-layout/
 import {usePathSyncChannel} from '../hooks/usePathSyncChannel'
 import {type PathSyncChannel} from '../types/pathSyncChannel'
 import {findRelease} from '../utils/findRelease'
-import {readOnlyPane} from './DiffViewPane.css'
-import {missingVersion} from './EmptyDiffViewPane.css'
+import {emptyDiffViewPaneStyles} from './EmptyDiffViewPane.styles'
 import {Scroller} from './Scroller'
+
+/**
+ * A side of the comparison view is for reading. The form is read-only, which disables its
+ * controls but still draws them; here they go, so a side shows content only. Text stays
+ * selectable, references still open in a new tab, and collapsed items still open to be read.
+ *
+ * The rules reach into the form's own elements, which StyleX cannot select from a parent, so they
+ * stay plain CSS scoped to the pane's `data-read-only-pane` attribute.
+ */
+const READ_ONLY_PANE_CSS = `
+/* Disabled controls: array Add item and drag handles, item and field menus, the text toolbar */
+[data-read-only-pane] button[data-disabled="true"] {
+  display: none;
+}
+/* Portable Text's full-screen editor is still enabled when read-only */
+[data-read-only-pane] [data-testid="fullscreen-button-expand"] {
+  display: none;
+}
+/* The text area sets resize on its own [data-as] attribute, so this matches it too to win */
+[data-read-only-pane] textarea,
+[data-read-only-pane] textarea[data-as="textarea"] {
+  resize: none;
+}
+/* The field marks say which fields differ; the change bar beside a field would open a history
+   this view does not have */
+[data-read-only-pane] [data-testid="change-bar"] {
+  display: none;
+}
+/* What differs from the Reference: added text in green and removed text in red, whoever made the
+   change and whatever release it is in. User colours leave out green and red, so these never read
+   as a person. Light and dark tints are Sanity's green and red 100/700 and 900/200. The pane is a
+   Card, which carries the scheme in data-scheme. light-dark() is not used: a studio build
+   down-levels it into variables nothing defines, and the colours drop out. */
+[data-read-only-pane] ins {
+  background-color: #c5fce8;
+  color: #015133;
+}
+[data-read-only-pane] del {
+  background-color: #ffe7e5;
+  color: #8b2018;
+}
+[data-read-only-pane][data-scheme="dark"] ins {
+  background-color: #06231a;
+  color: #a9f9dc;
+}
+[data-read-only-pane][data-scheme="dark"] del {
+  background-color: #321615;
+  color: #ffdedc;
+}
+/* The inputs draw removed text at half opacity, which halves its contrast, worst in dark mode.
+   Here the red and the strikethrough already mark it, so it keeps full contrast. Tripled to win
+   over the inputs' own two-class rule. */
+[data-read-only-pane][data-read-only-pane][data-read-only-pane] del {
+  opacity: 1;
+}
+`
 
 const DiffViewPaneLayout = styled(Card)`
   position: relative;
@@ -122,7 +178,7 @@ export function DiffViewPane({
         >
           <BoundaryElementProvider element={boundaryElement}>
             <DiffViewPaneLayout
-              className={variantsEnabled ? readOnlyPane : undefined}
+              data-read-only-pane={variantsEnabled ? '' : undefined}
               ref={setBoundaryElement}
               style={{
                 '--grid-area': `${role}-document`,
@@ -164,6 +220,7 @@ export function DiffViewPane({
                 </PortalBoundaryProvider>
               </Scroller>
               <div data-testid="diffView-document-panel-portal" ref={setPortalElement} />
+              {variantsEnabled ? <style>{READ_ONLY_PANE_CSS}</style> : null}
             </DiffViewPaneLayout>
           </BoundaryElementProvider>
         </VirtualizerScrollInstanceProvider>
@@ -336,7 +393,7 @@ function pickVersion(
 function MissingVersion() {
   const {t} = useTranslation(structureLocaleNamespace)
   return (
-    <div className={missingVersion}>
+    <div {...stylex.props(emptyDiffViewPaneStyles.missingVersion)}>
       <Text muted size={1} data-testid="diff-view-missing-version">
         {t('compare-versions.missing-version')}
       </Text>

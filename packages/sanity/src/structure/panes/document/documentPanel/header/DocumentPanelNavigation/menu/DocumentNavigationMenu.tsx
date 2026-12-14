@@ -1,14 +1,64 @@
 import {Text, TextInput} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Box, Flex, Eyebrow} from 'ui5'
 
+import {specificity} from '../../../../../../../kit/specificity.stylex'
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../../../../ui-components/menuButton/useMenuOverflow'
-import {documentNavigationMenu, menuSectionLabel} from './DocumentNavigationMenu.css'
+
+const styles = stylex.create({
+  /**
+   * Caps the menu to the popover height. The list section scrolls on its own, and the menu
+   * scrolls when the popover is too short for both, with `stickyFilter` keeping the filter in
+   * view (the menu's inner `Stack` is not reachable to turn it into a flex column). The values
+   * win over `Box`'s `min-width`.
+   *
+   * `--perspective-menu-viewport-inset` is the space kept on each side, as in the navbar
+   * perspective menus. Both widths subtract it twice so the menu fits a phone.
+   *
+   * The minimum is the maximum, 360px, so the Variants, Releases and Scheduled drafts pill menus
+   * all open at one width, whatever their rows hold. Rows that are too long still end in an
+   * ellipsis.
+   */
+  documentNavigationMenu: {
+    '--perspective-menu-viewport-inset': '12px',
+    'minWidth': {
+      default: null,
+      [specificity.outrank]:
+        'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    },
+    'maxWidth': {
+      default: null,
+      [specificity.outrank]:
+        'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    },
+    'flexGrow': {default: null, [specificity.outrank]: 1},
+    'flexShrink': {default: null, [specificity.outrank]: 1},
+    'flexBasis': {default: null, [specificity.outrank]: '0%'},
+    'minHeight': {default: null, [specificity.outrank]: 0},
+    'maxHeight': {default: null, [specificity.outrank]: '100%'},
+  },
+  /** Keeps the filter field in view while the menu scrolls. */
+  stickyFilter: {
+    position: 'sticky',
+    top: 0,
+    zIndex: 1,
+    backgroundColor: 'var(--card-bg-color)',
+  },
+  /**
+   * A section's label starts where its rows' text does, past the icon slot every row of these
+   * menus reserves: 33px from the row's edge (the menu item's padding, icon slot and gap), so 41px
+   * from the menu's. The browser test checks that the label and the row text line up.
+   */
+  menuSectionLabel: {
+    paddingLeft: {default: null, [specificity.outrank]: 33},
+  },
+})
 
 /** @internal */
 export interface DocumentNavigationMenuSection {
@@ -39,7 +89,7 @@ function MenuSection(props: {children?: ReactNode; label: string; testId: string
     <Flex borderTop data-testid={testId} flexDirection="column" gap={1} paddingTop={1}>
       <Flex
         alignItems="center"
-        className={menuSectionLabel}
+        className={stylex.props(styles.menuSectionLabel).className}
         gap={2}
         paddingBottom={2}
         paddingRight={3}
@@ -85,8 +135,12 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
       onClose={handleClose}
       onOpen={scrollListToSelection}
       menu={
-        <Menu className={documentNavigationMenu} data-testid={testId} padding={1}>
-          <Box flexShrink={0} padding={1}>
+        <Menu
+          className={stylex.props(styles.documentNavigationMenu).className}
+          data-testid={testId}
+          padding={1}
+        >
+          <Box className={stylex.props(styles.stickyFilter).className} flexShrink={0} padding={1}>
             <TextInput
               aria-label={filterPlaceholder}
               fontSize={1}

@@ -1,5 +1,6 @@
 import {Card, ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {describe, expect, it} from 'vitest'
 import {cleanup, render} from 'vitest-browser-react'
@@ -8,7 +9,7 @@ import {page, server} from 'vitest/browser'
 import {testHelpers} from '../../../../../test/browser/testHelpers'
 import {CommandList} from '../../../../core/components/commandList/CommandList'
 import {Pane} from '../Pane'
-import {paneCommandList} from '../PaneCommandList.css'
+import {paneCommandListStyles} from '../PaneCommandList.styles'
 import {PaneContent} from '../PaneContent'
 import {PaneHeader} from '../PaneHeader'
 import {PaneLayout} from '../PaneLayout'
@@ -47,7 +48,7 @@ function Harness({items}: {items: number}) {
                 activeItemDataAttr="data-hovered"
                 ariaLabel="List"
                 canReceiveFocus
-                className={paneCommandList}
+                className={stylex.props(paneCommandListStyles.paneCommandList).className}
                 itemHeight={51}
                 items={Array.from({length: items}, (_, index) => index)}
                 onlyShowSelectionWhenActive

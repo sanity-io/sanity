@@ -3,6 +3,7 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {SearchIcon} from '@sanity/icons/Search'
 import {UsersIcon} from '@sanity/icons/Users'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {RouterProvider} from 'sanity/router'
 import {Flex, Grid} from 'ui5'
@@ -15,7 +16,7 @@ import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../ui-components/button/Button'
 import {type Tool} from '../../../config/types'
 import {createRouter} from '../../router/router'
-import {navbar, navGrid, navTools} from './StudioNavbar.css'
+import {navbarStyles} from './StudioNavbar.styles'
 import {ToolCollapseMenu} from './tools/ToolCollapseMenu'
 
 function NoopTool() {
@@ -66,8 +67,12 @@ function NavbarFrame(props: {tools?: Tool[]; width: number}) {
   return (
     <TestWrapper schemaTypes={[]}>
       <RouterProvider router={router} state={{tool: 'structure'}} onNavigate={noop}>
-        <div className={navbar} style={{width}}>
-          <Grid className={navGrid} data-testid="nav-grid" gap={1}>
+        <div className={stylex.props(navbarStyles.navbar).className} style={{width}}>
+          <Grid
+            className={stylex.props(navbarStyles.navGrid).className}
+            data-testid="nav-grid"
+            gap={1}
+          >
             <Flex alignItems="center" data-testid="nav-left" gap={2} justifyContent="flex-start">
               <Button
                 iconRight={ChevronDownIcon}
@@ -78,7 +83,11 @@ function NavbarFrame(props: {tools?: Tool[]; width: number}) {
               <Button icon={AddIcon} mode="bleed" tooltipProps={null} />
               <Button icon={SearchIcon} mode="bleed" tooltipProps={null} />
             </Flex>
-            <Flex alignItems="center" className={navTools} justifyContent="center">
+            <Flex
+              alignItems="center"
+              className={stylex.props(navbarStyles.navTools).className}
+              justifyContent="center"
+            >
               <ToolCollapseMenu activeToolName="structure" tools={tools} />
             </Flex>
             <Flex alignItems="center" data-testid="nav-right" gap={1} justifyContent="flex-end">

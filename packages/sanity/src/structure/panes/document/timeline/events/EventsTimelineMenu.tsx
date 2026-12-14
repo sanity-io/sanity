@@ -1,6 +1,7 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type Placement, PortalProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
@@ -21,7 +22,12 @@ import {TIMELINE_MENU_PORTAL} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
 import {TimelineError} from '../TimelineError'
 import {EventsTimeline} from './EventsTimeline'
-import {root} from './EventsTimelineMenu.css'
+
+const styles = stylex.create({
+  root: {
+    overflow: 'clip',
+  },
+})
 
 interface TimelineMenuProps {
   event: DocumentGroupEvent | null
@@ -182,7 +188,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
   return (
     <PortalProvider __unstable_elements={portalElements}>
       <Popover
-        className={root}
+        className={stylex.props(styles.root).className}
         data-testid="timeline-menu"
         constrainSize
         content={open && content}

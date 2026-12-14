@@ -1,4 +1,5 @@
 import {Card, useGlobalKeyDown, useLayer} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, type ReactNode, useCallback, useEffect, useState} from 'react'
@@ -6,7 +7,18 @@ import FocusLock from 'react-focus-lock'
 import {Flex} from 'ui5'
 
 import {POPOVER_INPUT_PADDING, POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
-import {hiddenOverlay} from './FilterPopoverWrapper.css'
+
+const styles = stylex.create({
+  hiddenOverlay: {
+    background: 'transparent',
+    height: '100%',
+    left: 0,
+    position: 'fixed',
+    top: 0,
+    width: '100%',
+    zIndex: -1,
+  },
+})
 
 interface FilterPopoverWrapperProps {
   anchorElement?: HTMLElement | null
@@ -20,7 +32,7 @@ const MAX_HEIGHT = 500 // px
 
 function HiddenOverlay(props: ComponentProps<'div'>) {
   const {className, ...rest} = props
-  return <div {...rest} className={clsx(hiddenOverlay, className)} />
+  return <div {...rest} className={clsx(stylex.props(styles.hiddenOverlay).className, className)} />
 }
 
 export function FilterPopoverWrapper({

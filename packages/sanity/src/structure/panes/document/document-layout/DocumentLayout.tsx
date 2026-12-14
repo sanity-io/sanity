@@ -1,4 +1,5 @@
 import {DialogProvider, type DialogProviderProps, useElementSize} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
@@ -19,6 +20,7 @@ import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldAct
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
 import {useDocumentIdStack} from '../../../../core/hooks/useDocumentIdStack'
 import {useGlobalCopyPasteElementHandler} from '../../../../core/hooks/useGlobalCopyPasteElementHandler'
+import {specificity} from '../../../../kit/specificity.stylex'
 import {Pane} from '../../../components/pane/Pane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
@@ -38,9 +40,20 @@ import {DocumentActionShortcuts} from '../keyboardShortcuts/DocumentActionShortc
 import {getMenuItems} from '../menuItems'
 import {useCompareVersionsDocuments} from '../useCompareVersionsDocuments'
 import {useDocumentPane} from '../useDocumentPane'
-import {changeConnectorRoot} from './DocumentLayout.css'
 import {DocumentLayoutError} from './DocumentLayoutError'
 import {DocumentLayoutFooter} from './DocumentLayoutFooter'
+
+const styles = stylex.create({
+  changeConnectorRoot: {
+    flexGrow: {default: null, [specificity.outrank]: 1},
+    flexShrink: {default: null, [specificity.outrank]: 1},
+    flexBasis: {default: null, [specificity.outrank]: '0%'},
+    display: {default: null, [specificity.outrank]: 'flex'},
+    flexDirection: {default: null, [specificity.outrank]: 'column'},
+    minHeight: {default: null, [specificity.outrank]: 0},
+    minWidth: {default: null, [specificity.outrank]: 0},
+  },
+})
 
 const EMPTY_ARRAY: [] = []
 
@@ -55,7 +68,12 @@ const DIALOG_PROVIDER_POSITION: DialogProviderProps['position'] = [
 function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorRoot>) {
   const {className, ...restProps} = props
 
-  return <ChangeConnectorRoot {...restProps} className={clsx(changeConnectorRoot, className)} />
+  return (
+    <ChangeConnectorRoot
+      {...restProps}
+      className={clsx(stylex.props(styles.changeConnectorRoot).className, className)}
+    />
+  )
 }
 
 export function DocumentLayout() {

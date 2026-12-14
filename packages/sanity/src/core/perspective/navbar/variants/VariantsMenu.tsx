@@ -4,11 +4,13 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {TextInput} from '@sanity/ui'
 // oxlint-disable-next-line no-restricted-imports -- audience rows lay out their own content, which the ui-components MenuItem does not take
 import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
 import {Text, Flex, Box, Icon} from 'ui5'
 
+import {specificity} from '../../../../kit/specificity.stylex'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
@@ -46,7 +48,46 @@ import {
 } from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {AudienceMenuItemContent} from './AudienceMenuItemContent'
-import {variantMenuItemRow, variantsMenu} from './VariantsMenu.css'
+
+const styles = stylex.create({
+  /**
+   * Caps the menu to the popover height. The list section scrolls on its own; when the popover
+   * is too short for both, the menu scrolls with `stickyFilter` keeping the filter in view (the
+   * menu's inner `Stack` is not reachable to turn it into a flex column).
+   *
+   * `--perspective-menu-viewport-inset` is the space kept on each side. Both widths subtract it
+   * twice so the menu fits a phone.
+   */
+  variantsMenu: {
+    '--perspective-menu-viewport-inset': '12px',
+    'minWidth': {
+      default: null,
+      [specificity.outrank]:
+        'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    },
+    'maxWidth': {
+      default: null,
+      [specificity.outrank]:
+        'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    },
+    'flexGrow': {default: null, [specificity.outrank]: 1},
+    'flexShrink': {default: null, [specificity.outrank]: 1},
+    'flexBasis': {default: null, [specificity.outrank]: '0%'},
+    'minHeight': {default: null, [specificity.outrank]: 0},
+    'maxHeight': {default: null, [specificity.outrank]: '100%'},
+  },
+  /** Keeps the filter field in view while the menu scrolls. */
+  stickyFilter: {
+    position: 'sticky',
+    top: 0,
+    zIndex: 1,
+    backgroundColor: 'var(--card-bg-color)',
+  },
+  /** Positions a variant's detail link over its menu item. */
+  variantMenuItemRow: {
+    position: 'relative',
+  },
+})
 
 function VariantMenuItem(props: {
   isSelected: boolean
@@ -94,7 +135,7 @@ function VariantMenuItem(props: {
   )
 
   return (
-    <div className={variantMenuItemRow} data-detail-link-row="">
+    <div {...stylex.props(styles.variantMenuItemRow)} data-detail-link-row="">
       {mismatchMessage ? (
         <Tooltip
           content={
@@ -256,7 +297,7 @@ export function VariantsMenu({
         ref={triggerRef}
         menu={
           <Menu
-            className={variantsMenu}
+            className={stylex.props(styles.variantsMenu).className}
             data-testid={
               typeKey === DEFAULT_VARIANT_TYPE_KEY
                 ? 'variants-nav-menu'
@@ -267,7 +308,13 @@ export function VariantsMenu({
             style={menuStyle}
           >
             {/* 4px below the field plus the list's 4px top padding: an 8px gap to the first row */}
-            <Box flexShrink={0} paddingX={2} paddingTop={2} paddingBottom={1}>
+            <Box
+              className={stylex.props(styles.stickyFilter).className}
+              flexShrink={0}
+              paddingX={2}
+              paddingTop={2}
+              paddingBottom={1}
+            >
               <TextInput
                 aria-label={t('navbar.variant.filter-placeholder')}
                 fontSize={1}

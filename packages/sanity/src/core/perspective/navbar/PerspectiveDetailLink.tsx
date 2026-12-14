@@ -2,6 +2,7 @@ import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {type DefinedTelemetryLog} from '@sanity/telemetry'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useTheme_v2} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -14,8 +15,88 @@ import {
 import {type IntentParameters, useIntentLink} from 'sanity/router'
 import {Box, Flex, IconButton, type PaddingProps} from 'ui5'
 
+import {specificity} from '../../../kit/specificity.stylex'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
-import {detailLink, detailLinkContainer, detailLinkSpace} from './PerspectiveDetailLink.css'
+
+/**
+ * The link shows on the active row only: the row whose menu item the menu marks `data-selected`
+ * (under the pointer or with keyboard focus), or whose link is hovered (hovering the link ends the
+ * item's own hover, since the link lies outside it) or has keyboard focus.
+ */
+const ROW_ITEM_SELECTED = ':is([data-detail-link-row]:has([data-ui="MenuItem"][data-selected]) *)'
+
+const styles = stylex.create({
+  /**
+   * Lays the link over the end of its row's menu item, which reserves that space with
+   * `renderWithDetailLinkSpace`. The caller's padding mirrors the menu item's own, so the link
+   * covers the reserved space.
+   *
+   * Devices without hover always show it: an invisible link would still take taps.
+   */
+  detailLinkContainer: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    pointerEvents: 'none',
+    opacity: {
+      'default': 0,
+      [ROW_ITEM_SELECTED]: 1,
+      ':has(:hover)': 1,
+      ':has(:focus-visible)': 1,
+      '@media (hover: none)': 1,
+    },
+  },
+  /**
+   * Only the link takes the pointer, so the container's padding still belongs to the menu item.
+   *
+   * A ui5 tertiary button paints `--backdrop` at rest, which only a ui5 surface defines. These
+   * menus are `@sanity/ui` v4, so the variable resolves to an unrelated colour further up the
+   * page. Instead the button draws its own box from its text colour: a 1px border and a faint
+   * fill, so it reads as a separate button on the row rather than part of the row's own click
+   * target. Both mix `currentColor`, so the box follows the arrow onto every row state (hovered,
+   * selected) in light and dark mode, and ui5's hover still blends its grey into the fill.
+   *
+   * While the menu marks the row's item selected, the arrow takes the item's text colour,
+   * `--detail-link-selected-fg`, at rest and on hover: ui5's hover would otherwise mix its own
+   * foreground back in. A `@sanity/ui` menu marks its active item selected (the one under the
+   * pointer or keyboard focus), not only the selected perspective, so this follows the attribute.
+   */
+  detailLink: {
+    '--background-color': {
+      default: null,
+      [specificity.outrank]: 'color-mix(in srgb, currentColor 8%, transparent)',
+    },
+    '--border-color': {
+      default: null,
+      [specificity.outrank]: 'color-mix(in srgb, currentColor 30%, transparent)',
+    },
+    'pointerEvents': {default: null, [specificity.outrank]: 'auto'},
+    '--foreground-color': {
+      default: null,
+      [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
+    },
+    'color': {
+      default: null,
+      [ROW_ITEM_SELECTED]: {'default': null, ':hover': 'var(--detail-link-selected-fg)'},
+    },
+    // The default focus ring is the accent colour, the colour of the selected row's fill, so it
+    // vanishes there. The row's text colour stays at 3:1 or more against that fill.
+    'outlineColor': {
+      default: null,
+      [ROW_ITEM_SELECTED]: {'default': null, ':focus-visible': 'var(--detail-link-selected-fg)'},
+    },
+  },
+  /**
+   * Reserves the link's width only; the container places the link vertically. 25px is a ui5
+   * `IconButton` at regular density (a 17px icon box and 4px padding on each side);
+   * `PerspectiveDetailLink.browser.test.tsx` checks the two stay equal.
+   */
+  detailLinkSpace: {
+    width: 25,
+    height: 0,
+  },
+})
 
 /**
  * The arrow is the icon for opening content in another view; tertiary is the quiet level for a
@@ -149,13 +230,18 @@ export function PerspectiveDetailLink(
 
   return (
     // Centred on the row, like the menu item's own right icon
-    <Flex alignItems="center" className={detailLinkContainer} style={style} {...paddingProps}>
+    <Flex
+      alignItems="center"
+      className={stylex.props(styles.detailLinkContainer).className}
+      style={style}
+      {...paddingProps}
+    >
       <Tooltip portal content={tooltip} placement="bottom">
         <IconButton
           {...LINK_BUTTON_PROPS}
           aria-label={ariaLabel}
           as="a"
-          className={detailLink}
+          className={stylex.props(styles.detailLink).className}
           data-testid={testId}
           href={href}
           onClick={onClick}
@@ -190,7 +276,11 @@ export function renderWithDetailLinkSpace(menuItemContent: ReactNode) {
       <Box flexBasis="0%" flexGrow={1} minWidth="0">
         {menuItemContent}
       </Box>
-      <Box className={detailLinkSpace} data-testid="perspective-detail-link-space" flexShrink={0} />
+      <Box
+        className={stylex.props(styles.detailLinkSpace).className}
+        data-testid="perspective-detail-link-space"
+        flexShrink={0}
+      />
     </Flex>
   )
 }

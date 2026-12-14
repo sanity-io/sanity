@@ -2,6 +2,7 @@ import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {Card, Container, useClickOutsideEvent} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Heading, Text, Flex, Box, Icon} from 'ui5'
@@ -15,7 +16,15 @@ import {Popover} from '../../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
 import {Banner} from './Banner'
-import {image} from './CanvasLinkedBanner.css'
+
+const styles = stylex.create({
+  image: {
+    objectFit: 'cover',
+    width: '100%',
+    height: 180,
+    display: 'flex',
+  },
+})
 
 const CANVAS_IMAGE_URL =
   'https://cdn.sanity.io/images/pyrmmpch/production/b47224e2f3a7d1747e43b9da1ac31739250e628b-632x376.png'
@@ -44,7 +53,7 @@ const CanvasPopoverContent = ({
   return (
     <Card radius={3} overflow={'hidden'} ref={ref}>
       <Container width={0}>
-        <img className={image} src={CANVAS_IMAGE_URL} alt={'Canvas'} />
+        <img {...stylex.props(styles.image)} src={CANVAS_IMAGE_URL} alt={'Canvas'} />
         <Flex paddingX={4} paddingBottom={4} paddingTop={3} flexDirection={'column'}>
           <Flex paddingY={1} gap={2}>
             <Text size={1} weight="semibold" as="div" trim={true}>

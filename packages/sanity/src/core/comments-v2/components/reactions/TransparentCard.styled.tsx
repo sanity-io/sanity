@@ -1,8 +1,14 @@
 import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
 
-import {transparentCard} from './TransparentCard.css'
+const styles = stylex.create({
+  // Card sets background-color on itself
+  transparentCard: {
+    backgroundColor: 'transparent',
+  },
+})
 
 /**
  * Returns a `<Card>` without a background.
@@ -13,5 +19,7 @@ import {transparentCard} from './TransparentCard.css'
 export function TransparentCard(props: ComponentProps<typeof Card>) {
   const {className, ...rest} = props
 
-  return <Card {...rest} className={clsx(transparentCard, className)} />
+  return (
+    <Card {...rest} className={clsx(stylex.props(styles.transparentCard).className, className)} />
+  )
 }

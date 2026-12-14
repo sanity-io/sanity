@@ -14,6 +14,7 @@ import {
   // oxlint-disable-next-line no-restricted-imports -- the `VersionModeHeader` component needs more control over how the `MenuItem` component is rendered
   MenuItem,
 } from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
 import {type ComponentType, useMemo} from 'react'
@@ -47,7 +48,23 @@ import {useDiffViewRouter} from '../../hooks/useDiffViewRouter'
 import {useDiffViewState} from '../../hooks/useDiffViewState'
 import {findRelease} from '../../utils/findRelease'
 import {DocumentGroupPickerMenu} from './DocumentGroupPickerMenu'
-import {versionModeHeaderLayout, versionModeHeaderLayoutSection} from './VersionModeHeader.css'
+
+const styles = stylex.create({
+  versionModeHeaderLayout: {
+    display: 'grid',
+    gridArea: 'header',
+    gridTemplateColumns: '1fr min-content 1fr',
+    borderBlockEndWidth: 1,
+    borderBlockEndStyle: 'solid',
+    borderBlockEndColor: 'var(--card-border-color)',
+  },
+  versionModeHeaderLayoutSection: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    overflow: 'hidden',
+  },
+})
 
 /**
  * The header component that is rendered when diff view is being used to compare versions of a
@@ -154,8 +171,8 @@ export const VersionModeHeader: ComponentType<
   if (!variantsEnabled) {
     // Without Variants, the header is main's: no side labels, and the swap icon between the sides
     return (
-      <header className={versionModeHeaderLayout}>
-        <div className={versionModeHeaderLayoutSection}>
+      <header {...stylex.props(styles.versionModeHeaderLayout)}>
+        <div {...stylex.props(styles.versionModeHeaderLayoutSection)}>
           <Box padding={4}>
             <Text as="h1" size={1} muted trim={true}>
               {t('compare-versions.title')}
@@ -166,7 +183,7 @@ export const VersionModeHeader: ComponentType<
         <Flex alignItems="center" paddingX={3}>
           <Icon size={1} icon={TransferIcon} style={{margin: '-0.375rem'}} />
         </Flex>
-        <div className={versionModeHeaderLayoutSection}>
+        <div {...stylex.props(styles.versionModeHeaderLayoutSection)}>
           {typeof documents?.next !== 'undefined' &&
             (hasDocumentGroupInventory ? (
               <DocumentGroupPickerMenu
@@ -184,8 +201,8 @@ export const VersionModeHeader: ComponentType<
   }
 
   return (
-    <header className={versionModeHeaderLayout}>
-      <div className={versionModeHeaderLayoutSection}>
+    <header {...stylex.props(styles.versionModeHeaderLayout)}>
+      <div {...stylex.props(styles.versionModeHeaderLayoutSection)}>
         <Box padding={4}>
           <Text as="h1" size={1} muted trim={true}>
             {t('compare-versions.comparison-view.title')}
@@ -203,7 +220,7 @@ export const VersionModeHeader: ComponentType<
             not as a swap (the menu item keeps its compare icon) */}
         <Icon size={1} icon={ArrowRightIcon} style={{margin: '-0.375rem'}} />
       </Flex>
-      <div className={versionModeHeaderLayoutSection}>
+      <div {...stylex.props(styles.versionModeHeaderLayoutSection)}>
         <Flex alignItems="center" gap={2} style={{minWidth: 0}}>
           <Text size={1} muted data-testid="diff-view-side-label-next">
             {t('compare-versions.side.compared')}

@@ -3,6 +3,7 @@ import {
   Button as UIButton,
   Card,
 } from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {isThisISOWeek} from 'date-fns/isThisISOWeek'
 import {isToday} from 'date-fns/isToday'
 import {useMemo} from 'react'
@@ -13,8 +14,19 @@ import {useDateTimeFormat, type UseDateTimeFormatOptions} from '../../../hooks/u
 import {type TaskDocument} from '../../types'
 import {TasksUserAvatar} from '../TasksUserAvatar'
 import {DocumentPreview} from './DocumentPreview'
-import {taskDetailsRoot, titleButton} from './TasksListItem.css'
 import {TasksStatus} from './TasksStatus'
+
+const styles = stylex.create({
+  // Button only sets `width` when `width="fill"` is passed, which TitleButton does not.
+  titleButton: {
+    width: '100%',
+    maxWidth: '100%',
+  },
+  taskDetailsRoot: {
+    /* Checkbox width is 17px and first row gap is 12px. */
+    marginLeft: 29,
+  },
+})
 
 interface TasksListItemProps extends Pick<
   TaskDocument,
@@ -96,7 +108,12 @@ export function TasksListItem(props: TasksListItemProps) {
         </Box>
 
         <Flex flexBasis="0%" flexGrow={1}>
-          <UIButton className={titleButton} onClick={onSelect} mode="bleed" padding={2}>
+          <UIButton
+            className={stylex.props(styles.titleButton).className}
+            onClick={onSelect}
+            mode="bleed"
+            padding={2}
+          >
             <Text size={1} truncate={1} weight="semibold" as="div" trim={true}>
               {title || 'Untitled'}
             </Text>
@@ -107,7 +124,12 @@ export function TasksListItem(props: TasksListItemProps) {
       </Flex>
 
       {(dueBy || targetDocument) && (
-        <Flex className={taskDetailsRoot} alignItems="center" gap={2} paddingX={0}>
+        <Flex
+          className={stylex.props(styles.taskDetailsRoot).className}
+          alignItems="center"
+          gap={2}
+          paddingX={0}
+        >
           {dueBy && <TaskDueDate dueBy={dueBy} />}
 
           {targetDocument && (
