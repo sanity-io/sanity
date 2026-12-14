@@ -1,4 +1,5 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
+import {ResetIcon} from '@sanity/icons/Reset'
 import {Text} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {type SystemVariant, useListFormat, usePerspective} from 'sanity'
@@ -21,9 +22,11 @@ import {VariantMark} from '../../../../../../../core/variants/components/Variant
 import {useAllVariants} from '../../../../../../../core/variants/store/useAllVariants'
 import {
   filterVariantsForSearch,
+  getVariantId,
   getVariantTitle,
   isDefaultVariant,
 } from '../../../../../../../core/variants/tool/util'
+import {parseVariantStickyParam} from '../../../../../../../core/variants/util/variantSelection'
 import {
   DEFAULT_VARIANT_TYPE_KEY,
   getVariantType,
@@ -33,6 +36,7 @@ import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
 import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'
 import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
+import {usePaneVariant} from '../../../../usePaneVariant'
 import {DropdownButton} from '../DropdownButton'
 import {DocumentNavigationMenu} from '../menu/DocumentNavigationMenu'
 import {menuDivider, versionCount} from './DocumentVariantsMenu.css'
@@ -124,7 +128,9 @@ function withoutOtherAgentBundles(
 /**
  * Picks the variant of the default type the studio is working in. Lists Default, the variants the
  * document has versions in, with a count of those versions, and the other variants. Picking one
- * changes the global variant selection, and closes the scheduled draft open in this pane.
+ * shows it in this pane only (the navbar picks the variant for every pane), and closes the
+ * scheduled draft open in this pane. The mark says which: an outline while the pane follows the
+ * navbar, filled while it shows a variant of its own, with "Follow the navbar" to go back.
  *
  * @internal
  */
@@ -147,6 +153,7 @@ export function DocumentVariantsMenu(
   const {selectedPerspectiveName} = usePerspective()
   const selectedVariant = useSelectedVariant(DEFAULT_VARIANT_TYPE_KEY)
   const {setVariant} = usePerspectiveNavigator()
+  const {local, globalVariant, follow} = usePaneVariant()
   const [filterQuery, setFilterQuery] = useState('')
   const groupId = getPublishedId(documentId)
 
@@ -249,9 +256,33 @@ export function DocumentVariantsMenu(
     [setVariant],
   )
 
+  const handleFollow = useCallback(() => {
+    follow()
+    setFilterQuery('')
+  }, [follow])
+
   if (typeVariants.length === 0) {
     return null
   }
+
+  // The variant the navbar picked, which the pane shows again once it follows
+  const navbarVariantName = parseVariantStickyParam(globalVariant).find(
+    (selection) => selection.type === DEFAULT_VARIANT_TYPE_KEY,
+  )?.name
+  const navbarVariant = navbarVariantName
+    ? typeVariants.find((variant) => getVariantId(variant._id) === navbarVariantName)
+    : undefined
+  const followItem = local ? (
+    <MenuItem
+      data-testid="document-variant-follow-navbar"
+      icon={ResetIcon}
+      onClick={handleFollow}
+      __unstable_subtitle={t('document-panel-navigation.variants.follow-navbar-subtitle', {
+        variant: navbarVariant ? getVariantTitle(navbarVariant) : defaultLabel,
+      })}
+      text={t('document-panel-navigation.variants.follow-navbar')}
+    />
+  ) : null
 
   const isDefaultSelected = !selectedVariant
   const renderVariantItem = (variant: SystemVariant) => {
@@ -273,8 +304,12 @@ export function DocumentVariantsMenu(
         testId="document-variants-menu"
         button={
           <DropdownButton
+            aria-description={
+              local ? t('document-panel-navigation.variants.local-description') : undefined
+            }
+            data-local={local ? '' : undefined}
             data-testid="document-variants-menu-button"
-            icon={<VariantMark size="inline" />}
+            icon={<VariantMark fill={local ? 'filled' : 'outline'} size="inline" />}
             onClear={selectedVariant ? handleSelectDefault : undefined}
             tone="suggest"
             text={
@@ -290,27 +325,32 @@ export function DocumentVariantsMenu(
         filterQuery={filterQuery}
         onFilterChange={setFilterQuery}
         leadingItems={
-          showDefault ? (
-            <MenuItem
-              aria-checked={isDefaultSelected}
-              data-testid="document-variant-default"
-              icon={
-                <VariantMark
-                  fill={defaultBundleTitles.length > 0 ? 'filled' : 'outline'}
-                  size="row"
+          followItem || showDefault ? (
+            <>
+              {followItem}
+              {showDefault ? (
+                <MenuItem
+                  aria-checked={isDefaultSelected}
+                  data-testid="document-variant-default"
+                  icon={
+                    <VariantMark
+                      fill={defaultBundleTitles.length > 0 ? 'filled' : 'outline'}
+                      size="row"
+                    />
+                  }
+                  iconRight={
+                    defaultBundleTitles.length > 0 ? (
+                      <VersionCount bundleTitles={defaultBundleTitles} />
+                    ) : undefined
+                  }
+                  onClick={handleSelectDefault}
+                  pressed={isDefaultSelected}
+                  role="menuitemradio"
+                  selected={isDefaultSelected}
+                  text={defaultLabel}
                 />
-              }
-              iconRight={
-                defaultBundleTitles.length > 0 ? (
-                  <VersionCount bundleTitles={defaultBundleTitles} />
-                ) : undefined
-              }
-              onClick={handleSelectDefault}
-              pressed={isDefaultSelected}
-              role="menuitemradio"
-              selected={isDefaultSelected}
-              text={defaultLabel}
-            />
+              ) : null}
+            </>
           ) : null
         }
         sections={[
