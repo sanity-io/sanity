@@ -17,6 +17,7 @@ import {CopyPasteProvider} from '../../../core/studio/copyPaste/CopyPasteProvide
 import {useWorkspace} from '../../../core/studio/workspace'
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
+import {DocumentTitle} from '../../components/structureTool/StructureTitle'
 import {DiffViewDocumentLayout} from '../../diffView/plugin/DiffViewDocumentLayout'
 import {structureLocaleNamespace} from '../../i18n'
 import {type DocumentPaneNode} from '../../types'
@@ -170,6 +171,7 @@ function DocumentPaneInner(props: DocumentPaneProviderProps) {
       key={`${documentType}-${options.id}-${selectedPerspectiveName || ''}${variantTargetKey}`}
       {...providerProps}
     >
+      <DocumentTitle />
       {/* NOTE: this is a temporary location for this provider until we */}
       {/* stabilize the reference input options formally in the form builder */}
       <ReferenceInputOptionsProvider
