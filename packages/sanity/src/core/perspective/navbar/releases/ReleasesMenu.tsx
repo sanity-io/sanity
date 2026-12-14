@@ -431,8 +431,7 @@ export function ReleasesMenu({
                         value={variantTitle ?? t('navbar.variant.default')}
                       />
                       <ViewVariantDefinitionsMenuItem
-                        icon={null}
-                        iconRight={ArrowTopRightIcon}
+                        icon={ArrowTopRightIcon}
                         text={t('navbar.variant.menu.view-all-variant-definitions')}
                       />
                       <NewVariantDefinitionMenuItem onCreate={handleCreateVariantDefinition} />
@@ -454,13 +453,11 @@ export function ReleasesMenu({
                           value={selectedReleaseTitle ?? t('release.navbar.no-release')}
                         />
                         <ViewContentReleasesMenuItem
-                          icon={null}
-                          iconRight={ArrowTopRightIcon}
+                          icon={ArrowTopRightIcon}
                           text={t('release.menu.view-all-releases')}
                         />
                         <ScheduledDraftsMenuItem
-                          icon={null}
-                          iconRight={ArrowTopRightIcon}
+                          icon={ArrowTopRightIcon}
                           text={t('release.menu.view-all-scheduled-drafts')}
                         />
                         <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
