@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {StrictMode, useEffect, useState} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -65,15 +65,19 @@ describe('Dialog', () => {
     expect(dialog.open).toBe(true)
   })
 
-  it('keeps a nested dialog above its parent when both open in the same commit', async () => {
-    await renderDialog(
+  it.each([
+    ['', false],
+    [' under strict mode', true],
+  ])('keeps a nested dialog above its parent when both mount together%s', async (_, strict) => {
+    const dialogs = (
       <Dialog header="Outer" id="outer" onClose={() => undefined} width={2}>
         <input aria-label="Outer field" />
         <Dialog header="Inner" id="inner" onClose={() => undefined} width={0}>
           <input aria-label="Inner field" />
         </Dialog>
-      </Dialog>,
+      </Dialog>
     )
+    await renderDialog(strict ? <StrictMode>{dialogs}</StrictMode> : dialogs)
 
     await expect.element(page.getByLabelText('Inner field')).toHaveFocus()
     const inner = document.getElementById('inner')!

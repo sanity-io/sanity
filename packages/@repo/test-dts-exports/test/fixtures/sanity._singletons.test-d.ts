@@ -39,8 +39,6 @@ import type {
   ConfigErrorValue,
   CopyPasteContext,
   CreateVariantInfoTooltipContext,
-  DialogOpenContext,
-  DialogOpenStore,
   DialogStackContext,
   DialogStackContextValue,
   DialogStackEntry,
@@ -284,12 +282,6 @@ describe('sanity/_singletons', () => {
   })
   test('CreateVariantInfoTooltipContext', () => {
     expectTypeOf<typeof CreateVariantInfoTooltipContext>().not.toBeNever()
-  })
-  test('DialogOpenContext', () => {
-    expectTypeOf<typeof DialogOpenContext>().not.toBeNever()
-  })
-  test('DialogOpenStore', () => {
-    expectTypeOf<DialogOpenStore>().toBeObject()
   })
   test('DialogStackContext', () => {
     expectTypeOf<typeof DialogStackContext>().not.toBeNever()

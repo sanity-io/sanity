@@ -13,13 +13,10 @@ import {
   useId,
   useMemo,
   useRef,
-  use,
   useState,
-  useSyncExternalStore,
 } from 'react'
 import {createPortal} from 'react-dom'
 import {useTranslation} from 'react-i18next'
-import {DialogOpenContext, type DialogOpenStore} from 'sanity/_singletons'
 import {Box, type BoxProps, Dialog as UIDialog, Flex, IconButton, Text} from 'ui5'
 
 import {PortalBoundaryProvider} from '../../core/components/portalBoundary/PortalBoundaryProvider'
@@ -130,25 +127,9 @@ function isOutsideDialog(event: PointerEvent<HTMLDialogElement>): boolean {
   )
 }
 
-const subscribeNever = () => () => undefined
-const alwaysOpen = () => true
-
-function createDialogOpenStore(): DialogOpenStore & {open: () => void} {
-  let opened = false
-  const listeners = new Set<() => void>()
-  return {
-    subscribe: (onChange) => {
-      listeners.add(onChange)
-      return () => listeners.delete(onChange)
-    },
-    getSnapshot: () => opened,
-    open: () => {
-      if (opened) return
-      opened = true
-      for (const listener of listeners) listener()
-    },
-  }
-}
+type StudioDialogProps = DialogProps &
+  Omit<ComponentProps<'dialog'>, 'open' | 'onClose' | 'children' | 'ref' | keyof DialogProps> &
+  RefAttributes<HTMLDialogElement>
 
 /**
  * Customized Sanity UI <Dialog> that enforces an opinionated footer layout with a max of two buttons (confirm and cancel).
@@ -157,7 +138,16 @@ function createDialogOpenStore(): DialogOpenStore & {open: () => void} {
  *
  * @internal
  */
-export function Dialog({
+export function Dialog(props: StudioDialogProps) {
+  const {element} = usePortal()
+  // The frame's mount effects (focus) need the native dialog, which renders into the portal
+  // target. A nested dialog's target is its parent's, set a commit after the parent mounts, so a
+  // nested dialog always opens after its parent and stays above it in the top layer.
+  if (!element) return null
+  return <DialogFrame {...props} portalElement={element} />
+}
+
+function DialogFrame({
   __unstable_autoFocus: autoFocus = true,
   __unstable_hideCloseButton: hideClose,
   bodyHeight,
@@ -182,12 +172,11 @@ export function Dialog({
   position: _position,
   scheme: _scheme,
   zOffset,
+  portalElement,
   ...rest
-}: DialogProps &
-  Omit<ComponentProps<'dialog'>, 'open' | 'onClose' | 'children' | 'ref' | keyof DialogProps> &
-  RefAttributes<HTMLDialogElement>) {
+}: StudioDialogProps & {portalElement: HTMLElement}) {
   const {t} = useTranslation()
-  const {element: portalElement, elements: portalElements} = usePortal()
+  const {elements: portalElements} = usePortal()
   const headerId = useId()
   const dialogRef = useRef<HTMLDialogElement | null>(null)
   const bodyRef = useRef<HTMLDivElement | null>(null)
@@ -198,14 +187,6 @@ export function Dialog({
   const [dialogPortalElement, setDialogPortalElement] = useState<HTMLDivElement | null>(null)
   /** The element of the dialog that scrolls: the boundary of the overlays inside the dialog. */
   const [bodyElement, setBodyElement] = useState<HTMLDivElement | null>(null)
-  // A dialog opened in the same commit as the dialog it is nested in runs its effects first, and
-  // would enter the top layer below it: it waits until the outer one is open
-  const parentOpenStore = use(DialogOpenContext)
-  const parentOpen = useSyncExternalStore(
-    parentOpenStore?.subscribe ?? subscribeNever,
-    parentOpenStore?.getSnapshot ?? alwaysOpen,
-  )
-  const [openStore] = useState(createDialogOpenStore)
   const stringHeader = typeof header === 'string' ? header : undefined
   const bodyHeaderNode = header && typeof header !== 'string' ? header : null
 
@@ -215,11 +196,6 @@ export function Dialog({
       mounted.current = false
     }
   }, [])
-
-  // After `@sanity/ui`'s own effect has opened the dialog
-  useEffect(() => {
-    if (parentOpen) openStore.open()
-  }, [openStore, parentOpen])
 
   // `@sanity/ui` draws its own close button, which closes the native dialog before the owner has a
   // say. It is hidden for good: with CSS, and for assistive technology and tests that load none.
@@ -247,8 +223,8 @@ export function Dialog({
     dialogRef.current?.focus()
   })
   useEffect(() => {
-    if (parentOpen) focusOnOpen()
-  }, [parentOpen])
+    focusOnOpen()
+  }, [])
 
   // The native dialog closed, which nothing here asks for. A browser fires `close` in a task after
   // `close()`, and React's strict mode closes and reopens the dialog on mount, so a dialog that is
@@ -330,8 +306,6 @@ export function Dialog({
 
   const dialogRefs = useMemo(() => composeRefs<HTMLDialogElement>(dialogRef, ref), [ref])
 
-  if (!portalElement) return null
-
   return createPortal(
     <LayerProvider zOffset={zOffset}>
       <UIDialog
@@ -346,85 +320,84 @@ export function Dialog({
         onKeyDown={handleKeyDown}
         onClick={handleClick}
         onPointerDown={handlePointerDown}
-        open={parentOpen}
+        open
         ref={dialogRefs}
         size={toDialogSize(width) as ComponentProps<typeof UIDialog>['size']}
         tabIndex={-1}
       >
-        <DialogOpenContext value={openStore}>
-          <PortalProvider
-            __unstable_elements={dialogPortalElements}
-            // Until the dialog's own target is stored, portalled content waits: the outer target is
-            // outside the modal, and inert
-            element={dialogPortalElement}
-          >
-            <V4PortalBridge element={dialogPortalElement}>
-              <PortalBoundaryProvider element={bodyElement} portalElement={dialogPortalElement}>
-                {onClose && !hideClose && (
-                  <IconButton
-                    aria-label={t('common.dialog.close-button.aria-label')}
-                    className={closeButton}
-                    icon={CloseIcon}
-                    level={TERTIARY}
-                    onClick={onClose}
-                  />
-                )}
-                {/* The dialog's own box, for selectors written against v4's `DialogCard` (the
+        <PortalProvider
+          __unstable_elements={dialogPortalElements}
+          // Until the dialog's own target is stored, portalled content waits: the outer target is
+          // outside the modal, and inert
+          element={dialogPortalElement}
+        >
+          <V4PortalBridge element={dialogPortalElement}>
+            <PortalBoundaryProvider element={bodyElement} portalElement={dialogPortalElement}>
+              {onClose && !hideClose && (
+                <IconButton
+                  aria-label={t('common.dialog.close-button.aria-label')}
+                  className={closeButton}
+                  icon={CloseIcon}
+                  level={TERTIARY}
+                  onClick={onClose}
+                />
+              )}
+              {/* The dialog's own box, for selectors written against v4's `DialogCard` (the
                   native dialog's `data-ui` is ui5's). Fills the dialog, invisible and click-through. */}
-                <div aria-hidden="true" className={dialogCardMarker} data-ui="DialogCard" />
-                <UIDialog.Content className={dialogContent} ref={bodyRefs}>
-                  {bodyHeaderNode && (
-                    <Box id={headerId} paddingX={4} paddingBottom={2}>
-                      {bodyHeaderNode}
-                    </Box>
-                  )}
-                  <Box
-                    height={bodyHeight}
-                    minHeight={bodyHeight === undefined ? 'min-content' : undefined}
-                    padding={padding ? 4 : 0}
-                  >
-                    {children}
+              <div aria-hidden="true" className={dialogCardMarker} data-ui="DialogCard" />
+              <UIDialog.Content className={dialogContent} ref={bodyRefs}>
+                {bodyHeaderNode && (
+                  <Box id={headerId} paddingX={4} paddingBottom={2}>
+                    {bodyHeaderNode}
                   </Box>
-                </UIDialog.Content>
-                {footerContent && (
-                  <UIDialog.Footer className={dialogFooter}>{footerContent}</UIDialog.Footer>
                 )}
-                {!footerContent && (footer?.confirmButton || footer?.cancelButton) && (
-                  <UIDialog.Footer className={dialogFooter}>
-                    <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
-                      {footer?.description && (
-                        <Box flexBasis="0%" flexGrow={1} paddingLeft={1}>
-                          <Text size={1} muted as="div" trim={true}>
-                            {footer.description}
-                          </Text>
-                        </Box>
-                      )}
-                      {onClose && (
-                        <Button
-                          mode="bleed"
-                          tone="default"
-                          onClick={onClose}
-                          data-testid="cancel-button"
-                          {...footer.cancelButton}
-                          text={footer.cancelButton?.text ?? t('common.dialog.cancel-button.text')}
-                        />
-                      )}
-                      {footer.confirmButton && (
-                        <Button
-                          mode="default"
-                          tone="critical"
-                          data-testid="confirm-button"
-                          {...footer.confirmButton}
-                          text={footer.confirmButton.text ?? t('common.dialog.confirm-button.text')}
-                        />
-                      )}
-                    </Flex>
-                  </UIDialog.Footer>
-                )}
-              </PortalBoundaryProvider>
-            </V4PortalBridge>
-          </PortalProvider>
-        </DialogOpenContext>
+                <Box
+                  height={bodyHeight}
+                  minHeight={bodyHeight === undefined ? 'min-content' : undefined}
+                  padding={padding ? 4 : 0}
+                >
+                  {children}
+                </Box>
+              </UIDialog.Content>
+              {footerContent && (
+                <UIDialog.Footer className={dialogFooter}>{footerContent}</UIDialog.Footer>
+              )}
+              {!footerContent && (footer?.confirmButton || footer?.cancelButton) && (
+                <UIDialog.Footer className={dialogFooter}>
+                  <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
+                    {footer?.description && (
+                      <Box flexBasis="0%" flexGrow={1} paddingLeft={1}>
+                        <Text size={1} muted as="div" trim={true}>
+                          {footer.description}
+                        </Text>
+                      </Box>
+                    )}
+                    {onClose && (
+                      <Button
+                        mode="bleed"
+                        tone="default"
+                        onClick={onClose}
+                        data-testid="cancel-button"
+                        {...footer.cancelButton}
+                        text={footer.cancelButton?.text ?? t('common.dialog.cancel-button.text')}
+                      />
+                    )}
+                    {footer.confirmButton && (
+                      <Button
+                        mode="default"
+                        tone="critical"
+                        data-testid="confirm-button"
+                        {...footer.confirmButton}
+                        text={footer.confirmButton.text ?? t('common.dialog.confirm-button.text')}
+                      />
+                    )}
+                  </Flex>
+                </UIDialog.Footer>
+              )}
+            </PortalBoundaryProvider>
+          </V4PortalBridge>
+        </PortalProvider>
+
         <div className={portalTarget} data-ui="DialogPortal" ref={setDialogPortalElement} />
       </UIDialog>
     </LayerProvider>,

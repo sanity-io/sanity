@@ -37,7 +37,6 @@ export {CommentsUpsellContext} from '../_singletons/context/CommentsUpsellContex
 export {CommentsUpsellContextV2} from '../_singletons/context/CommentsUpsellContextV2'
 export {ConfigErrorContext, type ConfigErrorValue} from '../_singletons/context/ConfigErrorContext'
 export {CopyPasteContext} from '../_singletons/context/CopyPasteContext'
-export {DialogOpenContext, type DialogOpenStore} from '../_singletons/context/DialogOpenContext'
 export {
   DialogStackContext,
   type DialogStackContextValue,
