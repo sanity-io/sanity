@@ -109,7 +109,9 @@ describe('portImports', () => {
     )
 
     expect(result.code).toBe(
-      [`import {Button} from '../../../../ui-kit'`, `import {useState} from 'react'`, ``].join('\n'),
+      [`import {Button} from '../../../../ui-kit'`, `import {useState} from 'react'`, ``].join(
+        '\n',
+      ),
     )
   })
 
@@ -124,11 +126,9 @@ describe('portImports', () => {
     )
 
     expect(result.code).toBe(
-      [
-        `import {Button, Text} from '../../../../ui-kit'`,
-        `import {Stack} from 'ui5'`,
-        ``,
-      ].join('\n'),
+      [`import {Button, Text} from '../../../../ui-kit'`, `import {Stack} from 'ui5'`, ``].join(
+        '\n',
+      ),
     )
   })
 

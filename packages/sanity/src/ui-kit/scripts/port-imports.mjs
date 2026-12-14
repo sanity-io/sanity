@@ -258,13 +258,19 @@ export function portImports(code, {file, kitNames, kitDir = DEFAULT_KIT_DIR}) {
     changed: true,
     moved: unique(moved),
     kept: unique(kept),
-    manual: unique(manual).toSorted(),
+    manual: unique(manual).toSorted(compareStrings),
   }
 }
 
 function kitImportText(entries, specifier) {
   const list = entries.toSorted(compareSpecifiers).map(formatSpecifier)
   return `import {${list.join(', ')}} from '${specifier}'`
+}
+
+/** Code unit order, so the output does not depend on the locale. */
+function compareStrings(a, b) {
+  if (a === b) return 0
+  return a < b ? -1 : 1
 }
 
 function unique(values) {
