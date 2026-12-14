@@ -1,0 +1,79 @@
+import {type StyleXStyles} from '@stylexjs/stylex'
+import {Menu as UiMenu, MenuContent} from '@ui-sdk/react/menu'
+import {type HTMLProps, type ReactNode, use, useMemo} from 'react'
+
+import {parsePlacement} from '../interactive/placement'
+import {gapStyles, paddingStyles, radiusStyles, type Responsive} from '../interactive/responsive'
+import {shared} from '../interactive/styles'
+import {sx} from '../sx'
+import {MenuHostContext, MenuItemsContext, type MenuItemsValue} from './context'
+import {menuStyles} from './menuStyles'
+
+/** @public */
+export interface MenuProps extends Omit<
+  HTMLProps<HTMLDivElement>,
+  'as' | 'height' | 'role' | 'tabIndex' | 'ref'
+> {
+  /** StyleX styles from the caller, applied last. */
+  xstyle?: StyleXStyles
+  children?: ReactNode
+  gap?: Responsive<number>
+  /** Runs when an item is clicked, before the menu closes. */
+  onItemClick?: () => void
+  padding?: Responsive<number>
+}
+
+/**
+ * The popup of a menu. Inside a `MenuButton` it is that button's popup. On its own it renders open
+ * in place, which only suits tests and stories. The focus props of v4's `Menu` (`shouldFocus`,
+ * `onEscape`, `onClickOutside`, `registerElement`, `originElement`) have no equivalent: the UI SDK
+ * moves focus into the menu and closes it itself.
+ */
+export function Menu(props: MenuProps) {
+  const {children, className, gap = 1, onItemClick, padding = 1, style, xstyle, ...rest} = props
+  const host = use(MenuHostContext)
+  const items = useMemo<MenuItemsValue>(() => ({onItemClick}), [onItemClick])
+  const popover = host?.popover
+  const {align, side} = parsePlacement(popover?.placement)
+  const widthValue = Array.isArray(popover?.width) ? popover.width[0] : popover?.width
+
+  const content = (
+    <MenuItemsContext value={items}>
+      <MenuContent
+        {...rest}
+        {...sx(
+          [
+            shared.popupSurface,
+            shared.surfaceVars,
+            shared.popupMotion,
+            menuStyles.content,
+            popover?.scheme === 'dark' && menuStyles.dark,
+            popover?.scheme === 'light' && menuStyles.light,
+            popover?.matchReferenceWidth && menuStyles.matchWidth,
+            typeof widthValue === 'number' && menuStyles.width(`${widthValue}px`),
+            popover?.radius !== undefined && radiusStyles(popover.radius),
+            paddingStyles(padding),
+            gapStyles(gap),
+            xstyle,
+          ],
+          className,
+          style,
+        )}
+        align={align}
+        data-ui="Menu"
+        side={side}
+        sideOffset={4}
+      >
+        {children}
+      </MenuContent>
+    </MenuItemsContext>
+  )
+
+  if (host) return content
+
+  return (
+    <UiMenu dismissible={false} modal={false} open>
+      {content}
+    </UiMenu>
+  )
+}

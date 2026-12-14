@@ -1,0 +1,70 @@
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+
+export const shared = stylex.create({
+  buttonReset: {
+    appearance: 'none',
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    boxSizing: 'border-box',
+    color: 'inherit',
+    cursor: 'default',
+    font: 'inherit',
+    margin: 0,
+    padding: 0,
+    textAlign: 'start',
+  },
+  focusRing: {
+    outlineColor: semantic['--sanity-color-focus-ring'],
+    outlineOffset: 1,
+    outlineStyle: {'default': 'none', ':focus-visible': 'solid'},
+    outlineWidth: 2,
+  },
+  text: {
+    fontFamily: primitives['--sanity-font-family-sans'],
+    fontWeight: primitives['--sanity-font-text-weight-regular'],
+    textAlign: 'start',
+  },
+  hidden: {
+    border: 0,
+    clipPath: 'inset(50%)',
+    height: 1,
+    margin: -1,
+    overflow: 'hidden',
+    padding: 0,
+    position: 'absolute',
+    whiteSpace: 'nowrap',
+    width: 1,
+  },
+  // The card vars v4's Card sets, for popups that render their own surface in the top layer.
+  surfaceVars: {
+    '--card-bg-color': semantic['--sanity-color-surface-default-bg'],
+    '--card-fg-color': semantic['--sanity-color-surface-default-fg'],
+    '--card-muted-fg-color': semantic['--sanity-color-surface-default-muted-fg'],
+    '--card-border-color': semantic['--sanity-color-surface-default-border'],
+    '--card-icon-color': semantic['--sanity-color-surface-default-icon'],
+    '--card-link-color': semantic['--sanity-color-surface-default-link'],
+    '--card-accent-fg-color': semantic['--sanity-color-surface-default-accent-fg'],
+    '--card-focus-ring-color': semantic['--sanity-color-focus-ring'],
+    '--card-code-bg-color': semantic['--sanity-color-surface-default-code-bg'],
+    '--card-code-fg-color': semantic['--sanity-color-surface-default-code-fg'],
+  },
+  popupSurface: {
+    backgroundColor: semantic['--sanity-color-surface-default-bg'],
+    borderRadius: primitives['--sanity-radius-3'],
+    borderWidth: 0,
+    boxShadow: semantic['--sanity-elevation-3'],
+    boxSizing: 'border-box',
+    color: semantic['--sanity-color-surface-default-fg'],
+    fontFamily: primitives['--sanity-font-family-sans'],
+    margin: 0,
+    maxHeight: 'var(--available-height, none)',
+    overflow: 'auto',
+  },
+  popupMotion: {
+    opacity: {'default': 1, ':is([data-starting-style], [data-ending-style])': 0},
+    transitionDuration: primitives['--sanity-motion-duration-base'],
+    transitionProperty: 'opacity',
+    transitionTimingFunction: primitives['--sanity-motion-easing-default'],
+  },
+})

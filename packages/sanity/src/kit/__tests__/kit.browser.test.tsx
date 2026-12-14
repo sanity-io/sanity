@@ -1,0 +1,182 @@
+import * as stylex from '@stylexjs/stylex'
+import {useState} from 'react'
+import {describe, expect, test} from 'vitest'
+import {render} from 'vitest-browser-react'
+import {page, userEvent} from 'vitest/browser'
+
+import {
+  Autocomplete,
+  Checkbox,
+  Dialog,
+  Menu,
+  MenuButton,
+  MenuDivider,
+  MenuGroup,
+  MenuItem,
+  Popover,
+  Radio,
+  Select,
+  Switch,
+  Tab,
+  TabList,
+  TabPanel,
+  TextArea,
+  TextInput,
+  Tooltip,
+} from '..'
+
+const overrides = stylex.create({
+  red: {backgroundColor: 'rgb(200, 10, 20)'},
+})
+
+function Gallery() {
+  const [tab, setTab] = useState('one')
+  const [popoverOpen, setPopoverOpen] = useState(false)
+  const [dialogOpen, setDialogOpen] = useState(false)
+  return (
+    <div
+      style={{
+        display: 'grid',
+        fontFamily: 'sans-serif',
+        gap: 16,
+        maxWidth: 520,
+        padding: 24,
+      }}
+    >
+      <TextInput aria-label="Name" clearButton={{'aria-label': 'Clear'}} defaultValue="Ada" />
+      <TextInput aria-label="Read only" readOnly defaultValue="Read only" />
+      <TextInput aria-label="Invalid" customValidity="Required" defaultValue="Invalid" />
+      <TextArea aria-label="Notes" defaultValue="Notes" rows={2} xstyle={overrides.red} />
+      <Select aria-label="Fruit" defaultValue="pear">
+        <option value="apple">Apple</option>
+        <option value="pear">Pear</option>
+      </Select>
+      <Autocomplete
+        aria-label="Search"
+        id="search"
+        options={[{value: 'alpha'}, {value: 'beta'}]}
+        value="alpha"
+      />
+      <div style={{alignItems: 'center', display: 'flex', gap: 16}}>
+        <Checkbox aria-label="Checked" defaultChecked />
+        <Checkbox aria-label="Unchecked" />
+        <Checkbox aria-label="Mixed" indeterminate />
+        <Switch aria-label="On" defaultChecked />
+        <Switch aria-label="Off" />
+        <Radio aria-label="Radio on" defaultChecked name="r" />
+        <Radio aria-label="Radio off" name="r" />
+      </div>
+      <TabList aria-label="Sections">
+        <Tab
+          aria-controls="p1"
+          id="one"
+          label="One"
+          onClick={() => setTab('one')}
+          selected={tab === 'one'}
+        />
+        <Tab
+          aria-controls="p2"
+          id="two"
+          label="Two"
+          onClick={() => setTab('two')}
+          selected={tab === 'two'}
+        />
+      </TabList>
+      <TabPanel aria-labelledby={tab} id={tab === 'one' ? 'p1' : 'p2'}>
+        Panel {tab}
+      </TabPanel>
+      <div style={{display: 'flex', gap: 8}}>
+        <MenuButton
+          button={<button type="button">Menu</button>}
+          id="menu"
+          menu={
+            <Menu>
+              <MenuItem text="Copy" hotkeys={['Ctrl', 'C']} />
+              <MenuItem selected text="Selected" />
+              <MenuItem disabled text="Disabled" />
+              <MenuDivider />
+              <MenuItem tone="critical" text="Delete" />
+              <MenuGroup text="More">
+                <MenuItem text="Nested" />
+              </MenuGroup>
+            </Menu>
+          }
+        />
+        <Tooltip content="A tooltip" delay={0}>
+          <button type="button">Tooltip</button>
+        </Tooltip>
+        <Popover content={<div style={{padding: 12}}>Popover content</div>} open={popoverOpen}>
+          <button type="button" onClick={() => setPopoverOpen((open) => !open)}>
+            Popover
+          </button>
+        </Popover>
+        <button type="button" onClick={() => setDialogOpen(true)}>
+          Dialog
+        </button>
+      </div>
+      {dialogOpen ? (
+        <Dialog
+          closeButtonLabel="Close"
+          footer={<button type="button">Confirm</button>}
+          header="Dialog header"
+          id="dialog"
+          onClose={() => setDialogOpen(false)}
+          padding={4}
+          width={1}
+        >
+          Dialog body
+        </Dialog>
+      ) : null}
+    </div>
+  )
+}
+
+describe('kit', () => {
+  test('styles the inputs from the theme and renders the popups in the top layer', async () => {
+    document.documentElement.style.colorScheme = 'light'
+    await render(<Gallery />)
+
+    const input = page
+      .getByRole('textbox', {exact: true, name: 'Name'})
+      .element() as HTMLInputElement
+    const field = input.parentElement!
+    expect(getComputedStyle(field).borderTopWidth).toBe('1px')
+    expect(getComputedStyle(field).borderTopColor).not.toBe('rgba(0, 0, 0, 0)')
+    expect(getComputedStyle(field).borderTopLeftRadius).toBe('3px')
+
+    const notes = page.getByRole('textbox', {exact: true, name: 'Notes'}).element()
+    expect(getComputedStyle(notes).backgroundColor).toBe('rgb(200, 10, 20)')
+
+    const checked = page.getByRole('checkbox', {exact: true, name: 'Checked'}).element()
+    expect(getComputedStyle(checked).backgroundColor).toBe('rgb(255, 65, 0)')
+    expect(getComputedStyle(checked).width).toBe('17px')
+
+    const on = page.getByRole('switch', {exact: true, name: 'On'}).element()
+    expect(getComputedStyle(on).backgroundColor).toBe('rgb(255, 65, 0)')
+
+    const selected = page.getByRole('tab', {exact: true, name: 'One'}).element()
+    const idle = page.getByRole('tab', {exact: true, name: 'Two'}).element()
+    expect(getComputedStyle(selected).backgroundColor).not.toBe(
+      getComputedStyle(idle).backgroundColor,
+    )
+
+    await page.getByRole('button', {exact: true, name: 'Menu'}).click()
+    const menu = page.getByRole('menu').element()
+    expect(menu.matches(':popover-open')).toBe(true)
+    expect(getComputedStyle(menu).position).toBe('fixed')
+    await expect.element(page.getByRole('menuitem', {name: 'Copy Ctrl C'})).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+
+    await page.getByRole('button', {exact: true, name: 'Popover'}).click()
+    const popover = page.getByText('Popover content').element().closest('[popover]')!
+    expect(popover.matches(':popover-open')).toBe(true)
+    await page.getByRole('button', {exact: true, name: 'Popover'}).click()
+
+    await page.getByRole('combobox', {exact: true, name: 'Fruit'}).click()
+    await expect.element(page.getByRole('option', {exact: true, name: 'Apple'})).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+
+    await page.getByRole('button', {exact: true, name: 'Dialog'}).click()
+    await expect.element(page.getByRole('dialog')).toBeVisible()
+  })
+})
