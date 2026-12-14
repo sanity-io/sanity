@@ -1,11 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-// oxlint-disable-next-line no-restricted-imports -- Bundle Button requires more fine-grained styling than studio button
-import {Button} from '@sanity/ui'
 import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Text, Box} from 'ui5'
 
+import {Box, Button, Text} from '../../../kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../releases/__telemetry__/releases.telemetry'
 import {ReleaseTitle} from '../../releases/components/ReleaseTitle'
@@ -15,13 +12,9 @@ import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseI
 import {isDraftPerspective, isPublishedPerspective} from '../../releases/util/util'
 import {isAgentBundleName} from '../../store/agent/createAgentBundlesStore'
 import {useAgentBundles} from '../../store/agent/useAgentBundles'
-import {oversizedButtonStyle} from '../styles'
+import {oversizedButtonStyles} from '../styles'
 import {type TargetPerspective} from '../types'
 import {AnimatedTextWidth} from './AnimatedTextWidth'
-
-const OversizedButton = styled(IntentLink)`
-  ${oversizedButtonStyle}
-`
 
 const ReleasesLink = ({selectedPerspective}: {selectedPerspective: ReleaseDocument}) => {
   const {t} = useTranslation()
@@ -34,7 +27,7 @@ const ReleasesLink = ({selectedPerspective}: {selectedPerspective: ReleaseDocume
     >
       {({displayTitle}) => (
         <Button
-          as={OversizedButton}
+          as={IntentLink}
           data-as="a"
           rel="noopener noreferrer"
           intent={RELEASES_INTENT}
@@ -45,6 +38,7 @@ const ReleasesLink = ({selectedPerspective}: {selectedPerspective: ReleaseDocume
           radius="full"
           style={{maxWidth: '180px'}}
           text={displayTitle}
+          xstyle={oversizedButtonStyles.oversized}
         />
       )}
     </ReleaseTitle>

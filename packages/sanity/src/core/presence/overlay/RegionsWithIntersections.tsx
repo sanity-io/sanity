@@ -162,11 +162,11 @@ export function RegionsWithIntersections(
   return (
     <RootWrapper ref={ref}>
       <TopRegionWrapper
-        $debug={DEBUG}
+        debug={DEBUG}
         io={io}
         id="::top"
         onIntersection={onIntersection}
-        $margins={margins}
+        margins={margins}
       />
       <ContentWrapper>{children}</ContentWrapper>
       <OverlayWrapper ref={overlayRef}>
@@ -177,7 +177,7 @@ export function RegionsWithIntersections(
         return (
           <MiddleRegionWrapper
             key={region.id}
-            $debug={DEBUG}
+            debug={DEBUG}
             io={io}
             onIntersection={onIntersection}
             id={region.id}
@@ -190,7 +190,7 @@ export function RegionsWithIntersections(
           />
         )
       })}
-      <BottomRegionWrapper $debug={DEBUG} id="::bottom" io={io} onIntersection={onIntersection} />
+      <BottomRegionWrapper debug={DEBUG} id="::bottom" io={io} onIntersection={onIntersection} />
     </RootWrapper>
   )
 }

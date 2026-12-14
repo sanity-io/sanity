@@ -1,10 +1,9 @@
 import {type SanityDocument} from '@sanity/client'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
-import {Card} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {useCallback, useId} from 'react'
-import {Text, Box} from 'ui5'
 
+import {Box, Card, Text} from '../../../../kit'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

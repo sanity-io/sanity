@@ -1,14 +1,10 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render as renderRTL, screen} from '@testing-library/react'
 import {describe, expect, it} from 'vitest'
 
 import {SchemaIcon, type SchemaIconProps} from '../Icon'
 
 const render = (props?: Partial<SchemaIconProps>) =>
-  renderRTL(<SchemaIcon title="Studio" {...props} />, {
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    wrapper: ({children}) => <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>,
-  })
+  renderRTL(<SchemaIcon title="Studio" {...props} />)
 
 describe('SchemaIcon', () => {
   it("should render the title's first letter as uppercase when there is no icon present & the title is a single word", () => {

@@ -1,11 +1,51 @@
-import {css, styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps, type CSSProperties} from 'react'
 
+import {sx} from '../../../kit'
 import {WithIntersection} from './WithIntersection'
 
-interface StyleProps {
-  $debug: boolean
-  $margins?: [number, number, number, number]
-}
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  content: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 'auto',
+  },
+  overlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    pointerEvents: 'none',
+    zIndex: 13,
+  },
+  region: {
+    overflow: 'clip',
+    pointerEvents: 'none',
+    position: 'absolute',
+  },
+  top: {
+    zIndex: 100,
+    position: 'sticky',
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+    height: 1,
+  },
+  bottom: {
+    position: 'sticky',
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+    bottom: -1,
+    height: 1,
+  },
+})
 
 /**
  * The in-flow children are the top sentinel, the content wrapper and the bottom sentinel. Laying
@@ -15,72 +55,69 @@ interface StyleProps {
  * rather than a grid: a grid item's containing block is its grid area, which would pin the sticky
  * sentinels to their own 1px rows, while a flex item's is the whole container.
  */
-export const RootWrapper = styled.div`
-  position: relative;
-  display: flex;
-  flex-direction: column;
-`
+export function RootWrapper(props: ComponentProps<'div'>) {
+  const {className, style, ...rest} = props
+  return <div {...rest} {...sx(styles.root, className, style)} />
+}
 
 /** Wraps the overlay's children; grows to fill the root, never shrinks below its content */
-export const ContentWrapper = styled.div`
-  flex: 1 1 auto;
-`
+export function ContentWrapper(props: ComponentProps<'div'>) {
+  const {className, style, ...rest} = props
+  return <div {...rest} {...sx(styles.content, className, style)} />
+}
 
-export const OverlayWrapper = styled.div`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  z-index: 13;
-`
+export function OverlayWrapper(props: ComponentProps<'div'>) {
+  const {className, style, ...rest} = props
+  return <div {...rest} {...sx(styles.overlay, className, style)} />
+}
 
-const RegionWrapper = css`
-  overflow: hidden;
-  overflow: clip;
-  pointer-events: none;
-  position: absolute;
-`
+type RegionWrapperProps = ComponentProps<typeof WithIntersection> & {
+  /** Paints the region, to see where the sentinels are. */
+  debug: boolean
+}
 
-export const TopRegionWrapper = styled(WithIntersection)<StyleProps>(({$debug, $margins}) => {
-  return css`
-    ${RegionWrapper}
+const DEBUG_TOP: CSSProperties = {backgroundColor: 'red'}
+const DEBUG_MIDDLE: CSSProperties = {
+  background: 'rgba(255, 0, 0, 0.25)',
+  outline: '1px solid #00b',
+}
+const DEBUG_BOTTOM: CSSProperties = {backgroundColor: 'blue'}
 
-    z-index: 100;
-    position: sticky;
-    flex: none;
-    height: 1px;
-    top: ${$margins ? `${$margins[0] - 1}px` : 'auto'};
-    background-color: ${$debug ? 'red' : 'transparent'};
-  `
-})
+export function TopRegionWrapper(
+  props: RegionWrapperProps & {margins?: [number, number, number, number]},
+) {
+  const {className, style, debug, margins, ...rest} = props
+  return (
+    <WithIntersection
+      {...rest}
+      {...sx([styles.region, styles.top], className, {
+        top: margins ? `${margins[0] - 1}px` : 'auto',
+        ...(debug ? DEBUG_TOP : undefined),
+        ...style,
+      })}
+    />
+  )
+}
 
-export const MiddleRegionWrapper = styled(WithIntersection)<StyleProps>(({$debug}) => {
-  return css`
-    ${RegionWrapper}
+export function MiddleRegionWrapper(props: RegionWrapperProps) {
+  const {className, style, debug, ...rest} = props
+  return (
+    <WithIntersection
+      {...rest}
+      {...sx(styles.region, className, {...(debug ? DEBUG_MIDDLE : undefined), ...style})}
+    />
+  )
+}
 
-    visibility: none;
-
-    ${
-      $debug &&
-      css`
-        background: rgba(255, 0, 0, 0.25);
-        outline: 1px solid #00b;
-        visibility: visible;
-      `
-    }
-  `
-})
-
-export const BottomRegionWrapper = styled(WithIntersection)<StyleProps>(({$debug}) => {
-  return css`
-    ${RegionWrapper}
-
-    position: sticky;
-    flex: none;
-    bottom: -1px;
-    height: 1px;
-    background-color: ${$debug ? 'blue' : 'transparent'};
-  `
-})
+export function BottomRegionWrapper(props: RegionWrapperProps) {
+  const {className, style, debug, ...rest} = props
+  return (
+    <WithIntersection
+      {...rest}
+      {...sx([styles.region, styles.bottom], className, {
+        ...(debug ? DEBUG_BOTTOM : undefined),
+        ...style,
+      })}
+    />
+  )
+}

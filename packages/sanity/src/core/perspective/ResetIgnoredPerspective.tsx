@@ -1,7 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useEffectEvent} from 'react'
-import {Text} from 'ui5'
 
+import {Text, useToast} from '../../kit'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {type IgnoredPerspectiveReason} from './resolveStickyPerspectiveName'
 import {useSetPerspective} from './useSetPerspective'
@@ -41,7 +40,7 @@ export function ResetIgnoredPerspective({
         id: `ignored-perspective-toast-${name}`,
         status: 'warning',
         title: (
-          <Text muted size={1} as="div">
+          <Text muted size={1} as="div" trim={false}>
             {t(titleKey, {name})}
           </Text>
         ),

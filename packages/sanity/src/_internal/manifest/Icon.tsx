@@ -1,10 +1,6 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {type ComponentType, isValidElement, type ReactNode} from 'react'
 import {isValidElementType} from 'react-is'
 import {createDefaultIcon} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/cli'
-
-const theme = buildTheme()
 
 interface SchemaIconProps {
   icon?: ComponentType | ReactNode
@@ -13,7 +9,7 @@ interface SchemaIconProps {
 }
 
 const SchemaIcon = ({icon, title, subtitle}: SchemaIconProps): React.JSX.Element => {
-  return <ThemeProvider theme={theme}>{normalizeIcon(icon, title, subtitle)}</ThemeProvider>
+  return normalizeIcon(icon, title, subtitle)
 }
 
 function normalizeIcon(
