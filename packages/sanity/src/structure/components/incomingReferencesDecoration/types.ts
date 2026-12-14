@@ -1,4 +1,3 @@
-import {type SelectableTone} from '@sanity/ui'
 import {
   type ActionComponent,
   type DocumentActionDialogProps,
@@ -6,6 +5,8 @@ import {
   type SanityClient,
   type SanityDocument,
 } from 'sanity'
+
+import {type SelectableTone} from '../../../ui-kit'
 
 export type IncomingReferenceActionsContext = {
   /**

@@ -1,8 +1,9 @@
-import {type CardProps, useElementSize} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {type HTMLProps, useEffect, useMemo, useState} from 'react'
 import {PaneLayoutContext} from 'sanity/_singletons'
 
-import {Root} from './PaneLayout.styles'
+import {Card, type CardProps, useElementSize} from '../../../ui-kit'
+import {paneLayout as paneLayoutClass} from './PaneLayout.css'
 import {createPaneLayoutController, type PaneLayoutState} from './paneLayoutController'
 import {type PaneLayoutContextValue} from './types'
 
@@ -28,7 +29,7 @@ export function PaneLayout(
     CardProps &
     Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref' | 'wrap'>,
 ) {
-  const {children, minWidth, onCollapse, onExpand, ...restProps} = props
+  const {children, className, minWidth, onCollapse, onExpand, ...restProps} = props
   const [controller] = useState(() => createPaneLayoutController())
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const rootSize = useElementSize(rootElement)
@@ -73,9 +74,10 @@ export function PaneLayout(
 
   return (
     <PaneLayoutContext.Provider value={paneLayout}>
-      <Root
+      <Card
         data-ui="PaneLayout"
         {...restProps}
+        className={clsx(paneLayoutClass, className)}
         data-collapsed={collapsed ? '' : undefined}
         // The `data-resizing` attribute is used to improve cursor behavior
         data-resizing={state.resizing ? '' : undefined}
@@ -85,7 +87,7 @@ export function PaneLayout(
         ref={setRootElement}
       >
         {children}
-      </Root>
+      </Card>
     </PaneLayoutContext.Provider>
   )
 }

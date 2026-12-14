@@ -3,24 +3,22 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {UnknownIcon} from '@sanity/icons/Unknown'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
 import {Button} from '../../../ui-components/button/Button'
+import {Box, Card, Flex, Icon, Text, useToast, VStack} from '../../../ui-kit'
 import {structureLocaleNamespace} from '../../i18n'
 import {
-  ChevronWrapper,
-  CrossDatasetReferencesDetails,
-  CrossDatasetReferencesSummary,
-  DocumentIdFlex,
-  OtherReferenceCount,
-  Table,
-} from './ConfirmDeleteDialogBody.styles'
+  chevronWrapper,
+  crossDatasetReferencesDetails,
+  crossDatasetReferencesSummary,
+  documentIdFlex,
+  table,
+} from './ConfirmDeleteDialogBody.css'
+import {OtherReferenceCount} from './OtherReferenceCount'
 import {ReferencePreviewLink} from './ReferencePreviewLink'
 import {type ReferringDocuments} from './useReferringDocuments'
 import {VersionsPreviewList} from './VersionsPreviewList'
@@ -196,7 +194,8 @@ export function ConfirmDeleteDialogBody({
           )}
 
           {crossDatasetReferences.totalCount > 0 && (
-            <CrossDatasetReferencesDetails
+            <details
+              className={crossDatasetReferencesDetails}
               data-testid="cross-dataset-references"
               style={{
                 // only add the border if needed
@@ -206,7 +205,7 @@ export function ConfirmDeleteDialogBody({
                     : undefined,
               }}
             >
-              <CrossDatasetReferencesSummary>
+              <summary className={crossDatasetReferencesSummary}>
                 <Card
                   as="a"
                   marginTop={internalReferences.totalCount > 0 ? 2 : 0}
@@ -236,15 +235,15 @@ export function ConfirmDeleteDialogBody({
                         {datasetSubtitle}
                       </Text>
                     </VStack>
-                    <ChevronWrapper>
+                    <Box className={chevronWrapper}>
                       <Icon muted size={1} icon={ChevronDownIcon} style={{margin: '-0.375rem'}} />
-                    </ChevronWrapper>
+                    </Box>
                   </Flex>
                 </Card>
-              </CrossDatasetReferencesSummary>
+              </summary>
 
               <Box overflow="auto" paddingTop={2}>
-                <Table>
+                <table className={table}>
                   <thead>
                     <tr>
                       <th>
@@ -289,7 +288,12 @@ export function ConfirmDeleteDialogBody({
                             </Text>
                           </td>
                           <td>
-                            <DocumentIdFlex alignItems="center" gap={2} justifyContent="flex-end">
+                            <Flex
+                              alignItems="center"
+                              className={documentIdFlex}
+                              gap={2}
+                              justifyContent="flex-end"
+                            >
                               <Text truncate={1} size={1} as="div" trim={true}>
                                 {referenceId || 'unavailable'}
                               </Text>
@@ -314,16 +318,16 @@ export function ConfirmDeleteDialogBody({
                                   }}
                                 />
                               )}
-                            </DocumentIdFlex>
+                            </Flex>
                           </td>
                         </tr>
                       ))}
                   </tbody>
-                </Table>
+                </table>
 
                 <OtherReferenceCount {...crossDatasetReferences} />
               </Box>
-            </CrossDatasetReferencesDetails>
+            </details>
           )}
         </Flex>
       </Card>

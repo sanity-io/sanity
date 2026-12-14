@@ -1,8 +1,6 @@
-import {Card, Stack} from '@sanity/ui'
-import {Text} from 'ui5'
-
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../../core/i18n/components/LocaleProvider'
+import {Card, KitProvider, Stack, Text} from '../../../../ui-kit'
 import {type PaneRouterContextValue} from '../../paneRouter/types'
 import {PaneRouterContext} from '../../paneRouter/usePaneRouter'
 import {PaneItem} from '../PaneItem'
@@ -57,18 +55,20 @@ export function PaneItemStory() {
     <TestWrapper schemaTypes={[]}>
       <LocaleProvider>
         <PaneRouterContext.Provider value={paneRouterContextValue}>
-          <Card padding={4} style={{maxWidth: 360}}>
-            <Stack gap={5}>
-              {CASES.map(({label, title, count}) => (
-                <Stack gap={2} key={label}>
-                  <Text muted size={1} weight="medium" as="div" trim={true}>
-                    {label}
-                  </Text>
-                  <PaneItem id={label} title={title} count={count} />
-                </Stack>
-              ))}
-            </Stack>
-          </Card>
+          <KitProvider>
+            <Card padding={4} style={{maxWidth: 360}}>
+              <Stack gap={5}>
+                {CASES.map(({label, title, count}) => (
+                  <Stack gap={2} key={label}>
+                    <Text muted size={1} weight="medium" as="div" trim={true}>
+                      {label}
+                    </Text>
+                    <PaneItem id={label} title={title} count={count} />
+                  </Stack>
+                ))}
+              </Stack>
+            </Card>
+          </KitProvider>
         </PaneRouterContext.Provider>
       </LocaleProvider>
     </TestWrapper>

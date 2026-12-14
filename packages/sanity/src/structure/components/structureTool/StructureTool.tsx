@@ -1,14 +1,12 @@
-import {PortalProvider, useTheme} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {isHotkey} from 'is-hotkey-esm'
 import {Fragment, memo, useCallback, useEffect, useRef, useState} from 'react'
 import {ResolvedPanesProvider} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter, useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {_isCustomDocumentTypeDefinition} from '../../../core/util/schemaUtils'
+import {PortalProvider, useKitTheme, useToast} from '../../../ui-kit'
 import {LOADING_PANE} from '../../constants'
 import {structureLocaleNamespace} from '../../i18n'
 import {LoadingPane} from '../../panes/loading/LoadingPane'
@@ -21,16 +19,12 @@ import {PaneLayout} from '../pane/PaneLayout'
 import {getMaximizedPaneTransition} from './getMaximizedPaneTransition'
 import {NoDocumentTypesScreen} from './NoDocumentTypesScreen'
 import {StructureTitle} from './StructureTitle'
+import {structurePaneLayout} from './StructureTool.css'
 
 interface StructureToolProps {
   onPaneChange: (panes: Array<PaneNode | typeof LOADING_PANE>) => void
   toolName: string
 }
-
-const StyledPaneLayout = styled(PaneLayout)`
-  min-height: 100%;
-  min-width: 320px;
-`
 
 const isSaveHotkey = isHotkey('mod+s')
 
@@ -55,10 +49,7 @@ export const StructureTool = memo(function StructureTool({
     useCallback((state) => typeof state.intent === 'string', []),
   )
   const {t} = useTranslation(structureLocaleNamespace)
-  const {
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    sanity: {media},
-  } = useTheme()
+  const {media} = useKitTheme()
 
   const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
 
@@ -204,7 +195,8 @@ export const StructureTool = memo(function StructureTool({
   return (
     <ResolvedPanesProvider value={resolvedPanesValue}>
       <PortalProvider element={portalElement || null}>
-        <StyledPaneLayout
+        <PaneLayout
+          className={structurePaneLayout}
           flex={1}
           height={layoutCollapsed ? undefined : 'fill'}
           minWidth={media[1]}
@@ -275,7 +267,7 @@ export const StructureTool = memo(function StructureTool({
           {paneDataItems.length <= 1 && isResolvingIntent && (
             <LoadingPane paneKey="intent-resolver" />
           )}
-        </StyledPaneLayout>
+        </PaneLayout>
         <StructureTitle resolvedPanes={resolvedPanes} />
         <div data-portal="" ref={setPortalElement} />
       </PortalProvider>

@@ -1,6 +1,5 @@
 import {type Dispatch, type SetStateAction, useCallback, useState} from 'react'
 import {type SanityDocument} from 'sanity'
-import {Box} from 'ui5'
 
 import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
 import {GetHookCollectionState} from '../../../core/components/hookCollection/GetHookCollectionState'
@@ -9,6 +8,7 @@ import {useWorkspace} from '../../../core/studio/workspace'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
+import {Box} from '../../../ui-kit'
 import {ActionStateDialog} from '../../panes/document/statusBar/ActionStateDialog'
 import {
   type IncomingReferenceAction,
