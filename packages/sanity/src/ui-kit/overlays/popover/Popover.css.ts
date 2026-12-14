@@ -9,12 +9,6 @@ export const positioner = css({
   },
 })
 
-// A popover with no reference is not positioned by Base UI: it is the floating element, placed by
-// the `style` of the caller (`bottom`, `left`, …)
-export const unanchored = css({
-  position: 'absolute',
-})
-
 export const popup = css({
   display: 'flex',
   flexDirection: 'column',

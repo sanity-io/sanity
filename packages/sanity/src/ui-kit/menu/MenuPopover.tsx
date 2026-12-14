@@ -93,6 +93,13 @@ export interface MenuPopoverProps {
 
 const NO_MARGINS: PopoverMargins = [0, 0, 0, 0]
 
+/**
+ * Base UI sets `pointer-events: none` on the positioner of a closed popup. The closed content is
+ * hidden (`display: none`) and takes no pointer in a browser, as `@sanity/ui`'s does not, but a
+ * test of a studio that goes for the items of a menu that has just closed would be refused.
+ */
+const CLOSED_POINTER_EVENTS = {pointerEvents: 'auto'} as const
+
 /** The menu decides when it closes, so Base UI's dismissal does nothing but let the event through */
 function keepOpenState(
   _open: boolean,
@@ -243,8 +250,9 @@ function PopupLayerChildren(props: {children: (zIndex: number) => ReactNode}) {
  * The surface a menu opens in: a Base UI popover (portal, positioner and popup) anchored to
  * `anchorElement`. Dismissal is not Base UI's: the `Menu` inside owns Escape, clicks outside and
  * focus leaving, because its callbacks are part of the `Menu` API. The menu is rendered from the
- * first render and stays mounted while closed, as in `@sanity/ui`, under a hidden `Activity`: its
- * Escape and outside press handling is switched off and its layer is inactive.
+ * first time it opens, or the button gets focus or the pointer (as in `@sanity/ui`), and stays
+ * mounted while closed, under a hidden `Activity`: its Escape and outside press handling is
+ * switched off and its layer is inactive.
  *
  * @internal
  */
@@ -257,7 +265,7 @@ export function MenuPopover(props: {
 }) {
   const {anchorElement, children, defaultPlacement = 'bottom', open, popover = {}} = props
   const parts = usePopoverParts(popover, defaultPlacement, {anchor: anchorElement, open})
-  const visibility = useOverlayVisibility(open)
+  const visibility = useOverlayVisibility(open, {intent: anchorElement, lazy: true})
 
   if (parts.disabled) return null
 
@@ -271,28 +279,37 @@ export function MenuPopover(props: {
           onOpenChange={keepOpenState}
           onOpenChangeComplete={visibility.onOpenChangeComplete}
         >
-          <BasePopover.Portal className={popupPortal} container={parts.portalContainer} keepMounted>
-            <PopupLayer active={open} theme={parts.theme} zOffset={parts.zOffset}>
-              {(zIndex) => (
-                <Activity mode={visibility.mode}>
-                  <BasePopover.Positioner
-                    anchor={parts.anchorElement ?? anchorElement}
-                    {...parts.positioner}
-                    style={{...parts.positioner.style, zIndex}}
-                  >
-                    <BasePopover.Popup
-                      initialFocus={false}
-                      finalFocus={false}
-                      role="presentation"
-                      {...parts.popup}
+          {visibility.rendered ? (
+            <BasePopover.Portal
+              className={popupPortal}
+              container={parts.portalContainer}
+              keepMounted
+            >
+              <PopupLayer active={open} theme={parts.theme} zOffset={parts.zOffset}>
+                {(zIndex) => (
+                  <Activity mode={visibility.mode}>
+                    <BasePopover.Positioner
+                      anchor={parts.anchorElement ?? anchorElement}
+                      {...parts.positioner}
+                      // See the positioner of `Popover`: the content has to be there to focus as
+                      // soon as `open` is
+                      hidden={false}
+                      style={{...parts.positioner.style, ...CLOSED_POINTER_EVENTS, zIndex}}
                     >
-                      {children}
-                    </BasePopover.Popup>
-                  </BasePopover.Positioner>
-                </Activity>
-              )}
-            </PopupLayer>
-          </BasePopover.Portal>
+                      <BasePopover.Popup
+                        initialFocus={false}
+                        finalFocus={false}
+                        role="presentation"
+                        {...parts.popup}
+                      >
+                        {children}
+                      </BasePopover.Popup>
+                    </BasePopover.Positioner>
+                  </Activity>
+                )}
+              </PopupLayer>
+            </BasePopover.Portal>
+          ) : null}
         </BasePopover.Root>
       )}
     </>

@@ -86,7 +86,8 @@ function toArray<T>(value: T | T[] | undefined): T[] {
 /**
  * Opens on hover and keyboard focus of its child, closes on leave, blur, click and Escape. Its
  * content is rendered from the first render and stays mounted while the tooltip is closed, as in
- * `@sanity/ui`, under a hidden `Activity` and outside the layer stack.
+ * `@sanity/ui`, under a hidden `Activity` and outside the layer stack. A `disabled` tooltip renders
+ * its child and nothing else.
  */
 export function Tooltip(
   props: TooltipProps & Omit<HTMLProps<HTMLDivElement>, 'as' | 'children' | 'content'>,
@@ -149,7 +150,7 @@ export function Tooltip(
         delay={inGroup ? undefined : openDelay}
         render={child}
       />
-      {portal === false && !container ? null : (
+      {disabled || (portal === false && !container) ? null : (
         <TooltipPrimitive.Portal container={container ?? undefined} keepMounted>
           <PortalThemeProvider theme={portalTheme.theme}>
             <LayerProvider active={open} zOffset={zOffset}>

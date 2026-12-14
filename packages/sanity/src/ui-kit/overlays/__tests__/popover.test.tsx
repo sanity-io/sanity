@@ -1,6 +1,6 @@
 import {act, render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {lazy, Suspense, useEffect} from 'react'
+import {lazy, Suspense, useEffect, useRef} from 'react'
 import {describe, expect, test, vi} from 'vitest'
 
 import {Popover} from '..'
@@ -18,15 +18,14 @@ function TopLayerProbe() {
 const open = queryOpen
 
 describe('Popover', () => {
-  test('renders its content in a portal while open, and hidden while closed', () => {
+  test('renders its content in a portal while open, and hidden once it has been open', async () => {
     const {rerender} = render(
       <Popover content={<span data-testid="content" />} open={false}>
         <button type="button">reference</button>
       </Popover>,
     )
-    // Mounted from the first render, as in `@sanity/ui`, but hidden
-    expect(open('content')).toBeNull()
-    expect(isHidden(screen.getByTestId('content'))).toBe(true)
+    // Not mounted before anyone goes for the reference, as in `@sanity/ui`
+    expect(screen.queryByTestId('content')).toBeNull()
     expect(screen.getByRole('button', {name: 'reference'})).toBeTruthy()
 
     rerender(
@@ -40,6 +39,37 @@ describe('Popover', () => {
     expect(screen.getByRole('button', {name: 'reference'}).parentElement?.contains(content)).toBe(
       false,
     )
+
+    rerender(
+      <Popover content={<span data-testid="content" />} open={false}>
+        <button type="button">reference</button>
+      </Popover>,
+    )
+    await waitFor(() => expect(isHidden(screen.getByTestId('content'))).toBe(true))
+    expect(open('content')).toBeNull()
+  })
+
+  test('mounts its content, hidden, once its reference gets the pointer or the focus', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <Popover content={<span data-testid="hovered" />} open={false}>
+          <button type="button">hover</button>
+        </Popover>
+        <Popover content={<span data-testid="focused" />} open={false}>
+          <button type="button">focus</button>
+        </Popover>
+      </>,
+    )
+    expect(screen.queryByTestId('hovered')).toBeNull()
+    expect(screen.queryByTestId('focused')).toBeNull()
+
+    await user.hover(screen.getByRole('button', {name: 'hover'}))
+    expect(isHidden(await screen.findByTestId('hovered'))).toBe(true)
+    expect(screen.queryByTestId('focused')).toBeNull()
+
+    screen.getByRole('button', {name: 'focus'}).focus()
+    expect(isHidden(await screen.findByTestId('focused'))).toBe(true)
   })
 
   test('keeps a disabled popover closed and keeps the reference', () => {
@@ -172,7 +202,7 @@ describe('Popover', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', {name: 'reference'}))
   })
 
-  test('keeps its content mounted and hidden while closed, and out of the layer stack', async () => {
+  test('keeps its content mounted and hidden once opened, and out of the layer stack', async () => {
     function Host(props: {open: boolean}) {
       return (
         <Layer>
@@ -207,6 +237,29 @@ describe('Popover', () => {
     expect(screen.getByTestId('top-layer').textContent).toBe('true')
   })
 
+  test('has its content ready to focus in the effect of the caller that opens it', async () => {
+    const user = userEvent.setup()
+    function Host(props: {open: boolean}) {
+      const ref = useRef<HTMLInputElement>(null)
+      useEffect(() => {
+        if (props.open) ref.current?.focus()
+      }, [props.open])
+      return (
+        <Popover content={<input aria-label="Search" ref={ref} />} open={props.open}>
+          <button type="button">reference</button>
+        </Popover>
+      )
+    }
+    const {rerender} = render(<Host open={false} />)
+    // The pointer on the reference mounts the content, as it does before a click opens it. A
+    // popover that opens with no intent first (a first render with `open`) mounts its content in
+    // the commit after `open`: Base UI's portal renders one commit late
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+
+    rerender(<Host open />)
+    await waitFor(() => expect(screen.getByLabelText('Search')).toHaveFocus())
+  })
+
   test('runs no effect of its content while closed', async () => {
     const mounted = vi.fn()
     const unmounted = vi.fn()
@@ -223,6 +276,7 @@ describe('Popover', () => {
       </Popover>,
     )
     expect(mounted).not.toHaveBeenCalled()
+    expect(screen.queryByTestId('content')).toBeNull()
 
     rerender(
       <Popover content={<Content />} open>
@@ -239,7 +293,8 @@ describe('Popover', () => {
     await waitFor(() => expect(unmounted).toHaveBeenCalledTimes(1))
   })
 
-  test('renders a lazy child of the content while closed, and shows it once open', async () => {
+  test('renders a lazy child of the content while it is closed, and shows it once open', async () => {
+    const user = userEvent.setup()
     let resolveChild: (module: {default: () => React.JSX.Element}) => void = () => {}
     const LazyChild = lazy(
       () =>
@@ -262,7 +317,8 @@ describe('Popover', () => {
       )
     }
     const {rerender} = render(<Host open={false} />)
-    expect(isHidden(screen.getByTestId('fallback'))).toBe(true)
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    expect(isHidden(await screen.findByTestId('fallback'))).toBe(true)
 
     await act(async () => {
       resolveChild({default: () => <span data-testid="lazy" />})
@@ -292,10 +348,17 @@ describe('Popover', () => {
     expect(popup.style.zIndex).not.toBe('')
   })
 
-  test('without a reference, is hidden while closed', () => {
-    render(<Popover content={<span data-testid="content" />} open={false} style={{left: 12}} />)
-    expect(open('content')).toBeNull()
-    expect(isHidden(screen.getByTestId('content'))).toBe(true)
+  test('without a reference, renders nothing until it opens, and is hidden once closed', async () => {
+    const {rerender} = render(
+      <Popover content={<span data-testid="content" />} open={false} style={{left: 12}} />,
+    )
+    expect(screen.queryByTestId('content')).toBeNull()
+
+    rerender(<Popover content={<span data-testid="content" />} open style={{left: 12}} />)
+    expect(open('content')).not.toBeNull()
+
+    rerender(<Popover content={<span data-testid="content" />} open={false} style={{left: 12}} />)
+    await waitFor(() => expect(isHidden(screen.getByTestId('content'))).toBe(true))
   })
 
   test('renders in place for `portal={false}`, and in a portal otherwise', () => {

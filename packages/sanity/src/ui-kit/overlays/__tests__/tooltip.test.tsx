@@ -65,6 +65,16 @@ describe('Tooltip', () => {
     await waitFor(() => expect(screen.getByTestId('top-layer').textContent).toBe('true'))
   })
 
+  test('renders only its child while disabled, as @sanity/ui does', () => {
+    render(
+      <Tooltip content="Tip" data-testid="tip" disabled>
+        <button type="button">reference</button>
+      </Tooltip>,
+    )
+    expect(screen.queryByTestId('tip')).toBeNull()
+    expect(screen.getByRole('button', {name: 'reference'})).toBeTruthy()
+  })
+
   test('opens on keyboard focus', async () => {
     const user = userEvent.setup()
     render(
@@ -128,7 +138,7 @@ describe('Tooltip', () => {
     await user.hover(screen.getByRole('button', {name: 'disabled'}))
     await new Promise((resolve) => setTimeout(resolve, 50))
     expect(queryOpen('empty')).toBeNull()
-    expect(queryOpen('disabled')).toBeNull()
+    expect(screen.queryByTestId('disabled')).toBeNull()
   })
 
   test('waits for its open delay', async () => {

@@ -244,7 +244,7 @@ describe('MenuButton', () => {
     expect(onClose).toHaveBeenCalledTimes(1)
   })
 
-  it('renders the menu from the first render, hidden and out of the layer stack while closed', async () => {
+  it('mounts the menu when the button gets the pointer, then keeps it hidden and out of the layer stack while closed', async () => {
     function TopLayerProbe() {
       const {isTopLayer} = useLayer()
       return <output data-testid="top-layer">{String(isTopLayer)}</output>
@@ -265,7 +265,10 @@ describe('MenuButton', () => {
         />
       </>,
     )
-    const item = screen.getByText('Edit')
+    expect(screen.queryByText('Edit')).not.toBeInTheDocument()
+
+    await user.hover(screen.getByRole('button', {name: 'Actions'}))
+    const item = await screen.findByText('Edit')
     expect(isHidden(item)).toBe(true)
     expect(screen.getByTestId('top-layer').textContent).toBe('true')
 
