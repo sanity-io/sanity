@@ -1,9 +1,8 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
 import {memo, type ReactNode, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, VStack} from 'ui5'
 
+import {Card, Flex, Text, VStack} from '../../../../kit'
 import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
 import {useRelativeTime} from '../../../hooks/useRelativeTime'
@@ -22,15 +21,20 @@ import {
   type ReleaseEvent,
 } from './events/types'
 
-const StatusText = styled(Text)`
-  strong {
-    font-weight: 500;
-    color: var(--card-fg-color);
-  }
-  time {
-    white-space: nowrap;
-  }
-`
+const styles = stylex.create({
+  strong: {
+    fontWeight: 500,
+    color: 'var(--card-fg-color)',
+  },
+  time: {
+    whiteSpace: 'nowrap',
+  },
+})
+
+function ActivityStrong({children}: {children?: ReactNode}) {
+  return <strong {...stylex.props(styles.strong)}>{children}</strong>
+}
+
 const ACTIVITY_TEXT_118N: Record<ReleaseEvent['type'], string> = {
   addDocumentToRelease: 'activity.event.add-document',
   archiveRelease: 'activity.event.archive',
@@ -88,10 +92,12 @@ const ScheduleTarget = ({children, event}: {children?: ReactNode; event: Release
   if (!formattedDate && isCreateReleaseEvent(event)) return null
   return (
     <span>
-      {children} <strong>{formattedDate || '---'}</strong>
+      {children} <ActivityStrong>{formattedDate || '---'}</ActivityStrong>
     </span>
   )
 }
+
+const TRANSLATE_COMPONENTS = {ScheduleTarget, strong: ActivityStrong}
 
 const FadeInCard = motion.create(Card)
 
@@ -105,7 +111,7 @@ function ActivityTimestamp({timestamp}: {timestamp: string}) {
   const relativeTime = useRelativeTime(date, {useTemporalPhrase: true, minimal: true})
 
   return (
-    <time dateTime={date.toISOString()} title={relativeTime}>
+    <time dateTime={date.toISOString()} title={relativeTime} {...stylex.props(styles.time)}>
       {formattedDate}
     </time>
   )
@@ -139,16 +145,16 @@ export const ReleaseActivityListItem = memo(
           <UserAvatar user={event.author} />
           <Flex flexBasis="0%" flexGrow={1} flexDirection="column">
             <Flex gap={2} alignItems="center">
-              <StatusText muted size={1} trim={true} forwardedAs="div">
+              <Text muted size={1} trim={true} as="div">
                 <Translate
                   t={t}
-                  components={{ScheduleTarget}}
+                  components={TRANSLATE_COMPONENTS}
                   componentProps={{event}}
                   values={{releaseTitle}}
                   i18nKey={ACTIVITY_TEXT_118N[event.type]}
                 />{' '}
                 &middot; <ActivityTimestamp timestamp={event.timestamp} />
-              </StatusText>
+              </Text>
             </Flex>
             {isAddDocumentToReleaseEvent(event) || isDiscardDocumentFromReleaseEvent(event) ? (
               <ReleaseEventDocumentPreview event={event} releaseId={releaseId} />

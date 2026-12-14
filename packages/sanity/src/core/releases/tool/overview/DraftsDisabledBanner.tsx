@@ -1,9 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {Box, Card, Flex, Icon, Text} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {releasesLocaleNamespace} from '../../i18n'
@@ -41,9 +40,9 @@ export const DraftsDisabledBanner = ({
     <Box padding={1} marginBottom={4}>
       <Card radius={3} paddingX={2} paddingY={2} tone="caution">
         <Flex alignItems="center" gap={3} paddingX={2}>
-          <Icon size={0} style={{margin: '-0.3125rem'}} icon={WarningOutlineIcon} tone="caution" />
+          <Icon size={0} style={{margin: '-0.3125rem'}} icon={WarningOutlineIcon} />
           <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2} paddingY={2}>
-            <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+            <Text size={1} weight="medium" as="div" trim={true}>
               {getBannerMessage()}
             </Text>
           </Flex>

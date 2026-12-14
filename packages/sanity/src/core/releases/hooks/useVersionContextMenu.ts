@@ -1,7 +1,6 @@
-import {useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type MouseEvent, type RefObject, useCallback, useMemo, useRef, useState} from 'react'
 
+import {useClickOutsideEvent, useGlobalKeyDown, useToast} from '../../../kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {type TargetPerspective} from '../../perspective/types'
 import {useSetPerspective} from '../../perspective/useSetPerspective'
@@ -41,13 +40,13 @@ export type VersionContextMenuDialogState =
   | 'copy-to-drafts'
 
 /**
- * Whether the version context menu is open and, if so, its offset from the
- * reference element.
+ * Whether the version context menu is open and, if so, where: the viewport
+ * point it was opened at, and its offset from the reference element.
  *
  * @internal
  */
 export type VersionContextMenuState =
-  | {open: true; translate: {x: number; y: number}}
+  | {open: true; translate: {x: number; y: number}; point: {x: number; y: number}}
   | {open: false}
 
 interface UseVersionContextMenuBaseOptions {
@@ -96,7 +95,7 @@ type UseVersionContextMenuOptions =
  * @internal
  */
 export interface UseVersionContextMenuReturn {
-  /** Whether the menu is open and, if so, its offset from the reference element. */
+  /** Whether the menu is open and, if so, where it was opened. */
   contextMenu: VersionContextMenuState
   /** Attach to the `onContextMenu` event of the trigger element. */
   handleContextMenu: (event: MouseEvent<HTMLButtonElement>) => void
@@ -190,6 +189,7 @@ export function useVersionContextMenu(
       // note: this offsets the context menu popover position
       // and depends on placement=bottom-start
       translate: {x: event.clientX - elementRect.left, y: elementRect.top - event.clientY},
+      point: {x: event.clientX, y: event.clientY},
     })
   }, [])
 

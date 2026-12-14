@@ -1,10 +1,8 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {memo, useMemo, useState} from 'react'
-import {Box, Eyebrow} from 'ui5'
 
+import {Box, Card, Eyebrow, MenuDivider} from '../../../../../kit'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'

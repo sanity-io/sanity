@@ -1,6 +1,6 @@
 import {memo} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
+import {Box, Flex, Text} from '../../../../../kit'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

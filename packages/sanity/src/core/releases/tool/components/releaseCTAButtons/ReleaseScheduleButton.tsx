@@ -2,8 +2,6 @@ import {type ReleaseDocument} from '@sanity/client'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {format} from 'date-fns/format'
 import {isBefore} from 'date-fns/isBefore'
 import {isValid} from 'date-fns/isValid'
@@ -11,8 +9,8 @@ import {parse} from 'date-fns/parse'
 import {startOfMinute} from 'date-fns/startOfMinute'
 import {dequal as isEqual} from 'dequal/lite'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {Text, Flex, VStack, Icon, Box} from 'ui5'
 
+import {Box, Card, Flex, Icon, Text, VStack, useToast} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
@@ -39,7 +37,13 @@ interface ReleaseScheduleButtonProps {
   release: ReleaseDocument
   documents: DocumentInRelease[]
   disabled?: boolean
+  /**
+   * Renders the menu item only. The dialog it opens belongs beside the menu, as the menu closes
+   * with its item: render a `dialogOnly` button there, opened by `onConfirmDialogOpen`.
+   */
   isMenuItem?: boolean
+  /** Renders the confirm dialog only, open from the start. */
+  dialogOnly?: boolean
   onConfirmDialogOpen?: () => void
   onConfirmDialogClose?: () => void
 }
@@ -49,6 +53,7 @@ export const ReleaseScheduleButton = ({
   disabled,
   documents,
   isMenuItem = false,
+  dialogOnly = false,
   onConfirmDialogOpen,
   onConfirmDialogClose,
 }: ReleaseScheduleButtonProps) => {
@@ -65,8 +70,16 @@ export const ReleaseScheduleButton = ({
   const {utcToCurrentZoneDate, zoneDateToUtc, timeZone} = useTimeZone(
     CONTENT_RELEASES_TIME_ZONE_SCOPE,
   )
-  const [status, setStatus] = useState<'idle' | 'confirm' | 'scheduling'>('idle')
-  const [publishAt, setPublishAt] = useState<Date | undefined>()
+  const [status, setStatus] = useState<'idle' | 'confirm' | 'scheduling'>(
+    dialogOnly ? 'confirm' : 'idle',
+  )
+  const [publishAt, setPublishAt] = useState<Date | undefined>(() =>
+    dialogOnly
+      ? release.metadata.intendedPublishAt
+        ? new Date(release.metadata.intendedPublishAt)
+        : new Date()
+      : undefined,
+  )
   /**
    * This state supports the scenario of:
    * publishAt is set to a valid future date; but at time of submit it is in the past
@@ -242,7 +255,7 @@ export const ReleaseScheduleButton = ({
         <VStack gap={3}>
           {_isScheduledDateInPast && (
             <Card marginBottom={1} padding={2} radius={2} shadow={1} tone="critical">
-              <Text size={1} as="div" trim={true} tone="critical">
+              <Text size={1} as="div" trim={true}>
                 {tCore('release.schedule-dialog.publish-date-in-past-warning')}
               </Text>
             </Card>
@@ -320,6 +333,10 @@ export const ReleaseScheduleButton = ({
   ])
 
   const handleOnInitialSchedule = useCallback(() => {
+    if (isMenuItem) {
+      onConfirmDialogOpen?.()
+      return
+    }
     setPublishAt(
       release.metadata.intendedPublishAt
         ? new Date(release.metadata.intendedPublishAt)
@@ -327,7 +344,7 @@ export const ReleaseScheduleButton = ({
     )
     setStatus('confirm')
     onConfirmDialogOpen?.()
-  }, [onConfirmDialogOpen, release.metadata.intendedPublishAt])
+  }, [isMenuItem, onConfirmDialogOpen, release.metadata.intendedPublishAt])
 
   const tooltipText = useMemo(() => {
     if (documents.length === 0) {
@@ -405,6 +422,8 @@ export const ReleaseScheduleButton = ({
     ],
   )
 
+  if (dialogOnly) return <>{confirmScheduleDialog}</>
+
   return (
     <>
       {isMenuItem ? (
@@ -428,7 +447,7 @@ export const ReleaseScheduleButton = ({
           data-testid="schedule-button"
         />
       )}
-      {confirmScheduleDialog}
+      {!isMenuItem && confirmScheduleDialog}
     </>
   )
 }

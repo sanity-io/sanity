@@ -1,12 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Checkbox} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Box, Flex} from 'ui5'
 
+import {Box, Card, Checkbox, Flex, Text, useToast} from '../../../../../../kit'
 import {Button} from '../../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'

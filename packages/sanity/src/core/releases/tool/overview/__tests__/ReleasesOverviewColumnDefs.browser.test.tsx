@@ -1,11 +1,10 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../kit'
 import {studioDefaultLocaleResources} from '../../../../i18n/bundles/studio'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {

@@ -1,10 +1,8 @@
 import {type EditableReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
+import {Box, Card, Flex, Text, useToast} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
@@ -182,7 +180,7 @@ export function CopyToNewReleaseDialog(props: {
       <Box paddingX={5} paddingY={3}>
         {isScheduledDateInPast && (
           <Card padding={3} marginBottom={3} radius={2} shadow={1} tone="critical">
-            <Text size={1} as="div" trim={true} tone="critical">
+            <Text size={1} as="div" trim={true}>
               {t('release.schedule-dialog.publish-date-in-past-warning')}
             </Text>
           </Card>

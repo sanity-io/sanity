@@ -1,10 +1,9 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {useEffect, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
+import {Box, Card, Flex, Icon, Text, VStack} from '../../../../kit'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'
@@ -81,17 +80,12 @@ export function ReleaseDetail() {
             radius={4}
           >
             <Flex gap={3}>
-              <Icon
-                size={1}
-                style={{margin: '-0.375rem'}}
-                icon={ErrorOutlineIcon}
-                tone="critical"
-              />
+              <Icon size={1} style={{margin: '-0.375rem'}} icon={ErrorOutlineIcon} />
               <VStack gap={4}>
-                <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
+                <Text size={1} weight="semibold" as="div" trim={true}>
                   {t('loading-release-documents.error.title')}
                 </Text>
-                <Text size={1} as="div" trim={true} tone="critical">
+                <Text size={1} as="div" trim={true}>
                   {t('loading-release-documents.error.description')}
                 </Text>
               </VStack>

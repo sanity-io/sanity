@@ -1,11 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Card} from '@sanity/ui'
 import {addDays} from 'date-fns/addDays'
 import {format} from 'date-fns/format'
 import {useMemo} from 'react'
-import {Text, Flex, VStack, Icon, Link} from 'ui5'
 
+import {Card, Flex, Icon, Link, Text, VStack} from '../../../../kit'
 import {useProjectSubscriptions} from '../../../hooks/useProjectSubscriptions'
 import {useTimeZone} from '../../../hooks/useTimeZone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -63,7 +62,7 @@ export function ArchivedReleaseBanner({release}: {release: ReleaseDocument}) {
             {state === 'archived' ? tRelease('archive-info.title') : tRelease('publish-info.title')}
           </Text>
           {retentionDays && (
-            <Text size={1} tone="suggest" as="div" trim={true}>
+            <Text size={1} as="div" trim={true}>
               <Translate
                 t={tRelease}
                 i18nKey="archive-info.description"

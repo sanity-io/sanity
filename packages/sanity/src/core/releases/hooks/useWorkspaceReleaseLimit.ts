@@ -1,6 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback} from 'react'
 
+import {useToast} from '../../../kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../studio/workspace'
 import {useActiveReleases} from '../store/useActiveReleases'

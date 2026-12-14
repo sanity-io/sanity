@@ -1,11 +1,10 @@
 import {PinIcon} from '@sanity/icons/Pin'
 import {PinFilledIcon} from '@sanity/icons/PinFilled'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Skeleton} from '@sanity/ui'
 import {useCallback} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Box, Flex} from 'ui5'
 
+import {Box, Card, Flex, Skeleton, Text} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {PREVIEW_SIZES} from '../../../../components/previews/constants'

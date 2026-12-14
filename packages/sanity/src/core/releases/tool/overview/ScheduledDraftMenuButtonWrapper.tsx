@@ -1,14 +1,12 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
-import {useClickOutsideEvent} from '@sanity/ui'
-import {useCallback, useMemo, useRef, useState} from 'react'
+import {useCallback, useId, useMemo} from 'react'
 import {useRouter} from 'sanity/router'
-import {Spinner} from 'ui5'
 
+import {MenuButton} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
-import {Popover} from '../../../../ui-components/popover/Popover'
 import {
   getVersionContextMenuActionsContext,
   useConfiguredDocumentActionIds,
@@ -26,9 +24,7 @@ import {getReleaseDocumentIntent} from '../components/getReleaseDocumentIntent'
 export const ScheduledDraftMenuButtonWrapper = ({release}: {release: ReleaseDocument}) => {
   const {t} = useTranslation()
   const router = useRouter()
-  const popoverRef = useRef<HTMLDivElement>(null)
-  const scheduledDraftMenuRef = useRef<HTMLDivElement>(null)
-  const [openPopover, setOpenPopover] = useState(false)
+  const menuButtonId = useId()
 
   const {firstDocument: scheduledDraftDocument} = useScheduledDraftDocument(release._id)
 
@@ -100,41 +96,28 @@ export const ScheduledDraftMenuButtonWrapper = ({release}: {release: ReleaseDocu
   const canPerformActions = Boolean(scheduledDraftDocument)
   const hasConfiguredMenuItems = displayedMenuItems.length > 0
 
-  const handleOnButtonClick = useCallback(() => {
-    setOpenPopover((prev) => !prev)
-  }, [])
-
-  useClickOutsideEvent(
-    () => setOpenPopover(false),
-    () => [popoverRef.current, scheduledDraftMenuRef.current],
-  )
-
   if (!canPerformActions || !hasConfiguredMenuItems) {
     return null
   }
 
   return (
     <>
-      <Popover
-        content={<Menu ref={scheduledDraftMenuRef}>{displayedMenuItems}</Menu>}
-        open={openPopover}
-        ref={popoverRef}
-        constrainSize={false}
-        fallbackPlacements={['top-end']}
-        portal
-        tone="default"
-        placement="bottom"
-      >
-        <Button
-          disabled={!canPerformActions || isPerformingOperation}
-          icon={isPerformingOperation ? Spinner : EllipsisHorizontalIcon}
-          mode="bleed"
-          tooltipProps={{content: t('release.menu.tooltip')}}
-          aria-label={t('release.menu.label')}
-          data-testid="scheduled-draft-menu-button"
-          onClick={handleOnButtonClick}
-        />
-      </Popover>
+      <MenuButton
+        id={menuButtonId}
+        button={
+          <Button
+            disabled={!canPerformActions || isPerformingOperation}
+            icon={EllipsisHorizontalIcon}
+            loading={isPerformingOperation}
+            mode="bleed"
+            tooltipProps={{content: t('release.menu.tooltip')}}
+            aria-label={t('release.menu.label')}
+            data-testid="scheduled-draft-menu-button"
+          />
+        }
+        menu={<Menu>{displayedMenuItems}</Menu>}
+        popover={{placement: 'bottom', portal: true}}
+      />
       {dialogs}
     </>
   )

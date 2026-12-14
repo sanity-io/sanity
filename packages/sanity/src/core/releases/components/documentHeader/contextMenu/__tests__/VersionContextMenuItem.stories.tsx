@@ -6,8 +6,7 @@ import {VersionContextMenuItemStory} from './VersionContextMenuItemStory'
 /**
  * Chromatic sentinel: the copy-to-release menu row for every release
  * timing (asap, undecided, scheduled with and without a date, locked once
- * scheduled) plus the untitled fallback. The menu stays closed besides each
- * single row.
+ * scheduled) plus the untitled fallback, each shown on its own.
  */
 const meta = {
   title: 'Releases/Version Context Menu Item',

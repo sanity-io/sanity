@@ -1,8 +1,8 @@
 import {type Action} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo} from 'react'
 
+import {useToast} from '../../../kit'
 import {useClient} from '../../hooks/useClient'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'

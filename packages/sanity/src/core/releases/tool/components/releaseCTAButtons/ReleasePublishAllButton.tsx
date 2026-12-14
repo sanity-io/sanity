@@ -2,11 +2,9 @@ import {type ReleaseDocument} from '@sanity/client'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Checkbox} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type ChangeEvent, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {Text, Flex, VStack, Icon} from 'ui5'
 
+import {Checkbox, Flex, Icon, Text, VStack, useToast} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
@@ -29,7 +27,13 @@ interface ReleasePublishAllButtonProps {
   release: ReleaseDocument
   documents: DocumentInRelease[]
   disabled?: boolean
+  /**
+   * Renders the menu item only. The dialog it opens belongs beside the menu, as the menu closes
+   * with its item: render a `dialogOnly` button there, opened by `onConfirmDialogOpen`.
+   */
   isMenuItem?: boolean
+  /** Renders the confirm dialog only, open from the start. */
+  dialogOnly?: boolean
   onConfirmDialogOpen?: () => void
   onConfirmDialogClose?: () => void
 }
@@ -39,6 +43,7 @@ export const ReleasePublishAllButton = ({
   documents,
   disabled,
   isMenuItem = false,
+  dialogOnly = false,
   onConfirmDialogOpen,
   onConfirmDialogClose,
 }: ReleasePublishAllButtonProps) => {
@@ -56,7 +61,7 @@ export const ReleasePublishAllButton = ({
   } = document
 
   const [publishBundleStatus, setPublishBundleStatus] = useState<'idle' | 'confirm' | 'publishing'>(
-    'idle',
+    dialogOnly ? 'confirm' : 'idle',
   )
   const [shouldUpdateDrafts, setShouldUpdateDrafts] = useState(false)
 
@@ -291,10 +296,14 @@ export const ReleasePublishAllButton = ({
   }, [documents.length, hasDocumentValidationErrors, isValidatingDocuments, publishPermission, t])
 
   const handleInitialPublish = useCallback(() => {
+    if (isMenuItem) {
+      onConfirmDialogOpen?.()
+      return
+    }
     setShouldUpdateDrafts(false)
     setPublishBundleStatus('confirm')
     onConfirmDialogOpen?.()
-  }, [onConfirmDialogOpen])
+  }, [isMenuItem, onConfirmDialogOpen])
 
   const sharedProps = useMemo(
     () => ({
@@ -319,6 +328,8 @@ export const ReleasePublishAllButton = ({
     ],
   )
 
+  if (dialogOnly) return <>{confirmPublishDialog}</>
+
   return (
     <>
       {isMenuItem ? (
@@ -342,7 +353,7 @@ export const ReleasePublishAllButton = ({
           tone="positive"
         />
       )}
-      {confirmPublishDialog}
+      {!isMenuItem && confirmPublishDialog}
     </>
   )
 }

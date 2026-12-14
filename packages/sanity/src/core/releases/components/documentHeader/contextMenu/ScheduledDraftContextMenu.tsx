@@ -1,10 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {MenuDivider} from '@sanity/ui/menu'
 import {memo} from 'react'
 import {IntentLink} from 'sanity/router'
 
-import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../kit'
+import {Menu, type MenuProps} from '../../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type UseScheduledDraftMenuActionsReturn} from '../../../../singleDocRelease/hooks/useScheduledDraftMenuActions'
@@ -17,6 +17,8 @@ import {useHasCopyToDraftOption} from './CopyToDraftsMenuItem'
 import {CopyToReleaseMenuGroup} from './CopyToReleaseMenuGroup'
 
 interface ScheduledDraftContextMenuProps {
+  /** How the menu opens, when no `MenuButton` does: `open`, `anchor` and the like. */
+  menuProps?: MenuProps
   releases: ReleaseDocument[]
   bundleId: string
   onCreateRelease: () => void
@@ -52,6 +54,7 @@ export const ScheduledDraftContextMenu = memo(function ScheduledDraftContextMenu
     showPublishNow,
     showEditSchedule,
     showDeleteSchedule,
+    menuProps,
   } = props
   const {t} = useTranslation()
   const hasCopyToDraftOption = useHasCopyToDraftOption(documentType, bundleId)
@@ -67,7 +70,7 @@ export const ScheduledDraftContextMenu = memo(function ScheduledDraftContextMenu
   const {actions} = scheduledDraftMenuActions
 
   return (
-    <Menu>
+    <Menu {...menuProps}>
       {showPublishNow && <MenuItem {...actions.publishNow} />}
       {showEditScheduleItem && <MenuItem {...actions.pauseToEdit} />}
       <IntentLink

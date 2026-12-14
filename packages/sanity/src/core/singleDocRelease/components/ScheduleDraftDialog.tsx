@@ -1,12 +1,11 @@
-import {Card} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {isBefore} from 'date-fns/isBefore'
 import {isValid} from 'date-fns/isValid'
 import {parse} from 'date-fns/parse'
 import {startOfMinute} from 'date-fns/startOfMinute'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
+import {Card, Flex, Text, VStack} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {MONTH_PICKER_VARIANT} from '../../components/inputs/DateInputs/calendar/Calendar'
 import {type CalendarLabels} from '../../components/inputs/DateInputs/calendar/types'
@@ -119,7 +118,7 @@ export function ScheduleDraftDialog(props: ScheduleDraftDialogProps): React.JSX.
 
         {_isScheduledDateInPast && (
           <Card marginBottom={1} padding={2} radius={2} shadow={1} tone="critical">
-            <Text size={1} as="div" trim={true} tone="critical">
+            <Text size={1} as="div" trim={true}>
               {t('release.schedule-dialog.publish-date-in-past-warning')}
             </Text>
           </Card>

@@ -950,6 +950,7 @@ const ManagedVariantRow: ComponentType<{
     contextMenu,
     handleContextMenu,
     popoverRef,
+    closeContextMenu,
     referenceElement,
     setReferenceElement,
     dialogState,
@@ -1014,6 +1015,7 @@ const ManagedVariantRow: ComponentType<{
         contextMenu={contextMenu}
         popoverRef={popoverRef}
         referenceElement={referenceElement}
+        onClose={closeContextMenu}
         documentGroupId={documentGroupId}
         documentType={documentType}
         bundleId={bundleId}

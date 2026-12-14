@@ -1,7 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useMemo} from 'react'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../../kit'
 import {RelativeTime} from '../../../components/RelativeTime'
 import {AvatarSkeleton, UserAvatar} from '../../../components/userAvatar/UserAvatar'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
