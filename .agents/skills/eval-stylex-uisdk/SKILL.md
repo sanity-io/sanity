@@ -70,6 +70,12 @@ const styles = stylex.create({
   indicator colour, never text. Solid primary buttons use `#0B0B0B` text (the tokens already do).
 - Look up a token path in `packages/@repo/eval-sanity-theme/generated/token-paths.ts`. Don't
   invent names.
+- The theme package is private and never published, so the built `packages/sanity/lib` must not
+  import it. Import only its StyleX tokens (`stylex/tokens.stylex.ts`, compiled inline) from
+  `packages/sanity/src`, never its CSS (`css/*.css`). The fonts are loaded by the studios themselves
+  (test studio, bench studio, Storybook, browser-test setup). After `pnpm --filter sanity build`,
+  `rg -n "eval-sanity-theme" packages/sanity/lib -g '!*.map'` must print nothing, and
+  `pnpm --filter @repo/test-exports test` must pass.
 
 ## The Studio kit: `packages/sanity/src/kit/`
 
