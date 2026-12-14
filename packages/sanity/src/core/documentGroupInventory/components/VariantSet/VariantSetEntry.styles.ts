@@ -4,9 +4,8 @@ import * as stylex from '@stylexjs/stylex'
 import {selection} from './selection.stylex'
 import {bodyMarker, entryMarker, setMarker} from './VariantSet.stylex'
 
-/** Whether a checkbox of the entry is checked or partly checked. */
-const HAS_CHECKED =
-  ':has(.atom [role="checkbox"][aria-checked="true"], .atom [role="checkbox"][aria-checked="mixed"])'
+/** Whether a checkbox of the entry is checked. A partly checked one is not: it leaves the band alone. */
+const HAS_CHECKED = ':has(.atom [role="checkbox"][aria-checked="true"])'
 
 /** The entry's tab stop, the row's invisible primary action or a header's group toggle, has focus. */
 const HAS_FOCUS_VISIBLE_ACTION = ':has(.primary-action:focus-visible, .group-toggle:focus-visible)'
@@ -238,6 +237,12 @@ export const entryStyles = stylex.create({
     overflowX: 'clip',
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap',
+  },
+
+  // The row's title keeps the height v4's trimmed title text box had, so a row is as tall as before
+  titleBox: {
+    minWidth: 0,
+    minHeight: 11.5,
   },
 
   // The title and second line of the open version's row, on its strong blue

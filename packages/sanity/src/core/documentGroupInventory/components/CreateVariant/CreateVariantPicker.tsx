@@ -334,7 +334,7 @@ export const CreateVariantPicker: ComponentType<{
             radius={2}
             title={value?.text}
           >
-            <Flex alignItems="center" gap={2} minWidth="0">
+            <Flex alignItems="center" flexGrow={1} gap={2} minWidth="0">
               {glyph && (
                 <span
                   {...stylex.props(styles.glyph, empty && styles.mutedGlyph)}

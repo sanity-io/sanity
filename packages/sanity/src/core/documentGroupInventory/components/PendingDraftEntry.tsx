@@ -66,8 +66,14 @@ export function PendingDraftEntry({draft, selectable}: {draft: PendingDraft; sel
           </span>
           <div {...sx(entryStyles.versionBody, 'version-body')}>
             <div {...sx(entryStyles.versionLines, 'version-lines')} data-testid="version-lines">
-              <div {...sx(entryStyles.clip, 'version-title')}>
-                <Text as="span" size={1} weight="medium" trim={true} data-testid="version-title">
+              <div {...sx(entryStyles.titleBox, 'version-title')}>
+                <Text
+                  size={1}
+                  weight="medium"
+                  trim={true}
+                  data-testid="version-title"
+                  xstyle={entryStyles.clip}
+                >
                   {draft.name}
                 </Text>
               </div>
