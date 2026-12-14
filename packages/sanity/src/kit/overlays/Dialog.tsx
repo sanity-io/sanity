@@ -154,6 +154,8 @@ export interface DialogProps extends Omit<
   onClickOutside?: () => void
   onClose?: () => void
   padding?: Responsive<number>
+  /** The dialog element, as v4's `ref` was. */
+  ref?: Ref<HTMLDivElement>
   /** Popups render in place, in the top layer, so there is nothing to portal. */
   portal?: string
   position?: DialogPosition | DialogPosition[]

@@ -1,11 +1,10 @@
-import {type TextInputProps} from '@sanity/ui'
-import {type ChangeEvent, type HTMLProps, useCallback} from 'react'
+import {type ChangeEvent, useCallback} from 'react'
 
+import {type TextInputProps} from '../../../../../kit'
 import {LazyTextInput} from '../LazyTextInput'
 
 export const YearInput = (
-  props: {onChange: (year: number) => void} & TextInputProps &
-    Omit<HTMLProps<HTMLInputElement>, 'onChange' | 'ref'>,
+  props: {onChange: (year: number) => void} & Omit<TextInputProps, 'onChange'>,
 ) => {
   const {onChange, ...restProps} = props
 

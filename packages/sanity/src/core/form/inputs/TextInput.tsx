@@ -1,7 +1,6 @@
 import {type TextSchemaType} from '@sanity/types'
-import {TextArea} from '@sanity/ui'
-import {styled} from 'styled-components'
 
+import {TextArea} from '../../../kit'
 import {type StringInputProps} from '../types/inputProps'
 import {PortableTextStringInput} from './StringInput/StringInputPortableText/StringInputPortableText'
 
@@ -11,12 +10,6 @@ import {PortableTextStringInput} from './StringInput/StringInputPortableText/Str
  * @beta
  */
 export type TextInputProps = StringInputProps<TextSchemaType>
-
-const StyledTextArea = styled(TextArea)`
-  &[data-as='textarea'] {
-    resize: vertical;
-  }
-`
 
 /**
  * @hidden
@@ -32,7 +25,7 @@ export function TextInput(props: TextInputProps) {
   }
 
   return (
-    <StyledTextArea
+    <TextArea
       customValidity={validationError}
       value={value || ''}
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR

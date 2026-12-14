@@ -3,6 +3,7 @@ import {channels} from '../primitives/layout.styles'
 import {addChannel, type Responsive, type StyleXArg} from '../primitives/responsive'
 import {primitiveTokens} from '../primitives/tokens'
 import {sizeStyles} from '../primitives/typography'
+import {fieldFont, fieldSpace} from './fieldPadding.styles'
 
 export type {Radius, Responsive}
 
@@ -12,6 +13,24 @@ export type {Radius, Responsive}
  */
 export function paddingStyles(value: Responsive<number> | undefined): StyleXArg[] {
   return layoutStyles({padding: value})
+}
+
+/**
+ * The padding of a text field, as v4 has it: the text's ascender and descender come off the top
+ * and bottom padding, and the field's own border comes off all four, because v4 draws its border
+ * inset, so a field is as high as v4's (`padding={3}` and `fontSize={2}` make 35px, not 49px). A
+ * responsive `padding` or `fontSize`, and a step the theme has no tokens for, take the plain
+ * `padding`.
+ */
+export function fieldPaddingStyles(
+  padding: Responsive<number> | undefined,
+  fontSize: Responsive<number> | undefined,
+): StyleXArg[] {
+  if (typeof padding !== 'number' || typeof fontSize !== 'number') return paddingStyles(padding)
+  const font = fieldFont[`s${fontSize}` as keyof typeof fieldFont] as StyleXArg | undefined
+  const space = fieldSpace[`s${padding}` as keyof typeof fieldSpace] as StyleXArg | undefined
+  if (!font || !space) return paddingStyles(padding)
+  return [font, space]
 }
 
 /** The `gap` style(s) of a v4 `gap` prop. */

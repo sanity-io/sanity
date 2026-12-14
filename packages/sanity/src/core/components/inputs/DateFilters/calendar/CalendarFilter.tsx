@@ -14,8 +14,8 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {Text, Flex, Box} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'

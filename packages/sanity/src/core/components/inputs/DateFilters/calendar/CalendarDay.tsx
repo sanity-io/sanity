@@ -1,8 +1,16 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, type CardTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {isWeekend} from 'date-fns/isWeekend'
 import {useCallback} from 'react'
-import {Flex, Icon, Text} from 'ui5'
+
+import {Card, type CardTone, Flex, Icon, Text} from '../../../../../kit'
+
+const styles = stylex.create({
+  day: {
+    display: 'block',
+    width: '100%',
+  },
+})
 
 export interface CalendarDayProps {
   date: Date // clock time
@@ -51,6 +59,7 @@ export function CalendarDay(props: CalendarDayProps) {
         aria-label={date.toDateString()}
         aria-pressed={selected}
         as="button"
+        xstyle={styles.day}
         __unstable_focusRing
         data-weekday
         data-focused={focused ? 'true' : ''}

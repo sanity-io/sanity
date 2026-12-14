@@ -1,8 +1,7 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {type CSSProperties} from 'react'
-import {Text, Flex, Grid, Icon} from 'ui5'
 
+import {Card, Text, Flex, Grid, Icon} from '../../../../../kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {type UsageDialogProps} from './AssetDeleteDialog'

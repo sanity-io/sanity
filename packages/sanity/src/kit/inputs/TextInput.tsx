@@ -16,7 +16,7 @@ import {mergeRefs, renderIcon, useCustomValidity} from '../interactive/helpers'
 import {
   fontSizeStyles,
   gapStyles,
-  paddingStyles,
+  fieldPaddingStyles,
   type Radius,
   radiusStyles,
   type Responsive,
@@ -140,7 +140,7 @@ export function TextInput(props: TextInputProps) {
     disabled && styles.fieldDisabled,
     invalid && styles.fieldInvalid,
     __unstable_disableFocusRing && styles.fieldNoFocusRing,
-    paddingStyles(padding),
+    fieldPaddingStyles(padding, fontSize),
     radiusStyles(radius),
     fontSizeStyles(fontSize),
     gapStyles(gap),
