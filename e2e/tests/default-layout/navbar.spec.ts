@@ -13,7 +13,7 @@ test.describe('@sanity/default-layout: Navbar', () => {
     // Wait for tasks toolbar to be visible, when this is rendered it re renders the navbar. Causing flakiness in the next assertion
     await expect(page.getByTestId('tasks-toolbar')).toBeVisible()
 
-    await expect(page.locator('#user-menu [data-ui="Avatar"]')).toBeVisible()
+    await expect(page.locator('#user-menu').getByRole('img')).toBeVisible()
 
     await expect(page.getByTestId('structure-tool-list-pane')).toBeVisible()
 

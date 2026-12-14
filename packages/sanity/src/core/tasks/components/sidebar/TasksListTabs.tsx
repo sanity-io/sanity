@@ -1,17 +1,12 @@
-import {TabList} from '@sanity/ui'
-import {useCallback, useMemo, type CSSProperties} from 'react'
-import {Text} from 'ui5'
+import {TabList} from '@astryxdesign/core/TabList'
+import {useCallback, useMemo} from 'react'
 
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type SidebarTabsIds} from '../../context/navigation/types'
 import {tasksLocaleNamespace} from '../../i18n'
 
-const LIST_STYLES: CSSProperties = {
-  marginLeft: '-0.5em',
-  justifyContent: 'space-between',
-  display: 'flex',
-}
+const NOOP = () => {}
 
 interface TasksListTabsProps {
   activeTabId: string
@@ -55,19 +50,16 @@ export function TasksListTabs({activeTabId, onChange}: TasksListTabsProps) {
   )
 
   return (
-    <TabList gap={2} style={LIST_STYLES}>
+    // Each tab reports the change through its own `onClick`
+    <TabList layout="fill" role="tablist" value={`${activeTabId}-tab`} onChange={NOOP}>
       {tabs.map((tab) => (
         <Tab
           key={`${tab.id}-tab`}
           aria-controls={`${tab.id}-panel`}
           id={`${tab.id}-tab`}
+          label={tab.label}
           onClick={() => handleTabChange(tab)}
-          selected={tab.id === activeTabId}
-        >
-          <Text size={1} weight="medium" as="div" trim={true}>
-            {tab.label}
-          </Text>
-        </Tab>
+        />
       ))}
     </TabList>
   )

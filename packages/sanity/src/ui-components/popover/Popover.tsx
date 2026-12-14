@@ -21,6 +21,9 @@ const styles = stylex.create({
     boxSizing: 'border-box',
     minWidth: 0,
     maxWidth: '100%',
+    // The layer's own max height holds back the layer, not this box, which the content would
+    // overflow instead of scrolling inside (v4's `constrainSize`)
+    maxHeight: 'calc(100dvb - var(--spacing-4) - var(--spacing-4))',
   },
 })
 

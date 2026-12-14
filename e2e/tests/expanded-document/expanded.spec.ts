@@ -17,7 +17,7 @@ test.describe('maximized document', () => {
 
     await expect(page.getByTestId('document-header-breadcrumb')).toBeVisible()
     await expect(
-      page.getByTestId('document-header-breadcrumb').getByText('Test Author'),
+      page.getByTestId('document-header-breadcrumb').getByRole('button', {name: 'Test Author'}),
     ).toBeVisible()
   })
 
@@ -28,7 +28,7 @@ test.describe('maximized document', () => {
 
     await expect(page.getByTestId('document-header-breadcrumb')).toBeVisible()
     await expect(
-      page.getByTestId('document-header-breadcrumb').getByText('Test Author'),
+      page.getByTestId('document-header-breadcrumb').getByRole('button', {name: 'Test Author'}),
     ).toBeVisible()
 
     await page.getByTestId('focus-pane-button-collapse').click()
@@ -53,10 +53,10 @@ test.describe('maximized document', () => {
 
     await expect(page.getByTestId('document-header-breadcrumb')).toBeVisible()
     await expect(
-      page.getByTestId('document-header-breadcrumb').getByText('Test Author'),
+      page.getByTestId('document-header-breadcrumb').getByRole('button', {name: 'Test Author'}),
     ).toBeVisible()
     await expect(
-      page.getByTestId('document-header-breadcrumb').getByText('Test Name'),
+      page.getByTestId('document-header-breadcrumb').getByRole('button', {name: 'Test Name'}),
     ).toBeVisible()
   })
 
@@ -100,10 +100,10 @@ test.describe('maximized document', () => {
     await expect(page.getByTestId('document-header-breadcrumb')).toBeVisible()
     await expect(page.getByTestId('document-header-breadcrumb')).toBeVisible()
     await expect(
-      page.getByTestId('document-header-breadcrumb').getByText('Test Author'),
+      page.getByTestId('document-header-breadcrumb').getByRole('button', {name: 'Test Author'}),
     ).toBeVisible()
     await expect(
-      page.getByTestId('document-header-breadcrumb').getByText('Test Name'),
+      page.getByTestId('document-header-breadcrumb').getByRole('button', {name: 'Test Name'}),
     ).not.toBeVisible()
   })
 
@@ -156,10 +156,14 @@ test.describe('maximized document - with enhanced object dialog', () => {
     await page.getByTestId('field-name').getByTestId('string-input').fill('Species')
 
     await expect(
-      page.getByTestId('document-header-breadcrumb').getByText('Object').nth(1),
+      page
+        .getByTestId('document-header-breadcrumb')
+        .getByRole('button', {name: 'Object', exact: true}),
     ).toBeVisible()
     await expect(
-      page.getByTestId('document-header-breadcrumb').getByText('Species'),
+      page
+        .getByTestId('document-header-breadcrumb')
+        .getByRole('button', {name: 'Species', exact: true}),
     ).not.toBeVisible()
   })
 })
