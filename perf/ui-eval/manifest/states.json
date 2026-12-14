@@ -1,0 +1,1474 @@
+{
+  "version": 1,
+  "workspace": "/test",
+  "clock": "2026-01-15T10:00:00.000Z",
+  "seed": 1337,
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "documents": {
+    "author": {
+      "type": "author",
+      "id": "150bb01f-6900-4c08-9927-873f0d13d0c7"
+    },
+    "book": {
+      "type": "book",
+      "id": "2f5d80c1-2721-4b23-94eb-8057266da8a5"
+    },
+    "validation": {
+      "type": "validationTest",
+      "id": "hmz0zQO0qabqZjCWBxJgUg"
+    },
+    "longValidation": {
+      "type": "longValidationTest",
+      "id": "4e5a7dd7-d69c-44e1-9e8d-1ca07c03c659"
+    },
+    "strings": {
+      "type": "stringsTest",
+      "id": "24e5a9e5-b794-473a-94e8-a3963a8c8a05"
+    },
+    "texts": {
+      "type": "textsTest",
+      "id": "61ead1a7-6a4a-489e-8d02-8564528c2d10"
+    },
+    "numbers": {
+      "type": "numbersTest",
+      "id": "f13eef7b-70d9-4107-a39a-6ae8fac714c8"
+    },
+    "datetime": {
+      "type": "datetimeTest",
+      "id": "2c4372ff-06d3-44ca-b337-039dc312e20b"
+    },
+    "arrays": {
+      "type": "arraysTest",
+      "id": "3e1f2786-d98f-4669-862a-b8a729b92ee6"
+    },
+    "objects": {
+      "type": "objectsTest",
+      "id": "6399986b-b566-4048-ae81-c1b8d84643ab"
+    },
+    "references": {
+      "type": "referenceTest",
+      "id": "39302a16-117f-429d-b5af-e634499ce198"
+    },
+    "conditional": {
+      "type": "conditionalFieldsTest",
+      "id": "9a2db217-a3c7-40d0-977e-418ca9361922"
+    },
+    "fieldGroups": {
+      "type": "fieldGroups",
+      "id": "4d8b1b16-2430-4ec1-9827-ef880a04365c"
+    },
+    "slugs": {
+      "type": "slugsTest",
+      "id": "f9f9183d-3d7f-41f8-a0de-92399a75a499"
+    },
+    "urls": {
+      "type": "urlsTest",
+      "id": "9f68dafa-a075-4bd1-b2d5-773ae98f8043"
+    },
+    "portableText": {
+      "type": "pt_allTheBellsAndWhistles",
+      "id": "2a120fdc-cf19-43c2-857f-ebe30761c2ee"
+    },
+    "blocks": {
+      "type": "blocksTest",
+      "id": "189c3ce6-ff09-4b80-88c7-f7e2ba5ea929"
+    },
+    "images": {
+      "type": "imagesTest",
+      "id": "1fdd3211-e3f8-4902-93e9-4f329192fa40"
+    },
+    "files": {
+      "type": "filesTest",
+      "id": "631821f2-0e1e-40ae-9c2a-41a6f4416289"
+    },
+    "comments": {
+      "type": "commentsDebug",
+      "id": "371cc322-e18e-4468-9f9a-f5ad27665cd5"
+    },
+    "inspectors": {
+      "type": "inspectorsTest",
+      "id": "25bf2615-827a-4ed1-972a-f88f31967c72"
+    },
+    "empty": {
+      "type": "empty",
+      "id": "1e94255f-4917-442b-af99-6ba90c8109ad"
+    }
+  },
+  "volatile": ["button[aria-label=\"Global presence\"]"],
+  "surfaces": [
+    {
+      "id": "login",
+      "title": "Login screen",
+      "phase": "B",
+      "states": [
+        {
+          "id": "providers",
+          "title": "Signed out",
+          "path": "/structure",
+          "auth": "anonymous",
+          "ready": ["role=button >> nth=0"],
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ],
+          "notes": "No session: whatever the workspace shows a signed-out visitor"
+        }
+      ]
+    },
+    {
+      "id": "navbar",
+      "title": "Navbar and its menus",
+      "phase": "B",
+      "states": [
+        {
+          "id": "new-document",
+          "title": "New document menu",
+          "path": "/structure",
+          "steps": [
+            {
+              "click": "[data-testid=\"new-document-button\"]"
+            }
+          ],
+          "expect": ["[data-testid=\"new-document-button-search-input\"]"]
+        },
+        {
+          "id": "new-document-filtered",
+          "title": "New document menu, filtered",
+          "path": "/structure",
+          "steps": [
+            {
+              "click": "[data-testid=\"new-document-button\"]"
+            },
+            {
+              "fill": "[data-testid=\"new-document-button-search-input\"]",
+              "text": "author"
+            }
+          ],
+          "expect": ["[data-testid=\"new-document-button-search-input\"]"]
+        },
+        {
+          "id": "search",
+          "title": "Search open",
+          "path": "/structure",
+          "steps": [
+            {
+              "click": "[data-testid=\"studio-search\"]"
+            }
+          ],
+          "expect": ["input[placeholder=\"Search\"]"]
+        },
+        {
+          "id": "resources",
+          "title": "Help and resources menu",
+          "path": "/structure",
+          "viewports": ["desktop"],
+          "steps": [
+            {
+              "click": "[data-testid=\"button-resources-menu\"]"
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "user-menu",
+          "title": "User menu",
+          "path": "/structure",
+          "viewports": ["desktop"],
+          "steps": [
+            {
+              "click": "[data-testid=\"studio-navbar\"] button",
+              "nth": -1
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "perspective-menu",
+          "title": "Global perspective menu",
+          "path": "/structure",
+          "steps": [
+            {
+              "click": "[data-testid=\"global-perspective-menu-button\"]"
+            }
+          ],
+          "expect": ["role=menu"],
+          "notes": "Lists the shared project's releases, so expect content drift"
+        },
+        {
+          "id": "drawer",
+          "title": "Navigation drawer",
+          "path": "/structure",
+          "viewports": ["mobile"],
+          "steps": [
+            {
+              "click": "[data-testid=\"studio-navbar\"] button",
+              "nth": 0
+            },
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "new-document-focus",
+          "title": "New document button, keyboard focus",
+          "path": "/structure",
+          "viewports": ["desktop"],
+          "steps": [
+            {
+              "focus": "[data-testid=\"new-document-button\"]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "title": "Structure panes and document lists",
+      "phase": "B",
+      "states": [
+        {
+          "id": "root",
+          "title": "Root list",
+          "path": "/structure",
+          "ready": ["[data-testid=\"structure-tool-list-pane\"]"]
+        },
+        {
+          "id": "root-hover",
+          "title": "Root list, item hovered",
+          "path": "/structure",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"structure-tool-list-pane\"]"],
+          "steps": [
+            {
+              "hover": "[data-testid=\"pane-item-Validation\"]"
+            }
+          ],
+          "pointer": "keep"
+        },
+        {
+          "id": "nested-list",
+          "title": "Nested list",
+          "path": "/structure/input-standard",
+          "ready": ["[data-testid=\"structure-tool-list-pane\"]"]
+        },
+        {
+          "id": "author-list",
+          "title": "Author list",
+          "path": "/structure/author",
+          "ready": ["[data-testid=\"document-list-pane\"] [data-testid^=\"pane-item\"]"],
+          "notes": "Shared project data: new author documents show up as content drift"
+        },
+        {
+          "id": "book-list",
+          "title": "Book list",
+          "path": "/structure/book",
+          "ready": ["[data-testid=\"document-list-pane\"] [data-testid^=\"pane-item\"]"]
+        },
+        {
+          "id": "list-filtered",
+          "title": "Document list, search filter",
+          "path": "/structure/author",
+          "ready": ["[data-testid=\"document-list-search\"]"],
+          "steps": [
+            {
+              "fill": "[data-testid=\"document-list-search\"] input",
+              "text": "Ada Lovelace King"
+            },
+            {
+              "waitMs": 1500
+            }
+          ]
+        },
+        {
+          "id": "list-menu",
+          "title": "Document list menu (sort, layout)",
+          "path": "/structure/author",
+          "ready": ["[data-testid=\"document-list-pane\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"pane-context-menu-button\"]",
+              "nth": -1
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "empty-list",
+          "title": "Empty document list",
+          "path": "/structure/input-debug;focusTest",
+          "ready": ["[data-testid=\"document-list-pane\"]"],
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "document",
+      "title": "Document pane",
+      "phase": "B",
+      "states": [
+        {
+          "id": "author",
+          "title": "Author document",
+          "path": "/intent/edit/id={author};type=author",
+          "ready": ["[data-testid=\"document-pane\"] [data-testid=\"string-input\"]"]
+        },
+        {
+          "id": "author-scrolled",
+          "title": "Author document, scrolled",
+          "path": "/intent/edit/id={author};type=author",
+          "ready": ["[data-testid=\"document-panel-scroller\"]", "[data-testid=\"string-input\"]"],
+          "steps": [
+            {
+              "scroll": "[data-testid=\"document-panel-scroller\"]",
+              "y": 700
+            }
+          ]
+        },
+        {
+          "id": "json-view",
+          "title": "Author document, JSON view",
+          "path": "/intent/edit/id={author};type=author",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"string-input\"]"],
+          "steps": [
+            {
+              "click": "role=tab[name=\"JSON\"]"
+            },
+            {
+              "waitMs": 800
+            }
+          ]
+        },
+        {
+          "id": "actions-menu",
+          "title": "Document actions menu",
+          "path": "/intent/edit/id={author};type=author",
+          "ready": ["[data-testid=\"action-menu-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"action-menu-button\"]"
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "header-menu",
+          "title": "Document header menu",
+          "path": "/intent/edit/id={author};type=author",
+          "ready": ["[data-testid=\"document-pane\"] [data-testid=\"pane-context-menu-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"document-pane\"] [data-testid=\"pane-context-menu-button\"]"
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "releases-menu",
+          "title": "Document versions menu",
+          "path": "/intent/edit/id={author};type=author",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"document-releases-menu-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"document-releases-menu-button\"]"
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "delete-dialog",
+          "title": "Delete confirmation dialog",
+          "path": "/intent/edit/id={author};type=author",
+          "ready": ["[data-testid=\"action-menu-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"action-menu-button\"]"
+            },
+            {
+              "click": "[data-testid=\"action-Delete\"]"
+            }
+          ],
+          "expect": ["role=dialog"],
+          "notes": "The dialog is never confirmed; mutation requests are aborted anyway"
+        },
+        {
+          "id": "focus-mode",
+          "title": "Focus mode",
+          "path": "/intent/edit/id={author};type=author",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"focus-pane-button-focus\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"focus-pane-button-focus\"]"
+            },
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "publish-hover",
+          "title": "Publish button hovered",
+          "path": "/intent/edit/id={author};type=author",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"action-publish\"]"],
+          "steps": [
+            {
+              "hover": "[data-testid=\"action-publish\"]"
+            },
+            {
+              "waitMs": 800
+            }
+          ],
+          "pointer": "keep"
+        },
+        {
+          "id": "book",
+          "title": "Book document",
+          "path": "/intent/edit/id={book};type=book",
+          "ready": ["[data-testid=\"document-pane\"] [data-testid=\"string-input\"]"]
+        }
+      ]
+    },
+    {
+      "id": "validation",
+      "title": "Validation",
+      "phase": "B",
+      "states": [
+        {
+          "id": "errors",
+          "title": "Document with validation errors",
+          "path": "/intent/edit/id={validation};type=validationTest",
+          "ready": [
+            "[data-testid=\"form-view\"] [data-testid^=\"field-\"] [data-testid=\"input-validation-icon-error\"]"
+          ]
+        },
+        {
+          "id": "group-tab",
+          "title": "Field group tab with errors",
+          "path": "/intent/edit/id={validation};type=validationTest",
+          "ready": ["[data-testid=\"group-tab-group1\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"group-tab-group1\"]"
+            }
+          ]
+        },
+        {
+          "id": "long",
+          "title": "Long validation document",
+          "path": "/intent/edit/id={longValidation};type=longValidationTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inputs",
+      "title": "Basic form inputs",
+      "phase": "B",
+      "states": [
+        {
+          "id": "strings",
+          "title": "String inputs",
+          "path": "/intent/edit/id={strings};type=stringsTest",
+          "ready": ["[data-testid=\"form-view\"] [data-testid=\"string-input\"]"]
+        },
+        {
+          "id": "string-focus",
+          "title": "String input, keyboard focus",
+          "path": "/intent/edit/id={strings};type=stringsTest",
+          "ready": ["[data-testid=\"form-view\"] [data-testid=\"string-input\"]"],
+          "steps": [
+            {
+              "focus": "[data-testid=\"form-view\"] [data-testid=\"string-input\"]",
+              "nth": 1
+            }
+          ]
+        },
+        {
+          "id": "numbers",
+          "title": "Number inputs",
+          "path": "/intent/edit/id={numbers};type=numbersTest",
+          "ready": ["[data-testid=\"form-view\"]"]
+        },
+        {
+          "id": "datetime",
+          "title": "Date and time inputs",
+          "path": "/intent/edit/id={datetime};type=datetimeTest",
+          "ready": ["[data-testid=\"form-view\"]"]
+        },
+        {
+          "id": "date-picker",
+          "title": "Date picker open",
+          "path": "/intent/edit/id={datetime};type=datetimeTest",
+          "ready": ["[data-testid=\"select-date-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"select-date-button\"]"
+            }
+          ],
+          "expect": ["[data-testid=\"date-input-dialog\"]"]
+        },
+        {
+          "id": "arrays",
+          "title": "Array inputs",
+          "path": "/intent/edit/id={arrays};type=arraysTest",
+          "ready": ["[data-testid=\"form-view\"]"]
+        },
+        {
+          "id": "array-item-menu",
+          "title": "Array item menu",
+          "path": "/intent/edit/id={arrays};type=arraysTest",
+          "ready": ["[data-testid=\"array-item-menu-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"array-item-menu-button\"]"
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "objects",
+          "title": "Object inputs",
+          "path": "/intent/edit/id={objects};type=objectsTest",
+          "ready": ["[data-testid=\"form-view\"]"]
+        },
+        {
+          "id": "references",
+          "title": "Reference inputs",
+          "path": "/intent/edit/id={references};type=referenceTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 1000
+            }
+          ]
+        },
+        {
+          "id": "field-actions",
+          "title": "Field actions menu",
+          "path": "/intent/edit/id={strings};type=stringsTest",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"form-view\"] [data-testid=\"string-input\"]"],
+          "steps": [
+            {
+              "hover": "[data-testid=\"form-view\"] [data-testid=\"string-input\"]"
+            },
+            {
+              "click": "[data-testid=\"field-actions-trigger\"]"
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "conditional",
+          "title": "Conditional fields",
+          "path": "/intent/edit/id={conditional};type=conditionalFieldsTest",
+          "ready": ["[data-testid=\"form-view\"]"]
+        },
+        {
+          "id": "field-groups",
+          "title": "Field groups",
+          "path": "/intent/edit/id={fieldGroups};type=fieldGroups",
+          "ready": ["[data-testid=\"form-view\"]"]
+        }
+      ]
+    },
+    {
+      "id": "portable-text",
+      "title": "Portable Text editor",
+      "phase": "C",
+      "states": [
+        {
+          "id": "document",
+          "title": "Rich text document",
+          "path": "/intent/edit/id={portableText};type=pt_allTheBellsAndWhistles",
+          "ready": ["[data-testid=\"pt-editor\"]"],
+          "steps": [
+            {
+              "waitMs": 1000
+            }
+          ]
+        },
+        {
+          "id": "insert-menu",
+          "title": "Insert menu",
+          "path": "/intent/edit/id={portableText};type=pt_allTheBellsAndWhistles",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"pt-editor\"] [contenteditable=\"true\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"pt-editor\"] [contenteditable=\"true\"]"
+            },
+            {
+              "click": "[data-testid=\"insert-menu-button\"]"
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "fullscreen",
+          "title": "Fullscreen editor",
+          "path": "/intent/edit/id={portableText};type=pt_allTheBellsAndWhistles",
+          "ready": ["[data-testid=\"fullscreen-button-expand\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"fullscreen-button-expand\"]"
+            },
+            {
+              "waitMs": 800
+            }
+          ]
+        },
+        {
+          "id": "blocks",
+          "title": "Block content document",
+          "path": "/intent/edit/id={blocks};type=blocksTest",
+          "ready": ["[data-testid=\"pt-editor\"]"],
+          "steps": [
+            {
+              "waitMs": 1000
+            }
+          ]
+        },
+        {
+          "id": "minimal",
+          "title": "Minimal editor in a form",
+          "path": "/intent/edit/id={author};type=author",
+          "ready": ["[data-testid=\"pt-editor\"]"],
+          "steps": [
+            {
+              "scroll": "[data-testid=\"document-panel-scroller\"]",
+              "y": 2000
+            },
+            {
+              "waitMs": 500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "releases",
+      "title": "Releases",
+      "phase": "C",
+      "states": [
+        {
+          "id": "overview",
+          "title": "Releases overview",
+          "path": "/releases",
+          "ready": ["role=button[name=\"New release\"]"],
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ],
+          "notes": "Lists the shared project's releases, so expect content drift"
+        },
+        {
+          "id": "create-dialog",
+          "title": "Create release dialog",
+          "path": "/releases",
+          "ready": ["role=button[name=\"New release\"]"],
+          "steps": [
+            {
+              "click": "role=button[name=\"New release\"]"
+            }
+          ],
+          "expect": ["role=dialog"]
+        },
+        {
+          "id": "release-menu",
+          "title": "Release row menu",
+          "path": "/releases",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"release-menu-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"release-menu-button\"]"
+            }
+          ],
+          "expect": ["role=menu"]
+        }
+      ]
+    },
+    {
+      "id": "comments",
+      "title": "Comments",
+      "phase": "C",
+      "states": [
+        {
+          "id": "panel",
+          "title": "Comments panel",
+          "path": "/intent/edit/id={comments};type=commentsDebug",
+          "ready": ["button[aria-label=\"Comments\"]"],
+          "steps": [
+            {
+              "click": "button[aria-label=\"Comments\"]"
+            },
+            {
+              "waitMs": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": "Tasks",
+      "phase": "C",
+      "states": [
+        {
+          "id": "sidebar",
+          "title": "Tasks sidebar",
+          "path": "/structure",
+          "ready": ["[data-testid=\"tasks-toolbar\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"tasks-toolbar\"]"
+            },
+            {
+              "waitFor": "[data-testid=\"tasks-sidebar-loading\"]",
+              "state": "hidden"
+            },
+            {
+              "waitMs": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "title": "Global search",
+      "phase": "C",
+      "states": [
+        {
+          "id": "results",
+          "title": "Search results",
+          "path": "/structure",
+          "steps": [
+            {
+              "click": "[data-testid=\"studio-search\"]"
+            },
+            {
+              "fill": "input[placeholder=\"Search\"]",
+              "text": "Ada Lovelace"
+            }
+          ],
+          "expect": ["[data-testid=\"search-results\"]"]
+        },
+        {
+          "id": "type-filter",
+          "title": "Search type filter",
+          "path": "/structure",
+          "viewports": ["desktop"],
+          "steps": [
+            {
+              "click": "[data-testid=\"studio-search\"]"
+            },
+            {
+              "click": "role=button[name=\"All types\"]"
+            }
+          ],
+          "expect": ["input[placeholder=\"Filter\"]"]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Image and file inputs",
+      "phase": "C",
+      "states": [
+        {
+          "id": "images",
+          "title": "Image inputs",
+          "path": "/intent/edit/id={images};type=imagesTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 2000
+            }
+          ]
+        },
+        {
+          "id": "image-menu",
+          "title": "Image options menu",
+          "path": "/intent/edit/id={images};type=imagesTest",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"options-menu-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"options-menu-button\"]"
+            }
+          ],
+          "expect": ["role=menu"]
+        },
+        {
+          "id": "files",
+          "title": "File inputs",
+          "path": "/intent/edit/id={files};type=filesTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "presentation",
+      "title": "Presentation tool",
+      "phase": "C",
+      "states": [
+        {
+          "id": "root",
+          "title": "Presentation tool",
+          "path": "/presentation",
+          "ready": ["[data-testid=\"presentation-root\"]"],
+          "steps": [
+            {
+              "waitMs": 2000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vision",
+      "title": "Vision",
+      "phase": "C",
+      "states": [
+        {
+          "id": "root",
+          "title": "Vision tool",
+          "path": "/vision",
+          "ready": ["[data-testid=\"vision-query-editor\"]"],
+          "steps": [
+            {
+              "waitMs": 1000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "History and changes",
+      "phase": "C",
+      "states": [
+        {
+          "id": "history",
+          "title": "Document history",
+          "path": "/intent/edit/id={author};type=author",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"document-pane\"] [data-testid=\"pane-context-menu-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"document-pane\"] [data-testid=\"pane-context-menu-button\"]"
+            },
+            {
+              "click": "role=menuitem[name=/history/i]"
+            },
+            {
+              "waitMs": 2000
+            }
+          ]
+        },
+        {
+          "id": "inspect",
+          "title": "Inspect dialog",
+          "path": "/intent/edit/id={author};type=author",
+          "viewports": ["desktop"],
+          "ready": ["[data-testid=\"action-menu-button\"]"],
+          "steps": [
+            {
+              "click": "[data-testid=\"document-pane\"] [data-testid=\"pane-context-menu-button\"]"
+            },
+            {
+              "click": "role=menuitem[name=/inspect/i]"
+            }
+          ],
+          "expect": ["role=dialog"]
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Other tools",
+      "phase": "D",
+      "states": [
+        {
+          "id": "router-debug",
+          "title": "Router debug tool",
+          "path": "/router-debug",
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ]
+        },
+        {
+          "id": "listener-flood",
+          "title": "Listener flood tool",
+          "path": "/listener-flood",
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ]
+        },
+        {
+          "id": "form-builder-repro",
+          "title": "FormBuilder repro tool",
+          "path": "/form-builder-repro",
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ]
+        },
+        {
+          "id": "error-playground",
+          "title": "Error playground tool",
+          "path": "/error-reporting-test",
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lists",
+      "title": "Other structure lists and panes",
+      "phase": "D",
+      "states": [
+        {
+          "id": "debug-inputs",
+          "title": "Debug inputs list",
+          "path": "/structure/input-debug",
+          "ready": ["[data-testid=\"structure-tool-list-pane\"]"]
+        },
+        {
+          "id": "plugin-inputs",
+          "title": "Plugin inputs list",
+          "path": "/structure/input-plugin",
+          "ready": ["[data-testid=\"structure-tool-list-pane\"]"]
+        },
+        {
+          "id": "singletons",
+          "title": "Singletons list",
+          "path": "/structure/singletons",
+          "ready": ["[data-testid=\"structure-tool-list-pane\"]"]
+        },
+        {
+          "id": "custom-panes",
+          "title": "Custom panes list",
+          "path": "/structure/custom",
+          "ready": ["[data-testid=\"structure-tool-list-pane\"]"]
+        },
+        {
+          "id": "translate",
+          "title": "Custom component pane",
+          "path": "/structure/translate",
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ]
+        },
+        {
+          "id": "default-ordering",
+          "title": "Default ordering list",
+          "path": "/structure/default-ordering",
+          "ready": ["[data-testid=\"structure-tool-list-pane\"]"]
+        },
+        {
+          "id": "menu-indicator",
+          "title": "Menu item selected indicator",
+          "path": "/structure/menu-item-selected-indicator",
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "More form documents",
+      "phase": "D",
+      "states": [
+        {
+          "id": "texts",
+          "title": "Text inputs",
+          "path": "/intent/edit/id={texts};type=textsTest",
+          "ready": ["[data-testid=\"form-view\"]"]
+        },
+        {
+          "id": "slugs",
+          "title": "Slug inputs",
+          "path": "/intent/edit/id={slugs};type=slugsTest",
+          "ready": ["[data-testid=\"form-view\"]"]
+        },
+        {
+          "id": "urls",
+          "title": "URL inputs",
+          "path": "/intent/edit/id={urls};type=urlsTest",
+          "ready": ["[data-testid=\"form-view\"]"]
+        },
+        {
+          "id": "inspectors",
+          "title": "Custom inspectors document",
+          "path": "/intent/edit/id={inspectors};type=inspectorsTest",
+          "ready": ["[data-testid=\"form-view\"]"]
+        },
+        {
+          "id": "empty",
+          "title": "Document type without fields",
+          "path": "/intent/edit/id={empty};type=empty",
+          "ready": ["[data-testid=\"document-pane\"]"],
+          "steps": [
+            {
+              "waitMs": 1000
+            }
+          ]
+        },
+        {
+          "id": "objects-scrolled",
+          "title": "Object inputs, scrolled",
+          "path": "/intent/edit/id={objects};type=objectsTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "scroll": "[data-testid=\"document-panel-scroller\"]",
+              "y": 1200
+            }
+          ]
+        },
+        {
+          "id": "arrays-scrolled",
+          "title": "Array inputs, scrolled",
+          "path": "/intent/edit/id={arrays};type=arraysTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "scroll": "[data-testid=\"document-panel-scroller\"]",
+              "y": 1200
+            }
+          ]
+        },
+        {
+          "id": "strings-scrolled",
+          "title": "String inputs, scrolled",
+          "path": "/intent/edit/id={strings};type=stringsTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "scroll": "[data-testid=\"document-panel-scroller\"]",
+              "y": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chrome",
+      "title": "Studio chrome",
+      "phase": "D",
+      "states": [
+        {
+          "id": "presence",
+          "title": "Global presence menu",
+          "path": "/structure",
+          "viewports": ["desktop"],
+          "steps": [
+            {
+              "click": "button[aria-label=\"Global presence\"]"
+            },
+            {
+              "waitMs": 800
+            }
+          ]
+        },
+        {
+          "id": "config-issues",
+          "title": "Configuration issues dialog",
+          "path": "/structure",
+          "viewports": ["desktop"],
+          "steps": [
+            {
+              "click": "button[aria-label=\"Configuration issues\"]"
+            }
+          ],
+          "expect": ["role=dialog"]
+        },
+        {
+          "id": "variants-menu",
+          "title": "Variants menu",
+          "path": "/structure",
+          "viewports": ["desktop"],
+          "steps": [
+            {
+              "click": "[data-testid=\"variants-nav-menu-button\"]"
+            },
+            {
+              "waitMs": 800
+            }
+          ]
+        },
+        {
+          "id": "not-found",
+          "title": "Unknown tool",
+          "path": "/no-such-tool",
+          "steps": [
+            {
+              "waitMs": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "new-forms",
+      "phase": "D",
+      "title": "New document forms",
+      "notes": "Unsaved new documents: no fixture needed, nothing is written until a field is edited",
+      "states": [
+        {
+          "id": "author",
+          "title": "New author document",
+          "path": "/intent/create/type=author",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "book",
+          "title": "New book document",
+          "path": "/intent/create/type=book",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "booleans",
+          "title": "New booleansTest document",
+          "path": "/intent/create/type=booleansTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "emails",
+          "title": "New emailsTest document",
+          "path": "/intent/create/type=emailsTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "strings",
+          "title": "New stringsTest document",
+          "path": "/intent/create/type=stringsTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "numbers",
+          "title": "New numbersTest document",
+          "path": "/intent/create/type=numbersTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "datetime",
+          "title": "New datetimeTest document",
+          "path": "/intent/create/type=datetimeTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "date-validation",
+          "title": "New dateValidation document",
+          "path": "/intent/create/type=dateValidation",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "arrays",
+          "title": "New arraysTest document",
+          "path": "/intent/create/type=arraysTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "array-capabilities",
+          "title": "New arrayCapabilities document",
+          "path": "/intent/create/type=arrayCapabilities",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "objects",
+          "title": "New objectsTest document",
+          "path": "/intent/create/type=objectsTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "reference",
+          "title": "New referenceTest document",
+          "path": "/intent/create/type=referenceTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "images",
+          "title": "New imagesTest document",
+          "path": "/intent/create/type=imagesTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "files",
+          "title": "New filesTest document",
+          "path": "/intent/create/type=filesTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "fieldsets",
+          "title": "New fieldsetsTest document",
+          "path": "/intent/create/type=fieldsetsTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "field-groups-many",
+          "title": "New fieldGroupsMany document",
+          "path": "/intent/create/type=fieldGroupsMany",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "collapsible-objects",
+          "title": "New collapsibleObjects document",
+          "path": "/intent/create/type=collapsibleObjects",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "read-only",
+          "title": "New readOnlyTest document",
+          "path": "/intent/create/type=readOnlyTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "field-actions",
+          "title": "New fieldActionsTest document",
+          "path": "/intent/create/type=fieldActionsTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "many-fields",
+          "title": "New manyFieldsTest document",
+          "path": "/intent/create/type=manyFieldsTest",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "all-native-input-components",
+          "title": "New allNativeInputComponents document",
+          "path": "/intent/create/type=allNativeInputComponents",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "radio",
+          "title": "New radio document",
+          "path": "/intent/create/type=radio",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        },
+        {
+          "id": "select",
+          "title": "New select document",
+          "path": "/intent/create/type=select",
+          "ready": ["[data-testid=\"form-view\"]"],
+          "steps": [
+            {
+              "waitMs": 500
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "keyboardWalks": [
+    {
+      "id": "navbar",
+      "title": "Navbar",
+      "phase": "B",
+      "path": "/structure",
+      "ready": ["[data-testid=\"structure-tool-list-pane\"]"],
+      "presses": 16
+    },
+    {
+      "id": "document-form",
+      "title": "Document form",
+      "phase": "B",
+      "path": "/intent/edit/id={strings};type=stringsTest",
+      "ready": ["[data-testid=\"form-view\"] [data-testid=\"string-input\"]"],
+      "steps": [
+        {
+          "focus": "[data-testid=\"form-view\"] [data-testid=\"string-input\"]"
+        }
+      ],
+      "presses": 20
+    },
+    {
+      "id": "new-document-menu",
+      "title": "New document menu (overlay)",
+      "phase": "B",
+      "path": "/structure",
+      "steps": [
+        {
+          "click": "[data-testid=\"new-document-button\"]"
+        },
+        {
+          "waitFor": "[data-testid=\"new-document-button-search-input\"]"
+        }
+      ],
+      "presses": 10
+    },
+    {
+      "id": "actions-menu",
+      "title": "Document actions menu (overlay)",
+      "phase": "B",
+      "path": "/intent/edit/id={author};type=author",
+      "ready": ["[data-testid=\"action-menu-button\"]"],
+      "steps": [
+        {
+          "click": "[data-testid=\"action-menu-button\"]"
+        },
+        {
+          "waitFor": "role=menu"
+        }
+      ],
+      "key": "ArrowDown",
+      "presses": 6
+    }
+  ]
+}
