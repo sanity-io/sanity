@@ -1,5 +1,7 @@
 import {Dialog as AstryxDialog, DialogHeader} from '@astryxdesign/core/Dialog'
 import {Text} from '@astryxdesign/core/Text'
+import {Theme} from '@astryxdesign/core/theme'
+import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
 import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {PortalProvider} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
@@ -90,6 +92,7 @@ export type DialogProps = {
   /** Dialogs render in the top layer, so there is no portal to pick. */
   portal?: string
   position?: 'absolute' | 'fixed'
+  /** Renders the dialog in this colour scheme instead of the one of the page. */
   scheme?: 'light' | 'dark'
   /**
    * A container width index (`0` to `5`), or `auto`. A list of them, one for each breakpoint, takes
@@ -144,6 +147,7 @@ export function Dialog({
   onClickOutside,
   onClose,
   padding = true,
+  scheme,
   width,
   '__unstable_autoFocus': autoFocus = true,
   __unstable_hideCloseButton,
@@ -193,7 +197,7 @@ export function Dialog({
 
   const hasFooterButtons = footer?.confirmButton || footer?.cancelButton
 
-  return (
+  const dialog = (
     <AstryxDialog
       className={className}
       data-testid={testId}
@@ -275,5 +279,14 @@ export function Dialog({
         </PortalBoundaryProvider>
       </PortalProvider>
     </AstryxDialog>
+  )
+
+  // A caller that asks for a scheme gets it for the dialog and everything in it, whatever the page's
+  return scheme ? (
+    <Theme theme={sanityTheme} mode={scheme}>
+      {dialog}
+    </Theme>
+  ) : (
+    dialog
   )
 }
