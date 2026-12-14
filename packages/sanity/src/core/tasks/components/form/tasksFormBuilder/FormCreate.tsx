@@ -1,11 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Switch} from '@astryxdesign/core/Switch'
+import {VStack} from '@astryxdesign/core/VStack'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Switch} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useState, useEffectEvent} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {useStudioToast} from '../../../../astryx'
 import {set} from '../../../../form/patch/patch'
 import {type ObjectInputProps} from '../../../../form/types/inputProps'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -16,6 +18,13 @@ import {useRemoveTask} from '../../../hooks/useRemoveTask'
 import {tasksLocaleNamespace} from '../../../i18n'
 import {type TaskDocument} from '../../../types'
 import {getMentionedUsers} from '../utils'
+
+const styles = stylex.create({
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 const getTaskSubscribers = (task: TaskDocument): string[] => {
   const subscribers = task.subscribers || []
@@ -36,7 +45,7 @@ export function FormCreate(props: ObjectInputProps) {
   const [creating, setCreating] = useState(false)
   const {onChange} = props
   const {setViewMode, setActiveTab} = useTasksNavigation()
-  const toast = useToast()
+  const toast = useStudioToast()
   const telemetry = useTelemetry()
 
   const [createMore, setCreateMore] = useState(false)
@@ -115,8 +124,8 @@ export function FormCreate(props: ObjectInputProps) {
     <>
       {props.renderDefault(props)}
 
-      <Box paddingY={5}>
-        <Flex paddingTop={1} gap={4}>
+      <VStack paddingBlock={8}>
+        <HStack gap={5} paddingBlockStart={1}>
           {value._rev && (
             <Button
               onClick={handleRemove}
@@ -130,12 +139,13 @@ export function FormCreate(props: ObjectInputProps) {
             />
           )}
 
-          <Flex alignItems="center" gap={2} justifyContent={'flex-end'} flexBasis="0%" flexGrow={1}>
-            <Switch onChange={handleCreateMore} checked={createMore} />
-            <Text size={1} muted as="div" trim={true}>
-              {t('form.input.create-more.text')}
-            </Text>
-          </Flex>
+          <HStack align="center" gap={2} justify="end" xstyle={styles.grow}>
+            <Switch
+              label={t('form.input.create-more.text')}
+              onChange={handleCreateMore}
+              value={createMore}
+            />
+          </HStack>
 
           <Button
             text={t('buttons.create.text')}
@@ -143,8 +153,8 @@ export function FormCreate(props: ObjectInputProps) {
             disabled={creating}
             loading={creating}
           />
-        </Flex>
-      </Box>
+        </HStack>
+      </VStack>
     </>
   )
 }

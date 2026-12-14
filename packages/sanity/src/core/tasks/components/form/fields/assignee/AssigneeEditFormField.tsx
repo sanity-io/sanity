@@ -1,14 +1,12 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Path} from '@sanity/types'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  TextSkeleton,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Tooltip} from '../../../../../../ui-components/tooltip/Tooltip'
+import {TextWithTone} from '../../../../../components/textWithTone/TextWithTone'
 import {useFormValue} from '../../../../../form/contexts/FormValue'
 import {set} from '../../../../../form/patch/patch'
 import {type PatchEvent} from '../../../../../form/patch/PatchEvent'
@@ -16,9 +14,39 @@ import {type FormPatch} from '../../../../../form/patch/types'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useMentionUser} from '../../../../context/mentionUser/useMentionUser'
 import {tasksLocaleNamespace} from '../../../../i18n'
+import {TasksTextSkeleton} from '../../../TasksTextSkeleton'
 import {TasksUserAvatar} from '../../../TasksUserAvatar'
-import {styledButton} from './AssigneeEditFormField.css'
 import {AssigneeSelectionMenu} from './AssigneeSelectionMenu'
+
+const styles = stylex.create({
+  button: {
+    appearance: 'none',
+    backgroundColor: {
+      'default': semantic['--sanity-color-ghost-default-enabled-bg'],
+      ':hover': semantic['--sanity-color-ghost-default-hovered-bg'],
+    },
+    borderRadius: primitives['--sanity-radius-2'],
+    borderWidth: 0,
+    boxShadow: {
+      'default': `inset 0 0 0 1px ${semantic['--sanity-color-ghost-default-enabled-border']}`,
+      ':hover': `inset 0 0 0 1px ${semantic['--sanity-color-ghost-default-hovered-border']}`,
+      ':focus-visible': `inset 0 0 0 1px ${semantic['--sanity-color-focus-ring']}`,
+    },
+    boxSizing: 'border-box',
+    color: semantic['--sanity-color-ghost-default-enabled-fg'],
+    cursor: 'default',
+    font: 'inherit',
+    margin: 0,
+    outline: 'none',
+    padding: '3px 6px',
+    textAlign: 'start',
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+})
 
 interface AssigneeEditFormFieldProps {
   value: string | undefined
@@ -48,7 +76,7 @@ export function AssigneeEditFormField(props: AssigneeEditFormFieldProps) {
 
   const displayText = useMemo(() => {
     if (value) {
-      if (mentionOptions.loading) return <TextSkeleton animated style={{width: '10ch'}} />
+      if (mentionOptions.loading) return <TasksTextSkeleton width="10ch" />
       if (mentionedUser) return mentionedUser.displayName || mentionedUser.email
       if (!mentionedUser) return t('form.input.assignee.user-not-found.text')
     }
@@ -60,7 +88,7 @@ export function AssigneeEditFormField(props: AssigneeEditFormFieldProps) {
       onSelect={onSelect}
       value={value}
       menuButton={
-        <Button className={styledButton} mode="ghost" padding={0}>
+        <button {...stylex.props(styles.button)} type="button">
           <Tooltip
             content={
               value
@@ -68,22 +96,22 @@ export function AssigneeEditFormField(props: AssigneeEditFormFieldProps) {
                 : t('form.input.assignee.no-user-assigned.tooltip')
             }
           >
-            <Flex alignItems="center" gap={3}>
-              <Flex alignItems="center" gap={2} flexBasis="0%" flexGrow={1}>
+            <HStack align="center" gap={3}>
+              <HStack align="center" gap={2} xstyle={styles.grow}>
                 <TasksUserAvatar user={mentionedUser} size={0} />
-                <Box>
-                  <Text size={1} truncate={1} as="div" trim={true}>
+                <div>
+                  <TextWithTone tone="neutral" size={1} truncate>
                     {displayText}
-                  </Text>
-                </Box>
-              </Flex>
+                  </TextWithTone>
+                </div>
+              </HStack>
 
               {value && mentionedUser && !mentionedUser.granted && (
-                <Badge fontSize={1}>{t('form.input.assignee.unauthorized.text')}</Badge>
+                <Badge label={t('form.input.assignee.unauthorized.text')} />
               )}
-            </Flex>
+            </HStack>
           </Tooltip>
-        </Button>
+        </button>
       }
     />
   )

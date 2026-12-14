@@ -1,13 +1,14 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {type Path} from '@sanity/types'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {DEFAULT_DATE_FORMAT, format, parse} from '@sanity/util/legacyDateFormat'
+import * as stylex from '@stylexjs/stylex'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import ReactFocusLock from 'react-focus-lock'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../ui-components/popover/Popover'
+import {useClickOutsideEvent} from '../../../../astryx'
 import {type CalendarLabels} from '../../../../components/inputs/DateInputs/calendar/types'
 import {DatePicker} from '../../../../components/inputs/DateInputs/DatePicker'
 import {getCalendarLabels} from '../../../../form/inputs/DateInputs/utils'
@@ -18,6 +19,12 @@ import {useDateTimeFormat, type UseDateTimeFormatOptions} from '../../../../hook
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE} from '../../../../studio/constants'
 import {tasksLocaleNamespace} from '../../../i18n'
+
+const styles = stylex.create({
+  content: {
+    overflow: 'auto',
+  },
+})
 
 const serialize = (date: Date) => format(date, DEFAULT_DATE_FORMAT)
 const deserialize = (value: string | undefined) => parse(value || '', DEFAULT_DATE_FORMAT)
@@ -90,7 +97,7 @@ export function DateEditFormField(props: {
       portal
       ref={popoverRef}
       content={
-        <Box overflow="auto">
+        <div {...stylex.props(styles.content)}>
           <ReactFocusLock onDeactivation={handleDeactivation}>
             <DatePicker
               calendarLabels={calendarLabels}
@@ -102,17 +109,17 @@ export function DateEditFormField(props: {
               timeZoneScope={SCHEDULED_PUBLISHING_TIME_ZONE_SCOPE}
             />
             {value && (
-              <Flex justifyContent={'flex-start'} padding={3} paddingTop={0}>
+              <HStack justify="start" padding={3} paddingBlockStart={0}>
                 <Button
                   mode="bleed"
                   text={t('form.input.date.buttons.remove.text')}
                   onClick={() => handleChange(null)}
                   tone="critical"
                 />
-              </Flex>
+              </HStack>
             )}
           </ReactFocusLock>
-        </Box>
+        </div>
       }
       open={pickerOpen}
       placement="bottom"

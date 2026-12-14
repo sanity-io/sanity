@@ -1,13 +1,16 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card, LayerProvider} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
 import {IntentLink} from 'sanity/router'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {LayerProvider, StudioCard} from '../../../../astryx'
+import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'
 import {FormFieldHeaderText} from '../../../../form/components/formField/FormFieldHeaderText'
 import {set, unset} from '../../../../form/patch/patch'
 import {type ObjectFieldProps} from '../../../../form/types/fieldProps'
@@ -25,68 +28,64 @@ import {CurrentWorkspaceProvider} from '../CurrentWorkspaceProvider'
 import {getTargetValue} from '../utils'
 import {FieldWrapperRoot} from './FieldWrapper'
 
-const EmptyReferenceRoot = styled(Card)((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    &:focus {
-      border: 1px solid var(--card-focus-ring-color);
-    }
-    &:focus-visible {
-      outline: none;
-      border: 1px solid var(--card-focus-ring-color);
-    }
-    &:hover {
-      border-color: ${theme.color.input.default.hovered.border};
-    }
-  `
-})
-
-const Placeholder = styled(Text)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return `
-      color: ${theme.color.input.default.enabled.placeholder};
-      margin-left: 3px;
-  `
-})
-
-// This allows to hide and show the remove button on hover or focus.
-const TargetRoot = styled(Card)`
-  position: relative;
-  [data-ui='show-on-hover'] {
-    opacity: 0;
-    position: absolute;
-    right: 6px;
-    top: 4px;
-    display: flex;
-  }
-  &:focus-within,
-  &:hover {
-    padding-right: 36px;
-    /* Hides the preview status dot, the button will take it's position. */
-    [data-testid='compact-preview__status'] {
-      opacity: 0;
-    }
-    [data-ui='show-on-hover'] {
-      transition: opacity 200ms;
-      opacity: 1;
-    }
-  }
+// The remove button sits in the preview's status dot position, and shows on hover or focus. The
+// preview renders the status dot, so the root hides it with a stylesheet scoped to the root.
+const TARGET_ROOT_CSS = `
+[data-tasks-target-root] [data-ui='show-on-hover'] {
+  opacity: 0;
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  display: flex;
+}
+[data-tasks-target-root]:focus-within,
+[data-tasks-target-root]:hover {
+  padding-right: 36px;
+}
+/* Hides the preview status dot, the button will take it's position. */
+[data-tasks-target-root]:focus-within [data-testid='compact-preview__status'],
+[data-tasks-target-root]:hover [data-testid='compact-preview__status'] {
+  opacity: 0;
+}
+[data-tasks-target-root]:focus-within [data-ui='show-on-hover'],
+[data-tasks-target-root]:hover [data-ui='show-on-hover'] {
+  transition: opacity 200ms;
+  opacity: 1;
+}
 `
-const StyledIntentLink = styled(IntentLink)(() => {
-  return css`
-    text-decoration: none;
-    width: 100%;
-    overflow: hidden;
-    cursor: pointer;
-    &:focus {
-      box-shadow: 0 0 0 1px var(--card-focus-ring-color);
-    }
-    &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 1px var(--card-focus-ring-color);
-    }
-  `
+
+const styles = stylex.create({
+  emptyReference: {
+    borderColor: {
+      'default': null,
+      ':hover': semantic['--sanity-color-input-default-hovered-border'],
+      ':focus': 'var(--card-focus-ring-color)',
+      ':focus-visible': 'var(--card-focus-ring-color)',
+    },
+    outline: 'none',
+  },
+  placeholder: {
+    color: semantic['--sanity-color-input-default-enabled-placeholder'],
+    marginLeft: 3,
+  },
+  iconBox: {
+    paddingInline: 4,
+  },
+  targetRoot: {
+    position: 'relative',
+  },
+  link: {
+    boxShadow: {
+      'default': null,
+      ':focus': '0 0 0 1px var(--card-focus-ring-color)',
+      ':focus-visible': '0 0 0 1px var(--card-focus-ring-color)',
+    },
+    cursor: 'pointer',
+    outline: 'none',
+    overflow: 'hidden',
+    textDecoration: 'none',
+    width: '100%',
+  },
 })
 
 function Preview(props: {value: TaskTarget; handleRemove: () => void}) {
@@ -100,20 +99,28 @@ function Preview(props: {value: TaskTarget; handleRemove: () => void}) {
 
   if (!schemaType) {
     return (
-      <Text as="div" trim={true}>
-        {t('form.input.target.error.schema-not-found')}
-      </Text>
+      <TextWithTone tone="neutral">{t('form.input.target.error.schema-not-found')}</TextWithTone>
     )
   }
 
   const versionId = getVersionFromId(documentId)
 
   return (
-    <TargetRoot border radius={2} data-testid="task-target-field-preview">
-      <Flex gap={1} alignItems={'center'} justifyContent={'space-between'}>
-        <Card
-          as={StyledIntentLink}
+    <StudioCard
+      border
+      data-tasks-target-root=""
+      data-testid="task-target-field-preview"
+      radius={2}
+      xstyle={styles.targetRoot}
+    >
+      <style href="sanity-tasks-target-root" precedence="default">
+        {TARGET_ROOT_CSS}
+      </style>
+      <HStack align="center" gap={1} justify="between">
+        <StudioCard
+          as={IntentLink}
           radius={2}
+          xstyle={styles.link}
           data-as="button"
           intent="edit"
           params={{id: getPublishedId(documentId), type: documentType}}
@@ -127,7 +134,7 @@ function Preview(props: {value: TaskTarget; handleRemove: () => void}) {
             schemaType={schemaType}
             showBadge={false}
           />
-        </Card>
+        </StudioCard>
 
         <div data-ui="show-on-hover">
           <Button
@@ -137,8 +144,8 @@ function Preview(props: {value: TaskTarget; handleRemove: () => void}) {
             tooltipProps={{content: t('form.input.target.buttons.remove.text')}}
           />
         </div>
-      </Flex>
-    </TargetRoot>
+      </HStack>
+    </StudioCard>
   )
 }
 
@@ -192,14 +199,14 @@ export function TargetField(
   const {t} = useTranslation(tasksLocaleNamespace)
 
   return (
-    <Card borderBottom={mode === 'edit'} paddingBottom={mode === 'edit' ? 4 : 0}>
+    <StudioCard borderBottom={mode === 'edit'} paddingBottom={mode === 'edit' ? 4 : 0}>
       <FieldWrapperRoot>
         <LayerProvider zOffset={100}>
           <CurrentWorkspaceProvider>
             <SearchProvider>
               <VStack gap={2}>
                 {mode === 'create' && (
-                  <Box data-ui="fieldHeaderContentBox">
+                  <div data-ui="fieldHeaderContentBox">
                     <FormFieldHeaderText
                       description={props.description}
                       inputId={props.inputId}
@@ -207,13 +214,13 @@ export function TargetField(
                       validation={props.validation}
                       deprecated={undefined}
                     />
-                  </Box>
+                  </div>
                 )}
 
                 {value ? (
                   <Preview value={value} handleRemove={handleRemove} />
                 ) : (
-                  <EmptyReferenceRoot
+                  <StudioCard
                     border
                     radius={2}
                     paddingX={2}
@@ -221,16 +228,19 @@ export function TargetField(
                     onClick={handleOpenSearch}
                     onKeyDown={handleKeyDown}
                     tabIndex={0}
+                    xstyle={styles.emptyReference}
                   >
-                    <Flex gap={1} justifyContent={'flex-start'} alignItems={'center'}>
-                      <Box paddingX={1}>
-                        <Icon icon={DocumentIcon} size={1} style={{margin: '-0.375rem'}} />
-                      </Box>
-                      <Placeholder size={1} forwardedAs="div" trim={true}>
-                        {t('form.input.target.search.placeholder')}
-                      </Placeholder>
-                    </Flex>
-                  </EmptyReferenceRoot>
+                    <HStack align="center" gap={1} justify="start">
+                      <div {...stylex.props(styles.iconBox)}>
+                        <Icon icon={DocumentIcon} size="sm" />
+                      </div>
+                      <div {...stylex.props(styles.placeholder)}>
+                        <TextWithTone tone="neutral" size={1}>
+                          {t('form.input.target.search.placeholder')}
+                        </TextWithTone>
+                      </div>
+                    </HStack>
+                  </StudioCard>
                 )}
               </VStack>
               <SearchPopover
@@ -243,6 +253,6 @@ export function TargetField(
           </CurrentWorkspaceProvider>
         </LayerProvider>
       </FieldWrapperRoot>
-    </Card>
+    </StudioCard>
   )
 }

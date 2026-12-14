@@ -1,7 +1,14 @@
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Text, Box} from 'ui5'
 
-import {normalText} from './DescriptionInputBlock.css'
+import {TextWithTone} from '../../../../../../components/textWithTone/TextWithTone'
+
+const styles = stylex.create({
+  normalText: {
+    wordBreak: 'break-word',
+  },
+})
 
 interface NormalBlockProps {
   children: ReactNode
@@ -11,10 +18,12 @@ export function DescriptionInputBlock(props: NormalBlockProps) {
   const {children} = props
 
   return (
-    <Box paddingTop={2} paddingBottom={3}>
-      <Text className={normalText} size={1} as="div" trim={true}>
-        {children}
-      </Text>
-    </Box>
+    <VStack paddingBlockEnd={3} paddingBlockStart={2}>
+      <div {...stylex.props(styles.normalText)}>
+        <TextWithTone tone="neutral" size={1}>
+          {children}
+        </TextWithTone>
+      </div>
+    </VStack>
   )
 }
