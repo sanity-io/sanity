@@ -17,6 +17,7 @@ import {
   usePortal,
   useToast,
 } from '..'
+import {Menu, MenuButton, MenuItem} from '../../menu'
 
 describe('Popover', () => {
   it('shows its content only while open, beside the child it wraps', async () => {
@@ -397,6 +398,54 @@ describe('Portal', () => {
       </Portal>,
     )
     expect(document.body).toContainElement(screen.getByText('Body portal'))
+    target.remove()
+  })
+
+  it('moves a popup with `portal` into the provider element, and leaves it in place without', () => {
+    const target = document.createElement('div')
+    document.body.append(target)
+
+    render(
+      <PortalProvider element={target} __unstable_elements={{named: target}}>
+        <Popover content={<p>Portaled popover</p>} open portal>
+          <button type="button">Anchor</button>
+        </Popover>
+        <Popover content={<p>Named popover</p>} open portal="named">
+          <button type="button">Named anchor</button>
+        </Popover>
+        <Popover content={<p>In-place popover</p>} open>
+          <button type="button">Other anchor</button>
+        </Popover>
+      </PortalProvider>,
+    )
+
+    expect(target).toContainElement(screen.getByText('Portaled popover'))
+    expect(target).toContainElement(screen.getByText('Named popover'))
+    expect(target).not.toContainElement(screen.getByText('In-place popover'))
+    target.remove()
+  })
+
+  it('moves a menu button popup with `popover.portal` into the provider element', async () => {
+    const target = document.createElement('div')
+    document.body.append(target)
+
+    render(
+      <PortalProvider element={target}>
+        <MenuButton
+          button={<button type="button">Actions</button>}
+          id="actions"
+          menu={
+            <Menu>
+              <MenuItem text="Duplicate" />
+            </Menu>
+          }
+          popover={{portal: true}}
+        />
+      </PortalProvider>,
+    )
+
+    await userEvent.click(screen.getByRole('button', {name: 'Actions'}))
+    expect(target).toContainElement(screen.getByRole('menu', {hidden: true}))
     target.remove()
   })
 })

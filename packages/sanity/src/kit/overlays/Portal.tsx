@@ -65,7 +65,8 @@ export interface PortalProps {
 
 /**
  * Renders its children into the provider's element, or `document.body`. Popovers, menus, tooltips
- * and dialogs don't use it: the UI SDK renders them in place, in the browser's top layer.
+ * and dialogs don't need it to show above the page: the UI SDK renders them in the browser's top
+ * layer. A popup's `portal` prop only moves its DOM node, through `usePopupContainer`.
  */
 export function Portal(props: PortalProps): ReactPortal | null {
   const {children, __unstable_name: name} = props
@@ -73,4 +74,16 @@ export function Portal(props: PortalProps): ReactPortal | null {
   if (typeof document === 'undefined') return null
   const target = (name ? elements?.[name] : undefined) ?? element ?? document.body
   return createPortal(children, target)
+}
+
+/**
+ * The element a popup's `portal` prop names, as with v4: the provider's element for `true`, a named
+ * element for a string. Passed to the UI SDK's `container`, which only moves the popup's DOM node:
+ * the popup is positioned from its anchor and shown in the top layer wherever it sits. Code and
+ * tests that look for a popup inside a pane rely on the node's location.
+ */
+export function usePopupContainer(portal: unknown): HTMLElement | undefined {
+  const {element, elements} = usePortal()
+  const target = portal === true ? element : typeof portal === 'string' ? elements?.[portal] : null
+  return target ?? undefined
 }

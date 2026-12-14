@@ -22,6 +22,7 @@ import {type StyleXArg} from '../interactive/types'
 import {layoutStyles} from '../primitives/layout'
 import {sx} from '../sx'
 import {Layer} from './Layer'
+import {usePopupContainer} from './Portal'
 
 const styles = stylex.create({
   content: {
@@ -73,7 +74,7 @@ export interface PopoverProps extends Omit<
   overflow?: string
   padding?: Responsive<number>
   placement?: Placement
-  /** Popups render in place, in the top layer, so there is nothing to portal. */
+  /** Where the popup's DOM node goes, as with v4. It shows in the top layer wherever it is. */
   portal?: boolean | string
   preventOverflow?: boolean
   radius?: Responsive<Radius>
@@ -112,7 +113,7 @@ export function Popover(props: PopoverProps) {
     overflow,
     padding = 0,
     placement = 'bottom',
-    portal: _portal,
+    portal,
     preventOverflow: _preventOverflow,
     radius = 3,
     referenceBoundary: _referenceBoundary,
@@ -128,6 +129,7 @@ export function Popover(props: PopoverProps) {
     ...rest
   } = props
   const {align, side} = parsePlacement(placement)
+  const container = usePopupContainer(portal)
   const surface: StyleXArg[] = [
     shared.popupSurface,
     shared.surfaceVars,
@@ -155,6 +157,7 @@ export function Popover(props: PopoverProps) {
         {...sx(surface, className, style)}
         align={align}
         anchor={referenceElement}
+        container={container}
         data-ui="Popover"
         initialFocus="none"
         ref={ref}
