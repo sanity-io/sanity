@@ -2,6 +2,7 @@ import {mediaLibraryUsEnglishLocaleBundle} from '../../media-library/plugin/i18n
 import {canvasUsEnglishLocaleBundle} from '../canvas/i18n'
 import {commentsUsEnglishLocaleBundle as commentsV2UsEnglishLocaleBundle} from '../comments-v2/i18n'
 import {commentsUsEnglishLocaleBundle} from '../comments/i18n'
+import {diffViewUsEnglishLocaleBundle} from '../diffView/i18n'
 import {type LocaleResourceBundle} from '../i18n/types'
 import {releasesUsEnglishLocaleBundle} from '../releases/i18n'
 import {singleDocReleaseUsEnglishLocaleBundle} from '../singleDocRelease/i18n'
@@ -48,6 +49,7 @@ function getDefaultPluginsLocaleBundles(
     {name: 'sanity/media-library', bundles: [mediaLibraryUsEnglishLocaleBundle]},
     {name: 'sanity/schedules', bundles: [releasesUsEnglishLocaleBundle]},
     {name: 'sanity/singleDocRelease', bundles: [singleDocReleaseUsEnglishLocaleBundle]},
+    {name: 'sanity/diff-view', bundles: [diffViewUsEnglishLocaleBundle]},
   ]
 }
 

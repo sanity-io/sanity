@@ -62,6 +62,13 @@ export const namespaces = {
       'the `sanity/schedules` default plugin (only when `releases.enabled` or `scheduledDrafts.enabled`)',
     allowedIn: ['packages/sanity/src/core/releases/', 'packages/sanity/src/core/schedules/'],
   },
+  'diff-view': {
+    constants: ['diffViewLocaleNamespace'],
+    resources: ['packages/sanity/src/core/diffView/i18n/resources.ts'],
+    // The diff view default plugin is always included (`core/config/resolveDefaultPlugins.ts`)
+    registeredBy: 'the diff view default plugin',
+    allowedIn: ['packages/sanity/src/core/diffView/'],
+  },
   'singleDocRelease': {
     constants: ['singleDocReleaseNamespace'],
     resources: ['packages/sanity/src/core/singleDocRelease/i18n/resources.ts'],

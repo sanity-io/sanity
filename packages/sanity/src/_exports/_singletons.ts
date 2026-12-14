@@ -40,6 +40,7 @@ export {
 } from '../_singletons/context/DialogStackContext'
 export {CreateVariantInfoTooltipContext} from '../_singletons/context/CreateVariantInfoTooltipContext'
 export {DiffContext} from '../_singletons/context/DiffContext'
+export {DiffViewContext} from '../_singletons/context/DiffViewContext'
 export {DocumentActionsStateContext} from '../_singletons/context/DocumentActionsStateContext'
 export {DocumentChangeContext} from '../_singletons/context/DocumentChangeContext'
 export {

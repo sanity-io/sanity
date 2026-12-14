@@ -6,11 +6,11 @@ import {type ObjectSchemaType, usePerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {Text, Flex} from 'ui5'
 
+import {useDiffView} from '../../../../../core/diffView/hooks/useDiffView'
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
 import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
 import {Button} from '../../../../../ui-components/button/Button'
-import {useDiffViewRouter} from '../../../../diffView/hooks/useDiffViewRouter'
 import {
   DISCARD_CHANGES_DISABLED_REASON,
   PUBLISH_DISABLED_REASON,
@@ -93,16 +93,16 @@ export const ObsoleteDraftBanner: ComponentType<ObsoleteDraftBannerProps> = ({
     telemetry.log(ResolvedLiveEdit, {liveEditResolveType: 'discard'})
   }, [discardChanges, telemetry])
 
-  const diffViewRouter = useDiffViewRouter()
+  const diffView = useDiffView()
   if (!draftId) {
     return null
   }
 
   const compareDraft = () => {
-    if (!publishedId) {
+    if (!publishedId || diffView === null) {
       return
     }
-    diffViewRouter.navigateDiffView({
+    diffView.navigateDiffView({
       mode: 'version',
       previousDocument: {type: schemaType.name, id: publishedId},
       nextDocument: {type: schemaType.name, id: draftId},
@@ -120,16 +120,18 @@ export const ObsoleteDraftBanner: ComponentType<ObsoleteDraftBannerProps> = ({
       content={message}
       actions={
         <>
-          <Button
-            text={t('banners.obsolete-draft.actions.compare-draft.text')}
-            mode="ghost"
-            disabled={!publishedId || Boolean(actionRequested)}
-            tooltipProps={{
-              content: t('banners.obsolete-draft.actions.compare-draft.tooltip'),
-              disabled: Boolean(publishedId),
-            }}
-            onClick={compareDraft}
-          />
+          {diffView !== null && (
+            <Button
+              text={t('banners.obsolete-draft.actions.compare-draft.text')}
+              mode="ghost"
+              disabled={!publishedId || Boolean(actionRequested)}
+              tooltipProps={{
+                content: t('banners.obsolete-draft.actions.compare-draft.tooltip'),
+                disabled: Boolean(publishedId),
+              }}
+              onClick={compareDraft}
+            />
+          )}
           <Button
             onClick={handlePublish}
             text={t('banners.obsolete-draft.actions.publish-draft.text')}

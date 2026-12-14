@@ -2,6 +2,7 @@ import {mediaLibrary} from '../../media-library/plugin'
 import {canvasIntegration} from '../canvas/canvasIntegrationPlugin'
 import {comments} from '../comments-v2/plugin'
 import {comments as commentsLegacy} from '../comments/plugin'
+import {diffView} from '../diffView/plugin'
 import {releases} from '../releases/plugin'
 import {schedules} from '../schedules/plugin'
 import {singleDocRelease} from '../singleDocRelease/plugin'
@@ -18,6 +19,7 @@ const defaultPlugins = (options: DefaultPluginsOptions) => [
   mediaLibrary(),
   schedules(options),
   singleDocRelease(),
+  diffView(),
 ]
 
 export function getDefaultPlugins(options: DefaultPluginsOptions) {

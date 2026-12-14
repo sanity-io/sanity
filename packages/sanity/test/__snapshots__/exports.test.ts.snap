@@ -809,6 +809,7 @@ exports[`exports snapshot 1`] = `
     "CreateVariantInfoTooltipContext": "object",
     "DialogStackContext": "object",
     "DiffContext": "object",
+    "DiffViewContext": "object",
     "DocumentActionsStateContext": "object",
     "DocumentChangeContext": "object",
     "DocumentDivergencesContext": "object",

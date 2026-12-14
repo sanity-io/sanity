@@ -17,7 +17,6 @@ import {useWorkspace} from '../../../core/studio/workspace'
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
 import {DocumentTitle} from '../../components/structureTool/StructureTitle'
-import {DiffViewDocumentLayout} from '../../diffView/plugin/DiffViewDocumentLayout'
 import {structureLocaleNamespace} from '../../i18n'
 import {type DocumentPaneNode} from '../../types'
 import {ErrorPane} from '../error'
@@ -171,21 +170,19 @@ export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProvid
         initialValueTemplateItems={templatePermissions}
         activePath={activePath}
       >
-        <DiffViewDocumentLayout documentId={options.id} documentType={options.type}>
-          <Suspense
-            fallback={
-              <LoadingPane
-                flex={2.5}
-                minWidth={320}
-                paneKey={paneKey}
-                title={t('panes.document-pane.document-not-found.loading')}
-              />
-            }
-          >
-            {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
-            <DocumentLayout documentId={options.id} documentType={options.type} />
-          </Suspense>
-        </DiffViewDocumentLayout>
+        <Suspense
+          fallback={
+            <LoadingPane
+              flex={2.5}
+              minWidth={320}
+              paneKey={paneKey}
+              title={t('panes.document-pane.document-not-found.loading')}
+            />
+          }
+        >
+          {/* oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work */}
+          <DocumentLayout documentId={options.id} documentType={options.type} />
+        </Suspense>
       </ReferenceInputOptionsProvider>
     </DocumentPaneProviderWrapper>
   )
