@@ -43,6 +43,14 @@ export const menuStyles = stylex.create({
     textAlign: 'start',
     textDecoration: 'none',
   },
+  // The row's colours are the `--card-*` vars of its tone and state, as in v4, so what is inside
+  // the row (a `Text`, an `Icon`, a `var(--card-bg-color)` consumer) follows them
+  itemSurface: {
+    '--item-icon-color': 'var(--card-icon-color)',
+    '--item-muted-fg-color': 'var(--card-muted-fg-color)',
+    'backgroundColor': 'var(--card-bg-color)',
+    'color': 'var(--card-fg-color)',
+  },
   itemDisabled: {
     cursor: 'not-allowed',
   },
