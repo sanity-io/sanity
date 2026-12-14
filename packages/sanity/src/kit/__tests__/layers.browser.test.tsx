@@ -206,4 +206,55 @@ describe('layers', () => {
     const menu = page.getByRole('menu').element()
     expect(getComputedStyle(menu).maxWidth).toBe(`${themeValues.container[2]}px`)
   })
+
+  test('a menu moves focus with the arrow keys, runs an item and gives focus back to its button', async () => {
+    const onClick = vi.fn()
+    await render(
+      <MenuButton
+        button={<button type="button">Open menu</button>}
+        id="menu"
+        menu={
+          <Menu>
+            <MenuItem text="First" />
+            <MenuItem onClick={onClick} text="Second" />
+          </Menu>
+        }
+      />,
+    )
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    await expect.element(page.getByRole('menuitem', {name: 'First'})).toHaveFocus()
+
+    await userEvent.keyboard('{ArrowDown}')
+    await expect.element(page.getByRole('menuitem', {name: 'Second'})).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+
+    expect(onClick).toHaveBeenCalledTimes(1)
+    await expect.element(page.getByRole('button', {name: 'Open menu'})).toHaveFocus()
+  })
+
+  test('a menu with __unstable_disableRestoreFocusOnClose leaves focus where it is on close', async () => {
+    await render(
+      <>
+        <MenuButton
+          __unstable_disableRestoreFocusOnClose
+          button={<button type="button">Open menu</button>}
+          id="menu"
+          menu={
+            <Menu>
+              <MenuItem text="First" />
+            </Menu>
+          }
+        />
+        <button type="button">Elsewhere</button>
+      </>,
+    )
+    await userEvent.tab()
+    await userEvent.keyboard('{Enter}')
+    await expect.element(page.getByRole('menuitem', {name: 'First'})).toHaveFocus()
+
+    await userEvent.keyboard('{Escape}')
+    await expect.poll(() => page.getByRole('menuitem', {name: 'First'}).query()).toBeNull()
+    await expect.element(page.getByRole('button', {name: 'Open menu'})).not.toHaveFocus()
+  })
 })
