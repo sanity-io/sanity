@@ -1,8 +1,6 @@
-import {LayerProvider} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {useCallback, useId, useState} from 'react'
 
-import {useLayer} from '../../../../ui-kit'
+import {Autocomplete} from '../../../../ui-kit'
 import {type ConditionSuggestionOption, filterConditionOption} from './conditionSuggestions'
 
 interface ConditionAutocompleteInputProps {
@@ -35,9 +33,6 @@ export function ConditionAutocompleteInput(
     value,
   } = props
   const id = useId()
-  // The popover of the v4 autocomplete stacks against v4's layers, which know nothing of the kit
-  // dialog the form is in. Starting its stack at the dialog's z-index puts it above the dialog.
-  const {zIndex} = useLayer()
   const [focused, setFocused] = useState(false)
 
   const handleQueryChange = useCallback(
@@ -52,26 +47,24 @@ export function ConditionAutocompleteInput(
   )
 
   return (
-    <LayerProvider zOffset={zIndex}>
-      <Autocomplete
-        id={id}
-        aria-describedby={describedBy}
-        aria-invalid={invalid ? 'true' : undefined}
-        aria-label={ariaLabel}
-        autoFocus={autoFocus}
-        customValidity={customValidity}
-        data-testid={testId}
-        filterOption={filterConditionOption}
-        fontSize={1}
-        onBlur={() => setFocused(false)}
-        onChange={onChange}
-        onFocus={() => setFocused(true)}
-        onQueryChange={handleQueryChange}
-        openButton
-        options={options}
-        placeholder={placeholder}
-        value={focused ? undefined : value}
-      />
-    </LayerProvider>
+    <Autocomplete
+      id={id}
+      aria-describedby={describedBy}
+      aria-invalid={invalid ? 'true' : undefined}
+      aria-label={ariaLabel}
+      autoFocus={autoFocus}
+      customValidity={customValidity}
+      data-testid={testId}
+      filterOption={filterConditionOption}
+      fontSize={1}
+      onBlur={() => setFocused(false)}
+      onChange={onChange}
+      onFocus={() => setFocused(true)}
+      onQueryChange={handleQueryChange}
+      openButton
+      options={options}
+      placeholder={placeholder}
+      value={focused ? undefined : value}
+    />
   )
 }
