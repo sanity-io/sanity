@@ -43,6 +43,7 @@ export default defineConfig({
       // The mock-contract tests are the drift detector for the bench mock —
       // they must run on every PR, not only label-gated bench runs
       'perf/bench',
+      'perf/ui-eval',
       'engine-confidence',
       // The dashboard's drift/ack math — pure modules, plain node environment
       'dev/radar',
