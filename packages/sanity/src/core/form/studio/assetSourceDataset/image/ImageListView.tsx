@@ -24,7 +24,7 @@ export function ImageListView(props: ImageListViewProps) {
   const {isLoading, assets, selectedAssets, onItemClick, onItemKeyPress, onDeleteFinished} = props
   return (
     <Box padding={4}>
-      <Grid className={stylex.props(styles.thumbGrid).className} gap={2}>
+      <Grid xstyle={styles.thumbGrid} gap={2}>
         {assets.map((asset) => (
           <AssetThumb
             key={asset._id}

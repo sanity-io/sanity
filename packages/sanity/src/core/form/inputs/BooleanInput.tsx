@@ -84,7 +84,7 @@ export function BooleanInput(props: BooleanInputProps) {
             }
           />
         </Box>
-        <Box className={stylex.props(styles.centerAlignedBox).className} paddingX={3} paddingY={1}>
+        <Box xstyle={styles.centerAlignedBox} paddingX={3} paddingY={1}>
           <FormFieldStatus maxAvatars={1} position="top">
             {/*<FieldPresence maxAvatars={1} presence={presence} />*/}
           </FormFieldStatus>

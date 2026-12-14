@@ -296,6 +296,24 @@ function getPointerPark(): HTMLElement {
 }
 
 /**
+ * Dialogs, popovers and menus render in the browser's top layer, which no z-index outranks, so a
+ * park left in the page would sit under an open dialog's backdrop. Showing it as a popover puts
+ * it last in the top layer, above everything open at that moment. An open modal dialog also marks
+ * the rest of the page inert, which would let pointer events through the park, so it is
+ * re-enabled.
+ */
+function raiseToTopLayer(park: HTMLElement): void {
+  if (!park.hasAttribute('popover')) {
+    park.setAttribute('popover', 'manual')
+    park.style.cssText +=
+      ';inset:auto;right:8px;bottom:8px;margin:0;padding:0;border:0;background:transparent;overflow:visible'
+  }
+  park.inert = false
+  if (park.matches(':popover-open')) park.hidePopover()
+  park.showPopover()
+}
+
+/**
  * Move the real pointer onto the park element (mounting it if needed) and
  * return it. Used at the end of a test by `settleChromaticEndState`, by the
  * setup file's `beforeEach` so every test starts with the pointer on the park
@@ -307,6 +325,7 @@ function getPointerPark(): HTMLElement {
  */
 export async function parkPointer(): Promise<HTMLElement> {
   const park = getPointerPark()
+  raiseToTopLayer(park)
   await userEvent.hover(park)
   return park
 }

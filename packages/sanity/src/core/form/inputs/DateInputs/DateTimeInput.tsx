@@ -222,7 +222,7 @@ export function DateTimeInput(props: DateTimeInputProps) {
   const calendarLabels: CalendarLabels = useMemo(() => getCalendarLabels(t), [t])
   return (
     <Card
-      className={stylex.props(styles.root).className}
+      xstyle={styles.root}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       data-testid={`field-${id}`}

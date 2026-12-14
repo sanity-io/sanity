@@ -19,16 +19,14 @@ interface FieldGroupTabsProps {
   path: Path
 }
 
-const SMALL_SCREEN = stylex.when.ancestor(':is([data-eq-max~="0"])')
-
 const styles = stylex.create({
   // Hide on small screens
   tabList: {
-    display: {default: null, [SMALL_SCREEN]: 'none'},
+    display: {default: null, [stylex.when.ancestor(':is([data-eq-max~="0"])')]: 'none'},
   },
   // Show on small screens
   select: {
-    display: {default: 'none', [SMALL_SCREEN]: 'block'},
+    display: {default: 'none', [stylex.when.ancestor(':is([data-eq-max~="0"])')]: 'block'},
   },
 })
 

@@ -302,7 +302,7 @@ function SelectAssetsComponent(props: AssetSourceComponentProps & RefAttributes<
           />
         )}
         {assets.length > 0 && !isLastPage && (
-          <Card className={stylex.props(styles.cardLoadMore).className} tone="default" padding={4}>
+          <Card xstyle={styles.cardLoadMore} tone="default" padding={4}>
             <Flex flexDirection="column">
               <Button
                 type="button"
