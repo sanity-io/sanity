@@ -4,8 +4,12 @@ import {Card} from '@sanity/ui'
 import {type JSX} from 'react'
 import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
 
-/** The footer menu items' icon style, so these rows' marks sit in the same column. */
-const MENU_ICON_STYLE = {
+/**
+ * The footer menu items' icon style, so the menu's own rows put their marks in the same column.
+ *
+ * @internal
+ */
+export const MENU_ICON_STYLE = {
   marginInline: '-0.375rem',
   marginBlock: '-0.5rem',
   color: 'var(--card-icon-color)',

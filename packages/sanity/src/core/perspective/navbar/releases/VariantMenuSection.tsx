@@ -1,7 +1,7 @@
 // oxlint-disable-next-line no-restricted-imports -- variant rows lay out their own content (mark and title), which the ui-components MenuItem does not take
 import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
 import {useCallback, useMemo, type JSX} from 'react'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {VariantMark} from '../../../variants/components/VariantMark'
@@ -13,7 +13,7 @@ import {getDefaultVariant} from '../../getDefaultVariant'
 import {usePerspective} from '../../usePerspective'
 import {useSetVariant} from '../../useSetVariant'
 import {MenuSectionDivider} from '../MenuSectionDivider'
-import {AudienceMenuItemContent} from '../variants/VariantsMenu'
+import {MENU_ICON_STYLE} from './PerspectiveMenuRows'
 
 function VariantRow(props: {
   id: string | undefined
@@ -24,17 +24,40 @@ function VariantRow(props: {
   title: string
 }) {
   const {documentId, id, isSelected, mark, onSelect, title} = props
+  // Laid out like the menu's other rows (`ui-components/menuItem/MenuItem`): the mark in the icon
+  // column, then the title, so variants line up with versions, releases and the footer
   return (
     <UIMenuItem
       aria-checked={isSelected}
       data-testid={id ? `navbar-variant-${id}` : 'navbar-variant-default'}
       onClick={() => onSelect(documentId)}
-      padding={1}
+      paddingLeft={3}
+      paddingRight={3}
+      paddingY={3}
       pressed={isSelected}
       role="menuitemradio"
       selected={isSelected}
     >
-      <AudienceMenuItemContent mark={mark} title={title} />
+      <Flex alignItems="center" gap={2}>
+        <Box paddingRight={1}>
+          {mark ? (
+            <Icon icon={mark} size={1} style={MENU_ICON_STYLE} />
+          ) : (
+            // Default has no mark; an empty slot keeps its title in the column
+            <Icon icon={<span />} size={1} style={MENU_ICON_STYLE} />
+          )}
+        </Box>
+        <Text
+          as="div"
+          size={1}
+          style={{color: 'var(--card-fg-color)'}}
+          trim
+          truncate={1}
+          weight="medium"
+        >
+          {title}
+        </Text>
+      </Flex>
     </UIMenuItem>
   )
 }
@@ -90,7 +113,7 @@ export function VariantMenuSection(props: {
           id={row.id}
           isSelected={row.id === selectedId}
           key={row.id ?? 'default'}
-          mark={row.id ? <VariantMark size="row" style={{marginInline: '-0.375rem'}} /> : undefined}
+          mark={row.id ? <VariantMark size="row" /> : undefined}
           onSelect={handleSelect}
           title={row.title}
         />
