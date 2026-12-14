@@ -1,15 +1,12 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {UserIcon} from '@sanity/icons/User'
 import {Badge, TextInput, VirtualList} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  MenuItem,
-} from '@sanity/ui/menu'
 import * as stylex from '@stylexjs/stylex'
 import deburr from 'lodash-es/deburr.js'
 import {type ChangeEvent, type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {Text, Container, Flex, Box} from 'ui5'
 
+import {MenuItem} from '../../../../../../kit'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'

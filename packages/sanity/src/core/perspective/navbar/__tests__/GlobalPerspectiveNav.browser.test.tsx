@@ -26,24 +26,16 @@ const router = route.create('/', [
 configure({disableAutoSnapshot: true})
 
 /**
- * The open popover of the releases menu: `@sanity/ui` keeps closed menus mounted and hidden,
- * so the open one is picked by visibility.
+ * The open popup of the releases menu: a closed menu unmounts, so the only menu in the document is
+ * the open one.
  */
 async function openReleasesMenu(): Promise<HTMLElement> {
   const trigger = page.getByTestId('global-perspective-menu-button')
   await expect.element(trigger).toBeVisible()
   await trigger.click()
-  let popover: HTMLElement | undefined
-  await expect
-    .poll(() => {
-      popover = [...document.querySelectorAll<HTMLElement>('[data-ui="MenuButton__popover"]')].find(
-        (element) => element.checkVisibility(),
-      )
-      return popover
-    })
-    .toBeDefined()
-  if (!popover) throw new Error('open releases menu not found')
-  return popover
+  const menu = page.getByRole('menu')
+  await expect.element(menu).toBeVisible()
+  return menu.element() as HTMLElement
 }
 
 describe('GlobalPerspectiveNav', () => {
@@ -76,7 +68,7 @@ describe('GlobalPerspectiveNav', () => {
 
     const popover = await openReleasesMenu()
     await expect.poll(() => popover.getBoundingClientRect().height).toBeGreaterThan(100)
-    expect(parseFloat(popover.style.maxHeight || 'Infinity')).toBeGreaterThan(100)
+    expect(parseFloat(getComputedStyle(popover).maxHeight) || Infinity).toBeGreaterThan(100)
     const drafts = [...popover.querySelectorAll('[role="menuitem"]')].find((item) =>
       item.textContent?.includes('Drafts'),
     )

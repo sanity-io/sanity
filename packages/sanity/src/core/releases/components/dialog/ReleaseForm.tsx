@@ -6,10 +6,6 @@ import {
   Button,
   TabPanel,
 } from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- fine-grained control needed
-  MenuItem,
-} from '@sanity/ui/menu'
 import {addHours} from 'date-fns/addHours'
 import {startOfHour} from 'date-fns/startOfHour'
 import {
@@ -23,6 +19,7 @@ import {
 } from 'react'
 import {Text, Flex, VStack, Icon} from 'ui5'
 
+import {MenuItem} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'

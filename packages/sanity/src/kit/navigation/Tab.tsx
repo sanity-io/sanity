@@ -146,7 +146,6 @@ export function Tab(props: TabProps) {
   return (
     <Tabs
       {...sx(styles.root)}
-      activation="manual"
       onValueChange={(_value, details) => details.cancel()}
       value={selected ? id : null}
     >
