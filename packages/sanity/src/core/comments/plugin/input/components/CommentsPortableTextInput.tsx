@@ -6,7 +6,6 @@ import {
   type RangeDecorationOnMovedDetails,
 } from '@portabletext/editor'
 import {isPortableTextTextBlock, type Path} from '@sanity/types'
-import {BoundaryElementProvider, usePortal} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {uuid} from '@sanity/uuid'
 import {dequal as isEqual} from 'dequal/lite'
@@ -26,6 +25,8 @@ import {
 } from 'react'
 import {VStack} from 'ui5'
 
+import {BoundaryElementProvider} from '../../../../../ui-components/boundaryElement/BoundaryElementProvider'
+import {usePortal} from '../../../../../ui-components/portal/usePortal'
 import {useFormValue} from '../../../../form/contexts/FormValue'
 import {useFieldActions} from '../../../../form/field/actions/useFieldActions'
 import {type EditorChange, type PortableTextInputProps} from '../../../../form/types/inputProps'

@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
@@ -8,9 +7,9 @@ import {CommentsListStatus} from '../CommentsListStatus'
 
 function StatusFrame({children}: {children: ReactNode}) {
   return (
-    <Card border radius={2} style={{display: 'flex', flexDirection: 'column', minHeight: 160}}>
+    <Flex border flexDirection="column" minHeight="160px" radius={2} tone="default">
       {children}
-    </Card>
+    </Flex>
   )
 }
 
@@ -22,7 +21,7 @@ function StatusFrame({children}: {children: ReactNode}) {
 export function CommentsListStatusStory() {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
+      <Box tone="default" padding={4} style={{maxWidth: 360}}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -54,7 +53,7 @@ export function CommentsListStatusStory() {
             </StatusFrame>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

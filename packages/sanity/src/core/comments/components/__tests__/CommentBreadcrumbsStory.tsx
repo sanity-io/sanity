@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {CommentBreadcrumbs} from '../CommentBreadcrumbs'
 
@@ -13,7 +12,7 @@ export function CommentBreadcrumbsStory({
   titlePath = ['Article', 'Body', 'Image'],
 }: CommentBreadcrumbsStoryProps) {
   return (
-    <Card padding={4}>
+    <Box tone="default" padding={4}>
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} as="div" trim={true}>
@@ -31,6 +30,6 @@ export function CommentBreadcrumbsStory({
           />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }

@@ -1,4 +1,4 @@
-import {Card} from '@sanity/ui'
+import {Box} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
@@ -15,9 +15,9 @@ const NOOP = () => undefined
 export function CommentsInspectorUnavailableStory() {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card border style={{width: 360, height: 240}}>
+      <Box border tone="default" style={{width: 360, height: 240}}>
         <CommentsInspectorUnavailable onClose={NOOP} />
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

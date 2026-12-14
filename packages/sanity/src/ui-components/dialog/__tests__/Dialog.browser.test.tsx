@@ -162,6 +162,33 @@ describe('Dialog', () => {
     expect(document.querySelector('dialog')?.open).toBe(true)
   })
 
+  it('stays open when the press that opened it ends on the backdrop', async () => {
+    const onClose = vi.fn()
+    const onClickOutside = vi.fn()
+
+    function OpensOnMouseDown() {
+      const [open, setOpen] = useState(false)
+      useEffect(() => {
+        const handleMouseDown = () => setOpen(true)
+        document.addEventListener('mousedown', handleMouseDown)
+        return () => document.removeEventListener('mousedown', handleMouseDown)
+      }, [])
+      return open ? (
+        <Dialog header="Opened" id="opened" onClickOutside={onClickOutside} onClose={onClose}>
+          <input aria-label="Field" />
+        </Dialog>
+      ) : null
+    }
+
+    await renderDialog(<OpensOnMouseDown />)
+    await userEvent.click(document.body, {position: {x: 4, y: 4}})
+    await expect.element(page.getByRole('dialog', {name: 'Opened'})).toBeVisible()
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    expect(onClose).not.toHaveBeenCalled()
+    expect(onClickOutside).not.toHaveBeenCalled()
+    expect(document.querySelector('dialog')?.open).toBe(true)
+  })
+
   describe('overlays inside the dialog', () => {
     it('portals into the dialog, so nothing below it is inert', async () => {
       await renderDialog(
