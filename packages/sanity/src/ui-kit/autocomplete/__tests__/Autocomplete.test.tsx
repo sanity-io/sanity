@@ -428,12 +428,12 @@ describe('Autocomplete', () => {
 
     const field = screen.getByRole('combobox').closest('[data-ui="TextInput"]')!
     expect(field.getAttribute('data-size')).toBe('1,1,3')
-    // The field's padding and its gap are the padding of each breakpoint
-    const customProperties = (field as HTMLElement).style
-    expect(customProperties.getPropertyValue('--kit-padding')).not.toBe('')
-    expect(customProperties.getPropertyValue('--kit-padding-bp1')).not.toBe('')
-    expect(customProperties.getPropertyValue('--kit-padding-bp2')).not.toBe('')
-    expect(customProperties.getPropertyValue('--kit-gap-bp2')).not.toBe('')
+    // The icon of the field has the padding of each breakpoint on its left
+    const icon = [...field.children].find((child) => child.querySelector('[data-sanity-icon]'))!
+    const padded = [...(icon as HTMLElement).style].filter((name) =>
+      name.startsWith('--kit-padding'),
+    )
+    expect(padded).toHaveLength(3)
   })
 })
 
