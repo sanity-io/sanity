@@ -1,0 +1,151 @@
+---
+name: astryx-studio-port
+description: "How to port Studio UI off @sanity/ui (v4 and the ui5 alias), styled-components and Panda CSS onto Astryx + StyleX on the Studio UI stack eval's Astryx arm. Read it before porting any file on a ui-eval-astryx branch."
+---
+
+# Porting Studio UI to Astryx (eval arm 1)
+
+This branch is one arm of the Studio UI stack eval. It never merges. The goal is **zero imports of
+`@sanity/ui` (any subpath), `ui5` and `styled-components`**, with every Panda `.css.ts` converted to
+StyleX, while the studio looks and behaves the same. Read `.agents/skills/astryx-project/SKILL.md`
+(Astryx's own agent skill) and the root `AGENTS.md` too.
+
+## Rules
+
+1. **Behaviour stays the same.** Only rendering changes. No new features, no copy changes, no
+   redesigns. Keep props, test ids, aria attributes, keyboard behaviour and focus handling.
+2. **Read before use.** Run `pnpm --filter sanity exec astryx component <Name>` (add `--dense` to
+   save tokens) before using an Astryx component, and `... astryx hook <name>` for a hook. Never
+   guess prop names: Astryx uses `label` for button/badge text, `is*`/`has*` booleans, and
+   `value` + `onChange(value)` for inputs.
+3. **No raw colours or px from v4.** Colours, radii, spacing, font sizes and shadows come from the
+   shared theme tokens (below) or Astryx props. Never hand-pick a colour.
+4. **Public API stays.** Exported names and prop types of `sanity`, `sanity/structure` etc. keep
+   their signatures. If a public type re-exports a `@sanity/ui` type, replace it with a local type
+   of the same shape and list it in your report as a changed public type.
+5. **Lint:** run `pnpm exec oxlint --disable-nested-config --quiet <your paths>` (type-aware). Fix
+   everything except `@sanity/i18n(no-attribute-string-literals)` on Astryx enum props
+   (`shade`, `variant`, `color`, `hAlign`, …): that rule's allow-list predates Astryx and is
+   pending a decision. Never suppress it and never route around it with constants. When it is the
+   only failure, commit with `LEFTHOOK=0 git commit …` and count the hits in your report.
+6. Never edit `.oxlintrc.json`, `AGENTS.md`, CODEOWNERS, versions or release config.
+7. Tests: build first if the test needs built packages, then
+   `pnpm vitest run --project=sanity <path>`. Update tests that asserted on `@sanity/ui` internals
+   to assert on behaviour, roles and `data-testid`.
+
+## Styling: StyleX
+
+Astryx components ship prebuilt CSS. Studio-own styles are StyleX, compiled into `sanity/bundle.css`
+by the package build and injected at runtime in dev, Storybook and Vitest (`@repo/stylex`).
+
+```tsx
+import {primitives, semantic, components} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+
+const styles = stylex.create({
+  root: {
+    padding: primitives['--sanity-space-3'],
+    borderRadius: primitives['--sanity-radius-2'],
+    backgroundColor: semantic['--sanity-color-surface-default-bg'],
+    color: semantic['--sanity-color-surface-default-fg'],
+  },
+})
+
+<div {...stylex.props(styles.root, isActive && styles.active)} />
+// on an Astryx component: <HStack xstyle={styles.root}>
+```
+
+- `stylex.create` lives in the component file (StyleX's convention). Delete the `.css.ts` (Panda)
+  or `styled()` definition you replace. Dynamic values: a function style
+  (`size: (px: number) => ({width: px})`) or a CSS custom property set through `style`.
+- Token groups (literal CSS variable names, identical to the theme's `--sanity-*` variables):
+  - `primitives`: `--sanity-space-0…9`, `--sanity-radius-0…6`, `--sanity-palette-*`,
+    `--sanity-font-{text,label,heading,code}-{0…}-{font-size,line-height,…}`, `--sanity-font-*-family`,
+    `--sanity-container-0…5`, `--sanity-motion-*`.
+  - `semantic`: colours. `--sanity-color-surface-<tone>-{bg,fg,border,icon,link,backdrop}`,
+    `--sanity-color-selectable-<tone>-<state>-{bg,fg,border,icon}`,
+    `--sanity-color-{solid,ghost,bleed}-<tone>-<state>-…` (button modes),
+    `--sanity-color-input-{default,invalid}-<state>-…`, `--sanity-color-badge-<tone>-…`,
+    `--sanity-elevation-1…5` (box shadows), `--sanity-color-focus-ring`, syntax colours.
+    Tones: `default primary positive caution critical suggest` (surface also `transparent`); states:
+    `enabled hovered pressed selected disabled`.
+  - `components`: `--sanity-navbar-*`, `--sanity-field-gap`, `--sanity-layer-*`.
+  - `media`: `media0…media5` breakpoints for `@media` keys.
+  - The full list: `packages/@repo/eval-sanity-theme/generated/astryx/tokens.stylex.ts`. TypeScript
+    rejects a key that does not exist, so a wrong guess fails lint.
+- Dark mode is automatic: colours are `light-dark()` pairs.
+- Selectors StyleX cannot express (descendant/child selectors, `&:hover > svg`) become a style on
+  the child itself, a `data-*` attribute + a style on the parent with a `stylex` pseudo key, or a
+  CSS custom property the child reads. StyleX has no descendant selectors by design.
+- Reference conversion: `packages/sanity/src/core/components/loadingBlock/LoadingBlock.tsx`
+  (Panda `.css.ts` + ui5 `Spinner`/`Text` + v4 `Layer` → StyleX + Astryx).
+
+## Mapping: @sanity/ui v4 and ui5 → Astryx
+
+Astryx gap steps are ×4px (`0 0.5 1 1.5 2 3 4 5 6 8 10`). v4 space index → Astryx step:
+`0→0, 1→1, 2→2, 3→3, 4→5, 5→8`. For v4 space 6+ (52px, 84px…) use StyleX with
+`primitives['--sanity-space-6']`.
+
+| v4 / ui5 | Astryx (import `@astryxdesign/core/<Name>`) | Notes |
+| --- | --- | --- |
+| `Box` | `VStack` (or a plain element + `stylex.props`) | `padding`/`paddingX`/`paddingY` → `padding`/`paddingInline`/`paddingBlock` steps. `flex`, `overflow`, `display` → `xstyle` |
+| `Flex` | `HStack` (`direction="column"` → `VStack`) | `align` → cross-axis `align`, `justify` → `justify` (`space-between` → `between`), `gap` step, `wrap="wrap"` |
+| `Stack` / ui5 `VStack` | `VStack` | `space` → `gap` |
+| `Inline` | `HStack wrap="wrap"` | `space` → `gap` |
+| `Grid` | `Grid` | `columns={n}`, `gap`; `autoFlow`/spans → `GridSpan` or `xstyle` |
+| `Container` | `VStack` + `maxWidth` from `primitives['--sanity-container-N']` | |
+| `Card` | `StudioCard` (local, see gaps) | Astryx `Card` is a fixed-variant surface; Studio's tone/border/selected/pressed card is local |
+| `Text` | `Text` | size 0 → `size="xsm"`, 1 → `type="supporting"` (400) or `type="label"` (500), 2 → `type="body"`, 3 → `type="large"`, 4 → `xstyle` with `--sanity-font-text-4-*`. `muted` → `color="secondary"`. `weight` → `weight`. `textOverflow="ellipsis"` → `maxLines={1}`. `align` → `justify`. `accent` → `color="accent"` |
+| `Heading` | `Heading` | `level` from the outline; v4 heading `size` → `type`/`xstyle` |
+| `Label` | `Text type="label"` (or Astryx `FieldLabel` inside a `Field`) | |
+| `Code` | `Code` (inline) / `CodeBlock` | |
+| `Button` (v4, ui5) | `Button` / `IconButton` | Text goes in `label`. `mode="ghost"` → `variant="ghost"`, `mode="bleed"` → `variant="ghost"`, `tone="primary"` default mode → `variant="primary"`, `tone="critical"` → `variant="destructive"`, `icon` → `icon={<Icon icon={MyIcon} />}`, `disabled` → `isDisabled`, `loading` → `isLoading`, `selected` → `ToggleButton`. Inside `packages/sanity` use the studio wrapper `ui-components/button` (ported in phase A) |
+| `Badge` | `Badge` | `tone` → `variant` (`positive→success`, `caution→warning`, `critical→error`, `primary→info`, `default→neutral`), text → `label` |
+| `Spinner` | `Spinner` | `muted` → `shade="subtle"` |
+| `Avatar`, `AvatarStack`, `AvatarCounter` | `Avatar`, `AvatarGroup`, `AvatarGroupOverflow` | user colours stay from `UserColorManager` via `style`/StyleX |
+| `Icon` (ui5) / `@sanity/icons` | `Icon icon={SomeIcon}` or the `@sanity/icons` element directly | keep `@sanity/icons` as the icon set |
+| `TextInput` | `TextInput` | `onChange(value)`; needs `label` (use `isLabelHidden`-style prop per `astryx component TextInput` when there is no visible label) |
+| `TextArea`, `Select`, `Checkbox`, `Switch`, `Radio` | `TextArea`, `Selector`, `CheckboxInput`, `Switch`, `RadioList` | |
+| `Autocomplete` | `Typeahead` / `BaseTypeahead` | |
+| `Menu`, `MenuButton`, `MenuItem`, `MenuDivider`, `MenuGroup` | `DropdownMenu`, `DropdownMenuItem`, `DropdownMenuDivider`, `DropdownMenuSubMenu`, `DropdownMenuGroup` | inside `packages/sanity` use `ui-components/menu*` (ported in phase A) |
+| `Popover` | `Popover` (native popover, top layer) | |
+| `Tooltip`, `TooltipDelayGroupProvider` | `Tooltip` (or a component's `tooltip` prop) | inside `packages/sanity` use `ui-components/tooltip` |
+| `Dialog` | `Dialog` / `AlertDialog` | inside `packages/sanity` use `ui-components/dialog` |
+| `TabList`, `Tab`, `TabPanel` | `TabList`, `Tab` | panels: render the active one with `role="tabpanel"` |
+| `useToast().push({status,title,description})` | `useStudioToast()` (local adapter on Astryx `useToast`) | |
+| `ToastProvider` | none (Astryx toasts need no provider) | |
+| `Skeleton`, `TextSkeleton` | `Skeleton` | |
+| `Hotkeys` | `Kbd` | |
+| `Breadcrumbs` | `Breadcrumbs` | |
+| `VisuallyHidden` | `VisuallyHidden` | |
+| `Link` (ui5) | `Link` | |
+| `Eyebrow` (ui5) | `Text type="label"` + `xstyle` (uppercase, letter-spacing) | |
+| `PressArea` (ui5) | plain `<button>` + StyleX, or `ClickableCard` | |
+| `ThemeProvider`, `useTheme`, `useTheme_v2`, `getTheme_v2`, `studioTheme`, `buildTheme`, `rgba`, `rem` | tokens | read values from the StyleX tokens; `rem(n)` → `${n / 16}rem` |
+| `useClickOutsideEvent`, `useGlobalKeyDown`, `useElementSize`, `useMediaIndex`, `usePrefersDark`, `usePrefersReducedMotion`, `focusFirstDescendant`, `focusLastDescendant` | local hooks (see gaps) | |
+| `Layer`, `LayerProvider`, `useLayer`, `Portal`, `PortalProvider`, `usePortal`, `BoundaryElementProvider`, `useBoundaryElement` | local (see gaps) | Astryx overlays use the top layer, so most z-index layering goes away |
+| `styled(X)` / `styled.div` / `css` from styled-components | StyleX on the element, or on the Astryx component's `xstyle` | |
+| Panda `css()` in `*.css.ts` | `stylex.create` in the component file | |
+
+## Gaps: local pieces built in phase A
+
+Import them relatively from `packages/sanity/src/core/astryx/` (inside `packages/sanity`):
+
+- `StudioCard`: Studio's tone surface (`tone`, `border`, `radius`, `shadow`, `padding`, `selected`,
+  `pressed`, `as`, `scheme` inversion) on StyleX with the theme's surface/selectable tokens.
+- `Layer`, `LayerProvider`, `useLayer`, `Portal`, `PortalProvider`, `usePortal`,
+  `BoundaryElementProvider`, `useBoundaryElement`: minimal context-based replacements.
+- Hooks: `useClickOutsideEvent`, `useGlobalKeyDown`, `useElementSize`, `useMediaIndex`,
+  `usePrefersDark`, `usePrefersReducedMotion`, `focusFirstDescendant`, `focusLastDescendant`.
+- `useStudioToast()`: v4's `push({id, status, title, description, closable, duration})` on Astryx
+  `useToast`. Astryx toasts have two types (`info`, `error`): `error` stays `error`, everything else
+  is `info`.
+
+Until a gap piece exists, do not invent your own copy: tell the lead.
+
+## What to report
+
+Ported files, files you could not port and why, remaining `@sanity/ui`/`ui5`/`styled-components`/
+Panda imports in your slice (`rg -n "from '(@sanity/ui[^']*|ui5[^']*|styled-components)'" <paths>`),
+changed public types, lint result (and the i18n-rule hit count), tests run, and every place the
+Astryx CLI docs, skill or StyleX docs helped or misled you.
