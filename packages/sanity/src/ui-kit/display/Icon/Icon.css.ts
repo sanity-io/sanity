@@ -1,8 +1,8 @@
 import {css} from '#styled-system/css'
 
 export const icon = css({
-  display: 'block',
-  flexShrink: 0,
+  '&:not([hidden])': {display: 'block'},
+  'flexShrink': 0,
 })
 
 /** The span that carries the margins of a trimmed icon, so they do not replace the trim */

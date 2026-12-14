@@ -197,7 +197,9 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
       ref={ref}
       className={clsx(
         button,
-        buttonColors[resolvedMode][resolvedTone],
+        resolvedMode === 'default' && tone === 'neutral'
+          ? buttonColors.default.neutral
+          : buttonColors[resolvedMode][resolvedTone],
         rootProps.className,
         (width === 'fill' || fullWidth) && buttonFill,
       )}

@@ -10,7 +10,7 @@ export const badge = css({
 
 /**
  * A badge's colors replace the Card's own `--card-bg-color` and `--card-fg-color`, so the text
- * inside follows them. The theme has no `neutral` badge: it is the default one.
+ * inside follows them. As in `@sanity/ui` v4, a `neutral` badge is the default one.
  */
 export const tone = {
   default: css({

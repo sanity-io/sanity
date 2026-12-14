@@ -13,6 +13,7 @@ export const textBase = css({
   '&::after': {content: '""', display: 'block', height: 0},
   '& > code, & > span': {display: 'block'},
   '&:not([hidden])': {display: 'block'},
+  '& [data-sanity-icon]': {color: 'var(--card-icon-color)'},
 })
 
 /** The color of the text: exactly one of these is on an element */

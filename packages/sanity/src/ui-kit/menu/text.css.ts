@@ -6,12 +6,14 @@ import {css} from '#styled-system/css'
 
 /** A line of text, sized by `data-size` 0 to 4 */
 export const text = css({
+  'position': 'relative',
   'margin': '0',
-  'padding': '0',
+  'padding': '1px 0',
   'fontFamily': '{fonts.sans}',
   'fontWeight': '{fontWeights.text.regular}',
   '&[data-weight=medium]': {fontWeight: '{fontWeights.text.medium}'},
   '&[data-weight=semibold]': {fontWeight: '{fontWeights.text.semibold}'},
+  '& svg': {display: 'inline', maxWidth: 'unset'},
   '&::before': {content: '""', display: 'block', height: '0'},
   '&::after': {content: '""', display: 'block', height: '0', marginBottom: '-1px'},
   '&[data-size="0"]': {
@@ -21,6 +23,12 @@ export const text = css({
     'transform': 'translateY({sizes.font.text.0.descender})',
     '&::before': {
       marginTop: 'calc(-1 * ({sizes.font.text.0.ascender} + {sizes.font.text.0.descender}) - 1px)',
+    },
+    '--kit-svg-size': 'calc(round(down, {fontSizes.text.0} * 1.125 / 2, 1px) * 2 + 1px)',
+    '& svg:not([data-sanity-icon])': {
+      fontSize: 'var(--kit-svg-size)',
+      margin:
+        'calc(({lineHeights.text.0} - {sizes.font.text.0.ascender} - {sizes.font.text.0.descender} - var(--kit-svg-size)) / 2)',
     },
     '& [data-sanity-icon]': {
       fontSize: '{sizes.font.text.0.icon-size}',
@@ -36,6 +44,12 @@ export const text = css({
     '&::before': {
       marginTop: 'calc(-1 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}) - 1px)',
     },
+    '--kit-svg-size': 'calc(round(down, {fontSizes.text.1} * 1.125 / 2, 1px) * 2 + 1px)',
+    '& svg:not([data-sanity-icon])': {
+      fontSize: 'var(--kit-svg-size)',
+      margin:
+        'calc(({lineHeights.text.1} - {sizes.font.text.1.ascender} - {sizes.font.text.1.descender} - var(--kit-svg-size)) / 2)',
+    },
     '& [data-sanity-icon]': {
       fontSize: '{sizes.font.text.1.icon-size}',
       margin:
@@ -49,6 +63,12 @@ export const text = css({
     'transform': 'translateY({sizes.font.text.2.descender})',
     '&::before': {
       marginTop: 'calc(-1 * ({sizes.font.text.2.ascender} + {sizes.font.text.2.descender}) - 1px)',
+    },
+    '--kit-svg-size': 'calc(round(down, {fontSizes.text.2} * 1.125 / 2, 1px) * 2 + 1px)',
+    '& svg:not([data-sanity-icon])': {
+      fontSize: 'var(--kit-svg-size)',
+      margin:
+        'calc(({lineHeights.text.2} - {sizes.font.text.2.ascender} - {sizes.font.text.2.descender} - var(--kit-svg-size)) / 2)',
     },
     '& [data-sanity-icon]': {
       fontSize: '{sizes.font.text.2.icon-size}',
@@ -64,6 +84,12 @@ export const text = css({
     '&::before': {
       marginTop: 'calc(-1 * ({sizes.font.text.3.ascender} + {sizes.font.text.3.descender}) - 1px)',
     },
+    '--kit-svg-size': 'calc(round(down, {fontSizes.text.3} * 1.125 / 2, 1px) * 2 + 1px)',
+    '& svg:not([data-sanity-icon])': {
+      fontSize: 'var(--kit-svg-size)',
+      margin:
+        'calc(({lineHeights.text.3} - {sizes.font.text.3.ascender} - {sizes.font.text.3.descender} - var(--kit-svg-size)) / 2)',
+    },
     '& [data-sanity-icon]': {
       fontSize: '{sizes.font.text.3.icon-size}',
       margin:
@@ -77,6 +103,12 @@ export const text = css({
     'transform': 'translateY({sizes.font.text.4.descender})',
     '&::before': {
       marginTop: 'calc(-1 * ({sizes.font.text.4.ascender} + {sizes.font.text.4.descender}) - 1px)',
+    },
+    '--kit-svg-size': 'calc(round(down, {fontSizes.text.4} * 1.125 / 2, 1px) * 2 + 1px)',
+    '& svg:not([data-sanity-icon])': {
+      fontSize: 'var(--kit-svg-size)',
+      margin:
+        'calc(({lineHeights.text.4} - {sizes.font.text.4.ascender} - {sizes.font.text.4.descender} - var(--kit-svg-size)) / 2)',
     },
     '& [data-sanity-icon]': {
       fontSize: '{sizes.font.text.4.icon-size}',

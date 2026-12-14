@@ -165,27 +165,58 @@ function buttonStateVars(mode, tone, state) {
   return vars
 }
 
+// The `neutral` tone of a solid button, which `@sanity/ui` v4 paints in a mid gray where its ghost
+// and bleed buttons are the default ones. The theme has no neutral button: the gray is the muted
+// surface's text color, darkening (or, in dark mode, lightening) to the surface's text on press.
+const NEUTRAL_SOLID = {
+  enabled: {bg: 'muted-fg', fg: 'bg', icon: 'bg'},
+  hovered: {bg: 'icon', fg: 'bg', icon: 'bg'},
+  pressed: {bg: 'fg', fg: 'bg', icon: 'bg'},
+  selected: {bg: 'fg', fg: 'bg', icon: 'bg'},
+}
+
+function neutralSolidVars(state) {
+  const roles = NEUTRAL_SOLID[state]
+  if (!roles) return buttonStateVars('solid', 'default', state)
+  const surface = (role) => `{colors.surface.transparent.${role}}`
+  const vars = {
+    '--card-bg-color': surface(roles.bg),
+    '--card-fg-color': surface(roles.fg),
+    '--card-border-color': surface(roles.bg),
+    '--card-muted-fg-color': surface(roles.fg),
+    '--card-icon-color': surface(roles.icon),
+  }
+  if (state === 'pressed' || state === 'selected') {
+    vars['--card-link-color'] = 'var(--card-fg-color)'
+    vars['--card-link-fg-color'] = 'var(--card-fg-color)'
+    vars['--card-accent-fg-color'] = 'var(--card-fg-color)'
+  }
+  return vars
+}
+
 function buttonColor(mode, tone) {
   // The state rules exclude each other, so that none of them has to beat another by specificity:
   // selected, then pressed, then hovered, then enabled. A call site's `&&` rule is then not met by
   // a kit rule it has to outweigh
   const enabled = "&:not([data-disabled='true'])"
   const notSelected = ':not([data-selected])'
+  const vars = (state) =>
+    tone === 'neutral' ? neutralSolidVars(state) : buttonStateVars(mode, tone, state)
   return {
-    ...buttonStateVars(mode, tone, 'enabled'),
-    '&:disabled, &[data-disabled="true"]': buttonStateVars(mode, tone, 'disabled'),
+    ...vars('enabled'),
+    '&:disabled, &[data-disabled="true"]': vars('disabled'),
     '@media (hover: hover)': {
-      [`${enabled}${notSelected}:not(:active):hover`]: buttonStateVars(mode, tone, 'hovered'),
+      [`${enabled}${notSelected}:not(:active):hover`]: vars('hovered'),
     },
-    [`${enabled}${notSelected}:not(:active)[data-hovered]`]: buttonStateVars(mode, tone, 'hovered'),
-    [`${enabled}${notSelected}:active`]: buttonStateVars(mode, tone, 'pressed'),
-    [`${enabled}[data-selected]`]: buttonStateVars(mode, tone, 'selected'),
+    [`${enabled}${notSelected}:not(:active)[data-hovered]`]: vars('hovered'),
+    [`${enabled}${notSelected}:active`]: vars('pressed'),
+    [`${enabled}[data-selected]`]: vars('selected'),
   }
 }
 
 const buttonColors = Object.entries(MODES)
   .map(([modeKey, mode]) => {
-    const tones = TONES.map(
+    const tones = (mode === 'solid' ? [...TONES, 'neutral'] : TONES).map(
       (tone) => `    ${JSON.stringify(tone)}: css(${literal(buttonColor(mode, tone), 2)}),`,
     )
     return `  ${JSON.stringify(modeKey)}: {\n${tones.join('\n')}\n  },`

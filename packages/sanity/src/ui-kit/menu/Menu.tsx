@@ -163,7 +163,7 @@ export function Menu(props: MenuProps) {
         role="menu"
         tabIndex={-1}
       >
-        <div className={clsx(menuStack, stack.className)} style={stack.style}>
+        <div className={clsx(menuStack, stack.className)} data-ui="Stack" style={stack.style}>
           {children}
         </div>
       </div>

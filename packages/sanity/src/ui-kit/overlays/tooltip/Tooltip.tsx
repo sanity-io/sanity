@@ -31,6 +31,7 @@ import {animated, arrow as arrowClass, surface} from '../popup.css'
 import {arrowStyle, PopupArrowGraphic} from '../PopupArrow'
 import {useOverlayVisibility} from '../useOverlayVisibility'
 import {useReferenceChild} from '../useReference'
+import {useSuppressedFocus} from './focusSuppression'
 import {positioner as positionerClass, popup as popupClass} from './Tooltip.css'
 
 /**
@@ -123,6 +124,7 @@ export function Tooltip(
   const portalTheme = usePortalTheme('inherit', scheme)
   const [open, setOpen] = useState(false)
   const visibility = useOverlayVisibility(open)
+  const handleFocus = useSuppressedFocus()
 
   if (!child) return <></>
 
@@ -148,6 +150,7 @@ export function Tooltip(
       <TooltipPrimitive.Trigger
         closeDelay={inGroup ? undefined : closeDelay}
         delay={inGroup ? undefined : openDelay}
+        onFocus={handleFocus}
         render={child}
       />
       {disabled || (portal === false && !container) ? null : (
