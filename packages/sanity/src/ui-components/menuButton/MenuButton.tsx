@@ -19,6 +19,7 @@ import {MenuContentContext} from 'sanity/_singletons'
 import {Menu as UIMenu} from 'ui5'
 
 import {composeRefs} from '../hooks/composeRefs'
+import {eligibleMenuRows, handleMenuNavigationKeys} from '../menu/menuNavigation'
 import {type PopoverProps} from '../popover/Popover'
 import {constrainedSize, matchesReferenceWidth} from '../popover/Popover.css'
 import {toneClassName} from '../tones/tones'
@@ -47,7 +48,10 @@ export interface MenuButtonProps {
   /** Called after the menu opened. */
   onOpen?: () => void
   popover?: MenuButtonPopoverProps
-  /** No effect. */
+  /**
+   * Leave the focus where it is when the menu closes. By default it goes back to the button, when
+   * it was in the menu.
+   */
   __unstable_disableRestoreFocusOnClose?: boolean
 }
 
@@ -72,8 +76,9 @@ function isPopoverOpen(element: HTMLElement): boolean {
 }
 
 /** The rows of the menu a trigger opens, in the order the arrow keys move through them. */
-function menuItems(menu: HTMLElement): HTMLElement[] {
-  return Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'))
+function menuItems(popover: HTMLElement): HTMLElement[] {
+  const list = popover.querySelector('[role="menu"]')
+  return list ? eligibleMenuRows(list) : []
 }
 
 const MENU_ITEM = '[role="menuitem"]'
@@ -87,7 +92,15 @@ const DISABLED_ITEM = ':disabled, [aria-disabled="true"]'
  * @internal
  */
 export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElement>) {
-  const {menu, id: idProp, onClose, onOpen, popover, ref} = props
+  const {
+    __unstable_disableRestoreFocusOnClose: disableRestoreFocusOnClose,
+    menu,
+    id: idProp,
+    onClose,
+    onOpen,
+    popover,
+    ref,
+  } = props
   const button = props.button as ReactElement<Record<string, unknown>>
   const reactId = useId()
   const id = (idProp ?? reactId).replaceAll(/[^\w-]/g, '')
@@ -104,11 +117,13 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
     style?: CSSProperties
   }
 
+  const triggerElement = useRef<HTMLElement | null>(null)
   const buttonRef = useTriggerRef(button, ref)
 
   const show = (source: HTMLElement, focus: 'menu' | 'first' | 'last') => {
     const element = menuRef.current
     if (!element) return
+    triggerElement.current = source
     if (!isPopoverOpen(element)) element.showPopover({source})
     const items = menuItems(element)
     if (focus === 'first') items[0]?.focus()
@@ -153,10 +168,24 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
     }
   }
 
+  // The browser gives the focus back to the element that had it before the menu opened. A menu
+  // that leaves the focus alone drops it first, so there is nothing to give back.
+  const handleBeforeToggle = (event: SyntheticEvent<HTMLElement> & {newState?: string}) => {
+    if (event.newState !== 'closed' || !disableRestoreFocusOnClose) return
+    const active = document.activeElement
+    if (active instanceof HTMLElement && event.currentTarget.contains(active)) active.blur()
+  }
+
   const handleToggle = (event: SyntheticEvent<HTMLElement> & {newState?: string}) => {
     setExpanded(event.newState === 'open')
-    if (event.newState === 'open') onOpen?.()
-    else onClose?.()
+    if (event.newState === 'open') {
+      onOpen?.()
+      return
+    }
+    const active = document.activeElement
+    const focusLost = !active || active === document.body || event.currentTarget.contains(active)
+    if (!disableRestoreFocusOnClose && focusLost) triggerElement.current?.focus()
+    onClose?.()
   }
 
   const handleMenuClick = (event: MouseEvent<HTMLElement>) => {
@@ -188,7 +217,9 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
           popover?.matchReferenceWidth && matchesReferenceWidth,
           popover?.className,
         )}
+        onBeforeToggle={handleBeforeToggle}
         onClick={handleMenuClick}
+        onKeyDownCapture={handleMenuNavigationKeys}
         onToggle={handleToggle}
         placement={popover?.placement}
         ref={menuRef}

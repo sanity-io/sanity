@@ -2,6 +2,7 @@ import {type ComponentProps, type ElementType, type ReactNode} from 'react'
 import {MenuContentContext} from 'sanity/_singletons'
 import {Icon, type IconProps, Menu as UIMenu} from 'ui5'
 
+import {handleMenuNavigationKeys} from '../menu/menuNavigation'
 import {type PopoverProps} from '../popover/Popover'
 import {toneClassName, type CardTone} from '../tones/tones'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
@@ -47,6 +48,7 @@ export const MenuGroup = (
       <UIMenu.Content
         aria-label={text ?? ''}
         className={toneClassName('default')}
+        onKeyDownCapture={handleMenuNavigationKeys}
         placement={popover?.placement}
         portal={false}
       >
