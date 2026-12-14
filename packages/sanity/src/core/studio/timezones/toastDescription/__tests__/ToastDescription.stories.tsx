@@ -1,6 +1,5 @@
-import {Card, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import ToastDescription from '../ToastDescription'
 
@@ -20,28 +19,28 @@ type Story = StoryObj<typeof meta>
 
 export const States: Story = {
   render: () => (
-    <Card padding={4} style={{maxWidth: 420}}>
+    <Box tone="default" padding={4} maxWidth="420px">
       <VStack gap={5}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" muted size={1} weight="medium" trim>
             title and body
           </Text>
-          <Card border padding={3} radius={3}>
+          <Box tone="default" border padding={3} radius={3}>
             <ToastDescription
               title="Time zone updated"
               body="Scheduled publishing times now display in Europe/Oslo (GMT+1)."
             />
-          </Card>
+          </Box>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" muted size={1} weight="medium" trim>
             title only
           </Text>
-          <Card border padding={3} radius={3}>
+          <Box tone="default" border padding={3} radius={3}>
             <ToastDescription title="Time zone updated" />
-          </Card>
+          </Box>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

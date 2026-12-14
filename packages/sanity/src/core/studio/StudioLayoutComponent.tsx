@@ -1,6 +1,5 @@
 /* oxlint-disable @sanity/i18n/no-attribute-template-literals */
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {
   Activity,
@@ -17,7 +16,6 @@ import {
 } from 'react'
 import {MountedToolsContext, NavbarContext, RouterContext} from 'sanity/_singletons'
 import {RouteScope, useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
 import {Box, Flex} from 'ui5'
 
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
@@ -34,6 +32,7 @@ import {ToolNotFoundScreen} from './screens/ToolNotFoundScreen'
 import {useActiveToolLayoutComponent} from './studio-components-hooks/useActiveToolLayoutComponent'
 import {useNavbarComponent} from './studio-components-hooks/useNavbarComponent'
 import {StudioErrorBoundary} from './StudioErrorBoundary'
+import {searchFullscreenPortal} from './StudioLayoutComponent.css'
 import {getPageVisibilitySnapshot} from './telemetry/pageVisibility'
 import {ToolMountTimer} from './ToolMountTimer'
 import {UnclaimedProjectNudge} from './unclaimedProject/UnclaimedProjectNudge'
@@ -43,17 +42,6 @@ import {useWorkspace} from './workspace'
 const DetectViteDevServerStopped = lazy(() => import('./ViteDevServerStopped'))
 
 const detectViteDevServerStopped = import.meta.hot && process.env.NODE_ENV === 'development'
-
-const SearchFullscreenPortalCard = styled(Card)`
-  height: 100%;
-  left: 0;
-  overflow: hidden;
-  overflow: clip;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 200;
-`
 
 // Module-level one-shot guard so the event fires once per page load, not
 // per-mount (StrictMode double-mounts in dev; re-mounting Studio shouldn't
@@ -235,7 +223,11 @@ export function StudioLayoutComponent() {
           <ToolNotFoundScreen toolName={activeToolName} />
         )}
         {searchFullscreenOpen && (
-          <SearchFullscreenPortalCard ref={setSearchFullscreenPortalEl} overflow="auto" />
+          <Box
+            tone="default"
+            className={searchFullscreenPortal}
+            ref={setSearchFullscreenPortalEl}
+          />
         )}
         {reactActivityModeEnabled ? (
           <StudioErrorBoundary>
@@ -244,7 +236,13 @@ export function StudioLayoutComponent() {
                 <DetectViteDevServerStopped />
               </Suspense>
             )}
-            <Card flex={1} hidden={searchFullscreenOpen}>
+            <Box
+              tone="default"
+              flexBasis="0%"
+              flexGrow={1}
+              flexShrink={1}
+              display={searchFullscreenOpen ? 'none' : 'block'}
+            >
               {mountedTools.map(({tool, router: toolRouter}) => (
                 // Each tool keeps the root router context it last rendered with while active, so
                 // a hidden tool holds on to its own URL state instead of picking up the active
@@ -267,7 +265,7 @@ export function StudioLayoutComponent() {
                   </RouterContext.Provider>
                 </Activity>
               ))}
-            </Card>
+            </Box>
           </StudioErrorBoundary>
         ) : (
           // By using the tool name as the key on the error boundary, we force it to re-render
@@ -282,7 +280,13 @@ export function StudioLayoutComponent() {
                 <DetectViteDevServerStopped />
               </Suspense>
             )}
-            <Card flex={1} hidden={searchFullscreenOpen}>
+            <Box
+              tone="default"
+              flexBasis="0%"
+              flexGrow={1}
+              flexShrink={1}
+              display={searchFullscreenOpen ? 'none' : 'block'}
+            >
               {activeTool && (
                 <RenderTool
                   tool={activeTool}
@@ -290,7 +294,7 @@ export function StudioLayoutComponent() {
                   toolMountT0Ref={toolMountT0Ref}
                 />
               )}
-            </Card>
+            </Box>
           </StudioErrorBoundary>
         )}
       </Flex>

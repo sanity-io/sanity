@@ -1,5 +1,4 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Inline} from '@sanity/ui'
 import {Text, Flex} from 'ui5'
 
 interface Props {
@@ -11,14 +10,14 @@ const ToastDescription = (props: Props) => {
   const {body, title} = props
   return (
     <Flex paddingY={1} gap={3} flexDirection="column">
-      <Inline gap={2}>
+      <Flex gap={2} flexWrap="wrap" alignItems="center">
         <CalendarIcon />
         {title && (
           <Text size={2} weight="semibold" as="div" trim={true}>
             {title}
           </Text>
         )}
-      </Inline>
+      </Flex>
       {body && (
         <Text size={1} as="div" trim={true}>
           {body}

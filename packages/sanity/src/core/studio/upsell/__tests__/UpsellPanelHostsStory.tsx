@@ -1,5 +1,4 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {Card, Text} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ObservablePromise} from 'react-rx'
 import {
@@ -12,7 +11,7 @@ import {
   type SingleDocReleaseUpsellContextValue,
   TasksUpsellContext,
 } from 'sanity/_singletons'
-import {Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {DocumentLimitsUpsellPanel} from '../../../limits/context/documents/DocumentLimitsUpsellPanel'
 import {type ReleasesUpsellContextValue} from '../../../releases/contexts/upsell/types'
@@ -151,10 +150,10 @@ const OVERVIEW_FRAME = {height: 520}
  */
 export function UpsellPanelHostsStory() {
   return (
-    <Card padding={4}>
+    <Box tone="default" padding={4}>
       <VStack gap={5}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" muted size={1} weight="medium" trim>
             tasks sidebar
           </Text>
           <TasksUpsellContext.Provider value={TASKS}>
@@ -164,7 +163,7 @@ export function UpsellPanelHostsStory() {
           </TasksUpsellContext.Provider>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" muted size={1} weight="medium" trim>
             document limit reached
           </Text>
           <DocumentLimitUpsellContext.Provider value={DOCUMENT_LIMIT}>
@@ -174,7 +173,7 @@ export function UpsellPanelHostsStory() {
           </DocumentLimitUpsellContext.Provider>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" muted size={1} weight="medium" trim>
             releases overview, releases view
           </Text>
           <ReleasesUpsellContext.Provider value={RELEASES}>
@@ -184,7 +183,7 @@ export function UpsellPanelHostsStory() {
           </ReleasesUpsellContext.Provider>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text as="div" muted size={1} weight="medium" trim>
             releases overview, scheduled drafts view
           </Text>
           <SingleDocReleaseEnabledContext.Provider value={SCHEDULED_DRAFTS_ENABLED}>
@@ -196,6 +195,6 @@ export function UpsellPanelHostsStory() {
           </SingleDocReleaseEnabledContext.Provider>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }

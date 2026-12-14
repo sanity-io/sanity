@@ -1,10 +1,10 @@
 import {ClockIcon} from '@sanity/icons/Clock'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Badge, Card} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
-import {Text, Flex} from 'ui5'
+import {Badge, Box, Flex, Text} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {badgeToneProps, toneProps} from '../../../ui-components/tones/tones'
 import {isDev} from '../../environment'
 import {useConditionalToast} from '../../hooks/useConditionalToast'
 import {useDateTimeFormat} from '../../hooks/useDateTimeFormat'
@@ -16,6 +16,7 @@ import {
 } from '../../store/auth/legacy/unclaimedProjectStorage'
 import {interpolateTemplate} from '../../util/interpolateTemplate'
 import {useWorkspace} from '../workspace'
+import {countdown} from './UnclaimedProjectNudge.css'
 import {useUnclaimedProjectContext} from './UnclaimedProjectProvider'
 import {ROBOT_PROVIDER, type UnclaimedProjectState} from './useUnclaimedProject'
 import {useUnclaimedProjectClock} from './useUnclaimedProjectClock'
@@ -160,9 +161,9 @@ function UnclaimedProjectNudgeInner({
   if (!claimable) return null
 
   return (
-    <Card
+    <Box
       data-testid="unclaimed-project-banner"
-      tone={critical ? 'critical' : 'caution'}
+      {...toneProps(critical ? 'critical' : 'caution')}
       padding={3}
       borderBottom
     >
@@ -209,7 +210,7 @@ function UnclaimedProjectNudgeInner({
           </Text>
         ) : null}
       </Flex>
-    </Card>
+    </Box>
   )
 }
 
@@ -231,20 +232,11 @@ export function UnclaimedProjectCountdown({
   return (
     <Badge
       aria-hidden="true"
+      className={countdown}
       data-testid="unclaimed-project-countdown"
-      fontSize={1}
-      padding={2}
-      radius={2}
-      tone={critical ? 'critical' : 'caution'}
-      style={{
-        fontVariantNumeric: 'tabular-nums',
-        letterSpacing: '0.08em',
-        minWidth: '7.5ch',
-        textAlign: 'center',
-      }}
-    >
-      {formatCountdown(expiresAt, now)}
-    </Badge>
+      {...badgeToneProps(critical ? 'critical' : 'caution')}
+      text={formatCountdown(expiresAt, now)}
+    />
   )
 }
 

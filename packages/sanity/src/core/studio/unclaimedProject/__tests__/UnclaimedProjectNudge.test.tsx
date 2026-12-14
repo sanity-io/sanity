@@ -4,7 +4,6 @@ import {type ReactNode, useState} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {writeUnclaimedProjectSnoozedAt} from '../../../store/auth/legacy/unclaimedProjectStorage'
-import {V4ThemeBridge} from '../../transitional/V4ThemeBridge'
 import {
   formatCountdown,
   UnclaimedProjectCountdown,
@@ -72,9 +71,7 @@ const COPY = {
 }
 
 const wrapper = ({children}: {children: ReactNode}) => (
-  <V4ThemeBridge scheme="light">
-    <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
-  </V4ThemeBridge>
+  <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
 )
 
 function renderNudge(
@@ -175,7 +172,7 @@ describe('UnclaimedProjectNudge', () => {
 
     const banner = screen.getByTestId('unclaimed-project-banner')
     expect(banner).toHaveTextContent('Claim this project before .')
-    expect(banner).toHaveAttribute('data-tone', 'caution')
+    expect(banner).toHaveClass('sui-tone-caution')
     const claimLink = screen.getByRole('link', {name: 'Claim project'})
     expect(claimLink).toHaveAttribute('href', claimUrl)
     expect(claimLink).toHaveAttribute('target', '_blank')
@@ -201,7 +198,7 @@ describe('UnclaimedProjectNudge', () => {
 
     const banner = screen.getByTestId('unclaimed-project-banner')
     expect(banner).toHaveTextContent('Claim this project now.')
-    expect(banner).toHaveAttribute('data-tone', 'critical')
+    expect(banner).toHaveClass('sui-tone-critical')
     expect(latestToast()).toMatchObject({enabled: true, status: 'error'})
   })
 

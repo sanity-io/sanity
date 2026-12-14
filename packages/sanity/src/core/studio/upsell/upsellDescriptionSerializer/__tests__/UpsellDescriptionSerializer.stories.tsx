@@ -5,8 +5,8 @@ import {
   type PortableTextSpan,
   type PortableTextTextBlock,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
+import {Box} from 'ui5'
 
 import {UpsellDescriptionSerializer} from '../UpsellDescriptionSerializer'
 
@@ -111,9 +111,9 @@ const meta = {
     interpolation: INTERPOLATION,
   },
   render: (args) => (
-    <Card padding={4} style={{maxWidth: 560}}>
+    <Box tone="default" padding={4} maxWidth="560px">
       <UpsellDescriptionSerializer {...args} />
-    </Card>
+    </Box>
   ),
 } satisfies Meta<typeof UpsellDescriptionSerializer>
 
