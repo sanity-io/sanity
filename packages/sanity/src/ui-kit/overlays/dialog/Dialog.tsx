@@ -10,6 +10,7 @@ import {
   useEffectEvent,
   useMemo,
   useRef,
+  useState,
 } from 'react'
 import {KitDialogContext} from 'sanity/_singletons'
 
@@ -172,11 +173,12 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
   const {isTopLayer, zIndex} = useLayer()
 
   const rootRef = useRef<HTMLDivElement | null>(null)
+  const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const cardRef = useRef<HTMLDivElement | null>(null)
   const contentRef = useRef<HTMLDivElement | null>(null)
   // The elements mount a render after the dialog does (Base UI portals in an effect), so a handle
   // that reads `rootRef.current` once would see `null`
-  const setRoot = useMemo(() => mergeRefs(rootRef, ref), [ref])
+  const setRoot = useMemo(() => mergeRefs(rootRef, setRootElement, ref), [ref])
   const setContent = useMemo(
     () => mergeRefs(contentRef, forwardedContentRef),
     [forwardedContentRef],
@@ -195,6 +197,15 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
     if (card && containsOrEquals(card, target)) return
     if (isTargetWithinScope(boundaryElement, portalElement, target)) onClickOutside()
   })
+
+  // Focus the first descendant as soon as the dialog is mounted, as `@sanity/ui` does. Base UI
+  // moves the focus itself on a later frame, which takes it from a field the user has already
+  // focused (see `initialFocus` below).
+  useEffect(() => {
+    if (!autoFocus || !rootElement) return
+    suppressTooltipsOnFocusFor()
+    focusFirstDescendant(rootElement)
+  }, [autoFocus, rootElement])
 
   // The focus the dialog moves back on close is the user's: it may open the opener's tooltip
   useEffect(() => () => suppressTooltipsOnFocusFor(0), [])
@@ -283,6 +294,14 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
             initialFocus={
               autoFocus
                 ? () => {
+                    const active = document.activeElement
+                    if (
+                      active instanceof HTMLElement &&
+                      active !== rootRef.current &&
+                      rootRef.current?.contains(active)
+                    ) {
+                      return active
+                    }
                     suppressTooltipsOnFocusFor()
                     return true
                   }

@@ -132,7 +132,20 @@ describe('Button', () => {
     rerender(<Button text="A" level="primary" pressed />)
     expect(screen.getByRole('button')).toHaveAttribute('data-mode', 'default')
     expect(screen.getByRole('button')).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('styles `selected` only: `pressed` and `aria-pressed` are not a look, as in v4', () => {
+    const {rerender} = render(<Button text="A" selected />)
     expect(screen.getByRole('button')).toHaveAttribute('data-selected', '')
+
+    rerender(<Button text="A" pressed />)
+    expect(screen.getByRole('button')).not.toHaveAttribute('data-selected')
+
+    rerender(<Button text="A" aria-pressed />)
+    expect(screen.getByRole('button')).not.toHaveAttribute('data-selected')
+
+    rerender(<Button text="A" pressed selected={false} />)
+    expect(screen.getByRole('button')).not.toHaveAttribute('data-selected')
   })
 
   test('merges className and style and forwards ref and arbitrary props', () => {
