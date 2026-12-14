@@ -77,7 +77,7 @@ The kit's authors fill this table in phase A, one row per v4 or ui5 export a cal
 ### Kit-wide notes for the interactive components
 
 - Every component takes `xstyle`, `className` and `style`, merged with `sx()`. `className` and `style` go to the same element v4 put them on. `xstyle` is applied last.
-- The responsive array props (`padding`, `fontSize`, `gap`, `radius`) are in `interactive/responsive.ts`: each step is a dynamic StyleX style, with the breakpoints of the theme's `media`.
+- The responsive props (`padding`, `fontSize`, `gap`, `radius`, the popup `width`) go through the same static-first channels as the primitives (`primitives/layout.styles.ts`, adapted in `interactive/responsive.ts`): a step of the theme's scales, which is every default, is a static class, and only a responsive array writes inline custom properties. The tone colours (`bleed*`, `surfaceTone`) are generated tables in `primitives/tones.styles.ts`, so no interactive component sets a custom property for its defaults.
 - Popups (`Popover`, `Tooltip`, `Dialog`, `Menu`, `Select`, `Autocomplete`, toasts) are UI SDK popups in the browser's top layer, rendered in place. There is no portal and no z-index to manage, and in jsdom the elements stay in the DOM, so query them with `{hidden: true}`.
 - The UI SDK parts take `className` and `style` as functions of their state, so StyleX conditions that would need a `data-*` attribute selector are plain conditions in `stateStyles()`.
 
