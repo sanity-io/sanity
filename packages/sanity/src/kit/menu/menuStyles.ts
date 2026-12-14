@@ -30,9 +30,8 @@ export const menuStyles = stylex.create({
   item: {
     alignItems: 'center',
     appearance: 'none',
-    borderColor: 'transparent',
-    borderStyle: 'solid',
-    borderWidth: primitives['--sanity-size-border-width'],
+    // v4's row has no border: it is `padding` and the trimmed text, nothing else
+    borderWidth: 0,
     boxSizing: 'border-box',
     cursor: 'default',
     display: 'flex',
@@ -63,9 +62,6 @@ export const menuStyles = stylex.create({
   text: {
     flex: 1,
     minWidth: 0,
-    overflow: 'hidden',
-    textOverflow: 'ellipsis',
-    whiteSpace: 'nowrap',
   },
   hotkeys: {
     alignItems: 'center',

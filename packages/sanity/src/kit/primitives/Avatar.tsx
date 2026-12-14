@@ -58,18 +58,12 @@ const counterSizes = stylex.create({
   },
 })
 
-const overlap = stylex.create({
-  s0: {gridAutoColumns: `calc(${primitives['--sanity-size-avatar-0']} * 0.75)`},
-  s1: {gridAutoColumns: `calc(${primitives['--sanity-size-avatar-1']} * 0.75)`},
-  s2: {gridAutoColumns: `calc(${primitives['--sanity-size-avatar-2']} * 0.75)`},
-  s3: {gridAutoColumns: `calc(${primitives['--sanity-size-avatar-3']} * 0.75)`},
-})
-
-const stackPadding = stylex.create({
-  s0: {paddingRight: `calc(${primitives['--sanity-size-avatar-0']} * 0.25)`},
-  s1: {paddingRight: `calc(${primitives['--sanity-size-avatar-1']} * 0.25)`},
-  s2: {paddingRight: `calc(${primitives['--sanity-size-avatar-2']} * 0.25)`},
-  s3: {paddingRight: `calc(${primitives['--sanity-size-avatar-3']} * 0.25)`},
+// v4 pulls each avatar of a stack back over the one before it by a distance that grows with the size
+const distance = stylex.create({
+  s0: {marginLeft: -4},
+  s1: {marginLeft: -4},
+  s2: {marginLeft: -8},
+  s3: {marginLeft: -12},
 })
 
 const styles = stylex.create({
@@ -146,7 +140,8 @@ const styles = stylex.create({
     backgroundColor: 'var(--card-muted-bg-color)',
     boxShadow: 'inset 0 0 0 1px var(--card-border-color)',
   },
-  stack: {display: 'grid', gridAutoFlow: 'column', width: 'max-content'},
+  stack: {display: 'flex'},
+  box: {display: 'flex'},
 })
 
 const asAvatarSize = (value: string | number | boolean): string =>
@@ -174,6 +169,18 @@ function sizeStyles(size: Responsive<number>, into: StyleXArg[]): void {
     initialsSize[`s${index}` as keyof typeof initialsSize],
   )
 }
+
+const DISTANCE_PX = [-4, -4, -8, -12]
+
+const DISTANCE_CHANNEL = {
+  styles: Object.fromEntries(
+    [0, 1, 2, 3].map((n) => [String(n), distance[`s${n}` as keyof typeof distance]]),
+  ),
+  dyn: channels.marginLeft.dyn,
+}
+
+const asDistance = (value: string | number | boolean): string =>
+  `${DISTANCE_PX[Math.min(3, Math.max(0, Math.round(Number(value))))] ?? 0}px`
 
 const COUNTER_CHANNELS = {
   minWidth: {
@@ -306,7 +313,7 @@ export function AvatarCounter(
   all.push(xstyle)
   return (
     <div data-ui="AvatarCounter" {...rest} {...sx(all, className, style)}>
-      <Label size={counterLabelSize(size)} weight="medium">
+      <Label as="span" size={counterLabelSize(size)} weight="medium">
         {count}
       </Label>
     </div>
@@ -321,26 +328,45 @@ export interface AvatarStackProps extends KitOwnProps {
   tone?: never
 }
 
-/** Avatars that overlap in a row. */
+/**
+ * Avatars that overlap in a row, as v4 lays them out: a counter first for the children that don't
+ * fit, then the last `maxLength - 1` of the children, each in a box that is pulled back over the one
+ * before it.
+ */
 export function AvatarStack(
   props: AvatarStackProps &
     Omit<React.HTMLProps<HTMLDivElement>, 'as' | 'ref' | 'size' | 'children'>,
 ) {
   const {children, maxLength = 4, size = 1, xstyle, className, style, ...rest} = props
   const items = Children.toArray(children).filter(isValidElement)
-  const index = firstSize(size)
-  const visible = items.length > maxLength ? items.slice(0, Math.max(0, maxLength - 1)) : items
-  const hidden = items.length - visible.length
-  const all: StyleXArg[] = [
-    styles.stack,
-    overlap[`s${index}` as keyof typeof overlap],
-    stackPadding[`s${index}` as keyof typeof stackPadding],
-    xstyle,
-  ]
+  const extra = items.length - (Math.max(maxLength, 0) - 1)
+  const visible = extra > 1 ? items.slice(extra) : items
+  const pulled: StyleXArg[] = []
+  addChannel(pulled, DISTANCE_CHANNEL, size, asDistance)
+  const boxes: ReactNode[] = []
+  if (items.length === 0) {
+    boxes.push(
+      <div key="counter" {...sx(styles.box)}>
+        <AvatarCounter count={0} size={size} />
+      </div>,
+    )
+  } else if (extra > 1) {
+    boxes.push(
+      <div key="counter" {...sx(styles.box)}>
+        <AvatarCounter count={extra} size={size} />
+      </div>,
+    )
+  }
+  visible.forEach((item, index) => {
+    boxes.push(
+      <div key={String(index)} {...sx([styles.box, boxes.length > 0 && pulled])}>
+        {cloneElement(item as ReactElement<{size?: unknown}>, {size})}
+      </div>,
+    )
+  })
   return (
-    <div data-ui="AvatarStack" {...rest} {...sx(all, className, style)}>
-      {visible.map((item) => cloneElement(item as ReactElement<{size?: unknown}>, {size}))}
-      {hidden > 0 ? <AvatarCounter key="counter" count={hidden} size={size} /> : null}
+    <div data-ui="AvatarStack" {...rest} {...sx([styles.stack, xstyle], className, style)}>
+      {boxes}
     </div>
   )
 }

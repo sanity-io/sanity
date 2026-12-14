@@ -5,7 +5,6 @@ import {Box, Button} from '../../../../../../../../../kit'
 import {useSearchState} from '../../../../contexts/search/useSearchState'
 import {type FilterMenuItemFilter} from '../../../../types'
 import {getFilterKey} from '../../../../utils/filterUtils'
-import {hoveredBleedStyle} from '../../../common/hoveredStyles'
 import {type MarginProps, type PaddingProps} from '../../../common/spacingProps'
 import {FilterDetails} from '../../common/FilterDetails'
 import {FilterTooltip} from './FilterTooltip'
@@ -64,7 +63,7 @@ export const MenuItemFilter = memo(function MenuItemFilter({
             tabIndex={-1}
             tone={item?.tone}
             width="fill"
-            xstyle={[styles.button, hoveredBleedStyle(item?.tone)]}
+            xstyle={styles.button}
           >
             <Box padding={3}>
               <FilterDetails filter={item.filter} />

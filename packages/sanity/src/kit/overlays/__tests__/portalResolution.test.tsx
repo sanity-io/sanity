@@ -4,6 +4,7 @@ import {afterEach, describe, expect, it} from 'vitest'
 
 import {Dialog, Popover, Portal, PortalProvider, Tooltip} from '..'
 import {Menu, MenuButton, MenuItem} from '../../menu'
+import {KitRoot} from '../../primitives/KitRoot'
 import {resolvePortalElement} from '../Portal'
 
 const hosts: HTMLElement[] = []
@@ -70,6 +71,33 @@ describe('portal targets', () => {
     )
     expect(document.body).toContainElement(screen.getByText('No provider'))
     expect(fallback).not.toContainElement(screen.getByText('No provider'))
+  })
+
+  it('a Portal in the body carries the root theme of the studio, and one in a provided element does not need to', () => {
+    const provided = host('provided')
+
+    render(
+      <KitRoot scheme="dark">
+        <PortalProvider element={provided}>
+          <Portal>
+            <p>In the provider</p>
+          </Portal>
+        </PortalProvider>
+        <PortalProvider>
+          <Portal>
+            <p>In the body</p>
+          </Portal>
+        </PortalProvider>
+      </KitRoot>,
+    )
+    expect(provided).toContainElement(screen.getByText('In the provider'))
+    expect(provided.querySelector('[data-ui="KitRoot"]')).toBeNull()
+
+    const root = screen.getByText('In the body').closest('[data-ui="KitRoot"]')
+    expect(root).not.toBeNull()
+    expect(root?.parentElement).toBe(document.body)
+    expect(root).toHaveAttribute('data-scheme', 'dark')
+    expect(root?.hasAttribute('style')).toBe(false)
   })
 
   it('a popup with portal falls back to the default element, and stays in place without a provider', () => {

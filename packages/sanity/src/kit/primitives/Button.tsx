@@ -11,7 +11,9 @@ import {
   type ReactElement,
   type ReactNode,
   type SVGProps,
+  use,
 } from 'react'
+import {KitCardToneContext} from 'sanity/_singletons'
 
 import {sx} from '../sx'
 import {Icon} from './Icon'
@@ -256,7 +258,12 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
   } & Record<string, unknown>
 
   const mode = modeProp ?? (level ? LEVELS[level] : 'default')
-  const key = buttonStyleKey(mode, tone) as keyof typeof buttonRest
+  // As in v4, a bleed or ghost button of the default tone takes the tone of the card it sits on: the
+  // text of a caution banner's buttons is the banner's, not the default surface's. A solid button
+  // keeps the colours of its tone.
+  const cardTone = use(KitCardToneContext)
+  const effectiveTone = tone === 'default' && mode !== 'default' ? cardTone : tone
+  const key = buttonStyleKey(mode, effectiveTone) as keyof typeof buttonRest
   const isDisabled = Boolean(disabled || loading)
   const size = clampIconSize(firstSize(fontSize))
 

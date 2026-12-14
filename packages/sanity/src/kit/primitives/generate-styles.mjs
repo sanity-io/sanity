@@ -382,10 +382,16 @@ const buttonVars = (mode, tone, state) => {
   ]
 }
 
-const conditional = (vars, states) =>
+// A virtual list marks the row the keyboard is on with `data-hovered`, as `:hover` marks the one
+// under the pointer, so both show the hovered colours (v4 buttons and cards do the same)
+const HOVERED = `':is([data-hovered])'`
+
+// A bleed button has no background of its own at rest: it takes the one of the card it sits on, so
+// it is no white chip on a tinted card or banner. `null` leaves `--card-bg-color` to the card.
+const conditional = (vars, states, {bleed = false} = {}) =>
   vars.map(([prop], i) => [
     prop,
-    `{default: ${states.default[i][1]}, ':hover': ${states.hovered[i][1]}, ':active': ${states.pressed[i][1]}}`,
+    `{default: ${bleed && prop === '--card-bg-color' ? 'null' : states.default[i][1]}, ':hover': ${states.hovered[i][1]}, ':active': ${states.pressed[i][1]}, ${HOVERED}: ${states.hovered[i][1]}}`,
   ])
 
 const tonesParts = []
@@ -439,11 +445,11 @@ ${STATE_TONES.map((tone) =>
     ['--item-muted-fg-color', bleedToken(tone, 'enabled', 'muted-fg')],
     [
       'backgroundColor',
-      `{default: ${bleedToken(tone, 'enabled', 'bg')}, ':hover': ${bleedToken(tone, 'hovered', 'bg')}, ':active': ${bleedToken(tone, 'pressed', 'bg')}}`,
+      `{default: 'transparent', ':hover': ${bleedToken(tone, 'hovered', 'bg')}, ':active': ${bleedToken(tone, 'pressed', 'bg')}, ${HOVERED}: ${bleedToken(tone, 'hovered', 'bg')}}`,
     ],
     [
       'color',
-      `{default: ${bleedToken(tone, 'enabled', 'fg')}, ':hover': ${bleedToken(tone, 'hovered', 'fg')}, ':active': ${bleedToken(tone, 'pressed', 'fg')}, ':disabled': ${bleedToken(tone, 'disabled', 'fg')}}`,
+      `{default: ${bleedToken(tone, 'enabled', 'fg')}, ':hover': ${bleedToken(tone, 'hovered', 'fg')}, ':active': ${bleedToken(tone, 'pressed', 'fg')}, ${HOVERED}: ${bleedToken(tone, 'hovered', 'fg')}, ':disabled': ${bleedToken(tone, 'disabled', 'fg')}}`,
     ],
   ]),
 ).join('\n')}
@@ -475,7 +481,7 @@ ${STATE_TONES.map((tone) =>
   block(tone, [
     [
       'color',
-      `{default: ${bleedToken(tone, 'enabled', 'muted-fg')}, ':hover': ${bleedToken(tone, 'hovered', 'muted-fg')}, ':active': ${bleedToken(tone, 'pressed', 'muted-fg')}}`,
+      `{default: ${bleedToken(tone, 'enabled', 'muted-fg')}, ':hover': ${bleedToken(tone, 'hovered', 'muted-fg')}, ':active': ${bleedToken(tone, 'pressed', 'muted-fg')}, ${HOVERED}: ${bleedToken(tone, 'hovered', 'muted-fg')}}`,
     ],
   ]),
 ).join('\n')}
@@ -503,7 +509,11 @@ ${buttonCombos
     )
     return block(
       buttonKey(mode, tone),
-      conditional(per.enabled, {default: per.enabled, hovered: per.hovered, pressed: per.pressed}),
+      conditional(
+        per.enabled,
+        {default: per.enabled, hovered: per.hovered, pressed: per.pressed},
+        {bleed: mode === 'bleed'},
+      ),
     )
   })
   .join('\n')}
@@ -529,7 +539,14 @@ ${buttonCombos
 
 tonesParts.push(`export const buttonDisabled = stylex.create({
 ${buttonCombos
-  .map(([mode, tone]) => block(buttonKey(mode, tone), buttonVars(mode, tone, 'disabled')))
+  .map(([mode, tone]) =>
+    block(
+      buttonKey(mode, tone),
+      buttonVars(mode, tone, 'disabled').map(([prop, value]) =>
+        mode === 'bleed' && prop === '--card-bg-color' ? [prop, 'null'] : [prop, value],
+      ),
+    ),
+  )
   .join('\n')}
 })`)
 
@@ -545,15 +562,26 @@ ${BADGE_TONES.map((tone) =>
 ).join('\n')}
 })`)
 
+// `tone` on text and icons re-scopes the surface tokens as `ui5` does: toned text is the tone's
+// foreground, muted toned text its muted foreground, and icons below it inherit the same colours.
+const TEXT_TONES = ['neutral', 'positive', 'suggest', 'caution', 'critical', 'primary']
+const textToneSurface = (tone) => (tone === 'neutral' ? 'default' : tone)
+
 tonesParts.push(`export const textTone = stylex.create({
-${['neutral', 'positive', 'suggest', 'caution', 'critical', 'primary']
-  .map((tone) =>
-    block(tone, [
-      ['color', sem(`color-surface-${tone === 'neutral' ? 'default' : tone}-icon`)],
-      ['--card-icon-color', sem(`color-surface-${tone === 'neutral' ? 'default' : tone}-icon`)],
-    ]),
-  )
-  .join('\n')}
+${TEXT_TONES.map((tone) =>
+  block(tone, [
+    ['color', sem(`color-surface-${textToneSurface(tone)}-fg`)],
+    ['--card-fg-color', sem(`color-surface-${textToneSurface(tone)}-fg`)],
+    ['--card-muted-fg-color', sem(`color-surface-${textToneSurface(tone)}-muted-fg`)],
+    ['--card-icon-color', sem(`color-surface-${textToneSurface(tone)}-fg`)],
+  ]),
+).join('\n')}
+})`)
+
+tonesParts.push(`export const textToneMuted = stylex.create({
+${TEXT_TONES.map((tone) =>
+  block(tone, [['color', sem(`color-surface-${textToneSurface(tone)}-muted-fg`)]]),
+).join('\n')}
 })`)
 
 tonesParts.push(`export const avatarHue = stylex.create({

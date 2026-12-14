@@ -62,7 +62,7 @@ export function ArchivedReleaseBanner({release}: {release: ReleaseDocument}) {
             {state === 'archived' ? tRelease('archive-info.title') : tRelease('publish-info.title')}
           </Text>
           {retentionDays && (
-            <Text size={1} as="div" trim={true}>
+            <Text size={1} tone="suggest" as="div" trim={true}>
               <Translate
                 t={tRelease}
                 i18nKey="archive-info.description"

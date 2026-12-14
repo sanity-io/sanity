@@ -12,7 +12,12 @@ import {
 import {KitTabSelectionContext} from 'sanity/_singletons'
 
 import {renderIcon, stateStyles} from '../interactive/helpers'
-import {fontSizeStyles, paddingStyles, type Responsive} from '../interactive/responsive'
+import {
+  fieldIconStyles,
+  fontSizeStyles,
+  paddingStyles,
+  type Responsive,
+} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {
   bleedDisabledStyle,
@@ -21,6 +26,7 @@ import {
   bleedSelectedStyle,
   type SelectableTone,
 } from '../interactive/tone'
+import {Text} from '../primitives/Text'
 import {sx} from '../sx'
 
 const styles = stylex.create({
@@ -28,20 +34,19 @@ const styles = stylex.create({
   tab: {
     alignItems: 'center',
     appearance: 'none',
-    borderColor: 'transparent',
     borderRadius: primitives['--sanity-radius-3'],
-    borderStyle: 'solid',
-    borderWidth: primitives['--sanity-size-border-width'],
+    borderWidth: 0,
     boxSizing: 'border-box',
     cursor: 'default',
     display: 'inline-flex',
     fontFamily: primitives['--sanity-font-family-sans'],
     fontWeight: primitives['--sanity-font-text-weight-medium'],
-    gap: primitives['--sanity-space-2'],
+    gap: primitives['--sanity-space-3'],
     margin: 0,
     textAlign: 'center',
   },
   disabled: {cursor: 'not-allowed'},
+  label: {color: 'inherit'},
   icon: {
     alignItems: 'center',
     color: 'var(--item-icon-color, currentcolor)',
@@ -93,7 +98,7 @@ export function Tab(props: TabProps) {
     label,
     muted,
     onClick,
-    padding = 3,
+    padding = 2,
     selected,
     style,
     tone = 'default',
@@ -133,10 +138,18 @@ export function Tab(props: TabProps) {
       onClick={disabled ? undefined : onClick}
       value={id}
     >
-      {icon ? <span {...sx(styles.icon)}>{renderIcon(icon)}</span> : null}
-      {label}
+      {icon ? (
+        <span {...sx([styles.icon, fieldIconStyles(fontSize)])}>{renderIcon(icon)}</span>
+      ) : null}
+      {label === undefined || label === null ? null : (
+        <Text size={fontSize} weight="medium" xstyle={styles.label}>
+          {label}
+        </Text>
+      )}
       {children}
-      {iconRight ? <span {...sx(styles.icon)}>{renderIcon(iconRight)}</span> : null}
+      {iconRight ? (
+        <span {...sx([styles.icon, fieldIconStyles(fontSize)])}>{renderIcon(iconRight)}</span>
+      ) : null}
     </TabsTab>
   )
 

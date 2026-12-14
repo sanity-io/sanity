@@ -98,10 +98,14 @@ export const fieldStyles = stylex.create({
     borderWidth: 0,
     color: semantic['--sanity-color-surface-default-icon'],
     cursor: 'default',
+    alignSelf: 'center',
+    boxSizing: 'border-box',
     display: 'flex',
     flexShrink: 0,
     font: 'inherit',
-    padding: primitives['--sanity-space-1'],
+    // A margin the button's height cannot outgrow keeps it out of the field's height, and
+    // `align-self` still centres it
+    marginBlock: -1000,
   },
   affix: {
     alignItems: 'center',

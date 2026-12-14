@@ -123,3 +123,49 @@ export const fieldSpace = stylex.create({
     paddingTop: `calc(${primitives['--sanity-space-9']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
   },
 })
+
+// The clear button of a text field as v4 sizes it: a bleed button with the field's font size, whose
+// padding and distance from the field's edge both follow the field's padding. It hangs into the
+// padding of the field, so it never sets the height of the field.
+export const fieldClear = stylex.create({
+  s0: {
+    marginRight: `calc(${primitives['--sanity-space-0']} - ${primitives['--sanity-space-0']})`,
+    padding: primitives['--sanity-space-0'],
+  },
+  s1: {
+    marginRight: `calc(${primitives['--sanity-space-1']} - ${primitives['--sanity-space-1']})`,
+    padding: primitives['--sanity-space-0'],
+  },
+  s2: {
+    marginRight: `calc(${primitives['--sanity-space-1']} - ${primitives['--sanity-space-2']})`,
+    padding: primitives['--sanity-space-1'],
+  },
+  s3: {
+    marginRight: `calc(${primitives['--sanity-space-1']} - ${primitives['--sanity-space-3']})`,
+    padding: primitives['--sanity-space-2'],
+  },
+  s4: {
+    marginRight: `calc(${primitives['--sanity-space-2']} - ${primitives['--sanity-space-4']})`,
+    padding: primitives['--sanity-space-3'],
+  },
+  s5: {
+    marginRight: `calc(${primitives['--sanity-space-3']} - ${primitives['--sanity-space-5']})`,
+    padding: primitives['--sanity-space-4'],
+  },
+  s6: {
+    marginRight: `calc(${primitives['--sanity-space-4']} - ${primitives['--sanity-space-6']})`,
+    padding: primitives['--sanity-space-5'],
+  },
+  s7: {
+    marginRight: `calc(${primitives['--sanity-space-5']} - ${primitives['--sanity-space-7']})`,
+    padding: primitives['--sanity-space-6'],
+  },
+  s8: {
+    marginRight: `calc(${primitives['--sanity-space-6']} - ${primitives['--sanity-space-8']})`,
+    padding: primitives['--sanity-space-7'],
+  },
+  s9: {
+    marginRight: `calc(${primitives['--sanity-space-7']} - ${primitives['--sanity-space-9']})`,
+    padding: primitives['--sanity-space-8'],
+  },
+})

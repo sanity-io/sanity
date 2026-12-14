@@ -6,7 +6,6 @@ import FocusLock from 'react-focus-lock'
 import {Box, Card, Portal} from '../../../../../kit'
 import {supportsTouch} from '../../../../util/supportsTouch'
 import {useColorSchemeValue} from '../../../colorScheme'
-import {PortalRoot} from './components/common/PortalRoot'
 import {Filters} from './components/filters/Filters'
 import {RecentSearches} from './components/recentSearches/RecentSearches'
 import {SearchHeader} from './components/SearchHeader'
@@ -59,35 +58,33 @@ export default function SearchDialogContent({
 
   return (
     <Portal>
-      <PortalRoot>
-        <FocusLock autoFocus={!supportsTouch} returnFocus>
-          <Box xstyle={styles.searchDialogBox}>
-            <Card
-              display="flex"
-              height="fill"
-              scheme={scheme}
-              tone="default"
-              xstyle={styles.innerCard}
-            >
-              <SearchHeader onClose={onClose} ref={setInputElement} />
-              {filtersVisible && (
-                <Card borderTop flex="none">
-                  <Filters />
-                </Card>
-              )}
-              {hasValidTerms ? (
-                <SearchResults
-                  inputElement={inputElement}
-                  previewPerspective={previewPerspective}
-                  previewVariant={previewVariant}
-                />
-              ) : (
-                <RecentSearches inputElement={inputElement} />
-              )}
-            </Card>
-          </Box>
-        </FocusLock>
-      </PortalRoot>
+      <FocusLock autoFocus={!supportsTouch} returnFocus>
+        <Box xstyle={styles.searchDialogBox}>
+          <Card
+            display="flex"
+            height="fill"
+            scheme={scheme}
+            tone="default"
+            xstyle={styles.innerCard}
+          >
+            <SearchHeader onClose={onClose} ref={setInputElement} />
+            {filtersVisible && (
+              <Card borderTop flex="none">
+                <Filters />
+              </Card>
+            )}
+            {hasValidTerms ? (
+              <SearchResults
+                inputElement={inputElement}
+                previewPerspective={previewPerspective}
+                previewVariant={previewVariant}
+              />
+            ) : (
+              <RecentSearches inputElement={inputElement} />
+            )}
+          </Card>
+        </Box>
+      </FocusLock>
     </Portal>
   )
 }

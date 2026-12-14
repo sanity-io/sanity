@@ -134,15 +134,20 @@ function ReleaseDashboardDetailsProduction({
         {shouldDisplayError && (
           <Card padding={4} radius={4} tone="critical">
             <Flex gap={3}>
-              <Icon size={1} style={{margin: '-0.375rem'}} icon={ErrorOutlineIcon} />
+              <Icon
+                size={1}
+                style={{margin: '-0.375rem'}}
+                icon={ErrorOutlineIcon}
+                tone="critical"
+              />
               <VStack gap={4}>
-                <Text size={1} weight="semibold" as="div" trim={true}>
+                <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
                   {isAtTimeRelease
                     ? tRelease('failed-schedule-title')
                     : tRelease('failed-publish-title')}
                 </Text>
                 <Details title={tRelease('error-details-title')}>
-                  <Text size={1} as="div" trim={true}>
+                  <Text size={1} tone="suggest" as="div" trim={true}>
                     <code>{release.error?.message}</code>
                   </Text>
                 </Details>
@@ -154,9 +159,14 @@ function ReleaseDashboardDetailsProduction({
         {shouldDisplayWarnings && (
           <Card padding={4} radius={4} tone="caution">
             <Flex gap={3}>
-              <Icon size={1} style={{margin: '-0.375rem'}} icon={WarningOutlineIcon} />
+              <Icon
+                size={1}
+                style={{margin: '-0.375rem'}}
+                icon={WarningOutlineIcon}
+                tone="caution"
+              />
               <VStack gap={3}>
-                <Text size={1} as="div" trim={true}>
+                <Text size={1} as="div" trim={true} tone="caution">
                   {tRelease('permission-missing-title')}
                 </Text>
                 <Text size={1} muted as="div" trim={true} tone="caution">
@@ -335,15 +345,20 @@ export function ReleaseDashboardDetails({
         {shouldDisplayError && (
           <Card data-testid="release-error-details" padding={4} radius={4} tone="critical">
             <Flex gap={3}>
-              <Icon size={1} style={{margin: '-0.375rem'}} icon={ErrorOutlineIcon} />
+              <Icon
+                size={1}
+                style={{margin: '-0.375rem'}}
+                icon={ErrorOutlineIcon}
+                tone="critical"
+              />
               <VStack gap={4}>
-                <Text size={1} weight="semibold" as="div" trim={true}>
+                <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
                   {isAtTimeRelease
                     ? tRelease('failed-schedule-title')
                     : tRelease('failed-publish-title')}
                 </Text>
                 <Details title={tRelease('error-details-title')}>
-                  <Text size={1} as="div" trim={true}>
+                  <Text size={1} tone="suggest" as="div" trim={true}>
                     <code>{release.error?.message}</code>
                   </Text>
                 </Details>
@@ -360,9 +375,14 @@ export function ReleaseDashboardDetails({
             tone="caution"
           >
             <Flex gap={3}>
-              <Icon size={1} style={{margin: '-0.375rem'}} icon={WarningOutlineIcon} />
+              <Icon
+                size={1}
+                style={{margin: '-0.375rem'}}
+                icon={WarningOutlineIcon}
+                tone="caution"
+              />
               <VStack gap={3}>
-                <Text size={1} as="div" trim={true}>
+                <Text size={1} as="div" trim={true} tone="caution">
                   {tRelease('permission-missing-title')}
                 </Text>
                 <Text size={1} muted as="div" trim={true} tone="caution">
