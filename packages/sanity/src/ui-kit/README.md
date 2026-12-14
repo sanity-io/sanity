@@ -144,11 +144,40 @@ Base UI is given the placement that fits and only shifts it. A `Popover` whose c
 the tooltip a `ref` made by `createReferenceRef` (`overlays/referenceRef.ts`), which the tooltip
 answers with the element of its own child instead of attaching it to its popup.
 
+A `Tooltip` resolves its placement the same way (`useFallbackPlacement`), with v4's tooltip defaults
+(`DEFAULT_TOOLTIP_FALLBACK_PLACEMENTS`: the other ends of its side first, then the opposite side).
+
+A `Card` with no `tone` is `default`, as in v4 and `ui5`: it takes the colours of the default
+surface, whatever the card above is. `tone="inherit"` keeps the tone above (v4's `inherit`). A `Button`
+declares the surface it is on as interactive, so a `Card` inside a button sets its own `--card-*`
+variables and does not take the button's state colours.
+
+Like v4's `Box`, the layout primitives (`Box`, `Flex`, `Grid`, `Stack`, `Inline`, `Container`, `Card`)
+and `TabPanel` set `min-width: 0` and `min-height: 0`: a flex or grid item made of them may shrink
+below its content (`ui5` sets it on `Box`, `Flex` and `Grid` only). A `Card` is a `display: block`
+whatever its element (`as="span"`, `ins` or `del` included), as in v4, where only a `styled(Card)`
+given an `as` loses it because the `as` replaces the Card; an inline Card sets `display` itself. v4's
+`Badge`, `Skeleton` and `MenuItem` are `Box`es too and have no `min-width: 0` here.
+
 A `Card` renders one tree whatever its tone does: the context provider is always there, so a tone
 that flips between `inherit` and an explicit one (or a scheme that flips) never remounts what is
 inside it.
 
 `--sui-*` variables (from `ui5/styles.css`) are not provided: port them to tokens.
+
+An `Icon` is painted with `color` (the foreground of the card, or `muted`, or its `tone`): it does not
+read `--card-icon-color` or `--sui-icon-color`. The icon of a `Text`, a `Button` or a `MenuItem` (an
+`@sanity/icons` component, which carries `data-sanity-icon`) does read `--card-icon-color`. A call
+site that wants a kit `Icon` in the icon colour of its card or button sets
+`style={{color: 'var(--card-icon-color)'}}`, as it set `--sui-icon-color` on a `ui5` icon.
+
+v4's `color.muted.<tone>.<state>.{bg,fg,border,icon}` (a muted tone's hovered, pressed, selected and
+disabled colours, such as the hover of a Portable Text annotation) has no `--card-*` variable. The
+same values are in the theme as `colors.ghost.<tone>.<state>.{bg,fg,border,icon}`, for the `default`,
+`positive`, `caution` and `critical` tones (`suggest` too), light and dark
+(`theme/__tests__/mutedTokens.test.ts` compares them with `studioTheme`). Read them with
+`'{colors.ghost.caution.hovered.bg}'` in a `.css.ts`. They differ for `primary`, which is the accent
+in this theme (v4: blue), and the theme has no ghost colours for `neutral`/`transparent`.
 
 ## Layering
 
