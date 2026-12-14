@@ -15,10 +15,7 @@ export interface PortalProps {
  * The element a `Portal` renders into: the named element when `name` is given, otherwise the
  * context's element, falling back to the `default` named element in both cases.
  */
-export function resolvePortalElement(
-  portal: PortalContextValue,
-  name?: string,
-): HTMLElement | null {
+function resolvePortalElement(portal: PortalContextValue, name?: string): HTMLElement | null {
   return (name ? portal.elements?.[name] : portal.element) || portal.elements?.default || null
 }
 

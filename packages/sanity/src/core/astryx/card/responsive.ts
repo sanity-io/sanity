@@ -50,7 +50,7 @@ export const SHADOW_VARS = [
 ]
 
 /** @internal */
-export function toArray<T>(value: Responsive<T> | undefined): T[] {
+function toArray<T>(value: Responsive<T> | undefined): T[] {
   if (value === undefined) return []
   return Array.isArray(value) ? value : [value]
 }
