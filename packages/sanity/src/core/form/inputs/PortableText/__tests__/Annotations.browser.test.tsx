@@ -265,15 +265,14 @@ describe('Portable Text Input', () => {
       await new Promise((r) => setTimeout(r, 1000))
       await userEvent.keyboard('{Escape}')
       await new Promise((r) => setTimeout(r, 1000))
-      // Assertion: escape closes the toolbar popover. Popovers keep their content mounted while
-      // closed, so this asserts on visibility rather than on the element being removed.
-      await expect.element($toolbarPopover).not.toBeVisible()
+      // Assertion: escape closes the toolbar popover, which unmounts its content
+      await expect.element($toolbarPopover).not.toBeInTheDocument()
 
       // End state for the archive: pointer parked (not on the toolbar Link
       // button clicked earlier), editor still focused, popover still closed.
       await settleChromaticEndState()
       await expect.element($pte).toHaveFocus()
-      await expect.element($toolbarPopover).not.toBeVisible()
+      await expect.element($toolbarPopover).not.toBeInTheDocument()
     })
 
     it(

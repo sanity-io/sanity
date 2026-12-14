@@ -16,8 +16,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Flex, Box, type PaddingProps} from 'ui5'
 
+import {Box, Flex} from '../../../../../kit'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'
 import {pathToString} from '../../../../field/paths/helpers'
@@ -49,6 +49,7 @@ import {debugRender} from '../debugRender'
 import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
+import {type PaddingProps} from '../text/constants'
 import {
   BlockActionsInner,
   BlockActionsOuter,
@@ -351,7 +352,7 @@ export function BlockObject(props: BlockObjectProps) {
 
           {changeIndicatorVisible && (
             <ChangeIndicatorWrapper
-              $hasChanges={memberItem.member.item.changed}
+              hasChanges={memberItem.member.item.changed}
               contentEditable={false}
             >
               <StyledChangeIndicatorWithProvidedFullPath
@@ -362,7 +363,7 @@ export function BlockObject(props: BlockObjectProps) {
               />
             </ChangeIndicatorWrapper>
           )}
-          {changeHovered && <ReviewChangesHighlightBlock $fullScreen={Boolean(isFullscreen)} />}
+          {changeHovered && <ReviewChangesHighlightBlock fullScreen={Boolean(isFullscreen)} />}
         </PreviewContainer>
       </Flex>
     </Box>

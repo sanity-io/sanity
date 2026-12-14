@@ -21,17 +21,16 @@ import {DndProvider, useDropPosition} from '@portabletext/plugin-dnd'
 import {ListIndexProvider, useListIndex} from '@portabletext/plugin-list-index'
 import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {type Path, type PortableTextBlock, type PortableTextTextBlock} from '@sanity/types'
+import {toString as pathToString} from '@sanity/util/paths'
+import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
+
 import {
   BoundaryElementProvider,
   Portal,
   PortalProvider,
   useBoundaryElement,
   usePortal,
-} from '@sanity/ui'
-import {toString as pathToString} from '@sanity/util/paths'
-import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
-import {Box} from 'ui5'
-
+} from '../../../../kit'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../../components/portalBoundary/usePortalBoundary'
@@ -47,7 +46,7 @@ import {
 import {pathToAnchorIdent} from '../../utils/pathToAnchorIdent'
 import {UploadTargetCard} from '../files/common/uploadTarget/UploadTargetCard'
 import {BlockObjectFallback, TextBlockFallback} from './BlockFallback'
-import {ExpandedLayer, Root, StringDiffContainer} from './Compositor.styles'
+import {BorderOverlay, ExpandedLayer, Root, StringDiffContainer, Wrapper} from './Compositor.styles'
 import {useSetPortableTextMemberItemElementRef} from './contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
 import {SelectedAnnotationsProvider} from './contexts/SelectedAnnotationsContext'
@@ -744,7 +743,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                       data-focused={editorFocused ? '' : undefined}
                       data-read-only={readOnly ? '' : undefined}
                     >
-                      <Box data-wrapper="" ref={setWrapperRef}>
+                      <Wrapper data-wrapper="" ref={setWrapperRef}>
                         <Portal __unstable_name={isFullscreen ? 'expanded' : 'collapsed'}>
                           {isFullscreen ? <ExpandedLayer>{editorNode}</ExpandedLayer> : editorNode}
                           <AnnotationObjectEditModal
@@ -758,8 +757,8 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                             referenceBoundary={scrollElement}
                           />
                         </Portal>
-                      </Box>
-                      <div data-border="" />
+                      </Wrapper>
+                      <BorderOverlay focused={editorFocused && !readOnly} />
                     </Root>
                   </ChangeIndicator>
                 </ActivateOnFocus>

@@ -5,7 +5,7 @@ import {
   type ValidationContext,
   type ValidationMarker,
 } from '@sanity/types'
-import {BoundaryElementProvider} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {
   type DocumentFieldAction,
@@ -16,8 +16,6 @@ import {
   useWorkspace,
   type Workspace,
 } from 'sanity'
-import {css, styled} from 'styled-components'
-import {Box} from 'ui5'
 
 import {ScrollContainer} from '../../src/core/components/scroll/scrollContainer'
 import {VirtualizerScrollInstanceProvider} from '../../src/core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'
@@ -33,6 +31,8 @@ import {useGlobalCopyPasteElementHandler} from '../../src/core/hooks/useGlobalCo
 import {useCopyPaste} from '../../src/core/studio/copyPaste/CopyPasteProvider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
 import {validateDocument} from '../../src/core/validation'
+import {Box, BoundaryElementProvider, PortalProvider, usePortal} from '../../src/kit'
+import {sx} from '../../src/kit/sx'
 import {createMockSanityClient} from './createMockSanityClient'
 import {setValidationPending} from './validationPending'
 
@@ -56,18 +56,14 @@ interface TestFormProps {
   readOnly?: boolean
 }
 
-const Scroller = styled(ScrollContainer)<{$disabled: boolean}>(({$disabled}) => {
-  if ($disabled) {
-    return {height: '100%'}
-  }
-
-  return css`
-    height: 100%;
-    overflow: auto;
-    position: relative;
-    scroll-behavior: smooth;
-    outline: none;
-  `
+const styles = stylex.create({
+  scroller: {
+    height: '100%',
+    overflow: 'auto',
+    position: 'relative',
+    scrollBehavior: 'smooth',
+    outline: 'none',
+  },
 })
 
 export function TestForm(props: TestFormProps) {
@@ -93,6 +89,21 @@ export function TestForm(props: TestFormProps) {
   const [collapsedPaths, onSetCollapsedPath] = useState<StateTree<boolean>>()
   const [collapsedFieldSets, onSetCollapsedFieldSets] = useState<StateTree<boolean>>()
   const [documentScrollElement, setDocumentScrollElement] = useState<HTMLDivElement | null>(null)
+  // Where popovers and dialogs portal to, like the document pane's portal, unless a surrounding
+  // harness provides one. It sits in the body so a fullscreen editor (an absolutely positioned
+  // layer in it) fills the page.
+  const parentPortal = usePortal()
+  const [portalElement] = useState(() => {
+    const element = window.document.createElement('div')
+    element.dataset.testid = 'document-panel-portal'
+    return element
+  })
+  useEffect(() => {
+    window.document.body.appendChild(portalElement)
+    return () => {
+      portalElement.remove()
+    }
+  }, [portalElement])
   const formContainerElement = useRef<HTMLDivElement | null>(null)
   const documentId = '123'
   const documentType = 'test'
@@ -360,24 +371,29 @@ export function TestForm(props: TestFormProps) {
   )
   return (
     <div ref={setWrapperElement}>
-      <BoundaryElementProvider element={documentScrollElement}>
-        <VirtualizerScrollInstanceProvider
-          scrollElement={documentScrollElement}
-          containerElement={formContainerElement}
-        >
-          <PresenceProvider presence={presenceFromProps}>
-            <Scroller
-              $disabled={false}
-              data-testid="document-panel-scroller"
-              ref={setDocumentScrollElement}
-            >
-              <Box ref={formContainerElement}>
-                <FormBuilder {...formBuilderProps} />
-              </Box>
-            </Scroller>
-          </PresenceProvider>
-        </VirtualizerScrollInstanceProvider>
-      </BoundaryElementProvider>
+      <PortalProvider
+        element={parentPortal.element ?? portalElement}
+        __unstable_elements={parentPortal.elements}
+      >
+        <BoundaryElementProvider element={documentScrollElement}>
+          <VirtualizerScrollInstanceProvider
+            scrollElement={documentScrollElement}
+            containerElement={formContainerElement}
+          >
+            <PresenceProvider presence={presenceFromProps}>
+              <ScrollContainer
+                {...sx([styles.scroller])}
+                data-testid="document-panel-scroller"
+                ref={setDocumentScrollElement}
+              >
+                <Box ref={formContainerElement}>
+                  <FormBuilder {...formBuilderProps} />
+                </Box>
+              </ScrollContainer>
+            </PresenceProvider>
+          </VirtualizerScrollInstanceProvider>
+        </BoundaryElementProvider>
+      </PortalProvider>
     </div>
   )
 }

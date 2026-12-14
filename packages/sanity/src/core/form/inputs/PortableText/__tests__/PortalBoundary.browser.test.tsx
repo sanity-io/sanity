@@ -6,7 +6,6 @@
  * reference results would get.
  */
 import {defineArrayMember, defineField, defineType} from '@sanity/types'
-import {BoundaryElementProvider, PortalProvider} from '@sanity/ui'
 import {type ReactNode, useLayoutEffect, useMemo, useState} from 'react'
 import {type StringInputProps} from 'sanity'
 import {describe, expect, it} from 'vitest'
@@ -16,6 +15,7 @@ import {page, userEvent} from 'vitest/browser'
 import {TestForm} from '../../../../../../test/browser/TestForm'
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider, PortalProvider} from '../../../../../kit'
 import {PortalBoundaryProvider} from '../../../../components/portalBoundary/PortalBoundaryProvider'
 import {useReferenceAutocompletePopoverBoundary} from '../../../hooks/useReferenceAutocompletePopoverBoundary'
 

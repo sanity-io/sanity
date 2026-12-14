@@ -1,14 +1,19 @@
-import {css, styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
+import {sx} from '../../../../../kit/sx'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 
-export const StyledChangeIndicatorWithProvidedFullPath = styled(ChangeIndicator)(() => {
-  return css`
-    width: 1px;
-    height: 100%;
-
-    & > div {
-      height: 100%;
-    }
-  `
+const styles = stylex.create({
+  root: {
+    width: 1,
+    height: {'default': '100%', ':is(*) > div': '100%'},
+  },
 })
+
+export function StyledChangeIndicatorWithProvidedFullPath(
+  props: ComponentProps<typeof ChangeIndicator>,
+) {
+  const {className, style, ...rest} = props
+  return <ChangeIndicator {...rest} {...sx([styles.root], className, style)} />
+}

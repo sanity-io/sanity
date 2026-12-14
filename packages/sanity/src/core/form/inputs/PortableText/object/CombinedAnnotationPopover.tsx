@@ -1,7 +1,6 @@
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
 import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {useBoundaryElement, useGlobalKeyDown, useTheme} from '@sanity/ui'
 import {
   type ReactNode,
   type RefObject,
@@ -11,8 +10,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {Box, Flex, Text, useBoundaryElement, useGlobalKeyDown, useTheme} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -47,7 +46,6 @@ export function CombinedAnnotationPopover(props: CombinedAnnotationPopoverProps)
   const {t} = useTranslation()
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const editor = usePortableTextEditor()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const popoverScheme = sanity.color.dark ? 'light' : 'dark'
   const buttonRefs = useRef<Map<string, HTMLButtonElement>>(new Map())
 

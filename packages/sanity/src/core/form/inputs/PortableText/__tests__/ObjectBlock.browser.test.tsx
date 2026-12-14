@@ -1,7 +1,6 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {defineArrayMember, defineField, defineType} from '@sanity/types'
 import {type PreviewProps} from 'sanity'
-import {Text, Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -9,6 +8,7 @@ import {page, userEvent} from 'vitest/browser'
 import {TestForm} from '../../../../../../test/browser/TestForm'
 import {expectStable, isShown, testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Box, Text} from '../../../../../kit'
 
 // This is to emulate preview updates to the object without the preview store
 function CustomObjectPreview(props: PreviewProps) {

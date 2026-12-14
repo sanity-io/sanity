@@ -1,71 +1,262 @@
-import {Card, rem} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
+import {Card, type CardProps} from '../../../../kit'
+import {sx} from '../../../../kit/sx'
 import {ScrollContainer} from '../../../components/scroll/scrollContainer'
-import {TEXT_LEVELS} from './text/constants'
-import {createListName} from './text/helpers'
 
-export const Root = styled(Card)<{$isOneLine: boolean}>`
-  &[data-fullscreen='true'] {
-    height: 100%;
-  }
+// StyleX cannot reach into the editor's DOM, which the Portable Text editor renders, so the rules
+// for it are conditions on the wrapper's own properties: `:is(*)` is the wrapper, the rest of the
+// key is the descendant.
+const EDITOR = ':is(*) [data-pt-editor]'
+// `:where()` keeps the exclusion from adding specificity, so the list rhythm below still wins
+const BLOCK = `${EDITOR} > [data-pt-block]:where(:not([data-pt-block='container']))`
+const CONTAINER = `${EDITOR} > [data-pt-block='container']`
+const NESTED_BLOCK = `${EDITOR} [data-pt-block] [data-pt-block]`
+const DROP_INDICATOR = `${EDITOR} .pt-drop-indicator`
+const NESTED_DROP_INDICATOR = `${NESTED_BLOCK} .pt-drop-indicator`
+const BULLET_BEFORE_NUMBER = `${EDITOR} > .pt-list-item-bullet + .pt-list-item-number`
+const NUMBER_BEFORE_BULLET = `${EDITOR} > .pt-list-item-number + .pt-list-item-bullet`
+const LIST_AFTER_TEXT = `${EDITOR} > :not(.pt-list-item) + .pt-list-item`
+const TEXT_AFTER_LIST = `${EDITOR} > .pt-list-item + :not(.pt-list-item)`
+const FIRST_CHILD = `${EDITOR} > :first-child`
 
-  &[data-fullscreen='false'] {
-    min-height: 5em;
-    resize: ${({$isOneLine}) => ($isOneLine ? 'none' : 'vertical')};
-    overflow: auto;
-    height: ${({$isOneLine}) => ($isOneLine ? 'auto' : '19em')};
-  }
+const space2 = primitives['--sanity-space-2']
+const space3 = primitives['--sanity-space-3']
+const space5 = primitives['--sanity-space-5']
+const space9 = primitives['--sanity-space-9']
+const container1 = primitives['--sanity-container-1']
 
-  &:not([hidden]) {
-    display: flex;
-  }
+const rootStyles = stylex.create({
+  root: {
+    display: {'default': 'flex', ':where([hidden])': 'none'},
+    flexDirection: 'column',
+  },
+  fullscreen: {
+    height: '100%',
+  },
+  inline: {
+    minHeight: '5em',
+    overflow: 'auto',
+    resize: 'vertical',
+    height: '19em',
+  },
+  inlineOneLine: {
+    minHeight: '5em',
+    overflow: 'auto',
+    resize: 'none',
+    height: 'auto',
+  },
+})
 
-  flex-direction: column;
-`
+const toolbarCardStyles = stylex.create({
+  root: {
+    zIndex: 10,
+    lineHeight: 0,
+  },
+})
 
-export const ToolbarCard = styled(Card)`
-  z-index: 10;
-  line-height: 0;
-`
+const editableCardStyles = stylex.create({
+  root: {
+    // The card is a flex item that must give way to the editor's own scroller
+    'minHeight': 0,
+    'position': 'relative',
+    'overflow': 'clip',
+    'backgroundColor': {
+      'default': 'var(--card-bg-color)',
+      ':is(*) *::selection': 'transparent',
+    },
+    '::selection': {
+      backgroundColor: 'transparent',
+    },
+  },
+})
 
-export const EditableCard = styled(Card)`
-  position: relative;
-  overflow: hidden;
-  overflow: clip;
+const portalStyles = stylex.create({
+  root: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    pointerEvents: {'default': 'none', ':is(*) > *': 'initial'},
+  },
+})
 
-  & > [data-portal] {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    pointer-events: none;
+const scrollerStyles = stylex.create({
+  root: {
+    position: 'relative',
+    overflow: 'auto',
+    height: '100%',
+    display: 'flex',
+    flexDirection: 'column',
+    flex: {'default': null, ':is(*) > *': 1},
+    minHeight: {'default': null, ':is(*) > *': 'auto'},
+  },
+})
 
-    & > * {
-      pointer-events: initial;
-    }
-  }
+const contentStyles = stylex.create({
+  fullscreen: {height: '100%'},
+  inline: {height: 'auto'},
+})
 
-  &::selection,
-  *::selection {
-    background-color: transparent;
-  }
-`
+/** What every editable has, whatever its gutter: counters, list rhythm and block positioning. */
+const wrapperStyles = stylex.create({
+  root: {
+    height: {'default': '100%', ':is(*) > div': '100%', [EDITOR]: '100%'},
+    overflow: 'clip',
+    counterReset:
+      'list-level-1 list-level-2 list-level-3 list-level-4 list-level-5 list-level-6 list-level-7 list-level-8 list-level-9 list-level-10',
+    counterSet: {
+      default: null,
+      [`${EDITOR} [data-level='1'][data-list-index='1']`]: 'list-level-1 1',
+      [`${EDITOR} [data-level='2'][data-list-index='1']`]: 'list-level-2 1',
+      [`${EDITOR} [data-level='3'][data-list-index='1']`]: 'list-level-3 1',
+      [`${EDITOR} [data-level='4'][data-list-index='1']`]: 'list-level-4 1',
+      [`${EDITOR} [data-level='5'][data-list-index='1']`]: 'list-level-5 1',
+      [`${EDITOR} [data-level='6'][data-list-index='1']`]: 'list-level-6 1',
+      [`${EDITOR} [data-level='7'][data-list-index='1']`]: 'list-level-7 1',
+      [`${EDITOR} [data-level='8'][data-list-index='1']`]: 'list-level-8 1',
+      [`${EDITOR} [data-level='9'][data-list-index='1']`]: 'list-level-9 1',
+      [`${EDITOR} [data-level='10'][data-list-index='1']`]: 'list-level-10 1',
+    },
+    counterIncrement: {
+      default: null,
+      [`${EDITOR} [data-level='1']:not([data-list-index='1'])`]: 'list-level-1',
+      [`${EDITOR} [data-level='2']:not([data-list-index='1'])`]: 'list-level-2',
+      [`${EDITOR} [data-level='3']:not([data-list-index='1'])`]: 'list-level-3',
+      [`${EDITOR} [data-level='4']:not([data-list-index='1'])`]: 'list-level-4',
+      [`${EDITOR} [data-level='5']:not([data-list-index='1'])`]: 'list-level-5',
+      [`${EDITOR} [data-level='6']:not([data-list-index='1'])`]: 'list-level-6',
+      [`${EDITOR} [data-level='7']:not([data-list-index='1'])`]: 'list-level-7',
+      [`${EDITOR} [data-level='8']:not([data-list-index='1'])`]: 'list-level-8',
+      [`${EDITOR} [data-level='9']:not([data-list-index='1'])`]: 'list-level-9',
+      [`${EDITOR} [data-level='10']:not([data-list-index='1'])`]: 'list-level-10',
+    },
+    display: {default: null, [EDITOR]: 'block'},
+    position: {default: null, [BLOCK]: 'relative', [NESTED_BLOCK]: 'relative'},
+    marginInline: {default: null, [BLOCK]: 'auto'},
+    marginTop: {
+      default: null,
+      [BLOCK]: 0,
+      [BULLET_BEFORE_NUMBER]: space3,
+      [NUMBER_BEFORE_BULLET]: space3,
+      [LIST_AFTER_TEXT]: space2,
+      [TEXT_AFTER_LIST]: space3,
+      [DROP_INDICATOR]: -3,
+    },
+    marginBottom: {default: null, [BLOCK]: 0},
+    pointerEvents: {default: null, [DROP_INDICATOR]: 'none'},
+    borderWidth: {default: null, [DROP_INDICATOR]: '1px !important'},
+    borderStyle: {default: null, [DROP_INDICATOR]: 'solid !important'},
+    borderColor: {default: null, [DROP_INDICATOR]: 'var(--card-focus-ring-color) !important'},
+    borderRadius: {default: null, [DROP_INDICATOR]: primitives['--sanity-radius-2']},
+  },
+})
 
-export const Scroller = styled(ScrollContainer)`
-  position: relative;
-  overflow: auto;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
+/** What differs between the inline and the fullscreen editable: the gutter beside the blocks. */
+const gutterStyles = stylex.create({
+  inline: {
+    width: {
+      default: '100%',
+      [EDITOR]: '100%',
+      [CONTAINER]: `calc(100% - ${space3} * 2)`,
+      [DROP_INDICATOR]: `calc(100% - ${space3} * 2 + 2px) !important`,
+      [NESTED_DROP_INDICATOR]: '100% !important',
+    },
+    maxWidth: {
+      default: null,
+      [BLOCK]: container1,
+      [CONTAINER]: `calc(${container1} - ${space3} * 2)`,
+    },
+    left: {
+      default: null,
+      [DROP_INDICATOR]: `calc(${space3} - 1px)`,
+      [NESTED_DROP_INDICATOR]: 0,
+    },
+    right: {
+      default: null,
+      [DROP_INDICATOR]: `calc(${space3} - 1px)`,
+      [NESTED_DROP_INDICATOR]: 0,
+    },
+    paddingTop: {default: null, [FIRST_CHILD]: space3},
+  },
+  fullscreen: {
+    width: {
+      default: '100%',
+      [EDITOR]: '100%',
+      [CONTAINER]: `calc(100% - ${space5} * 2)`,
+      [DROP_INDICATOR]: `calc(100% - ${space5} * 2 + 2px) !important`,
+      [NESTED_DROP_INDICATOR]: '100% !important',
+    },
+    maxWidth: {
+      default: null,
+      [BLOCK]: container1,
+      [CONTAINER]: `calc(${container1} - ${space5} * 2)`,
+    },
+    left: {
+      default: null,
+      [DROP_INDICATOR]: `calc(${space5} - 1px)`,
+      [NESTED_DROP_INDICATOR]: 0,
+    },
+    right: {
+      default: null,
+      [DROP_INDICATOR]: `calc(${space5} - 1px)`,
+      [NESTED_DROP_INDICATOR]: 0,
+    },
+    paddingTop: {default: null, [FIRST_CHILD]: space5},
+  },
+})
 
-  & > * {
-    flex: 1;
-    min-height: auto;
-  }
-`
+const paddingBottomStyles = stylex.create({
+  oneLine: {paddingBottom: {default: null, [EDITOR]: 0}},
+  inline: {paddingBottom: {default: null, [EDITOR]: space5}},
+  fullscreen: {paddingBottom: {default: null, [EDITOR]: space9}},
+})
+
+const placeholderStyles = stylex.create({
+  root: {
+    color: semantic['--sanity-color-input-default-enabled-placeholder'],
+  },
+})
+
+export function Root(props: CardProps & {isFullscreen: boolean; isOneLine: boolean}) {
+  const {isFullscreen, isOneLine, xstyle, ...rest} = props
+  return (
+    <Card
+      {...rest}
+      xstyle={[
+        rootStyles.root,
+        isFullscreen
+          ? rootStyles.fullscreen
+          : isOneLine
+            ? rootStyles.inlineOneLine
+            : rootStyles.inline,
+        xstyle,
+      ]}
+    />
+  )
+}
+
+export function ToolbarCard(props: CardProps) {
+  return <Card {...props} xstyle={[toolbarCardStyles.root, props.xstyle]} />
+}
+
+export function EditableCard(props: CardProps) {
+  return <Card {...props} xstyle={[editableCardStyles.root, props.xstyle]} />
+}
+
+/** Where popups the editor opens are placed when they name the `editor` portal. */
+export function PortalContainer(props: ComponentProps<'div'>) {
+  const {className, style, ...rest} = props
+  return <div {...rest} {...sx([portalStyles.root], className, style)} />
+}
+
+export function Scroller(props: ComponentProps<typeof ScrollContainer>) {
+  const {className, style, ...rest} = props
+  return <ScrollContainer {...rest} {...sx([scrollerStyles.root], className, style)} />
+}
 
 /**
  * In fullscreen the editable is wrapped in a presence overlay, whose content row this fills so
@@ -73,124 +264,36 @@ export const Scroller = styled(ScrollContainer)`
  * Otherwise it is the scroller's flex child, which must not get a definite height: a flex item's
  * automatic minimum size is then capped to it and the content gets clipped.
  */
-export const EditableContent = styled.div<{$isFullscreen: boolean}>`
-  height: ${({$isFullscreen}) => ($isFullscreen ? '100%' : 'auto')};
-`
+export function EditableContent(props: ComponentProps<'div'> & {isFullscreen: boolean}) {
+  const {isFullscreen, className, style, ...rest} = props
+  return (
+    <div
+      {...rest}
+      {...sx([isFullscreen ? contentStyles.fullscreen : contentStyles.inline], className, style)}
+    />
+  )
+}
 
-export const EditableWrapper = styled(Card)<{$isFullscreen: boolean; $isOneLine: boolean}>`
-  height: 100%;
-  width: 100%;
-  counter-reset: ${TEXT_LEVELS.map((l) => createListName(l)).join(' ')};
-  overflow: hidden;
-  overflow: clip;
+export function EditableWrapper(props: CardProps & {isFullscreen: boolean; isOneLine: boolean}) {
+  const {isFullscreen, isOneLine, xstyle, ...rest} = props
+  return (
+    <Card
+      {...rest}
+      xstyle={[
+        wrapperStyles.root,
+        isFullscreen ? gutterStyles.fullscreen : gutterStyles.inline,
+        isOneLine
+          ? paddingBottomStyles.oneLine
+          : isFullscreen
+            ? paddingBottomStyles.fullscreen
+            : paddingBottomStyles.inline,
+        xstyle,
+      ]}
+    />
+  )
+}
 
-  & > div {
-    height: 100%;
-  }
-
-  & [data-pt-editor] {
-    display: block;
-    width: 100%;
-    height: 100%;
-
-    ${TEXT_LEVELS.map((l) => {
-      return css`
-        /* Reset the list count each time a list index of 1 is encountered
-         * for the current level.
-         */
-        & [data-level='${l}'][data-list-index='1'] {
-          counter-set: ${createListName(l)} 1;
-        }
-        /* Otherwise, increment the list count for the current level. */
-        & [data-level='${l}']:not([data-list-index='1']) {
-          counter-increment: ${createListName(l)};
-        }
-      `
-    })}
-
-    & > .pt-list-item-bullet + .pt-list-item-number,
-    & > .pt-list-item-number + .pt-list-item-bullet {
-      margin-top: ${({theme}) => theme.sanity.space[3] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-    }
-
-    & > :not(.pt-list-item) + .pt-list-item {
-      margin-top: ${({theme}) => theme.sanity.space[2] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-    }
-
-    & > .pt-list-item + :not(.pt-list-item) {
-      margin-top: ${({theme}) => theme.sanity.space[3] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-    }
-
-    & > :first-child {
-      padding-top: ${({$isFullscreen, theme}) => theme.sanity.space[$isFullscreen ? 5 : 3] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-    }
-
-    padding-bottom: ${({$isFullscreen, $isOneLine, theme}) =>
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      $isOneLine ? '0' : theme.sanity.space[$isFullscreen ? 9 : 5]}px;
-
-    & > [data-pt-block] {
-      /* Positioning context for the absolutely-positioned drop indicator so it
-         sizes to the block (the centred text column) instead of the full-width
-         [data-pt-editor], which overshoots the block in fullscreen. */
-      position: relative;
-      margin: 0 auto;
-      max-width: ${(props) => getTheme_v2(props.theme).container[1]}px;
-    }
-
-    /* Container nodes are consumer-rendered and miss the inner-padding gutter
-     * the text-block/object components apply. Padding a container is unreliable
-     * (a table ignores it for cell layout), so narrow the box via max-width
-     * minus the gutter on both sides instead, centred by the margin auto above. */
-    & > [data-pt-block='container'] {
-      width: calc(
-        100% -
-          ${({$isFullscreen, theme}) => 2 * theme.sanity.space[$isFullscreen ? 5 : 3] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px
-      );
-      max-width: calc(
-        ${(props) => getTheme_v2(props.theme).container[1]}px -
-          ${({$isFullscreen, theme}) => 2 * theme.sanity.space[$isFullscreen ? 5 : 3] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px
-      );
-    }
-
-    & .pt-drop-indicator {
-      pointer-events: none;
-      border: 1px solid var(--card-focus-ring-color) !important;
-      height: 0px !important;
-      border-radius: ${(props) => getTheme_v2(props.theme).radius[2]}px;
-      margin-top: -3px;
-      left: calc(
-        ${({$isFullscreen, theme}) =>
-            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-            $isFullscreen ? rem(theme.sanity.space[5]) : rem(theme.sanity.space[3])} -
-          1px
-      );
-      right: calc(
-        ${({$isFullscreen, theme}) =>
-            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-            $isFullscreen ? rem(theme.sanity.space[5]) : rem(theme.sanity.space[3])} -
-          1px
-      );
-      width: calc(
-        100% -
-          ${({$isFullscreen, theme}) =>
-            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-            $isFullscreen ? rem(theme.sanity.space[5] * 2) : rem(theme.sanity.space[3] * 2)} +
-          2px
-      ) !important;
-    }
-
-    /* A block nested in a container is its own positioning context, so its drop
-       indicator sizes to the block (the cell) instead of escaping to the
-       container, and spans the full width: the container owns the gutter. */
-    & [data-pt-block] [data-pt-block] {
-      position: relative;
-    }
-
-    & [data-pt-block] [data-pt-block] .pt-drop-indicator {
-      left: 0;
-      right: 0;
-      width: 100% !important;
-    }
-  }
-`
+export function PlaceholderWrapper(props: ComponentProps<'span'>) {
+  const {className, style, ...rest} = props
+  return <span {...rest} {...sx([placeholderStyles.root], className, style)} />
+}

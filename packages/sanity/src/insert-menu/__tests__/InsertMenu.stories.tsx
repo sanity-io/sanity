@@ -7,12 +7,11 @@ import {StarIcon} from '@sanity/icons/Star'
 import {ThListIcon} from '@sanity/icons/ThList'
 import {Schema} from '@sanity/schema'
 import {type SchemaType} from '@sanity/types'
-import {Card, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import noop from 'lodash-es/noop.js'
 import {type ComponentType} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {Card, Flex, Stack, Text} from '../../kit'
 import {InsertMenu, type InsertMenuProps} from '../InsertMenu'
 
 const BLOCKS: Array<[name: string, title: string, icon: ComponentType]> = [
@@ -58,7 +57,7 @@ const MENU_STYLE = {width: 280}
 /**
  * The menu the array input's "Add item" button and the Portable Text
  * toolbar's insert buttons open, rendered outside its popover. Vendored from
- * app-frontend, so it uses `@sanity/ui` primitives directly rather than the
+ * app-frontend, so it uses the Studio kit directly rather than the
  * studio `ui-components` wrappers.
  */
 const meta = {
