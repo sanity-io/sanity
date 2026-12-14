@@ -1928,21 +1928,12 @@ importers:
       '@sanity/client':
         specifier: 'catalog:'
         version: 8.18.0(vitest@5.1.2)
-      '@sanity/icons':
-        specifier: ^5.4.1
-        version: 5.4.1(react@19.3.1)
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       react-rx:
         specifier: 'catalog:'
         version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@repo/test-config':
         specifier: workspace:*
@@ -1953,9 +1944,6 @@ importers:
       '@repo/tsdown.config':
         specifier: workspace:*
         version: link:../../@repo/tsdown.config
-      '@storybook/react-vite':
-        specifier: ^11.0.2
-        version: 11.0.3(@types/react-dom@19.3.0)(@types/react@19.3.3)(react-dom@19.3.1)(react@19.3.1)(storybook@11.0.3)(typescript@7.0.2)(vite@8.4.1)
       '@testing-library/jest-dom':
         specifier: ^8.0.0
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
@@ -1986,9 +1974,6 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.8(@tsdown/css@0.23.8)(@vitejs/devtools@0.9.1)(oxc-resolver@11.24.2)(publint@0.3.25)(tsx@4.23.15)(typescript@7.0.2)
@@ -2455,9 +2440,6 @@ importers:
       storybook:
         specifier: 'catalog:'
         version: 11.0.3(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.8(@tsdown/css@0.23.8)(@vitejs/devtools@0.9.1)(oxc-resolver@11.24.2)(publint@0.3.25)(tsx@4.23.15)(typescript@7.0.2)

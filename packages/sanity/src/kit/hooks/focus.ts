@@ -20,11 +20,11 @@ function isHTMLButtonElement(element: unknown): element is HTMLButtonElement {
   return isHTMLElement(element) && element.nodeName === 'BUTTON'
 }
 
-export function isHTMLSelectElement(element: unknown): element is HTMLSelectElement {
+function isHTMLSelectElement(element: unknown): element is HTMLSelectElement {
   return isHTMLElement(element) && element.nodeName === 'SELECT'
 }
 
-export function isHTMLTextAreaElement(element: unknown): element is HTMLTextAreaElement {
+function isHTMLTextAreaElement(element: unknown): element is HTMLTextAreaElement {
   return isHTMLElement(element) && element.nodeName === 'TEXTAREA'
 }
 

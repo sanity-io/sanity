@@ -1,6 +1,5 @@
+import {type AccessRequest} from '@sanity/access-ui'
 import {type SanityClient} from '@sanity/client'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {Activity, type ReactNode, StrictMode, Suspense, use, useEffect, useState} from 'react'
@@ -8,20 +7,19 @@ import {createRoot, type Root} from 'react-dom/client'
 import {DEFAULT_HOOK_TTL} from 'react-rx'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitRoot} from '../../../../kit'
 import {RequestAccessForm, type RequestAccessFormProps} from '../RequestAccessForm'
-import {type AccessRequest} from '../types'
-import {createAccessRequest, createApiError, createClientStub} from './testUtils'
+import {createAccessRequest, createApiError, createClientStub} from './requestAccessTestUtils'
 
 declare global {
   var IS_REACT_ACT_ENVIRONMENT: boolean | undefined
 }
 
-const theme = buildTheme()
 const USER_EMAIL = 'rosti@example.com'
 
 function formUi(props: Partial<RequestAccessFormProps> = {}) {
   return (
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <RequestAccessForm
         client={props.client ?? createClientStub()}
         resourceId="project-a"
@@ -32,7 +30,7 @@ function formUi(props: Partial<RequestAccessFormProps> = {}) {
         }}
         {...props}
       />
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 
@@ -43,6 +41,7 @@ function formUi(props: Partial<RequestAccessFormProps> = {}) {
 // loaded form straight away.
 async function renderForm(props: Partial<RequestAccessFormProps> = {}) {
   let result!: ReturnType<typeof render>
+  // oxlint-disable-next-line testing-library/no-unnecessary-act -- the form suspends on its load promise with use(); React only resumes it inside an awaited act
   await act(async () => {
     result = render(formUi(props))
   })
@@ -138,7 +137,7 @@ describe('RequestAccessForm', () => {
     await renderForm({client})
     await submitRequest()
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
+    expect((await screen.findByRole('alert')).textContent).toMatch(
       /requires you to sign in with its SSO\. Sign out, then sign in again/,
     )
     expect(screen.getByRole('link', {name: 'Sign in with SSO'})).toHaveAttribute(
@@ -159,7 +158,7 @@ describe('RequestAccessForm', () => {
     const client = createClientStub(samlRequired(SSO_LOGIN_URL))
     await renderForm({client})
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
+    expect((await screen.findByRole('alert')).textContent).toMatch(
       /requires you to sign in with its SSO\. Sign out, then sign in again/,
     )
     // The org's own SSO login page, which auto-submits, so this is the only click.
@@ -190,10 +189,10 @@ describe('RequestAccessForm', () => {
     })
 
     const alert = await screen.findByRole('alert')
-    expect(alert).toHaveTextContent(
+    expect(alert.textContent).toMatch(
       /requires you to sign in with its SSO\. Sign out, then sign in again/,
     )
-    expect(alert).not.toHaveTextContent(/SAML/)
+    expect(alert.textContent).not.toMatch(/SAML/)
     expect(screen.getByText('ada@example.com · SAML/SSO')).toBeInTheDocument()
   })
 
@@ -202,10 +201,10 @@ describe('RequestAccessForm', () => {
     await renderForm({client, currentUser: {email: 'ada@example.com', provider: 'other'}})
 
     const alert = await screen.findByRole('alert')
-    expect(alert).toHaveTextContent(
+    expect(alert.textContent).toMatch(
       /requires you to sign in with its SSO\. Sign out, then sign in again/,
     )
-    expect(alert).not.toHaveTextContent(/signed in with/)
+    expect(alert.textContent).not.toMatch(/signed in with/)
   })
 
   it('omits the CTA when the API resolves no login URL', async () => {
@@ -223,7 +222,7 @@ describe('RequestAccessForm', () => {
     })
     await renderForm({client})
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
+    expect((await screen.findByRole('alert')).textContent).toMatch(
       /requires you to sign in with its SSO\. Sign out, then sign in again/,
     )
     expect(screen.queryByText(/pending approval/)).not.toBeInTheDocument()
@@ -263,7 +262,7 @@ describe('RequestAccessForm', () => {
     const client = createClientStub({status: () => Promise.resolve({state})})
     await renderForm({client})
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(message)
+    expect((await screen.findByRole('alert')).textContent).toMatch(message)
     expect(screen.queryByRole('form')).not.toBeInTheDocument()
   })
 
@@ -288,11 +287,11 @@ describe('RequestAccessForm', () => {
     })
 
     const alert = await screen.findByRole('alert')
-    expect(alert).toHaveTextContent(/Signing in through SSO again may reapply mapped roles/)
-    expect(alert).not.toHaveTextContent(/SSO \(Google\)/)
-    expect(alert).toHaveTextContent(/does not guarantee access/)
-    expect(alert).toHaveTextContent(/contact your organization’s administrator/)
-    expect(alert).not.toHaveTextContent(/sign out, then sign in again/i)
+    expect(alert.textContent).toMatch(/Signing in through SSO again may reapply mapped roles/)
+    expect(alert.textContent).not.toMatch(/SSO \(Google\)/)
+    expect(alert.textContent).toMatch(/does not guarantee access/)
+    expect(alert.textContent).toMatch(/contact your organization’s administrator/)
+    expect(alert.textContent).not.toMatch(/sign out, then sign in again/i)
     expect(screen.queryByText(/pending approval/)).not.toBeInTheDocument()
     expect(screen.queryByRole('form')).not.toBeInTheDocument()
     expect(screen.queryByRole('link', {name: 'Sign in with SSO'})).not.toBeInTheDocument()
@@ -306,8 +305,8 @@ describe('RequestAccessForm', () => {
     await renderForm({client})
 
     const alert = await screen.findByRole('alert')
-    expect(alert).toHaveTextContent(/Signing in through SSO again may reapply mapped roles/)
-    expect(alert).toHaveTextContent(/does not guarantee access/)
+    expect(alert.textContent).toMatch(/Signing in through SSO again may reapply mapped roles/)
+    expect(alert.textContent).toMatch(/does not guarantee access/)
     expect(screen.getByRole('link', {name: 'Sign in with SSO'})).toHaveAttribute(
       'href',
       redirectUrl,
@@ -326,7 +325,7 @@ describe('RequestAccessForm', () => {
     const client = createClientStub({status: () => Promise.reject(new Error('offline'))})
     await renderForm({client})
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
+    expect((await screen.findByRole('alert')).textContent).toMatch(
       /couldn’t check whether access can be requested/i,
     )
     expect(screen.queryByRole('form')).not.toBeInTheDocument()
@@ -339,7 +338,7 @@ describe('RequestAccessForm', () => {
     const client = createClientStub({status: () => Promise.resolve(response)})
     await renderForm({client})
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
+    expect((await screen.findByRole('alert')).textContent).toMatch(
       /couldn’t check whether access can be requested/i,
     )
     expect(screen.queryByRole('form')).not.toBeInTheDocument()
@@ -355,7 +354,7 @@ describe('RequestAccessForm', () => {
     })
     await renderForm({client})
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(
+    expect((await screen.findByRole('alert')).textContent).toMatch(
       /couldn’t check whether access can be requested/i,
     )
     expect(screen.queryByRole('form')).not.toBeInTheDocument()
@@ -363,6 +362,7 @@ describe('RequestAccessForm', () => {
     const previousActEnvironment = globalThis.IS_REACT_ACT_ENVIRONMENT
     globalThis.IS_REACT_ACT_ENVIRONMENT = true
     try {
+      // oxlint-disable-next-line testing-library/no-unnecessary-act -- the form suspends on its load promise with use(); React only resumes it inside an awaited act
       await act(async () => {
         await userEvent.click(screen.getByRole('button', {name: 'Try again'}))
       })
@@ -402,7 +402,9 @@ describe('RequestAccessForm', () => {
     await renderForm({client})
     await submitRequest()
 
-    expect(await screen.findByRole('alert')).toHaveTextContent(/problem submitting your request/)
+    expect((await screen.findByRole('alert')).textContent).toMatch(
+      /problem submitting your request/,
+    )
     expect(screen.getByRole('form', {name: 'Request access'})).toBeInTheDocument()
   })
 
@@ -464,6 +466,7 @@ describe('RequestAccessForm', () => {
     await userEvent.type(await screen.findByRole('textbox', {name: 'Message'}), 'please')
 
     const nextClient = createClientStub()
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the form suspends on its load promise with use(); React only resumes it inside an awaited act
     await act(async () => {
       rerender(formUi({client: nextClient}))
     })
@@ -485,10 +488,12 @@ describe('RequestAccessForm', () => {
     // Hiding tears the subscription down, so the reveal subscribes afresh; the
     // microtask gives react-rx a chance to release anything it held per
     // subscriber. The settled promise must survive on the hook's cache entry.
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the form suspends on its load promise with use(); React only resumes it inside an awaited act
     await act(async () => {
       rerender(ui('hidden'))
       await Promise.resolve()
     })
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the form suspends on its load promise with use(); React only resumes it inside an awaited act
     await act(async () => {
       rerender(ui('visible'))
     })
@@ -508,10 +513,12 @@ describe('RequestAccessForm', () => {
 
     // Past the TTL the hook evicts its cache entry and lets the shared source
     // go; the requests have completed by then, so nothing must start them again.
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the form suspends on its load promise with use(); React only resumes it inside an awaited act
     await act(async () => {
       rerender(ui('hidden'))
       await new Promise((resolve) => setTimeout(resolve, DEFAULT_HOOK_TTL + 100))
     })
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the form suspends on its load promise with use(); React only resumes it inside an awaited act
     await act(async () => {
       rerender(ui('visible'))
     })
@@ -522,6 +529,7 @@ describe('RequestAccessForm', () => {
 
   it('fetches once under StrictMode', async () => {
     const client = createClientStub()
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- the form suspends on its load promise with use(); React only resumes it inside an awaited act
     await act(async () => {
       render(<StrictMode>{formUi({client})}</StrictMode>)
     })
@@ -588,14 +596,14 @@ describe('RequestAccessForm behind a suspending host', () => {
     }
 
     root.render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <UnrelatedUpdates />
         <Suspense fallback={null}>
           <HostCheck>
             <RequestAccessForm client={client} resourceId="project-a" />
           </HostCheck>
         </Suspense>
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     expect(await screen.findByRole('form', {name: 'Request access'}, {timeout: 2000})).toBeVisible()

@@ -141,7 +141,7 @@ export function useReadOnlyFormInput(
  * `target` and `currentTarget` are the native control itself, so `.checked`, `.value`, `.name`,
  * `.form` and `.validity` read as they do in v4.
  */
-export function createChangeEvent<T extends NativeControl>(
+function createChangeEvent<T extends NativeControl>(
   control: T,
   nativeEvent: Event | undefined,
 ): ChangeEvent<T> {

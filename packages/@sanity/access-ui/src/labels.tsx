@@ -42,7 +42,7 @@ export interface RequestAccessLabels {
   signOut: ReactNode
 }
 
-/** @internal */
+/** @public */
 export type ResolvedRequestAccessLabels = RequestAccessLabels &
   Required<
     Pick<

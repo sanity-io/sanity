@@ -25,8 +25,6 @@ const styles = stylex.create({
 
 export type IconComponent = ComponentType<Omit<SVGProps<SVGSVGElement>, 'ref'>>
 
-export type IconSize = 0 | 1 | 2 | 3 | 4
-
 export interface IconProps
   extends
     Omit<SVGProps<SVGSVGElement>, 'ref' | 'size' | 'height' | 'width'>,

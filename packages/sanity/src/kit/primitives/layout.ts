@@ -10,16 +10,16 @@ function token(group: Readonly<Record<string, string>>, name: string, fallback =
 }
 
 /** `var(--sanity-space-N)` for a space index. Negative indexes give the negated space. */
-export function spaceVar(index: number): string {
+function spaceVar(index: number): string {
   const value = token(primitiveTokens, `--sanity-space-${Math.abs(index)}`)
   return index < 0 ? `calc(${value} * -1)` : value
 }
 
-export function radiusVar(radius: number | 'full'): string {
+function radiusVar(radius: number | 'full'): string {
   return radius === 'full' ? '9999px' : token(primitiveTokens, `--sanity-radius-${radius}`)
 }
 
-export function elevationVar(shadow: number): string {
+function elevationVar(shadow: number): string {
   return shadow === 0
     ? '0 0 #0000'
     : token(semanticTokens, `--sanity-elevation-${shadow}`, '0 0 #0000')

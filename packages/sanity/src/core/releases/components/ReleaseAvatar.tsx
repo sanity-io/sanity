@@ -3,7 +3,7 @@ import {BoltIcon} from '@sanity/icons/Bolt'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {DotIcon} from '@sanity/icons/Dot'
 import SparkleIcon from '@sanity/icons/Sparkle'
-import {use} from 'react'
+import {type CSSProperties, use} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
 
 import {type BadgeTone, Flex, Icon, type IconProps as UIIconProps} from '../../../kit'
@@ -126,7 +126,7 @@ export const ReleaseAvatarIcon = ({
       '--card-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
       'color': `var(--card-badge-${resolvedTone}-icon-color)`,
       'margin': fontSize === 2 ? '-0.4375rem' : '-0.375rem',
-    },
+    } as CSSProperties,
     'size': fontSize,
   }
   if (isAgentBundleName(release)) return <Icon icon={SparkleIcon} {...iconProps} />

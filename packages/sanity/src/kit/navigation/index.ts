@@ -1,4 +1,3 @@
-export {Breadcrumbs, type BreadcrumbsProps} from './Breadcrumbs'
-export {Tab, type TabProps, type TabTone} from './Tab'
-export {TabList, type TabListProps} from './TabList'
-export {TabPanel, type TabPanelProps} from './TabPanel'
+export {Tab} from './Tab'
+export {TabList} from './TabList'
+export {TabPanel} from './TabPanel'

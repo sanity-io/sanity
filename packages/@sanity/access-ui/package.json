@@ -47,17 +47,13 @@
   },
   "dependencies": {
     "@sanity/client": "catalog:",
-    "@sanity/icons": "^5.4.1",
-    "@sanity/ui": "catalog:",
     "react-rx": "catalog:",
-    "rxjs": "^7.8.2",
-    "ui5": "catalog:"
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "@repo/test-config": "workspace:*",
     "@repo/tsconfig": "workspace:*",
     "@repo/tsdown.config": "workspace:*",
-    "@storybook/react-vite": "^11.0.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
@@ -68,7 +64,6 @@
     "oxc-transform-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "styled-components": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",

@@ -363,8 +363,9 @@ declare module '@sanity/types' {
      * See also {@link BlockDecoratorProps | BlockDecoratorProps}
      *
      * @public
-     * @remarks - Try not to hard code CSS properties that could be derived from `@sanity/ui`.
-     * This will make sure your rendering looks good independent of the theme context it appears in.
+     * @remarks - Try not to hard code colors that the studio's theme provides: read the `--card-*` custom
+     * properties, such as `var(--card-fg-color)`. This will make sure your rendering looks good
+     * independent of the theme context it appears in.
      * - Don't render arbitrary text nodes as this will confuse the editor with
      * what is editable text and not. If you need arbitrary text, make sure to wrap them in in a
      * container with `contentEditable={false}`.
@@ -386,21 +387,19 @@ declare module '@sanity/types' {
      * See also {@link BlockStyleProps | BlockStyleProps}
      *
      * @public
-     * @remarks - Try not to hard code CSS properties that could be derived from `@sanity/ui`.
-     * This will make sure your rendering looks good independent of the theme context it appears in.
+     * @remarks - Try not to hard code colors that the studio's theme provides: read the `--card-*` custom
+     * properties, such as `var(--card-fg-color)`. This will make sure your rendering looks good
+     * independent of the theme context it appears in.
      * - Don't render arbitrary text nodes as this will confuse the editor with
      * what is editable text and not. If you need arbitrary text, make sure to wrap them in in a
      * container with `contentEditable={false}`.
      * @example Example of rendering a custom style for article leads which is bigger,
-     * and bolder, but will adapt to what the current `@sanity/ui` theme has defined
-     * as actual values for weight "bold" and `size={3}`.
+     * and bolder, but takes its color from the card it appears in.
      * ```ts
-     * import {Text} from '@sanity/ui'
-     *
      * const LeadStyle = (props: BlockStyleProps) => (
-     *   <Text weight="bold" size={3}>
+     *   <span style={{color: 'var(--card-fg-color)', fontSize: '1.25em', fontWeight: 700}}>
      *     {props.children}
-     *   </Text>
+     *   </span>
      * )
      * ```
      */
@@ -413,8 +412,9 @@ declare module '@sanity/types' {
      * See also {@link BlockListItemProps | BlockListItemProps}
      *
      * @public
-     * @remarks - Try not to hard code CSS properties that could be derived from `@sanity/ui`.
-     * This will make sure your rendering looks good independent of the theme context it appears in.
+     * @remarks - Try not to hard code colors that the studio's theme provides: read the `--card-*` custom
+     * properties, such as `var(--card-fg-color)`. This will make sure your rendering looks good
+     * independent of the theme context it appears in.
      * - Don't render arbitrary text nodes as this will confuse the editor with
      * what is editable text and not. If you need arbitrary text, make sure to wrap them in in a
      * container with `contentEditable={false}`.

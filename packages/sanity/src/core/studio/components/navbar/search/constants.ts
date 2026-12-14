@@ -9,8 +9,6 @@ export const GLOBAL_SEARCH_KEY = 'k'
 export const GLOBAL_SEARCH_KEY_MODIFIER = IS_MAC ? 'Cmd' : 'Ctrl'
 
 export const POPOVER_INPUT_PADDING = 16 // px, the theme's space 4
-export const POPOVER_MAX_HEIGHT = 735 // px
-export const POPOVER_MAX_WIDTH = 800 // px
 
 // Custom space between buttons and popover content
 export const POPOVER_VERTICAL_MARGIN = 5 // px

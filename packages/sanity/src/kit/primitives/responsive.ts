@@ -32,7 +32,7 @@ export function isResponsiveArray<T>(
  * The value of each of the `BREAKPOINT_COUNT` breakpoints. A breakpoint without a value takes the
  * one before it, and the first one without any takes `fallback`.
  */
-export function fillBreakpoints<T>(
+function fillBreakpoints<T>(
   values: readonly (T | null | undefined)[],
   toCss: (value: T) => string,
   fallback: string,

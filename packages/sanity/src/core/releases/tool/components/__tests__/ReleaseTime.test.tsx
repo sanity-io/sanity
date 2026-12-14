@@ -2,7 +2,6 @@ import {render, screen, waitFor} from '@testing-library/react'
 import {type ComponentProps} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
-import {getByDataUi} from '../../../../../../test/setup/customQueries'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {useTimeZoneMockReturn} from '../../../../hooks/__mocks__/useTimeZone.mock'
 import {
@@ -85,7 +84,7 @@ describe('ReleaseTime', () => {
     expect(screen.getByText('Oct 10, 2023', {exact: false})).toBeInTheDocument()
   })
 
-  it('renders nothing when releaseType is "scheduled" and publishDate is not available', async () => {
+  it('renders no date when releaseType is "scheduled" and publishDate is not available', async () => {
     await renderTest({
       release: {
         ...scheduledRelease,
@@ -95,6 +94,7 @@ describe('ReleaseTime', () => {
       } as TableRelease,
     })
 
-    expect(getByDataUi(document.body, 'ToastProvider')).toBeEmptyDOMElement()
+    expect(screen.getByText('Scheduled')).toBeInTheDocument()
+    expect(screen.queryByText('Oct 10, 2023', {exact: false})).not.toBeInTheDocument()
   })
 })

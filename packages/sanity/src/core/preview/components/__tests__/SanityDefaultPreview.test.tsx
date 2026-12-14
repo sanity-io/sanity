@@ -5,12 +5,11 @@ import {
   tryGetImageDimensions,
 } from '@sanity/asset-utils'
 import {createImageUrlBuilder} from '@sanity/image-url'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen, waitFor} from '@testing-library/react'
 import {type ComponentType} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitRoot} from '../../../../kit'
 import {
   type PreviewLayoutKey,
   type PreviewMediaDimensions,
@@ -25,8 +24,6 @@ vi.mock('@sanity/asset-utils')
 vi.mock('../../../hooks/useClient')
 vi.mock('../../../form/inputs/files/ImageInput/useImageUrl')
 vi.mock('@sanity/image-url')
-
-const theme = buildTheme()
 
 const playbackInfo = {
   id: 'playback-id',
@@ -178,9 +175,9 @@ describe('SanityDefaultPreview - video media', () => {
       dimensions: PreviewMediaDimensions
     }>
     render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <VideoMediaPreview dimensions={dimensions} />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     await waitFor(() => {

@@ -181,9 +181,7 @@ export function DiffViewPane({
               xstyle={styles.paneLayout}
               data-read-only-pane={variantsEnabled ? '' : undefined}
               ref={setBoundaryElement}
-              style={{
-                '--grid-area': `${role}-document`,
-              }}
+              style={{'--grid-area': `${role}-document`} as CSSProperties}
               borderLeft={role === 'next'}
             >
               <Scroller
