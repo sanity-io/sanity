@@ -159,7 +159,12 @@ function UploadPlaceholderComponent(props: UploadPlaceholderProps) {
 
   if (disableNew) {
     return browse ? (
-      <Flex alignItems="center" justifyContent="flex-end" ref={setRootElement}>
+      <Flex
+        alignItems="center"
+        data-testid="upload-placeholder-browse-only"
+        justifyContent="flex-end"
+        ref={setRootElement}
+      >
         {browse}
       </Flex>
     ) : null

@@ -41,7 +41,11 @@ function ImageInputUploadPlaceholderComponent(props: {
     <div style={{padding: 1}}>
       <Card tone={readOnly ? 'transparent' : 'inherit'} border paddingX={3} paddingY={2} radius={2}>
         {disableNew ? (
-          <Flex alignItems="center" justifyContent="flex-end">
+          <Flex
+            alignItems="center"
+            data-testid="upload-placeholder-browse-only"
+            justifyContent="flex-end"
+          >
             {renderBrowser()}
           </Flex>
         ) : (
