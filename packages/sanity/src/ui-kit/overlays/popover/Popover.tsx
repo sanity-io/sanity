@@ -42,6 +42,7 @@ import {
   popupConstrained,
   popupFitContent,
   popupMatchWidth,
+  popupMinContent,
   popupUnconstrained,
   positioner as positionerClass,
 } from './Popover.css'
@@ -250,7 +251,7 @@ export function Popover(
     surface,
     popupClass,
     avoidCollisions ? popupConstrained : popupUnconstrained,
-    matchReferenceWidth ? popupMatchWidth : popupSizeClass ? undefined : popupFitContent,
+    matchReferenceWidth ? popupMatchWidth : [popupMinContent, !popupSizeClass && popupFitContent],
     animate ? animated : undefined,
     portalTheme.className,
     shape.className,
