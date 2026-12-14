@@ -253,8 +253,9 @@ describe('UserAvatar', () => {
         </>,
       )
 
-      const [legacy, small, medium] = [...container.querySelectorAll(SKELETON)].map(
-        (skeleton) => getComputedStyle(skeleton).width,
+      // The size is a data attribute: jsdom loads no stylesheet, so it has no computed width
+      const [legacy, small, medium] = [...container.querySelectorAll(SKELETON)].map((skeleton) =>
+        skeleton.getAttribute('data-size'),
       )
       expect(legacy).toBe(small)
       expect(legacy).not.toBe(medium)

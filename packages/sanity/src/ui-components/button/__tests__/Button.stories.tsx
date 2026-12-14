@@ -1,9 +1,9 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {type ButtonTone, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Grid} from 'ui5'
+import {Flex, Grid, Text, VStack} from 'ui5'
 
+import {type ButtonTone} from '../../tones/tones'
 import {Button} from '../Button'
 
 // Card and tone-related coverage is prioritized while migrating from
@@ -13,7 +13,8 @@ const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'criti
 const MODES = ['default', 'ghost', 'bleed'] as const
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Button.
+ * The studio's `ui-components` wrapper around the `@sanity/ui` 5 Button, which keeps the v4 modes
+ * and tones.
  */
 const meta = {
   title: 'UI Components/Button',
@@ -37,9 +38,9 @@ export const Default: Story = {
 export const AllVariants: Story = {
   args: {text: 'Button'},
   render: () => (
-    <Stack padding={4} gap={5}>
+    <Flex flexDirection="column" gap={5} padding={4}>
       {MODES.map((mode) => (
-        <Stack key={mode} gap={3}>
+        <VStack key={mode} gap={3}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
             mode="{mode}"
           </Text>
@@ -58,13 +59,13 @@ export const AllVariants: Story = {
               <Button key={`${tone}-icon`} icon={PublishIcon} mode={mode} tone={tone} text={tone} />
             ))}
           </Grid>
-        </Stack>
+        </VStack>
       ))}
       <Flex gap={2}>
         <Button loading text="Loading" tone="primary" />
         <Button size="large" text="Large" tone="primary" />
         <Button icon={AddIcon} text={undefined} tooltipProps={null} tone="primary" />
       </Flex>
-    </Stack>
+    </Flex>
   ),
 }

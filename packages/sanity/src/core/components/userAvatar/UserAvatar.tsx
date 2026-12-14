@@ -1,17 +1,8 @@
 import {type User} from '@sanity/types'
-import {
-  Avatar,
-  type AvatarPosition,
-  type AvatarProps,
-  type AvatarSize,
-  type AvatarStatus,
-  Skeleton,
-} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {type RefAttributes, Suspense, use, useMemo} from 'react'
+import {clsx} from 'clsx'
+import {type ComponentProps, type RefAttributes, Suspense, use, useMemo} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {catchError, type Observable, of} from 'rxjs'
-import {css, styled} from 'styled-components'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useUserStore} from '../../store/datastores'
@@ -20,31 +11,45 @@ import {getUserFromCurrentUser, type UserStore} from '../../store/user/userStore
 import {useUserColor} from '../../user-color/hooks'
 import {createObservableCache} from '../../util/createObservableCache'
 import {isRecord} from '../../util/isRecord'
+import {type AvatarPosition, type AvatarSize, type AvatarStatus, StudioAvatar} from './StudioAvatar'
+import {skeleton} from './StudioAvatar.css'
 
-interface AvatarSkeletonProps {
+export type {AvatarPosition, AvatarSize, AvatarStatus} from './StudioAvatar'
+
+/**
+ * @hidden
+ * @beta
+ */
+export interface AvatarSkeletonProps extends ComponentProps<'div'> {
   $size?: AvatarSize
+  /** Pulses the skeleton. */
+  animated?: boolean
 }
 
 /**
  * A loading skeleton element representing a user avatar
  * @beta
  */
-export const AvatarSkeleton = styled(Skeleton)<AvatarSkeletonProps>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const size = props.$size ?? 1
-  return css`
-    border-radius: 50%;
-    width: ${theme.avatar.sizes[size].size}px;
-    height: ${theme.avatar.sizes[size].size}px;
-  `
-})
+export function AvatarSkeleton(props: AvatarSkeletonProps) {
+  const {$size = 1, animated, className, ...rest} = props
+
+  return (
+    <div
+      data-ui="Skeleton"
+      {...rest}
+      className={clsx(skeleton, className)}
+      data-animated={animated ? '' : undefined}
+      data-size={$size}
+    />
+  )
+}
 
 /**
  * @hidden
  * @beta
  */
 export interface UserAvatarProps {
-  __unstable_hideInnerStroke?: AvatarProps['__unstable_hideInnerStroke']
+  __unstable_hideInnerStroke?: boolean
   animateArrowFrom?: AvatarPosition
   /**
    * Leaves out the browser's own name tooltip. For an avatar whose name another label already
@@ -68,6 +73,15 @@ const LEGACY_TO_UI_AVATAR_SIZES: {[key: string]: AvatarSize | undefined} = {
   large: 2,
 }
 
+/**
+ * Untyped callers still pass the legacy string sizes, and `@sanity/ui` 4's `AvatarStack` passes a
+ * responsive array: neither fits a single `size`.
+ */
+function normalizeSize(size: unknown): AvatarSize | undefined {
+  const value = Array.isArray(size) ? size[0] : size
+  return typeof value === 'string' ? LEGACY_TO_UI_AVATAR_SIZES[value] : (value as AvatarSize)
+}
+
 function nameToInitials(fullName: string) {
   const namesArray = fullName.replace(symbols, '').split(whitespace)
 
@@ -84,8 +98,7 @@ function nameToInitials(fullName: string) {
  */
 export function UserAvatar(props: UserAvatarProps) {
   const {user, withTooltip, ...restProps} = props
-  // Untyped callers still pass legacy string sizes, which neither `Avatar` nor the skeletons take
-  const size = typeof props.size === 'string' ? LEGACY_TO_UI_AVATAR_SIZES[props.size] : props.size
+  const size = normalizeSize(props.size)
 
   if (isRecord(user)) {
     if (withTooltip) {
@@ -124,7 +137,7 @@ function StaticUserAvatar(
   return (
     // React can suspend on the `<img>` that `Avatar` renders until the image has loaded
     <Suspense fallback={<AvatarSkeleton $size={size} animated />}>
-      <Avatar
+      <StudioAvatar
         __unstable_hideInnerStroke
         animateArrowFrom={animateArrowFrom}
         arrowPosition={position}

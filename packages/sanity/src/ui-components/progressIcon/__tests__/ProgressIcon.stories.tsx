@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Icon, VStack} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
+import {toneProps} from '../../tones/tones'
 import {ProgressIcon} from '../ProgressIcon'
 
 /**
@@ -67,7 +67,7 @@ export const AllVariants: Story = {
         ))}
       </Flex>
       <Flex>
-        <Card padding={2} radius="full" tone="primary">
+        <Box {...toneProps('primary')} padding={2} radius="full">
           <Flex alignItems="center" gap={2}>
             <Icon
               size={1}
@@ -79,7 +79,7 @@ export const AllVariants: Story = {
               Validating 4 / 10
             </Text>
           </Flex>
-        </Card>
+        </Box>
       </Flex>
     </Flex>
   ),
