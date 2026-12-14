@@ -1,5 +1,5 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReactNode} from 'react'
-import {Box} from 'ui5'
 
 import {Preview} from '../../../preview/components/Preview'
 import {type FieldPreviewComponent} from '../../preview/types'
@@ -8,9 +8,9 @@ import {DiffFromTo} from './DiffFromTo'
 
 const FallbackPreview: FieldPreviewComponent<ReactNode> = ({value, schemaType}) => {
   return (
-    <Box padding={2}>
+    <VStack padding={2}>
       <Preview schemaType={schemaType} value={value as any} layout="default" />
-    </Box>
+    </VStack>
   )
 }
 

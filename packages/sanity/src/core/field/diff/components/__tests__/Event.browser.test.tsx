@@ -1,5 +1,5 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -10,6 +10,7 @@ import {
   visibleTooltips,
 } from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {
   type CreateDocumentVersionEvent,
@@ -85,7 +86,7 @@ function EventRow({
 }) {
   return (
     <VStack gap={2} data-testid={testId}>
-      <Text muted size={1} weight="medium">
+      <Text as="div" color="secondary" hasCapsize type="label">
         {label}
       </Text>
       {children}
@@ -99,8 +100,8 @@ function EventHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
       <LocaleProvider>
-        <Card padding={4} style={{maxWidth: 420}}>
-          <VStack gap={5}>
+        <StudioCard padding={4} style={{maxWidth: 420}}>
+          <VStack gap={8}>
             <EventRow label="editDocumentVersion, changes-by tooltip" testId="event-edit">
               <Event event={EDIT_EVENT} showChangesBy="tooltip" />
             </EventRow>
@@ -117,7 +118,7 @@ function EventHarness() {
               <Event event={EDIT_EVENT} showChangesBy="inline" />
             </EventRow>
           </VStack>
-        </Card>
+        </StudioCard>
       </LocaleProvider>
     </TestWrapper>
   )
@@ -150,7 +151,7 @@ describe('Event', () => {
     // The tooltip variant lists them on hover of the trailing avatar stack
     // (the leading stack is the event author).
     expect(edit.getByText('Changes by', {exact: true}).elements().filter(isShown)).toHaveLength(0)
-    const stacks = edit.element().querySelectorAll('[data-ui="AvatarStack"]')
+    const stacks = edit.element().querySelectorAll('[data-testid="user-avatar-stack"]')
     expect(stacks).toHaveLength(2)
     await userEvent.hover(stacks[1])
     // Heading, display name. The avatar paints its initial without text.

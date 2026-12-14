@@ -1,7 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {PlayIcon} from '@sanity/icons/Play'
-import {Skeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {type PreviewMediaDimensions} from '../../../core/components/previews/types'
 import {
@@ -10,6 +11,18 @@ import {
   type VideoPlaybackInfoLoadable,
 } from '../VideoInput/useVideoPlaybackInfo'
 import {parseVideoAssetSource, type VideoAssetSource} from './isVideoAssetSource'
+
+const styles = stylex.create({
+  fill: {
+    height: '100%',
+    width: '100%',
+  },
+  cover: {
+    height: '100%',
+    objectFit: 'cover',
+    width: '100%',
+  },
+})
 
 export interface VideoThumbnailProps {
   value: VideoAssetSource
@@ -36,14 +49,14 @@ export function getVideoThumbnailParams(
 
 function ThumbnailFallback() {
   return (
-    <Flex
-      alignItems="center"
+    <HStack
+      align="center"
       data-testid="video-thumbnail-fallback"
-      justifyContent="center"
-      style={{width: '100%', height: '100%'}}
+      justify="center"
+      xstyle={styles.fill}
     >
       <PlayIcon />
-    </Flex>
+    </HStack>
   )
 }
 
@@ -63,11 +76,9 @@ export function VideoThumbnailContent({state}: {state: VideoPlaybackInfoLoadable
 
   if (state.isLoading) {
     return (
-      <Skeleton
-        animated
-        data-testid="video-thumbnail-loading"
-        style={{width: '100%', height: '100%'}}
-      />
+      <div data-testid="video-thumbnail-loading" {...stylex.props(styles.fill)}>
+        <Skeleton height="100%" width="100%" />
+      </div>
     )
   }
 
@@ -75,12 +86,12 @@ export function VideoThumbnailContent({state}: {state: VideoPlaybackInfoLoadable
 
   return (
     <img
+      {...stylex.props(styles.cover)}
       src={thumbnailUrl}
       alt=""
       data-testid="video-thumbnail-image"
       onError={() => setFailedUrl(thumbnailUrl)}
       referrerPolicy="strict-origin-when-cross-origin"
-      style={{width: '100%', height: '100%', objectFit: 'cover'}}
     />
   )
 }

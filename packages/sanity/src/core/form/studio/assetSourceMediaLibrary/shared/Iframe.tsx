@@ -1,44 +1,48 @@
-import {Card} from '@sanity/ui'
-import {type CSSProperties, type Ref, type RefAttributes} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {type RefAttributes} from 'react'
+
+import {StudioCard} from '../../../../astryx'
 
 export interface IframeProps {
   src: string
   hidden?: boolean
 }
 
-const defaultStyle: CSSProperties = {
-  display: 'flex',
-  width: '100%',
-  height: '100%',
-  flexDirection: 'column',
-  overflow: 'hidden',
-}
-
-const hiddenStyle: CSSProperties = {
-  display: 'none',
-}
+const styles = stylex.create({
+  card: {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    overflow: 'hidden',
+    width: '100%',
+  },
+  hidden: {
+    display: 'none',
+  },
+  iframe: {
+    border: 'none',
+    flexGrow: 1,
+    height: '100%',
+    margin: 0,
+    overflow: 'hidden',
+    padding: 0,
+    width: '100%',
+  },
+})
 
 export function Iframe(props: IframeProps & RefAttributes<HTMLIFrameElement>) {
   const {ref: forwardedRef, src, hidden} = props
   return (
-    <Card style={hidden ? hiddenStyle : defaultStyle}>
+    <StudioCard xstyle={[styles.card, hidden && styles.hidden]}>
       <iframe
+        {...stylex.props(styles.iframe)}
         ref={forwardedRef}
         src={src}
         // Media Library runs on another origin. Without this, the browser's
         // permissions policy blocks navigator.clipboard.writeText in the frame,
         // so "copy link" and other copy actions fail silently.
         allow="clipboard-write"
-        style={{
-          overflow: 'hidden',
-          flexGrow: 1,
-          border: 'none',
-          margin: 0,
-          padding: 0,
-          height: '100%',
-          width: '100%',
-        }}
       />
-    </Card>
+    </StudioCard>
   )
 }

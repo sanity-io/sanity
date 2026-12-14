@@ -1,9 +1,22 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Asset} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {type KeyboardEvent, type MouseEvent} from 'react'
-import {Spinner, Text, Grid, Flex, Box} from 'ui5'
 
 import {AssetThumb} from './AssetThumb'
-import {thumbGrid} from './ImageListView.css'
+
+const styles = stylex.create({
+  root: {
+    padding: primitives['--sanity-space-4'],
+  },
+  grid: {
+    display: 'grid',
+    gap: primitives['--sanity-space-2'],
+    gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
+  },
+})
 
 interface ImageListViewProps {
   isLoading?: boolean
@@ -17,8 +30,8 @@ interface ImageListViewProps {
 export function ImageListView(props: ImageListViewProps) {
   const {isLoading, assets, selectedAssets, onItemClick, onItemKeyPress, onDeleteFinished} = props
   return (
-    <Box padding={4}>
-      <Grid className={thumbGrid} gap={2}>
+    <div {...stylex.props(styles.root)}>
+      <div {...stylex.props(styles.grid)}>
         {assets.map((asset) => (
           <AssetThumb
             key={asset._id}
@@ -29,17 +42,12 @@ export function ImageListView(props: ImageListViewProps) {
             onDeleteFinished={onDeleteFinished}
           />
         ))}
-      </Grid>
+      </div>
       {isLoading && assets.length === 0 && (
-        <Flex justifyContent="center">
-          <Spinner
-            style={{
-              color: 'var(--sui-foreground-low)',
-            }}
-          />
-        </Flex>
+        <HStack justify="center">
+          <Spinner shade="subtle" />
+        </HStack>
       )}
-      {!isLoading && assets.length === 0 && <Text align="center" muted as="div" trim={true} />}
-    </Box>
+    </div>
   )
 }

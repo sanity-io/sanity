@@ -1,21 +1,42 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type Card} from '@sanity/ui'
-import {type ComponentProps, useCallback, useState} from 'react'
-import {Icon, Text} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useState} from 'react'
 
+import {type StudioCardProps} from '../../../../astryx'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {mutedStyles} from '../../arrays/common/typography'
 import {type AssetAccessPolicy} from '../types'
-import {ErrorIconWrapper, FlexOverlay, Overlay, RatioBox} from './ImagePreview.styled'
+import {imagePreviewStyles, Overlay, RatioBox} from './ImagePreview.styled'
+
+const styles = stylex.create({
+  overlayBody: {
+    alignItems: 'center',
+    bottom: 0,
+    justifyContent: 'center',
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  warningIcon: {
+    color: 'var(--card-icon-color)',
+    fontSize: '1.5em',
+  },
+})
 
 interface ImagePreviewProps {
   alt: string
   accessPolicy?: AssetAccessPolicy
+  readOnly?: boolean
   src?: string
 }
 
-export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewProps) {
-  const {accessPolicy = 'public', src, ...rest} = props
+export function ImagePreview(props: Omit<StudioCardProps, 'xstyle'> & ImagePreviewProps) {
+  const {accessPolicy = 'public', readOnly: _readOnly, src, ...rest} = props
   // Keyed by src so a load that fires before effects run can't be reset; another src reads as loading.
   const [result, setResult] = useState<{src: string; status: 'loaded' | 'error'} | null>(null)
   const status = result && result.src === src ? result.status : 'loading'
@@ -38,6 +59,7 @@ export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewPr
 
       {src && (
         <img
+          {...stylex.props(imagePreviewStyles.image)}
           src={src}
           data-testid="hotspot-image-input"
           alt={props.alt}
@@ -53,9 +75,9 @@ export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewPr
 function LoadingOverlay() {
   return (
     <Overlay padding={3} tone="transparent">
-      <FlexOverlay flexDirection="column" alignItems="center" justifyContent="center">
+      <VStack align="center" justify="center" xstyle={styles.overlayBody}>
         <LoadingBlock showText />
-      </FlexOverlay>
+      </VStack>
     </Overlay>
   )
 }
@@ -65,17 +87,14 @@ function AccessWarningOverlay() {
 
   return (
     <Overlay padding={3} tone="critical" border>
-      <FlexOverlay flexDirection="column" alignItems="center" justifyContent="center" gap={2}>
-        <ErrorIconWrapper>
-          <Icon
-            icon={WarningOutlineIcon}
-            style={{color: 'var(--card-icon-color)', fontSize: '1.5em'}}
-          />
-        </ErrorIconWrapper>
-        <Text muted size={1} as="div" trim={true} tone="critical">
+      <VStack align="center" gap={2} justify="center" xstyle={styles.overlayBody}>
+        <div {...stylex.props(imagePreviewStyles.errorIcon)}>
+          <Icon color="inherit" icon={WarningOutlineIcon} size="lg" xstyle={styles.warningIcon} />
+        </div>
+        <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={mutedStyles.text}>
           {t('inputs.image.error.possible-access-restriction')}
         </Text>
-      </FlexOverlay>
+      </VStack>
     </Overlay>
   )
 }

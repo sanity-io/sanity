@@ -1,13 +1,13 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityDocument} from '@sanity/client'
 import {RevertIcon} from '@sanity/icons/Revert'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {startTransition, useCallback, use, useMemo, useState} from 'react'
 import {DiffContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {
   getPairTarget,
@@ -23,8 +23,8 @@ import {buildObjectChangeList} from '../changes/buildChangeList'
 import {flattenChangeNode} from '../changes/helpers'
 import {undoChange} from '../changes/undoChange'
 import {useDocumentChange} from '../hooks/useDocumentChange'
-import {ChangeListWrapper} from './ChangeList.styled'
 import {ChangeResolver} from './ChangeResolver'
+import {changeListStyles} from './GroupChange.styled'
 import {NoChanges} from './NoChanges'
 import {RevertChangesConfirmDialog} from './RevertChangesConfirmDialog'
 
@@ -129,9 +129,9 @@ export function ChangeList({diff, fields, schemaType}: ChangeListProps): React.J
   const showFooter = isRoot && changes.length > 1
 
   return (
-    <Card>
-      <VStack gap={5}>
-        <VStack as={ChangeListWrapper} gap={5}>
+    <StudioCard>
+      <VStack gap={8}>
+        <VStack gap={8} xstyle={changeListStyles.grid}>
           {changes.map((change) => (
             <div key={change.key}>
               <ChangeResolver
@@ -173,7 +173,7 @@ export function ChangeList({diff, fields, schemaType}: ChangeListProps): React.J
         changeCount={changes.length}
         referenceElement={buttonElement}
       />
-    </Card>
+    </StudioCard>
   )
 }
 

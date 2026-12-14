@@ -1,5 +1,3 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -14,7 +12,6 @@ import {
 
 vi.mock('../../../../core/hooks/useClient')
 
-const theme = buildTheme()
 const dimensions: VideoThumbnailProps['dimensions'] = {width: 100.1, height: 50.1, dpr: 2}
 const value: VideoThumbnailProps['value'] = {
   _type: 'sanity.video',
@@ -35,11 +32,7 @@ const playbackInfo = {
 }
 
 function renderContent(state: VideoPlaybackInfoLoadable) {
-  return render(
-    <ThemeProvider theme={theme}>
-      <VideoThumbnailContent state={state} />
-    </ThemeProvider>,
-  )
+  return render(<VideoThumbnailContent state={state} />)
 }
 
 describe('getVideoThumbnailParams', () => {
@@ -152,11 +145,7 @@ describe('VideoThumbnail', () => {
   })
 
   it('loads a thumbnail through useVideoPlaybackInfo with a mocked client', async () => {
-    render(
-      <ThemeProvider theme={theme}>
-        <VideoThumbnail value={value} dimensions={dimensions} />
-      </ThemeProvider>,
-    )
+    render(<VideoThumbnail value={value} dimensions={dimensions} />)
 
     expect(screen.getByTestId('video-thumbnail-loading')).toBeInTheDocument()
 

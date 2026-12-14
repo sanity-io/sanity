@@ -1,6 +1,6 @@
 import {type AssetSourceUploadFile} from '@sanity/types'
-import {type useToast} from '@sanity/ui/toast'
 
+import {type useStudioToast} from '../../../../astryx'
 import {type TFunction} from '../../../../i18n/types'
 
 /**
@@ -19,7 +19,7 @@ import {type TFunction} from '../../../../i18n/types'
  */
 export function pushAlreadyExistsWarnings(options: {
   files: AssetSourceUploadFile[] | undefined
-  push: ReturnType<typeof useToast>['push']
+  push: ReturnType<typeof useStudioToast>['push']
   t: TFunction
 }): void {
   const {files, push, t} = options

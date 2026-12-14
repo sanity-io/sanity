@@ -1,45 +1,49 @@
-import {Card} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
-export const RatioBox = styled(Card)`
-  position: relative;
-  width: 100%;
-  min-height: 3.75rem;
-  max-height: min(calc(var(--image-height) * 1px), 30vh);
-  aspect-ratio: var(--image-width) / var(--image-height);
+import {StudioCard, type StudioCardProps} from '../../../../astryx'
 
-  & img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: scale-down;
-    object-position: center;
-  }
-`
+export const imagePreviewStyles = stylex.create({
+  ratioBox: {
+    aspectRatio: 'var(--image-width) / var(--image-height)',
+    maxHeight: 'min(calc(var(--image-height) * 1px), 30vh)',
+    minHeight: '3.75rem',
+    position: 'relative',
+    width: '100%',
+  },
+  image: {
+    display: 'block',
+    height: '100%',
+    objectFit: 'scale-down',
+    objectPosition: 'center',
+    width: '100%',
+  },
+  overlay: {
+    backdropFilter: 'blur(10px)',
+    backgroundColor: 'color-mix(in srgb, transparent, var(--card-bg-color) 80%)',
+    bottom: 0,
+    display: 'flex',
+    justifyContent: 'flex-end',
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  errorIcon: {
+    alignItems: 'center',
+    display: 'flex',
+    justifyContent: 'center',
+  },
+})
 
-export const Overlay = styled(Card)`
-  display: flex;
-  justify-content: flex-end;
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  backdrop-filter: blur(10px);
-  background-color: color-mix(in srgb, transparent, var(--card-bg-color) 80%);
-`
+/**
+ * A card that keeps the aspect ratio of the image the nearest `--image-width` and `--image-height`
+ * describe, and stays between a minimum height and 30% of the viewport.
+ */
+export function RatioBox(props: Omit<StudioCardProps, 'xstyle'>) {
+  return <StudioCard {...props} xstyle={imagePreviewStyles.ratioBox} />
+}
 
-export const FlexOverlay = styled(Flex)`
-  position: absolute;
-  top: 0;
-  left: 0;
-  bottom: 0;
-  right: 0;
-`
-
-export const ErrorIconWrapper = styled.div`
-  align-items: center;
-  display: flex;
-  justify-content: center;
-`
+/** Covers a preview with a blurred layer of the card's colour. */
+export function Overlay(props: Omit<StudioCardProps, 'xstyle'>) {
+  return <StudioCard {...props} xstyle={imagePreviewStyles.overlay} />
+}

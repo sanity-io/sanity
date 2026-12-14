@@ -2,11 +2,11 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {DownloadIcon} from '@sanity/icons/Download'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {ResetIcon} from '@sanity/icons/Reset'
-import {MenuDivider} from '@sanity/ui/menu'
-import {useToast} from '@sanity/ui/toast'
 import {type MouseEventHandler, type ReactNode, useCallback} from 'react'
 
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {useStudioToast} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 
 interface Props {
@@ -24,7 +24,7 @@ export function ActionsMenu(props: Props) {
   const {onReset, readOnly, browse, downloadUrl, copyUrl, openInSource, openInSourceName, upload} =
     props
 
-  const {push: pushToast} = useToast()
+  const {push: pushToast} = useStudioToast()
   const {t} = useTranslation()
 
   const handleCopyURL = useCallback(() => {

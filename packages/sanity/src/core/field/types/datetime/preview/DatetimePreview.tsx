@@ -1,3 +1,4 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type SchemaType, type StringSchemaType} from '@sanity/types'
 import {
   DEFAULT_DATE_FORMAT,
@@ -5,20 +6,23 @@ import {
   format,
   parse,
 } from '@sanity/util/legacyDateFormat'
-import {Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {type FieldPreviewComponent} from '../../../preview/types'
-import {datetimeWrapper} from './DatetimePreview.css'
+
+const styles = stylex.create({
+  root: {
+    overflowWrap: 'break-word',
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-2'],
+  },
+})
 
 export const DatetimePreview: FieldPreviewComponent<string> = function DatetimePreview({
   value,
   schemaType,
 }) {
-  return (
-    <Box className={datetimeWrapper} paddingX={2} paddingY={1}>
-      {formatDateTime(value, schemaType)}
-    </Box>
-  )
+  return <div {...stylex.props(styles.root)}>{formatDateTime(value, schemaType)}</div>
 }
 
 function formatDateTime(value: string, schemaType: StringSchemaType): string {

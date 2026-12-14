@@ -1,5 +1,5 @@
+import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {CropIcon} from '@sanity/icons/Crop'
-import {Skeleton} from '@sanity/ui'
 import {type MouseEventHandler, type ReactNode, type RefObject} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
@@ -10,7 +10,7 @@ import {OptionsMenuPopover} from '../common/OptionsMenuPopover'
 
 export const ImageActionsMenuWaitPlaceholder = () => (
   <MenuActionsWrapper padding={2}>
-    <Skeleton style={{width: '25px', height: '25px'}} animated />
+    <Skeleton height={25} width={25} />
   </MenuActionsWrapper>
 )
 

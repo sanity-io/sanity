@@ -1,3 +1,5 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {
   type PluginFilter,
   type PluginPayload,
@@ -10,16 +12,16 @@ import {
   type SanityDocument,
   type ValidationMarker,
 } from '@sanity/types'
-import {Card, useTheme} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {validateItem} from '@sanity/validation/_internal'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {StudioCard, useStudioToast} from '../../../../astryx'
 import {useClient} from '../../../../hooks/useClient'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {useColorSchemeValue} from '../../../../studio/colorScheme'
 import {useWorkspace} from '../../../../studio/workspace'
 import {FormFieldValidationStatus} from '../../../components/formField/FormFieldValidationStatus'
 import {useFormValue} from '../../../contexts/FormValue'
@@ -33,6 +35,20 @@ import {type AssetSelectionItem, type PluginPostMessage} from '../types'
 import {AppDialog} from './Dialog'
 import {Iframe} from './Iframe'
 import {filterMediaValidationMarkers} from './validation'
+
+const styles = stylex.create({
+  footer: {
+    minHeight: '2dvh',
+    position: 'relative',
+  },
+  frame: {
+    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    display: 'flex',
+    inset: 0,
+    overflow: 'hidden',
+    position: 'absolute',
+  },
+})
 
 export interface SelectAssetsDialogProps {
   /** Opaque key for Media Library iframe picker state partitioning; usually precomputed in the asset source. */
@@ -49,10 +65,8 @@ export interface SelectAssetsDialogProps {
 }
 
 export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
-  const theme = useTheme()
   const {t} = useTranslation()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {dark} = theme.sanity.color
+  const dark = useColorSchemeValue() === 'dark'
   const mediaLibraryIds = useMediaLibraryIds()
 
   const mediaLibraryConfig = useSanityMediaLibraryConfig()
@@ -73,7 +87,7 @@ export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
     schemaType,
   } = props
 
-  const toast = useToast()
+  const toast = useStudioToast()
 
   const [assetSelection, setAssetSelection] = useState<AssetSelectionItem[]>(props.selection)
   const [didSelect, setDidSelect] = useState(false)
@@ -204,17 +218,9 @@ export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
       data-testid="media-library-plugin-dialog-select-assets"
       width={3}
       footer={
-        <Card
-          height="fill"
-          padding={3}
-          shadow={1}
-          style={{
-            position: 'relative',
-            minHeight: '2dvh',
-          }}
-        >
-          <Flex gap={3} justifyContent="flex-end">
-            <Flex gap={2} justifyContent="flex-end" alignItems="center">
+        <StudioCard padding={3} shadow={1} xstyle={styles.footer}>
+          <HStack gap={3} justify="end">
+            <HStack align="center" gap={2} justify="end">
               {validation.length > 0 && (
                 <FormFieldValidationStatus fontSize={2} placement="top" validation={validation} />
               )}
@@ -235,23 +241,14 @@ export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
                 size="large"
                 tone="primary"
               />
-            </Flex>
-          </Flex>
-        </Card>
+            </HStack>
+          </HStack>
+        </StudioCard>
       }
     >
-      <Box
-        style={{
-          position: 'absolute',
-          inset: 0,
-          borderTop: '1px solid',
-          borderColor: 'var(--card-border-color)',
-          overflow: 'hidden',
-          display: 'flex',
-        }}
-      >
+      <div {...stylex.props(styles.frame)}>
         <Iframe ref={setIframe} src={iframeUrl} />
-      </Box>
+      </div>
     </AppDialog>
   )
 }

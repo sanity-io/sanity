@@ -1,9 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Asset} from '@sanity/types'
-import {Card, useMediaIndex} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type KeyboardEvent, type MouseEvent} from 'react'
-import {Spinner, Text, VStack, Flex, Grid, Box} from 'ui5'
 
+import {StudioCard, useMediaIndex} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {mutedStyles} from '../../../inputs/arrays/common/typography'
 import {AssetRow} from './AssetRow'
 
 interface Props {
@@ -15,8 +21,45 @@ interface Props {
   selectedAssets: Asset[]
 }
 
-const STYLES_FILENAME = {paddingLeft: '2.2rem'}
-const STYLES_GRID = {gridTemplateColumns: '3fr 1fr 1fr 2fr 30px'}
+const styles = stylex.create({
+  header: {
+    marginBottom: primitives['--sanity-space-1'],
+    paddingBottom: primitives['--sanity-space-2'],
+  },
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: '3fr 1fr 1fr 2fr 30px',
+  },
+  gridGap: {
+    gap: primitives['--sanity-space-1'],
+  },
+  filenameMobile: {
+    flexBasis: '0%',
+    flexGrow: 2,
+    paddingLeft: primitives['--sanity-space-4'],
+  },
+  filename: {
+    flexBasis: '0%',
+    flexGrow: 2,
+    paddingLeft: '2.2rem',
+  },
+  column: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  loading: {
+    paddingBottom: primitives['--sanity-space-2'],
+    paddingTop: primitives['--sanity-space-4'],
+  },
+})
+
+function HeaderText({children}: {children: string}) {
+  return (
+    <Text as="div" color="inherit" hasCapsize type="label" xstyle={mutedStyles.text}>
+      {children}
+    </Text>
+  )
+}
 
 export function FileListView(props: Props) {
   const mediaIndex = useMediaIndex()
@@ -25,52 +68,38 @@ export function FileListView(props: Props) {
 
   const {t} = useTranslation()
   return (
-    <Box>
-      <Card borderBottom paddingBottom={2} marginBottom={1}>
+    <div>
+      <StudioCard borderBottom xstyle={styles.header}>
         {isMobile ? (
-          <Grid style={STYLES_GRID}>
-            <Box flexBasis="0%" flexGrow={2} paddingLeft={5}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
-                {t('asset-source.file.asset-list.header.filename')}
-              </Text>
-            </Box>
-          </Grid>
+          <div {...stylex.props(styles.grid)}>
+            <div {...stylex.props(styles.filenameMobile)}>
+              <HeaderText>{t('asset-source.file.asset-list.header.filename')}</HeaderText>
+            </div>
+          </div>
         ) : (
-          <Grid gap={1} style={STYLES_GRID}>
-            <Box flexBasis="0%" flexGrow={2} style={STYLES_FILENAME}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
-                {t('asset-source.file.asset-list.header.filename')}
-              </Text>
-            </Box>
-            <Box flexBasis="0%" flexGrow={1}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
-                {t('asset-source.file.asset-list.header.size')}
-              </Text>
-            </Box>
-            <Box flexBasis="0%" flexGrow={1}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
-                {t('asset-source.file.asset-list.header.type')}
-              </Text>
-            </Box>
-            <Box flexBasis="0%" flexGrow={1}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
-                {t('asset-source.file.asset-list.header.date-added')}
-              </Text>
-            </Box>
-          </Grid>
+          <div {...stylex.props(styles.grid, styles.gridGap)}>
+            <div {...stylex.props(styles.filename)}>
+              <HeaderText>{t('asset-source.file.asset-list.header.filename')}</HeaderText>
+            </div>
+            <div {...stylex.props(styles.column)}>
+              <HeaderText>{t('asset-source.file.asset-list.header.size')}</HeaderText>
+            </div>
+            <div {...stylex.props(styles.column)}>
+              <HeaderText>{t('asset-source.file.asset-list.header.type')}</HeaderText>
+            </div>
+            <div {...stylex.props(styles.column)}>
+              <HeaderText>{t('asset-source.file.asset-list.header.date-added')}</HeaderText>
+            </div>
+          </div>
         )}
-      </Card>
+      </StudioCard>
       <VStack>
         {isLoading && assets.length === 0 && (
-          <Box paddingTop={4} paddingBottom={2}>
-            <Flex justifyContent="center">
-              <Spinner
-                style={{
-                  color: 'var(--sui-foreground-low)',
-                }}
-              />
-            </Flex>
-          </Box>
+          <div {...stylex.props(styles.loading)}>
+            <HStack justify="center">
+              <Spinner shade="subtle" />
+            </HStack>
+          </div>
         )}
         {assets.map((asset) => (
           <AssetRow
@@ -84,6 +113,6 @@ export function FileListView(props: Props) {
           />
         ))}
       </VStack>
-    </Box>
+    </div>
   )
 }

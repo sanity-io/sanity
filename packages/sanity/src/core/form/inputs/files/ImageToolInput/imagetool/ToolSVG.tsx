@@ -1,5 +1,3 @@
-import {useTheme} from '@sanity/ui'
-import {getTheme_v2 as getThemeV2} from '@sanity/ui/theme'
 import {uuid} from '@sanity/uuid'
 import {
   memo,
@@ -47,6 +45,8 @@ import {
   getRectRight,
 } from './utils'
 
+// The size of the studio's theme text size 1, which the badge text is set in
+const BADGE_FONT_SIZE = 13
 const BADGE_PADDING_X = 6
 const BADGE_PADDING_Y = 3
 const BADGE_OFFSET_Y = 8
@@ -63,9 +63,7 @@ function CropDimensionsBadge(props: {
   onMouseLeave?: MouseEventHandler
 }) {
   const {x, y, width, height, visible, onMouseEnter, onMouseLeave} = props
-  const theme = useTheme()
-  const {font} = getThemeV2(theme)
-  const fontSize = font.text.sizes[1].fontSize
+  const fontSize = BADGE_FONT_SIZE
   const text = `${width} × ${height}`
   const textWidth = text.length * (fontSize * BADGE_CHAR_WIDTH_RATIO)
   const badgeWidth = textWidth + BADGE_PADDING_X * 2

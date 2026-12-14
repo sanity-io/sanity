@@ -1,9 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {isFileSource} from '@sanity/asset-utils'
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {AssetSourceBrowser} from '../common/AssetSourceBrowser'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'
@@ -13,6 +15,12 @@ import {UploadWarning} from '../common/UploadWarning'
 import {FilePreview} from './FilePreview'
 import {InvalidFileWarning} from './InvalidFileWarning'
 import {type FileAssetProps} from './types'
+
+const styles = stylex.create({
+  warning: {
+    marginBottom: primitives['--sanity-space-2'],
+  },
+})
 
 const ASSET_FIELD_PATH = ['asset']
 
@@ -76,9 +84,9 @@ export function FileAsset(props: FileAssetProps) {
   return (
     <div style={{...elementProps.style, minWidth: 0}}>
       {isStale && (
-        <Box marginBottom={2}>
+        <div {...stylex.props(styles.warning)}>
           <UploadWarning onClearStale={onClearUploadStatus} />
-        </Box>
+        </div>
       )}
       <ChangeIndicator path={assetFieldPath} hasFocus={!!props.focused} isChanged={changed}>
         {/* not uploading */}
@@ -98,7 +106,6 @@ export function FileAsset(props: FileAssetProps) {
             onOpenSourceForUpload={onOpenSourceForUpload}
             onSelectFile={({assetSource, file}) => handleSelectFiles(assetSource, [file])}
             radius={2}
-            sizing="border"
             style={{padding: 1}}
             tabIndex={0}
             types={[schemaType]}
@@ -148,11 +155,17 @@ function FileUploadPlaceHolder(props: FileAssetProps & {disableNew?: boolean}) {
   )
 
   return (
-    <Card tone={readOnly ? 'transparent' : 'inherit'} border paddingX={3} paddingY={2} radius={2}>
+    <StudioCard
+      tone={readOnly ? 'transparent' : 'inherit'}
+      border
+      paddingX={3}
+      paddingY={2}
+      radius={2}
+    >
       {disableNew ? (
-        <Flex alignItems="center" justifyContent="flex-end">
+        <HStack align="center" justify="end">
           {browseElement}
-        </Flex>
+        </HStack>
       ) : (
         <UploadPlaceholder
           assetSources={assetSources}
@@ -165,6 +178,6 @@ function FileUploadPlaceHolder(props: FileAssetProps & {disableNew?: boolean}) {
           type="file"
         />
       )}
-    </Card>
+    </StudioCard>
   )
 }

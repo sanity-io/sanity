@@ -1,11 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type AssetSource, type SchemaType} from '@sanity/types'
-import {useElementSize} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import get from 'lodash-es/get.js'
-import {memo, type ReactNode, useCallback, useMemo, useState} from 'react'
-import {Flex} from 'ui5'
+import {memo, type ReactNode, type Ref, useCallback, useMemo, useState} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {useElementSize} from '../../../../astryx'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'
@@ -19,6 +21,29 @@ import {getAssetSourcesWithUpload, isComponentModeAssetSource} from './assetSour
 import {FileInputButton} from './FileInputButton/FileInputButton'
 import {PlaceholderText} from './PlaceholderText'
 import {UploadDropDownMenu} from './UploadDropDownMenu'
+
+const styles = stylex.create({
+  placeholder: {
+    display: 'flex',
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
+
+function Root(props: {children: ReactNode; collapsed: boolean; ref: Ref<HTMLElement>}) {
+  const {children, collapsed, ref} = props
+
+  // In a narrow container the placeholder and the buttons stack
+  return collapsed ? (
+    <VStack gap={5} justify="between" paddingBlock={1} ref={ref}>
+      {children}
+    </VStack>
+  ) : (
+    <HStack align="center" gap={5} justify="between" ref={ref}>
+      {children}
+    </HStack>
+  )
+}
 
 interface UploadPlaceholderProps {
   assetSources: AssetSource[]
@@ -49,7 +74,7 @@ function UploadPlaceholderComponent(props: UploadPlaceholderProps) {
     type,
   } = props
 
-  const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
+  const [rootElement, setRootElement] = useState<HTMLElement | null>(null)
   const rect = useElementSize(rootElement)
 
   // Adjust the layout in narrow containers
@@ -160,35 +185,28 @@ function UploadPlaceholderComponent(props: UploadPlaceholderProps) {
 
   if (disableNew) {
     return browse ? (
-      <Flex alignItems="center" justifyContent="flex-end" ref={setRootElement}>
+      <HStack align="center" justify="end" ref={setRootElement}>
         {browse}
-      </Flex>
+      </HStack>
     ) : null
   }
 
   return assetSourcesWithUpload.length === 0 ? null : (
-    <Flex
-      alignItems={collapsed ? undefined : 'center'}
-      flexDirection={collapsed ? 'column' : 'row'}
-      gap={4}
-      justifyContent="space-between"
-      paddingY={collapsed ? 1 : undefined}
-      ref={setRootElement}
-    >
-      <Flex flexBasis="0%" flexGrow={1}>
+    <Root collapsed={Boolean(collapsed)} ref={setRootElement}>
+      <div {...stylex.props(styles.placeholder)}>
         <PlaceholderText
           directUploads={directUploads}
           hoveringFiles={hoveringFiles}
           readOnly={readOnly}
           type={type}
         />
-      </Flex>
+      </div>
 
-      <Flex alignItems="center" gap={1} justifyContent="center" flexWrap="wrap">
+      <HStack align="center" gap={1} justify="center" wrap="wrap">
         {uploadButton}
         {browse}
-      </Flex>
-    </Flex>
+      </HStack>
+    </Root>
   )
 }
 

@@ -1,8 +1,9 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
-import {Box} from 'ui5'
 
+import {StudioCard} from '../../../core/astryx'
 import {ChangeIndicator} from '../../../core/changeIndicators/ChangeIndicator'
 import {AssetSourceBrowser} from '../../../core/form/inputs/files/common/AssetSourceBrowser'
 import {UploadPlaceholder} from '../../../core/form/inputs/files/common/UploadPlaceholder'
@@ -12,6 +13,12 @@ import {UploadWarning} from '../../../core/form/inputs/files/common/UploadWarnin
 import {InvalidVideoWarning} from './InvalidVideoWarning'
 import {type VideoAssetInputProps} from './types'
 import {VideoPreview} from './VideoPreview'
+
+const styles = stylex.create({
+  warning: {
+    marginBottom: primitives['--sanity-space-2'],
+  },
+})
 
 const ASSET_FIELD_PATH = ['asset']
 
@@ -98,9 +105,9 @@ export function VideoAsset(props: VideoAssetInputProps) {
   return (
     <>
       {isStale && (
-        <Box marginBottom={2}>
+        <div {...stylex.props(styles.warning)}>
           <UploadWarning onClearStale={onClearUploadStatus} />
-        </Box>
+        </div>
       )}
       <ChangeIndicator path={assetFieldPath} hasFocus={!!props.focused} isChanged={changed}>
         {/* not uploading */}
@@ -121,7 +128,6 @@ export function VideoAsset(props: VideoAssetInputProps) {
             onSetHoveringFiles={setHoveringFiles}
             radius={2}
             assetSources={assetSources}
-            sizing="border"
             style={{padding: 1}}
             tabIndex={0}
             types={[schemaType]}
@@ -169,7 +175,7 @@ function FileUploadPlaceHolder(props: VideoAssetInputProps) {
 
   return (
     <>
-      <Card
+      <StudioCard
         tone={readOnly ? 'transparent' : 'inherit'}
         border
         paddingX={3}
@@ -192,7 +198,7 @@ function FileUploadPlaceHolder(props: VideoAssetInputProps) {
           schemaType={schemaType}
           type="file"
         />
-      </Card>
+      </StudioCard>
     </>
   )
 }

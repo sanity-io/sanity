@@ -1,15 +1,20 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Slug} from '@sanity/types'
-import {Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {type FieldPreviewComponent} from '../../../preview/types'
-import {slugWrapper} from './SlugPreview.css'
+
+const styles = stylex.create({
+  root: {
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-2'],
+    whiteSpace: 'pre-wrap',
+    wordBreak: 'break-all',
+  },
+})
 
 export const SlugPreview: FieldPreviewComponent<Slug> = (props) => {
   const {value} = props
 
-  return (
-    <Box className={slugWrapper} paddingX={2} paddingY={1}>
-      {value.current}
-    </Box>
-  )
+  return <div {...stylex.props(styles.root)}>{value.current}</div>
 }
