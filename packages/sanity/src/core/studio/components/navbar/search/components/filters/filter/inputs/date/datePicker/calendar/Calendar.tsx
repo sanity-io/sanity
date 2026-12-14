@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import {addDays} from 'date-fns/addDays'
 import {addMonths} from 'date-fns/addMonths'
 import {isAfter} from 'date-fns/isAfter'
@@ -13,12 +14,25 @@ import {
   useState,
 } from 'react'
 import {CalendarContext} from 'sanity/_singletons'
-import {Flex, Box} from 'ui5'
 
 import {useCurrentLocale} from '../../../../../../../../../../../i18n/hooks/useLocale'
 import {CalendarHeader} from './CalendarHeader'
 import {CalendarMonth} from './CalendarMonth'
 import {ARROW_KEYS} from './constants'
+
+const styles = stylex.create({
+  header: {
+    display: 'flex',
+  },
+  headerContent: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  grid: {
+    marginBlockStart: '8px',
+    overflow: 'hidden',
+  },
+})
 
 type CalendarProps = Omit<ComponentProps<'div'>, 'onSelect'> & {
   date?: Date
@@ -206,26 +220,25 @@ export function Calendar(props: CalendarProps) {
 
   return (
     <CalendarContext.Provider value={value}>
-      <Box data-ui="Calendar" ref={setCalendarElement}>
+      <div data-ui="Calendar" ref={setCalendarElement}>
         {/* Select month and year */}
-        <Flex>
-          <Box flexBasis="0%" flexGrow={1}>
+        <div {...stylex.props(styles.header)}>
+          <div {...stylex.props(styles.headerContent)}>
             <CalendarHeader moveFocusedDate={moveFocusedDate} onNowClick={handleNowClick} />
-          </Box>
-        </Flex>
+          </div>
+        </div>
 
         {/* Selected month (grid of days) */}
-        <Box
+        <div
           data-calendar-grid
           onKeyDown={handleKeyDown}
-          marginTop={2}
-          overflow="hidden"
           tabIndex={0}
+          {...stylex.props(styles.grid)}
         >
           <CalendarMonth onSelect={handleDateChange} />
           {PRESERVE_FOCUS_ELEMENT}
-        </Box>
-      </Box>
+        </div>
+      </div>
     </CalendarContext.Provider>
   )
 }

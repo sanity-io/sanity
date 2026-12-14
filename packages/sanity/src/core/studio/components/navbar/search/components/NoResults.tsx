@@ -1,20 +1,32 @@
-import {Text, Container, Flex} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {mutedStyles} from '../../../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
+
+const styles = stylex.create({
+  container: {
+    marginInline: 'auto',
+    maxWidth: primitives['--sanity-container-0'],
+    width: '100%',
+  },
+})
 
 export function NoResults() {
   const {t} = useTranslation()
 
   return (
-    <Container size={0}>
-      <Flex aria-live="assertive" gap={4} paddingX={4} paddingY={5} flexDirection="column">
-        <Text align="center" muted size={1} weight="medium" as="div" trim={true}>
+    <div {...stylex.props(styles.container)}>
+      <VStack aria-live="assertive" gap={5} paddingBlock={8} paddingInline={5}>
+        <Text as="div" hasCapsize justify="center" type="label" xstyle={mutedStyles.text}>
           {t('search.no-results-title')}
         </Text>
-        <Text align="center" muted size={1} as="div" trim={true}>
+        <Text as="div" hasCapsize justify="center" type="supporting" xstyle={mutedStyles.text}>
           {t('search.no-results-help-description')}
         </Text>
-      </Flex>
-    </Container>
+      </VStack>
+    </div>
   )
 }

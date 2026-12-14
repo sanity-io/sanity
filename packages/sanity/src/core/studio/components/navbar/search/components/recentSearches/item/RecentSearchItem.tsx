@@ -1,62 +1,111 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {CloseIcon} from '@sanity/icons/Close'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Button with specific styling and children behavior.
-  rem,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, type MarginProps, type PaddingProps, Icon} from 'ui5'
 
+import {spacePx} from '../../../../../../../../ui-components/_shared/space'
+import {StudioCard} from '../../../../../../../astryx'
+import {
+  iconSizeStyles,
+  mutedStyles,
+} from '../../../../../../../form/inputs/arrays/common/typography'
 import {RecentSearchClicked} from '../../../__telemetry__/search.telemetry'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {type RecentSearch, useRecentSearchesStore} from '../../../datastores/recentSearches'
 import {DocumentTypesPill} from '../../common/DocumentTypesPill'
 import {FilterPill} from '../../common/FilterPill'
 
-export interface RecentSearchesProps extends MarginProps, PaddingProps {
+export interface RecentSearchesProps {
   index: number
   maxVisibleTypePillChars?: number
+  /** A `@sanity/ui` 4 spacing index. */
+  paddingBottom?: number
   value: RecentSearch
 }
 
 const DEFAULT_COMBINED_TYPE_COUNT = 40
 
-const RecentSearchItemButton = styled(Button)`
-  border-radius: ${({theme}) => rem(theme.sanity.radius[2]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  cursor: default;
-  width: 100%;
-`
-
-const SearchItemPillsBox = styled(Box)`
-  flex-shrink: 3;
-`
-
-const SearchItemQueryFlex = styled(Flex)`
-  flex-shrink: 2;
-`
-
-const CloseButtonDiv = styled.div`
-  opacity: 0.8;
-  visibility: hidden;
-
-  @media (hover: hover) {
-    ${RecentSearchItemButton}:hover & {
-      visibility: visible;
-    }
-    &:hover {
-      opacity: 0.4;
-    }
-  }
-`
+const styles = stylex.create({
+  root: {
+    cursor: 'default',
+    width: '100%',
+  },
+  paddingBottom: (value: string) => ({paddingBottom: value}),
+  row: {
+    alignItems: 'stretch',
+    display: 'flex',
+    minWidth: 0,
+  },
+  iconColumn: {
+    alignItems: 'flex-start',
+    display: 'flex',
+    flexShrink: 0,
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+  // The icon sits on the line of the first row of text and is not allowed to grow it
+  iconLine: {
+    alignItems: 'center',
+    display: 'flex',
+    height: '12px',
+  },
+  content: {
+    alignItems: 'stretch',
+    flexBasis: '0%',
+    flexGrow: 1,
+    flexWrap: 'wrap',
+    gap: primitives['--sanity-space-2'],
+    justifyContent: 'flex-start',
+    marginInlineStart: primitives['--sanity-space-3'],
+    minWidth: 0,
+  },
+  query: {
+    alignItems: 'center',
+    display: 'flex',
+    flexShrink: 2,
+    maxWidth: '100%',
+    minWidth: 0,
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+  pills: {
+    flexShrink: 3,
+  },
+  closeColumn: {
+    alignItems: 'center',
+    display: 'flex',
+  },
+  close: {
+    opacity: {
+      'default': 0.8,
+      '@media (hover: hover)': {
+        'default': 0.8,
+        ':hover': 0.4,
+      },
+    },
+    padding: primitives['--sanity-space-2'],
+    visibility: {
+      'default': 'visible',
+      '@media (hover: hover)': {
+        default: 'hidden',
+        [stylex.when.ancestor(':hover')]: 'visible',
+      },
+    },
+  },
+  closeIcon: {
+    height: '13px',
+    width: '13px',
+  },
+})
 
 export function RecentSearchItem({
   index,
   maxVisibleTypePillChars = DEFAULT_COMBINED_TYPE_COUNT,
+  paddingBottom,
   value,
-  ...rest
 }: RecentSearchesProps) {
   const {dispatch} = useSearchState()
   const recentSearchesStore = useRecentSearchesStore()
@@ -88,72 +137,66 @@ export function RecentSearchItem({
   )
 
   return (
-    <Box {...rest}>
-      <RecentSearchItemButton
-        mode="bleed"
+    <div
+      {...stylex.props(paddingBottom !== undefined && styles.paddingBottom(spacePx(paddingBottom)))}
+    >
+      <StudioCard
+        as="button"
         onClick={handleClick}
         paddingLeft={3}
         paddingRight={1}
         paddingY={1}
+        radius={2}
         tabIndex={-1}
+        type="button"
+        xstyle={[styles.root, stylex.defaultMarker()]}
       >
-        <Flex alignItems="stretch">
-          {/* Combination of <Flex> and a zero-width character to ensure icon is optically aligned with adjacent text */}
-          <Flex alignItems="flex-start" paddingY={2}>
-            <Icon muted size={1} icon={ClockIcon} style={{margin: '-0.3125rem -0.375rem'}} />
-            <Text as="div" trim={true}>
-              &#8203;
-            </Text>
-          </Flex>
+        <div {...stylex.props(styles.row)}>
+          <div {...stylex.props(styles.iconColumn)}>
+            <div {...stylex.props(styles.iconLine)}>
+              <Icon icon={ClockIcon} xstyle={[iconSizeStyles.size1, mutedStyles.text]} />
+            </div>
+          </div>
 
-          <Flex
-            alignItems="stretch"
-            flexBasis="0%"
-            flexGrow={1}
-            gap={2}
-            justifyContent="flex-start"
-            marginLeft={3}
-            flexWrap="wrap"
-          >
+          <div {...stylex.props(styles.content)}>
             {/* Text query */}
             {value.query && (
-              <SearchItemQueryFlex alignItems="center" paddingY={2}>
+              <div {...stylex.props(styles.query)}>
                 <Text
-                  muted
-                  size={1}
-                  truncate={1}
-                  weight="medium"
                   as="div"
-                  trim={true}
-                  style={{maxWidth: '100%'}}
+                  hasCapsize
+                  hasTruncateTooltip={false}
+                  maxLines={1}
+                  type="label"
+                  xstyle={mutedStyles.text}
                 >
                   {value.query}
                 </Text>
-              </SearchItemQueryFlex>
+              </div>
             )}
             {/* Document type */}
             {value.types.length > 0 && (
-              <SearchItemPillsBox>
+              <div {...stylex.props(styles.pills)}>
                 <DocumentTypesPill availableCharacters={availableCharacters} types={value.types} />
-              </SearchItemPillsBox>
+              </div>
             )}
             {/* Filters */}
             {value?.filters?.map((filter, i) => {
               // oxlint-disable-next-line no-array-index-key
               return <FilterPill key={i} filter={filter} />
             })}
-          </Flex>
+          </div>
 
           {/* TODO: this is neither semantic nor accessible, consider revising */}
-          <Flex alignItems="center">
-            <CloseButtonDiv onClick={handleDelete}>
-              <Flex padding={2}>
-                <Icon size={1} icon={CloseIcon} style={{margin: '-0.375rem'}} />
-              </Flex>
-            </CloseButtonDiv>
-          </Flex>
-        </Flex>
-      </RecentSearchItemButton>
-    </Box>
+          <div {...stylex.props(styles.closeColumn)}>
+            <div {...stylex.props(styles.close)} onClick={handleDelete}>
+              <HStack align="center">
+                <Icon icon={CloseIcon} xstyle={[iconSizeStyles.size1, styles.closeIcon]} />
+              </HStack>
+            </div>
+          </div>
+        </div>
+      </StudioCard>
+    </div>
   )
 }

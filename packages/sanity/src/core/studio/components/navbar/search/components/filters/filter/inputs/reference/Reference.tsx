@@ -1,14 +1,15 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {
   isArraySchemaType,
   isReferenceSchemaType,
   type ReferenceValue,
   type SchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
-import {Box, VStack} from 'ui5'
 
 import {Button} from '../../../../../../../../../../ui-components/button/Button'
+import {StudioCard} from '../../../../../../../../../astryx'
 import {useSchema} from '../../../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
@@ -16,6 +17,12 @@ import {type OperatorInputComponentProps} from '../../../../../definitions/opera
 import {getSchemaField} from '../../../../../utils/getSchemaField'
 import {SearchResultItem} from '../../../../searchResults/item/SearchResultItem'
 import {ReferenceAutocomplete} from './ReferenceAutocomplete'
+
+const styles = stylex.create({
+  root: {
+    width: 'min(calc(100vw - 40px), 420px)',
+  },
+})
 
 export function SearchFilterReferenceInput({
   fieldDefinition,
@@ -70,17 +77,17 @@ export function SearchFilterReferenceInput({
   }, [onClose])
 
   return (
-    <Box style={{width: 'min(calc(100vw - 40px), 420px)'}}>
+    <div {...stylex.props(styles.root)}>
       {value?._ref && value?._type ? (
         <VStack gap={3}>
-          <Card padding={1} radius={1} shadow={1}>
+          <StudioCard padding={1} radius={1} shadow={1}>
             <SearchResultItem
               documentId={value._ref}
               documentType={value._type}
               layout="compact"
               onClick={handleClick}
             />
-          </Card>
+          </StudioCard>
           <Button
             mode="ghost"
             onClick={handleClear}
@@ -91,6 +98,6 @@ export function SearchFilterReferenceInput({
       ) : (
         <ReferenceAutocomplete onSelect={handleChange} types={searchableTypes} value={value} />
       )}
-    </Box>
+    </div>
   )
 }

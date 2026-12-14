@@ -1,6 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Flex, Box, type TextProps} from 'ui5'
 
 import {TextWithTone} from '../../../../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
@@ -12,44 +12,50 @@ import {getOperatorDefinition, type SearchOperatorDefinition} from '../../defini
 import {type SearchFilter, type SearchFilterValues} from '../../types'
 import {FilterTitle} from './FilterTitle'
 
+const styles = stylex.create({
+  noShrink: {
+    flexShrink: 0,
+  },
+  shrink: {
+    flexShrink: 1,
+  },
+})
+
 interface FilterLabelProps {
   filter: SearchFilter
-  fontSize?: TextProps['size']
+  /** A theme text size index (0 to 4). */
+  fontSize?: number
   showContent?: boolean
 }
-
-const CustomBox = styled(Box)<{$flexShrink?: number}>`
-  flex-shrink: ${({$flexShrink = 0}) => $flexShrink};
-`
 
 interface FilterLabelComponentProps {
   children?: ReactNode
   buttonValueComponent?: SearchOperatorDefinition['buttonValueComponent']
   filter: SearchFilter
   filterValue?: SearchFilter['value']
-  fontSize: TextProps['size']
+  fontSize: number
   fullscreen?: boolean
   showContent?: boolean
 }
 
 function Field({filter, fontSize, fullscreen}: FilterLabelComponentProps) {
   return (
-    <CustomBox $flexShrink={fullscreen ? 1 : 0}>
+    <div {...stylex.props(fullscreen ? styles.shrink : styles.noShrink)}>
       <TextWithTone tone="default" size={fontSize} truncate={1} weight="medium">
         <FilterTitle filter={filter} maxLength={fullscreen ? 25 : 40} />
       </TextWithTone>
-    </CustomBox>
+    </div>
   )
 }
 
 function Operator({children, fontSize, showContent}: FilterLabelComponentProps) {
   if (!showContent) return null
   return (
-    <CustomBox $flexShrink={0}>
+    <div {...stylex.props(styles.noShrink)}>
       <TextWithTone tone="default" size={fontSize} truncate={1} weight="regular">
         {children}
       </TextWithTone>
-    </CustomBox>
+    </div>
   )
 }
 
@@ -62,11 +68,11 @@ function Value({
 }: FilterLabelComponentProps) {
   if (!showContent) return null
   return (
-    <CustomBox $flexShrink={1}>
+    <div {...stylex.props(styles.shrink)}>
       <TextWithTone tone="default" size={fontSize} truncate={1} weight="medium">
         {ButtonValue ? <ButtonValue value={filterValue} /> : children}
       </TextWithTone>
-    </CustomBox>
+    </div>
   )
 }
 
@@ -93,14 +99,14 @@ export function FilterLabel({filter, fontSize = 1, showContent = true}: FilterLa
 
   if (!showContent || !operator?.descriptionKey) {
     return (
-      <Flex alignItems="center" gap={1}>
+      <HStack align="center" gap={1}>
         <Field {...componentProps} />
-      </Flex>
+      </HStack>
     )
   }
 
   return (
-    <Flex alignItems="center" gap={1}>
+    <HStack align="center" gap={1}>
       <Translate
         t={t}
         i18nKey={operator?.descriptionKey}
@@ -108,7 +114,7 @@ export function FilterLabel({filter, fontSize = 1, showContent = true}: FilterLa
         componentProps={componentProps}
         values={getFilterValues(filter, t)}
       />
-    </Flex>
+    </HStack>
   )
 }
 

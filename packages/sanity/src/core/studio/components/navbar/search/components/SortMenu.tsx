@@ -1,20 +1,19 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {SortIcon} from '@sanity/icons/Sort'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {dequal as isEqual} from 'dequal/lite'
 import {useCallback, useId, useMemo} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {StudioCard} from '../../../../../astryx'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../workspace'
 import {useSearchState} from '../contexts/search/useSearchState'
 import {getOrderings} from '../definitions/getOrderings'
 import {type SearchOrdering} from '../types'
-import {sortMenuContentFlex} from './SortMenu.css'
 
 interface SearchDivider {
   type: 'divider'
@@ -78,14 +77,8 @@ export function SortMenu() {
   }
 
   return (
-    <Card borderBottom>
-      <Flex
-        alignItems="center"
-        className={sortMenuContentFlex}
-        flexBasis="0%"
-        flexGrow={1}
-        padding={2}
-      >
+    <StudioCard borderBottom>
+      <HStack align="center" padding={2}>
         <MenuButton
           button={<Button mode="bleed" icon={SortIcon} text={t(currentMenuItem.titleKey)} />}
           id={menuButtonId || ''}
@@ -108,7 +101,7 @@ export function SortMenu() {
           }
           popover={{placement: 'bottom-start', portal: true, radius: 2}}
         />
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }

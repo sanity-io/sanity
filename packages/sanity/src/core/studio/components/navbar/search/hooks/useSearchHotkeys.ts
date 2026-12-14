@@ -1,7 +1,8 @@
-import {useGlobalKeyDown, useLayer} from '@sanity/ui'
 import {isHotkey} from 'is-hotkey-esm'
 import {useCallback} from 'react'
 
+import {useGlobalKeyDown} from '../../../../../astryx'
+import {useOptionalLayer} from '../../../../../astryx/layer/useLayer'
 import {GLOBAL_SEARCH_KEY} from '../constants'
 
 const isSearchHotKey = isHotkey(`mod+${GLOBAL_SEARCH_KEY}`)
@@ -22,7 +23,8 @@ export function useSearchHotkeys({
   onClose?: () => void
   onOpen?: () => void
 }): void {
-  const {isTopLayer} = useLayer()
+  // Without a layer around the search nothing is stacked on it, so it is the top one
+  const isTopLayer = useOptionalLayer()?.isTopLayer ?? true
 
   const handleClose = useCallback(() => {
     onClose?.()

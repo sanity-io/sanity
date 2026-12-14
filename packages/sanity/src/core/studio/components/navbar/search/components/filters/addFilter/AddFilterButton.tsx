@@ -1,9 +1,9 @@
 import {AddIcon} from '@sanity/icons/Add'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {useCallback, useRef, useState} from 'react'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../../../../ui-components/popover/Popover'
+import {useClickOutsideEvent} from '../../../../../../../astryx'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
 import {useSearchState} from '../../../contexts/search/useSearchState'

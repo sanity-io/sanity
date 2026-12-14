@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {CalendarContext} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -9,6 +8,7 @@ import {
   testHelpers,
 } from '../../../../../../../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../../../../../../../../astryx'
 import {LocaleProvider} from '../../../../../../../../../../../../i18n/components/LocaleProvider'
 import {CalendarDay} from '../CalendarDay'
 import {CalendarHeader} from '../CalendarHeader'
@@ -64,7 +64,7 @@ function SearchCalendarHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
       <LocaleProvider>
-        <Card padding={3} style={{width: 360}}>
+        <StudioCard padding={3} style={{width: 360}}>
           <CalendarContext.Provider value={CALENDAR_CONTEXT}>
             <CalendarHeader moveFocusedDate={NOOP} onNowClick={NOOP} />
             <CalendarMonth onSelect={NOOP} />
@@ -73,7 +73,7 @@ function SearchCalendarHarness() {
               <CalendarDay date={RANGE_START} onSelect={NOOP} />
             </div>
           </CalendarContext.Provider>
-        </Card>
+        </StudioCard>
       </LocaleProvider>
     </TestWrapper>
   )

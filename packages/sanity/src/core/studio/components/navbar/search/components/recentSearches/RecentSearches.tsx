@@ -1,19 +1,40 @@
-import {Card, useMediaIndex} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useRef} from 'react'
-import {Text, Box} from 'ui5'
 
 import {Button} from '../../../../../../../ui-components/button/Button'
+import {StudioCard, useMediaIndex} from '../../../../../../astryx'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {
   type CommandListHandle,
   type CommandListRenderItemCallback,
 } from '../../../../../../components/commandList/types'
+import {mutedStyles} from '../../../../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../contexts/search/useSearchState'
 import {type RecentSearch, useRecentSearchesStore} from '../../datastores/recentSearches'
 import {Instructions} from '../Instructions'
 import {RecentSearchItem} from './item/RecentSearchItem'
-import {recentSearchesBox} from './RecentSearches.css'
+
+const styles = stylex.create({
+  root: {
+    flex: 1,
+    overflowX: 'hidden',
+    overflowY: 'auto',
+    position: 'relative',
+  },
+  label: {
+    paddingBlockEnd: primitives['--sanity-space-2'],
+    paddingBlockStart: primitives['--sanity-space-4'],
+    paddingInline: primitives['--sanity-space-3'],
+  },
+  clear: {
+    paddingBlockEnd: primitives['--sanity-space-2'],
+    paddingBlockStart: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-2'],
+  },
+})
 
 const VIRTUAL_LIST_RECENT_SEARCH_ITEM_HEIGHT = 36 // px
 
@@ -74,19 +95,18 @@ export function RecentSearches({inputElement}: RecentSearchesProps) {
   const hasRecentSearches = !!recentSearches.length
 
   return (
-    <Card
+    <StudioCard
       borderTop={hasRecentSearches || (!hasRecentSearches && !filtersVisible && fullscreen)}
-      className={recentSearchesBox}
-      flex={1}
+      xstyle={styles.root}
     >
       {recentSearches.length > 0 ? (
         <>
-          <Box paddingBottom={2} paddingTop={4} paddingX={3}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+          <div {...stylex.props(styles.label)}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               {t('search.recent-searches-label')}
             </Text>
-          </Box>
-          <Box>
+          </div>
+          <div>
             <CommandList
               activeItemDataAttr="data-hovered"
               ariaLabel={t('search.recent-searches-aria-label')}
@@ -98,8 +118,8 @@ export function RecentSearches({inputElement}: RecentSearchesProps) {
               paddingY={1}
               renderItem={renderItem}
             />
-          </Box>
-          <Box paddingBottom={2} paddingTop={1} paddingX={2}>
+          </div>
+          <div {...stylex.props(styles.clear)}>
             <Button
               mode="bleed"
               onClick={handleClearRecentSearchesClick}
@@ -107,11 +127,11 @@ export function RecentSearches({inputElement}: RecentSearchesProps) {
               text={t('search.action.clear-recent-searches')}
               muted
             />
-          </Box>
+          </div>
         </>
       ) : (
         !filtersVisible && fullscreen && <Instructions />
       )}
-    </Card>
+    </StudioCard>
   )
 }

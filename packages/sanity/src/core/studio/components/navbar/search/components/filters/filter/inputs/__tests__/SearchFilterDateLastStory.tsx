@@ -1,7 +1,9 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../../../../../astryx'
+import {mutedStyles} from '../../../../../../../../../form/inputs/arrays/common/typography'
 import {SearchProvider} from '../../../../../contexts/search/SearchProvider'
 import {SearchFilterDateLastInput} from '../date/DateLast'
 
@@ -17,17 +19,17 @@ const NOOP = () => undefined
 export function SearchFilterDateLastStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 420}}>
+        <VStack gap={8}>
           <SearchProvider>
             <VStack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
                 seven days
               </Text>
               <SearchFilterDateLastInput onChange={NOOP} value={{unit: 'day', unitValue: 7}} />
             </VStack>
             <VStack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
                 empty months
               </Text>
               <SearchFilterDateLastInput onChange={NOOP} value={{unit: 'month', unitValue: null}} />
@@ -35,14 +37,14 @@ export function SearchFilterDateLastStory() {
           </SearchProvider>
           <SearchProvider fullscreen>
             <VStack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
                 two years fullscreen
               </Text>
               <SearchFilterDateLastInput onChange={NOOP} value={{unit: 'year', unitValue: 2}} />
             </VStack>
           </SearchProvider>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

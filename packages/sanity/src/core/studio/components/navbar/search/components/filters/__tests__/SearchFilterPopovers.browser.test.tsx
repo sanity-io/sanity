@@ -1,7 +1,6 @@
 import {takeSnapshot} from '@chromatic-com/vitest'
 import {useEffect, useRef} from 'react'
 import {defineField, defineType} from 'sanity'
-import {Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -117,9 +116,9 @@ function TitleFilterTooltip() {
         }}
         visible
       >
-        <Box padding={3}>
+        <div style={{padding: 12}}>
           <button type="button">Title field</button>
-        </Box>
+        </div>
       </FilterTooltip>
     </SearchProvider>
   )

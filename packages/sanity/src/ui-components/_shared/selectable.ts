@@ -15,16 +15,20 @@ const styles = stylex.create({
     backgroundColor: {
       'default': 'var(--_sel-bg)',
       ':hover': 'var(--_sel-hovered-bg)',
+      // The row a command list has made its active one, as the pointer hovering it
+      ':is([data-hovered])': 'var(--_sel-hovered-bg)',
       ':active': 'var(--_sel-pressed-bg)',
     },
     color: {
       'default': 'var(--_sel-fg)',
       ':hover': 'var(--_sel-hovered-fg)',
+      ':is([data-hovered])': 'var(--_sel-hovered-fg)',
       ':active': 'var(--_sel-pressed-fg)',
     },
     borderColor: {
       'default': 'var(--_sel-border)',
       ':hover': 'var(--_sel-hovered-border)',
+      ':is([data-hovered])': 'var(--_sel-hovered-border)',
       ':active': 'var(--_sel-pressed-border)',
     },
   },

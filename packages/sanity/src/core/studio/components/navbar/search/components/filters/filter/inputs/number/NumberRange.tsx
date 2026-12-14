@@ -1,28 +1,36 @@
-import {TextInput} from '@sanity/ui'
-import {type ChangeEvent, useCallback, useState} from 'react'
-import {Flex, Box} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useState} from 'react'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorNumberRangeValue} from '../../../../../definitions/operators/common'
 import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
 
+const styles = stylex.create({
+  field: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+})
+
 export function SearchFilterNumberRangeInput({
   onChange,
   value,
 }: OperatorInputComponentProps<OperatorNumberRangeValue>) {
-  const [to, setTo] = useState(value?.to ?? '')
-  const [from, setFrom] = useState(value?.from ?? '')
-
+  const [to, setTo] = useState(String(value?.to ?? ''))
+  const [from, setFrom] = useState(String(value?.from ?? ''))
   const {
     state: {fullscreen},
   } = useSearchState()
   const {t} = useTranslation()
 
   const handleToChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setTo(event.currentTarget.value)
-      const numValue = parseFloat(event.currentTarget.value)
+    (nextValue: string) => {
+      setTo(nextValue)
+      const numValue = parseFloat(nextValue)
       onChange({
         to: Number.isFinite(numValue) ? numValue : null,
         from: value?.from ?? null,
@@ -30,10 +38,11 @@ export function SearchFilterNumberRangeInput({
     },
     [value?.from, onChange],
   )
+
   const handleFromChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setFrom(event.currentTarget.value)
-      const numValue = parseFloat(event.currentTarget.value)
+    (nextValue: string) => {
+      setFrom(nextValue)
+      const numValue = parseFloat(nextValue)
       onChange({
         to: value?.to ?? null,
         from: Number.isFinite(numValue) ? numValue : null,
@@ -43,29 +52,29 @@ export function SearchFilterNumberRangeInput({
   )
 
   return (
-    <Flex gap={2}>
-      <Box flexBasis="0%" flexGrow={1}>
+    <HStack gap={2}>
+      <div {...stylex.props(styles.field)}>
         <TextInput
-          fontSize={fullscreen ? 2 : 1}
+          inputMode="decimal"
+          isLabelHidden
+          label={t('search.filter-number-min-value-placeholder')}
           onChange={handleFromChange}
           placeholder={t('search.filter-number-min-value-placeholder')}
-          radius={2}
-          step="any"
-          type="number"
+          size={fullscreen ? 'lg' : 'md'}
           value={from}
         />
-      </Box>
-      <Box flexBasis="0%" flexGrow={1}>
+      </div>
+      <div {...stylex.props(styles.field)}>
         <TextInput
-          fontSize={fullscreen ? 2 : 1}
+          inputMode="decimal"
+          isLabelHidden
+          label={t('search.filter-number-max-value-placeholder')}
           onChange={handleToChange}
           placeholder={t('search.filter-number-max-value-placeholder')}
-          radius={2}
-          step="any"
-          type="number"
+          size={fullscreen ? 'lg' : 'md'}
           value={to}
         />
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 }

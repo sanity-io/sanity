@@ -1,10 +1,11 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../../astryx'
+import {mutedStyles} from '../../../../../../form/inputs/arrays/common/typography'
 import {SearchProvider} from '../../contexts/search/SearchProvider'
 import {CustomTextInput} from '../common/CustomTextInput'
-import {CustomTextInputBox} from '../common/CustomTextInputBox'
 import {DateIncludeTimeFooter} from '../filters/filter/inputs/date/dateIncludeTimeFooter/DateIncludeTimeFooter'
 import {Instructions} from '../Instructions'
 import {NoResults} from '../NoResults'
@@ -13,82 +14,82 @@ import {SearchHeader} from '../SearchHeader'
 const NOOP = () => undefined
 
 /**
- * Chromatic sentinel for the post-migration ui5 search chrome: the empty-state
- * instructions row (icon + muted copy), the no-results message (two centered
- * muted lines whose Stack padding becomes ui5 Flex padding), the calendar
- * include-time footer (label + switch), the styled TextInput host (clear-button
- * scale + disabled fill), and the compact vs fullscreen SearchHeader. Flex
- * alignment against muted Text/Switch/TextInput is a mix TypeScript will not
- * catch. Copy comes from the studio locale bundle (no live queries, no dates).
+ * Chromatic sentinel for the search chrome: the empty-state instructions row (icon + muted copy),
+ * the no-results message (two centered muted lines), the calendar include-time footer (label +
+ * switch), the text input host (clear button + fill), and the compact vs fullscreen SearchHeader.
+ * Copy comes from the studio locale bundle (no live queries, no dates).
  */
 export function SearchChromeStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 420}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               instructions
             </Text>
             <Instructions />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               no results
             </Text>
             <NoResults />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               include time off
             </Text>
             <DateIncludeTimeFooter onChange={NOOP} value={false} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               include time on
             </Text>
             <DateIncludeTimeFooter onChange={NOOP} value />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               text input empty
             </Text>
-            <CustomTextInput onChange={NOOP} placeholder="Search" value="" />
+            <CustomTextInput
+              isLabelHidden
+              label="Search"
+              onChange={NOOP}
+              placeholder="Search"
+              value=""
+            />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               text input filled
             </Text>
             <CustomTextInput
-              clearButton
+              hasClear
+              isLabelHidden
+              label="Search"
               onChange={NOOP}
-              onClear={NOOP}
               placeholder="Search"
               value="Acme"
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               text input fullscreen host
             </Text>
-            <CustomTextInputBox $background $smallClearButton>
-              <CustomTextInput
-                $background
-                $smallClearButton
-                border={false}
-                clearButton
-                fontSize={2}
-                onChange={NOOP}
-                onClear={NOOP}
-                placeholder="Search"
-                radius={2}
-                value="Acme"
-              />
-            </CustomTextInputBox>
+            <CustomTextInput
+              hasBackground
+              hasClear
+              isLabelHidden
+              label="Search"
+              onChange={NOOP}
+              placeholder="Search"
+              size="lg"
+              value="Acme"
+            />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               header
             </Text>
             <SearchProvider>
@@ -96,7 +97,7 @@ export function SearchChromeStory() {
             </SearchProvider>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
               header fullscreen
             </Text>
             <SearchProvider fullscreen>
@@ -104,7 +105,7 @@ export function SearchChromeStory() {
             </SearchProvider>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

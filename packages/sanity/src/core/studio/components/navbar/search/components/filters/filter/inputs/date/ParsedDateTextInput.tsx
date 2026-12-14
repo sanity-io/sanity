@@ -3,7 +3,6 @@ import {isValid} from 'date-fns/isValid'
 import {parse} from 'date-fns/parse'
 import {
   type ChangeEvent,
-  type ComponentProps,
   type KeyboardEvent,
   useCallback,
   useEffect,
@@ -13,12 +12,12 @@ import {
 
 import {Tooltip} from '../../../../../../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
-import {CustomTextInput} from '../../../../common/CustomTextInput'
+import {CustomTextInput, type CustomTextInputProps} from '../../../../common/CustomTextInput'
 import {getDateISOString} from './utils/getDateISOString'
 
 interface ParsedDateTextInputProps extends Omit<
-  ComponentProps<typeof CustomTextInput>,
-  'onChange' | 'value'
+  CustomTextInputProps,
+  'onChange' | 'value' | 'hasClear' | 'status' | 'placeholder' | 'startIcon'
 > {
   /**
    * Determines whether `onChange` returns a full or partial ISO-8601 string.
@@ -114,18 +113,20 @@ export function ParsedDateTextInput({
     processInputString({dateString: inputValue, triggerOnChange: true})
   }, [inputValue, processInputString])
 
-  const handleTextInputChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    setInputValue(event.currentTarget.value)
-  }, [])
-
   /**
-   * Reset state on input clear
+   * Reset state on input clear. The clear button reports itself as a change to an empty value
+   * that is not the edit of a person typing.
    */
-  const handleTextInputClear = useCallback(() => {
-    onChange(null)
-    setCustomValidity(undefined)
-    setInputValue('')
-  }, [onChange])
+  const handleTextInputChange = useCallback(
+    (nextValue: string, event: ChangeEvent<HTMLInputElement>) => {
+      if (nextValue === '' && !(event.nativeEvent instanceof InputEvent)) {
+        onChange(null)
+        setCustomValidity(undefined)
+      }
+      setInputValue(nextValue)
+    },
+    [onChange],
+  )
 
   /**
    * Re-process (parse, validate and update) current input value on ENTER
@@ -164,17 +165,20 @@ export function ParsedDateTextInput({
       portal
     >
       {/* HACK: Wrapping element required for <Tooltip> to function */}
-      <CustomTextInput
-        {...rest}
-        clearButton={!!inputValue}
-        customValidity={customValidity}
-        onBlur={handleTextInputBlur}
-        onChange={handleTextInputChange}
-        onClear={handleTextInputClear}
-        onKeyDown={handleTextInputKeyDown}
-        placeholder={formattedPlaceholder}
-        value={inputValue}
-      />
+      <div>
+        <CustomTextInput
+          {...rest}
+          hasClear={!!inputValue}
+          isFlush={false}
+          isLabelHidden
+          onBlur={handleTextInputBlur}
+          onChange={handleTextInputChange}
+          onKeyDown={handleTextInputKeyDown}
+          placeholder={formattedPlaceholder}
+          status={customValidity ? {type: 'error'} : undefined}
+          value={inputValue}
+        />
+      </div>
     </Tooltip>
   )
 }

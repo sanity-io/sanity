@@ -1,6 +1,8 @@
-import {Select, TextInput} from '@sanity/ui'
-import {type ChangeEvent, useCallback, useRef, useState} from 'react'
-import {Flex, Box} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Selector} from '@astryxdesign/core/Selector'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useMemo, useRef, useState} from 'react'
 
 import {type StudioLocaleResourceKeys} from '../../../../../../../../../i18n/bundles/studio'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
@@ -13,6 +15,14 @@ type UnitChoice = {
   key: StudioLocaleResourceKeys
 }
 
+const styles = stylex.create({
+  field: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+})
+
 const UNIT_CHOICES: UnitChoice[] = [
   {unit: 'day', key: 'search.filter-date-unit_days'},
   {unit: 'month', key: 'search.filter-date-unit_months'},
@@ -23,7 +33,7 @@ export function SearchFilterDateLastInput({
   onChange,
   value,
 }: OperatorInputComponentProps<OperatorDateLastValue>) {
-  const [uncontrolledValue, setUncontrolledValue] = useState(value?.unitValue || '')
+  const [uncontrolledValue, setUncontrolledValue] = useState(String(value?.unitValue || ''))
   const dateUnit = useRef<OperatorDateLastValue['unit']>('day')
   const dateValue = useRef<OperatorDateLastValue['unitValue']>(value?.unitValue || null)
   const {t} = useTranslation()
@@ -40,51 +50,50 @@ export function SearchFilterDateLastInput({
   }, [onChange])
 
   const handleUnitChange = useCallback(
-    (event: ChangeEvent<HTMLSelectElement>) => {
-      dateUnit.current = event.currentTarget.value as OperatorDateLastValue['unit']
+    (nextUnit: string | null) => {
+      dateUnit.current = (nextUnit ?? 'day') as OperatorDateLastValue['unit']
       handleChange()
     },
     [handleChange],
   )
+
   const handleValueChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setUncontrolledValue(event.currentTarget.value)
-      const numValue = parseFloat(event.currentTarget.value)
+    (nextValue: string) => {
+      setUncontrolledValue(nextValue)
+      const numValue = parseFloat(nextValue)
       dateValue.current = Number.isFinite(numValue) ? numValue : null
       handleChange()
     },
     [handleChange],
   )
 
+  const unitOptions = useMemo(
+    () => UNIT_CHOICES.map((choice) => ({value: choice.unit, label: t(choice.key)})),
+    [t],
+  )
+
   return (
-    <Flex gap={2}>
-      <Box flexBasis="0%" flexGrow={1}>
+    <HStack gap={2}>
+      <div {...stylex.props(styles.field)}>
         <TextInput
-          aria-label={t('search.filter-date-value-aria-label')}
-          fontSize={fullscreen ? 2 : 1}
+          inputMode="numeric"
+          isLabelHidden
+          label={t('search.filter-date-value-aria-label')}
           onChange={handleValueChange}
-          pattern="\d*"
-          radius={2}
-          step="1"
-          type="number"
+          size={fullscreen ? 'lg' : 'md'}
           value={uncontrolledValue}
         />
-      </Box>
-      <Box flexBasis="0%" flexGrow={1}>
-        <Select
-          aria-label={t('search.filter-date-unit-aria-label')}
-          fontSize={fullscreen ? 2 : 1}
+      </div>
+      <div {...stylex.props(styles.field)}>
+        <Selector
+          isLabelHidden
+          label={t('search.filter-date-unit-aria-label')}
           onChange={handleUnitChange}
-          radius={2}
-          value={value?.unit}
-        >
-          {UNIT_CHOICES.map((choice) => (
-            <option key={choice.key} value={choice.unit}>
-              {t(choice.key)}
-            </option>
-          ))}
-        </Select>
-      </Box>
-    </Flex>
+          options={unitOptions}
+          size={fullscreen ? 'lg' : 'md'}
+          value={value?.unit ?? 'day'}
+        />
+      </div>
+    </HStack>
   )
 }

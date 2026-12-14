@@ -1,9 +1,17 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReferenceValue, type SchemaType} from '@sanity/types'
-import {Autocomplete} from '@sanity/ui/autocomplete'
-import {useCallback, useId, useMemo, useRef, useState, type Ref, type RefAttributes} from 'react'
-import {Text, Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useId, useMemo, useState, type Ref, type RefAttributes} from 'react'
 
 import {Popover} from '../../../../../../../../../../ui-components/popover/Popover'
+import {useElementSize} from '../../../../../../../../../astryx'
+import {mutedStyles} from '../../../../../../../../../form/inputs/arrays/common/typography'
+import {
+  ReferenceCombobox,
+  type ReferenceComboboxPopoverProps,
+} from '../../../../../../../../../form/inputs/ReferenceInput/ReferenceCombobox'
 import {useSchema} from '../../../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../../../../../i18n/Translate'
@@ -14,16 +22,17 @@ import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {useSearch} from '../../../../../hooks/useSearch'
 import {getDocumentTypesTruncated} from '../../../../../utils/documentTypesTruncated'
 import {SearchResultItem} from '../../../../searchResults/item/SearchResultItem'
-import {styledText} from './ReferenceAutocomplete.css'
 
 type AutocompleteSearchHit = {value: string} & SearchHit
 
-interface PopoverContentProps {
-  content: React.JSX.Element | null
-  hidden: boolean
-  onMouseEnter: () => void
-  onMouseLeave: () => void
-}
+const styles = stylex.create({
+  noResults: {
+    padding: primitives['--sanity-space-4'],
+  },
+  fill: {
+    height: '100%',
+  },
+})
 
 interface ReferenceAutocompleteProps {
   onSelect?: (reference: ReferenceValue | null) => void
@@ -39,7 +48,13 @@ export function ReferenceAutocomplete({
   types = [],
   value,
 }: ReferenceAutocompleteProps & RefAttributes<HTMLInputElement>) {
-  const autocompletePopoverReferenceElementRef = useRef<HTMLDivElement | null>(null)
+  const [referenceElement, setReferenceElement] = useState<HTMLDivElement | null>(null)
+  // The popover is as wide as the field it belongs to, not only no wider than it
+  const referenceWidth = useElementSize(referenceElement)?.border.width
+  const popoverStyle = useMemo(
+    () => (referenceWidth === undefined ? undefined : {width: referenceWidth}),
+    [referenceWidth],
+  )
 
   const schema = useSchema()
 
@@ -144,9 +159,10 @@ export function ReferenceAutocomplete({
   }, [])
 
   const renderPopover = useCallback(
-    (props: PopoverContentProps, contentRef: Ref<HTMLDivElement>) => {
-      const {content, hidden, onMouseEnter, onMouseLeave} = props
+    (props: ReferenceComboboxPopoverProps, contentRef: Ref<HTMLDivElement>) => {
+      const {content, hidden, inputElement, onMouseEnter, onMouseLeave} = props
       const hasResults = hits && hits.length > 0
+
       return (
         <Popover
           constrainSize
@@ -155,17 +171,24 @@ export function ReferenceAutocomplete({
               {hasResults
                 ? content
                 : searchState.terms.query && (
-                    <Box padding={4}>
-                      <Flex alignItems="center" height="100%" justifyContent="center">
-                        <Text align="center" className={styledText} muted as="div" trim={true}>
+                    <div {...stylex.props(styles.noResults)}>
+                      <HStack align="center" justify="center" xstyle={styles.fill}>
+                        <Text
+                          as="div"
+                          hasCapsize
+                          justify="center"
+                          type="body"
+                          wordBreak="break-word"
+                          xstyle={mutedStyles.text}
+                        >
                           <Translate
                             t={t}
                             i18nKey="new-document.no-results"
                             values={{searchQuery: searchState.terms.query}}
                           />
                         </Text>
-                      </Flex>
-                    </Box>
+                      </HStack>
+                    </div>
                   )}
             </div>
           }
@@ -177,19 +200,19 @@ export function ReferenceAutocomplete({
           overflow="auto"
           placement="bottom-start"
           radius={POPOVER_RADIUS}
-          referenceElement={autocompletePopoverReferenceElementRef.current}
+          referenceElement={referenceElement || inputElement}
+          style={popoverStyle}
         />
       )
     },
-    [hits, searchState.loading, searchState.terms.query, t],
+    [hits, popoverStyle, referenceElement, searchState.loading, searchState.terms.query, t],
   )
 
   return (
-    <div ref={autocompletePopoverReferenceElementRef}>
-      <Autocomplete
+    <div ref={setReferenceElement}>
+      <ReferenceCombobox
         aria-label={placeholderText}
         filterOption={NO_FILTER}
-        fontSize={fullscreen ? 2 : 1}
         id={autocompleteId}
         loading={searchState.loading}
         openButton={{onClick: handleAutocompleteOpenButtonClick}}
@@ -197,7 +220,6 @@ export function ReferenceAutocomplete({
         onQueryChange={handleQueryChange}
         onSelect={handleSelect}
         placeholder={placeholderText}
-        radius={2}
         ref={ref}
         renderOption={renderOption}
         renderPopover={renderPopover}

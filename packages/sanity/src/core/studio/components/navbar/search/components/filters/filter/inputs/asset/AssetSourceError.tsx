@@ -1,19 +1,38 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Box, Flex, Icon, type PaddingProps, VStack} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {spacePx} from '../../../../../../../../../../ui-components/_shared/space'
 import {TextWithTone} from '../../../../../../../../../components/textWithTone/TextWithTone'
+import {
+  iconSizeStyles,
+  iconToneStyles,
+} from '../../../../../../../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 
-export function AssetSourceError(props: PaddingProps) {
+const styles = stylex.create({
+  icon: {
+    flexShrink: 0,
+  },
+})
+
+interface AssetSourceErrorProps {
+  /** A `@sanity/ui` 4 spacing index. */
+  padding?: number
+}
+
+export function AssetSourceError({padding}: AssetSourceErrorProps) {
   const {t} = useTranslation()
 
   return (
-    <Box {...props}>
-      <Flex alignItems="flex-start" gap={3}>
-        <Box flexShrink={0}>
-          <Icon icon={WarningOutlineIcon} style={{margin: '-0.4375rem'}} />
-        </Box>
-        <VStack gap={4}>
+    <div style={{padding: padding !== undefined ? spacePx(padding) : undefined}}>
+      <HStack align="start" gap={3}>
+        <div {...stylex.props(styles.icon)}>
+          <Icon icon={WarningOutlineIcon} xstyle={[iconSizeStyles.size2, iconToneStyles.default]} />
+        </div>
+        <VStack gap={5}>
           <TextWithTone size={1} tone="caution" weight="medium">
             {t('search.error.no-valid-asset-source-title')}
           </TextWithTone>
@@ -24,7 +43,7 @@ export function AssetSourceError(props: PaddingProps) {
             {t('search.error.no-valid-asset-source-check-config-description')}
           </TextWithTone>
         </VStack>
-      </Flex>
-    </Box>
+      </HStack>
+    </div>
   )
 }
