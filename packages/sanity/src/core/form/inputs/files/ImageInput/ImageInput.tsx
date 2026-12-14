@@ -5,12 +5,11 @@ import {
   type ImageAsset,
   type UploadState,
 } from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import get from 'lodash-es/get.js'
 import {Fragment, memo, type ReactNode, useCallback, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
-import {VStack} from 'ui5'
 
+import {useToast, VStack} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useAssetLimitsUpsellContext} from '../../../../limits/context/assets/AssetLimitUpsellProvider'
 import {FormInput} from '../../../components/FormInput'

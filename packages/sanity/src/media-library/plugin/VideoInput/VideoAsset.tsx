@@ -1,7 +1,5 @@
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Box} from 'ui5'
 
 import {ChangeIndicator} from '../../../core/changeIndicators/ChangeIndicator'
 import {AssetSourceBrowser} from '../../../core/form/inputs/files/common/AssetSourceBrowser'
@@ -9,6 +7,7 @@ import {UploadPlaceholder} from '../../../core/form/inputs/files/common/UploadPl
 import {UploadProgress} from '../../../core/form/inputs/files/common/UploadProgress'
 import {UploadTargetCard} from '../../../core/form/inputs/files/common/uploadTarget/UploadTargetCard'
 import {UploadWarning} from '../../../core/form/inputs/files/common/UploadWarning'
+import {Box, Card} from '../../../ui-kit'
 import {InvalidVideoWarning} from './InvalidVideoWarning'
 import {type VideoAssetInputProps} from './types'
 import {VideoPreview} from './VideoPreview'

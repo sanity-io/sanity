@@ -1,11 +1,10 @@
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type AssetSource, type SchemaType} from '@sanity/types'
-import {useElementSize} from '@sanity/ui'
 import get from 'lodash-es/get.js'
 import {memo, type ReactNode, useCallback, useMemo, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Flex, useElementSize} from '../../../../../ui-kit'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'

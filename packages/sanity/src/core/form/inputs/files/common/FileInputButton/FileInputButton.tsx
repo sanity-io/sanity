@@ -1,7 +1,8 @@
+import {clsx} from 'clsx'
 import {type ChangeEvent, type HTMLProps, useCallback, useId, type RefAttributes} from 'react'
 
-import {type ButtonProps} from '../../../../../../ui-components/button/Button'
-import {FileButton} from './styles'
+import {Button, type ButtonProps} from '../../../../../../ui-components/button/Button'
+import {fileButton} from './FileInputButton.css'
 
 export type FileInputButtonProps = ButtonProps & {
   accept?: string
@@ -21,6 +22,7 @@ export function FileInputButton(
   const {
     ref: forwardedRef,
     id: idProp,
+    className,
     accept,
     capture,
     multiple,
@@ -40,7 +42,13 @@ export function FileInputButton(
   )
 
   return (
-    <FileButton {...rest} htmlFor={id} disabled={disabled}>
+    <Button
+      {...rest}
+      as="label"
+      className={clsx(fileButton, className)}
+      htmlFor={id}
+      disabled={disabled}
+    >
       {/* Visibly hidden input */}
       <input
         data-testid="file-button-input"
@@ -54,6 +62,6 @@ export function FileInputButton(
         value=""
         disabled={disabled}
       />
-    </FileButton>
+    </Button>
   )
 }

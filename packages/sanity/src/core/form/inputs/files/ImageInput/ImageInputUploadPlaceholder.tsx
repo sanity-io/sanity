@@ -1,8 +1,7 @@
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {memo, useCallback} from 'react'
-import {Flex} from 'ui5'
 
+import {Card, Flex} from '../../../../../ui-kit'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'
 import {type BaseImageInputProps} from './types'
 
