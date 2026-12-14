@@ -1,5 +1,7 @@
 import {Dialog as AstryxDialog, DialogHeader} from '@astryxdesign/core/Dialog'
 import {Text} from '@astryxdesign/core/Text'
+import {Theme} from '@astryxdesign/core/theme'
+import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
 import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -17,6 +19,7 @@ import {
 import {useTranslation} from 'react-i18next'
 
 import {PortalProvider} from '../../core/astryx'
+import {focusFirstDescendant} from '../../core/astryx/hooks/focus'
 import {PortalBoundaryProvider} from '../../core/components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../core/components/portalBoundary/usePortalBoundary'
 import {useIsTopLayer} from '../_shared/overlayEvents'
@@ -71,8 +74,9 @@ type DialogWidth = 'auto' | number | ('auto' | number)[]
 /** @internal */
 export type DialogProps = {
   /**
-   * Ignored: a native modal dialog always moves the focus into itself when it opens, and Astryx
-   * focuses its title or first control.
+   * Whether a title that holds controls hands the focus to the first of them when the dialog opens
+   * (default `true`). Astryx focuses the dialog title itself, which the `@sanity/ui` 4 dialog did
+   * not: it focused its first control.
    */
   __unstable_autoFocus?: boolean
   __unstable_hideCloseButton?: boolean
@@ -88,6 +92,7 @@ export type DialogProps = {
   /** Dialogs render in the top layer, so there is no portal to pick. */
   portal?: string
   position?: 'absolute' | 'fixed'
+  /** Renders the dialog in this colour scheme instead of the one of the page. */
   scheme?: 'light' | 'dark'
   /**
    * A container width index (`0` to `5`), or `auto`. A list of them, one for each breakpoint, takes
@@ -142,7 +147,9 @@ export function Dialog({
   onClickOutside,
   onClose,
   padding = true,
+  scheme,
   width,
+  '__unstable_autoFocus': autoFocus = true,
   __unstable_hideCloseButton,
   className,
   'data-testid': testId,
@@ -172,13 +179,23 @@ export function Dialog({
     if (isTopLayer) activate()
   }, [isTopLayer])
 
+  useEffect(() => {
+    if (!autoFocus || !dialogElement) return
+    // Astryx focuses the title when the dialog opens. A title that holds controls (the breadcrumbs
+    // of an object dialog) hands the focus to the first of them, as the `@sanity/ui` 4 dialog,
+    // which focused its first control, did. The dialog's own close button is not part of the title,
+    // so it never takes the focus.
+    const title = dialogElement.querySelector<HTMLElement>('[data-autofocus="dialog-title"]')
+    if (title && document.activeElement === title) focusFirstDescendant(title)
+  }, [autoFocus, dialogElement])
+
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
     if (event.target === event.currentTarget) onClickOutside?.()
   }
 
   const hasFooterButtons = footer?.confirmButton || footer?.cancelButton
 
-  return (
+  const dialog = (
     <AstryxDialog
       className={className}
       data-testid={testId}
@@ -260,5 +277,14 @@ export function Dialog({
         </PortalBoundaryProvider>
       </PortalProvider>
     </AstryxDialog>
+  )
+
+  // A caller that asks for a scheme gets it for the dialog and everything in it, whatever the page's
+  return scheme ? (
+    <Theme theme={sanityTheme} mode={scheme}>
+      {dialog}
+    </Theme>
+  ) : (
+    dialog
   )
 }

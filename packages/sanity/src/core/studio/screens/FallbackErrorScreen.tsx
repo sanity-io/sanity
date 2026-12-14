@@ -1,5 +1,4 @@
 /* oxlint-disable i18next/no-literal-string */
-import {CodeBlock} from '@astryxdesign/core/CodeBlock'
 import {Heading} from '@astryxdesign/core/Heading'
 import {HStack} from '@astryxdesign/core/HStack'
 import {Text} from '@astryxdesign/core/Text'
@@ -11,6 +10,7 @@ import {StudioCard} from '../../astryx'
 import {ErrorActions} from '../../components/errorActions/ErrorActions'
 import {isDev, isProd} from '../../environment'
 import {isClientRequestError} from '../requestErrors/classify'
+import {ErrorCodeBlock} from './ErrorCodeBlock'
 
 const TIP_SNIPPET = `const {attempt, handle} = useStudioErrorHandler()
 
@@ -76,15 +76,7 @@ export function FallbackErrorScreen(props: {
                         {message}
                       </Text>
                     )}
-                    {stack && (
-                      <CodeBlock
-                        code={stack}
-                        hasCopyButton={false}
-                        hasLanguageLabel={false}
-                        container="section"
-                        width="100%"
-                      />
-                    )}
+                    {stack && <ErrorCodeBlock code={stack} />}
                     {eventId && (
                       <Text as="div" type="code" size="xsm" hasCapsize>
                         Event ID: {eventId}
@@ -111,13 +103,7 @@ export function FallbackErrorScreen(props: {
                       issue the request, or delegate it to the Studio&apos;s built-in error UI:
                     </Text>
                     <StudioCard border radius={1} overflow="auto" padding={3} tone="transparent">
-                      <CodeBlock
-                        code={TIP_SNIPPET}
-                        hasCopyButton={false}
-                        hasLanguageLabel={false}
-                        container="section"
-                        width="100%"
-                      />
+                      <ErrorCodeBlock code={TIP_SNIPPET} />
                     </StudioCard>
                     <Text
                       type="supporting"

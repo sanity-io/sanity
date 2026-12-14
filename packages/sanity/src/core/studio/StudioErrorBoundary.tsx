@@ -10,7 +10,7 @@ import {errorReporter} from '../error/errorReporter'
 import {isImportError} from '../error/isImportError'
 import {FallbackErrorScreen} from './screens/FallbackErrorScreen'
 import {ImportErrorScreen} from './screens/ImportErrorScreen'
-import {SchemaErrorsScreen} from './screens/schemaErrors/SchemaErrorsScreen'
+import {SchemaErrorsScreen} from './screens/schemaErrors/LazySchemaErrorsScreen'
 import {DevServerStoppedErrorScreen} from './ViteDevServerStoppedErrorScreen'
 
 interface StudioErrorBoundaryProps {

@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
@@ -114,6 +115,7 @@ export function createDefaultConfig({
             ...sanityStylexBuild(),
           ]
         : []),
+      externalizeFontsPlugin(),
       cleanupCssOutputPlugin(),
       ...(preload ? [preloadModulesPlugin(preload)] : []),
       esmExternalRequirePlugin({
@@ -438,6 +440,70 @@ export function cleanupCssOutputPlugin(): Plugin {
           const escaped = cssName.replace(/\./g, '\\.')
           const pattern = new RegExp(`import\\s+['"][^'"]*${escaped}['"];?\\n?`, 'g')
           chunk.code = chunk.code.replace(pattern, '/* css served separately via <link> tag */\n')
+        }
+      }
+    },
+  }
+}
+
+/**
+ * A fallback `src` entry for a browser that has no WOFF2 support: `,url(data:font/woff;base64,…)format("woff")`.
+ * Every Baseline 2025 browser reads WOFF2, which comes first, so the bundle drops the fallback.
+ */
+const WOFF_FALLBACK_RE =
+  /,\s*url\(\s*["']?data:(?:font|application)\/(?:x-)?(?:font-)?woff;base64,[A-Za-z0-9+/=]+["']?\s*\)\s*format\(\s*["']woff["']\s*\)/g
+const WOFF2_DATA_URL_RE =
+  /url\(\s*["']?data:(?:font|application)\/(?:x-)?(?:font-)?woff2;base64,([A-Za-z0-9+/=]+)["']?\s*\)/g
+
+/** One font file lifted out of a stylesheet. */
+export interface ExternalFont {
+  fileName: string
+  source: Buffer
+}
+
+/**
+ * Lifts the WOFF2 fonts that Vite inlined as `data:` URLs (a library build inlines every asset,
+ * whatever its size) out of a stylesheet into files next to it, and drops the WOFF fallbacks. A
+ * browser fetches only the font files whose `unicode-range` the page uses, instead of downloading
+ * every subset inside the stylesheet that blocks the first paint.
+ */
+export function externalizeFonts(css: string): {css: string; fonts: ExternalFont[]} {
+  const fonts = new Map<string, ExternalFont>()
+  const withoutFallbacks = css.replace(WOFF_FALLBACK_RE, '')
+  const external = withoutFallbacks.replace(WOFF2_DATA_URL_RE, (_match, base64: string) => {
+    const source = Buffer.from(base64, 'base64')
+    const hash = createHash('sha256').update(source).digest('hex').slice(0, 8)
+    const fileName = `font-${hash}.woff2`
+    fonts.set(fileName, {fileName, source})
+    return `url(./${fileName})`
+  })
+  return {css: external, fonts: [...fonts.values()]}
+}
+
+/**
+ * Serves the fonts the bundle's stylesheet references as files of their own, see
+ * {@link externalizeFonts}. The module server serves them next to `index.css`, so the relative URLs
+ * resolve under every version.
+ */
+export function externalizeFontsPlugin(): Plugin {
+  return {
+    name: 'sanity/externalize-fonts',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      for (const [fileName, entry] of Object.entries(bundle)) {
+        if (
+          entry.type !== 'asset' ||
+          !fileName.endsWith('.css') ||
+          typeof entry.source !== 'string'
+        ) {
+          continue
+        }
+        const {css, fonts} = externalizeFonts(entry.source)
+        if (fonts.length === 0 && css === entry.source) continue
+        entry.source = css
+        for (const font of fonts) {
+          this.emitFile({type: 'asset', fileName: font.fileName, source: font.source})
         }
       }
     },

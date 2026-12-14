@@ -1,5 +1,4 @@
 /* oxlint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
-import {CodeBlock} from '@astryxdesign/core/CodeBlock'
 import {Heading} from '@astryxdesign/core/Heading'
 import {HStack} from '@astryxdesign/core/HStack'
 import {Text} from '@astryxdesign/core/Text'
@@ -16,6 +15,7 @@ import {Button} from '../../../ui-components/button/Button'
 import {StudioCard} from '../../astryx'
 import {isDev} from '../../environment'
 import {reloadStudio} from '../reloadStudio'
+import {ErrorCodeBlock} from './ErrorCodeBlock'
 
 const COUNTDOWN_SECONDS = 5
 
@@ -77,15 +77,7 @@ export function ImportErrorScreen(props: {error: Error; eventId?: string; autoRe
                         {error.message}
                       </Text>
                     )}
-                    {error.stack && (
-                      <CodeBlock
-                        code={error.stack}
-                        hasCopyButton={false}
-                        hasLanguageLabel={false}
-                        container="section"
-                        width="100%"
-                      />
-                    )}
+                    {error.stack && <ErrorCodeBlock code={error.stack} />}
                     {eventId && (
                       <Text as="div" type="code" size="xsm" hasCapsize>
                         Event ID: {eventId}

@@ -13,6 +13,8 @@ import {describe, expect, it} from 'vitest'
 import {
   cleanupCssOutputPlugin,
   createDefaultConfig,
+  externalizeFonts,
+  externalizeFontsPlugin,
   libraryEntryIds,
   type PreloadModulesOptions,
   preloadModulesPlugin,
@@ -532,5 +534,60 @@ describe('cleanupCssOutputPlugin() — Vite hash marker removal', () => {
 
     expect(bundle['index.css'].source).toBe('body{}')
     expect(bundle['index.mjs'].code).toBe('export default {}\n')
+  })
+})
+
+describe('externalizeFonts()', () => {
+  const woff2 = Buffer.from('woff2-bytes').toString('base64')
+  const woff = Buffer.from('woff-bytes').toString('base64')
+  const FACE = `@font-face{font-family:Plex;font-display:swap;font-weight:400;src:url(data:font/woff2;base64,${woff2})format("woff2"),url(data:font/woff;base64,${woff})format("woff");unicode-range:U+0-FF}`
+
+  it('moves the WOFF2 data URLs into files and drops the WOFF fallback', () => {
+    const {css, fonts} = externalizeFonts(FACE)
+
+    expect(fonts).toHaveLength(1)
+    expect(fonts[0].fileName).toMatch(/^font-[0-9a-f]{8}\.woff2$/)
+    expect(fonts[0].source.toString()).toBe('woff2-bytes')
+    expect(css).toBe(
+      `@font-face{font-family:Plex;font-display:swap;font-weight:400;src:url(./${fonts[0].fileName})format("woff2");unicode-range:U+0-FF}`,
+    )
+    expect(css).not.toContain('data:')
+  })
+
+  it('keeps `font-display` and `unicode-range` and shares a file between identical fonts', () => {
+    const {css, fonts} = externalizeFonts(FACE + FACE.replace('400', '500'))
+    expect(fonts).toHaveLength(1)
+    expect(css.match(/font-display:swap/g)).toHaveLength(2)
+    expect(css.match(/unicode-range:U\+0-FF/g)).toHaveLength(2)
+  })
+
+  it('leaves other data URLs and remote fonts alone', () => {
+    const other =
+      'a{background:url(data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=)}@font-face{src:url(https://example.com/a.woff2)format("woff2")}'
+    expect(externalizeFonts(other)).toEqual({css: other, fonts: []})
+  })
+})
+
+describe('externalizeFontsPlugin()', () => {
+  it('emits the fonts as assets and rewrites the stylesheet', () => {
+    const emitted: {fileName: string; source: Buffer}[] = []
+    const bundle = {
+      'index.css': {
+        type: 'asset',
+        source: `@font-face{src:url(data:font/woff2;base64,${Buffer.from('x').toString('base64')})format("woff2")}`,
+      },
+      'index.mjs': {type: 'chunk', code: ''},
+    } as any
+    const plugin = externalizeFontsPlugin()
+    ;(plugin.generateBundle as Function).call(
+      {emitFile: (file: {fileName: string; source: Buffer}) => emitted.push(file)},
+      {} as never,
+      bundle,
+    )
+
+    expect(emitted).toHaveLength(1)
+    expect(bundle['index.css'].source).toBe(
+      `@font-face{src:url(./${emitted[0].fileName})format("woff2")}`,
+    )
   })
 })

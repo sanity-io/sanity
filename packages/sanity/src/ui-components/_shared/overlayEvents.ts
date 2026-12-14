@@ -39,15 +39,24 @@ export function useIsTopLayer(enabled = true): boolean {
   )
 }
 
-/** Calls `handler` for every `keydown` on the document. */
-export function useGlobalKeyDown(handler: (event: KeyboardEvent) => void) {
+/**
+ * Calls `handler` for every `keydown` on the document. With `capture` it runs before the
+ * listeners that bubble to the document, which includes Astryx's: an overlay that claims Escape
+ * calls `preventDefault()` there, and Astryx's layer stack (and the browser's close request for a
+ * native modal) then leave the press alone.
+ */
+export function useGlobalKeyDown(
+  handler: (event: KeyboardEvent) => void,
+  options?: {capture?: boolean},
+) {
   const onKeyDown = useEffectEvent(handler)
+  const capture = options?.capture ?? false
 
   useEffect(() => {
     const listener = (event: KeyboardEvent) => onKeyDown(event)
-    document.addEventListener('keydown', listener)
-    return () => document.removeEventListener('keydown', listener)
-  }, [])
+    document.addEventListener('keydown', listener, capture)
+    return () => document.removeEventListener('keydown', listener, capture)
+  }, [capture])
 }
 
 /**

@@ -344,6 +344,9 @@ export function ReferenceCombobox<Option extends ReferenceComboboxOption>(
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     onKeyDown?.(event)
     if (event.key === 'Escape') {
+      // While there is a list or a query to dismiss this press is the combobox's: claiming it keeps
+      // the dialog or popover the field sits in open, and the next press closes that
+      if (expanded || query !== null) event.preventDefault()
       setHighlightedIndex(-1)
       setFocused(false)
       setQuery(null)
