@@ -82,11 +82,10 @@ export function CommonDateDirectionInput({
     <VStack gap={3}>
       <ParsedDateTextInput
         aria-label={t('search.filter-date-aria-label')}
-        fontSize={fullscreen ? 2 : 1}
+        density={fullscreen ? 'loose' : undefined}
         isDateTime={isDateTime}
         isDateTimeFormat={isDateTime && value?.includeTime}
         onChange={handleTextDateChange}
-        radius={2}
         value={value?.date}
       />
       <DatePicker

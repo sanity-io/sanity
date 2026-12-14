@@ -1,5 +1,5 @@
-import {Card} from '@sanity/ui'
 import {CalendarContext} from 'sanity/_singletons'
+import {Box} from 'ui5'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -64,7 +64,7 @@ function SearchCalendarHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
       <LocaleProvider>
-        <Card padding={3} style={{width: 360}}>
+        <Box padding={3} tone="default" style={{width: 360}}>
           <CalendarContext.Provider value={CALENDAR_CONTEXT}>
             <CalendarHeader moveFocusedDate={NOOP} onNowClick={NOOP} />
             <CalendarMonth onSelect={NOOP} />
@@ -73,7 +73,7 @@ function SearchCalendarHarness() {
               <CalendarDay date={RANGE_START} onSelect={NOOP} />
             </div>
           </CalendarContext.Provider>
-        </Card>
+        </Box>
       </LocaleProvider>
     </TestWrapper>
   )

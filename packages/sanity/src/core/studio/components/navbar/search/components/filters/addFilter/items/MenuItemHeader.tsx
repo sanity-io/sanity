@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
 import {memo} from 'react'
 import {Text, Box} from 'ui5'
 
+import {toneProps} from '../../../../../../../../../ui-components/tones/tones'
 import {type FilterMenuItemHeader} from '../../../../types'
 
 interface MenuItemHeaderFields {
@@ -11,7 +11,7 @@ interface MenuItemHeaderFields {
 export const MenuItemHeader = memo(function MenuItemHeader({item}: MenuItemHeaderFields) {
   return (
     <Box paddingTop={1}>
-      <Card borderBottom paddingX={2} paddingY={3} tone={item?.tone}>
+      <Box {...toneProps(item?.tone)} borderBottom paddingX={2} paddingY={3}>
         <Text
           muted
           size={1}
@@ -23,7 +23,7 @@ export const MenuItemHeader = memo(function MenuItemHeader({item}: MenuItemHeade
         >
           {item.title}
         </Text>
-      </Card>
+      </Box>
     </Box>
   )
 })

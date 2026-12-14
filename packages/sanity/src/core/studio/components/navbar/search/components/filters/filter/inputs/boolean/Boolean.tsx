@@ -1,5 +1,5 @@
-import {Select} from '@sanity/ui'
 import {type ChangeEvent, useCallback} from 'react'
+import {Select} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
@@ -20,9 +20,8 @@ export function SearchFilterBooleanInput({onChange, value}: OperatorInputCompone
 
   return (
     <Select
-      fontSize={fullscreen ? 2 : 1}
+      density={fullscreen ? 'loose' : undefined}
       onChange={handleChange}
-      radius={2}
       value={String(value ?? true)}
     >
       <option value="true">{t('search.filter-boolean-true')}</option>

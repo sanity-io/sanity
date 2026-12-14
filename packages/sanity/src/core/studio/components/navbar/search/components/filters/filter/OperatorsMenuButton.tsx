@@ -1,10 +1,10 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {Inline} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {useCallback, useId} from 'react'
+import {Flex} from 'ui5'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
@@ -65,7 +65,7 @@ export function OperatorsMenuButton({filter, operator}: OperatorsMenuButtonProps
   }
 
   return (
-    <Inline>
+    <Flex alignItems="center">
       <MenuButton
         button={<Button mode="ghost" iconRight={ChevronDownIcon} text={t(operator.nameKey)} />}
         id={menuButtonId || ''}
@@ -102,6 +102,6 @@ export function OperatorsMenuButton({filter, operator}: OperatorsMenuButtonProps
           radius: 2,
         }}
       />
-    </Inline>
+    </Flex>
   )
 }

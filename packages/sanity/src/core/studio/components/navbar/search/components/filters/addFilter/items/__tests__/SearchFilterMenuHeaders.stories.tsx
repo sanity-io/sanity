@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {type FilterMenuItemHeader} from '../../../../../types'
 import {MenuItemHeader} from '../MenuItemHeader'
@@ -33,7 +32,7 @@ type Story = StoryObj<typeof meta>
 export const Tones: Story = {
   args: {item: DEFAULT_HEADER},
   render: () => (
-    <Card padding={4} style={{maxWidth: 320}}>
+    <Box padding={4} tone="default" style={{maxWidth: 320}}>
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -54,6 +53,6 @@ export const Tones: Story = {
           <MenuItemHeader item={CRITICAL_HEADER} />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

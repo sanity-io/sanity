@@ -1,8 +1,7 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type MouseEvent, useCallback, useDeferredValue} from 'react'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../../components/commandList/types'
@@ -95,9 +94,10 @@ export function SearchResults({
 
   return (
     <Flex>
-      <Card
+      <Box
         borderTop={fullscreen || !!(hasError || hasSearchResults || hasNoSearchResults)}
-        flex={1}
+        flexBasis="0%"
+        flexGrow={1}
       >
         <Flex flexDirection="column" height="100%">
           {/* Sort menu */}
@@ -140,7 +140,7 @@ export function SearchResults({
             )}
           </Flex>
         </Flex>
-      </Card>
+      </Box>
     </Flex>
   )
 }

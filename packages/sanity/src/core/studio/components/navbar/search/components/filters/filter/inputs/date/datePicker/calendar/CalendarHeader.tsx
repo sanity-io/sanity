@@ -1,6 +1,5 @@
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Inline} from '@sanity/ui'
 import upperFirst from 'lodash-es/upperFirst.js'
 import {useCallback} from 'react'
 import {Text, Flex} from 'ui5'
@@ -26,12 +25,12 @@ export function CalendarHeader(props: {
 
   return (
     <Flex alignItems="center" flexBasis="0%" flexGrow={1} justifyContent="space-between">
-      <Inline paddingLeft={2} gap={1}>
+      <Flex alignItems="center" flexWrap="wrap" gap={1} paddingLeft={2}>
         {/* Technically not correct to simply uppercase first here, but simplifying for now */}
         <Text size={1} weight="medium" as="div" trim={true}>
           {upperFirst(monthFormatter.format(focusedDate))}
         </Text>
-      </Inline>
+      </Flex>
       <Flex alignItems="center">
         <Button
           aria-label={t('calendar.action.go-to-today-aria-label')}

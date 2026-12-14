@@ -1,7 +1,7 @@
-import {TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useState} from 'react'
 import {Flex, Box} from 'ui5'
 
+import {TextInput} from '../../../../../../../../../../ui-components/textInput/TextInput'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorNumberRangeValue} from '../../../../../definitions/operators/common'
@@ -46,10 +46,9 @@ export function SearchFilterNumberRangeInput({
     <Flex gap={2}>
       <Box flexBasis="0%" flexGrow={1}>
         <TextInput
-          fontSize={fullscreen ? 2 : 1}
+          density={fullscreen ? 'loose' : undefined}
           onChange={handleFromChange}
           placeholder={t('search.filter-number-min-value-placeholder')}
-          radius={2}
           step="any"
           type="number"
           value={from}
@@ -57,10 +56,9 @@ export function SearchFilterNumberRangeInput({
       </Box>
       <Box flexBasis="0%" flexGrow={1}>
         <TextInput
-          fontSize={fullscreen ? 2 : 1}
+          density={fullscreen ? 'loose' : undefined}
           onChange={handleToChange}
           placeholder={t('search.filter-number-max-value-placeholder')}
-          radius={2}
           step="any"
           type="number"
           value={to}

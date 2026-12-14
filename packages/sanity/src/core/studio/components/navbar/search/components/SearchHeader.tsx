@@ -2,9 +2,15 @@ import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {ControlsIcon} from '@sanity/icons/Controls'
 import {SearchIcon} from '@sanity/icons/Search'
 import {SpinnerIcon} from '@sanity/icons/Spinner'
-import {Card} from '@sanity/ui'
-import {type ChangeEvent, useCallback, useEffect, useRef, type RefAttributes} from 'react'
-import {keyframes, styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {
+  type ChangeEvent,
+  type ComponentProps,
+  useCallback,
+  useEffect,
+  useRef,
+  type RefAttributes,
+} from 'react'
 import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
@@ -13,26 +19,11 @@ import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../contexts/search/useSearchState'
 import {hasSearchableTerms} from '../utils/hasSearchableTerms'
 import {CustomTextInput} from './common/CustomTextInput'
+import {animatedSpinnerIcon, filterDiv} from './SearchHeader.css'
 
-const rotate = keyframes`
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-`
-
-const AnimatedSpinnerIcon = styled(SpinnerIcon)`
-  animation: ${rotate} 500ms linear infinite;
-  height: round(1em, 2px);
-  width: round(1em, 2px);
-`
-
-const FilterDiv = styled.div`
-  line-height: 0;
-  position: relative;
-`
+function AnimatedSpinnerIcon({className, ...props}: ComponentProps<typeof SpinnerIcon>) {
+  return <SpinnerIcon {...props} className={clsx(animatedSpinnerIcon, className)} />
+}
 
 interface SearchHeaderProps {
   ariaInputLabel?: string
@@ -97,7 +88,7 @@ export function SearchHeader({
   const notificationBadgeVisible = filters.length > 0 || types.length > 0
 
   return (
-    <Card flex="none">
+    <Box flexShrink={0} tone="default">
       <Flex
         alignItems="center"
         flexBasis="0%"
@@ -120,19 +111,16 @@ export function SearchHeader({
         {/* Search field */}
         <Box flexBasis="0%" flexGrow={1}>
           <CustomTextInput
-            __unstable_disableFocusRing
             $background={fullscreen}
             $smallClearButton={fullscreen}
             aria-label={ariaLabel}
             autoComplete="off"
             border={false}
             clearButton={!!query}
-            fontSize={[2, 2, 1]}
             icon={loading ? AnimatedSpinnerIcon : SearchIcon}
             onChange={handleQueryChange}
             onClear={handleQueryClear}
             placeholder={t('search.placeholder')}
-            radius={2}
             ref={ref}
             spellCheck={false}
             value={query}
@@ -141,7 +129,7 @@ export function SearchHeader({
 
         {/* Filter toggle */}
         {fullscreen && (
-          <FilterDiv>
+          <div className={filterDiv}>
             <StatusButton
               aria-expanded={filtersVisible}
               aria-label={t('search.action.toggle-filters-aria-label', {
@@ -159,9 +147,9 @@ export function SearchHeader({
                 }),
               }}
             />
-          </FilterDiv>
+          </div>
         )}
       </Flex>
-    </Card>
+    </Box>
   )
 }

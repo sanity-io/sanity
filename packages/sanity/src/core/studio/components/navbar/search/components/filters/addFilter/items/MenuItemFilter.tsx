@@ -1,10 +1,7 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Button with specific styling and children.
-} from '@sanity/ui'
 import {memo, useCallback} from 'react'
 import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
+import {SelectableCard} from '../../../../../../../../../ui-components/selectableCard/SelectableCard'
 import {useSearchState} from '../../../../contexts/search/useSearchState'
 import {type FilterMenuItemFilter} from '../../../../types'
 import {getFilterKey} from '../../../../utils/filterUtils'
@@ -38,13 +35,10 @@ export const MenuItemFilter = memo(function MenuItemFilter({
 
   return (
     <Box {...rest}>
-      <Button
+      <SelectableCard
         disabled={isAlreadyActive}
-        fontSize={1}
-        justify="flex-start"
-        mode="bleed"
         onClick={isAlreadyActive ? undefined : handleClick}
-        padding={0}
+        radius={2}
         style={{position: 'relative', whiteSpace: 'normal', width: '100%'}}
         tabIndex={-1}
         tone={item?.tone}
@@ -58,7 +52,7 @@ export const MenuItemFilter = memo(function MenuItemFilter({
             <FilterDetails filter={item.filter} />
           </Box>
         </FilterTooltip>
-      </Button>
+      </SelectableCard>
     </Box>
   )
 })

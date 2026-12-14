@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
 import {FilterError} from '../filters/filter/FilterError'
@@ -17,7 +16,7 @@ import {SearchError} from '../SearchError'
 export function SearchErrorStatesStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box padding={4} tone="default" style={{maxWidth: 420}}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -38,7 +37,7 @@ export function SearchErrorStatesStory() {
             <AssetSourceError padding={2} />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

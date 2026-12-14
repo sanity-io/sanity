@@ -1,8 +1,8 @@
 import {type ReferenceValue, type SchemaType} from '@sanity/types'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {useCallback, useId, useMemo, useRef, useState, type Ref, type RefAttributes} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
+import {Autocomplete} from '../../../../../../../../../../ui-components/autocomplete/Autocomplete'
 import {Popover} from '../../../../../../../../../../ui-components/popover/Popover'
 import {useSchema} from '../../../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
@@ -189,15 +189,14 @@ export function ReferenceAutocomplete({
       <Autocomplete
         aria-label={placeholderText}
         filterOption={NO_FILTER}
-        fontSize={fullscreen ? 2 : 1}
         id={autocompleteId}
         loading={searchState.loading}
         openButton={{onClick: handleAutocompleteOpenButtonClick}}
+        padding={fullscreen ? 3 : undefined}
         options={hits}
         onQueryChange={handleQueryChange}
         onSelect={handleSelect}
         placeholder={placeholderText}
-        radius={2}
         ref={ref}
         renderOption={renderOption}
         renderPopover={renderPopover}

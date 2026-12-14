@@ -1,8 +1,8 @@
-import {Card} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import uniq from 'lodash-es/uniq.js'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Text, Flex, VStack} from 'ui5'
 
+import {toneProps} from '../../../../../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../../../../../ui-components/tooltip/Tooltip'
 import {TextWithTone} from '../../../../../../../../components/textWithTone/TextWithTone'
 import {useSchema} from '../../../../../../../../hooks/useSchema'
@@ -77,7 +77,7 @@ export function FilterTooltip({
   return (
     <Tooltip
       content={
-        <Card tone="default" radius={2} style={{maxWidth: '250px'}}>
+        <Box tone="default" radius={2} style={{maxWidth: '250px'}}>
           <VStack gap={4}>
             {/* Field name */}
             {fieldDefinition && (
@@ -122,11 +122,11 @@ export function FilterTooltip({
                   <Text muted size={1} weight="medium" as="div" trim={true}>
                     {t('search.filter-field-tooltip-used-in-document-types')}
                   </Text>
-                  <Card padding={1} radius={2} tone="transparent">
+                  <Box {...toneProps('transparent')} padding={1} radius={2}>
                     <Text size={1} muted as="div" trim={true}>
                       {fieldDefinitionDocumentTypeTitles.length}
                     </Text>
-                  </Card>
+                  </Box>
                 </Flex>
                 <Text size={1} weight="regular" muted as="div" trim={true}>
                   {fieldDefinitionDocumentTypeTitles.slice(0, MAX_VISIBLE_TYPES).join(', ')}
@@ -137,7 +137,7 @@ export function FilterTooltip({
               </VStack>
             )}
           </VStack>
-        </Card>
+        </Box>
       }
       disabled={!visible}
       fallbackPlacements={['left']}

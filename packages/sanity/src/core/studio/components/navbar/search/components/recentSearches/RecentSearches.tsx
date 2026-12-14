@@ -1,8 +1,8 @@
-import {Card, useMediaIndex} from '@sanity/ui'
 import {useCallback, useMemo, useRef} from 'react'
 import {Text, Box} from 'ui5'
 
 import {Button} from '../../../../../../../ui-components/button/Button'
+import {useMediaIndex} from '../../../../../../../ui-components/hooks/useMediaQuery'
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {
   type CommandListHandle,
@@ -74,10 +74,11 @@ export function RecentSearches({inputElement}: RecentSearchesProps) {
   const hasRecentSearches = !!recentSearches.length
 
   return (
-    <Card
+    <Box
       borderTop={hasRecentSearches || (!hasRecentSearches && !filtersVisible && fullscreen)}
       className={recentSearchesBox}
-      flex={1}
+      flexBasis="0%"
+      flexGrow={1}
     >
       {recentSearches.length > 0 ? (
         <>
@@ -112,6 +113,6 @@ export function RecentSearches({inputElement}: RecentSearchesProps) {
       ) : (
         !filtersVisible && fullscreen && <Instructions />
       )}
-    </Card>
+    </Box>
   )
 }

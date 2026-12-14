@@ -1,15 +1,12 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Button with specific styling and children behavior.
-  Card,
-  rem,
-  useClickOutsideEvent,
-} from '@sanity/ui'
 import {type KeyboardEvent, useCallback, useRef, useState} from 'react'
-import {styled} from 'styled-components'
+import {Flex} from 'ui5'
 
+import {Button} from '../../../../../../../../ui-components/button/Button'
+import {useClickOutsideEvent} from '../../../../../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../../../../../ui-components/popover/Popover'
+import {SelectableCard} from '../../../../../../../../ui-components/selectableCard/SelectableCard'
+import {toneProps} from '../../../../../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {POPOVER_RADIUS, POPOVER_VERTICAL_MARGIN} from '../../../constants'
 import {useSearchState} from '../../../contexts/search/useSearchState'
@@ -17,35 +14,13 @@ import {type SearchFilter} from '../../../types'
 import {getFilterKey, validateFilter} from '../../../utils/filterUtils'
 import {FilterLabel} from '../../common/FilterLabel'
 import {FilterPopoverWrapper} from '../common/FilterPopoverWrapper'
+import {closeButton, labelButton} from './FilterButton.css'
 import {FilterPopoverContent} from './FilterPopoverContent'
 
 interface FilterButtonProps {
   filter: SearchFilter
   initialOpen?: boolean
 }
-
-const CloseButton = styled(Button)`
-  border-radius: ${({theme}) =>
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    `0 ${rem(theme.sanity.radius[2])} ${rem(theme.sanity.radius[2])} 0`};
-`
-
-const CloseCard = styled(Card)`
-  position: absolute;
-  right: 0;
-`
-
-const ContainerDiv = styled.div`
-  align-items: center;
-  display: inline-flex;
-  max-width: 100%;
-  position: relative;
-`
-
-const LabelButton = styled(Button)`
-  border: none;
-  width: 100%;
-`
 
 export function FilterButton({filter, initialOpen}: FilterButtonProps) {
   const [open, setOpen] = useState(initialOpen)
@@ -103,46 +78,43 @@ export function FilterButton({filter, initialOpen}: FilterButtonProps) {
       radius={POPOVER_RADIUS}
       ref={popoverRef}
     >
-      <ContainerDiv>
-        <Card
+      <Flex alignItems="center" display="inline-flex" maxWidth="100%" position="relative">
+        <SelectableCard
           __unstable_focusRing
+          className={labelButton}
           display="flex"
+          onClick={handleOpen}
+          onKeyDown={handleKeyDown}
+          paddingLeft={fullscreen ? 3 : 2}
+          paddingRight={fullscreen ? 3 : 5}
+          paddingY={fullscreen ? 3 : 2}
           radius={2}
+          ref={setButtonElement}
           tone={isValid ? 'primary' : 'transparent'}
+          width="100%"
         >
-          <LabelButton
-            mode="bleed"
-            onClick={handleOpen}
-            onKeyDown={handleKeyDown}
-            paddingLeft={fullscreen ? 3 : 2}
-            paddingRight={fullscreen ? 3 : 5}
-            paddingY={fullscreen ? 3 : 2}
-            ref={setButtonElement}
-          >
-            <FilterLabel filter={filter} showContent={isValid} />
-          </LabelButton>
-        </Card>
+          <FilterLabel filter={filter} showContent={isValid} />
+        </SelectableCard>
 
         {!fullscreen && (
-          <CloseCard
-            __unstable_focusRing
-            display="flex"
+          <Flex
+            position="absolute"
             radius={2}
-            tone={isValid ? 'primary' : 'transparent'}
+            right={0}
+            {...toneProps(isValid ? 'primary' : 'transparent')}
           >
-            <CloseButton
+            <Button
               aria-label={t('search.action.remove-filter-aria-label')}
-              fontSize={1}
+              className={closeButton}
               icon={CloseIcon}
               mode="bleed"
               onClick={handleRemove}
               onKeyDown={handleKeyDown}
-              padding={2}
-              radius={2}
+              tooltipProps={null}
             />
-          </CloseCard>
+          </Flex>
         )}
-      </ContainerDiv>
+      </Flex>
     </Popover>
   )
 }

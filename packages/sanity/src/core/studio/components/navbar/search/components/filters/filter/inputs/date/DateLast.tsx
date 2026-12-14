@@ -1,7 +1,7 @@
-import {Select, TextInput} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
-import {Flex, Box} from 'ui5'
+import {Flex, Box, Select} from 'ui5'
 
+import {TextInput} from '../../../../../../../../../../ui-components/textInput/TextInput'
 import {type StudioLocaleResourceKeys} from '../../../../../../../../../i18n/bundles/studio'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
@@ -61,10 +61,9 @@ export function SearchFilterDateLastInput({
       <Box flexBasis="0%" flexGrow={1}>
         <TextInput
           aria-label={t('search.filter-date-value-aria-label')}
-          fontSize={fullscreen ? 2 : 1}
+          density={fullscreen ? 'loose' : undefined}
           onChange={handleValueChange}
           pattern="\d*"
-          radius={2}
           step="1"
           type="number"
           value={uncontrolledValue}
@@ -73,9 +72,8 @@ export function SearchFilterDateLastInput({
       <Box flexBasis="0%" flexGrow={1}>
         <Select
           aria-label={t('search.filter-date-unit-aria-label')}
-          fontSize={fullscreen ? 2 : 1}
+          density={fullscreen ? 'loose' : undefined}
           onChange={handleUnitChange}
-          radius={2}
           value={value?.unit}
         >
           {UNIT_CHOICES.map((choice) => (

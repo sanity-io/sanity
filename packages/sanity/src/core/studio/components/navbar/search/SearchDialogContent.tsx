@@ -1,11 +1,10 @@
 import {type StackablePerspective} from '@sanity/client'
-import {Card, Portal} from '@sanity/ui'
 import {useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {Box} from 'ui5'
+import {Box, Flex} from 'ui5'
 
+import {Portal} from '../../../../../ui-components/portal/Portal'
 import {supportsTouch} from '../../../../util/supportsTouch'
-import {useColorSchemeValue} from '../../../colorScheme'
 import {Filters} from './components/filters/Filters'
 import {RecentSearches} from './components/recentSearches/RecentSearches'
 import {SearchHeader} from './components/SearchHeader'
@@ -30,7 +29,6 @@ export default function SearchDialogContent({
   previewVariant,
 }: SearchDialogContentProps) {
   const [inputElement, setInputElement] = useState<HTMLInputElement | null>(null)
-  const scheme = useColorSchemeValue()
 
   const {
     state: {filtersVisible, terms},
@@ -42,12 +40,12 @@ export default function SearchDialogContent({
     <Portal>
       <FocusLock autoFocus={!supportsTouch} returnFocus>
         <Box className={searchDialogBox}>
-          <Card className={innerCard} display="flex" height="fill" scheme={scheme} tone="default">
+          <Flex className={innerCard} flexDirection="column" height="100%" tone="default">
             <SearchHeader onClose={onClose} ref={setInputElement} />
             {filtersVisible && (
-              <Card borderTop flex="none">
+              <Box borderTop flexShrink={0}>
                 <Filters />
-              </Card>
+              </Box>
             )}
             {hasValidTerms ? (
               <SearchResults
@@ -58,7 +56,7 @@ export default function SearchDialogContent({
             ) : (
               <RecentSearches inputElement={inputElement} />
             )}
-          </Card>
+          </Flex>
         </Box>
       </FocusLock>
     </Portal>
