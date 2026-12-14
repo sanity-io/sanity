@@ -1,8 +1,8 @@
-import {useToast} from '@sanity/ui/toast'
 import {memo, useEffect, useMemo, useRef} from 'react'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 
+import {useStudioToast} from '../../../core/astryx'
 import {useDocumentOperationEvent} from '../../../core/hooks/useDocumentOperationEvent'
 import {useDocumentLimitsUpsellContext} from '../../../core/limits/context/documents/DocumentLimitUpsellProvider'
 import {isDocumentLimitError} from '../../../core/limits/context/documents/isDocumentLimitError'
@@ -33,7 +33,7 @@ function getSuccessContext(
 }
 
 export const DocumentOperationResults = memo(function DocumentOperationResults() {
-  const {push: pushToast} = useToast()
+  const {push: pushToast} = useStudioToast()
   const {value: documentPaneValue} = useDocumentPane()
   const {documentId, documentType} = useDocumentPaneInfo()
   const documentTitleInfo = useDocumentTitle()

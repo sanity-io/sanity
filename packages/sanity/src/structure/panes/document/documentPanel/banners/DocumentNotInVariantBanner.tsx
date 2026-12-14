@@ -1,11 +1,11 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
 import {type TargetPerspective, usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 import {Text} from 'ui5'
 
+import {useStudioToast} from '../../../../../core/astryx'
 import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
@@ -85,7 +85,7 @@ export function DocumentNotInVariantBanner({bannerCase}: {bannerCase: NotInVaria
 
   const {createVariantDocument} = useVariantDocumentOperations()
   const [status, setStatus] = useState<VariantDocumentCreateStatus>('idle')
-  const toast = useToast()
+  const toast = useStudioToast()
 
   const variantTitle = selectedVariant ? getVariantTitle(selectedVariant) : ''
   const release = isReleaseDocument(selectedPerspective) ? selectedPerspective : undefined

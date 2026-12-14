@@ -1,10 +1,10 @@
 import {BoundaryElementProvider, Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
 
+import {useStudioToast} from '../../../../../core/astryx'
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
 import {ScrollContainer} from '../../../../../core/components/scroll/scrollContainer'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
@@ -51,7 +51,7 @@ export function EventsSelector({showList}: {showList: boolean}) {
   } = useEvents()
 
   const {t} = useTranslation('studio')
-  const toast = useToast()
+  const toast = useStudioToast()
 
   const selectRev = useCallback(
     (event: DocumentGroupEvent) => {

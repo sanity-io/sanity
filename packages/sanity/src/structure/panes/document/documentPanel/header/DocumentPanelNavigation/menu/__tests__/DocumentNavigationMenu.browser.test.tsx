@@ -1,6 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
 import {AddIcon} from '@sanity/icons/Add'
-import {BoundaryElementProvider, Button} from '@sanity/ui'
 import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,8 @@ import {page, userEvent} from 'vitest/browser'
 
 import {expectStable} from '../../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../../../../core/astryx'
+import {Button} from '../../../../../../../../ui-components/button/Button'
 import {MenuItem} from '../../../../../../../../ui-components/menuItem/MenuItem'
 import {DocumentNavigationMenu} from '../DocumentNavigationMenu'
 

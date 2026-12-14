@@ -2,12 +2,12 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {ShareIcon} from '@sanity/icons/Share'
 import {TargetIcon} from '@sanity/icons/Target'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo} from 'react'
 import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 
+import {useStudioToast} from '../../../../../core/astryx'
 import {useStudioUrl} from '../../../../../core/hooks/useStudioUrl'
 import {
   getTargetSiblings,
@@ -42,7 +42,7 @@ export function CopyDocumentActions() {
   const {buildIntentUrl} = useStudioUrl()
   const {t} = useTranslation(structureLocaleNamespace)
   const telemetry = useTelemetry()
-  const {push: pushToast} = useToast()
+  const {push: pushToast} = useStudioToast()
 
   const contextAwareDocumentId = useMemo(() => {
     if (selectedReleaseId) {

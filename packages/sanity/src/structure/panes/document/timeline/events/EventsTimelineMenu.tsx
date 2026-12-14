@@ -1,11 +1,11 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type Placement, PortalProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Flex} from 'ui5'
 
+import {useStudioToast} from '../../../../../core/astryx'
 import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../../../core/field/diff/components/constants'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
 import {
@@ -38,7 +38,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
   const [open, setOpen] = useState(false)
   const [button, setButton] = useState<HTMLButtonElement | null>(null)
   const [popoverRef, setPopoverRef] = useState<HTMLElement | null>(null)
-  const toast = useToast()
+  const toast = useStudioToast()
   const {
     nextCursor,
     loading,

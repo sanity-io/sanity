@@ -1,10 +1,12 @@
-import {TabList} from '@sanity/ui'
+import {TabList} from '@astryxdesign/core/TabList'
 import {type ComponentType, type ReactNode, useCallback} from 'react'
 
 import {Tab} from '../../../../../ui-components/tab/Tab'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useDocumentPaneInfo} from '../../useDocumentPaneInfo'
+
+const NOOP = () => {}
 
 /**
  * This component will render the tabs for the document pane, following this rules:
@@ -21,9 +23,11 @@ export function DocumentHeaderTabs() {
   const {paneKey, views} = useDocumentPaneInfo()
 
   const tabPanelId = `${paneKey}tabpanel`
+  const activeTabId = `${paneKey}tab-${activeViewId}`
 
   return (
-    <TabList gap={1}>
+    // Each tab switches the view through its own `onClick`
+    <TabList value={activeTabId} onChange={NOOP}>
       {views.map((view, index) => (
         <DocumentHeaderTab
           key={view.id}
