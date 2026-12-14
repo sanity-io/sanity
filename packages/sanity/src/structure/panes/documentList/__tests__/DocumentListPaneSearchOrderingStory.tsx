@@ -1,8 +1,9 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../core/astryx'
 import {
   DocumentListPaneSearchOrdering,
   RELEVANCE_ORDERING_ID,
@@ -17,10 +18,10 @@ import {ORDERINGS} from './DocumentListPaneSearchOrdering.fixture'
 export function DocumentListPaneSearchOrderingStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 360}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               no configured orderings
             </Text>
             <DocumentListPaneSearchOrdering
@@ -30,7 +31,7 @@ export function DocumentListPaneSearchOrderingStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               relevance selected
             </Text>
             <DocumentListPaneSearchOrdering
@@ -40,7 +41,7 @@ export function DocumentListPaneSearchOrderingStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               configured ordering selected
             </Text>
             <DocumentListPaneSearchOrdering
@@ -50,7 +51,7 @@ export function DocumentListPaneSearchOrderingStory() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

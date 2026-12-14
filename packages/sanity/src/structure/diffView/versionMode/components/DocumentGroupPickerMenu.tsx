@@ -1,16 +1,13 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {LockIcon} from '@sanity/icons/Lock'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports -- we need more control over how the `Button` component is rendered
-  Button,
-  LayerProvider,
-  useClickOutsideEvent,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type RefAttributes, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
+import {LayerProvider, useClickOutsideEvent} from '../../../../core/astryx'
 import {DocumentVersionIcons} from '../../../../core/components/documentStatus/DocumentVersionIcons'
 import {DocumentGroupInventory} from '../../../../core/documentGroupInventory/components/DocumentGroupInventory'
 import {useDocumentVersionTitle} from '../../../../core/hooks/useDocumentVersionTitle'
@@ -22,9 +19,18 @@ import {isReleaseScheduledOrScheduling} from '../../../../core/releases/util/uti
 import {isAgentBundleName} from '../../../../core/store/agent/createAgentBundlesStore'
 import {getPublishedId, getVersionFromId} from '../../../../core/util/draftUtils'
 import {useAllVariants} from '../../../../core/variants/store/useAllVariants'
+import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../i18n'
-import {documentGroupPickerMenuPopover} from './DocumentGroupPickerMenu.css'
+
+const styles = stylex.create({
+  popover: {
+    display: 'flex',
+    flexDirection: 'column',
+    inlineSize: `min(calc(${primitives['--sanity-container-0']} * 1.5), calc(100vw - (${primitives['--sanity-space-3']} * 2)))`,
+    maxBlockSize: '75vh',
+  },
+})
 
 /**
  * A document selector driven by the document group inventory's sets: lists every version of the
@@ -70,13 +76,14 @@ export const DocumentGroupPickerMenu: ComponentType<{
 
   if (variantsError || releasesError) {
     return (
-      <Badge tone="critical" radius={3}>
-        {tStructure(
+      <Badge
+        label={tStructure(
           variantsError
             ? 'compare-version.error.loadVersions.title'
             : 'compare-version.error.loadReleases.title',
         )}
-      </Badge>
+        variant="error"
+      />
     )
   }
 
@@ -87,7 +94,7 @@ export const DocumentGroupPickerMenu: ComponentType<{
       <Popover
         ref={popoverRef}
         content={
-          <div className={documentGroupPickerMenuPopover}>
+          <div {...stylex.props(styles.popover)}>
             <DocumentGroupInventory
               mode="readOnly"
               location="compare_versions_menu"
@@ -120,7 +127,6 @@ export const DocumentGroupPickerMenu: ComponentType<{
           <Button
             type="button"
             mode="ghost"
-            padding={2}
             ref={buttonRef}
             data-testid={`diff-view-document-picker-${role}`}
             onClick={handleClick}
@@ -182,22 +188,21 @@ function DocumentGroupPickerButton({
     <Button
       type="button"
       mode="ghost"
-      padding={2}
       ref={ref}
       data-testid={`diff-view-document-picker-${role}`}
       onClick={onClick}
       iconRight={release && isReleaseScheduledOrScheduling(release) ? <LockIcon /> : undefined}
       tone={tone}
-      text={
-        <Flex gap={1}>
-          <DocumentVersionIcons version={version} />
-          <span title={isTruncated ? fullTitle : undefined}>{title}</span>
-        </Flex>
-      }
+      tooltipProps={null}
       style={{
         maxWidth: 'calc(100% - 50px)',
         textOverflow: 'ellipsis',
       }}
-    />
+    >
+      <HStack gap={1}>
+        <DocumentVersionIcons version={version} />
+        <span title={isTruncated ? fullTitle : undefined}>{title}</span>
+      </HStack>
+    </Button>
   )
 }
