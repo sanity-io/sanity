@@ -111,6 +111,7 @@ export {
 export {PaneContext} from '../_singletons/context/PaneContext'
 export {PaneLayoutContext} from '../_singletons/context/PaneLayoutContext'
 export {PaneRouterContext} from '../_singletons/context/PaneRouterContext'
+export {PaneSetVariantContext} from '../_singletons/context/PaneSetVariantContext'
 export {
   PortalBoundaryContext,
   type PortalBoundaryContextValue,

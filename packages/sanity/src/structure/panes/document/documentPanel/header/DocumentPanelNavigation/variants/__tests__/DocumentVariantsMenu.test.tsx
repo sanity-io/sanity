@@ -15,6 +15,7 @@ import {usePerspectiveNavigator} from '../../../../../../../hooks/usePerspective
 import {structureUsEnglishLocaleBundle} from '../../../../../../../i18n'
 import {type DocumentPaneContextValue} from '../../../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../../../useDocumentPane'
+import {usePaneVariant} from '../../../../../usePaneVariant'
 import {
   createPerspective,
   createRelease,
@@ -47,6 +48,7 @@ vi.mock('../../../../../../../../core/variants/store/useAllVariants', () => ({
   useAllVariants: vi.fn(),
 }))
 vi.mock('../../../../../useDocumentPane')
+vi.mock('../../../../../usePaneVariant')
 vi.mock('../../../../../../../hooks/usePerspectiveNavigator')
 
 const mockUseActiveReleases = useActiveReleases as Mock<typeof useActiveReleases>
@@ -55,6 +57,8 @@ const mockUseAllVariants = useAllVariants as Mock<typeof useAllVariants>
 const mockUseDocumentVersions = useDocumentVersions as Mock<typeof useDocumentVersions>
 const mockUsePerspective = usePerspective as Mock<typeof usePerspective>
 const mockUsePerspectiveNavigator = usePerspectiveNavigator as Mock<typeof usePerspectiveNavigator>
+const mockUsePaneVariant = usePaneVariant as Mock<typeof usePaneVariant>
+const follow = vi.fn()
 const mockUseDocumentPane = useDocumentPane as Mock<() => Partial<DocumentPaneContextValue>>
 
 /** The only agent bundle `useAgentVersionDisplay` keeps in these tests. */
@@ -98,6 +102,13 @@ describe('DocumentVariantsMenu', () => {
     mockUseDocumentPane.mockReturnValue({documentId: GROUP_ID})
     mockUsePerspective.mockReturnValue(createPerspective())
     mockUsePerspectiveNavigator.mockReturnValue({navigate: vi.fn(), setVariant})
+    mockUsePaneVariant.mockReturnValue({
+      local: false,
+      variant: undefined,
+      globalVariant: undefined,
+      setVariant,
+      follow,
+    })
     mockUseActiveReleases.mockReturnValue({
       data: [summerSale],
       byId: new Map([[summerSale._id, summerSale]]),
@@ -270,6 +281,39 @@ describe('DocumentVariantsMenu', () => {
     expect(within(menu).getByLabelText('Search variant definitions…')).toBe(
       within(menu).getByPlaceholderText('Search variant definitions…'),
     )
+  })
+
+  it('marks a pane that follows the navbar with an outline and offers no way back', async () => {
+    render(<DocumentVariantsMenu />, {wrapper})
+
+    const trigger = await screen.findByTestId('document-variants-menu-button')
+    expect(trigger).not.toHaveAttribute('data-local')
+    const menu = await openMenu()
+    expect(within(menu).queryByTestId('document-variant-follow-navbar')).toBeNull()
+  })
+
+  it('says when the pane holds a variant of its own, and follows the navbar again', async () => {
+    mockUsePerspective.mockReturnValue(createPerspective({selectedVariants: [lapsed]}))
+    mockUsePaneVariant.mockReturnValue({
+      local: true,
+      variant: 'variant:lapsed',
+      globalVariant: 'variant:firstTime',
+      setVariant,
+      follow,
+    })
+    render(<DocumentVariantsMenu />, {wrapper})
+
+    const trigger = await screen.findByTestId('document-variants-menu-button')
+    expect(trigger).toHaveAttribute('data-local')
+    expect(trigger).toHaveAttribute('aria-description', 'This pane only')
+    const menu = await openMenu()
+    const followItem = within(menu).getByTestId('document-variant-follow-navbar')
+    expect(followItem).toHaveTextContent('Follow the navbar')
+    expect(followItem).toHaveTextContent('First-time visitors')
+
+    await userEvent.click(followItem)
+    expect(follow).toHaveBeenCalledTimes(1)
+    expect(setVariant).not.toHaveBeenCalled()
   })
 
   it('selects a variant of the default type', async () => {

@@ -648,6 +648,13 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'document-panel-navigation.scheduled-drafts.section.scheduled-for': 'Scheduled for',
   /** Placeholder of the search field in the variants menu of the document header */
   'document-panel-navigation.variants.filter-placeholder': 'Search variant definitions…',
+  /** The menu item that clears this pane's own variant, so the pane shows the navbar's variant again */
+  'document-panel-navigation.variants.follow-navbar': 'Follow the navbar',
+  /** Subtitle of the follow item: the variant the navbar has picked, which the pane shows once it follows */
+  'document-panel-navigation.variants.follow-navbar-subtitle':
+    'Shows {{variant}}, as every other pane',
+  /** The variant picker's accessible description while this pane shows a variant of its own */
+  'document-panel-navigation.variants.local-description': 'This pane only',
   /** Label of the variants menu trigger in the document header when no variant is selected */
   'document-panel-navigation.variants.button.text': 'Variants',
   /**

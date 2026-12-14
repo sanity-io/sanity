@@ -77,16 +77,20 @@ describe('usePerspectiveNavigator', () => {
   })
 
   describe('setVariant', () => {
-    it('only changes the global variant selection when no scheduled draft is open', () => {
+    it('picks the variant for this pane only, leaving the navbar as it is', () => {
       const {setVariant} = renderNavigator({params: {view: 'form'}})
 
       setVariant({variantId: LAPSED})
 
-      expect(setGlobalVariant).toHaveBeenCalledWith({variantId: LAPSED})
-      expect(setParams).not.toHaveBeenCalled()
+      expect(setGlobalVariant).not.toHaveBeenCalled()
+      expect(setParams).toHaveBeenCalledTimes(1)
+      expect(setParams).toHaveBeenCalledWith(
+        {view: 'form', localVariant: 'variant:lapsed'},
+        undefined,
+      )
     })
 
-    it('closes the open scheduled draft in the same navigation that selects the variant', () => {
+    it('starts from the navbar selection and closes the open scheduled draft in one navigation', () => {
       const {setVariant} = renderNavigator({
         params: {view: 'form', scheduledDraft: 'rNovember'},
         variantParam: 'language:Fr12',
@@ -94,15 +98,14 @@ describe('usePerspectiveNavigator', () => {
 
       setVariant({variantId: LAPSED})
 
-      expect(setGlobalVariant).not.toHaveBeenCalled()
       expect(setParams).toHaveBeenCalledTimes(1)
       expect(setParams).toHaveBeenCalledWith(
-        {view: 'form', scheduledDraft: undefined},
-        {variant: 'language:Fr12,variant:lapsed'},
+        {view: 'form', localVariant: 'language:Fr12,variant:lapsed'},
+        undefined,
       )
     })
 
-    it('closes the open scheduled draft when going back to Default', () => {
+    it('holds Default for this pane while the navbar has a variant', () => {
       const {setVariant} = renderNavigator({
         params: {scheduledDraft: 'rNovember'},
         variantParam: 'variant:lapsed',
@@ -110,17 +113,28 @@ describe('usePerspectiveNavigator', () => {
 
       setVariant({variantId: undefined})
 
-      expect(setParams).toHaveBeenCalledWith({scheduledDraft: undefined}, {variant: ''})
+      expect(setParams).toHaveBeenCalledWith({localVariant: '-'}, undefined)
     })
 
-    it('sets the perspective with the variant when one is given', () => {
+    it('follows the navbar again when the pane picks the navbar variant', () => {
+      const {setVariant} = renderNavigator({
+        params: {view: 'form', localVariant: 'variant:loyal'},
+        variantParam: 'variant:lapsed',
+      })
+
+      setVariant({variantId: LAPSED})
+
+      expect(setParams).toHaveBeenCalledWith({view: 'form'}, undefined)
+    })
+
+    it('still moves the navbar perspective when a version is picked with the variant', () => {
       const {setVariant} = renderNavigator({params: {scheduledDraft: 'rNovember'}})
 
       setVariant({variantId: LAPSED, perspective: 'published'})
 
       expect(setParams).toHaveBeenCalledWith(
-        {scheduledDraft: undefined},
-        {variant: 'variant:lapsed', excludedPerspectives: '', perspective: 'published'},
+        {localVariant: 'variant:lapsed'},
+        {excludedPerspectives: '', perspective: 'published'},
       )
     })
   })

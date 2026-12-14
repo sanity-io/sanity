@@ -1,4 +1,6 @@
 import {renderHook} from '@testing-library/react'
+import {type ReactNode} from 'react'
+import {PaneSetVariantContext} from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {variantAlphaAudience} from '../../variants/__fixtures__/variants.fixture'
@@ -155,5 +157,52 @@ describe('getVariantStickyParams', () => {
     expect(
       getVariantStickyParams({variantId: undefined}, 'variant:alpha-audience', 'drafts'),
     ).toEqual({variant: null})
+  })
+
+  describe('inside a document pane', () => {
+    const setPaneVariant = vi.fn()
+    const wrapper = ({children}: {children: ReactNode}) => (
+      <PaneSetVariantContext.Provider value={setPaneVariant}>
+        {children}
+      </PaneSetVariantContext.Provider>
+    )
+
+    beforeEach(() => {
+      setPaneVariant.mockClear()
+    })
+
+    it('sends the pick to the pane, so the navbar variant and the list grouping stay', () => {
+      const {result} = renderHook(() => useSetVariant(), {wrapper})
+
+      // As the document inventory does after creating a variant version
+      result.current({variantId: variantAlphaAudience._id, perspective: 'drafts'})
+
+      expect(setPaneVariant).toHaveBeenCalledWith({
+        variantId: variantAlphaAudience._id,
+        perspective: 'drafts',
+      })
+      expect(mockNavigate).not.toHaveBeenCalled()
+    })
+
+    it('sets the studio-wide variant when asked for the global scope', () => {
+      const {result} = renderHook(() => useSetVariant(), {wrapper})
+
+      result.current({variantId: undefined, scope: 'global'})
+
+      expect(setPaneVariant).not.toHaveBeenCalled()
+      expect(mockNavigate).toHaveBeenCalledWith({stickyParams: {variant: null}})
+    })
+
+    it('sets the studio-wide variant when the pick navigates elsewhere', () => {
+      const {result} = renderHook(() => useSetVariant(), {wrapper})
+
+      result.current({variantId: variantAlphaAudience._id, state: {panes: []}})
+
+      expect(setPaneVariant).not.toHaveBeenCalled()
+      expect(mockNavigate).toHaveBeenCalledWith({
+        state: {panes: []},
+        stickyParams: {variant: 'variant:alpha-audience'},
+      })
+    })
   })
 })

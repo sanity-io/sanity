@@ -4,6 +4,7 @@ import {Text} from 'ui5'
 
 import {useSetVariant} from '../../../../../core/perspective/useSetVariant'
 import {structureLocaleNamespace} from '../../../../i18n'
+import {usePaneVariant} from '../../usePaneVariant'
 import {Banner} from './Banner'
 
 /**
@@ -11,11 +12,13 @@ import {Banner} from './Banner'
  * definition (it was deleted, or the URL names one that never existed). An explicit error
  * surface: an invalid variant selection must never silently behave like "no variant selected".
  * It never names the variant by its id, which is all the URL carries; a follow-up could load the
- * deleted definition's title from the history API. Back to Default clears the selection.
+ * deleted definition's title from the history API. Back to Default clears the selection where it was
+ * made: the pane's own variant, or else the navbar's, so the document list stops asking for it too.
  */
 export function VariantDefinitionNotFoundBanner() {
   const {t} = useTranslation(structureLocaleNamespace)
   const setVariant = useSetVariant()
+  const pane = usePaneVariant()
 
   return (
     <Banner
@@ -36,7 +39,10 @@ export function VariantDefinitionNotFoundBanner() {
       action={{
         text: t('banners.variant.action.back-to-default'),
         mode: 'default',
-        onClick: () => setVariant({variantId: undefined}),
+        onClick: () =>
+          pane.local
+            ? pane.setVariant({variantId: undefined})
+            : setVariant({variantId: undefined, scope: 'global'}),
       }}
     />
   )

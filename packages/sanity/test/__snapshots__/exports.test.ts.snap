@@ -845,6 +845,7 @@ exports[`exports snapshot 1`] = `
     "PaneContext": "object",
     "PaneLayoutContext": "object",
     "PaneRouterContext": "object",
+    "PaneSetVariantContext": "object",
     "ParseErrorsContext": "object",
     "PerspectiveContext": "object",
     "PortableTextMarkersContext": "object",

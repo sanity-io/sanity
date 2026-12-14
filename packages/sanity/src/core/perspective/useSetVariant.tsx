@@ -1,4 +1,5 @@
-import {useCallback} from 'react'
+import {use, useCallback} from 'react'
+import {PaneSetVariantContext} from 'sanity/_singletons'
 import {type RouterState, useRouter} from 'sanity/router'
 
 import {type SystemBundle} from '../util/draftUtils'
@@ -21,12 +22,18 @@ type SetVariantOptions =
       perspective?: SystemBundle | ReleaseId
       /** Router state to navigate to in the same navigation, eg to open a document pane. */
       state?: RouterState
+      /**
+       * Inside a document pane a pick is the pane's own by default (`pane`); `global` sets the
+       * studio-wide variant there too. Outside a document pane every pick is global.
+       */
+      scope?: 'pane' | 'global'
     }
   | {
       variantId?: SystemVariant['_id']
       type?: string
       perspective: SystemBundle | ReleaseId
       state?: RouterState
+      scope?: 'pane' | 'global'
     }
 
 /**
@@ -64,15 +71,25 @@ export function getVariantStickyParams(
  * React hook to set the variant in the router.
  * Optionally sets the perspective, and the router state (the panes), in the same navigation, so
  * they are updated atomically (a single history entry, no intermediate render).
+ *
+ * Inside a document pane (see `PaneSetVariantContext`) a pick is that pane's own variant, so the
+ * document list and the other panes keep the navbar's: unless it navigates elsewhere (`state`) or
+ * asks for `scope: 'global'`. Outside a document pane, as in the navbar, it sets the studio-wide
+ * variant.
  * Do not use in production, this can change in any release.
  * @internal
  */
 export function useSetVariant(): SetVariant {
   const router = useRouter()
   const defaultPerspective = useGetDefaultPerspective()
+  const setPaneVariant = use(PaneSetVariantContext)
 
   return useCallback<SetVariant>(
     (options) => {
+      if (setPaneVariant && !options.state && options.scope !== 'global') {
+        setPaneVariant(options)
+        return
+      }
       router.navigate({
         ...(options.state ? {state: options.state} : {}),
         stickyParams: getVariantStickyParams(
@@ -82,6 +99,6 @@ export function useSetVariant(): SetVariant {
         ),
       })
     },
-    [router, defaultPerspective],
+    [router, defaultPerspective, setPaneVariant],
   )
 }
