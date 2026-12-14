@@ -34,9 +34,11 @@ const colorStyles = {
 
 const styles = stylex.create({
   root: {
-    boxSizing: 'border-box',
-    backgroundColor: `var(--card-bg-color, ${semantic['--sanity-color-surface-default-bg']})`,
-    color: `var(--card-fg-color, ${semantic['--sanity-color-surface-default-fg']})`,
+    // Reset per card: custom properties inherit, and a nested card must not draw its parent's shadow
+    '--card-elevation': '0 0 #0000',
+    'boxSizing': 'border-box',
+    'backgroundColor': `var(--card-bg-color, ${semantic['--sanity-color-surface-default-bg']})`,
+    'color': `var(--card-fg-color, ${semantic['--sanity-color-surface-default-fg']})`,
   },
   muted: {
     backgroundColor: `var(--card-muted-bg-color, ${semantic['--sanity-color-surface-default-muted-bg']})`,
@@ -85,7 +87,7 @@ const styles = stylex.create({
   focusRing: {
     boxShadow: {
       'default': null,
-      ':focus-visible': `inset 0 0 0 ${semantic['--sanity-focus-ring-width']} var(--card-focus-ring-color), inset 0 0 0 1px var(--card-border-color)`,
+      ':focus-visible': `inset 0 0 0 ${semantic['--sanity-focus-ring-width']} var(--card-focus-ring-color), inset 0 0 0 1px var(--card-border-color), var(--card-elevation)`,
     },
     outline: 'none',
   },
@@ -285,8 +287,13 @@ export function StudioCard<T extends ElementType = 'div'>(props: StudioCardProps
 
   const stateProps: Record<string, unknown> = {}
   if (disabled) {
-    if (asString === 'button' || (asString === undefined && interactive)) {
+    if (asString === 'button') {
       stateProps['disabled'] = true
+    } else if (asString === undefined && interactive) {
+      // A component may render a link or another non-button element, which ignores `disabled`
+      stateProps['disabled'] = true
+      stateProps['aria-disabled'] = true
+      stateProps['data-disabled'] = ''
     } else {
       stateProps['aria-disabled'] = true
       stateProps['data-disabled'] = ''

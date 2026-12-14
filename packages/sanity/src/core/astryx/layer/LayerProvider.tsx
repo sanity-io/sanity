@@ -42,7 +42,9 @@ export function LayerProvider({children, zOffset: zOffsetProp = 0}: LayerProvide
     layerReducer,
     INITIAL_LAYER_STATE,
   )
-  const size = childLayers.size + childrenWithoutLevel
+  // Sibling layers share a level, so the map holds a count per level
+  let size = childrenWithoutLevel
+  for (const count of childLayers.values()) size += count
   const isTopLayer = size === 0
 
   const registerChild = useCallback(

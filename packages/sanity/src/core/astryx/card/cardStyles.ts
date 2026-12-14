@@ -751,11 +751,14 @@ export const radiusStyles = stylex.create({
   r6: {borderRadius: primitives['--sanity-radius-6']},
 })
 
-/** Elevation by v4 shadow index. */
+/**
+ * Elevation by v4 shadow index. The shadow goes through `--card-elevation`, so the focus ring
+ * (`StudioCard`) can draw on top of it instead of replacing it.
+ */
 export const shadowStyles = stylex.create({
-  e1: {boxShadow: semantic['--sanity-elevation-1']},
-  e2: {boxShadow: semantic['--sanity-elevation-2']},
-  e3: {boxShadow: semantic['--sanity-elevation-3']},
-  e4: {boxShadow: semantic['--sanity-elevation-4']},
-  e5: {boxShadow: semantic['--sanity-elevation-5']},
+  e1: {'--card-elevation': semantic['--sanity-elevation-1'], 'boxShadow': 'var(--card-elevation)'},
+  e2: {'--card-elevation': semantic['--sanity-elevation-2'], 'boxShadow': 'var(--card-elevation)'},
+  e3: {'--card-elevation': semantic['--sanity-elevation-3'], 'boxShadow': 'var(--card-elevation)'},
+  e4: {'--card-elevation': semantic['--sanity-elevation-4'], 'boxShadow': 'var(--card-elevation)'},
+  e5: {'--card-elevation': semantic['--sanity-elevation-5'], 'boxShadow': 'var(--card-elevation)'},
 })

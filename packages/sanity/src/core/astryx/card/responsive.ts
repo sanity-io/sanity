@@ -138,7 +138,8 @@ export const responsiveStyles = stylex.create({
     },
   },
   shadow: {
-    boxShadow: {
+    'boxShadow': 'var(--card-elevation)',
+    '--card-elevation': {
       default: 'var(--studio-card-shadow-0)',
       [media.media0]: 'var(--studio-card-shadow-1)',
       [media.media1]: 'var(--studio-card-shadow-2)',

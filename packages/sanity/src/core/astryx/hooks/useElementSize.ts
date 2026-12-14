@@ -62,19 +62,24 @@ export function observeElement(element: HTMLElement, subscriber: Subscriber): ()
  * @internal
  */
 export function useElementSize(element: HTMLElement | null): ElementSize | null {
-  const [size, setSize] = useState<ElementSize | null>(null)
+  // Each measurement is kept with the element it belongs to, so a new or removed element never
+  // reads the previous one's size
+  const [measured, setMeasured] = useState<{element: HTMLElement; size: ElementSize} | null>(null)
 
   useEffect(() => {
     if (!element) return undefined
     return observeElement(element, (entry) => {
       const borderBox = entry.borderBoxSize[0]
-      setSize({
-        _contentRect: entry.contentRect,
-        border: {width: borderBox.inlineSize, height: borderBox.blockSize},
-        content: {width: entry.contentRect.width, height: entry.contentRect.height},
+      setMeasured({
+        element,
+        size: {
+          _contentRect: entry.contentRect,
+          border: {width: borderBox.inlineSize, height: borderBox.blockSize},
+          content: {width: entry.contentRect.width, height: entry.contentRect.height},
+        },
       })
     })
   }, [element])
 
-  return size
+  return measured && measured.element === element ? measured.size : null
 }

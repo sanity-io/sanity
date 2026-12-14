@@ -22,12 +22,14 @@ export interface ElementRect {
  * @internal
  */
 export function useElementRect(element: HTMLElement | null): ElementRect | null {
-  const [rect, setRect] = useState<ElementRect | null>(null)
+  // Each measurement is kept with the element it belongs to, so a new or removed element never
+  // reads the previous one's rect
+  const [measured, setMeasured] = useState<{element: HTMLElement; rect: ElementRect} | null>(null)
 
   useEffect(() => {
     if (!element) return undefined
     return observeElement(element, ({contentRect}) => {
-      setRect({
+      const rect = {
         x: contentRect.x,
         y: contentRect.y,
         width: contentRect.width,
@@ -36,9 +38,10 @@ export function useElementRect(element: HTMLElement | null): ElementRect | null 
         right: contentRect.right,
         bottom: contentRect.bottom,
         left: contentRect.left,
-      })
+      }
+      setMeasured({element, rect})
     })
   }, [element])
 
-  return rect
+  return measured && measured.element === element ? measured.rect : null
 }
