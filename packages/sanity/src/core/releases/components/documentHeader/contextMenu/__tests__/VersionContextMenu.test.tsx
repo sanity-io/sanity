@@ -428,4 +428,36 @@ describe('VersionContextMenu', () => {
       )
     })
   })
+
+  it('forwards menuProps to CanonicalReleaseContextMenu', async () => {
+    mockUseReleasePermissions.mockReturnValue(useReleasesPermissionsMockReturnTrue)
+
+    const wrapper = await createTestProvider()
+    const menuRef: {current: HTMLDivElement | null} = {current: null}
+    const onOpenChange = vi.fn()
+
+    render(
+      <VersionContextMenu
+        {...defaultProps}
+        menuProps={{
+          anchor: {x: 10, y: 20},
+          onOpenChange,
+          open: true,
+          popover: {placement: 'bottom-start', portal: false},
+          ref: menuRef,
+        }}
+      />,
+      {wrapper},
+    )
+    await flushMicrotasksThisIsACodeSmell()
+
+    expect(menuRef.current).toBeInstanceOf(HTMLDivElement)
+    expect(menuRef.current).toHaveAttribute('data-ui', 'Menu')
+    expect(menuRef.current).toContainElement(screen.getByText('Discard version'))
+
+    await userEvent.click(screen.getByText('Discard version'))
+
+    expect(defaultProps.onDiscard).toHaveBeenCalled()
+    expect(onOpenChange).toHaveBeenCalledWith(false)
+  })
 })

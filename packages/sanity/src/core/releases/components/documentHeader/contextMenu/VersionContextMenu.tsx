@@ -143,6 +143,7 @@ export const VersionContextMenu = memo(function VersionContextMenu(props: Versio
 
   return (
     <CanonicalReleaseContextMenu
+      menuProps={menuProps}
       releaseLinkLocation={releaseLinkLocation}
       releases={releases}
       releasesLoading={releasesLoading}
