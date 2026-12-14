@@ -20,25 +20,15 @@ const styles = stylex.create({
    * `::-webkit-scrollbar`: it would drop the padding without reserving the strip. Firefox ignores
    * `::-webkit-scrollbar` (its scrollbar width is platform dependent and may be an overlay), so it
    * keeps the plain `space[3]` padding and `overflow-y: auto`.
-   *
-   * The `@supports` rules sit behind `:not(#_)`, an id that never exists, so they outrank the
-   * scroller's own single-class `overflow-y: auto` and `padding-right` whatever the stylesheet
-   * order is.
    */
   paneCommandList: {
     paddingRight: {
-      'default': primitives['--sanity-space-3'],
-      '@supports selector(::-webkit-scrollbar)': {
-        'default': null,
-        ':not(#_)': 0,
-      },
+      'default': 0,
+      '@supports not selector(::-webkit-scrollbar)': primitives['--sanity-space-3'],
     },
     overflowY: {
-      'default': null,
-      '@supports selector(::-webkit-scrollbar)': {
-        'default': null,
-        ':not(#_)': 'scroll',
-      },
+      'default': 'scroll',
+      '@supports not selector(::-webkit-scrollbar)': 'auto',
     },
   },
 })
