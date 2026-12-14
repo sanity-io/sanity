@@ -5,7 +5,7 @@ import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
+import {type ChangeEvent, lazy, Suspense, useCallback, useRef, useState} from 'react'
 import {styled} from 'styled-components'
 import {Box, Flex, VStack} from 'ui5'
 
@@ -262,9 +262,13 @@ export function ReleasesMenu({
     setView('root')
   }, [resetMenuWidth, resetRangeVisibility])
 
+  // The row or back button that switched the view unmounts with it, which would drop focus to the
+  // page: the search field takes it, in every view, so typing filters the list in view
+  const searchRef = useRef<HTMLInputElement | null>(null)
   const openView = useCallback((next: 'root' | 'variant' | 'release') => {
     setFilterQuery('')
     setView(next)
+    requestAnimationFrame(() => searchRef.current?.focus())
   }, [])
   const variantTitle = useSelectedVariantTitle()
   const {displayTitle: perspectiveTitle, selectedPerspective} = useReleasesLabel()
@@ -375,6 +379,7 @@ export function ReleasesMenu({
                 icon={SearchIcon}
                 onChange={handleFilterChange}
                 placeholder={variantsEnabled ? viewPlaceholder : filterPlaceholder}
+                ref={searchRef}
                 radius={2}
                 value={filterQuery}
               />
