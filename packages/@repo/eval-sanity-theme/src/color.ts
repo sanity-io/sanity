@@ -68,7 +68,7 @@ function oklabToLinear([L, a, b]: Lab): [number, number, number] {
   ]
 }
 
-export function toOklab(color: string): Lab {
+function toOklab(color: string): Lab {
   const [r, g, b] = parseColor(color)
   return linearToOklab([toLinear(r), toLinear(g), toLinear(b)])
 }
@@ -117,7 +117,7 @@ export function composite(color: string, backdrop: string): string {
   return formatHex([r * a + br * (1 - a), g * a + bg * (1 - a), b * a + bb * (1 - a), 1])
 }
 
-export function relativeLuminance(color: string): number {
+function relativeLuminance(color: string): number {
   const [r, g, b] = parseColor(color).map(toLinear)
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
