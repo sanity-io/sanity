@@ -5,9 +5,12 @@
 // oxlint-disable-next-line oxc/no-barrel-file -- the kit's contexts have to live in `src/_singletons`
 export * from './controls'
 export * from './display'
+export * from './hooks'
 export * from './layer'
 export * from './layout'
 export * from './overlays'
 export * from './props'
 export * from './theme'
+export * from './toast'
 export * from './typography'
+export * from './utils'

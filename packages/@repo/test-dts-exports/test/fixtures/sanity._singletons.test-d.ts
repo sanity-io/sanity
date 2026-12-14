@@ -145,6 +145,7 @@ import type {
   TasksModePromiseContext,
   TasksNavigationContext,
   TasksUpsellContext,
+  ToastContext,
   UnclaimedProjectContext,
   UnclaimedProjectContextValue,
   UpsellDescriptionSerializerContext,
@@ -588,6 +589,9 @@ describe('sanity/_singletons', () => {
   })
   test('TasksUpsellContext', () => {
     expectTypeOf<typeof TasksUpsellContext>().not.toBeNever()
+  })
+  test('ToastContext', () => {
+    expectTypeOf<typeof ToastContext>().not.toBeNever()
   })
   test('UnclaimedProjectContext', () => {
     expectTypeOf<typeof UnclaimedProjectContext>().not.toBeNever()
