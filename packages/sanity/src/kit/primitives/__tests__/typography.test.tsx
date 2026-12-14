@@ -240,6 +240,25 @@ describe('the rest of the text primitives', () => {
     ])
   })
 
+  test('Hotkeys has a kbd root, forwards its ref and renders nothing without keys', () => {
+    let root: HTMLElement | null = null
+    const {container, rerender} = render(
+      <Hotkeys
+        keys={['Ctrl', 'K']}
+        ref={(element) => {
+          root = element
+        }}
+      />,
+    )
+    expect(container.firstElementChild?.tagName).toBe('KBD')
+    expect(root).toBe(container.firstElementChild)
+
+    rerender(<Hotkeys keys={[]} />)
+    expect(container).toBeEmptyDOMElement()
+    rerender(<Hotkeys />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
   test('VisuallyHidden keeps its text for assistive technology', () => {
     render(<VisuallyHidden>only for screen readers</VisuallyHidden>)
     expect(screen.getByText('only for screen readers')).toBeInTheDocument()
