@@ -1,10 +1,13 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {VisuallyHidden, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {layoutStyles} from '../../ui/layout'
 import {VisionTooltip} from './VisionTooltip'
 
 /** How long the button reads "Copied" after a copy */
@@ -44,17 +47,19 @@ export function CopyButton({label, onCopy, disabled, testId = 'vision-copy'}: Co
     <>
       <VisionTooltip content={shownLabel} placement="bottom">
         <IconButton
-          aria-label={shownLabel}
+          label={shownLabel}
+          variant="ghost"
+          icon={<Icon icon={copied ? CheckmarkIcon : CopyIcon} />}
+          size="sm"
           data-copied={copied}
           data-testid={testId}
-          disabled={disabled}
-          icon={copied ? CheckmarkIcon : CopyIcon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-          level="tertiary"
+          isDisabled={disabled}
           onClick={() => void handleClick()}
         />
       </VisionTooltip>
-      <VisuallyHidden aria-live="polite">{copied ? t('vision.copied') : ''}</VisuallyHidden>
+      <span {...stylex.props(layoutStyles.visuallyHidden)} aria-live="polite">
+        {copied ? t('vision.copied') : ''}
+      </span>
     </>
   )
 }

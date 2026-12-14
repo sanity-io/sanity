@@ -15,7 +15,7 @@
 }
 
 /* The expanded rail's labels fade in as the rail grows */
-.railItemExpanded [data-ui='Text'] {
+.railItemExpanded button {
   opacity: 1;
   transition: opacity 150ms ease;
 
@@ -27,6 +27,12 @@
 /* Buttons in `@sanity/ui` change their background on hover, and the transition softens that change */
 .pressable {
   transition: background-color 100ms ease;
+}
+
+/* The drawer a rail item opens, and the saved query that is open in a tab, mark their button */
+.pressable[data-selected] {
+  background: var(--sanity-color-selectable-default-selected-bg);
+  color: var(--sanity-color-selectable-default-selected-fg);
 }
 
 /* The drawer comes out from under the rail */

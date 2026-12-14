@@ -1,11 +1,13 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ContentSourceMap} from '@sanity/client'
-import {Stack} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {ResultView, type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionText} from '../../../ui/VisionText'
 import {type OneOffSourceMap} from '../../hooks/useOneOffSourceMap'
 import {parseSourceMapDocuments} from '../../util/documentListResult'
 import * as styles from '../redesign.module.css'
@@ -48,56 +50,55 @@ export function SourceMapTab(props: SourceMapTabProps) {
   if (!sourceMap) {
     const fetching = oneOff.status === 'fetching'
     return (
-      <Box data-testid="vision-source-map-empty" id={id} padding={3}>
-        <Stack gap={4}>
-          <Text muted size={1} as="div" trim={true}>
+      <VStack data-testid="vision-source-map-empty" id={id} padding={3}>
+        <VStack gap={5}>
+          <VisionText muted size={1} as="div">
             {oneOff.status === 'done'
               ? t('vision.source-map.empty-after-fetch')
               : t('vision.source-map.empty')}
-          </Text>
-          <Stack gap={3}>
-            <Flex>
+          </VisionText>
+          <VStack gap={3}>
+            <HStack>
               <Button
+                label={t('vision.source-map.fetch')}
+                variant="secondary"
+                size="sm"
                 data-testid="vision-source-map-fetch"
-                disabled={!onFetch || fetching}
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                level="secondary"
-                loading={fetching}
+                isDisabled={!onFetch || fetching}
+                isLoading={fetching}
                 onClick={onFetch}
-                text={t('vision.source-map.fetch')}
               />
-            </Flex>
-            <Text muted size={1} as="div" trim={true}>
+            </HStack>
+            <VisionText muted size={1} as="div">
               {t('vision.source-map.fetch.description')}
-            </Text>
+            </VisionText>
             {oneOff.status === 'failed' && (
-              <Text
+              <VisionText
                 data-testid="vision-source-map-fetch-error"
                 size={1}
                 as="div"
                 tone="critical"
-                trim={true}
               >
                 {t('vision.source-map.fetch.error', {message: oneOff.error})}
-              </Text>
+              </VisionText>
             )}
-          </Stack>
-          <Stack gap={3}>
-            <Text muted size={1} as="div" trim={true}>
+          </VStack>
+          <VStack gap={3}>
+            <VisionText muted size={1} as="div">
               {t('vision.source-map.include-hint')}
-            </Text>
-            <Flex>
+            </VisionText>
+            <HStack>
               <Button
+                label={t('vision.source-map.show-option')}
+                variant="ghost"
+                size="sm"
                 data-testid="vision-source-map-show-option"
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                level="tertiary"
                 onClick={onRevealOption}
-                text={t('vision.source-map.show-option')}
               />
-            </Flex>
-          </Stack>
-        </Stack>
-      </Box>
+            </HStack>
+          </VStack>
+        </VStack>
+      </VStack>
     )
   }
 
@@ -116,9 +117,9 @@ export function SourceMapTab(props: SourceMapTabProps) {
           <ResultGraph copy={copy} id={id} value={sourceMap} />
         </div>
       ) : (
-        <Box className={styles.treeContent} data-testid="vision-source-map" id={id} padding={3}>
+        <VStack className={styles.treeContent} data-testid="vision-source-map" id={id} padding={3}>
           <ResultView copy={copy} data={sourceMap} datasetName={dataset} />
-        </Box>
+        </VStack>
       )}
     </div>
   )

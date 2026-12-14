@@ -1,5 +1,6 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Icon} from '@astryxdesign/core/Icon'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Button} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../../i18n'
@@ -61,25 +62,23 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
   return (
     <VisionTooltip content={tooltip} placement="top">
       <Button
-        data-cdn-blocked={cdnBlocked || undefined}
-        data-perspective-not-sent={perspectiveSkipped || undefined}
-        data-testid="vision-api-version-button"
-        fontSize={1}
-        icon={cdnBlocked || perspectiveSkipped ? WarningOutlineIcon : undefined}
-        mode="bleed"
-        onClick={() => {
-          if (cdnBlocked) onReveal('cdnBlocked')
-          else onReveal(perspectiveSkipped ? 'perspective' : 'apiVersion')
-        }}
-        padding={2}
-        text={
+        label={
           isValidApiVersion
             ? t(useCdn ? 'vision.api-version.button-cdn' : 'vision.api-version.button', {
                 version: apiVersion,
               })
             : t('vision.api-version.button-invalid')
         }
-        tone={isValidApiVersion && !cdnBlocked && !perspectiveSkipped ? 'default' : 'caution'}
+        variant="ghost"
+        icon={cdnBlocked || perspectiveSkipped ? <Icon icon={WarningOutlineIcon} /> : undefined}
+        size="sm"
+        data-cdn-blocked={cdnBlocked || undefined}
+        data-perspective-not-sent={perspectiveSkipped || undefined}
+        data-testid="vision-api-version-button"
+        onClick={() => {
+          if (cdnBlocked) onReveal('cdnBlocked')
+          else onReveal(perspectiveSkipped ? 'perspective' : 'apiVersion')
+        }}
       />
     </VisionTooltip>
   )

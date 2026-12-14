@@ -1,10 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Label} from '@sanity/ui'
 import {type ReactNode, useCallback, useLayoutEffect, useRef, useState, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionLabel} from '../../../ui/VisionLabel'
+import {VisionText} from '../../../ui/VisionText'
 import {useContentSize} from '../../hooks/useContentSize'
 import {useScrolledFromTop} from '../../hooks/useScrolledFromTop'
 import {useVisionExperience, type VisionLayout} from '../../store/VisionActorContext'
@@ -110,7 +112,7 @@ export function QueryParamsSplit(props: QueryParamsSplitProps) {
   }, [layout, setSizes, size])
 
   return (
-    <Box className={styles.splitPaneContainer} ref={containerRef}>
+    <VStack className={styles.splitPaneContainer} ref={containerRef}>
       <ResizableSplit
         label={t('vision.split.query-params')}
         minSecondarySize={MIN_QUERY_HEIGHT}
@@ -124,24 +126,23 @@ export function QueryParamsSplit(props: QueryParamsSplitProps) {
         testId="vision-query-params-split"
       >
         <ViewTransition default={PANEL_PANE}>
-          <Flex className={styles.paneFill}>{query}</Flex>
+          <HStack className={styles.paneFill}>{query}</HStack>
         </ViewTransition>
         <ViewTransition default={PANEL_PANE}>
-          <Flex
+          <VStack
             className={styles.paneFill}
             data-testid="vision-params"
             data-vision-params-content=""
-            flexDirection="column"
           >
             <div
               className={cx(styles.paneToolbar, styles.paneToolbarMain)}
               data-scrolled={scrolled}
               data-testid="vision-params-toolbar"
             >
-              <Flex alignItems="center" className={styles.paneToolbarLabel} gap={2}>
-                <Label muted size={1}>
+              <HStack align="center" className={styles.paneToolbarLabel} gap={2}>
+                <VisionLabel muted size={1}>
                   {t('params.label')}
-                </Label>
+                </VisionLabel>
                 {invalid && (
                   <VisionTooltip content={t('params.error.params-invalid-json')} placement="bottom">
                     <VisionTooltipTarget
@@ -149,16 +150,16 @@ export function QueryParamsSplit(props: QueryParamsSplitProps) {
                       data-testid="vision-params-invalid"
                       tone="critical"
                     >
-                      <Text size={1}>
+                      <VisionText size={1}>
                         <WarningOutlineIcon />
-                      </Text>
+                      </VisionText>
                     </VisionTooltipTarget>
                   </VisionTooltip>
                 )}
-              </Flex>
-              <Flex alignItems="center" data-testid="vision-params-toolbar-actions" gap={1}>
+              </HStack>
+              <HStack align="center" data-testid="vision-params-toolbar-actions" gap={1}>
                 {actions}
-              </Flex>
+              </HStack>
             </div>
             <div className={styles.paneScroll} ref={setScroller}>
               {/*
@@ -169,9 +170,9 @@ export function QueryParamsSplit(props: QueryParamsSplitProps) {
                 {children}
               </div>
             </div>
-          </Flex>
+          </VStack>
         </ViewTransition>
       </ResizableSplit>
-    </Box>
+    </VStack>
   )
 }

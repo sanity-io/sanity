@@ -1,41 +1,27 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Popover} from '@astryxdesign/core/Popover'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Box, LayerProvider, useClickOutsideEvent, useLayer} from '@sanity/ui'
-import {Popover, type PopoverProps} from '@sanity/ui/popover'
-import {type KeyboardEvent, type ReactNode, useState} from 'react'
+import {type KeyboardEvent, useMemo, useState} from 'react'
 import FocusLock from 'react-focus-lock'
 import {
   DatePicker,
   getCalendarLabels,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, IconButton} from 'ui5'
 
-import {cx} from '../../util/cx'
-import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
+import {layoutStyles} from '../../../ui/layout'
 import {VisionTooltip} from '../VisionTooltip'
 
 /** The calendar shows and picks times in the local time zone; nothing stores a choice for it */
 const TIME_ZONE_SCOPE = {type: 'input', id: 'vision.params'} as const
 
-/** The params panel sits at the bottom of the tool, so the calendar mostly opens above it */
-const FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top']
-
 function toDate(value: unknown): Date | undefined {
   if (typeof value !== 'string' || value === '') return undefined
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? undefined : date
-}
-
-function PickerContent(props: {
-  popover: HTMLDivElement | null
-  onClose: () => void
-  children: ReactNode
-}) {
-  const {popover, onClose, children} = props
-  const {isTopLayer} = useLayer()
-  useClickOutsideEvent(isTopLayer && onClose, () => [popover])
-  return <>{children}</>
 }
 
 export interface DateTimePickerButtonProps {
@@ -57,70 +43,57 @@ export function DateTimePickerButton(props: DateTimePickerButtonProps) {
   const {t} = useTranslation()
   const labels = getCalendarLabels(t)
   const [open, setOpen] = useState(false)
-  const [popover, setPopover] = useState<HTMLDivElement | null>(null)
+  const anchorRef = useMemo(() => ({current: input as HTMLElement}), [input])
   const close = () => setOpen(false)
 
-  const button = (
-    <VisionTooltip content={labels.tooltipText} placement="top">
-      <IconButton
-        aria-label={labels.ariaLabel}
-        data-testid="vision-params-form-datetime-picker-button"
-        disabled={disabled}
-        icon={CalendarIcon}
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-        level="tertiary"
-        onClick={() => setOpen(true)}
-      />
-    </VisionTooltip>
-  )
-
   return (
-    <Flex padding={1}>
-      {open ? (
-        // Rendered only while open, like the Studio's datetime input, so a closed picker keeps
-        // nothing mounted
-        <LayerProvider zOffset={1000}>
-          <Popover
-            animate
-            className={cx(styles.popoverScroll, themeStyles.themeTokens)}
-            constrainSize
-            fallbackPlacements={FALLBACK_PLACEMENTS}
-            content={
-              <PickerContent onClose={close} popover={popover}>
-                <Box overflow="auto">
-                  <FocusLock
-                    onDeactivation={() => {
-                      input?.focus()
-                      input?.select()
-                    }}
-                  >
-                    <DatePicker
-                      calendarLabels={labels}
-                      data-testid="vision-params-form-datetime-picker"
-                      onChange={(date) => onChange(date.toISOString())}
-                      onKeyUp={(event: KeyboardEvent<HTMLDivElement>) => {
-                        if (event.key === 'Escape') close()
-                      }}
-                      selectTime
-                      timeZoneScope={TIME_ZONE_SCOPE}
-                      value={toDate(value)}
-                    />
-                  </FocusLock>
-                </Box>
-              </PickerContent>
-            }
-            open
-            placement="bottom"
-            portal
-            ref={setPopover}
-            referenceElement={input}
-          >
-            {button}
-          </Popover>
-        </LayerProvider>
-      ) : (
-        button
-      )}
-    </Flex>
+    <HStack padding={1}>
+      {/* The calendar is mounted only while open, like the Studio's datetime input */}
+      <Popover
+        alignment="start"
+        anchorRef={anchorRef}
+        content={
+          open ? (
+            <VStack xstyle={layoutStyles.overflowAuto}>
+              <FocusLock
+                onDeactivation={() => {
+                  input?.focus()
+                  input?.select()
+                }}
+              >
+                <DatePicker
+                  calendarLabels={labels}
+                  data-testid="vision-params-form-datetime-picker"
+                  onChange={(date) => onChange(date.toISOString())}
+                  onKeyUp={(event: KeyboardEvent<HTMLDivElement>) => {
+                    if (event.key === 'Escape') close()
+                  }}
+                  selectTime
+                  timeZoneScope={TIME_ZONE_SCOPE}
+                  value={toDate(value)}
+                />
+              </FocusLock>
+            </VStack>
+          ) : null
+        }
+        hasCloseButton={false}
+        isOpen={open}
+        label={labels.ariaLabel}
+        onOpenChange={setOpen}
+        padding={0}
+        placement="below"
+      />
+      <VisionTooltip content={labels.tooltipText} placement="top">
+        <IconButton
+          label={labels.ariaLabel}
+          variant="ghost"
+          icon={<Icon icon={CalendarIcon} />}
+          size="sm"
+          data-testid="vision-params-form-datetime-picker-button"
+          isDisabled={disabled}
+          onClick={() => setOpen(true)}
+        />
+      </VisionTooltip>
+    </HStack>
   )
 }

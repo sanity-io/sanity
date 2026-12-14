@@ -1,10 +1,12 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {useEffect} from 'react'
 import {usePresenceStore} from 'sanity'
 import {
   FieldPresenceInner,
   useDocumentPresence,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Box} from 'ui5'
+
+import {layoutStyles} from '../../../ui/layout'
 
 const EMPTY_PATH: [] = []
 
@@ -36,12 +38,12 @@ export function SharedQueryPresence({documentId}: {documentId: string}) {
   if (userCount === 0) return null
 
   return (
-    <Box
+    <VStack
       data-testid="vision-shared-query-presence"
-      flexShrink={0}
       style={{isolation: 'isolate', width: avatarStackWidth(userCount)}}
+      xstyle={layoutStyles.noShrink}
     >
       <FieldPresenceInner maxAvatars={MAX_AVATARS} presence={presence} stack />
-    </Box>
+    </VStack>
   )
 }

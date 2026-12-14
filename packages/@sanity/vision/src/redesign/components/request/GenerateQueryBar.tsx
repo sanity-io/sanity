@@ -1,12 +1,15 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityClient} from '@sanity/client'
-import {Card, Stack} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {useAiFeatures} from '../../aiFeatures'
 import {useAiCredits} from '../../hooks/useAiCredits'
 import {useQueryAgent} from '../../hooks/useQueryAgent'
@@ -121,14 +124,14 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
   const atLimit = shownCredits?.granted === false
 
   return (
-    <Card
+    <VisionCard
       border
       className={overlays.promptBar}
       data-testid={`vision-${mode}-bar`}
       padding={2}
       radius={2}
     >
-      <Stack gap={2}>
+      <VStack gap={2}>
         <PromptRow
           label={t(copy.label)}
           onChange={setRequest}
@@ -141,18 +144,17 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
           value={request}
         />
         {status.type === 'idle' && !atLimit && (
-          <Text className={overlays.promptStatus} muted size={0} as="div" trim={true}>
+          <VisionText className={overlays.promptStatus} muted size={0} as="div">
             {t(copy.description)}
-          </Text>
+          </VisionText>
         )}
         {status.type === 'running' && (
-          <Text
+          <VisionText
             className={overlays.promptStatus}
             data-testid={`vision-${mode}-progress`}
             muted
             size={1}
             as="div"
-            trim={true}
           >
             {status.attempt > 1
               ? t('vision.generate.progress-retry', {
@@ -160,44 +162,44 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
                   max: MAX_GENERATE_ATTEMPTS,
                 })
               : t(copy.progress)}
-          </Text>
+          </VisionText>
         )}
         {status.type === 'failed' && !atLimit && (
-          <Card
+          <VisionCard
             className={overlays.promptStatus}
             data-testid={`vision-${mode}-error`}
             padding={3}
             radius={2}
             tone="critical"
           >
-            <Stack gap={3}>
-              <Text size={1} weight="medium" as="div" trim={true} tone="critical">
+            <VStack gap={3}>
+              <VisionText size={1} weight="medium" as="div" tone="critical">
                 {t(copy.failed)}
-              </Text>
-              <Text size={1} as="div" trim={true} tone="critical">
+              </VisionText>
+              <VisionText size={1} as="div" tone="critical">
                 {status.message}
-              </Text>
+              </VisionText>
               {lastAttempt && (
                 <>
-                  <Code size={1} trim>
+                  <VisionText code preserveWhitespace size={1}>
                     {lastAttempt.query}
-                  </Code>
-                  <Flex>
+                  </VisionText>
+                  <HStack>
                     <Button
+                      label={t('vision.generate.open-anyway')}
+                      variant="secondary"
+                      size="sm"
                       data-testid={`vision-${mode}-open-anyway`}
-                      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                      level="secondary"
                       onClick={openLastAttempt}
-                      text={t('vision.generate.open-anyway')}
                     />
-                  </Flex>
+                  </HStack>
                 </>
               )}
-            </Stack>
-          </Card>
+            </VStack>
+          </VisionCard>
         )}
         <AiCreditsStatus apiHost={client.config().apiHost} credits={shownCredits} size={0} />
-      </Stack>
-    </Card>
+      </VStack>
+    </VisionCard>
   )
 }

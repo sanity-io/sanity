@@ -1,10 +1,11 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {useVirtualizer} from '@tanstack/react-virtual'
 import {type KeyboardEvent, type ReactNode, useEffect, useRef, useState} from 'react'
 import {useDataset} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../../i18n'
+import {VisionText} from '../../../../ui/VisionText'
 import {
   DOCUMENT_LIST_SHAPE,
   type DocumentListDocument,
@@ -49,15 +50,11 @@ export function DocumentListView({
 }: DocumentListViewProps) {
   const linkDocuments = useDataset() === datasetName
   return (
-    <Flex
-      className={className ? `${styles.root} ${className}` : styles.root}
-      flexDirection="column"
-      id={id}
-    >
+    <VStack className={className ? `${styles.root} ${className}` : styles.root} id={id}>
       {action && parsed.ok && parsed.documents.length > 0 && (
-        <Box className={styles.action}>{action}</Box>
+        <VStack className={styles.action}>{action}</VStack>
       )}
-      <Box className={styles.body}>
+      <VStack className={styles.body}>
         {parsed.ok ? (
           parsed.documents.length === 0 ? (
             <Empty />
@@ -72,8 +69,8 @@ export function DocumentListView({
         ) : (
           <Guidance action={action} problem={parsed.problem} />
         )}
-      </Box>
-    </Flex>
+      </VStack>
+    </VStack>
   )
 }
 
@@ -81,9 +78,9 @@ function Empty() {
   const {t} = useTranslation(visionLocaleNamespace)
   return (
     <Notice>
-      <Text muted size={1}>
+      <VisionText muted size={1}>
         {t('vision.result.documents.empty')}
-      </Text>
+      </VisionText>
     </Notice>
   )
 }
@@ -227,7 +224,7 @@ function DocumentList({
 }
 
 function Notice({children}: {children: ReactNode}) {
-  return <Box padding={3}>{children}</Box>
+  return <VStack padding={3}>{children}</VStack>
 }
 
 function Guidance({action, problem}: {action: ReactNode; problem: DocumentListProblem}) {
@@ -244,13 +241,13 @@ function Guidance({action, problem}: {action: ReactNode; problem: DocumentListPr
 
   return (
     <Notice>
-      <Flex flexDirection="column" gap={3}>
-        <Text size={1}>{reason}</Text>
-        <Text size={1}>
+      <VStack gap={3}>
+        <VisionText size={1}>{reason}</VisionText>
+        <VisionText size={1}>
           <code className={styles.shape}>{DOCUMENT_LIST_SHAPE}</code>
-        </Text>
+        </VisionText>
         {action}
-      </Flex>
+      </VStack>
     </Notice>
   )
 }

@@ -1,16 +1,18 @@
-import {Tab, TabList} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Tab, TabList} from '@astryxdesign/core/TabList'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useSelector} from '@xstate/react'
 import debounce from 'lodash-es/debounce.js'
 import {useCallback, useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type VisionQueryRunData} from '../../../__telemetry__/vision.telemetry'
 import {type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {useVariantsEnabled} from '../../../hooks/useVariantsEnabled'
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
+import {useVisionToast} from '../../../ui/useVisionToast'
 import {useAutoFormatOnResize} from '../../hooks/useAutoFormatOnResize'
 import {useContentSize} from '../../hooks/useContentSize'
 import {useCopiedFeedback} from '../../hooks/useCopiedFeedback'
@@ -121,7 +123,7 @@ export interface QueryTabProps {
   animateFirstShow: boolean
   tab: VisionTab
   /** The tool's root element; keyboard shortcuts and pastes outside it are ignored */
-  rootElement: HTMLDivElement | null
+  rootElement: HTMLElement | null
 }
 
 /**
@@ -132,7 +134,7 @@ export interface QueryTabProps {
  */
 export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   const {t} = useTranslation(visionLocaleNamespace)
-  const toast = useToast()
+  const toast = useVisionToast()
   const copyToClipboard = useCopyToClipboard()
   const actorRef = useVisionActor()
   const {layout} = useVisionExperience()
@@ -144,7 +146,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   const syncRevision = useVisionSelector((snapshot) => snapshot.context.syncRevisions[tab.id] || 0)
 
   const tabElementId = useTabElementId()
-  const [splitContainer, setSplitContainer] = useState<HTMLDivElement | null>(null)
+  const [splitContainer, setSplitContainer] = useState<HTMLElement | null>(null)
   // A hidden tab is shown again with `display: none` lifted, which starts every
   // `@starting-style` transition inside it over. They are switched off for the frames around a
   // reveal (and a first show, unless the tab animates it), as the tab was already on screen
@@ -680,52 +682,52 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   if (layout === 'mobile') {
     // Both panes stay mounted so the editors keep their state while hidden
     return (
-      <Flex {...panelProps} flexBasis="0%" flexDirection="column" flexGrow={1} minHeight="0">
-        <Flex borderBottom flexShrink={0} justifyContent="center" paddingY={1}>
-          <TabList gap={1}>
+      <VStack {...panelProps} xstyle={[layoutStyles.minHeight0, layoutStyles.grow]}>
+        <HStack
+          justify="center"
+          paddingBlock={1}
+          xstyle={[layoutStyles.noShrink, layoutStyles.borderBottom]}
+        >
+          <TabList
+            onChange={(pane) => setMobilePane(pane === 'response' ? 'response' : 'request')}
+            size="sm"
+            value={mobilePane}
+          >
             <Tab
-              aria-controls={tabElementId('vision-mobile-request-pane')}
-              fontSize={1}
               id={tabElementId('vision-mobile-request-tab')}
               label={t('query.label')}
-              onClick={() => setMobilePane('request')}
-              padding={2}
-              selected={mobilePane === 'request'}
+              panelId={tabElementId('vision-mobile-request-pane')}
+              value="request"
             />
             <Tab
-              aria-controls={tabElementId('vision-mobile-response-pane')}
-              fontSize={1}
               id={tabElementId('vision-mobile-response-tab')}
               label={t('result.label')}
-              onClick={() => setMobilePane('response')}
-              padding={2}
-              selected={mobilePane === 'response'}
+              panelId={tabElementId('vision-mobile-response-pane')}
+              value="response"
             />
           </TabList>
-        </Flex>
-        <Box
+        </HStack>
+        <VStack
           aria-labelledby={tabElementId('vision-mobile-request-tab')}
           className={styles.paneFill}
-          flexBasis="0%"
-          flexGrow={1}
           hidden={mobilePane !== 'request'}
           id={tabElementId('vision-mobile-request-pane')}
           role="tabpanel"
+          xstyle={layoutStyles.grow}
         >
           {requestPanel}
-        </Box>
-        <Box
+        </VStack>
+        <VStack
           aria-labelledby={tabElementId('vision-mobile-response-tab')}
           className={styles.paneFill}
-          flexBasis="0%"
-          flexGrow={1}
           hidden={mobilePane !== 'response'}
           id={tabElementId('vision-mobile-response-pane')}
           role="tabpanel"
+          xstyle={layoutStyles.grow}
         >
           {responsePanel}
-        </Box>
-      </Flex>
+        </VStack>
+      </VStack>
     )
   }
 
@@ -741,7 +743,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
   // wider window is clamped by the split for as long as the window is narrower (the request
   // pane wins when there is no room for both)
   return (
-    <Box {...panelProps} className={cx(styles.splitPaneContainer, panelProps.className)}>
+    <VStack {...panelProps} className={cx(styles.splitPaneContainer, panelProps.className)}>
       <ResizableSplit
         key={layout}
         label={t('vision.split.request-response')}
@@ -762,9 +764,9 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
         split={layout === 'stacked' ? 'horizontal' : 'vertical'}
         testId="vision-split"
       >
-        <Box className={styles.paneFill}>{requestPanel}</Box>
-        <Box className={styles.paneFill}>{responsePanel}</Box>
+        <VStack className={styles.paneFill}>{requestPanel}</VStack>
+        <VStack className={styles.paneFill}>{responsePanel}</VStack>
       </ResizableSplit>
-    </Box>
+    </VStack>
   )
 }

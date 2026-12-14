@@ -1,9 +1,9 @@
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useEffectEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
 import {type QueryConfig} from '../../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../../i18n'
+import {useVisionToast} from '../../ui/useVisionToast'
 import {parseQueryUrl, type ParsedQueryUrl} from '../../util/parseQueryUrl'
 import {resolveRequestOptions, useRequestEnvironment} from '../hooks/useResolvedRequest'
 import {type VisionTabInit} from '../store/types'
@@ -22,7 +22,7 @@ import {savedQueryToTabInit, tabMatchesParsedQuery} from '../util/savedQueryTab'
  */
 export function OpenSavedQueriesAsTabs() {
   const {t} = useTranslation(visionLocaleNamespace)
-  const toast = useToast()
+  const toast = useVisionToast()
   const actorRef = useVisionActor()
   const datasets = useVisionSelector(selectDatasets)
   const environment = useRequestEnvironment()

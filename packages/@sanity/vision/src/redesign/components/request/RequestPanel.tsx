@@ -1,7 +1,11 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {JsonIcon} from '@sanity/icons/Json'
 import {PlayIcon} from '@sanity/icons/Play'
 import {StopIcon} from '@sanity/icons/Stop'
-import {Badge, Button, Label} from '@sanity/ui'
 import {
   type RefObject,
   type SetStateAction,
@@ -15,12 +19,13 @@ import {
 import {createPortal} from 'react-dom'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {groqExtensions} from '../../../codemirror/extensions'
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionLabel} from '../../../ui/VisionLabel'
 import {type Params} from '../../../util/parseParams'
 import {useAiFeatures} from '../../aiFeatures'
 import {useCanFormatQuery} from '../../hooks/useCanFormatQuery'
@@ -499,7 +504,7 @@ export function RequestPanel(props: RequestPanelProps) {
 
   // Format is offered only where it would change something: never for text that does not parse,
   // and again after the editor is resized, since formatting wraps to its width
-  const [queryEditorElement, setQueryEditorElement] = useState<HTMLDivElement | null>(null)
+  const [queryEditorElement, setQueryEditorElement] = useState<HTMLElement | null>(null)
   const queryEditorSize = useContentSize(queryEditorElement)
   const {scrolled: queryScrolled, setScroller: setQueryScroller} = useScrolledFromTop()
   const chipEdges = useScrollEdges()
@@ -555,15 +560,8 @@ export function RequestPanel(props: RequestPanelProps) {
       },
       {
         id: 'functions',
-        label:
-          functionCount > 0 ? (
-            <Flex alignItems="center" as="span" gap={2}>
-              {t('vision.panel.functions')}
-              <Badge fontSize={0}>{functionCount}</Badge>
-            </Flex>
-          ) : (
-            t('vision.panel.functions')
-          ),
+        label: t('vision.panel.functions'),
+        count: functionCount,
         content: (
           <FunctionsTab
             declarations={declaredFunctions}
@@ -625,7 +623,7 @@ export function RequestPanel(props: RequestPanelProps) {
     </>
   )
   const paramsContent = (
-    <Box id={paramsContentId}>
+    <VStack id={paramsContentId}>
       {paramsView === 'form' ? (
         <div {...formFocusProps}>
           <ParamsForm
@@ -654,7 +652,7 @@ export function RequestPanel(props: RequestPanelProps) {
           <FlushOnUnmount onUnmount={onParamsFlush} />
         </>
       )}
-    </Box>
+    </VStack>
   )
 
   const fetchLabel = t('action.query-execute')
@@ -676,17 +674,16 @@ export function RequestPanel(props: RequestPanelProps) {
             placement="top"
           >
             <Button
+              label={runLabel}
+              icon={<Icon icon={isFetching ? StopIcon : PlayIcon} />}
+              size="sm"
               aria-label={runDescription}
               data-testid="vision-fetch-button"
-              disabled={!isFetching && !request}
-              gap={2}
-              icon={isFetching ? StopIcon : PlayIcon}
-              mode="default"
+              isDisabled={!isFetching && !request}
               onClick={isFetching ? onCancel : onRun}
-              padding={2}
-              text={<StableLabel labels={[fetchLabel, stopLabel]} value={runLabel} />}
-              tone={isFetching ? 'critical' : 'primary'}
-            />
+            >
+              <StableLabel labels={[fetchLabel, stopLabel]} value={runLabel} />
+            </Button>
           </VisionTooltip>
           <LiveButton
             active={tab.autoRefetch}
@@ -695,18 +692,16 @@ export function RequestPanel(props: RequestPanelProps) {
             onToggle={onToggleAutoRefetch}
             supported={resolved.supportsSyncTags}
           />
-          <Flex
-            alignItems="center"
+          <HStack
+            align="center"
             className={styles.actionRailChips}
             data-overflow-end={chipEdges.end}
             data-overflow-start={chipEdges.start}
             data-testid="vision-query-action-chips"
-            flexBasis="0%"
-            flexGrow={1}
             gap={2}
-            justifyContent="flex-start"
-            minWidth="0"
+            justify="start"
             ref={chipEdges.setScroller}
+            xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}
           >
             <RequestOverrideChips
               apiVersionButton={<ApiVersionButton onReveal={revealOption} resolved={resolved} />}
@@ -714,7 +709,7 @@ export function RequestPanel(props: RequestPanelProps) {
               options={tab.options}
               resolved={resolved}
             />
-          </Flex>
+          </HStack>
         </ActionRail>
       }
       id="vision-request"
@@ -728,31 +723,27 @@ export function RequestPanel(props: RequestPanelProps) {
         actions={paramsActions}
         invalid={!params.valid}
         query={
-          <Flex className={styles.querySection} ref={querySectionRef}>
-            <Flex
+          <HStack className={styles.querySection} ref={querySectionRef}>
+            <VStack
               className={styles.editorContainer}
               data-testid="vision-query-editor"
-              flexBasis="0%"
-              flexDirection="column"
-              flexGrow={1}
-              minHeight="0"
-              minWidth="0"
               ref={setQueryEditorElement}
+              xstyle={[layoutStyles.minHeight0, layoutStyles.minWidth0, layoutStyles.grow]}
             >
               <div
                 className={cx(styles.paneToolbar, styles.paneToolbarMain)}
                 data-scrolled={queryScrolled}
                 data-testid="vision-query-toolbar"
               >
-                <Flex alignItems="center" className={styles.paneToolbarLabel} gap={2}>
-                  <Label aria-label={t('query.label')} muted size={1}>
+                <HStack align="center" className={styles.paneToolbarLabel} gap={2}>
+                  <VisionLabel aria-label={t('query.label')} muted size={1}>
                     {t('query.label')}
-                  </Label>
+                  </VisionLabel>
                   {sharedQueryId !== undefined && (
                     <SharedQueryPresence documentId={sharedQueryId} />
                   )}
-                </Flex>
-                <Flex alignItems="center" data-testid="vision-query-toolbar-actions" gap={1}>
+                </HStack>
+                <HStack align="center" data-testid="vision-query-toolbar-actions" gap={1}>
                   <EditorCornerActions
                     copied={copied === 'query'}
                     copyLabel={t('vision.query.copy')}
@@ -767,7 +758,7 @@ export function RequestPanel(props: RequestPanelProps) {
                     resolved={resolved}
                     tab={tab}
                   />
-                </Flex>
+                </HStack>
               </div>
               <div className={styles.paneScroll} data-fill="" ref={setQueryScroller}>
                 <VisionCodeMirror
@@ -806,8 +797,8 @@ export function RequestPanel(props: RequestPanelProps) {
                   ),
                   generateSlot,
                 )}
-            </Flex>
-          </Flex>
+            </VStack>
+          </HStack>
         }
       >
         {paramsContent}

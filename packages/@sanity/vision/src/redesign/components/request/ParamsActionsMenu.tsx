@@ -1,9 +1,10 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
 import {CodeIcon} from '@sanity/icons/Code'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {PackageIcon} from '@sanity/icons/Package'
 import {useCallback, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -45,11 +46,11 @@ export function ParamsActionsMenu({tab, params}: ParamsActionsMenuProps) {
       <VisionMenuButton
         button={
           <IconButton
-            aria-label={t('vision.params.actions')}
+            label={t('vision.params.actions')}
+            variant="ghost"
+            icon={<Icon icon={EllipsisHorizontalIcon} />}
+            size="sm"
             data-testid="vision-params-menu-button"
-            icon={EllipsisHorizontalIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
           />
         }
         menu={

@@ -1,13 +1,18 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {VStack} from '@astryxdesign/core/VStack'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Button, Card, Stack} from '@sanity/ui'
 import {Suspense, use, useCallback, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {useNumberFormat} from 'sanity'
 import {useProjectStore} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Link} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {VisionCard} from '../../ui/VisionCard'
+import {VisionText} from '../../ui/VisionText'
 import {
   AI_CREDITS_DOCS_URL,
   type AiCredits,
@@ -61,16 +66,12 @@ function AiCreditsNote({used, quota, apiHost, size}: AiCreditsNoteProps) {
   }
 
   return (
-    <Text data-testid="vision-ai-credits" muted size={size} as="div" trim={true}>
+    <VisionText data-testid="vision-ai-credits" muted size={size} as="div">
       {note}{' '}
-      <Link
-        href={aiUsageUrl(apiHost, organizationId)}
-        openInNewTab
-        style={{color: 'var(--card-link-color)'}}
-      >
+      <Link href={aiUsageUrl(apiHost, organizationId)} isExternalLink type="inherit">
         {t('vision.ai-credits.usage')}
       </Link>
-    </Text>
+    </VisionText>
   )
 }
 
@@ -145,51 +146,48 @@ function AiCreditsLimitCardContent({credits, apiHost, onUpgrade}: AiCreditsLimit
   }
 
   return (
-    <Card border data-testid="vision-ai-credits-limit" padding={3} radius={2}>
-      <Stack gap={3}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+    <VisionCard border data-testid="vision-ai-credits-limit" padding={3} radius={2}>
+      <VStack gap={3}>
+        <VisionText size={1} weight="medium" as="div">
           {t('vision.ai-credits.limit.title')}
-        </Text>
-        <Text muted size={1} as="div" trim={true}>
+        </VisionText>
+        <VisionText muted size={1} as="div">
           {description}
-        </Text>
-        <Flex gap={2} justifyContent="flex-end">
+        </VisionText>
+        <HStack gap={2} justify="end">
           <Button
+            label={t('vision.ai-credits.limit.learn-more')}
+            variant="ghost"
+            endContent={<Icon icon={LaunchIcon} />}
+            size="sm"
             as="a"
-            fontSize={1}
             href={AI_CREDITS_DOCS_URL}
-            iconRight={LaunchIcon}
-            mode="bleed"
-            padding={2}
             rel="noreferrer"
             target="_blank"
-            text={t('vision.ai-credits.limit.learn-more')}
           />
           {onUpgrade ? (
             <Button
+              label={t('vision.ai-credits.limit.upgrade')}
+              variant="primary"
+              size="sm"
               data-testid="vision-ai-credits-upgrade"
-              fontSize={1}
               onClick={onUpgrade}
-              padding={2}
-              text={t('vision.ai-credits.limit.upgrade')}
-              tone="primary"
             />
           ) : (
             <Button
+              label={t('vision.ai-credits.limit.manage')}
+              variant="primary"
+              size="sm"
               as="a"
               data-testid="vision-ai-credits-manage"
-              fontSize={1}
               href={aiSpendingLimitUrl(apiHost, organizationId)}
-              padding={2}
               rel="noreferrer"
               target="_blank"
-              text={t('vision.ai-credits.limit.manage')}
-              tone="primary"
             />
           )}
-        </Flex>
-      </Stack>
-    </Card>
+        </HStack>
+      </VStack>
+    </VisionCard>
   )
 }
 

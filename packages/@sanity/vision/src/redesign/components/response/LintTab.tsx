@@ -1,9 +1,14 @@
-import {Badge, Card, Stack} from '@sanity/ui'
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReactNode} from 'react'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {BADGE_VARIANTS} from '../../../ui/badge'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {type LintSeverity, type QueryLintFinding, splitMessage} from '../../util/groqLint'
 import {paramLintLabel} from '../../util/paramLint'
 import * as styles from '../redesign.module.css'
@@ -61,19 +66,19 @@ export function LintTab({findings, onReveal, action}: LintTabProps) {
 
   if (findings.length === 0) {
     return (
-      <Box padding={3}>
-        <Text muted size={1} as="div" trim={true}>
+      <VStack padding={3}>
+        <VisionText muted size={1} as="div">
           {t('vision.lint.empty')}
-        </Text>
-      </Box>
+        </VisionText>
+      </VStack>
     )
   }
 
   return (
-    <Stack data-testid="vision-lint">
+    <VStack data-testid="vision-lint">
       {action}
       {findings.map((finding) => (
-        <Card
+        <VisionCard
           as="button"
           borderBottom
           className={styles.lintFindingButton}
@@ -85,14 +90,15 @@ export function LintTab({findings, onReveal, action}: LintTabProps) {
           paddingY={3}
           type="button"
         >
-          <Flex alignItems="flex-start" gap={3}>
-            <Box flexShrink={0} paddingTop={1}>
-              <Badge fontSize={0} tone={severityTone(finding.severity)}>
-                {severityLabel(finding.severity, t)}
-              </Badge>
-            </Box>
-            <Stack flex={1} gap={2}>
-              <Text size={1} as="div" trim={true}>
+          <HStack align="start" gap={3}>
+            <VStack paddingBlockStart={1} xstyle={layoutStyles.noShrink}>
+              <Badge
+                label={severityLabel(finding.severity, t)}
+                variant={BADGE_VARIANTS[severityTone(finding.severity)]}
+              />
+            </VStack>
+            <VStack gap={2} xstyle={layoutStyles.grow}>
+              <VisionText size={1} as="div">
                 {splitMessage(finding.message).map((segment, index) =>
                   segment.code ? (
                     <InlineCode key={index}>{segment.text}</InlineCode>
@@ -100,17 +106,17 @@ export function LintTab({findings, onReveal, action}: LintTabProps) {
                     <span key={index}>{segment.text}</span>
                   ),
                 )}
-              </Text>
-              <Text muted size={0} as="div" trim={true}>
+              </VisionText>
+              <VisionText muted size={0} as="div">
                 {finding.param
                   ? t('vision.lint.position-param', {param: paramLintLabel(finding.param)})
                   : t('vision.lint.position', {line: finding.line, column: finding.column})}
                 {finding.source ? ` · ${finding.source}` : ''}
-              </Text>
-            </Stack>
-          </Flex>
-        </Card>
+              </VisionText>
+            </VStack>
+          </HStack>
+        </VisionCard>
       ))}
-    </Stack>
+    </VStack>
   )
 }

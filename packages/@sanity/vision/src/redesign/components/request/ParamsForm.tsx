@@ -1,10 +1,14 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Switch} from '@astryxdesign/core/Switch'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityClient} from '@sanity/client'
 import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card, Stack, Switch, TextArea, TextInput} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {dequal} from 'dequal/lite'
 import JSON5 from 'json5'
 import {
@@ -21,9 +25,13 @@ import {
   useState,
 } from 'react'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Icon, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionTextArea, VisionInput} from '../../../ui/inputs'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionAutocomplete} from '../../../ui/VisionAutocomplete'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {type Params} from '../../../util/parseParams'
 import {stringifyParams} from '../../../util/stringifyParams'
 import {useParamsInference} from '../../hooks/useParamsInference'
@@ -36,7 +44,6 @@ import {type ParamLintFinding, withParamSuggestion} from '../../util/paramLint'
 import * as fieldGrid from '../fieldGrid.module.css'
 import {HelpPopover} from '../HelpPopover'
 import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionTooltip, VisionTooltipTarget} from '../VisionTooltip'
 import {DateTimePickerButton} from './DateTimePickerButton'
 import {DocumentIdInput, DocumentIdSearchClient} from './DocumentIdInput'
@@ -208,13 +215,13 @@ interface DocumentTypeInputProps {
   onChange: (value: unknown) => void
 }
 
-function renderDocumentTypeOption(option: DocumentTypeOption) {
+function renderDocumentTypeOption(option: DocumentTypeOption, {active}: {active: boolean}) {
   return (
-    <Card data-as="button" padding={2} radius={2} tone="inherit">
-      <Text size={1} style={{color: 'var(--card-fg-color)'}} truncate={1} weight="medium">
+    <VisionCard data-as="button" padding={2} radius={2} selected={active} tone="inherit">
+      <VisionText size={1} truncate={1} weight="medium">
         {option.value}
-      </Text>
-    </Card>
+      </VisionText>
+    </VisionCard>
   )
 }
 
@@ -256,7 +263,7 @@ function DocumentTypeInput(props: DocumentTypeInputProps) {
   }
 
   return (
-    <Autocomplete
+    <VisionAutocomplete
       aria-label={label}
       customValidity={invalid}
       disabled={disabled}
@@ -277,11 +284,6 @@ function DocumentTypeInput(props: DocumentTypeInputProps) {
       openButton
       options={options}
       placeholder={placeholder}
-      popover={{
-        className: cx(styles.popoverScroll, themeStyles.themeTokens),
-        constrainSize: true,
-        portal: true,
-      }}
       renderOption={renderDocumentTypeOption}
       value={heldValue ?? text}
     />
@@ -338,7 +340,7 @@ function SearchText(props: {
   }, [value])
 
   return (
-    <TextArea
+    <VisionTextArea
       aria-label={label}
       className={fieldGrid.queryText}
       customValidity={invalid}
@@ -485,7 +487,7 @@ function ValueInput(props: ValueInputProps) {
   }
 
   return (
-    <TextInput
+    <VisionInput
       aria-label={label}
       customValidity={invalid}
       disabled={disabled}
@@ -519,6 +521,7 @@ function ValueInput(props: ValueInputProps) {
 /** A boolean param, as the switch of a Studio boolean field; not set until it is switched */
 function BooleanInput(props: {
   id: string
+  label: string
   value: unknown
   disabled: boolean
   invalid: string | undefined
@@ -526,27 +529,27 @@ function BooleanInput(props: {
   onFocus?: FocusEventHandler<HTMLInputElement>
   onBlur?: FocusEventHandler<HTMLInputElement>
 }) {
-  const {id, value, disabled, invalid, onChange, onFocus, onBlur} = props
+  const {label, value, disabled, invalid, onChange, onFocus, onBlur} = props
   const {t} = useTranslation(visionLocaleNamespace)
   const isBoolean = typeof value === 'boolean'
   return (
-    <Card border radius={2} tone={invalid ? 'critical' : undefined}>
-      <Flex alignItems="center" gap={3} paddingX={3} paddingY={2}>
+    <VisionCard border radius={2} tone={invalid ? 'critical' : undefined}>
+      <HStack align="center" gap={3} paddingInline={3} paddingBlock={2}>
         <Switch
-          checked={value === true}
           data-testid="vision-params-form-switch"
-          disabled={disabled}
-          id={id}
-          indeterminate={!isBoolean}
+          isDisabled={disabled}
+          isLabelHidden
+          label={label}
           onBlur={onBlur}
           onChange={() => onChange(value !== true)}
           onFocus={onFocus}
+          value={value === true}
         />
-        <Text muted={!isBoolean} size={1} as="div" trim={true}>
+        <VisionText muted={!isBoolean} size={1} as="div">
           {isBoolean ? String(value) : t('vision.params-form.not-set')}
-        </Text>
-      </Flex>
-    </Card>
+        </VisionText>
+      </HStack>
+    </VisionCard>
   )
 }
 
@@ -569,12 +572,12 @@ function ListInput(props: {
   const shown = items.slice(0, MAX_FORM_LIST_ITEMS)
   const truncated = items.length > MAX_FORM_LIST_ITEMS
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       {shown.map((item, index) => (
         // Items have no identity of their own; an index keyed input shows the value it is given
         // oxlint-disable-next-line react/no-array-index-key
-        <Flex alignItems="center" gap={1} key={index}>
-          <Box flexBasis="0%" flexGrow={1} minWidth="0">
+        <HStack align="center" gap={1} key={index}>
+          <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
             <ValueInput
               bounds={param.type}
               disabled={disabled}
@@ -589,43 +592,42 @@ function ListInput(props: {
               placeholder={t('vision.params-form.item-placeholder')}
               value={item}
             />
-          </Box>
+          </VStack>
           <IconButton
-            aria-label={t('vision.params-form.remove-item')}
-            disabled={disabled}
-            icon={TrashIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
+            label={t('vision.params-form.remove-item')}
+            variant="ghost"
+            icon={<Icon icon={TrashIcon} />}
+            size="sm"
+            isDisabled={disabled}
             onClick={() => onChange(items.filter((_, i) => i !== index))}
           />
-        </Flex>
+        </HStack>
       ))}
       {truncated && (
-        <Text
+        <VisionText
           data-testid={`vision-params-form-${param.name}-truncated`}
           muted
           size={1}
           as="div"
-          trim={true}
         >
           {t('vision.params-form.list-truncated', {
             shown: MAX_FORM_LIST_ITEMS,
             count: items.length,
           })}
-        </Text>
+        </VisionText>
       )}
-      <Flex>
+      <HStack>
         <Button
+          label={t('vision.params-form.add-item')}
+          variant="secondary"
+          icon={<Icon icon={AddIcon} />}
+          size="sm"
           data-testid={`vision-params-form-${param.name}-add`}
-          disabled={disabled || truncated}
-          iconStart={AddIcon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-          level="secondary"
+          isDisabled={disabled || truncated}
           onClick={() => onChange([...items, kind === 'number' || kind === 'integer' ? 0 : ''])}
-          text={t('vision.params-form.add-item')}
         />
-      </Flex>
-    </Stack>
+      </HStack>
+    </VStack>
   )
 }
 
@@ -689,6 +691,7 @@ function ParamField(props: {
         disabled={disabled}
         id={inputId}
         invalid={required}
+        label={`$${param.name}`}
         onChange={onChange}
         value={value}
       />
@@ -713,8 +716,8 @@ function ParamField(props: {
       placeholder = t('vision.params-form.any-placeholder')
     const datetime = type.format === 'datetime' && !type.array
     input = (
-      <Flex alignItems="center" gap={1}>
-        <Box flexBasis="0%" flexGrow={1} minWidth="0">
+      <HStack align="center" gap={1}>
+        <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
           <ValueInput
             bounds={type}
             disabled={disabled}
@@ -742,49 +745,49 @@ function ParamField(props: {
             }
             value={isNull ? undefined : value}
           />
-        </Box>
+        </VStack>
         {param.nullable && !type.array && (
           <IconButton
-            aria-label={t('vision.params-form.clear', {name: param.name})}
+            label={t('vision.params-form.clear', {name: param.name})}
+            variant="ghost"
+            icon={<Icon icon={CloseIcon} />}
+            size="sm"
             data-testid={`vision-params-form-${param.name}-clear`}
-            disabled={disabled || value === null}
-            icon={CloseIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
+            isDisabled={disabled || value === null}
             onClick={() => onChange(null)}
           />
         )}
-      </Flex>
+      </HStack>
     )
   }
 
   const wide = !nested && type.format === 'semantic-query' && !type.array
 
   return (
-    <Stack
+    <VStack
       className={wide ? fieldGrid.wide : undefined}
       data-testid={`vision-params-form-${param.name}`}
       data-vision-param={param.name}
       gap={2}
     >
-      <Flex alignItems="center" gap={1}>
-        <Text as="label" htmlFor={inputId} size={1} weight="medium" trim={true}>
+      <HStack align="center" gap={1}>
+        <VisionText as="label" htmlFor={inputId} size={1} weight="medium">
           <InlineCode>{`$${param.name}`}</InlineCode>
-        </Text>
+        </VisionText>
         {/* The help button fills its container, so unwrapped it would take the rest of the row */}
-        <Flex flexShrink={0}>
+        <HStack xstyle={layoutStyles.noShrink}>
           <HelpPopover
             docsUrl={GROQ_PARAMETERS_DOCS_URL}
             label={t('vision.params-form.details', {name: param.name})}
             testId={`vision-params-form-${param.name}-details`}
           >
-            <Text data-testid={`vision-params-form-${param.name}-type`} size={1} as="div" trim>
+            <VisionText data-testid={`vision-params-form-${param.name}-type`} size={1} as="div">
               {t('vision.params-form.type-detail', {
                 type: object ? t('vision.params-form.type.object') : describeType(type, t),
               })}
-            </Text>
+            </VisionText>
             {param.usages.length > 0 && (
-              <Text size={1} as="div" trim={true}>
+              <VisionText size={1} as="div">
                 {t('vision.params-form.used-in')}{' '}
                 {param.usages.map((usage, index) => (
                   <span key={usage}>
@@ -792,24 +795,24 @@ function ParamField(props: {
                     <InlineCode>{usage}</InlineCode>
                   </span>
                 ))}
-              </Text>
+              </VisionText>
             )}
             {schemaNote && (
-              <Text muted size={1} as="div" trim={true}>
+              <VisionText muted size={1} as="div">
                 {t('vision.params-form.no-schema')}
-              </Text>
+              </VisionText>
             )}
           </HelpPopover>
-        </Flex>
+        </HStack>
         {required && (
           <VisionTooltip
             content={
-              <Flex alignItems="center" gap={2}>
-                <Icon icon={ErrorOutlineIcon} size={1} tone="critical" />
-                <Text size={1} as="div" trim={true}>
+              <HStack align="center" gap={2}>
+                <Icon color="error" icon={ErrorOutlineIcon} size="sm" />
+                <VisionText size={1} as="div">
                   {required}
-                </Text>
-              </Flex>
+                </VisionText>
+              </HStack>
             }
             placement="top"
           >
@@ -818,13 +821,13 @@ function ParamField(props: {
               data-testid={`vision-params-form-${param.name}-required`}
               tone="critical"
             >
-              <Box paddingX={1}>
-                <Icon icon={ErrorOutlineIcon} size={1} />
-              </Box>
+              <VStack paddingInline={1}>
+                <Icon icon={ErrorOutlineIcon} size="sm" />
+              </VStack>
             </VisionTooltipTarget>
           </VisionTooltip>
         )}
-      </Flex>
+      </HStack>
       {input}
       {suggestionsListId && options && (
         <datalist id={suggestionsListId}>
@@ -836,16 +839,16 @@ function ParamField(props: {
       {lintFindings?.map((finding) => {
         const {suggestion} = finding.param
         return (
-          <Card
+          <VisionCard
             data-testid={`vision-params-form-${param.name}-lint`}
             key={`${finding.from}:${finding.message}`}
             padding={2}
             radius={2}
             tone="caution"
           >
-            <Flex alignItems="center" gap={2}>
-              <Box flexBasis="0%" flexGrow={1} minWidth="0">
-                <Text size={1} as="div" trim={true} tone="caution">
+            <HStack align="center" gap={2}>
+              <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
+                <VisionText size={1} as="div" tone="caution">
                   {splitMessage(finding.message).map((segment, index) =>
                     segment.code ? (
                       <InlineCode key={index}>{segment.text}</InlineCode>
@@ -853,38 +856,38 @@ function ParamField(props: {
                       <span key={index}>{segment.text}</span>
                     ),
                   )}
-                </Text>
-              </Box>
+                </VisionText>
+              </VStack>
               {suggestion !== undefined && (
                 <Button
+                  label={t('vision.lint.use-suggestion', {suggestion: JSON.stringify(suggestion)})}
+                  variant="secondary"
+                  size="sm"
                   data-testid={`vision-params-form-${param.name}-lint-fix`}
-                  disabled={disabled}
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                  level="secondary"
+                  isDisabled={disabled}
                   onClick={() => {
                     props.onApplySuggestion?.()
                     onChange(withParamSuggestion(value, finding.param))
                   }}
-                  text={t('vision.lint.use-suggestion', {suggestion: JSON.stringify(suggestion)})}
                 />
               )}
-            </Flex>
-          </Card>
+            </HStack>
+          </VisionCard>
         )
       })}
       {problem && (
-        <Card
+        <VisionCard
           data-testid={`vision-params-form-${param.name}-problem`}
           padding={2}
           radius={2}
           tone="caution"
         >
-          <Text size={1} as="div" trim={true} tone="caution">
+          <VisionText size={1} as="div" tone="caution">
             {problem}
-          </Text>
-        </Card>
+          </VisionText>
+        </VisionCard>
       )}
-    </Stack>
+    </VStack>
   )
 }
 
@@ -939,9 +942,9 @@ export function ParamsForm({
 
   return (
     <DocumentIdSearchClient client={client ?? null}>
-      <Stack
+      <VStack
         data-testid="vision-params-form"
-        gap={4}
+        gap={5}
         onKeyDown={(event) => {
           if (!isSubmitKey(event)) return
           event.preventDefault()
@@ -950,14 +953,14 @@ export function ParamsForm({
         padding={3}
       >
         {inference.syntaxError && (
-          <Text muted size={1} as="div" trim={true}>
+          <VisionText muted size={1} as="div">
             {t('vision.params-form.syntax-error')}
-          </Text>
+          </VisionText>
         )}
         {inference.params.length === 0 && unused.length === 0 && (
-          <Text muted size={1} as="div" trim={true}>
+          <VisionText muted size={1} as="div">
             {t('vision.params-form.empty')}
-          </Text>
+          </VisionText>
         )}
         {inference.params.length > 0 && (
           <div className={fieldGrid.container}>
@@ -981,63 +984,68 @@ export function ParamsForm({
           </div>
         )}
         {unused.length > 0 && (
-          <Stack data-testid="vision-params-form-unused" gap={2}>
-            <Flex alignItems="center" gap={1}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+          <VStack data-testid="vision-params-form-unused" gap={2}>
+            <HStack align="center" gap={1}>
+              <VisionText muted size={1} weight="medium" as="div">
                 {t('vision.params-form.unused')}
-              </Text>
+              </VisionText>
               {schemaUnavailable && (
-                <Flex flexShrink={0}>
+                <HStack xstyle={layoutStyles.noShrink}>
                   <HelpPopover
                     label={t('vision.params-form.types-details')}
                     testId="vision-params-form-no-schema"
                   >
-                    <Text size={1} as="div" trim={true}>
+                    <VisionText size={1} as="div">
                       {t('vision.params-form.no-schema')}
-                    </Text>
+                    </VisionText>
                   </HelpPopover>
-                </Flex>
+                </HStack>
               )}
-              <Box flexGrow={1} />
+              <VStack xstyle={layoutStyles.growOnly} />
               <Button
+                label={t('vision.params-form.remove-all')}
+                variant="ghost"
+                size="sm"
                 data-testid="vision-params-form-remove-all"
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                level="tertiary"
                 onClick={removeUnused}
-                text={t('vision.params-form.remove-all')}
               />
-            </Flex>
+            </HStack>
             {unused.map((name) => (
-              <Flex alignItems="center" gap={2} key={name}>
-                <Text size={1} as="div" trim={true}>
+              <HStack align="center" gap={2} key={name}>
+                <VisionText size={1} as="div">
                   <InlineCode>{`$${name}`}</InlineCode>
-                </Text>
-                <Box flexBasis="0%" flexGrow={1} minWidth="0">
-                  <Text muted size={1} truncate={1} as="div" trim={true}>
+                </VisionText>
+                <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
+                  <VisionText muted size={1} truncate={1} as="div">
                     {preview(values[name])}
-                  </Text>
-                </Box>
+                  </VisionText>
+                </VStack>
                 <Button
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                  level="tertiary"
+                  label={t('vision.params-form.remove')}
+                  variant="ghost"
+                  size="sm"
                   onClick={() => setValue(name, undefined)}
-                  text={t('vision.params-form.remove')}
                 />
-              </Flex>
+              </HStack>
             ))}
-          </Stack>
+          </VStack>
         )}
         {/* Under the fields, so they stay put while the JSON goes in and out of parsing */}
         {disabled && (
-          <Card data-testid="vision-params-form-invalid-json" padding={3} radius={2} tone="caution">
-            <Text size={1} as="div" trim={true} tone="caution">
+          <VisionCard
+            data-testid="vision-params-form-invalid-json"
+            padding={3}
+            radius={2}
+            tone="caution"
+          >
+            <VisionText size={1} as="div" tone="caution">
               {nonObject
                 ? t('vision.params-form.not-an-object')
                 : t('vision.params-form.invalid-json')}
-            </Text>
-          </Card>
+            </VisionText>
+          </VisionCard>
         )}
-      </Stack>
+      </VStack>
     </DocumentIdSearchClient>
   )
 }

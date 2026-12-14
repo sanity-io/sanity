@@ -1,12 +1,18 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ArrowDownIcon} from '@sanity/icons/ArrowDown'
 import {ArrowUpIcon} from '@sanity/icons/ArrowUp'
 import {RestoreIcon} from '@sanity/icons/Restore'
-import {Card, Stack} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {type VisionExportSnippetId} from '../../store/types'
 import {useVisionSelector} from '../../store/VisionActorContext'
 import {EXPORT_SNIPPET_IDS} from '../../store/visionStorage'
@@ -31,23 +37,23 @@ export function ExportSnippetsSettings() {
   const isDefault = dequal(order, EXPORT_SNIPPET_IDS) && hidden.length === 0
 
   return (
-    <Card border data-testid="vision-settings-export-snippets" padding={3} radius={2}>
-      <Stack gap={4}>
-        <Stack gap={2}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+    <VisionCard border data-testid="vision-settings-export-snippets" padding={3} radius={2}>
+      <VStack gap={5}>
+        <VStack gap={2}>
+          <VisionText size={1} weight="medium" as="div">
             {t('vision.settings.export-snippets.title')}
-          </Text>
-          <Text muted size={1} as="div" trim={true}>
+          </VisionText>
+          <VisionText muted size={1} as="div">
             {t('vision.settings.export-snippets.description')}
-          </Text>
-        </Stack>
-        <Stack as="ol" gap={3} className={sidebarStyles.plainList}>
+          </VisionText>
+        </VStack>
+        <VStack as="ol" gap={3} className={sidebarStyles.plainList}>
           {order.map((id, index) => {
             const visible = !hidden.includes(id)
             const title = EXPORT_SNIPPET_TITLES[id]
             return (
-              <Flex alignItems="flex-start" as="li" gap={2} key={id}>
-                <Box flexGrow={1}>
+              <HStack align="start" as="li" gap={2} key={id}>
+                <VStack xstyle={layoutStyles.growOnly}>
                   <SwitchField
                     checked={visible}
                     // The dialog always has a tab to show
@@ -65,16 +71,16 @@ export function ExportSnippetsSettings() {
                     testId={`vision-settings-export-snippet-${id}`}
                     title={title}
                   />
-                </Box>
-                <Flex flexShrink={0} gap={1}>
+                </VStack>
+                <HStack gap={1} xstyle={layoutStyles.noShrink}>
                   <IconButton
-                    aria-label={t('vision.settings.export-snippets.move-up', {snippet: title})}
+                    label={t('vision.settings.export-snippets.move-up', {snippet: title})}
+                    variant="ghost"
+                    icon={<Icon icon={ArrowUpIcon} />}
+                    size="sm"
                     className={sidebarStyles.pressable}
                     data-testid={`vision-settings-export-snippet-${id}-up`}
-                    disabled={index === 0}
-                    icon={ArrowUpIcon}
-                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                    level="tertiary"
+                    isDisabled={index === 0}
                     onClick={() =>
                       updateSetting({
                         type: 'exportSnippets.update',
@@ -83,13 +89,13 @@ export function ExportSnippetsSettings() {
                     }
                   />
                   <IconButton
-                    aria-label={t('vision.settings.export-snippets.move-down', {snippet: title})}
+                    label={t('vision.settings.export-snippets.move-down', {snippet: title})}
+                    variant="ghost"
+                    icon={<Icon icon={ArrowDownIcon} />}
+                    size="sm"
                     className={sidebarStyles.pressable}
                     data-testid={`vision-settings-export-snippet-${id}-down`}
-                    disabled={index === order.length - 1}
-                    icon={ArrowDownIcon}
-                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                    level="tertiary"
+                    isDisabled={index === order.length - 1}
                     onClick={() =>
                       updateSetting({
                         type: 'exportSnippets.update',
@@ -97,28 +103,28 @@ export function ExportSnippetsSettings() {
                       })
                     }
                   />
-                </Flex>
-              </Flex>
+                </HStack>
+              </HStack>
             )
           })}
-        </Stack>
-        <Flex>
+        </VStack>
+        <HStack>
           <Button
+            label={t('vision.settings.export-snippets.reset')}
+            variant="secondary"
+            icon={<Icon icon={RestoreIcon} />}
+            size="sm"
             data-testid="vision-settings-export-snippets-reset"
-            disabled={isDefault}
-            iconStart={RestoreIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="secondary"
+            isDisabled={isDefault}
             onClick={() =>
               updateSetting({
                 type: 'exportSnippets.update',
                 settings: {order: [...EXPORT_SNIPPET_IDS], hidden: []},
               })
             }
-            text={t('vision.settings.export-snippets.reset')}
           />
-        </Flex>
-      </Stack>
-    </Card>
+        </HStack>
+      </VStack>
+    </VisionCard>
   )
 }

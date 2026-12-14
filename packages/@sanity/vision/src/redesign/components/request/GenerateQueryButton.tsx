@@ -1,11 +1,12 @@
-import {Button} from '@sanity/ui'
+import {Button} from '@astryxdesign/core/Button'
+import {Icon} from '@astryxdesign/core/Icon'
 import {type ComponentProps} from 'react'
 
 import {AnimatedSparklesIcon} from './AnimatedSparklesIcon'
 
 export interface GenerateQueryButtonProps extends Omit<
   ComponentProps<typeof Button>,
-  'icon' | 'mode' | 'text' | 'tone'
+  'icon' | 'label' | 'size' | 'variant'
 > {
   /** Visible label next to the sparkles icon */
   text: string
@@ -22,16 +23,12 @@ export function GenerateQueryButton(props: GenerateQueryButtonProps) {
 
   return (
     <Button
+      label={text}
+      variant="ghost"
+      icon={<Icon icon={AnimatedSparklesIcon} />}
+      size="sm"
       data-testid="vision-generate-query"
-      fontSize={1}
-      // The button's default gap is one step wider than this padding
-      gap={2}
-      padding={2}
       {...rest}
-      icon={AnimatedSparklesIcon}
-      mode="bleed"
-      text={text}
-      tone="primary"
     />
   )
 }

@@ -1,15 +1,22 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
-import {Badge, Card, Stack} from '@sanity/ui'
 import {dequal} from 'dequal/lite'
 import {type ReactNode, Suspense, use, useId, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
 import {visionLocaleNamespace} from '../../../i18n'
+import {BADGE_VARIANTS} from '../../../ui/badge'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {formatMeasuredDuration} from '../../../util/formatDuration'
 import {
   type AiLintFinding,
@@ -88,12 +95,12 @@ const SEVERITY_TONE = {
 
 function AiSection(props: {label: string; children: ReactNode}) {
   return (
-    <Stack gap={2}>
-      <Text muted size={0} weight="medium" as="div" trim={true}>
+    <VStack gap={2}>
+      <VisionText muted size={0} weight="medium" as="div">
         {props.label}
-      </Text>
+      </VisionText>
       {props.children}
-    </Stack>
+    </VStack>
   )
 }
 
@@ -111,35 +118,41 @@ function AiTrigger(props: {change: AiQueryChange}) {
     case 'edit':
       content = (
         <AiSection label={t('vision.history.ai.prompt')}>
-          <Text className={styles.prompt} data-testid="vision-history-ai-prompt" size={1} as="div">
+          <VisionText
+            className={styles.prompt}
+            data-testid="vision-history-ai-prompt"
+            size={1}
+            as="div"
+          >
             {change.prompt}
-          </Text>
+          </VisionText>
         </AiSection>
       )
       break
     case 'fix-lint':
       content = (
         <AiSection label={t('vision.history.ai.lint-findings')}>
-          <Stack as="ul" className={styles.list} data-testid="vision-history-ai-findings" gap={2}>
+          <VStack as="ul" className={styles.list} data-testid="vision-history-ai-findings" gap={2}>
             {change.findings.map((finding, index) => (
-              <Flex alignItems="flex-start" as="li" gap={2} key={index}>
-                <Badge fontSize={0} tone={SEVERITY_TONE[finding.severity]}>
-                  {finding.severity}
-                </Badge>
-                <Stack flex={1} gap={2}>
-                  <Text size={1} as="div">
+              <HStack align="start" as="li" gap={2} key={index}>
+                <Badge
+                  label={finding.severity}
+                  variant={BADGE_VARIANTS[SEVERITY_TONE[finding.severity]]}
+                />
+                <VStack gap={2} xstyle={layoutStyles.grow}>
+                  <VisionText size={1} as="div">
                     <RichText text={finding.message} />
-                  </Text>
-                  <Text muted size={0} as="div" trim={true}>
+                  </VisionText>
+                  <VisionText muted size={0} as="div">
                     {t('vision.history.ai.lint-location', {
                       line: finding.line,
                       column: finding.column,
                     })}
-                  </Text>
-                </Stack>
-              </Flex>
+                  </VisionText>
+                </VStack>
+              </HStack>
             ))}
-          </Stack>
+          </VStack>
         </AiSection>
       )
       break
@@ -148,30 +161,30 @@ function AiTrigger(props: {change: AiQueryChange}) {
         <>
           {change.summary && (
             <AiSection label={t('vision.history.ai.explanation')}>
-              <Text className={styles.prompt} size={1} as="div">
+              <VisionText className={styles.prompt} size={1} as="div">
                 <RichText text={change.summary} />
-              </Text>
+              </VisionText>
             </AiSection>
           )}
           {change.suggestions.length > 0 && (
             <AiSection label={t('vision.history.ai.suggestions')}>
-              <Stack
+              <VStack
                 as="ol"
                 className={styles.list}
                 data-testid="vision-history-ai-suggestions"
                 gap={2}
               >
                 {change.suggestions.map((suggestion, index) => (
-                  <Flex as="li" gap={2} key={index}>
-                    <Text muted size={1} as="span">
+                  <HStack as="li" gap={2} key={index}>
+                    <VisionText muted size={1} as="span">
                       {index + 1}.
-                    </Text>
-                    <Text className={styles.prompt} size={1} as="div">
+                    </VisionText>
+                    <VisionText className={styles.prompt} size={1} as="div">
                       <RichText text={suggestion} />
-                    </Text>
-                  </Flex>
+                    </VisionText>
+                  </HStack>
                 ))}
-              </Stack>
+              </VStack>
             </AiSection>
           )}
         </>
@@ -179,9 +192,9 @@ function AiTrigger(props: {change: AiQueryChange}) {
       break
     case 'fit-document-list':
       content = (
-        <Text muted size={1} as="div">
+        <VisionText muted size={1} as="div">
           {t('vision.history.ai.fit-document-list')}
-        </Text>
+        </VisionText>
       )
       break
     default: {
@@ -190,7 +203,7 @@ function AiTrigger(props: {change: AiQueryChange}) {
     }
   }
   return (
-    <Card
+    <VisionCard
       className={styles.trigger}
       data-action={change.action}
       data-testid="vision-history-ai"
@@ -198,15 +211,15 @@ function AiTrigger(props: {change: AiQueryChange}) {
       radius={2}
       tone="suggest"
     >
-      <Flex gap={3}>
-        <Text className={styles.icon} size={1} as="div">
+      <HStack gap={3}>
+        <VisionText className={styles.icon} size={1} as="div">
           <SparklesIcon />
-        </Text>
-        <Stack flex={1} gap={3}>
+        </VisionText>
+        <VStack gap={3} xstyle={layoutStyles.grow}>
           {content}
-        </Stack>
-      </Flex>
-    </Card>
+        </VStack>
+      </HStack>
+    </VisionCard>
   )
 }
 
@@ -238,15 +251,15 @@ function DiffSection(props: {
 }) {
   const {label, testId, actions, children} = props
   return (
-    <Stack data-testid={testId} gap={2}>
-      <Flex alignItems="center" flexWrap="wrap" gap={2}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+    <VStack data-testid={testId} gap={2}>
+      <HStack align="center" wrap="wrap" gap={2}>
+        <VisionText size={1} weight="medium" as="div">
           {label}
-        </Text>
+        </VisionText>
         {actions}
-      </Flex>
+      </HStack>
       {children}
-    </Stack>
+    </VStack>
   )
 }
 
@@ -260,9 +273,9 @@ function QueryDiff(props: {texts: Promise<QueryDiffTexts>}) {
   const {previous, next} = use(props.texts)
   if (previous === next) {
     return (
-      <Text data-testid="vision-history-query-formatting-only" muted size={1} as="div" trim={true}>
+      <VisionText data-testid="vision-history-query-formatting-only" muted size={1} as="div">
         {t('vision.history.diff.query-formatting-only')}
-      </Text>
+      </VisionText>
     )
   }
   return <CodeDiffLoader lang="text" next={next} previous={previous} />
@@ -348,162 +361,150 @@ function HistoryEntry(props: {
   }
 
   return (
-    <Card
+    <VisionCard
       borderBottom
       data-testid="vision-history-entry"
       paddingX={3}
       paddingY={2}
       tone={entry.status === 'error' ? 'critical' : 'default'}
     >
-      <Flex alignItems="center" flexWrap="wrap" gap={2}>
-        <Text
+      <HStack align="center" wrap="wrap" gap={2}>
+        <VisionText
           muted
           size={1}
           as="div"
-          trim={true}
           tone={entry.status === 'error' ? 'critical' : undefined}
         >
           {formatTime.format(new Date(entry.requestedAt))}
-        </Text>
-        <Text
+        </VisionText>
+        <VisionText
           size={1}
           weight="medium"
           as="div"
-          trim={true}
           tone={entry.status === 'error' ? 'critical' : undefined}
         >
-          <Flex alignItems="center" as="span" gap={2}>
+          <HStack align="center" as="span" gap={2}>
             {ai && (
               <span className={styles.icon}>
                 <SparklesIcon />
               </span>
             )}
             {describeFetchReason(entry.reason, t)}
-          </Flex>
-        </Text>
+          </HStack>
+        </VisionText>
         {entry.reason.type === 'live' &&
-          sortSyncTags(entry.reason.matchedTags).map((tag) => (
-            <Badge fontSize={0} key={tag}>
-              {tag}
-            </Badge>
-          ))}
+          sortSyncTags(entry.reason.matchedTags).map((tag) => <Badge label={tag} key={tag} />)}
         {status && (
-          <Text
+          <VisionText
             muted
             size={1}
             as="div"
-            trim={true}
             tone={entry.status === 'error' ? 'critical' : undefined}
           >
             {status}
-          </Text>
+          </VisionText>
         )}
         {comparable && (
           <Button
+            label={t('vision.history.changes')}
+            variant="ghost"
+            icon={
+              <span className={motion.chevron}>
+                <Icon icon={ChevronRightIcon} />
+              </span>
+            }
+            size="sm"
             aria-controls={changesId}
             aria-expanded={expanded}
             data-testid="vision-history-changes-toggle"
-            iconStart={
-              <span className={motion.chevron}>
-                <ChevronRightIcon />
-              </span>
-            }
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
             onClick={() => {
               if (!expanded) telemetry.historyUsed('view-changes')
               setExpanded((value) => !value)
             }}
-            text={t('vision.history.changes')}
           />
         )}
-        <Box flexBasis="0%" flexGrow={1} />
+        <VStack xstyle={layoutStyles.grow} />
         {/* An answer given on this device never reached the CDN, whatever host it was asked of. */}
         {entry.network?.viaCdn && !entry.network.local && (
           <Badge
+            label={
+              entry.network.cacheHit ? t('vision.history.cdn-cache-hit') : t('vision.history.cdn')
+            }
+            variant={BADGE_VARIANTS[entry.network.cacheHit ? 'positive' : 'default']}
             data-testid="vision-history-cdn"
-            fontSize={0}
-            tone={entry.network.cacheHit ? 'positive' : 'default'}
-          >
-            {entry.network.cacheHit ? t('vision.history.cdn-cache-hit') : t('vision.history.cdn')}
-          </Badge>
+          />
         )}
         {entry.status === 'error' ? (
-          <Badge fontSize={0} tone="critical">
-            {t('vision.history.failed')}
-          </Badge>
+          <Badge label={t('vision.history.failed')} variant="error" />
         ) : (
-          <Text muted size={1} as="div" trim={true}>
+          <VisionText muted size={1} as="div">
             {`${t('result.execution-time-label')} ${formatExecutionTime(entry.ms, entry.network) ?? notApplicable} · ${t('result.end-to-end-time-label')} ${entry.e2eMs === undefined ? notApplicable : formatMeasuredDuration(entry.e2eMs)}`}
-          </Text>
+          </VisionText>
         )}
-      </Flex>
+      </HStack>
       {entry.errorMessage && (
-        <Box paddingTop={2}>
-          <Text
+        <VStack paddingBlockStart={2}>
+          <VisionText
             muted
             size={1}
             truncate={1}
             as="div"
-            trim={true}
             tone={entry.status === 'error' ? 'critical' : undefined}
           >
             {entry.errorMessage}
-          </Text>
-        </Box>
+          </VisionText>
+        </VStack>
       )}
       {ai && (
-        <Box paddingTop={2}>
+        <VStack paddingBlockStart={2}>
           <AiTrigger change={ai} />
-        </Box>
+        </VStack>
       )}
       {comparable && expanded && (
-        <Stack
+        <VStack
           className={motion.reveal}
           data-testid="vision-history-changes"
           gap={3}
           id={changesId}
-          paddingTop={2}
+          paddingBlockStart={2}
         >
           {previous && (
-            <Text
+            <VisionText
               muted
               size={1}
               as="div"
-              trim={true}
               tone={entry.status === 'error' ? 'critical' : undefined}
             >
               {t('vision.history.compared-with', {
                 time: formatTime.format(new Date(previous.requestedAt)),
               })}
-            </Text>
+            </VisionText>
           )}
           <DiffBoundary
             renderFallback={(retry) => (
-              <Flex alignItems="center" gap={2}>
-                <Text
+              <HStack align="center" gap={2}>
+                <VisionText
                   muted
                   size={1}
                   as="div"
-                  trim={true}
                   tone={entry.status === 'error' ? 'critical' : undefined}
                 >
                   {t('vision.history.changes-failed')}
-                </Text>
+                </VisionText>
                 <Button
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                  level="secondary"
+                  label={t('vision.history.changes-retry')}
+                  variant="secondary"
+                  size="sm"
                   onClick={() => {
                     telemetry.historyUsed('retry')
                     retry()
                   }}
-                  text={t('vision.history.changes-retry')}
                 />
-              </Flex>
+              </HStack>
             )}
           >
             <Suspense fallback={<DelayedSpinner />}>
-              <Stack gap={3}>
+              <VStack gap={3}>
                 {requestChanges.map((change) => (
                   <DiffSection
                     key={change.id}
@@ -533,12 +534,11 @@ function HistoryEntry(props: {
                       shown &&
                       !onlyHiddenChanged && (
                         <>
-                          <Text
+                          <VisionText
                             data-testid="vision-history-hidden-fields"
                             muted
                             size={1}
                             as="div"
-                            trim={true}
                             tone={entry.status === 'error' ? 'critical' : undefined}
                           >
                             {t(
@@ -547,20 +547,20 @@ function HistoryEntry(props: {
                                 : 'vision.history.hiding',
                               {fields: hiddenFields.join(', ')},
                             )}
-                          </Text>
+                          </VisionText>
                           <Button
-                            data-testid="vision-history-hidden-toggle"
-                            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                            level="tertiary"
-                            onClick={() => {
-                              if (!showHidden) telemetry.historyUsed('show-hidden')
-                              setShowHidden((value) => !value)
-                            }}
-                            text={t(
+                            label={t(
                               showHidden
                                 ? 'vision.history.hide-hidden'
                                 : 'vision.history.show-hidden',
                             )}
+                            variant="ghost"
+                            size="sm"
+                            data-testid="vision-history-hidden-toggle"
+                            onClick={() => {
+                              if (!showHidden) telemetry.historyUsed('show-hidden')
+                              setShowHidden((value) => !value)
+                            }}
                           />
                         </>
                       )
@@ -575,12 +575,12 @@ function HistoryEntry(props: {
                     />
                   </DiffSection>
                 )}
-              </Stack>
+              </VStack>
             </Suspense>
           </DiffBoundary>
-        </Stack>
+        </VStack>
       )}
-    </Card>
+    </VisionCard>
   )
 }
 
@@ -606,16 +606,16 @@ export function HistoryTab(props: {
 
   if (history.length === 0) {
     return (
-      <Box padding={3}>
-        <Text muted size={1} as="div" trim={true}>
+      <VStack padding={3}>
+        <VisionText muted size={1} as="div">
           {t('vision.history.empty')}
-        </Text>
-      </Box>
+        </VisionText>
+      </VStack>
     )
   }
 
   return (
-    <Stack data-testid="vision-history">
+    <VStack data-testid="vision-history">
       {history.map((entry) => (
         <HistoryEntry
           entry={entry}
@@ -625,6 +625,6 @@ export function HistoryTab(props: {
           previous={previousSuccess.get(entry.id)}
         />
       ))}
-    </Stack>
+    </VStack>
   )
 }

@@ -1,3 +1,5 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useActorRef, useSelector} from '@xstate/react'
 import {
   Activity,
@@ -9,11 +11,11 @@ import {
   useState,
   ViewTransition,
 } from 'react'
-import {Flex, TooltipGroup} from 'ui5'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {useSavedQueries} from '../../hooks/useSavedQueries'
 import {type VisionConfig} from '../../types'
+import {layoutStyles} from '../../ui/layout'
 import {useContentSize} from '../hooks/useContentSize'
 import {type VisionTab} from '../store/types'
 import {
@@ -43,7 +45,6 @@ import {VisionSidebar} from './sidebar/VisionSidebar'
 import {QueryTab, type QueryTabProps} from './tabs/QueryTab'
 import {QueryTabBar} from './tabs/QueryTabBar'
 import {HiddenQueryTabContext} from './tabs/queryTabShown'
-import * as themeStyles from './themeTokens.module.css'
 import {VisionDialogs} from './VisionDialogs'
 import {VisionUrlState} from './VisionUrlState'
 import {VisionWebMcp} from './VisionWebMcp'
@@ -104,9 +105,9 @@ export interface VisionRedesignProps {
 
 export function VisionRedesign(props: VisionRedesignProps) {
   const {config, datasets, projectId, defaultDataset} = props
-  const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
+  const [rootElement, setRootElement] = useState<HTMLElement | null>(null)
   const rootSize = useContentSize(rootElement)
-  const [tabsElement, setTabsElement] = useState<HTMLDivElement | null>(null)
+  const [tabsElement, setTabsElement] = useState<HTMLElement | null>(null)
   const tabsSize = useContentSize(tabsElement)
   const [estimate] = useState(estimateVisionLayoutWidths)
   const layout = getVisionLayout({
@@ -165,28 +166,27 @@ export function VisionRedesign(props: VisionRedesignProps) {
                 <AiCreditsUpsellProvider projectId={projectId}>
                   {/* The first tooltip waits a moment so passing the pointer over a control does
                       not flash one; once one is open, its neighbours open without waiting */}
-                  <TooltipGroup className={styles.tooltipGroup}>
-                    <Flex
-                      className={cx(styles.root, themeStyles.themeTokens)}
+                  <>
+                    <HStack
+                      className={styles.root}
                       data-testid="vision-root"
                       data-vision-layout={layout}
                       height="100%"
-                      overflow="hidden"
                       ref={setRootElement}
                       style={ROOT_STYLE}
+                      xstyle={layoutStyles.overflowHidden}
                     >
                       <VisionSidebar shownDrawer={shownDrawer} />
                       <ViewTransition default={TABS_AREA}>
-                        <Flex
+                        <VStack
                           data-testid="vision-tabs-area"
-                          flexBasis="0%"
-                          flexDirection="column"
-                          flexGrow={1}
-                          // Under a phone's full-width drawer the tabs area is covered and must not take focus
                           inert={layout === 'mobile' && openDrawer !== null}
-                          minWidth="0"
-                          overflow="hidden"
                           ref={setTabsElement}
+                          xstyle={[
+                            layoutStyles.minWidth0,
+                            layoutStyles.overflowHidden,
+                            layoutStyles.grow,
+                          ]}
                         >
                           <QueryTabBar rootElement={rootElement} />
                           <QueryTabLayoutProvider>
@@ -205,14 +205,14 @@ export function VisionRedesign(props: VisionRedesignProps) {
                               />
                             ))}
                           </QueryTabLayoutProvider>
-                        </Flex>
+                        </VStack>
                       </ViewTransition>
-                    </Flex>
+                    </HStack>
                     <VisionDialogs />
                     <VisionUrlState tab={activeTab} />
                     <OpenSavedQueriesAsTabs />
                     <VisionWebMcp tab={activeTab} />
-                  </TooltipGroup>
+                  </>
                 </AiCreditsUpsellProvider>
               </AiFeaturesProvider>
             </TabDrawerSlotContext.Provider>

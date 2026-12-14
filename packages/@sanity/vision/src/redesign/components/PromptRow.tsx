@@ -1,11 +1,16 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CloseIcon} from '@sanity/icons/Close'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
-import {Button, TextInput} from '@sanity/ui'
 import {type KeyboardEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {VisionInput} from '../../ui/inputs'
+import {layoutStyles} from '../../ui/layout'
 import * as styles from './redesign.module.css'
 
 export interface PromptRowProps {
@@ -47,11 +52,10 @@ export function PromptRow(props: PromptRowProps) {
     }
   }
   return (
-    <Flex alignItems="center" gap={2}>
-      <Box flexBasis="0%" flexGrow={1} minWidth="0">
-        <TextInput
+    <HStack align="center" gap={2}>
+      <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
+        <VisionInput
           aria-label={label}
-          // Password managers ignore `autoComplete`, so each of them also gets its own opt-out
           autoComplete="off"
           autoFocus
           data-1p-ignore
@@ -68,24 +72,23 @@ export function PromptRow(props: PromptRowProps) {
           placeholder={placeholder}
           value={value}
         />
-      </Box>
+      </VStack>
       <Button
+        label={submitText ?? t('vision.generate.submit')}
+        variant="primary"
+        size="sm"
         data-testid={`${testIdPrefix}-submit`}
-        disabled={!value.trim() || pending}
-        fontSize={1}
-        loading={pending}
+        isDisabled={!value.trim() || pending}
+        isLoading={pending}
         onClick={onSubmit}
-        padding={2}
-        text={submitText ?? t('vision.generate.submit')}
-        tone="primary"
       />
       <IconButton
-        aria-label={t('vision.generate.close')}
-        icon={CloseIcon}
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-        level="tertiary"
+        label={t('vision.generate.close')}
+        variant="ghost"
+        icon={<Icon icon={CloseIcon} />}
+        size="sm"
         onClick={onClose}
       />
-    </Flex>
+    </HStack>
   )
 }

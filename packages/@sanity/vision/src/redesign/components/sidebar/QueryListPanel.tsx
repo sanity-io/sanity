@@ -1,19 +1,26 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {EditIcon} from '@sanity/icons/Edit'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {RetrieveIcon} from '@sanity/icons/Retrieve'
 import {SearchIcon} from '@sanity/icons/Search'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Button, Card, TextInput} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {useDateTimeFormat, UserAvatar} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex, IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type QueryConfig} from '../../../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionInput} from '../../../ui/inputs'
+import {layoutStyles} from '../../../ui/layout'
+import {useVisionToast} from '../../../ui/useVisionToast'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {type ParsedQueryUrl} from '../../../util/parseQueryUrl'
 import {
   type RequestEnvironment,
@@ -67,7 +74,7 @@ function isOwnSharedQuery(query: QueryConfig): boolean {
  */
 export function QueryListPanel() {
   const {t} = useTranslation(visionLocaleNamespace)
-  const toast = useToast()
+  const toast = useVisionToast()
   const actorRef = useVisionActor()
   const telemetry = useVisionTelemetry()
   const activeTab = useVisionSelector(selectActiveTab)
@@ -267,10 +274,15 @@ export function QueryListPanel() {
   )
 
   return (
-    <Flex flexBasis="0%" flexDirection="column" flexGrow={1} minHeight="0">
-      <Flex alignItems="center" borderBottom flexShrink={0} gap={2} padding={2}>
-        <Box flexBasis="0%" flexGrow={1}>
-          <TextInput
+    <VStack xstyle={[layoutStyles.minHeight0, layoutStyles.grow]}>
+      <HStack
+        align="center"
+        gap={2}
+        padding={2}
+        xstyle={[layoutStyles.noShrink, layoutStyles.borderBottom]}
+      >
+        <VStack xstyle={layoutStyles.grow}>
+          <VisionInput
             fontSize={1}
             icon={SearchIcon}
             onChange={(event) => {
@@ -282,25 +294,25 @@ export function QueryListPanel() {
             placeholder={t('label.search-queries')}
             value={search}
           />
-        </Box>
-      </Flex>
+        </VStack>
+      </HStack>
 
-      <Box className={styles.scrollArea} flexBasis="0%" flexGrow={1}>
+      <VStack className={styles.scrollArea} xstyle={layoutStyles.grow}>
         {visibleItems.length === 0 ? (
-          <Box padding={4}>
-            <Text muted size={1} as="div" trim={true}>
+          <VStack padding={5}>
+            <VisionText muted size={1} as="div">
               {search.trim() ? t('vision.saved.empty-search') : t('vision.shared.empty')}
-            </Text>
-          </Box>
+            </VisionText>
+          </VStack>
         ) : (
-          <Flex flexDirection="column" minWidth="0">
+          <VStack xstyle={layoutStyles.minWidth0}>
             {visibleItems.map((item) => {
               const {query, preview} = item
               const isEditing = editingKey === query._key
               const isOpen = findTabShowing(item) !== undefined
 
               return (
-                <Card
+                <VisionCard
                   borderBottom
                   className={sidebarStyles.queryRow}
                   data-testid="vision-saved-query"
@@ -308,11 +320,11 @@ export function QueryListPanel() {
                   padding={1}
                   tone={isOpen ? 'transparent' : 'default'}
                 >
-                  <Flex alignItems="flex-start" gap={1}>
-                    <Box flexBasis="0%" flexGrow={1} minWidth="0">
+                  <HStack align="start" gap={1}>
+                    <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
                       {isEditing ? (
-                        <Box padding={2}>
-                          <TextInput
+                        <VStack padding={2}>
+                          <VisionInput
                             autoFocus
                             fontSize={1}
                             onBlur={() => void commitRename(query)}
@@ -324,50 +336,52 @@ export function QueryListPanel() {
                             padding={1}
                             value={editingTitle}
                           />
-                        </Box>
+                        </VStack>
                       ) : (
                         <Button
+                          label={query.title || t('label.untitled-query')}
+                          variant="ghost"
+                          size="sm"
+                          width="100%"
+                          xstyle={layoutStyles.justifyStart}
+                          aria-pressed={isOpen}
+                          data-selected={isOpen ? '' : undefined}
                           className={cx(styles.listItemButton, sidebarStyles.pressable)}
                           data-testid="vision-saved-query-open"
-                          justify="flex-start"
-                          mode="bleed"
                           onClick={() => openInNewTab(item)}
-                          padding={2}
-                          selected={isOpen}
-                          width="fill"
                         >
-                          <Flex flexDirection="column" gap={2} minWidth="0">
-                            <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+                          <VStack gap={2} xstyle={layoutStyles.minWidth0}>
+                            <VisionText size={1} truncate={1} weight="medium" as="div">
                               {query.title || t('label.untitled-query')}
-                            </Text>
+                            </VisionText>
                             {preview && (
-                              <Box className={styles.previewCode}>
-                                <Code size={0} trim>
+                              <VStack className={styles.previewCode}>
+                                <VisionText code preserveWhitespace size={0}>
                                   {preview}
-                                </Code>
-                              </Box>
+                                </VisionText>
+                              </VStack>
                             )}
-                            <Flex alignItems="center" gap={2}>
+                            <HStack align="center" gap={2}>
                               {query.shared && query.authorId && (
                                 <UserAvatar size={0} user={query.authorId} withTooltip />
                               )}
-                              <Text muted size={0} as="div" trim={true}>
+                              <VisionText muted size={0} as="div">
                                 {query.savedAt ? formatDate.format(new Date(query.savedAt)) : ''}
-                              </Text>
-                            </Flex>
-                          </Flex>
+                              </VisionText>
+                            </HStack>
+                          </VStack>
                         </Button>
                       )}
-                    </Box>
-                    <Box className={sidebarStyles.queryRowMenu} paddingTop={1}>
+                    </VStack>
+                    <VStack className={sidebarStyles.queryRowMenu} paddingBlockStart={1}>
                       <VisionMenuButton
                         button={
                           <IconButton
-                            aria-label={t('vision.actions.more')}
-                            icon={EllipsisHorizontalIcon}
+                            label={t('vision.actions.more')}
+                            variant="ghost"
+                            icon={<Icon icon={EllipsisHorizontalIcon} />}
+                            size="sm"
                             id={`vision-saved-query-menu-${query._key}`}
-                            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                            level="tertiary"
                           />
                         }
                         menu={
@@ -402,14 +416,14 @@ export function QueryListPanel() {
                         }
                         tooltip={t('vision.actions.more')}
                       />
-                    </Box>
-                  </Flex>
-                </Card>
+                    </VStack>
+                  </HStack>
+                </VisionCard>
               )
             })}
-          </Flex>
+          </VStack>
         )}
-      </Box>
-    </Flex>
+      </VStack>
+    </VStack>
   )
 }

@@ -1,7 +1,5 @@
 import {type SanityClient} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {
   createContext,
   type ReactNode,
@@ -31,10 +29,10 @@ import {
   useValuePreview,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
-import {cx} from '../../util/cx'
+import {VisionAutocomplete} from '../../../ui/VisionAutocomplete'
+import {VisionCard} from '../../../ui/VisionCard'
 import {getDocumentTypeNames} from '../../util/documentTypes'
 import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
 
 /** Wait for a pause in typing before the dataset is queried */
 const SEARCH_DEBOUNCE_MS = 300
@@ -128,7 +126,15 @@ function toHits(result: {hits: {hit: {_id: string; _type: string}}[]}): Document
   return hits
 }
 
-function DocumentIdOptionRow({id, typeName}: {id: string; typeName: string}) {
+function DocumentIdOptionRow({
+  active,
+  id,
+  typeName,
+}: {
+  active: boolean
+  id: string
+  typeName: string
+}) {
   const schema = useSchema()
   const schemaType = schema.get(typeName)
   const value = useMemo(() => ({_id: id, _type: typeName}), [id, typeName])
@@ -136,7 +142,7 @@ function DocumentIdOptionRow({id, typeName}: {id: string; typeName: string}) {
   const {value: preview} = useValuePreview({perspectiveStack, schemaType, value})
   const title = typeof preview?.title === 'string' && preview.title ? preview.title : id
   return (
-    <Card data-as="button" padding={2} radius={2} tone="inherit">
+    <VisionCard data-as="button" padding={2} radius={2} selected={active} tone="inherit">
       <SanityDefaultPreview
         icon={schemaType?.icon ?? DocumentIcon}
         layout="compact"
@@ -144,12 +150,12 @@ function DocumentIdOptionRow({id, typeName}: {id: string; typeName: string}) {
         title={title}
         {...previewMedia(preview?.media)}
       />
-    </Card>
+    </VisionCard>
   )
 }
 
-function renderDocumentIdOption(option: DocumentIdOption) {
-  return <DocumentIdOptionRow id={option.value} typeName={option.typeName} />
+function renderDocumentIdOption(option: DocumentIdOption, {active}: {active: boolean}) {
+  return <DocumentIdOptionRow active={active} id={option.value} typeName={option.typeName} />
 }
 
 /**
@@ -234,7 +240,7 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
   }
 
   return (
-    <Autocomplete
+    <VisionAutocomplete
       aria-label={label}
       customValidity={invalid}
       disabled={disabled}
@@ -244,6 +250,8 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
       fontSize={1}
       id={id ?? fallbackId}
       loading={loading}
+      matchInputWidth={false}
+      minListWidth={280}
       onChange={change}
       onQueryChange={(query) => {
         if (query === null) {
@@ -260,12 +268,6 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
       openButton
       options={options}
       placeholder={placeholder}
-      popover={{
-        className: cx(styles.popoverScroll, styles.documentIdMenu, themeStyles.themeTokens),
-        constrainSize: true,
-        matchReferenceWidth: false,
-        portal: true,
-      }}
       renderOption={renderDocumentIdOption}
       value={heldValue ?? text}
     />
