@@ -1,9 +1,15 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
 import {Box, Card, type CardProps, Container, Flex, Inline, Text, VStack} from '../../kit'
 import {Button} from '../../ui-components/button/Button'
 import {presentationLocaleNamespace} from '../i18n'
+
+const styles = stylex.create({
+  // The kit maps `height="fill"` to `stretch`, which does not fill a block parent here. v4's `fill` is `100%`.
+  card: {height: '100%'},
+})
 
 export function ErrorCard(
   props: {
@@ -33,7 +39,7 @@ export function ErrorCard(
   )
 
   return (
-    <Card height="fill" {...restProps}>
+    <Card height="fill" xstyle={styles.card} {...restProps}>
       <Flex alignItems="center" height="100%" justifyContent="center">
         <Container padding={4} size={0}>
           <VStack gap={4}>

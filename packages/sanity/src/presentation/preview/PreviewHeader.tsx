@@ -156,7 +156,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
               </Text>
             </Box>
             <Box paddingY={1}>
-              <Hotkeys keys={['Alt']} xstyle={styles.hotkeys} />
+              <Hotkeys fontSize={0} keys={['Alt']} xstyle={styles.hotkeys} />
             </Box>
           </Flex>
         }

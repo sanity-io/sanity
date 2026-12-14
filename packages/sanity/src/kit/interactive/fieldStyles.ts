@@ -105,7 +105,41 @@ export const fieldStyles = stylex.create({
   },
   affix: {
     alignItems: 'center',
+    borderColor: semantic['--sanity-color-input-default-enabled-border'],
+    borderStyle: 'solid',
+    borderWidth: 0,
+    boxSizing: 'border-box',
     display: 'flex',
     flexShrink: 0,
+  },
+  // As in v4, the content of an affix overlaps its border by a pixel on every side, so an affix is
+  // as high as its content and the joined control is as high as without the border
+  affixContent: {
+    display: 'block',
+    margin: -1,
+  },
+  // A prefix and a suffix are joined to the field as in v4: they take the field's border on the
+  // outer three sides and the field's border is the divider, so the corners they share are square.
+  prefix: {
+    borderBottomWidth: primitives['--sanity-size-border-width'],
+    borderLeftWidth: primitives['--sanity-size-border-width'],
+    borderTopWidth: primitives['--sanity-size-border-width'],
+    borderBottomRightRadius: 0,
+    borderTopRightRadius: 0,
+  },
+  suffix: {
+    borderBottomWidth: primitives['--sanity-size-border-width'],
+    borderRightWidth: primitives['--sanity-size-border-width'],
+    borderTopWidth: primitives['--sanity-size-border-width'],
+    borderBottomLeftRadius: 0,
+    borderTopLeftRadius: 0,
+  },
+  fieldAfterPrefix: {
+    borderBottomLeftRadius: 0,
+    borderTopLeftRadius: 0,
+  },
+  fieldBeforeSuffix: {
+    borderBottomRightRadius: 0,
+    borderTopRightRadius: 0,
   },
 })

@@ -290,13 +290,14 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                       {busy ? (
                         <MotionSpinner
                           muted
+                          size={2}
                           initial={{opacity: 0}}
                           animate={{opacity: 1}}
                           exit={{opacity: 0}}
                         />
                       ) : url ? (
                         <>
-                          <Suspense fallback={<Spinner />}>
+                          <Suspense fallback={<Spinner size={2} />}>
                             <QRCodeSVG
                               title={t('share-preview-menu.qr-code.title', {url: url.toString()})}
                               value={url.toString()}
