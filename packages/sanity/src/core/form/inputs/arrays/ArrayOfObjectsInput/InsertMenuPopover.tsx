@@ -45,6 +45,8 @@ export function useInsertMenuPopover(props: {
     useCallback(
       (event: KeyboardEvent) => {
         if (event.key === 'Escape' && state.open) {
+          // A modal dialog around the menu would close on the same key press otherwise
+          event.preventDefault()
           send({type: 'close'})
           referenceElement?.focus()
         }

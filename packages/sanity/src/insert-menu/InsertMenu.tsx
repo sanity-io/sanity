@@ -3,7 +3,7 @@ import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {UlistIcon} from '@sanity/icons/Ulist'
 import {type InsertMenuOptions, type SchemaType} from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
-import {useReducer, useState, type ChangeEvent} from 'react'
+import {useEffect, useReducer, useRef, useState, type ChangeEvent} from 'react'
 import {isValidElementType} from 'react-is'
 import {Box, Flex, Grid, Icon, type IconProps, Text} from 'ui5'
 
@@ -93,6 +93,12 @@ export function InsertMenu(props: InsertMenuProps): React.JSX.Element {
       selected: index === 0,
     })),
   })
+  const searchRef = useRef<HTMLInputElement>(null)
+  // The popover shows after its content mounts, and a field in a hidden popover can't take focus,
+  // so `autoFocus` would have no effect.
+  useEffect(() => {
+    searchRef.current?.focus()
+  }, [])
   const filteredSchemaTypes = filterSchemaTypes(props.schemaTypes, state.query, state.groups)
   const selectedView = state.views.find((view) => view.selected)
   const showingFilterOrViews = showFilter || state.views.length > 1
@@ -120,7 +126,7 @@ export function InsertMenu(props: InsertMenuProps): React.JSX.Element {
               {showFilter ? (
                 <Box flexBasis="0%" flexGrow={1}>
                   <TextInput
-                    autoFocus
+                    ref={searchRef}
                     border={false}
                     icon={SearchIcon}
                     onChange={(event: ChangeEvent<HTMLInputElement>) => {
