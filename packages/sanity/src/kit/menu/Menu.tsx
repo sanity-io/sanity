@@ -12,6 +12,7 @@ import {
 } from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {Layer} from '../overlays/Layer'
+import {usePopupContainer} from '../overlays/Portal'
 import {sx} from '../sx'
 import {MenuHostContext, MenuItemsContext, type MenuItemsValue} from './context'
 import {menuStyles} from './menuStyles'
@@ -70,6 +71,7 @@ export function Menu(props: MenuProps) {
   const items = useMemo<MenuItemsValue>(() => ({onItemClick}), [onItemClick])
   const popover = host?.popover
   const {align, side} = parsePlacement(popover?.placement)
+  const container = usePopupContainer(popover?.portal)
 
   const content = (
     <MenuItemsContext value={items}>
@@ -94,6 +96,7 @@ export function Menu(props: MenuProps) {
           style,
         )}
         align={align}
+        container={container}
         data-ui="Menu"
         finalFocus={host?.disableRestoreFocus ? 'none' : undefined}
         side={side}

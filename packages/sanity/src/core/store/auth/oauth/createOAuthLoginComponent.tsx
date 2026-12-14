@@ -1,9 +1,8 @@
-import {Card, Stack, Text} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {type Observable, of} from 'rxjs'
-import {Heading} from 'ui5'
 
+import {Card, Heading, Stack, Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type LoginComponentProps} from '../types'

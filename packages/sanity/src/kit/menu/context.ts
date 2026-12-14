@@ -13,6 +13,8 @@ export interface MenuPopoverOptions {
   radius?: Responsive<Radius>
   scheme?: 'light' | 'dark'
   width?: number | 'auto' | Array<number | 'auto'>
+  /** Where the popup's DOM node goes, as with v4. It shows in the top layer wherever it is. */
+  portal?: boolean | string
   // The remaining v4 popover props have nothing to do: the UI SDK renders the menu in the top
   // layer, keeps it on screen and animates it. They are accepted so a call site's options type
   // checks.
@@ -25,7 +27,6 @@ export interface MenuPopoverOptions {
   floatingBoundary?: unknown
   overflow?: unknown
   padding?: unknown
-  portal?: unknown
   preventOverflow?: unknown
   referenceBoundary?: unknown
   shadow?: unknown

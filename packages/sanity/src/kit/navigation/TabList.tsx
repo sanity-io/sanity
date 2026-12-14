@@ -4,6 +4,7 @@ import {type HTMLProps, type ReactNode, use, useCallback, useMemo, useState} fro
 
 import {gapStyles, type Responsive} from '../interactive/responsive'
 import {TabSelectionContext, type TabSelectionValue} from '../primitives/context'
+import {layoutStyles, type LayoutProps} from '../primitives/layout'
 import {sx} from '../sx'
 
 const MANUAL = 'manual'
@@ -24,6 +25,8 @@ export interface TabListProps extends Omit<HTMLProps<HTMLDivElement>, 'as' | 'he
   /** StyleX styles from the caller, applied last. */
   xstyle?: stylex.StyleXStyles
   children: ReactNode
+  /** v4's `flex` item shorthand */
+  flex?: LayoutProps['flex']
   gap?: Responsive<number>
 }
 
@@ -35,7 +38,7 @@ export interface TabListProps extends Omit<HTMLProps<HTMLDivElement>, 'as' | 'he
  * child. With several `selected`, the first to report wins.
  */
 export function TabList(props: TabListProps) {
-  const {children, className, gap = 1, style, xstyle, ...rest} = props
+  const {children, className, flex, gap = 1, style, xstyle, ...rest} = props
   const [selection, setSelection] = useState<readonly string[]>([])
   const select = useCallback((id: string) => {
     setSelection((current) => (current.includes(id) ? current : [...current, id]))
@@ -52,7 +55,7 @@ export function TabList(props: TabListProps) {
     >
       <TabsList
         {...rest}
-        {...sx([styles.list, gapStyles(gap), xstyle], className, style)}
+        {...sx([styles.list, gapStyles(gap), layoutStyles({flex}), xstyle], className, style)}
         data-ui="TabList"
       >
         <TabSelectionContext value={context}>{children}</TabSelectionContext>

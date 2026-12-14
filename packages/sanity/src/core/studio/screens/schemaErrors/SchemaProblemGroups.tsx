@@ -3,13 +3,11 @@ import {generateHelpUrl} from '@sanity/generate-help-url'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type SchemaValidationProblemGroup} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Breadcrumbs} from '@sanity/ui/breadcrumbs'
+import * as stylex from '@stylexjs/stylex'
 import capitalize from 'lodash-es/capitalize.js'
-import {useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, VStack, Flex, Box, type TextProps, Icon, Link} from 'ui5'
+import {Children, Fragment, type ReactNode, useMemo} from 'react'
 
+import {Box, Card, Flex, Icon, Link, Text, type TextProps, VStack} from '../../../../kit'
 import {getTypeInfo} from './getTypeInfo'
 
 const TONES: Record<'error' | 'warning', TextProps['tone']> = {
@@ -17,16 +15,49 @@ const TONES: Record<'error' | 'warning', TextProps['tone']> = {
   warning: 'caution',
 }
 
-const SegmentSpan = styled.code`
-  && {
-    background: none;
-    color: inherit;
-  }
-`
+const styles = stylex.create({
+  segment: {
+    backgroundColor: 'transparent',
+    color: 'inherit',
+  },
+  preLine: {
+    whiteSpace: 'pre-line',
+  },
+  breadcrumbs: {
+    listStyle: 'none',
+    margin: 0,
+    padding: 0,
+  },
+  crumb: {
+    minWidth: 0,
+  },
+})
 
-const ErrorMessageText = styled(Text)`
-  white-space: pre-line;
-`
+function SegmentSpan(props: {children: ReactNode}) {
+  return <code {...stylex.props(styles.segment)}>{props.children}</code>
+}
+
+function Breadcrumbs(props: {children: ReactNode; separator: ReactNode}) {
+  const crumbs = Children.toArray(props.children)
+
+  return (
+    <Flex as="ol" alignItems="center" xstyle={styles.breadcrumbs}>
+      {crumbs.map((crumb, index) => (
+        // oxlint-disable-next-line no-array-index-key
+        <Fragment key={index}>
+          {index > 0 && (
+            <Flex as="li" aria-hidden alignItems="center" marginX={2}>
+              {props.separator}
+            </Flex>
+          )}
+          <Flex as="li" alignItems="center" xstyle={styles.crumb}>
+            {crumb}
+          </Flex>
+        </Fragment>
+      ))}
+    </Flex>
+  )
+}
 
 export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProblemGroup[]}) {
   const {problemGroups} = props
@@ -128,15 +159,16 @@ export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProbl
             <Box as="ul" marginTop={4}>
               <Box as="li">
                 <VStack gap={3}>
-                  <ErrorMessageText
+                  <Text
                     muted
                     size={1}
-                    forwardedAs="div"
+                    as="div"
                     trim={true}
                     tone={TONES[problem.severity]}
+                    xstyle={styles.preLine}
                   >
                     {problem.message}
-                  </ErrorMessageText>
+                  </Text>
 
                   {problem.helpId && (
                     <Text size={1} as="div" trim={true}>

@@ -1,6 +1,6 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Inline} from '@sanity/ui'
-import {Text, Flex} from 'ui5'
+
+import {Flex, Inline, Text} from '../../../../kit'
 
 interface Props {
   body?: string

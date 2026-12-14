@@ -94,6 +94,10 @@ Contract every kit component keeps:
 2. **`xstyle?: StyleXStyles`** for StyleX overrides from the caller, applied last. `className` and
    `style` still pass through and are merged with the StyleX output (never put `className` or
    `style` beside a raw `{...stylex.props()}` spread; use the kit's `sx()` helper for that).
+   **On a kit component, pass StyleX overrides only through `xstyle`, never as
+   `className={stylex.props(...).className}`**: `stylex.props` resolves conflicting properties only
+   among the styles it is given, so a StyleX class in `className` competes with the component's own
+   classes by stylesheet order and can lose. `className` is for non-StyleX classes.
 3. **`--card-*` custom properties.** `Card` and the studio root set v4's card vars
    (`--card-bg-color`, `--card-fg-color`, `--card-muted-fg-color`, `--card-border-color`,
    `--card-icon-color`, `--card-focus-ring-color`, …) from the theme tokens of their tone and state,

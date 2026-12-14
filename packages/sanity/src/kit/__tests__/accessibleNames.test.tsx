@@ -1,7 +1,8 @@
 import {render, screen} from '@testing-library/react'
+import {useEffect} from 'react'
 import {beforeAll, describe, expect, it} from 'vitest'
 
-import {Dialog, TextInput} from '..'
+import {Dialog, TextInput, ToastProvider, useToast} from '..'
 import {createI18nWrapper} from './testI18n'
 
 let wrapper: Awaited<ReturnType<typeof createI18nWrapper>>
@@ -44,5 +45,24 @@ describe('default accessible names', () => {
     )
     expect(screen.getByRole('button', {name: 'Reset name'})).toBeInTheDocument()
     expect(screen.queryByRole('button', {name: 'Clear'})).toBeNull()
+  })
+
+  it('names the close button of a closable toast from the studio strings', async () => {
+    function PushOnMount() {
+      const {push} = useToast()
+      useEffect(() => {
+        push({closable: true, status: 'info', title: 'Saved'})
+      }, [push])
+      return null
+    }
+    render(
+      <ToastProvider>
+        <PushOnMount />
+      </ToastProvider>,
+      {wrapper},
+    )
+    expect(
+      await screen.findByRole('button', {hidden: true, name: 'Close notification'}),
+    ).toBeInTheDocument()
   })
 })

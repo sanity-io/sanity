@@ -1,13 +1,12 @@
-import {Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type Ref, useCallback, useMemo, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
-import {Flex} from 'ui5'
 
 import {getCreatableVariantTarget} from '../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
 import {isReleaseDocument} from '../../../../core/releases/store/types'
 import {isPublishedPerspective} from '../../../../core/releases/util/util'
+import {Card, Flex} from '../../../../kit'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {SpacerButton} from '../../../components/spacerButton/SpacerButton'
 import {EMPTY_PARAMS} from '../constants'
@@ -119,7 +118,7 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
 
   return (
     <Card
-      className={stylex.props(styles.root).className}
+      xstyle={styles.root}
       key={showingRevision ? 'revision' : 'published'}
       tone={showingRevision ? 'caution' : undefined}
       radius={3}

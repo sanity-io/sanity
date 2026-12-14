@@ -1,10 +1,7 @@
-import {BoundaryElementProvider, Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
 import {ScrollContainer} from '../../../../../core/components/scroll/scrollContainer'
@@ -16,6 +13,7 @@ import {
   isUnpublishDocumentEvent,
   isUnscheduleDocumentVersionEvent,
 } from '../../../../../core/store/events/types'
+import {BoundaryElementProvider, Card, Flex, useToast} from '../../../../../kit'
 import {EventsTimeline} from '../../timeline/events/EventsTimeline'
 import {TimelineError} from '../../timeline/TimelineError'
 import {useDocumentPane} from '../../useDocumentPane'

@@ -1,11 +1,9 @@
 import {type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {Suspense, use, useCallback, useMemo} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {map} from 'rxjs'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../core/components/commandList/types'
@@ -14,6 +12,7 @@ import {useSchema} from '../../../../../core/hooks/useSchema'
 import {useDocumentPreviewStore} from '../../../../../core/store/datastores'
 import {useWorkspace} from '../../../../../core/studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../core/studioClient'
+import {Box, Card, Flex, Text} from '../../../../../kit'
 import {CrossDatasetIncomingReferenceDocumentPreview} from '../../../../components/incomingReferencesDecoration/CrossDatasetIncomingReference/CrossDatasetIncomingReferenceDocumentPreview'
 import {
   type CrossDatasetIncomingReferenceDocument,

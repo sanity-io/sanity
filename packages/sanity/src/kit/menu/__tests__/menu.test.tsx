@@ -104,6 +104,11 @@ describe('MenuButton', () => {
     render(<MenuButton button={<button type="button">Actions</button>} id="actions" ref={ref} />)
     expect(ref.current).toBe(screen.getByRole('button', {name: 'Actions'}))
   })
+
+  it('sets the id on the button, as v4 did', () => {
+    render(<MenuButton button={<button type="button">Actions</button>} id="actions" />)
+    expect(screen.getByRole('button', {name: 'Actions'})).toHaveAttribute('id', 'actions')
+  })
 })
 
 describe('MenuItem', () => {

@@ -1,13 +1,7 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Skeleton,
-} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {useCallback, useEffect, useLayoutEffect, useState} from 'react'
 import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
 import {UserAvatar, AvatarSkeleton} from '../../../../core/components/userAvatar/UserAvatar'
 import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../../core/field/diff/components/constants'
@@ -16,6 +10,7 @@ import {useSyncState} from '../../../../core/hooks/useSyncState'
 import {getTargetScopeId} from '../../../../core/hooks/useTargetDocumentState'
 import {isPublishedPerspective} from '../../../../core/releases/util/util'
 import {useEvents} from '../../../../core/store/events/EventsProvider'
+import {Box, Button, Flex, Skeleton, Text} from '../../../../kit'
 import {HISTORY_INSPECTOR_NAME} from '../constants'
 import {useDocumentPane} from '../useDocumentPane'
 import {useDocumentPaneInfo} from '../useDocumentPaneInfo'

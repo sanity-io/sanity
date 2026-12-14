@@ -1,7 +1,7 @@
 import {type SchemaValidationProblemGroup} from '@sanity/types'
-import {Card} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../../kit'
 import {SchemaProblemGroups} from '../SchemaProblemGroups'
 
 const PROBLEM_GROUPS: SchemaValidationProblemGroup[] = [
