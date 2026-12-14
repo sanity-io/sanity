@@ -1,10 +1,9 @@
 import {purple, yellow} from '@sanity/color'
 import {BoltIcon} from '@sanity/icons/Bolt'
-import {Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type RefAttributes} from 'react'
-import {Icon} from 'ui5'
 
+import {Card, Icon} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 

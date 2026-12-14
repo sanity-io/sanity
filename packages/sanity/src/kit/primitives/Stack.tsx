@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 import {type ElementType} from 'react'
 
 import {flexStyles, splitFlexProps, type FlexOwnProps} from './Flex'
-import {type GapProps, type LayoutProps} from './layout'
+import {baseStyles, type GapProps, type LayoutProps} from './layout'
 import {layoutElement} from './layoutElement'
 import {type KitOwnProps, type KitProps} from './types'
 
@@ -35,7 +35,12 @@ export type VStackProps<E extends ElementType = 'div'> = KitProps<
  */
 export function VStack<E extends ElementType = 'div'>(props: VStackProps<E>) {
   const {flexStyles: parent, rest} = splitFlexProps(props)
-  return layoutElement('VStack', 'div', [flexStyles.flex, flexStyles.column, ...parent], rest)
+  return layoutElement(
+    'VStack',
+    'div',
+    [baseStyles.minSize, flexStyles.flex, flexStyles.column, ...parent],
+    rest,
+  )
 }
 
 export type HStackProps<E extends ElementType = 'div'> = VStackProps<E>
@@ -49,7 +54,7 @@ export function HStack<E extends ElementType = 'div'>(props: HStackProps<E>) {
   return layoutElement(
     'HStack',
     'div',
-    [flexStyles.flex, hStack.inline, flexStyles.wrapCenter, ...parent],
+    [baseStyles.minSize, flexStyles.flex, hStack.inline, flexStyles.wrapCenter, ...parent],
     rest,
   )
 }

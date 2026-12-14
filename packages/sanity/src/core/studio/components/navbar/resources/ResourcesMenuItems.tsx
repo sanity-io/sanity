@@ -3,13 +3,20 @@
 // 'ui-components/menuItem/MenuItem.tsx' since we want both a subtitle and a top right aligned version badge.
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Badge, Card, type CardTone} from '@sanity/ui'
-import {MenuDivider, MenuItem as UIMenuItem} from '@sanity/ui/menu'
 import {Fragment, Suspense, use, useCallback} from 'react'
 import {type ObservablePromise} from 'react-rx'
 import {type SemVer} from 'semver'
-import {Text, Flex, Icon} from 'ui5'
 
+import {
+  Badge,
+  Card,
+  Flex,
+  Icon,
+  MenuDivider,
+  MenuItem as UIMenuItem,
+  Text,
+  type CardTone,
+} from '../../../../../kit'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'

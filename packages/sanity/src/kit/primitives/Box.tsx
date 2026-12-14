@@ -1,6 +1,6 @@
 import {type ElementType} from 'react'
 
-import {type LayoutProps} from './layout'
+import {baseStyles, type LayoutProps} from './layout'
 import {layoutElement} from './layoutElement'
 import {type KitOwnProps, type KitProps} from './types'
 
@@ -13,5 +13,5 @@ export type BoxProps<E extends ElementType = 'div'> = KitProps<BoxOwnProps, E>
  * and shadow, each of them taking an array for several breakpoints.
  */
 export function Box<E extends ElementType = 'div'>(props: BoxProps<E>) {
-  return layoutElement('Box', 'div', [], props)
+  return layoutElement('Box', 'div', [baseStyles.minSize], props)
 }

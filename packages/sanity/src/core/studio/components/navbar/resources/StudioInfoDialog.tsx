@@ -4,12 +4,22 @@ import {LaunchIcon} from '@sanity/icons/Launch'
 import {RefreshIcon} from '@sanity/icons/Refresh'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {SanityMonogram} from '@sanity/logos'
-import {Badge, Card, Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useId} from 'react'
 import semver, {type SemVer} from 'semver'
-import {styled} from 'styled-components'
-import {Spinner, Text, Flex, Grid, VStack, Icon, Link} from 'ui5'
 
+import {
+  Badge,
+  Card,
+  Flex,
+  Grid,
+  Icon,
+  Inline,
+  Link,
+  Spinner,
+  Text,
+  VStack,
+} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
@@ -26,13 +36,20 @@ interface StudioInfoDialogProps {
   onClose: () => void
 }
 
-const MonogramContainer = styled(Card).attrs({
-  overflow: 'hidden',
-  radius: 4,
-})`
-  height: ${75}px;
-  width: ${75}px;
-`
+const MONOGRAM_SIZE = 75 // width and height, px
+
+const styles = stylex.create({
+  monogram: {
+    height: MONOGRAM_SIZE,
+    width: MONOGRAM_SIZE,
+  },
+  truncateBadge: {
+    display: 'block',
+    overflow: 'clip',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+  },
+})
 
 function getVersionType(ver: SemVer): 'development' | 'prerelease' | 'default' {
   if (ver.prerelease.length === 0) {
@@ -43,17 +60,6 @@ function getVersionType(ver: SemVer): 'development' | 'prerelease' | 'default' {
   }
   return 'prerelease'
 }
-
-const TruncateBadge = styled(Badge)`
-  display: block;
-
-  span {
-    display: block;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: clip;
-  }
-`
 
 const HEX_ONLY = /^[0-9a-fA-F]+$/i
 function resolveGithubURLFromVersion(ver: SemVer) {
@@ -211,9 +217,9 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
 
       <Flex gap={3} paddingY={3} flexDirection="column">
         <Flex alignItems="center" justifyContent="center" paddingY={4}>
-          <MonogramContainer>
+          <Card overflow="hidden" radius={4} xstyle={styles.monogram}>
             <SanityMonogram height={75} width={75} />
-          </MonogramContainer>
+          </Card>
         </Flex>
         <Grid gridTemplateColumns="repeat(2, minmax(0, 1fr))" gap={2}>
           <Flex justifyContent="flex-end" alignItems="center">
@@ -243,9 +249,9 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
             }
           >
             <Flex gap={2} alignItems="center" paddingRight={2}>
-              <TruncateBadge tone={versionBadgeTone}>
+              <Badge tone={versionBadgeTone} xstyle={styles.truncateBadge}>
                 {currentVersion ? ensureVersionPrefix(currentVersion.version) : 'unknown'}
-              </TruncateBadge>
+              </Badge>
               {githubUrl && (
                 <Button
                   as="a"

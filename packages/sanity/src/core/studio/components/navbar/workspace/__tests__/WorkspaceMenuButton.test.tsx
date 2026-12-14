@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode, Suspense, use} from 'react'
@@ -7,6 +5,7 @@ import {type ObservablePromise} from 'react-rx'
 import {defer, NEVER, type Observable, ReplaySubject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider, KitRoot} from '../../../../../../kit'
 import {type WorkspaceSummary} from '../../../../../config/types'
 import {WorkspaceMenuButton} from '../WorkspaceMenuButton'
 
@@ -98,11 +97,10 @@ vi.mock('../../../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
   useActiveWorkspace: () => ({activeWorkspace: workspaceA, setActiveWorkspace}),
 }))
 
-const theme = buildTheme()
 const wrapper = ({children}: {children: ReactNode}) => (
-  <ThemeProvider theme={theme}>
+  <KitRoot>
     <LayerProvider>{children}</LayerProvider>
-  </ThemeProvider>
+  </KitRoot>
 )
 
 describe('WorkspaceMenuButton', () => {

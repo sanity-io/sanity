@@ -1,11 +1,9 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
-import {rem} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
-import {styled} from 'styled-components'
-import {Container, Box, Flex, VStack} from 'ui5'
 
+import {Box, Container, Flex, VStack} from '../../../../../../kit'
 import {Button} from '../../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useActiveWorkspace} from '../../../../activeWorkspaceMatcher/useActiveWorkspace'
@@ -15,14 +13,12 @@ import {WorkspacePreview} from '../WorkspacePreview'
 import {Layout} from './Layout'
 import {WorkspaceAuthCard} from './WorkspaceAuthCard'
 
-const StyledContainer = styled(Container)((props) => {
-  const theme = getTheme_v2(props.theme)
-  const {container} = theme
-  return {
-    width: 'auto',
-    minWidth: rem(container[0]),
+const styles = stylex.create({
+  container: {
     minHeight: 0,
-  }
+    minWidth: '20rem',
+    width: 'auto',
+  },
 })
 
 export function WorkspaceAuth() {
@@ -57,7 +53,7 @@ export function WorkspaceAuth() {
 
   if (LoginComponent && selectedWorkspace && !showChooser) {
     return (
-      <StyledContainer size={0}>
+      <Container size={0} xstyle={styles.container}>
         <VStack gap={2}>
           {canChooseAnotherWorkspace && (
             <Flex>
@@ -100,12 +96,12 @@ export function WorkspaceAuth() {
             </Flex>
           </Layout>
         </VStack>
-      </StyledContainer>
+      </Container>
     )
   }
 
   return (
-    <StyledContainer size={1}>
+    <Container size={1} xstyle={styles.container}>
       <Layout
         header={t('workspaces.choose-your-workspace-label')}
         footer={
@@ -133,6 +129,6 @@ export function WorkspaceAuth() {
           ))}
         </Flex>
       </Layout>
-    </StyledContainer>
+    </Container>
   )
 }

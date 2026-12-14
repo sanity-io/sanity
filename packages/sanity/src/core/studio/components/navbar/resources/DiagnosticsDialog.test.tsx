@@ -1,10 +1,9 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type ReactNode, StrictMode} from 'react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitRoot} from '../../../../../kit'
 import {DiagnosticsDialog} from './DiagnosticsDialog'
 
 const mocks = vi.hoisted(() => ({
@@ -91,9 +90,9 @@ describe('DiagnosticsDialog', () => {
     const userInteraction = userEvent.setup()
 
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsDialog onClose={vi.fn()} />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     await userInteraction.click(await screen.findByRole('button', {name: 'Download schema'}))
@@ -115,9 +114,9 @@ describe('DiagnosticsDialog', () => {
     const userInteraction = userEvent.setup()
 
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsDialog onClose={vi.fn()} />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     await userInteraction.click(await screen.findByRole('button', {name: 'Download schema'}))
@@ -134,9 +133,9 @@ describe('DiagnosticsDialog', () => {
   it('starts one diagnostics pass when mounted in Strict Mode', async () => {
     render(
       <StrictMode>
-        <ThemeProvider theme={buildTheme()}>
+        <KitRoot>
           <DiagnosticsDialog onClose={vi.fn()} />
-        </ThemeProvider>
+        </KitRoot>
       </StrictMode>,
     )
 

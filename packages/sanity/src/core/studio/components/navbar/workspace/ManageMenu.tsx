@@ -1,10 +1,9 @@
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {CogIcon} from '@sanity/icons/Cog'
-import {TextSkeleton} from '@sanity/ui'
 import {Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
-import {Text, Flex} from 'ui5'
 
+import {Flex, Text, TextSkeleton} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'

@@ -1,9 +1,8 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen, within} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
+import {KitRoot} from '../../../../../kit'
 import {type StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
 import {DiagnosticsReport} from './DiagnosticsReport'
 
@@ -176,9 +175,9 @@ const diagnostics: StudioDiagnostics = {
 
 function renderNetworkSection(report: StudioDiagnostics) {
   render(
-    <ThemeProvider theme={buildTheme()}>
+    <KitRoot>
       <DiagnosticsReport diagnostics={report} onRunAgain={vi.fn()} />
-    </ThemeProvider>,
+    </KitRoot>,
   )
 }
 
@@ -228,9 +227,9 @@ describe('DiagnosticsReport', () => {
     const userInteraction = userEvent.setup()
 
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport diagnostics={diagnostics} onRunAgain={onRunAgain} />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     expect(screen.getByText('Studio')).toBeInTheDocument()
@@ -340,7 +339,7 @@ describe('DiagnosticsReport', () => {
 
   it('flags multiple styled-components runtimes and lists each style node', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport
           diagnostics={{
             ...diagnostics,
@@ -353,7 +352,7 @@ describe('DiagnosticsReport', () => {
           }}
           onRunAgain={vi.fn()}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     const styledComponents = within(screen.getByTestId('diagnostics-styled-components'))
@@ -370,7 +369,7 @@ describe('DiagnosticsReport', () => {
 
   it('omits invalid styled-components CSS sizes', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport
           diagnostics={{
             ...diagnostics,
@@ -378,7 +377,7 @@ describe('DiagnosticsReport', () => {
           }}
           onRunAgain={vi.fn()}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     const styledComponents = within(screen.getByTestId('diagnostics-styled-components'))
@@ -389,12 +388,12 @@ describe('DiagnosticsReport', () => {
 
   it('omits the styled-components card when no sheet is on the page', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport
           diagnostics={{...diagnostics, styles: {styledComponents: []}}}
           onRunAgain={vi.fn()}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     expect(screen.queryByTestId('diagnostics-styled-components')).not.toBeInTheDocument()
@@ -403,7 +402,7 @@ describe('DiagnosticsReport', () => {
 
   it('omits the styled-components card and shows unknown flags for reports from older studios', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport
           diagnostics={{
             ...diagnostics,
@@ -412,7 +411,7 @@ describe('DiagnosticsReport', () => {
           }}
           onRunAgain={vi.fn()}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     const studio = within(screen.getByTestId('diagnostics-studio'))
@@ -422,7 +421,7 @@ describe('DiagnosticsReport', () => {
 
   it('hides connection setup timings when the browser reports zero', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport
           diagnostics={{
             ...diagnostics,
@@ -441,7 +440,7 @@ describe('DiagnosticsReport', () => {
           }}
           onRunAgain={vi.fn()}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     const network = within(screen.getByTestId('diagnostics-network'))
@@ -456,7 +455,7 @@ describe('DiagnosticsReport', () => {
 
   it('hides the connection estimate when it is unknown', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport
           diagnostics={{
             ...diagnostics,
@@ -464,7 +463,7 @@ describe('DiagnosticsReport', () => {
           }}
           onRunAgain={vi.fn()}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     const browser = within(screen.getByTestId('diagnostics-browser'))
@@ -473,7 +472,7 @@ describe('DiagnosticsReport', () => {
 
   it('shows an unknown GeoIP country when it could not be resolved', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport
           diagnostics={{
             ...diagnostics,
@@ -481,7 +480,7 @@ describe('DiagnosticsReport', () => {
           }}
           onRunAgain={vi.fn()}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     const network = within(screen.getByTestId('diagnostics-network'))
@@ -491,9 +490,9 @@ describe('DiagnosticsReport', () => {
 
   it('omits the schema download action without a handler', () => {
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport diagnostics={diagnostics} onRunAgain={vi.fn()} />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     expect(screen.queryByRole('button', {name: 'Download schema'})).not.toBeInTheDocument()
@@ -504,13 +503,13 @@ describe('DiagnosticsReport', () => {
     const userInteraction = userEvent.setup()
 
     render(
-      <ThemeProvider theme={buildTheme()}>
+      <KitRoot>
         <DiagnosticsReport
           diagnostics={diagnostics}
           onDownloadSchema={onDownloadSchema}
           onRunAgain={vi.fn()}
         />
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     const schema = within(screen.getByTestId('diagnostics-schema'))

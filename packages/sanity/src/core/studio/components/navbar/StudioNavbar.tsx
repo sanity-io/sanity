@@ -1,19 +1,19 @@
 import {MenuIcon} from '@sanity/icons/Menu'
+import {useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
+import {NavbarContext} from 'sanity/_singletons'
+import {type RouterState, useRouterState} from 'sanity/router'
+
 import {
   BoundaryElementProvider,
+  Box,
   Card,
+  Flex,
+  Grid,
   Layer,
   LayerProvider,
   PortalProvider,
   useMediaIndex,
-} from '@sanity/ui'
-import * as stylex from '@stylexjs/stylex'
-import {useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
-import {NavbarContext} from 'sanity/_singletons'
-import {type RouterState, useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Grid, Flex, Box} from 'ui5'
-
+} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {CapabilityGate} from '../../../components/CapabilityGate'
@@ -44,20 +44,6 @@ import {UserMenu} from './userMenu/UserMenu'
 import {WorkspaceMenuButton} from './workspace/WorkspaceMenuButton'
 
 const EMPTY_ARRAY: [] = []
-
-const RootLayer = styled(Layer)`
-  min-height: auto;
-  position: relative;
-
-  &[data-search-open='true'] {
-    top: 0;
-    position: sticky;
-  }
-`
-
-const RootCard = styled(Card)`
-  line-height: 0;
-`
 
 /**
  * @hidden
@@ -187,9 +173,13 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
 
   return (
     <FreeTrialProvider>
-      <RootLayer zOffset={100} data-search-open={searchFullscreenOpen}>
-        <RootCard
-          className={stylex.props(navbarStyles.navbar).className}
+      <Layer
+        zOffset={100}
+        data-search-open={searchFullscreenOpen}
+        xstyle={[navbarStyles.layer, searchFullscreenOpen && navbarStyles.layerSearchOpen]}
+      >
+        <Card
+          xstyle={[navbarStyles.navbar, navbarStyles.card]}
           tone={variantsEnabled ? 'default' : getReleaseTone(selectedPerspective)}
           data-testid="studio-navbar"
           data-ui="Navbar"
@@ -197,7 +187,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
           shadow={1}
           sizing="border"
         >
-          <Grid className={stylex.props(navbarStyles.navGrid).className} gap={1}>
+          <Grid gap={1} xstyle={navbarStyles.navGrid}>
             {/** Left flex */}
             <TooltipDelayGroupProvider>
               <Flex alignItems="center" gap={2} justifyContent="flex-start">
@@ -232,11 +222,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
             </TooltipDelayGroupProvider>
 
             {/** Center flex */}
-            <Flex
-              alignItems="center"
-              className={stylex.props(navbarStyles.navTools).className}
-              justifyContent="center"
-            >
+            <Flex alignItems="center" justifyContent="center" xstyle={navbarStyles.navTools}>
               {shouldRender.tools && (
                 // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
                 <ToolMenu
@@ -301,7 +287,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
               </Flex>
             </TooltipDelayGroupProvider>
           </Grid>
-        </RootCard>
+        </Card>
 
         {!shouldRender.tools && (
           <NavDrawer
@@ -313,7 +299,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
             tools={tools}
           />
         )}
-      </RootLayer>
+      </Layer>
     </FreeTrialProvider>
   )
 }

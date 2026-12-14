@@ -1,10 +1,22 @@
 import {DownloadIcon} from '@sanity/icons/Download'
-import {Badge, type BadgeTone, Box, Card, Switch} from '@sanity/ui'
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
 import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useState} from 'react'
-import {Heading, Text, Flex, Grid, type GapProps, type TextProps, VStack} from 'ui5'
 
+import {
+  Badge,
+  Box,
+  Card,
+  Flex,
+  Grid,
+  Heading,
+  Switch,
+  Text,
+  type BadgeTone,
+  type GapProps,
+  type TextProps,
+  VStack,
+} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {LISTENER_WARNING_THRESHOLD} from '../../../../network/listenerCountWarning'
 import {type StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'

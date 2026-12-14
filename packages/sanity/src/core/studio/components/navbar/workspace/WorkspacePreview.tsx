@@ -1,9 +1,9 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {type ComponentType, isValidElement, type ReactNode, useMemo} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {cloneElement, type ComponentType, isValidElement, type ReactNode, useMemo} from 'react'
 import {isValidElementType} from 'react-is'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, Icon, type IconProps} from 'ui5'
 
+import {Box, Flex, Icon, Text, type IconProps} from '../../../../../kit'
 import {type WorkspaceLoginStatus} from './hooks/useWorkspaceLoginStatus'
 
 export const STATE_TITLES = {
@@ -14,22 +14,28 @@ export const STATE_TITLES = {
 }
 
 type PreviewIconSize = 'small' | 'large'
-interface MediaProps {
-  $size: PreviewIconSize
-}
 
-const Media = styled.div<MediaProps>`
-  width: ${(props) => (props.$size === 'small' ? '25px' : '41px')};
-  height: ${(props) => (props.$size === 'small' ? '25px' : '41px')};
-  border-radius: 0.25rem;
-  padding: 0;
+const styles = stylex.create({
+  media: {
+    borderRadius: '0.25rem',
+    padding: 0,
+  },
+  small: {
+    height: 25,
+    width: 25,
+  },
+  large: {
+    height: 41,
+    width: 41,
+  },
+  svg: {
+    borderRadius: 'inherit',
+    height: '100%',
+    width: '100%',
+  },
+})
 
-  svg {
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-  }
-`
+const svgClassName = stylex.props(styles.svg).className
 
 export const WorkspacePreviewIcon = ({
   icon,
@@ -40,15 +46,22 @@ export const WorkspacePreviewIcon = ({
 }) => {
   const iconComponent = useMemo(() => createIcon(icon), [icon])
 
-  return <Media $size={size}>{iconComponent}</Media>
+  return <div {...stylex.props(styles.media, styles[size])}>{iconComponent}</div>
 }
 
+// The icon is the workspace's own component or element, so an `svg` descendant selector can't
+// reach it: it gets the class that fills the box instead.
 const createIcon = (iconSource: ComponentType | ReactNode) => {
   if (isValidElementType(iconSource)) {
-    const Component = iconSource
-    return <Component />
+    const Component = iconSource as ComponentType<{className?: string}>
+    return <Component className={svgClassName} />
   }
-  if (isValidElement(iconSource)) return iconSource
+  if (isValidElement<{className?: string}>(iconSource)) {
+    if (typeof iconSource.type === 'string' && iconSource.type !== 'svg') return iconSource
+    return cloneElement(iconSource, {
+      className: [iconSource.props.className, svgClassName].filter(Boolean).join(' '),
+    })
+  }
   return undefined
 }
 

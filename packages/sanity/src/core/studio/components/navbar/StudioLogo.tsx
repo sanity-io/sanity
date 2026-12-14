@@ -1,5 +1,4 @@
-import {Text, Box} from 'ui5'
-
+import {Box, Text} from '../../../../kit'
 import {type LogoProps} from '../../../config/studio/types'
 
 /**

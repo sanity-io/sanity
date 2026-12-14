@@ -1,7 +1,13 @@
 import * as stylex from '@stylexjs/stylex'
 import {type ElementType} from 'react'
 
-import {type FlexAlign, type FlexJustify, type GapProps, type LayoutProps} from './layout'
+import {
+  baseStyles,
+  type FlexAlign,
+  type FlexJustify,
+  type GapProps,
+  type LayoutProps,
+} from './layout'
 import {channels} from './layout.styles'
 import {layoutElement} from './layoutElement'
 import {addChannel, type Responsive, type StyleXArg} from './responsive'
@@ -53,7 +59,7 @@ export function Grid<E extends ElementType = 'div'>(props: GridProps<E>) {
     justifyContent,
     ...rest
   } = props as GridOwnProps & Record<string, unknown>
-  const grid: StyleXArg[] = [styles.grid]
+  const grid: StyleXArg[] = [baseStyles.minSize, styles.grid]
   addChannel(grid, channels.gridTemplateColumns, gridTemplateColumns, asColumns)
   addChannel(grid, channels.gridTemplateRows, gridTemplateRows, asString)
   addChannel(grid, channels.gridAutoRows, gridAutoRows ?? autoRows, asTrack)
