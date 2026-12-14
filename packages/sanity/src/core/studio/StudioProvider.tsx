@@ -10,7 +10,6 @@ import {
   ActiveWorkspaceLocaleProvider,
   FallbackLocaleProvider,
 } from '../i18n/components/LocaleProvider'
-import {useTranslation} from '../i18n/hooks/useTranslation'
 import {UserColorManagerProvider} from '../user-color/provider'
 import {ActiveWorkspaceMatcher} from './activeWorkspaceMatcher/ActiveWorkspaceMatcher'
 import {AuthBoundary} from './AuthBoundary'
@@ -88,7 +87,7 @@ export function StudioProvider({
       <ColorSchemeProvider onSchemeChange={onSchemeChange} scheme={scheme}>
         <ToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
           <FallbackLocaleProvider>
-            <StudioKitToastProvider>
+            <KitToastProvider paddingY={7}>
               <StudioErrorBoundary>
                 <StudioRootErrorHandler>
                   <WorkspacesProvider
@@ -123,22 +122,12 @@ export function StudioProvider({
                   </WorkspacesProvider>
                 </StudioRootErrorHandler>
               </StudioErrorBoundary>
-            </StudioKitToastProvider>
+            </KitToastProvider>
           </FallbackLocaleProvider>
         </ToastProvider>
       </ColorSchemeProvider>
     </DeferredTelemetryProvider>
   )
-}
-
-/**
- * The kit's toasts, next to the `@sanity/ui` ones until every surface has moved to the kit. It
- * sits below the fallback locale provider, which is the nearest one that can translate the close
- * button's label.
- */
-function StudioKitToastProvider({children}: {children: ReactNode}) {
-  const {t} = useTranslation()
-  return <KitToastProvider closeLabel={t('common.toast.close-label')}>{children}</KitToastProvider>
 }
 
 /**

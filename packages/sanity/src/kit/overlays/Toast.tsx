@@ -13,6 +13,7 @@ import {
   // oxlint-disable-next-line eslint/no-restricted-imports -- the kit is imported relatively into the one `sanity` bundle, so its contexts cannot be duplicated
   createContext,
   type ReactNode,
+  Suspense,
   useCallback,
   use,
   useEffect,
@@ -20,9 +21,11 @@ import {
   useState,
 } from 'react'
 
+import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {stateStyles} from '../interactive/helpers'
 import {shared} from '../interactive/styles'
 import {layoutStyles} from '../primitives/layout'
+import {VisuallyHidden} from '../primitives/Link'
 import {sx} from '../sx'
 
 const styles = stylex.create({
@@ -195,10 +198,24 @@ export function ToastProvider(props: ToastProviderProps) {
             </div>
             <ToastClose {...sx(styles.close)} aria-label={closeLabel}>
               <CloseIcon />
+              {closeLabel === undefined ? (
+                <Suspense fallback={null}>
+                  <DefaultCloseLabel />
+                </Suspense>
+              ) : null}
             </ToastClose>
           </UiToast>
         )}
       </ToastRegion>
     </ToastContext>
   )
+}
+
+/**
+ * The close button's name when the provider sets none, translated where a toast renders, so the
+ * provider itself never waits for a locale bundle.
+ */
+function DefaultCloseLabel() {
+  const {t} = useTranslation()
+  return <VisuallyHidden>{t('common.toast.close-label')}</VisuallyHidden>
 }
