@@ -149,6 +149,7 @@ minimumReleaseAgeExclude:
   - 'oxlint-tsgolint'
   - 'react'
   - 'react-dom'
+  - 'react-hook-form'
   # Fresh major; exclude so 8.0.0 can install before the age gate
   - 'react-devtools-core@8.0.0'
   - 'react-is'
