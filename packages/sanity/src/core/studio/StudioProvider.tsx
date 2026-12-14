@@ -2,6 +2,7 @@ import {DeferredTelemetryProvider} from '@sanity/telemetry/react'
 import {ToastProvider} from '@sanity/ui/toast'
 import {lazy, type ReactNode, Suspense, useEffect, useMemo} from 'react'
 
+import {ToastProvider as KitToastProvider} from '../../kit/overlays/Toast'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {preloadWorkspaceResolver} from '../config/prepareConfig'
 import {errorReporter} from '../error/errorReporter'
@@ -85,42 +86,46 @@ export function StudioProvider({
       <ListenerStallTelemetry />
       <ColorSchemeProvider onSchemeChange={onSchemeChange} scheme={scheme}>
         <ToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
-          <FallbackLocaleProvider>
-            <StudioErrorBoundary>
-              <StudioRootErrorHandler>
-                <WorkspacesProvider
-                  config={config}
-                  basePath={basePath}
-                  LoadingComponent={LoadingBlock}
-                  primaryProjectId={primaryProjectId}
-                >
-                  <VisibleWorkspacesProvider>
-                    <ActiveWorkspaceMatcher
-                      unstable_history={history}
-                      NotFoundComponent={NotFoundScreen}
-                      LoadingComponent={LoadingBlock}
-                    >
-                      <ActiveWorkspaceLocaleProvider>
-                        <StudioThemeProvider>
-                          <UserColorManagerProvider>
-                            <ConfigErrorGate>
-                              <AuthBoundary
-                                LoadingComponent={LoadingBlock}
-                                AuthenticateComponent={AuthenticateScreen}
-                                NotAuthenticatedComponent={NotAuthenticatedScreen}
-                              >
-                                {_children}
-                              </AuthBoundary>
-                            </ConfigErrorGate>
-                          </UserColorManagerProvider>
-                        </StudioThemeProvider>
-                      </ActiveWorkspaceLocaleProvider>
-                    </ActiveWorkspaceMatcher>
-                  </VisibleWorkspacesProvider>
-                </WorkspacesProvider>
-              </StudioRootErrorHandler>
-            </StudioErrorBoundary>
-          </FallbackLocaleProvider>
+          {/* The kit's, for the surfaces already ported off `@sanity/ui`; both stay until the last
+              v4 `useToast` caller is ported */}
+          <KitToastProvider paddingY={7}>
+            <FallbackLocaleProvider>
+              <StudioErrorBoundary>
+                <StudioRootErrorHandler>
+                  <WorkspacesProvider
+                    config={config}
+                    basePath={basePath}
+                    LoadingComponent={LoadingBlock}
+                    primaryProjectId={primaryProjectId}
+                  >
+                    <VisibleWorkspacesProvider>
+                      <ActiveWorkspaceMatcher
+                        unstable_history={history}
+                        NotFoundComponent={NotFoundScreen}
+                        LoadingComponent={LoadingBlock}
+                      >
+                        <ActiveWorkspaceLocaleProvider>
+                          <StudioThemeProvider>
+                            <UserColorManagerProvider>
+                              <ConfigErrorGate>
+                                <AuthBoundary
+                                  LoadingComponent={LoadingBlock}
+                                  AuthenticateComponent={AuthenticateScreen}
+                                  NotAuthenticatedComponent={NotAuthenticatedScreen}
+                                >
+                                  {_children}
+                                </AuthBoundary>
+                              </ConfigErrorGate>
+                            </UserColorManagerProvider>
+                          </StudioThemeProvider>
+                        </ActiveWorkspaceLocaleProvider>
+                      </ActiveWorkspaceMatcher>
+                    </VisibleWorkspacesProvider>
+                  </WorkspacesProvider>
+                </StudioRootErrorHandler>
+              </StudioErrorBoundary>
+            </FallbackLocaleProvider>
+          </KitToastProvider>
         </ToastProvider>
       </ColorSchemeProvider>
     </DeferredTelemetryProvider>

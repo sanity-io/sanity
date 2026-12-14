@@ -26,6 +26,7 @@ import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {UserColorManagerProvider} from '../../src/core/user-color/provider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
+import {ToastProvider as KitToastProvider} from '../../src/kit/overlays/Toast'
 import {route} from '../../src/router/route'
 import {RouterProvider} from '../../src/router/RouterProvider'
 import {Pane} from '../../src/structure/components/pane/Pane'
@@ -149,46 +150,48 @@ const TestWrapperContents = (
     <RouterProvider router={router} state={{}} onNavigate={noop}>
       <ThemeProvider theme={studioThemeConfig}>
         <ToastProvider>
-          <LayerProvider>
-            <WorkspaceProvider workspace={mockWorkspace}>
-              {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
-              <ResourceProvider
-                projectId={mockWorkspace.projectId}
-                dataset={mockWorkspace.dataset}
-                requestTagPrefix="studio"
-                fallback={null}
-              >
-                <ResourceCacheProvider>
-                  <AssetLimitUpsellProvider>
-                    <CopyPasteProvider>
-                      <ColorSchemeProvider>
-                        <UserColorManagerProvider>
-                          <StyledChangeConnectorRoot
-                            isReviewChangesOpen={false}
-                            onOpenReviewChanges={noop}
-                            onSetFocus={noop}
-                          >
-                            <PerspectiveProvider
-                              selectedPerspectiveName={undefined}
-                              excludedPerspectives={EMPTY_ARRAY}
+          <KitToastProvider>
+            <LayerProvider>
+              <WorkspaceProvider workspace={mockWorkspace}>
+                {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
+                <ResourceProvider
+                  projectId={mockWorkspace.projectId}
+                  dataset={mockWorkspace.dataset}
+                  requestTagPrefix="studio"
+                  fallback={null}
+                >
+                  <ResourceCacheProvider>
+                    <AssetLimitUpsellProvider>
+                      <CopyPasteProvider>
+                        <ColorSchemeProvider>
+                          <UserColorManagerProvider>
+                            <StyledChangeConnectorRoot
+                              isReviewChangesOpen={false}
+                              onOpenReviewChanges={noop}
+                              onSetFocus={noop}
                             >
-                              <PaneLayout height="fill">
-                                <Pane id="test-pane">
-                                  <PaneContent>
-                                    <Card padding={3}>{children}</Card>
-                                  </PaneContent>
-                                </Pane>
-                              </PaneLayout>
-                            </PerspectiveProvider>
-                          </StyledChangeConnectorRoot>
-                        </UserColorManagerProvider>
-                      </ColorSchemeProvider>
-                    </CopyPasteProvider>
-                  </AssetLimitUpsellProvider>
-                </ResourceCacheProvider>
-              </ResourceProvider>
-            </WorkspaceProvider>
-          </LayerProvider>
+                              <PerspectiveProvider
+                                selectedPerspectiveName={undefined}
+                                excludedPerspectives={EMPTY_ARRAY}
+                              >
+                                <PaneLayout height="fill">
+                                  <Pane id="test-pane">
+                                    <PaneContent>
+                                      <Card padding={3}>{children}</Card>
+                                    </PaneContent>
+                                  </Pane>
+                                </PaneLayout>
+                              </PerspectiveProvider>
+                            </StyledChangeConnectorRoot>
+                          </UserColorManagerProvider>
+                        </ColorSchemeProvider>
+                      </CopyPasteProvider>
+                    </AssetLimitUpsellProvider>
+                  </ResourceCacheProvider>
+                </ResourceProvider>
+              </WorkspaceProvider>
+            </LayerProvider>
+          </KitToastProvider>
         </ToastProvider>
       </ThemeProvider>
     </RouterProvider>

@@ -17,6 +17,8 @@ import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
 import {type Decorator, type Preview} from '@storybook/react-vite'
 
+import {ToastProvider as KitToastProvider} from '../../../packages/sanity/src/kit/overlays/Toast'
+
 const studioTheme: RootTheme = buildTheme()
 
 /**
@@ -29,11 +31,13 @@ const studioTheme: RootTheme = buildTheme()
 const withStudioTheme: Decorator = (Story) => (
   <ThemeProvider theme={studioTheme}>
     <ToastProvider>
-      <LayerProvider>
-        <Card style={{minHeight: '100vh'}} tone="default">
-          <Story />
-        </Card>
-      </LayerProvider>
+      <KitToastProvider>
+        <LayerProvider>
+          <Card style={{minHeight: '100vh'}} tone="default">
+            <Story />
+          </Card>
+        </LayerProvider>
+      </KitToastProvider>
     </ToastProvider>
   </ThemeProvider>
 )

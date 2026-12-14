@@ -23,6 +23,7 @@ import {ActiveWorkspaceMatcherProvider} from '../../src/core/studio/activeWorksp
 import {CopyPasteProvider} from '../../src/core/studio/copyPaste/CopyPasteProvider'
 import {type UpsellData, type UpsellDataResult} from '../../src/core/studio/upsell/types'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
+import {ToastProvider as KitToastProvider} from '../../src/kit/overlays/Toast'
 import {route} from '../../src/router/route'
 import {RouterProvider} from '../../src/router/RouterProvider'
 import {type Panes} from '../../src/structure/structureResolvers/useResolvedPanes'
@@ -131,29 +132,31 @@ export async function createTestProvider({
         >
           <ResourceCacheProvider>
             <ToastProvider>
-              <LayerProvider>
-                <WorkspaceProvider workspace={workspace}>
-                  <ActiveWorkspaceMatcherProvider
-                    activeWorkspace={activeWorkspace}
-                    setActiveWorkspace={noop}
-                    history={history}
-                  >
-                    <ResolvedPanesProvider value={resolvedPanes}>
-                      <CopyPasteProvider>
-                        <ResourceCacheProvider>
-                          <AddonDatasetContext.Provider value={addonDatasetContextValue}>
-                            <PerspectiveContext.Provider value={perspectiveContextValueMock}>
-                              <DocumentLimitUpsellProvider>
-                                <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
-                              </DocumentLimitUpsellProvider>
-                            </PerspectiveContext.Provider>
-                          </AddonDatasetContext.Provider>
-                        </ResourceCacheProvider>
-                      </CopyPasteProvider>
-                    </ResolvedPanesProvider>
-                  </ActiveWorkspaceMatcherProvider>
-                </WorkspaceProvider>
-              </LayerProvider>
+              <KitToastProvider>
+                <LayerProvider>
+                  <WorkspaceProvider workspace={workspace}>
+                    <ActiveWorkspaceMatcherProvider
+                      activeWorkspace={activeWorkspace}
+                      setActiveWorkspace={noop}
+                      history={history}
+                    >
+                      <ResolvedPanesProvider value={resolvedPanes}>
+                        <CopyPasteProvider>
+                          <ResourceCacheProvider>
+                            <AddonDatasetContext.Provider value={addonDatasetContextValue}>
+                              <PerspectiveContext.Provider value={perspectiveContextValueMock}>
+                                <DocumentLimitUpsellProvider>
+                                  <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
+                                </DocumentLimitUpsellProvider>
+                              </PerspectiveContext.Provider>
+                            </AddonDatasetContext.Provider>
+                          </ResourceCacheProvider>
+                        </CopyPasteProvider>
+                      </ResolvedPanesProvider>
+                    </ActiveWorkspaceMatcherProvider>
+                  </WorkspaceProvider>
+                </LayerProvider>
+              </KitToastProvider>
             </ToastProvider>
           </ResourceCacheProvider>
         </LocaleProviderBase>
