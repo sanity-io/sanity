@@ -34,6 +34,12 @@ StyleX, while the studio looks and behaves the same. Read `.agents/skills/astryx
 7. Tests: build first if the test needs built packages, then
    `pnpm vitest run --project=sanity <path>`. Update tests that asserted on `@sanity/ui` internals
    to assert on behaviour, roles and `data-testid`.
+8. **Shared datasets** (`test` on ppsg7ml5, the staging e2e project): give every document you seed
+   an id prefix unique to you (your branch suffix, e.g. `drafts.ui-eval-astryx-b12-<name>`), record
+   the ids in your report, and clean up by deleting only those exact ids. Never delete by type,
+   query or time window: other workers share these datasets.
+9. **e2e toast assertions:** a page-wide toast-text locator chains `.filter({visible: true})`,
+   because live regions copy toast text (Astryx's included). Never `.first()` or a weaker matcher.
 
 ## Styling: StyleX
 
