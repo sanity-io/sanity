@@ -52,6 +52,11 @@ export type AvatarStatus = 'online' | 'editing' | 'inactive'
 const ASTRYX_SIZES = {0: 20, 1: 24, 2: 32, 3: 48} as const
 
 const styles = stylex.create({
+  // Block-level, as v4's avatar was: an inline one sits on the text baseline of the box around it,
+  // which grows that box by the descender and puts the avatar off its centre
+  root: {
+    display: 'flex',
+  },
   inactive: {
     opacity: 0.5,
   },
@@ -233,7 +238,7 @@ function StaticUserAvatar(
         status={status === 'editing' ? <AvatarStatusDot variant="success" /> : undefined}
         style={colorStyle}
         tooltip={false}
-        xstyle={status === 'inactive' ? styles.inactive : undefined}
+        xstyle={[styles.root, status === 'inactive' && styles.inactive]}
       />
     </Suspense>
   )
