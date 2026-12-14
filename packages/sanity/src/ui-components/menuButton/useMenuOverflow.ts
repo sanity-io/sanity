@@ -35,6 +35,8 @@ function updateScrollEdges(scroller: HTMLElement) {
  *   top / bottom edge, so the class fades that edge. Updated as it scrolls and as its contents
  *   change size (a filter). Only attributes are written, never sizes, so the observer does not
  *   feed back into itself.
+ * - Keeps the list where it is when the menu focuses the row under the pointer, so a scroll does
+ *   not end in a jump. Keyboard focus still scrolls its row into view.
  * - When the menu opens, scrolls the list to the top, then brings the selected row into view.
  *   A closed menu stays mounted, so without this it would reopen wherever it was left.
  */
@@ -49,12 +51,43 @@ export function useMenuOverflow<T extends HTMLElement = HTMLDivElement>(): {
     if (!element) return undefined
     elementRef.current = element
 
-    const update = () => updateScrollEdges(element)
+    let scrollTop = element.scrollTop
+    const update = () => {
+      scrollTop = element.scrollTop
+      updateScrollEdges(element)
+    }
     const resizeObserver = new ResizeObserver(update)
     resizeObserver.observe(element)
     for (const child of Array.from(element.children)) resizeObserver.observe(child)
     element.addEventListener('scroll', update, {passive: true})
     update()
+
+    // The menu focuses the row under the pointer, and the focus scrolls a row that is partly
+    // clipped, or under the scroll padding of pinned rows, fully into view. Rows move under a still
+    // pointer as the list scrolls, so the browser hovers a new row when a scroll stops and the list
+    // would jump. A row focused by hover keeps the list where it is; a key still scrolls to its row.
+    let hoveredRow: Element | null = null
+    const handleMouseOver = (event: MouseEvent) => {
+      hoveredRow =
+        event.target instanceof Element ? event.target.closest('[data-ui="MenuItem"]') : null
+    }
+    const forgetHoveredRow = () => {
+      hoveredRow = null
+    }
+    const handleFocusIn = (event: FocusEvent) => {
+      if (!hoveredRow || event.target !== hoveredRow) return
+      // `scrollTop` is where the list was before this focus: browsers scroll after `focusin`, or
+      // before it without a scroll event yet
+      const keep = scrollTop
+      queueMicrotask(() => {
+        if (element.scrollTop !== keep) element.scrollTop = keep
+      })
+    }
+    const ownerDocument = element.ownerDocument
+    element.addEventListener('mouseover', handleMouseOver)
+    element.addEventListener('mouseleave', forgetHoveredRow)
+    element.addEventListener('focusin', handleFocusIn)
+    ownerDocument.addEventListener('keydown', forgetHoveredRow, true)
 
     return () => {
       if (frameRef.current !== undefined) cancelAnimationFrame(frameRef.current)
@@ -62,6 +95,10 @@ export function useMenuOverflow<T extends HTMLElement = HTMLDivElement>(): {
       elementRef.current = null
       resizeObserver.disconnect()
       element.removeEventListener('scroll', update)
+      element.removeEventListener('mouseover', handleMouseOver)
+      element.removeEventListener('mouseleave', forgetHoveredRow)
+      element.removeEventListener('focusin', handleFocusIn)
+      ownerDocument.removeEventListener('keydown', forgetHoveredRow, true)
       element.removeAttribute(SCROLL_UP_ATTRIBUTE)
       element.removeAttribute(SCROLL_DOWN_ATTRIBUTE)
     }
