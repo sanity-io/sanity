@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../../kit'
 import {createMockDocument} from '../../../../__fixtures__/documentInRelease.fixture'
 import {FILTER_TAB_CONFIGS} from '../../releaseDocumentActions'
 import {type DocumentInRelease} from '../../types'

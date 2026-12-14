@@ -1,7 +1,8 @@
-import {type BadgeTone} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {type ComponentProps, type PointerEvent, type ReactNode, useRef, useState} from 'react'
+
+import {type BadgeTone} from '../../../kit'
 
 // Keyed by `BadgeTone`; colours are read through the `--card-badge-*` variables the nearest Card
 // publishes, so they follow tone and scheme.

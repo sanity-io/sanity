@@ -1,9 +1,8 @@
-import {
-  type Button, // oxlint-disable-line no-restricted-imports
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 
-import {ChipButton, ChipButtonContainer} from './documentHeader/styles'
+import {Button} from '../../../kit'
+import {chipStyles} from './documentHeader/styles'
 
 /**
  * @internal
@@ -11,16 +10,17 @@ import {ChipButton, ChipButtonContainer} from './documentHeader/styles'
 export function Chip(props: ComponentProps<typeof Button>) {
   const {ref, ...rest} = props
   return (
-    <ChipButtonContainer>
-      <ChipButton
+    <span {...stylex.props(chipStyles.container)}>
+      <Button
         ref={ref}
         paddingY={2}
         paddingLeft={2}
         paddingRight={3}
         gap={2}
         radius="full"
+        xstyle={chipStyles.button}
         {...rest}
       />
-    </ChipButtonContainer>
+    </span>
   )
 }

@@ -1,11 +1,9 @@
 import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {AddIcon} from '@sanity/icons/Add'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type CSSProperties, useCallback, useEffect, useMemo, useState} from 'react'
-import {Text, Container, Flex, VStack} from 'ui5'
 
+import {Card, Container, Flex, Text, VStack, useToast} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {getDocumentVersionType} from '../../../config/document/useConfiguredDocumentActionIds'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

@@ -1,9 +1,8 @@
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card, type CardTone} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Card, type CardTone, Flex, Icon, Text} from '../../../../kit'
 import {ProgressIcon} from '../../../../ui-components/progressIcon/ProgressIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

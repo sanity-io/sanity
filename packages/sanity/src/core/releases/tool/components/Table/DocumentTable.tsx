@@ -1,5 +1,4 @@
 import {SearchIcon} from '@sanity/icons/Search'
-import {Badge, Card, Checkbox, TextInput, useMediaIndex} from '@sanity/ui'
 import {
   type CSSProperties,
   type MouseEvent,
@@ -10,8 +9,17 @@ import {
   useState,
 } from 'react'
 import {DocumentTableSelectionContext} from 'sanity/_singletons'
-import {Container, Box, Flex} from 'ui5'
 
+import {
+  Badge,
+  Box,
+  Card,
+  Checkbox,
+  Container,
+  Flex,
+  TextInput,
+  useMediaIndex,
+} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Table} from './Table'
 import {type TableSort} from './TableProvider'
@@ -75,7 +83,7 @@ function SelectHeader({headerProps}: HeaderProps) {
   )
 }
 
-function stopPropagation(event: MouseEvent<HTMLInputElement>) {
+function stopPropagation(event: MouseEvent<HTMLElement>) {
   event.stopPropagation()
 }
 

@@ -1,7 +1,6 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Skeleton, useTheme_v2} from '@sanity/ui'
-import {Flex, Icon, VStack} from 'ui5'
 
+import {Flex, Icon, Skeleton, VStack, useTheme_v2} from '../../../../../kit'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {AvatarSkeleton, UserAvatar} from '../../../../components/userAvatar/UserAvatar'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

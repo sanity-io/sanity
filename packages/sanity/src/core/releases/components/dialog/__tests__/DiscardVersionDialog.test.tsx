@@ -12,7 +12,7 @@ import {DiscardVersionDialog} from '../DiscardVersionDialog'
 
 const {previewSpy, toastPush} = vi.hoisted(() => ({previewSpy: vi.fn(), toastPush: vi.fn()}))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
+vi.mock('../../../../../kit/overlays/Toast', async (importOriginal) => ({
   ...(await importOriginal()),
   useToast: vi.fn(() => ({push: toastPush})),
 }))

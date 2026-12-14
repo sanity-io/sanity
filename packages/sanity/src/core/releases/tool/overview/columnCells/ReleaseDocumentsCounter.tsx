@@ -1,4 +1,4 @@
-import {Text} from 'ui5'
+import {Text} from '../../../../../kit'
 
 type Props = {
   documentCount: number | undefined

@@ -1,8 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {LockIcon} from '@sanity/icons/Lock'
 import {memo} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {Flex, Text} from '../../../../../kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useFormatRelativeLocalePublishDate} from '../../../hooks/useFormatRelativeLocalePublishDate'
 import {isReleaseScheduledOrScheduling} from '../../../util/util'

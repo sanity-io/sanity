@@ -1,14 +1,11 @@
 import {type ReleaseDocument, type SingleActionResult} from '@sanity/client'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useClickOutsideEvent} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {useToast} from '@sanity/ui/toast'
 import {type SetStateAction, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {RouterContext} from 'sanity/_singletons'
 import {useRouter} from 'sanity/router'
-import {Spinner, Text, Flex} from 'ui5'
 
+import {Flex, MenuDivider, Text, useClickOutsideEvent, useToast} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {Menu} from '../../../../../ui-components/menu/Menu'
@@ -386,7 +383,8 @@ export const ReleaseMenuButton = ({
       >
         <Button
           disabled={releaseMenuDisabled || isPerformingOperation}
-          icon={isPerformingOperation ? Spinner : EllipsisHorizontalIcon}
+          icon={EllipsisHorizontalIcon}
+          loading={isPerformingOperation}
           mode="bleed"
           tooltipProps={{content: t('menu.tooltip')}}
           aria-label={t('menu.label')}

@@ -51,8 +51,8 @@ const mockOperations = {
 // Mock toast push function
 const mockToastPush = vi.fn()
 
-vi.mock('@sanity/ui/toast', async () => {
-  const actual = await vi.importActual('@sanity/ui/toast')
+vi.mock('../../../kit/overlays/Toast', async () => {
+  const actual = await vi.importActual('../../../kit/overlays/Toast')
   return {
     ...actual,
     useToast: () => ({

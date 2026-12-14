@@ -1,9 +1,9 @@
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type EditableReleaseDocument} from '@sanity/client'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, useCallback, useEffect, useRef, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {VStack} from 'ui5'
 
+import {VStack} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getDescriptionText} from '../../../util/getDescriptionText'
 import {useReleaseFormOptimisticUpdating} from '../../hooks/useReleaseFormOptimisticUpdating'
@@ -12,76 +12,48 @@ import {useReleaseFormOptimisticUpdating} from '../../hooks/useReleaseFormOptimi
 // sensible size regardless of how long the description is.
 const MAX_DESCRIPTION_HEIGHT = 200
 
-const TitleTextArea = styled.textarea((props) => {
-  const {color, font} = getTheme_v2(props.theme)
-  return css`
-    resize: none;
-    overflow: hidden;
-    appearance: none;
-    background: none;
-    border: 0;
-    padding: 0;
-    border-radius: 0;
-    outline: none;
-    width: 100%;
-    box-sizing: border-box;
-    font-family: ${font.text.family};
-    font-weight: ${font.text.weights.bold};
-    font-size: ${font.text.sizes[4].fontSize}px;
-    line-height: ${font.text.sizes[4].lineHeight}px;
-    min-height: ${font.text.sizes[4].lineHeight}px;
-    margin: 0;
-    position: relative;
-    z-index: 1;
-    display: block;
-    /* NOTE: This is a hack to disable Chrome's autofill styles */
-    &:-webkit-autofill,
-    &:-webkit-autofill:hover,
-    &:-webkit-autofill:focus,
-    &:-webkit-autofill:active {
-      -webkit-text-fill-color: var(--input-fg-color) !important;
-      transition: background-color 5000s;
-      transition-delay: 86400s /* 24h */;
-    }
-
-    color: ${color.input.default.enabled.fg};
-
-    &::placeholder {
-      color: ${color.input.default.enabled.placeholder};
-    }
-  `
-})
-
-const DescriptionTextArea = styled.textarea((props) => {
-  const {color, font} = getTheme_v2(props.theme)
-
-  return css`
-    resize: none;
-    overflow: hidden;
-    appearance: none;
-    background: none;
-    border: 0;
-    padding: 0;
-    border-radius: 0;
-    outline: none;
-    width: 100%;
-    box-sizing: border-box;
-    font-family: ${font.text.family};
-    font-weight: ${font.text.weights.regular};
-    font-size: ${font.text.sizes[2].fontSize}px;
-    height: auto;
-    line-height: ${font.text.sizes[2].lineHeight}px;
-    margin: 0;
-    max-width: 624px;
-    position: relative;
-    z-index: 1;
-    display: block;
-    color: ${color.input.default.enabled.fg};
-
-    &::placeholder {
-      color: ${color.input.default.enabled.placeholder};
-    }
-  `
+const styles = stylex.create({
+  textarea: {
+    'resize': 'none',
+    'overflow': 'hidden',
+    'appearance': 'none',
+    'backgroundColor': 'transparent',
+    'borderWidth': 0,
+    'padding': 0,
+    'borderRadius': 0,
+    'outlineStyle': 'none',
+    'width': '100%',
+    'boxSizing': 'border-box',
+    'fontFamily': primitives['--sanity-font-family-sans'],
+    'margin': 0,
+    'position': 'relative',
+    'zIndex': 1,
+    'display': 'block',
+    'color': semantic['--sanity-color-input-default-enabled-fg'],
+    '::placeholder': {
+      color: semantic['--sanity-color-input-default-enabled-placeholder'],
+    },
+  },
+  title: {
+    'fontWeight': primitives['--sanity-font-text-weight-bold'],
+    'fontSize': primitives['--sanity-font-text-4-font-size'],
+    'lineHeight': primitives['--sanity-font-text-4-line-height'],
+    'minHeight': primitives['--sanity-font-text-4-line-height'],
+    // Disables Chrome's autofill styles
+    ':-webkit-autofill': {
+      WebkitTextFillColor: semantic['--sanity-color-input-default-enabled-fg'],
+      transitionProperty: 'background-color',
+      transitionDuration: '5000s',
+      transitionDelay: '86400s',
+    },
+  },
+  description: {
+    fontWeight: primitives['--sanity-font-text-weight-regular'],
+    fontSize: primitives['--sanity-font-text-2-font-size'],
+    lineHeight: primitives['--sanity-font-text-2-line-height'],
+    height: 'auto',
+    maxWidth: 624,
+  },
 })
 
 export const getIsReleaseOpen = (release: EditableReleaseDocument): boolean =>
@@ -176,7 +148,8 @@ export function TitleDescriptionForm({
 
   return (
     <VStack gap={3}>
-      <TitleTextArea
+      <textarea
+        {...stylex.props(styles.textarea, styles.title)}
         ref={titleRef}
         onChange={handleTitleChange}
         onFocus={createFocusHandler('title')}
@@ -188,7 +161,8 @@ export function TitleDescriptionForm({
         disabled={disabled}
       />
       {shouldShowDescription && (
-        <DescriptionTextArea
+        <textarea
+          {...stylex.props(styles.textarea, styles.description)}
           ref={descriptionRef}
           autoFocus={!localData.title}
           value={localData.description}

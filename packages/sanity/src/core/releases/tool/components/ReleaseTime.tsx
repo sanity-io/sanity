@@ -1,6 +1,6 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {Box, Flex, Icon, Text} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useReleaseTime} from '../../hooks/useReleaseTime'
 import {releasesLocaleNamespace} from '../../i18n'

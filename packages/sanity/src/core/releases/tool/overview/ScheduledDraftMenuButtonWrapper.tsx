@@ -1,10 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Spinner} from 'ui5'
 
+import {useClickOutsideEvent} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
@@ -127,7 +126,8 @@ export const ScheduledDraftMenuButtonWrapper = ({release}: {release: ReleaseDocu
       >
         <Button
           disabled={!canPerformActions || isPerformingOperation}
-          icon={isPerformingOperation ? Spinner : EllipsisHorizontalIcon}
+          icon={EllipsisHorizontalIcon}
+          loading={isPerformingOperation}
           mode="bleed"
           tooltipProps={{content: t('release.menu.tooltip')}}
           aria-label={t('release.menu.label')}

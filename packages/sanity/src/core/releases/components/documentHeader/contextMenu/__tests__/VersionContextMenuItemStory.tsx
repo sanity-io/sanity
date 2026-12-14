@@ -1,8 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../../kit'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
 import {

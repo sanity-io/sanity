@@ -1,8 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
+import {Box, Flex, Text, useToast} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {useSchema} from '../../hooks/useSchema'

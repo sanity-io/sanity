@@ -1,8 +1,8 @@
 import {type ReleaseState} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
 
+import {Card} from '../../../../kit'
 import {type PreviewLayoutKey} from '../../../components/previews/types'
 import {type PerspectiveStack} from '../../../perspective/types'
 import {DocumentPreviewPresence} from '../../../presence/DocumentPreviewPresence'

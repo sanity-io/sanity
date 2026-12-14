@@ -1,10 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {memo} from 'react'
-import {styled} from 'styled-components'
-import {VStack} from 'ui5'
 
+import {MenuDivider, VStack} from '../../../../../kit'
 import {MenuGroup} from '../../../../../ui-components/menuGroup/MenuGroup'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -13,15 +12,17 @@ import {CreateReleaseMenuItem} from '../../CreateReleaseMenuItem'
 import {CopyToDraftsMenuItem} from './CopyToDraftsMenuItem'
 import {VersionContextMenuItem} from './VersionContextMenuItem'
 
-const ReleasesList = styled(VStack)`
-  max-width: 300px;
-  max-height: 200px;
-  overflow-y: auto;
-
-  > * {
-    flex-shrink: 0;
-  }
-`
+const styles = stylex.create({
+  // A grid of content-sized rows: the rows are other components' menu items, which a flex
+  // column would shrink once the list hits its max height.
+  releasesList: {
+    display: 'grid',
+    gridAutoRows: 'max-content',
+    maxWidth: 300,
+    maxHeight: 200,
+    overflowY: 'auto',
+  },
+})
 
 interface CopyToReleaseMenuGroupProps {
   releases: ReleaseDocument[]
@@ -66,7 +67,7 @@ export const CopyToReleaseMenuGroup = memo(function CopyToReleaseMenuGroup(
       data-testid="copy-version-to-release-button-group"
     >
       {(hasCopyToDraftOption || releases.length > 0) && (
-        <ReleasesList key={bundleId} gap={1}>
+        <VStack key={bundleId} gap={1} xstyle={styles.releasesList}>
           {hasCopyToDraftOption && (
             <CopyToDraftsMenuItem
               documentType={documentType}
@@ -84,7 +85,7 @@ export const CopyToReleaseMenuGroup = memo(function CopyToReleaseMenuGroup(
               />
             )
           })}
-        </ReleasesList>
+        </VStack>
       )}
       {isReleasesEnabled && (hasCopyToDraftOption || releases.length > 0) && <MenuDivider />}
       {isReleasesEnabled && <CreateReleaseMenuItem onCreateRelease={onCreateRelease} />}
