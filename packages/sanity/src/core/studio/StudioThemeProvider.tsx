@@ -1,3 +1,4 @@
+import {LayerProvider as AstryxLayerProvider} from '@astryxdesign/core/Layer'
 import {Theme} from '@astryxdesign/core/theme'
 import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
@@ -45,7 +46,9 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
         <ColorSchemeValueContext.Provider value={scheme}>
           <ThemeProvider scheme={scheme} theme={getThemeValues(theme)}>
             <Theme theme={sanityTheme} mode={scheme}>
-              <LayerProvider>{children}</LayerProvider>
+              <AstryxLayerProvider>
+                <LayerProvider>{children}</LayerProvider>
+              </AstryxLayerProvider>
             </Theme>
           </ThemeProvider>
         </ColorSchemeValueContext.Provider>
@@ -71,7 +74,8 @@ function AstryxTheme({children}: {children: ReactNode}) {
   const scheme = useColorSchemeValue()
   return (
     <Theme theme={sanityTheme} mode={scheme}>
-      {children}
+      {/* Astryx's overlay root: toasts get their viewport here instead of a fallback one */}
+      <AstryxLayerProvider>{children}</AstryxLayerProvider>
     </Theme>
   )
 }
