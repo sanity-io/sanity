@@ -103,14 +103,16 @@ function DefaultOption(props: {
   children: string
   disabled?: boolean
   fontSize: Scale
+  id?: string
   padding: Scale
   selected?: boolean
 }) {
-  const {children, disabled, fontSize, padding, selected} = props
+  const {children, disabled, fontSize, id, padding, selected} = props
   const box = propsOf({padding, radius: 2}, {...paddingDefs, ...shapeDefs})
   return (
     <div
       className={clsx(menuItem, autocompleteDefaultOption, selectableTone.default, box.className)}
+      id={id}
       data-as="button"
       data-disabled={disabled ? '' : undefined}
       data-selected={selected ? '' : undefined}
@@ -435,8 +437,10 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
                 render={<li />}
                 value={option}
               >
+                {/* Base UI owns the `li`'s id, so v4's option id goes on the rendered option */}
                 {cloneElement(renderOption(option) as ReactElement<Record<string, unknown>>, {
                   disabled: loading,
+                  id: `${id}-option-${option.value}`,
                   selected: active,
                   tabIndex: -1,
                 })}

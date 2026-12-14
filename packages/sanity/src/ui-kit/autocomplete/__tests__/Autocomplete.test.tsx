@@ -50,6 +50,16 @@ describe('Autocomplete', () => {
     expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true')
   })
 
+  it('gives each rendered option the id v4 gives it, `<id>-option-<value>`', async () => {
+    const user = userEvent.setup()
+    render(<Controlled />)
+    await user.type(screen.getByRole('combobox'), 'ap')
+    await screen.findByRole('listbox')
+
+    expect(document.getElementById('fruit-option-apple')?.textContent).toBe('apple')
+    expect(document.getElementById('fruit-option-apricot')?.textContent).toBe('apricot')
+  })
+
   it('keeps the page around it in the accessibility tree while its results are open', async () => {
     const user = userEvent.setup()
     render(
