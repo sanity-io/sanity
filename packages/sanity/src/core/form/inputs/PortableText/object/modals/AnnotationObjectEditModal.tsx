@@ -7,6 +7,17 @@ import {usePortableTextMemberItemElementRefs} from '../../contexts/PortableTextM
 import {usePortableTextMemberItems} from '../../hooks/usePortableTextMembers'
 import {ObjectEditModal} from './ObjectEditModal'
 
+/**
+ * Whether the editor that owns `boundary` also owns `element`. A dialog opened from this editor
+ * renders inside its DOM, and the editors in that dialog own their annotations themselves: an
+ * element in another dialog than the boundary's belongs to the nested editor.
+ */
+function isInsideBoundary(boundary: HTMLElement | null, element: HTMLElement): boolean {
+  return Boolean(
+    boundary?.contains(element) && boundary.closest('dialog') === element.closest('dialog'),
+  )
+}
+
 export function AnnotationObjectEditModal(props: {
   annotationOpeningRef: RefObject<boolean>
   focused: boolean | undefined
@@ -54,7 +65,7 @@ export function AnnotationObjectEditModal(props: {
 
   const elementRef = elementRefs[openAnnotation.key]
 
-  if (!elementRef || !props.referenceBoundary?.contains(elementRef)) {
+  if (!elementRef || !isInsideBoundary(props.referenceBoundary, elementRef)) {
     return null
   }
 
