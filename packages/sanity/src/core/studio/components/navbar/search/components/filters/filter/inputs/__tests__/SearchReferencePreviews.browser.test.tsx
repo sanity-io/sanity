@@ -108,6 +108,8 @@ describe('search reference previews', () => {
 
     const inputElement = input.element()
     if (inputElement instanceof HTMLElement) inputElement.blur()
+    // v4 and the kit both close the popup on blur; the kit's closes with a short exit animation
+    await expect.element(page.getByText('No results for', {exact: false})).not.toBeInTheDocument()
     await settleChromaticEndState()
   })
 })

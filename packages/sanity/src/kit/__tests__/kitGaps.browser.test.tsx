@@ -188,6 +188,43 @@ describe('the keyboard row of a virtual list', () => {
   })
 })
 
+describe('a row that is a link component, as the structure lists render their documents', () => {
+  function RowLink(props: React.ComponentProps<'a'>) {
+    return <a {...props} />
+  }
+
+  test('shows the keyboard row and the selected row in the colours of a link card', async () => {
+    void render(
+      <Stage>
+        <Card as={RowLink} data-as="a" data-testid="row-rest" href="/" padding={2}>
+          Row
+        </Card>
+        <Card
+          as={RowLink}
+          data-as="a"
+          data-hovered=""
+          data-testid="row-marked"
+          href="/"
+          padding={2}
+        >
+          Row
+        </Card>
+        <Card as={RowLink} data-as="a" data-testid="row-pointer" href="/" padding={2}>
+          Row
+        </Card>
+        <Card as={RowLink} data-as="a" data-testid="row-selected" href="/" padding={2} selected>
+          Row
+        </Card>
+      </Stage>,
+    )
+    await wait()
+    await userEvent.hover(page.getByTestId('row-pointer'))
+    expect(style('row-marked').backgroundColor).toBe(style('row-pointer').backgroundColor)
+    expect(style('row-marked').backgroundColor).not.toBe(style('row-rest').backgroundColor)
+    expect(style('row-selected').backgroundColor).not.toBe(style('row-rest').backgroundColor)
+  })
+})
+
 describe('bleed buttons on tinted cards', () => {
   test('have the background of the card, and the text colours of its tone', async () => {
     void render(
