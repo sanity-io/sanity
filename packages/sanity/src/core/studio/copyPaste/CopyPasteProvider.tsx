@@ -29,7 +29,7 @@ import {
 } from './types'
 import {getClipboardItem, isEmptyValue, writeClipboardItem} from './utils'
 
-// The provider wraps every studio, and the transfer (schema matching, asset and reference
+// Every document pane renders the provider, and the transfer (schema matching, asset and reference
 // validation) only runs once something is pasted
 const loadTransferValue = () => import('./transferValue.lazy')
 /**
