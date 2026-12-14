@@ -145,9 +145,19 @@ Popups that do not trap focus (popover, menu, autocomplete) are anchored to a pl
 Base UI trigger. The focus guards Base UI renders for them would leave dead Tab stops, so
 `layer/Portal.css.ts` (`popupPortal`) and `KitProvider` hide them. A modal `Dialog` keeps its guards.
 
+The login graph: Base UI is about a hundred modules that nothing before sign-in renders, and the
+`sanity` entry's static imports are downloaded before the login screen (see `AGENTS.md`). The kit
+modules built on it (`Dialog`, `Tooltip`, `Popover`, `Menu`, `Tabs`, `Toast`, `Autocomplete`) must
+not be reachable from that graph. Code the entry imports statically (the `ui-components` `Button`
+with `tooltipProps`, `UserAvatar`, `MediaPreview`, the not-authenticated and request error screens)
+uses `LazyTooltip` and `LazyDialog` from `ui-components` instead of `Tooltip` and `Dialog`: they
+render the child, or nothing, until the implementation has loaded. `scripts/__tests__/cdnBundle.test.ts`
+builds the CDN bundle and fails when a Base UI module is in the static closure of `index.mjs`.
+
 Fonts: the Inter and IBM Plex Mono `@font-face` rules are the first rules of the built
 `lib/bundle.css` (the woff2 files are in `lib/fonts/`, referenced relative to it), put there by
-`bundledFonts()` in `tsdown.config.ts`. No JS file imports a font stylesheet: a bare `.css` file
+`bundledFonts()` in `scripts/bundledFonts.ts`, which the CDN bundle (`package.bundle.ts`) uses too
+for its `index.css` and `fonts/`. No JS file imports a font stylesheet: a bare `.css` file
 cannot be `require()`d. Apps that resolve the package to its sources get the same rules from
 `@repo/pandacss/panda.css`, which imports the theme's `generated/css/fonts.css` by relative path.
 
