@@ -1,9 +1,38 @@
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {SanityLogo} from '@sanity/logos'
-import {Card, usePrefersDark} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {Fragment, type ReactNode} from 'react'
-import {Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
 
-import {footerLink} from './Layout.css'
+import {StudioCard, usePrefersDark} from '../../../../../astryx'
+import {layoutStyles} from '../../layoutStyles'
+
+const styles = stylex.create({
+  root: {
+    gap: primitives['--sanity-space-6'],
+  },
+  heading: {
+    fontSize: primitives['--sanity-font-heading-1-font-size'],
+    lineHeight: primitives['--sanity-font-heading-1-line-height'],
+  },
+  footer: {
+    paddingBlockEnd: primitives['--sanity-space-4'],
+  },
+  // The logo is as tall as the icon of a size 3 text, and its box is pulled in by half a line
+  logo: {
+    display: 'flex',
+    flexShrink: 0,
+    fontSize: primitives['--sanity-font-text-3-icon-size'],
+    margin: '-0.5rem',
+  },
+  footerLink: {
+    color: 'inherit',
+  },
+})
 
 const LINKS = [
   {
@@ -39,55 +68,63 @@ export function Layout(props: LayoutProps) {
   const prefersDark = usePrefersDark()
 
   return (
-    <VStack gap={6}>
-      <Card border radius={3} overflow="auto">
-        <VStack>
-          {typeof header === 'object' && <Box>{header}</Box>}
+    <VStack xstyle={[layoutStyles.shrinkable, styles.root]}>
+      <StudioCard border radius={3} overflow="auto">
+        <VStack xstyle={layoutStyles.shrinkable}>
+          {typeof header === 'object' && <div>{header}</div>}
           {typeof header === 'string' && (
-            <Box paddingY={4}>
-              <Heading as="h1" align="center" size={1} trim>
+            <VStack paddingBlock={5} xstyle={layoutStyles.shrinkable}>
+              <Heading hasCapsize justify="center" level={1} xstyle={styles.heading}>
                 {header}
               </Heading>
-            </Box>
+            </VStack>
           )}
 
-          <Box paddingX={1}>
-            <Card borderTop={Boolean(header)} borderBottom={Boolean(footer)}>
+          <VStack paddingInline={1} xstyle={layoutStyles.shrinkable}>
+            <StudioCard borderBottom={Boolean(footer)} borderTop={Boolean(header)}>
               {children}
-            </Card>
-          </Box>
+            </StudioCard>
+          </VStack>
 
-          {footer && <Box>{footer}</Box>}
+          {footer && <div>{footer}</div>}
         </VStack>
-      </Card>
+      </StudioCard>
 
-      <Flex
-        flexDirection="column"
-        gap={4}
-        justifyContent="center"
-        alignItems="center"
-        paddingBottom={4}
+      <VStack
+        align="center"
+        gap={5}
+        justify="center"
+        xstyle={[layoutStyles.shrinkable, styles.footer]}
       >
-        <Icon size={3} icon={<SanityLogo dark={prefersDark} />} style={{margin: '-0.5rem'}} />
+        <span {...stylex.props(styles.logo)}>
+          <SanityLogo dark={prefersDark} />
+        </span>
 
-        <Flex alignItems="center" gap={2}>
+        <HStack align="center" gap={2} xstyle={layoutStyles.shrinkable}>
           {LINKS.map((link, index) => (
             <Fragment key={link.title}>
-              <Text muted size={1} as="div" trim={true}>
-                <Link className={footerLink} href={link.url} openInNewTab underlined={false}>
+              <Text as="div" color="secondary" hasCapsize type="supporting">
+                <Link
+                  color="inherit"
+                  href={link.url}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  type="inherit"
+                  xstyle={styles.footerLink}
+                >
                   {link.title}
                 </Link>
               </Text>
 
               {index < LINKS.length - 1 && (
-                <Text size={1} muted as="div" trim={true}>
+                <Text as="div" color="secondary" hasCapsize type="supporting">
                   •
                 </Text>
               )}
             </Fragment>
           ))}
-        </Flex>
-      </Flex>
+        </HStack>
+      </VStack>
     </VStack>
   )
 }

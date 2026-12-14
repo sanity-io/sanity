@@ -1,22 +1,33 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {CogIcon} from '@sanity/icons/Cog'
-import {TextSkeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsiteUrl'
 import {useWorkspace} from '../../../workspace'
+import {layoutStyles} from '../layoutStyles'
 import {useCanInviteProjectMembers} from '../useCanInviteMembers'
 import {WorkspacePreviewIcon} from './WorkspacePreview'
+
+const styles = stylex.create({
+  texts: {
+    marginInlineStart: primitives['--sanity-space-2'],
+  },
+})
 
 function ProjectName({promise}: {promise: ObservablePromise<string | null>}) {
   const name = use(promise)
   return name ? (
-    <Text size={0} as="div" trim={true}>
+    <Text as="div" hasCapsize size="xsm">
       {name}
     </Text>
   ) : null
@@ -38,25 +49,29 @@ export function ManageMenu({
   const {t} = useTranslation()
 
   return (
-    <Flex
-      paddingX={4}
-      paddingTop={4}
-      paddingBottom={multipleWorkspaces ? 3 : 4}
-      flexDirection="column"
+    <VStack
+      paddingBlockEnd={multipleWorkspaces ? 3 : 5}
+      paddingBlockStart={5}
+      paddingInline={5}
+      xstyle={layoutStyles.shrinkable}
     >
-      <Flex alignItems="center">
+      <HStack align="center" xstyle={layoutStyles.shrinkable}>
         <WorkspacePreviewIcon icon={activeWorkspace.icon} size="large" />
-        <Flex marginLeft={2} gap={2} flexDirection="column">
-          <Suspense fallback={<TextSkeleton size={0} animated style={{width: '8ch'}} />}>
+        <VStack gap={2} xstyle={[layoutStyles.shrinkable, styles.texts]}>
+          <Suspense
+            fallback={
+              <Skeleton data-testid="project-name-skeleton" height="0.6875rem" width="8ch" />
+            }
+          >
             <ProjectName promise={projectNamePromise} />
           </Suspense>
-          <Text size={2} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="label">
             {activeWorkspace.title}
           </Text>
-        </Flex>
-      </Flex>
+        </VStack>
+      </HStack>
 
-      <Flex justifyContent="flex-start" gap={3} paddingTop={4}>
+      <HStack gap={3} justify="start" paddingBlockStart={5} xstyle={layoutStyles.shrinkable}>
         <Button
           mode="bleed"
           as="a"
@@ -64,7 +79,6 @@ export function ManageMenu({
           target="_blank"
           icon={CogIcon}
           text={t('user-menu.action.manage-project-aria-label')}
-          style={{'--card-border-color': 'unset'}}
         />
         {canInviteMembers && (
           <Button
@@ -74,10 +88,9 @@ export function ManageMenu({
             target="_blank"
             icon={AddUserIcon}
             text={t('user-menu.action.invite-members')}
-            style={{'--card-border-color': 'unset'}}
           />
         )}
-      </Flex>
-    </Flex>
+      </HStack>
+    </VStack>
   )
 }

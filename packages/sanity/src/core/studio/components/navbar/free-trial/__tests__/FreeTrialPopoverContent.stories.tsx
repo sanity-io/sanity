@@ -1,8 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../../astryx'
 import {PopoverContent} from '../PopoverContent'
 import {type FreeTrialDialog} from '../types'
 
@@ -65,22 +66,22 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {content: PRIMARY_ONLY, handleClose: NOOP, handleOpenNext: NOOP},
   render: () => (
-    <Card padding={4} style={{maxWidth: 360}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 360}}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             primary only
           </Text>
           <PopoverContent content={PRIMARY_ONLY} handleClose={NOOP} handleOpenNext={NOOP} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             primary and secondary
           </Text>
           <PopoverContent content={WITH_SECONDARY} handleClose={NOOP} handleOpenNext={NOOP} />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
   // Both CTAs set autoFocus; React commits them in tree order so the last one
   // wins deterministically. Blur it so the snapshot stays focus-neutral.

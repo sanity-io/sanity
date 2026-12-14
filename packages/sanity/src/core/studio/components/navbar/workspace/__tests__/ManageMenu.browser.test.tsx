@@ -1,5 +1,3 @@
-import {Card} from '@sanity/ui'
-import {Menu} from '@sanity/ui/menu'
 import noop from 'lodash-es/noop.js'
 import {preloadObservablePromise} from 'react-rx'
 import {of} from 'rxjs'
@@ -10,6 +8,8 @@ import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Menu} from '../../../../../../ui-components/menu/Menu'
+import {StudioCard} from '../../../../../astryx'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {ManageMenu} from '../ManageMenu'
 
@@ -30,11 +30,11 @@ function ManageMenuHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
       <ActiveWorkspaceMatcherContext.Provider value={ACTIVE_WORKSPACE_MATCHER}>
-        <Card style={{maxWidth: 350}}>
+        <StudioCard style={{maxWidth: 350}}>
           <Menu padding={0}>
             <ManageMenu multipleWorkspaces={false} projectNamePromise={PROJECT_NAME_PROMISE} />
           </Menu>
-        </Card>
+        </StudioCard>
       </ActiveWorkspaceMatcherContext.Provider>
     </TestWrapper>
   )

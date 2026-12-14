@@ -1,4 +1,3 @@
-import {BoundaryElementProvider} from '@sanity/ui'
 import {WorkspacesContext} from 'sanity/_singletons'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -6,6 +5,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../astryx'
 import {LocaleProvider} from '../../../../../i18n/components/LocaleProvider'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {UserMenu} from '../UserMenu'

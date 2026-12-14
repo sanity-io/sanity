@@ -1,10 +1,24 @@
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
 import {useMemo} from 'react'
-import {VStack} from 'ui5'
 
-import {Button} from '../../../../../ui-components/button/Button'
 import {type Tool} from '../../../../config/types'
-import {ToolLink} from './ToolLink'
+import {ToolButton} from './ToolButton'
+
+const styles = stylex.create({
+  list: {
+    listStyle: 'none',
+    margin: 0,
+    minHeight: 0,
+    minWidth: 0,
+    padding: 0,
+  },
+  item: {
+    minHeight: 0,
+    minWidth: 0,
+  },
+})
 
 interface ToolVerticalMenuProps {
   activeToolName?: string
@@ -17,14 +31,13 @@ export function ToolVerticalMenu(props: ToolVerticalMenuProps) {
 
   return useMemo(
     () => (
-      <VStack as="ul" gap={1}>
+      <VStack as="ul" gap={1} xstyle={styles.list}>
         {tools.map((tool) => {
           const title = tool?.title || startCase(tool.name)
 
           return (
-            <VStack key={tool.name} as="li">
-              <Button
-                as={ToolLink}
+            <VStack key={tool.name} as="li" xstyle={styles.item}>
+              <ToolButton
                 name={tool.name}
                 justify="flex-start"
                 mode="bleed"

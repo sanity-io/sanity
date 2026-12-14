@@ -1,10 +1,9 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
-import {VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useLocale} from '../../../../i18n/hooks/useLocale'
+import {DrawerList, DrawerSection} from './DrawerSection'
 
 // TODO: re-enable locale selection once schema localization is available
 const LOCALE_SELECTION_DISABLED = true
@@ -21,8 +20,8 @@ export function LocaleMenu() {
   }
 
   return (
-    <Card borderTop flex="none" padding={2} overflow="auto">
-      <VStack as="ul" gap={1}>
+    <DrawerSection isScrollable>
+      <DrawerList>
         {locales.map((item) => (
           <LocaleItem
             key={item.id}
@@ -31,8 +30,8 @@ export function LocaleMenu() {
             selectedLocale={currentLocale.id}
           />
         ))}
-      </VStack>
-    </Card>
+      </DrawerList>
+    </DrawerSection>
   )
 }
 

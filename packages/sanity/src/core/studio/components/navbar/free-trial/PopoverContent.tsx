@@ -1,11 +1,38 @@
-import {Card} from '@sanity/ui'
-import {Heading, Container, Flex, Box} from 'ui5'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {StudioCard} from '../../../../astryx'
 import {UpsellDescriptionSerializer} from '../../../upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
 import {type TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'
-import {image} from './PopoverContent.css'
 import {type FreeTrialDialog} from './types'
+
+const styles = stylex.create({
+  container: {
+    maxWidth: primitives['--sanity-container-0'],
+    minWidth: 0,
+    width: '100%',
+  },
+  image: {
+    height: '180px',
+    objectFit: 'cover',
+    width: '100%',
+  },
+  heading: {
+    fontSize: primitives['--sanity-font-heading-1-font-size'],
+    lineHeight: primitives['--sanity-font-heading-1-line-height'],
+  },
+  headingBox: {
+    marginBlockStart: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  description: {
+    marginBlockStart: primitives['--sanity-space-4'],
+  },
+})
 
 interface PopoverContentProps {
   content: FreeTrialDialog
@@ -15,26 +42,26 @@ interface PopoverContentProps {
 
 export function PopoverContent({content, handleClose, handleOpenNext}: PopoverContentProps) {
   return (
-    <Card radius={3} overflow={'hidden'}>
-      <Container size={0}>
+    <StudioCard overflow="hidden" radius={3}>
+      <VStack xstyle={styles.container}>
         {content.image && (
           <img
-            className={image}
+            {...stylex.props(styles.image)}
             src={content.image.asset.url}
             alt={content.image.asset.altText ?? ''}
           />
         )}
-        <Flex padding={3} flexDirection={'column'}>
-          <Box paddingX={2} marginTop={3}>
-            <Heading as="h2" size={1} trim>
+        <VStack padding={3}>
+          <div {...stylex.props(styles.headingBox)}>
+            <Heading hasCapsize level={2} weight="semibold" xstyle={styles.heading}>
               {content.headingText}
             </Heading>
-          </Box>
-          <Box marginTop={4}>
+          </div>
+          <div {...stylex.props(styles.description)}>
             <UpsellDescriptionSerializer blocks={content.descriptionText} />
-          </Box>
-        </Flex>
-        <Flex gap={3} justifyContent="flex-end" padding={3}>
+          </div>
+        </VStack>
+        <HStack gap={3} justify="end" padding={3}>
           {content.secondaryButton?.text && (
             <Button
               mode="bleed"
@@ -63,8 +90,8 @@ export function PopoverContent({content, handleClose, handleOpenNext}: PopoverCo
                       : () => handleClose('ctaClicked'),
                 })}
           />
-        </Flex>
-      </Container>
-    </Card>
+        </HStack>
+      </VStack>
+    </StudioCard>
   )
 }

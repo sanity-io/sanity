@@ -1,32 +1,44 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {getProviderTitle} from '@sanity/access-ui'
-// oxlint-disable-next-line no-restricted-imports -- Button with specific styling, user avatar.
-import {Button, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex} from 'ui5'
 
+import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../../../astryx'
 import {UserAvatar} from '../../../../components/userAvatar/UserAvatar'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useColorSchemeSetValue, useColorSchemeValue} from '../../../colorScheme'
 import {useWorkspace} from '../../../workspace'
+import {layoutStyles} from '../layoutStyles'
 import {AppearanceMenu} from './ApperanceMenu'
 import {LocaleMenu} from './LocaleMenu'
 import {LoginProviderLogo} from './LoginProviderLogo'
 import {UserMenuAuthAction} from './UserMenuAuthAction'
 
-const StyledMenu = styled(Menu)`
-  min-width: 200px;
-  max-width: 300px;
-`
+const AVATAR_BUTTON_STYLE = {padding: 0} as const
 
-const AvatarBox = styled(Box)`
-  position: relative;
-  min-width: ${({theme}) => theme.sanity.avatar.sizes[2].size /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-  min-height: ${({theme}) => theme.sanity.avatar.sizes[2].size /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-`
+const styles = stylex.create({
+  menu: {
+    maxWidth: '300px',
+    minWidth: '200px',
+  },
+  avatar: {
+    marginInlineEnd: primitives['--sanity-space-3'],
+    minHeight: primitives['--sanity-size-avatar-2'],
+    minWidth: primitives['--sanity-size-avatar-2'],
+    position: 'relative',
+  },
+  details: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 export function UserMenu() {
   const {currentUser} = useWorkspace()
@@ -52,43 +64,43 @@ export function UserMenu() {
   return (
     <MenuButton
       button={
-        <Button mode="bleed" padding={0} radius="full">
+        <Button mode="bleed" radius="full" style={AVATAR_BUTTON_STYLE} tooltipProps={null}>
           <UserAvatar size={1} user="me" />
         </Button>
       }
       id="user-menu"
       menu={
-        <StyledMenu data-testid="user-menu">
-          <Card padding={2}>
-            <Flex alignItems="center">
+        <Menu data-testid="user-menu" {...stylex.props(styles.menu)}>
+          <StudioCard padding={2}>
+            <HStack align="center" xstyle={layoutStyles.shrinkable}>
               <Tooltip
                 disabled={!providerTitle}
                 portal
                 content={t('user-menu.login-provider', {providerTitle})}
               >
-                <AvatarBox marginRight={3}>
+                <div {...stylex.props(layoutStyles.shrinkable, styles.avatar)}>
                   <UserAvatar size={2} user="me" />
                   {currentUser?.provider && <LoginProviderLogo provider={currentUser.provider} />}
-                </AvatarBox>
+                </div>
               </Tooltip>
 
-              <Flex gap={2} flexBasis="0%" flexGrow={1} flexDirection="column">
-                <Text size={1} weight="medium" truncate={1} as="div" trim={true}>
+              <VStack gap={2} xstyle={[layoutStyles.shrinkable, styles.details]}>
+                <Text as="div" hasTruncateTooltip={false} maxLines={1} type="label">
                   {currentUser?.name}
                 </Text>
 
-                <Text size={1} muted truncate={1} as="div" trim={true}>
+                <Text as="div" hasTruncateTooltip={false} maxLines={1} type="supporting">
                   {currentUser?.email}
                 </Text>
-              </Flex>
-            </Flex>
-          </Card>
+              </VStack>
+            </HStack>
+          </StudioCard>
 
           {setScheme && <AppearanceMenu setScheme={setScheme} />}
           <LocaleMenu />
 
           <UserMenuAuthAction layout="menu" />
-        </StyledMenu>
+        </Menu>
       }
       popover={popoverProps}
     />

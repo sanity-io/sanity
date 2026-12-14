@@ -1,16 +1,23 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
 import {useMemo, useState} from 'react'
-import {Flex} from 'ui5'
 
-import {Button} from '../../../../../ui-components/button/Button'
 import {type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {CollapseTabList} from '../../../../components/collapseTabList/CollapseTabList'
 import {useRovingFocus} from '../../../../components/rovingFocus/useRovingFocus'
 import {type Tool} from '../../../../config/types'
 import {useColorSchemeValue} from '../../../colorScheme'
-import {ToolLink} from './ToolLink'
+import {ToolButton} from './ToolButton'
 
-const TOOL_COLLAPSE_MENU_STYLE = {minWidth: 0} as const
+const styles = stylex.create({
+  root: {
+    marginInline: primitives['--sanity-space-4'],
+    minHeight: 0,
+    minWidth: 0,
+  },
+})
 
 interface ToolCollapseMenuProps {
   activeToolName?: string
@@ -43,14 +50,12 @@ export function ToolCollapseMenu(props: ToolCollapseMenuProps) {
       tools.map((tool, index) => {
         const title = tool?.title || startCase(tool.name)
 
-        // `ToolLink` is rendered as the button's element directly. A wrapper component defined
-        // here would be a new component type every time this list is rebuilt, so every tool
-        // switch would remount every tool link (and the measurement clones observing them)
-        // instead of updating them in place.
+        // `ToolButton` is a component of its own, defined once. One defined here would be a new
+        // component type every time this list is rebuilt, so every tool switch would remount every
+        // tool link (and the measurement clones observing them) instead of updating them in place.
         return (
-          <Button
+          <ToolButton
             key={`${tool.name}-${index}`}
-            as={ToolLink}
             data-as="a"
             mode="bleed"
             name={tool.name}
@@ -63,7 +68,7 @@ export function ToolCollapseMenu(props: ToolCollapseMenuProps) {
   )
 
   return (
-    <Flex justifyContent="center" marginX={4} style={TOOL_COLLAPSE_MENU_STYLE}>
+    <HStack justify="center" xstyle={styles.root}>
       <CollapseTabList
         data-testid="tool-collapse-menu"
         gap={1}
@@ -72,6 +77,6 @@ export function ToolCollapseMenu(props: ToolCollapseMenuProps) {
       >
         {children}
       </CollapseTabList>
-    </Flex>
+    </HStack>
   )
 }

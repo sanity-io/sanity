@@ -1,12 +1,27 @@
+import {Icon} from '@astryxdesign/core/Icon'
 import {purple, yellow} from '@sanity/color'
 import {BoltIcon} from '@sanity/icons/Bolt'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type RefAttributes} from 'react'
-import {Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {StudioCard} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {centeredStroke} from './FreeTrialButton.css'
+
+const styles = stylex.create({
+  bolt: {
+    alignItems: 'center',
+    display: 'inline-flex',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  centeredStroke: {
+    left: '50%',
+    position: 'absolute',
+    top: '50%',
+    transform: 'translate(-50%, -50%)',
+  },
+})
 
 interface OutlineProps {
   daysLeft: number
@@ -24,8 +39,8 @@ const SvgFilledOutline = ({daysLeft, totalDays}: OutlineProps) => {
   const size = radius * 2 + strokeWidth
 
   return (
-    <Card>
-      <div className={centeredStroke}>
+    <StudioCard>
+      <div {...stylex.props(styles.centeredStroke)}>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width={size}
@@ -53,7 +68,7 @@ const SvgFilledOutline = ({daysLeft, totalDays}: OutlineProps) => {
           />
         </svg>
       </div>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -80,8 +95,10 @@ export function FreeTrialButtonTopbar({
           : t('free-trial.tooltip.trial-finished'),
       }}
     >
-      <Icon size={0} icon={BoltIcon} style={{margin: '-0.3125rem'}} />
-      {daysLeft > 0 && <SvgFilledOutline daysLeft={daysLeft} totalDays={totalDays} />}
+      <span {...stylex.props(styles.bolt)}>
+        <Icon icon={BoltIcon} size="sm" />
+        {daysLeft > 0 && <SvgFilledOutline daysLeft={daysLeft} totalDays={totalDays} />}
+      </span>
     </Button>
   )
 }

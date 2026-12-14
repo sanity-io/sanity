@@ -1,13 +1,14 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {UserIcon} from '@sanity/icons/User'
 import {defineField, defineType} from '@sanity/types'
-import {BoundaryElementProvider, Flex} from '@sanity/ui'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../astryx'
 import {NewDocumentButton} from '../NewDocumentButton'
 import {type NewDocumentOption} from '../types'
 
@@ -54,7 +55,7 @@ const OPTIONS: NewDocumentOption[] = [
 // The navbar has no pane above it, so its popovers measure `constrainSize`
 // against the viewport in the studio. The wrapper's pane is only as tall as
 // its content (one button) and would clamp the open popover to a few pixels.
-// The `Flex` stands in for the navbar's own, so the popover's reference is the
+// The `HStack` stands in for the navbar's own, so the popover's reference is the
 // button rather than a full-width block; centering the button gives the 320px
 // popover the room it has in the studio (where the logo and workspace menu sit
 // to its left) rather than flipping it sideways at the viewport edge.
@@ -62,9 +63,9 @@ function NewDocumentButtonHarness() {
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
       <BoundaryElementProvider element={window.document.body}>
-        <Flex justify="center">
+        <HStack justify="center">
           <NewDocumentButton canCreateDocument loading={false} options={OPTIONS} />
-        </Flex>
+        </HStack>
       </BoundaryElementProvider>
     </TestWrapper>
   )

@@ -48,7 +48,7 @@ export const PresenceMenuItem = memo(function PresenceMenuItem(props: PresenceLi
   if (lastActiveLocation) {
     const perspective = getVersionFromId(lastActiveLocation.documentId)
     return (
-      <MenuItem
+      <MenuItem<typeof IntentLink>
         as={IntentLink}
         intent="edit"
         params={{

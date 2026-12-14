@@ -1,15 +1,25 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {type CurrentUser} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {CommandList} from '../../../../components/commandList/CommandList'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {supportsTouch} from '../../../../util/supportsTouch'
-import {contentFlex} from './NewDocumentList.css'
 import {INLINE_PREVIEW_HEIGHT, NewDocumentListOption} from './NewDocumentListOption'
 import {type NewDocumentOption, type PreviewLayout} from './types'
+
+const styles = stylex.create({
+  message: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minHeight: '100px',
+    minWidth: 0,
+  },
+})
 
 export interface NewDocumentListProps {
   currentUser: CurrentUser | null
@@ -59,38 +69,22 @@ export function NewDocumentList(props: NewDocumentListProps) {
   // Render no search results state
   if (!hasOptions && searchQuery) {
     return (
-      <Flex
-        alignItems="center"
-        className={contentFlex}
-        flexBasis="0%"
-        flexGrow={1}
-        height="100%"
-        justifyContent="center"
-        padding={4}
-      >
-        <Text align="center" muted size={1} as="div" trim={true}>
+      <HStack align="center" height="100%" justify="center" padding={5} xstyle={styles.message}>
+        <Text as="div" color="secondary" hasCapsize justify="center" type="supporting">
           <Translate t={t} i18nKey="new-document.no-results" values={{searchQuery}} />
         </Text>
-      </Flex>
+      </HStack>
     )
   }
 
   // Render no options state
   if (!hasOptions) {
     return (
-      <Flex
-        alignItems="center"
-        className={contentFlex}
-        flexBasis="0%"
-        flexGrow={1}
-        height="100%"
-        justifyContent="center"
-        padding={4}
-      >
-        <Text align="center" muted size={1} as="div" trim={true}>
+      <HStack align="center" height="100%" justify="center" padding={5} xstyle={styles.message}>
+        <Text as="div" color="secondary" hasCapsize justify="center" type="supporting">
           {t('new-document.no-document-types-found')}
         </Text>
-      </Flex>
+      </HStack>
     )
   }
 
