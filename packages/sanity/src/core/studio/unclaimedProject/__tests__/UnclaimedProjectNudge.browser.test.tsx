@@ -123,7 +123,7 @@ it('renders the caution banner and warning toast while the claim window is open'
   await stepClockPastToastDelay()
 
   const banner = await expectBanner('Claim this project before', '23:59:59')
-  expect(banner).toHaveAttribute('data-tone', 'caution')
+  expect(banner).toHaveClass('sui-tone-caution')
   await expect.element(page.getByText('Keep everything you built.')).toBeVisible()
   await expect.element(page.getByRole('button', {name: 'Remind me later'})).toBeEnabled()
   // Banner and toast each carry a claim link.
@@ -142,9 +142,12 @@ it('switches the banner and toast to critical inside the critical threshold', as
   await stepClockPastToastDelay()
 
   const banner = await expectBanner('Claim this project now.', '00:59:59')
-  expect(banner).toHaveAttribute('data-tone', 'critical')
+  expect(banner).toHaveClass('sui-tone-critical')
   await expect.element(page.getByText('Keep everything you built.')).toBeVisible()
-  await expect.poll(() => page.getByText('Claim this project now.').elements().length).toBe(2)
+  // The Toaster repeats the toast's title in a live region for screen readers: count the visible text
+  await expect
+    .poll(() => page.getByText('Claim this project now.', {exact: true}).elements().length)
+    .toBe(2)
 
   await settleChromaticEndState()
 })

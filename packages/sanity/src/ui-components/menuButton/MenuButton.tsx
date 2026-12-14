@@ -202,6 +202,18 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
     hide()
   }
 
+  // The menu takes Escape: nothing around it (a dialog the trigger sits in) closes with it. The
+  // rows of a submenu keep the key for their submenu.
+  const handleMenuKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return
+    const element = menuRef.current
+    if (!element || !(event.target instanceof Element)) return
+    if (event.target.closest('[popover]') !== element) return
+    event.preventDefault()
+    event.stopPropagation()
+    hide()
+  }
+
   const triggerProps = {
     'aria-expanded': expanded,
     'aria-haspopup': 'menu',
@@ -232,6 +244,7 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
         data-ui-menu-popover=""
         onBeforeToggle={handleBeforeToggle}
         onClick={handleMenuClick}
+        onKeyDown={handleMenuKeyDown}
         onKeyDownCapture={handleMenuNavigationKeys}
         onToggle={handleToggle}
         placement={popover?.placement}

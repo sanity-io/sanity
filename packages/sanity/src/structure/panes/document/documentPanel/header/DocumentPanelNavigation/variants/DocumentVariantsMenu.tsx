@@ -88,6 +88,7 @@ function VariantMenuItem(props: {
       iconRight={hasVersions ? <VersionCount bundleTitles={bundleTitles} /> : undefined}
       onClick={handleClick}
       pressed={isSelected}
+      role="menuitemradio"
       selected={isSelected}
       text={getVariantTitle(variant)}
     />
@@ -294,6 +295,7 @@ export function DocumentVariantsMenu() {
               }
               onClick={handleSelectDefault}
               pressed={isDefaultSelected}
+              role="menuitemradio"
               selected={isDefaultSelected}
               text={defaultLabel}
             />

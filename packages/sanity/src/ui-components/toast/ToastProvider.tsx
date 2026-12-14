@@ -42,9 +42,11 @@ function plainText(node: ReactNode): string | null {
 
 /**
  * `@sanity/ui` 5 types `title` and `description` as strings: its screen reader announcement and
- * the dismiss button's label interpolate them, so a node there reads as `[object Object]`. A title
- * that is plain text in markup is passed as that text. Other nodes (translations, components) and
- * descriptions stay nodes, so they render as written; their announcement is the remaining v5 gap.
+ * the dismiss button's label interpolate them, so a node there would read as `[object Object]`. A
+ * title that is plain text in markup is passed as that text. Other nodes (translations,
+ * components) and descriptions stay nodes, so they render as written; to the interpolation they
+ * are empty text, which leaves the announcement to the toast's title. Announcing the text of a
+ * component is the remaining v5 gap.
  */
 function toToasterParams(
   {closable, description, duration, id, onClose, status, title}: ToastParams,
@@ -58,10 +60,19 @@ function toToasterParams(
     ...(duration !== undefined && {duration}),
     ...(id !== undefined && {id}),
     ...(onClose !== undefined && {onClose}),
-    title: titleText ?? (inV4Theme(title, scheme) as string),
-    description: inV4Theme(description, scheme) as string | undefined,
+    title: titleText ?? (silentInText(inV4Theme(title, scheme)) as string),
+    description: silentInText(inV4Theme(description, scheme)) as string | undefined,
     tone: status ? TONES[status] : undefined,
   }
+}
+
+/**
+ * A node that coerces to empty text. The element itself is frozen, so it is the prototype of a
+ * new object: React reads the element through it, and a template literal reads the `toString`.
+ */
+function silentInText(node: ReactNode): ReactNode {
+  if (!isValidElement(node)) return node
+  return Object.create(node, {toString: {value: () => ''}}) as ReactNode
 }
 
 /**

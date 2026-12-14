@@ -1,8 +1,11 @@
 /**
- * Dialogs render their content into the hosting pane's portal — outside the pane's DOM
- * subtree — and shadow the ambient `BoundaryElementProvider` with their own scroll box (#12721).
- * Popovers that may escape the dialog (reference results, the array insert menu) must still
- * resolve to the pane's declared portal boundary from inside every dialog implementation.
+ * A dialog opens in the browser's top layer and its content renders into the dialog, as does
+ * everything that opens from that content. The hosting pane is no boundary for what is inside:
+ * a dialog declares its own scroll container as the boundary of the overlays below it, the same
+ * one for every dialog implementation (reference results, the array insert menu).
+ *
+ * A popover (the PTE annotation popover, the array item popover) stays in place in the DOM, so
+ * the pane keeps declaring the boundary for what opens from it (#12721, #14661, #14726).
  *
  * A DOM containment test between pane and input fails this by construction, which is how
  * #14661 / #14726 happened, so these tests mount the real wrappers under a pane-shaped surface
@@ -161,7 +164,7 @@ const TOP_LAYER_WRAPPERS = new Set([
   'EnhancedObjectDialog popover (tree editing)',
 ])
 
-describe('dialogs keep the pane as boundary for popovers that escape them', () => {
+describe('overlays below a wrapper resolve to one boundary', () => {
   beforeEach(() => {
     capture.current = null
     pane.scroller = null
@@ -169,7 +172,7 @@ describe('dialogs keep the pane as boundary for popovers that escape them', () =
   })
 
   for (const [name, renderWrapper] of Object.entries(wrappers)) {
-    const portals = !TOP_LAYER_WRAPPERS.has(name)
+    const isDialog = !TOP_LAYER_WRAPPERS.has(name)
     test(name, async () => {
       const wrapper = await createTestProvider()
 
@@ -192,18 +195,30 @@ describe('dialogs keep the pane as boundary for popovers that escape them', () =
 
       await waitFor(() => {
         expect(capture.current?.boundary).not.toBeNull()
-        expect(capture.current?.boundary).toBe(pane.scroller)
+        expect(capture.current?.portalBoundary).not.toBeNull()
       })
-      expect(capture.current?.portalBoundary).toBe(pane.scroller)
+      const {boundary, portalBoundary, probe} = capture.current!
+
+      if (!isDialog) {
+        // A popover opens in the browser's top layer, and stays where it is in the DOM: the pane
+        // is still the boundary of what opens from it
+        expect(boundary).toBe(pane.scroller)
+        expect(portalBoundary).toBe(pane.scroller)
+        return
+      }
 
       // A dialog really portaled out of the pane's DOM subtree — the case a containment test
-      // between pane and input gets wrong. A popover opens in the browser's top layer instead, and
-      // stays where it is in the DOM.
-      if (portals) {
-        const probe = capture.current!.probe
-        expect(pane.scroller!.contains(probe)).toBe(false)
-        expect(pane.portal!.contains(probe)).toBe(true)
-      }
+      // between pane and input gets wrong
+      expect(pane.scroller!.contains(probe)).toBe(false)
+      expect(pane.portal!.contains(probe)).toBe(true)
+
+      // The boundary of the overlays below a dialog is the dialog's scroll container, whichever
+      // dialog it is
+      const dialog = probe.closest('dialog')!
+      expect(boundary).toBe(portalBoundary)
+      expect(boundary).not.toBe(pane.scroller)
+      expect(boundary).toBe(dialog.querySelector('[data-ui="DialogContent"]'))
+      expect(boundary!.contains(probe)).toBe(true)
     })
   }
 })

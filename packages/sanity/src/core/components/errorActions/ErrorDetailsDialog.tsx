@@ -46,6 +46,14 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
     [onClose],
   )
 
+  // `@sanity/ui`'s own close button of the header is labelled "Close", like the footer button
+  // that closes the dialog with the same words. It keeps the label `@sanity/ui` 4's dialog gave it.
+  const labelHeaderCloseButton = useCallback((element: HTMLDialogElement | null) => {
+    element
+      ?.querySelector(':scope > :first-child > button')
+      ?.setAttribute('aria-label', strings['error-details-dialog.close-icon'])
+  }, [])
+
   return (
     // This is not the ui-components Dialog: that one calls `useTranslation`, and on the root crash
     // screen (under `FallbackLocaleProvider`) that suspends until the studio strings load,
@@ -58,6 +66,7 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
       header={strings['error-details-dialog.header']}
       onClose={handleClose}
       open
+      ref={labelHeaderCloseButton}
       size={2}
     >
       <Dialog.Content className={dialogContent}>

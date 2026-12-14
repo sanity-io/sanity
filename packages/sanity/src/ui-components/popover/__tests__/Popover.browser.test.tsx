@@ -1,7 +1,7 @@
 import {useState} from 'react'
-import {describe, expect, it} from 'vitest'
+import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
-import {page} from 'vitest/browser'
+import {page, userEvent} from 'vitest/browser'
 
 import {Popover} from '../Popover'
 
@@ -49,5 +49,60 @@ describe('Popover', () => {
     await expect
       .poll(() => Math.round(popover.getBoundingClientRect().width))
       .toBe(Math.round(document.querySelector('button')!.getBoundingClientRect().width))
+  })
+
+  it('opens beside a clipped pane edge, and its content beyond the clip takes clicks', async () => {
+    const onPick = vi.fn()
+    function ClippedPane() {
+      const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null)
+      return (
+        <div style={{padding: 40}}>
+          <div
+            data-testid="pane"
+            style={{
+              contain: 'paint',
+              height: 120,
+              overflow: 'hidden',
+              position: 'relative',
+              width: 200,
+            }}
+          >
+            <button ref={setAnchor} type="button">
+              Anchor
+            </button>
+            <Popover
+              content={
+                <div style={{display: 'flex', justifyContent: 'flex-end', width: 320}}>
+                  <button onClick={onPick} type="button">
+                    Beyond the clip
+                  </button>
+                </div>
+              }
+              open
+              placement="right-start"
+              referenceElement={anchor}
+            />
+          </div>
+        </div>
+      )
+    }
+    await render(<ClippedPane />)
+
+    const popover = document.querySelector<HTMLElement>('[data-ui="Popover"]')!
+    await expect.element(page.getByRole('button', {name: 'Beyond the clip'})).toBeVisible()
+    expect(popover.matches(':popover-open')).toBe(true)
+    // It renders in the top layer: the clipped pane neither contains nor clips it
+    const paneRect = document.querySelector('[data-testid="pane"]')!.getBoundingClientRect()
+    const buttonRect = page
+      .getByRole('button', {name: 'Beyond the clip'})
+      .element()
+      .getBoundingClientRect()
+    expect(buttonRect.right).toBeGreaterThan(paneRect.right)
+    const beyondClip = document.elementFromPoint(buttonRect.left + 4, buttonRect.top + 4)
+    expect(beyondClip).toBe(page.getByRole('button', {name: 'Beyond the clip'}).element())
+    expect(buttonRect.left).toBeGreaterThan(paneRect.right)
+
+    await userEvent.click(page.getByRole('button', {name: 'Beyond the clip'}))
+    expect(onPick).toHaveBeenCalledTimes(1)
   })
 })

@@ -1,7 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {isKeySegment, type Path, type SchemaType} from '@sanity/types'
-// oxlint-disable-next-line no-restricted-imports
-import {Button} from '@sanity/ui'
 import {isEqual} from '@sanity/util/paths'
 import {
   type PropsWithChildren,
@@ -14,6 +12,7 @@ import {
 import {EnhancedObjectDialogScrollContext} from 'sanity/_singletons'
 import {Badge, Text, Box, Flex, PressArea} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {useElementSize} from '../../../../ui-components/hooks/useElementSize'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -336,7 +335,7 @@ export function DialogBreadcrumbs({
           <MenuButton
             id="breadcrumb-overflow-menu-button"
             button={
-              <Button mode="bleed" padding={1} style={overflowButtonStyle}>
+              <Button mode="bleed" paddingLeft={1} paddingY={1} style={overflowButtonStyle} text="">
                 <Flex overflow="hidden">
                   <Text
                     size={1}

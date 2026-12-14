@@ -6,11 +6,12 @@ import {AUTOCOMPLETE_POPOVER_BOUNDARY} from '../inputs/referenceAutocompletePopo
  * Floating UI boundary for a reference autocomplete popover (used as both `floatingBoundary` and
  * `referenceBoundary`), in order of preference:
  *
- * 1. The boundary declared by the hosting surface through `PortalBoundaryProvider` — the document
- *    pane declares its scroll container. It wins regardless of where the input sits in the DOM:
- *    dialogs and Portable Text object popovers are portaled, so no containment test can find
- *    the pane from inside them, and dialogs must not shadow it with their own scroll box. Results
- *    may escape the dialog but stay between the pane header and footer (#14661, #14726).
+ * 1. The boundary declared by the hosting surface through `PortalBoundaryProvider`: a dialog
+ *    declares its scroll container, the document pane its own. It wins regardless of where the
+ *    input sits in the DOM: dialogs render into the browser's top layer and the portals of
+ *    Portable Text object popovers are portaled, so no containment test can find the surface
+ *    from inside them. Every dialog implementation resolves to its dialog's scroll container
+ *    (#14661, #14726).
  * 2. Otherwise the ambient `BoundaryElementProvider`, when it actually contains the input.
  * 3. Otherwise the document root, so a popover in a body-portaled dialog (Media Library,
  *    create-new document) is positioned against the viewport instead of being marked hidden.

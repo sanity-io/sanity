@@ -4,16 +4,28 @@ import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Autocomplete} from '../../autocomplete/Autocomplete'
+import {ConfirmPopover} from '../../confirmPopover/ConfirmPopover'
 import {Menu} from '../../menu/Menu'
 import {MenuButton} from '../../menuButton/MenuButton'
 import {MenuItem} from '../../menuItem/MenuItem'
 import {Popover} from '../../popover/Popover'
+import {Portal} from '../../portal/Portal'
+import {PortalProvider} from '../../portal/PortalProvider'
 import {usePortal} from '../../portal/usePortal'
 import {Tooltip} from '../../tooltip/Tooltip'
 import {Dialog} from '../Dialog'
 
 function renderDialog(node: React.ReactNode) {
   return render(<TestWrapper schemaTypes={[]}>{node}</TestWrapper>)
+}
+
+function NamedPortalProbe() {
+  return (
+    <Portal __unstable_name="named">
+      <span data-testid="named-portal-content">Named</span>
+    </Portal>
+  )
 }
 
 function PortalProbe() {
@@ -195,6 +207,176 @@ describe('Dialog', () => {
       await expect.element(page.getByRole('tooltip'), {timeout: 3000}).toBeVisible()
       const dialog = document.querySelector('dialog')!
       expect(dialog.contains(document.querySelector('[role="tooltip"]'))).toBe(true)
+    })
+  })
+  describe('Escape with an overlay open inside the dialog', () => {
+    it('closes the picker of an autocomplete first and returns the focus to its input', async () => {
+      const onClose = vi.fn()
+      await renderDialog(
+        <Dialog header="Edit" id="escape-autocomplete" onClose={onClose}>
+          <Autocomplete
+            aria-label="City"
+            id="city"
+            options={[{value: 'Oslo'}, {value: 'Osaka'}, {value: 'Paris'}]}
+          />
+        </Dialog>,
+      )
+      const input = page.getByRole('combobox', {name: 'City'})
+      await userEvent.click(input)
+      await userEvent.type(input, 'os')
+      await expect.element(page.getByRole('option', {name: 'Oslo'})).toBeVisible()
+      await expect.element(input).toHaveFocus()
+
+      await userEvent.keyboard('{Escape}')
+      await expect.element(input).toHaveAttribute('aria-expanded', 'false')
+      await expect.element(input).toHaveFocus()
+      // Give a stray `cancel` the time to arrive
+      await new Promise((resolve) => setTimeout(resolve, 200))
+      expect(onClose).not.toHaveBeenCalled()
+
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(() => onClose.mock.calls.length).toBe(1)
+    })
+
+    it('keeps the dialog open for a controlled popover, with the focus on its trigger', async () => {
+      const onClose = vi.fn()
+      function Harness() {
+        const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null)
+        const [open, setOpen] = useState(true)
+        return (
+          <Dialog header="Confirm" id="escape-confirm" onClose={onClose}>
+            <button ref={setAnchor} type="button">
+              Delete
+            </button>
+            <ConfirmPopover
+              message="Sure?"
+              onCancel={() => setOpen(false)}
+              onConfirm={() => setOpen(false)}
+              open={open}
+              referenceElement={anchor}
+            />
+          </Dialog>
+        )
+      }
+      await renderDialog(<Harness />)
+      await expect.element(page.getByText('Sure?')).toBeVisible()
+      page.getByRole('button', {name: 'Delete'}).element().focus()
+
+      await userEvent.keyboard('{Escape}')
+      await expect.element(page.getByText('Sure?')).not.toBeInTheDocument()
+      await new Promise((resolve) => setTimeout(resolve, 200))
+      expect(onClose).not.toHaveBeenCalled()
+      expect(document.querySelector('dialog')?.open).toBe(true)
+
+      await userEvent.keyboard('{Escape}')
+      await expect.poll(() => onClose.mock.calls.length).toBe(1)
+    })
+
+    it('does not close the dialog for a native cancel while a manual popover is open', async () => {
+      const onClose = vi.fn()
+      function Harness() {
+        const [anchor, setAnchor] = useState<HTMLButtonElement | null>(null)
+        return (
+          <Dialog header="Popover" id="escape-manual" onClose={onClose}>
+            <button ref={setAnchor} type="button">
+              Anchor
+            </button>
+            <Popover content={<input aria-label="Inside" />} open referenceElement={anchor} />
+          </Dialog>
+        )
+      }
+      await renderDialog(<Harness />)
+      await expect.element(page.getByLabelText('Inside')).toBeVisible()
+      page.getByLabelText('Inside').element().focus()
+
+      await userEvent.keyboard('{Escape}')
+      await new Promise((resolve) => setTimeout(resolve, 200))
+      expect(onClose).not.toHaveBeenCalled()
+      expect(document.querySelector('dialog')?.open).toBe(true)
+
+      document.querySelector('dialog')!.dispatchEvent(new Event('cancel', {cancelable: true}))
+      await new Promise((resolve) => setTimeout(resolve, 100))
+      expect(onClose).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('portals around every slot', () => {
+    it('shows a tooltip of a footer control inside the dialog', async () => {
+      await renderDialog(
+        <Dialog
+          footerContent={
+            <Tooltip content="Footer tip">
+              <button type="button">Publish</button>
+            </Tooltip>
+          }
+          header="Footer"
+          id="footer-tooltip"
+          onClose={() => undefined}
+        >
+          <input aria-label="Field" />
+        </Dialog>,
+      )
+      await userEvent.hover(page.getByRole('button', {name: 'Publish'}))
+      await expect.element(page.getByRole('tooltip'), {timeout: 3000}).toBeVisible()
+      const dialog = document.querySelector('dialog')!
+      expect(dialog.contains(document.querySelector('[role="tooltip"]'))).toBe(true)
+    })
+
+    it('shows a tooltip of a footer button of the confirm and cancel footer inside the dialog', async () => {
+      await renderDialog(
+        <Dialog
+          footer={{
+            cancelButton: {tooltipProps: {content: 'Cancel tip'}},
+            confirmButton: {text: 'Confirm'},
+          }}
+          header="Footer"
+          id="footer-buttons"
+          onClose={() => undefined}
+        >
+          <input aria-label="Field" />
+        </Dialog>,
+      )
+      await userEvent.hover(page.getByTestId('cancel-button'))
+      await expect.element(page.getByRole('tooltip'), {timeout: 3000}).toBeVisible()
+      const dialog = document.querySelector('dialog')!
+      expect(dialog.contains(document.querySelector('[role="tooltip"]'))).toBe(true)
+    })
+
+    it('portals a rich header into the dialog', async () => {
+      await renderDialog(
+        <Dialog header={<PortalProbe />} id="header-portal" onClose={() => undefined}>
+          <input aria-label="Field" />
+        </Dialog>,
+      )
+      await expect.element(page.getByTestId('portal-inside')).toHaveTextContent('true')
+    })
+
+    it('points a named portal target the dialog inherits into the dialog', async () => {
+      function Harness() {
+        const [outside, setOutside] = useState<HTMLDivElement | null>(null)
+        return (
+          <>
+            <div data-testid="outside-target" ref={setOutside} />
+            <PortalProvider __unstable_elements={{named: outside}} element={document.body}>
+              <Dialog
+                footerContent={<NamedPortalProbe />}
+                header="Named"
+                id="named-portal"
+                onClose={() => undefined}
+              >
+                <NamedPortalProbe />
+              </Dialog>
+            </PortalProvider>
+          </>
+        )
+      }
+      await renderDialog(<Harness />)
+      await expect.element(page.getByTestId('named-portal-content').first()).toBeVisible()
+      const dialog = document.querySelector('dialog')!
+      const nodes = document.querySelectorAll('[data-testid="named-portal-content"]')
+      expect(nodes).toHaveLength(2)
+      for (const node of nodes) expect(dialog.contains(node)).toBe(true)
+      expect(document.querySelector('[data-testid="outside-target"]')?.children).toHaveLength(0)
     })
   })
 })

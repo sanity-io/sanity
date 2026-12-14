@@ -36,10 +36,12 @@ it('shows the slow-protocol warning toast with its help link and snooze action',
 
   // `useConditionalToast` pushes the toast on its next one-second clock tick
   // after the probe answers, so the toast appears about a second after mount.
-  await expect.element(page.getByText("You've got your brakes on")).toBeVisible()
+  // The Toaster repeats the title in a live region for screen readers: match the visible text
+  await expect.element(page.getByText("You've got your brakes on", {exact: true})).toBeVisible()
   await expect
     .element(page.getByText('Your browser is using an outdated HTTP protocol'))
     .toBeVisible()
+  expect(document.body.textContent).not.toContain('[object Object]')
   await expect
     .element(page.getByRole('link', {name: 'Learn more'}))
     .toHaveAttribute('href', expect.stringContaining('http1-performance-issues'))

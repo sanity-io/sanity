@@ -4,10 +4,23 @@ import {PaneLayoutContext} from 'sanity/_singletons'
 import {Flex, type LayoutProps} from 'ui5'
 
 import {useElementSize} from '../../../ui-components/hooks/useElementSize'
-import {toneClassName} from '../../../ui-components/tones/tones'
+import {type CardTone, toneClassName} from '../../../ui-components/tones/tones'
 import {paneLayoutRoot} from './PaneLayout.css'
 import {createPaneLayoutController, type PaneLayoutState} from './paneLayoutController'
 import {type PaneLayoutContextValue} from './types'
+
+/** The values the `flex` prop of `@sanity/ui` 4 took. */
+type V4FlexValue = number | 'auto' | 'initial' | 'none'
+
+/** The container widths of `@sanity/ui` 4 and 5: step 0 is 320px, up to step 5, 1920px. */
+const CONTAINER_WIDTHS = [
+  'var(--sui-container-0)',
+  'var(--sui-container-1)',
+  'var(--sui-container-2)',
+  'var(--sui-container-3)',
+  'var(--sui-container-4)',
+  'var(--sui-container-5)',
+]
 
 /**
  *
@@ -18,6 +31,36 @@ export interface PaneLayoutProps {
   minWidth?: number
   onCollapse?: () => void
   onExpand?: () => void
+  /**
+   * The `flex` shorthand of `@sanity/ui` 4, kept so that existing callers work: a number is the
+   * flex grow, with a basis of 0 as in CSS `flex: 1`. `flexGrow`, `flexShrink` and `flexBasis`
+   * take precedence.
+   */
+  flex?: V4FlexValue
+  /**
+   * The tone of `@sanity/ui` 4, kept so that existing callers work. Defaults to `default`.
+   */
+  tone?: CardTone | 'inherit'
+}
+
+/**
+ * Maps the `flex` of `@sanity/ui` 4 onto the grow, shrink and basis props of `@sanity/ui` 5, as
+ * the CSS `flex` shorthand would set them.
+ */
+function flexProps(flex: V4FlexValue | undefined): FlexLonghands {
+  if (flex === undefined) return {}
+  if (typeof flex === 'number') return {flexBasis: '0%', flexGrow: flex, flexShrink: 1}
+  if (flex === 'auto') return {flexBasis: 'auto', flexGrow: 1, flexShrink: 1}
+  if (flex === 'none') return {flexBasis: 'auto', flexGrow: 0, flexShrink: 0}
+  return {flexBasis: 'auto', flexGrow: 0, flexShrink: 1}
+}
+
+type FlexLonghands = Pick<LayoutProps, 'flexBasis' | 'flexGrow' | 'flexShrink'>
+
+/** A `width` of `@sanity/ui` 4 was a container step; `@sanity/ui` 5's is a CSS length. */
+function widthProp(width: LayoutProps['width'] | number): LayoutProps['width'] {
+  if (typeof width === 'number') return CONTAINER_WIDTHS[width] ?? undefined
+  return width
 }
 
 /**
@@ -28,10 +71,22 @@ export interface PaneLayoutProps {
  */
 export function PaneLayout(
   props: PaneLayoutProps &
-    Omit<LayoutProps, 'tone' | 'minWidth'> &
-    Omit<HTMLProps<HTMLDivElement>, keyof LayoutProps | 'as' | 'ref' | 'wrap'>,
+    Omit<LayoutProps, 'tone' | 'minWidth' | 'width'> & {
+      /** A CSS length, or a container step (`@sanity/ui` 4): 0 is 320px, 1 is 640px, up to 5. */
+      width?: LayoutProps['width'] | number
+    } & Omit<HTMLProps<HTMLDivElement>, keyof LayoutProps | 'as' | 'ref' | 'wrap'>,
 ) {
-  const {children, className, minWidth, onCollapse, onExpand, ...restProps} = props
+  const {
+    children,
+    className,
+    flex,
+    minWidth,
+    onCollapse,
+    onExpand,
+    tone = 'default',
+    width: widthProps,
+    ...restProps
+  } = props
   const [controller] = useState(() => createPaneLayoutController())
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const rootSize = useElementSize(rootElement)
@@ -77,11 +132,13 @@ export function PaneLayout(
   return (
     <PaneLayoutContext.Provider value={paneLayout}>
       <Flex
-        className={clsx(toneClassName(), paneLayoutRoot, className)}
+        className={clsx(tone !== 'inherit' && toneClassName(tone), paneLayoutRoot, className)}
         data-ui="PaneLayout"
         overflow={collapsed ? undefined : 'auto'}
         position="relative"
         zIndex={1}
+        {...flexProps(flex)}
+        width={widthProp(widthProps)}
         {...restProps}
         data-collapsed={collapsed ? '' : undefined}
         // The `data-resizing` attribute is used to improve cursor behavior

@@ -172,4 +172,61 @@ describe('PaneLayout', () => {
       .poll(() => header.getBoundingClientRect().top)
       .toBe(frame.getBoundingClientRect().top)
   })
+
+  // The props of `@sanity/ui` 4's `Card`, which `PaneLayout` took before the port
+  describe('props of @sanity/ui 4', () => {
+    it('maps flex to flex grow, shrink and basis, as the CSS shorthand does', async () => {
+      await render(
+        <div style={{display: 'flex', width: 900}}>
+          <div style={{flexShrink: 0, width: 100}} />
+          <PaneLayout data-testid="grows" flex={1} />
+          <PaneLayout data-testid="none" flex="none" width={0} />
+          <PaneLayout data-testid="auto" flex="auto" />
+        </div>,
+      )
+      const grows = getComputedStyle(page.getByTestId('grows').element())
+      expect([grows.flexGrow, grows.flexShrink, grows.flexBasis]).toEqual(['1', '1', '0%'])
+      const none = getComputedStyle(page.getByTestId('none').element())
+      expect([none.flexGrow, none.flexShrink]).toEqual(['0', '0'])
+      const auto = getComputedStyle(page.getByTestId('auto').element())
+      expect([auto.flexGrow, auto.flexShrink, auto.flexBasis]).toEqual(['1', '1', 'auto'])
+    })
+
+    it('maps a numeric width to the container width of that step', async () => {
+      await render(
+        <div style={{width: 1400}}>
+          <PaneLayout data-testid="step-0" width={0} />
+          <PaneLayout data-testid="step-1" width={1} />
+          <PaneLayout data-testid="step-3" width={3} />
+          <PaneLayout data-testid="css" width="50%" />
+        </div>,
+      )
+      const widths = ['step-0', 'step-1', 'step-3', 'css'].map(
+        (id) => page.getByTestId(id).element().getBoundingClientRect().width,
+      )
+      expect(widths).toEqual([320, 640, 1280, 700])
+    })
+
+    it('paints the tone, and nothing with the tone inherit', async () => {
+      await render(
+        <div>
+          <PaneLayout data-testid="default" />
+          <PaneLayout data-testid="primary" tone="primary" />
+          <PaneLayout data-testid="inherit" tone="inherit" />
+        </div>,
+      )
+      expect(page.getByTestId('default').element().classList.contains('sanity-tone-default')).toBe(
+        true,
+      )
+      expect(page.getByTestId('primary').element().classList.contains('sanity-tone-primary')).toBe(
+        true,
+      )
+      expect(page.getByTestId('primary').element().classList.contains('sanity-tone-default')).toBe(
+        false,
+      )
+      expect(page.getByTestId('inherit').element().getAttribute('class')).not.toContain(
+        'sanity-tone-',
+      )
+    })
+  })
 })

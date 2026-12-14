@@ -1,3 +1,4 @@
+import {clsx} from 'clsx'
 import {type ReactNode, useRef} from 'react'
 import {Box, Flex, VStack} from 'ui5'
 
@@ -34,6 +35,7 @@ export function RowLayout(props: RowLayoutProps) {
   } = props
 
   const elementRef = useRef<HTMLDivElement | null>(null)
+  const rootToneProps = toneProps(tone ?? 'default')
 
   useDidUpdate(focused, (hadFocus, hasFocus) => {
     if (!hadFocus && hasFocus) {
@@ -44,11 +46,11 @@ export function RowLayout(props: RowLayoutProps) {
   return (
     <Box
       ref={elementRef}
-      className={root}
       aria-selected={selected}
       radius={1}
       padding={1}
-      {...toneProps(tone ?? 'default')}
+      {...rootToneProps}
+      className={clsx(root, rootToneProps.className)}
     >
       <VStack gap={1}>
         <Flex alignItems="center" gap={1}>

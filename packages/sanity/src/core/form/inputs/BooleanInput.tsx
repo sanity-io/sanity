@@ -1,5 +1,8 @@
+import {clsx} from 'clsx'
+import {type ComponentProps, useLayoutEffect, useMemo, useRef} from 'react'
 import {Checkbox, Flex, Box, Switch} from 'ui5'
 
+import {composeRefs} from '../../../ui-components/hooks/composeRefs'
 import {type CardTone, toneProps} from '../../../ui-components/tones/tones'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -8,7 +11,24 @@ import {FormFieldHeaderText} from '../components/formField/FormFieldHeaderText'
 import {FormFieldStatus} from '../components/formField/FormFieldStatus'
 import {useFieldActions} from '../field/actions/useFieldActions'
 import {type BooleanInputProps} from '../types/inputProps'
-import {centerAlignedBox} from './BooleanInput.css'
+import {centerAlignedBox, mixedSwitch} from './BooleanInput.css'
+
+/**
+ * `@sanity/ui` 5's switch has no mixed state. A value that is not set draws the thumb in the
+ * middle of the track, as `@sanity/ui` 4 did, and is `:indeterminate` for assistive technology.
+ */
+function MixedSwitch(props: ComponentProps<typeof Switch> & {indeterminate: boolean}) {
+  const {className, indeterminate, ref, ...rest} = props
+  const inputRef = useRef<HTMLInputElement | null>(null)
+  const refs = useMemo(() => composeRefs<HTMLInputElement>(inputRef, ref), [ref])
+
+  // After every render: the browser clears the mixed state when the input is clicked
+  useLayoutEffect(() => {
+    if (inputRef.current) inputRef.current.indeterminate = indeterminate
+  })
+
+  return <Switch {...rest} className={clsx(indeterminate && mixedSwitch, className)} ref={refs} />
+}
 
 /**
  * @hidden
@@ -45,7 +65,13 @@ export function BooleanInput(props: BooleanInputProps) {
           indeterminate={indeterminate}
         />
       ) : (
-        <Switch {...elementProps} checked={checked} disabled={readOnly} readOnly={readOnly} />
+        <MixedSwitch
+          {...elementProps}
+          checked={checked}
+          disabled={readOnly}
+          indeterminate={indeterminate}
+          readOnly={readOnly}
+        />
       )}
     </Box>
   )
