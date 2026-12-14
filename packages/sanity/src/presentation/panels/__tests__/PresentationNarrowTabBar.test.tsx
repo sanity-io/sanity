@@ -41,8 +41,13 @@ describe('PresentationNarrowTabBar', () => {
     await renderTabBar({navigatorEnabled: true})
 
     await screen.findByRole('tab', {name: 'Presentation'})
-    const tabs = screen.getAllByRole('tab').map((tab) => tab.textContent)
-    expect(tabs).toEqual(['Presentation', 'Navigator', 'Structure'])
+    // A tab's text content is repeated by a hidden element that reserves room for its bold state,
+    // so read the order from the accessible names
+    const tabs = screen.getAllByRole('tab')
+    expect(tabs).toHaveLength(3)
+    expect(tabs[0]).toHaveAccessibleName('Presentation')
+    expect(tabs[1]).toHaveAccessibleName('Navigator')
+    expect(tabs[2]).toHaveAccessibleName('Structure')
   })
 
   it('omits the structure tab when the document panel is hidden', async () => {

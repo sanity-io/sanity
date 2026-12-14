@@ -1,5 +1,6 @@
+import {TabList} from '@astryxdesign/core/TabList'
 import {type ReleaseState} from '@sanity/client'
-import {Skeleton, TabList} from '@sanity/ui'
+import {Skeleton} from '@sanity/ui'
 import {useMemo} from 'react'
 import {Container, Box, Flex} from 'ui5'
 
@@ -13,6 +14,9 @@ import {
   type FilterTabConfig,
 } from '../releaseDocumentActions'
 import {type DocumentInRelease} from '../types'
+
+// Each tab reports its own click, so the list's change callback has nothing to add
+const NOOP = () => {}
 
 interface ReleaseDocumentFilterTabsProps {
   documents: DocumentInRelease[]
@@ -114,7 +118,7 @@ function ReleaseDocumentFilterTabsInner({
   }
 
   const tabList = (
-    <TabList gap={1}>
+    <TabList role="tablist" value={`filter-tab-${activeFilter}`} onChange={NOOP}>
       {FILTER_TAB_CONFIGS.map((config) => {
         const isSelected = activeFilter === config.key
 

@@ -1,6 +1,5 @@
-import {TabList} from '@sanity/ui'
+import {TabList} from '@astryxdesign/core/TabList'
 import {useCallback, useMemo, type CSSProperties} from 'react'
-import {Text} from 'ui5'
 
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -12,6 +11,9 @@ const LIST_STYLES: CSSProperties = {
   justifyContent: 'space-between',
   display: 'flex',
 }
+
+// Each tab reports its own click, so the list's change callback has nothing to add
+const NOOP = () => {}
 
 interface TasksListTabsProps {
   activeTabId: string
@@ -55,19 +57,16 @@ export function TasksListTabs({activeTabId, onChange}: TasksListTabsProps) {
   )
 
   return (
-    <TabList gap={2} style={LIST_STYLES}>
+    <TabList role="tablist" value={`${activeTabId}-tab`} onChange={NOOP} style={LIST_STYLES}>
       {tabs.map((tab) => (
         <Tab
           key={`${tab.id}-tab`}
           aria-controls={`${tab.id}-panel`}
           id={`${tab.id}-tab`}
+          label={tab.label}
           onClick={() => handleTabChange(tab)}
           selected={tab.id === activeTabId}
-        >
-          <Text size={1} weight="medium" as="div" trim={true}>
-            {tab.label}
-          </Text>
-        </Tab>
+        />
       ))}
     </TabList>
   )

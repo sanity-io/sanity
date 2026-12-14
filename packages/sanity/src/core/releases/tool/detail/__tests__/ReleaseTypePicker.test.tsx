@@ -125,7 +125,7 @@ describe('ReleaseTypePicker', () => {
       expect(screen.queryByTestId('date-input')).not.toBeInTheDocument()
       expect(queryByDataUi(document.body, 'Calendar')).not.toBeInTheDocument()
 
-      const scheduledTab = screen.getByText('Undecided')
+      const scheduledTab = screen.getByRole('tab', {name: 'Undecided'})
       await userEvent.click(scheduledTab)
       expect(screen.queryByTestId('date-input')).not.toBeInTheDocument()
       expect(queryByDataUi(document.body, 'Calendar')).not.toBeInTheDocument()
@@ -299,7 +299,7 @@ describe('ReleaseTypePicker', () => {
 
       const pickerButton = screen.getByRole('button')
       await userEvent.click(pickerButton)
-      await userEvent.click(screen.getByText('Undecided'))
+      await userEvent.click(screen.getByRole('tab', {name: 'Undecided'}))
       await userEvent.click(screen.getByTestId('release-type-picker'))
 
       await waitFor(() => {
