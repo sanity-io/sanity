@@ -1,19 +1,36 @@
 /* oxlint-disable i18next/no-literal-string */
+import {Badge} from '@astryxdesign/core/Badge'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type AuthProvider, type AuthProviderResponse, type SanityClient} from '@sanity/client'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Badge, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {type Observable} from 'rxjs'
-import {Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {type LegacyAuthConfig} from '../../../config/auth/types'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type LoginComponentProps} from '../types'
 import {CustomLogo, providerLogos} from './providerLogos'
+
+const styles = stylex.create({
+  icon: {margin: '-0.375rem'},
+  body: {flexBasis: '0%', flexGrow: 1, marginLeft: primitives['--sanity-space-3']},
+  muted: {color: 'var(--card-muted-fg-color)'},
+  lastUsed: {width: '100%'},
+  lastUsedBadge: {alignSelf: 'start', marginBottom: '8px'},
+  or: {margin: '13px 0 13px 0'},
+})
 
 const SANITY_LAST_USED_PROVIDER_KEY = 'sanity:last_used_provider'
 
@@ -196,59 +213,52 @@ export function createLoginComponent({
     // dead-end chooser.
     if (providers.length === 0) {
       return (
-        <Card padding={4} radius={2} shadow={1} tone="caution">
-          <Flex>
-            <Box>
-              <Icon
-                size={1}
-                muted
-                icon={WarningOutlineIcon}
-                tone="caution"
-                style={{margin: '-0.375rem'}}
-              />
-            </Box>
-            <Flex flexBasis="0%" flexGrow={1} marginLeft={3} gap={4} flexDirection="column">
-              <Text as="h1" size={1} weight="medium" trim={true} tone="caution">
+        <StudioCard padding={4} radius={2} shadow={1} tone="caution">
+          <HStack>
+            <Icon icon={WarningOutlineIcon} size="md" color="warning" xstyle={styles.icon} />
+            <VStack gap={5} xstyle={styles.body}>
+              <Text as="h1" type="supporting" weight="medium" color="inherit" hasCapsize>
                 No login providers available
               </Text>
-              <Text as="p" muted size={1} trim={true} tone="caution">
+              <Text as="p" type="supporting" color="inherit" xstyle={styles.muted} hasCapsize>
                 The <code>auth.providers</code> setting in your Studio configuration resolved to an
                 empty list. An empty array replaces the default providers with none rather than
                 falling back to them.
               </Text>
-              <Text as="p" muted size={1} trim={true} tone="caution">
+              <Text as="p" type="supporting" color="inherit" xstyle={styles.muted} hasCapsize>
                 Remove <code>auth.providers</code> to use the defaults, or set it to the providers
                 you want.
               </Text>
               {props.onChooseAnotherWorkspace && (
-                <Flex>
+                <HStack>
                   <Button
                     icon={ArrowLeftIcon}
                     mode="ghost"
                     onClick={props.onChooseAnotherWorkspace}
                     text={t('workspaces.action.choose-another-workspace')}
                   />
-                </Flex>
+                </HStack>
               )}
-              <Text as="p" muted size={1} trim={true}>
+              <Text as="p" type="supporting" color="inherit" xstyle={styles.muted} hasCapsize>
                 <Link
+                  type="inherit"
                   href="https://www.sanity.io/docs/configuration#dc516e8cb39e"
-                  openInNewTab
-                  underlined={false}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   style={{color: 'var(--card-link-color)'}}
                 >
                   Learn about auth configuration &rarr;
                 </Link>
               </Text>
-            </Flex>
-          </Flex>
-        </Card>
+            </VStack>
+          </HStack>
+        </StudioCard>
       )
     }
 
     return (
-      <VStack gap={4}>
-        <Heading as="h2" align="center" size={1} trim>
+      <VStack gap={5}>
+        <Heading level={2} justify="center" hasCapsize>
           Choose login provider
         </Heading>
 
@@ -289,15 +299,15 @@ export function createLoginComponent({
 
 function LastUsedProviderButton(props: {href: string; provider: AuthProvider}) {
   return (
-    <Flex flexDirection="column" style={{width: '100%'}}>
-      <Badge radius={2} tone="primary" style={{alignSelf: 'start', marginBottom: '8px'}}>
-        Last used
-      </Badge>
+    <VStack xstyle={styles.lastUsed}>
+      <div {...stylex.props(styles.lastUsedBadge)}>
+        <Badge variant="info" label="Last used" />
+      </div>
       <ProviderButton autoFocus tone="primary" {...props} />
-      <Text size={0} align="center" style={{margin: '13px 0 13px 0'}} as="div" trim={true}>
+      <Text as="div" size="xsm" justify="center" hasCapsize xstyle={styles.or}>
         OR
       </Text>
-    </Flex>
+    </VStack>
   )
 }
 
@@ -333,7 +343,7 @@ function ProviderButton({
       mode="ghost"
       size="large"
       tone={tone}
-      style={{width: '100%'}}
+      width="fill"
       text={provider.title}
       icon={<ProviderLogo provider={provider} />}
       onClick={handleProviderSelect}

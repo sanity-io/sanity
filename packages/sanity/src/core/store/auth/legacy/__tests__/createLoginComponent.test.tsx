@@ -1,5 +1,4 @@
 import {type SanityClient} from '@sanity/client'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen, waitFor} from '@testing-library/react'
 import {of} from 'rxjs'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -120,13 +119,7 @@ describe('LoginComponent redirectOnSingle', () => {
       isHandlingCallback: opts.isHandlingCallback,
     })
 
-    render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-        <LoginComponent projectId="p" basePath="/" />
-      </ThemeProvider>,
-    )
+    render(<LoginComponent projectId="p" redirectPath="/" />)
     return {setHref}
   }
 
@@ -178,13 +171,7 @@ describe('LoginComponent with no providers', () => {
     // dead-end dialog. We surface a caution card explaining the misconfiguration.
     const LoginComponent = createEmptyProviderLogin()
 
-    render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-        <LoginComponent projectId="p" basePath="/" />
-      </ThemeProvider>,
-    )
+    render(<LoginComponent projectId="p" redirectPath="/" />)
 
     await screen.findByText('No login providers available')
     expect(screen.queryByText('Choose login provider')).toBeNull()
@@ -217,13 +204,7 @@ describe('LoginComponent with no providers', () => {
     // There's only one workspace to use, so there's nothing to switch to.
     const LoginComponent = createEmptyProviderLogin()
 
-    render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-        <LoginComponent projectId="p" basePath="/" />
-      </ThemeProvider>,
-    )
+    render(<LoginComponent projectId="p" redirectPath="/" />)
 
     await screen.findByText('No login providers available')
     expect(screen.queryByText('Choose another workspace')).toBeNull()

@@ -1,12 +1,19 @@
-import {Card, Stack, Text} from '@sanity/ui'
+import {Heading} from '@astryxdesign/core/Heading'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {type Observable, of} from 'rxjs'
-import {Heading} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type LoginComponentProps} from '../types'
+
+const styles = stylex.create({
+  muted: {color: 'var(--card-muted-fg-color)'},
+})
 
 /**
  * An error response from the authorization server (RFC 6749 section 4.1.2.1): the error code,
@@ -71,44 +78,48 @@ export function createOAuthLoginComponent({
     }, [redirectPath])
 
     return (
-      <Stack gap={4}>
-        <Heading as="h2" align="center" size={1} trim>
+      <VStack gap={5}>
+        <Heading level={2} justify="center" hasCapsize>
           {t('login.oauth.title')}
         </Heading>
         {startError && (
-          <Card data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
-            <Stack gap={2}>
-              <Text size={1} weight="medium">
+          <StudioCard data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
+            <VStack gap={2}>
+              <Text type="supporting" weight="medium" color="inherit">
                 {t('login.oauth.sign-in-failed')}
               </Text>
-              <Text size={1}>{startError.message}</Text>
-            </Stack>
-          </Card>
+              <Text type="supporting" color="inherit">
+                {startError.message}
+              </Text>
+            </VStack>
+          </StudioCard>
         )}
         {callbackError && (
-          <Card data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
-            <Stack gap={3}>
-              <Stack gap={2}>
-                <Text size={1} weight="medium">
+          <StudioCard data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
+            <VStack gap={3}>
+              <VStack gap={2}>
+                <Text type="supporting" weight="medium" color="inherit">
                   {t('login.oauth.authorization-failed')}
                 </Text>
                 {callbackError.error === 'invalid_target' ? (
                   // In place of the server's description, which on purpose does not say why it
                   // refused the project, and calls the project a "resource".
-                  <Text data-testid="oauth-login-error-hint" size={1}>
+                  <Text data-testid="oauth-login-error-hint" type="supporting" color="inherit">
                     {t('login.oauth.invalid-target-hint')}
                   </Text>
                 ) : (
-                  <Text size={1}>{callbackError.description ?? callbackError.error}</Text>
+                  <Text type="supporting" color="inherit">
+                    {callbackError.description ?? callbackError.error}
+                  </Text>
                 )}
-              </Stack>
+              </VStack>
               {(callbackError.description || callbackError.error === 'invalid_target') && (
-                <Text muted size={0}>
+                <Text size="xsm" color="inherit" xstyle={styles.muted}>
                   {t('login.oauth.error-code', {code: callbackError.error})}
                 </Text>
               )}
-            </Stack>
-          </Card>
+            </VStack>
+          </StudioCard>
         )}
         <Button
           autoFocus
@@ -122,7 +133,7 @@ export function createOAuthLoginComponent({
           tone="primary"
           width="fill"
         />
-      </Stack>
+      </VStack>
     )
   }
 
