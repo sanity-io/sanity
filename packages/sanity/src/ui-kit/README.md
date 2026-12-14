@@ -191,12 +191,15 @@ and outside presses only reach the layer that is on top (`isTopLayer`).
 
 **Transitional (until phase D removes the v4 providers from the studio root):** while a v4
 `ThemeProvider` is above, every kit `LayerProvider` (so every `Dialog`, `Popover`, `Menu`, `Tooltip`
-and `LegacyLayerProvider` of a pane, a dialog or a footer) also mounts a `@sanity/ui` v4
-`LayerProvider` with the same `zOffset` (`layer/LegacyLayerBridge.tsx`). A v4 `useLayer()` or
-`Popover` in a custom input of a plugin therefore stacks above the pane or dialog it is in, instead
-of at the z-index of the v4 root. The bridge carries the z-index and level only: a v4 layer opened
-in a kit layer is not counted by the kit to find its top layer, so Escape reaches the kit layer
-first. Delete the file with the last v4 provider.
+and `LegacyLayerProvider` of a pane, a dialog or a footer) also provides the context of a
+`@sanity/ui` v4 `LayerProvider` (`layer/LegacyLayerBridge.tsx`), with the z-index and level the kit
+layer resolved. A v4 `useLayer()` or `Popover` in a custom input of a plugin therefore stacks above
+the pane or dialog it is in, instead of at the z-index of the v4 root. The bridge sets the v4 layer
+context value itself instead of rendering v4's provider, which registers with its parent on mount
+and listens to the media queries per instance: it registers with the v4 layer above only while the
+kit layer is `active`, so closed tooltips do not stop a v4 dialog from being the top layer, and it
+has no listener. A v4 layer opened in a kit layer registers with the bridge but the kit does not
+count it, so Escape still reaches the kit layer first. Delete the file with the last v4 provider.
 
 Closed overlays keep their content mounted, as `@sanity/ui` does, under a hidden `<Activity>`:
 a `Tooltip` renders it from the first render, a `Popover` and the popup of a `MenuButton` or
