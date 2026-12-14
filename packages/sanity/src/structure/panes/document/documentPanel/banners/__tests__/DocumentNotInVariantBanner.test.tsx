@@ -22,6 +22,13 @@ import {
   type NotInVariantBannerCase,
 } from '../DocumentNotInVariantBanner'
 
+// Astryx draws toasts in a viewport outside the rendered tree, which outlives the test and takes the
+// first Tab of the next one. The test asserts on what the banner asks the toast to show instead.
+const mockPushToast = vi.hoisted(() => vi.fn())
+vi.mock('../../../../../../core/astryx/toast/useStudioToast', () => ({
+  useStudioToast: () => ({push: mockPushToast}),
+}))
+
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: vi.fn(),
 }))
@@ -407,7 +414,9 @@ describe('DocumentNotInVariantBanner', () => {
       await userEvent.click(await screen.findByRole('button', {name: 'Create variant'}))
 
       await waitFor(() => {
-        expect(screen.getByText('Error adding document to variant')).toBeInTheDocument()
+        expect(mockPushToast).toHaveBeenCalledWith(
+          expect.objectContaining({status: 'error', title: 'Error adding document to variant'}),
+        )
       })
       expect(setPerspective).not.toHaveBeenCalled()
     })
@@ -646,11 +655,14 @@ describe('DocumentNotInVariantBanner', () => {
       await userEvent.click(button)
 
       await waitFor(() => {
-        expect(screen.getByText('Error adding document to variant')).toBeInTheDocument()
+        expect(mockPushToast).toHaveBeenCalledWith(
+          expect.objectContaining({
+            status: 'error',
+            title: 'Error adding document to variant',
+            description: 'An error occurred when adding document to the variant: create failed',
+          }),
+        )
       })
-      expect(
-        screen.getByText('An error occurred when adding document to the variant: create failed'),
-      ).toBeInTheDocument()
       expect(button).not.toBeDisabled()
     })
   })

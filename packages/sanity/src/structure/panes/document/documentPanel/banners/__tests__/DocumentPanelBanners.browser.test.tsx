@@ -1,7 +1,6 @@
 import {takeSnapshot} from '@chromatic-com/vitest'
 import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {defineField, defineType, type ObjectSchemaType} from '@sanity/types'
-import {ThemeColorProvider} from '@sanity/ui'
 import {type ReactNode, useMemo, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {
@@ -24,6 +23,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../../core/astryx'
 import {useCanvasCompanionDoc} from '../../../../../../core/canvas/actions/useCanvasCompanionDoc'
 import {useCanvasNavigate} from '../../../../../../core/canvas/useCanvasNavigate'
 import {type WorkspaceSummary} from '../../../../../../core/config/types'
@@ -722,7 +722,7 @@ describe('document panel banners', () => {
     })
     const setParams = vi.fn()
     const draftsBanner = (scheme: 'light' | 'dark', testId: string) => (
-      <ThemeColorProvider scheme={scheme}>
+      <StudioCard scheme={scheme}>
         <div data-testid={testId}>
           <BannerHarness
             perspective={withVariant(draftsPerspective)}
@@ -731,7 +731,7 @@ describe('document panel banners', () => {
             <DocumentNotInVariantBanner bannerCase={{kind: 'create', perspective: 'drafts'}} />
           </BannerHarness>
         </div>
-      </ThemeColorProvider>
+      </StudioCard>
     )
 
     await render(

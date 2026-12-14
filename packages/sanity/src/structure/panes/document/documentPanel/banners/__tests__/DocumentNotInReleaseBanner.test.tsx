@@ -58,9 +58,8 @@ async function renderBanner({
 /** The banner's sentence, with the chip's text inline */
 async function sentence() {
   const text = await screen.findByText(
-    (_, element) =>
-      element?.getAttribute('data-ui') === 'Text' &&
-      Boolean(element.textContent?.startsWith("This document isn't in the")),
+    (content, element) =>
+      element?.tagName === 'DIV' && content.startsWith("This document isn't in the"),
   )
   return text.textContent?.replace(/\s+/g, ' ').trim()
 }

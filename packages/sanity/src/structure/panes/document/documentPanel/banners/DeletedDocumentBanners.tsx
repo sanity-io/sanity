@@ -1,10 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
 import {DocumentRemoveIcon} from '@sanity/icons/DocumentRemove'
 import {ReadOnlyIcon} from '@sanity/icons/ReadOnly'
 import {useCallback} from 'react'
 import {type ReleaseDocument, usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Text} from 'ui5'
 
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
@@ -49,7 +49,7 @@ function DeletedDocumentBanner() {
         text: t('banners.deleted-document-banner.restore-button.text'),
       }}
       content={
-        <Text size={1} weight="medium" as="div" trim={true}>
+        <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
           {t('banners.deleted-document-banner.text')}
         </Text>
       }
@@ -66,7 +66,7 @@ const ArchivedReleaseBanner = ({release}: {release: ReleaseDocument}) => {
     <Banner
       tone="caution"
       content={
-        <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+        <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
           <Translate
             t={t}
             i18nKey="banners.archived-release-banner.text"

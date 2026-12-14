@@ -1,11 +1,17 @@
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card, Container, useClickOutsideEvent} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Heading, Text, Flex, Box, Icon} from 'ui5'
 
+import {StudioCard, useClickOutsideEvent} from '../../../../../core/astryx'
 import {useCanvasCompanionDoc} from '../../../../../core/canvas/actions/useCanvasCompanionDoc'
 import {useCanvasNavigate} from '../../../../../core/canvas/useCanvasNavigate'
 import {useNavigateToCanvasDoc} from '../../../../../core/canvas/useNavigateToCanvasDoc'
@@ -13,9 +19,28 @@ import {getDocumentVariantType} from '../../../../../core/util/getDocumentVarian
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../../i18n'
+import {textStyles} from '../../textStyles'
 import {useDocumentPane} from '../../useDocumentPane'
 import {Banner} from './Banner'
-import {image} from './CanvasLinkedBanner.css'
+
+const styles = stylex.create({
+  container: {
+    maxWidth: primitives['--sanity-container-0'],
+    width: '100%',
+  },
+  image: {
+    display: 'flex',
+    height: 180,
+    objectFit: 'cover',
+    width: '100%',
+  },
+  heading: {
+    fontSize: primitives['--sanity-font-heading-1-font-size'],
+    lineHeight: primitives['--sanity-font-heading-1-line-height'],
+  },
+})
+
+const ICON_STYLE = {margin: '-0.375rem'}
 
 const CANVAS_IMAGE_URL =
   'https://cdn.sanity.io/images/pyrmmpch/production/b47224e2f3a7d1747e43b9da1ac31739250e628b-632x376.png'
@@ -42,28 +67,33 @@ const CanvasPopoverContent = ({
     : t('canvas.banner.editable.popover-description')
 
   return (
-    <Card radius={3} overflow={'hidden'} ref={ref}>
-      <Container width={0}>
-        <img className={image} src={CANVAS_IMAGE_URL} alt={'Canvas'} />
-        <Flex paddingX={4} paddingBottom={4} paddingTop={3} flexDirection={'column'}>
-          <Flex paddingY={1} gap={2}>
-            <Text size={1} weight="semibold" as="div" trim={true}>
+    <StudioCard radius={3} overflow="hidden" ref={ref}>
+      <VStack xstyle={styles.container}>
+        <img {...stylex.props(styles.image)} src={CANVAS_IMAGE_URL} alt={'Canvas'} />
+        <VStack paddingInline={5} paddingBlockEnd={5} paddingBlockStart={3}>
+          <HStack paddingBlock={1} gap={2}>
+            <Text type="supporting" color="inherit" weight="semibold" as="div" hasCapsize>
               {CANVAS_APP_NAME}
             </Text>
-            <Icon size={1} muted icon={ComposeSparklesIcon} style={{margin: '-0.375rem'}} />
-          </Flex>
-          <Box paddingTop={3}>
-            <Heading as="h2" size={1} trim>
+            <Icon
+              size="md"
+              icon={ComposeSparklesIcon}
+              style={ICON_STYLE}
+              xstyle={textStyles.muted}
+            />
+          </HStack>
+          <VStack paddingBlockStart={3}>
+            <Heading level={2} hasCapsize xstyle={styles.heading}>
               {popoverHeading}
             </Heading>
-          </Box>
-          <Box paddingTop={4}>
-            <Text size={1} as="div" trim={true}>
+          </VStack>
+          <VStack paddingBlockStart={5}>
+            <Text type="supporting" color="inherit" as="div" hasCapsize>
               {popoverDescription}
             </Text>
-          </Box>
-        </Flex>
-        <Flex gap={3} justifyContent="flex-end" paddingX={4} paddingBottom={4}>
+          </VStack>
+        </VStack>
+        <HStack gap={3} justify="end" paddingInline={5} paddingBlockEnd={5}>
           <Button
             mode="bleed"
             text={t('canvas.banner.popover-button-text')}
@@ -75,9 +105,9 @@ const CanvasPopoverContent = ({
             as="a"
             iconRight={LaunchIcon}
           />
-        </Flex>
-      </Container>
-    </Card>
+        </HStack>
+      </VStack>
+    </StudioCard>
   )
 }
 const CanvasLinkedBannerContent = ({documentId}: {documentId: string}) => {
@@ -105,8 +135,8 @@ const CanvasLinkedBannerContent = ({documentId}: {documentId: string}) => {
   const togglePopover = useCallback(() => setOpen((prev) => !prev), [])
   const onClose = useCallback(() => setOpen(false), [])
   return (
-    <Flex alignItems={'center'} gap={2}>
-      <Text size={1} weight="medium" as="div" trim={true}>
+    <HStack align="center" gap={2}>
+      <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
         {variantText}
       </Text>
       <Popover
@@ -125,7 +155,7 @@ const CanvasLinkedBannerContent = ({documentId}: {documentId: string}) => {
           onClick={togglePopover}
         />
       </Popover>
-    </Flex>
+    </HStack>
   )
 }
 

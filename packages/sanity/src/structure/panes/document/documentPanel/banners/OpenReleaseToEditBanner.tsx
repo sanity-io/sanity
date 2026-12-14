@@ -1,7 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {useCallback, useMemo} from 'react'
 import {useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex, type TextProps} from 'ui5'
 
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
@@ -95,8 +96,8 @@ function OpenReleaseToEditBannerInner({documentId}: {documentId: string}) {
       tone={tone}
       data-testid="open-release-to-edit-banner"
       content={
-        <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
-          <Flex flexDirection={'row'} gap={1} flexWrap="wrap">
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
+          <HStack gap={1} wrap="wrap">
             <ReleaseTitle title={firstRelease.metadata.title} fallback={fallback}>
               {({displayTitle}) =>
                 documentVersionReleases.length > 1 ? (
@@ -117,7 +118,7 @@ function OpenReleaseToEditBannerInner({documentId}: {documentId: string}) {
                 )
               }
             </ReleaseTitle>
-          </Flex>
+          </HStack>
         </Text>
       }
       action={

@@ -1,12 +1,21 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type CardTone, Card} from '@sanity/ui'
-import {Text, type TextProps, VStack} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard, type StudioCardTone} from '../../../../../../core/astryx'
+import {textStyles} from '../../../textStyles'
 import {Banner} from '../Banner'
 
-const TONES: CardTone[] = ['transparent', 'primary', 'caution', 'critical', 'suggest']
+const styles = stylex.create({
+  card: {
+    maxWidth: 560,
+  },
+})
+
+const TONES: StudioCardTone[] = ['transparent', 'primary', 'caution', 'critical', 'suggest']
 
 /**
  * Chromatic sentinel for ui5 Box padding on document-pane Banner chrome
@@ -17,27 +26,24 @@ const TONES: CardTone[] = ['transparent', 'primary', 'caution', 'critical', 'sug
 export function DocumentBannerStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 560}}>
+      <StudioCard padding={4} xstyle={styles.card}>
         <VStack gap={3}>
           {TONES.map((tone) => (
             <VStack key={tone} gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text
+                type="supporting"
+                color="inherit"
+                weight="medium"
+                as="div"
+                hasCapsize
+                xstyle={textStyles.muted}
+              >
                 tone="{tone}"
               </Text>
               <Banner
                 action={{text: 'Review'}}
                 content={
-                  <Text
-                    size={1}
-                    as="div"
-                    trim={true}
-                    tone={
-                      tone === 'primary' || tone === 'transparent'
-                        ? undefined
-                        : (tone as TextProps['tone'])
-                    }
-                    style={tone === 'primary' ? {color: 'var(--card-fg-color)'} : undefined}
-                  >
+                  <Text type="supporting" color="inherit" as="div" hasCapsize>
                     Document has unpublished changes
                   </Text>
                 }
@@ -49,19 +55,26 @@ export function DocumentBannerStory() {
             </VStack>
           ))}
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               content only
             </Text>
             <Banner
               content={
-                <Text size={1} as="div" trim={true}>
+                <Text type="supporting" color="inherit" as="div" hasCapsize>
                   Linked to Canvas
                 </Text>
               }
             />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
