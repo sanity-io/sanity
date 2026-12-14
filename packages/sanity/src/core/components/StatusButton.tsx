@@ -50,7 +50,7 @@ export function StatusButton(
     <Button
       data-ui="StatusButton"
       {...restProps}
-      as={isElementName(forwardedAs) ? forwardedAs : undefined}
+      {...(isElementName(forwardedAs) ? {as: forwardedAs} : {})}
       className={clsx(statusButton, className)}
       aria-label={label}
       disabled={disabled}
