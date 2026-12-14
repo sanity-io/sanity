@@ -71,7 +71,12 @@ function category(path: string): 'radius' | 'space' | 'fontSize' | 'fontFamily' 
   const lower = path.toLowerCase()
   if (lower.includes('radius') || lower.includes('radii')) return 'radius'
   if (lower.includes('font') && lower.includes('family')) return 'fontFamily'
-  if ((lower.includes('font') || lower.includes('text')) && lower.includes('size'))
+  // `font.text.0.icon-size` sizes icons, not text
+  if (
+    (lower.includes('font') || lower.includes('text')) &&
+    lower.includes('size') &&
+    !lower.includes('icon')
+  )
     return 'fontSize'
   if (/space|spacing|gap|padding|inset/.test(lower)) return 'space'
   return 'other'

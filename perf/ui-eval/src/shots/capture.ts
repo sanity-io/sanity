@@ -224,7 +224,12 @@ export async function captureShots(
             )
           }
           writeJson(path.join(shotsDir, `${job.id}.json`), record)
-          if (axe && axeDir) writeJson(path.join(axeDir, `${job.id}.json`), axe)
+          if (axeDir) {
+            // A failed shot or an `axe: false` state writes no result, so an earlier run's must go
+            const axePath = path.join(axeDir, `${job.id}.json`)
+            fs.rmSync(axePath, {force: true})
+            if (axe) writeJson(axePath, axe)
+          }
           records.push(record)
           done++
           const flag =

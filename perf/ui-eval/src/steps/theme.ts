@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import {type ShotRecord} from '../shots/capture'
+import {readRunShotIds} from '../shots/runIndex'
 import {
   checkConformance,
   type ConformanceResult,
@@ -51,19 +52,20 @@ export const themeStep: Step = async (context) => {
   const shotsDir = path.join(context.outDir, 'shots')
   if (!fs.existsSync(shotsDir))
     throw new Error('no shots/ in the output folder: run the shots step first')
+  const runIds = readRunShotIds(shotsDir)
   const tokens = loadThemeTokens(context.tokensPath)
   const indexes = {light: indexTokens(tokens, 'light'), dark: indexTokens(tokens, 'dark')}
   const records = fs
     .readdirSync(shotsDir)
     .filter((file) => file.endsWith('.json') && file !== 'index.json')
     .map((file) => readJson<ShotRecord>(path.join(shotsDir, file)))
-    .filter((record) => record.status === 'ok')
+    .filter((record) => record.status === 'ok' && (!runIds || runIds.has(record.id)))
 
   const bySurface = new Map<string, ConformanceResult[]>()
-  const perShot: Record<string, number> = {}
+  const perShot: Record<string, number | null> = {}
   for (const record of records) {
     const result = checkConformance(record.styleSamples, indexes[record.scheme])
-    perShot[record.id] = round(conformanceScore(result), 4) ?? 0
+    perShot[record.id] = round(conformanceScore(result), 4) ?? null
     bySurface.set(record.surface, [...(bySurface.get(record.surface) ?? []), result])
   }
   const surfaces = Object.fromEntries(
@@ -90,10 +92,13 @@ export const themeStep: Step = async (context) => {
     .toSorted(([, a], [, b]) => (a.score ?? 1) - (b.score ?? 1))
     .slice(0, 3)
   return {
-    status: 'ok',
+    // An empty sample has no score; it must not read as full conformance in the rubric
+    status: score === null ? 'failed' : 'ok',
     summary: {score, shots: records.length, properties: propertyScores(overall)},
     notes: [
-      `${round((score ?? 0) * 100, 1)}% of sampled style values resolve to a theme token (${records.length} shots)`,
+      score === null
+        ? `no style values sampled (${records.length} ok shots in this run): run the shots step first`
+        : `${round(score * 100, 1)}% of sampled style values resolve to a theme token (${records.length} shots)`,
       ...THEME_PROPERTIES.map((property) => {
         const {checked, matched} = overall[property]
         return `${property}: ${matched}/${checked}`
