@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {useCallback} from 'react'
@@ -39,26 +38,23 @@ function TestComponent(props: TestComponentProps) {
   }, [])
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <div style={{height: '400px', position: 'relative'}}>
-        <CommandList
-          activeItemDataAttr={CUSTOM_ACTIVE_ATTR}
-          ariaLabel=""
-          autoFocus="list"
-          fixedHeight
-          initialIndex={initialIndex}
-          itemHeight={20}
-          items={items}
-          getItemDisabled={getItemDisabled}
-          // TODO: Figure out why we need the overscan to be the
-          // same as the number of items for the tests to pass
-          overscan={items.length}
-          renderItem={renderItem}
-          testId={COMMAND_LIST_TEST_ID}
-        />
-      </div>
-    </ThemeProvider>
+    <div style={{height: '400px', position: 'relative'}}>
+      <CommandList
+        activeItemDataAttr={CUSTOM_ACTIVE_ATTR}
+        ariaLabel=""
+        autoFocus="list"
+        fixedHeight
+        initialIndex={initialIndex}
+        itemHeight={20}
+        items={items}
+        getItemDisabled={getItemDisabled}
+        // TODO: Figure out why we need the overscan to be the
+        // same as the number of items for the tests to pass
+        overscan={items.length}
+        renderItem={renderItem}
+        testId={COMMAND_LIST_TEST_ID}
+      />
+    </div>
   )
 }
 
