@@ -1,5 +1,4 @@
 import {DatabaseIcon} from '@sanity/icons/Database'
-import {Button} from '@sanity/ui'
 import {Fragment, type ReactNode, useMemo} from 'react'
 import {usePerspective} from 'sanity'
 import {
@@ -12,6 +11,7 @@ import {visionLocaleNamespace} from '../../../i18n'
 import {type ResolvedRequest, useRequestEnvironment} from '../../hooks/useResolvedRequest'
 import {type VisionTabOptions} from '../../store/types'
 import {getRequestOverrides} from '../../util/requestOverrides'
+import {VisionButton} from '../VisionButton'
 import {VisionTooltip} from '../VisionTooltip'
 import {type RevealedOption} from './ApiVersionButton'
 import {OPTION_FIELD_ORDER, type OptionField} from './optionFieldOrder'
@@ -44,15 +44,12 @@ interface OverrideChipProps {
 function OverrideChip({testId, icon, text, ariaLabel, tooltip, onClick}: OverrideChipProps) {
   return (
     <VisionTooltip content={tooltip} placement="top">
-      {/* Sanity UI 3: the perspective icon reads the badge colors a Sanity UI 3 button sets */}
-      <Button
+      <VisionButton
         aria-label={ariaLabel}
         data-testid={testId}
-        fontSize={1}
         icon={icon}
         mode="bleed"
         onClick={onClick}
-        padding={2}
         text={text}
       />
     </VisionTooltip>

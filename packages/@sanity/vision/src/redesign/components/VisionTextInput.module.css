@@ -1,0 +1,41 @@
+/*
+ * A `@sanity/ui` 5 text input with an icon or a suffix around it. The input stays the bordered v5
+ * element; the slots sit on top of its padding. The rules repeat the class where they override a
+ * property of the input, as `ui5`'s component styles are not in a cascade layer.
+ */
+.field {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.input {
+  min-width: 0;
+}
+
+.input[data-has-icon].input {
+  padding-inline-start: calc(var(--sui-space-1) + 21px + var(--sui-space-1));
+}
+
+.input[data-has-suffix].input {
+  padding-inline-end: calc(var(--sui-space-1) + 33px);
+}
+
+.iconSlot {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--sui-space-1);
+  display: flex;
+  align-items: center;
+  color: var(--sui-foreground-low);
+  pointer-events: none;
+}
+
+.suffixSlot {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-end: 1px;
+  display: flex;
+  align-items: center;
+}

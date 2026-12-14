@@ -1,7 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Icon} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {type ResolvedRequest} from '../hooks/useResolvedRequest'
@@ -44,7 +43,7 @@ export interface PerspectiveNotSentNoticeProps {
 /** Says that the tab's perspective is not sent, because the API version is too old for it */
 export function PerspectiveNotSentNotice({testId, message}: PerspectiveNotSentNoticeProps) {
   return (
-    <Card border data-testid={testId} padding={3} radius={2} tone="caution">
+    <Box border data-testid={testId} padding={3} radius={2} tone="caution">
       <Flex gap={3}>
         <Icon
           size={1}
@@ -57,6 +56,6 @@ export function PerspectiveNotSentNotice({testId, message}: PerspectiveNotSentNo
           {message}
         </Text>
       </Flex>
-    </Card>
+    </Box>
   )
 }

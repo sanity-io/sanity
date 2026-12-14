@@ -2,10 +2,9 @@ import {CodeIcon} from '@sanity/icons/Code'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton, Text, Button as Ui5Button} from 'ui5'
+import {Box, Button, Flex, IconButton, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -15,6 +14,7 @@ import {useShareTab} from '../../hooks/useShareTab'
 import {type QueryRequest, type VisionTab} from '../../store/types'
 import {usePendingEdits} from '../../store/VisionActorContext'
 import * as themeStyles from '../themeTokens.module.css'
+import {VisionButton} from '../VisionButton'
 import {VisionDialog} from '../VisionDialog'
 import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 import {ExportQueryDialog} from './ExportQueryDialog'
@@ -99,16 +99,15 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
       )}
       {shareTab.confirming && (
         <VisionDialog
-          animate
           data-testid="vision-share-tab-dialog"
           footer={
             <Flex gap={2} justifyContent="flex-end" padding={3}>
-              <Ui5Button
+              <Button
                 level="tertiary"
                 onClick={shareTab.cancelShare}
                 text={t('action.query-cancel')}
               />
-              <Button
+              <VisionButton
                 data-testid="vision-share-tab-confirm"
                 onClick={() => void shareTab.confirmShare()}
                 text={t('label.share')}

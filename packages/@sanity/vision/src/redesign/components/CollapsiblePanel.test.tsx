@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -14,21 +12,6 @@ vi.mock('sanity/i18n', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
-
 vi.stubGlobal(
   'ResizeObserver',
   class {
@@ -37,7 +20,6 @@ vi.stubGlobal(
   },
 )
 
-const theme = buildTheme()
 const TABS: CollapsiblePanelTab[] = [
   {id: 'response', label: 'Response', content: <div data-testid="response-content" />},
   {id: 'history', label: 'History', content: <div data-testid="history-content" />},
@@ -47,18 +29,14 @@ function Harness() {
   const [activeTabId, setActiveTabId] = useState('response')
   const [collapsed, setCollapsed] = useState(false)
   return (
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <CollapsiblePanel
-          activeTabId={activeTabId}
-          collapsed={collapsed}
-          id="vision-response"
-          onTabChange={setActiveTabId}
-          onToggle={() => setCollapsed((value) => !value)}
-          tabs={TABS}
-        />
-      </LayerProvider>
-    </ThemeProvider>
+    <CollapsiblePanel
+      activeTabId={activeTabId}
+      collapsed={collapsed}
+      id="vision-response"
+      onTabChange={setActiveTabId}
+      onToggle={() => setCollapsed((value) => !value)}
+      tabs={TABS}
+    />
   )
 }
 
@@ -119,16 +97,14 @@ describe('CollapsiblePanel', () => {
 })
 
 describe('CollapsiblePanel layout', () => {
-  // The body's `display: flex` comes from the tab panel's own `display` prop, not from the
-  // redesign's stylesheet: @sanity/ui's Box writes `.x:not([hidden]) {display: block}`, as
-  // specific as a doubled class, and its runtime stylesheet follows the linked one in a built
-  // studio, so a stylesheet rule tying with it lost there and the panel's scroll container, and
-  // a graph filling it, got no height. jsdom resolves the runtime stylesheet and no CSS module,
-  // so this asserts the prop's rule alone.
+  // The body's `display: flex` comes from the tab panel being a `@sanity/ui` `Flex`, not from the
+  // redesign's stylesheet: `ui5`'s display rule is a class of the component itself. jsdom loads no
+  // stylesheet, so this asserts the class that rule is written for.
   it('stacks the toolbar over the scroll container through its own display rule', () => {
     render(<Harness />)
     const panel = screen.getByTestId('response-content').closest('[role="tabpanel"]')
     expect(panel).not.toBeNull()
-    expect(getComputedStyle(panel!).display).toBe('flex')
+    expect(panel!.getAttribute('data-ui')).toBe('Flex')
+    expect(panel!.classList.contains('sui-display-flex')).toBe(true)
   })
 })

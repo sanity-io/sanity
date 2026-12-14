@@ -1,7 +1,5 @@
 import {type SanityClient} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {
   createContext,
   type ReactNode,
@@ -35,6 +33,7 @@ import {cx} from '../../util/cx'
 import {getDocumentTypeNames} from '../../util/documentTypes'
 import * as styles from '../redesign.module.css'
 import * as themeStyles from '../themeTokens.module.css'
+import {AutocompleteOptionRow, VisionAutocomplete} from '../VisionAutocomplete'
 
 /** Wait for a pause in typing before the dataset is queried */
 const SEARCH_DEBOUNCE_MS = 300
@@ -128,7 +127,17 @@ function toHits(result: {hits: {hit: {_id: string; _type: string}}[]}): Document
   return hits
 }
 
-function DocumentIdOptionRow({id, typeName}: {id: string; typeName: string}) {
+function DocumentIdOptionRow({
+  id,
+  typeName,
+  ...optionProps
+}: {
+  id: string
+  typeName: string
+  selected?: boolean
+  disabled?: boolean
+  tabIndex?: number
+}) {
   const schema = useSchema()
   const schemaType = schema.get(typeName)
   const value = useMemo(() => ({_id: id, _type: typeName}), [id, typeName])
@@ -136,7 +145,7 @@ function DocumentIdOptionRow({id, typeName}: {id: string; typeName: string}) {
   const {value: preview} = useValuePreview({perspectiveStack, schemaType, value})
   const title = typeof preview?.title === 'string' && preview.title ? preview.title : id
   return (
-    <Card data-as="button" padding={2} radius={2} tone="inherit">
+    <AutocompleteOptionRow {...optionProps}>
       <SanityDefaultPreview
         icon={schemaType?.icon ?? DocumentIcon}
         layout="compact"
@@ -144,7 +153,7 @@ function DocumentIdOptionRow({id, typeName}: {id: string; typeName: string}) {
         title={title}
         {...previewMedia(preview?.media)}
       />
-    </Card>
+    </AutocompleteOptionRow>
   )
 }
 
@@ -234,14 +243,13 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
   }
 
   return (
-    <Autocomplete
+    <VisionAutocomplete
       aria-label={label}
       customValidity={invalid}
       disabled={disabled}
       // The dataset search already matched title, preview and id. Filtering again would hide a
       // title match whose id does not contain the query.
       filterOption={() => true}
-      fontSize={1}
       id={id ?? fallbackId}
       loading={loading}
       onChange={change}
@@ -264,7 +272,6 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
         className: cx(styles.popoverScroll, styles.documentIdMenu, themeStyles.themeTokens),
         constrainSize: true,
         matchReferenceWidth: false,
-        portal: true,
       }}
       renderOption={renderDocumentIdOption}
       value={heldValue ?? text}

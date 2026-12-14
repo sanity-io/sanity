@@ -4,6 +4,7 @@ import {
   type ComponentType,
   createContext,
   type FocusEvent,
+  isValidElement,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
@@ -222,7 +223,8 @@ export interface VisionMenuItemProps extends Omit<
   text: string
   /** `menuitemradio` or `menuitemcheckbox` for an option that `aria-checked` marks as chosen */
   role?: 'menuitem' | 'menuitemradio' | 'menuitemcheckbox'
-  icon?: ComponentType
+  /** An icon component, or an element that draws one */
+  icon?: ComponentType | ReactElement
   /** An icon at the end of the item, like the checkmark of the chosen option */
   iconRight?: ComponentType
   /** Why the item is disabled, shown in a tooltip on the item */
@@ -260,7 +262,7 @@ export function VisionMenuItem(props: VisionMenuItemProps) {
       density="regular"
       end={iconRight && <Icon icon={iconRight} size={1} />}
       onClick={handleClick}
-      start={icon && <Icon icon={icon} size={1} />}
+      start={isValidElement(icon) ? icon : icon && <Icon icon={icon} size={1} />}
       text={text}
       {...rest}
       // `Menu.Button` always renders `role="menuitem"`. React leaves an attribute it rendered

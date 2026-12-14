@@ -1,33 +1,28 @@
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Button, type ButtonProps, Card, Label, TextInput} from '@sanity/ui'
-import {Menu, MenuButton, type MenuButtonProps, MenuItem} from '@sanity/ui/menu'
 import {
   type ChangeEvent,
-  type FocusEvent,
   type KeyboardEvent,
-  type PointerEvent,
+  isValidElement,
+  type ReactElement,
   type ReactNode,
   type Ref,
   type RefObject,
+  type ToggleEvent,
   useCallback,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react'
-import {Box, Flex, Text, VStack} from 'ui5'
+import {Box, Eyebrow, Flex, Text, VStack} from 'ui5'
 
 import {cx} from '../../util/cx'
 import * as redesignStyles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
+import {VisionButton} from '../VisionButton'
+import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
+import {VisionTextInput} from '../VisionTextInput'
 import * as styles from './OptionMenu.module.css'
-
-const OPTION_MENU_POPOVER = {
-  animate: true,
-  constrainSize: true,
-  portal: true,
-  tone: 'default',
-} as const satisfies MenuButtonProps['popover']
 
 /** Fits the menu to its labels, between a minimum and a maximum, and scrolls the rest */
 const MENU_STYLE = {
@@ -37,15 +32,14 @@ const MENU_STYLE = {
   overflow: 'auto',
 } as const
 
-/** The size and tone of an Options picker's trigger */
-const OPTION_TRIGGER_PROPS = {
-  fontSize: 1,
-  iconRight: ChevronDownIcon,
-  mode: 'ghost',
-  padding: 2,
-} as const satisfies ButtonProps
+/**
+ * The height a menu with a fold opens at, until it has measured the fold. The browser picks the
+ * placement of a popover from its first layout and keeps it while it still fits, so a menu that
+ * opens as tall as all its items would land beside its trigger instead of above or below it.
+ */
+const UNMEASURED_MAX_HEIGHT = 'min(400px, 60dvh)'
 
-/** The keys `@sanity/ui`'s menu answers with a focus move, also when they are pressed in the search */
+/** The keys the menu answers with a focus move, also when they are pressed in the search */
 const MENU_FOCUS_KEYS = new Set(['ArrowDown', 'ArrowUp', 'End', 'Home', 'Tab'])
 
 interface OptionMenuButtonProps {
@@ -65,8 +59,7 @@ interface OptionMenuButtonProps {
   onSearchQueryChange?: (query: string) => void
   /**
    * Called as the menu opens, in the same render: the place to reset the search. The menu
-   * stays mounted while closed and fades out when it closes, so a reset then would re-filter the
-   * items in view.
+   * stays mounted while closed, so a reset then would re-filter the items in view.
    */
   onOpen?: () => void
   /**
@@ -95,38 +88,21 @@ export function OptionMenuButton({
   foldRef,
 }: OptionMenuButtonProps) {
   const [open, setOpen] = useState(false)
-  const menuRef = useRef<HTMLDivElement>(null)
+  const [menu, setMenu] = useState<HTMLDivElement | null>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const [foldHeight, setFoldHeight] = useState<number | undefined>(undefined)
   const hasSearch = searchPlaceholder !== undefined
 
-  // The search field takes focus before the opened menu is painted, so focus never shows
-  // anywhere else first, and keeps it until the user moves it. `@sanity/ui`'s menu focuses its
-  // selected item (or, after a keyboard open, its first) on its own a frame after a re-render
-  // that follows the opening, at no fixed delay the field could wait out: until the first key
-  // or pointer input in the menu, a focus move onto an item is that one, and the field takes
-  // focus back.
-  useLayoutEffect(() => {
-    if (open) searchRef.current?.focus({preventScroll: true})
-  }, [open])
-  const focusMovedByUserRef = useRef(false)
-  const handleMenuFocus = useCallback(
-    (event: FocusEvent<HTMLDivElement>) => {
-      const search = searchRef.current
-      if (!hasSearch || !search || focusMovedByUserRef.current || event.target === search) return
-      search.focus({preventScroll: true})
+  // The search field takes focus once the opened menu is shown, and keeps it until the user moves
+  // it. `Menu` focuses the menu itself, or its first item after a keyboard open, before that.
+  const handleToggle = useCallback(
+    (event: ToggleEvent<HTMLDivElement>) => {
+      const opened = event.newState === 'open'
+      setOpen(opened)
+      if (opened && hasSearch) searchRef.current?.focus({preventScroll: true})
     },
     [hasSearch],
   )
-  const handleMenuPointer = useCallback((event: PointerEvent<HTMLDivElement>) => {
-    if (event.target !== searchRef.current) focusMovedByUserRef.current = true
-  }, [])
-  const handleMenuKeyDown = useCallback((event: KeyboardEvent<HTMLDivElement>) => {
-    // Typing in the search moves no focus; only the keys the menu turns into a focus move do
-    if (event.target !== searchRef.current || MENU_FOCUS_KEYS.has(event.key)) {
-      focusMovedByUserRef.current = true
-    }
-  }, [])
 
   // Measured once per opening, before the menu is painted, so it never shows at another height
   // first; it keeps the height while the search filters the items, and through the fade-out,
@@ -134,7 +110,6 @@ export function OptionMenuButton({
   // where the popover has put the menu, or on how tall the viewport lets it be.
   useLayoutEffect(() => {
     if (!open || !foldRef) return
-    const menu = menuRef.current
     const fold = foldRef.current
     if (!menu || !fold || menu.offsetHeight === 0) return
     // The popover scales in, so the rectangles are scaled back to layout pixels
@@ -142,71 +117,61 @@ export function OptionMenuButton({
     const scale = menuRect.height / menu.offsetHeight || 1
     const bottom = (fold.getBoundingClientRect().bottom - menuRect.top) / scale
     setFoldHeight(Math.ceil(bottom + menu.scrollTop))
-  }, [open, foldRef])
+  }, [open, foldRef, menu])
 
   const handleOpen = useCallback(() => {
-    focusMovedByUserRef.current = false
-    setOpen(true)
     onOpen?.()
   }, [onOpen])
-  const handleClose = useCallback(() => setOpen(false), [])
 
   return (
-    <MenuButton
+    <VisionMenuButton
       button={
-        <Button
-          {...OPTION_TRIGGER_PROPS}
+        <VisionButton
           className={styles.trigger}
           data-testid={`${testId}-select`}
+          iconRight={ChevronDownIcon}
+          id={id}
           justify="space-between"
+          mode="ghost"
           text={text}
-          textAlign="left"
           value={value}
         />
       }
-      id={id}
       menu={
-        <Menu
-          className={cx(redesignStyles.popoverScroll, themeStyles.themeTokens)}
+        <VisionMenu
+          className={cx(redesignStyles.popoverScroll, styles.menu)}
           data-testid={`${testId}-menu`}
-          gap={0}
-          onFocus={handleMenuFocus}
-          onKeyDownCapture={handleMenuKeyDown}
-          onPointerDownCapture={handleMenuPointer}
-          onPointerMoveCapture={handleMenuPointer}
-          padding={0}
-          ref={menuRef}
-          // Width is inline so it wins over the menu's own `min-width: 0`. Display stays the
-          // component's: a stylesheet `display` ties `@sanity/ui`'s `:not([hidden])` rule and
-          // loses in a production build.
-          style={foldHeight === undefined ? MENU_STYLE : {...MENU_STYLE, maxHeight: foldHeight}}
+          onToggle={handleToggle}
+          ref={setMenu}
+          // Width is inline so it wins over the menu's own `min-width`
+          style={
+            foldRef ? {...MENU_STYLE, maxHeight: foldHeight ?? UNMEASURED_MAX_HEIGHT} : MENU_STYLE
+          }
         >
           {hasSearch && (
             <Box borderBottom flexShrink={0} padding={2}>
-              <TextInput
+              <VisionTextInput
                 data-testid={`${testId}-search`}
-                fontSize={1}
                 icon={SearchIcon}
                 onChange={(event: ChangeEvent<HTMLInputElement>) =>
                   onSearchQueryChange?.(event.currentTarget.value)
                 }
+                onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
+                  // Typing in the search moves no focus; only the keys the menu turns into a
+                  // focus move do, and the ones it has no use for stay in the field
+                  if (!MENU_FOCUS_KEYS.has(event.key)) event.stopPropagation()
+                }}
                 placeholder={searchPlaceholder}
-                radius={2}
                 ref={searchRef}
                 value={searchQuery}
               />
             </Box>
           )}
           <Flex flexDirection="column">{children}</Flex>
-        </Menu>
+        </VisionMenu>
       }
-      onClose={handleClose}
       onOpen={handleOpen}
-      popover={{
-        ...OPTION_MENU_POPOVER,
-        fallbackPlacements: ['top-start'],
-        placement: 'bottom-start',
-      }}
+      placement="bottom-start"
     />
   )
 }
@@ -215,9 +180,9 @@ export function OptionMenuButton({
 export function OptionMenuGroupLabel({children}: {children: string}) {
   return (
     <Box paddingBottom={1} paddingLeft={2} paddingTop={2}>
-      <Label muted size={0} style={{textTransform: 'uppercase'}}>
+      <Eyebrow as="div" muted size={0}>
         {children}
-      </Label>
+      </Eyebrow>
     </Box>
   )
 }
@@ -235,13 +200,17 @@ export function OptionMenuSection({
   ref?: Ref<HTMLDivElement>
 }) {
   return (
-    <Card borderBottom className={styles.section} data-testid={testId} padding={1} ref={ref}>
+    <Box borderBottom className={styles.section} data-testid={testId} padding={1} ref={ref}>
       <VStack gap={0}>
         {title && <OptionMenuGroupLabel>{title}</OptionMenuGroupLabel>}
         {children}
       </VStack>
-    </Card>
+    </Box>
   )
+}
+
+function isIconElement(icon: ReactNode): icon is ReactElement {
+  return isValidElement(icon)
 }
 
 export interface OptionItemContentProps {
@@ -316,17 +285,16 @@ export function OptionMenuItem({
   onClick,
 }: OptionMenuItemProps) {
   return (
-    <MenuItem
+    <VisionMenuItem
       aria-checked={selected}
       data-testid={testId}
+      icon={isIconElement(icon) ? icon : undefined}
+      iconRight={selected ? CheckmarkIcon : undefined}
       onClick={onClick}
-      padding={1}
-      pressed={selected}
       role="menuitemradio"
-      selected={selected}
-    >
-      <OptionItemContent icon={icon} subtitle={subtitle} title={title} />
-    </MenuItem>
+      subtext={subtitle && <span title={subtitle}>{subtitle}</span>}
+      text={title}
+    />
   )
 }
 

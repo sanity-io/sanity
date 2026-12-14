@@ -3,8 +3,6 @@ import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card, Stack, Switch, TextArea, TextInput} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {dequal} from 'dequal/lite'
 import JSON5 from 'json5'
 import {
@@ -21,7 +19,7 @@ import {
   useState,
 } from 'react'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Icon, IconButton, Button} from 'ui5'
+import {Box, Button, Checkbox, Flex, Icon, IconButton, Text, TextArea, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type Params} from '../../../util/parseParams'
@@ -37,6 +35,8 @@ import * as fieldGrid from '../fieldGrid.module.css'
 import {HelpPopover} from '../HelpPopover'
 import * as styles from '../redesign.module.css'
 import * as themeStyles from '../themeTokens.module.css'
+import {AutocompleteOptionRow, VisionAutocomplete} from '../VisionAutocomplete'
+import {VisionTextInput} from '../VisionTextInput'
 import {VisionTooltip, VisionTooltipTarget} from '../VisionTooltip'
 import {DateTimePickerButton} from './DateTimePickerButton'
 import {DocumentIdInput, DocumentIdSearchClient} from './DocumentIdInput'
@@ -208,14 +208,26 @@ interface DocumentTypeInputProps {
   onChange: (value: unknown) => void
 }
 
-function renderDocumentTypeOption(option: DocumentTypeOption) {
+function DocumentTypeOptionRow({
+  value,
+  ...optionProps
+}: {
+  value: string
+  selected?: boolean
+  disabled?: boolean
+  tabIndex?: number
+}) {
   return (
-    <Card data-as="button" padding={2} radius={2} tone="inherit">
+    <AutocompleteOptionRow {...optionProps}>
       <Text size={1} style={{color: 'var(--card-fg-color)'}} truncate={1} weight="medium">
-        {option.value}
+        {value}
       </Text>
-    </Card>
+    </AutocompleteOptionRow>
   )
+}
+
+function renderDocumentTypeOption(option: DocumentTypeOption) {
+  return <DocumentTypeOptionRow value={option.value} />
 }
 
 /**
@@ -256,12 +268,11 @@ function DocumentTypeInput(props: DocumentTypeInputProps) {
   }
 
   return (
-    <Autocomplete
+    <VisionAutocomplete
       aria-label={label}
       customValidity={invalid}
       disabled={disabled}
       filterOption={filterOption}
-      fontSize={1}
       id={id ?? fallbackId}
       onChange={change}
       onQueryChange={(query) => {
@@ -280,7 +291,6 @@ function DocumentTypeInput(props: DocumentTypeInputProps) {
       popover={{
         className: cx(styles.popoverScroll, themeStyles.themeTokens),
         constrainSize: true,
-        portal: true,
       }}
       renderOption={renderDocumentTypeOption}
       value={heldValue ?? text}
@@ -326,6 +336,10 @@ function SearchText(props: {
   const {id, label, value, disabled, invalid, placeholder, onChange} = props
   const areaRef = useRef<HTMLTextAreaElement>(null)
 
+  useEffect(() => {
+    areaRef.current?.setCustomValidity(invalid ?? '')
+  }, [invalid])
+
   useLayoutEffect(() => {
     const element = areaRef.current
     // The field shows `value`; measure once that text is committed. An unmeasured field (no
@@ -341,9 +355,8 @@ function SearchText(props: {
     <TextArea
       aria-label={label}
       className={fieldGrid.queryText}
-      customValidity={invalid}
       disabled={disabled}
-      fontSize={1}
+      hasError={Boolean(invalid)}
       id={id}
       onChange={(event) => onChange(event.currentTarget.value)}
       placeholder={placeholder}
@@ -485,11 +498,10 @@ function ValueInput(props: ValueInputProps) {
   }
 
   return (
-    <TextInput
+    <VisionTextInput
       aria-label={label}
       customValidity={invalid}
       disabled={disabled}
-      fontSize={1}
       id={id}
       inputMode={inputMode}
       list={listId}
@@ -530,9 +542,9 @@ function BooleanInput(props: {
   const {t} = useTranslation(visionLocaleNamespace)
   const isBoolean = typeof value === 'boolean'
   return (
-    <Card border radius={2} tone={invalid ? 'critical' : undefined}>
+    <Box border radius={2} tone={invalid ? 'critical' : undefined}>
       <Flex alignItems="center" gap={3} paddingX={3} paddingY={2}>
-        <Switch
+        <Checkbox
           checked={value === true}
           data-testid="vision-params-form-switch"
           disabled={disabled}
@@ -546,7 +558,7 @@ function BooleanInput(props: {
           {isBoolean ? String(value) : t('vision.params-form.not-set')}
         </Text>
       </Flex>
-    </Card>
+    </Box>
   )
 }
 
@@ -569,7 +581,7 @@ function ListInput(props: {
   const shown = items.slice(0, MAX_FORM_LIST_ITEMS)
   const truncated = items.length > MAX_FORM_LIST_ITEMS
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       {shown.map((item, index) => (
         // Items have no identity of their own; an index keyed input shows the value it is given
         // oxlint-disable-next-line react/no-array-index-key
@@ -623,7 +635,7 @@ function ListInput(props: {
           text={t('vision.params-form.add-item')}
         />
       </Flex>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -758,7 +770,7 @@ function ParamField(props: {
   const wide = !nested && type.format === 'semantic-query' && !type.array
 
   return (
-    <Stack
+    <VStack
       className={wide ? fieldGrid.wide : undefined}
       data-testid={`vision-params-form-${param.name}`}
       data-vision-param={param.name}
@@ -833,7 +845,7 @@ function ParamField(props: {
       {lintFindings?.map((finding) => {
         const {suggestion} = finding.param
         return (
-          <Card
+          <Box
             data-testid={`vision-params-form-${param.name}-lint`}
             key={`${finding.from}:${finding.message}`}
             padding={2}
@@ -865,11 +877,11 @@ function ParamField(props: {
                 />
               )}
             </Flex>
-          </Card>
+          </Box>
         )
       })}
       {problem && (
-        <Card
+        <Box
           data-testid={`vision-params-form-${param.name}-problem`}
           padding={2}
           radius={2}
@@ -878,9 +890,9 @@ function ParamField(props: {
           <Text size={1} as="div" trim={true} tone="caution">
             {problem}
           </Text>
-        </Card>
+        </Box>
       )}
-    </Stack>
+    </VStack>
   )
 }
 
@@ -935,8 +947,9 @@ export function ParamsForm({
 
   return (
     <DocumentIdSearchClient client={client ?? null}>
-      <Stack
+      <Flex
         data-testid="vision-params-form"
+        flexDirection="column"
         gap={4}
         onKeyDown={(event) => {
           if (!isSubmitKey(event)) return
@@ -977,7 +990,7 @@ export function ParamsForm({
           </div>
         )}
         {unused.length > 0 && (
-          <Stack data-testid="vision-params-form-unused" gap={2}>
+          <VStack data-testid="vision-params-form-unused" gap={2}>
             <Flex alignItems="center" gap={1}>
               <Text muted size={1} weight="medium" as="div" trim={true}>
                 {t('vision.params-form.unused')}
@@ -1019,19 +1032,19 @@ export function ParamsForm({
                 />
               </Flex>
             ))}
-          </Stack>
+          </VStack>
         )}
         {/* Under the fields, so they stay put while the JSON goes in and out of parsing */}
         {disabled && (
-          <Card data-testid="vision-params-form-invalid-json" padding={3} radius={2} tone="caution">
+          <Box data-testid="vision-params-form-invalid-json" padding={3} radius={2} tone="caution">
             <Text size={1} as="div" trim={true} tone="caution">
               {nonObject
                 ? t('vision.params-form.not-an-object')
                 : t('vision.params-form.invalid-json')}
             </Text>
-          </Card>
+          </Box>
         )}
-      </Stack>
+      </Flex>
     </DocumentIdSearchClient>
   )
 }

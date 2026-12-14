@@ -1,6 +1,7 @@
 import {act, renderHook} from '@testing-library/react'
 import {type ReactNode, type RefObject} from 'react'
 import {defer, NEVER, of, startWith, Subject} from 'rxjs'
+import {ToastContext} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {createActor, createMachine} from 'xstate'
 
@@ -14,7 +15,7 @@ import {useSharedTabSync} from './useSharedTabSync'
 
 const mocks = vi.hoisted(() => ({
   checkoutPair: vi.fn(),
-  toast: vi.fn(),
+  toast: vi.fn(() => 'toast'),
 }))
 
 vi.mock('sanity', async (importOriginal) => ({
@@ -31,10 +32,6 @@ vi.mock(
 vi.mock('sanity/i18n', async (importOriginal) => ({
   ...(await importOriginal()),
   useTranslation: () => ({t: (key: string) => key}),
-}))
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: () => ({push: mocks.toast}),
 }))
 
 const defaults = {
@@ -112,7 +109,9 @@ function setup(tab: Partial<VisionTab> = {}) {
     () => undefined,
   )
   const wrapper = ({children}: {children: ReactNode}) => (
-    <VisionActorContext value={actor}>{children}</VisionActorContext>
+    <ToastContext value={{push: mocks.toast}}>
+      <VisionActorContext value={actor}>{children}</VisionActorContext>
+    </ToastContext>
   )
   const hook = renderHook(
     ({sharedId}: {sharedId: string | undefined}) =>

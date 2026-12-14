@@ -1,0 +1,11 @@
+/* The tabs sit in a row, and the row scrolls in whatever holds it rather than wrapping */
+.tabList {
+  display: inline-flex;
+  gap: var(--sui-space-1);
+  white-space: nowrap;
+}
+
+/* A tab is as wide as its label, up to the width of the row */
+.tab {
+  max-width: 100%;
+}

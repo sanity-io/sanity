@@ -1,0 +1,45 @@
+/*
+ * The API version field while a selected variant locks it. The disabled input cannot take focus, so
+ * the field takes it, and shows the reason for the lock under the input while it has focus.
+ */
+.locked:focus-visible {
+  outline: 2px solid var(--card-focus-ring-color);
+  outline-offset: 2px;
+  border-radius: var(--sui-radius-2);
+}
+
+/* Read out as the field's description; seen only while the field has focus */
+.lockedHint {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 1;
+  margin-top: var(--sui-space-1);
+  padding: var(--sui-space-2);
+  border-radius: var(--sui-radius-2);
+  background-color: var(--card-bg-color);
+  box-shadow: var(--sui-shadow-3);
+  color: var(--card-fg-color);
+  font: var(--sui-body-1);
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.locked:focus-visible .lockedHint {
+  inset-inline: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  white-space: normal;
+  clip-path: none;
+}
+
+/* Over the disabled input, so the pointer finds the tooltip's button rather than the input */
+.lockedTooltipTarget {
+  position: absolute;
+  inset: 0;
+  cursor: not-allowed;
+}

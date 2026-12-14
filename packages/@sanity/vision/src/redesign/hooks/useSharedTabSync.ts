@@ -1,4 +1,3 @@
-import {useToast} from '@sanity/ui/toast'
 import throttle from 'lodash-es/throttle.js'
 import {type RefObject, useEffect, useEffectEvent} from 'react'
 import {filter, take, timeout} from 'rxjs'
@@ -18,6 +17,7 @@ import {
   type SharedTabFields,
   sharedTabPatch,
 } from '../util/sharedTabDocument'
+import {useToast} from './useToast'
 
 /** Edits are sent as often as the document form autosaves them */
 const COMMIT_THROTTLE_MS = 1_000

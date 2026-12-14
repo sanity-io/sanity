@@ -254,13 +254,9 @@
  * The divider under a bottom panel's tab header belongs to the expanded body, so the header keeps
  * the same height inside its borders whether the panel is expanded or collapsed, and its tabs the
  * same whole-pixel insets above and below. The body stacks the toolbar over the scroll container;
- * it sets `display: flex` itself, through its `display` prop: `@sanity/ui`'s Box writes its
- * display as `.x:not([hidden])`, as specific as a doubled class, and its runtime stylesheet
- * follows this one in a built studio, so a doubled class here lost to it there (and won in
- * `sanity dev`, where this stylesheet is injected later).
+ * it is a column `Flex`.
  */
 .panelBody {
-  flex-direction: column;
   min-height: 0;
   border-top: 1px solid var(--card-border-color);
 }
@@ -272,15 +268,7 @@
   scrollbar-width: none;
 }
 
-/*
- * TabList is an Inline (inline-block children), so it wraps like text unless told otherwise; the
- * panel scrolls horizontally instead
- */
-.panelTabs [data-ui='TabList'] {
-  white-space: nowrap;
-}
-
-/* As wide as @sanity/ui's `Tab` lets a tab grow */
+/* As wide as the row lets a tab grow */
 .panelTab {
   max-width: 100%;
 }
@@ -1056,17 +1044,12 @@
 }
 
 /*
- * A portaled menu, picker or autocomplete scrolls inside the popover (its wrapper, the menu or the
- * listbox) and never hands the scroll on to whatever is under it. It has no scrollers that should
- * chain, so every element in it gets the rule; on one that does not scroll it does nothing. A menu
- * button's popover takes no class of its own, so its wrapper is found from the menu inside it.
+ * A menu, picker or autocomplete scrolls inside the popover (the menu or the listbox) and never
+ * hands the scroll on to whatever is under it. It has no scrollers that should chain, so every
+ * element in it gets the rule; on one that does not scroll it does nothing.
  */
 .popoverScroll,
 .popoverScroll * {
-  overscroll-behavior: none contain;
-}
-
-[data-ui='Popover__wrapper']:has(.popoverScroll) {
   overscroll-behavior: none contain;
 }
 

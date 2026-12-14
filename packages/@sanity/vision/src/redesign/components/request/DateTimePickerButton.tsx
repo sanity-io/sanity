@@ -1,25 +1,21 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Box, LayerProvider, useClickOutsideEvent, useLayer} from '@sanity/ui'
-import {Popover, type PopoverProps} from '@sanity/ui/popover'
-import {type KeyboardEvent, type ReactNode, useState} from 'react'
+import {type KeyboardEvent, type ReactNode, useEffect, useState} from 'react'
 import FocusLock from 'react-focus-lock'
 import {
   DatePicker,
   getCalendarLabels,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, IconButton} from 'ui5'
+import {Box, Flex, IconButton} from 'ui5'
 
 import {cx} from '../../util/cx'
 import * as styles from '../redesign.module.css'
 import * as themeStyles from '../themeTokens.module.css'
+import {VisionPopover} from '../VisionPopover'
 import {VisionTooltip} from '../VisionTooltip'
 
 /** The calendar shows and picks times in the local time zone; nothing stores a choice for it */
 const TIME_ZONE_SCOPE = {type: 'input', id: 'vision.params'} as const
-
-/** The params panel sits at the bottom of the tool, so the calendar mostly opens above it */
-const FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top']
 
 function toDate(value: unknown): Date | undefined {
   if (typeof value !== 'string' || value === '') return undefined
@@ -33,8 +29,14 @@ function PickerContent(props: {
   children: ReactNode
 }) {
   const {popover, onClose, children} = props
-  const {isTopLayer} = useLayer()
-  useClickOutsideEvent(isTopLayer && onClose, () => [popover])
+  useEffect(() => {
+    if (!popover) return undefined
+    const handleMouseDown = (event: MouseEvent) => {
+      if (event.target instanceof Node && !popover.contains(event.target)) onClose()
+    }
+    document.addEventListener('mousedown', handleMouseDown)
+    return () => document.removeEventListener('mousedown', handleMouseDown)
+  }, [onClose, popover])
   return <>{children}</>
 }
 
@@ -77,46 +79,52 @@ export function DateTimePickerButton(props: DateTimePickerButtonProps) {
     <Flex padding={1}>
       {open ? (
         // Rendered only while open, like the Studio's datetime input, so a closed picker keeps
-        // nothing mounted
-        <LayerProvider zOffset={1000}>
-          <Popover
-            animate
-            className={cx(styles.popoverScroll, themeStyles.themeTokens)}
-            constrainSize
-            fallbackPlacements={FALLBACK_PLACEMENTS}
-            content={
-              <PickerContent onClose={close} popover={popover}>
-                <Box overflow="auto">
-                  <FocusLock
-                    onDeactivation={() => {
-                      input?.focus()
-                      input?.select()
+        // nothing mounted. The params panel sits at the bottom of the tool, so the calendar
+        // mostly opens above it, where the placement's fallbacks take it.
+        <VisionPopover
+          className={cx(styles.popoverScroll, themeStyles.themeTokens)}
+          constrainSize
+          content={
+            <PickerContent onClose={close} popover={popover}>
+              <Box
+                onKeyDown={(event: KeyboardEvent<HTMLDivElement>) => {
+                  // Closes the calendar alone: Escape would otherwise also close the dialog or
+                  // popover the field sits in
+                  if (event.key !== 'Escape') return
+                  event.preventDefault()
+                  event.stopPropagation()
+                  close()
+                }}
+                overflow="auto"
+              >
+                <FocusLock
+                  onDeactivation={() => {
+                    input?.focus()
+                    input?.select()
+                  }}
+                >
+                  <DatePicker
+                    calendarLabels={labels}
+                    data-testid="vision-params-form-datetime-picker"
+                    onChange={(date) => onChange(date.toISOString())}
+                    onKeyUp={(event: KeyboardEvent<HTMLDivElement>) => {
+                      if (event.key === 'Escape') close()
                     }}
-                  >
-                    <DatePicker
-                      calendarLabels={labels}
-                      data-testid="vision-params-form-datetime-picker"
-                      onChange={(date) => onChange(date.toISOString())}
-                      onKeyUp={(event: KeyboardEvent<HTMLDivElement>) => {
-                        if (event.key === 'Escape') close()
-                      }}
-                      selectTime
-                      timeZoneScope={TIME_ZONE_SCOPE}
-                      value={toDate(value)}
-                    />
-                  </FocusLock>
-                </Box>
-              </PickerContent>
-            }
-            open
-            placement="bottom"
-            portal
-            ref={setPopover}
-            referenceElement={input}
-          >
-            {button}
-          </Popover>
-        </LayerProvider>
+                    selectTime
+                    timeZoneScope={TIME_ZONE_SCOPE}
+                    value={toDate(value)}
+                  />
+                </FocusLock>
+              </Box>
+            </PickerContent>
+          }
+          open
+          placement="bottom"
+          ref={setPopover}
+          referenceElement={input}
+        >
+          {button}
+        </VisionPopover>
       ) : (
         button
       )}

@@ -1,6 +1,6 @@
 import {useCallback} from 'react'
 
-import {useToast} from '../../components/useToast'
+import {useToast} from './useToast'
 
 /**
  * Copies text to the clipboard and confirms with a toast titled `successTitle`; without one, the

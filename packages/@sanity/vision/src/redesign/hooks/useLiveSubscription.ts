@@ -1,5 +1,4 @@
 import {type SanityClient} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {useEffect, useEffectEvent} from 'react'
 import {useClient} from 'sanity'
@@ -8,6 +7,7 @@ import {useTranslation} from 'sanity/i18n'
 import {visionLocaleNamespace} from '../../i18n'
 import {type QueryRunnerRef} from '../store/queryRunnerMachine'
 import {LIVE_EVENTS_API_VERSION} from '../util/syncTags'
+import {useToast} from './useToast'
 
 const datasetClients = new WeakMap<SanityClient, Map<string, SanityClient>>()
 

@@ -1,12 +1,12 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {SparklesIcon} from '@sanity/icons/Sparkles'
-import {Button, TextInput} from '@sanity/ui'
 import {type KeyboardEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
-import * as styles from './redesign.module.css'
+import {VisionButton} from './VisionButton'
+import {VisionTextInput} from './VisionTextInput'
 
 export interface PromptRowProps {
   label: string
@@ -49,7 +49,7 @@ export function PromptRow(props: PromptRowProps) {
   return (
     <Flex alignItems="center" gap={2}>
       <Box flexBasis="0%" flexGrow={1} minWidth="0">
-        <TextInput
+        <VisionTextInput
           aria-label={label}
           // Password managers ignore `autoComplete`, so each of them also gets its own opt-out
           autoComplete="off"
@@ -60,22 +60,18 @@ export function PromptRow(props: PromptRowProps) {
           data-lpignore="true"
           data-testid={`${testIdPrefix}-request`}
           disabled={pending}
-          fontSize={1}
           icon={SparklesIcon}
           onChange={(event) => onChange(event.currentTarget.value)}
           onKeyDown={handleKeyDown}
-          padding={2}
           placeholder={placeholder}
           value={value}
         />
       </Box>
-      <Button
+      <VisionButton
         data-testid={`${testIdPrefix}-submit`}
         disabled={!value.trim() || pending}
-        fontSize={1}
         loading={pending}
         onClick={onSubmit}
-        padding={2}
         text={submitText ?? t('vision.generate.submit')}
         tone="primary"
       />

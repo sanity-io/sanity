@@ -1,13 +1,15 @@
 import {act, cleanup, fireEvent, render, renderHook, screen} from '@testing-library/react'
+import {type ReactNode} from 'react'
+import {ToastContext} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useCopyToClipboard} from './useCopyToClipboard'
 
-const toastMocks = vi.hoisted(() => ({push: vi.fn()}))
+const toastMocks = vi.hoisted(() => ({push: vi.fn(() => 'toast')}))
 
-vi.mock('../../components/useToast', () => ({
-  useToast: () => toastMocks,
-}))
+function Toasts({children}: {children: ReactNode}) {
+  return <ToastContext value={toastMocks}>{children}</ToastContext>
+}
 
 function CopyButton() {
   const copy = useCopyToClipboard()
@@ -44,7 +46,7 @@ describe('useCopyToClipboard', () => {
   })
 
   it('copies through a temporary textarea and gives focus back to the control that copied', async () => {
-    render(<CopyButton />)
+    render(<CopyButton />, {wrapper: Toasts})
     const button = screen.getByRole('button', {name: 'Copy'})
     button.focus()
     expect(document.activeElement).toBe(button)
@@ -63,7 +65,7 @@ describe('useCopyToClipboard', () => {
 
   it('reports a refused copy and still gives focus back', async () => {
     execCommand.mockReturnValue(false)
-    render(<CopyButton />)
+    render(<CopyButton />, {wrapper: Toasts})
     const button = screen.getByRole('button', {name: 'Copy'})
     button.focus()
 
@@ -82,7 +84,7 @@ describe('useCopyToClipboard', () => {
   })
 
   it('leaves focus alone when nothing was focused before', async () => {
-    render(<CopyButton />)
+    render(<CopyButton />, {wrapper: Toasts})
     const button = screen.getByRole('button', {name: 'Copy'})
     expect(document.activeElement).toBe(document.body)
 
@@ -95,7 +97,7 @@ describe('useCopyToClipboard', () => {
   })
 
   it('resolves whether the text was copied', async () => {
-    const {result} = renderHook(() => useCopyToClipboard())
+    const {result} = renderHook(() => useCopyToClipboard(), {wrapper: Toasts})
     await expect(result.current('the text', 'Copied')).resolves.toBe(true)
     execCommand.mockReturnValue(false)
     await expect(result.current('the text', 'Copied')).resolves.toBe(false)

@@ -1,5 +1,4 @@
 import {EditIcon} from '@sanity/icons/Edit'
-import {Button, Dialog, Stack} from '@sanity/ui'
 import {type FocusEvent, type ReactNode, useId, useState} from 'react'
 import {InlineCode, useTranslation} from 'sanity/i18n'
 import {Box, Flex, Text} from 'ui5'
@@ -8,6 +7,8 @@ import {visionLocaleNamespace} from '../../../i18n'
 import {isPlainObject, objectFields, previewObject, setObjectKey} from '../../util/objectParams'
 import {type InferredParam} from '../../util/paramInference'
 import * as themeStyles from '../themeTokens.module.css'
+import {VisionButton} from '../VisionButton'
+import {VisionDialog} from '../VisionDialog'
 
 export interface ObjectParamInputProps {
   id: string
@@ -43,7 +44,7 @@ export function ObjectParamInput(props: ObjectParamInputProps) {
 
   return (
     <>
-      <Button
+      <VisionButton
         aria-haspopup="dialog"
         aria-label={t('vision.params-form.object.edit', {name: label})}
         data-testid={`vision-params-form-${param.name}-object`}
@@ -54,7 +55,6 @@ export function ObjectParamInput(props: ObjectParamInputProps) {
         onBlur={onBlur}
         onClick={() => setOpen(true)}
         onFocus={onFocus}
-        padding={2}
         width="fill"
       >
         <Flex alignItems="center" gap={2}>
@@ -74,9 +74,9 @@ export function ObjectParamInput(props: ObjectParamInputProps) {
             <EditIcon />
           </Text>
         </Flex>
-      </Button>
+      </VisionButton>
       {open && (
-        <Dialog
+        <VisionDialog
           data-testid={`vision-params-form-${param.name}-dialog`}
           header={
             <Text className={themeStyles.themeTokens} size={1} weight="medium" as="div" trim={true}>
@@ -87,7 +87,7 @@ export function ObjectParamInput(props: ObjectParamInputProps) {
           onClose={() => setOpen(false)}
           width={1}
         >
-          <Stack className={themeStyles.themeTokens} gap={4} padding={4}>
+          <Flex className={themeStyles.themeTokens} flexDirection="column" gap={4} padding={4}>
             {fields.length === 0 ? (
               <Text muted size={1} as="div" trim={true}>
                 {t('vision.params-form.object.empty')}
@@ -104,8 +104,8 @@ export function ObjectParamInput(props: ObjectParamInputProps) {
                 </Box>
               ))
             )}
-          </Stack>
-        </Dialog>
+          </Flex>
+        </VisionDialog>
       )}
     </>
   )

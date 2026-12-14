@@ -1,23 +1,14 @@
-import {Portal, PortalProvider, usePortal} from '@sanity/ui'
 import {type ReactNode} from 'react'
+import {createPortal} from 'react-dom'
 
 import {useTabDrawerSlot} from '../store/VisionActorContext'
 
 /**
- * Renders one of the active tab's tools into the sidebar's drawer (see `TabDrawerSlot`). Inside
- * it, tooltips and menus keep portalling where they did rather than into the drawer, whose
- * scrolling would clip them.
+ * Renders one of the active tab's tools into the sidebar's drawer (see `TabDrawerSlot`). Tooltips
+ * and menus inside it open in the browser's top layer, where the drawer's scrolling cannot clip
+ * them.
  */
 export function TabDrawerPortal({children}: {children: ReactNode}) {
   const {element} = useTabDrawerSlot()
-  const portal = usePortal()
-  return (
-    <PortalProvider element={element}>
-      <Portal>
-        <PortalProvider __unstable_elements={portal.elements} element={portal.element}>
-          {children}
-        </PortalProvider>
-      </Portal>
-    </PortalProvider>
-  )
+  return createPortal(children, element)
 }

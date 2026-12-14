@@ -10,3 +10,8 @@
 .section:last-child {
   border-bottom: none;
 }
+
+/* The search and the sections run edge to edge, which the menu's own padding would inset */
+.menu > [role='menu'] {
+  padding: 0;
+}

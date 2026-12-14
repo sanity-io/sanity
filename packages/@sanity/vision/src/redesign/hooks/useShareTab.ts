@@ -1,4 +1,3 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
@@ -18,6 +17,7 @@ import {toStoredOptions} from '../util/sharedTabDocument'
 import {deriveTabTitle} from '../util/tabTitle'
 import {type QueryRequestBuilder} from './useQueryRequestBuilder'
 import {type ResolvedRequest} from './useResolvedRequest'
+import {useToast} from './useToast'
 
 export interface ShareTab {
   /** The shared query the tab is shared as, while the current user is its author */

@@ -1,4 +1,3 @@
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useEffectEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
@@ -6,6 +5,7 @@ import {type QueryConfig} from '../../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../../i18n'
 import {parseQueryUrl, type ParsedQueryUrl} from '../../util/parseQueryUrl'
 import {resolveRequestOptions, useRequestEnvironment} from '../hooks/useResolvedRequest'
+import {useToast} from '../hooks/useToast'
 import {type VisionTabInit} from '../store/types'
 import {useSavedQueriesApi, useVisionActor, useVisionSelector} from '../store/VisionActorContext'
 import {selectDatasets} from '../store/visionMachine'

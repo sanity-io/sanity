@@ -10,7 +10,6 @@ import {Code, Text, Box, Button, Flex, IconButton, SearchInput, TextInput} from 
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {toneProps} from '../../../components/tones'
-import {useToast} from '../../../components/useToast'
 import {type QueryConfig} from '../../../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../../../i18n'
 import {type ParsedQueryUrl} from '../../../util/parseQueryUrl'
@@ -19,6 +18,7 @@ import {
   resolveRequestOptions,
   useRequestEnvironment,
 } from '../../hooks/useResolvedRequest'
+import {useToast} from '../../hooks/useToast'
 import {type VisionTab} from '../../store/types'
 import {useSavedQueriesApi, useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
 import {selectActiveTab, selectDatasets} from '../../store/visionMachine'

@@ -1,6 +1,4 @@
 import {Schema} from '@sanity/schema'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type KeyboardEventHandler, type ReactNode, useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -44,23 +42,6 @@ vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/laz
   ),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
-
-const theme = buildTheme()
-
 function Harness(props: {initial: string}) {
   const [raw, setRaw] = useState(props.initial)
   const params: Params = {raw, parsed: JSON.parse(raw), valid: true, error: undefined}
@@ -78,13 +59,7 @@ function Harness(props: {initial: string}) {
 }
 
 function renderForm(initial = '{}') {
-  render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <Harness initial={initial} />
-      </LayerProvider>
-    </ThemeProvider>,
-  )
+  render(<Harness initial={initial} />)
   const field = screen.getByTestId('vision-params-form-createdAfter')
   return {
     params: () => JSON.parse(screen.getByTestId('raw').textContent || '{}') as unknown,
@@ -141,17 +116,26 @@ describe('the date and time param input', () => {
     expect(screen.queryByTestId('date-picker')).toBeNull()
   })
 
+  it('closes on Escape alone, so the dialog or popover around the form stays open', () => {
+    const onKeyDown = vi.fn()
+    render(
+      <div onKeyDown={onKeyDown}>
+        <Harness initial="{}" />
+      </div>,
+    )
+    fireEvent.click(screen.getByRole('button', {name: 'calendar.button.aria-label'}))
+    fireEvent.keyDown(screen.getByTestId('date-picker'), {key: 'Escape'})
+    expect(screen.queryByTestId('date-picker')).toBeNull()
+    expect(onKeyDown).not.toHaveBeenCalled()
+  })
+
   it('forwards focus and blur of the text input', () => {
     const onFocus = vi.fn()
     const onBlur = vi.fn()
     render(
-      <ThemeProvider theme={theme}>
-        <LayerProvider>
-          <div onBlur={onBlur} onFocus={onFocus}>
-            <Harness initial="{}" />
-          </div>
-        </LayerProvider>
-      </ThemeProvider>,
+      <div onBlur={onBlur} onFocus={onFocus}>
+        <Harness initial="{}" />
+      </div>,
     )
     const input = within(screen.getByTestId('vision-params-form-createdAfter')).getByRole('textbox')
     fireEvent.focus(input)
