@@ -172,7 +172,10 @@ async function run(argv: string[]) {
     for (const note of result.notes) log(`  ${note}`)
     writeSummary(context, results, gitInfo(REPO_ROOT))
   }
-  const failed = steps.filter((step) => results[step]?.status === 'error')
+  const failed = steps.filter((step) => {
+    const status = results[step]?.status
+    return status === 'error' || status === 'failed'
+  })
   return failed.length > 0 ? 1 : 0
 }
 

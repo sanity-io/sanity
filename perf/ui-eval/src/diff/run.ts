@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import {type ShotRecord} from '../shots/capture'
+import {readRunShotIds} from '../shots/runIndex'
 import {log, median, readJson, round, writeJson} from '../util'
 import {compareImages, decodePng, encodePng} from './compare'
 import {rectsToMask} from './mask'
@@ -51,9 +52,11 @@ export interface DiffSummary {
 function readRecords(dir: string): Map<string, ShotRecord> {
   const records = new Map<string, ShotRecord>()
   if (!fs.existsSync(dir)) throw new Error(`no shots folder at ${dir}`)
+  const runIds = readRunShotIds(dir)
   for (const file of fs.readdirSync(dir)) {
     if (!file.endsWith('.json') || file === 'index.json') continue
     const record = readJson<ShotRecord>(path.join(dir, file))
+    if (runIds && !runIds.has(record.id)) continue
     records.set(record.id, record)
   }
   return records
