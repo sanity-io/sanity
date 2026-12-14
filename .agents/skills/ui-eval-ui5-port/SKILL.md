@@ -96,7 +96,14 @@ that package; never import `sanity` source paths from another package.
 - Inside a modal `Dialog`, everything outside the `<dialog>` element is inert: nested popovers,
   menus and pickers must render inside it (the dialog wrapper provides the portal target).
 - For every overlay you touch, check: one Escape closes only the top overlay, focus returns to the
-  trigger, ARIA (`aria-expanded`, `aria-controls`) sits on the actual focusable control.
+  trigger, ARIA (`aria-expanded`, `aria-controls`) sits on the actual focusable control. Exercise
+  Escape with focus on the trigger, inside the overlay and inside a nested overlay, and check the
+  portal target of every slot (header, body, footer).
+- `toneProps()` can return a `className`: merge it with your own classes (`clsx`), never spread it
+  after `className=` (the spread replaces it). Check selected and read-only states in both schemes.
+- Keep semantic test assertions (`menuitemradio`, `toBePartiallyChecked()`, …). When a component moves
+  to the top layer, replace obsolete DOM-shape checks with interaction and visibility checks; don't
+  weaken an assertion to make it pass.
 
 ### Hooks, utilities, theme
 
