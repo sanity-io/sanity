@@ -1,6 +1,4 @@
 import {type SanityClient} from '@sanity/client'
-import {LayerProvider, studioTheme, ThemeProvider} from '@sanity/ui'
-import {ToastProvider} from '@sanity/ui/toast'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {type ComponentType, type PropsWithChildren} from 'react'
@@ -130,55 +128,44 @@ export async function createTestProvider({
 
   const TestProvider: ComponentType<PropsWithChildren> = ({children}) => (
     <RouterProvider router={router} state={routerState} onNavigate={noop}>
-      {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-      <ThemeProvider theme={studioTheme}>
-        <KitRoot style={{display: 'contents'}}>
-          <LocaleProviderBase
-            locales={locales}
-            i18next={i18next}
-            projectId="test"
-            workspaceName="test"
-          >
-            <ResourceCacheProvider>
-              <ToastProvider>
-                <LayerProvider>
-                  <KitToastProvider>
-                    <KitLayerProvider>
-                      <UserColorManagerContext.Provider value={userColorManager}>
-                        <WorkspaceProvider workspace={workspace}>
-                          <ActiveWorkspaceMatcherProvider
-                            activeWorkspace={activeWorkspace}
-                            setActiveWorkspace={noop}
-                            history={history}
-                          >
-                            <ResolvedPanesProvider value={resolvedPanes}>
-                              <CopyPasteProvider>
-                                <ResourceCacheProvider>
-                                  <AddonDatasetContext.Provider value={addonDatasetContextValue}>
-                                    <PerspectiveContext.Provider
-                                      value={perspectiveContextValueMock}
-                                    >
-                                      <DocumentLimitUpsellProvider>
-                                        <AssetLimitUpsellProvider>
-                                          {children}
-                                        </AssetLimitUpsellProvider>
-                                      </DocumentLimitUpsellProvider>
-                                    </PerspectiveContext.Provider>
-                                  </AddonDatasetContext.Provider>
-                                </ResourceCacheProvider>
-                              </CopyPasteProvider>
-                            </ResolvedPanesProvider>
-                          </ActiveWorkspaceMatcherProvider>
-                        </WorkspaceProvider>
-                      </UserColorManagerContext.Provider>
-                    </KitLayerProvider>
-                  </KitToastProvider>
-                </LayerProvider>
-              </ToastProvider>
-            </ResourceCacheProvider>
-          </LocaleProviderBase>
-        </KitRoot>
-      </ThemeProvider>
+      <KitRoot style={{display: 'contents'}}>
+        <LocaleProviderBase
+          locales={locales}
+          i18next={i18next}
+          projectId="test"
+          workspaceName="test"
+        >
+          <ResourceCacheProvider>
+            <KitToastProvider>
+              <KitLayerProvider>
+                <UserColorManagerContext.Provider value={userColorManager}>
+                  <WorkspaceProvider workspace={workspace}>
+                    <ActiveWorkspaceMatcherProvider
+                      activeWorkspace={activeWorkspace}
+                      setActiveWorkspace={noop}
+                      history={history}
+                    >
+                      <ResolvedPanesProvider value={resolvedPanes}>
+                        <CopyPasteProvider>
+                          <ResourceCacheProvider>
+                            <AddonDatasetContext.Provider value={addonDatasetContextValue}>
+                              <PerspectiveContext.Provider value={perspectiveContextValueMock}>
+                                <DocumentLimitUpsellProvider>
+                                  <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
+                                </DocumentLimitUpsellProvider>
+                              </PerspectiveContext.Provider>
+                            </AddonDatasetContext.Provider>
+                          </ResourceCacheProvider>
+                        </CopyPasteProvider>
+                      </ResolvedPanesProvider>
+                    </ActiveWorkspaceMatcherProvider>
+                  </WorkspaceProvider>
+                </UserColorManagerContext.Provider>
+              </KitLayerProvider>
+            </KitToastProvider>
+          </ResourceCacheProvider>
+        </LocaleProviderBase>
+      </KitRoot>
     </RouterProvider>
   )
 
