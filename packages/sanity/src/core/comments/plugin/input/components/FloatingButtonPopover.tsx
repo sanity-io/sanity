@@ -1,18 +1,22 @@
 import {AddCommentIcon} from '@sanity/icons/AddComment'
-import {useClickOutsideEvent} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {motion, type Variants} from 'motion/react'
 import {useRef} from 'react'
-import {styled} from 'styled-components'
 
+import {useClickOutsideEvent} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {CommentDisabledIcon} from '../../../components/icons/CommentDisabledIcon'
 import {commentsLocaleNamespace} from '../../../i18n'
 
-const MotionPopover = styled(motion.create(Popover))`
-  user-select: none;
-`
+const MotionPopover = motion.create(Popover)
+
+const styles = stylex.create({
+  popover: {
+    userSelect: 'none',
+  },
+})
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom', 'top']
 
@@ -64,6 +68,7 @@ export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
       portal
       referenceElement={referenceElement}
       variants={VARIANTS}
+      xstyle={styles.popover}
     />
   )
 }

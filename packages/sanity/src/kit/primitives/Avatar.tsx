@@ -78,6 +78,7 @@ const styles = stylex.create({
     display: 'inline-block',
     flexShrink: 0,
     boxSizing: 'border-box',
+    borderRadius: '50%',
     verticalAlign: 'top',
     fontFamily: primitives['--sanity-font-family-sans'],
     fontWeight: primitives['--sanity-font-label-weight-medium'],

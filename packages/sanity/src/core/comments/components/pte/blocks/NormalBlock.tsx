@@ -1,21 +1,25 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Text} from 'ui5'
 
-const NormalText = styled(Text)`
-  word-break: break-word;
-`
+import {Text, type TextProps} from '../../../../../kit'
+
+const styles = stylex.create({
+  normalText: {
+    wordBreak: 'break-word',
+  },
+})
 
 interface NormalBlockProps {
   children: ReactNode
+  xstyle?: TextProps['xstyle']
 }
 
 export function NormalBlock(props: NormalBlockProps): React.JSX.Element {
-  const {children} = props
+  const {children, xstyle} = props
 
   return (
-    <NormalText size={1} forwardedAs="div" trim={true}>
+    <Text size={1} as="div" trim={true} xstyle={[styles.normalText, xstyle]}>
       {children}
-    </NormalText>
+    </Text>
   )
 }

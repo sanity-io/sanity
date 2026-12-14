@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import deburr from 'lodash-es/deburr.js'
 import {
   type Ref,
@@ -8,9 +9,8 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Text, Box, Flex, VStack} from '../../../../kit'
 import {CommandList} from '../../../components/commandList/CommandList'
 import {type CommandListHandle} from '../../../components/commandList/types'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
@@ -21,16 +21,16 @@ import {MentionsMenuItem} from './MentionsMenuItem'
 
 const EMPTY_ARRAY: UserWithPermission[] = []
 
-const Root = styled(VStack)({
-  maxWidth: '220px', // todo: improve
-})
-
 const ITEM_HEIGHT = 41
-const LIST_PADDING = 4
-const MAX_ITEMS = 7
 
-const FlexWrap = styled(Flex)({
-  maxHeight: ITEM_HEIGHT * MAX_ITEMS + LIST_PADDING * 2 + ITEM_HEIGHT / 2,
+const styles = stylex.create({
+  root: {
+    maxWidth: 220, // todo: improve
+  },
+  // ITEM_HEIGHT * 7 items + 4px list padding on both sides + half an item
+  flexWrap: {
+    maxHeight: 315.5,
+  },
 })
 
 export interface MentionsMenuHandle {
@@ -103,9 +103,9 @@ export function MentionsMenu(props: MentionsMenuProps & RefAttributes<MentionsMe
 
   if (loading) {
     return (
-      <Root>
+      <VStack xstyle={styles.root}>
         <LoadingBlock showText />
-      </Root>
+      </VStack>
     )
   }
 
@@ -124,20 +124,26 @@ export function MentionsMenu(props: MentionsMenuProps & RefAttributes<MentionsMe
       )}
 
       {filteredOptions.length > 0 && (
-        <FlexWrap flexDirection="column" flexBasis="0%" flexGrow={1} overflow="hidden">
+        <Flex
+          flexDirection="column"
+          flexBasis="0%"
+          flexGrow={1}
+          overflow="hidden"
+          xstyle={styles.flexWrap}
+        >
           <CommandList
             activeItemDataAttr="data-hovered"
             ariaLabel={t('mentions.user-list-aria-label')}
             fixedHeight
             getItemDisabled={getItemDisabled}
             inputElement={_inputElement}
-            itemHeight={41}
+            itemHeight={ITEM_HEIGHT}
             items={filteredOptions}
             padding={1}
             ref={commandListRef}
             renderItem={renderItem}
           />
-        </FlexWrap>
+        </Flex>
       )}
     </Flex>
   )

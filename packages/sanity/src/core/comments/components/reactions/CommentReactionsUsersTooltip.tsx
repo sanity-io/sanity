@@ -1,7 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
-import {styled} from 'styled-components'
-import {type TextProps, Text, Box, Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {type TextProps, Text, Box, Flex} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useListFormat} from '../../../hooks/useListFormat'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -10,27 +10,32 @@ import {useUser} from '../../../store/user/hooks'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentReactionShortNames} from '../../types'
-import {EmojiText} from './EmojiText.styled'
+import {EmojiText} from './EmojiText'
+
+const styles = stylex.create({
+  contentStack: {
+    maxWidth: 180,
+  },
+  textGroup: {
+    display: 'inline-block',
+  },
+  inlineText: {
+    display: 'inline-block',
+    whiteSpace: 'break-spaces',
+  },
+  textBox: {
+    lineHeight: 1,
+    textAlign: 'center',
+  },
+})
 
 const TEXT_SIZE: TextProps['size'] = 1
 
-const ContentStack = styled(Flex)`
-  max-width: 180px;
-`
+function InlineText(props: TextProps) {
+  const {xstyle, ...rest} = props
 
-const TextGroup = styled.div`
-  display: inline-block;
-`
-
-const InlineText = styled(Text).attrs({size: TEXT_SIZE})`
-  display: inline-block !important;
-  white-space: break-spaces;
-`
-
-const TextBox = styled(Box)`
-  line-height: 1;
-  text-align: center;
-`
+  return <Text size={TEXT_SIZE} {...rest} xstyle={[styles.inlineText, xstyle]} />
+}
 
 const LEADING_NON_WHITESPACE_RE = /^\S+/
 
@@ -93,7 +98,7 @@ function FormattedUserList({currentUserId, userIds}: {currentUserId: string; use
     if (item.type === 'literal') {
       // Add literals as-is - the next case will rewrite literals to exclude leading non-whitespace
       elements.push(
-        <InlineText key={`literal-${i}`} forwardedAs="div" trim={true}>
+        <InlineText key={`literal-${i}`} as="div" trim={true}>
           {item.value}
         </InlineText>,
       )
@@ -110,14 +115,14 @@ function FormattedUserList({currentUserId, userIds}: {currentUserId: string; use
 
       elements.push(
         // Key (value) is user ID, thus unique
-        <TextGroup key={item.value}>
-          <InlineText weight="medium" forwardedAs="div" trim={true}>
+        <div key={item.value} {...stylex.props(styles.textGroup)}>
+          <InlineText weight="medium" as="div" trim={true}>
             <UserDisplayName currentUserId={currentUserId} isFirst={i === 0} userId={item.value} />
           </InlineText>
-          <InlineText forwardedAs="div" trim={true}>
+          <InlineText as="div" trim={true}>
             {nonWhitespace}
           </InlineText>
-        </TextGroup>,
+        </div>,
       )
 
       // Rewrite the next item to not contain this leading non-whitespace
@@ -129,7 +134,7 @@ function FormattedUserList({currentUserId, userIds}: {currentUserId: string; use
     // in an element that does _not_ have a leading non-whitespace literal following it.
     elements.push(
       // Key (value) is user ID, thus unique
-      <InlineText key={item.value} weight="medium" forwardedAs="div" trim={true}>
+      <InlineText key={item.value} weight="medium" as="div" trim={true}>
         <UserDisplayName currentUserId={currentUserId} isFirst={i === 0} userId={item.value} />
       </InlineText>,
     )
@@ -151,7 +156,7 @@ function UserList({currentUserId, userIds}: ReactionTooltipComponentProps) {
 
 function ReactionName({reactionName}: ReactionTooltipComponentProps) {
   return (
-    <InlineText muted forwardedAs="div" trim={true}>
+    <InlineText muted as="div" trim={true}>
       {reactionName}
     </InlineText>
   )
@@ -160,7 +165,7 @@ function ReactionName({reactionName}: ReactionTooltipComponentProps) {
 function ReactionText({children}: ReactionTooltipComponentProps) {
   return (
     <>
-      <InlineText muted forwardedAs="div" trim={true}>
+      <InlineText muted as="div" trim={true}>
         {children}
       </InlineText>{' '}
       <wbr />{' '}
@@ -175,14 +180,14 @@ function CommentReactionsUsersTooltipContent(
   const {t} = useTranslation(commentsLocaleNamespace)
 
   return (
-    <ContentStack padding={1} flexDirection="column">
+    <Flex padding={1} flexDirection="column" xstyle={styles.contentStack}>
       <Flex justifyContent="center" paddingBottom={2} paddingTop={1}>
-        <EmojiText size={4} forwardedAs="div" trim={true}>
+        <EmojiText size={4} as="div" trim={true}>
           {COMMENT_REACTION_EMOJIS[reactionName]}
         </EmojiText>
       </Flex>
 
-      <TextBox>
+      <Box xstyle={styles.textBox}>
         <Translate
           t={t}
           i18nKey="reactions.users-reacted-with-reaction"
@@ -190,7 +195,7 @@ function CommentReactionsUsersTooltipContent(
           components={{UserList, ReactionName, Text: ReactionText}}
           componentProps={{currentUserId: currentUser.id, reactionName, userIds}}
         />
-      </TextBox>
-    </ContentStack>
+      </Box>
+    </Flex>
   )
 }

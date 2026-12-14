@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
-
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../../kit'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
 import {CommentsInspectorUnavailable} from '../CommentsInspectorUnavailable'
 

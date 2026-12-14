@@ -1,7 +1,6 @@
-import {DialogProvider, ThemeColorProvider} from '@sanity/ui'
 import {type MouseEvent, useCallback} from 'react'
-import {Text} from 'ui5'
 
+import {DialogProvider, Text} from '../../../../../kit'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../../i18n'
@@ -41,35 +40,32 @@ export function CommentInputDiscardDialog(props: CommentInputDiscardDialogProps)
     [onConfirm],
   )
 
-  // The ThemeColorProvider is needed to make sure that the backdrop of the dialog not
-  // inherits the tone of parent color providers.
-  // The PortalProvider and DialogProvider is needed to make sure that the dialog is
-  // rendered fullscreen and not scoped to the form view.
+  // The DialogProvider is needed to make sure that the dialog is rendered fullscreen and not
+  // scoped to the form view. The kit dialog sets the colours of the default tone itself, so its
+  // backdrop does not inherit the tone of parent cards.
   return (
-    <ThemeColorProvider tone="default">
-      <DialogProvider zOffset={Z_OFFSET}>
-        <Dialog
-          header={t('discard.header')}
-          id="discard-comment-dialog"
-          onClose={onClose}
-          width={0}
-          onClickOutside={onClose}
-          footer={{
-            cancelButton: {
-              onClick: handleCancelClick,
-            },
-            confirmButton: {
-              onClick: handleConfirmClick,
-              text: t('discard.button-confirm'),
-              tone: 'critical',
-            },
-          }}
-        >
-          <Text size={1} as="div" trim={true}>
-            {t('discard.text')}
-          </Text>
-        </Dialog>
-      </DialogProvider>
-    </ThemeColorProvider>
+    <DialogProvider zOffset={Z_OFFSET}>
+      <Dialog
+        header={t('discard.header')}
+        id="discard-comment-dialog"
+        onClose={onClose}
+        width={0}
+        onClickOutside={onClose}
+        footer={{
+          cancelButton: {
+            onClick: handleCancelClick,
+          },
+          confirmButton: {
+            onClick: handleConfirmClick,
+            text: t('discard.button-confirm'),
+            tone: 'critical',
+          },
+        }}
+      >
+        <Text size={1} as="div" trim={true}>
+          {t('discard.text')}
+        </Text>
+      </Dialog>
+    </DialogProvider>
   )
 }

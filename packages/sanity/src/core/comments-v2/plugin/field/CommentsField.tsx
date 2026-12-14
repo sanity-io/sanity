@@ -1,17 +1,15 @@
-import {hues} from '@sanity/color'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type Path, type PortableTextBlock} from '@sanity/types'
-import {useBoundaryElement} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {uuid} from '@sanity/uuid'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion, type Variants} from 'motion/react'
-import {use, useCallback, useMemo, useRef, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {VStack} from 'ui5'
+import {type ComponentProps, use, useCallback, useMemo, useRef, useState} from 'react'
 
+import {useBoundaryElement, useRootTheme, VStack} from '../../../../kit'
 import {type FieldProps} from '../../../form/types/fieldProps'
 import {getSchemaTypeTitle} from '../../../schema/helpers'
 import {useCurrentUser} from '../../../store/user/hooks'
-import {COMMENTS_HIGHLIGHT_HUE_KEY} from '../../constants'
 import {isTextSelectionComment, parseCommentFieldPath} from '../../helpers'
 import {useComments} from '../../hooks/useComments'
 import {useCommentsAuthoringPath} from '../../hooks/useCommentsAuthoringPath'
@@ -53,37 +51,43 @@ export default function CommentsField(props: FieldProps) {
   return <CommentFieldInner {...props} />
 }
 
-const HighlightDiv = styled(motion.div)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {radius, space, color} = theme.sanity
-  const bg = hues[COMMENTS_HIGHLIGHT_HUE_KEY][color.dark ? 900 : 50].hex
-
-  return css`
-    mix-blend-mode: ${color.dark ? 'screen' : 'multiply'};
-    border-radius: ${radius[3]}px;
-    top: -${space[2]}px;
-    left: -${space[2]}px;
-    bottom: -${space[2]}px;
-    right: -${space[2]}px;
-    pointer-events: none;
-    position: absolute;
-    z-index: 1;
-    width: calc(100% + ${space[2] * 2}px);
-    height: calc(100% + ${space[2] * 2}px);
-    background-color: ${bg};
-  `
+const styles = stylex.create({
+  highlight: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-yellow-50']}, ${primitives['--sanity-palette-yellow-900']})`,
+    borderRadius: primitives['--sanity-radius-3'],
+    bottom: `calc(${primitives['--sanity-space-2']} * -1)`,
+    height: `calc(100% + ${primitives['--sanity-space-2']} * 2)`,
+    left: `calc(${primitives['--sanity-space-2']} * -1)`,
+    pointerEvents: 'none',
+    position: 'absolute',
+    right: `calc(${primitives['--sanity-space-2']} * -1)`,
+    top: `calc(${primitives['--sanity-space-2']} * -1)`,
+    width: `calc(100% + ${primitives['--sanity-space-2']} * 2)`,
+    zIndex: 1,
+  },
+  highlightMultiply: {mixBlendMode: 'multiply'},
+  highlightScreen: {mixBlendMode: 'screen'},
+  fieldStack: {
+    // Hide when the field component renders nothing (e.g. a custom field component that returns
+    // null) to avoid an empty wrapper taking up space in the form.
+    display: {'default': 'flex', ':where([hidden])': 'none', ':empty': 'none'},
+    position: 'relative',
+  },
 })
 
-const FieldStack = styled(VStack)`
-  position: relative;
+function HighlightDiv(props: ComponentProps<typeof motion.div>) {
+  const {scheme} = useRootTheme()
 
-  // Hide when the field component renders nothing (e.g. a custom
-  // field component that returns null) to avoid an empty wrapper
-  // taking up space in the form.
-  &:empty:not([hidden]) {
-    display: none;
-  }
-`
+  return (
+    <motion.div
+      {...props}
+      {...stylex.props(
+        styles.highlight,
+        scheme === 'dark' ? styles.highlightScreen : styles.highlightMultiply,
+      )}
+    />
+  )
+}
 
 function CommentFieldInner(props: FieldProps) {
   // Settled in place by the plugin's provider long before a form renders, so this reads
@@ -328,7 +332,11 @@ function CommentFieldInner(props: FieldProps) {
   )
 
   return (
-    <FieldStack {...applyCommentsFieldAttr(PathUtils.toString(props.path))} ref={rootRef}>
+    <VStack
+      {...applyCommentsFieldAttr(PathUtils.toString(props.path))}
+      ref={rootRef}
+      xstyle={styles.fieldStack}
+    >
       {props.renderDefault({
         ...props,
         // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -345,7 +353,7 @@ function CommentFieldInner(props: FieldProps) {
           />
         )}
       </AnimatePresence>
-    </FieldStack>
+    </VStack>
   )
 }
 

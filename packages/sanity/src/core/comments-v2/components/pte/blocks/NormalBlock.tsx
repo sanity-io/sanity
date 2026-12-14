@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Text} from 'ui5'
+
+import {Text, type TextProps} from '../../../../../kit'
 
 const styles = stylex.create({
   normalText: {
@@ -10,13 +11,14 @@ const styles = stylex.create({
 
 interface NormalBlockProps {
   children: ReactNode
+  xstyle?: TextProps['xstyle']
 }
 
 export function NormalBlock(props: NormalBlockProps): React.JSX.Element {
-  const {children} = props
+  const {children, xstyle} = props
 
   return (
-    <Text className={stylex.props(styles.normalText).className} size={1} as="div" trim={true}>
+    <Text size={1} as="div" trim={true} xstyle={[styles.normalText, xstyle]}>
       {children}
     </Text>
   )

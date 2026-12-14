@@ -1,29 +1,29 @@
-import {keyframes, styled} from 'styled-components'
-import {Text, Box, Flex, VStack} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Text, Box, Flex, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover, type PopoverProps} from '../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../i18n'
 
-const Root = styled(Box)`
-  max-width: 280px;
-`
+const fadeIn = stylex.keyframes({
+  from: {opacity: 0},
+  to: {opacity: 1},
+})
 
-const fadeInKeyFrame = keyframes`
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-`
-
-const StyledPopover = styled(Popover)`
-  opacity: 0;
+const styles = stylex.create({
+  root: {
+    maxWidth: 280,
+  },
   // Fade in the popover after 500ms
-  animation: ${fadeInKeyFrame} 200ms 500ms forwards;
-`
+  popover: {
+    animationDelay: '500ms',
+    animationDuration: '200ms',
+    animationFillMode: 'forwards',
+    animationName: fadeIn,
+    opacity: 0,
+  },
+})
 
 interface CommentsOnboardingPopoverProps extends Omit<PopoverProps, 'content'> {
   //   ...
@@ -35,9 +35,9 @@ export function CommentsOnboardingPopover(props: CommentsOnboardingPopoverProps)
   const {t} = useTranslation(commentsLocaleNamespace)
 
   return (
-    <StyledPopover
+    <Popover
       content={
-        <Root padding={4}>
+        <Box padding={4} xstyle={styles.root}>
           <VStack gap={3}>
             <Text weight="medium" size={1} as="div" trim={true}>
               {t('onboarding.header')}
@@ -51,10 +51,11 @@ export function CommentsOnboardingPopover(props: CommentsOnboardingPopoverProps)
               <Button text={t('onboarding.dismiss')} tone="primary" onClick={onDismiss} />
             </Flex>
           </VStack>
-        </Root>
+        </Box>
       }
       open
       portal
+      xstyle={styles.popover}
       {...rest}
     />
   )

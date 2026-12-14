@@ -1,9 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
-// oxlint-disable-next-line no-restricted-imports
-import {Button as UIButton} from '@sanity/ui'
 import {memo, useCallback, useMemo, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Button as UIButton, Text, Flex, Icon} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {COMMENT_REACTION_EMOJIS, COMMENT_REACTION_OPTIONS} from '../../constants'
@@ -16,8 +14,8 @@ import {
 import {ReactionIcon} from '../icons/ReactionIcon'
 import {CommentReactionsMenuButton} from './CommentReactionsMenuButton'
 import {CommentReactionsUsersTooltip} from './CommentReactionsUsersTooltip'
-import {EmojiText} from './EmojiText.styled'
-import {TransparentCard} from './TransparentCard.styled'
+import {EmojiText} from './EmojiText'
+import {TransparentCard} from './TransparentCard'
 
 /**
  * A function that groups reactions by name. For example:
@@ -167,7 +165,7 @@ export const CommentReactionsBar = memo(function CommentReactionsBar(
                   tone={hasReacted ? 'primary' : 'default'}
                 >
                   <Flex alignItems="center" gap={1}>
-                    <EmojiText size={1} forwardedAs="div" trim={true}>
+                    <EmojiText size={1} as="div" trim={true}>
                       {emoji}
                     </EmojiText>
 
@@ -181,7 +179,7 @@ export const CommentReactionsBar = memo(function CommentReactionsBar(
           )
         })}
 
-        <TransparentCard tone="default">
+        <TransparentCard display="flex" tone="default">
           <CommentReactionsMenuButton
             mode={mode}
             onSelect={(o) => handleSelect(o.shortName)}

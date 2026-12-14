@@ -1,9 +1,8 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../kit'
 import {CommentsListItemReferencedValue} from '../CommentsListItemReferencedValue'
 
 const QUOTE: PortableTextBlock[] = [

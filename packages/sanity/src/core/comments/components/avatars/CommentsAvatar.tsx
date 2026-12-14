@@ -1,13 +1,7 @@
 import {type User} from '@sanity/types'
-import {Avatar, type AvatarProps} from '@sanity/ui'
 import {useMemo} from 'react'
-import {styled} from 'styled-components'
 
-const StyledAvatar = styled(Avatar)`
-  svg > ellipse {
-    stroke: transparent;
-  }
-`
+import {Avatar, type AvatarProps} from '../../../../kit'
 
 const SYMBOLS = /[^\p{Alpha}\p{White_Space}]/gu
 const WHITESPACE = /\p{White_Space}+/u
@@ -31,10 +25,11 @@ export function CommentsAvatar(props: CommentsAvatarProps) {
   const user = userProp as User
   const initials = useMemo(() => nameToInitials(user?.displayName || ''), [user?.displayName])
 
-  if (!user) return <StyledAvatar {...restProps} />
+  if (!user) return <Avatar __unstable_hideInnerStroke {...restProps} />
 
   return (
-    <StyledAvatar
+    <Avatar
+      __unstable_hideInnerStroke
       initials={initials}
       src={user?.imageUrl}
       title={user?.displayName}
