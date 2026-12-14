@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, Flex, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, Flex, VStack} from '../../../../../kit'
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
 import {UploadWarning} from '../common/UploadWarning'
 import {InvalidFileWarning} from '../FileInput/InvalidFileWarning'

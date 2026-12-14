@@ -1,12 +1,9 @@
-import {Card, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {beforeAll, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 
+import {Card, KitRoot} from '../../../../../../../kit'
 import {RatioBox} from '../../../common/RatioBox'
 import {HotspotImage} from '../HotspotImage'
-
-const theme = buildTheme()
 
 // The layout is driven entirely by the styles `calculateStyles` computes, so the
 // intrinsic size of the image is irrelevant here.
@@ -17,7 +14,7 @@ const HOTSPOT = {x: 0.467, y: 0.493, height: 0.984, width: 0.617}
 
 const PREVIEW_ASPECT_RATIOS = [3 / 4, 1, 16 / 9, 4]
 
-// The studio applies a global reset (via `ui5/styles.css`) that
+// The studio applies a global reset (via the UI kit) that
 // clamps every image to the width of its container. `HotspotImage` scales the
 // image past its crop viewport, so it has to survive that reset.
 beforeAll(() => {
@@ -28,7 +25,7 @@ beforeAll(() => {
 
 function renderPreview(aspectRatio: number, srcAspectRatio: number) {
   return render(
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <div style={{width: 147}}>
         <RatioBox $ratio={aspectRatio}>
           <Card __unstable_checkered border>
@@ -42,7 +39,7 @@ function renderPreview(aspectRatio: number, srcAspectRatio: number) {
           </Card>
         </RatioBox>
       </div>
-    </ThemeProvider>,
+    </KitRoot>,
   )
 }
 

@@ -1,9 +1,8 @@
 import {ResetIcon} from '@sanity/icons/Reset'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card, Stack} from '@sanity/ui'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
+import {Card, Stack, Text, Flex, Box, Icon} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {mediaLibraryLocaleNamespace} from '../i18n'
 

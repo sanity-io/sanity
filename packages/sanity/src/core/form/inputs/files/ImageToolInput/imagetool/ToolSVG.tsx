@@ -1,5 +1,3 @@
-import {useTheme} from '@sanity/ui'
-import {getTheme_v2 as getThemeV2} from '@sanity/ui/theme'
 import {uuid} from '@sanity/uuid'
 import {
   memo,
@@ -11,6 +9,7 @@ import {
   type MouseEventHandler,
 } from 'react'
 
+import {useTheme, getTheme_v2 as getThemeV2} from '../../../../../../kit'
 import {
   DEFAULT_CROP,
   DEFAULT_HOTSPOT,
@@ -73,7 +72,7 @@ function CropDimensionsBadge(props: {
 
   return (
     <CropDimensionsBadgeGroup
-      $visible={visible}
+      visible={visible}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
@@ -329,14 +328,14 @@ function ToolSVGComponent(props: ToolSVGProps) {
             cy={getRectCenterY(hotspotRect)}
             rx={Math.max(0.01, hotspotRect.width / 2)}
             ry={Math.max(0.01, hotspotRect.height / 2)}
-            $hovered={
+            hovered={
               !readOnly &&
               (hoverTarget === 'hotspot' ||
                 hoverTarget === 'hotspotHandle' ||
                 dragTarget === 'hotspot' ||
                 dragTarget === 'hotspotHandle')
             }
-            $focused={!readOnly && focusTarget === 'hotspot'}
+            focused={!readOnly && focusTarget === 'hotspot'}
             data-handle="hotspot"
             onPointerDown={handlePointerDown}
             tabIndex={readOnly ? -1 : 0}
@@ -369,14 +368,14 @@ function ToolSVGComponent(props: ToolSVGProps) {
                 cx={hotspotHandlePosition.x}
                 cy={hotspotHandlePosition.y}
                 r={hotspotHandlePosition.radius}
-                $hovered={
+                hovered={
                   !readOnly &&
                   (hoverTarget === 'hotspot' ||
                     hoverTarget === 'hotspotHandle' ||
                     dragTarget === 'hotspot' ||
                     dragTarget === 'hotspotHandle')
                 }
-                $focused={!readOnly && focusTarget === 'hotspot'}
+                focused={!readOnly && focusTarget === 'hotspot'}
                 pointerEvents="none"
               />
             </g>
@@ -438,14 +437,14 @@ function ToolSVGComponent(props: ToolSVGProps) {
             y={cropRect.top}
             width={cropRect.width}
             height={cropRect.height}
-            $hovered={
+            hovered={
               !readOnly &&
               (hoverTarget === 'crop' ||
                 Boolean(hoverTarget?.startsWith('crop-')) ||
                 dragTarget === 'crop' ||
                 dragTarget === 'cropHandle')
             }
-            $focused={!readOnly && focusTarget === 'crop'}
+            focused={!readOnly && focusTarget === 'crop'}
             data-handle="crop"
             onPointerDown={handlePointerDown}
             tabIndex={readOnly ? -1 : 0}
@@ -482,8 +481,8 @@ function ToolSVGComponent(props: ToolSVGProps) {
                     >
                       <CropCornerHandle
                         d={handle.path}
-                        $hovered={!readOnly && isHandleHovered(key)}
-                        $focused={!readOnly && focusTarget === 'crop'}
+                        hovered={!readOnly && isHandleHovered(key)}
+                        focused={!readOnly && focusTarget === 'crop'}
                         pointerEvents="none"
                       />
                     </g>
@@ -493,8 +492,8 @@ function ToolSVGComponent(props: ToolSVGProps) {
                       y={handle.visual.top}
                       width={handle.visual.width}
                       height={handle.visual.height}
-                      $hovered={!readOnly && isHandleHovered(key)}
-                      $focused={!readOnly && focusTarget === 'crop'}
+                      hovered={!readOnly && isHandleHovered(key)}
+                      focused={!readOnly && focusTarget === 'crop'}
                       pointerEvents="none"
                     />
                   )}

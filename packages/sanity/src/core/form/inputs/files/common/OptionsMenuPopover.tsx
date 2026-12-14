@@ -1,6 +1,6 @@
-import {useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
 import {type ReactNode, type RefObject, useCallback, useEffect, useState} from 'react'
 
+import {useClickOutsideEvent, useGlobalKeyDown} from '../../../../../kit'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'

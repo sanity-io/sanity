@@ -2,7 +2,7 @@
  * The island-mount runtime for Media Library config apps. The workbench CLI
  * exposes it from each config app's module-federation remote as
  * `./island-runtime`, bundled *into the remote* so custom inputs render in
- * their own React root with the remote's own React/`@sanity/ui`/`sanity`
+ * their own React root with the remote's own React/`sanity`
  * copies — shipping inside the `sanity` package means whichever version a
  * config app installs brings a matching runtime. The Media Library host
  * drives it with plain-data prop pushes; the bridge contract (prop shapes,
@@ -13,21 +13,6 @@
  * internals that have no public export, on the same `sanity/_singletons`
  * contexts this bundle's hooks read.
  */
-// Islands deliberately render with the plain `@sanity/ui` bundled into the config app's remote;
-// `ui-components` would couple the runtime to Studio-only context the island does not synthesize.
-import {
-  // oxlint-disable-next-line no-restricted-imports -- see above
-  Button,
-  Card,
-  Checkbox,
-  LayerProvider,
-  Select,
-  Stack,
-  TextArea,
-  TextInput,
-  ThemeProvider,
-} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {
   Component,
   type ComponentType,
@@ -48,14 +33,24 @@ import {
   type LocaleContextValue,
 } from 'sanity/_singletons'
 import {type Locale} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'
 import {PatchEvent} from '../../core/form/patch/PatchEvent'
 import {defaultLocale} from '../../core/i18n/locales'
-
-/** Module-level so every mount shares one theme object (hosts push `scheme` as plain data). */
-const islandTheme = buildTheme()
+// Islands render with the kit directly: `ui-components` would couple the runtime to Studio-only
+// context the island does not synthesize.
+import {
+  Button,
+  Card,
+  Checkbox,
+  KitRoot,
+  LayerProvider,
+  Select,
+  Stack,
+  Text,
+  TextArea,
+  TextInput,
+} from '../../kit'
 
 interface IslandProps {
   scheme?: 'light' | 'dark'
@@ -517,7 +512,7 @@ export function mountIsland(
       : normalizedProps
     root.render(
       <RootErrorBoundary>
-        <ThemeProvider theme={islandTheme} scheme={current.scheme ?? 'light'}>
+        <KitRoot scheme={current.scheme ?? 'light'} syncDocument={false} tone="transparent">
           {/* Synthesized FormBuilder context: LayerProvider (useLayer),
               ChangeIndicatorsTracker (useChangeIndicatorsReporter throws
               without it), LocaleContext from the host-pushed locale,
@@ -536,7 +531,7 @@ export function mountIsland(
               </LocaleContext.Provider>
             </ChangeIndicatorsTracker>
           </LayerProvider>
-        </ThemeProvider>
+        </KitRoot>
       </RootErrorBoundary>,
     )
   }
