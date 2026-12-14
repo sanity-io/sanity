@@ -1,8 +1,11 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, type CardTone} from '@sanity/ui'
 import {isWeekend} from 'date-fns/isWeekend'
 import {useCallback} from 'react'
 import {Flex, Icon, Text} from 'ui5'
+
+import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
+import {type CardTone} from '../../../../../ui-components/tones/tones'
+import {calendarDay} from './CalendarDay.css'
 
 export interface CalendarDayProps {
   date: Date // clock time
@@ -47,7 +50,7 @@ export function CalendarDay(props: CalendarDayProps) {
 
   return (
     <div aria-selected={selected} data-ui="CalendarDay">
-      <Card
+      <SelectableCard
         aria-label={date.toDateString()}
         aria-pressed={selected}
         as="button"
@@ -60,9 +63,9 @@ export function CalendarDay(props: CalendarDayProps) {
         onClick={handleClick}
         paddingX={3}
         paddingY={4}
+        className={calendarDay}
         radius={2}
         selected={selected}
-        style={{position: 'relative'}}
         tone={tone}
         disabled={disabled}
       >
@@ -92,7 +95,7 @@ export function CalendarDay(props: CalendarDayProps) {
             </Text>
           )}
         </Flex>
-      </Card>
+      </SelectableCard>
     </div>
   )
 }

@@ -1,7 +1,8 @@
-import {Card} from '@sanity/ui'
 import {isPast} from 'date-fns/isPast'
 import {useCallback} from 'react'
 import {Text} from 'ui5'
+
+import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 
 interface CalendarDayProps {
   date: Date
@@ -22,7 +23,7 @@ export function CalendarDay(props: CalendarDayProps) {
 
   return (
     <div aria-selected={selected} data-ui="CalendarDay">
-      <Card
+      <SelectableCard
         aria-label={date.toDateString()}
         aria-pressed={selected}
         as="button"
@@ -52,7 +53,7 @@ export function CalendarDay(props: CalendarDayProps) {
         >
           {date.getDate()}
         </Text>
-      </Card>
+      </SelectableCard>
     </div>
   )
 }

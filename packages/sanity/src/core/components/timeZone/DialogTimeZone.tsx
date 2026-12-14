@@ -1,44 +1,47 @@
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, Inline, type Theme} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
-import {useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, VStack, Link} from 'ui5'
+import {type ComponentProps, useCallback, useMemo, useState} from 'react'
+import {Flex, Link, Text, VStack} from 'ui5'
 
+import {Autocomplete} from '../../../ui-components/autocomplete/Autocomplete'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {SelectableCard} from '../../../ui-components/selectableCard/SelectableCard'
 import {type TimeZoneScope, type TimeZoneScopeType, useTimeZone} from '../../hooks/useTimeZone'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {type NormalizedTimeZone} from '../../studio/timezones/types'
+import {timeZoneAlternativeName, timeZoneCity, timeZoneOffset} from './DialogTimeZone.css'
 
 export interface DialogTimeZoneProps {
   onClose?: () => void
   timeZoneScope: TimeZoneScope
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneCitySpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.base.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    font-weight: 500;
-    margin-left: 1em;
-  `
-})
+/**
+ * An option of the autocomplete. The autocomplete sets `selected`, `disabled` and `tabIndex` on the
+ * option it renders.
+ */
+function TimeZoneOption(
+  props: {option: NormalizedTimeZone} & Pick<
+    ComponentProps<typeof SelectableCard>,
+    'disabled' | 'selected' | 'tabIndex'
+  >,
+) {
+  const {option, ...rest} = props
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneOffsetSpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.muted.default.enabled.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    font-weight: 500;
-  `
-})
+  return (
+    <SelectableCard {...rest} padding={3} width="100%">
+      <Text size={1} truncate={1} as="div" trim={true}>
+        <span className={timeZoneCity}>{option.city}</span>
+        <span className={timeZoneOffset}>
+          {' '}
+          ({'GMT'}
+          {option.offset})
+        </span>
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const TimeZoneAlternativeNameSpan = styled.span(({theme}: {theme: Theme}) => {
-  return css`
-    color: ${theme.sanity.color.input.default.readOnly.fg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    float: right;
-  `
-})
+        <span className={timeZoneAlternativeName}>{option.alternativeName}</span>
+      </Text>
+    </SelectableCard>
+  )
+}
 
 const DialogTimeZone = (props: DialogTimeZoneProps) => {
   const {onClose, timeZoneScope} = props
@@ -96,22 +99,10 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
     return selectedTz?.name === getLocalTimeZone().name
   }, [getLocalTimeZone, selectedTz?.name])
 
-  const renderOption = useCallback((option: NormalizedTimeZone) => {
-    return (
-      <Card as="button" padding={3}>
-        <Text size={1} truncate={1} as="div" trim={true}>
-          <TimeZoneCitySpan>{option.city}</TimeZoneCitySpan>
-          <TimeZoneOffsetSpan>
-            {' '}
-            ({'GMT'}
-            {option.offset})
-          </TimeZoneOffsetSpan>
-
-          <TimeZoneAlternativeNameSpan>{option.alternativeName}</TimeZoneAlternativeNameSpan>
-        </Text>
-      </Card>
-    )
-  }, [])
+  const renderOption = useCallback(
+    (option: NormalizedTimeZone) => <TimeZoneOption option={option} />,
+    [],
+  )
   const renderValue = useCallback((_value: string, option?: NormalizedTimeZone) => {
     if (!option) return ''
     return `${option.alternativeName} (${option.namePretty})`
@@ -149,7 +140,7 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
         </Text>
         <VStack gap={3}>
           <Flex alignItems="center" justifyContent="space-between">
-            <Inline gap={2}>
+            <Flex alignItems="center" flexWrap="wrap" gap={2}>
               <Text size={1} weight="semibold" as="div" trim={true}>
                 {t('time-zone.time-zone')}
               </Text>
@@ -158,7 +149,7 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
                   {t('time-zone.local-time')}
                 </Text>
               )}
-            </Inline>
+            </Flex>
             {!isLocalTzSelected && (
               <Text size={1} weight="medium" as="div" trim={true}>
                 <Link
