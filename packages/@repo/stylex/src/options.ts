@@ -4,8 +4,8 @@ import {type UserOptions} from '@stylexjs/unplugin'
 
 const REPO_ROOT = fileURLToPath(new URL('../../../../', import.meta.url))
 
-/** Module ids StyleX compiles: the JS and TS sources. */
-export const RE_SOURCE = /\.[cm]?[jt]sx?$/
+/** Module ids StyleX compiles: the JS and TS sources, including Vite ids with a query (`?v=…`). */
+export const RE_SOURCE = /\.[cm]?[jt]sx?(\?|$)/
 
 /**
  * Module ids StyleX must not compile. Astryx ships its components prebuilt (their CSS is

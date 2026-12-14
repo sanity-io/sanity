@@ -10,8 +10,7 @@
   },
   "dependencies": {
     "@stylexjs/unplugin": "catalog:",
-    "unplugin": "catalog:",
-    "vite": "catalog:"
+    "unplugin": "catalog:"
   },
   "devDependencies": {
     "@repo/tsconfig": "workspace:*",

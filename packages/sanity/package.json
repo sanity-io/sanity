@@ -163,6 +163,7 @@
     }
   },
   "scripts": {
+    "astryx": "astryx",
     "build": "node src/_exports/tombstones/build.mjs",
     "build:bundle": "vite build --configLoader runner --config package.bundle.ts",
     "check:release-tags": "node scripts/checkReleaseTags.mjs",
@@ -302,7 +303,6 @@
     "@sanity/tsdown-config": "catalog:",
     "@sanity/visual-editing-csm": "^3.0.19",
     "@storybook/react-vite": "^11.0.2",
-    "@stylexjs/unplugin": "catalog:",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
