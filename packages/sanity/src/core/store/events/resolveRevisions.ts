@@ -102,7 +102,7 @@ export function resolveSinceId({
     if (lastPublishedId) return lastPublishedId
 
     // If it doesn't have a published event used the creation event as the since.
-    const creationEvent = events.find(isCreateDocumentVersionEvent)
+    const creationEvent = events.slice(revisionIndex + 1).find(isCreateDocumentVersionEvent)
     if (creationEvent) return creationEvent.id
   }
 

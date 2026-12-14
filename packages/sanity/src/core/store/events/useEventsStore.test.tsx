@@ -223,6 +223,16 @@ describe('useEventsStore', () => {
       expect(result.current.sinceRevision?.revisionId).toBe('e4')
     })
 
+    it('only falls back to a creation event older than the selected revision', () => {
+      const newerCreate = createDocumentVersionEvent({
+        id: 'e-new-create',
+        versionRevisionId: 'e-new-create',
+        timestamp: minutesAfterBase(50),
+      })
+      const {result} = setup({rev: 'e2', events: [newerCreate, editOlder, created]})
+      expect(result.current.sinceRevision?.revisionId).toBe('e4')
+    })
+
     it('viewing latest with no publish/creation event: uses the second event', () => {
       const olderEdit = editDocumentVersionEvent({
         revisionId: 'e5',
