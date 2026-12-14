@@ -6,9 +6,9 @@ export const referenceLinkCard = css({
   'minHeight': '33px',
   'position': 'relative',
 
-  // TextWithTone uses its own logic to set color (`&&:not([data-muted])[data-tone]`), and we
+  // TextWithTone uses its own logic to set color (`&:where(:not([data-muted]))[data-tone]`), and we
   // therefore need to override this logic in order to set the correct color in different states
-  '&&&[data-selected] [data-ui="TextWithTone"]': {color: 'inherit'},
-  '&&&[data-pressed] [data-ui="TextWithTone"]': {color: 'inherit'},
-  '&&&:active [data-ui="TextWithTone"]': {color: 'inherit'},
+  '&&[data-selected] [data-ui="TextWithTone"]': {color: 'inherit'},
+  '&&[data-pressed] [data-ui="TextWithTone"]': {color: 'inherit'},
+  '&&:active [data-ui="TextWithTone"]': {color: 'inherit'},
 })

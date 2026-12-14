@@ -1,8 +1,9 @@
 import {css} from '#styled-system/css'
 
-// The kit `Text` sets its own `color`
+// The kit `Text` sets its own `color` with one class, so a class and an attribute beat it. `:where()`
+// keeps the `:not()` from adding to that, so that a call site's single `&&` override wins
 export const textWithTone = css({
-  '&&:not([data-muted])': {
+  '&:where(:not([data-muted]))': {
     '&[data-tone="default"]': {
       color: 'var(--card-badge-default-fg-color)',
     },
@@ -20,7 +21,7 @@ export const textWithTone = css({
     },
   },
 
-  '&&[data-dimmed]': {
+  '&[data-dimmed]': {
     opacity: 0.3,
   },
 })
