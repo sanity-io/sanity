@@ -57,6 +57,8 @@ const toolbarCardStyles = stylex.create({
 
 const editableCardStyles = stylex.create({
   root: {
+    // The card is a flex item that must give way to the editor's own scroller
+    'minHeight': 0,
     'position': 'relative',
     'overflow': 'clip',
     'backgroundColor': {

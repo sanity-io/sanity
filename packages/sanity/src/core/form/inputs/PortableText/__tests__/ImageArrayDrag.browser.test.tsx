@@ -117,7 +117,10 @@ describe('Portable Text Input - ImageArrayDrag', () => {
     // Drag the block to a different position
     await dragAndDrop('[data-pt-editor] [draggable="true"]', '[data-testid="text-block"]')
 
-    // Check that no error toast appeared (the range-out-of-bounds toast)
-    await expect.element(page.getByRole('alert')).not.toBeInTheDocument()
+    // Check that no error toast appeared (the range-out-of-bounds toast). The UI SDK keeps a
+    // screen-reader announcer with the alert role in the page, which is not a toast.
+    await expect
+      .poll(() => window.document.querySelector('[role="alert"]:not([data-ui-sdk-announcer])'))
+      .toBeNull()
   })
 })
