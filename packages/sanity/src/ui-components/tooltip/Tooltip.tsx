@@ -107,7 +107,6 @@ export function Tooltip(
       anchorRef={anchorRef}
       content={tooltipContent}
       delay={isWarm ? 0 : open}
-      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- an Astryx string-enum prop, not text
       focusTrigger="always"
       hideDelay={close}
       hasHoverIndication={false}

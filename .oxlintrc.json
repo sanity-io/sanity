@@ -537,6 +537,7 @@
                 "entryErrorBehavior",
                 "fallback",
                 "fit",
+                "focusTrigger",
                 "hAlign",
                 "highlightMode",
                 "hourFormat",
