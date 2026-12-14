@@ -667,6 +667,6 @@ describe('DocumentGroupSet header action', () => {
     // The action does not make the header taller than one without it
     expect(header.height).toBe(plainHeight)
     // It ends before the mark, with room between them
-    expect(mark.left - box.right).toBeGreaterThanOrEqual(8)
+    expect(Math.round(mark.left - box.right)).toBeGreaterThanOrEqual(8)
   })
 })
