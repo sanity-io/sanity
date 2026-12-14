@@ -85,6 +85,7 @@ export interface SwitchProps extends Omit<
   indeterminate?: boolean
   name?: string
   value?: string
+  /** As in v4, a read-only control is disabled and marked with `data-read-only`. */
   readOnly?: boolean
   required?: boolean
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void
@@ -103,6 +104,8 @@ export function Switch(props: SwitchProps) {
     indeterminate,
     onChange,
     ref,
+    disabled,
+    readOnly,
     style,
     xstyle,
     ...rest
@@ -161,6 +164,8 @@ export function Switch(props: SwitchProps) {
   return (
     <UiSwitch
       {...rest}
+      data-read-only={readOnly ? '' : undefined}
+      disabled={disabled || readOnly}
       {...rootStyles}
       checked={checked}
       data-indeterminate={indeterminate ? '' : undefined}

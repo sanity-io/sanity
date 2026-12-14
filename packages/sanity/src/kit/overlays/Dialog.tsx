@@ -159,8 +159,6 @@ export interface DialogProps extends Omit<
   /** Popups render in place, in the top layer, so there is nothing to portal. */
   portal?: string
   position?: DialogPosition | DialogPosition[]
-  /** The dialog's element. */
-  ref?: Ref<HTMLDivElement>
   scheme?: 'light' | 'dark'
   width?: number | 'auto' | Array<number | 'auto'>
   zOffset?: number | number[]

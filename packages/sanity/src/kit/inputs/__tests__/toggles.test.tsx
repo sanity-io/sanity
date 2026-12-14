@@ -191,3 +191,21 @@ describe('TextArea', () => {
     expect(onChange).toHaveBeenCalled()
   })
 })
+
+describe('read-only toggles', () => {
+  it('disables a read-only Checkbox or Switch and marks it, as v4 does', () => {
+    render(
+      <>
+        <Checkbox aria-label="Agree" readOnly />
+        <Switch aria-label="Enabled" readOnly />
+      </>,
+    )
+    for (const control of [
+      screen.getByRole('checkbox', {name: 'Agree'}),
+      screen.getByRole('switch', {name: 'Enabled'}),
+    ]) {
+      expect(control).toBeDisabled()
+      expect(control).toHaveAttribute('data-read-only')
+    }
+  })
+})

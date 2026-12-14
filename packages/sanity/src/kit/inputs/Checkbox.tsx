@@ -85,6 +85,7 @@ export interface CheckboxProps extends Omit<
   customValidity?: string
   name?: string
   value?: string
+  /** As in v4, a read-only control is disabled and marked with `data-read-only`. */
   readOnly?: boolean
   required?: boolean
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void
@@ -137,6 +138,8 @@ export function Checkbox(props: CheckboxProps) {
     indeterminate,
     onChange,
     ref,
+    disabled,
+    readOnly,
     style,
     xstyle,
     ...rest
@@ -193,6 +196,8 @@ export function Checkbox(props: CheckboxProps) {
   return (
     <UiCheckbox
       {...rest}
+      data-read-only={readOnly ? '' : undefined}
+      disabled={disabled || readOnly}
       {...stateful}
       aria-invalid={invalid || undefined}
       checked={indeterminate ? INDETERMINATE : checked}
