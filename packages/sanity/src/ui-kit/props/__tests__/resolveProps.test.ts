@@ -1,5 +1,6 @@
 import {describe, expect, test} from 'vitest'
 
+import {kitScales} from '../../theme/tokens'
 import {
   boxDefs,
   flexAliasDefs,
@@ -14,6 +15,7 @@ import * as layout from '../layout.css'
 import {resolveProps} from '../resolve'
 import * as shape from '../shape.css'
 import * as space from '../space.css'
+import {spaceVars} from '../spaceTokens'
 
 const flexDefs = {...boxDefs, ...flexParentDefs, ...flexAliasDefs, ...gapDefs}
 const gridDefs = {...boxDefs, ...gridParentDefs, ...gridAliasDefs, ...gapDefs}
@@ -24,27 +26,66 @@ function classes(className: string): string[] {
 
 describe('resolveProps', () => {
   test('a union prop becomes the class of its value', () => {
-    const {className, style, rest} = resolveProps({padding: 3}, boxDefs)
+    const {className, style, rest} = resolveProps({overflow: 'hidden'}, boxDefs)
 
-    expect(classes(className)).toEqual([space.padding[0][3]])
+    expect(classes(className)).toEqual([layout.overflow[0].hidden])
     expect(style).toBeUndefined()
     expect(rest).toEqual({})
   })
 
-  test('a responsive array puts each value on its breakpoint and skips null and undefined', () => {
-    const {className} = resolveProps({padding: [1, null, 4, undefined, 2]}, boxDefs)
+  test('a space prop is one class and the CSS variable of its step, inline', () => {
+    const {className, style, rest} = resolveProps({padding: 3}, boxDefs)
 
-    expect(classes(className)).toEqual([
-      space.padding[0][1],
-      space.padding[2][4],
-      space.padding[4][2],
-    ])
+    expect(classes(className)).toEqual([space.padding[0]])
+    expect(style).toEqual({'--kit-padding': spaceVars[3]})
+    expect(rest).toEqual({})
   })
 
-  test('values beyond the sixth breakpoint are ignored', () => {
-    const {className} = resolveProps({gap: [1, 2, 3, 4, 5, 6, 7, 8]}, gapDefs)
+  test('negative steps are the negation of the variable, auto and inherit pass through', () => {
+    const {style} = resolveProps(
+      {margin: -2, marginTop: 'auto', gap: 'inherit'},
+      {...boxDefs, ...gapDefs},
+    )
 
-    expect(classes(className)).toHaveLength(6)
+    expect(style).toEqual({
+      '--kit-margin': `calc(-1 * ${spaceVars[2]})`,
+      '--kit-margin-top': 'auto',
+      '--kit-gap': 'inherit',
+    })
+  })
+
+  test('a step the scale does not have adds nothing', () => {
+    const {className, style} = resolveProps(
+      {padding: 10, marginX: -10, gap: 'wide'},
+      {...boxDefs, ...gapDefs},
+    )
+
+    expect(className).toBe('')
+    expect(style).toBeUndefined()
+  })
+
+  test('a responsive array puts each value on its breakpoint and skips null and undefined', () => {
+    const {className, style} = resolveProps({padding: [1, null, 4, undefined, 2]}, boxDefs)
+
+    expect(classes(className)).toEqual([space.padding[0], space.padding[2], space.padding[4]])
+    expect(style).toEqual({
+      '--kit-padding': spaceVars[1],
+      '--kit-padding-bp2': spaceVars[4],
+      '--kit-padding-bp4': spaceVars[2],
+    })
+  })
+
+  test('every breakpoint of the theme has a class, and the values beyond them are ignored', () => {
+    const breakpoints = kitScales.media.length + 1
+    expect(breakpoints).toBe(7)
+    expect(space.padding).toHaveLength(breakpoints)
+    expect(layout.display).toHaveLength(breakpoints)
+    expect(shape.radius).toHaveLength(breakpoints)
+    expect(free.width).toHaveLength(breakpoints)
+
+    const {className} = resolveProps({gap: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}, gapDefs)
+
+    expect(classes(className)).toEqual(space.gap.slice(0, breakpoints))
   })
 
   test('a free-valued prop writes a custom property per breakpoint and one class per breakpoint', () => {
@@ -117,9 +158,11 @@ describe('resolveProps', () => {
       '--kit-grid-auto-rows': 'min-content',
       '--kit-grid-auto-columns': 'minmax(0, 1fr)',
       '--kit-grid-auto-flow': 'column',
+      '--kit-column-gap': spaceVars[2],
+      '--kit-row-gap': spaceVars[3],
     })
-    expect(classes(className)).toContain(space.columnGap[0][2])
-    expect(classes(className)).toContain(space.rowGap[0][3])
+    expect(classes(className)).toContain(space.columnGap[0])
+    expect(classes(className)).toContain(space.rowGap[0])
   })
 
   test('`sizing`, borders, radius, shadow and the container scale are union props', () => {
@@ -141,12 +184,16 @@ describe('resolveProps', () => {
   })
 
   test('inline gap has its own classes, half a space included', () => {
-    const {className} = resolveProps({inlineGap: [0.5, 2]}, inlineGapDefs)
+    const {className, style} = resolveProps({inlineGap: [0.5, 2]}, inlineGapDefs)
 
     expect(classes(className)).toEqual([
-      ...classes(space.inlineGap[0][0.5]),
-      ...classes(space.inlineGap[1][2]),
+      ...classes(space.inlineGap[0]),
+      ...classes(space.inlineGap[1]),
     ])
+    expect(style).toEqual({
+      '--kit-inline-gap': `calc(${spaceVars[1]} / 2)`,
+      '--kit-inline-gap-bp1': spaceVars[2],
+    })
   })
 
   test('className and style are merged, and the props it does not know are returned as rest', () => {
@@ -163,8 +210,8 @@ describe('resolveProps', () => {
       flexDefs,
     )
 
-    expect(classes(className)).toEqual([space.gap[0].inherit, free.flexGrow[0], 'mine'])
-    expect(style).toEqual({'--kit-flex-grow': '1', 'color': 'red'})
+    expect(classes(className)).toEqual([space.gap[0], free.flexGrow[0], 'mine'])
+    expect(style).toEqual({'--kit-gap': 'inherit', '--kit-flex-grow': '1', 'color': 'red'})
     expect(rest).toEqual({'data-testid': 'x', 'hidden': true, 'onClick': undefined})
   })
 

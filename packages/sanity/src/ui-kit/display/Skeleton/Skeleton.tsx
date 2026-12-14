@@ -55,7 +55,10 @@ export function Skeleton({
     return () => clearTimeout(timeout)
   }, [delay])
 
-  const {className, rest, style} = resolveProps({...props, className: classNameProp}, defs)
+  const {className, rest, style} = resolveProps(
+    {...props, className: classNameProp, display: 'block'},
+    defs,
+  )
 
   return (
     <div

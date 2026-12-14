@@ -67,6 +67,40 @@ describe('Button', () => {
     expect(link).not.toHaveAttribute('type')
   })
 
+  test.each([
+    ['disabled', {disabled: true}],
+    ['loading', {loading: true}],
+  ] as const)('a link that is %s neither calls onClick nor navigates', async (_name, state) => {
+    const onClick = vi.fn()
+    const defaultPrevented: boolean[] = []
+    const record = (event: Event) => defaultPrevented.push(event.defaultPrevented)
+    document.addEventListener('click', record)
+    render(<Button as="a" href="/docs" onClick={onClick} text="Docs" {...state} />)
+    const link = screen.getByRole('link')
+
+    expect(link).toHaveAttribute('aria-disabled', 'true')
+    expect(link).not.toHaveAttribute('disabled')
+    await userEvent.click(link)
+    link.focus()
+    await userEvent.keyboard('{Enter}')
+    document.removeEventListener('click', record)
+
+    expect(onClick).not.toHaveBeenCalled()
+    expect(defaultPrevented.length).toBeGreaterThan(0)
+    expect(defaultPrevented.every(Boolean)).toBe(true)
+  })
+
+  test('an enabled link keeps its onClick and its default action', async () => {
+    const onClick = vi.fn()
+    render(<Button as="a" href="#docs" onClick={onClick} text="Docs" />)
+    const link = screen.getByRole('link', {name: 'Docs'})
+
+    expect(link).not.toHaveAttribute('aria-disabled')
+    await userEvent.click(link)
+    expect(onClick).toHaveBeenCalledTimes(1)
+    expect(onClick.mock.calls[0][0].defaultPrevented).toBe(false)
+  })
+
   test('renders an icon component and an icon element on both sides', () => {
     render(<Button icon={AddIcon} iconRight={<svg data-testid="right" />} aria-label="Add" />)
     const button = screen.getByRole('button', {name: 'Add'})

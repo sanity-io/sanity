@@ -1,9 +1,13 @@
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+
 import {act, render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {StrictMode, useEffect} from 'react'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {type ToastContextValue, type ToastParams, ToastProvider, useToast} from '..'
+import {KitProvider} from '../../theme'
 
 /** Hands `useToast()` to the test. */
 const captured: {current: ToastContextValue | null} = {current: null}
@@ -56,11 +60,40 @@ describe('useToast', () => {
 })
 
 describe('ToastProvider', () => {
-  test('renders a pushed toast with its title, description and status', () => {
+  test('draws nothing before the first push, and loads the renderer on it', async () => {
+    renderProvider()
+    expect(document.querySelector('[data-ui="ToastProvider"]')).toBeNull()
+
+    push({title: 'Hello'})
+
+    expect(await screen.findByText('Hello')).toBeInTheDocument()
+    expect(document.querySelector('[data-ui="ToastProvider"]')).not.toBeNull()
+  })
+
+  test('carries the scheme of where it is rendered and the tone of the status', async () => {
+    render(
+      <KitProvider scheme="dark">
+        <ToastProvider>
+          <Capture />
+        </ToastProvider>
+      </KitProvider>,
+    )
+
+    push({title: 'Oops', status: 'error'})
+    await screen.findByText('Oops')
+
+    const viewport = document.querySelector('[data-ui="ToastProvider"]')
+    expect(viewport).toHaveAttribute('data-scheme', 'dark')
+    const [toast] = toasts()
+    expect(toast).toHaveAttribute('data-tone', 'critical')
+  })
+
+  test('renders a pushed toast with its title, description and status', async () => {
     renderProvider()
 
     push({title: 'Saved', description: 'The document is published', status: 'success'})
 
+    await screen.findByText('Saved')
     const [element] = toasts()
     expect(element).toHaveTextContent('Saved')
     expect(element).toHaveTextContent('The document is published')
@@ -276,4 +309,18 @@ describe('duration', () => {
     expect(texts()).toEqual([])
     expect(onClose).not.toHaveBeenCalled()
   })
+})
+
+describe('the part of the toast that loads first', () => {
+  test.each(['ToastProvider.tsx', 'toastController.ts', 'useToast.ts', 'types.ts', 'index.ts'])(
+    '%s imports neither Base UI nor the renderer, but through the lazy entry',
+    (file) => {
+      const source = readFileSync(join(import.meta.dirname, '..', file), 'utf8')
+
+      expect(source).not.toMatch(/from '@base-ui/)
+      expect(source).not.toMatch(/from '\.\/ToastRenderer'/)
+      expect(source).not.toMatch(/from '\.\.\/(?:layer|hooks)/)
+      if (file === 'ToastProvider.tsx') expect(source).toContain("import('./ToastRenderer.lazy')")
+    },
+  )
 })

@@ -220,6 +220,7 @@ export function TextInput(props: TextInputProps) {
           <span
             className={clsx(fieldClearBox, clearBoxPadding.className)}
             data-ui="TextInput__clear"
+            style={clearBoxPadding.style}
           >
             <ClearButton
               data-qa="clear-button"

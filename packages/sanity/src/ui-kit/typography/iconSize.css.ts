@@ -218,4 +218,41 @@ export const iconSize = [
       },
     }),
   },
+  {
+    0: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{sizes.font.text.0.icon-size}',
+        '--kit-icon-trim':
+          'calc(({lineHeights.text.0} - {sizes.font.text.0.ascender} - {sizes.font.text.0.descender} - {sizes.font.text.0.icon-size}) / 2)',
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{sizes.font.text.1.icon-size}',
+        '--kit-icon-trim':
+          'calc(({lineHeights.text.1} - {sizes.font.text.1.ascender} - {sizes.font.text.1.descender} - {sizes.font.text.1.icon-size}) / 2)',
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{sizes.font.text.2.icon-size}',
+        '--kit-icon-trim':
+          'calc(({lineHeights.text.2} - {sizes.font.text.2.ascender} - {sizes.font.text.2.descender} - {sizes.font.text.2.icon-size}) / 2)',
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{sizes.font.text.3.icon-size}',
+        '--kit-icon-trim':
+          'calc(({lineHeights.text.3} - {sizes.font.text.3.ascender} - {sizes.font.text.3.descender} - {sizes.font.text.3.icon-size}) / 2)',
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{sizes.font.text.4.icon-size}',
+        '--kit-icon-trim':
+          'calc(({lineHeights.text.4} - {sizes.font.text.4.ascender} - {sizes.font.text.4.descender} - {sizes.font.text.4.icon-size}) / 2)',
+      },
+    }),
+  },
 ]

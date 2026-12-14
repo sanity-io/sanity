@@ -19,14 +19,16 @@ import {useBoundaryElement} from '../../layer/BoundaryElementProvider'
 import {LAYER_Z_OFFSET} from '../../layer/constants'
 import {type LayerProps} from '../../layer/Layer'
 import {LayerProvider} from '../../layer/LayerProvider'
-import {resolvePortalElement, usePortal} from '../../layer/Portal'
+import {usePopupContainer} from '../../layer/Portal'
 import {useLayer} from '../../layer/useLayer'
 import {useLayerActivation} from '../../layer/useLayerActivation'
 import {paddingDefs, positionDefs, shapeDefs, sizeDefs, resolveProps} from '../../props'
+import {PortalThemeProvider, usePortalTheme} from '../../theme/portalTheme'
+import {type KitScheme} from '../../theme/types'
+import {focusFirstDescendant, focusLastDescendant} from '../../utils/focus'
 import {mergeRefs} from '../../utils/mergeRefs'
 import {containerWidthToPx} from '../containerSizes'
 import {surface} from '../popup.css'
-import {tone} from '../tone.css'
 import {
   card as cardClass,
   cardColumn,
@@ -68,11 +70,15 @@ export interface DialogProps {
   onClickOutside?: () => void
   /** Called on Escape, while the dialog is the top layer. The dialog never closes by itself. */
   onClose?: () => void
-  /** The name of the portal element to render in. */
-  portal?: string
+  /**
+   * The name of the portal element to render in, or `false` to render in place. By default the
+   * dialog renders in the default portal element.
+   */
+  portal?: boolean | string
   padding?: number | number[]
   position?: DialogPosition | DialogPosition[]
-  scheme?: 'light' | 'dark'
+  /** Defaults to the scheme of the `Card` or `KitProvider` the dialog is declared in */
+  scheme?: KitScheme
   /** The `container` scale index of the card's maximum width. */
   width?: number | 'auto' | (number | 'auto')[]
   zOffset?: number | number[]
@@ -147,7 +153,7 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
     onClose,
     onFocus,
     padding = 3,
-    portal: portalName,
+    portal: portalProp,
     position: positionProp,
     ref,
     scheme,
@@ -159,8 +165,8 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
 
   const {t} = useTranslation(studioLocaleNamespace)
   const dialog = use(KitDialogContext)
-  const portal = usePortal()
-  const portalElement = resolvePortalElement(portal, portalName)
+  const {container: portalElement, inline} = usePopupContainer(portalProp)
+  const portalTheme = usePortalTheme('default', scheme)
   const boundaryElement = useBoundaryElement().element
   const {isTopLayer, zIndex} = useLayer()
 
@@ -195,6 +201,28 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
+  // Base UI wraps the dialog in two focus guards and moves the focus off one on the next animation
+  // frame. Firefox and WebKit have the focus rest on the guard until then (and a second Tab leaves
+  // the page), so the focus is wrapped synchronously, first.
+  useEffect(() => {
+    const handler = (event: FocusEvent) => {
+      const guard = event.target
+      const root = rootRef.current
+      if (
+        !(guard instanceof HTMLElement) ||
+        !root ||
+        !guard.hasAttribute('data-base-ui-focus-guard')
+      ) {
+        return
+      }
+      if (guard.parentElement !== root.parentElement) return
+      if (guard.nextElementSibling === root) focusLastDescendant(root)
+      else if (guard.previousElementSibling === root) focusFirstDescendant(root)
+    }
+    document.addEventListener('focusin', handler)
+    return () => document.removeEventListener('focusin', handler)
+  }, [])
+
   const rootProps = resolveProps(
     {
       position: toArray(positionProp ?? (dialog.position || 'fixed')),
@@ -208,7 +236,7 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
   )
   const shape = resolveProps({radius: toArray(cardRadius), shadow: toArray(cardShadow)}, shapeDefs)
 
-  return (
+  const dialogElement = (
     <DialogPrimitive.Root
       disablePointerDismissal
       modal="trap-focus"
@@ -233,85 +261,94 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
       open
     >
       <DialogPrimitive.Portal container={portalElement ?? undefined}>
-        <DialogPrimitive.Popup
-          aria-labelledby={labelId}
-          aria-modal
-          data-ui="Dialog"
-          {...rest}
-          className={clsx(
-            root,
-            tone.default,
-            rootProps.className,
-            animate ? rootAnimated : undefined,
-            className,
-          )}
-          id={id}
-          initialFocus={autoFocus}
-          onFocus={handleFocus}
-          ref={setRoot}
-          style={{...rootProps.style, ...style, zIndex}}
-        >
-          <div
+        <PortalThemeProvider theme={portalTheme.theme}>
+          <DialogPrimitive.Popup
+            aria-labelledby={labelId}
+            aria-modal
+            data-ui="Dialog"
+            {...portalTheme.attributes}
+            {...rest}
             className={clsx(
-              cardContainer,
-              containerProps.className,
-              animate ? cardContainerAnimated : undefined,
+              root,
+              portalTheme.className,
+              rootProps.className,
+              animate ? rootAnimated : undefined,
+              className,
             )}
-            data-ui="DialogCard"
-            style={containerProps.style}
+            id={id}
+            initialFocus={autoFocus}
+            onFocus={handleFocus}
+            ref={setRoot}
+            style={{...rootProps.style, ...style, zIndex}}
           >
             <div
-              className={clsx(surface, tone.default, cardClass, shape.className)}
-              data-scheme={scheme}
-              data-ui="Card"
-              ref={cardRef}
+              className={clsx(
+                cardContainer,
+                containerProps.className,
+                animate ? cardContainerAnimated : undefined,
+              )}
+              data-ui="DialogCard"
+              style={containerProps.style}
             >
-              <div className={cardColumn}>
-                {showHeader ? (
-                  <div className={headerClass} data-ui="DialogHeader">
-                    <div className={headerRow}>
-                      <div className={headerTitle}>
-                        {header ? (
-                          <span className={headerText} id={labelId}>
-                            {header}
-                          </span>
+              <div
+                className={clsx(surface, cardClass, shape.className)}
+                data-ui="Card"
+                ref={cardRef}
+              >
+                <div className={cardColumn}>
+                  {showHeader ? (
+                    <div className={headerClass} data-ui="DialogHeader">
+                      <div className={headerRow}>
+                        <div className={headerTitle}>
+                          {header ? (
+                            <span className={headerText} id={labelId}>
+                              {header}
+                            </span>
+                          ) : null}
+                        </div>
+                        {showCloseButton ? (
+                          <div className={closeSlot}>
+                            <button
+                              aria-label={t('ui-kit.dialog.close-button.aria-label', {
+                                defaultValue: 'Close dialog',
+                              })}
+                              className={closeButton}
+                              onClick={onClose}
+                              type="button"
+                            >
+                              <CloseIcon />
+                            </button>
+                          </div>
                         ) : null}
                       </div>
-                      {showCloseButton ? (
-                        <div className={closeSlot}>
-                          <button
-                            aria-label={t('ui-kit.dialog.close-button.aria-label', {
-                              defaultValue: 'Close dialog',
-                            })}
-                            className={closeButton}
-                            onClick={onClose}
-                            type="button"
-                          >
-                            <CloseIcon />
-                          </button>
-                        </div>
-                      ) : null}
                     </div>
+                  ) : null}
+                  <div
+                    className={contentClass}
+                    data-ui="DialogContent"
+                    ref={setContent}
+                    tabIndex={-1}
+                  >
+                    {children}
                   </div>
-                ) : null}
-                <div
-                  className={contentClass}
-                  data-ui="DialogContent"
-                  ref={setContent}
-                  tabIndex={-1}
-                >
-                  {children}
+                  {footer ? (
+                    <div className={footerClass} data-ui="DialogFooter">
+                      {footer}
+                    </div>
+                  ) : null}
                 </div>
-                {footer ? (
-                  <div className={footerClass} data-ui="DialogFooter">
-                    {footer}
-                  </div>
-                ) : null}
               </div>
             </div>
-          </div>
-        </DialogPrimitive.Popup>
+          </DialogPrimitive.Popup>
+        </PortalThemeProvider>
       </DialogPrimitive.Portal>
     </DialogPrimitive.Root>
+  )
+
+  return (
+    <>
+      {inline}
+      {portalProp === false && !portalElement ? null : dialogElement}
+    </>
   )
 }

@@ -26,23 +26,15 @@ export const readOnlyPane = css({
   // What differs from the Reference: added text in green and removed text in red, whoever made
   // the change and whatever release it is in. User colours leave out green and red, so these
   // never read as a person. Light and dark tints are Sanity's green and red 100/700 and 900/200.
-  // The pane is a Card, which carries the scheme in data-scheme. `light-dark()` is not used: a
-  // studio build down-levels it into variables nothing defines, and the colours drop out.
+  // `light-dark()` follows the `color-scheme` of the nearest `KitProvider` or flipped `Card`, which
+  // the pane may inherit: a `Card` that keeps the scheme above it renders no `data-scheme`.
   '& ins': {
-    backgroundColor: '#c5fce8',
-    color: '#015133',
+    backgroundColor: 'light-dark({colors.palette.green.100}, {colors.palette.green.900})',
+    color: 'light-dark({colors.palette.green.700}, {colors.palette.green.200})',
   },
   '& del': {
-    backgroundColor: '#ffe7e5',
-    color: '#8b2018',
-  },
-  '&[data-scheme="dark"] ins': {
-    backgroundColor: '#06231a',
-    color: '#a9f9dc',
-  },
-  '&[data-scheme="dark"] del': {
-    backgroundColor: '#321615',
-    color: '#ffdedc',
+    backgroundColor: 'light-dark({colors.palette.red.100}, {colors.palette.red.900})',
+    color: 'light-dark({colors.palette.red.700}, {colors.palette.red.200})',
   },
   // The inputs draw removed text at half opacity, which halves its contrast, worst in dark mode.
   // Here the red and the strikethrough already mark it, so it keeps full contrast. Tripled to win

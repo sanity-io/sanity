@@ -9,7 +9,9 @@ import {
   toGridLine,
   toGridTemplate,
   toHeight,
+  toInlineSpace,
   toPx,
+  toSpace,
 } from './resolve'
 import * as shape from './shape.css'
 import * as space from './space.css'
@@ -134,33 +136,38 @@ function freeDef(
   return {vars, classes, toCss}
 }
 
+/** A prop of the space scale: its value is set inline as the CSS variable of the step */
+function spaceDef(vars: readonly string[], classes: readonly string[]): FreePropDef {
+  return freeDef(vars, classes, toSpace)
+}
+
 /** @internal */
 export const paddingDefs: PropDefs = {
-  padding: space.padding,
-  paddingX: space.paddingX,
-  paddingY: space.paddingY,
-  paddingTop: space.paddingTop,
-  paddingRight: space.paddingRight,
-  paddingBottom: space.paddingBottom,
-  paddingLeft: space.paddingLeft,
+  padding: spaceDef(space.paddingVars, space.padding),
+  paddingX: spaceDef(space.paddingXVars, space.paddingX),
+  paddingY: spaceDef(space.paddingYVars, space.paddingY),
+  paddingTop: spaceDef(space.paddingTopVars, space.paddingTop),
+  paddingRight: spaceDef(space.paddingRightVars, space.paddingRight),
+  paddingBottom: spaceDef(space.paddingBottomVars, space.paddingBottom),
+  paddingLeft: spaceDef(space.paddingLeftVars, space.paddingLeft),
 }
 
 /** @internal */
 export const marginDefs: PropDefs = {
-  margin: space.margin,
-  marginX: space.marginX,
-  marginY: space.marginY,
-  marginTop: space.marginTop,
-  marginRight: space.marginRight,
-  marginBottom: space.marginBottom,
-  marginLeft: space.marginLeft,
+  margin: spaceDef(space.marginVars, space.margin),
+  marginX: spaceDef(space.marginXVars, space.marginX),
+  marginY: spaceDef(space.marginYVars, space.marginY),
+  marginTop: spaceDef(space.marginTopVars, space.marginTop),
+  marginRight: spaceDef(space.marginRightVars, space.marginRight),
+  marginBottom: spaceDef(space.marginBottomVars, space.marginBottom),
+  marginLeft: spaceDef(space.marginLeftVars, space.marginLeft),
 }
 
 /** @internal */
 export const gapDefs: PropDefs = {
-  gap: space.gap,
-  rowGap: space.rowGap,
-  columnGap: space.columnGap,
+  gap: spaceDef(space.gapVars, space.gap),
+  rowGap: spaceDef(space.rowGapVars, space.rowGap),
+  columnGap: spaceDef(space.columnGapVars, space.columnGap),
 }
 
 /** @internal */
@@ -257,11 +264,11 @@ export const displayDefs: PropDefs = {display: layout.display}
 /** @internal */
 export const positionDefs: PropDefs = {
   position: layout.position,
-  inset: space.inset,
-  top: space.top,
-  right: space.right,
-  bottom: space.bottom,
-  left: space.left,
+  inset: spaceDef(space.insetVars, space.inset),
+  top: spaceDef(space.topVars, space.top),
+  right: spaceDef(space.rightVars, space.right),
+  bottom: spaceDef(space.bottomVars, space.bottom),
+  left: spaceDef(space.leftVars, space.left),
   zIndex: freeDef(free.zIndexVars, free.zIndex),
 }
 
@@ -281,7 +288,9 @@ export const borderDefs: PropDefs = {
 export const containerDefs: PropDefs = {container: layout.container}
 
 /** The negative margin of a v4 `Inline` root and the padding of its children. @internal */
-export const inlineGapDefs: PropDefs = {inlineGap: space.inlineGap}
+export const inlineGapDefs: PropDefs = {
+  inlineGap: freeDef(space.inlineGapVars, space.inlineGap, toInlineSpace),
+}
 
 /** @internal */
 export const textAlignDefs: PropDefs = {textAlign: layout.textAlign}

@@ -5,11 +5,12 @@ import {type CSSProperties, type ReactNode} from 'react'
 import {useBoundaryElement} from '../layer/BoundaryElementProvider'
 import {LAYER_Z_OFFSET} from '../layer/constants'
 import {LayerProvider} from '../layer/LayerProvider'
-import {usePortal} from '../layer/Portal'
+import {usePopupContainer} from '../layer/Portal'
 import {popupPortal} from '../layer/Portal.css'
 import {useLayer} from '../layer/useLayer'
+import {type PopupTone, PortalThemeProvider, usePortalTheme} from '../theme/portalTheme'
+import {type KitScheme, type KitTheme} from '../theme/types'
 import {menuPopup, menuPositioner} from './MenuPopover.css'
-import {surfaceTone} from './surfaceTone.css'
 import {baseValue} from './utils'
 
 /** @public */
@@ -50,15 +51,20 @@ export interface MenuPopoverProps {
   'overflow'?: 'auto' | 'hidden' | 'scroll' | 'visible'
   'padding'?: number | number[]
   'placement'?: MenuPopoverPlacement
-  /** The popup is always rendered into the portal element (`document.body` without one) */
+  /**
+   * Where the popup renders: the portal element (`document.body` without one), or, for `false`,
+   * in place
+   */
   'portal'?: boolean
   'preventOverflow'?: boolean
   'radius'?: number | 'full' | (number | 'full')[]
   'referenceBoundary'?: HTMLElement | null
   'referenceElement'?: HTMLElement | null
-  'scheme'?: 'light' | 'dark'
+  /** Defaults to the scheme of the `Card` or `KitProvider` the popup is declared in */
+  'scheme'?: KitScheme
   'shadow'?: number | number[]
-  'tone'?: 'default' | 'transparent' | 'primary' | 'positive' | 'caution' | 'critical' | 'suggest'
+  /** Defaults to the tone of the `Card` or `KitProvider` the popup is declared in */
+  'tone'?: PopupTone
   'width'?: number | 'auto'
   'zOffset'?: number | number[]
   'className'?: string
@@ -99,26 +105,33 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
     matchReferenceWidth,
     overflow = 'auto',
     placement = defaultPlacement,
+    'portal': portalProp,
     preventOverflow,
     radius,
     referenceElement,
     scheme,
     shadow,
     style,
-    tone = 'default',
+    tone,
     width,
     zOffset = LAYER_Z_OFFSET.popover,
     'data-testid': dataTestId,
     'data-ui': dataUi,
   } = popover
-  const portal = usePortal()
+  const {container, inline} = usePopupContainer(portalProp)
+  const portalTheme = usePortalTheme(tone, scheme)
   const boundary = useBoundaryElement()
   const {side, align} = parsePlacement(placement)
 
   return {
     disabled,
     anchorElement: referenceElement,
-    portalContainer: portal.element ?? undefined,
+    portalContainer: container ?? undefined,
+    /** Render it next to the component's own element: where a popup with `portal={false}` renders */
+    inline,
+    /** A popup in place has nowhere to render until its element has mounted */
+    isWaitingForContainer: portalProp === false && !container,
+    theme: portalTheme.theme,
     zOffset,
     positioner: {
       side,
@@ -138,14 +151,13 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
     popup: {
       'data-ui': dataUi,
       'data-testid': dataTestId,
-      'data-tone': tone,
-      'data-scheme': scheme,
+      ...portalTheme.attributes,
       'data-overflow': overflow,
       'data-constrain-size': constrainSize || matchReferenceWidth ? '' : undefined,
       'data-match-width': matchReferenceWidth ? '' : undefined,
       'data-radius': baseValue(radius),
       'data-shadow': baseValue(shadow),
-      'className': clsx(surfaceTone[tone], menuPopup, className),
+      'className': clsx(portalTheme.className, menuPopup, className),
       'style': typeof width === 'number' ? {...style, width} : style,
     },
   }
@@ -160,12 +172,15 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
  */
 export function PopupLayer(props: {
   children: (zIndex: number) => ReactNode
+  theme: KitTheme
   zOffset: number | number[]
 }) {
   return (
-    <LayerProvider zOffset={props.zOffset}>
-      <PopupLayerChildren>{props.children}</PopupLayerChildren>
-    </LayerProvider>
+    <PortalThemeProvider theme={props.theme}>
+      <LayerProvider zOffset={props.zOffset}>
+        <PopupLayerChildren>{props.children}</PopupLayerChildren>
+      </LayerProvider>
+    </PortalThemeProvider>
   )
 }
 
@@ -193,27 +208,32 @@ export function MenuPopover(props: {
   if (parts.disabled) return null
 
   return (
-    <BasePopover.Root open={open} modal={false} onOpenChange={keepOpenState}>
-      <BasePopover.Portal className={popupPortal} container={parts.portalContainer}>
-        <PopupLayer zOffset={parts.zOffset}>
-          {(zIndex) => (
-            <BasePopover.Positioner
-              anchor={parts.anchorElement ?? anchorElement}
-              {...parts.positioner}
-              style={{zIndex}}
-            >
-              <BasePopover.Popup
-                initialFocus={false}
-                finalFocus={false}
-                role="presentation"
-                {...parts.popup}
-              >
-                {children}
-              </BasePopover.Popup>
-            </BasePopover.Positioner>
-          )}
-        </PopupLayer>
-      </BasePopover.Portal>
-    </BasePopover.Root>
+    <>
+      {parts.inline}
+      {parts.isWaitingForContainer ? null : (
+        <BasePopover.Root open={open} modal={false} onOpenChange={keepOpenState}>
+          <BasePopover.Portal className={popupPortal} container={parts.portalContainer}>
+            <PopupLayer theme={parts.theme} zOffset={parts.zOffset}>
+              {(zIndex) => (
+                <BasePopover.Positioner
+                  anchor={parts.anchorElement ?? anchorElement}
+                  {...parts.positioner}
+                  style={{zIndex}}
+                >
+                  <BasePopover.Popup
+                    initialFocus={false}
+                    finalFocus={false}
+                    role="presentation"
+                    {...parts.popup}
+                  >
+                    {children}
+                  </BasePopover.Popup>
+                </BasePopover.Positioner>
+              )}
+            </PopupLayer>
+          </BasePopover.Portal>
+        </BasePopover.Root>
+      )}
+    </>
   )
 }

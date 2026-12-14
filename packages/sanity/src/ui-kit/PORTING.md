@@ -416,7 +416,10 @@ All three run on Node with the repository's own `@babel/core` (TypeScript 7 has 
 
 ## Phase A: what the toast, hooks and utils areas do differently from v4
 
-- **Toast** (`ui-kit/toast`) is built on Base UI Toast, with the v4 params and behaviour: default
+- **Toast** (`ui-kit/toast`) is built on Base UI Toast, with the v4 params and behaviour. The
+  `ToastProvider` is only the queue and the context (`useToast().push`); `ToastRenderer` carries
+  Base UI and loads on the first `push()` (`ToastRenderer.lazy.ts`), because the provider mounts
+  before sign-in: default
   duration 5 s, `Infinity` (and any duration from 2.0736e9 ms) never closes and draws no loading
   bar, a falsy duration is the default, `push({id, duration: 0.01})` removes the toast, pushing an
   `id` again replaces its params, restarts the countdown and moves it to the bottom, and

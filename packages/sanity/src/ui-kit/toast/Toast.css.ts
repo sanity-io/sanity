@@ -22,10 +22,9 @@ const progress = keyframes({
   to: {transform: 'scaleX(1)'},
 })
 
-// A toast is a card in the colours of its status (`info` is the card tone v4 calls neutral, which
-// the theme draws as `transparent`; a toast without a status is a default card). The `--card-*` variables are the contract that
-// the descriptions rendered inside it read, like `Card` sets them for its tone. The close button
-// and the loading bar take their colours from the `--toast-*` variables.
+// A toast is a card in the colours of its status. The `--card-*` variables of the tone come from
+// `theme/tones.css.ts` (`ToastRenderer` picks the tone of the status), the close button and the
+// loading bar take their colours from the `--toast-*` variables of `toastStatus` below.
 export const toastBase = css({
   'position': 'relative',
   'boxSizing': 'border-box',
@@ -38,7 +37,6 @@ export const toastBase = css({
   'borderRadius': '{radii.3}',
   'boxShadow': '{shadows.elevation.2}',
   'fontFamily': '{fonts.sans}',
-  '--card-focus-ring-color': '{colors.focus-ring}',
   'transitionProperty': 'opacity, transform',
   'transitionDuration': '{durations.slow}',
   'transitionTimingFunction': '{easings.spring}',
@@ -55,22 +53,8 @@ export const toastBase = css({
   },
 })
 
-export const tone = {
+export const toastStatus = {
   info: css({
-    '--card-bg-color': '{colors.surface.transparent.bg}',
-    '--card-fg-color': '{colors.surface.transparent.fg}',
-    '--card-border-color': '{colors.surface.transparent.border}',
-    '--card-icon-color': '{colors.surface.transparent.icon}',
-    '--card-muted-bg-color': '{colors.surface.transparent.muted-bg}',
-    '--card-muted-fg-color': '{colors.surface.transparent.muted-fg}',
-    '--card-link-color': '{colors.surface.transparent.link}',
-    '--card-link-fg-color': '{colors.surface.transparent.link}',
-    '--card-code-bg-color': '{colors.surface.transparent.code-bg}',
-    '--card-code-fg-color': '{colors.surface.transparent.code-fg}',
-    '--card-accent-fg-color': '{colors.surface.transparent.accent-fg}',
-    '--card-backdrop-color': '{colors.surface.transparent.backdrop}',
-    '--card-skeleton-color-from': '{colors.surface.transparent.skeleton-from}',
-    '--card-skeleton-color-to': '{colors.surface.transparent.skeleton-to}',
     '--toast-bar-color': '{colors.solid.default.enabled.bg}',
     '--toast-close-fg': '{colors.bleed.default.enabled.icon}',
     '--toast-close-bg': 'transparent',
@@ -80,20 +64,6 @@ export const tone = {
     '--toast-close-pressed-bg': '{colors.bleed.default.pressed.bg}',
   }),
   default: css({
-    '--card-bg-color': '{colors.surface.default.bg}',
-    '--card-fg-color': '{colors.surface.default.fg}',
-    '--card-border-color': '{colors.surface.default.border}',
-    '--card-icon-color': '{colors.surface.default.icon}',
-    '--card-muted-bg-color': '{colors.surface.default.muted-bg}',
-    '--card-muted-fg-color': '{colors.surface.default.muted-fg}',
-    '--card-link-color': '{colors.surface.default.link}',
-    '--card-link-fg-color': '{colors.surface.default.link}',
-    '--card-code-bg-color': '{colors.surface.default.code-bg}',
-    '--card-code-fg-color': '{colors.surface.default.code-fg}',
-    '--card-accent-fg-color': '{colors.surface.default.accent-fg}',
-    '--card-backdrop-color': '{colors.surface.default.backdrop}',
-    '--card-skeleton-color-from': '{colors.surface.default.skeleton-from}',
-    '--card-skeleton-color-to': '{colors.surface.default.skeleton-to}',
     '--toast-bar-color': '{colors.solid.default.enabled.bg}',
     '--toast-close-fg': '{colors.bleed.default.enabled.icon}',
     '--toast-close-bg': 'transparent',
@@ -103,20 +73,6 @@ export const tone = {
     '--toast-close-pressed-bg': '{colors.bleed.default.pressed.bg}',
   }),
   success: css({
-    '--card-bg-color': '{colors.surface.positive.bg}',
-    '--card-fg-color': '{colors.surface.positive.fg}',
-    '--card-border-color': '{colors.surface.positive.border}',
-    '--card-icon-color': '{colors.surface.positive.icon}',
-    '--card-muted-bg-color': '{colors.surface.positive.muted-bg}',
-    '--card-muted-fg-color': '{colors.surface.positive.muted-fg}',
-    '--card-link-color': '{colors.surface.positive.link}',
-    '--card-link-fg-color': '{colors.surface.positive.link}',
-    '--card-code-bg-color': '{colors.surface.positive.code-bg}',
-    '--card-code-fg-color': '{colors.surface.positive.code-fg}',
-    '--card-accent-fg-color': '{colors.surface.positive.accent-fg}',
-    '--card-backdrop-color': '{colors.surface.positive.backdrop}',
-    '--card-skeleton-color-from': '{colors.surface.positive.skeleton-from}',
-    '--card-skeleton-color-to': '{colors.surface.positive.skeleton-to}',
     '--toast-bar-color': '{colors.solid.positive.enabled.bg}',
     '--toast-close-fg': '{colors.bleed.positive.enabled.icon}',
     '--toast-close-bg': 'transparent',
@@ -126,20 +82,6 @@ export const tone = {
     '--toast-close-pressed-bg': '{colors.bleed.positive.pressed.bg}',
   }),
   warning: css({
-    '--card-bg-color': '{colors.surface.caution.bg}',
-    '--card-fg-color': '{colors.surface.caution.fg}',
-    '--card-border-color': '{colors.surface.caution.border}',
-    '--card-icon-color': '{colors.surface.caution.icon}',
-    '--card-muted-bg-color': '{colors.surface.caution.muted-bg}',
-    '--card-muted-fg-color': '{colors.surface.caution.muted-fg}',
-    '--card-link-color': '{colors.surface.caution.link}',
-    '--card-link-fg-color': '{colors.surface.caution.link}',
-    '--card-code-bg-color': '{colors.surface.caution.code-bg}',
-    '--card-code-fg-color': '{colors.surface.caution.code-fg}',
-    '--card-accent-fg-color': '{colors.surface.caution.accent-fg}',
-    '--card-backdrop-color': '{colors.surface.caution.backdrop}',
-    '--card-skeleton-color-from': '{colors.surface.caution.skeleton-from}',
-    '--card-skeleton-color-to': '{colors.surface.caution.skeleton-to}',
     '--toast-bar-color': '{colors.solid.caution.enabled.bg}',
     '--toast-close-fg': '{colors.bleed.caution.enabled.icon}',
     '--toast-close-bg': 'transparent',
@@ -149,20 +91,6 @@ export const tone = {
     '--toast-close-pressed-bg': '{colors.bleed.caution.pressed.bg}',
   }),
   error: css({
-    '--card-bg-color': '{colors.surface.critical.bg}',
-    '--card-fg-color': '{colors.surface.critical.fg}',
-    '--card-border-color': '{colors.surface.critical.border}',
-    '--card-icon-color': '{colors.surface.critical.icon}',
-    '--card-muted-bg-color': '{colors.surface.critical.muted-bg}',
-    '--card-muted-fg-color': '{colors.surface.critical.muted-fg}',
-    '--card-link-color': '{colors.surface.critical.link}',
-    '--card-link-fg-color': '{colors.surface.critical.link}',
-    '--card-code-bg-color': '{colors.surface.critical.code-bg}',
-    '--card-code-fg-color': '{colors.surface.critical.code-fg}',
-    '--card-accent-fg-color': '{colors.surface.critical.accent-fg}',
-    '--card-backdrop-color': '{colors.surface.critical.backdrop}',
-    '--card-skeleton-color-from': '{colors.surface.critical.skeleton-from}',
-    '--card-skeleton-color-to': '{colors.surface.critical.skeleton-to}',
     '--toast-bar-color': '{colors.solid.critical.enabled.bg}',
     '--toast-close-fg': '{colors.bleed.critical.enabled.icon}',
     '--toast-close-bg': 'transparent',

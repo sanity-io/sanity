@@ -177,6 +177,41 @@ export const display = [
       '@media screen and (min-width: 1800px)': {'&:where(:not([hidden]))': {display: 'contents'}},
     }),
   },
+  {
+    'none': css({
+      '@media screen and (min-width: 2400px)': {'&:where(:not([hidden]))': {display: 'none'}},
+    }),
+    'block': css({
+      '@media screen and (min-width: 2400px)': {'&:where(:not([hidden]))': {display: 'block'}},
+    }),
+    'inline-block': css({
+      '@media screen and (min-width: 2400px)': {
+        '&:where(:not([hidden]))': {display: 'inline-block'},
+      },
+    }),
+    'inline': css({
+      '@media screen and (min-width: 2400px)': {'&:where(:not([hidden]))': {display: 'inline'}},
+    }),
+    'flex': css({
+      '@media screen and (min-width: 2400px)': {'&:where(:not([hidden]))': {display: 'flex'}},
+    }),
+    'inline-flex': css({
+      '@media screen and (min-width: 2400px)': {
+        '&:where(:not([hidden]))': {display: 'inline-flex'},
+      },
+    }),
+    'grid': css({
+      '@media screen and (min-width: 2400px)': {'&:where(:not([hidden]))': {display: 'grid'}},
+    }),
+    'inline-grid': css({
+      '@media screen and (min-width: 2400px)': {
+        '&:where(:not([hidden]))': {display: 'inline-grid'},
+      },
+    }),
+    'contents': css({
+      '@media screen and (min-width: 2400px)': {'&:where(:not([hidden]))': {display: 'contents'}},
+    }),
+  },
 ] as const
 
 /** `sizing`: one record of classes per breakpoint, keyed by value */
@@ -204,6 +239,10 @@ export const sizing = [
   {
     content: css({'@media screen and (min-width: 1800px)': {boxSizing: 'content-box'}}),
     border: css({'@media screen and (min-width: 1800px)': {boxSizing: 'border-box'}}),
+  },
+  {
+    content: css({'@media screen and (min-width: 2400px)': {boxSizing: 'content-box'}}),
+    border: css({'@media screen and (min-width: 2400px)': {boxSizing: 'border-box'}}),
   },
 ] as const
 
@@ -263,6 +302,15 @@ export const container = [
     5: css({'@media screen and (min-width: 1800px)': {maxWidth: '{sizes.container.5}'}}),
     auto: css({'@media screen and (min-width: 1800px)': {maxWidth: 'none'}}),
   },
+  {
+    0: css({'@media screen and (min-width: 2400px)': {maxWidth: '{sizes.container.0}'}}),
+    1: css({'@media screen and (min-width: 2400px)': {maxWidth: '{sizes.container.1}'}}),
+    2: css({'@media screen and (min-width: 2400px)': {maxWidth: '{sizes.container.2}'}}),
+    3: css({'@media screen and (min-width: 2400px)': {maxWidth: '{sizes.container.3}'}}),
+    4: css({'@media screen and (min-width: 2400px)': {maxWidth: '{sizes.container.4}'}}),
+    5: css({'@media screen and (min-width: 2400px)': {maxWidth: '{sizes.container.5}'}}),
+    auto: css({'@media screen and (min-width: 2400px)': {maxWidth: 'none'}}),
+  },
 ] as const
 
 /** `flexDirection`: one record of classes per breakpoint, keyed by value */
@@ -313,6 +361,14 @@ export const flexDirection = [
       '@media screen and (min-width: 1800px)': {flexDirection: 'column-reverse'},
     }),
   },
+  {
+    'row': css({'@media screen and (min-width: 2400px)': {flexDirection: 'row'}}),
+    'row-reverse': css({'@media screen and (min-width: 2400px)': {flexDirection: 'row-reverse'}}),
+    'column': css({'@media screen and (min-width: 2400px)': {flexDirection: 'column'}}),
+    'column-reverse': css({
+      '@media screen and (min-width: 2400px)': {flexDirection: 'column-reverse'},
+    }),
+  },
 ] as const
 
 /** `flexWrap`: one record of classes per breakpoint, keyed by value */
@@ -346,6 +402,11 @@ export const flexWrap = [
     'wrap': css({'@media screen and (min-width: 1800px)': {flexWrap: 'wrap'}}),
     'nowrap': css({'@media screen and (min-width: 1800px)': {flexWrap: 'nowrap'}}),
     'wrap-reverse': css({'@media screen and (min-width: 1800px)': {flexWrap: 'wrap-reverse'}}),
+  },
+  {
+    'wrap': css({'@media screen and (min-width: 2400px)': {flexWrap: 'wrap'}}),
+    'nowrap': css({'@media screen and (min-width: 2400px)': {flexWrap: 'nowrap'}}),
+    'wrap-reverse': css({'@media screen and (min-width: 2400px)': {flexWrap: 'wrap-reverse'}}),
   },
 ] as const
 
@@ -392,6 +453,13 @@ export const alignItems = [
     'center': css({'@media screen and (min-width: 1800px)': {alignItems: 'center'}}),
     'baseline': css({'@media screen and (min-width: 1800px)': {alignItems: 'baseline'}}),
     'stretch': css({'@media screen and (min-width: 1800px)': {alignItems: 'stretch'}}),
+  },
+  {
+    'flex-start': css({'@media screen and (min-width: 2400px)': {alignItems: 'flex-start'}}),
+    'flex-end': css({'@media screen and (min-width: 2400px)': {alignItems: 'flex-end'}}),
+    'center': css({'@media screen and (min-width: 2400px)': {alignItems: 'center'}}),
+    'baseline': css({'@media screen and (min-width: 2400px)': {alignItems: 'baseline'}}),
+    'stretch': css({'@media screen and (min-width: 2400px)': {alignItems: 'stretch'}}),
   },
 ] as const
 
@@ -463,6 +531,20 @@ export const justifyContent = [
       '@media screen and (min-width: 1800px)': {justifyContent: 'space-evenly'},
     }),
   },
+  {
+    'flex-start': css({'@media screen and (min-width: 2400px)': {justifyContent: 'flex-start'}}),
+    'flex-end': css({'@media screen and (min-width: 2400px)': {justifyContent: 'flex-end'}}),
+    'center': css({'@media screen and (min-width: 2400px)': {justifyContent: 'center'}}),
+    'space-between': css({
+      '@media screen and (min-width: 2400px)': {justifyContent: 'space-between'},
+    }),
+    'space-around': css({
+      '@media screen and (min-width: 2400px)': {justifyContent: 'space-around'},
+    }),
+    'space-evenly': css({
+      '@media screen and (min-width: 2400px)': {justifyContent: 'space-evenly'},
+    }),
+  },
 ] as const
 
 /** `alignSelf`: one record of classes per breakpoint, keyed by value */
@@ -515,6 +597,14 @@ export const alignSelf = [
     'baseline': css({'@media screen and (min-width: 1800px)': {alignSelf: 'baseline'}}),
     'stretch': css({'@media screen and (min-width: 1800px)': {alignSelf: 'stretch'}}),
   },
+  {
+    'auto': css({'@media screen and (min-width: 2400px)': {alignSelf: 'auto'}}),
+    'flex-start': css({'@media screen and (min-width: 2400px)': {alignSelf: 'flex-start'}}),
+    'flex-end': css({'@media screen and (min-width: 2400px)': {alignSelf: 'flex-end'}}),
+    'center': css({'@media screen and (min-width: 2400px)': {alignSelf: 'center'}}),
+    'baseline': css({'@media screen and (min-width: 2400px)': {alignSelf: 'baseline'}}),
+    'stretch': css({'@media screen and (min-width: 2400px)': {alignSelf: 'stretch'}}),
+  },
 ] as const
 
 /** `overflow`: one record of classes per breakpoint, keyed by value */
@@ -560,6 +650,13 @@ export const overflow = [
     auto: css({'@media screen and (min-width: 1800px)': {overflow: 'auto'}}),
     scroll: css({'@media screen and (min-width: 1800px)': {overflow: 'scroll'}}),
     clip: css({'@media screen and (min-width: 1800px)': {overflow: 'clip'}}),
+  },
+  {
+    visible: css({'@media screen and (min-width: 2400px)': {overflow: 'visible'}}),
+    hidden: css({'@media screen and (min-width: 2400px)': {overflow: 'hidden'}}),
+    auto: css({'@media screen and (min-width: 2400px)': {overflow: 'auto'}}),
+    scroll: css({'@media screen and (min-width: 2400px)': {overflow: 'scroll'}}),
+    clip: css({'@media screen and (min-width: 2400px)': {overflow: 'clip'}}),
   },
 ] as const
 
@@ -607,6 +704,13 @@ export const overflowX = [
     scroll: css({'@media screen and (min-width: 1800px)': {overflowX: 'scroll'}}),
     clip: css({'@media screen and (min-width: 1800px)': {overflowX: 'clip'}}),
   },
+  {
+    visible: css({'@media screen and (min-width: 2400px)': {overflowX: 'visible'}}),
+    hidden: css({'@media screen and (min-width: 2400px)': {overflowX: 'hidden'}}),
+    auto: css({'@media screen and (min-width: 2400px)': {overflowX: 'auto'}}),
+    scroll: css({'@media screen and (min-width: 2400px)': {overflowX: 'scroll'}}),
+    clip: css({'@media screen and (min-width: 2400px)': {overflowX: 'clip'}}),
+  },
 ] as const
 
 /** `overflowY`: one record of classes per breakpoint, keyed by value */
@@ -653,6 +757,13 @@ export const overflowY = [
     scroll: css({'@media screen and (min-width: 1800px)': {overflowY: 'scroll'}}),
     clip: css({'@media screen and (min-width: 1800px)': {overflowY: 'clip'}}),
   },
+  {
+    visible: css({'@media screen and (min-width: 2400px)': {overflowY: 'visible'}}),
+    hidden: css({'@media screen and (min-width: 2400px)': {overflowY: 'hidden'}}),
+    auto: css({'@media screen and (min-width: 2400px)': {overflowY: 'auto'}}),
+    scroll: css({'@media screen and (min-width: 2400px)': {overflowY: 'scroll'}}),
+    clip: css({'@media screen and (min-width: 2400px)': {overflowY: 'clip'}}),
+  },
 ] as const
 
 /** `position`: one record of classes per breakpoint, keyed by value */
@@ -698,6 +809,13 @@ export const position = [
     absolute: css({'@media screen and (min-width: 1800px)': {position: 'absolute'}}),
     fixed: css({'@media screen and (min-width: 1800px)': {position: 'fixed'}}),
     sticky: css({'@media screen and (min-width: 1800px)': {position: 'sticky'}}),
+  },
+  {
+    static: css({'@media screen and (min-width: 2400px)': {position: 'static'}}),
+    relative: css({'@media screen and (min-width: 2400px)': {position: 'relative'}}),
+    absolute: css({'@media screen and (min-width: 2400px)': {position: 'absolute'}}),
+    fixed: css({'@media screen and (min-width: 2400px)': {position: 'fixed'}}),
+    sticky: css({'@media screen and (min-width: 2400px)': {position: 'sticky'}}),
   },
 ] as const
 
@@ -750,5 +868,13 @@ export const textAlign = [
     justify: css({'@media screen and (min-width: 1800px)': {textAlign: 'justify'}}),
     start: css({'@media screen and (min-width: 1800px)': {textAlign: 'start'}}),
     end: css({'@media screen and (min-width: 1800px)': {textAlign: 'end'}}),
+  },
+  {
+    left: css({'@media screen and (min-width: 2400px)': {textAlign: 'left'}}),
+    right: css({'@media screen and (min-width: 2400px)': {textAlign: 'right'}}),
+    center: css({'@media screen and (min-width: 2400px)': {textAlign: 'center'}}),
+    justify: css({'@media screen and (min-width: 2400px)': {textAlign: 'justify'}}),
+    start: css({'@media screen and (min-width: 2400px)': {textAlign: 'start'}}),
+    end: css({'@media screen and (min-width: 2400px)': {textAlign: 'end'}}),
   },
 ] as const

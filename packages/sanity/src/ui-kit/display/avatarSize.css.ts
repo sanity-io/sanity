@@ -127,6 +127,28 @@ export const avatarSize = [
       },
     }),
   },
+  {
+    0: css({
+      '@media screen and (min-width: 2400px)': {
+        '--avatar-size': '{sizes.size.avatar.0}',
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 2400px)': {
+        '--avatar-size': '{sizes.size.avatar.1}',
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 2400px)': {
+        '--avatar-size': '{sizes.size.avatar.2}',
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 2400px)': {
+        '--avatar-size': '{sizes.size.avatar.3}',
+      },
+    }),
+  },
 ]
 
 /** `--avatar-distance`: how far the avatars of a stack overlap, one record per breakpoint */
@@ -251,6 +273,28 @@ export const avatarDistance = [
     }),
     3: css({
       '@media screen and (min-width: 1800px)': {
+        '--avatar-distance': 'calc({spacing.3} * -1)',
+      },
+    }),
+  },
+  {
+    0: css({
+      '@media screen and (min-width: 2400px)': {
+        '--avatar-distance': 'calc({spacing.1} * -1)',
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 2400px)': {
+        '--avatar-distance': 'calc({spacing.1} * -1)',
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 2400px)': {
+        '--avatar-distance': 'calc({spacing.2} * -1)',
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 2400px)': {
         '--avatar-distance': 'calc({spacing.3} * -1)',
       },
     }),

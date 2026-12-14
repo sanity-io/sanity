@@ -3,7 +3,7 @@ import {css} from '#styled-system/css'
 // The positioned element of a popover. Base UI writes its position and the `--available-*` and
 // `--anchor-*` variables on it.
 export const positioner = css({
-  '&[data-anchor-hidden]': {
+  '&[data-anchor-hidden], &[data-reference-hidden]': {
     visibility: 'hidden',
     pointerEvents: 'none',
   },

@@ -8,10 +8,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
+import {BREAKPOINTS} from '../../theme/breakpoints.mjs'
+import {buttonStateTextRoles} from '../../theme/contrast.mjs'
+
 const controlsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
-/** Index 0 is the base value, index n applies from `BREAKPOINTS[n]` px up (theme `media`). */
-const BREAKPOINTS = [0, 360, 600, 900, 1200, 1800]
 const TEXT_SIZES = [0, 1, 2, 3, 4]
 const SPACE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 const TONES = ['default', 'primary', 'positive', 'caution', 'critical', 'suggest']
@@ -81,6 +82,29 @@ fs.writeFileSync(
     ),
 )
 
+// The input of the autocomplete: its font size, and the margin that trims its line to the cap height
+// like the text of the kit. The class sits on the field, which holds the input.
+fs.writeFileSync(
+  path.join(controlsDir, '../autocomplete/autocompleteFontSize.css.ts'),
+  header().replace('controls/internal/generate.mjs', 'controls/internal/generate.mjs') +
+    breakpointMaps(
+      'autocompleteFontSize',
+      '`fontSize` of the autocomplete: the text size of its input, one record of classes per breakpoint',
+      TEXT_SIZES,
+      (size) => {
+        const s = `text.${size}`
+        return {
+          '& [data-ui=AutocompleteInput]': {
+            fontSize: `{fontSizes.${s}}`,
+            lineHeight: `{lineHeights.${s}}`,
+            letterSpacing: `{letterSpacings.${s}}`,
+            marginBlock: `calc(-0.5 * ({sizes.font.${s}.ascender} + {sizes.font.${s}.descender}))`,
+          },
+        }
+      },
+    ),
+)
+
 // Text fields: font metrics and the padding and gap scales as custom properties that the field
 // classes combine, so padding stays `space[padding] - ascender` like v4.
 function inputFont(size) {
@@ -121,13 +145,24 @@ fs.writeFileSync(
 // Button colors: the variables the button's static class reads, per mode, tone and state.
 function buttonStateVars(mode, tone, state) {
   const p = `colors.${mode}.${tone}.${state}`
-  return {
+  const vars = {
     '--card-bg-color': `{${p}.bg}`,
     '--card-fg-color': `{${p}.fg}`,
     '--card-border-color': `{${p}.border}`,
     '--card-muted-fg-color': `{${p}.muted-fg}`,
     '--card-icon-color': `{${p}.icon}`,
   }
+  if (state === 'pressed' || state === 'selected') {
+    // The muted text of a ghost or bleed button, and a link or accent text in it, keep the contrast
+    // on what the state paints: see `theme/contrast.mjs`
+    const roles = buttonStateTextRoles({mode, state, tone})
+    if (roles.fg) vars['--card-fg-color'] = roles.fg
+    if (roles.muted) vars['--card-muted-fg-color'] = roles.muted
+    vars['--card-link-color'] = 'var(--card-fg-color)'
+    vars['--card-link-fg-color'] = 'var(--card-fg-color)'
+    vars['--card-accent-fg-color'] = 'var(--card-fg-color)'
+  }
+  return vars
 }
 
 function buttonColor(mode, tone) {

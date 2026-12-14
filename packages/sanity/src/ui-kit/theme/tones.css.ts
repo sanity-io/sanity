@@ -270,6 +270,8 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.default.pressed.border}',
       '--card-icon-color': '{colors.selectable.default.pressed.icon}',
       '--card-muted-fg-color': '{colors.selectable.default.pressed.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
     },
     '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled]))[data-selected]': {
       '--card-bg-color': '{colors.selectable.default.selected.bg}',
@@ -277,6 +279,9 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.default.selected.border}',
       '--card-icon-color': '{colors.selectable.default.selected.icon}',
       '--card-muted-fg-color': '{colors.selectable.default.selected.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
+      '--card-accent-fg-color': 'var(--card-fg-color)',
     },
     '@media (hover: hover)': {
       '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled])):not([data-pressed]):not([data-selected]):is([data-hovered], :hover):not(:active)':
@@ -294,6 +299,8 @@ export const interactiveTone = {
           '--card-border-color': '{colors.selectable.default.pressed.border}',
           '--card-icon-color': '{colors.selectable.default.pressed.icon}',
           '--card-muted-fg-color': '{colors.selectable.default.pressed.muted-fg}',
+          '--card-link-color': 'var(--card-fg-color)',
+          '--card-link-fg-color': 'var(--card-fg-color)',
         },
     },
   }),
@@ -311,6 +318,8 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.default.pressed.border}',
       '--card-icon-color': '{colors.selectable.default.pressed.icon}',
       '--card-muted-fg-color': '{colors.selectable.default.pressed.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
     },
     '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled]))[data-selected]': {
       '--card-bg-color': '{colors.selectable.default.selected.bg}',
@@ -318,6 +327,9 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.default.selected.border}',
       '--card-icon-color': '{colors.selectable.default.selected.icon}',
       '--card-muted-fg-color': '{colors.selectable.default.selected.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
+      '--card-accent-fg-color': 'var(--card-fg-color)',
     },
     '@media (hover: hover)': {
       '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled])):not([data-pressed]):not([data-selected]):is([data-hovered], :hover):not(:active)':
@@ -335,6 +347,8 @@ export const interactiveTone = {
           '--card-border-color': '{colors.selectable.default.pressed.border}',
           '--card-icon-color': '{colors.selectable.default.pressed.icon}',
           '--card-muted-fg-color': '{colors.selectable.default.pressed.muted-fg}',
+          '--card-link-color': 'var(--card-fg-color)',
+          '--card-link-fg-color': 'var(--card-fg-color)',
         },
     },
   }),
@@ -352,6 +366,8 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.default.pressed.border}',
       '--card-icon-color': '{colors.selectable.default.pressed.icon}',
       '--card-muted-fg-color': '{colors.selectable.default.pressed.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
     },
     '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled]))[data-selected]': {
       '--card-bg-color': '{colors.selectable.default.selected.bg}',
@@ -359,6 +375,9 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.default.selected.border}',
       '--card-icon-color': '{colors.selectable.default.selected.icon}',
       '--card-muted-fg-color': '{colors.selectable.default.selected.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
+      '--card-accent-fg-color': 'var(--card-fg-color)',
     },
     '@media (hover: hover)': {
       '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled])):not([data-pressed]):not([data-selected]):is([data-hovered], :hover):not(:active)':
@@ -376,6 +395,8 @@ export const interactiveTone = {
           '--card-border-color': '{colors.selectable.default.pressed.border}',
           '--card-icon-color': '{colors.selectable.default.pressed.icon}',
           '--card-muted-fg-color': '{colors.selectable.default.pressed.muted-fg}',
+          '--card-link-color': 'var(--card-fg-color)',
+          '--card-link-fg-color': 'var(--card-fg-color)',
         },
     },
   }),
@@ -393,6 +414,8 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.primary.pressed.border}',
       '--card-icon-color': '{colors.selectable.primary.pressed.icon}',
       '--card-muted-fg-color': '{colors.selectable.primary.pressed.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
     },
     '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled]))[data-selected]': {
       '--card-bg-color': '{colors.selectable.primary.selected.bg}',
@@ -400,6 +423,9 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.primary.selected.border}',
       '--card-icon-color': '{colors.selectable.primary.selected.icon}',
       '--card-muted-fg-color': '{colors.selectable.primary.selected.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
+      '--card-accent-fg-color': 'var(--card-fg-color)',
     },
     '@media (hover: hover)': {
       '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled])):not([data-pressed]):not([data-selected]):is([data-hovered], :hover):not(:active)':
@@ -417,6 +443,8 @@ export const interactiveTone = {
           '--card-border-color': '{colors.selectable.primary.pressed.border}',
           '--card-icon-color': '{colors.selectable.primary.pressed.icon}',
           '--card-muted-fg-color': '{colors.selectable.primary.pressed.muted-fg}',
+          '--card-link-color': 'var(--card-fg-color)',
+          '--card-link-fg-color': 'var(--card-fg-color)',
         },
     },
   }),
@@ -434,13 +462,18 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.suggest.pressed.border}',
       '--card-icon-color': '{colors.selectable.suggest.pressed.icon}',
       '--card-muted-fg-color': '{colors.selectable.suggest.pressed.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
     },
     '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled]))[data-selected]': {
       '--card-bg-color': '{colors.selectable.suggest.selected.bg}',
       '--card-fg-color': '{colors.selectable.suggest.selected.fg}',
       '--card-border-color': '{colors.selectable.suggest.selected.border}',
       '--card-icon-color': '{colors.selectable.suggest.selected.icon}',
-      '--card-muted-fg-color': '{colors.selectable.suggest.selected.muted-fg}',
+      '--card-muted-fg-color': 'var(--card-fg-color)',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
+      '--card-accent-fg-color': 'var(--card-fg-color)',
     },
     '@media (hover: hover)': {
       '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled])):not([data-pressed]):not([data-selected]):is([data-hovered], :hover):not(:active)':
@@ -458,6 +491,8 @@ export const interactiveTone = {
           '--card-border-color': '{colors.selectable.suggest.pressed.border}',
           '--card-icon-color': '{colors.selectable.suggest.pressed.icon}',
           '--card-muted-fg-color': '{colors.selectable.suggest.pressed.muted-fg}',
+          '--card-link-color': 'var(--card-fg-color)',
+          '--card-link-fg-color': 'var(--card-fg-color)',
         },
     },
   }),
@@ -474,14 +509,20 @@ export const interactiveTone = {
       '--card-fg-color': '{colors.selectable.positive.pressed.fg}',
       '--card-border-color': '{colors.selectable.positive.pressed.border}',
       '--card-icon-color': '{colors.selectable.positive.pressed.icon}',
-      '--card-muted-fg-color': '{colors.selectable.positive.pressed.muted-fg}',
+      '--card-muted-fg-color':
+        'light-dark({colors.selectable.positive.pressed.fg}, {colors.selectable.positive.pressed.muted-fg})',
     },
     '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled]))[data-selected]': {
       '--card-bg-color': '{colors.selectable.positive.selected.bg}',
-      '--card-fg-color': '{colors.selectable.positive.selected.fg}',
+      '--card-fg-color':
+        'light-dark({colors.surface.positive.fg}, {colors.selectable.positive.selected.fg})',
       '--card-border-color': '{colors.selectable.positive.selected.border}',
       '--card-icon-color': '{colors.selectable.positive.selected.icon}',
-      '--card-muted-fg-color': '{colors.selectable.positive.selected.muted-fg}',
+      '--card-muted-fg-color':
+        'light-dark({colors.surface.positive.fg}, {colors.selectable.positive.selected.muted-fg})',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
+      '--card-accent-fg-color': 'var(--card-fg-color)',
     },
     '@media (hover: hover)': {
       '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled])):not([data-pressed]):not([data-selected]):is([data-hovered], :hover):not(:active)':
@@ -498,7 +539,8 @@ export const interactiveTone = {
           '--card-fg-color': '{colors.selectable.positive.pressed.fg}',
           '--card-border-color': '{colors.selectable.positive.pressed.border}',
           '--card-icon-color': '{colors.selectable.positive.pressed.icon}',
-          '--card-muted-fg-color': '{colors.selectable.positive.pressed.muted-fg}',
+          '--card-muted-fg-color':
+            'light-dark({colors.selectable.positive.pressed.fg}, {colors.selectable.positive.pressed.muted-fg})',
         },
     },
   }),
@@ -519,10 +561,15 @@ export const interactiveTone = {
     },
     '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled]))[data-selected]': {
       '--card-bg-color': '{colors.selectable.caution.selected.bg}',
-      '--card-fg-color': '{colors.selectable.caution.selected.fg}',
+      '--card-fg-color':
+        'light-dark({colors.surface.caution.fg}, {colors.selectable.caution.selected.fg})',
       '--card-border-color': '{colors.selectable.caution.selected.border}',
       '--card-icon-color': '{colors.selectable.caution.selected.icon}',
-      '--card-muted-fg-color': '{colors.selectable.caution.selected.muted-fg}',
+      '--card-muted-fg-color':
+        'light-dark({colors.surface.caution.fg}, {colors.selectable.caution.selected.muted-fg})',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
+      '--card-accent-fg-color': 'var(--card-fg-color)',
     },
     '@media (hover: hover)': {
       '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled])):not([data-pressed]):not([data-selected]):is([data-hovered], :hover):not(:active)':
@@ -557,13 +604,19 @@ export const interactiveTone = {
       '--card-border-color': '{colors.selectable.critical.pressed.border}',
       '--card-icon-color': '{colors.selectable.critical.pressed.icon}',
       '--card-muted-fg-color': '{colors.selectable.critical.pressed.muted-fg}',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
     },
     '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled]))[data-selected]': {
       '--card-bg-color': '{colors.selectable.critical.selected.bg}',
-      '--card-fg-color': '{colors.selectable.critical.selected.fg}',
+      '--card-fg-color':
+        'light-dark({colors.palette.black}, {colors.selectable.critical.selected.fg})',
       '--card-border-color': '{colors.selectable.critical.selected.border}',
       '--card-icon-color': '{colors.selectable.critical.selected.icon}',
-      '--card-muted-fg-color': '{colors.selectable.critical.selected.muted-fg}',
+      '--card-muted-fg-color': 'var(--card-fg-color)',
+      '--card-link-color': 'var(--card-fg-color)',
+      '--card-link-fg-color': 'var(--card-fg-color)',
+      '--card-accent-fg-color': 'var(--card-fg-color)',
     },
     '@media (hover: hover)': {
       '&:is([data-as="button"]:not(:disabled), [data-as="a"]:not([data-disabled])):not([data-pressed]):not([data-selected]):is([data-hovered], :hover):not(:active)':
@@ -581,6 +634,8 @@ export const interactiveTone = {
           '--card-border-color': '{colors.selectable.critical.pressed.border}',
           '--card-icon-color': '{colors.selectable.critical.pressed.icon}',
           '--card-muted-fg-color': '{colors.selectable.critical.pressed.muted-fg}',
+          '--card-link-color': 'var(--card-fg-color)',
+          '--card-link-fg-color': 'var(--card-fg-color)',
         },
     },
   }),

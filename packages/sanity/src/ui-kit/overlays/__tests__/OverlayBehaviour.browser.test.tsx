@@ -79,7 +79,8 @@ describe('overlay behaviour', () => {
     await userEvent.keyboard('{Escape}')
     expect(onPopoverEscape).toHaveBeenCalledTimes(1)
     expect(onDialogClose).not.toHaveBeenCalled()
-    await expect.poll(() => document.querySelector('[data-testid="in-popover"]')).toBeNull()
+    // A popover that has been opened keeps its content, hidden
+    await expect.element(page.getByTestId('in-popover')).not.toBeVisible()
 
     // Nothing is stacked on the dialog anymore
     await userEvent.keyboard('{Escape}')

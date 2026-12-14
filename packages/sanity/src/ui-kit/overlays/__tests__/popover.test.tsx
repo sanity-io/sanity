@@ -4,6 +4,9 @@ import {describe, expect, test, vi} from 'vitest'
 
 import {Popover} from '..'
 import {Layer, LayerProvider, useLayer} from '../../layer'
+import {Card} from '../../layout'
+import {KitProvider} from '../../theme'
+import {schemeVars, scheme as schemeClass, tone as toneClass} from '../../theme/tones.css'
 
 function TopLayerProbe() {
   const {isTopLayer} = useLayer()
@@ -165,5 +168,87 @@ describe('Popover', () => {
     )
     screen.getByRole('button', {name: 'reference'}).focus()
     expect(document.activeElement).toBe(screen.getByRole('button', {name: 'reference'}))
+  })
+
+  test('keeps its content mounted once it has been opened, and out of the layer stack', () => {
+    function Host(props: {open: boolean}) {
+      return (
+        <Layer>
+          <TopLayerProbe />
+          <Popover content={<span data-testid="content" />} open={props.open}>
+            <button type="button">reference</button>
+          </Popover>
+        </Layer>
+      )
+    }
+    const {rerender} = render(
+      <LayerProvider>
+        <Host open={false} />
+      </LayerProvider>,
+    )
+    expect(open('content')).toBeNull()
+
+    rerender(
+      <LayerProvider>
+        <Host open />
+      </LayerProvider>,
+    )
+    expect(screen.getByTestId('top-layer').textContent).toBe('false')
+
+    rerender(
+      <LayerProvider>
+        <Host open={false} />
+      </LayerProvider>,
+    )
+    const positioner = screen
+      .getByTestId('content')
+      .closest<HTMLElement>('[data-ui="PopoverPositioner"]')
+    expect(positioner).not.toBeNull()
+    // Closed, the content is in the DOM but hidden, and the layer it is in is the top layer again
+    expect(positioner?.hidden).toBe(true)
+    expect(screen.getByTestId('top-layer').textContent).toBe('true')
+  })
+
+  test('renders in place for `portal={false}`, and in a portal otherwise', () => {
+    render(
+      <div data-testid="host">
+        <Popover content={<span data-testid="inline" />} open portal={false}>
+          <button type="button">in place</button>
+        </Popover>
+        <Popover content={<span data-testid="portalled" />} open>
+          <button type="button">portalled</button>
+        </Popover>
+      </div>,
+    )
+
+    expect(screen.getByTestId('host').contains(screen.getByTestId('inline'))).toBe(true)
+    expect(screen.getByTestId('host').contains(screen.getByTestId('portalled'))).toBe(false)
+  })
+
+  test('carries the scheme and the tone of where it is declared into the portal', () => {
+    render(
+      <KitProvider scheme="dark">
+        <Card tone="caution">
+          <Popover content="inherits" data-testid="inherits" open>
+            <button type="button">reference</button>
+          </Popover>
+          <Popover content="own" data-testid="own" open scheme="light" tone="positive">
+            <button type="button">other</button>
+          </Popover>
+        </Card>
+      </KitProvider>,
+    )
+
+    const inherits = screen.getByTestId('inherits')
+    expect(inherits.dataset.scheme).toBe('dark')
+    expect(inherits.dataset.tone).toBe('caution')
+    for (const className of `${toneClass.caution} ${schemeVars} ${schemeClass.dark}`.split(' ')) {
+      expect(inherits.classList.contains(className)).toBe(true)
+    }
+
+    const own = screen.getByTestId('own')
+    expect(own.dataset.scheme).toBe('light')
+    expect(own.dataset.tone).toBe('positive')
+    expect(own.classList.contains(schemeClass.dark)).toBe(false)
   })
 })

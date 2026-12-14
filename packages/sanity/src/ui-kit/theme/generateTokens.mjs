@@ -8,6 +8,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
+import {MEDIA} from './breakpoints.mjs'
+import {cardStateTextRoles} from './contrast.mjs'
+
 const here = path.dirname(fileURLToPath(import.meta.url))
 const resolved = JSON.parse(
   fs.readFileSync(
@@ -54,7 +57,7 @@ function writeTokens() {
   const tokens = {
     space: scale('space', 10),
     radius: scale('radius', 7),
-    media: scale('media', 6),
+    media: MEDIA,
     container: scale('container', 6),
     avatar: {sizes: scale('size.avatar', 4)},
     font: {
@@ -195,10 +198,22 @@ function schemeVars() {
   return vars
 }
 
-function selectableVars(selectableTone, state) {
+function selectableVars(selectableTone, state, surfaceTone) {
   const vars = {}
   for (const [token, name] of Object.entries(SELECTABLE_VARS)) {
     vars[name] = `{colors.selectable.${selectableTone}.${state}.${token}}`
+  }
+  if (state === 'pressed' || state === 'selected') {
+    // The link and accent colours of the surface, and the text colours of the state where they do
+    // not keep the contrast, are not readable on what the state paints: see `theme/contrast.mjs`
+    const roles = cardStateTextRoles({selectableTone, state, surfaceTone})
+    if (roles.fg) vars['--card-fg-color'] = roles.fg
+    if (roles.muted) vars['--card-muted-fg-color'] = roles.muted
+    if (roles.link) {
+      vars['--card-link-color'] = roles.link
+      vars['--card-link-fg-color'] = roles.link
+    }
+    if (roles.accent) vars['--card-accent-fg-color'] = roles.accent
   }
   return vars
 }
@@ -207,17 +222,18 @@ const ENABLED = '[data-as="button"]:not(:disabled), [data-as="a"]:not([data-disa
 const DISABLED = '[data-as="button"]:disabled, [data-as="a"][data-disabled]'
 const IDLE = ':not([data-pressed]):not([data-selected])'
 
-function interactive(selectableTone) {
+function interactive(selectableTone, surfaceTone) {
   return {
-    [`&:is(${DISABLED})`]: selectableVars(selectableTone, 'disabled'),
-    [`&:is(${ENABLED})[data-pressed]`]: selectableVars(selectableTone, 'pressed'),
-    [`&:is(${ENABLED})[data-selected]`]: selectableVars(selectableTone, 'selected'),
+    [`&:is(${DISABLED})`]: selectableVars(selectableTone, 'disabled', surfaceTone),
+    [`&:is(${ENABLED})[data-pressed]`]: selectableVars(selectableTone, 'pressed', surfaceTone),
+    [`&:is(${ENABLED})[data-selected]`]: selectableVars(selectableTone, 'selected', surfaceTone),
     '@media (hover: hover)': {
       [`&:is(${ENABLED})${IDLE}:is([data-hovered], :hover):not(:active)`]: selectableVars(
         selectableTone,
         'hovered',
+        surfaceTone,
       ),
-      [`&:is(${ENABLED})${IDLE}:active`]: selectableVars(selectableTone, 'pressed'),
+      [`&:is(${ENABLED})${IDLE}:active`]: selectableVars(selectableTone, 'pressed', surfaceTone),
     },
   }
 }
@@ -259,7 +275,9 @@ function writeTones() {
     'export const interactiveTone = {',
   )
   for (const [name, selectableTone] of Object.entries(TONES)) {
-    lines.push(`  ${name}: css(${JSON.stringify(interactive(selectableTone))}),`)
+    lines.push(
+      `  ${name}: css(${JSON.stringify(interactive(selectableTone, SURFACE[name] ?? name))}),`,
+    )
   }
   lines.push('} as const', '')
   fs.writeFileSync(path.join(here, 'tones.css.ts'), lines.join('\n'))

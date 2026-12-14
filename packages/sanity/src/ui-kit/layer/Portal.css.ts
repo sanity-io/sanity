@@ -10,3 +10,11 @@ import {css} from '#styled-system/css'
 export const popupPortal = css({
   '& > [data-base-ui-focus-guard]': {display: 'none'},
 })
+
+/**
+ * Where a popup with `portal={false}` renders: in place, in an element that is not a box of its
+ * own, so that the popup sits where the component was rendered, as in `@sanity/ui`.
+ */
+export const inlinePortal = css({
+  display: 'contents',
+})

@@ -1,5 +1,5 @@
 import {clsx} from 'clsx'
-import {type ElementType, type ReactNode} from 'react'
+import {type KeyboardEvent, type MouseEvent, type ElementType, type ReactNode} from 'react'
 
 import {Spinner} from '../../display/Spinner/Spinner'
 import {flexParentDefs, gapDefs, paddingDefs, shapeDefs} from '../../props'
@@ -80,6 +80,14 @@ export interface ButtonOwnProps {
 /** @public */
 export type ButtonProps<E extends ElementType = 'button'> = PolymorphicProps<ButtonOwnProps, E>
 
+function preventDefault(event: MouseEvent) {
+  event.preventDefault()
+}
+
+function preventEnter(event: KeyboardEvent) {
+  if (event.key === 'Enter') event.preventDefault()
+}
+
 const LEVEL_MODE = {primary: 'default', secondary: 'ghost', tertiary: 'bleed'} as const
 
 /**
@@ -108,6 +116,9 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
     loading,
     mode,
     muted = false,
+    onAuxClick,
+    onClick,
+    onKeyDown,
     padding,
     paddingBottom,
     paddingLeft,
@@ -142,6 +153,9 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
   const resolvedMode: ButtonMode = mode ?? (level ? LEVEL_MODE[level] : 'default')
   const resolvedTone = tone === 'neutral' || !tone ? 'default' : tone
   const isDisabled = Boolean(loading || disabled)
+  // Only a `button` is disabled by the attribute: any other element keeps its click handler and
+  // its default action (an anchor navigates, on click and on Enter) unless they are blocked here
+  const isBlocked = isDisabled && Component !== 'button'
   const isSelected = selected ?? pressed
   const startIcon = icon ?? iconStart
   const endIcon = iconRight ?? iconEnd
@@ -176,6 +190,10 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
       aria-busy={loading || undefined}
       aria-pressed={pressed}
       {...rest}
+      aria-disabled={isBlocked ? true : rest['aria-disabled']}
+      onAuxClick={isBlocked ? preventDefault : onAuxClick}
+      onClick={isBlocked ? preventDefault : onClick}
+      onKeyDown={isBlocked ? preventEnter : onKeyDown}
       ref={ref}
       className={clsx(
         button,
@@ -186,7 +204,7 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
       style={rootProps.style}
       data-disabled={isDisabled}
       data-selected={isSelected ? '' : undefined}
-      disabled={isDisabled}
+      disabled={typeof Component === 'string' && Component !== 'button' ? undefined : isDisabled}
       type={Component === 'button' ? (type ?? 'button') : type}
     >
       {loading && (
@@ -195,8 +213,8 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
         </div>
       )}
       {hasContent && (
-        <span className={boxProps.className}>
-          <span className={clsx(buttonRow, rowProps.className)}>
+        <span className={boxProps.className} style={boxProps.style}>
+          <span className={clsx(buttonRow, rowProps.className)} style={rowProps.style}>
             {startIcon && <ControlText size={fontSize}>{renderIcon(startIcon)}</ControlText>}
             {text && (
               <span className={buttonTextBox}>
@@ -209,7 +227,11 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
           </span>
         </span>
       )}
-      {children && <span className={boxProps.className}>{children}</span>}
+      {children && (
+        <span className={boxProps.className} style={boxProps.style}>
+          {children}
+        </span>
+      )}
     </Component>
   )
 }

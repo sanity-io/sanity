@@ -1,6 +1,15 @@
-import {type ReactNode, use, useMemo, useSyncExternalStore} from 'react'
+import {
+  type ReactElement,
+  type ReactNode,
+  use,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+} from 'react'
 import {createPortal} from 'react-dom'
 import {KitPortalContext, type PortalContextValue} from 'sanity/_singletons'
+
+import {inlinePortal} from './Portal.css'
 
 /** @internal */
 export type {PortalContextValue}
@@ -81,14 +90,34 @@ export function resolvePortalElement(
 
 /**
  * The element a popup of the kit renders into: the portal element of the closest `PortalProvider`
- * (or `document.body`), or the one named by `portal`. Every popup is portalled: `portal={false}`
- * of `@sanity/ui`, which rendered a popup in place, renders it in the default element too.
+ * (or `document.body`), or the one named by `portal`.
  *
  * @internal
  */
 export function usePortalContainer(portalProp?: boolean | string): HTMLElement | null {
   const portal = usePortal()
   return resolvePortalElement(portal, typeof portalProp === 'string' ? portalProp : undefined)
+}
+
+/**
+ * Where a popup renders: the portal element of `usePortalContainer`, or, for `portal={false}`, an
+ * element in place, as `@sanity/ui` renders it. Render `inline` next to the component's own
+ * element when it is not `null`; `container` is `null` until the element has mounted.
+ *
+ * @internal
+ */
+export function usePopupContainer(portalProp?: boolean | string): {
+  container: HTMLElement | null
+  inline: ReactElement | null
+} {
+  const portalContainer = usePortalContainer(portalProp)
+  const [inlineElement, setInlineElement] = useState<HTMLElement | null>(null)
+
+  if (portalProp !== false) return {container: portalContainer, inline: null}
+  return {
+    container: inlineElement,
+    inline: <span className={inlinePortal} data-ui="PopupPortal" ref={setInlineElement} />,
+  }
 }
 
 /**

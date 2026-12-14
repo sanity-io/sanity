@@ -1,15 +1,15 @@
 // Generates `fontSize.css.ts` and `iconSize.css.ts`: the responsive size classes of the typography
 // components. Like `props/*.css.ts`, every class is a literal `css()` call so the Panda build can
 // extract it, and each prop gets one record of classes per breakpoint (index 0 = base, then the
-// theme's `media` 360, 600, 900, 1200 and 1800 px), keyed by size.
+// theme's `media`, see `theme/breakpoints.mjs`), keyed by size.
 // Run: `node packages/sanity/src/ui-kit/typography/generate.mjs`, then `pnpm exec oxfmt` the output.
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-const outDir = path.dirname(fileURLToPath(import.meta.url))
+import {BREAKPOINTS} from '../theme/breakpoints.mjs'
 
-const BREAKPOINTS = [0, 360, 600, 900, 1200, 1800]
+const outDir = path.dirname(fileURLToPath(import.meta.url))
 
 /** The font scales of the theme (`font.<family>.<size>.*`), and how many sizes each has. */
 const FAMILIES = {

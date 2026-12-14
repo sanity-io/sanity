@@ -6,10 +6,9 @@ const shimmer = keyframes({
 })
 
 export const skeleton = css({
-  'boxSizing': 'border-box',
-  'backgroundColor': 'var(--card-skeleton-color-from)',
-  'transition': 'opacity 0.2s ease-in',
-  '&:not([hidden])': {display: 'block'},
+  boxSizing: 'border-box',
+  backgroundColor: 'var(--card-skeleton-color-from)',
+  transition: 'opacity 0.2s ease-in',
 })
 
 export const visible = css({opacity: 1})

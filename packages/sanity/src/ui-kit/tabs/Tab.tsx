@@ -15,7 +15,7 @@ import {KitTabListContext} from 'sanity/_singletons'
 import {renderIcon} from '../controls/internal/renderIcon'
 import {text as textStyle} from '../menu/text.css'
 import {type MenuTone} from '../menu/types'
-import {baseValue, propsClassName, setRef} from '../menu/utils'
+import {baseValue, propsOf, setRef} from '../menu/utils'
 import {
   gapDefs,
   paddingDefs,
@@ -110,11 +110,10 @@ export function Tab(props: TabProps) {
     }
   }, [focused])
 
-  const paddingClassName = propsClassName(
-    {padding, paddingX, paddingY, paddingTop, paddingRight, paddingBottom, paddingLeft},
-    paddingDefs,
+  const contentProps = propsOf(
+    {padding, paddingX, paddingY, paddingTop, paddingRight, paddingBottom, paddingLeft, gap},
+    {...paddingDefs, ...gapDefs},
   )
-  const gapClassName = propsClassName({gap}, gapDefs)
   const shape = resolveProps({radius, className, style}, shapeDefs)
 
   const elementProps = {
@@ -140,7 +139,7 @@ export function Tab(props: TabProps) {
   }
 
   const content = (icon || label || iconRight) && (
-    <span className={clsx(tabContent, paddingClassName, gapClassName)}>
+    <span className={clsx(tabContent, contentProps.className)} style={contentProps.style}>
       {icon && (
         <span className={clsx(textStyle, tabIcon)} data-size={fontSize}>
           {renderIcon(icon)}
