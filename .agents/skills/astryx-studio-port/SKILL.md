@@ -40,6 +40,11 @@ StyleX, while the studio looks and behaves the same. Read `.agents/skills/astryx
 Astryx components ship prebuilt CSS. Studio-own styles are StyleX, compiled into `sanity/bundle.css`
 by the package build and injected at runtime in dev, Storybook and Vitest (`@repo/stylex`).
 
+Cascade layers, in this order: `reset, sui, astryx-base, astryx-theme` (`@repo/stylex/layers.css`).
+Studio StyleX is unlayered and beats them all. Astryx's own global reset (`reset.css`) is **not**
+loaded until `ui5` leaves in phase D: alongside `ui5`'s reset it re-lays out unported parts of the
+studio (root line height, block-level `svg`). Don't rely on it, and don't import it.
+
 ```tsx
 import {primitives, semantic, components} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
