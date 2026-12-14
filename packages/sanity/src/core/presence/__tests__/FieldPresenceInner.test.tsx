@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
@@ -40,16 +39,11 @@ function presence(
 
 const users = (count: number) => Array.from({length: count}, (_, i) => presence(`u${i + 1}`))
 
-function Wrapper({children}: {children: ReactNode}) {
-  // oxlint-disable-next-line no-deprecated -- studioTheme is what the studio renders with
-  return <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
-}
-
-const renderInner = (ui: ReactNode) => render(ui, {wrapper: Wrapper})
+const renderInner = (ui: ReactNode) => render(ui)
 
 const avatars = () => screen.queryAllByTestId('user-avatar')
 const avatarUserIds = () => avatars().map((el) => el.getAttribute('data-user-id'))
-const counter = () => document.querySelector('[data-ui="AvatarCounter"]')
+const counter = () => screen.queryByTestId('avatar-counter')
 
 describe('FieldPresenceInner', () => {
   it('renders nothing for empty presence', () => {

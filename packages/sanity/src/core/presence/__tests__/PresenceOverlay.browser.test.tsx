@@ -130,7 +130,7 @@ function intersects(rect: DOMRect, bounds: DOMRect) {
 /** All avatars currently visible within the pane, optionally only those of one user */
 function visibleAvatars(displayName?: string) {
   const bounds = pane().getBoundingClientRect()
-  const selector = displayName ? `[data-ui="Avatar"][title="${displayName}"]` : '[data-ui="Avatar"]'
+  const selector = displayName ? `.astryx-avatar[title="${displayName}"]` : '.astryx-avatar'
   return Array.from(document.querySelectorAll<HTMLElement>(selector)).filter((avatar) =>
     intersects(avatar.getBoundingClientRect(), bounds),
   )
@@ -138,10 +138,10 @@ function visibleAvatars(displayName?: string) {
 
 /** Avatars docked at the top or bottom edge of the pane */
 const dockAvatars = (dock: 'top' | 'bottom') =>
-  Array.from(document.querySelectorAll<HTMLElement>(`[data-dock="${dock}"] [data-ui="Avatar"]`))
+  Array.from(document.querySelectorAll<HTMLElement>(`[data-dock="${dock}"] .astryx-avatar`))
 
 const dockCounter = (dock: 'top' | 'bottom') =>
-  document.querySelector(`[data-dock="${dock}"] [data-ui="AvatarCounter"]`)
+  document.querySelector(`[data-dock="${dock}"] [data-testid="avatar-counter"]`)
 
 /** Avatars drawn over a field's own box (its header), i.e. not docked */
 function fieldAvatars(name: string) {
@@ -153,14 +153,14 @@ function fieldAvatars(name: string) {
 
 function fieldCounter(name: string) {
   const bounds = field(name).getBoundingClientRect()
-  return Array.from(document.querySelectorAll<HTMLElement>('[data-ui="AvatarCounter"]')).find(
+  return Array.from(document.querySelectorAll<HTMLElement>('[data-testid="avatar-counter"]')).find(
     (counter) =>
       !counter.closest('[data-dock]') && isWithin(counter.getBoundingClientRect(), bounds),
   )
 }
 
 /**
- * The arrow of an avatar. `@sanity/ui`'s Avatar starts out with `animateArrowFrom` and moves to
+ * The arrow of an avatar. The avatar starts out with `animateArrowFrom` and moves to
  * its real position one animation frame after mounting, so assertions on arrows must poll.
  */
 const arrowOf = (avatar: Element) => avatar.getAttribute('data-arrow-position')
