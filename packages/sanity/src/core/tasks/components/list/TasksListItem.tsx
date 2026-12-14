@@ -102,7 +102,7 @@ export function TasksListItem(props: TasksListItemProps) {
     <VStack gap={3} data-testid="tasks-list-item">
       <Flex alignItems="center" gap={1}>
         <Box>
-          <TasksStatus documentId={documentId} status={status} />
+          <TasksStatus documentId={documentId} status={status} title={title} />
         </Box>
 
         <Flex flexBasis="0%" flexGrow={1}>

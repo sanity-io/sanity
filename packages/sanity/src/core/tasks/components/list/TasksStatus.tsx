@@ -1,16 +1,27 @@
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
 
 import {Checkbox, Flex, Spinner} from '../../../../kit'
 import {useTaskOperations} from '../../hooks/useTaskOperations'
 
+const styles = stylex.create({
+  // The size of the checkbox, so the row doesn't shift while the status updates
+  spinnerBox: {
+    height: 17,
+    width: 17,
+  },
+})
+
 interface TasksStatusProps {
   documentId: string
   status?: string
+  /** Names the checkbox */
+  title?: string
 }
 
 export function TasksStatus(props: TasksStatusProps) {
   const operations = useTaskOperations()
-  const {documentId, status} = props
+  const {documentId, status, title} = props
 
   const [checkboxValue, setCheckboxValue] = useState(status === 'closed')
   const [isLoading, setIsLoading] = useState(false)
@@ -38,12 +49,16 @@ export function TasksStatus(props: TasksStatusProps) {
   return (
     <Flex>
       {isLoading ? (
-        // Matches the 17px checkbox so the row doesn't shift while the status updates
-        <div style={{height: '17px', width: '17px'}}>
-          <Spinner style={{fontSize: '20px', margin: '-1.5px'}} />
+        <div {...stylex.props(styles.spinnerBox)}>
+          <Spinner size={0} />
         </div>
       ) : (
-        <Checkbox onChange={handleCheckboxChange} checked={checkboxValue} disabled={isLoading} />
+        <Checkbox
+          aria-label={title}
+          onChange={handleCheckboxChange}
+          checked={checkboxValue}
+          disabled={isLoading}
+        />
       )}
     </Flex>
   )

@@ -129,7 +129,11 @@ export function FormCreate(props: ObjectInputProps) {
           )}
 
           <Flex alignItems="center" gap={2} justifyContent={'flex-end'} flexBasis="0%" flexGrow={1}>
-            <Switch onChange={handleCreateMore} checked={createMore} />
+            <Switch
+              aria-label={t('form.input.create-more.text')}
+              onChange={handleCreateMore}
+              checked={createMore}
+            />
             <Text size={1} muted as="div" trim={true}>
               {t('form.input.create-more.text')}
             </Text>
