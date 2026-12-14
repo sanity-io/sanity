@@ -63,6 +63,20 @@ describe('Dialog', () => {
     expect(screen.getAllByRole('dialog')).toHaveLength(2)
   })
 
+  test('keeps the content of a dialog below another reachable, around a live region it holds', async () => {
+    render(
+      <Dialog id="outer">
+        <button type="button">in the outer dialog</button>
+        <div aria-live="polite" />
+        <Dialog id="inner" />
+      </Dialog>,
+    )
+
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- lets the observer see what Base UI marks
+    await act(async () => {})
+    expect(screen.getByRole('button', {name: 'in the outer dialog'})).toBeTruthy()
+  })
+
   test('has a close button only when it can be closed, unless it is hidden', () => {
     const {rerender} = render(<Dialog header="Title" id="dialog" />)
     expect(screen.queryByRole('button', {name: 'Close dialog'})).toBeNull()
