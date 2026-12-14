@@ -4,6 +4,7 @@ import {userEvent} from '@testing-library/user-event'
 import {Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {V4ThemeBridge} from '../../transitional/V4ThemeBridge'
 import {RequestAccessScreen} from '../RequestAccessScreen'
 
 vi.mock('../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
@@ -40,7 +41,11 @@ const currentUser = {
 async function renderScreen() {
   // oxlint-disable-next-line testing-library/no-unnecessary-act -- see doc comment
   await act(async () => {
-    render(<RequestAccessScreen />)
+    render(
+      <V4ThemeBridge scheme="light">
+        <RequestAccessScreen />
+      </V4ThemeBridge>,
+    )
   })
 }
 

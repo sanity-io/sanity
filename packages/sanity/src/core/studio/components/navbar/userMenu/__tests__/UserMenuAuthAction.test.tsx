@@ -13,6 +13,7 @@ import {type WorkspaceOptions, type WorkspaceSummary} from '../../../../../confi
 import {_createLegacyAuthStore} from '../../../../../store/auth/legacy/createLegacyAuthStore'
 import {createMockAuthStore} from '../../../../../store/auth/mock/createMockAuthStore'
 import {type AuthStore} from '../../../../../store/auth/types'
+import {V4ThemeBridge} from '../../../../transitional/V4ThemeBridge'
 import {UnclaimedProjectProvider} from '../../../../unclaimedProject/UnclaimedProjectProvider'
 import {UserMenuAuthAction} from '../UserMenuAuthAction'
 
@@ -91,11 +92,13 @@ function setActiveWorkspace(projectId: string) {
 }
 
 const wrapper = ({children}: {children: ReactNode}) => (
-  <LayerProvider>
-    <WorkspacesContext.Provider value={workspaces}>
-      <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
-    </WorkspacesContext.Provider>
-  </LayerProvider>
+  <V4ThemeBridge scheme="light">
+    <LayerProvider>
+      <WorkspacesContext.Provider value={workspaces}>
+        <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
+      </WorkspacesContext.Provider>
+    </LayerProvider>
+  </V4ThemeBridge>
 )
 
 function renderAction(layout: 'drawer' | 'menu') {
@@ -254,7 +257,8 @@ describe('UserMenuAuthAction', () => {
 
     const {container} = render(<UserMenuAuthAction layout="drawer" />, {wrapper})
 
-    expect(container).toBeEmptyDOMElement()
+    // The bridge's v4 ToastProvider draws a list of its own
+    expect(container.querySelectorAll(':scope > :not([data-ui="ToastProvider"])')).toHaveLength(0)
   })
 
   describe('sign out', () => {
@@ -382,7 +386,10 @@ describe('UserMenuAuthAction', () => {
 
         const {container} = render(<UserMenuAuthAction layout="drawer" />, {wrapper})
 
-        expect(container).toBeEmptyDOMElement()
+        // The bridge's v4 ToastProvider draws a list of its own
+        expect(container.querySelectorAll(':scope > :not([data-ui="ToastProvider"])')).toHaveLength(
+          0,
+        )
       },
     )
   })

@@ -9,7 +9,7 @@ import {
 import {Badge, Box, Flex, Icon, type IconProps, Menu as UIMenu} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
-import {type CardTone} from '../tones/tones'
+import {type CardTone, type StateTone} from '../tones/tones'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 import {disabledItem, previewWrapper} from './MenuItem.css'
 
@@ -18,7 +18,7 @@ const FONT_SIZE = 1
 /** @internal */
 export type MenuItemProps<E extends ElementType = 'button'> = Omit<
   ComponentPropsWithoutRef<E>,
-  'children' | 'ref'
+  'as' | 'children' | 'ref'
 > & {
   /** The element or component to render. Defaults to a `button`. */
   as?: E
@@ -48,7 +48,7 @@ export type MenuItemProps<E extends ElementType = 'button'> = Omit<
   /**
    * Colours the row's text. `primary` has no `@sanity/ui` 5 tone, so it draws like the default.
    */
-  tone?: CardTone
+  tone?: StateTone
   tooltipProps?: TooltipProps | null
   /**
    * Optional subtitle prop for the menu item.

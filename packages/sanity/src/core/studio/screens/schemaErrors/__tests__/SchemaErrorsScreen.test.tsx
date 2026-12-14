@@ -5,6 +5,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {ToastProvider} from '../../../../../ui-components/toast/ToastProvider'
 import {type SchemaErrorContext} from '../../../../config/SchemaError'
+import {V4ThemeBridge} from '../../../transitional/V4ThemeBridge'
 import {SchemaErrorsScreen} from '../SchemaErrorsScreen'
 
 const SCHEMA = {
@@ -34,9 +35,11 @@ async function renderScreen(context?: SchemaErrorContext): Promise<void> {
   // oxlint-disable-next-line testing-library/no-unnecessary-act -- see doc comment
   await act(async () => {
     render(
-      <ToastProvider>
-        <SchemaErrorsScreen schema={SCHEMA} context={context} />
-      </ToastProvider>,
+      <V4ThemeBridge scheme="light">
+        <ToastProvider>
+          <SchemaErrorsScreen schema={SCHEMA} context={context} />
+        </ToastProvider>
+      </V4ThemeBridge>,
     )
   })
 }

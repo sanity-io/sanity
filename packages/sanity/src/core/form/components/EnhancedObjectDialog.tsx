@@ -77,11 +77,11 @@ interface PopoverProps extends SharedProps {
 /** @internal */
 export type EnhancedObjectDialogProps = PopoverProps | DialogProps
 
-function onDragEnter(event: DragEvent<HTMLDivElement>) {
+function onDragEnter(event: DragEvent<HTMLElement>) {
   return event.stopPropagation()
 }
 
-function onDrop(event: DragEvent<HTMLDivElement>) {
+function onDrop(event: DragEvent<HTMLElement>) {
   return event.stopPropagation()
 }
 

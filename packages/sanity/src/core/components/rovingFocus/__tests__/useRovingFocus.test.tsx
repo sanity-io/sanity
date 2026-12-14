@@ -5,6 +5,7 @@ import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {V4ThemeBridge} from '../../../studio/transitional/V4ThemeBridge'
 import {type RovingFocusProps} from '../types'
 import {useRovingFocus} from '../useRovingFocus'
 
@@ -24,12 +25,14 @@ function RenderTestComponent(props: TestProps) {
   })
 
   return (
-    <Card ref={setRootElement} id="rootElement">
-      <Button text="Test" disabled={withDisabledButtons} />
-      <Button text="Test" />
-      <Button text="Test" disabled={withDisabledButtons} />
-      <Button text="Test" />
-    </Card>
+    <V4ThemeBridge scheme="light">
+      <Card ref={setRootElement} id="rootElement">
+        <Button text="Test" disabled={withDisabledButtons} />
+        <Button text="Test" />
+        <Button text="Test" disabled={withDisabledButtons} />
+        <Button text="Test" />
+      </Card>
+    </V4ThemeBridge>
   )
 }
 

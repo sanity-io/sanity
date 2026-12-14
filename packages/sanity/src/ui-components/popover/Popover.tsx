@@ -46,6 +46,10 @@ export interface PopoverProps {
    * clip it, so it needs no portal.
    */
   portal?: boolean | string
+  /** No effect. The popover has no arrow. */
+  arrow?: boolean
+  /** No effect. */
+  size?: number
   /** No effect. CSS `position-try-fallbacks` flips the popover. */
   fallbackPlacements?: Placement[]
   /** No effect. The popover always fades in. */
@@ -101,12 +105,14 @@ export function Popover(
     width,
     // Props with no effect on the native popover, kept so existing call sites still type-check
     animate: _animate,
+    arrow: _arrow,
     fallbackPlacements: _fallbackPlacements,
     floatingBoundary: _floatingBoundary,
     portal: _portal,
     preventOverflow: _preventOverflow,
     referenceBoundary: _referenceBoundary,
     scheme: _scheme,
+    size: _size,
     zOffset: _zOffset,
     __unstable_margins: _margins,
     ...rest
@@ -136,8 +142,7 @@ export function Popover(
   const popoverRef = useMemo(
     () =>
       composeRefs<HTMLDivElement>((node) => {
-        // jsdom has no Popover API; there the element is simply displayed
-        if (node && typeof node.showPopover === 'function' && !node.matches(':popover-open')) {
+        if (node && !node.matches(':popover-open')) {
           node.showPopover()
         }
       }, ref),

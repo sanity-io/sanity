@@ -4,7 +4,7 @@ import {memo, type RefAttributes} from 'react'
 import {SelectAssetsDialog} from './SelectAssetsDialog'
 
 function DatasetAssetSourceComponent(
-  props: AssetSourceComponentProps & RefAttributes<HTMLDivElement>,
+  props: AssetSourceComponentProps & RefAttributes<HTMLDialogElement>,
 ) {
   const {ref, action = 'select'} = props
 

@@ -104,7 +104,7 @@ describe('VariantDialog', () => {
 
     await renderDialog({renderCancelButton: true})
 
-    await user.click(screen.getByLabelText('Close dialog'))
+    await user.click(screen.getByLabelText('Close'))
 
     expect(onCancel).toHaveBeenCalledTimes(1)
     expect(onSubmit).not.toHaveBeenCalled()

@@ -265,7 +265,6 @@ export function Editable(props: EditableProps) {
         arrow={false}
         constrainSize
         content={popoverContent}
-        disabled={!mentionsMenuOpen}
         fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
         open={mentionsMenuOpen}
         placement="bottom"

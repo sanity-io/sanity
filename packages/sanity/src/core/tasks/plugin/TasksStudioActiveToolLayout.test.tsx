@@ -10,6 +10,7 @@ import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
 import {type Tool} from '../../config/types'
+import {V4ThemeBridge} from '../../studio/transitional/V4ThemeBridge'
 import {type TasksMode} from '../context/enabled/types'
 import {type TasksNavigationContextValue} from '../context/navigation/types'
 import TasksStudioActiveToolLayout from './TasksStudioActiveToolLayout'
@@ -62,16 +63,18 @@ describe('TasksStudioActiveToolLayout', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the sidebar suspends on the mode promise
     await act(async () => {
       render(
-        <LayerProvider>
-          <TasksModePromiseContext value={pending}>
-            <TasksNavigationContext value={openSidebar}>
-              <TasksStudioActiveToolLayout
-                activeTool={tool}
-                renderDefault={() => <div data-testid="tool" />}
-              />
-            </TasksNavigationContext>
-          </TasksModePromiseContext>
-        </LayerProvider>,
+        <V4ThemeBridge scheme="light">
+          <LayerProvider>
+            <TasksModePromiseContext value={pending}>
+              <TasksNavigationContext value={openSidebar}>
+                <TasksStudioActiveToolLayout
+                  activeTool={tool}
+                  renderDefault={() => <div data-testid="tool" />}
+                />
+              </TasksNavigationContext>
+            </TasksModePromiseContext>
+          </LayerProvider>
+        </V4ThemeBridge>,
       )
     })
 
@@ -86,16 +89,18 @@ describe('TasksStudioActiveToolLayout', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the sidebar suspends on the mode promise
     await act(async () => {
       render(
-        <LayerProvider>
-          <TasksModePromiseContext value={pending}>
-            <TasksNavigationContext value={openSidebar}>
-              <TasksStudioActiveToolLayout
-                activeTool={tool}
-                renderDefault={() => <div data-testid="pane-layout" data-ui="PaneLayout" />}
-              />
-            </TasksNavigationContext>
-          </TasksModePromiseContext>
-        </LayerProvider>,
+        <V4ThemeBridge scheme="light">
+          <LayerProvider>
+            <TasksModePromiseContext value={pending}>
+              <TasksNavigationContext value={openSidebar}>
+                <TasksStudioActiveToolLayout
+                  activeTool={tool}
+                  renderDefault={() => <div data-testid="pane-layout" data-ui="PaneLayout" />}
+                />
+              </TasksNavigationContext>
+            </TasksModePromiseContext>
+          </LayerProvider>
+        </V4ThemeBridge>,
       )
     })
 

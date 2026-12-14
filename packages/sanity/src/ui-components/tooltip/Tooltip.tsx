@@ -30,7 +30,7 @@ import {tooltip} from './Tooltip.css'
 /** @internal */
 export type TooltipProps = {
   /** The element the tooltip describes. It must take event handler props. */
-  children?: ReactElement<Record<string, unknown>>
+  children?: ReactElement
   content?: ReactNode
   /** Keys shown as keycaps after a `string` `content`. */
   hotkeys?: string[]
@@ -148,15 +148,14 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
   const tooltipRef = useMemo(
     () =>
       composeRefs<HTMLDivElement>((node) => {
-        // jsdom has no Popover API; there the element is simply displayed
-        if (node && typeof node.showPopover === 'function' && !node.matches(':popover-open')) {
+        if (node && !node.matches(':popover-open')) {
           node.showPopover()
         }
       }, ref),
     [ref],
   )
 
-  if (!isValidElement(children)) return null
+  if (!isValidElement<Record<string, unknown>>(children)) return null
 
   const disengage = () => {
     setEngaged(null)

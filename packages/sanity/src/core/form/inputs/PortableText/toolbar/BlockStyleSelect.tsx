@@ -182,7 +182,7 @@ export const BlockStyleSelect = memo(function BlockStyleSelect(
 
   const menu = useMemo(
     () => (
-      <Menu disabled={_disabled}>
+      <Menu>
         {items.map((item) => {
           const itemDisabled = _disabled || !applicable.styles.has(item.style)
           return (

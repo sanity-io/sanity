@@ -9,6 +9,7 @@ import {StudioToolMountTimeMeasured} from '../__telemetry__/tools.telemetry'
 import {ToolLink} from '../components/navbar/tools/ToolLink'
 import {createRouter} from '../router/router'
 import {StudioLayoutComponent} from '../StudioLayoutComponent'
+import {V4ThemeBridge} from '../transitional/V4ThemeBridge'
 
 const workspace = vi.hoisted(() => ({
   tools: [] as Tool[],
@@ -135,10 +136,12 @@ function TestRouter({
   const handleNavigate = useCallback((opts: {path: string}) => setPath(opts.path), [])
 
   return (
-    <RouterProvider router={router} state={state} onNavigate={handleNavigate}>
-      <span data-testid="location">{path}</span>
-      {children}
-    </RouterProvider>
+    <V4ThemeBridge scheme="light">
+      <RouterProvider router={router} state={state} onNavigate={handleNavigate}>
+        <span data-testid="location">{path}</span>
+        {children}
+      </RouterProvider>
+    </V4ThemeBridge>
   )
 }
 

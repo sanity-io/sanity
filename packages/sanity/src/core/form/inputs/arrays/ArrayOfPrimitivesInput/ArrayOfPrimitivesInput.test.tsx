@@ -4,6 +4,7 @@ import {userEvent} from '@testing-library/user-event'
 import {type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {V4ThemeBridge} from '../../../../studio/transitional/V4ThemeBridge'
 import {type ArrayOfPrimitivesInputProps} from '../../../types/inputProps'
 import {useArrayValidation} from '../common/ArrayValidationContext'
 import {ArrayOfPrimitivesInput} from './ArrayOfPrimitivesInput'
@@ -81,7 +82,9 @@ function renderArrayOfPrimitivesInput(options: {
   } as unknown as ArrayOfPrimitivesInputProps
 
   return render(<ArrayOfPrimitivesInput {...props} />, {
-    wrapper: ({children}: {children: ReactNode}) => <>{children}</>,
+    wrapper: ({children}: {children: ReactNode}) => (
+      <V4ThemeBridge scheme="light">{children}</V4ThemeBridge>
+    ),
   })
 }
 

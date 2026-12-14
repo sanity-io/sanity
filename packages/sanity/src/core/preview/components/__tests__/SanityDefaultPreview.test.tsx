@@ -16,6 +16,7 @@ import {
 } from '../../../components/previews/types'
 import {useImageUrl} from '../../../form/inputs/files/ImageInput/useImageUrl'
 import {useClient} from '../../../hooks/useClient'
+import {V4ThemeBridge} from '../../../studio/transitional/V4ThemeBridge'
 import {_previewComponents} from '../_previewComponents'
 import {SanityDefaultPreview} from '../SanityDefaultPreview'
 
@@ -173,7 +174,11 @@ describe('SanityDefaultPreview - video media', () => {
     const VideoMediaPreview = capturedMedia as ComponentType<{
       dimensions: PreviewMediaDimensions
     }>
-    render(<VideoMediaPreview dimensions={dimensions} />)
+    render(
+      <V4ThemeBridge scheme="light">
+        <VideoMediaPreview dimensions={dimensions} />
+      </V4ThemeBridge>,
+    )
 
     await waitFor(() => {
       expect(screen.getByTestId('video-thumbnail-image')).toHaveAttribute(
