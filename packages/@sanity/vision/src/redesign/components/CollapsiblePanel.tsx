@@ -153,6 +153,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
         <Flex
           aria-labelledby={elementId(`${activeTab.id}-tab`)}
           className={cx(motion.body, styles.panelBody)}
+          flexDirection="column"
           flexGrow={1}
           id={elementId(`${activeTab.id}-panel`)}
           role="tabpanel"
