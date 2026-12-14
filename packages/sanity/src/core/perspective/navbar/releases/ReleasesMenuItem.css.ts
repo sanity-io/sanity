@@ -38,13 +38,12 @@ export const iconWrapperExcluded = css({
 /**
  * In the variants beta's menu, on the selected fill (the selected release, or the row under the
  * pointer or keyboard focus) the release icon takes the row's text colour, like the row's other
- * icons. The avatar sets its colour inline on the svg, so only `!important` beats it.
+ * icons.
  */
 export const iconWrapperVariantsLayout = css({
   '[data-ui="MenuItem"][data-selected] &': {
     '& svg': {
-      '--card-icon-color': 'var(--card-fg-color) !important',
-      '--icon-color': 'var(--card-fg-color) !important',
+      color: 'var(--card-fg-color)',
     },
   },
 })

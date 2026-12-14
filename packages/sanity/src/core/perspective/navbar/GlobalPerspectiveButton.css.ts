@@ -93,16 +93,16 @@ export const perspectiveButtonTrigger = css({
 
 /**
  * `fullWidth`: the trigger takes the width the clear control leaves. The label's box (the only
- * `Box` in the button's content row, between the icon and the caret) takes the rest of the row and
- * may shrink below its text, so a long label truncates with an ellipsis and the caret stays at the
- * far edge.
+ * child of the button's content row that holds a text block, between the icon and the caret) takes
+ * the rest of the row and may shrink below its text, so a long label truncates with an ellipsis
+ * and the caret stays at the far edge.
  */
 export const perspectiveButtonTriggerFullWidth = css({
   '&&': {
     flex: '1',
     minWidth: 0,
   },
-  '& [data-ui="Flex"] > [data-ui="Box"]': {
+  '& > span > span > span:has(> [data-ui="Text"])': {
     flex: '1',
     minWidth: 0,
   },

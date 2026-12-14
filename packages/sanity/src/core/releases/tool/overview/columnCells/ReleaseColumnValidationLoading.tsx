@@ -11,7 +11,7 @@ export function ReleaseColumnValidationLoading({releaseId}: {releaseId: string})
     <Spinner
       size={1}
       style={{
-        color: 'var(--sui-foreground-low)',
+        color: 'var(--card-muted-fg-color)',
       }}
     />
   ) : (

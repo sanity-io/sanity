@@ -1,11 +1,16 @@
 import {css} from '#styled-system/css'
 
-// Marker on ui5 `Icon` svgs. Block layout comes from ui5 (`sui-display-block`); negative margins trim
-// standalone glyphs to cap height. v4 `Button`/`Chip` wrap icons in trimmed `Text`, which expects
-// inline svgs — override ui5 block only in that subtree. A `MenuButton` trigger is the same v4
-// button renamed `data-ui="MenuButton"`, so it is matched too: without it the icon sat 1px low in
-// the document header's release pills.
+/**
+ * Colours the icon with the tone the avatar sets in `--release-avatar-icon-color`; the kit `Icon`
+ * does not read `--card-icon-color`. Doubled to beat the icon's own `color`. Negative margins
+ * trim standalone glyphs to cap height. A `Button` or `MenuButton` wraps its icon in a trimmed
+ * `Text`, which expects an inline svg: override the kit's block layout in that subtree. The
+ * document header's release pills are `MenuButton`s, so they are matched too.
+ */
 export const releaseAvatarIcon = css({
+  '&&': {
+    color: 'var(--release-avatar-icon-color)',
+  },
   '[data-ui="Button"] [data-ui="Text"] &, [data-ui="MenuButton"] [data-ui="Text"] &': {
     display: 'inline',
   },
