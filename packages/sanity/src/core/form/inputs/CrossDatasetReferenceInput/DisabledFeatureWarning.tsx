@@ -1,7 +1,6 @@
 import {ResetIcon} from '@sanity/icons/Reset'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type CrossDatasetReferenceValue} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {Text, Flex, VStack, Icon, Link, Box} from 'ui5'
 
@@ -40,7 +39,7 @@ export function DisabledFeatureWarning({value, onClearValue}: Props) {
   )
 
   return (
-    <Card
+    <Box
       tone="caution"
       padding={4}
       border
@@ -90,6 +89,6 @@ export function DisabledFeatureWarning({value, onClearValue}: Props) {
           width="fill"
         />
       )}
-    </Card>
+    </Box>
   )
 }

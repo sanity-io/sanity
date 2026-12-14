@@ -21,13 +21,16 @@
  * `useFormBuilder` mocked with a `focusPath` that matches the `path` passed in props so the
  * component can mount.
  */
-import {PortalProvider} from '@sanity/ui'
-import {type Autocomplete, type AutocompleteProps} from '@sanity/ui/autocomplete'
 import {render, waitFor} from '@testing-library/react'
 import {type ReactNode, type Ref, useLayoutEffect, useRef, useState} from 'react'
 import {describe, expect, test, vi, beforeEach} from 'vitest'
 
+import {
+  type Autocomplete,
+  type AutocompleteProps,
+} from '../../../../ui-components/autocomplete/Autocomplete'
 import {type PopoverProps as UIPopoverProps} from '../../../../ui-components/popover/Popover'
+import {PortalProvider} from '../../../../ui-components/portal/PortalProvider'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {ReferenceAutocomplete as CrossDatasetReferenceAutocomplete} from '../CrossDatasetReferenceInput/ReferenceAutocomplete'
 import {ReferenceAutocomplete as SameDatasetReferenceAutocomplete} from '../ReferenceInput/ReferenceAutocomplete'
@@ -35,7 +38,7 @@ import {ReferenceAutocomplete} from './ReferenceAutocomplete'
 
 type PopoverBoundaryCapture = Pick<UIPopoverProps, 'floatingBoundary' | 'referenceBoundary'>
 
-/** Last props passed from ReferenceAutocomplete to Popover (via styled wrapper). */
+/** Last props passed from ReferenceAutocomplete to Popover. */
 let lastPopoverProps: PopoverBoundaryCapture | null = null
 
 /** Element returned from the mocked `useBoundaryElement` hook (null = no provider). */
@@ -59,11 +62,11 @@ vi.mock('../../useFormBuilder', () => ({
   }),
 }))
 
-vi.mock('@sanity/ui/autocomplete', async (importOriginal) => {
+vi.mock('../../../../ui-components/autocomplete/Autocomplete', async (importOriginal) => {
   const mod = (await importOriginal()) as Record<string, unknown>
 
   /**
-   * Minimal Autocomplete that always invokes `renderPopover` so StyledPopover mounts (mirrors open search UI).
+   * Minimal Autocomplete that always invokes `renderPopover` so the popover mounts (mirrors open search UI).
    */
   function AutocompleteStub(props: AutocompleteProps & {ref?: Ref<HTMLInputElement>}) {
     const {ref, renderPopover} = props

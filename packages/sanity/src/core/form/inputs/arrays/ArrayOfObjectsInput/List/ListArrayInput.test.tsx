@@ -148,15 +148,13 @@ describe('ListArrayInput', () => {
       validation: errorValidation,
     })
 
-    const emptyCard = container.querySelector('[data-ui="Card"]')
-    expect(emptyCard).toHaveAttribute('data-tone', 'critical')
+    expect(container.querySelector('.sui-tone-critical')).not.toBeNull()
   })
 
   it('does not apply critical tone to empty state card when there are no errors', () => {
     const {container} = renderListArrayInput({memberCount: 0})
 
-    const emptyCard = container.querySelector('[data-ui="Card"]')
-    expect(emptyCard).not.toHaveAttribute('data-tone', 'critical')
+    expect(container.querySelector('.sui-tone-critical')).toBeNull()
   })
 
   describe('collapsing long arrays', () => {

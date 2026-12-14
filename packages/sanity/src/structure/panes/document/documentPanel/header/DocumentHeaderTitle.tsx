@@ -114,7 +114,6 @@ function TitleFieldButton(props: {focus: () => void; children: ReactNode}) {
 
   // Sized to the title, so a click beside it still collapses the pane.
   return (
-    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- a CSS length, not copy
     <Flex as="span" maxWidth="100%" width="fit-content" alignItems="center">
       <PressArea
         data-testid="document-pane-title-field"

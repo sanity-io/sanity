@@ -1,9 +1,8 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {type Reference, type ReferenceSchemaType} from '@sanity/types'
-import {Badge, Inline} from '@sanity/ui'
 import {type ComponentType, Fragment, type ReactNode} from 'react'
-import {Text, Box, Flex, VStack, Icon, type TextProps} from 'ui5'
+import {Badge, Box, Flex, Icon, Text, type TextProps, VStack} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {type PreviewLayoutKey} from '../../../components/previews/types'
@@ -71,7 +70,9 @@ export function PreviewReferenceValue(props: {
           })}
         </Box>
         <Box>
-          <Inline gap={4}>{showTypeLabel && <Badge>{refType.title}</Badge>}</Inline>
+          <Flex alignItems="center" flexWrap="wrap" gap={4}>
+            {showTypeLabel && <Badge text={refType.title} />}
+          </Flex>
         </Box>
       </Flex>
     )
@@ -83,7 +84,7 @@ export function PreviewReferenceValue(props: {
   const insufficientPermissions = availability.reason === 'PERMISSION_DENIED'
   if (insufficientPermissions || notFound) {
     return (
-      <Inline gap={2}>
+      <Flex alignItems="center" flexWrap="wrap" gap={2}>
         <Box padding={1}>
           <Flex alignItems="center">
             <Box flexBasis="0%" flexGrow={1} paddingY={2}>
@@ -123,7 +124,7 @@ export function PreviewReferenceValue(props: {
             </Tooltip>
           </Box>
         ) : null}
-      </Inline>
+      </Flex>
     )
   }
 

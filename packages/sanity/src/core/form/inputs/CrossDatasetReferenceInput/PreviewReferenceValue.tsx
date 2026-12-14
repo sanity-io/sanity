@@ -1,7 +1,7 @@
 import {type CrossDatasetReferenceSchemaType, type CrossDatasetReferenceValue} from '@sanity/types'
-import {TextSkeleton} from '@sanity/ui'
 import {Text, Flex, type TextProps} from 'ui5'
 
+import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {CrossDatasetReferencePreview} from './CrossDatasetReferencePreview'
@@ -28,8 +28,8 @@ export function PreviewReferenceValue(props: {
   if (referenceInfo.isLoading || referenceInfo.error || !referenceInfo.result) {
     return (
       <Flex gap={2} padding={1} flexDirection="column">
-        <TextSkeleton style={{maxWidth: 320}} radius={1} animated={!referenceInfo.error} />
-        <TextSkeleton style={{maxWidth: 200}} radius={1} size={1} animated={!referenceInfo.error} />
+        <TextSkeleton maxWidth="320px" radius={1} animated={!referenceInfo.error} />
+        <TextSkeleton maxWidth="200px" radius={1} size={1} animated={!referenceInfo.error} />
       </Flex>
     )
   }

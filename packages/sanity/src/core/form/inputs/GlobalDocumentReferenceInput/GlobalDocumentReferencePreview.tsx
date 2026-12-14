@@ -4,9 +4,8 @@ import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {createImageUrlBuilder} from '@sanity/image-url'
 import {type GlobalDocumentReferenceType, type PreviewValue} from '@sanity/types'
-import {Badge, Inline} from '@sanity/ui'
 import {isValidElement as reactIsValidElement, useMemo} from 'react'
-import {Text, Flex, Box, type TextProps, Icon} from 'ui5'
+import {Badge, Box, Flex, Icon, Text, type TextProps} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {DefaultPreview} from '../../../components/previews/general/DefaultPreview'
@@ -115,8 +114,8 @@ export function GlobalDocumentReferencePreview(props: {
       )}
 
       <Box paddingLeft={3}>
-        <Inline gap={4}>
-          {refType && showTypeLabel && <Badge>{refType.title || refType.type}</Badge>}
+        <Flex alignItems="center" flexWrap="wrap" gap={4}>
+          {refType && showTypeLabel && <Badge text={refType.title || refType.type} />}
 
           {(insufficientPermissions || notFound) && (
             <Box>
@@ -157,7 +156,7 @@ export function GlobalDocumentReferencePreview(props: {
               </Tooltip>
             </Box>
           )}
-        </Inline>
+        </Flex>
       </Box>
     </StyledPreviewFlex>
   )

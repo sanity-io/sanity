@@ -1,17 +1,29 @@
-/* oxlint-disable no-restricted-imports -- this vendored insert menu mirrors the app-frontend build and uses @sanity/ui primitives directly; the studio ui-components wrappers are not API-compatible (e.g. MenuItem with children) */
 import {SearchIcon} from '@sanity/icons/Search'
 import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {UlistIcon} from '@sanity/icons/Ulist'
 import {type InsertMenuOptions, type SchemaType} from '@sanity/types'
-import {Button, Tab, TabList, TextInput} from '@sanity/ui'
-import {Menu, MenuItem, type MenuItemProps} from '@sanity/ui/menu'
-import {Tooltip} from '@sanity/ui/tooltip'
 import startCase from 'lodash-es/startCase.js'
-import {useReducer, useState, type ChangeEvent, type CSSProperties} from 'react'
+import {useEffect, useReducer, useRef, useState, type ChangeEvent} from 'react'
 import {isValidElementType} from 'react-is'
-import {Text, Flex, Grid, Box, Icon, type IconProps} from 'ui5'
+import {Box, Flex, Grid, Icon, type IconProps, Text} from 'ui5'
 
+import {Button} from '../ui-components/button/Button'
+import {Menu} from '../ui-components/menu/Menu'
+import {MenuItem, type MenuItemProps} from '../ui-components/menuItem/MenuItem'
+import {SelectableCard} from '../ui-components/selectableCard/SelectableCard'
+import {Tab} from '../ui-components/tab/Tab'
+import {TabList} from '../ui-components/tabList/TabList'
+import {TextInput} from '../ui-components/textInput/TextInput'
 import {getSchemaTypeIcon} from './getSchemaTypeIcon'
+import {
+  headerWithOptions,
+  tileIcon,
+  tileImage,
+  tileOutline,
+  tilePlaceholder,
+  tilePreview,
+  tileTitle,
+} from './InsertMenu.css'
 
 type InsertMenuGroup = NonNullable<InsertMenuOptions['groups']>[number] & {selected: boolean}
 type InsertMenuViews = NonNullable<InsertMenuOptions['views']>
@@ -43,11 +55,6 @@ function fullInsertMenuReducer(state: InsertMenuState, event: InsertMenuEvent): 
 }
 
 const ALL_ITEMS_GROUP_NAME = 'all-items'
-
-const gridStyle: CSSProperties = {
-  gridTemplateColumns: 'repeat(auto-fill, minmax(118px, 1fr))',
-  alignItems: 'start',
-}
 
 /** @alpha */
 export type InsertMenuProps = InsertMenuOptions & {
@@ -86,6 +93,12 @@ export function InsertMenu(props: InsertMenuProps): React.JSX.Element {
       selected: index === 0,
     })),
   })
+  const searchRef = useRef<HTMLInputElement>(null)
+  // The popover shows after its content mounts, and a field in a hidden popover can't take focus,
+  // so `autoFocus` would have no effect.
+  useEffect(() => {
+    searchRef.current?.focus()
+  }, [])
   const filteredSchemaTypes = filterSchemaTypes(props.schemaTypes, state.query, state.groups)
   const selectedView = state.views.find((view) => view.selected)
   const showingFilterOrViews = showFilter || state.views.length > 1
@@ -96,12 +109,8 @@ export function InsertMenu(props: InsertMenuProps): React.JSX.Element {
     <Menu padding={0}>
       <Flex flexDirection="column" height="100%">
         <Box
-          {...(showingAnyOptions
-            ? {
-                style: {borderBottom: '1px solid var(--card-border-color)'},
-                paddingBottom: 1,
-              }
-            : {})}
+          className={showingAnyOptions ? headerWithOptions : undefined}
+          paddingBottom={showingAnyOptions ? 1 : undefined}
         >
           {/* filter and views button */}
           {showingFilterOrViews ? (
@@ -117,9 +126,8 @@ export function InsertMenu(props: InsertMenuProps): React.JSX.Element {
               {showFilter ? (
                 <Box flexBasis="0%" flexGrow={1}>
                   <TextInput
-                    autoFocus
+                    ref={searchRef}
                     border={false}
-                    fontSize={1}
                     icon={SearchIcon}
                     onChange={(event: ChangeEvent<HTMLInputElement>) => {
                       send({type: 'change query', query: event.target.value})
@@ -173,7 +181,14 @@ export function InsertMenu(props: InsertMenuProps): React.JSX.Element {
               </Text>
             </Box>
           ) : !selectedView ? null : selectedView.name === 'grid' ? (
-            <Grid gridAutoRows="auto" flexBasis="0%" flexGrow={1} gap={1} style={gridStyle}>
+            <Grid
+              alignItems="flex-start"
+              flexBasis="0%"
+              flexGrow={1}
+              gap={1}
+              gridAutoRows="auto"
+              gridTemplateColumns="repeat(auto-fill, minmax(118px, 1fr))"
+            >
               {filteredSchemaTypes.map((schemaType) => (
                 <GridMenuItem
                   key={schemaType.name}
@@ -230,23 +245,18 @@ function ViewToggle(props: ViewToggleProps) {
   const nextView = props.views[viewIndex + 1] ?? props.views[0]!
 
   return (
-    <Tooltip
-      content={
-        <Text size={1} as="div" trim={true}>
-          {props.labels[viewToggleTooltip[nextView.name]]}
-        </Text>
-      }
-      placement="top"
-      portal
-    >
-      <Button
-        mode="bleed"
-        icon={viewToggleIcon[nextView.name]}
-        onClick={() => {
-          props.onToggle(nextView.name)
-        }}
-      />
-    </Tooltip>
+    <Button
+      mode="bleed"
+      icon={viewToggleIcon[nextView.name]}
+      onClick={() => {
+        props.onToggle(nextView.name)
+      }}
+      tooltipProps={{
+        content: props.labels[viewToggleTooltip[nextView.name]],
+        placement: 'top',
+        portal: true,
+      }}
+    />
   )
 }
 
@@ -267,73 +277,43 @@ function GridMenuItem(props: GridMenuItemProps) {
   const hasPreviewImage = Boolean(props.previewImageUrl) && !failedToLoad
 
   return (
-    <MenuItem padding={0} radius={2} onClick={props.onClick} style={{overflow: 'hidden'}}>
+    <SelectableCard
+      as="button"
+      onClick={props.onClick}
+      overflow="hidden"
+      padding={0}
+      radius={2}
+      role="menuitem"
+      tabIndex={-1}
+      type="button"
+    >
       <Flex flexDirection="column" gap={1} padding={1}>
-        <Box
-          flexBasis="auto"
-          flexGrow={0}
-          flexShrink={0}
-          style={{
-            backgroundColor: 'var(--card-muted-bg-color)',
-            paddingBottom: '66.6%',
-            position: 'relative',
-          }}
-        >
+        <Box className={tilePreview} flexBasis="auto" flexGrow={0} flexShrink={0}>
           {isValidElementType(IconComponent) && !hasPreviewImage ? (
-            <Flex
-              alignItems="center"
-              justifyContent="center"
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                height: '100%',
-              }}
-            >
-              <Icon
-                size={1}
-                muted
-                icon={IconComponent as IconProps['icon']}
-                style={{color: 'var(--card-icon-color)'}}
-              />
+            <Flex alignItems="center" className={tilePlaceholder} justifyContent="center">
+              <Icon className={tileIcon} size={1} muted icon={IconComponent as IconProps['icon']} />
             </Flex>
           ) : null}
           {hasPreviewImage ? (
             <img
+              alt=""
+              className={tileImage}
               src={props.previewImageUrl}
-              style={{
-                objectFit: 'contain',
-                width: '100%',
-                height: '100%',
-                position: 'absolute',
-                inset: 0,
-              }}
               onError={() => {
                 setFailedToLoad(true)
               }}
             />
           ) : null}
 
-          <div
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              height: '100%',
-              boxShadow: 'inset 0 0 0 0.5px var(--card-fg-color)',
-              opacity: 0.1,
-            }}
-          />
+          <div className={tileOutline} />
         </Box>
         <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingX={2} paddingY={1}>
-          <Text size={1} weight="medium" as="div" trim={true} style={{color: 'inherit'}}>
+          <Text className={tileTitle} size={1} weight="medium" as="div" trim={true}>
             {props.schemaType.title ?? props.schemaType.name}
           </Text>
         </Box>
       </Flex>
-    </MenuItem>
+    </SelectableCard>
   )
 }
 

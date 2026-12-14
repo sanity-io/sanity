@@ -1,8 +1,8 @@
 import {type DragStartEvent} from '@dnd-kit/core'
-import {Card, type CardTone} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
+import {toneProps} from '../../../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {shallowEquals} from '../../../../../util/shallowEquals'
 import {useItemComponent} from '../../../../form-components-hooks/useItemComponent'
@@ -57,7 +57,7 @@ export function ListArrayInput<Item extends ObjectItem>(props: ArrayOfObjectsInp
     [ItemComponent],
   )
   const hasErrors = validation?.some((v) => v.level === 'error')
-  const errorTone: CardTone | undefined = hasErrors ? 'critical' : undefined
+  const errorTone = hasErrors ? 'critical' : undefined
 
   // Stores the index of the item being dragged
   const [activeDragItemIndex, setActiveDragItemIndex] = useState<number | null>(null)
@@ -110,12 +110,12 @@ export function ListArrayInput<Item extends ObjectItem>(props: ArrayOfObjectsInp
         >
           <VStack data-ui="ArrayInput__content" gap={2}>
             {members.length === 0 ? (
-              <Card padding={3} border radius={2} tone={errorTone}>
+              <Box padding={3} border radius={2} {...toneProps(errorTone ?? 'default')}>
                 <Text align="center" muted size={1} as="div" trim={true} tone={errorTone}>
                   {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
                   {schemaType.placeholder || <>{t('inputs.array.no-items-label')}</>}
                 </Text>
-              </Card>
+              </Box>
             ) : (
               <VirtualizedArrayList
                 key={mountKey}

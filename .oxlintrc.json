@@ -513,6 +513,8 @@
                 "showChangesBy",
                 "$area",
                 "maxHeight",
+                "maxWidth",
+                "minHeight",
                 "position"
               ]
             }

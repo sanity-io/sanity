@@ -1,7 +1,7 @@
-import {Card, type CardTone} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
+import {toneProps} from '../../../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useItemComponent} from '../../../../form-components-hooks/useItemComponent'
 import {ArrayOfObjectsItem} from '../../../../members/array/items/ArrayOfObjectsItem'
@@ -56,7 +56,7 @@ export function GridArrayInput<Item extends ObjectItem>(props: ArrayOfObjectsInp
   )
 
   const hasErrors = validation?.some((v) => v.level === 'error')
-  const errorTone: CardTone | undefined = hasErrors ? 'critical' : undefined
+  const errorTone = hasErrors ? 'critical' : undefined
 
   const sortable = schemaType.options?.sortable !== false
 
@@ -89,15 +89,15 @@ export function GridArrayInput<Item extends ObjectItem>(props: ArrayOfObjectsInp
         >
           <VStack data-ui="ArrayInput__content" gap={2}>
             {members?.length === 0 && (
-              <Card padding={3} border radius={2} tone={errorTone}>
+              <Box padding={3} border radius={2} {...toneProps(errorTone ?? 'default')}>
                 <Text align="center" muted size={1} as="div" trim={true} tone={errorTone}>
                   {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
                   {schemaType.placeholder || <>{t('inputs.array.no-items-label')}</>}
                 </Text>
-              </Card>
+              </Box>
             )}
             {members?.length > 0 && (
-              <Card border radius={1} tone={errorTone}>
+              <Box border radius={1} {...toneProps(errorTone ?? 'default')}>
                 <List
                   gridTemplateColumns={[
                     'repeat(2, minmax(0, 1fr))',
@@ -138,7 +138,7 @@ export function GridArrayInput<Item extends ObjectItem>(props: ArrayOfObjectsInp
                     </Item>
                   ))}
                 </List>
-              </Card>
+              </Box>
             )}
             {collapsible && (
               <ArrayItemsToggle

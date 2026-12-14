@@ -1,14 +1,14 @@
 import {ImageIcon} from '@sanity/icons/Image'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type FormNodeValidation} from '@sanity/types'
-import {Card, TextInput} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text, Box, VStack, Icon} from 'ui5'
+import {Box, Flex, Icon, Text, TextInput, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
 import {FieldPresenceInner} from '../../../../presence/FieldPresence'
 import {FormFieldValidationStatus} from '../../../components/formField/FormFieldValidationStatus'
@@ -58,34 +58,29 @@ const presence = <FieldPresenceInner presence={PRESENCE} maxAvatars={1} />
 
 function CellPreview({title, media}: {title: string; media?: ReactNode}) {
   return (
-    <Card flex={1} padding={3} tone="inherit">
+    <Box flexBasis="0%" flexGrow={1} flexShrink={1} padding={3}>
       <VStack gap={3}>
         {media}
         <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
           {title}
         </Text>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
 const MEDIA = (
-  <Card
-    padding={4}
-    radius={2}
-    tone="transparent"
-    style={{display: 'flex', justifyContent: 'center'}}
-  >
+  <Flex justifyContent="center" padding={4} radius={2} {...toneProps('transparent')}>
     <Icon muted size={4} icon={ImageIcon} style={{margin: '-0.5625rem'}} />
-  </Card>
+  </Flex>
 )
 
 /**
  * Chromatic sentinel for the array item chrome that the ui5 Flex migration
- * touches. `CellLayout` is a `Card` forwarded as `Flex` in column direction:
+ * touches. `CellLayout` is a `Flex` in column direction:
  * the preview grows and the footer (validation, menu) is pinned to the
  * bottom, so the cells get a minimum height and one cell a taller preview.
- * If the Card's display wins over the Flex's, the footers stop lining up.
+ * If the cell loses its column layout, the footers stop lining up.
  * `RowLayout` puts the drag handle, the input and the presence, validation
  * and menu cluster on one line. Items mount inside the real sortable `List`
  * so the drag handles resolve a dnd-kit context; menus stay closed.
@@ -93,13 +88,13 @@ const MEDIA = (
 export function ArrayItemLayoutsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 640}}>
+      <Box padding={4} maxWidth="640px" {...toneProps('default')}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
               grid cells (default, presence, error + selected)
             </Text>
-            <Card border padding={1} radius={1}>
+            <Box border padding={1} radius={1} {...toneProps('default')}>
               <List
                 gap={3}
                 gridTemplateColumns="repeat(3, minmax(0, 1fr))"
@@ -136,14 +131,14 @@ export function ArrayItemLayoutsStory() {
                   </CellLayout>
                 </Item>
               </List>
-            </Card>
+            </Box>
           </VStack>
 
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
               rows (default, presence + error + selected, read-only + footer)
             </Text>
-            <Card border padding={1} radius={1}>
+            <Box border padding={1} radius={1} {...toneProps('default')}>
               <List axis="y" gap={1} items={ROW_ITEMS} sortable>
                 <Item id="row-a" sortable>
                   <RowLayout dragHandle menu={<ItemMenu id="row-a" />} readOnly={false}>
@@ -180,10 +175,10 @@ export function ArrayItemLayoutsStory() {
                   </RowLayout>
                 </Item>
               </List>
-            </Card>
+            </Box>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

@@ -1,11 +1,12 @@
 import {type SchemaType} from '@sanity/types'
-import {useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
 import {useCallback, useMemo, useReducer, useRef} from 'react'
 
 import {
   InsertMenu as SanityInsertMenu,
   type InsertMenuProps as SanityInsertMenuProps,
 } from '../../../../../insert-menu/InsertMenu'
+import {useClickOutsideEvent} from '../../../../../ui-components/hooks/useClickOutsideEvent'
+import {useGlobalKeyDown} from '../../../../../ui-components/hooks/useGlobalKeyDown'
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
 import {usePortalBoundary} from '../../../../components/portalBoundary/usePortalBoundary'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -44,6 +45,8 @@ export function useInsertMenuPopover(props: {
     useCallback(
       (event: KeyboardEvent) => {
         if (event.key === 'Escape' && state.open) {
+          // A modal dialog around the menu would close on the same key press otherwise
+          event.preventDefault()
           send({type: 'close'})
           referenceElement?.focus()
         }

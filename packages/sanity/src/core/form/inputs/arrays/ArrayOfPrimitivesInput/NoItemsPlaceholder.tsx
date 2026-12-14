@@ -1,7 +1,7 @@
 import {type ArraySchemaType, type FormNodeValidation} from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
-import {Text} from 'ui5'
+import {Box, Text} from 'ui5'
 
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 
 /**
@@ -19,14 +19,14 @@ export function NoItemsPlaceholder({
   const {t} = useTranslation()
 
   const hasErrors = validation?.some((v) => v.level === 'error')
-  const tone: CardTone | undefined = hasErrors ? 'critical' : undefined
+  const tone = hasErrors ? 'critical' : undefined
 
   return (
-    <Card padding={3} border radius={2} tone={tone}>
+    <Box padding={3} border radius={2} {...toneProps(tone ?? 'default')}>
       <Text align="center" muted size={1} as="div" trim={true} tone={tone}>
         {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         {schemaType.placeholder || t('inputs.array.no-items-label')}
       </Text>
-    </Card>
+    </Box>
   )
 }

@@ -8,12 +8,12 @@ import {
   type Reference,
   type ReferenceSchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {DefaultPreview} from '../../../../components/previews/general/DefaultPreview'
 import {useSchema} from '../../../../hooks/useSchema'
 import {type RenderPreviewCallback} from '../../../types/renderCallback'
@@ -114,9 +114,9 @@ function Labelled({label, children}: {label: string; children: ReactNode}) {
 
 function Row({children}: {children: ReactNode}) {
   return (
-    <Card border padding={1} radius={2}>
+    <Box border padding={1} radius={2} {...toneProps('default')}>
       {children}
-    </Card>
+    </Box>
   )
 }
 
@@ -128,7 +128,7 @@ function ReferenceChrome() {
   const globalDocumentType = documentType.fields[2].type as GlobalDocumentReferenceSchemaType
 
   return (
-    <Card padding={4} style={{maxWidth: 480}}>
+    <Box padding={4} maxWidth="480px" {...toneProps('default')}>
       <VStack gap={5}>
         <Labelled label="reference value (not found, no permission, invalid type, created in place)">
           <Row>
@@ -233,7 +233,7 @@ function ReferenceChrome() {
           />
         </Labelled>
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
