@@ -159,6 +159,14 @@ lead adds it to the rule's `ignores.attributes` in `.oxlintrc.json`. That's the 
 - Revert environment churn: `pnpm install` drops `react-hook-form` from `minimumReleaseAgeExclude`
   in `pnpm-workspace.yaml` (restore it), and the build rewrites `inlinedDependencies`.
 
+## e2e specs
+
+Don't edit anything under `e2e/`. The one exception: chain `.filter({visible: true})` on a
+page-wide toast-text locator, never `.first()`. Fix a failing spec in product code, keeping the v4
+DOM contract (ids, test ids, roles, portal placement), or report it as a failure. If a spec depends
+on v4-only markup (`[data-ui=...]` and the like), report it to the arm lead, who raises it for
+`ui-eval-base`.
+
 ## Shared datasets
 
 The dev studio's `test` dataset (project `ppsg7ml5`) is shared with the other arms. Seed only what
