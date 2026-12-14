@@ -17,7 +17,7 @@ export const shared = stylex.create({
   focusRing: {
     outlineColor: semantic['--sanity-color-focus-ring'],
     outlineOffset: 1,
-    outlineStyle: {default: 'none', ':focus-visible': 'solid'},
+    outlineStyle: {'default': 'none', ':focus-visible': 'solid'},
     outlineWidth: 2,
   },
   text: {
@@ -62,7 +62,7 @@ export const shared = stylex.create({
     overflow: 'auto',
   },
   popupMotion: {
-    opacity: {default: 1, ':is([data-starting-style], [data-ending-style])': 0},
+    opacity: {'default': 1, ':is([data-starting-style], [data-ending-style])': 0},
     transitionDuration: primitives['--sanity-motion-duration-base'],
     transitionProperty: 'opacity',
     transitionTimingFunction: primitives['--sanity-motion-easing-default'],

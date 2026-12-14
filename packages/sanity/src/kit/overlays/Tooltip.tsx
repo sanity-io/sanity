@@ -50,8 +50,10 @@ const styles = stylex.create({
 export type Delay = number | {open: number; close: number}
 
 /** @public */
-export interface TooltipProps
-  extends Omit<HTMLProps<HTMLDivElement>, 'as' | 'children' | 'content' | 'ref'> {
+export interface TooltipProps extends Omit<
+  HTMLProps<HTMLDivElement>,
+  'as' | 'children' | 'content' | 'ref'
+> {
   /** @beta */
   animate?: boolean
   arrow?: boolean

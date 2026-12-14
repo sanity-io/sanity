@@ -1,0 +1,113 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {TabsTab} from '@ui-sdk/react/tabs'
+import {type ElementType, type HTMLProps, type ReactNode} from 'react'
+
+import {renderIcon, stateStyles} from '../interactive/helpers'
+import {fontSizeStyles, paddingStyles, type Responsive} from '../interactive/responsive'
+import {shared} from '../interactive/styles'
+import {
+  bleedDisabledStyle,
+  bleedItemStyle,
+  bleedSelectedStyle,
+  type SelectableTone,
+} from '../interactive/tone'
+import {sx} from '../sx'
+
+const styles = stylex.create({
+  tab: {
+    alignItems: 'center',
+    appearance: 'none',
+    borderColor: 'transparent',
+    borderRadius: primitives['--sanity-radius-3'],
+    borderStyle: 'solid',
+    borderWidth: primitives['--sanity-size-border-width'],
+    boxSizing: 'border-box',
+    cursor: 'default',
+    display: 'inline-flex',
+    fontFamily: primitives['--sanity-font-family-sans'],
+    fontWeight: primitives['--sanity-font-text-weight-medium'],
+    gap: primitives['--sanity-space-2'],
+    margin: 0,
+    textAlign: 'center',
+  },
+  disabled: {cursor: 'not-allowed'},
+  icon: {
+    alignItems: 'center',
+    color: 'var(--item-icon-color, currentcolor)',
+    display: 'flex',
+  },
+})
+
+/** @public */
+export type TabTone = Exclude<SelectableTone, 'suggest'>
+
+/** @public */
+export interface TabProps extends Omit<
+  HTMLProps<HTMLButtonElement>,
+  'as' | 'label' | 'type' | 'width' | 'ref'
+> {
+  'aria-controls': string
+  'focused'?: boolean
+  'fontSize'?: Responsive<number>
+  'icon'?: ElementType | ReactNode
+  'id': string
+  'label'?: ReactNode
+  'padding'?: Responsive<number>
+  'selected'?: boolean
+  'tone'?: TabTone
+}
+
+/**
+ * Same props as v4's `Tab`. `selected` is the caller's, so a press runs `onClick` and the caller
+ * moves `selected`. The UI SDK adds the tab role and `aria-selected`, and the roving tab stop.
+ */
+export function Tab(props: TabProps) {
+  const {
+    className,
+    disabled,
+    focused: _focused,
+    fontSize = 1,
+    icon,
+    id,
+    label,
+    onClick,
+    padding = 3,
+    selected,
+    style,
+    tone = 'default',
+    ...rest
+  } = props
+
+  const tabStyles = stateStyles<{disabled: boolean}>(
+    (state) => [
+      styles.tab,
+      shared.text,
+      shared.focusRing,
+      bleedItemStyle(tone),
+      selected && bleedSelectedStyle(tone),
+      state.disabled && [styles.disabled, bleedDisabledStyle(tone)],
+      paddingStyles(padding),
+      fontSizeStyles(fontSize),
+    ],
+    className,
+    style,
+  )
+
+  return (
+    <TabsTab
+      {...rest}
+      {...tabStyles}
+      aria-disabled={disabled || undefined}
+      data-ui="Tab"
+      disabled={disabled}
+      id={id}
+      // A disabled UI SDK tab stays focusable, so it is still a button that can be clicked.
+      onClick={disabled ? undefined : onClick}
+      value={id}
+    >
+      {icon ? <span {...sx(styles.icon)}>{renderIcon(icon)}</span> : null}
+      {label}
+    </TabsTab>
+  )
+}

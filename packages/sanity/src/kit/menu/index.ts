@@ -1,1 +1,5 @@
-export {sx as menuSx} from '../sx'
+export {Menu, type MenuProps} from './Menu'
+export {MenuButton, type MenuButtonProps} from './MenuButton'
+export {MenuDivider, type MenuDividerProps} from './MenuDivider'
+export {MenuGroup, type MenuGroupProps} from './MenuGroup'
+export {MenuItem, type MenuItemProps} from './MenuItem'

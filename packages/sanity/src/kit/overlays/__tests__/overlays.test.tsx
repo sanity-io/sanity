@@ -1,4 +1,4 @@
-import {act, render, screen, waitFor} from '@testing-library/react'
+import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
 import {describe, expect, it, vi} from 'vitest'
@@ -122,7 +122,9 @@ describe('Tooltip', () => {
     )
     await userEvent.hover(screen.getByRole('button', {name: 'One'}))
     await userEvent.hover(screen.getByRole('button', {name: 'Two'}))
-    expect(screen.getByText('Disabled tip').closest('[data-slot="tooltip-content"]')).toHaveAttribute('hidden')
+    expect(
+      screen.getByText('Disabled tip').closest('[data-slot="tooltip-content"]'),
+    ).toHaveAttribute('hidden')
     expect(document.querySelectorAll('[data-slot="tooltip-content"]:not([hidden])')).toHaveLength(0)
   })
 })
@@ -165,7 +167,9 @@ describe('Dialog', () => {
         Body
       </Dialog>,
     )
-    expect(screen.queryByRole('button', {hidden: true, name: 'Close dialog'})).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', {hidden: true, name: 'Close dialog'}),
+    ).not.toBeInTheDocument()
   })
 
   it('passes the content ref the scrolling body', () => {
@@ -185,7 +189,15 @@ describe('ToastProvider', () => {
     return (
       <button
         type="button"
-        onClick={() => push({closable: true, description: 'Details', id: props.id, status: 'success', title: props.title})}
+        onClick={() =>
+          push({
+            closable: true,
+            description: 'Details',
+            id: props.id,
+            status: 'success',
+            title: props.title,
+          })
+        }
       >
         Push {props.title}
       </button>
@@ -285,16 +297,14 @@ describe('Portal', () => {
       return <span>{element === target ? 'provided' : 'default'}</span>
     }
 
-    await act(async () => {
-      render(
-        <PortalProvider element={target}>
-          <Where />
-          <Portal>
-            <p>Portaled</p>
-          </Portal>
-        </PortalProvider>,
-      )
-    })
+    render(
+      <PortalProvider element={target}>
+        <Where />
+        <Portal>
+          <p>Portaled</p>
+        </Portal>
+      </PortalProvider>,
+    )
 
     expect(screen.getByText('provided')).toBeInTheDocument()
     expect(target).toContainElement(screen.getByText('Portaled'))

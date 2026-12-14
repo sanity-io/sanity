@@ -133,12 +133,14 @@ describe('TextInput', () => {
 
   it('clears with the clear button and calls onClear', async () => {
     const onClear = vi.fn()
-    render(<TextInput
+    render(
+      <TextInput
         aria-label="Search"
         clearButton={{'aria-label': 'Clear'}}
         defaultValue="query"
         onClear={onClear}
-      />)
+      />,
+    )
 
     await userEvent.click(screen.getByRole('button', {name: 'Clear'}))
 

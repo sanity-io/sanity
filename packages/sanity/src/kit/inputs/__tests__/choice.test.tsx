@@ -32,7 +32,11 @@ describe('Select', () => {
     function Controlled() {
       const [value, setValue] = useState('b')
       return (
-        <Select aria-label="Letter" value={value} onChange={(event) => setValue(event.currentTarget.value)}>
+        <Select
+          aria-label="Letter"
+          value={value}
+          onChange={(event) => setValue(event.currentTarget.value)}
+        >
           <option value="a">Alpha</option>
           <option value="b">Beta</option>
         </Select>
@@ -62,7 +66,9 @@ describe('Select', () => {
     await userEvent.click(screen.getByRole('combobox', {name: 'Pick'}))
     const groups = screen.getAllByRole('group', {hidden: true})
     expect(groups).toHaveLength(2)
-    expect(within(groups[0]!).getByRole('option', {hidden: true, name: 'Apple'})).toBeInTheDocument()
+    expect(
+      within(groups[0]!).getByRole('option', {hidden: true, name: 'Apple'}),
+    ).toBeInTheDocument()
   })
 
   it('does not open while disabled', async () => {
@@ -95,7 +101,9 @@ describe('Autocomplete', () => {
     await userEvent.type(screen.getByRole('combobox', {name: 'Search'}), 'ga')
 
     expect(onQueryChange).toHaveBeenLastCalledWith('ga')
-    expect(screen.getAllByRole('option', {hidden: true}).map((option) => option.textContent)).toEqual(['gamma'])
+    expect(
+      screen.getAllByRole('option', {hidden: true}).map((option) => option.textContent),
+    ).toEqual(['gamma'])
   })
 
   it('selects an option with onChange and onSelect, and shows it with renderValue', async () => {
@@ -155,7 +163,9 @@ describe('Autocomplete', () => {
         id="search"
         openOnFocus
         options={options}
-        renderOption={(option) => <span data-testid={`option-${option.value}`}>{option.value}</span>}
+        renderOption={(option) => (
+          <span data-testid={`option-${option.value}`}>{option.value}</span>
+        )}
       />,
     )
     await userEvent.click(screen.getByRole('combobox', {name: 'Search'}))

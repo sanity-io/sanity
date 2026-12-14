@@ -83,22 +83,15 @@ const SURFACES: Record<CardTone, SurfaceColors> = {
 }
 
 const surface = stylex.create({
-  tone: (
-    bg: string,
-    fg: string,
-    mutedFg: string,
-    border: string,
-    icon: string,
-    link: string,
-  ) => ({
+  tone: (bg: string, fg: string, mutedFg: string, border: string, icon: string, link: string) => ({
     '--card-bg-color': bg,
     '--card-border-color': border,
     '--card-fg-color': fg,
     '--card-icon-color': icon,
     '--card-link-color': link,
     '--card-muted-fg-color': mutedFg,
-    backgroundColor: bg,
-    color: fg,
+    'backgroundColor': bg,
+    'color': fg,
   }),
 })
 
@@ -143,13 +136,18 @@ const bleedStyles = stylex.create({
     disabledFg: string,
   ) => ({
     '--item-icon-color': enabledIcon,
-    backgroundColor: {default: enabledBg, ':hover': hoveredBg, ':active': pressedBg},
-    color: {default: enabledFg, ':hover': hoveredFg, ':active': pressedFg, ':disabled': disabledFg},
+    'backgroundColor': {'default': enabledBg, ':hover': hoveredBg, ':active': pressedBg},
+    'color': {
+      'default': enabledFg,
+      ':hover': hoveredFg,
+      ':active': pressedFg,
+      ':disabled': disabledFg,
+    },
   }),
   selected: (bg: string, fg: string, icon: string) => ({
     '--item-icon-color': icon,
-    backgroundColor: bg,
-    color: fg,
+    'backgroundColor': bg,
+    'color': fg,
   }),
   highlighted: (bg: string, fg: string) => ({
     backgroundColor: bg,
@@ -157,8 +155,8 @@ const bleedStyles = stylex.create({
   }),
   disabled: (fg: string, icon: string) => ({
     '--item-icon-color': icon,
-    backgroundColor: 'transparent',
-    color: fg,
+    'backgroundColor': 'transparent',
+    'color': fg,
   }),
 })
 

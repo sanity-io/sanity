@@ -9,12 +9,7 @@ import {
 import {type HTMLProps, type ReactNode, type Ref} from 'react'
 
 import {parsePlacement, type Placement} from '../interactive/placement'
-import {
-  paddingStyles,
-  type Radius,
-  radiusStyles,
-  type Responsive,
-} from '../interactive/responsive'
+import {paddingStyles, type Radius, radiusStyles, type Responsive} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {type CardTone, surfaceToneStyle} from '../interactive/tone'
 import {type StyleXArg} from '../interactive/types'
@@ -64,8 +59,10 @@ const shadowStyles = stylex.create({
 export type PopoverWidth = number | 'auto'
 
 /** @public */
-export interface PopoverProps
-  extends Omit<HTMLProps<HTMLDivElement>, 'as' | 'children' | 'content' | 'width' | 'ref'> {
+export interface PopoverProps extends Omit<
+  HTMLProps<HTMLDivElement>,
+  'as' | 'children' | 'content' | 'width' | 'ref'
+> {
   /** @beta */
   __unstable_margins?: [number, number, number, number]
   animate?: boolean

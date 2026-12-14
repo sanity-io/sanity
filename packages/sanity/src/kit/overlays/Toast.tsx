@@ -1,5 +1,5 @@
-import {CloseIcon} from '@sanity/icons/Close'
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import {CloseIcon} from '@sanity/icons/Close'
 import * as stylex from '@stylexjs/stylex'
 import {
   createToaster,

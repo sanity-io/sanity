@@ -30,11 +30,11 @@ const styles = stylex.create({
   },
   hover: {
     backgroundColor: {
-      default: null,
+      'default': null,
       ':hover': semantic['--sanity-color-selectable-default-hovered-bg'],
     },
     borderColor: {
-      default: null,
+      'default': null,
       ':hover': semantic['--sanity-color-selectable-default-hovered-border'],
     },
   },
@@ -59,8 +59,10 @@ const styles = stylex.create({
 })
 
 /** @public */
-export interface CheckboxProps
-  extends Omit<ComponentPropsWithRef<'button'>, 'as' | 'type' | 'onChange' | 'value'> {
+export interface CheckboxProps extends Omit<
+  ComponentPropsWithRef<'button'>,
+  'as' | 'type' | 'onChange' | 'value'
+> {
   checked?: boolean
   defaultChecked?: boolean
   indeterminate?: boolean
@@ -90,7 +92,13 @@ function CheckIcon() {
 function IndeterminateIcon() {
   return (
     <svg aria-hidden="true" height="100%" viewBox="0 0 17 17" width="100%">
-      <path d="M4.5 8.5H12.5" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
+      <path
+        d="M4.5 8.5H12.5"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.5"
+      />
     </svg>
   )
 }

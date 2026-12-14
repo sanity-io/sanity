@@ -188,7 +188,11 @@ export function fontSizeStyles(value: Responsive<number> | undefined): StyleXArg
   const list = toArray(value)
   const at = [fontSize.at0, fontSize.at1, fontSize.at2, fontSize.at3, fontSize.at4, fontSize.at5]
   return list.map((step, index) => {
-    const args = [clamp(FONT_SIZES, step), clamp(LINE_HEIGHTS, step), clamp(LETTER_SPACINGS, step)] as const
+    const args = [
+      clamp(FONT_SIZES, step),
+      clamp(LINE_HEIGHTS, step),
+      clamp(LETTER_SPACINGS, step),
+    ] as const
     return index === 0 ? fontSize.base(...args) : at[index - 1]!(...args)
   })
 }

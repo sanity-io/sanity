@@ -27,7 +27,7 @@ const styles = stylex.create({
   },
   hover: {
     borderColor: {
-      default: null,
+      'default': null,
       ':hover': semantic['--sanity-color-selectable-default-hovered-border'],
     },
   },
@@ -63,8 +63,10 @@ const styles = stylex.create({
 })
 
 /** @public */
-export interface SwitchProps
-  extends Omit<ComponentPropsWithRef<'button'>, 'as' | 'type' | 'onChange' | 'value'> {
+export interface SwitchProps extends Omit<
+  ComponentPropsWithRef<'button'>,
+  'as' | 'type' | 'onChange' | 'value'
+> {
   checked?: boolean
   defaultChecked?: boolean
   indeterminate?: boolean
@@ -80,8 +82,15 @@ export interface SwitchProps
  * `ChangeEvent`-shaped object whose `currentTarget` has the new `checked`, `name` and `value`.
  */
 export function Switch(props: SwitchProps) {
-  const {checked, className, defaultChecked, indeterminate: _indeterminate, onChange, style, ...rest} =
-    props
+  const {
+    checked,
+    className,
+    defaultChecked,
+    indeterminate: _indeterminate,
+    onChange,
+    style,
+    ...rest
+  } = props
 
   const handleCheckedChange: NonNullable<ComponentProps<typeof UiSwitch>['onCheckedChange']> = (
     nextChecked,

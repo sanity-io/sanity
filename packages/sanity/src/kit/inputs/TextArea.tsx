@@ -14,29 +14,29 @@ import {sx} from '../sx'
 
 const styles = stylex.create({
   root: {
-    appearance: 'none',
-    backgroundColor: {
-      default: semantic['--sanity-color-input-default-enabled-bg'],
+    'appearance': 'none',
+    'backgroundColor': {
+      'default': semantic['--sanity-color-input-default-enabled-bg'],
       ':hover': semantic['--sanity-color-input-default-hovered-bg'],
     },
-    borderColor: {
-      default: semantic['--sanity-color-input-default-enabled-border'],
+    'borderColor': {
+      'default': semantic['--sanity-color-input-default-enabled-border'],
       ':hover': semantic['--sanity-color-input-default-hovered-border'],
     },
-    borderStyle: 'solid',
-    borderWidth: primitives['--sanity-size-border-width'],
-    boxSizing: 'border-box',
-    color: semantic['--sanity-color-input-default-enabled-fg'],
-    display: 'block',
-    fontFamily: primitives['--sanity-font-family-sans'],
-    fontWeight: primitives['--sanity-font-text-weight-regular'],
-    margin: 0,
-    outlineColor: semantic['--sanity-color-focus-ring'],
-    outlineOffset: 1,
-    outlineStyle: {default: 'none', ':focus-visible': 'solid'},
-    outlineWidth: 2,
-    resize: 'vertical',
-    width: '100%',
+    'borderStyle': 'solid',
+    'borderWidth': primitives['--sanity-size-border-width'],
+    'boxSizing': 'border-box',
+    'color': semantic['--sanity-color-input-default-enabled-fg'],
+    'display': 'block',
+    'fontFamily': primitives['--sanity-font-family-sans'],
+    'fontWeight': primitives['--sanity-font-text-weight-regular'],
+    'margin': 0,
+    'outlineColor': semantic['--sanity-color-focus-ring'],
+    'outlineOffset': 1,
+    'outlineStyle': {'default': 'none', ':focus-visible': 'solid'},
+    'outlineWidth': 2,
+    'resize': 'vertical',
+    'width': '100%',
     '::placeholder': {
       color: semantic['--sanity-color-input-default-enabled-placeholder'],
     },
@@ -75,8 +75,10 @@ const WEIGHT_STYLES = {
 } as const
 
 /** @public */
-export interface TextAreaProps
-  extends Omit<ComponentPropsWithRef<'textarea'>, 'as' | 'children' | 'value' | 'defaultValue' | 'onSubmit'> {
+export interface TextAreaProps extends Omit<
+  ComponentPropsWithRef<'textarea'>,
+  'as' | 'children' | 'value' | 'defaultValue' | 'onSubmit'
+> {
   /** @beta */
   __unstable_disableFocusRing?: boolean
   border?: boolean

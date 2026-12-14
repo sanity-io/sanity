@@ -1,0 +1,40 @@
+import {Menu as UiMenu, MenuTrigger} from '@ui-sdk/react/menu'
+import {type ReactNode, type Ref, useMemo} from 'react'
+
+import {MenuHostContext, type MenuHostValue, type MenuPopoverOptions} from './context'
+
+/** @public */
+export interface MenuButtonProps {
+  /** @beta The UI SDK returns focus to the trigger on close. */
+  __unstable_disableRestoreFocusOnClose?: boolean
+  /** The element that opens the menu. It is the menu's trigger, so it gets its ARIA attributes. */
+  button: React.JSX.Element
+  id: string
+  /** The `Menu` to show. */
+  menu?: React.JSX.Element
+  onClose?: () => void
+  onOpen?: () => void
+  popover?: MenuPopoverOptions
+  ref?: Ref<HTMLButtonElement | null>
+}
+
+/**
+ * Same props as v4's `MenuButton`: `button` opens `menu`. The UI SDK handles the keyboard, focus
+ * and dismissal, so the button's own `onClick` and `onKeyDown` only run alongside it.
+ */
+export function MenuButton(props: MenuButtonProps): ReactNode {
+  const {button, id, menu, onClose, onOpen, popover, ref} = props
+  const host = useMemo<MenuHostValue>(() => ({popover}), [popover])
+
+  return (
+    <UiMenu
+      onOpenChange={(open) => {
+        if (open) onOpen?.()
+        else onClose?.()
+      }}
+    >
+      <MenuTrigger data-menu-id={id} ref={ref} render={button} />
+      <MenuHostContext value={host}>{menu}</MenuHostContext>
+    </UiMenu>
+  )
+}

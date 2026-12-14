@@ -41,9 +41,9 @@ export function mergeRefs<T>(...refs: Array<Ref<T> | undefined>): RefCallback<T>
   }
 }
 
-type Resolvable<S, V> = V | ((state: S) => V | undefined) | undefined
+type Resolvable<V> = V | ((state: never) => V | undefined) | undefined
 
-function resolve<S, V>(value: Resolvable<S, V>, state: S): V | undefined {
+function resolve<S, V>(value: Resolvable<V>, state: S): V | undefined {
   return typeof value === 'function' ? (value as (state: S) => V | undefined)(state) : value
 }
 
@@ -54,8 +54,8 @@ function resolve<S, V>(value: Resolvable<S, V>, state: S): V | undefined {
  */
 export function stateStyles<S>(
   compute: (state: S) => StyleXArg | readonly StyleXArg[],
-  className?: Resolvable<S, string>,
-  style?: Resolvable<S, CSSProperties>,
+  className?: Resolvable<string>,
+  style?: Resolvable<CSSProperties>,
 ): {className: (state: S) => string | undefined; style: (state: S) => CSSProperties | undefined} {
   return {
     className: (state) => sx(compute(state), resolve(className, state)).className,

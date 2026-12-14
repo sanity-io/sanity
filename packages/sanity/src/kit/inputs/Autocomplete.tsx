@@ -1,5 +1,5 @@
-import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import * as stylex from '@stylexjs/stylex'
 import {
   Autocomplete as UiAutocomplete,
@@ -49,7 +49,7 @@ const styles = stylex.create({
     alignItems: 'center',
     appearance: 'none',
     backgroundColor: {
-      default: 'transparent',
+      'default': 'transparent',
       ':hover': semantic['--sanity-color-ghost-default-hovered-bg'],
     },
     borderRadius: primitives['--sanity-radius-2'],
@@ -171,7 +171,9 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   const shownValue = value ? renderValue(value, selectedOption) : ''
   const text = query ?? shownValue
   const filtered =
-    query === null || query === '' ? options : options.filter((option) => filterOption(query, option))
+    query === null || query === ''
+      ? options
+      : options.filter((option) => filterOption(query, option))
   const invalid = Boolean(customValidity)
 
   const updateQuery = (next: string | null) => {
@@ -179,10 +181,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     onQueryChange?.(next)
   }
 
-  const handleValueChange = (
-    nextText: string,
-    details: {reason: string},
-  ) => {
+  const handleValueChange = (nextText: string, details: {reason: string}) => {
     if (details.reason === 'item-press') {
       const option =
         options.find((candidate) => candidate.value === highlighted.current) ??

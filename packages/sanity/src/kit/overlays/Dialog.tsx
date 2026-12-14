@@ -1,5 +1,5 @@
-import {CloseIcon} from '@sanity/icons/Close'
 import {components, primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import {CloseIcon} from '@sanity/icons/Close'
 import * as stylex from '@stylexjs/stylex'
 import {
   Dialog as UiDialog,
@@ -18,12 +18,7 @@ import {
   useMemo,
 } from 'react'
 
-import {
-  paddingStyles,
-  type Radius,
-  radiusStyles,
-  type Responsive,
-} from '../interactive/responsive'
+import {paddingStyles, type Radius, radiusStyles, type Responsive} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {sx} from '../sx'
 import {Layer} from './Layer'
@@ -56,7 +51,7 @@ const styles = stylex.create({
   width: (width: string) => ({width}),
   autoWidth: {width: 'auto'},
   motion: {
-    opacity: {default: 1, ':is([data-starting-style], [data-ending-style])': 0},
+    opacity: {'default': 1, ':is([data-starting-style], [data-ending-style])': 0},
     transitionDuration: primitives['--sanity-motion-duration-base'],
     transitionProperty: 'opacity',
   },
@@ -90,7 +85,7 @@ const styles = stylex.create({
     alignItems: 'center',
     appearance: 'none',
     backgroundColor: {
-      default: 'transparent',
+      'default': 'transparent',
       ':hover': semantic['--sanity-color-ghost-default-hovered-bg'],
     },
     borderRadius: primitives['--sanity-radius-2'],
@@ -144,8 +139,10 @@ const shadowStyles = stylex.create({
 export type DialogPosition = 'absolute' | 'fixed'
 
 /** @public */
-export interface DialogProps
-  extends Omit<HTMLProps<HTMLDivElement>, 'as' | 'id' | 'width' | 'ref' | 'content' | 'height'> {
+export interface DialogProps extends Omit<
+  HTMLProps<HTMLDivElement>,
+  'as' | 'id' | 'width' | 'ref' | 'content' | 'height'
+> {
   /** @beta */
   __unstable_autoFocus?: boolean
   /** @beta */

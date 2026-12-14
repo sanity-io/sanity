@@ -1,6 +1,6 @@
-import {SelectIcon} from '@sanity/icons/Select'
-import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import {SelectIcon} from '@sanity/icons/Select'
 import * as stylex from '@stylexjs/stylex'
 import {
   Select as UiSelect,
@@ -40,11 +40,11 @@ const styles = stylex.create({
     alignItems: 'center',
     appearance: 'none',
     backgroundColor: {
-      default: semantic['--sanity-color-input-default-enabled-bg'],
+      'default': semantic['--sanity-color-input-default-enabled-bg'],
       ':hover': semantic['--sanity-color-input-default-hovered-bg'],
     },
     borderColor: {
-      default: semantic['--sanity-color-input-default-enabled-border'],
+      'default': semantic['--sanity-color-input-default-enabled-border'],
       ':hover': semantic['--sanity-color-input-default-hovered-border'],
     },
     borderStyle: 'solid',
@@ -132,11 +132,10 @@ const styles = stylex.create({
 })
 
 /** @public */
-export interface SelectProps
-  extends Omit<
-    ComponentPropsWithRef<'button'>,
-    'as' | 'onChange' | 'value' | 'defaultValue' | 'type' | 'children'
-  > {
+export interface SelectProps extends Omit<
+  ComponentPropsWithRef<'button'>,
+  'as' | 'onChange' | 'value' | 'defaultValue' | 'type' | 'children'
+> {
   children?: ReactNode
   customValidity?: string
   defaultValue?: string
@@ -192,7 +191,12 @@ function parseOptions(children: ReactNode, entries: SelectEntry[] = []): SelectE
       const items = parseOptions(group.props.children).filter(
         (entry): entry is SelectOption => !('type' in entry),
       )
-      entries.push({disabled: group.props.disabled, items, label: group.props.label ?? '', type: 'group'})
+      entries.push({
+        disabled: group.props.disabled,
+        items,
+        label: group.props.label ?? '',
+        type: 'group',
+      })
     }
   }
   return entries
@@ -291,13 +295,20 @@ export function Select(props: SelectProps) {
       required={required}
       value={value}
     >
-      <SelectTrigger {...triggerProps} {...triggerStyles} aria-invalid={invalid || undefined} data-ui="Select">
+      <SelectTrigger
+        {...triggerProps}
+        {...triggerStyles}
+        aria-invalid={invalid || undefined}
+        data-ui="Select"
+      >
         <SelectValue {...sx(styles.value)} />
         <span {...sx(styles.chevron)}>
           <SelectIcon />
         </span>
       </SelectTrigger>
-      <SelectContent {...sx([shared.popupSurface, shared.surfaceVars, shared.popupMotion, styles.content])}>
+      <SelectContent
+        {...sx([shared.popupSurface, shared.surfaceVars, shared.popupMotion, styles.content])}
+      >
         {entries.map((entry, index) =>
           'type' in entry ? (
             <SelectGroup key={`${entry.label}-${index}`}>

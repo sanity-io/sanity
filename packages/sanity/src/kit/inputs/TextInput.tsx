@@ -1,12 +1,9 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {Input, InputClear, InputGroup} from '@ui-sdk/react/input'
-import {
-  type ComponentPropsWithRef,
-  type ElementType,
-  type HTMLProps,
-  type ReactNode,
-} from 'react'
+import {type ComponentPropsWithRef, type ElementType, type HTMLProps, type ReactNode} from 'react'
 
+import {fieldStyles} from '../interactive/fieldStyles'
+import {renderIcon} from '../interactive/helpers'
 import {
   fontSizeStyles,
   gapStyles,
@@ -15,8 +12,6 @@ import {
   radiusStyles,
   type Responsive,
 } from '../interactive/responsive'
-import {fieldStyles} from '../interactive/fieldStyles'
-import {renderIcon} from '../interactive/helpers'
 import {sx} from '../sx'
 
 /** @public */
@@ -41,11 +36,10 @@ export type TextInputType =
   | 'color'
 
 /** @public */
-export interface TextInputProps
-  extends Omit<
-    HTMLProps<HTMLInputElement>,
-    'as' | 'prefix' | 'type' | 'ref' | 'size' | 'width' | 'value' | 'defaultValue'
-  > {
+export interface TextInputProps extends Omit<
+  HTMLProps<HTMLInputElement>,
+  'as' | 'prefix' | 'type' | 'ref' | 'size' | 'width' | 'value' | 'defaultValue'
+> {
   /** @beta */
   __unstable_disableFocusRing?: boolean
   border?: boolean
@@ -110,20 +104,18 @@ export function TextInput(props: TextInputProps) {
   const hasClear = Boolean(clearButton) && !disabled && !readOnly
   const clearProps = typeof clearButton === 'object' ? clearButton : undefined
 
-  const fieldProps = sx(
-    [
-      styles.field,
-      !border && styles.fieldBorderless,
-      readOnly && styles.fieldReadOnly,
-      disabled && styles.fieldDisabled,
-      invalid && styles.fieldInvalid,
-      __unstable_disableFocusRing && styles.fieldNoFocusRing,
-      paddingStyles(padding),
-      radiusStyles(radius),
-      fontSizeStyles(fontSize),
-      gapStyles(gap),
-    ],
-  )
+  const fieldProps = sx([
+    styles.field,
+    !border && styles.fieldBorderless,
+    readOnly && styles.fieldReadOnly,
+    disabled && styles.fieldDisabled,
+    invalid && styles.fieldInvalid,
+    __unstable_disableFocusRing && styles.fieldNoFocusRing,
+    paddingStyles(padding),
+    radiusStyles(radius),
+    fontSizeStyles(fontSize),
+    gapStyles(gap),
+  ])
 
   return (
     <div {...sx(styles.root, className, style)} data-ui="TextInput">

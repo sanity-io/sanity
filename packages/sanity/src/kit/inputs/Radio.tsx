@@ -6,36 +6,36 @@ import {sx} from '../sx'
 
 const styles = stylex.create({
   root: {
-    appearance: 'none',
-    backgroundColor: {
-      default: semantic['--sanity-color-selectable-default-enabled-bg'],
+    'appearance': 'none',
+    'backgroundColor': {
+      'default': semantic['--sanity-color-selectable-default-enabled-bg'],
       ':hover:not(:disabled)': semantic['--sanity-color-selectable-default-hovered-bg'],
       ':checked': semantic['--sanity-color-selectable-default-selected-bg'],
       ':disabled': semantic['--sanity-color-selectable-default-disabled-bg'],
     },
-    borderColor: {
-      default: semantic['--sanity-color-selectable-default-enabled-border'],
+    'borderColor': {
+      'default': semantic['--sanity-color-selectable-default-enabled-border'],
       ':checked': semantic['--sanity-color-selectable-default-selected-border'],
       ':disabled': semantic['--sanity-color-selectable-default-disabled-border'],
     },
-    borderRadius: '50%',
-    borderStyle: 'solid',
-    borderWidth: primitives['--sanity-size-border-width'],
-    boxSizing: 'border-box',
-    cursor: 'default',
-    display: 'inline-grid',
-    flexShrink: 0,
-    height: primitives['--sanity-size-radio'],
-    margin: 0,
-    outlineColor: semantic['--sanity-color-focus-ring'],
-    outlineOffset: 1,
-    outlineStyle: {default: 'none', ':focus-visible': 'solid'},
-    outlineWidth: 2,
-    placeContent: 'center',
-    width: primitives['--sanity-size-radio'],
+    'borderRadius': '50%',
+    'borderStyle': 'solid',
+    'borderWidth': primitives['--sanity-size-border-width'],
+    'boxSizing': 'border-box',
+    'cursor': 'default',
+    'display': 'inline-grid',
+    'flexShrink': 0,
+    'height': primitives['--sanity-size-radio'],
+    'margin': 0,
+    'outlineColor': semantic['--sanity-color-focus-ring'],
+    'outlineOffset': 1,
+    'outlineStyle': {'default': 'none', ':focus-visible': 'solid'},
+    'outlineWidth': 2,
+    'placeContent': 'center',
+    'width': primitives['--sanity-size-radio'],
     '::after': {
       backgroundColor: {
-        default: 'transparent',
+        'default': 'transparent',
         ':checked': semantic['--sanity-color-selectable-default-selected-fg'],
       },
       borderRadius: '50%',
@@ -51,8 +51,7 @@ const styles = stylex.create({
 })
 
 /** @public */
-export interface RadioProps
-  extends Omit<HTMLProps<HTMLInputElement>, 'as' | 'type'> {
+export interface RadioProps extends Omit<HTMLProps<HTMLInputElement>, 'as' | 'type'> {
   customValidity?: string
 }
 
