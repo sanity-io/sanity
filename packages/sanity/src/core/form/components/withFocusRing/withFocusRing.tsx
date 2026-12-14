@@ -36,7 +36,7 @@ const styles = stylex.create({
   radius: (borderRadius: string) => ({borderRadius}),
 })
 
-interface FocusRingProps {
+export interface FocusRingProps {
   $border?: boolean
   $radius?: number
   className?: string
