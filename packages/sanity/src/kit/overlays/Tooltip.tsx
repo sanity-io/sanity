@@ -173,6 +173,7 @@ export function Tooltip(props: TooltipProps) {
       />
       {isDisabled ? null : (
         <TooltipContent
+          data-ui="Tooltip"
           {...rest}
           {...sx(
             [

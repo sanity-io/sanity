@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
+import {Card, Text, VStack} from '../../../kit'
 import {NumberPreview} from '../types/number/preview/NumberPreview'
 import {SlugPreview} from '../types/slug/preview/SlugPreview'
 import {StringPreview} from '../types/string/preview/StringPreview'

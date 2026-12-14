@@ -1,9 +1,18 @@
-import {type AvatarSize, AvatarStack, Skeleton} from '@sanity/ui'
-import {getTheme_v2, type ThemeColorAvatarColorKey} from '@sanity/ui/theme'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
+import {
+  type AvatarSize,
+  AvatarStack,
+  Box,
+  Flex,
+  Icon,
+  Skeleton,
+  Text,
+  VStack,
+} from '../../../../kit'
+import {avatarHue} from '../../../../kit/primitives/tones.styles'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
@@ -44,25 +53,31 @@ function UserAvatarStack({maxLength, userIds, size, withTooltip = true}: UserAva
   )
 }
 
-const IconBox = styled(Flex)<{$color: ThemeColorAvatarColorKey}>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const color = props.$color
-
-  return css`
-    background-color: ${theme.color.avatar[color].bg};
-    box-shadow: 0 0 0 1px var(--card-bg-color);
-
-    position: absolute;
-    width: ${theme.avatar.sizes[0].size}px;
-    height: ${theme.avatar.sizes[0].size}px;
-    right: -3px;
-    bottom: -3px;
-    border-radius: 50%;
-
-    & svg {
-      --sui-icon-color: ${theme.color.avatar[color].fg};
-    }
-  `
+const styles = stylex.create({
+  iconBox: {
+    boxShadow: '0 0 0 1px var(--card-bg-color)',
+    position: 'absolute',
+    width: primitives['--sanity-size-avatar-0'],
+    height: primitives['--sanity-size-avatar-0'],
+    right: -3,
+    bottom: -3,
+    borderRadius: '50%',
+  },
+  inheritColor: {
+    color: 'inherit',
+  },
+  avatarSkeleton: {
+    borderRadius: '50%',
+    width: primitives['--sanity-size-avatar-1'],
+    height: primitives['--sanity-size-avatar-1'],
+  },
+  nameSkeleton: {
+    width: '6ch',
+    height: primitives['--sanity-font-text-0-line-height'],
+  },
+  avatarWrapper: {
+    position: 'relative',
+  },
 })
 
 const RELATIVE_TIME_OPTIONS: RelativeTimeOptions = {
@@ -70,33 +85,22 @@ const RELATIVE_TIME_OPTIONS: RelativeTimeOptions = {
   useTemporalPhrase: true,
 }
 
-const AvatarSkeleton = styled(Skeleton)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    border-radius: 50%;
-    width: ${theme.avatar.sizes[1].size}px;
-    height: ${theme.avatar.sizes[1].size}px;
-  `
-})
-
-const NameSkeleton = styled(Skeleton)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    width: 6ch;
-    height: ${theme.font.text.sizes[0].lineHeight}px;
-  `
-})
-
 const UserLine = ({userId}: {userId: string}) => {
   const [user, loading] = useUser(userId)
 
   return (
     <Flex key={userId} alignItems="center" gap={2} padding={1}>
-      <Box>{loading || !user ? <AvatarSkeleton animated /> : <UserAvatar user={user} />}</Box>
+      <Box>
+        {loading || !user ? (
+          <Skeleton animated xstyle={styles.avatarSkeleton} />
+        ) : (
+          <UserAvatar user={user} />
+        )}
+      </Box>
       <Box>
         {loading || !user?.displayName ? (
           <Text size={1} as="div" trim={true}>
-            <NameSkeleton animated />
+            <Skeleton animated xstyle={styles.nameSkeleton} />
           </Text>
         ) : (
           <Text muted size={1} as="div" trim={true}>
@@ -188,15 +192,15 @@ export function Event({event, showChangesBy = 'tooltip'}: TimelineItemProps) {
   return (
     <>
       <Flex alignItems="center" gap={3}>
-        <div style={{position: 'relative'}}>
+        <div {...stylex.props(styles.avatarWrapper)}>
           <UserAvatarStack maxLength={3} userIds={userIds.filter(Boolean)} size={2} />
-          <IconBox
+          <Flex
             alignItems="center"
             justifyContent="center"
-            $color={TIMELINE_ITEM_EVENT_TONE[type]}
+            xstyle={[avatarHue[TIMELINE_ITEM_EVENT_TONE[type]], styles.iconBox]}
           >
-            {IconComponent && <Icon icon={IconComponent} size={0} />}
-          </IconBox>
+            {IconComponent && <Icon icon={IconComponent} size={0} xstyle={styles.inheritColor} />}
+          </Flex>
         </div>
         <VStack gap={2}>
           <Text size={1} weight="medium" as="div" trim={true}>

@@ -1,8 +1,7 @@
-import {Card, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Card, TextInput, Text, VStack} from '../../../kit'
 import {ElementWithChangeBar} from '../ElementWithChangeBar'
 
 /**

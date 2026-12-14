@@ -6,8 +6,8 @@ import {
   parse,
 } from '@sanity/util/legacyDateFormat'
 import * as stylex from '@stylexjs/stylex'
-import {Box} from 'ui5'
 
+import {Box} from '../../../../../kit'
 import {type FieldPreviewComponent} from '../../../preview/types'
 
 const styles = stylex.create({

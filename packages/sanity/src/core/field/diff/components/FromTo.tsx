@@ -1,7 +1,9 @@
-import {rem, useTheme} from '@sanity/ui'
-import {type HTMLProps, type ReactNode, useMemo, type RefAttributes} from 'react'
-import {Grid, type GridProps, Flex, type FlexProps} from 'ui5'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type HTMLProps, type ReactNode, type RefAttributes} from 'react'
 
+import {Flex, type FlexProps, Grid, type GridProps} from '../../../../kit'
+import {fromToMarker} from './FromTo.stylex'
 import {FromToArrow} from './FromToArrow'
 
 /** @internal */
@@ -12,8 +14,19 @@ export type FromToProps = {
   to?: ReactNode
 } & Omit<HTMLProps<HTMLDivElement>, 'children' | 'as' | 'height' | 'wrap'>
 
-const INLINE_COLUMN_STYLES = {flexShrink: 0}
-const BLOCK_COLUMN_STYLES = {alignItems: 'stretch'}
+const styles = stylex.create({
+  inlineLayout: {
+    maxWidth: '100%',
+    display: 'inline-flex',
+  },
+  gridLayout: {
+    gridTemplateColumns: `minmax(0, 1fr) ${primitives['--sanity-space-5']} minmax(0, 1fr)`,
+  },
+  inlineColumn: {flexShrink: 0},
+  blockColumn: {alignItems: 'stretch'},
+})
+
+const FROM_TO_MARKER = stylex.props(fromToMarker).className
 
 const FLEX_ALIGN: Record<string, 'flex-start' | 'center' | 'flex-end'> = {
   top: 'flex-start',
@@ -24,27 +37,15 @@ const FLEX_ALIGN: Record<string, 'flex-start' | 'center' | 'flex-end'> = {
 
 /** @internal */
 export function FromTo(props: FromToProps & RefAttributes<HTMLDivElement>) {
-  const {ref, align = 'top', layout = 'inline', from, to, style, ...restProps} = props
-  const theme = useTheme()
+  const {ref, align = 'top', layout = 'inline', from, to, className, ...restProps} = props
 
-  const layoutStyles = useMemo(
-    () => ({
-      ...style,
-      ...(layout === 'inline'
-        ? {maxWidth: '100%', display: 'inline-flex'}
-        : // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-          {gridTemplateColumns: `minmax(0, 1fr) ${rem(theme.sanity.space[5])} minmax(0, 1fr)`}),
-    }),
-    [layout, style, theme],
-  )
-
-  const columnStyles = layout === 'inline' ? INLINE_COLUMN_STYLES : BLOCK_COLUMN_STYLES
+  const columnStyles = layout === 'inline' ? styles.inlineColumn : styles.blockColumn
 
   const children = (
     <>
       {from && (
         <>
-          <Flex alignItems={FLEX_ALIGN[align]} style={columnStyles}>
+          <Flex alignItems={FLEX_ALIGN[align]} xstyle={columnStyles}>
             {from}
           </Flex>
           <Flex alignItems="center" justifyContent="center" padding={2}>
@@ -52,24 +53,38 @@ export function FromTo(props: FromToProps & RefAttributes<HTMLDivElement>) {
           </Flex>
         </>
       )}
-      <Flex alignItems={FLEX_ALIGN[align]} style={columnStyles}>
+      <Flex alignItems={FLEX_ALIGN[align]} xstyle={columnStyles}>
         {to}
       </Flex>
     </>
   )
 
+  const layoutClassName = [FROM_TO_MARKER, className].filter(Boolean).join(' ')
+
   if (layout === 'inline') {
     return (
-      <Flex {...(restProps as FlexProps)} ref={ref} style={layoutStyles} data-from-to-layout>
+      <Flex
+        {...(restProps as FlexProps)}
+        className={layoutClassName}
+        ref={ref}
+        xstyle={styles.inlineLayout}
+        data-from-to-layout
+      >
         {children}
       </Flex>
     )
   }
 
   // Cast: HTMLProps is not assignable to GridProps because Grid marks legacy
-  // `columns`/`rows` as `never` under @sanity/ui v4.
+  // `columns`/`rows` as `never`.
   return (
-    <Grid {...(restProps as GridProps)} ref={ref} style={layoutStyles} data-from-to-layout>
+    <Grid
+      {...(restProps as GridProps)}
+      className={layoutClassName}
+      ref={ref}
+      xstyle={styles.gridLayout}
+      data-from-to-layout
+    >
       {children}
     </Grid>
   )

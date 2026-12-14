@@ -6,13 +6,21 @@ import {
   type PortableTextChild,
   type PortableTextObject,
 } from '@sanity/types'
-import {Card, useClickOutsideEvent} from '@sanity/ui'
 import {FOCUS_TERMINATOR, toString} from '@sanity/util/paths'
-import {type MouseEvent, useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {
+  type ComponentProps,
+  type MouseEvent,
+  useCallback,
+  use,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Card, Flex, Icon, Text, useClickOutsideEvent} from '../../../../../../kit'
 import {Popover} from '../../../../../../ui-components/popover/Popover'
 import {useChangeIndicatorsReportedValues} from '../../../../../changeIndicators/tracker'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
@@ -31,22 +39,27 @@ interface InlineObjectProps {
   schemaType?: ObjectSchemaType
 }
 
-const InlineObjectWrapper = styled(Card)`
-  &:not([hidden]) {
-    display: inline;
-    cursor: pointer;
-    white-space: nowrap;
-    align-items: center;
+const styles = stylex.create({
+  inlineObjectWrapper: {
+    display: 'inline',
+    cursor: 'pointer',
+    whiteSpace: 'nowrap',
+    alignItems: 'center',
+    textDecorationLine: {
+      'default': null,
+      ':is([data-removed])': 'line-through',
+    },
+  },
+  inlineBox: {
+    display: 'inline-flex',
+  },
+})
 
-    &[data-removed] {
-      text-decoration: line-through;
-    }
+function InlineObjectWrapper(props: Omit<ComponentProps<typeof Card>, 'as'>) {
+  const {xstyle, ...rest} = props
 
-    ${InlineBox} {
-      display: inline-flex;
-    }
-  }
-`
+  return <Card {...rest} xstyle={[styles.inlineObjectWrapper, xstyle]} />
+}
 
 export function InlineObject({diff, object, schemaType, ...restProps}: InlineObjectProps) {
   const {t} = useTranslation()
@@ -163,7 +176,7 @@ function InlineObjectWithDiff({
             annotations={annotations}
             description={t('changes.portable-text.inline-object', {context: diff.action})}
           >
-            <InlineBox>
+            <InlineBox xstyle={styles.inlineBox}>
               <Preview schemaType={schemaType} value={object} layout="inline" />
               <Flex alignItems="center" paddingX={1}>
                 <Icon icon={ChevronDownIcon} size={0} style={{color: 'inherit'}} />

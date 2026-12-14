@@ -1,31 +1,47 @@
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
-export const InlineBox = styled(Box)`
-  &:not([hidden]) {
-    display: inline;
-    align-items: center;
+import {Box, type BoxProps} from '../../../../../../kit'
 
-    &[data-changed] {
-      cursor: pointer;
-    }
-  }
-`
+const styles = stylex.create({
+  inlineBox: {
+    display: 'inline',
+    alignItems: 'center',
+    cursor: {
+      'default': null,
+      ':is([data-changed])': 'pointer',
+    },
+  },
+  previewContainer: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    // The text and icons of the inline box inside
+    opacity: {
+      'default': null,
+      ':is(*) [data-ui="Text"]': 0.5,
+      ':is(*) [data-ui="Icon"]': 0.5,
+    },
+  },
+  popoverContainer: {
+    minWidth: 160,
+    maxHeight: '40vh',
+    overflowY: 'auto',
+  },
+})
 
-export const PreviewContainer = styled(Box)`
-  &:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
+export function InlineBox(props: BoxProps) {
+  const {xstyle, ...rest} = props
 
-    ${InlineBox} [data-ui='Text'],
-    ${InlineBox} [data-ui="Icon"] {
-      opacity: 0.5;
-    }
-  }
-`
+  return <Box {...rest} xstyle={[styles.inlineBox, xstyle]} />
+}
 
-export const PopoverContainer = styled(Box)`
-  min-width: 160px;
-  max-height: 40vh;
-  overflow-y: auto;
-`
+export function PreviewContainer(props: BoxProps) {
+  const {xstyle, ...rest} = props
+
+  return <Box {...rest} xstyle={[styles.previewContainer, xstyle]} />
+}
+
+export function PopoverContainer(props: BoxProps) {
+  const {xstyle, ...rest} = props
+
+  return <Box {...rest} xstyle={[styles.popoverContainer, xstyle]} />
+}

@@ -1,6 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,7 +7,9 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../../kit'
 import {useSchema} from '../../../../hooks/useSchema'
+import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {type AnnotationDetails, type ObjectDiff} from '../../../types'
 import {buildObjectChangeList} from '../../changes/buildChangeList'
 import {isFieldChange} from '../../helpers'
@@ -53,16 +54,23 @@ function DiffInspectWrapperHarness() {
   )
 }
 
+// `TestWrapper` mounts no locale provider, and the diff tooltips (mounted while closed) read the
+// current locale for their relative times.
 describe('DiffInspectWrapper', () => {
   it('swaps the diff for the raw inspector on Meta+I while hovered', async () => {
     void render(
       <TestWrapper schemaTypes={SCHEMA_TYPES}>
-        <DiffInspectWrapperHarness />
+        <LocaleProvider>
+          <DiffInspectWrapperHarness />
+        </LocaleProvider>
       </TestWrapper>,
     )
 
     const wrapper = page.getByTestId('diff-inspect-wrapper')
-    await expect.element(wrapper.getByText('New title')).toBeVisible()
+    // The tooltips of the changed segments are mounted while closed, between the words, so the
+    // segments are looked up one by one
+    await expect.element(wrapper.getByText('New', {exact: true})).toBeVisible()
+    await expect.element(wrapper.getByText('title', {exact: true})).toBeVisible()
     expect(wrapper.getByText('Meta', {exact: true}).elements()).toHaveLength(0)
 
     // The shortcut only applies to the change under the pointer.

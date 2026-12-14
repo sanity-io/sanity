@@ -1,7 +1,6 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {Card, Text, Box, Flex, Icon} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type FieldValueError} from '../../validation'
 

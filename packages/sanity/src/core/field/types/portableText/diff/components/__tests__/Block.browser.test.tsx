@@ -1,16 +1,16 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type Path, type PortableTextTextBlock} from '@sanity/types'
-import {Card, Text} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../../../kit'
 import {type ConnectorContextValue} from '../../../../../../changeIndicators/ConnectorContext'
+import {LocaleProvider} from '../../../../../../i18n/components/LocaleProvider'
 import {type AnnotationDetails, type ObjectDiff} from '../../../../../types'
 import {type PortableTextDiff} from '../../types'
 import {Block} from '../Block'
@@ -102,11 +102,15 @@ function BlockHarness() {
   )
 }
 
+// `TestWrapper` mounts no locale provider, and the diff tooltips (mounted while closed) read the
+// current locale for their relative times.
 describe('Block', () => {
   it('wraps a block per style and reports focus for everything but removed blocks', async () => {
     void render(
       <TestWrapper schemaTypes={[]}>
-        <BlockHarness />
+        <LocaleProvider>
+          <BlockHarness />
+        </LocaleProvider>
       </TestWrapper>,
     )
 
