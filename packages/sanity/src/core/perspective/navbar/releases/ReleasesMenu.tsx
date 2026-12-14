@@ -25,9 +25,6 @@ import {ReleasesList} from './ReleasesList'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
 
-/** The kit text input sizes a component icon at 1em of its slot, which is smaller than v4's 17px. */
-const SEARCH_ICON = <SearchIcon style={{fontSize: 17}} />
-
 const styles = stylex.create({
   /**
    * Scrolls the release list once the menu is full: the menu's `header` keeps the filter pinned
@@ -271,7 +268,7 @@ export function ReleasesMenu({
                   aria-label={filterPlaceholder}
                   data-testid="global-perspective-filter"
                   fontSize={1}
-                  icon={SEARCH_ICON}
+                  icon={SearchIcon}
                   onChange={handleFilterChange}
                   placeholder={filterPlaceholder}
                   radius={2}

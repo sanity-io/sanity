@@ -14,6 +14,7 @@ import {type ElementType, type HTMLProps, type ReactNode, type Ref, useState} fr
 import {fieldStyles} from '../interactive/fieldStyles'
 import {renderIcon, stateStyles} from '../interactive/helpers'
 import {
+  fieldIconStyles,
   fontSizeStyles,
   gapStyles,
   paddingStyles,
@@ -306,7 +307,9 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       <div {...sx([fieldStyles.root, xstyle], className, style)} data-ui="Autocomplete">
         {prefix ? <span {...sx(fieldStyles.affix)}>{prefix}</span> : null}
         <div {...fieldClassName}>
-          {icon ? <span {...sx(fieldStyles.slot)}>{renderIcon(icon)}</span> : null}
+          {icon ? (
+            <span {...sx([fieldStyles.slot, fieldIconStyles(fontSize)])}>{renderIcon(icon)}</span>
+          ) : null}
           <AutocompleteInput
             {...inputProps}
             {...sx(fieldStyles.input)}

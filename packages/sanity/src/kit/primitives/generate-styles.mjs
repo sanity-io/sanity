@@ -236,6 +236,20 @@ for (const name of [
   channel({name, css: name, keys: [], value: literal()})
 }
 channel({name: 'fontSize', css: 'fontSize', keys: [], value: literal()})
+channel({
+  name: 'fieldIconSize',
+  css: '--field-icon-size',
+  customProperty: true,
+  keys: [],
+  value: literal(),
+})
+channel({
+  name: 'fieldIconTrim',
+  css: '--field-icon-trim',
+  customProperty: true,
+  keys: [],
+  value: literal(),
+})
 channel({name: 'lineHeight', css: 'lineHeight', keys: [], value: literal()})
 channel({name: 'ascender', css: 'marginTop', pseudo: '::before', keys: [], value: literal()})
 channel({name: 'descender', css: 'marginBottom', pseudo: '::after', keys: [], value: literal()})
@@ -646,11 +660,15 @@ tonesParts.push(`export const textIcon = stylex.create({
 ${range(0, 4)
   .map((s) => {
     const margin = `\`calc((\${${prim(`font-text-${s}-line-height`)}} - \${${prim(`font-text-${s}-icon-size`)}}) / 2)\``
+    // v4 trims an icon in `Text` on every side, so the icon box is narrower than the icon
+    const trim = `\`calc(\${${prim(`font-text-${s}-ascender`)}} * -1 - 1px)\``
     return block(`s${s}`, [
       ['width', prim(`font-text-${s}-icon-size`)],
       ['height', prim(`font-text-${s}-icon-size`)],
       ['marginTop', margin],
       ['marginBottom', margin],
+      ['marginLeft', trim],
+      ['marginRight', trim],
     ])
   })
   .join('\n')}

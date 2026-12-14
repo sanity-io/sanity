@@ -1449,6 +1449,34 @@ const fontSizeDyn = stylex.create({
   }),
 })
 
+const fieldIconSizeDyn = stylex.create({
+  r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
+    '--field-icon-size': {
+      default: v0,
+      [media.media0]: v1,
+      [media.media1]: v2,
+      [media.media2]: v3,
+      [media.media3]: v4,
+      [media.media4]: v5,
+      [media.media5]: v6,
+    },
+  }),
+})
+
+const fieldIconTrimDyn = stylex.create({
+  r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
+    '--field-icon-trim': {
+      default: v0,
+      [media.media0]: v1,
+      [media.media1]: v2,
+      [media.media2]: v3,
+      [media.media3]: v4,
+      [media.media4]: v5,
+      [media.media5]: v6,
+    },
+  }),
+})
+
 const lineHeightDyn = stylex.create({
   r: (v0: string, v1: string, v2: string, v3: string, v4: string, v5: string, v6: string) => ({
     lineHeight: {
@@ -2179,6 +2207,8 @@ export const channels = {
   gridRowEnd: {styles: {}, dyn: gridRowEndDyn.r},
   zIndex: {styles: {}, dyn: zIndexDyn.r},
   fontSize: {styles: {}, dyn: fontSizeDyn.r},
+  fieldIconSize: {styles: {}, dyn: fieldIconSizeDyn.r},
+  fieldIconTrim: {styles: {}, dyn: fieldIconTrimDyn.r},
   lineHeight: {styles: {}, dyn: lineHeightDyn.r},
   ascender: {styles: {}, dyn: ascenderDyn.r},
   descender: {styles: {}, dyn: descenderDyn.r},

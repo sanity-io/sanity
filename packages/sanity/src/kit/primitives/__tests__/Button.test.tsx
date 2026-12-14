@@ -13,7 +13,7 @@ import {
   PressArea,
 } from '../..'
 import {buttonStyleKey} from '../Button'
-import {buttonDisabled, buttonRest, buttonSelected, badgeTone} from '../tones.styles'
+import {buttonDisabled, buttonRest, buttonSelected, badgeTone, textIcon} from '../tones.styles'
 import {classesOf} from './testUtils'
 
 const Star = (props: React.SVGProps<SVGSVGElement>) => <svg data-testid="star" {...props} />
@@ -191,6 +191,20 @@ describe('Badge and Avatar', () => {
     const all = container.querySelector('[data-ui="AvatarStack"]')
     expect(all?.children).toHaveLength(5)
     expect(all?.querySelector('[data-ui="AvatarCounter"]')).toBeNull()
+  })
+
+  test('an icon is as large as the icon size of the font size and trimmed on every side, as in v4', () => {
+    for (const fontSize of [0, 1, 2, 3]) {
+      const {unmount} = render(
+        <Button fontSize={fontSize} icon={Star} iconRight={Star} text="Go" />,
+      )
+      for (const icon of screen.getAllByTestId('star')) {
+        expect(Array.from(icon.classList)).toEqual(
+          expect.arrayContaining(classesOf(textIcon[`s${fontSize}` as keyof typeof textIcon])),
+        )
+      }
+      unmount()
+    }
   })
 
   test('AvatarStack leaves a counter the caller adds as it is', () => {
