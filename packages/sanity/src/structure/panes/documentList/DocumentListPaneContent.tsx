@@ -135,6 +135,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
             collapsed={withoutVariantCollapsed}
             item={item as DocumentListSectionItem}
             onToggle={onToggleSection}
+            variantDocumentId={splitVariantDocumentId}
           />
         )
       }
@@ -177,6 +178,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
       isActive,
       items.length,
       layout,
+      splitVariantDocumentId,
       schema,
       showIcons,
       sortOrder,

@@ -830,9 +830,15 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Retrying…',
   'panes.document-list-pane.error.will-retry-automatically_other': 'Retrying… (#{{count}}).',
-  /** Heading over the documents in the list that have a version for the selected variant */
+  /** Heading over the documents in the list that have a version for the selected variant, before the variant's chip */
+  'panes.document-list-pane.variant-split.with': 'With',
+  /** @deprecated no longer in use */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'panes.document-list-pane.variant-split.with-variant': 'With this variant',
-  /** Heading over the documents in the list that have no version for the selected variant, and show their Default version */
+  /** Heading over the documents in the list that have no version for the selected variant (they show their Default version), before the variant's chip */
+  'panes.document-list-pane.variant-split.without': 'Without',
+  /** @deprecated no longer in use */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'panes.document-list-pane.variant-split.without-variant': 'Without this variant',
   /** The text of the document list pane if more than a maximum number of documents are returned */
   'panes.document-list-pane.max-items.text': 'Displaying a maximum of {{limit}} documents',
