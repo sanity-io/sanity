@@ -1,15 +1,16 @@
 import {type UploadState} from '@sanity/types'
-import {Card, Inline} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {useEffect} from 'react'
-import {Code, Text, Flex} from 'ui5'
+import {Box, Code, Flex, Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {LinearProgress} from '../../../../components/progress/LinearProgress'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {STALE_UPLOAD_MS} from '../constants'
-import {codeWrapper} from './UploadProgress.css'
-import {CardWrapper, FlexWrapper, LeftSection} from './UploadProgress.styled'
+import {ratioBox} from '../ImageInput/ImagePreview.css'
+import {cardWrapper, codeWrapper, flexWrapper, leftSection} from './UploadProgress.css'
 
 type Props = {
   uploadState: UploadState
@@ -37,8 +38,9 @@ export function UploadProgress({uploadState, onCancel, onStale}: Props) {
 
   const {t} = useTranslation()
   return (
-    <CardWrapper tone="primary" border>
-      <FlexWrapper
+    <Box border className={clsx(ratioBox, cardWrapper, toneProps('primary').className)}>
+      <Flex
+        className={flexWrapper}
         padding={4}
         alignItems="center"
         justifyContent="space-between"
@@ -46,28 +48,28 @@ export function UploadProgress({uploadState, onCancel, onStale}: Props) {
         flexDirection="row"
         gap={2}
       >
-        <LeftSection>
+        <Flex flexDirection="column" className={leftSection}>
           <Flex
             justifyContent="center"
             gap={[3, 3, 2, 2]}
             flexDirection={['column', 'column', 'row']}
           >
             <Text size={1} as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
-              <Inline gap={2}>
+              <Flex gap={2} flexWrap="wrap" alignItems="center">
                 <Translate
                   t={t}
                   i18nKey="input.files.common.upload-progress"
                   components={{FileName}}
                   componentProps={{filename}}
                 />
-              </Inline>
+              </Flex>
             </Text>
           </Flex>
 
-          <Card border marginTop={3} radius={5}>
+          <Box border marginTop={3} radius={5} tone="default">
             <LinearProgress value={uploadState.progress} />
-          </Card>
-        </LeftSection>
+          </Box>
+        </Flex>
 
         {onCancel ? (
           <Button
@@ -77,7 +79,7 @@ export function UploadProgress({uploadState, onCancel, onStale}: Props) {
             tone="critical"
           />
         ) : null}
-      </FlexWrapper>
-    </CardWrapper>
+      </Flex>
+    </Box>
   )
 }

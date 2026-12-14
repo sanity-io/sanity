@@ -1,5 +1,5 @@
-import {Card} from '@sanity/ui'
-import {type CSSProperties, type Ref, type RefAttributes} from 'react'
+import {type CSSProperties, type RefAttributes} from 'react'
+import {Box} from 'ui5'
 
 export interface IframeProps {
   src: string
@@ -21,7 +21,7 @@ const hiddenStyle: CSSProperties = {
 export function Iframe(props: IframeProps & RefAttributes<HTMLIFrameElement>) {
   const {ref: forwardedRef, src, hidden} = props
   return (
-    <Card style={hidden ? hiddenStyle : defaultStyle}>
+    <Box tone="default" style={hidden ? hiddenStyle : defaultStyle}>
       <iframe
         ref={forwardedRef}
         src={src}
@@ -39,6 +39,6 @@ export function Iframe(props: IframeProps & RefAttributes<HTMLIFrameElement>) {
           width: '100%',
         }}
       />
-    </Card>
+    </Box>
   )
 }

@@ -1,11 +1,11 @@
 import {type PluginPayload} from '@sanity/media-library-types/plugin'
 import {type Asset} from '@sanity/types'
-import {Card, useTheme} from '@sanity/ui'
 import {type ReactNode, useCallback, useMemo} from 'react'
 import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {useColorSchemeValue} from '../../../../studio/colorScheme'
 import {useAuthType} from '../hooks/useAuthType'
 import {usePluginFrameUrl} from '../hooks/usePluginFrameUrl'
 import {usePluginPostMessage} from '../hooks/usePluginPostMessage'
@@ -36,10 +36,8 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
     selectNewAssetButtonLabel,
     pickerPersistenceKey,
   } = props
-  const theme = useTheme()
   const {t} = useTranslation()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {dark} = theme.sanity.color
+  const dark = useColorSchemeValue() === 'dark'
   const mediaLibraryConfig = useSanityMediaLibraryConfig()
   const appHost = mediaLibraryConfig.__internal.hosts.app
   const authType = useAuthType()
@@ -87,12 +85,12 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
       id="media-library-plugin-dialog-open-in-source"
       onClose={onClose}
       onClickOutside={onClose}
-      open
       data-testid="media-library-plugin-dialog-open-in-source"
       width={3}
-      footer={
-        <Card
-          height="fill"
+      footerContent={
+        <Box
+          tone="default"
+          height="100%"
           padding={3}
           shadow={1}
           style={{
@@ -122,7 +120,7 @@ export function OpenInSourceDialog(props: OpenInSourceDialogProps): ReactNode {
               />
             </Flex>
           </Flex>
-        </Card>
+        </Box>
       }
     >
       <Box

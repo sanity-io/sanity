@@ -93,7 +93,6 @@ function ImageInputAssetComponent(props: {
             onOpenSourceForUpload={onOpenSourceForUpload}
             onSelectFile={handleSelectFile}
             radius={2}
-            sizing="border"
             tabIndex={0}
             types={[schemaType]}
           >

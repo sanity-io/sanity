@@ -1,4 +1,4 @@
-import {Inline} from '@sanity/ui'
+import {Flex} from 'ui5'
 
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
 import {type AssetAccessPolicy} from '../types'
@@ -9,9 +9,9 @@ export function ImageAccessPolicy(props: {accessPolicy: AssetAccessPolicy}) {
 
   if (accessPolicy === 'private') {
     return (
-      <Inline className={wrapper} padding={2}>
+      <Flex className={wrapper} padding={2}>
         <AccessPolicyBadge />
-      </Inline>
+      </Flex>
     )
   }
   return null

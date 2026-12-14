@@ -2,15 +2,12 @@ import {act, render, screen} from '@testing-library/react'
 import {type CSSProperties, type ReactNode, useLayoutEffect} from 'react'
 import {describe, expect, test} from 'vitest'
 
-import {V4ThemeBridge} from '../../../../../studio/transitional/V4ThemeBridge'
 import {type AssetAccessPolicy} from '../../types'
 import {ImagePreview} from '../ImagePreview'
 
 function Wrapper({children}: {children: ReactNode}) {
   return (
-    <V4ThemeBridge scheme="light">
-      <div style={{'--image-width': 100, '--image-height': 100} as CSSProperties}>{children}</div>
-    </V4ThemeBridge>
+    <div style={{'--image-width': 100, '--image-height': 100} as CSSProperties}>{children}</div>
   )
 }
 

@@ -4,12 +4,12 @@ import {
   type AssetSourceComponentProps,
   type ValidationMarker,
 } from '@sanity/types'
-import {PortalProvider} from '@sanity/ui'
 import {type ReactNode, type Ref, useCallback, useMemo, useState} from 'react'
 import {Box, Flex, Text} from 'ui5'
 
 import {encodeJsonParams} from '../../../../router/utils/jsonParamsEncoding'
 import {Button} from '../../../../ui-components/button/Button'
+import {PortalProvider} from '../../../../ui-components/portal/PortalProvider'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useColorSchemeValue} from '../../../studio/colorScheme'
 import {useWorkspace} from '../../../studio/workspace'
@@ -47,7 +47,7 @@ export function FederatedAssetSourceDialog(props: {
   onMounted?: () => void
   /** The view is unavailable (load or mount failed) — recover elsewhere. */
   onUnavailable?: (reason: unknown) => void
-  ref?: Ref<HTMLDivElement>
+  ref?: Ref<HTMLDialogElement>
   /** Passed through to the mounted view; the view contract takes the asset-source component props. */
   sourceProps: AssetSourceComponentProps
   view: FederatedAssetSourceView
@@ -153,12 +153,10 @@ export function FederatedAssetSourceDialog(props: {
         // so the dialog renders its own header and close button instead.
         id={DIALOG_ID}
         onClickOutside={sourceProps.onClose}
-        open
         ref={ref ?? null}
         data-testid="federated-asset-source-dialog"
         // Fills the studio surface (see FullSurfaceAppDialog); the width prop
-        // only serves as a fallback cap should the styled override ever stop
-        // matching the Dialog's DOM.
+        // only serves as a fallback cap.
         width={5}
       >
         <div style={{position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column'}}>

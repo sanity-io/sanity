@@ -1,22 +1,21 @@
 import {type Asset} from '@sanity/types'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Card,
-} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
-import {styled} from 'styled-components'
+import {Box} from 'ui5'
 
+import {Button} from '../../../../../ui-components/button/Button'
 import {useToast} from '../../../../../ui-components/toast/useToast'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
+import {checkered} from '../../../inputs/files/common/checkered.css'
 import {AssetDeleteDialog} from '../shared/AssetDeleteDialog'
 import {AssetMenu} from '../shared/AssetMenu'
 import {AssetUsageDialog} from '../shared/AssetUsageDialog'
 import {type AssetMenuAction} from '../types'
+import {container, image, menuContainer, root, thumbButton} from './AssetThumb.css'
 
 interface AssetProps {
   asset: Asset
@@ -31,59 +30,6 @@ const DPI =
   typeof window === 'undefined' || !window.devicePixelRatio
     ? 1
     : Math.round(window.devicePixelRatio)
-
-const Image = styled.img`
-  position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-`
-
-const Container = styled(Card)`
-  position: relative;
-  z-index: 1;
-  padding-bottom: 100%;
-`
-
-const Root = styled.div`
-  position: relative;
-  display: inherit;
-`
-const MenuContainer = styled.div`
-  box-sizing: border-box;
-  position: absolute;
-  z-index: 2;
-  top: 3px;
-  right: 3px;
-
-  & button[data-selected] {
-    display: block;
-  }
-
-  @media (hover: hover) {
-    // If hover is supported, hide the buttons until the user hovers or focuses the asset
-    // Use opacity to enable the buttons to still be focusable
-    & button {
-      opacity: 0;
-    }
-
-    ${Root}:hover & {
-      button {
-        opacity: 1;
-      }
-    }
-
-    ${Root}:focus-within & {
-      button {
-        opacity: 1;
-      }
-    }
-  }
-`
 
 export const AssetThumb = memo(function AssetThumb(props: AssetProps) {
   const versionedClient = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
@@ -206,32 +152,31 @@ export const AssetThumb = memo(function AssetThumb(props: AssetProps) {
     : `${url}?h=${imgH}&fit=max`
 
   return (
-    <Root>
+    <div className={root}>
       <Button
+        className={thumbButton}
         selected={isSelected}
         tabIndex={0}
         data-id={_id}
         mode="ghost"
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        onKeyPress={onKeyPress}
-        padding={0}
-        style={{padding: 2}}
+        onClick={onClick}
+        onKeyDown={onKeyPress}
+        tooltipProps={null}
       >
-        <Container __unstable_checkered>
-          <Image
+        <Box tone="default" className={clsx(container, checkered)}>
+          <img
+            className={image}
             alt={originalFilename}
             src={imageUrl}
-            onClick={onClick}
-            data-id={_id}
             referrerPolicy="strict-origin-when-cross-origin"
           />
           {isDeleting && <LoadingBlock />}
-        </Container>
+        </Box>
       </Button>
-      <MenuContainer>
+      <div className={menuContainer} data-menu-container="">
         <AssetMenu isSelected={isSelected} onAction={handleMenuAction} />
-      </MenuContainer>
+      </div>
       {usageDialog || deleteDialog}
-    </Root>
+    </div>
   )
 })

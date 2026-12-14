@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
@@ -20,7 +19,7 @@ import {InvalidImageWarning} from '../ImageInput/InvalidImageWarning'
 export function FileInputWarningsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box tone="default" padding={4} style={{maxWidth: 420}}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -49,7 +48,7 @@ export function FileInputWarningsStory() {
             </Flex>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

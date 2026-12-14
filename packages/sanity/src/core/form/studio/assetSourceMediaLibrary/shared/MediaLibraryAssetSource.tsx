@@ -1,8 +1,8 @@
 import {type AssetSourceComponentProps} from '@sanity/types'
-import {PortalProvider} from '@sanity/ui'
 import {memo, useCallback, useEffect, useMemo, useState, type RefAttributes} from 'react'
 
 import {encodeJsonParams} from '../../../../../router/utils/jsonParamsEncoding'
+import {PortalProvider} from '../../../../../ui-components/portal/PortalProvider'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'
@@ -23,7 +23,7 @@ function MediaLibraryAssetSourceComponent(
      * inside the federated source, which reports the outcome itself.
      */
     resolution?: MediaLibraryAssetSourceIframeResolution
-  } & RefAttributes<HTMLDivElement>,
+  } & RefAttributes<HTMLDialogElement>,
 ) {
   const {
     ref,

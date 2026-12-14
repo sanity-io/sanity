@@ -2,7 +2,7 @@
  * The island-mount runtime for Media Library config apps. The workbench CLI
  * exposes it from each config app's module-federation remote as
  * `./island-runtime`, bundled *into the remote* so custom inputs render in
- * their own React root with the remote's own React/`@sanity/ui`/`sanity`
+ * their own React root with the remote's own React/`sanity`
  * copies — shipping inside the `sanity` package means whichever version a
  * config app installs brings a matching runtime. The Media Library host
  * drives it with plain-data prop pushes; the bridge contract (prop shapes,
@@ -13,27 +13,13 @@
  * internals that have no public export, on the same `sanity/_singletons`
  * contexts this bundle's hooks read.
  */
-// Islands deliberately render with the plain `@sanity/ui` bundled into the config app's remote;
-// `ui-components` would couple the runtime to Studio-only context the island does not synthesize.
-import {
-  // oxlint-disable-next-line no-restricted-imports -- see above
-  Button,
-  Card,
-  Checkbox,
-  LayerProvider,
-  Select,
-  Stack,
-  TextArea,
-  TextInput,
-  ThemeProvider,
-} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {
   Component,
   type ComponentType,
   type ErrorInfo,
   type ReactNode,
   useCallback,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -48,14 +34,22 @@ import {
   type LocaleContextValue,
 } from 'sanity/_singletons'
 import {type Locale} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Box, Button, Checkbox, Select, Text, TextArea, TextInput, VStack} from 'ui5'
 
 import {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'
 import {PatchEvent} from '../../core/form/patch/PatchEvent'
 import {defaultLocale} from '../../core/i18n/locales'
+import {setDocumentColorScheme} from '../../core/studio/documentColorScheme'
+import {LayerProvider} from '../../ui-components/layer/LayerProvider'
 
-/** Module-level so every mount shares one theme object (hosts push `scheme` as plain data). */
-const islandTheme = buildTheme()
+/**
+ * Pins the island's document to the scheme the host pushed as plain data: the components take
+ * their colours from the document's `color-scheme`.
+ */
+function IslandColorScheme({scheme}: {scheme: 'light' | 'dark'}) {
+  useLayoutEffect(() => setDocumentColorScheme(scheme), [scheme])
+  return null
+}
 
 interface IslandProps {
   scheme?: 'light' | 'dark'
@@ -218,8 +212,8 @@ function optionValue(option: unknown): string {
 function DefaultLeafInput(props: DefaultInputProps) {
   const schemaType = props.schemaType
   const readOnly = Boolean(props.readOnly)
-  // Guarded here, not per control: don't rely on the bundled @sanity/ui
-  // version enforcing readOnly on Checkbox/Select. normalizeOnChange is a
+  // Guarded here, not per control: don't rely on the controls enforcing readOnly (a native
+  // checkbox or select has no read-only state). normalizeOnChange is a
   // second layer here (mountIsland normalizes the bridged onChange) so the
   // default input stays safe when renderDefault is handed arbitrary props.
   const onChange = readOnly ? () => undefined : normalizeOnChange(props.onChange)
@@ -241,7 +235,7 @@ function DefaultLeafInput(props: DefaultInputProps) {
       <Select
         {...(elementProps as object)}
         value={current}
-        readOnly={readOnly}
+        disabled={readOnly}
         onChange={(event) => {
           const next = event.currentTarget.value
           if (next === '') {
@@ -281,7 +275,7 @@ function DefaultLeafInput(props: DefaultInputProps) {
         <Checkbox
           {...(elementProps as object)}
           checked={Boolean(props.value)}
-          readOnly={readOnly}
+          disabled={readOnly}
           onChange={(event) => onChange(set(event.currentTarget.checked))}
         />
       )
@@ -410,8 +404,8 @@ function withIslandRenderDefault(inputProps: Record<string, unknown>): Record<st
 
 function CrashedFieldCard({error, onRetry}: {error: Error; onRetry: () => void}) {
   return (
-    <Card padding={3} radius={2} tone="critical" border>
-      <Stack gap={3}>
+    <Box padding={3} radius={2} tone="critical" border>
+      <VStack gap={3}>
         <Text size={1} weight="medium" as="div" trim={true} tone="critical">
           This field couldn&apos;t be loaded
         </Text>
@@ -420,9 +414,9 @@ function CrashedFieldCard({error, onRetry}: {error: Error; onRetry: () => void})
         </Text>
         {/* oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- islands have no
             Studio i18n framework; the synthesized LocaleContext carries no resources */}
-        <Button fontSize={1} mode="ghost" tone="critical" text="Retry" onClick={onRetry} />
-      </Stack>
-    </Card>
+        <Button level="secondary" tone="critical" text="Retry" onClick={onRetry} />
+      </VStack>
+    </Box>
   )
 }
 
@@ -457,8 +451,8 @@ class IslandErrorBoundary extends Component<{children: ReactNode}, {error: Error
 /**
  * Outermost boundary: covers the providers themselves (a concurrent root
  * never throws render errors out of `root.render()`, so nothing else would
- * catch them). Plain-DOM fallback — a provider failure can mean `@sanity/ui`
- * is unusable.
+ * catch them). Plain-DOM fallback — a provider failure can mean the component
+ * library is unusable.
  */
 class RootErrorBoundary extends Component<{children: ReactNode}, {error: Error | null}> {
   state: {error: Error | null} = {error: null}
@@ -496,7 +490,7 @@ export interface IslandHandle {
 
 /**
  * Mount a field input in an isolated root owned by this bundle's React,
- * themed by this bundle's `@sanity/ui` (host scheme passed as plain data).
+ * themed by the host scheme, passed as plain data.
  *
  * @beta
  */
@@ -517,7 +511,8 @@ export function mountIsland(
       : normalizedProps
     root.render(
       <RootErrorBoundary>
-        <ThemeProvider theme={islandTheme} scheme={current.scheme ?? 'light'}>
+        <>
+          <IslandColorScheme scheme={current.scheme ?? 'light'} />
           {/* Synthesized FormBuilder context: LayerProvider (useLayer),
               ChangeIndicatorsTracker (useChangeIndicatorsReporter throws
               without it), LocaleContext from the host-pushed locale,
@@ -536,7 +531,7 @@ export function mountIsland(
               </LocaleContext.Provider>
             </ChangeIndicatorsTracker>
           </LayerProvider>
-        </ThemeProvider>
+        </>
       </RootErrorBoundary>,
     )
   }

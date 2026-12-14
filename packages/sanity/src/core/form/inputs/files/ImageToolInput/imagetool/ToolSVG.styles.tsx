@@ -1,157 +1,142 @@
-import {type ThemeProps} from '@sanity/ui'
-import {getTheme_v2 as getThemeV2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
 
-export const SVGContainer = styled.div`
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  touch-action: none;
-  -webkit-touch-callout: none;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-  -webkit-user-select: none;
-`
-
-export const StyledSVG = styled.svg`
-  display: block;
-  overflow: visible;
-  shape-rendering: crispEdges;
-`
-
-export const DarkenedOverlay = styled.rect`
-  fill: rgba(0, 0, 0, 0.5);
-  pointer-events: none;
-`
+import {
+  cropCornerHandle,
+  cropDimensionsBadgeGroup,
+  cropDimensionsBadgeRect,
+  cropDimensionsBadgeText,
+  cropEdgeHandle,
+  cropHandleInteractionArea,
+  cropRect,
+  darkenedOverlay,
+  guidelines,
+  hotspotEllipse,
+  hotspotHandle,
+  hotspotHandleInteractionArea,
+  styledSvg,
+  svgContainer,
+} from './ToolSVG.css'
 
 export interface StyledElementProps {
   $focused?: boolean
   $hovered?: boolean
 }
 
-const getCropStrokeColor = (props: StyledElementProps & ThemeProps): string => {
-  const {color} = getThemeV2(props.theme)
-  if (props.$focused) return color.focusRing
-  if (props.$hovered) return 'rgba(255, 255, 255, 1)'
-  return 'rgba(255, 255, 255, .5)'
+const flag = (value: boolean | undefined) => (value ? '' : undefined)
+
+export function SVGContainer({className, ...rest}: ComponentProps<'div'>) {
+  return <div {...rest} className={clsx(svgContainer, className)} />
 }
 
-const getHotspotStrokeColor = (props: StyledElementProps & ThemeProps): string => {
-  const {color} = getThemeV2(props.theme)
-  if (props.$focused) return color.focusRing
-  if (props.$hovered) return 'rgba(255, 255, 255, 1)'
-  return 'rgba(255, 255, 255, .5)'
+export function StyledSVG({className, ...rest}: ComponentProps<'svg'>) {
+  return <svg {...rest} className={clsx(styledSvg, className)} />
 }
 
-const getHandleStrokeColor = (props: StyledElementProps & ThemeProps): string => {
-  const {color} = getThemeV2(props.theme)
-  if (props.$focused) return color.focusRing
-  return '#000'
+export function DarkenedOverlay({className, ...rest}: ComponentProps<'rect'>) {
+  return <rect {...rest} className={clsx(darkenedOverlay, className)} />
 }
 
-export const CropRect = styled.rect<StyledElementProps>`
-  fill: none;
-  stroke: ${getCropStrokeColor};
-  stroke-opacity: 1;
-  stroke-width: 1px;
-  outline: none;
-  ${(props) =>
-    props.$focused &&
-    css`
-      stroke-width: 2px;
-      filter: drop-shadow(0px 0px 2px rgba(0, 0, 0, 0.3));
-    `}
-`
+export function CropRect({
+  $focused,
+  $hovered,
+  className,
+  ...rest
+}: ComponentProps<'rect'> & StyledElementProps) {
+  return (
+    <rect
+      {...rest}
+      className={clsx(cropRect, className)}
+      data-focused={flag($focused)}
+      data-hovered={flag($hovered)}
+    />
+  )
+}
 
-export const CropCornerHandle = styled.path<StyledElementProps>`
-  fill: #fff;
-  stroke: ${getHandleStrokeColor};
-  stroke-width: 1;
-  outline: none;
-`
+export function CropCornerHandle({
+  $focused,
+  $hovered: _hovered,
+  className,
+  ...rest
+}: ComponentProps<'path'> & StyledElementProps) {
+  return (
+    <path {...rest} className={clsx(cropCornerHandle, className)} data-focused={flag($focused)} />
+  )
+}
 
-export const CropEdgeHandle = styled.rect<StyledElementProps>`
-  fill: #fff;
-  stroke: ${getHandleStrokeColor};
-  stroke-width: 1;
-  outline: none;
-`
+export function CropEdgeHandle({
+  $focused,
+  $hovered: _hovered,
+  className,
+  ...rest
+}: ComponentProps<'rect'> & StyledElementProps) {
+  return (
+    <rect {...rest} className={clsx(cropEdgeHandle, className)} data-focused={flag($focused)} />
+  )
+}
 
-export const HotspotEllipse = styled.ellipse<StyledElementProps>`
-  fill: transparent;
-  stroke: ${getHotspotStrokeColor};
-  stroke-opacity: 1;
-  stroke-width: 1px;
-  outline: none;
-  ${(props) =>
-    props.$focused &&
-    css`
-      stroke-width: 2px;
-    `}
-`
+export function HotspotEllipse({
+  $focused,
+  $hovered,
+  className,
+  ...rest
+}: ComponentProps<'ellipse'> & StyledElementProps) {
+  return (
+    <ellipse
+      {...rest}
+      className={clsx(hotspotEllipse, className)}
+      data-focused={flag($focused)}
+      data-hovered={flag($hovered)}
+    />
+  )
+}
 
-export const HotspotHandle = styled.circle<StyledElementProps>`
-  fill: #fff;
-  stroke: ${getHandleStrokeColor};
-  stroke-width: 1;
-  outline: none;
-`
+export function HotspotHandle({
+  $focused,
+  $hovered: _hovered,
+  className,
+  ...rest
+}: ComponentProps<'circle'> & StyledElementProps) {
+  return (
+    <circle {...rest} className={clsx(hotspotHandle, className)} data-focused={flag($focused)} />
+  )
+}
 
-export const CropHandleInteractionArea = styled.rect<StyledElementProps>`
-  fill: transparent;
-  stroke: transparent;
-  pointer-events: all;
-`
+export function CropHandleInteractionArea({
+  $focused: _focused,
+  $hovered: _hovered,
+  className,
+  ...rest
+}: ComponentProps<'rect'> & StyledElementProps) {
+  return <rect {...rest} className={clsx(cropHandleInteractionArea, className)} />
+}
 
-export const HotspotHandleInteractionArea = styled.circle`
-  fill: transparent;
-  stroke: transparent;
-  pointer-events: all;
-`
+export function HotspotHandleInteractionArea({className, ...rest}: ComponentProps<'circle'>) {
+  return <circle {...rest} className={clsx(hotspotHandleInteractionArea, className)} />
+}
 
-export const Guidelines = styled.g`
-  ${(props) => {
-    const {color} = getThemeV2(props.theme)
-    return css`
-      stroke: ${color.fg};
-      stroke-opacity: 0.2;
-      stroke-width: 1px;
-      stroke-dasharray: 3, 3;
-      pointer-events: none;
-    `
-  }}
-`
+export function Guidelines({className, ...rest}: ComponentProps<'g'>) {
+  return <g {...rest} className={clsx(guidelines, className)} />
+}
 
-export const CropDimensionsBadgeGroup = styled.g<{$visible: boolean}>`
-  opacity: ${(props) => (props.$visible ? 1 : 0)};
-  transition: opacity 0.15s;
-`
+export function CropDimensionsBadgeGroup({
+  $visible,
+  className,
+  ...rest
+}: ComponentProps<'g'> & {$visible: boolean}) {
+  return (
+    <g
+      {...rest}
+      className={clsx(cropDimensionsBadgeGroup, className)}
+      data-visible={flag($visible)}
+    />
+  )
+}
 
-export const CropDimensionsBadgeRect = styled.rect`
-  ${(props) => {
-    const {color, radius} = getThemeV2(props.theme)
-    return css`
-      fill: ${color.focusRing};
-      rx: ${radius[1]}px;
-    `
-  }}
-`
+export function CropDimensionsBadgeRect({className, ...rest}: ComponentProps<'rect'>) {
+  return <rect {...rest} className={clsx(cropDimensionsBadgeRect, className)} />
+}
 
-export const CropDimensionsBadgeText = styled.text`
-  ${(props) => {
-    const {font} = getThemeV2(props.theme)
-    const textSize = font.text.sizes[0]
-    return css`
-      fill: #fff;
-      font-family: ${font.text.family};
-      font-size: ${textSize.fontSize}px;
-      letter-spacing: ${textSize.letterSpacing}px;
-      font-weight: ${font.text.weights.medium};
-      pointer-events: none;
-    `
-  }}
-`
+export function CropDimensionsBadgeText({className, ...rest}: ComponentProps<'text'>) {
+  return <text {...rest} className={clsx(cropDimensionsBadgeText, className)} />
+}

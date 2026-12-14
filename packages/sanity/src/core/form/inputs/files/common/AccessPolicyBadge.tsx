@@ -1,7 +1,7 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Card} from '@sanity/ui'
-import {Text, Flex, Box, Icon} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
+import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 
@@ -23,9 +23,9 @@ export function AccessPolicyBadge(props: {hideBackground?: boolean}) {
       {hideBackground ? (
         <Box padding={2}>{content}</Box>
       ) : (
-        <Card tone="neutral" radius={2} padding={2} muted>
+        <Box className={toneClassName('neutral', {muted: true})} radius={2} padding={2}>
           {content}
-        </Card>
+        </Box>
       )}
     </Tooltip>
   )

@@ -1,6 +1,5 @@
 import {ResetIcon} from '@sanity/icons/Reset'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
@@ -13,7 +12,7 @@ type Props = {
 export function InvalidImageWarning({onClearValue}: Props) {
   const {t} = useTranslation()
   return (
-    <Card data-testid="invalid-image-warning" tone="caution" padding={4} border radius={2}>
+    <Box data-testid="invalid-image-warning" tone="caution" padding={4} border radius={2}>
       <Flex gap={4} marginBottom={4}>
         <Box>
           <Icon
@@ -43,6 +42,6 @@ export function InvalidImageWarning({onClearValue}: Props) {
         text={t('inputs.image.invalid-image-warning.reset-button.text')}
         width="fill"
       />
-    </Card>
+    </Box>
   )
 }

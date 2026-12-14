@@ -1,8 +1,9 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
-import {Card} from '@sanity/ui'
 import {type ReactNode, type RefObject} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
+import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {formatBytes} from '../../common/helper'
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
 import {OptionsMenuPopover} from '../common/OptionsMenuPopover'
@@ -21,6 +22,24 @@ type Props = {
   menuButtonRef: RefObject<HTMLButtonElement | null>
 }
 
+function Wrapper(props: {children: ReactNode; interactive: boolean; onClick?: () => void}) {
+  const {children, interactive, onClick} = props
+
+  if (interactive) {
+    return (
+      <SelectableCard radius={2} padding={2} tone="inherit" onClick={onClick} flex={1}>
+        {children}
+      </SelectableCard>
+    )
+  }
+
+  return (
+    <Box radius={2} padding={2} onClick={onClick} flexGrow={1} flexShrink={1} flexBasis="0%">
+      {children}
+    </Box>
+  )
+}
+
 export function FileActionsMenu(props: Props) {
   const {
     accessPolicy,
@@ -37,19 +56,12 @@ export function FileActionsMenu(props: Props) {
 
   return (
     <Flex flexWrap="nowrap" justifyContent="space-between" alignItems="center">
-      <Card
-        as={muted || disabled ? undefined : 'button'}
-        radius={2}
-        padding={2}
-        tone="inherit"
-        onClick={onClick}
-        flex={1}
-      >
+      <Wrapper interactive={!muted && !disabled} onClick={onClick}>
         {/* todo: consider replacing with <SanityDefaultPreview> */}
         <Flex flexWrap="nowrap" alignItems="center">
-          <Card padding={3} tone="transparent" shadow={1} radius={1}>
+          <Box padding={3} {...toneProps('transparent')} shadow={1} radius={1}>
             <Icon muted={muted} icon={BinaryDocumentIcon} style={{margin: '-0.4375rem'}} />
-          </Card>
+          </Box>
           <Flex flexBasis="0%" flexGrow={1} gap={2} marginLeft={3} flexDirection="column">
             <Text
               size={1}
@@ -67,7 +79,7 @@ export function FileActionsMenu(props: Props) {
             </Text>
           </Flex>
         </Flex>
-      </Card>
+      </Wrapper>
 
       <Box padding={2}>
         <Flex justifyContent="center" gap={2}>

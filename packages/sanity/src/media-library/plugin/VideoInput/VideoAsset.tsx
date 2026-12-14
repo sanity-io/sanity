@@ -1,5 +1,4 @@
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {Box} from 'ui5'
 
@@ -9,6 +8,7 @@ import {UploadPlaceholder} from '../../../core/form/inputs/files/common/UploadPl
 import {UploadProgress} from '../../../core/form/inputs/files/common/UploadProgress'
 import {UploadTargetCard} from '../../../core/form/inputs/files/common/uploadTarget/UploadTargetCard'
 import {UploadWarning} from '../../../core/form/inputs/files/common/UploadWarning'
+import {toneProps} from '../../../ui-components/tones/tones'
 import {InvalidVideoWarning} from './InvalidVideoWarning'
 import {type VideoAssetInputProps} from './types'
 import {VideoPreview} from './VideoPreview'
@@ -121,7 +121,6 @@ export function VideoAsset(props: VideoAssetInputProps) {
             onSetHoveringFiles={setHoveringFiles}
             radius={2}
             assetSources={assetSources}
-            sizing="border"
             style={{padding: 1}}
             tabIndex={0}
             types={[schemaType]}
@@ -169,8 +168,8 @@ function FileUploadPlaceHolder(props: VideoAssetInputProps) {
 
   return (
     <>
-      <Card
-        tone={readOnly ? 'transparent' : 'inherit'}
+      <Box
+        {...toneProps(readOnly ? 'transparent' : undefined)}
         border
         paddingX={3}
         paddingY={2}
@@ -192,7 +191,7 @@ function FileUploadPlaceHolder(props: VideoAssetInputProps) {
           schemaType={schemaType}
           type="file"
         />
-      </Card>
+      </Box>
     </>
   )
 }

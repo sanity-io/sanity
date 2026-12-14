@@ -10,7 +10,6 @@ import {
   type SanityDocument,
   type ValidationMarker,
 } from '@sanity/types'
-import {Card, useTheme} from '@sanity/ui'
 import {validateItem} from '@sanity/validation/_internal'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {Flex, Box} from 'ui5'
@@ -20,6 +19,7 @@ import {useToast} from '../../../../../ui-components/toast/useToast'
 import {useClient} from '../../../../hooks/useClient'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {useColorSchemeValue} from '../../../../studio/colorScheme'
 import {useWorkspace} from '../../../../studio/workspace'
 import {FormFieldValidationStatus} from '../../../components/formField/FormFieldValidationStatus'
 import {useFormValue} from '../../../contexts/FormValue'
@@ -41,7 +41,7 @@ export interface SelectAssetsDialogProps {
   open: boolean
   onClose: () => void
   onSelect: (assetFromSource: AssetFromSource[]) => void
-  ref: React.Ref<HTMLDivElement>
+  ref: React.Ref<HTMLDialogElement>
   schemaType?: ImageSchemaType | FileSchemaType
   selectAssetType?: PluginSelectAssetType
   selection: AssetSelectionItem[]
@@ -49,10 +49,8 @@ export interface SelectAssetsDialogProps {
 }
 
 export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
-  const theme = useTheme()
   const {t} = useTranslation()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {dark} = theme.sanity.color
+  const dark = useColorSchemeValue() === 'dark'
   const mediaLibraryIds = useMediaLibraryIds()
 
   const mediaLibraryConfig = useSanityMediaLibraryConfig()
@@ -199,13 +197,13 @@ export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
       id="media-library-plugin-dialog-select-assets"
       onClose={handleClose}
       onClickOutside={handleClose}
-      open
       ref={ref}
       data-testid="media-library-plugin-dialog-select-assets"
       width={3}
-      footer={
-        <Card
-          height="fill"
+      footerContent={
+        <Box
+          tone="default"
+          height="100%"
           padding={3}
           shadow={1}
           style={{
@@ -237,7 +235,7 @@ export function SelectAssetsDialog(props: SelectAssetsDialogProps): ReactNode {
               />
             </Flex>
           </Flex>
-        </Card>
+        </Box>
       }
     >
       <Box

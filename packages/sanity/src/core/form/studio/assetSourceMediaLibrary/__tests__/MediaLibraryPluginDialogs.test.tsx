@@ -56,7 +56,7 @@ describe('Media Library plugin iframe payloads', () => {
     const {SelectAssetsDialog} = await import('../shared/SelectAssetsDialog')
     const client = createMockSanityClient() as any as SanityClient
     function Harness() {
-      const ref = useRef<HTMLDivElement>(null)
+      const ref = useRef<HTMLDialogElement>(null)
       return (
         <SelectAssetsDialog
           open

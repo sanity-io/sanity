@@ -1,4 +1,4 @@
-import {Card} from '@sanity/ui'
+import {Box} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {mediaLibraryUsEnglishLocaleBundle} from '../../i18n'
@@ -15,9 +15,9 @@ const NOOP = () => undefined
 export function InvalidVideoWarningStory() {
   return (
     <TestWrapper i18nBundles={[mediaLibraryUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box tone="default" padding={4} style={{maxWidth: 420}}>
         <InvalidVideoWarning onClearValue={NOOP} />
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

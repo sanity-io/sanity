@@ -46,7 +46,7 @@ export function FederatedMediaLibraryAssetSource(
   props: AssetSourceComponentProps & {
     libraryId: string | null
     view: FederatedAssetSourceView
-  } & RefAttributes<HTMLDivElement>,
+  } & RefAttributes<HTMLDialogElement>,
 ): ReactNode {
   const {libraryId, view, ...sourceProps} = props
   const client = useClient({apiVersion: DEFAULT_API_VERSION})
@@ -140,7 +140,7 @@ export function FederatedMediaLibraryAssetSource(
 function FederatedMediaLibraryDialog(props: {
   onMounted: () => void
   onUnavailable: (reason: unknown) => void
-  sourceProps: AssetSourceComponentProps & RefAttributes<HTMLDivElement>
+  sourceProps: AssetSourceComponentProps & RefAttributes<HTMLDialogElement>
   view: FederatedAssetSourceView
 }): ReactNode {
   const {onMounted, onUnavailable, sourceProps, view} = props

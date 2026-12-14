@@ -13,3 +13,18 @@ export const codeWrapper = css({
     background: 'var(--card-code-bg-color)',
   },
 })
+
+export const cardWrapper = css({
+  boxSizing: 'border-box',
+})
+
+export const flexWrapper = css({
+  boxSizing: 'border-box',
+  textOverflow: 'ellipsis',
+  overflow: ['hidden', 'clip'],
+})
+
+export const leftSection = css({
+  position: 'relative',
+  width: '60%',
+})

@@ -1,7 +1,6 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
 import {useEffect} from 'react'
-import {Text, VStack, Flex, Icon} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {
@@ -26,7 +25,7 @@ export function EnsureMediaLibrary(props: {
 
   if (status === 'inactive') {
     return (
-      <Card padding={4} radius={4} tone="caution" data-testid="media-library-absent-warning">
+      <Box padding={4} radius={4} tone="caution" data-testid="media-library-absent-warning">
         <Flex gap={3}>
           <Icon
             size={1}
@@ -39,14 +38,14 @@ export function EnsureMediaLibrary(props: {
             {t('asset-sources.media-library.error.no-media-library-provisioned')}
           </Text>
         </Flex>
-      </Card>
+      </Box>
     )
   }
 
   if (status === 'error' && error) {
     const errorCodeTestId = error.code
     return (
-      <Card padding={4} radius={4} tone="critical" data-testid="media-library-provision-error">
+      <Box padding={4} radius={4} tone="critical" data-testid="media-library-provision-error">
         <Flex gap={3}>
           <Icon
             size={1}
@@ -62,7 +61,7 @@ export function EnsureMediaLibrary(props: {
             </Text>
           </VStack>
         </Flex>
-      </Card>
+      </Box>
     )
   }
 
