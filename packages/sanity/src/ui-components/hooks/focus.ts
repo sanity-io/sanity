@@ -4,7 +4,7 @@ export function isHTMLElement(node: unknown): node is HTMLElement {
 }
 
 function attemptFocus(element: HTMLElement): boolean {
-  if (element.tabIndex < 0 && !element.hasAttribute('tabindex')) return false
+  if (element.tabIndex < 0) return false
   if (element.matches(':disabled')) return false
   element.focus()
   return document.activeElement === element

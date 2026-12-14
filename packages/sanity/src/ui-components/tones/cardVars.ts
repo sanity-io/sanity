@@ -86,7 +86,7 @@ function ui5ToneVars(tone: 'primary' | 'transparent'): Record<string, string> {
     '--sui-background-low': s('bg'),
     '--sui-background-high': s('muted-bg'),
     '--sui-background-high-emphasized': solid('enabled', 'bg'),
-    '--sui-background-low-emphasized': solid('pressed', 'bg'),
+    '--sui-background-low-emphasized': solid('hovered', 'bg'),
     '--sui-separator-high': s('border'),
     '--sui-foreground-high': s('fg'),
     '--sui-foreground-low': s('muted-fg'),
