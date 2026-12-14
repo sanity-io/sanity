@@ -58,12 +58,18 @@ function lockfileImporters(name: string): {importer: string; version: string}[] 
   return found
 }
 
+const IMPORT_PATTERN = (specifiers: string) =>
+  `(from |import\\(|require\\(|vi\\.mock\\()[[:space:]]*['"](${specifiers})['"]`
+
 const count = (lines: string[], needle: string) =>
   lines.filter((line) => line.includes(needle)).length
 
 /** The plan's zero-traces check (section 5), as counts the rubric can read. */
 export const tracesStep: Step = async (context) => {
-  const imports = gitGrep(`from '(styled-components|@sanity/ui(/[a-z-]+)?)'`, SOURCE_ROOTS)
+  // Static imports and re-exports, plus `import()`, `require()` and `vi.mock()` specifiers, which a
+  // `from '…'` pattern alone misses
+  const imports = gitGrep(IMPORT_PATTERN('styled-components|@sanity/ui(/[a-z-]+)?'), SOURCE_ROOTS)
+  const ui5Imports = gitGrep(IMPORT_PATTERN('ui5(/[a-z-]+)?'), SOURCE_ROOTS)
   const manifests = gitGrep(`"(styled-components|@sanity/ui)"`, [
     '*package.json',
     'pnpm-workspace.yaml',
@@ -82,8 +88,10 @@ export const tracesStep: Step = async (context) => {
   }
   const summary = {
     imports: {
-      'styled-components': count(imports, `'styled-components'`),
-      '@sanity/ui': imports.length - count(imports, `'styled-components'`),
+      'styled-components': count(imports, 'styled-components'),
+      '@sanity/ui': imports.length - count(imports, 'styled-components'),
+      // The `ui5` alias is `@sanity/ui` 5: arms 1-3 must remove it, arm 4 renames it in phase D
+      'ui5': ui5Imports.length,
     },
     manifestEntries: {
       'styled-components': count(manifests, '"styled-components"'),
@@ -101,6 +109,7 @@ export const tracesStep: Step = async (context) => {
   writeJson(path.join(context.outDir, 'traces', 'traces.json'), {
     summary,
     imports: imports.slice(0, 2000),
+    ui5Imports: ui5Imports.slice(0, 2000),
     manifests,
     lockfile,
     built,
