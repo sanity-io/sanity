@@ -1,8 +1,5 @@
 import {EditorState, type Extension} from '@codemirror/state'
 import {ClientError, type LiveEvent, type SanityClient} from '@sanity/client'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
 import {
   act,
   cleanup,
@@ -25,11 +22,15 @@ import {defer, type Observable, of, Subject} from 'rxjs'
 import {type PerspectiveContextValue} from 'sanity'
 import {useScheduledDraftsEnabled} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
+  KitRoot,
+  LayerProvider,
+  ToastProvider,
   type UpsellDataResult,
   type UpsellDialogProps,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
+import {nativeSelectOf, pickOption, selectValueOf} from '../../../test/select'
 import {tooltipOf} from '../../../test/tooltip'
 import {
   VisionAgentActionInvoked,
@@ -79,8 +80,6 @@ const telemetry = vi.hoisted(() => ({log: vi.fn()}))
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: () => telemetry,
 }))
-
-const theme = buildTheme()
 
 // `usePerspective` is backed by a tiny external store so that changing the navbar perspective
 // re-renders subscribers, as the real context-based hook does
@@ -641,7 +640,7 @@ function renderRedesign(
 
   // Inside an Activity boundary, as the studio keeps recent tools mounted (`reactActivityMode`)
   const ui = (mode: 'visible' | 'hidden') => (
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <ToastProvider>
         <LayerProvider>
           <Activity mode={mode}>
@@ -654,7 +653,7 @@ function renderRedesign(
           </Activity>
         </LayerProvider>
       </ToastProvider>
-    </ThemeProvider>
+    </KitRoot>
   )
   const view = render(ui('visible'))
 
@@ -708,7 +707,16 @@ function stubViewTransitions(onPicture?: (state: 'old' | 'new') => void) {
   })
   const stubs: [object, string, unknown][] = [
     [document, 'startViewTransition', startViewTransition],
-    [document, 'fonts', {status: 'loaded', ready: Promise.resolve()}],
+    [
+      document,
+      'fonts',
+      {
+        status: 'loaded',
+        ready: Promise.resolve(),
+        addEventListener() {},
+        removeEventListener() {},
+      },
+    ],
     [root, 'getAnimations', () => []],
     [root, 'animate', () => ({cancel: () => {}, finished: Promise.resolve()})],
   ]
@@ -774,7 +782,7 @@ async function openMenu(buttonTestId: string, menuTestId: string): Promise<HTMLE
   await waitFor(() => {
     menu = screen
       .getAllByTestId(menuTestId)
-      .find((candidate) => !candidate.closest('[style*="display: none"]'))
+      .find((candidate) => !candidate.closest('[hidden], [data-closed]'))
     expect(menu).toBeTruthy()
   })
   return menu as HTMLElement
@@ -900,6 +908,13 @@ function isDisabled(element: HTMLElement): boolean {
 function describedBy(element: HTMLElement): string | null {
   const id = element.getAttribute('aria-describedby')
   return id === null ? null : document.getElementById(id)?.textContent || ''
+}
+
+/** The elements that show a toast's text, not the live region that repeats it for screen readers */
+function toastTexts(text: string): HTMLElement[] {
+  return screen
+    .queryAllByText(text)
+    .filter((element) => !element.closest('[data-ui-sdk-announcer]'))
 }
 
 function selectValue(testId: string): string {
@@ -1892,9 +1907,7 @@ describe('VisionRedesign', () => {
       '/v2025-02-19/data/history/test/documents/a?revision=r2',
       '/v2025-02-19/data/history/test/documents/a?revision=r1',
     ])
-    expect((screen.getByTestId('vision-delta-before-revision') as HTMLSelectElement).value).toBe(
-      'r1',
-    )
+    expect(selectValueOf('vision-delta-before-revision')).toBe('r1')
     // Nothing changed between the two, so the filter does not match
     await waitFor(() =>
       expect(text(screen.getByTestId('vision-delta-match'))).toBe('vision.delta.no-match'),
@@ -2181,6 +2194,7 @@ describe('VisionRedesign', () => {
     // The button points at the notice and focuses its action, scrolling the whole notice into
     // view without the focus call scrolling the button alone
     const scrolled: Element[] = []
+    const {scrollIntoView} = Element.prototype
     Object.defineProperty(Element.prototype, 'scrollIntoView', {
       configurable: true,
       value(this: Element, arg?: boolean | ScrollIntoViewOptions) {
@@ -2200,7 +2214,7 @@ describe('VisionRedesign', () => {
       expect(scrolled).toEqual([notice])
     } finally {
       focusSpy.mockRestore()
-      Reflect.deleteProperty(Element.prototype, 'scrollIntoView')
+      Element.prototype.scrollIntoView = scrollIntoView
     }
     fireEvent.click(screen.getByTestId('vision-option-use-cdn-blocked-use-published'))
     expect(perspectiveSelect().value).toBe('published')
@@ -2361,7 +2375,7 @@ describe('VisionRedesign', () => {
     await waitFor(() => {
       menu = screen
         .getAllByTestId('vision-result-view-menu')
-        .find((candidate) => !candidate.closest('[style*="display: none"]'))
+        .find((candidate) => !candidate.closest('[hidden], [data-closed]'))
       expect(menu).toBeTruthy()
     })
     fireEvent.click(within(menu as HTMLElement).getByTestId('vision-result-view-tree'))
@@ -2627,11 +2641,9 @@ describe('VisionRedesign', () => {
       const {fetchCalls} = renderRedesign()
       openOptions()
       fireEvent.click(screen.getByTestId('vision-option-source-map'))
-      const format = openSettings().getByTestId(
-        'vision-settings-source-map-format',
-      ) as HTMLSelectElement
-      expect(format.value).toBe('true')
-      fireEvent.change(format, {target: {value: 'withKeyArraySelector'}})
+      const format = openSettings().getByTestId('vision-settings-source-map-format')
+      expect(nativeSelectOf(format).value).toBe('true')
+      pickOption(format, 'vision.settings.source-map.format.with-key-array-selector')
       await waitFor(() =>
         expect(getStoredState().response).toMatchObject({resultSourceMap: 'withKeyArraySelector'}),
       )
@@ -2857,7 +2869,9 @@ describe('VisionRedesign', () => {
     renderRedesign()
     openRequestTab('options')
     const defaultItem = () => {
-      fireEvent.click(screen.getByTestId('vision-option-perspective-select'))
+      const select = screen.getByTestId('vision-option-perspective-select')
+      // A menu opens when its button is pressed, and a second press closes it
+      if (select.getAttribute('aria-expanded') !== 'true') fireEvent.click(select)
       return screen.getByTestId('vision-option-perspective-item-default')
     }
     expect(text(defaultItem())).toContain('vision.options.perspective.default.subtitle-for-version')
@@ -2882,7 +2896,7 @@ describe('VisionRedesign', () => {
     // Labelled controls (Generate, Explain) say what they do themselves; the icon-only
     // Generate mutations control keeps its name as the tooltip's first line
     const tooltipTexts = notes().map((note) =>
-      text(note.closest<HTMLElement>('[data-ui="Tooltip"]') as HTMLElement),
+      text(note.closest<HTMLElement>('[role="tooltip"]') as HTMLElement),
     )
     expect(tooltipTexts.toSorted()).toEqual([
       'vision.agent-actions.credits',
@@ -3320,7 +3334,7 @@ describe('VisionRedesign', () => {
     }
 
     function isChecked(element: HTMLElement): boolean {
-      return (element as HTMLInputElement).checked
+      return element.getAttribute('aria-checked') === 'true'
     }
 
     it('turns off the AI features the user switches off in the settings, and remembers it', async () => {
@@ -3915,8 +3929,10 @@ describe('VisionRedesign', () => {
     expect(tooltipOf(menuButton)?.textContent).toBe('vision.result.more-actions')
 
     const menu = await openExportMenu()
-    const entries = Array.from(menu.querySelectorAll('[data-testid^="vision-export-"], hr'), (el) =>
-      el.tagName === 'HR' ? 'divider' : el.getAttribute('data-testid'),
+    const entries = Array.from(
+      menu.querySelectorAll('[data-testid^="vision-export-"], [data-ui="MenuDivider"]'),
+      (el) =>
+        el.getAttribute('data-ui') === 'MenuDivider' ? 'divider' : el.getAttribute('data-testid'),
     )
     expect(entries).toEqual([
       'vision-export-json',
@@ -4645,7 +4661,9 @@ describe('VisionRedesign', () => {
     let menu = await openParamsMenu()
     expect(isItemDisabled(within(menu).getByTestId('vision-params-export-typescript'))).toBe(true)
     expect(isItemDisabled(within(menu).getByTestId('vision-params-export-zod'))).toBe(true)
-    fireEvent.keyDown(menu, {key: 'Escape'})
+    // Both items are disabled, which take no keys: the button closes the menu again
+    fireEvent.click(screen.getByTestId('vision-params-menu-button'))
+    await waitFor(() => expect(menu.hasAttribute('data-open')).toBe(false))
 
     typeQuery('*[_type == "author" && name == $name][0...$limit]')
     menu = await openParamsMenu()
@@ -5998,7 +6016,7 @@ describe('VisionRedesign', () => {
       expect(text(tabs[1])).toContain('Pages')
       expect(text(tabs[2])).toContain('Posts')
       expect(getQueryEditor().value).toBe('')
-      expect(await screen.findByText('vision.saved.opened-as-tabs')).toBeTruthy()
+      await waitFor(() => expect(toastTexts('vision.saved.opened-as-tabs')).toHaveLength(1))
       await waitFor(() =>
         expect(getStoredState().openedSavedQueries).toEqual([
           'saved-pages',
@@ -6021,7 +6039,7 @@ describe('VisionRedesign', () => {
       renderRedesign()
       await new Promise((resolve) => setTimeout(resolve, 50))
       expect(screen.getAllByTestId('vision-tab')).toHaveLength(3)
-      expect(screen.queryByText('vision.saved.opened-as-tabs')).toBeNull()
+      expect(toastTexts('vision.saved.opened-as-tabs')).toHaveLength(0)
 
       // A closed one stays closed, listed in Restore tabs like any closed tab
       fireEvent.click(
@@ -6032,7 +6050,7 @@ describe('VisionRedesign', () => {
       renderRedesign()
       await new Promise((resolve) => setTimeout(resolve, 50))
       expect(screen.getAllByTestId('vision-tab')).toHaveLength(2)
-      expect(screen.queryByText('vision.saved.opened-as-tabs')).toBeNull()
+      expect(toastTexts('vision.saved.opened-as-tabs')).toHaveLength(0)
       fireEvent.click(screen.getByTestId('vision-sidebar-closed-tabs'))
       const closed = await screen.findAllByTestId('vision-closed-tab')
       expect(closed.map(text)).toEqual([expect.stringContaining('Posts')])
@@ -6078,7 +6096,7 @@ describe('VisionRedesign', () => {
 
     await waitFor(() => expect(getStoredState().openedSavedQueries).toEqual(['saved-pages']))
     expect(screen.getAllByTestId('vision-tab')).toHaveLength(1)
-    expect(screen.queryByText('vision.saved.opened-as-tabs')).toBeNull()
+    expect(toastTexts('vision.saved.opened-as-tabs')).toHaveLength(0)
   })
 
   it('opens on the query the classic tool last showed', () => {
@@ -6162,7 +6180,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'share'}),
     )
-    await screen.findByText('vision.tabs.share-success')
+    await waitFor(() => expect(toastTexts('vision.tabs.share-success')).toHaveLength(1))
 
     // Listed as shared, the tab is marked as such and, unchanged, has nothing to share again
     sanityMocks.savedQueries = {
@@ -6233,7 +6251,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'unshare'}),
     )
-    await screen.findByText('vision.tabs.unshare-success')
+    await waitFor(() => expect(toastTexts('vision.tabs.unshare-success')).toHaveLength(1))
   })
 
   it('keeps a tab shared when unsharing it fails', async () => {
@@ -6633,16 +6651,12 @@ describe('VisionRedesign', () => {
     )
   })
 
-  it('groups the rail tooltips, so once one has opened its neighbours open at once', () => {
+  it('names the rail buttons by tooltips', () => {
     renderRedesign()
-    // The browser opens a tooltip after the group's delay, which drops to none once one has opened
     const shared = screen.getByTestId('vision-sidebar-shared')
     const closedTabs = screen.getByTestId('vision-sidebar-closed-tabs')
     expect(tooltipOf(shared)?.textContent).toBe('vision.sidebar.shared-queries')
     expect(tooltipOf(closedTabs)?.textContent).toBe('vision.sidebar.closed-tabs')
-    const group = shared.closest('[data-ui="TooltipGroup"]')
-    expect(group).toBeTruthy()
-    expect(closedTabs.closest('[data-ui="TooltipGroup"]')).toBe(group)
   })
 
   it('sets the fields hidden from history diffs in the settings', async () => {
@@ -6839,20 +6853,6 @@ describe('VisionRedesign', () => {
     // The phone layout follows the whole tool, so a floating drawer cannot switch it back out
     resizeElement(root, {width: 560, height: 800})
     expect(root.dataset.visionLayout).toBe('mobile')
-  })
-
-  // The redesign's stylesheet and @sanity/ui's runtime stylesheet load in either order (the
-  // built studio links the stylesheet first, `sanity dev` injects it later), so a layout the two
-  // disagree on must come from the component's own `display` prop: a `display: flex` in the
-  // stylesheet that ties with Box's `.x:not([hidden]) {display: block}` loses in a built studio,
-  // and the result scroller, and the graph filling it, get no height (jsdom resolves the
-  // runtime stylesheet and no CSS module here, so what is asserted is the prop's rule alone)
-  it('lays out the result card as a flex column through its own display rule', async () => {
-    renderRedesign()
-    const result = await screen.findByTestId('vision-result')
-    const style = getComputedStyle(result)
-    expect(style.display).toBe('flex')
-    expect(result.querySelector('[data-testid="vision-result-toolbar"]')).not.toBeNull()
   })
 
   it('hides the pane that is not shown in the phone layout through the hidden attribute', async () => {

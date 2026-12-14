@@ -1,7 +1,10 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {useEffect, useState} from 'react'
-import {Button, IconButton} from 'ui5'
+import {
+  Button,
+  IconButton,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {VisionTooltip} from '../VisionTooltip'
 

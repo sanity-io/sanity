@@ -2,11 +2,19 @@ import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {SearchIcon} from '@sanity/icons/Search'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Button, Card, TextInput} from '@sanity/ui'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
+import {
+  Box,
+  Button,
+  Card,
+  Code,
+  Flex,
+  IconButton,
+  Text,
+  KitTextInput as TextInput,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Code, Flex, IconButton, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

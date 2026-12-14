@@ -1,9 +1,15 @@
 import {type SanityClient} from '@sanity/client'
-import {Card, Stack} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
+import {
+  Button,
+  Card,
+  Code,
+  Flex,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

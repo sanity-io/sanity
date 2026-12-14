@@ -1,6 +1,8 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react'
+import {
+  KitRoot,
+  LayerProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {COPIED_FEEDBACK_MS, CopyResultButton} from './CopyResultButton'
@@ -19,15 +21,13 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 function renderButton(onCopy: () => Promise<boolean>) {
   render(
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <LayerProvider>
         <CopyResultButton label="Copy result" onCopy={onCopy} />
       </LayerProvider>
-    </ThemeProvider>,
+    </KitRoot>,
   )
 }
 
@@ -102,11 +102,11 @@ describe('CopyResultButton', () => {
   it('copies nothing while disabled', async () => {
     const onCopy = vi.fn(() => Promise.resolve(true))
     render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <LayerProvider>
           <CopyResultButton disabled label="Copy result" onCopy={onCopy} />
         </LayerProvider>
-      </ThemeProvider>,
+      </KitRoot>,
     )
     await click()
     expect(onCopy).not.toHaveBeenCalled()
@@ -114,7 +114,7 @@ describe('CopyResultButton', () => {
 
   it.each([false, true])('passes tabIndex to the button when iconOnly is %s', (iconOnly) => {
     render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <LayerProvider>
           <CopyResultButton
             iconOnly={iconOnly}
@@ -123,7 +123,7 @@ describe('CopyResultButton', () => {
             tabIndex={-1}
           />
         </LayerProvider>
-      </ThemeProvider>,
+      </KitRoot>,
     )
     expect(button().getAttribute('tabindex')).toBe('-1')
   })

@@ -4,12 +4,20 @@ import {LaunchIcon} from '@sanity/icons/Launch'
 import {RetrieveIcon} from '@sanity/icons/Retrieve'
 import {SearchIcon} from '@sanity/icons/Search'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Button, Card, TextInput} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {useDateTimeFormat, UserAvatar} from 'sanity'
+import {
+  Box,
+  Button,
+  Card,
+  Code,
+  Flex,
+  IconButton,
+  Text,
+  KitTextInput as TextInput,
+  useToast,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex, IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type QueryConfig} from '../../../hooks/useSavedQueries'

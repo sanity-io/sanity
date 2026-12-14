@@ -1,10 +1,21 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Badge, type BadgeTone, Card, Label, Stack} from '@sanity/ui'
 import {Suspense, useCallback, useId, useMemo, useState} from 'react'
+import {
+  Badge,
+  Box,
+  Button,
+  Card,
+  Flex,
+  Grid,
+  IconButton,
+  Label,
+  Stack,
+  Text,
+  type BadgeTone,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Grid, Button as Ui5Button, IconButton, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
@@ -431,7 +442,7 @@ export function MutateTab(props: MutateTabProps) {
                   )}
                   <VisionMenuButton
                     button={
-                      <Ui5Button
+                      <Button
                         data-testid="vision-mutate-add"
                         disabled={!canAdd}
                         iconStart={AddIcon}

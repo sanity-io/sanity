@@ -1,11 +1,19 @@
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card, Select, Stack, TextArea} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {dequal} from 'dequal/lite'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
+import {
+  Box,
+  Button,
+  Card,
+  Flex,
+  Select,
+  Stack,
+  Text,
+  TextArea,
+  useToast,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

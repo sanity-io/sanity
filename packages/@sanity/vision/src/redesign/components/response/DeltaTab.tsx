@@ -1,7 +1,18 @@
-import {Badge, Card, Label, Select, Stack, TextInput} from '@sanity/ui'
 import {useCallback, useEffect, useId, useState} from 'react'
+import {
+  Badge,
+  Box,
+  Button,
+  Card,
+  Flex,
+  Grid,
+  Label,
+  Select,
+  Stack,
+  Text,
+  KitTextInput as TextInput,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Grid, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

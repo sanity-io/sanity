@@ -1,11 +1,17 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Button, Card, Stack} from '@sanity/ui'
 import {Suspense, use, useCallback, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {useNumberFormat} from 'sanity'
-import {useProjectStore} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
+import {
+  Button,
+  Card,
+  Flex,
+  Link,
+  Stack,
+  Text,
+  useProjectStore,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Link} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {

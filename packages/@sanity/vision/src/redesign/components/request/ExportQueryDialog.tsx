@@ -1,9 +1,20 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Card, rem, Stack, Tab, TabList, TabPanel, Text as SanityText, useTheme} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
+import {
+  Box,
+  Button,
+  Card,
+  Flex,
+  Stack,
+  Tab,
+  TabList,
+  TabPanel,
+  Text,
+  rem,
+  useTheme,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {createHighlightSpecs} from '../../../codemirror/useCodemirrorTheme'
@@ -26,7 +37,6 @@ import {highlightSnippet} from '../../util/highlightSnippet'
 import {CopyButton} from '../CopyButton'
 import * as overlays from '../overlays.module.css'
 import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionDialog} from '../VisionDialog'
 
 const COPIED_FEEDBACK_MS = 1500
@@ -46,7 +56,6 @@ function HighlightedCode(props: {file: ExportSnippetFile}) {
   const theme = useTheme()
   const specs = useMemo(() => createHighlightSpecs(theme), [theme])
   const spans = useMemo(() => highlightSnippet(file, specs), [file, specs])
-  // oxlint-disable-next-line no-deprecated -- the editors' theme reads the same v1 fonts
   const {family, sizes} = theme.sanity.fonts.code
   const size = sizes[1]
   return (
@@ -100,9 +109,9 @@ function SnippetFile(props: {
           paddingY={1}
         >
           <Box flexGrow={1} style={{minWidth: 0}}>
-            <SanityText muted size={1} textOverflow="ellipsis">
+            <Text as="span" muted size={1} textOverflow="ellipsis">
               <code data-testid="vision-export-file-path">{file.path}</code>
-            </SanityText>
+            </Text>
           </Box>
           <CopyButton
             label={t('vision.export-query.copy-file')}
@@ -187,7 +196,7 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
       onClose={onClose}
       width={2}
     >
-      <Box className={themeStyles.themeTokens} padding={4}>
+      <Box padding={4}>
         <Stack gap={4}>
           <Text muted size={1} as="div" trim={true}>
             {t('vision.export-query.description')}

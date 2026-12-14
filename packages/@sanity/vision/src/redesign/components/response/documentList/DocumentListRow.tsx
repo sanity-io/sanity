@@ -15,13 +15,13 @@ import {
   isDraftId,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
+  IconButton,
   PreviewCard,
   SanityDefaultPreview,
   useValuePreview,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
-import {IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../../i18n'

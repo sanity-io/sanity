@@ -1,6 +1,10 @@
-import {Card, Label} from '@sanity/ui'
 import {type ReactNode, useEffect, useRef} from 'react'
-import {Box, Flex} from 'ui5'
+import {
+  Box,
+  Card,
+  Flex,
+  Label,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {redesignParamsExtensions} from '../../util/editorTheme'

@@ -1,5 +1,5 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback} from 'react'
+import {useToast} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 /**
  * Copies text to the clipboard and confirms with a toast titled `successTitle`; without one, the

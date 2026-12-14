@@ -92,6 +92,18 @@ describe('Autocomplete selection', () => {
 
     expect(input).toHaveValue('alpha')
   })
+
+  it('replaces what was typed when the caller gives it a new value', async () => {
+    const {rerender} = render(
+      <Autocomplete aria-label="Search" id="search" options={options} value="alpha" />,
+    )
+    const input = screen.getByRole('combobox', {name: 'Search'})
+    await userEvent.type(input, 'x')
+    expect(input).toHaveValue('alphax')
+
+    rerender(<Autocomplete aria-label="Search" id="search" options={options} value="" />)
+    expect(input).toHaveValue('')
+  })
 })
 
 describe('Autocomplete openButton', () => {

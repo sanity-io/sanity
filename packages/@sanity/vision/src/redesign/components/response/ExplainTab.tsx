@@ -3,10 +3,19 @@ import {BoltIcon} from '@sanity/icons/Bolt'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Button, Card, type CardTone, Label, Stack} from '@sanity/ui'
 import {type ComponentType, useId, useMemo, useState} from 'react'
+import {
+  Box,
+  Button,
+  Card,
+  Code,
+  Flex,
+  Label,
+  Stack,
+  Text,
+  type CardTone,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Code, Text, Box, Flex, Button as Ui5Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {useAiFeatures} from '../../aiFeatures'
@@ -146,7 +155,7 @@ function Explanation({explanation, improve}: ExplanationProps) {
         {details && (
           <Stack gap={3}>
             <Flex>
-              <Ui5Button
+              <Button
                 aria-controls={detailsId}
                 aria-expanded={detailsOpen}
                 data-testid="vision-explanation-details-toggle"
@@ -272,7 +281,7 @@ export function ExplainTab(props: ExplainTabProps) {
               />
             </AgentActionsTooltip>
           )}
-          <Ui5Button
+          <Button
             data-testid="vision-explain-plan-button"
             disabled={!canExplain || plan.status === 'loading'}
             // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy

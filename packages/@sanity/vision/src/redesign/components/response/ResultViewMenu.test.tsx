@@ -1,9 +1,11 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {JsonIcon} from '@sanity/icons/Json'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, waitFor, within} from '@testing-library/react'
 import {useState} from 'react'
+import {
+  KitRoot,
+  LayerProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {TreeViewIcon} from '../viewIcons'
@@ -22,8 +24,6 @@ vi.stubGlobal(
     dispatchEvent: vi.fn(),
   })),
 )
-
-const theme = buildTheme()
 
 function shownText(element: HTMLElement): string {
   return element.textContent || ''
@@ -53,7 +53,7 @@ interface HarnessProps {
 function Harness({onChange, testId, views = VIEWS}: HarnessProps) {
   const [view, setView] = useState<View>('json')
   return (
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <LayerProvider>
         <ResultViewMenu
           onChange={(next) => {
@@ -65,7 +65,7 @@ function Harness({onChange, testId, views = VIEWS}: HarnessProps) {
           views={views}
         />
       </LayerProvider>
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 
@@ -92,7 +92,7 @@ describe('ResultViewMenu', () => {
 
     const menu = await openMenu()
     expect(button.getAttribute('aria-controls')).toBe(menu.id)
-    expect(within(menu).getByRole('menu', {hidden: true})).toBeTruthy()
+    expect(menu.getAttribute('role')).toBe('menu')
     const items = within(menu).getAllByRole('menuitemradio', {hidden: true})
     expect(items.map((item) => item.textContent)).toEqual(['JSON', 'Tree', 'Documents'])
     expect(items.map((item) => item.getAttribute('aria-checked'))).toEqual([

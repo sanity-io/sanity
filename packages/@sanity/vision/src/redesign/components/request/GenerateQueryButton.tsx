@@ -1,5 +1,5 @@
-import {Button} from '@sanity/ui'
 import {type ComponentProps} from 'react'
+import {Button} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {AnimatedSparklesIcon} from './AnimatedSparklesIcon'
 

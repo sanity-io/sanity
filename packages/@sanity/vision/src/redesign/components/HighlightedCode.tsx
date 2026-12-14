@@ -1,6 +1,10 @@
 import {type ThemedToken} from '@pierre/highlights/core'
-import {rem, useTheme, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {type CSSProperties, Fragment, useEffect, useMemo, useState} from 'react'
+import {
+  rem,
+  useTheme,
+  useTheme_v2 as useThemeV2,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {createHighlightSpecs} from '../../codemirror/useCodemirrorTheme'
 import {visionSyntaxProperties} from '../util/codeDiffTheme'

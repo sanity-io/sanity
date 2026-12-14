@@ -1,8 +1,10 @@
 import {Schema} from '@sanity/schema'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type KeyboardEventHandler, type ReactNode, useState} from 'react'
+import {
+  KitRoot,
+  LayerProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {type Params} from '../../../util/parseParams'
@@ -23,28 +25,32 @@ vi.mock('sanity/i18n', () => ({
 }))
 // The Studio's calendar reads the time zone from the studio preferences; it is covered by its own
 // tests, and stands in here for what it sends and receives
-vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', () => ({
-  getCalendarLabels: (t: (key: string) => string) => ({
-    ariaLabel: t('calendar.button.aria-label'),
-    tooltipText: t('calendar.button.tooltip-text'),
+vi.mock(
+  'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy',
+  async (importOriginal) => ({
+    ...(await importOriginal()),
+    getCalendarLabels: (t: (key: string) => string) => ({
+      ariaLabel: t('calendar.button.aria-label'),
+      tooltipText: t('calendar.button.tooltip-text'),
+    }),
+    DatePicker: (props: {
+      value?: Date
+      selectTime?: boolean
+      onChange: (date: Date) => void
+      onKeyUp: KeyboardEventHandler<HTMLDivElement>
+    }) => (
+      <div data-testid="date-picker" onKeyUp={props.onKeyUp}>
+        <output data-testid="date-picker-value">{props.value?.toISOString() ?? 'none'}</output>
+        <output data-testid="date-picker-select-time">{String(props.selectTime)}</output>
+        <button onClick={() => props.onChange(new Date(PICKED))} type="button">
+          pick
+        </button>
+      </div>
+    ),
   }),
-  DatePicker: (props: {
-    value?: Date
-    selectTime?: boolean
-    onChange: (date: Date) => void
-    onKeyUp: KeyboardEventHandler<HTMLDivElement>
-  }) => (
-    <div data-testid="date-picker" onKeyUp={props.onKeyUp}>
-      <output data-testid="date-picker-value">{props.value?.toISOString() ?? 'none'}</output>
-      <output data-testid="date-picker-select-time">{String(props.selectTime)}</output>
-      <button onClick={() => props.onChange(new Date(PICKED))} type="button">
-        pick
-      </button>
-    </div>
-  ),
-}))
+)
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// The kit reads media queries, which jsdom does not implement
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -58,8 +64,6 @@ vi.stubGlobal(
     dispatchEvent: vi.fn(),
   })),
 )
-
-const theme = buildTheme()
 
 function Harness(props: {initial: string}) {
   const [raw, setRaw] = useState(props.initial)
@@ -79,11 +83,11 @@ function Harness(props: {initial: string}) {
 
 function renderForm(initial = '{}') {
   render(
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <LayerProvider>
         <Harness initial={initial} />
       </LayerProvider>
-    </ThemeProvider>,
+    </KitRoot>,
   )
   const field = screen.getByTestId('vision-params-form-createdAfter')
   return {
@@ -145,13 +149,13 @@ describe('the date and time param input', () => {
     const onFocus = vi.fn()
     const onBlur = vi.fn()
     render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <LayerProvider>
           <div onBlur={onBlur} onFocus={onFocus}>
             <Harness initial="{}" />
           </div>
         </LayerProvider>
-      </ThemeProvider>,
+      </KitRoot>,
     )
     const input = within(screen.getByTestId('vision-params-form-createdAfter')).getByRole('textbox')
     fireEvent.focus(input)

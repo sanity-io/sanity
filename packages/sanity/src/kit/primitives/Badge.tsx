@@ -50,5 +50,10 @@ export function Badge<E extends ElementType = 'div'>(props: BadgeProps<E>) {
   ]
   sizeStyles(base, 'label', fontSize, true)
   base.push(labelWeight.regular)
-  return layoutElement('Badge', 'div', base, {padding, radius, ...rest})
+  return layoutElement('Badge', 'div', base, {
+    'data-tone': tone === 'default' ? undefined : tone,
+    padding,
+    radius,
+    ...rest,
+  })
 }

@@ -1,8 +1,13 @@
 import {type ContentSourceMap} from '@sanity/client'
-import {Stack} from '@sanity/ui'
 import {useMemo} from 'react'
+import {
+  Box,
+  Button,
+  Flex,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {ResultView, type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'

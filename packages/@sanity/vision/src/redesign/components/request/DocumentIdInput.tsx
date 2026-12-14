@@ -1,7 +1,5 @@
 import {type SanityClient} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import {
   createContext,
   type ReactNode,
@@ -27,14 +25,15 @@ import {
   DEFAULT_STUDIO_CLIENT_OPTIONS,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {
+  Autocomplete,
+  Card,
   SanityDefaultPreview,
   useValuePreview,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
-import {cx} from '../../util/cx'
 import {getDocumentTypeNames} from '../../util/documentTypes'
+import {popupScrollRef} from '../../util/popupScroll'
 import * as styles from '../redesign.module.css'
-import * as themeStyles from '../themeTokens.module.css'
 
 /** Wait for a pause in typing before the dataset is queried */
 const SEARCH_DEBOUNCE_MS = 300
@@ -260,12 +259,8 @@ export function DocumentIdInput(props: DocumentIdInputProps) {
       openButton
       options={options}
       placeholder={placeholder}
-      popover={{
-        className: cx(styles.popoverScroll, styles.documentIdMenu, themeStyles.themeTokens),
-        constrainSize: true,
-        matchReferenceWidth: false,
-        portal: true,
-      }}
+      popupRef={popupScrollRef}
+      renderPopup={({list}) => <div className={styles.documentIdMenu}>{list}</div>}
       renderOption={renderDocumentIdOption}
       value={heldValue ?? text}
     />

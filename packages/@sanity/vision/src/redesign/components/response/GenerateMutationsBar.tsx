@@ -1,8 +1,13 @@
-import {Card, Stack} from '@sanity/ui'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
+import {
+  Button,
+  Card,
+  Flex,
+  Stack,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -27,7 +32,6 @@ import {AiCreditsStatus} from '../AiCreditsStatus'
 import {useAiCreditsUpsell} from '../AiCreditsUpsellContext'
 import * as overlays from '../overlays.module.css'
 import {PromptRow} from '../PromptRow'
-import * as styles from '../redesign.module.css'
 
 type GenerateStatus =
   | {type: 'idle'}

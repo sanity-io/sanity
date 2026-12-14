@@ -1,8 +1,8 @@
 import {type SanityClient} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {useEffect, useEffectEvent} from 'react'
 import {useClient} from 'sanity'
+import {useToast} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../i18n'

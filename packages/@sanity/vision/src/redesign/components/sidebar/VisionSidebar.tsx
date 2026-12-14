@@ -6,10 +6,13 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TransferIcon} from '@sanity/icons/Transfer'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button} from '@sanity/ui'
 import {type ComponentType, type MouseEvent, useCallback, useRef, ViewTransition} from 'react'
+import {
+  Box,
+  Button,
+  Flex,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

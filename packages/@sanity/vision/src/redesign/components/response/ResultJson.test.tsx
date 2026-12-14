@@ -1,17 +1,19 @@
-import {Card, studioTheme, ThemeProvider} from '@sanity/ui'
 import {render} from '@testing-library/react'
+import {
+  Card,
+  KitRoot,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterAll, beforeAll, describe, expect, it} from 'vitest'
 
 import {ResultJson} from './ResultJson'
 
 function renderResult() {
   return render(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <KitRoot>
       <Card>
         <ResultJson id="result" label="Result" value={1} />
       </Card>
-    </ThemeProvider>,
+    </KitRoot>,
   )
 }
 
@@ -34,11 +36,13 @@ describe('ResultJson', () => {
     const {container, unmount} = renderResult()
     const gutters = container.querySelector<HTMLElement>('.cm-gutters')
     expect(gutters).not.toBeNull()
-    const style = getComputedStyle(gutters!)
-    expect(style.position).toBe('sticky')
-    expect(style.backgroundColor).not.toBe('transparent')
-    expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
-    expect(style.backgroundColor).not.toBe('')
+    expect(getComputedStyle(gutters!).position).toBe('sticky')
+    // The theme's colors are custom properties that jsdom cannot resolve, so the rule CodeMirror
+    // wrote is read instead of the computed color
+    const rules = [...document.querySelectorAll('style')]
+      .map((style) => style.textContent)
+      .join('\n')
+    expect(rules).toMatch(/\.cm-gutters\s*\{[^}]*background-color:\s*var\(--sanity-color-/)
     unmount()
   })
 })

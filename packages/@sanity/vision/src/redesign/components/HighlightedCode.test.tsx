@@ -1,11 +1,10 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, render, screen, waitFor} from '@testing-library/react'
+import {KitRoot} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {HighlightedCode, type HighlightedCodeLanguage} from './HighlightedCode'
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// The kit reads media queries, which jsdom does not implement
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -20,17 +19,15 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 function renderHighlighted(
   code: string,
   language: HighlightedCodeLanguage,
   scheme: 'light' | 'dark' = 'light',
 ) {
   return render(
-    <ThemeProvider scheme={scheme} theme={theme}>
+    <KitRoot scheme={scheme}>
       <HighlightedCode code={code} data-testid="highlighted-code" language={language} size={1} />
-    </ThemeProvider>,
+    </KitRoot>,
   )
 }
 
@@ -86,7 +83,9 @@ describe('HighlightedCode', () => {
     },
   )
 
-  it('sets Vision syntax custom properties for both light and dark themes', () => {
+  // The theme's colors are `light-dark()` custom properties, so one value serves both schemes and
+  // the browser picks the half by `color-scheme`
+  it('sets Vision syntax custom properties to the theme colors of both schemes', () => {
     const {unmount} = renderHighlighted('const x = 1', 'typescript', 'light')
     const lightPre = screen.getByTestId('highlighted-code')
     const lightKeyword = lightPre.style.getPropertyValue('--vision-syntax-keyword')
@@ -97,6 +96,7 @@ describe('HighlightedCode', () => {
     const darkPre = screen.getByTestId('highlighted-code')
     const darkKeyword = darkPre.style.getPropertyValue('--vision-syntax-keyword')
     expect(darkKeyword).toBeTruthy()
-    expect(darkKeyword).not.toBe(lightKeyword)
+    expect(darkKeyword).toBe(lightKeyword)
+    expect(darkKeyword).toMatch(/^var\(--sanity-color-syntax-/)
   })
 })

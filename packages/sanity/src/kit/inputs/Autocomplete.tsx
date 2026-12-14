@@ -17,6 +17,7 @@ import {
   type ReactNode,
   type Ref,
   type SyntheticEvent,
+  useEffect,
   useMemo,
   useState,
 } from 'react'
@@ -297,6 +298,18 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       ? options
       : options.filter((option) => filterOption(query, option))
   const invalid = Boolean(customValidity)
+
+  // As `TextInput` does, so the form sees the input as invalid, with this message
+  useEffect(() => {
+    inputElement?.setCustomValidity(customValidity ?? '')
+  }, [customValidity, inputElement])
+
+  // As in v4, a new `value` from the caller replaces what was typed since the last selection
+  const [seenValue, setSeenValue] = useState(valueProp)
+  if (valueProp !== seenValue) {
+    setSeenValue(valueProp)
+    if (query !== null) setQuery(null)
+  }
 
   const updateQuery = (next: string | null) => {
     setQuery(next)

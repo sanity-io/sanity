@@ -1,4 +1,4 @@
-import {rem} from '@sanity/ui'
+import {rem} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {describe, expect, it} from 'vitest'
 
 import {

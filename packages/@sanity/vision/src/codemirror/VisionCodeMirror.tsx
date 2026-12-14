@@ -2,7 +2,6 @@ import {history, historyField} from '@codemirror/commands'
 import {forceParsing} from '@codemirror/language'
 import {type EditorState, type Extension, type StateEffect, Transaction} from '@codemirror/state'
 import {type Command, EditorView, type ViewUpdate} from '@codemirror/view'
-import {rem, useTheme} from '@sanity/ui'
 import CodeMirror, {
   EditorSelection,
   type ReactCodeMirrorProps,
@@ -19,6 +18,10 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
+import {
+  rem,
+  useTheme,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {EDITOR_FONT_SIZE, editorContentPaddingTop} from './editorMetrics'
 import {historyCompartment} from './extensions'
@@ -53,9 +56,7 @@ function EditorRoot({
     '--vision-editor-font-size': `${EDITOR_FONT_SIZE}px`,
     // The space between the gutters' divider and the text (`redesignEditorTheme`)
     '--vision-editor-line-padding-left': `${rem(6)}`,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     '--vision-editor-content-border-right-width': `${rem(sanity.space[4])}`,
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     '--vision-editor-content-padding-top': editorContentPaddingTop(sanity.space, underHeader),
   }
 

@@ -1,9 +1,8 @@
-import {Stack} from '@sanity/ui'
 import {useMemo, useRef, useState} from 'react'
 import {type WorkspaceSummary} from 'sanity'
 import {useWorkspaces} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {Stack, Text} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionDatasetMode} from '../../store/types'

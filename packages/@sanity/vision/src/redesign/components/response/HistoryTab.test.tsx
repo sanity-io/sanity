@@ -1,6 +1,8 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, within} from '@testing-library/react'
+import {
+  KitRoot,
+  LayerProvider,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
 import {type FetchHistoryEntry} from '../../store/types'
@@ -39,7 +41,7 @@ vi.mock('sanity/i18n', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// The kit reads media queries, which jsdom does not implement
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -54,7 +56,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
 const URL = 'https://example.api.sanity.io/v2025-02-19/data/query/test?query=*'
 
 function entry(id: string, second: number, overrides: Partial<FetchHistoryEntry> = {}) {
@@ -99,11 +100,11 @@ function createHistory(latest: Partial<FetchHistoryEntry> = {}): FetchHistoryEnt
 
 function renderTab(history = createHistory(), hiddenFields: string[] = []) {
   render(
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <LayerProvider>
         <HistoryTab hiddenFields={hiddenFields} history={history} />
       </LayerProvider>
-    </ThemeProvider>,
+    </KitRoot>,
   )
   return screen.getAllByTestId('vision-history-entry')
 }

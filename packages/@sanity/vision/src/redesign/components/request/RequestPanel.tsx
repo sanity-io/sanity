@@ -1,7 +1,6 @@
 import {JsonIcon} from '@sanity/icons/Json'
 import {PlayIcon} from '@sanity/icons/Play'
 import {StopIcon} from '@sanity/icons/Stop'
-import {Badge, Button, Label} from '@sanity/ui'
 import {
   type RefObject,
   type SetStateAction,
@@ -14,8 +13,14 @@ import {
 } from 'react'
 import {createPortal} from 'react-dom'
 import {type Schema, useSchema} from 'sanity'
+import {
+  Badge,
+  Box,
+  Button,
+  Flex,
+  Label,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {groqExtensions} from '../../../codemirror/extensions'

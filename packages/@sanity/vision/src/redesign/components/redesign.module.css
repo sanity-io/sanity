@@ -654,7 +654,7 @@
   flex: 1 1 auto;
   align-items: center;
   align-self: stretch;
-  gap: var(--sui-space-2, 8px);
+  gap: 8px;
   min-width: 0;
   margin: 0;
   padding: 0 8px 0 12px;
@@ -810,9 +810,7 @@
 }
 
 .tooltipTargetCritical {
-  --sui-press-area-color: light-dark(var(--sui-red-600), var(--sui-red-400));
-  --sui-press-area-color-muted: light-dark(var(--sui-red-600), var(--sui-red-400));
-  color: var(--sui-press-area-color);
+  color: var(--card-badge-critical-fg-color);
 }
 
 /* Every text of a `StableLabel` shares one cell, so the widest sets the width */
@@ -829,53 +827,30 @@
 }
 
 /*
- * A button that is unavailable but keeps focus and its tooltip, which says why: it looks like
- * Sanity UI 5's disabled button
+ * A button that is unavailable but keeps focus and its tooltip, which says why: it looks like a
+ * disabled button
  */
 .unavailableButton[aria-disabled='true'],
 .unavailableButton[aria-disabled='true']:hover {
-  background: var(--sui-inert-background);
-  color: var(--sui-inert-foreground);
+  background: var(--card-badge-neutral-bg-color);
+  color: var(--card-muted-fg-color);
   cursor: default;
   transform: none;
 }
 
 /*
- * A menu's popover is `fullBleed`, so ui5 adds no padding: this is the menu's inset, the tight one
- * Vision uses. A menu taller than the viewport scrolls inside its popover.
+ * The menu's inset is the tight one Vision uses, and its items sit flush, as in the rest of the
+ * redesign: the divider keeps the space between groups. A menu taller than the viewport scrolls
+ * inside its popup.
  */
 .visionMenuPopover {
   max-height: calc(100dvh - 24px);
-  min-width: calc(160px + 2 * var(--sui-space-1));
+  min-width: 168px;
   overflow-y: auto;
 }
 
-/* Items sit flush, as in the rest of the redesign; the divider keeps the space between groups */
-.visionMenuPopover > [role='menu'] {
-  gap: 0;
-}
-
 .visionMenuDivider {
-  margin-block: var(--sui-space-1);
-}
-
-.visionMenuItemCritical {
-  --sui-list-color: light-dark(var(--sui-red-800), var(--sui-red-200));
-  --sui-list-color-muted: light-dark(var(--sui-red-600), var(--sui-red-400));
-}
-
-/* A disabled item that explains why in a tooltip: focusable, but looks and acts disabled */
-.visionMenuItemInert {
-  --sui-list-color: var(--sui-inert-foreground);
-  --sui-list-color-muted: var(--sui-inert-foreground);
-  cursor: default;
-}
-
-/* `Menu.Button` fills a focused item, and focuses the item under the pointer; the focus ring alone
- * marks a disabled one */
-.visionMenuItemInert:hover,
-.visionMenuItemInert:focus {
-  --sui-background-color: transparent;
+  margin-block: 4px;
 }
 
 /* The reason a CSV file cannot be built, under the label of its disabled item. The label is one

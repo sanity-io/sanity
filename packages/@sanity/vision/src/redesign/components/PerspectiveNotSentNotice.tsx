@@ -1,7 +1,11 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import {
+  Card,
+  Flex,
+  Icon,
+  Text,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Icon} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {type ResolvedRequest} from '../hooks/useResolvedRequest'

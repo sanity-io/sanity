@@ -1,9 +1,14 @@
-import {Card, Flex, Label, Stack} from '@sanity/ui'
-import {Tooltip} from '@sanity/ui/tooltip'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
+import {
+  Card,
+  Flex,
+  Label,
+  Stack,
+  Text,
+  Tooltip,
+} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {fn, expect, screen, userEvent, within} from 'storybook/test'
-import {Text} from 'ui5'
 
 import {HighlightedCode} from '../HighlightedCode'
 import {GenerateQueryButton} from './GenerateQueryButton'
@@ -63,7 +68,15 @@ export const UnderQuery: Story = {
  */
 export const InTooltip: Story = {
   render: (args) => (
-    <Tooltip content={<Text size={1}>Uses AI credits</Text>} placement="bottom" portal>
+    <Tooltip
+      content={
+        <Text as="span" size={1}>
+          Uses AI credits
+        </Text>
+      }
+      placement="bottom"
+      portal
+    >
       <GenerateQueryButton {...args} />
     </Tooltip>
   ),
