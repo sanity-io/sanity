@@ -9,6 +9,7 @@ import {type Mock, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useTargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
 import {activeCardinalityOneRelease} from '../../../../../../core/releases/__fixtures__/release.fixture'
+import {ToastProvider} from '../../../../../../kit'
 import {usePaneRouter} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
 import {useDocumentPaneInfo} from '../../../useDocumentPaneInfo'
@@ -119,13 +120,15 @@ function renderActions(
 
   return render(
     <TestProvider>
-      <RouterProvider
-        router={router}
-        state={{_searchParams: options.stickyParams ?? []}}
-        onNavigate={noop}
-      >
-        <CopyDocumentActions />
-      </RouterProvider>
+      <ToastProvider>
+        <RouterProvider
+          router={router}
+          state={{_searchParams: options.stickyParams ?? []}}
+          onNavigate={noop}
+        >
+          <CopyDocumentActions />
+        </RouterProvider>
+      </ToastProvider>
     </TestProvider>,
   )
 }

@@ -1,6 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
+import {type PropsWithChildren} from 'react'
 import {type SystemVariant, usePerspective} from 'sanity'
 import {defineLocaleResourceBundle} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
@@ -12,6 +13,7 @@ import {useSetPerspective} from '../../../../../../core/perspective/useSetPerspe
 import {useDocumentVersions} from '../../../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../core/releases/store/types'
 import {useVariantDocumentOperations} from '../../../../../../core/variants/hooks/useVariantDocumentOperations'
+import {ToastProvider} from '../../../../../../kit'
 import {type PaneRouterContextValue} from '../../../../../components/paneRouter/types'
 import {PaneRouterContext} from '../../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace, structureUsEnglishLocaleBundle} from '../../../../../i18n'
@@ -218,11 +220,16 @@ async function renderBanner(
   paneParams: Record<string, string> = {},
   extraResources: ReturnType<typeof defineLocaleResourceBundle>[] = [],
 ) {
-  const wrapper = await createTestProvider({
+  const TestProvider = await createTestProvider({
     resources: [structureUsEnglishLocaleBundle, ...extraResources],
     // The variant banners are an open beta surface: they only show with Variants on
     config: {beta: {variants: {enabled: true}}},
   })
+  const wrapper = ({children}: PropsWithChildren) => (
+    <TestProvider>
+      <ToastProvider>{children}</ToastProvider>
+    </TestProvider>
+  )
 
   return render(
     <PaneRouterContext.Provider

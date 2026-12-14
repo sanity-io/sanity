@@ -68,7 +68,7 @@ function VersionCount(props: {bundleTitles: string[]}) {
   return (
     <Tooltip
       content={
-        <Text size={1} as="div">
+        <Text size={1} as="div" trim={false}>
           {t('document-panel-navigation.variants.versions-tooltip', {
             count: bundleTitles.length,
             bundles: listFormat.format(bundleTitles),
@@ -80,6 +80,7 @@ function VersionCount(props: {bundleTitles: string[]}) {
     >
       <Flex alignItems="center" gap={2}>
         <Text
+          as="span"
           muted
           size={1}
           className={stylex.props(styles.versionCount).className}
@@ -87,7 +88,7 @@ function VersionCount(props: {bundleTitles: string[]}) {
         >
           {bundleTitles.length}
         </Text>
-        <Text muted size={0}>
+        <Text as="span" muted size={0}>
           <DocumentsIcon />
         </Text>
       </Flex>

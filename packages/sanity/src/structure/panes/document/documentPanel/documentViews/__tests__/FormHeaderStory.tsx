@@ -19,8 +19,8 @@ const authorTypeWithDescription: ObjectSchemaType = {
 }
 
 /**
- * Chromatic sentinel for the document form header after the mixed ui5
- * Text/Box/PressArea/VStack and Sanity UI Heading/Inline migration.
+ * Chromatic sentinel for the document form header (Text, Box, PressArea, VStack,
+ * Heading and Inline).
  * Container queries on the title stack pick heading size 4 / 3 / 2 at
  * 640 / 500 / 360. Untitled is muted; a click handler makes the title a
  * PressArea; a singleton (id equals type name) hides the type label;

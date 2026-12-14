@@ -22,7 +22,7 @@ const mockDocumentStore = {
   pair: {documentEvents: () => documentEvents},
 }
 
-vi.mock('@sanity/ui', async (importOriginal) => {
+vi.mock('../../../../../../kit/hooks/focus', async (importOriginal) => {
   const ui = (await importOriginal()) as Record<string, unknown>
   return {
     ...ui,
@@ -121,7 +121,7 @@ function buildDocumentPaneValue(overrides: Partial<DocumentPaneValue> = {}): Doc
 
 interface FormViewFixtures {
   /**
-   * The mocked `focusFirstDescendant` from `@sanity/ui`. Call history is
+   * The mocked `focusFirstDescendant` of the kit. Call history is
    * cleared before each test and again on teardown.
    */
   focusFirstDescendantSpy: Mock<typeof focusFirstDescendant>

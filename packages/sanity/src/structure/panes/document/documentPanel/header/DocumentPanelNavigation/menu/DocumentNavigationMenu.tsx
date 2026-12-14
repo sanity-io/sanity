@@ -174,7 +174,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
             // this menu's tighter search field: 8px below the field, as the first row is
             <Box paddingBottom={2} paddingTop={1} paddingX={2}>
               <Box data-testid={`${testId}-no-matches`} padding={2}>
-                <Text muted size={1}>
+                <Text as="span" muted size={1}>
                   {t('navbar.filter.no-matches', {filter: filterQuery.trim()})}
                 </Text>
               </Box>

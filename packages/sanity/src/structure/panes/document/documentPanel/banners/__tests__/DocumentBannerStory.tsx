@@ -8,7 +8,7 @@ import {Banner} from '../Banner'
 const TONES: CardTone[] = ['transparent', 'primary', 'caution', 'critical', 'suggest']
 
 /**
- * Chromatic sentinel for ui5 Box padding on document-pane Banner chrome
+ * Chromatic sentinel for the Box padding on document-pane Banner chrome
  * (tones, icon, action). Static copy only. Shared with the co-located
  * Storybook CSF file. The banner reads the workspace's beta flags, so it
  * renders inside the mock studio.
