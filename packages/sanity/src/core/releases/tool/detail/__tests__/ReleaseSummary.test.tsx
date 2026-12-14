@@ -15,11 +15,6 @@ import {
   mockUseDocumentPairPermissions,
   useDocumentPairPermissionsMockReturn,
 } from '../../../../../../test/mocks/useDocumentPairPermissions.mock'
-import {
-  getAllByDataUi,
-  getByDataUi,
-  queryByDataUi,
-} from '../../../../../../test/setup/customQueries'
 import {setupVirtualListEnv} from '../../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {type DocumentActionsResolver} from '../../../../config/types'
@@ -230,16 +225,10 @@ const getUnpublishMenuItem = (openMenu: HTMLElement) =>
 const publishOnly: DocumentActionsResolver = (prev) =>
   prev.filter(({action}) => action === 'publish')
 
-// Every row keeps its menu mounted, and closed ones are hidden with `display: none`. Runtime
-// styles are disabled in jsdom, so the open menu does not read as visible to `getByRole` either,
-// which is why it is picked by the absence of that hidden style.
-const getOpenRowMenu = () => {
-  const [openMenu] = getAllByDataUi(document.body, 'MenuButton__popover').filter(
-    (popover) => popover.style.display !== 'none',
-  )
+// A row's menu mounts only while it is open, so the only menu in the document is the open one
+const getOpenRowMenu = () => screen.getByRole('menu', {hidden: true})
 
-  return openMenu
-}
+const getRowMenuButton = (row: HTMLElement) => within(row).getByRole('button', {name: 'Show more'})
 
 describe('ReleaseSummary', () => {
   setupVirtualListEnv()
@@ -272,7 +261,7 @@ describe('ReleaseSummary', () => {
 
       const [firstDocumentRow] = screen.getAllByTestId('table-row')
 
-      await userEvent.click(getByDataUi(firstDocumentRow, 'MenuButton'))
+      await userEvent.click(getRowMenuButton(firstDocumentRow))
 
       await userEvent.click(
         within(getOpenRowMenu()).getByRole('menuitem', {name: 'Discard version', hidden: true}),
@@ -444,7 +433,7 @@ describe('ReleaseSummary', () => {
       await screen.findByTestId('document-table-card')
 
       const [firstDocumentRow] = screen.getAllByTestId('table-row')
-      return queryByDataUi(firstDocumentRow, 'MenuButton')
+      return within(firstDocumentRow).queryByRole('button', {name: 'Show more'})
     }
 
     const openFirstRowMenu = async (props: Partial<ReleaseSummaryProps> = {}) => {
@@ -452,7 +441,7 @@ describe('ReleaseSummary', () => {
       await screen.findByTestId('document-table-card')
 
       const [firstDocumentRow] = screen.getAllByTestId('table-row')
-      await userEvent.click(getByDataUi(firstDocumentRow, 'MenuButton'))
+      await userEvent.click(getRowMenuButton(firstDocumentRow))
 
       return getOpenRowMenu()
     }
@@ -470,7 +459,7 @@ describe('ReleaseSummary', () => {
       await screen.findByTestId('document-table-card')
 
       const [firstDocumentRow] = screen.getAllByTestId('table-row')
-      await userEvent.click(getByDataUi(firstDocumentRow, 'MenuButton'))
+      await userEvent.click(getRowMenuButton(firstDocumentRow))
 
       const openMenu = getOpenRowMenu()
 

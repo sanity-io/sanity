@@ -1,7 +1,7 @@
 import {TaskIcon} from '@sanity/icons/Task'
-import {useToast} from '@sanity/ui/toast'
 import {use, useCallback, useMemo} from 'react'
 
+import {useStudioToast} from '../../astryx'
 import {type DocumentActionDescription} from '../../config/document/actions'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useTasksMode} from '../context/enabled/useTasksMode'
@@ -15,7 +15,7 @@ export function TaskCreateAction(): DocumentActionDescription | null {
   // synchronously; a pane that does get here first waits under its own boundary
   const mode = use(useTasksMode())
   const {handleOpenDialog} = useTasksUpsell()
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t: tStudio} = useTranslation()
 
   const handleCreateTaskFromDocument = useCallback(() => {

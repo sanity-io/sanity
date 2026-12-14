@@ -1,34 +1,40 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ControlsIcon} from '@sanity/icons/Controls'
-import {Inline} from '@sanity/ui'
-import {Text, Flex, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {iconSizeStyles, mutedStyles} from '../../../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../i18n/Translate'
 
+const styles = stylex.create({
+  icon: {
+    display: 'inline-block',
+    marginInline: '0.25rem',
+    verticalAlign: 'middle',
+  },
+})
+
 function PaddedControlsIcon() {
-  return (
-    <Icon
-      muted
-      icon={ControlsIcon}
-      style={{padding: '0 0.25rem', margin: '-0.4375rem', display: 'inline'}}
-    />
-  )
+  return <Icon icon={ControlsIcon} xstyle={[iconSizeStyles.size2, mutedStyles.text, styles.icon]} />
 }
 
 export function Instructions() {
   const {t} = useTranslation()
 
   return (
-    <Flex alignItems="center" flexDirection="column" gap={4} paddingX={4} paddingY={5}>
-      <Inline gap={3}>
-        <Text muted as="div" trim={true}>
+    <VStack align="center" gap={5} paddingBlock={8} paddingInline={5}>
+      <HStack gap={3} wrap="wrap">
+        <Text as="div" hasCapsize type="body" xstyle={mutedStyles.text}>
           <Translate
             t={t}
             i18nKey="search.instructions"
             components={{ControlsIcon: PaddedControlsIcon}}
           />
         </Text>
-      </Inline>
-    </Flex>
+      </HStack>
+    </VStack>
   )
 }

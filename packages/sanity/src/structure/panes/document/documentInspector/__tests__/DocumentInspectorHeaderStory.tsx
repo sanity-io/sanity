@@ -1,10 +1,19 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CommentIcon} from '@sanity/icons/Comment'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../core/astryx'
 import {Button} from '../../../../../ui-components/button/Button'
+import {textStyles} from '../../textStyles'
 import {DocumentInspectorHeader} from '../DocumentInspectorHeader'
+
+const styles = stylex.create({
+  card: {
+    maxWidth: 420,
+  },
+})
 
 const NOOP = () => undefined
 
@@ -13,7 +22,7 @@ const WRAPPING_TITLE =
 
 /**
  * Chromatic sentinel for the post-migration ui5 inspector header. The title
- * is a wrapping `<Text as="h1">` (no textOverflow), so a long title grows
+ * is a wrapping `<Text color="inherit" as="h1">` (no textOverflow), so a long title grows
  * the header taller rather than truncating. The children slot is unused
  * in-repo; covered as public API on `sanity/structure` (plugins can fill
  * it). The actions slot renders before the close button; the disabled
@@ -23,10 +32,17 @@ const WRAPPING_TITLE =
 export function DocumentInspectorHeaderStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <StudioCard padding={4} xstyle={styles.card}>
         <VStack gap={5}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               title only
             </Text>
             <DocumentInspectorHeader
@@ -36,7 +52,14 @@ export function DocumentInspectorHeaderStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               wrapping title
             </Text>
             <DocumentInspectorHeader
@@ -46,7 +69,14 @@ export function DocumentInspectorHeaderStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               title and actions
             </Text>
             <DocumentInspectorHeader
@@ -75,7 +105,14 @@ export function DocumentInspectorHeaderStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text
+              type="supporting"
+              color="inherit"
+              weight="medium"
+              as="div"
+              hasCapsize
+              xstyle={textStyles.muted}
+            >
               title and slot
             </Text>
             <DocumentInspectorHeader
@@ -83,15 +120,21 @@ export function DocumentInspectorHeaderStory() {
               onClose={NOOP}
               title="Review changes"
             >
-              <Card padding={3} tone="transparent">
-                <Text muted size={1} as="div" trim={true}>
+              <StudioCard padding={3} tone="transparent">
+                <Text
+                  type="supporting"
+                  color="inherit"
+                  as="div"
+                  hasCapsize
+                  xstyle={textStyles.muted}
+                >
                   Compare this draft with the published document.
                 </Text>
-              </Card>
+              </StudioCard>
             </DocumentInspectorHeader>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

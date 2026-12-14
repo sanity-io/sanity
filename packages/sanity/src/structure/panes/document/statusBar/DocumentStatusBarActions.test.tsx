@@ -7,6 +7,7 @@ import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {type ResolvedAction} from '../../../components/RenderActionCollectionState'
 import {structureUsEnglishLocaleBundle} from '../../../i18n'
+import {isDisabled} from '../__tests__/isDisabled'
 import {type DocumentPaneContextValue} from '../DocumentPaneContext'
 import {useDocumentPane} from '../useDocumentPane'
 import {DocumentStatusBarActions} from './DocumentStatusBarActions'
@@ -131,7 +132,7 @@ describe('DocumentStatusBarActions', () => {
       {wrapper: TestProvider},
     )
 
-    expect(screen.getByTestId('action-publish')).toBeDisabled()
+    expect(isDisabled(screen.getByTestId('action-publish'))).toBe(true)
   })
 
   describe('live-edit documents', () => {

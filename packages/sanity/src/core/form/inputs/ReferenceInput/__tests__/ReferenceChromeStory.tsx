@@ -1,3 +1,5 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {BookIcon} from '@sanity/icons/Book'
 import {
   type CrossDatasetReferenceSchemaType,
@@ -8,21 +10,28 @@ import {
   type Reference,
   type ReferenceSchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {DefaultPreview} from '../../../../components/previews/general/DefaultPreview'
 import {useSchema} from '../../../../hooks/useSchema'
 import {type RenderPreviewCallback} from '../../../types/renderCallback'
+import {mutedStyles} from '../../arrays/common/typography'
 import {CrossDatasetReferencePreview} from '../../CrossDatasetReferenceInput/CrossDatasetReferencePreview'
 import {DisabledFeatureWarning} from '../../CrossDatasetReferenceInput/DisabledFeatureWarning'
 import {GlobalDocumentReferencePreview} from '../../GlobalDocumentReferenceInput/GlobalDocumentReferencePreview'
 import {PreviewReferenceValue} from '../PreviewReferenceValue'
 import {type ReferenceInfo} from '../types'
 import {type Loadable} from '../useReferenceInfo'
+
+const styles = stylex.create({
+  page: {
+    maxWidth: 480,
+  },
+})
 
 const BOOK_TARGET = {
   type: 'book',
@@ -104,7 +113,7 @@ const renderPreview: RenderPreviewCallback = (props) => (
 function Labelled({label, children}: {label: string; children: ReactNode}) {
   return (
     <VStack gap={2}>
-      <Text muted size={1} weight="medium" as="div" trim={true}>
+      <Text display="block" type="supporting" weight="medium" hasCapsize xstyle={mutedStyles.text}>
         {label}
       </Text>
       {children}
@@ -114,9 +123,9 @@ function Labelled({label, children}: {label: string; children: ReactNode}) {
 
 function Row({children}: {children: ReactNode}) {
   return (
-    <Card border padding={1} radius={2}>
+    <StudioCard border padding={1} radius={2}>
       {children}
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -128,7 +137,7 @@ function ReferenceChrome() {
   const globalDocumentType = documentType.fields[2].type as GlobalDocumentReferenceSchemaType
 
   return (
-    <Card padding={4} style={{maxWidth: 480}}>
+    <StudioCard padding={4} xstyle={styles.page}>
       <VStack gap={5}>
         <Labelled label="reference value (not found, no permission, invalid type, created in place)">
           <Row>
@@ -233,7 +242,7 @@ function ReferenceChrome() {
           />
         </Labelled>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 

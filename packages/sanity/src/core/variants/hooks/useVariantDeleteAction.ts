@@ -1,9 +1,9 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {defer} from 'rxjs'
 
+import {useStudioToast} from '../../astryx/toast/useStudioToast'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {
   VariantDefinitionDeleted,
@@ -51,7 +51,7 @@ export function useVariantDeleteAction(
 } {
   const {documentCount, documentsLoading = false, location, onDeleted, variantTitle = ''} = options
   const {t} = useTranslation(variantsLocaleNamespace)
-  const toast = useToast()
+  const toast = useStudioToast()
   const telemetry = useTelemetry()
   const {deleteVariant} = useVariantOperations()
   const {checkWithPermissionGuard} = useVariantPermissions()

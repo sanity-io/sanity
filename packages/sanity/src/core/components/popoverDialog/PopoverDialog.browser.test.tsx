@@ -1,5 +1,7 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
+import '@astryxdesign/core/reset.css'
+import '@astryxdesign/core/astryx.css'
+import '@repo/eval-sanity-theme/css/sanity-theme.css'
+
 import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,13 +10,11 @@ import {page} from 'vitest/browser'
 import {testHelpers} from '../../../../test/browser/testHelpers'
 import {PopoverDialog} from './PopoverDialog'
 
-const theme = buildTheme()
-
 function Harness() {
   const [referenceElement, setReferenceElement] = useState<HTMLButtonElement | null>(null)
 
   return (
-    <ThemeProvider theme={theme}>
+    <>
       <button ref={setReferenceElement} type="button">
         Open
       </button>
@@ -28,7 +28,7 @@ function Harness() {
           <div>popover body</div>
         </PopoverDialog>
       )}
-    </ThemeProvider>
+    </>
   )
 }
 
@@ -38,7 +38,7 @@ describe('PopoverDialog', () => {
     await render(<Harness />)
     await expect.element(page.getByTestId('popover-dialog')).toBeVisible()
 
-    const wrapper = document.querySelector<HTMLElement>('[data-ui="Popover__wrapper"]')!
+    const wrapper = document.querySelector<HTMLElement>('[data-ui="Popover"]')!
     expect(wrapper).not.toBeNull()
     await expect.poll(() => wrapper.getBoundingClientRect().height).toBeGreaterThan(0)
     expect(getComputedStyle(wrapper).position).toBe('relative')

@@ -1,8 +1,8 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {useTranslation} from 'sanity/i18n'
-import {Box} from 'ui5'
 
 import {visionLocaleNamespace} from '../i18n'
-import {ErrorCode} from './QueryErrorDialog.styled'
+import {ErrorCode} from './ErrorCode'
 
 interface ContentLakeQueryError {
   details: {
@@ -28,17 +28,15 @@ export function QueryErrorDetails({error}: {error: ContentLakeQueryError | Error
   }
 
   return (
-    <div>
-      <ErrorCode aligned size={1}>{`${details.line}\n${dashLine(
+    <VStack gap={5}>
+      <ErrorCode aligned>{`${details.line}\n${dashLine(
         details.column,
         details.columnEnd,
       )}`}</ErrorCode>
-      <Box marginTop={4}>
-        <ErrorCode size={1}>{`${t('query.error.line')}:   ${details.lineNumber}\n${t(
-          'query.error.column',
-        )}: ${details.column}`}</ErrorCode>
-      </Box>
-    </div>
+      <ErrorCode>{`${t('query.error.line')}:   ${details.lineNumber}\n${t(
+        'query.error.column',
+      )}: ${details.column}`}</ErrorCode>
+    </VStack>
   )
 }
 

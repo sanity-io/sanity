@@ -1,7 +1,6 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {startTransition, useCallback, useEffect, useState} from 'react'
-import {css, styled} from 'styled-components'
 
 import {CommentInput} from '../../../../../comments/components/pte/comment-input/CommentInput'
 import {set} from '../../../../../form/patch/patch'
@@ -13,28 +12,31 @@ import {tasksLocaleNamespace} from '../../../../i18n'
 import {type FormMode} from '../../../../types'
 import {renderBlock} from './render/renderBlock'
 
-const DescriptionInputRoot = styled.div<{$mode: FormMode; $minHeight: number}>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const verticalPadding = props.$mode === 'edit' ? theme.space[1] : theme.space[3]
-  const minHeight = props.$mode === 'edit' ? 120 : 200
-  return css`
-    /* select CommentInputEditableWrap and change the padding */
-    [data-ui='CommentInputEditableWrap'] {
-      overflow: hidden;
-      padding: ${
-        props.$mode === 'edit'
-          ? `${verticalPadding}px 0px`
-          : `${verticalPadding}px ${theme.space[2]}px`
-      };
-      min-height: ${Math.max(props.$minHeight + verticalPadding, minHeight)}px !important;
-    }
-    #comment-input-root {
-      box-shadow: ${props.$mode === 'edit' ? 'none' : ''};
-    }
-    [data-ui='CommentInputActions'] {
-      display: none !important;
-    }
-  `
+// The comment input renders the editable area and its actions, so the root restyles them with a
+// stylesheet scoped to it. The padding and minimum height come in as custom properties.
+const DESCRIPTION_INPUT_CSS = `
+[data-tasks-description] [data-ui='CommentInputEditableWrap'] {
+  overflow: hidden;
+  padding: var(--tasks-description-padding);
+  min-height: var(--tasks-description-min-height) !important;
+}
+[data-tasks-description][data-mode='edit'] #comment-input-root {
+  box-shadow: none;
+}
+[data-tasks-description] [data-ui='CommentInputActions'] {
+  display: none !important;
+}
+`
+
+const styles = stylex.create({
+  root: (mode: FormMode, minHeight: number) => ({
+    '--tasks-description-padding':
+      mode === 'edit' ? 'var(--sanity-space-1) 0px' : 'var(--sanity-space-3) var(--sanity-space-2)',
+    '--tasks-description-min-height': `${Math.max(
+      minHeight + (mode === 'edit' ? 4 : 12),
+      mode === 'edit' ? 120 : 200,
+    )}px`,
+  }),
 })
 
 export function DescriptionInput(props: ArrayFieldProps & {mode: FormMode}) {
@@ -77,7 +79,15 @@ export function DescriptionInput(props: ArrayFieldProps & {mode: FormMode}) {
 
   if (!currentUser) return null
   return (
-    <DescriptionInputRoot $mode={mode} ref={handleSetRootRef} $minHeight={textBoxScrollHeight}>
+    <div
+      {...stylex.props(styles.root(mode, textBoxScrollHeight))}
+      data-mode={mode}
+      data-tasks-description=""
+      ref={handleSetRootRef}
+    >
+      <style href="sanity-tasks-description-input" precedence="default">
+        {DESCRIPTION_INPUT_CSS}
+      </style>
       <CommentInput
         expandOnFocus={false}
         currentUser={currentUser}
@@ -89,6 +99,6 @@ export function DescriptionInput(props: ArrayFieldProps & {mode: FormMode}) {
         onDiscardConfirm={() => null}
         renderBlock={renderBlock}
       />
-    </DescriptionInputRoot>
+    </div>
   )
 }

@@ -121,8 +121,9 @@ const SCROLLER_TESTID = 'pane-scroller'
 
 const PUSH_FIELD_BELOW_THE_FOLD_CSS = `
   [data-testid='field-categories'] {
-    margin-top: 1200px;
-    margin-bottom: 1200px;
+    /* The studio's own margin reset (StyleX) outranks a plain selector */
+    margin-top: 1200px !important;
+    margin-bottom: 1200px !important;
   }
 `
 

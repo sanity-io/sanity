@@ -1,11 +1,11 @@
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {VStack} from '@astryxdesign/core/VStack'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {TEXT_STYLES} from '../textStyles'
 
 const STYLE_TITLES: Record<string, string> = {
@@ -23,13 +23,13 @@ const STYLE_TITLES: Record<string, string> = {
 function TextStylesHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={5} style={{maxWidth: 560}}>
+      <StudioCard padding={5} style={{maxWidth: 560}}>
         <VStack gap={4}>
           {Object.entries(TEXT_STYLES).map(([style, StyleComponent]) => (
             <StyleComponent key={style}>{STYLE_TITLES[style]} text style</StyleComponent>
           ))}
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

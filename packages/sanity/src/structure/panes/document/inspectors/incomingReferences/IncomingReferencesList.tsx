@@ -1,12 +1,16 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {Suspense, use, useCallback, useMemo} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {map} from 'rxjs'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
+import {StudioCard} from '../../../../../core/astryx'
 import {CommandList} from '../../../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../core/components/commandList/types'
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
@@ -25,8 +29,15 @@ import {
   IncomingReferencesListContainer,
 } from '../../../../components/incomingReferencesDecoration/shared'
 import {structureLocaleNamespace} from '../../../../i18n'
+import {textStyles} from '../../textStyles'
 import {useDocumentPaneInfo} from '../../useDocumentPaneInfo'
 import {IncomingReferenceDocument} from './IncomingReferenceDocument'
+
+const layoutStyles = stylex.create({
+  layout1: {
+    marginBlockEnd: primitives['--sanity-space-2'],
+  },
+})
 
 interface TypeSectionProps<T> {
   type: string
@@ -49,17 +60,17 @@ function TypeSection<T>({
   const title = schemaType?.title || type
 
   return (
-    <Flex key={type} padding={2} gap={1} marginBottom={2} flexDirection="column">
-      <Flex alignItems="center" justifyContent="space-between" paddingBottom={2} gap={2}>
-        <Box padding={2}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+    <VStack key={type} padding={2} gap={1} xstyle={layoutStyles.layout1}>
+      <HStack align="center" justify="between" paddingBlockEnd={2} gap={2}>
+        <VStack padding={2}>
+          <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
             {title}
           </Text>
-        </Box>
-      </Flex>
+        </VStack>
+      </HStack>
       {documents.length > 0 ? (
-        <Card radius={2} padding={1} border tone="default">
-          <IncomingReferencesListContainer $itemCount={documents.length}>
+        <StudioCard radius={2} padding={1} border tone="default">
+          <IncomingReferencesListContainer itemCount={documents.length}>
             <CommandList
               activeItemDataAttr="data-hovered"
               ariaLabel={t('incoming-references-input.list-label', {type: title})}
@@ -74,19 +85,19 @@ function TypeSection<T>({
               wrapAround={false}
             />
           </IncomingReferencesListContainer>
-        </Card>
+        </StudioCard>
       ) : (
-        <Box padding={0}>
-          <Card border radius={3} padding={1} tone="default">
-            <Box paddingY={3} paddingX={2}>
-              <Text size={1} muted as="div" trim={true}>
+        <VStack padding={0}>
+          <StudioCard border radius={3} padding={1} tone="default">
+            <VStack paddingBlock={3} paddingInline={2}>
+              <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
                 {emptyMessage}
               </Text>
-            </Box>
-          </Card>
-        </Box>
+            </VStack>
+          </StudioCard>
+        </VStack>
       )}
-    </Flex>
+    </VStack>
   )
 }
 
@@ -177,13 +188,13 @@ function LoadedIncomingReferencesList({
   return (
     <>
       {showEmptyState && (
-        <Card border radius={3} padding={1} tone="default">
-          <Box paddingY={3} paddingX={2}>
-            <Text size={1} muted as="div" trim={true}>
+        <StudioCard border radius={3} padding={1} tone="default">
+          <VStack paddingBlock={3} paddingInline={2}>
+            <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
               {t('incoming-references-pane.no-references')}
             </Text>
-          </Box>
-        </Card>
+          </VStack>
+        </StudioCard>
       )}
       {references.map(({type, documents}) => (
         <TypeSection

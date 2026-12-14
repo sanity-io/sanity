@@ -1,6 +1,7 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
+import {StudioCard} from '../../../../astryx'
 import {BlockObjectFallback, TextBlockFallback} from '../BlockFallback'
 
 const DEFAULT_GUTTER = {hasBlockActions: false, isFullscreen: false, nested: false}
@@ -17,57 +18,57 @@ const LIST_ITEM = {...DEFAULT_GUTTER, listItem: 'bullet'}
  */
 export function BlockFallbackStory() {
   return (
-    <Card padding={4} style={{maxWidth: 640}}>
+    <StudioCard padding={4} style={{maxWidth: 640}}>
       <VStack gap={5}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
             text · normal
           </Text>
           <TextBlockFallback {...NORMAL} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
             text · heading
           </Text>
           <TextBlockFallback {...HEADING} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
             text · list item
           </Text>
           <TextBlockFallback {...LIST_ITEM} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
             text · nested
           </Text>
           <TextBlockFallback {...NORMAL} nested />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
             text · fullscreen with actions
           </Text>
           <TextBlockFallback {...NORMAL} hasBlockActions isFullscreen />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
             object · default
           </Text>
           <BlockObjectFallback {...DEFAULT_GUTTER} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
             object · nested
           </Text>
           <BlockObjectFallback hasBlockActions={false} isFullscreen={false} nested />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label" weight="medium">
             object · fullscreen with actions
           </Text>
           <BlockObjectFallback hasBlockActions isFullscreen nested={false} />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }

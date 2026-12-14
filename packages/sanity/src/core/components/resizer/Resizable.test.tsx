@@ -9,7 +9,7 @@ function CustomRoot(props: ComponentProps<'div'>) {
 }
 
 describe('Resizable', () => {
-  test('does not leak flexGrow/flexBasis onto the DOM when rendered as aside', () => {
+  test('does not leak flexGrow/flexBasis onto the DOM as attributes when rendered as aside', () => {
     render(
       <Resizable
         as="aside"
@@ -36,7 +36,7 @@ describe('Resizable', () => {
     expect(screen.getByText('inspector body')).toBeInTheDocument()
   })
 
-  test('preserves Box layout props when rendered as a custom component', () => {
+  test('applies the flex props as styles when rendered as a custom component', () => {
     render(
       <Resizable
         as={CustomRoot}
@@ -51,8 +51,9 @@ describe('Resizable', () => {
     const root = screen.getByTestId('custom-resizable')
 
     expect(root).toHaveAttribute('data-custom-root')
-    expect(root).toHaveClass('sui-flex-basis', 'sui-flex-grow')
-    expect(root.style.getPropertyValue('--sui-flex-basis')).toBe('25%')
-    expect(root.style.getPropertyValue('--sui-flex-grow')).toBe('2')
+    expect(root.style.flexBasis).toBe('25%')
+    expect(root.style.flexGrow).toBe('2')
+    expect(root.style.minWidth).toBe('320px')
+    expect(root.style.maxWidth).toBe('640px')
   })
 })

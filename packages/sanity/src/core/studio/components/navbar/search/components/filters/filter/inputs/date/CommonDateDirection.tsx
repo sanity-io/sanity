@@ -1,5 +1,5 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {useCallback, useMemo} from 'react'
-import {VStack} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
@@ -81,12 +81,11 @@ export function CommonDateDirectionInput({
   return (
     <VStack gap={3}>
       <ParsedDateTextInput
-        aria-label={t('search.filter-date-aria-label')}
-        fontSize={fullscreen ? 2 : 1}
+        label={t('search.filter-date-aria-label')}
+        size={fullscreen ? 'lg' : 'md'}
         isDateTime={isDateTime}
         isDateTimeFormat={isDateTime && value?.includeTime}
         onChange={handleTextDateChange}
-        radius={2}
         value={value?.date}
       />
       <DatePicker

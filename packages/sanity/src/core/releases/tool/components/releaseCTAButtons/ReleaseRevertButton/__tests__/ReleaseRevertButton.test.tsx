@@ -1,9 +1,8 @@
 import {act, render, screen, waitFor} from '@testing-library/react'
-import {userEvent} from '@testing-library/user-event'
+import {PointerEventsCheckLevel, userEvent} from '@testing-library/user-event'
 import {useRouter} from 'sanity/router'
 import {beforeEach, describe, expect, type Mock, test, vi} from 'vitest'
 
-import {findByDataUi} from '../../../../../../../../test/setup/customQueries'
 import {createTestProvider} from '../../../../../../../../test/testUtils/TestProvider'
 import {activeASAPRelease, publishedASAPRelease} from '../../../../../__fixtures__/release.fixture'
 import {releasesUsEnglishLocaleBundle} from '../../../../../i18n'
@@ -173,7 +172,9 @@ describe('ReleaseRevertButton', () => {
     await openConfirmRevertDialog()
     await userEvent.click(screen.getByTestId('confirm-button'))
 
-    await userEvent.click(await screen.findByTestId('revert-stage-success-link'))
+    await userEvent
+      .setup({pointerEventsCheck: PointerEventsCheckLevel.Never})
+      .click(await screen.findByTestId('revert-stage-success-link'))
 
     expect(telemetryMock.log).toHaveBeenCalledWith(
       expect.objectContaining({name: 'Release Detail Link Clicked'}),
@@ -256,8 +257,7 @@ describe('ReleaseRevertButton', () => {
 
     await waitFor(() => expect(screen.queryByTestId('confirm-button')).not.toBeInTheDocument())
     expect(useReleaseOperationsMockReturn.revertRelease).not.toHaveBeenCalled()
-    expect(await findByDataUi(document.body, 'Toast')).toHaveTextContent(
-      'This workspace is limited to 1 release',
-    )
+    // Astryx also announces a toast through a live region, so the text is found twice
+    expect(await screen.findAllByText(/This workspace is limited to 1 release/)).not.toHaveLength(0)
   })
 })

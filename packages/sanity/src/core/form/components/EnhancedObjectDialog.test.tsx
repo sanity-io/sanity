@@ -36,13 +36,6 @@ vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: () => telemetryLogger,
 }))
 
-// Keep the real useGlobalKeyDown (it registers the window keydown listener under
-// test) but render Box as a plain div so we don't need a full Sanity theme context.
-vi.mock('@sanity/ui', async (importActual) => ({
-  ...((await importActual()) as Record<string, unknown>),
-  Box: ({children}: {children: React.ReactNode}) => <div>{children}</div>,
-}))
-
 // Render the dialog chrome as plain pass-throughs so the test stays focused on the
 // global keydown handler (no theme/portal/presence setup required). Partial mocks
 // preserve the other real exports (e.g. Button used by DialogBreadcrumbs).

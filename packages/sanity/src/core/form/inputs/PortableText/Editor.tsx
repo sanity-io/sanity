@@ -5,25 +5,24 @@ import {
   type RangeDecoration,
 } from '@portabletext/editor'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, useBoundaryElement, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
 
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {
+  BoundaryElementProvider,
+  StudioCard,
+  useBoundaryElement,
+  useGlobalKeyDown,
+  useLayer,
+} from '../../../astryx'
+import {ScrollContainer} from '../../../components/scroll/scrollContainer'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {PresenceOverlay} from '../../../presence/overlay/PresenceOverlay'
 import {type OnPasteFn, type PortableTextInputProps} from '../../types/inputProps'
 import {useFormBuilder} from '../../useFormBuilder'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
-import {
-  EditableCard,
-  EditableContent,
-  EditableWrapper,
-  Root,
-  Scroller,
-  ToolbarCard,
-} from './Editor.styles'
+import {EDITOR_CSS, styles} from './Editor.styles'
 import {type PortableTextInputHotkeys} from './hooks/useHotKeys'
 import {useInitialSelection} from './hooks/useInitialSelection'
 import {useScrollSelectionIntoView} from './hooks/useScrollSelectionIntoView'
@@ -35,13 +34,6 @@ const noOutlineStyle = {outline: 'none'} as const
 // The <FormBuilder> id that represents the default (document pane) form layout.
 // This is used to determine whether this editor should apply document pane specific styling.
 const FORM_BUILDER_DEFAULT_ID = 'root'
-
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-  `
-})
 
 interface EditorProps {
   elementRef: React.RefObject<HTMLDivElement | null>
@@ -112,9 +104,9 @@ export function Editor(props: EditorProps): ReactNode {
 
   const renderPlaceholder = useCallback(
     () => (
-      <PlaceholderWrapper data-testid="pt-input-placeholder">
+      <span data-testid="pt-input-placeholder" {...stylex.props(styles.placeholder)}>
         {t('inputs.portable-text.empty-placeholder')}
-      </PlaceholderWrapper>
+      </span>
     ),
     [t],
   )
@@ -167,31 +159,51 @@ export function Editor(props: EditorProps): ReactNode {
   // Always collapse toolbars at smaller container widths when in 'default' (document pane) FormBuilder instances
   const collapsibleToolbar = id === FORM_BUILDER_DEFAULT_ID
 
+  // The gutter is a set of custom properties of the editor's own, which the StyleX styles a card
+  // takes do not allow, so they go on the card's class name
+  const gutter = stylex.props(
+    styles.gutter,
+    isFullscreen && styles.gutterFullscreen,
+    isOneLine && styles.gutterOneLine,
+  )
+
   const editableContent = (
-    <EditableContent $isFullscreen={isFullscreen}>
-      <EditableWrapper
-        $isFullscreen={isFullscreen}
-        $isOneLine={isOneLine}
+    <div {...stylex.props(styles.content, isFullscreen && styles.contentFullscreen)}>
+      <StudioCard
+        data-pte-editable-wrapper=""
         tone={readOnly ? 'transparent' : 'default'}
+        {...gutter}
+        xstyle={styles.wrapper}
       >
         <BoundaryElementProvider element={isFullscreen ? scrollElement : boundaryElement}>
           {editable}
         </BoundaryElementProvider>
-      </EditableWrapper>
-    </EditableContent>
+      </StudioCard>
+    </div>
   )
 
   return (
-    <Root
+    <StudioCard
       data-fullscreen={isFullscreen}
       data-testid="pt-editor"
       ref={setRootElement}
-      $isOneLine={isOneLine}
+      xstyle={[
+        styles.root,
+        isFullscreen ? styles.rootFullscreen : styles.rootCollapsed,
+        !isFullscreen && (isOneLine ? styles.rootOneLine : styles.rootResizable),
+      ]}
     >
+      <style href="sanity-pte-editor" precedence="default">
+        {EDITOR_CSS}
+      </style>
       {isActive && !hideToolbar && (
         <BoundaryElementProvider element={isFullscreen ? rootElement : boundaryElement}>
           <TooltipDelayGroupProvider>
-            <ToolbarCard data-testid="pt-editor__toolbar-card" shadow={1}>
+            <StudioCard
+              data-testid="pt-editor__toolbar-card"
+              shadow={1}
+              xstyle={styles.toolbarCard}
+            >
               <Toolbar
                 collapsible={collapsibleToolbar}
                 hotkeys={hotkeys}
@@ -200,13 +212,22 @@ export function Editor(props: EditorProps): ReactNode {
                 onToggleFullscreen={onToggleFullscreen}
                 readOnly={readOnly}
               />
-            </ToolbarCard>
+            </StudioCard>
           </TooltipDelayGroupProvider>
         </BoundaryElementProvider>
       )}
 
-      <EditableCard flex={1} tone={readOnly ? 'transparent' : 'default'}>
-        <Scroller ref={setScrollElement} data-testid="pt-editor__scroller">
+      <StudioCard
+        data-pte-editable-card=""
+        tone={readOnly ? 'transparent' : 'default'}
+        xstyle={styles.editableCard}
+      >
+        <ScrollContainer
+          ref={setScrollElement}
+          data-pte-scroller=""
+          data-testid="pt-editor__scroller"
+          {...stylex.props(styles.scroller)}
+        >
           {/*
            * The presence cursors of other users register with the surrounding presence overlay
            * (the document pane's), which shows their avatar at the edge of this scroller when a
@@ -214,10 +235,10 @@ export function Editor(props: EditorProps): ReactNode {
            * it gets its own overlay inside the scroller instead.
            */}
           {isFullscreen ? <PresenceOverlay>{editableContent}</PresenceOverlay> : editableContent}
-        </Scroller>
+        </ScrollContainer>
 
-        <div data-portal="" ref={setPortalElement} />
-      </EditableCard>
-    </Root>
+        <div data-portal="" ref={setPortalElement} {...stylex.props(styles.portal)} />
+      </StudioCard>
+    </StudioCard>
   )
 }

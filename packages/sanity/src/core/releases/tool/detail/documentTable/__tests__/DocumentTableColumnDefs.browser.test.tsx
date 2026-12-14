@@ -1,12 +1,12 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {defineField, defineType} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {studioDefaultLocaleResources} from '../../../../../i18n/bundles/studio'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {createMockDocument} from '../../../../__fixtures__/documentInRelease.fixture'
@@ -79,9 +79,9 @@ function DocumentColumnsHarness() {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[article]}
     >
-      <Card padding={4}>
+      <StudioCard padding={4}>
         <DocumentColumns />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

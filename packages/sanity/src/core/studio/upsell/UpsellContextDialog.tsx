@@ -1,8 +1,9 @@
-import {useToast} from '@sanity/ui/toast'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {lazy, Suspense, use, useEffect} from 'react'
-import {Box} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {useStudioToast} from '../../astryx'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {type UpsellContextValue} from '../../hooks/useUpsellContext'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -11,6 +12,10 @@ import {type InterpolationProp} from './upsellDescriptionSerializer/UpsellDescri
 // Every upsell provider renders this, and the dialog (its Portable Text serializer and the icon set
 // the content can name) only once it opens, so it loads then, under the provider's boundary
 const UpsellDialog = lazy(() => import('./UpsellDialog.lazy'))
+
+const styles = stylex.create({
+  loading: {padding: primitives['--sanity-space-6']},
+})
 
 interface UpsellContextDialogProps {
   contextValue: UpsellContextValue
@@ -63,9 +68,9 @@ function LoadingUpsellDialog({onClose}: {onClose: () => void}) {
       padding={false}
       zOffset={800}
     >
-      <Box padding={6}>
+      <div {...stylex.props(styles.loading)}>
         <LoadingBlock />
-      </Box>
+      </div>
     </Dialog>
   )
 }
@@ -75,7 +80,7 @@ function LoadingUpsellDialog({onClose}: {onClose: () => void}) {
  * closes the dialog again, so nothing stays open with nothing in it.
  */
 function UpsellContentUnavailable({onClose}: {onClose: () => void}) {
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation()
 
   useEffect(() => {

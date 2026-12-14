@@ -1,11 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-// oxlint-disable-next-line no-restricted-imports -- Bundle Button requires more fine-grained styling than studio button
-import {Button} from '@sanity/ui'
-import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Text, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {IntentButton} from '../../components/IntentButton'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {ReleaseDetailLinkClicked} from '../../releases/__telemetry__/releases.telemetry'
 import {ReleaseTitle} from '../../releases/components/ReleaseTitle'
@@ -15,13 +13,21 @@ import {getReleaseIdFromReleaseDocumentId} from '../../releases/util/getReleaseI
 import {isDraftPerspective, isPublishedPerspective} from '../../releases/util/util'
 import {isAgentBundleName} from '../../store/agent/createAgentBundlesStore'
 import {useAgentBundles} from '../../store/agent/useAgentBundles'
-import {oversizedButtonStyle} from '../styles'
+import {oversizedButtonStyles} from '../oversizedButtonStyles'
 import {type TargetPerspective} from '../types'
 import {AnimatedTextWidth} from './AnimatedTextWidth'
 
-const OversizedButton = styled(IntentLink)`
-  ${oversizedButtonStyle}
-`
+const styles = stylex.create({
+  link: {
+    borderRadius: '9999px',
+    maxWidth: 180,
+  },
+  label: {
+    overflow: 'hidden',
+    padding: 8,
+    userSelect: 'none',
+  },
+})
 
 const ReleasesLink = ({selectedPerspective}: {selectedPerspective: ReleaseDocument}) => {
   const {t} = useTranslation()
@@ -33,21 +39,27 @@ const ReleasesLink = ({selectedPerspective}: {selectedPerspective: ReleaseDocume
       fallback={t('release.placeholder-untitled-release')}
     >
       {({displayTitle}) => (
-        <Button
-          as={OversizedButton}
-          data-as="a"
+        <IntentButton
+          className={stylex.props(oversizedButtonStyles.root, styles.link).className}
           rel="noopener noreferrer"
           intent={RELEASES_INTENT}
           params={{id: getReleaseIdFromReleaseDocumentId(selectedPerspective._id)}}
           onClick={() => telemetry.log(ReleaseDetailLinkClicked, {location: 'navbar_label'})}
           mode="bleed"
-          padding={2}
-          radius="full"
-          style={{maxWidth: '180px'}}
           text={displayTitle}
         />
       )}
     </ReleaseTitle>
+  )
+}
+
+function LabelText({children}: {children: string}) {
+  return (
+    <div {...stylex.props(styles.label)}>
+      <Text as="div" hasCapsize maxLines={1} type="supporting" weight="medium">
+        {children}
+      </Text>
+    </div>
   )
 }
 
@@ -68,27 +80,23 @@ export function CurrentGlobalPerspectiveLabel({
       }
     >
       {isPublishedPerspective(selectedPerspective) || isDraftPerspective(selectedPerspective) ? (
-        <Box padding={2} style={{userSelect: 'none', overflow: 'hidden'}}>
-          <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
-            {isPublishedPerspective(selectedPerspective)
-              ? t('release.chip.published')
-              : t('release.chip.global.drafts')}
-          </Text>
-        </Box>
+        <LabelText>
+          {isPublishedPerspective(selectedPerspective)
+            ? t('release.chip.published')
+            : t('release.chip.global.drafts')}
+        </LabelText>
       ) : isReleaseDocument(selectedPerspective) ? (
         <ReleasesLink selectedPerspective={selectedPerspective} />
       ) : (
-        <Box padding={2} style={{userSelect: 'none', overflow: 'hidden'}}>
-          <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
-            {isAgentBundleName(selectedPerspective)
-              ? t(
-                  bundles.some((bundle) => bundle.id === selectedPerspective)
-                    ? 'version.agent-bundle.proposed-changes'
-                    : 'version.agent-bundle.agent-changes',
-                )
-              : selectedPerspective}
-          </Text>
-        </Box>
+        <LabelText>
+          {isAgentBundleName(selectedPerspective)
+            ? t(
+                bundles.some((bundle) => bundle.id === selectedPerspective)
+                  ? 'version.agent-bundle.proposed-changes'
+                  : 'version.agent-bundle.agent-changes',
+              )
+            : selectedPerspective}
+        </LabelText>
       )}
     </AnimatedTextWidth>
   )

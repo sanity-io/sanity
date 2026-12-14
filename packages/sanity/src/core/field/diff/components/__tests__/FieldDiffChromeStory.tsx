@@ -1,8 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {MissingSinceDocumentError} from '../../../../store/events/getDocumentChanges'
 import {ChangeBreadcrumb} from '../ChangeBreadcrumb'
@@ -42,28 +43,28 @@ function DiffErrorBoundaryExample() {
 export function FieldDiffChromeStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 480}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               value error
             </Text>
             <ValueError error={TYPE_ERROR} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               changes error
             </Text>
             <ChangesError />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               missing revision
             </Text>
             <ChangesError error={new MissingSinceDocumentError('revAbc123')} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               meta info
             </Text>
             <MetaInfo icon={DocumentIcon} title="report.pdf">
@@ -74,7 +75,7 @@ export function FieldDiffChromeStory() {
             </MetaInfo>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               change breadcrumb
             </Text>
             <ChangeBreadcrumb titlePath={['Article', 'Body', 'Image']} />
@@ -83,13 +84,13 @@ export function FieldDiffChromeStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               diff error boundary
             </Text>
             <DiffErrorBoundaryExample />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

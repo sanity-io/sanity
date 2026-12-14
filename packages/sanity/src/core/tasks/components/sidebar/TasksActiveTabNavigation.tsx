@@ -1,13 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useTasksNavigation} from '../../context/navigation/useTasksNavigation'
 import {tasksLocaleNamespace} from '../../i18n'
@@ -17,14 +19,12 @@ interface TasksActiveTabNavigationProps {
   items: TaskDocument[]
 }
 
-const Divider = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return `
-    height: 25px;
-    width: 1px;
-    background-color: ${theme.color.input.default.enabled.border};
-  `
+const styles = stylex.create({
+  divider: {
+    backgroundColor: semantic['--sanity-color-input-default-enabled-border'],
+    height: 25,
+    width: 1,
+  },
 })
 
 /**
@@ -55,7 +55,7 @@ export function TasksActiveTabNavigation(props: TasksActiveTabNavigationProps) {
   if (!items.length) return null
   return (
     <TooltipDelayGroupProvider>
-      <Flex gap={1} alignItems="center">
+      <HStack gap={1} align="center">
         <Button
           tooltipProps={{content: t('buttons.previous.tooltip')}}
           mode="bleed"
@@ -63,11 +63,11 @@ export function TasksActiveTabNavigation(props: TasksActiveTabNavigationProps) {
           onClick={goToPreviousTask}
         />
         <Tooltip content={t('panel.navigation.tooltip')}>
-          <Box paddingY={2}>
-            <Text size={1} as="div" trim={true}>
+          <VStack paddingBlock={2}>
+            <TextWithTone tone="neutral" size={1}>
               {currentItemIndex + 1} / {items.length}
-            </Text>
-          </Box>
+            </TextWithTone>
+          </VStack>
         </Tooltip>
         <Button
           tooltipProps={{content: t('buttons.next.tooltip')}}
@@ -75,8 +75,8 @@ export function TasksActiveTabNavigation(props: TasksActiveTabNavigationProps) {
           icon={ChevronRightIcon}
           onClick={goToNextTask}
         />
-        <Divider />
-      </Flex>
+        <div {...stylex.props(styles.divider)} />
+      </HStack>
     </TooltipDelayGroupProvider>
   )
 }

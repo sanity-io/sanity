@@ -1,3 +1,4 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddDocumentIcon} from '@sanity/icons/AddDocument'
 import {CloseIcon} from '@sanity/icons/Close'
 import {CopyIcon} from '@sanity/icons/Copy'
@@ -5,15 +6,15 @@ import {LaunchIcon as OpenInNewTabIcon} from '@sanity/icons/Launch'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Reference, type ReferenceSchemaType, type SchemaType} from '@sanity/types'
-import {type CardTone} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useRef, useState} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Box} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {type StudioCardTone} from '../../../astryx'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
@@ -61,7 +62,7 @@ function getTone({
   readOnly: boolean | undefined
   hasErrors: boolean
   hasWarnings: boolean
-}): CardTone {
+}): StudioCardTone {
   if (readOnly) {
     return 'transparent'
   }
@@ -70,6 +71,18 @@ function getTone({
   }
   return hasWarnings ? 'caution' : 'default'
 }
+const styles = stylex.create({
+  editing: {
+    padding: primitives['--sanity-space-1'],
+  },
+  item: {
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  grow: {
+    flex: 1,
+  },
+})
+
 const MENU_POPOVER_PROPS = {portal: true, tone: 'default'} as const
 
 export function ReferenceItem<Item extends ReferenceItemValue = ReferenceItemValue>(
@@ -346,7 +359,7 @@ export function ReferenceItem<Item extends ReferenceItemValue = ReferenceItemVal
         focused={focused}
       >
         {isEditing ? (
-          <Box padding={1} ref={containerRef}>
+          <div {...stylex.props(styles.editing)} ref={containerRef}>
             <FormFieldSet
               title={schemaType.title}
               description={schemaType.description}
@@ -361,7 +374,7 @@ export function ReferenceItem<Item extends ReferenceItemValue = ReferenceItemVal
             >
               {children}
             </FormFieldSet>
-          </Box>
+          </div>
         ) : (
           <ReferenceLinkCard
             as={EditReferenceLink}
@@ -372,7 +385,7 @@ export function ReferenceItem<Item extends ReferenceItemValue = ReferenceItemVal
             parentRefPath={path}
             template={value?._strengthenOnPublish?.template}
             disabled={resolvingInitialValue}
-            __unstable_focusRing
+            focusRing
             selected={selected}
             pressed={pressed}
             data-selected={selected ? true : undefined}
@@ -384,13 +397,6 @@ export function ReferenceItem<Item extends ReferenceItemValue = ReferenceItemVal
               referenceInfo={loadableReferenceInfo}
               renderPreview={renderPreview}
               type={schemaType}
-              tone={
-                !readOnly && tone === 'critical'
-                  ? 'critical'
-                  : !readOnly && tone === 'caution'
-                    ? 'caution'
-                    : undefined
-              }
             />
             {resolvingInitialValue && <LoadingBlock fill />}
           </ReferenceLinkCard>
@@ -401,7 +407,7 @@ export function ReferenceItem<Item extends ReferenceItemValue = ReferenceItemVal
   return (
     <FormNodeDivergenceDetail path={path} readOnly={readOnly}>
       <ChangeIndicator path={path} isChanged={changed} hasFocus={Boolean(focused)}>
-        <Box paddingX={1}>{item}</Box>
+        <div {...stylex.props(styles.item)}>{item}</div>
       </ChangeIndicator>
     </FormNodeDivergenceDetail>
   )

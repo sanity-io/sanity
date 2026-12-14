@@ -1,10 +1,10 @@
 import {tz as tzHelper, TZDate} from '@date-fns/tz'
 import {type ClientError} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {sanitizeLocale} from '@sanity/util/legacyDateFormat'
 import {format as dateFnsFormat} from 'date-fns/format'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 
+import {useStudioToast} from '../astryx/toast/useStudioToast'
 import {useStudioPreference} from '../store/preferences/useStudioPreference'
 import {DATE_FORMAT} from '../studio/timezones/constants'
 import ToastDescription from '../studio/timezones/toastDescription/ToastDescription'
@@ -169,7 +169,7 @@ function preferenceKeyFor(scope: TimeZoneScope) {
  * @internal
  */
 export const useTimeZone = (scope: TimeZoneScope) => {
-  const toast = useToast()
+  const toast = useStudioToast()
   const {value: storedTimeZone, set: setStoredTimeZone} = useStudioPreference(
     preferenceKeyFor(scope),
   )

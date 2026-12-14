@@ -122,11 +122,12 @@ describe('VariantsMenu', () => {
   }
 
   /**
-   * The menu moves the focus to its selected row one animation frame after it opens. Typing before
-   * that frame loses the first characters to the row, so wait for it, then type in the field.
+   * The menu takes the focus (itself, or the row it was asked to focus) a frame after it opens.
+   * Typing before that frame loses the first characters to it, so wait for it, then type in the
+   * field.
    */
   async function typeInFilter(text: string) {
-    await waitFor(() => expect(document.activeElement).toHaveAttribute('data-ui', 'MenuItem'))
+    await waitFor(() => expect(document.activeElement?.closest('[data-ui="Menu"]')).not.toBeNull())
     await userEvent.type(screen.getByPlaceholderText('Search variant definitions…'), text)
   }
 
@@ -297,7 +298,11 @@ describe('VariantsMenu', () => {
       const user = userEvent.setup()
 
       await renderMenuInMode('upsell')
-      await user.click(screen.getByTestId('new-audience'))
+      // The dialog suspends on its content, so the click that opens it runs inside an awaited act
+      // oxlint-disable-next-line testing-library/no-unnecessary-act -- the dialog suspends on the click
+      await act(async () => {
+        await user.click(screen.getByTestId('new-audience'))
+      })
 
       expect(
         await screen.findByRole('heading', {

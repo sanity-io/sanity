@@ -1,5 +1,6 @@
-import {Skeleton} from '@sanity/ui'
-import {Box, Flex} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import * as stylex from '@stylexjs/stylex'
 
 import {useScheduledDraftDocument} from '../../../../singleDocRelease/hooks/useScheduledDraftDocument'
 import {getDocumentVersionVariantId} from '../../../../util/getDocumentVersionVariant'
@@ -7,6 +8,10 @@ import {type SystemVariant} from '../../../../variants/types'
 import {type InjectedTableProps} from '../../components/Table/types'
 import {MemoVariantCell} from '../../components/VariantCell'
 import {type TableRelease} from '../ReleasesOverview'
+
+const layout = stylex.create({
+  paddingInline8: {paddingInline: 8},
+})
 
 /**
  * The variant the document of a scheduled draft belongs to. Empty for base (non-variant) documents.
@@ -31,14 +36,14 @@ export function ScheduledDraftVariantCell({
   const variant = variantId ? variantsById.get(variantId) : undefined
 
   return (
-    <Flex alignItems="center" {...cellProps}>
-      <Box paddingX={2}>
+    <HStack align="center" {...cellProps}>
+      <div {...stylex.props(layout.paddingInline8)}>
         {isLoading ? (
-          <Skeleton animated radius={1} style={{width: 60, height: 11}} />
+          <Skeleton data-ui="Skeleton" height={11} radius={1} width={60} />
         ) : (
           variant && <MemoVariantCell variant={variant} />
         )}
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 }

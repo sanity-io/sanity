@@ -1,9 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useMemo} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Container, Flex, Box, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {DetailBackButton, DetailIdentity} from '../../../components/detailLayout'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {RelativeTime} from '../../../components/RelativeTime'
@@ -27,6 +31,54 @@ import {VariantActionRail} from './VariantActionRail'
 import {VariantDocumentsEmptyState} from './VariantDocumentsEmptyState'
 import {VariantDocumentsTable} from './VariantDocumentsTable'
 import {VariantTargeting, type VariantTargetingCondition} from './VariantTargeting'
+
+const styles = stylex.create({
+  page: {
+    display: 'flex',
+    flexDirection: 'column',
+    flexBasis: '0%',
+    flexGrow: 1,
+    height: '100%',
+  },
+  clip: {
+    overflow: 'hidden',
+  },
+  noShrink: {
+    flex: 'none',
+  },
+  // container[3], so the header aligns with the table's row content below (the shared Table
+  // centers rows at container[3]) instead of spreading edge-to-edge on wide screens
+  container: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+    marginInline: 'auto',
+    maxWidth: primitives['--sanity-container-3'],
+    width: '100%',
+  },
+  // paddingX={2} (8px) matches the table's first-column content inset so the back button and
+  // actions line up with the row content below
+  inset: {
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  grow: {
+    alignItems: 'center',
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  actions: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  notFound: {
+    padding: primitives['--sanity-space-4'],
+  },
+  description: {
+    maxWidth: 560,
+    whiteSpace: 'pre-wrap',
+  },
+})
 
 export function VariantDetail() {
   const router = useRouter()
@@ -87,66 +139,57 @@ export function VariantDetail() {
 
   if (!variant) {
     return (
-      <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-        <Card borderBottom flex="none" padding={3}>
+      <div {...stylex.props(styles.page)}>
+        <StudioCard borderBottom padding={3} xstyle={styles.noShrink}>
           <DetailBackButton onClick={() => router.navigate({})} text={t('detail.back')} />
-        </Card>
-        <Box padding={4}>
-          <Card border padding={4} radius={3}>
+        </StudioCard>
+        <div {...stylex.props(styles.notFound)}>
+          <StudioCard border padding={4} radius={3}>
             <VStack gap={3}>
-              <Text size={2} weight="semibold" as="div" trim={true}>
+              <Text as="div" hasCapsize type="body" weight="semibold">
                 {t('detail.not-found.title')}
               </Text>
-              <Text muted size={1} as="div" trim={true}>
+              <Text as="div" color="secondary" hasCapsize type="supporting">
                 {t('detail.not-found.description')}
               </Text>
             </VStack>
-          </Card>
-        </Box>
-      </Flex>
+          </StudioCard>
+        </div>
+      </div>
     )
   }
 
   const description = getVariantDescription(variant)
 
   return (
-    <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%" overflow="hidden">
+    <div {...stylex.props(styles.page, styles.clip)}>
       {/* Header region: a top rail (back on the left, action rail on the right), then the
           definition in one column with its targeting below. No borderBottom:
           the command lane below already carries a divider, and the table's own row lines are enough —
           a header border here would double-line the filter tabs (and Releases has none). */}
-      <Card flex="none" paddingY={3}>
-        {/* container[3] so the header aligns with the table's row content below (the shared Table
-            centers rows at container[3]) instead of spreading edge-to-edge on wide screens. */}
-        <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
-          {/* paddingX={2} (8px) matches the table's first-column content inset so the back button and
-              actions line up with the row content below. */}
-          <Box paddingX={2}>
-            <VStack gap={4}>
-              <Flex alignItems="center" gap={3}>
-                <Flex alignItems="center" flexBasis="0%" flexGrow={1}>
+      <StudioCard paddingY={3} xstyle={styles.noShrink}>
+        <div {...stylex.props(styles.container)}>
+          <div {...stylex.props(styles.inset)}>
+            <VStack gap={5}>
+              <HStack align="center" gap={3}>
+                <HStack align="center" xstyle={styles.grow}>
                   <DetailBackButton
                     onClick={() => router.navigate({})}
                     testId="back-to-variants-button"
                     text={t('detail.back')}
                   />
-                </Flex>
-                <Flex
-                  data-testid="variant-detail-actions"
-                  flexBasis="auto"
-                  flexGrow={0}
-                  flexShrink={0}
-                >
+                </HStack>
+                <HStack data-testid="variant-detail-actions" xstyle={styles.actions}>
                   <VariantActionRail
                     documentCount={tableRows.length}
                     documentsLoading={documentsLoading}
                     variant={variant}
                   />
-                </Flex>
-              </Flex>
+                </HStack>
+              </HStack>
               {/* One left-aligned column, read top to bottom: the title, when it was created, the
                   description, then the targeting. The document count is on the table's heading below. */}
-              <VStack gap={5}>
+              <VStack gap={8}>
                 <VStack gap={3}>
                   <DetailIdentity
                     title={getVariantTitle(variant)}
@@ -154,22 +197,27 @@ export function VariantDetail() {
                     titlePlaceholder={t('overview.table.variant')}
                     titleTestId="variant-title-display"
                   />
-                  <Text data-testid="variant-detail-created" muted size={1} as="div" trim={true}>
+                  <Text
+                    as="div"
+                    color="secondary"
+                    data-testid="variant-detail-created"
+                    hasCapsize
+                    type="supporting"
+                  >
                     {t('detail.footer.created')}{' '}
                     <RelativeTime minimal time={variant._createdAt} useTemporalPhrase />
                   </Text>
                   {description && (
-                    <Box style={{maxWidth: 560}}>
-                      <Text
-                        data-testid="variant-description-display"
-                        muted
-                        size={2}
-                        as="div"
-                        style={{whiteSpace: 'pre-wrap'}}
-                      >
-                        {description}
-                      </Text>
-                    </Box>
+                    <Text
+                      as="div"
+                      color="secondary"
+                      data-testid="variant-description-display"
+                      hasCapsize
+                      type="body"
+                      xstyle={styles.description}
+                    >
+                      {description}
+                    </Text>
                   )}
                 </VStack>
                 <VariantTargeting
@@ -187,30 +235,35 @@ export function VariantDetail() {
                 />
               )}
             </VStack>
-          </Box>
-        </Container>
-      </Card>
-      <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%" overflow="hidden">
-        <Card flex="none" paddingY={2}>
-          <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
-            <Box paddingX={2}>
-              <Flex alignItems="center" data-testid="variant-documents-heading" gap={2}>
-                <Text as="h2" size={1} weight="semibold" trim={true}>
+          </div>
+        </div>
+      </StudioCard>
+      <div {...stylex.props(styles.page, styles.clip)}>
+        <StudioCard paddingY={2} xstyle={styles.noShrink}>
+          <div {...stylex.props(styles.container)}>
+            <div {...stylex.props(styles.inset)}>
+              <HStack align="center" data-testid="variant-documents-heading" gap={2}>
+                <Text as="h2" hasCapsize type="label" weight="semibold">
                   {t('detail.documents.title')}
                 </Text>
-                <Text data-testid="variant-documents-count" muted size={1} trim={true}>
+                <Text
+                  color="secondary"
+                  data-testid="variant-documents-count"
+                  hasCapsize
+                  type="supporting"
+                >
                   {documentsLoading ? '…' : String(tableRows.length)}
                 </Text>
-              </Flex>
-            </Box>
-          </Container>
-        </Card>
+              </HStack>
+            </div>
+          </div>
+        </StudioCard>
         {variantDocumentsError ? (
-          <Box padding={4}>
-            <Text muted size={1} as="div" trim={true}>
+          <div {...stylex.props(styles.notFound)}>
+            <Text as="div" color="secondary" hasCapsize type="supporting">
               {t('detail.documents.error')}
             </Text>
-          </Box>
+          </div>
         ) : (
           <VariantDocumentsTable
             emptyState={renderEmptyState}
@@ -219,7 +272,7 @@ export function VariantDetail() {
             variantId={getVariantId(variant._id)}
           />
         )}
-      </Flex>
-    </Flex>
+      </div>
+    </div>
   )
 }

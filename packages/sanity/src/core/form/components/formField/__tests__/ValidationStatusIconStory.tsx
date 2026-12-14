@@ -1,31 +1,37 @@
-import {Card} from '@sanity/ui'
-import {Flex, Text, VStack} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {StatusIcon} from '../ValidationStatusIcon'
 
 const STATUSES = ['error', 'warning', 'info'] as const
 
+const styles = stylex.create({
+  card: {maxWidth: '280px'},
+})
+
 /**
- * Chromatic sentinel for form-field validation glyphs after the Panda CSS
- * token migration: critical / caution / primary badge icon colors on the
- * StatusIcon wrapper. Labels are fixtures; no tooltip is opened.
+ * Chromatic sentinel for form-field validation glyphs: critical / caution / primary icon colors on
+ * the StatusIcon. Labels are fixtures; no tooltip is opened.
  */
 export function ValidationStatusIconStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 280}}>
-        <VStack gap={4}>
+      <StudioCard padding={4} xstyle={styles.card}>
+        <VStack gap={5}>
           {STATUSES.map((status) => (
-            <Flex alignItems="center" gap={3} key={status}>
+            <HStack align="center" gap={3} key={status}>
               <StatusIcon status={status} size={0} />
-              <Text size={1} as="div" trim={true}>
+              <Text type="supporting" color="primary" display="block" hasCapsize>
                 {status}
               </Text>
-            </Flex>
+            </HStack>
           ))}
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

@@ -1,14 +1,24 @@
-import {Card, TextInput} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
+import * as stylex from '@stylexjs/stylex'
 import {expect, waitFor} from 'storybook/test'
-import {Text, Flex, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../astryx'
 import {ChangeFieldWrapper} from '../ChangeFieldWrapper'
 import {ChangeIndicator} from '../ChangeIndicator'
 import {ChangeConnectorRoot} from '../overlay/ChangeConnectorRoot'
 
 const NOOP = () => undefined
+
+const styles = stylex.create({
+  row: {gap: primitives['--sanity-space-6']},
+  column: {flex: 1},
+})
 const TITLE_PATH = ['title']
 
 /**
@@ -37,42 +47,66 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {path: TITLE_PATH, hasFocus: false, isChanged: true},
   render: () => (
-    <Card padding={4}>
-      <VStack gap={4}>
+    <StudioCard padding={4}>
+      <VStack gap={5}>
         <VStack gap={2}>
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="secondary" type="supporting" hasCapsize>
             changed
           </Text>
           <ChangeIndicator path={TITLE_PATH} hasFocus={false} isChanged>
-            <TextInput readOnly value="Changed field" />
+            <TextInput
+              isLabelHidden
+              isReadOnly
+              label="Changed field"
+              onChange={NOOP}
+              value="Changed field"
+            />
           </ChangeIndicator>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="secondary" type="supporting" hasCapsize>
             changed + focus
           </Text>
           <ChangeIndicator path={TITLE_PATH} hasFocus isChanged>
-            <TextInput readOnly value="Changed field with focus" />
+            <TextInput
+              isLabelHidden
+              isReadOnly
+              label="Changed field with focus"
+              onChange={NOOP}
+              value="Changed field with focus"
+            />
           </ChangeIndicator>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="secondary" type="supporting" hasCapsize>
             changed + hover effect
           </Text>
           <ChangeIndicator path={TITLE_PATH} hasFocus={false} isChanged withHoverEffect>
-            <TextInput readOnly value="Changed field with hover effect" />
+            <TextInput
+              isLabelHidden
+              isReadOnly
+              label="Changed field with hover effect"
+              onChange={NOOP}
+              value="Changed field with hover effect"
+            />
           </ChangeIndicator>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="secondary" type="supporting" hasCapsize>
             unchanged
           </Text>
           <ChangeIndicator path={TITLE_PATH} hasFocus={false} isChanged={false}>
-            <TextInput readOnly value="Unchanged field" />
+            <TextInput
+              isLabelHidden
+              isReadOnly
+              label="Unchanged field"
+              onChange={NOOP}
+              value="Unchanged field"
+            />
           </ChangeIndicator>
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }
 
@@ -87,28 +121,34 @@ export const Connector: Story = {
   render: () => (
     <div style={{position: 'relative'}}>
       <ChangeConnectorRoot isReviewChangesOpen onOpenReviewChanges={NOOP} onSetFocus={NOOP}>
-        <Flex gap={6} padding={4}>
-          <VStack gap={2} style={{flex: 1}}>
-            <Text muted size={1} as="div" trim={true}>
+        <HStack padding={5} xstyle={styles.row}>
+          <VStack gap={2} xstyle={styles.column}>
+            <Text as="div" color="secondary" type="supporting" hasCapsize>
               form field
             </Text>
             <ChangeIndicator path={TITLE_PATH} hasFocus isChanged>
-              <TextInput readOnly value="A brave new title" />
+              <TextInput
+                isLabelHidden
+                isReadOnly
+                label="A brave new title"
+                onChange={NOOP}
+                value="A brave new title"
+              />
             </ChangeIndicator>
           </VStack>
-          <VStack gap={2} style={{flex: 1}}>
-            <Text muted size={1} as="div" trim={true}>
+          <VStack gap={2} xstyle={styles.column}>
+            <Text as="div" color="secondary" type="supporting" hasCapsize>
               review changes
             </Text>
             <ChangeFieldWrapper path={TITLE_PATH} hasRevertHover={false}>
-              <Card border padding={3} radius={2}>
-                <Text size={1} as="div" trim={true}>
+              <StudioCard border padding={3} radius={2}>
+                <Text as="div" type="supporting" hasCapsize>
                   <del>An old title</del> A brave new title
                 </Text>
-              </Card>
+              </StudioCard>
             </ChangeFieldWrapper>
           </VStack>
-        </Flex>
+        </HStack>
       </ChangeConnectorRoot>
     </div>
   ),

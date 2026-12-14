@@ -1,5 +1,5 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type ObjectSchemaType, type StringSchemaType} from '@sanity/types'
-import {Text} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useMemo} from 'react'
@@ -8,7 +8,7 @@ import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, server} from 'vitest/browser'
 
-import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {expectTextShown, testHelpers} from '../../../../../test/browser/testHelpers'
 import {Button} from '../../../../ui-components/button/Button'
 import {type WorkspaceSummary} from '../../../config/types'
 import {FormValueProvider} from '../../../form/contexts/FormValue'
@@ -60,7 +60,7 @@ vi.mock('../../hooks/useDocumentPreviewValues', () => ({
 function Section(props: {label: string; children: ReactNode; height?: number}) {
   return (
     <div style={{width: 360, height: props.height}}>
-      <Text muted size={0} weight="medium">
+      <Text color="secondary" size="xsm" type="supporting" weight="medium">
         {props.label}
       </Text>
       {props.children}
@@ -276,7 +276,7 @@ const FORM_PROPS = {
   onChange: noop,
   path: [],
   renderDefault: () => (
-    <Text size={2} weight="semibold">
+    <Text type="body" weight="semibold">
       {CREATE_TASK.title}
     </Text>
   ),
@@ -456,9 +456,9 @@ describe('tasks activity', () => {
     await expect.element(page.getByRole('button', {name: 'Subscribe'})).toBeVisible()
     await expect.element(page.getByText('created this task').first()).toBeVisible()
     await expect.element(page.getByText('changed status to').first()).toBeVisible()
-    await expect.element(page.getByText('To Do').first()).toBeVisible()
-    await expect.element(page.getByText('Jan 15, 2020').first()).toBeVisible()
-    await expect.element(page.getByText('Doug').first()).toBeVisible()
+    await expectTextShown('To Do')
+    await expectTextShown('Jan 15, 2020')
+    await expectTextShown('Doug')
     await expect.element(page.getByText('Add a comment...')).toBeVisible()
     await expect.poll(() => document.querySelectorAll('[data-ui="Skeleton"]').length).toBe(0)
     await settleChromaticEndState()

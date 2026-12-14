@@ -1,18 +1,58 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
-import {type ButtonTone, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {type ComponentProps, type MouseEvent, useCallback} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
+import {StudioCard} from '../../../../../../core/astryx'
 import {truncateString} from '../../../../../../core/util/unicodeString'
 import {Button, type ButtonProps} from '../../../../../../ui-components/button/Button'
-import {
-  dropdownButtonCard,
-  dropdownButtonClear,
-  dropdownButtonDivider,
-  dropdownButtonTrigger,
-} from './DropdownButton.css'
+
+/** Large enough that the controls become a pill whatever their height. */
+const PILL_RADIUS = '9999px'
+
+const styles = stylex.create({
+  // Lines the trigger and the clear control up in the pill and clips their hover fill to it. The
+  // chip stays as wide as its controls, including when it is not a flex item.
+  card: {
+    alignItems: 'center',
+    borderRadius: PILL_RADIUS,
+    display: 'flex',
+    flex: 'none',
+    overflow: 'hidden',
+    width: 'fit-content',
+  },
+  trigger: {
+    borderRadius: PILL_RADIUS,
+    zIndex: 1,
+  },
+  // While something is selected the clear control sits beside the trigger, so the trigger's right
+  // edge is square.
+  triggerWithClear: {
+    borderBottomRightRadius: 0,
+    borderTopRightRadius: 0,
+  },
+  clear: {
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: PILL_RADIUS,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: PILL_RADIUS,
+    marginLeft: -1,
+    zIndex: {
+      'default': null,
+      ':hover': 2,
+    },
+  },
+  // The navbar perspective chips draw their × at this scale; the header pills match them
+  clearIcon: {
+    transform: 'scale(0.65)',
+  },
+})
+
+function ClearIcon() {
+  return <CloseIcon {...stylex.props(styles.clearIcon)} />
+}
 
 /**
  * The longest label a pill shows, in characters, the same limit as the navbar perspective chips. A
@@ -34,7 +74,7 @@ export type DropdownButtonProps = Omit<
    * take the tone's selected colours, the same fill, text and icon colours as a selected version
    * chip (Published, Draft), so every selected pill in the header follows one rule.
    */
-  tone?: ButtonTone
+  tone?: ButtonProps['tone']
   /**
    * Clears the selection. When set, the pill is in its selected state and the remove control
    * shows beside the trigger.
@@ -69,18 +109,20 @@ export function DropdownButton(props: DropdownButtonProps) {
     [onClear],
   )
 
+  const triggerClassName = stylex.props(
+    styles.trigger,
+    hasSelection && styles.triggerWithClear,
+  ).className
+
   return (
-    <Card
-      className={dropdownButtonCard}
+    <StudioCard
       data-has-selection={hasSelection ? '' : undefined}
       data-ui="DropdownButton"
-      display="flex"
-      flex="none"
-      radius="full"
+      xstyle={styles.card}
     >
       <Button
         {...triggerProps}
-        className={clsx(dropdownButtonTrigger, className)}
+        className={clsx(triggerClassName, className)}
         // The v4 button does not expose its tone; this keeps it readable in tests and devtools
         data-tone={hasSelection ? tone : 'default'}
         icon={icon}
@@ -99,9 +141,9 @@ export function DropdownButton(props: DropdownButtonProps) {
         <>
           <Button
             aria-label={clearLabel}
-            className={dropdownButtonClear}
+            className={stylex.props(styles.clear).className}
             data-testid="dropdown-button-clear"
-            icon={CloseIcon}
+            icon={ClearIcon}
             mode="ghost"
             onClick={handleClear}
             onMouseDown={handleClearMouseDown}
@@ -111,6 +153,6 @@ export function DropdownButton(props: DropdownButtonProps) {
           />
         </>
       ) : null}
-    </Card>
+    </StudioCard>
   )
 }

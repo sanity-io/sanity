@@ -1,10 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useState} from 'react'
 import {type SystemBundle, type TargetPerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, type TextProps} from 'ui5'
 
+import {useStudioToast} from '../../../../../core/astryx'
 import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
@@ -75,7 +75,7 @@ export function DocumentNotInReleaseBanner({
     ? currentRelease
     : currentRelease?.metadata?.title || tCore('release.placeholder-untitled-release')
   const [versionCreateState, setVersionCreateState] = useState<VersionCreateState | undefined>()
-  const toast = useToast()
+  const toast = useStudioToast()
   const handleAddToRelease = useCallback(async () => {
     if (isAnonymousBundle || currentRelease._id) {
       setVersionCreateState({status: 'creating', lastUpdate: new Date()})
@@ -127,7 +127,7 @@ export function DocumentNotInReleaseBanner({
       <Banner
         tone={tone}
         content={
-          <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize>
             <Translate
               i18nKey="banners.release.not-in-release"
               t={t}
@@ -166,7 +166,7 @@ export function DocumentNotInReleaseBanner({
       tone="neutral"
       icon={InfoOutlineIcon}
       content={
-        <Text size={1} as="div" trim={true}>
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
           <Translate
             i18nKey={i18nKey}
             t={t}

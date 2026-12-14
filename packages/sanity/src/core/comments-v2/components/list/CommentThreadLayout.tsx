@@ -1,13 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Button with specific styling and children behavior.
-} from '@sanity/ui'
 import {uuid} from '@sanity/uuid'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, type ReactNode, useCallback, useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Flex, VStack} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type CommentsSelectedPath} from '../../context/selected-path/types'
@@ -20,22 +19,23 @@ import {
 } from '../../types'
 import {CommentBreadcrumbs} from '../CommentBreadcrumbs'
 import {CreateNewThreadInput} from './CreateNewThreadInput'
-import {ThreadCard} from './styles'
+import {ThreadCard} from './ThreadCard'
 
-const HeaderFlex = styled(Flex)`
-  min-height: 25px;
-`
-
-const BreadcrumbsButton = styled(Button)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fg = theme.sanity.color.base.fg
-  return css`
-    --card-fg-color: ${fg};
-
+const styles = stylex.create({
+  header: {
+    minHeight: '25px',
+    paddingInlineEnd: primitives['--sanity-space-1'],
+  },
+  crumbs: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  breadcrumbsButton: {
+    '--card-fg-color': semantic['--sanity-color-surface-default-fg'],
     // The width is needed to make the text ellipsis work
     // in the breadcrumbs component
-    max-width: 100%;
-  `
+    'maxWidth': '100%',
+  },
 })
 
 interface CommentThreadLayoutProps {
@@ -125,23 +125,23 @@ export function CommentThreadLayout(props: CommentThreadLayoutProps) {
 
   return (
     <VStack gap={2}>
-      <HeaderFlex alignItems="center" gap={2} paddingRight={1}>
-        <Flex flexBasis="0%" flexGrow={1} flexDirection="column">
-          <Flex alignItems="center">
-            <BreadcrumbsButton
+      <HStack align="center" gap={2} xstyle={styles.header}>
+        <VStack xstyle={styles.crumbs}>
+          <HStack align="center">
+            <Button
+              {...stylex.props(styles.breadcrumbsButton)}
               aria-label={t('list-item.breadcrumb-button-go-to-field-aria-label', {
                 field: lastCrumb,
               })}
               mode="bleed"
               onClick={handleBreadcrumbsClick}
-              padding={2}
-              gap={2}
+              tooltipProps={null}
             >
               <CommentBreadcrumbs maxLength={3} titlePath={crumbsTitlePath} />
-            </BreadcrumbsButton>
-          </Flex>
-        </Flex>
-      </HeaderFlex>
+            </Button>
+          </HStack>
+        </VStack>
+      </HStack>
 
       {canCreateNewThread && (
         <ThreadCard onClick={handleNewThreadClick} data-active={isSelected}>

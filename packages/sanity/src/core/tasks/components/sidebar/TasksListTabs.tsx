@@ -1,17 +1,22 @@
-import {TabList} from '@sanity/ui'
-import {useCallback, useMemo, type CSSProperties} from 'react'
-import {Text} from 'ui5'
+import {TabList} from '@astryxdesign/core/TabList'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useMemo} from 'react'
 
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type SidebarTabsIds} from '../../context/navigation/types'
 import {tasksLocaleNamespace} from '../../i18n'
 
-const LIST_STYLES: CSSProperties = {
-  marginLeft: '-0.5em',
-  justifyContent: 'space-between',
-  display: 'flex',
-}
+const styles = stylex.create({
+  list: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    marginLeft: '-0.5em',
+  },
+})
+
+// Each tab reports its own click, so the list's change callback has nothing to add
+const NOOP = () => {}
 
 interface TasksListTabsProps {
   activeTabId: string
@@ -55,19 +60,16 @@ export function TasksListTabs({activeTabId, onChange}: TasksListTabsProps) {
   )
 
   return (
-    <TabList gap={2} style={LIST_STYLES}>
+    <TabList role="tablist" value={`${activeTabId}-tab`} onChange={NOOP} xstyle={styles.list}>
       {tabs.map((tab) => (
         <Tab
           key={`${tab.id}-tab`}
           aria-controls={`${tab.id}-panel`}
           id={`${tab.id}-tab`}
+          label={tab.label}
           onClick={() => handleTabChange(tab)}
           selected={tab.id === activeTabId}
-        >
-          <Text size={1} weight="medium" as="div" trim={true}>
-            {tab.label}
-          </Text>
-        </Tab>
+        />
       ))}
     </TabList>
   )

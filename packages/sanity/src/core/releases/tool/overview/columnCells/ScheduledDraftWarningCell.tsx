@@ -1,7 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Text, Flex, Icon} from 'ui5'
 
-import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../../i18n'
@@ -17,30 +18,26 @@ export const ScheduledDraftWarningCell: VisibleColumn<TableRelease>['cell'] = ({
   const hasWarning = datum.state === 'active' && getIsScheduledDateInPast(datum)
 
   return (
-    <Flex
-      {...cellProps}
-      alignItems="center"
+    <HStack
+      align="center"
       gap={2}
-      paddingX={2}
-      paddingY={3}
+      paddingInline={2}
+      paddingBlock={3}
+      {...cellProps}
       data-testid="warning-indicator"
     >
       {hasWarning && (
         <Tooltip
           content={
-            <Text size={1} as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting">
               {t('passed-intended-publish-date-draft')}
             </Text>
           }
           portal
         >
-          <Icon
-            size={1}
-            style={{margin: '-0.375rem'}}
-            icon={<ToneIcon icon={WarningOutlineIcon} tone="caution" />}
-          />
+          <Icon icon={WarningOutlineIcon} color="warning" size="md" style={{margin: '-0.375rem'}} />
         </Tooltip>
       )}
-    </Flex>
+    </HStack>
   )
 }

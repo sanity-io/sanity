@@ -122,7 +122,14 @@ describe('ObjectInput', () => {
     await user.click(screen.getByRole('button', {name: 'Developer info'}))
 
     expect(screen.getByTestId('unknown-reference-preview')).toBeInTheDocument()
-    expect(screen.getByText(/"_ref": "target-doc-id"/)).toBeInTheDocument()
+    // The JSON is syntax highlighted, so the line is split into spans
+    expect(
+      screen.getByText(
+        (_, element) =>
+          element?.hasAttribute('data-line') === true &&
+          /"_ref": "target-doc-id"/.test(element.textContent),
+      ),
+    ).toBeInTheDocument()
     expect(renderPreview).toHaveBeenCalledWith(
       expect.objectContaining({
         value: expect.objectContaining({_ref: 'target-doc-id'}),

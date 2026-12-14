@@ -1,8 +1,9 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
+import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'
 import {LinkToCanvasDiff} from '../LinkToCanvasDiff'
 
 const DRAFT: SanityDocument = {
@@ -22,14 +23,14 @@ const DRAFT: SanityDocument = {
 export function LinkToCanvasDiffStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <TextWithTone tone="neutral" muted size={1} weight="medium">
             draft to published chips
-          </Text>
+          </TextWithTone>
           <LinkToCanvasDiff originalDocument={DRAFT} mappedDocument={undefined} />
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

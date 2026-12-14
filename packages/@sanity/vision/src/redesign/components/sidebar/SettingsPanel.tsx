@@ -1,14 +1,19 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card, Select, Stack, TextArea} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {dequal} from 'dequal/lite'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionTextArea, VisionSelect} from '../../../ui/inputs'
+import {useVisionToast} from '../../../ui/useVisionToast'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {validateApiVersion} from '../../../util/validateApiVersion'
 import {AI_FEATURE_KEYS, type AiFeature, useConfiguredAiFeatures} from '../../aiFeatures'
 import {useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
@@ -52,22 +57,21 @@ function HiddenDiffFieldsSetting() {
     updateSetting({type: 'historyDiff.update', settings: {hiddenFields: fields}}, options)
 
   return (
-    <Stack gap={3}>
-      <Stack gap={2}>
-        <Text
+    <VStack gap={3}>
+      <VStack gap={2}>
+        <VisionText
           as="label"
           htmlFor="vision-settings-hidden-diff-fields"
           size={1}
           weight="medium"
-          trim={true}
         >
           {t('vision.settings.history-diff.title')}
-        </Text>
-        <Text muted size={1} as="div" trim={true}>
+        </VisionText>
+        <VisionText muted size={1} as="div">
           {t('vision.settings.history-diff.description')}
-        </Text>
-      </Stack>
-      <TextArea
+        </VisionText>
+      </VStack>
+      <VisionTextArea
         data-testid="vision-settings-hidden-diff-fields"
         fontSize={1}
         id="vision-settings-hidden-diff-fields"
@@ -89,18 +93,18 @@ function HiddenDiffFieldsSetting() {
         rows={4}
         value={text}
       />
-      <Flex>
+      <HStack>
         <Button
+          label={t('vision.settings.history-diff.reset')}
+          variant="secondary"
+          icon={<Icon icon={RestoreIcon} />}
+          size="sm"
           data-testid="vision-settings-hidden-diff-fields-reset"
-          disabled={dequal(hiddenFields, DEFAULT_HIDDEN_DIFF_FIELDS)}
-          iconStart={RestoreIcon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-          level="secondary"
+          isDisabled={dequal(hiddenFields, DEFAULT_HIDDEN_DIFF_FIELDS)}
           onClick={() => update([...DEFAULT_HIDDEN_DIFF_FIELDS])}
-          text={t('vision.settings.history-diff.reset')}
         />
-      </Flex>
-    </Stack>
+      </HStack>
+    </VStack>
   )
 }
 
@@ -140,16 +144,16 @@ function AiSettings() {
   if (features.length === 0) return null
 
   return (
-    <Card border data-testid="vision-settings-ai" padding={3} radius={2}>
-      <Stack gap={4}>
-        <Stack gap={2}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+    <VisionCard border data-testid="vision-settings-ai" padding={3} radius={2}>
+      <VStack gap={5}>
+        <VStack gap={2}>
+          <VisionText size={1} weight="medium" as="div">
             {t('vision.settings.ai.title')}
-          </Text>
-          <Text muted size={1} as="div" trim={true}>
+          </VisionText>
+          <VisionText muted size={1} as="div">
             {t('vision.settings.ai.description')}
-          </Text>
-        </Stack>
+          </VisionText>
+        </VStack>
         <SwitchField
           checked={settings.enabled}
           onChange={(enabled) => updateSetting({type: 'ai.update', settings: {enabled}})}
@@ -169,8 +173,8 @@ function AiSettings() {
             title={t(AI_FEATURE_TEXT[feature].title)}
           />
         ))}
-      </Stack>
-    </Card>
+      </VStack>
+    </VisionCard>
   )
 }
 
@@ -189,11 +193,11 @@ function SourceMapSettings() {
   )
 
   return (
-    <Card border data-testid="vision-settings-source-map" padding={3} radius={2}>
-      <Stack gap={4}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+    <VisionCard border data-testid="vision-settings-source-map" padding={3} radius={2}>
+      <VStack gap={5}>
+        <VisionText size={1} weight="medium" as="div">
           {t('vision.settings.source-map.title')}
-        </Text>
+        </VisionText>
         <SwitchField
           checked={sourceMapEnabled}
           description={t('vision.settings.source-map.enabled.description')}
@@ -214,20 +218,19 @@ function SourceMapSettings() {
               testId="vision-settings-include-source-map"
               title={t('vision.options.include-source-map')}
             />
-            <Stack gap={2}>
-              <Text
+            <VStack gap={2}>
+              <VisionText
                 as="label"
                 htmlFor="vision-settings-source-map-format"
                 size={1}
                 weight="medium"
-                trim={true}
               >
                 {t('vision.settings.source-map.format')}
-              </Text>
-              <Text muted size={1} as="div" trim={true}>
+              </VisionText>
+              <VisionText muted size={1} as="div">
                 {t('vision.settings.source-map.format.description')}
-              </Text>
-              <Select
+              </VisionText>
+              <VisionSelect
                 data-testid="vision-settings-source-map-format"
                 fontSize={1}
                 id="vision-settings-source-map-format"
@@ -249,19 +252,19 @@ function SourceMapSettings() {
                 <option value="withKeyArraySelector">
                   {t('vision.settings.source-map.format.with-key-array-selector')}
                 </option>
-              </Select>
-            </Stack>
+              </VisionSelect>
+            </VStack>
           </>
         )}
-      </Stack>
-    </Card>
+      </VStack>
+    </VisionCard>
   )
 }
 
 /** The settings, in the sidebar's drawer */
 export function SettingsPanel() {
   const {t} = useTranslation(visionLocaleNamespace)
-  const toast = useToast()
+  const toast = useVisionToast()
   const actorRef = useVisionActor()
   const updateSetting = useSettingsUpdate()
   const telemetry = useVisionTelemetry()
@@ -296,11 +299,11 @@ export function SettingsPanel() {
   }, [actorRef, t, telemetry, toast])
 
   return (
-    <Box data-testid="vision-settings" padding={4}>
-      <Stack gap={5}>
-        <Text muted size={1} as="div" trim={true}>
+    <VStack data-testid="vision-settings" padding={5}>
+      <VStack gap={8}>
+        <VisionText muted size={1} as="div">
           {t('vision.settings.description')}
-        </Text>
+        </VisionText>
 
         <DatasetField
           dataset={settings.dataset}
@@ -339,11 +342,11 @@ export function SettingsPanel() {
           testId="vision-settings-use-cdn"
         />
 
-        <Card border padding={3} radius={2}>
-          <Stack gap={4}>
-            <Text size={1} weight="medium" as="div" trim={true}>
+        <VisionCard border padding={3} radius={2}>
+          <VStack gap={5}>
+            <VisionText size={1} weight="medium" as="div">
               {t('vision.settings.editor.title')}
-            </Text>
+            </VisionText>
             <SwitchField
               checked={editorSettings.autoFormatOnResize}
               description={t('vision.settings.editor.auto-format-on-resize.description')}
@@ -353,14 +356,14 @@ export function SettingsPanel() {
               testId="vision-settings-auto-format-on-resize"
               title={t('vision.settings.editor.auto-format-on-resize')}
             />
-          </Stack>
-        </Card>
+          </VStack>
+        </VisionCard>
 
-        <Card border padding={3} radius={2}>
-          <Stack gap={4}>
-            <Text size={1} weight="medium" as="div" trim={true}>
+        <VisionCard border padding={3} radius={2}>
+          <VStack gap={5}>
+            <VisionText size={1} weight="medium" as="div">
               {t('vision.settings.response.title')}
-            </Text>
+            </VisionText>
             <SwitchField
               checked={responseSettings.resolveSyncTags}
               description={t('vision.settings.response.resolve-sync-tags.description')}
@@ -370,55 +373,55 @@ export function SettingsPanel() {
               testId="vision-settings-resolve-sync-tags"
               title={t('vision.settings.response.resolve-sync-tags')}
             />
-          </Stack>
-        </Card>
+          </VStack>
+        </VisionCard>
 
-        <Card border padding={3} radius={2}>
+        <VisionCard border padding={3} radius={2}>
           <HiddenDiffFieldsSetting />
-        </Card>
+        </VisionCard>
 
         <ExportSnippetsSettings />
         <SourceMapSettings />
 
         <AiSettings />
 
-        <Card border padding={3} radius={2} tone={confirmClear ? 'critical' : 'default'}>
-          <Stack gap={3}>
-            <Text muted size={1} as="div" trim={true} tone={confirmClear ? 'critical' : undefined}>
+        <VisionCard border padding={3} radius={2} tone={confirmClear ? 'critical' : 'default'}>
+          <VStack gap={3}>
+            <VisionText muted size={1} as="div" tone={confirmClear ? 'critical' : undefined}>
               {t('vision.settings.clear-storage.description')}
-            </Text>
-            <Flex gap={2}>
+            </VisionText>
+            <HStack gap={2}>
               {confirmClear ? (
                 <>
                   <Button
+                    label={t('vision.settings.clear-storage.confirm')}
+                    variant="destructive"
+                    icon={<Icon icon={TrashIcon} />}
+                    size="sm"
                     data-testid="vision-clear-storage-confirm"
-                    iconStart={TrashIcon}
                     onClick={handleClearStorage}
-                    text={t('vision.settings.clear-storage.confirm')}
-                    tone="critical"
                   />
                   <Button
-                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                    level="tertiary"
+                    label={t('action.query-cancel')}
+                    variant="ghost"
+                    size="sm"
                     onClick={() => setConfirmClear(false)}
-                    text={t('action.query-cancel')}
                   />
                 </>
               ) : (
                 <Button
+                  label={t('vision.settings.clear-storage')}
+                  variant="destructive"
+                  icon={<Icon icon={TrashIcon} />}
+                  size="sm"
                   data-testid="vision-clear-storage"
-                  iconStart={TrashIcon}
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                  level="secondary"
                   onClick={() => setConfirmClear(true)}
-                  text={t('vision.settings.clear-storage')}
-                  tone="critical"
                 />
               )}
-            </Flex>
-          </Stack>
-        </Card>
-      </Stack>
-    </Box>
+            </HStack>
+          </VStack>
+        </VisionCard>
+      </VStack>
+    </VStack>
   )
 }

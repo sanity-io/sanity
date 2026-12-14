@@ -1,11 +1,19 @@
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Box} from 'ui5'
 
 import {isRecord} from '../../../core/util/isRecord'
 import {Pane} from '../../components/pane/Pane'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {PaneHeader} from '../../components/pane/PaneHeader'
 import {structureLocaleNamespace} from '../../i18n'
+
+const styles = stylex.create({
+  content: {
+    padding: primitives['--sanity-space-4'],
+  },
+})
 
 interface UnknownPaneProps {
   isSelected: boolean
@@ -24,9 +32,9 @@ export function UnknownPane(props: UnknownPaneProps) {
     <Pane id={paneKey} selected={isSelected}>
       <PaneHeader title={t('panes.unknown-pane-type.title')} />
       <PaneContent>
-        <Box padding={4}>
+        <div {...stylex.props(styles.content)}>
           {typeof type === 'string' ? (
-            <Text as="p" muted trim={true}>
+            <Text as="p" color="secondary" hasCapsize type="body">
               <Translate
                 t={t}
                 i18nKey="panes.unknown-pane-type.unknown-type.text"
@@ -34,11 +42,11 @@ export function UnknownPane(props: UnknownPaneProps) {
               />
             </Text>
           ) : (
-            <Text as="p" muted trim={true}>
+            <Text as="p" color="secondary" hasCapsize type="body">
               <Translate t={t} i18nKey="panes.unknown-pane-type.missing-type.text" />
             </Text>
           )}
-        </Box>
+        </div>
       </PaneContent>
     </Pane>
   )

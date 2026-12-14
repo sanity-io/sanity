@@ -1,25 +1,52 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Button with specific styling and children.
-} from '@sanity/ui'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useCallback} from 'react'
-import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
+import {
+  selectableStyle,
+  selectableVars,
+} from '../../../../../../../../../ui-components/_shared/selectable'
+import {spacePx} from '../../../../../../../../../ui-components/_shared/space'
 import {useSearchState} from '../../../../contexts/search/useSearchState'
 import {type FilterMenuItemFilter} from '../../../../types'
 import {getFilterKey} from '../../../../utils/filterUtils'
 import {FilterDetails} from '../../common/FilterDetails'
 import {FilterTooltip} from './FilterTooltip'
 
-interface FilterMenuItemProps extends MarginProps, PaddingProps {
+const styles = stylex.create({
+  button: {
+    appearance: 'none',
+    borderRadius: primitives['--sanity-radius-2'],
+    borderStyle: 'solid',
+    borderWidth: 1,
+    boxSizing: 'border-box',
+    cursor: 'default',
+    display: 'flex',
+    font: 'inherit',
+    justifyContent: 'flex-start',
+    margin: 0,
+    padding: 0,
+    position: 'relative',
+    textAlign: 'start',
+    whiteSpace: 'normal',
+    width: '100%',
+  },
+  content: {
+    padding: primitives['--sanity-space-3'],
+  },
+})
+
+interface FilterMenuItemProps {
   item: FilterMenuItemFilter
   onClose: () => void
+  /** A `@sanity/ui` 4 spacing index. */
+  paddingBottom?: number
 }
 
 export const MenuItemFilter = memo(function MenuItemFilter({
   item,
   onClose,
-  ...rest
+  paddingBottom,
 }: FilterMenuItemProps) {
   const {
     dispatch,
@@ -36,29 +63,31 @@ export const MenuItemFilter = memo(function MenuItemFilter({
   // Only enable tooltips if an associated field definition exists, or the filter has a valid description
   const tooltipEnabled = !!(item.fieldDefinition || item.filterDefinition.description)
 
+  const {className, style} = stylex.props(selectableStyle, styles.button)
+
   return (
-    <Box {...rest}>
-      <Button
+    <div style={{paddingBottom: paddingBottom !== undefined ? spacePx(paddingBottom) : undefined}}>
+      <button
+        className={className}
         disabled={isAlreadyActive}
-        fontSize={1}
-        justify="flex-start"
-        mode="bleed"
         onClick={isAlreadyActive ? undefined : handleClick}
-        padding={0}
-        style={{position: 'relative', whiteSpace: 'normal', width: '100%'}}
+        style={{
+          ...style,
+          ...selectableVars('bleed', item.tone ?? 'default', {disabled: isAlreadyActive}),
+        }}
         tabIndex={-1}
-        tone={item?.tone}
+        type="button"
       >
         <FilterTooltip
           fieldDefinition={item.fieldDefinition}
           filterDefinition={item.filterDefinition}
           visible={tooltipEnabled}
         >
-          <Box padding={3}>
+          <div {...stylex.props(styles.content)}>
             <FilterDetails filter={item.filter} />
-          </Box>
+          </div>
         </FilterTooltip>
-      </Button>
-    </Box>
+      </button>
+    </div>
   )
 })

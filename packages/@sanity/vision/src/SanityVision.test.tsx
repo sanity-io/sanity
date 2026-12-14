@@ -20,6 +20,7 @@ vi.mock('@sanity/telemetry/react', () => ({
 }))
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   useClient: () =>
     ({
       config: () => ({projectId: 'vision-project', dataset: 'test'}),

@@ -1,3 +1,4 @@
+import {Text} from '@astryxdesign/core/Text'
 import {EditorProvider} from '@portabletext/editor'
 import {sanitySchemaToPortableTextSchema} from '@portabletext/sanity-bridge'
 import {
@@ -8,16 +9,15 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useEffect, useMemo, useRef, useState} from 'react'
-import {Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {useSchema} from '../../../../../hooks/useSchema'
 import {
   SelectedAnnotationsProvider,
@@ -95,7 +95,7 @@ function AnnotatedText() {
   }, [element, highlightType, linkType, register, unregister])
 
   return (
-    <Text as="div" trim={true}>
+    <Text as="div" color="inherit" hasCapsize type="body">
       Text with an{' '}
       <span data-testid="annotated-text" ref={setElement} style={{textDecoration: 'underline'}}>
         annotated phrase
@@ -120,9 +120,9 @@ function CombinedAnnotationToolbar() {
     <EditorProvider initialConfig={initialConfig}>
       <SelectedAnnotationsProvider>
         <div ref={setBoundaryElement} style={{paddingTop: 120}}>
-          <Card border padding={4} radius={2}>
+          <StudioCard border padding={4} radius={2}>
             <AnnotatedText />
-          </Card>
+          </StudioCard>
         </div>
         <CombinedAnnotationPopover
           annotationOpeningRef={annotationOpeningRef}

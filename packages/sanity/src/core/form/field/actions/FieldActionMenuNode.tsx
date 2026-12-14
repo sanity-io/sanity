@@ -1,6 +1,8 @@
-import {MenuDivider} from '@sanity/ui/menu'
-import {Text, Box} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuGroup, type MenuGroupProps} from '../../../../ui-components/menuGroup/MenuGroup'
 import {
   type DocumentFieldActionGroup,
@@ -42,6 +44,13 @@ export function FieldActionMenuNode(props: FieldActionMenuNodeProps) {
   )
 }
 
+const styles = stylex.create({
+  groupTitle: {
+    padding: primitives['--sanity-space-2'],
+    paddingTop: primitives['--sanity-space-3'],
+  },
+})
+
 const POPOVER_PROPS: MenuGroupProps['popover'] = {
   placement: 'right',
   fallbackPlacements: ['top', 'bottom'],
@@ -54,11 +63,11 @@ function FieldActionMenuGroup(props: {group: DocumentFieldActionGroup}) {
   if (group.expanded) {
     return (
       <>
-        <Box padding={2} paddingTop={3}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+        <div {...stylex.props(styles.groupTitle)}>
+          <Text type="label" color="secondary" display="block" hasCapsize>
             {title}
           </Text>
-        </Box>
+        </div>
 
         {group.children.map((item, idx) => (
           <FieldActionMenuNode

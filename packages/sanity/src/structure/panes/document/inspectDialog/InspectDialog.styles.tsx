@@ -1,133 +1,134 @@
-import {rem, type Theme} from '@sanity/ui'
-import {css, styled} from 'styled-components'
+import {type ReactNode} from 'react'
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export const JSONInspectorWrapper = styled.div(({theme}: {theme: Theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {color, fonts, space} = theme.sanity
+/**
+ * Styles for the markup `@rexxars/react-json-inspector` renders. Its class names are fixed, and
+ * StyleX has no descendant selectors, so these are plain rules scoped to the wrapper. React hoists
+ * the `<style>` into the head once, however many inspectors mount.
+ */
+const JSON_INSPECTOR_CSS = `
+[data-json-inspector-wrapper] .json-inspector,
+[data-json-inspector-wrapper] .json-inspector .json-inspector__selection {
+  font-family: var(--sanity-font-family-mono);
+  font-size: var(--sanity-font-code-1-font-size);
+  line-height: var(--sanity-font-code-1-line-height);
+  color: var(--card-code-fg-color);
+}
 
-  return css`
-    & .json-inspector,
-    & .json-inspector .json-inspector__selection {
-      font-family: ${fonts.code.family};
-      font-size: ${fonts.code.sizes[1].fontSize}px;
-      line-height: ${fonts.code.sizes[1].lineHeight}px;
-      color: var(--card-code-fg-color);
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__leaf {
+  padding-left: var(--sanity-space-4);
+}
 
-    & .json-inspector .json-inspector__leaf {
-      padding-left: ${rem(space[4])};
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__leaf.json-inspector__leaf_root {
+  padding-top: var(--sanity-space-3);
+  padding-left: 0;
+}
 
-    & .json-inspector .json-inspector__leaf.json-inspector__leaf_root {
-      padding-top: ${rem(space[3])};
-      padding-left: 0;
-    }
+[data-json-inspector-wrapper] .json-inspector > .json-inspector__leaf_root > .json-inspector__line > .json-inspector__key {
+  display: none;
+}
 
-    & .json-inspector > .json-inspector__leaf_root > .json-inspector__line > .json-inspector__key {
-      display: none;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__line {
+  display: block;
+  position: relative;
+  cursor: default;
+}
 
-    & .json-inspector .json-inspector__line {
-      display: block;
-      position: relative;
-      cursor: default;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -200px;
+  right: -50px;
+  bottom: 0;
+  z-index: -1;
+  pointer-events: none;
+}
 
-    & .json-inspector .json-inspector__line::after {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -200px;
-      right: -50px;
-      bottom: 0;
-      z-index: -1;
-      pointer-events: none;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__line:hover::after {
+  background: var(--card-code-bg-color);
+}
 
-    & .json-inspector .json-inspector__line:hover::after {
-      background: var(--card-code-bg-color);
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__leaf_composite > .json-inspector__line {
+  cursor: pointer;
+}
 
-    & .json-inspector .json-inspector__leaf_composite > .json-inspector__line {
-      cursor: pointer;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__leaf_composite > .json-inspector__line::before {
+  content: '▸ ';
+  margin-left: calc(0px - var(--sanity-space-4) + 3px);
+  font-size: var(--sanity-font-code-1-font-size);
+  line-height: var(--sanity-font-code-1-line-height);
+}
 
-    & .json-inspector .json-inspector__leaf_composite > .json-inspector__line::before {
-      content: '▸ ';
-      margin-left: calc(0 - ${rem(space[4])} + 3px);
-      font-size: ${fonts.code.sizes[1].fontSize}px;
-      line-height: ${fonts.code.sizes[1].lineHeight}px;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__leaf_expanded.json-inspector__leaf_composite > .json-inspector__line::before {
+  content: '▾ ';
+  font-size: var(--sanity-font-code-1-font-size);
+  line-height: var(--sanity-font-code-1-line-height);
+}
 
-    &
-      .json-inspector
-      .json-inspector__leaf_expanded.json-inspector__leaf_composite
-      > .json-inspector__line::before {
-      content: '▾ ';
-      font-size: ${fonts.code.sizes[1].fontSize}px;
-      line-height: ${fonts.code.sizes[1].lineHeight}px;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__radio,
+[data-json-inspector-wrapper] .json-inspector .json-inspector__flatpath {
+  display: none;
+}
 
-    & .json-inspector .json-inspector__radio,
-    & .json-inspector .json-inspector__flatpath {
-      display: none;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__value {
+  margin-left: calc(var(--sanity-space-4) / 2);
+}
 
-    & .json-inspector .json-inspector__value {
-      margin-left: ${rem(space[4] / 2)};
-    }
+[data-json-inspector-wrapper] .json-inspector > .json-inspector__leaf_root > .json-inspector__line > .json-inspector__key + .json-inspector__value {
+  margin: 0;
+}
 
-    &
-      .json-inspector
-      > .json-inspector__leaf_root
-      > .json-inspector__line
-      > .json-inspector__key
-      + .json-inspector__value {
-      margin: 0;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__key {
+  color: var(--sanity-color-syntax-property);
+}
 
-    & .json-inspector .json-inspector__key {
-      color: ${color.syntax.property};
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__value_helper,
+[data-json-inspector-wrapper] .json-inspector .json-inspector__value_null {
+  color: var(--sanity-color-syntax-constant);
+}
 
-    & .json-inspector .json-inspector__value_helper,
-    & .json-inspector .json-inspector__value_null {
-      color: ${color.syntax.constant};
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__not-found {
+  padding-top: var(--sanity-space-3);
+}
 
-    & .json-inspector .json-inspector__not-found {
-      padding-top: ${rem(space[3])};
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__value_string {
+  color: var(--sanity-color-syntax-string);
+}
 
-    & .json-inspector .json-inspector__value_string {
-      color: ${color.syntax.string};
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__value_boolean {
+  color: var(--sanity-color-syntax-boolean);
+}
 
-    & .json-inspector .json-inspector__value_boolean {
-      color: ${color.syntax.boolean};
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__value_number {
+  color: var(--sanity-color-syntax-number);
+}
 
-    & .json-inspector .json-inspector__value_number {
-      color: ${color.syntax.number};
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__show-original {
+  display: inline-block;
+  padding: 0 6px;
+  cursor: pointer;
+}
 
-    & .json-inspector .json-inspector__show-original {
-      display: inline-block;
-      padding: 0 6px;
-      cursor: pointer;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__show-original:hover {
+  color: inherit;
+}
 
-    & .json-inspector .json-inspector__show-original:hover {
-      color: inherit;
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__show-original::before {
+  content: '↔';
+}
 
-    & .json-inspector .json-inspector__show-original::before {
-      content: '↔';
-    }
+[data-json-inspector-wrapper] .json-inspector .json-inspector__show-original:hover::after {
+  content: ' expand';
+}
+`
 
-    & .json-inspector .json-inspector__show-original:hover::after {
-      content: ' expand';
-    }
-  `
-})
+export function JSONInspectorWrapper({children}: {children?: ReactNode}) {
+  return (
+    <div data-json-inspector-wrapper="">
+      <style href="sanity-json-inspector" precedence="default">
+        {JSON_INSPECTOR_CSS}
+      </style>
+      {children}
+    </div>
+  )
+}

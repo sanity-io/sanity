@@ -1,13 +1,16 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Card, Stack} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {VisionCard} from '../../ui/VisionCard'
+import {VisionText} from '../../ui/VisionText'
 import {useCopyToClipboard} from '../hooks/useCopyToClipboard'
 import {HighlightedCode} from './HighlightedCode'
 import * as styles from './redesign.module.css'
-import * as themeStyles from './themeTokens.module.css'
 import {VisionDialog} from './VisionDialog'
 
 export interface ExportCodeDialogProps {
@@ -40,7 +43,6 @@ export function ExportCodeDialog({
 
   return (
     <VisionDialog
-      animate
       data-testid={`${id}-dialog`}
       header={header}
       id={`${id}-dialog`}
@@ -48,26 +50,26 @@ export function ExportCodeDialog({
       onClose={onClose}
       width={2}
     >
-      <Box className={themeStyles.themeTokens} padding={4}>
-        <Stack gap={4}>
-          <Text data-testid={`${id}-source`} muted size={1} as="div" trim={true}>
+      <VStack padding={5}>
+        <VStack gap={5}>
+          <VisionText data-testid={`${id}-source`} muted size={1} as="div">
             {note}
-          </Text>
+          </VisionText>
           {warning && warning.tone === 'neutral' && (
-            <Text data-testid={warning.testId} muted size={1} as="div" trim={true}>
+            <VisionText data-testid={warning.testId} muted size={1} as="div">
               {warning.text}
-            </Text>
+            </VisionText>
           )}
           {warning && warning.tone !== 'neutral' && (
-            <Card border padding={3} radius={2} tone="caution">
-              <Text data-testid={warning.testId} size={1} as="div" trim={true} tone="caution">
+            <VisionCard border padding={3} radius={2} tone="caution">
+              <VisionText data-testid={warning.testId} size={1} as="div" tone="caution">
                 {warning.text}
-              </Text>
-            </Card>
+              </VisionText>
+            </VisionCard>
           )}
           {code && (
             <>
-              <Card
+              <VisionCard
                 border
                 className={styles.codeBlock}
                 overflow="auto"
@@ -81,20 +83,20 @@ export function ExportCodeDialog({
                   language="typescript"
                   size={1}
                 />
-              </Card>
-              <Flex justifyContent="flex-end">
+              </VisionCard>
+              <HStack justify="end">
                 <Button
-                  iconStart={CopyIcon}
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                  level="secondary"
+                  label={t('vision.export-types.copy')}
+                  variant="secondary"
+                  icon={<Icon icon={CopyIcon} />}
+                  size="sm"
                   onClick={() => void copyToClipboard(code, t('vision.export-types.copied'))}
-                  text={t('vision.export-types.copy')}
                 />
-              </Flex>
+              </HStack>
             </>
           )}
-        </Stack>
-      </Box>
+        </VStack>
+      </VStack>
     </VisionDialog>
   )
 }

@@ -1,22 +1,35 @@
 import {ResetIcon} from '@sanity/icons/Reset'
-import {TextInput, type TextInputClearButtonProps} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ChangeEvent,
   type KeyboardEvent,
+  type MouseEvent,
   type ReactNode,
   useCallback,
   useEffect,
-  useMemo,
   useRef,
   useState,
 } from 'react'
 import {useTranslation} from 'sanity/i18n'
 
+import {StudioInput} from '../../core/components/inputs/StudioInput'
 import {useActiveWorkspace} from '../../core/studio/activeWorkspaceMatcher/useActiveWorkspace'
+import {Button} from '../../ui-components/button/Button'
 import {presentationLocaleNamespace} from '../i18n'
 import {type PreviewUrlRef} from '../machines/preview-url'
 import {useAllowPatterns} from '../useAllowPatterns'
 import {useTargetOrigin} from '../useTargetOrigin'
+
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+    zIndex: 1,
+  },
+  suffix: {
+    alignItems: 'center',
+    display: 'flex',
+  },
+})
 
 export function PreviewLocationInput(props: {
   fontSize?: number
@@ -110,6 +123,7 @@ export function PreviewLocationInput(props: {
       // ignore
     }
     setSessionValue(nextValue)
+    inputRef.current?.focus()
   }, [targetOrigin, value])
 
   useEffect(() => {
@@ -119,27 +133,41 @@ export function PreviewLocationInput(props: {
     // oxlint-disable-next-line react/exhaustive-effect-dependencies -- pre-existing violation, to be fixed in a follow-up
   }, [targetOrigin, value])
 
-  const resetButton: TextInputClearButtonProps = useMemo(() => ({icon: ResetIcon}), [])
+  const suffixContent = (
+    <span {...stylex.props(styles.suffix)}>
+      {customValidity ? (
+        <Button
+          icon={ResetIcon}
+          mode="bleed"
+          onClick={handleClear}
+          tooltipProps={null}
+          // The input is blurred by this press, and a blur drops the validity message
+          onMouseDown={preventBlur}
+        />
+      ) : null}
+      {suffix}
+    </span>
+  )
 
   return (
-    <>
-      <TextInput
-        clearButton={customValidity ? resetButton : undefined}
+    <span {...stylex.props(styles.root)}>
+      <StudioInput
         customValidity={customValidity}
         fontSize={fontSize}
         onBlur={handleBlur}
-        onClear={handleClear}
         onChange={handleChange}
         onKeyDownCapture={handleKeyDown}
         padding={padding}
         prefix={prefix}
-        style={{zIndex: 1}}
         radius={2}
         ref={inputRef}
-        gap={padding}
-        suffix={suffix}
+        suffix={suffix || customValidity ? suffixContent : undefined}
         value={sessionValue === undefined ? new URL(value, targetOrigin).toString() : sessionValue}
       />
-    </>
+    </span>
   )
+}
+
+function preventBlur(event: MouseEvent<HTMLElement>) {
+  event.preventDefault()
 }

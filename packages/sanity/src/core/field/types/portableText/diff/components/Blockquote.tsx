@@ -1,11 +1,16 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
 
-import {quote} from './Blockquote.css'
+const styles = stylex.create({
+  quote: {
+    margin: 0,
+  },
+})
 
 export function Blockquote({children}: {children: ReactNode}): React.JSX.Element {
   return (
     <div>
-      <blockquote className={quote}>{children}</blockquote>
+      <blockquote {...stylex.props(styles.quote)}>{children}</blockquote>
     </div>
   )
 }

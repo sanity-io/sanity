@@ -1,6 +1,7 @@
-import {Card} from '@sanity/ui'
-import {Text} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
 
+import {StudioCard} from '../../../astryx'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
 import {getDocumentValidationLoading} from '../../util/getDocumentValidationLoading'
@@ -30,7 +31,7 @@ export function ReleaseValidationBadge({
 
   if (totalCount === 0) {
     return (
-      <Text muted size={1} as="div" trim={true}>
+      <Text as="div" hasCapsize type="supporting" color="secondary">
         {t('dashboard.details.metadata.status-empty')}
       </Text>
     )
@@ -49,16 +50,10 @@ export function ReleaseValidationBadge({
   // A tone-scoped Card sets the foreground colour var; with a transparent background the Text simply
   // renders in the tone colour (green/red), no filled chip.
   return (
-    <Card tone={tone} style={TRANSPARENT_BG}>
-      <Text
-        size={1}
-        weight="medium"
-        as="div"
-        trim={true}
-        tone={tone === 'default' ? undefined : tone}
-      >
+    <StudioCard tone={tone} style={TRANSPARENT_BG}>
+      <TextWithTone size={1} tone={tone === 'default' ? 'neutral' : tone} weight="medium">
         {label}
-      </Text>
-    </Card>
+      </TextWithTone>
+    </StudioCard>
   )
 }

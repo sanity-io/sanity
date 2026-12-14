@@ -21,17 +21,18 @@ import {DndProvider, useDropPosition} from '@portabletext/plugin-dnd'
 import {ListIndexProvider, useListIndex} from '@portabletext/plugin-list-index'
 import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {type Path, type PortableTextBlock, type PortableTextTextBlock} from '@sanity/types'
+import {toString as pathToString} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
+
 import {
   BoundaryElementProvider,
+  Layer,
   Portal,
   PortalProvider,
   useBoundaryElement,
   usePortal,
-} from '@sanity/ui'
-import {toString as pathToString} from '@sanity/util/paths'
-import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
-import {Box} from 'ui5'
-
+} from '../../../astryx'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../../components/portalBoundary/usePortalBoundary'
@@ -47,7 +48,7 @@ import {
 import {pathToAnchorIdent} from '../../utils/pathToAnchorIdent'
 import {UploadTargetCard} from '../files/common/uploadTarget/UploadTargetCard'
 import {BlockObjectFallback, TextBlockFallback} from './BlockFallback'
-import {ExpandedLayer, Root, StringDiffContainer} from './Compositor.styles'
+import {EXPANDED_LAYER_CSS, styles} from './Compositor.styles'
 import {useSetPortableTextMemberItemElementRef} from './contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
 import {SelectedAnnotationsProvider} from './contexts/SelectedAnnotationsContext'
@@ -650,7 +651,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
         tabIndex={-1}
         types={schemaTypes.portableText.of}
       >
-        <StringDiffContainer>
+        <div {...stylex.props(styles.fill)}>
           <Editor
             ariaDescribedBy={ariaDescribedBy}
             elementRef={elementRef}
@@ -671,7 +672,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
             scrollElement={scrollElement}
             setScrollElement={setScrollElement}
           />
-        </StringDiffContainer>
+        </div>
       </UploadTargetCard>
     ),
 
@@ -740,13 +741,26 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                     isChanged={changed}
                     path={path}
                   >
-                    <Root
+                    <div
                       data-focused={editorFocused ? '' : undefined}
                       data-read-only={readOnly ? '' : undefined}
+                      {...stylex.props(styles.root)}
                     >
-                      <Box data-wrapper="" ref={setWrapperRef}>
+                      <div data-wrapper="" ref={setWrapperRef} {...stylex.props(styles.wrapper)}>
                         <Portal __unstable_name={isFullscreen ? 'expanded' : 'collapsed'}>
-                          {isFullscreen ? <ExpandedLayer>{editorNode}</ExpandedLayer> : editorNode}
+                          {isFullscreen ? (
+                            <Layer
+                              data-pte-expanded-layer=""
+                              {...stylex.props(styles.expandedLayer)}
+                            >
+                              <style href="sanity-pte-expanded-layer" precedence="default">
+                                {EXPANDED_LAYER_CSS}
+                              </style>
+                              {editorNode}
+                            </Layer>
+                          ) : (
+                            editorNode
+                          )}
                           <AnnotationObjectEditModal
                             annotationOpeningRef={annotationOpeningRef}
                             focused={focused}
@@ -758,9 +772,15 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                             referenceBoundary={scrollElement}
                           />
                         </Portal>
-                      </Box>
-                      <div data-border="" />
-                    </Root>
+                      </div>
+                      <div
+                        data-border=""
+                        {...stylex.props(
+                          styles.border,
+                          editorFocused && !readOnly && styles.borderFocused,
+                        )}
+                      />
+                    </div>
                   </ChangeIndicator>
                 </ActivateOnFocus>
               </BoundaryElementProvider>

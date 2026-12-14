@@ -1,10 +1,10 @@
 import {type SanityClient} from '@sanity/client'
 import {type ObjectSchemaType} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {act, renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
+import {useStudioToast} from '../../../astryx/toast/useStudioToast'
 import {type FIXME} from '../../../FIXME'
 import {PatchEvent} from '../../../form/patch/PatchEvent'
 import {useCopyPaste} from '../CopyPasteProvider'
@@ -14,14 +14,9 @@ import {createMockClient} from './mockClient'
 import {mockTypes, schema} from './schema'
 import {setupClipboard, writeItemsToClipboard} from './viClipboard'
 
-vi.mock('@sanity/ui/toast', async () => {
-  // oxlint-disable-next-line @typescript-eslint/consistent-type-imports
-  const actual = await vi.importActual<typeof import('@sanity/ui/toast')>('@sanity/ui/toast')
-  return {
-    ...actual,
-    useToast: vi.fn(),
-  }
-})
+vi.mock('../../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(),
+}))
 
 const MIMETYPE_SANITY_CLIPBOARD = 'web application/vnd.sanity-clipboard-item+json'
 
@@ -42,11 +37,11 @@ const setupMockClipboardRead = async (mockClipboardItem: SanityClipboardItem) =>
 let mockClient: SanityClient
 
 describe('useCopyPaste', () => {
-  const mockToast = {push: vi.fn(), version: 0 as const}
+  const mockToast = {push: vi.fn()}
   const mockOnChange = vi.fn()
 
   beforeEach(() => {
-    ;(useToast as ReturnType<typeof vi.fn>).mockReturnValue(mockToast)
+    ;(useStudioToast as ReturnType<typeof vi.fn>).mockReturnValue(mockToast)
 
     mockClient = createMockClient([
       {_id: 'doc1', _type: 'author', name: 'John Doe'},

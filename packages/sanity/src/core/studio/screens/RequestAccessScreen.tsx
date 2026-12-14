@@ -1,11 +1,18 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {RequestAccessForm} from '@sanity/access-ui'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {useSyncObservable} from 'react-rx'
-import {Container, Flex} from 'ui5'
 
+import {StudioCard} from '../../astryx'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
+
+const styles = stylex.create({
+  card: {height: '100%'},
+  container: {maxWidth: primitives['--sanity-container-0'], width: '100%'},
+})
 
 /**
  * Studio wiring around the shared request-access screen: resolves the client,
@@ -31,9 +38,9 @@ export function RequestAccessScreen() {
   if (!client || !projectId) return <LoadingBlock />
 
   return (
-    <Card height="fill">
-      <Flex alignItems="center" height="100%" justifyContent="center" padding={4}>
-        <Container size={0}>
+    <StudioCard xstyle={styles.card}>
+      <HStack align="center" justify="center" height="100%" padding={5}>
+        <div {...stylex.props(styles.container)}>
           <RequestAccessForm
             // Keyed by project so a same-project auth re-emission (new client
             // instance) keeps in-progress form state, while a project switch
@@ -44,8 +51,8 @@ export function RequestAccessScreen() {
             currentUser={auth.currentUser ?? undefined}
             onSignOut={handleSignOut}
           />
-        </Container>
-      </Flex>
-    </Card>
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }

@@ -1,15 +1,15 @@
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {useEffect} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 
+import {useStudioToast} from '../core/astryx'
 import {presentationLocaleNamespace} from './i18n'
 import {type PreviewUrlRef} from './machines/preview-url'
 
 export function useReportInvalidPreviewSearchParam(previewUrlRef: PreviewUrlRef): void {
   const {t} = useTranslation(presentationLocaleNamespace)
-  const {push: pushToast} = useToast()
+  const {push: pushToast} = useStudioToast()
   const router = useRouter()
   const routerSearchParams = new URLSearchParams(router.state._searchParams)
   const previewSearchParam = routerSearchParams.get('preview')

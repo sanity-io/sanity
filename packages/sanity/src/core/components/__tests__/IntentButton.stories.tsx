@@ -1,12 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {EditIcon} from '@sanity/icons/Edit'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {type StateTone} from '../../../ui-components/_shared/tones'
+import {StudioCard} from '../../astryx'
 import {IntentButton} from '../IntentButton'
 
-const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES: StateTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
 const PARAMS = {id: 'author-tolstoy', type: 'author'}
 
 /**
@@ -40,41 +43,55 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5}>
-      <Flex align="center" gap={3}>
+    <VStack gap={8}>
+      <HStack align="center" gap={3}>
         {TONES.map((tone) => (
-          <Stack gap={3} key={tone}>
+          <VStack gap={3} key={tone}>
             <IntentButton intent="edit" params={PARAMS} text="Edit" tone={tone} />
-            <Text align="center" muted size={0} as="div" trim={true}>
+            <Text
+              as="div"
+              type="supporting"
+              size="xsm"
+              color="secondary"
+              hasCapsize
+              justify="center"
+            >
               {tone}
             </Text>
-          </Stack>
+          </VStack>
         ))}
-      </Flex>
-      <Flex align="center" gap={4}>
-        <Stack gap={3}>
+      </HStack>
+      <HStack align="center" gap={5}>
+        <VStack gap={3}>
           <IntentButton intent="edit" mode="ghost" params={PARAMS} text="Edit author" />
-          <Text align="center" muted size={0} as="div" trim={true}>
+          <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize justify="center">
             enabled: anchor with href
           </Text>
-        </Stack>
-        <Stack gap={3}>
+        </VStack>
+        <VStack gap={3}>
           <IntentButton disabled intent="edit" mode="ghost" params={PARAMS} text="Edit author" />
-          <Text align="center" muted size={0} as="div" trim={true}>
+          <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize justify="center">
             disabled: aria-disabled link
           </Text>
-        </Stack>
-      </Flex>
-      <Card padding={2} radius={2} shadow={1} style={{maxWidth: 420}}>
-        <Flex align="center" gap={3} paddingLeft={2}>
-          <Stack flex={1} gap={2}>
-            <Text muted size={0} as="div" trim={true}>
+        </VStack>
+      </HStack>
+      <StudioCard padding={2} radius={2} shadow={1} style={{maxWidth: 420}}>
+        <HStack align="center" gap={3} paddingInlineStart={2}>
+          <VStack gap={2} style={{flex: 1}}>
+            <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
               Author
             </Text>
-            <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+            <Text
+              as="div"
+              type="label"
+              color="inherit"
+              hasCapsize
+              maxLines={1}
+              hasTruncateTooltip={false}
+            >
               Leo Tolstoy
             </Text>
-          </Stack>
+          </VStack>
           <IntentButton
             icon={EditIcon}
             intent="edit"
@@ -82,8 +99,8 @@ export const AllVariants: Story = {
             params={PARAMS}
             text="Open author"
           />
-        </Flex>
-      </Card>
-    </Stack>
+        </HStack>
+      </StudioCard>
+    </VStack>
   ),
 }

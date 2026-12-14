@@ -1,9 +1,10 @@
 import {act, fireEvent, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {StrictMode, useCallback, useState} from 'react'
+import {type ReactNode, StrictMode, useCallback, useState} from 'react'
 import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
-import {createTestProvider} from '../../../../test/testUtils/TestProvider'
+import {createTestProvider as createBaseTestProvider} from '../../../../test/testUtils/TestProvider'
+import {LayerProvider} from '../../astryx'
 import {ChangeFieldWrapper} from '../ChangeFieldWrapper'
 import {ChangeIndicator} from '../ChangeIndicator'
 import {scrollIntoView} from '../helpers/scrollIntoView'
@@ -11,6 +12,19 @@ import {useChangeIndicatorsReporter} from '../tracker'
 import {ChangeConnectorRoot} from './ChangeConnectorRoot'
 
 vi.mock('../helpers/scrollIntoView', () => ({scrollIntoView: vi.fn()}))
+
+// The studio layer context the change bar reads its z-index from, on top of the test provider
+async function createTestProvider() {
+  const BaseTestProvider = await createBaseTestProvider()
+
+  return function TestProvider({children}: {children: ReactNode}) {
+    return (
+      <BaseTestProvider>
+        <LayerProvider>{children}</LayerProvider>
+      </BaseTestProvider>
+    )
+  }
+}
 
 const sleep = () => act(() => new Promise((resolve) => setTimeout(resolve, 30)))
 

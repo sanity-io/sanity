@@ -1,8 +1,10 @@
-import {Card, Flex, Stack} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../astryx'
 import {LocaleProvider} from '../../i18n/components/LocaleProvider'
 import {RelativeTime} from '../RelativeTime'
 
@@ -65,33 +67,57 @@ type Story = StoryObj<typeof meta>
  */
 export const Thresholds: Story = {
   render: () => (
-    <Card padding={3} radius={2} shadow={1} style={{maxWidth: 520}}>
-      <Stack gap={3}>
-        <Flex gap={4}>
-          <Text muted size={0} style={{minWidth: 140}} weight="medium" as="div" trim={true}>
+    <StudioCard padding={3} radius={2} shadow={1} style={{maxWidth: 520}}>
+      <VStack gap={3}>
+        <HStack gap={5}>
+          <Text
+            as="div"
+            type="supporting"
+            size="xsm"
+            weight="medium"
+            color="secondary"
+            hasCapsize
+            style={{minWidth: 140}}
+          >
             distance
           </Text>
-          <Text muted size={0} style={{flex: 1}} weight="medium" as="div" trim={true}>
+          <Text
+            as="div"
+            type="supporting"
+            size="xsm"
+            weight="medium"
+            color="secondary"
+            hasCapsize
+            style={{flex: 1}}
+          >
             default
           </Text>
-          <Text muted size={0} style={{flex: 1}} weight="medium" as="div" trim={true}>
+          <Text
+            as="div"
+            type="supporting"
+            size="xsm"
+            weight="medium"
+            color="secondary"
+            hasCapsize
+            style={{flex: 1}}
+          >
             minimal
           </Text>
-        </Flex>
+        </HStack>
         {LADDER.map(({label, time}) => (
-          <Flex gap={4} key={label}>
-            <Text muted size={1} style={{minWidth: 140}} as="div" trim={true}>
+          <HStack gap={5} key={label}>
+            <Text as="div" type="supporting" color="secondary" hasCapsize style={{minWidth: 140}}>
               {label}
             </Text>
-            <Text size={1} style={{flex: 1}} as="div" trim={true}>
+            <Text as="div" type="supporting" color="inherit" hasCapsize style={{flex: 1}}>
               <RelativeTime relativeTo={NOW} time={time} />
             </Text>
-            <Text size={1} style={{flex: 1}} as="div" trim={true}>
+            <Text as="div" type="supporting" color="inherit" hasCapsize style={{flex: 1}}>
               <RelativeTime minimal relativeTo={NOW} time={time} />
             </Text>
-          </Flex>
+          </HStack>
         ))}
-      </Stack>
-    </Card>
+      </VStack>
+    </StudioCard>
   ),
 }

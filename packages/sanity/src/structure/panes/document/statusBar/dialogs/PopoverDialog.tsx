@@ -1,9 +1,13 @@
-import {useClickOutsideEvent, useGlobalKeyDown, useLayer} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports
-import {Popover} from '@sanity/ui/popover'
 import {useCallback, useRef} from 'react'
 import {type DocumentActionPopoverDialogProps} from 'sanity'
 
+import {
+  LayerProvider,
+  useClickOutsideEvent,
+  useGlobalKeyDown,
+  useLayer,
+} from '../../../../../core/astryx'
+import {Popover} from '../../../../../ui-components/popover/Popover'
 import {POPOVER_FALLBACK_PLACEMENTS} from './constants'
 
 export function PopoverDialog(props: {
@@ -14,7 +18,11 @@ export function PopoverDialog(props: {
 
   return (
     <Popover
-      content={<PopoverDialogContent dialog={dialog} />}
+      content={
+        <LayerProvider>
+          <PopoverDialogContent dialog={dialog} />
+        </LayerProvider>
+      }
       fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
       open
       placement="top"

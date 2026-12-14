@@ -1,8 +1,7 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
 import {type FetchHistoryEntry} from '../../store/types'
 import {HistoryTab} from './HistoryTab'
 
@@ -27,6 +26,7 @@ vi.mock('./CodeDiff', async () => {
 })
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
   useDateTimeFormat: () => ({format: (date: Date) => date.toISOString().slice(11, 19)}),
 }))
@@ -39,7 +39,7 @@ vi.mock('sanity/i18n', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// Astryx reads the color scheme and reduced motion preferences
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -54,7 +54,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
 const URL = 'https://example.api.sanity.io/v2025-02-19/data/query/test?query=*'
 
 function entry(id: string, second: number, overrides: Partial<FetchHistoryEntry> = {}) {
@@ -99,11 +98,9 @@ function createHistory(latest: Partial<FetchHistoryEntry> = {}): FetchHistoryEnt
 
 function renderTab(history = createHistory(), hiddenFields: string[] = []) {
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <HistoryTab hiddenFields={hiddenFields} history={history} />
-      </LayerProvider>
-    </ThemeProvider>,
+    <VisionTestProvider>
+      <HistoryTab hiddenFields={hiddenFields} history={history} />
+    </VisionTestProvider>,
   )
   return screen.getAllByTestId('vision-history-entry')
 }

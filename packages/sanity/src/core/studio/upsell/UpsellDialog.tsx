@@ -1,9 +1,9 @@
-import {white} from '@sanity/color'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type CSSProperties} from 'react'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
@@ -13,33 +13,42 @@ import {
   UpsellDescriptionSerializer,
 } from './upsellDescriptionSerializer/UpsellDescriptionSerializer'
 
-/**
- * Absolute positioned button to close the dialog.
- */
-const StyledButton = styled(Button)(({theme}) => {
-  const {space} = getTheme_v2(theme)
-  return `
-      position: absolute;
-      top: ${space[3]}px;
-      right: ${space[3]}px;
-      z-index: 20;
-      background: transparent;
-      border-radius: 9999px;
-      box-shadow: none;
-      color: ${white.hex};
-      --card-fg-color: ${white.hex};
-      :hover {
-        --card-fg-color: ${white.hex};
-      }
-    `
-})
+const WHITE = primitives['--sanity-palette-white']
 
-const Image = styled.img`
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  height: 200px;
-`
+/** White on the image in every state, with no chrome: overrides of the studio `Button`'s colours. */
+const CLOSE_BUTTON_COLORS = {
+  '--_sel-bg': 'transparent',
+  '--_sel-border': 'transparent',
+  '--_sel-fg': WHITE,
+  '--_sel-icon': WHITE,
+  '--_sel-hovered-bg': 'transparent',
+  '--_sel-hovered-border': 'transparent',
+  '--_sel-hovered-fg': WHITE,
+  '--_sel-pressed-bg': 'transparent',
+  '--_sel-pressed-border': 'transparent',
+  '--_sel-pressed-fg': WHITE,
+  'boxShadow': 'none',
+} as CSSProperties
+
+const styles = stylex.create({
+  // Positions the close button over the image; its colours go on the button itself
+  // (`CLOSE_BUTTON_COLORS`), which paints from its own custom properties rather than inheriting
+  closeButton: {
+    position: 'absolute',
+    right: primitives['--sanity-space-3'],
+    top: primitives['--sanity-space-3'],
+    zIndex: 20,
+  },
+  image: {
+    height: 200,
+    objectFit: 'cover',
+    width: '100%',
+  },
+  body: {padding: primitives['--sanity-space-3']},
+  bodyWithImage: {marginTop: primitives['--sanity-space-2'], paddingTop: 0},
+  bodyWithoutImage: {paddingTop: primitives['--sanity-space-4']},
+  description: {paddingBottom: primitives['--sanity-space-2']},
+})
 
 /** @internal */
 export interface UpsellDialogProps {
@@ -103,23 +112,35 @@ export function UpsellDialog(props: UpsellDialogProps) {
         },
       }}
     >
-      <StyledButton
-        icon={CloseIcon}
-        mode="bleed"
-        tone="default"
-        onClick={onClose}
-        tabIndex={-1}
-        tooltipProps={null}
-      />
-      {data.image && <Image src={data.image.asset.url} alt={data.image.asset.altText ?? ''} />}
-      <Box padding={3} marginTop={data.image ? 2 : 0} paddingTop={data.image ? 0 : 4}>
-        <Flex gap={4} paddingBottom={2} flexDirection="column">
+      <div {...stylex.props(styles.closeButton)}>
+        <Button
+          icon={CloseIcon}
+          mode="bleed"
+          tone="default"
+          onClick={onClose}
+          radius="full"
+          style={CLOSE_BUTTON_COLORS}
+          tabIndex={-1}
+          tooltipProps={null}
+        />
+      </div>
+      {data.image && (
+        <img
+          src={data.image.asset.url}
+          alt={data.image.asset.altText ?? ''}
+          {...stylex.props(styles.image)}
+        />
+      )}
+      <div
+        {...stylex.props(styles.body, data.image ? styles.bodyWithImage : styles.bodyWithoutImage)}
+      >
+        <VStack gap={5} xstyle={styles.description}>
           <UpsellDescriptionSerializer
             blocks={data.descriptionText}
             interpolation={interpolation}
           />
-        </Flex>
-      </Box>
+        </VStack>
+      </div>
     </Dialog>
   )
 }

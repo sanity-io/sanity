@@ -1,11 +1,42 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {Fragment, type ReactNode} from 'react'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionIcon} from './variantConditionIcons'
+
+const styles = stylex.create({
+  card: {
+    maxWidth: 640,
+  },
+  list: {
+    listStyle: 'none',
+    margin: 0,
+    padding: 0,
+  },
+  // Indented to the text, past the icon column
+  join: {
+    paddingInlineStart: primitives['--sanity-space-5'],
+  },
+  iconColumn: {
+    display: 'flex',
+    flexShrink: 0,
+    justifyContent: 'center',
+    width: 20,
+  },
+  icon: {
+    width: primitives['--sanity-font-text-1-icon-size'],
+    height: primitives['--sanity-font-text-1-icon-size'],
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 /**
  * One targeting condition of a variant definition: the dimension it targets and the value it
@@ -41,46 +72,46 @@ export function VariantTargeting({
   const {t} = useTranslation(variantsLocaleNamespace)
 
   return (
-    <Card
+    <StudioCard
       border
       data-testid="variant-detail-targeting"
       padding={4}
       radius={3}
-      style={{maxWidth: 640}}
       tone="default"
+      xstyle={styles.card}
     >
-      <VStack gap={4}>
-        <Text as="h2" size={1} weight="semibold">
+      <VStack gap={5}>
+        <Text as="h2" type="label" weight="semibold">
           {t('detail.targeting.title')}
         </Text>
         {conditions.length === 0 ? (
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="supporting">
             {t('overview.table.no-conditions')}
           </Text>
         ) : (
-          <VStack as="ul" gap={3} style={{listStyle: 'none', margin: 0, padding: 0}}>
+          <VStack as="ul" gap={3} xstyle={styles.list}>
             {conditions.map(({name, value, trailing}, index) => {
               const DimensionIcon = getVariantConditionIcon(name)
               return (
                 <Fragment key={name}>
                   {index > 0 && (
                     // Indented to the text, past the icon column
-                    <Box as="li" paddingLeft={5}>
-                      <Text muted size={1} weight="medium" as="div" trim={true}>
+                    <li {...stylex.props(styles.join)}>
+                      <Text as="div" color="secondary" hasCapsize type="label">
                         {t('detail.targeting.and')}
                       </Text>
-                    </Box>
+                    </li>
                   )}
-                  <Flex
-                    alignItems="center"
+                  <HStack
+                    align="center"
                     as="li"
                     data-testid={`variant-targeting-condition-${name}`}
                     gap={3}
                   >
-                    <Flex flexShrink={0} justifyContent="center" style={{width: 20}}>
-                      <Icon icon={DimensionIcon} size={1} muted />
-                    </Flex>
-                    <Text size={1} as="div" trim={true}>
+                    <div {...stylex.props(styles.iconColumn)}>
+                      <Icon icon={DimensionIcon} xstyle={styles.icon} />
+                    </div>
+                    <Text as="div" hasCapsize type="supporting">
                       <Translate
                         t={t}
                         i18nKey="detail.targeting.condition"
@@ -89,24 +120,30 @@ export function VariantTargeting({
                       />
                     </Text>
                     {trailing}
-                  </Flex>
+                  </HStack>
                 </Fragment>
               )
             })}
           </VStack>
         )}
         <VStack gap={2}>
-          <Text data-testid="variant-detail-priority" muted size={1} as="div">
+          <Text as="div" color="secondary" data-testid="variant-detail-priority" type="supporting">
             {t('detail.targeting.priority', {priority})}
           </Text>
           {variantType && (
-            <Text data-testid="variant-detail-type" muted size={1} as="div" trim={true}>
+            <Text
+              as="div"
+              color="secondary"
+              data-testid="variant-detail-type"
+              hasCapsize
+              type="supporting"
+            >
               {t('detail.targeting.type', {type: variantType})}
             </Text>
           )}
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 

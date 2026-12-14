@@ -19,9 +19,12 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 import {CSS} from '@dnd-kit/utilities'
+import {media, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {
-  type ComponentProps,
+  type CSSProperties,
   type DOMAttributes,
+  type HTMLAttributes,
   memo,
   type ReactNode,
   useCallback,
@@ -35,22 +38,105 @@ import {
   type SortableItemHandleContextValue,
   SortableItemIdContext,
 } from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
-import {Grid, Box, type BoxProps} from 'ui5'
 
+import {SPACE_VARS} from '../../../../astryx/card/responsive'
 import {restrictToParentElementWithMargins} from './dndkit-modifier/restrictToParentElementWithMargins'
 
-export const MOVING_ITEM_CLASS_NAME = 'moving'
+const MOVING_ITEM_CLASS_NAME = 'moving'
 
-const ListItem = styled(Box)<ComponentProps<typeof Box> & {$moving?: boolean}>`
-  ${(props) =>
-    props.$moving &&
-    css`
-      z-index: 10000;
-      /* prevents hover-effects etc on the dragged element  */
-      pointer-events: none;
-    `}
-`
+const styles = stylex.create({
+  grid: {
+    display: 'grid',
+  },
+  // One custom property per breakpoint, set inline by `ListGrid`
+  columns: {
+    gridTemplateColumns: {
+      default: 'var(--array-list-columns-0)',
+      [media.media0]: 'var(--array-list-columns-1)',
+      [media.media1]: 'var(--array-list-columns-2)',
+      [media.media2]: 'var(--array-list-columns-3)',
+      [media.media3]: 'var(--array-list-columns-4)',
+      [media.media4]: 'var(--array-list-columns-5)',
+      [media.media5]: 'var(--array-list-columns-6)',
+    },
+  },
+  gap: (value: string) => ({gap: value}),
+  margin: (value: string) => ({margin: value}),
+  padding: (value: string) => ({padding: value}),
+  paddingY: (value: string) => ({paddingBlock: value}),
+  item: {
+    boxSizing: 'border-box',
+  },
+  // The dragged item lifts, and the layouts inside it read these (they used to match `.moving`)
+  moving: {
+    '--array-item-moving-shadow': semantic['--sanity-elevation-3'],
+    '--array-item-moving-border': semantic['--sanity-color-shadow-umbra'],
+    'zIndex': 10000,
+    // prevents hover-effects etc on the dragged element
+    'pointerEvents': 'none',
+  },
+})
+
+/** A value for each breakpoint, from the smallest up. An entry the list does not reach repeats the last. */
+const COLUMN_BREAKPOINTS = 7
+
+interface ListGridProps extends HTMLAttributes<HTMLDivElement> {
+  /** A `@sanity/ui` 4 spacing index. */
+  gap?: number
+  /** One value, or one for each breakpoint from the smallest up. */
+  gridTemplateColumns?: string | string[]
+  margin?: number
+  padding?: number
+  paddingY?: number
+}
+
+function ListGrid(props: ListGridProps) {
+  const {gap, gridTemplateColumns, margin, padding, paddingY, style, ...rest} = props
+  const columns =
+    gridTemplateColumns === undefined
+      ? []
+      : [gridTemplateColumns].flat().slice(0, COLUMN_BREAKPOINTS)
+  const columnVars: Record<string, string> = {}
+  for (let index = 0; index < COLUMN_BREAKPOINTS && columns.length > 0; index++) {
+    columnVars[`--array-list-columns-${index}`] = columns[Math.min(index, columns.length - 1)]
+  }
+
+  const {className, style: styleXStyle} = stylex.props(
+    styles.grid,
+    gap !== undefined && styles.gap(SPACE_VARS[gap]),
+    margin !== undefined && styles.margin(SPACE_VARS[margin]),
+    padding !== undefined && styles.padding(SPACE_VARS[padding]),
+    paddingY !== undefined && styles.paddingY(SPACE_VARS[paddingY]),
+    columns.length > 0 && styles.columns,
+  )
+
+  return (
+    <div
+      data-ui="Grid"
+      {...rest}
+      className={[className, rest.className].filter(Boolean).join(' ')}
+      style={{...styleXStyle, ...(columnVars as CSSProperties), ...style}}
+    />
+  )
+}
+
+function ListItem(
+  props: HTMLAttributes<HTMLDivElement> & RefAttributes<HTMLDivElement> & {moving?: boolean},
+) {
+  const {moving, className, style, ...rest} = props
+  const {className: itemClassName, style: itemStyle} = stylex.props(
+    styles.item,
+    moving && styles.moving,
+  )
+
+  return (
+    <div
+      {...rest}
+      className={[itemClassName, className].filter(Boolean).join(' ')}
+      style={{...itemStyle, ...style}}
+    />
+  )
+}
 
 const AUTO_SCROLL_OPTIONS: AutoScrollOptions = {
   threshold: {
@@ -112,7 +198,7 @@ const SortableList = memo(function SortableList(props: ListProps) {
       onDragStart={onItemMoveStart}
     >
       <SortableContext items={items} strategy={axis ? sortingStrategy(axis) : undefined}>
-        <Grid {...rest}>{children}</Grid>
+        <ListGrid {...rest}>{children}</ListGrid>
       </SortableContext>
     </DndContext>
   )
@@ -165,7 +251,7 @@ function SortableListItem(props: ItemProps & RefAttributes<HTMLDivElement>) {
     <ListItem
       ref={setRef}
       style={style}
-      $moving={isActive}
+      moving={isActive}
       className={isActive ? MOVING_ITEM_CLASS_NAME : ''}
       data-index={props['data-index']}
     >
@@ -176,7 +262,7 @@ function SortableListItem(props: ItemProps & RefAttributes<HTMLDivElement>) {
   )
 }
 
-interface ListProps extends ComponentProps<typeof Grid> {
+interface ListProps extends Omit<ListGridProps, 'children'> {
   sortable?: boolean
   axis?: Axis
   items: string[]
@@ -207,7 +293,7 @@ export function List(props: ListProps) {
       {...rest}
     />
   ) : (
-    <Grid {...rest} />
+    <ListGrid {...rest} />
   )
 }
 
@@ -221,7 +307,7 @@ interface ItemProps {
   'data-index'?: number
 }
 
-export function Item(props: ItemProps & BoxProps & RefAttributes<HTMLDivElement>) {
+export function Item(props: ItemProps & RefAttributes<HTMLDivElement>) {
   const {ref, sortable, disableTransition, ...rest} = props
 
   // Tracks the item's root element so descendant inputs (e.g. reference inputs)

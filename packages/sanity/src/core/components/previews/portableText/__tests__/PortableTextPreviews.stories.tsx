@@ -1,13 +1,22 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ImageIcon} from '@sanity/icons/Image'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {BlockImagePreview} from '../BlockImagePreview'
 import {BlockPreview} from '../BlockPreview'
 
 const STATUS = (
-  <Text size={0} as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
+  <Text
+    as="div"
+    type="supporting"
+    size="xsm"
+    color="inherit"
+    hasCapsize
+    style={{color: 'var(--card-fg-color)'}}
+  >
     Draft
   </Text>
 )
@@ -50,28 +59,27 @@ function Labelled({label, children}: {label: string; children: React.ReactNode})
   return (
     <VStack gap={2}>
       <Text
-        muted
-        size={1}
-        weight="medium"
         as="div"
-        trim={true}
+        type="label"
+        color="secondary"
+        hasCapsize
         style={{color: 'var(--card-muted-fg-color)'}}
       >
         {label}
       </Text>
-      <Card border radius={2} tone="inherit">
+      <StudioCard border radius={2} tone="inherit">
         {children}
-      </Card>
+      </StudioCard>
     </VStack>
   )
 }
 
 export const States: Story = {
   render: () => (
-    <Card padding={4}>
-      <Flex gap={5} alignItems="flex-start">
-        <Box style={{width: 360}}>
-          <VStack gap={5}>
+    <StudioCard padding={4}>
+      <HStack gap={8} align="start">
+        <div style={{width: 360}}>
+          <VStack gap={8}>
             <Labelled label="block / title only">
               <BlockPreview title="Pull quote" />
             </Labelled>
@@ -88,9 +96,9 @@ export const States: Story = {
               <BlockPreview media={<ImageIcon />} progress={64} />
             </Labelled>
           </VStack>
-        </Box>
-        <Box style={{width: 360}}>
-          <VStack gap={5}>
+        </div>
+        <div style={{width: 360}}>
+          <VStack gap={8}>
             <Labelled label="block image / media only">
               <BlockImagePreview media={<FixtureImage />} />
             </Labelled>
@@ -104,8 +112,8 @@ export const States: Story = {
               />
             </Labelled>
           </VStack>
-        </Box>
-      </Flex>
-    </Card>
+        </div>
+      </HStack>
+    </StudioCard>
   ),
 }

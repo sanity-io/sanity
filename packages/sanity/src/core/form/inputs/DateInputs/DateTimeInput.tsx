@@ -1,5 +1,6 @@
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {isKeySegment} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {
   DEFAULT_DATE_FORMAT,
   DEFAULT_TIME_FORMAT,
@@ -9,12 +10,13 @@ import {
   type ParseResult,
 } from '@sanity/util/legacyDateFormat'
 import {fromString as pathFromString} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {getMinutes} from 'date-fns/getMinutes'
 import {parseISO} from 'date-fns/parseISO'
 import {setMinutes} from 'date-fns/setMinutes'
 import {useCallback, useMemo, useState} from 'react'
-import {Box, Flex, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {type CalendarLabels} from '../../../components/inputs/DateInputs/calendar/types'
 import {TimeZoneButton} from '../../../components/timeZone/timeZoneButton/TimeZoneButton'
@@ -33,8 +35,22 @@ import {set, unset} from '../../patch/patch'
 import {useReportParseError} from '../../studio/contexts/ParseErrors'
 import {type StringInputProps} from '../../types/inputProps'
 import {CommonDateTimeInput} from './CommonDateTimeInput'
-import {root} from './DateTimeInput.css'
 import {getCalendarLabels, isValidDate} from './utils'
+
+const styles = stylex.create({
+  root: {
+    lineHeight: 1,
+  },
+  column: {
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  header: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+})
 
 /**
  * Sanitizes an input ID for use in timezone storage keys.
@@ -216,15 +232,15 @@ export function DateTimeInput(props: DateTimeInputProps) {
   )
   const calendarLabels: CalendarLabels = useMemo(() => getCalendarLabels(t), [t])
   return (
-    <Card
-      className={root}
+    <StudioCard
+      xstyle={styles.root}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       data-testid={`field-${id}`}
       radius={2}
     >
-      <Flex flexDirection={'column'}>
-        <Box flexBasis="0%" flexGrow={1} paddingY={2}>
+      <div {...stylex.props(styles.column)}>
+        <div {...stylex.props(styles.header)}>
           <FormFieldBaseHeader
             __internal_comments={comments}
             __internal_slot={slot}
@@ -269,7 +285,7 @@ export function DateTimeInput(props: DateTimeInputProps) {
               </VStack>
             }
           />
-        </Box>
+        </div>
         <FormFieldStatus maxAvatars={1} position="top" />
         <ChangeIndicator hasFocus={Boolean(focused)} isChanged={changed} path={path}>
           <div data-testid="change-bar-wrapper">
@@ -294,7 +310,7 @@ export function DateTimeInput(props: DateTimeInputProps) {
             </div>
           </div>
         </ChangeIndicator>
-      </Flex>
-    </Card>
+      </div>
+    </StudioCard>
   )
 }

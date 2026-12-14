@@ -5,9 +5,9 @@ import {
   type PortableTextSpan,
   type PortableTextTextBlock,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 
+import {StudioCard} from '../../../../astryx'
 import {UpsellDescriptionSerializer} from '../UpsellDescriptionSerializer'
 
 function span(key: string, text: string, marks: string[] = []): PortableTextSpan {
@@ -111,9 +111,9 @@ const meta = {
     interpolation: INTERPOLATION,
   },
   render: (args) => (
-    <Card padding={4} style={{maxWidth: 560}}>
+    <StudioCard padding={4} style={{maxWidth: 560}}>
       <UpsellDescriptionSerializer {...args} />
-    </Card>
+    </StudioCard>
   ),
 } satisfies Meta<typeof UpsellDescriptionSerializer>
 

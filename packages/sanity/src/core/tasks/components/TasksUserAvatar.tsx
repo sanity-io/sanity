@@ -1,32 +1,33 @@
+import {Icon} from '@astryxdesign/core/Icon'
 import {UserIcon} from '@sanity/icons/User'
 import {type User} from '@sanity/types'
-import {type AvatarSize} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
-import {Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
-import {AvatarSkeleton, UserAvatar} from '../../components/userAvatar/UserAvatar'
+import {type AvatarSize, AvatarSkeleton, UserAvatar} from '../../components/userAvatar/UserAvatar'
 import {useUser} from '../../store/user/hooks'
 
-const AvatarRoot = styled.div<{$size: AvatarSize; $border?: boolean; $removeBg?: boolean}>(
-  (props) => {
-    const theme = getTheme_v2(props.theme)
-    return css`
-      min-height: ${theme.avatar.sizes[props.$size]?.size}px;
-      min-width: ${theme.avatar.sizes[props.$size]?.size}px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      ${props.$border ? 'box-shadow: inset 0 0 0 1px var(--card-border-color);' : ''};
-      ${props.$removeBg ? '--card-avatar-gray-bg-color: transparent;' : ''}
-      [data-as='button'][data-selected] & [data-ui='Icon'] {
-        --sui-icon-color-muted: light-dark(var(--sui-blue-200), var(--sui-blue-800));
-      }
-    `
+const AVATAR_PX = {0: 19, 1: 25, 2: 33, 3: 49} as const
+const ICON_SIZES = {0: 'sm', 1: 'sm', 2: 'md', 3: 'lg'} as const
+
+const styles = stylex.create({
+  root: {
+    alignItems: 'center',
+    borderRadius: '50%',
+    display: 'flex',
+    justifyContent: 'center',
   },
-)
+  border: {
+    boxShadow: 'inset 0 0 0 1px var(--card-border-color)',
+  },
+  removeBg: {
+    '--card-avatar-gray-bg-color': 'transparent',
+  },
+  size: (px: number) => ({
+    minHeight: px,
+    minWidth: px,
+  }),
+})
 
 export function TasksUserAvatar(props: {
   user?: User
@@ -43,9 +44,9 @@ export function TasksUserAvatar(props: {
 
   if (!user || !loadedUser) {
     return (
-      <AvatarRoot $size={size} $border={border}>
-        <Icon icon={UserIcon} size={size} muted />
-      </AvatarRoot>
+      <div {...stylex.props(styles.root, styles.size(AVATAR_PX[size]), border && styles.border)}>
+        <Icon color="secondary" icon={UserIcon} size={ICON_SIZES[size]} />
+      </div>
     )
   }
 
@@ -57,14 +58,20 @@ export function TasksUserAvatar(props: {
       fallbackPlacements={['top', 'top-start']}
       placement="top-end"
     >
-      <AvatarRoot $size={size} $removeBg={!!loadedUser?.imageUrl}>
+      <div
+        {...stylex.props(
+          styles.root,
+          styles.size(AVATAR_PX[size]),
+          !!loadedUser?.imageUrl && styles.removeBg,
+        )}
+      >
         <UserAvatar
           user={loadedUser}
           size={size}
           {...(loadedUser?.imageUrl ? {color: undefined} : {})}
           {...(props.withTooltip ? {title: null} : {})}
         />
-      </AvatarRoot>
+      </div>
     </Tooltip>
   )
 }

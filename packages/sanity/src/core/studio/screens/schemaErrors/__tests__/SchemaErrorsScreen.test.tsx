@@ -1,7 +1,6 @@
 import {type Schema} from '@sanity/types'
 import {ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
 import {act, render, screen, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
@@ -30,18 +29,15 @@ const CONTEXT: SchemaErrorContext = {
 const writeText = vi.fn(() => Promise.resolve())
 
 /**
- * `@sanity/ui`'s `Code` lazy-loads refractor behind its own Suspense boundary,
- * so the initial render has to settle inside `act` or the resolution lands
- * outside it.
+ * Settles the initial render, and the effects it starts, inside `act`. The theme is for the
+ * `ui-components` `Button`, which renders `@sanity/ui` until its port lands.
  */
 async function renderScreen(context?: SchemaErrorContext): Promise<void> {
   // oxlint-disable-next-line testing-library/no-unnecessary-act -- see doc comment
   await act(async () => {
     render(
       <ThemeProvider theme={theme}>
-        <ToastProvider>
-          <SchemaErrorsScreen schema={SCHEMA} context={context} />
-        </ToastProvider>
+        <SchemaErrorsScreen schema={SCHEMA} context={context} />
       </ThemeProvider>,
     )
   })

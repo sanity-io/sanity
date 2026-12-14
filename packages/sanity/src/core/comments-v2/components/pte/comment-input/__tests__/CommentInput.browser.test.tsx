@@ -6,7 +6,11 @@ import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, server, userEvent} from 'vitest/browser'
 
-import {expectStable, testHelpers} from '../../../../../../../test/browser/testHelpers'
+import {
+  expectNotShown,
+  expectStable,
+  testHelpers,
+} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {type UserListWithPermissionsHookValue} from '../../../../../hooks/useUserListWithPermissions'
 import {CommentInput} from '../CommentInput'
@@ -112,6 +116,15 @@ async function expectMentionsMenuLaidOut() {
   expect(await expectStable(menuHeight)).toBeGreaterThan(0)
 }
 
+/** Enter accepts the highlighted row, which the list marks once it has laid its rows out. */
+async function expectMentionHighlighted() {
+  await expect
+    .poll(() =>
+      window.document.querySelector('[data-testid="comments-mentions-menu"] [data-hovered]'),
+    )
+    .not.toBeNull()
+}
+
 describe('Comments', () => {
   describe('CommentInput', () => {
     it('Should render', async () => {
@@ -157,13 +170,14 @@ describe('Comments', () => {
       await expect.element($editable).toHaveFocus()
       await expectFocusRingSettled()
       await takeSnapshot('mentions-menu-open')
+      await expectMentionHighlighted()
 
       // Enter accepts the highlighted mention: the menu closes and the mention
       // renders (its user lookup shows the loading skeleton in this harness).
       // `takeSnapshot` serialized the DOM synchronously above, so nothing from
       // here on reaches that archive.
       await userEvent.keyboard('{Enter}')
-      await expect.element($mentionsMenu).not.toBeInTheDocument()
+      await expectNotShown($mentionsMenu)
       await expect.element(page.getByTestId('comment-mentions-loading-skeleton')).toBeVisible()
       await expect.element($editable).toHaveFocus()
     })
@@ -213,6 +227,7 @@ describe('Comments', () => {
       await userEvent.keyboard('@')
       const $mentionsMenu = page.getByTestId('comments-mentions-menu')
       await expect.element($mentionsMenu).toBeVisible()
+      await expectMentionHighlighted()
       await userEvent.keyboard('{Enter}')
       await expect.element(page.getByTestId('comment-mentions-loading-skeleton')).toBeVisible()
 

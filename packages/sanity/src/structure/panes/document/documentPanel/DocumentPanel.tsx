@@ -1,9 +1,10 @@
-import {BoundaryElementProvider, PortalProvider, usePortal} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
-import {Flex, Box} from 'ui5'
 
+import {BoundaryElementProvider, PortalProvider, usePortal} from '../../../../core/astryx'
 import {PortalBoundaryProvider} from '../../../../core/components/portalBoundary/PortalBoundaryProvider'
 import {ScrollContainer} from '../../../../core/components/scroll/scrollContainer'
 import {LegacyLayerProvider} from '../../../../core/components/transitional/LegacyLayerProvider'
@@ -58,10 +59,30 @@ import {ScheduledReleaseBanner} from './banners/ScheduledReleaseBanner'
 import {SeeDraftBanner} from './banners/SeeDraftBanner'
 import {UnpublishedDocumentBanner} from './banners/UnpublishedDocumentBanner'
 import {VariantDefinitionNotFoundBanner} from './banners/VariantDefinitionNotFoundBanner'
-import {documentBox, scroller, scrollerEnabled} from './DocumentPanel.css'
 import {FormView} from './documentViews/FormView'
 import {getNavigationBadges} from './header/DocumentPanelNavigation/badges/getNavigationBadges'
 import {DocumentPanelSubHeader} from './header/DocumentPanelSubHeader'
+
+const styles = stylex.create({
+  formView: {
+    flexBasis: '0%',
+    flexGrow: 2,
+  },
+  documentBox: {
+    flexBasis: '0%',
+    flexGrow: 2,
+    position: 'relative',
+  },
+  scroller: {
+    height: '100%',
+  },
+  scrollerEnabled: {
+    outline: 'none',
+    overflow: 'auto',
+    position: 'relative',
+    scrollBehavior: 'smooth',
+  },
+})
 
 interface DocumentPanelProps {
   footerHeight: number | null
@@ -450,18 +471,18 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
 
   return (
     <PaneContent>
-      <Flex height="100%">
+      <HStack height="100%">
         <div
           data-testid="document-panel-form-view"
           hidden={!showFormView}
           style={{display: showFormView ? 'contents' : 'none'}}
         >
-          <Flex height="100%" flexDirection="column" flexBasis="0%" flexGrow={2}>
+          <VStack height="100%" xstyle={styles.formView}>
             <LegacyLayerProvider zOffset="paneHeader">
               {banners}
               <DocumentPanelSubHeader />
             </LegacyLayerProvider>
-            <Box className={documentBox} flexBasis="0%" flexGrow={2}>
+            <div {...stylex.props(styles.documentBox)}>
               {/* The scroll container is the visible region for everything portaled into the pane
                   (between the sticky header and footer): popovers that escape dialogs use it as
                   their boundary, see PortalBoundaryProvider. */}
@@ -473,7 +494,10 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
                       containerElement={formContainerElement}
                     >
                       <ScrollContainer
-                        className={clsx(scroller, !layoutCollapsed && scrollerEnabled)}
+                        className={
+                          stylex.props(styles.scroller, !layoutCollapsed && styles.scrollerEnabled)
+                            .className
+                        }
                         data-testid="document-panel-scroller"
                         ref={setDocumentScrollElement}
                       >
@@ -492,10 +516,10 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
                   </BoundaryElementProvider>
                 </PortalProvider>
               </PortalBoundaryProvider>
-            </Box>
+            </div>
 
             {footer}
-          </Flex>
+          </VStack>
         </div>
         {showInspector && (
           <BoundaryElementProvider element={rootElement}>
@@ -511,7 +535,7 @@ export const DocumentPanel = function DocumentPanel(props: DocumentPanelProps) {
             </PortalProvider>
           </BoundaryElementProvider>
         )}
-      </Flex>
+      </HStack>
     </PaneContent>
   )
 }

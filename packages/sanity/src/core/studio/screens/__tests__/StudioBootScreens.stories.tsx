@@ -1,8 +1,9 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {NotFoundScreen} from '../NotFoundScreen'
 import {NoToolsScreen} from '../NoToolsScreen'
 import {ToolNotFoundScreen} from '../ToolNotFoundScreen'
@@ -25,10 +26,10 @@ type Story = StoryObj<typeof meta>
 
 export const States: Story = {
   render: () => (
-    <Card padding={4}>
-      <VStack gap={5}>
+    <StudioCard padding={4}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text color="secondary" type="supporting" weight="medium" as="div" hasCapsize>
             no tools
           </Text>
           <div style={FRAME_STYLE}>
@@ -36,7 +37,7 @@ export const States: Story = {
           </div>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text color="secondary" type="supporting" weight="medium" as="div" hasCapsize>
             tool not found
           </Text>
           <div style={FRAME_STYLE}>
@@ -44,7 +45,7 @@ export const States: Story = {
           </div>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text color="secondary" type="supporting" weight="medium" as="div" hasCapsize>
             workspace not found
           </Text>
           <div style={FRAME_STYLE}>
@@ -52,6 +53,6 @@ export const States: Story = {
           </div>
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

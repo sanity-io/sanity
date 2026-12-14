@@ -1,8 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {motion, type Variants} from 'motion/react'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../core/components/commandList/types'
@@ -15,6 +20,7 @@ import {
 } from '../../../../../core/store/events/types'
 import {getDocumentVariantType} from '../../../../../core/util/getDocumentVariantType'
 import {TIMELINE_LIST_WRAPPER_ID} from '../../constants'
+import {textStyles} from '../../textStyles'
 import {ExpandableTimelineItemButton} from '../expandableTimelineItemButton'
 import {ListWrapper, Root} from '../timeline.styled'
 import {EventTimelineItem} from './EventTimelineItem'
@@ -33,7 +39,19 @@ interface TimelineProps {
   listMaxHeight?: string
 }
 
-const TimelineItemWrapper = motion.create(Box)
+const styles = stylex.create({
+  item: {
+    paddingBlockEnd: primitives['--sanity-space-1'],
+    paddingInlineEnd: primitives['--sanity-space-1'],
+    paddingInlineStart: primitives['--sanity-space-1'],
+  },
+  itemIndented: {
+    paddingInlineStart: primitives['--sanity-space-4'],
+  },
+})
+
+const ITEM_HEIGHT = 57
+
 const CHILDREN_ITEMS_VARIANTS: Variants = {
   initial: {
     opacity: 0,
@@ -45,8 +63,6 @@ const CHILDREN_ITEMS_VARIANTS: Variants = {
     opacity: 0,
   },
 }
-
-const ITEM_HEIGHT = 57
 
 export const EventsTimeline = ({
   events: allEvents,
@@ -165,34 +181,33 @@ export const EventsTimeline = ({
       const isLastEvent = activeIndex === events.length - 1
       if (showExpandingLoader) {
         return (
-          <TimelineItemWrapper
+          <motion.div
             animate={{opacity: 1}}
             initial={{opacity: 0}}
             transition={{duration: 0.2, delay: 0.2}}
           >
             {/* We need this item to match the same height as the rest of the list items, which is 57px */}
-            <Flex alignItems="center" justifyContent="center" style={{height: ITEM_HEIGHT}}>
+            <HStack align="center" justify="center" style={{height: ITEM_HEIGHT}}>
               <Spinner />
-            </Flex>
-          </TimelineItemWrapper>
+            </HStack>
+          </motion.div>
         )
       }
       return (
-        <TimelineItemWrapper
+        <motion.div
+          {...stylex.props(
+            styles.item,
+            (isEditDocumentVersionEvent(event) || isCreateDocumentVersionEvent(event)) &&
+              Boolean(event.parentId) &&
+              !isLastEvent
+              ? styles.itemIndented
+              : undefined,
+          )}
           key={event.timestamp}
-          paddingBottom={1}
-          paddingRight={1}
           animate="animate"
           exit="exit"
           initial="initial"
           variants={'parentId' in event ? CHILDREN_ITEMS_VARIANTS : undefined}
-          paddingLeft={
-            (isEditDocumentVersionEvent(event) || isCreateDocumentVersionEvent(event)) &&
-            event.parentId &&
-            !isLastEvent
-              ? 4
-              : 1
-          }
         >
           <EventTimelineItem
             event={event}
@@ -202,7 +217,7 @@ export const EventsTimeline = ({
           />
 
           {isLastEvent && hasMoreEvents && <LoadingBlock />}
-        </TimelineItemWrapper>
+        </motion.div>
       )
     },
     [
@@ -233,11 +248,7 @@ export const EventsTimeline = ({
       data-ui="timeline"
     >
       {events.length > 0 ? (
-        <ListWrapper
-          flexDirection="column"
-          $maxHeight={listMaxHeight}
-          id={TIMELINE_LIST_WRAPPER_ID}
-        >
+        <ListWrapper $maxHeight={listMaxHeight} id={TIMELINE_LIST_WRAPPER_ID}>
           <CommandList
             activeItemDataAttr="data-hovered"
             ariaLabel={t('timeline.list.aria-label')}
@@ -254,14 +265,14 @@ export const EventsTimeline = ({
           />
         </ListWrapper>
       ) : (
-        <Flex padding={3} gap={3} flexDirection="column">
-          <Text size={1} weight="medium" as="div" trim={true}>
+        <VStack padding={3} gap={3}>
+          <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
             {t('timeline.error.no-document-history-title')}
           </Text>
-          <Text muted size={1} as="div" trim={true}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
             {t('timeline.error.no-document-history-description')}
           </Text>
-        </Flex>
+        </VStack>
       )}
     </Root>
   )

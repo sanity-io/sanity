@@ -1,9 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {DocumentsIcon} from '@sanity/icons/Documents'
-import {Text} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
 import {type SystemVariant, useListFormat, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
@@ -35,9 +37,30 @@ import {structureLocaleNamespace} from '../../../../../../i18n'
 import {useDocumentPane} from '../../../../useDocumentPane'
 import {DropdownButton} from '../DropdownButton'
 import {DocumentNavigationMenu} from '../menu/DocumentNavigationMenu'
-import {menuDivider, versionCount} from './DocumentVariantsMenu.css'
 import {getDocumentVariantBundles} from './getDocumentVariantBundles'
 import {useSelectedVariant} from './useSelectedVariant'
+
+const styles = stylex.create({
+  // Hairline between the variants menu and the badges after it.
+  menuDivider: {
+    alignSelf: 'stretch',
+    backgroundColor: 'var(--card-border-color)',
+    flexShrink: 0,
+    marginBlock: 6,
+    marginInline: primitives['--sanity-space-2'],
+    width: 1,
+  },
+  // The version count and its glyph at the end of a menu item.
+  versionCount: {
+    alignItems: 'center',
+    color: 'var(--card-muted-fg-color)',
+    display: 'inline-flex',
+    gap: primitives['--sanity-space-1'],
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 /** The number of versions, naming their bundles in a tooltip. */
 function VersionCount(props: {bundleTitles: string[]}) {
@@ -48,7 +71,7 @@ function VersionCount(props: {bundleTitles: string[]}) {
   return (
     <Tooltip
       content={
-        <Text size={1} as="div">
+        <Text type="supporting" color="inherit" as="div">
           {t('document-panel-navigation.variants.versions-tooltip', {
             count: bundleTitles.length,
             bundles: listFormat.format(bundleTitles),
@@ -58,14 +81,19 @@ function VersionCount(props: {bundleTitles: string[]}) {
       placement="top"
       portal
     >
-      <Flex alignItems="center" gap={2}>
-        <Text muted size={1} className={versionCount} data-testid="variant-version-count">
+      <HStack align="center" gap={2}>
+        <Text
+          type="supporting"
+          color="inherit"
+          xstyle={styles.versionCount}
+          data-testid="variant-version-count"
+        >
           {bundleTitles.length}
         </Text>
-        <Text muted size={0}>
+        <Text size="xsm" color="inherit" xstyle={styles.muted}>
           <DocumentsIcon />
         </Text>
-      </Flex>
+      </HStack>
     </Tooltip>
   )
 }
@@ -318,7 +346,11 @@ export function DocumentVariantsMenu() {
           },
         ]}
       />
-      <div aria-hidden className={menuDivider} data-testid="document-variants-menu-divider" />
+      <div
+        aria-hidden
+        {...stylex.props(styles.menuDivider)}
+        data-testid="document-variants-menu-divider"
+      />
     </>
   )
 }

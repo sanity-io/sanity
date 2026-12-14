@@ -1,11 +1,16 @@
-import {type AvatarSize, AvatarStack, Skeleton} from '@sanity/ui'
-import {getTheme_v2, type ThemeColorAvatarColorKey} from '@sanity/ui/theme'
+import {AvatarGroup, AvatarGroupOverflow} from '@astryxdesign/core/AvatarGroup'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
-import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
+import {AvatarSkeleton, UserAvatar} from '../../../components/userAvatar/UserAvatar'
+import {mutedStyles} from '../../../form/inputs/arrays/common/typography'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
 import {type RelativeTimeOptions, useRelativeTime} from '../../../hooks/useRelativeTime'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -27,42 +32,98 @@ import {
   TIMELINE_ITEM_I18N_KEY_MAPPING,
 } from './constants'
 
+const AVATAR_PX = {0: 20, 2: 32} as const
+
 interface UserAvatarStackProps {
   maxLength?: number
   userIds: string[]
-  size?: AvatarSize
+  size?: keyof typeof AVATAR_PX
   withTooltip?: boolean
 }
 
-function UserAvatarStack({maxLength, userIds, size, withTooltip = true}: UserAvatarStackProps) {
+/**
+ * Avatars that overlap, and a count of the ones that do not fit: with `maxLength` of 3 the last two
+ * avatars show, and the others are counted.
+ */
+function UserAvatarStack({
+  maxLength = 4,
+  userIds,
+  size = 2,
+  withTooltip = true,
+}: UserAvatarStackProps) {
+  const extraCount = userIds.length - (Math.max(maxLength, 0) - 1)
+  const visibleIds = extraCount > 1 ? userIds.slice(extraCount) : userIds
+
   return (
-    <AvatarStack maxLength={maxLength} size={size}>
-      {userIds.map((userId) => (
-        <UserAvatar key={userId} user={userId} withTooltip={withTooltip} />
+    <AvatarGroup data-testid="user-avatar-stack" size={AVATAR_PX[size]}>
+      {visibleIds.map((userId) => (
+        <UserAvatar key={userId} size={size} user={userId} withTooltip={withTooltip} />
       ))}
-    </AvatarStack>
+      {extraCount > 1 || userIds.length === 0 ? (
+        <AvatarGroupOverflow count={userIds.length === 0 ? 0 : extraCount} />
+      ) : null}
+    </AvatarGroup>
   )
 }
 
-const IconBox = styled(Flex)<{$color: ThemeColorAvatarColorKey}>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const color = props.$color
+const styles = stylex.create({
+  avatarWrapper: {
+    position: 'relative',
+  },
+  iconBox: {
+    alignItems: 'center',
+    borderRadius: '50%',
+    bottom: -3,
+    boxShadow: '0 0 0 1px var(--card-bg-color)',
+    height: primitives['--sanity-size-avatar-0'],
+    justifyContent: 'center',
+    position: 'absolute',
+    right: -3,
+    width: primitives['--sanity-size-avatar-0'],
+  },
+  contributors: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  contributorsTrigger: {
+    paddingBlock: primitives['--sanity-space-2'],
+    paddingLeft: primitives['--sanity-space-2'],
+  },
+  changesByHeader: {
+    paddingBlockEnd: primitives['--sanity-space-2'],
+    paddingInline: primitives['--sanity-space-1'],
+    paddingBlockStart: primitives['--sanity-space-1'],
+  },
+  changesBy: {
+    flexShrink: 0,
+    paddingBottom: primitives['--sanity-space-1'],
+  },
+  inlineContributors: {
+    paddingTop: primitives['--sanity-space-2'],
+  },
+})
 
-  return css`
-    background-color: ${theme.color.avatar[color].bg};
-    box-shadow: 0 0 0 1px var(--card-bg-color);
-
-    position: absolute;
-    width: ${theme.avatar.sizes[0].size}px;
-    height: ${theme.avatar.sizes[0].size}px;
-    right: -3px;
-    bottom: -3px;
-    border-radius: 50%;
-
-    & svg {
-      --sui-icon-color: ${theme.color.avatar[color].fg};
-    }
-  `
+const AVATAR_COLORS = stylex.create({
+  orange: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-orange-500']}, ${primitives['--sanity-palette-orange-400']})`,
+    color: `light-dark(${primitives['--sanity-palette-white']}, ${primitives['--sanity-palette-black']})`,
+  },
+  green: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-green-500']}, ${primitives['--sanity-palette-green-400']})`,
+    color: `light-dark(${primitives['--sanity-palette-white']}, ${primitives['--sanity-palette-black']})`,
+  },
+  blue: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-blue-500']}, ${primitives['--sanity-palette-blue-400']})`,
+    color: `light-dark(${primitives['--sanity-palette-white']}, ${primitives['--sanity-palette-black']})`,
+  },
+  yellow: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-yellow-500']}, ${primitives['--sanity-palette-yellow-400']})`,
+    color: `light-dark(${primitives['--sanity-palette-white']}, ${primitives['--sanity-palette-black']})`,
+  },
+  cyan: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-cyan-500']}, ${primitives['--sanity-palette-cyan-400']})`,
+    color: `light-dark(${primitives['--sanity-palette-white']}, ${primitives['--sanity-palette-black']})`,
+  },
 })
 
 const RELATIVE_TIME_OPTIONS: RelativeTimeOptions = {
@@ -70,56 +131,37 @@ const RELATIVE_TIME_OPTIONS: RelativeTimeOptions = {
   useTemporalPhrase: true,
 }
 
-const AvatarSkeleton = styled(Skeleton)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    border-radius: 50%;
-    width: ${theme.avatar.sizes[1].size}px;
-    height: ${theme.avatar.sizes[1].size}px;
-  `
-})
-
-const NameSkeleton = styled(Skeleton)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    width: 6ch;
-    height: ${theme.font.text.sizes[0].lineHeight}px;
-  `
-})
-
 const UserLine = ({userId}: {userId: string}) => {
   const [user, loading] = useUser(userId)
 
   return (
-    <Flex key={userId} alignItems="center" gap={2} padding={1}>
-      <Box>{loading || !user ? <AvatarSkeleton animated /> : <UserAvatar user={user} />}</Box>
-      <Box>
+    <HStack align="center" gap={2} padding={1}>
+      <div>{loading || !user ? <AvatarSkeleton $size={1} /> : <UserAvatar user={user} />}</div>
+      <div>
         {loading || !user?.displayName ? (
-          <Text size={1} as="div" trim={true}>
-            <NameSkeleton animated />
-          </Text>
+          <Skeleton height={primitives['--sanity-font-text-0-line-height']} width="6ch" />
         ) : (
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={mutedStyles.text}>
             {user.displayName}
           </Text>
         )}
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 }
 const ChangesBy = ({collaborators}: {collaborators: string[]}) => {
   const {t} = useTranslation('studio')
   return (
-    <Flex paddingBottom={1} flexDirection="column" flexShrink={0}>
-      <Box padding={1} paddingBottom={2}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+    <VStack gap={0} xstyle={styles.changesBy}>
+      <div {...stylex.props(styles.changesByHeader)}>
+        <Text as="div" hasCapsize type="label">
           {t('timeline.changes.title')}
         </Text>
-      </Box>
+      </div>
       {collaborators.map((userId) => (
         <UserLine key={userId} userId={userId} />
       ))}
-    </Flex>
+    </VStack>
   )
 }
 
@@ -187,19 +229,19 @@ export function Event({event, showChangesBy = 'tooltip'}: TimelineItemProps) {
 
   return (
     <>
-      <Flex alignItems="center" gap={3}>
-        <div style={{position: 'relative'}}>
+      <HStack align="center" gap={3}>
+        <div {...stylex.props(styles.avatarWrapper)}>
           <UserAvatarStack maxLength={3} userIds={userIds.filter(Boolean)} size={2} />
-          <IconBox
-            alignItems="center"
-            justifyContent="center"
-            $color={TIMELINE_ITEM_EVENT_TONE[type]}
+          <HStack
+            align="center"
+            justify="center"
+            xstyle={[styles.iconBox, AVATAR_COLORS[TIMELINE_ITEM_EVENT_TONE[type]]]}
           >
-            {IconComponent && <Icon icon={IconComponent} size={0} />}
-          </IconBox>
+            {IconComponent && <Icon color="inherit" icon={IconComponent} size="sm" />}
+          </HStack>
         </div>
         <VStack gap={2}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="label">
             {t(TIMELINE_ITEM_I18N_KEY_MAPPING[documentVariantType][type])}
             {isPublishDocumentVersionEvent(event) && documentVariantType === 'published' && (
               <>
@@ -209,37 +251,32 @@ export function Event({event, showChangesBy = 'tooltip'}: TimelineItemProps) {
             )}
           </Text>
 
-          <Text
-            as="time"
-            size={1}
-            muted
-            dateTime={timestamp}
-            title={formattedTimestamp}
-            trim={true}
-          >
-            {updatedTimeAgo}
-          </Text>
+          <time dateTime={timestamp} title={formattedTimestamp}>
+            <Text as="span" color="inherit" hasCapsize type="supporting" xstyle={mutedStyles.text}>
+              {updatedTimeAgo}
+            </Text>
+          </time>
         </VStack>
 
         {contributors.length > 0 && showChangesBy == 'tooltip' && (
-          <Flex flexBasis="0%" flexGrow={1} justifyContent="flex-end" alignItems="center">
+          <HStack align="center" justify="end" xstyle={styles.contributors}>
             <Tooltip placement="top" content={<ChangesBy collaborators={contributors} />} portal>
-              <Box paddingLeft={2} paddingY={2}>
+              <div {...stylex.props(styles.contributorsTrigger)}>
                 <UserAvatarStack
                   maxLength={3}
                   userIds={contributors}
                   size={0}
                   withTooltip={false}
                 />
-              </Box>
+              </div>
             </Tooltip>
-          </Flex>
+          </HStack>
         )}
-      </Flex>
+      </HStack>
       {contributors.length > 0 && showChangesBy === 'inline' && (
-        <Box paddingTop={2}>
+        <div {...stylex.props(styles.inlineContributors)}>
           <ChangesBy collaborators={contributors} />
-        </Box>
+        </div>
       )}
     </>
   )

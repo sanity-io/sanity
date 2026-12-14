@@ -1,10 +1,11 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {RemoveIcon} from '@sanity/icons/Remove'
-import {useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -18,10 +19,10 @@ import {
   useEffectEvent,
 } from 'react'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, IconButton} from 'ui5'
 
 import {type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionText} from '../../../ui/VisionText'
 import {describeKeypath, getAtKeypath} from '../../../util/getAtKeypath'
 import {useContentSize} from '../../hooks/useContentSize'
 import {cx} from '../../util/cx'
@@ -67,6 +68,9 @@ const PADDING = 24
 const ZOOM_STEP = 1.25
 const PAN_STEP = 48
 /** A monospace character is about this wide for its size */
+/** The size of the theme's code text, size 1, in pixels, which the graph lays its text out with */
+const CODE_FONT_SIZE = 13
+
 const CHAR_WIDTH_RATIO = 0.62
 /** Partly listed objects and arrays the note names; any more are counted */
 const NAMED_PARTIAL_NODES = 3
@@ -268,9 +272,7 @@ export interface ResultGraphProps {
  */
 export function ResultGraph({className, id, value, copy}: ResultGraphProps) {
   const {t} = useTranslation(visionLocaleNamespace)
-  const {color, font} = useThemeV2()
-  const codeSize = font.code.sizes[1]
-  const charWidth = codeSize.fontSize * CHAR_WIDTH_RATIO
+  const charWidth = CODE_FONT_SIZE * CHAR_WIDTH_RATIO
 
   const graph = useMemo(() => buildResultGraph(value), [value])
   const leftOut = describeLeftOut(graph, t)
@@ -401,13 +403,13 @@ export function ResultGraph({className, id, value, copy}: ResultGraphProps) {
   ]
 
   const viewportStyle: GraphViewportStyle = {
-    '--vision-graph-code-family': font.code.family,
-    '--vision-graph-code-size': `${codeSize.fontSize}px`,
-    '--vision-graph-property': color.syntax.property,
-    '--vision-graph-string': color.syntax.string,
-    '--vision-graph-number': color.syntax.number,
-    '--vision-graph-boolean': color.syntax.boolean,
-    '--vision-graph-constant': color.syntax.constant,
+    '--vision-graph-code-family': 'var(--sanity-font-family-mono)',
+    '--vision-graph-code-size': 'var(--sanity-font-code-1-font-size)',
+    '--vision-graph-property': 'var(--sanity-color-syntax-property)',
+    '--vision-graph-string': 'var(--sanity-color-syntax-string)',
+    '--vision-graph-number': 'var(--sanity-color-syntax-number)',
+    '--vision-graph-boolean': 'var(--sanity-color-syntax-boolean)',
+    '--vision-graph-constant': 'var(--sanity-color-syntax-constant)',
     '--vision-graph-header-height': `${GRAPH_METRICS.headerHeight}px`,
     '--vision-graph-row-height': `${GRAPH_METRICS.rowHeight}px`,
     '--vision-graph-padding-x': `${GRAPH_METRICS.paddingX}px`,
@@ -453,21 +455,21 @@ export function ResultGraph({className, id, value, copy}: ResultGraphProps) {
       )}
       {leftOut && (
         <div className={styles.graphNotice} data-testid="vision-graph-left-out">
-          <Text muted size={1} as="div" trim={true}>
+          <VisionText muted size={1} as="div">
             {leftOut}
-          </Text>
+          </VisionText>
         </div>
       )}
       <div className={styles.graphControls}>
         {controls.map(({action, label, icon, onClick}) => (
           <VisionTooltip content={label} key={action} placement="top">
             <IconButton
-              aria-label={label}
+              label={label}
+              variant="ghost"
+              icon={<Icon icon={icon} />}
+              size="sm"
               className={styles.graphControl}
               data-testid={`vision-graph-${action}`}
-              icon={icon}
-              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-              level="tertiary"
               onClick={onClick}
             />
           </VisionTooltip>

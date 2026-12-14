@@ -1,3 +1,9 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {media} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ClockIcon} from '@sanity/icons/Clock'
@@ -7,12 +13,11 @@ import {PinIcon} from '@sanity/icons/Pin'
 import {PinFilledIcon} from '@sanity/icons/PinFilled'
 import {UserIcon} from '@sanity/icons/User'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card, Skeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useRef, useState} from 'react'
-import {Text, Container, Box, Flex, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
-import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
+import {StudioCard} from '../../../astryx'
 import {DetailPropertiesPanel, type DetailPropertiesSection} from '../../../components/detailLayout'
 import {RelativeTime} from '../../../components/RelativeTime'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
@@ -29,6 +34,7 @@ import {useReleasePermissions} from '../../store/useReleasePermissions'
 import {getDocumentValidationLoading} from '../../util/getDocumentValidationLoading'
 import {getReleaseIdFromReleaseDocumentId} from '../../util/getReleaseIdFromReleaseDocumentId'
 import {isNotArchivedRelease} from '../../util/util'
+import {containerStyles} from '../components/containerStyles'
 import {ArchivedReleaseBanner} from './ArchivedReleaseBanner'
 import {isCreateReleaseEvent, type ReleaseEvent} from './events/types'
 import {ReleaseDetailsEditor} from './ReleaseDetailsEditor'
@@ -38,6 +44,23 @@ import {type DocumentInRelease} from './types'
 import {ValidationProgressIndicator} from './ValidationProgressIndicator'
 
 const RELEASE_IDENTITY_MIN_WIDTH = '280px'
+
+const layout = stylex.create({
+  padding8: {padding: 8},
+  productionPadding: {
+    paddingBlock: {
+      default: 12,
+      [media.media1]: 20,
+      [media.media2]: 32,
+    },
+    paddingInline: 12,
+  },
+  identity: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: RELEASE_IDENTITY_MIN_WIDTH,
+  },
+})
 
 function ReleaseDashboardDetailsProduction({
   release,
@@ -76,9 +99,9 @@ function ReleaseDashboardDetailsProduction({
   }, [isDraftModelEnabled, isSelected, releaseId, setPerspective])
 
   return (
-    <Container size={3}>
-      <Flex padding={3} paddingY={[3, 3, 4, 5]} flexDirection="column">
-        <Flex gap={1} alignItems="center">
+    <VStack xstyle={containerStyles.size3}>
+      <VStack xstyle={layout.productionPadding}>
+        <HStack align="center" gap={1}>
           {isReleaseOpen && (
             <Button
               icon={isSelected ? PinFilledIcon : PinIcon}
@@ -103,84 +126,76 @@ function ReleaseDashboardDetailsProduction({
           {isNotArchivedRelease(release) && <ReleaseTypePicker release={release} />}
           <ValidationProgressIndicator documents={documents} />
           {shouldDisplayError && (
-            <Flex gap={2} padding={2} data-testid="release-error-details">
-              <Icon
-                size={1}
-                style={{margin: '-0.375rem'}}
-                icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
-              />
+            <HStack gap={2} padding={2} data-testid="release-error-details">
+              <Icon icon={ErrorOutlineIcon} color="error" size="md" style={{margin: '-0.375rem'}} />
               <TextWithTone size={1} tone="critical">
                 {isAtTimeRelease
                   ? tRelease('failed-schedule-title')
                   : tRelease('failed-publish-title')}
               </TextWithTone>
-            </Flex>
+            </HStack>
           )}
           {shouldDisplayWarnings && (
-            <Flex gap={2} padding={2} data-testid="release-permission-error-details">
+            <HStack gap={2} padding={2} data-testid="release-permission-error-details">
               <Icon
-                size={1}
+                icon={WarningOutlineIcon}
+                color="warning"
+                size="md"
                 style={{margin: '-0.375rem'}}
-                icon={<ToneIcon icon={WarningOutlineIcon} tone="caution" />}
               />
               <TextWithTone size={1} tone="caution">
                 {tRelease('permission-missing-title')}
               </TextWithTone>
-            </Flex>
+            </HStack>
           )}
-        </Flex>
-        <Box padding={2}>
+        </HStack>
+        <div {...stylex.props(layout.padding8)}>
           <ReleaseDetailsEditor release={release} />
-        </Box>
+        </div>
         {shouldDisplayError && (
-          <Card padding={4} radius={4} tone="critical">
-            <Flex gap={3}>
-              <Icon
-                size={1}
-                style={{margin: '-0.375rem'}}
-                icon={ErrorOutlineIcon}
-                tone="critical"
-              />
-              <VStack gap={4}>
-                <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
+          <StudioCard padding={4} radius={4} tone="critical">
+            <HStack gap={3}>
+              <Icon icon={ErrorOutlineIcon} size="md" color="error" style={{margin: '-0.375rem'}} />
+              <VStack gap={5}>
+                <TextWithTone tone="critical" size={1} weight="semibold">
                   {isAtTimeRelease
                     ? tRelease('failed-schedule-title')
                     : tRelease('failed-publish-title')}
-                </Text>
+                </TextWithTone>
                 <Details title={tRelease('error-details-title')}>
-                  <Text size={1} tone="suggest" as="div" trim={true}>
+                  <TextWithTone tone="suggest" size={1}>
                     <code>{release.error?.message}</code>
-                  </Text>
+                  </TextWithTone>
                 </Details>
               </VStack>
-            </Flex>
-          </Card>
+            </HStack>
+          </StudioCard>
         )}
 
         {shouldDisplayWarnings && (
-          <Card padding={4} radius={4} tone="caution">
-            <Flex gap={3}>
+          <StudioCard padding={4} radius={4} tone="caution">
+            <HStack gap={3}>
               <Icon
-                size={1}
-                style={{margin: '-0.375rem'}}
                 icon={WarningOutlineIcon}
-                tone="caution"
+                size="md"
+                color="warning"
+                style={{margin: '-0.375rem'}}
               />
               <VStack gap={3}>
-                <Text size={1} as="div" trim={true} tone="caution">
+                <TextWithTone tone="caution" size={1}>
                   {tRelease('permission-missing-title')}
-                </Text>
-                <Text size={1} muted as="div" trim={true} tone="caution">
+                </TextWithTone>
+                <TextWithTone tone="caution" size={1} muted>
                   {tRelease('permission-missing-description')}
-                </Text>
+                </TextWithTone>
               </VStack>
-            </Flex>
-          </Card>
+            </HStack>
+          </StudioCard>
         )}
 
         {!isReleaseOpen && <ArchivedReleaseBanner release={release} />}
-      </Flex>
-    </Container>
+      </VStack>
+    </VStack>
   )
 }
 
@@ -208,25 +223,19 @@ export function ReleaseDashboardDetails({
 
   const validation = getDocumentValidationLoading(documents)
   const isFullyValidated = documents.length > 0 && validation.validatedCount === documents.length
-  const statusTone = validation.hasError ? 'critical' : isFullyValidated ? 'positive' : 'default'
-  const statusGlyphIcon = validation.hasError ? (
-    <ErrorOutlineIcon />
-  ) : isFullyValidated ? (
-    <CheckmarkCircleIcon />
-  ) : (
-    <ClockIcon />
-  )
+  const statusGlyphIcon = validation.hasError
+    ? ErrorOutlineIcon
+    : isFullyValidated
+      ? CheckmarkCircleIcon
+      : ClockIcon
   const statusGlyph =
     documents.length === 0 ? undefined : (
-      <Card tone={statusTone} style={{background: 'transparent'}}>
-        <Icon
-          muted
-          size={1}
-          style={{margin: '-0.375rem', display: 'block'}}
-          icon={statusGlyphIcon}
-          tone={statusTone === 'default' ? undefined : statusTone}
-        />
-      </Card>
+      <Icon
+        color={validation.hasError ? 'error' : isFullyValidated ? 'success' : 'secondary'}
+        icon={statusGlyphIcon}
+        size="md"
+        style={{margin: '-0.375rem', display: 'block'}}
+      />
     )
 
   const isAtTimeRelease = release?.metadata?.releaseType === 'scheduled'
@@ -281,18 +290,18 @@ export function ReleaseDashboardDetails({
   }
 
   return (
-    <Container size={3}>
+    <VStack xstyle={containerStyles.size3}>
       {/* Tight top padding: the header above already pads its bottom, so the title sits close under
           the breadcrumb instead of floating in a doubled gap. */}
-      <Flex paddingX={3} paddingBottom={3} paddingTop={1} gap={4} flexDirection="column">
+      <VStack gap={5} paddingInline={3} paddingBlockStart={1} paddingBlockEnd={3}>
         {/* Clear zones: identity (title + description) on the left; a label -> value metadata panel
             on the right. Wraps to a single column on narrow widths (metadata stacks under the
             description). The pin control was removed (it's a global-perspective mode that belongs in
             the perspective bar, matching the Variants pin removal). */}
-        <Flex alignItems="flex-start" gap={4} flexWrap="wrap">
-          <Box flexBasis="0%" flexGrow={1} minWidth={RELEASE_IDENTITY_MIN_WIDTH}>
+        <HStack align="start" gap={5} wrap="wrap">
+          <div {...stylex.props(layout.identity)}>
             <ReleaseDetailsEditor release={release} />
-          </Box>
+          </div>
           <DetailPropertiesPanel
             testId="release-detail-metadata"
             sections={
@@ -308,18 +317,23 @@ export function ReleaseDashboardDetails({
                       icon: statusGlyph,
                       label: tRelease('dashboard.details.metadata.status'),
                       value: loading ? (
-                        <Skeleton animated radius={1} style={{width: 48, height: 11}} />
+                        <Skeleton data-ui="Skeleton" height={11} radius={1} width={48} />
                       ) : (
                         <ReleaseValidationBadge documents={documents} />
                       ),
                     },
                     {
                       icon: (
-                        <Icon size={1} muted style={{margin: '-0.375rem'}} icon={DocumentsIcon} />
+                        <Icon
+                          icon={DocumentsIcon}
+                          size="md"
+                          color="secondary"
+                          style={{margin: '-0.375rem'}}
+                        />
                       ),
                       label: tRelease('dashboard.details.metadata.documents'),
                       value: loading ? (
-                        <Skeleton animated radius={1} style={{width: 24, height: 11}} />
+                        <Skeleton data-ui="Skeleton" height={11} radius={1} width={24} />
                       ) : (
                         String(documents.length)
                       ),
@@ -328,11 +342,16 @@ export function ReleaseDashboardDetails({
                       icon: createAuthor ? (
                         <UserAvatar size={0} user={createAuthor} />
                       ) : (
-                        <Icon size={1} muted style={{margin: '-0.375rem'}} icon={UserIcon} />
+                        <Icon
+                          icon={UserIcon}
+                          size="md"
+                          color="secondary"
+                          style={{margin: '-0.375rem'}}
+                        />
                       ),
                       label: tRelease('dashboard.details.metadata.created'),
                       value: (
-                        <Text size={1} as="div" trim={true}>
+                        <Text as="div" hasCapsize type="supporting">
                           <RelativeTime time={release._createdAt} useTemporalPhrase minimal />
                         </Text>
                       ),
@@ -342,60 +361,55 @@ export function ReleaseDashboardDetails({
               ] satisfies DetailPropertiesSection[]
             }
           />
-        </Flex>
+        </HStack>
         {shouldDisplayError && (
-          <Card data-testid="release-error-details" padding={4} radius={4} tone="critical">
-            <Flex gap={3}>
-              <Icon
-                size={1}
-                style={{margin: '-0.375rem'}}
-                icon={ErrorOutlineIcon}
-                tone="critical"
-              />
-              <VStack gap={4}>
-                <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
+          <StudioCard padding={4} radius={4} tone="critical" data-testid="release-error-details">
+            <HStack gap={3}>
+              <Icon icon={ErrorOutlineIcon} size="md" color="error" style={{margin: '-0.375rem'}} />
+              <VStack gap={5}>
+                <TextWithTone tone="critical" size={1} weight="semibold">
                   {isAtTimeRelease
                     ? tRelease('failed-schedule-title')
                     : tRelease('failed-publish-title')}
-                </Text>
+                </TextWithTone>
                 <Details title={tRelease('error-details-title')}>
-                  <Text size={1} tone="suggest" as="div" trim={true}>
+                  <TextWithTone tone="suggest" size={1}>
                     <code>{release.error?.message}</code>
-                  </Text>
+                  </TextWithTone>
                 </Details>
               </VStack>
-            </Flex>
-          </Card>
+            </HStack>
+          </StudioCard>
         )}
 
         {shouldDisplayWarnings && (
-          <Card
-            data-testid="release-permission-error-details"
+          <StudioCard
             padding={4}
             radius={4}
             tone="caution"
+            data-testid="release-permission-error-details"
           >
-            <Flex gap={3}>
+            <HStack gap={3}>
               <Icon
-                size={1}
-                style={{margin: '-0.375rem'}}
                 icon={WarningOutlineIcon}
-                tone="caution"
+                size="md"
+                color="warning"
+                style={{margin: '-0.375rem'}}
               />
               <VStack gap={3}>
-                <Text size={1} as="div" trim={true} tone="caution">
+                <TextWithTone tone="caution" size={1}>
                   {tRelease('permission-missing-title')}
-                </Text>
-                <Text size={1} muted as="div" trim={true} tone="caution">
+                </TextWithTone>
+                <TextWithTone tone="caution" size={1} muted>
                   {tRelease('permission-missing-description')}
-                </Text>
+                </TextWithTone>
               </VStack>
-            </Flex>
-          </Card>
+            </HStack>
+          </StudioCard>
         )}
 
         {!isReleaseOpen && <ArchivedReleaseBanner release={release} />}
-      </Flex>
-    </Container>
+      </VStack>
+    </VStack>
   )
 }

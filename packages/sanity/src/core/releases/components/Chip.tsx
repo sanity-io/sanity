@@ -1,26 +1,33 @@
-import {
-  type Button, // oxlint-disable-line no-restricted-imports
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
+import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
 
-import {ChipButton, ChipButtonContainer} from './documentHeader/styles'
+import {Button} from '../../../ui-components/button/Button'
+
+const styles = stylex.create({
+  container: {
+    display: 'inline-flex',
+  },
+  chip: {
+    borderRadius: '9999px',
+    cursor: 'pointer',
+    flex: 'none',
+    transitionProperty: 'none',
+  },
+})
 
 /**
  * @internal
  */
 export function Chip(props: ComponentProps<typeof Button>) {
-  const {ref, ...rest} = props
+  const {className, ref, ...rest} = props
   return (
-    <ChipButtonContainer>
-      <ChipButton
-        ref={ref}
-        paddingY={2}
-        paddingLeft={2}
-        paddingRight={3}
-        gap={2}
-        radius="full"
+    <span {...stylex.props(styles.container)}>
+      <Button
         {...rest}
+        className={clsx(stylex.props(styles.chip).className, className)}
+        ref={ref}
       />
-    </ChipButtonContainer>
+    </span>
   )
 }

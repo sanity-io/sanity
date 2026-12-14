@@ -1,185 +1,162 @@
-import {hues} from '@sanity/color'
-import {type Theme} from '@sanity/ui'
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
-import {DEBUG} from '../../../../changeIndicators/constants'
-import {TEXT_BULLET_MARKERS, TEXT_NUMBER_FORMATS} from './constants'
+import {TEXT_BULLET_MARKERS, TEXT_LEVELS, TEXT_NUMBER_FORMATS} from './constants'
 import {createListName} from './helpers'
 
-interface TextBlockStyleProps {
-  $level: number
-}
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-function textBlockStyle(props: TextBlockStyleProps & {theme: Theme}) {
-  const {$level} = props
-  const {color, font, radius, space} = getTheme_v2(props.theme)
-
-  const numberMarker = TEXT_NUMBER_FORMATS[($level - 1) % TEXT_NUMBER_FORMATS.length]
-  const bulletMarker = TEXT_BULLET_MARKERS[($level - 1) % TEXT_BULLET_MARKERS.length]
-
-  return css`
-    --marker-bg-color: transparent;
-
-    mix-blend-mode: ${color._dark ? 'screen' : 'multiply'};
-    position: relative;
-
-    & > [data-ui='TextBlock_inner'] {
-      position: relative;
-      flex: 1;
-    }
-
-    & > div:before {
-      content: '';
-      position: absolute;
-      top: -${space[1]}px;
-      bottom: -${space[1]}px;
-      left: -${space[1]}px;
-      right: -${space[1]}px;
-      border-radius: ${radius[2]}px;
-      background-color: var(--marker-bg-color);
-      // This is to make sure the marker is always behind the text
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    &[data-markers] {
-      --marker-bg-color: ${color._dark ? hues.purple[950].hex : hues.purple[50].hex};
-    }
-
-    &[data-warning] {
-      --card-border-color: ${color.button.ghost.caution.enabled.border};
-      --marker-bg-color: ${color.button.ghost.caution.hovered.bg};
-    }
-
-    &[data-error] {
-      --card-border-color: ${color.button.ghost.critical.enabled.border};
-      --marker-bg-color: ${color.button.ghost.critical.hovered.bg};
-    }
-
-    & [data-list-prefix] {
-      position: absolute;
-      margin-left: -4.5rem;
-      width: 3.75rem;
-      text-align: right;
-      box-sizing: border-box;
-    }
-
-    &[data-list-item='number'] [data-list-prefix] {
-      font-variant-numeric: tabular-nums;
-
-      & > span:before {
-        content: counter(${createListName($level)}) '.';
-        content: counter(${createListName($level)}, ${numberMarker}) '.';
-      }
-    }
-
-    &[data-list-item='bullet'] [data-list-prefix] {
-      & > span {
-        position: relative;
-        top: -0.1875em;
-
-        &:before {
-          content: '${bulletMarker}';
-          font-size: 0.46666em;
-        }
-      }
-    }
-
-    & [data-text] {
-      overflow-wrap: anywhere;
-      text-transform: none;
-      white-space: pre-wrap;
-      font-family: ${font.text.family};
-      flex: 1;
-
-      *::selection {
-        background-color: ${rgba(color.focusRing, 0.3)};
-      }
-    }
-  `
-}
-
-export const TextRoot = styled.div<TextBlockStyleProps>(textBlockStyle)
-
-export const TextBlockWrapper = styled(Box)`
-  position: relative;
-`
-
-export const ListPrefixWrapper = styled.div`
-  user-select: none;
-  white-space: nowrap;
-`
-
-export const BlockActionsOuter = styled(Box)`
-  line-height: 0;
-  width: 25px;
-  position: relative;
-`
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export const BlockActionsInner = styled(Flex)(({theme}: {theme: Theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {fonts, space} = theme.sanity
-  const textSize1 = fonts.text.sizes[1]
-  const textSize2 = fonts.text.sizes[2]
-  const capHeight1 = textSize1.lineHeight - textSize1.ascenderHeight - textSize1.descenderHeight
-  const capHeight2 = textSize2.lineHeight - textSize2.ascenderHeight - textSize2.descenderHeight
-  const buttonHeight = capHeight1 + space[2] + space[2]
-
-  // This calculates the following:
-  // > var buttonHeight = 25px
-  // > var capHeight2 = 11px
-  // > 0 - (buttonHeight - capHeight2) / 2 = -7px
-  const negativeTop = 0 - (buttonHeight - capHeight2) / 2
-
-  return css`
-    user-select: none;
-    position: absolute;
-    right: 0;
-    top: ${negativeTop}px;
-  `
+export const styles = stylex.create({
+  root: {
+    '--marker-bg-color': 'transparent',
+    'position': 'relative',
+  },
+  rootMultiply: {
+    mixBlendMode: 'multiply',
+  },
+  rootScreen: {
+    mixBlendMode: 'screen',
+  },
+  rootMarkers: {
+    '--marker-bg-color': `light-dark(${primitives['--sanity-palette-purple-50']}, ${primitives['--sanity-palette-purple-950']})`,
+  },
+  rootWarning: {
+    '--card-border-color': semantic['--sanity-color-ghost-caution-enabled-border'],
+    '--marker-bg-color': semantic['--sanity-color-ghost-caution-hovered-bg'],
+  },
+  rootError: {
+    '--card-border-color': semantic['--sanity-color-ghost-critical-enabled-border'],
+    '--marker-bg-color': semantic['--sanity-color-ghost-critical-hovered-bg'],
+  },
+  outer: {
+    minHeight: 0,
+    minWidth: 0,
+  },
+  wrapper: {
+    minHeight: 0,
+    minWidth: 0,
+    position: 'relative',
+  },
+  innerRow: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  grow: {
+    minHeight: 0,
+    minWidth: 0,
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  listPrefixWrapper: {
+    userSelect: 'none',
+    whiteSpace: 'nowrap',
+  },
+  listPrefix: {
+    position: 'absolute',
+    marginLeft: '-4.5rem',
+    width: '3.75rem',
+    textAlign: 'right',
+    boxSizing: 'border-box',
+  },
+  listPrefixNumber: {
+    fontVariantNumeric: 'tabular-nums',
+  },
+  listPrefixBullet: {
+    position: 'relative',
+    top: '-0.1875em',
+  },
+  blockActionsOuter: {
+    minHeight: 0,
+    minWidth: 0,
+    lineHeight: 0,
+    width: '25px',
+    position: 'relative',
+    marginRight: primitives['--sanity-space-3'],
+  },
+  // The button box is 25px (the cap height of text size 1 plus a space of 2 on each side), and the
+  // actions are centred on the cap height of text size 2, which is 11px
+  blockActionsInner: {
+    display: 'flex',
+    userSelect: 'none',
+    position: 'absolute',
+    right: 0,
+    top: '-7px',
+  },
+  tooltipBox: {
+    minHeight: 0,
+    minWidth: 0,
+    maxWidth: '250px',
+  },
+  textFlex: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    alignItems: 'flex-start',
+    position: 'relative',
+  },
+  textLevel: (level: number) => ({
+    paddingLeft: `${level * 32}px`,
+  }),
+  text: {
+    overflowWrap: 'anywhere',
+    textTransform: 'none',
+    whiteSpace: 'pre-wrap',
+    fontFamily: primitives['--sanity-font-family-sans'],
+    flex: 1,
+  },
+  changeIndicatorWrapper: {
+    position: 'absolute',
+    width: primitives['--sanity-space-2'],
+    right: 0,
+    top: 0,
+    bottom: 0,
+    paddingLeft: primitives['--sanity-space-1'],
+    paddingRight: primitives['--sanity-space-2'],
+    userSelect: 'none',
+  },
+  changeIndicatorDebug: {
+    borderColor: 'red',
+    borderStyle: 'solid',
+    borderWidth: 1,
+  },
+  changeIndicatorHidden: {
+    display: 'none',
+  },
 })
 
-export const TooltipBox = styled(Box)`
-  max-width: 250px;
+// The marker background, the list prefix counters and the selection colour sit on elements the
+// block does not render itself (the text style's wrapper, the spans the editor renders), so they are
+// plain rules in a stylesheet that React hoists into the head once.
+const LEVEL_RULES = TEXT_LEVELS.map((level) => {
+  const numberMarker = TEXT_NUMBER_FORMATS[(level - 1) % TEXT_NUMBER_FORMATS.length]
+  const bulletMarker = TEXT_BULLET_MARKERS[(level - 1) % TEXT_BULLET_MARKERS.length]
+
+  return `
+[data-pte-text-root][data-list-item='number'][data-list-level='${level}'] [data-list-prefix] > span::before {
+  content: counter(${createListName(level)}, ${numberMarker}) '.';
+}
+[data-pte-text-root][data-list-item='bullet'][data-list-level='${level}'] [data-list-prefix] > span::before {
+  content: '${bulletMarker}';
+  font-size: 0.46666em;
+}`
+}).join('\n')
+
+export const TEXT_BLOCK_CSS = `
+[data-pte-text-root] > div::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--sanity-space-1));
+  bottom: calc(-1 * var(--sanity-space-1));
+  left: calc(-1 * var(--sanity-space-1));
+  right: calc(-1 * var(--sanity-space-1));
+  border-radius: var(--sanity-radius-2);
+  background-color: var(--marker-bg-color);
+  z-index: -1;
+  pointer-events: none;
+}
+[data-pte-text-root] [data-text] *::selection {
+  background-color: color-mix(in srgb, var(--sanity-color-focus-ring) 30%, transparent);
+}
+${LEVEL_RULES}
 `
-
-export const TextFlex = styled(Flex)<{$level?: number}>`
-  position: relative;
-  padding-left: ${({$level}) => ($level ? $level * 32 : 0)}px;
-`
-
-export const ChangeIndicatorWrapper = styled.div<{$hasChanges: boolean}>(
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  ({theme, $hasChanges}: {theme: Theme; $hasChanges: boolean}) => {
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    const {space} = theme.sanity
-
-    return css`
-      position: absolute;
-      width: ${space[2]}px;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      padding-left: ${space[1]}px;
-      padding-right: ${space[2]}px;
-      user-select: none;
-      ${
-        DEBUG &&
-        css`
-          border: 1px solid red;
-        `
-      }
-
-      ${
-        !$hasChanges &&
-        css`
-          display: none;
-        `
-      }
-    `
-  },
-)

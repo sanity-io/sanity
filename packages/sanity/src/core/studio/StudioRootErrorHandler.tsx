@@ -1,7 +1,7 @@
-import {useToast} from '@sanity/ui/toast'
 import {type ReactNode, useCallback, useEffect, useState} from 'react'
 import {useHotModuleReload} from 'use-hot-module-reload'
 
+import {useStudioToast} from '../astryx'
 import {SchemaError} from '../config/SchemaError'
 import {errorReporter} from '../error/errorReporter'
 import {isImportError} from '../error/isImportError'
@@ -10,7 +10,7 @@ import {isDocumentLimitError} from '../limits/context/documents/isDocumentLimitE
 import {globalScope} from '../util/globalScope'
 import {FallbackErrorScreen} from './screens/FallbackErrorScreen'
 import {ImportErrorScreen} from './screens/ImportErrorScreen'
-import {SchemaErrorsScreen} from './screens/schemaErrors/SchemaErrorsScreen'
+import {SchemaErrorsScreen} from './screens/schemaErrors/LazySchemaErrorsScreen'
 
 type ErrorState = {
   error?: Error | null
@@ -40,7 +40,7 @@ export function StudioRootErrorHandler(props: StudioRootErrorHandlerProps) {
   const [errorState, setErrorState] = useState<ErrorState>()
 
   const handleResetError = useCallback(() => setErrorState(undefined), [])
-  const toast = useToast()
+  const toast = useStudioToast()
 
   useHotModuleReload(handleResetError)
 

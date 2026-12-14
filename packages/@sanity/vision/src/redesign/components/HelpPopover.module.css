@@ -1,12 +1,30 @@
+/* The help button is an icon that sits in line with the label beside it */
+.helpButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  color: var(--card-muted-fg-color);
+  font: inherit;
+  cursor: default;
+}
+
+.helpButton:hover,
+.helpButton[data-open] {
+  color: var(--card-fg-color);
+}
+
+.helpButton:focus-visible {
+  outline: 2px solid var(--card-focus-ring-color);
+  outline-offset: 1px;
+}
+
 /* The help reads like body text: it can be selected and copied, and its lines stay short */
 .content {
   max-width: 280px;
   padding: 12px;
   cursor: auto;
   user-select: text;
-}
-
-/* The dialog takes focus when it opens, so Tab reaches its docs link; the button shows it is open */
-.content:focus {
-  outline: none;
 }

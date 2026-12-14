@@ -1,16 +1,30 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {StarIcon} from '@sanity/icons/Star'
 import {StarFilledIcon} from '@sanity/icons/StarFilled'
 import {useFavorite, useUpdateFavorite} from '@sanity/sdk-react'
+import * as stylex from '@stylexjs/stylex'
 import {Suspense, useOptimistic, useTransition} from 'react'
 import {useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Icon, Text} from 'ui5'
 
 import {useManageFavorite} from '../../../../../core/hooks/useManageFavorite'
 import {useRenderingContextStore} from '../../../../../core/store/datastores'
 import {getPublishedId} from '../../../../../core/util/draftUtils'
 import {Button} from '../../../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../../../i18n'
+
+const styles = stylex.create({
+  icon: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  iconDisabled: {
+    color: semantic['--sanity-color-bleed-default-disabled-icon'],
+  },
+})
+
+const ICON_STYLE = {margin: '-0.375rem'}
 
 interface FavoriteToggleProps {
   documentId: string
@@ -109,7 +123,7 @@ function FavoriteButton({
       aria-live="assertive"
       tooltipProps={{
         content: (
-          <Text size={1} as="div" trim={true}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize>
             {description}
           </Text>
         ),
@@ -117,10 +131,10 @@ function FavoriteButton({
       }}
     >
       <Icon
-        size={1}
-        muted
+        size="md"
         icon={isFavorited ? StarFilledIcon : StarIcon}
-        style={{margin: '-0.375rem', ...(disabled && {color: 'var(--sui-inert-foreground)'})}}
+        xstyle={disabled ? styles.iconDisabled : styles.icon}
+        style={ICON_STYLE}
       />
     </Button>
   )

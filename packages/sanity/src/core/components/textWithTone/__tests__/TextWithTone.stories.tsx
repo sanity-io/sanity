@@ -1,18 +1,21 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Icon, Text} from 'ui5'
 
-import {TextWithTone} from '../TextWithTone'
+import {StudioCard} from '../../../astryx'
+import {TextWithTone, type TextWithToneTone} from '../TextWithTone'
 
-// The five tones the component styles; any other ButtonTone falls through to
+// The five tones the component styles; any other TextWithToneTone falls through to
 // the inherited foreground colour.
-const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES: TextWithToneTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
 
-const STATUS_ROWS: {tone: ButtonTone; icon: typeof ErrorOutlineIcon; text: string}[] = [
+const STATUS_ROWS: {tone: TextWithToneTone; icon: typeof ErrorOutlineIcon; text: string}[] = [
   {tone: 'critical', icon: ErrorOutlineIcon, text: 'Required, cannot be empty'},
   {tone: 'caution', icon: WarningOutlineIcon, text: 'Publish date is in the past'},
   {tone: 'positive', icon: CheckmarkCircleIcon, text: 'Saved just now'},
@@ -43,69 +46,69 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5} padding={4}>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
-        <Stack gap={3}>
+    <VStack gap={8} padding={5}>
+      <StudioCard padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
+        <VStack gap={3}>
           {TONES.map((tone) => (
-            <Flex align="center" gap={3} justify="space-between" key={tone}>
+            <HStack align="center" gap={3} justify="between" key={tone}>
               <TextWithTone size={1} tone={tone}>
                 The quick brown fox
               </TextWithTone>
-              <Text muted size={0} as="div" trim={true}>
+              <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
                 {tone}
               </Text>
-            </Flex>
+            </HStack>
           ))}
-        </Stack>
-      </Card>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
-        <Flex gap={4} justify="space-between">
+        </VStack>
+      </StudioCard>
+      <StudioCard padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
+        <HStack gap={5} justify="between">
           {(['positive', 'caution', 'critical'] as const).map((tone) => (
-            <Stack gap={2} key={tone} style={{textAlign: 'center'}}>
+            <VStack gap={2} key={tone} style={{textAlign: 'center'}}>
               <TextWithTone size={1} tone={tone}>
                 Normal
               </TextWithTone>
               <TextWithTone dimmed size={1} tone={tone}>
                 Dimmed
               </TextWithTone>
-            </Stack>
+            </VStack>
           ))}
-        </Flex>
-      </Card>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
-        <Stack gap={3}>
-          <Flex align="center" gap={3} justify="space-between">
+        </HStack>
+      </StudioCard>
+      <StudioCard padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
+        <VStack gap={3}>
+          <HStack align="center" gap={3} justify="between">
             <TextWithTone size={1} tone="critical">
               Toned critical
             </TextWithTone>
-            <Text muted size={0} as="div" trim={true}>
+            <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
               tone applies
             </Text>
-          </Flex>
-          <Flex align="center" gap={3} justify="space-between">
+          </HStack>
+          <HStack align="center" gap={3} justify="between">
             <TextWithTone muted size={1} tone="critical">
               Muted critical
             </TextWithTone>
-            <Text muted size={0} as="div" trim={true}>
+            <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
               tone suppressed by muted
             </Text>
-          </Flex>
-        </Stack>
-      </Card>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
-        <Stack gap={3}>
+          </HStack>
+        </VStack>
+      </StudioCard>
+      <StudioCard padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
+        <VStack gap={3}>
           {STATUS_ROWS.map(({tone, icon: IconComponent, text}) => (
-            <Flex align="center" gap={2} key={tone}>
+            <HStack align="center" gap={2} key={tone}>
               <TextWithTone size={1} tone={tone}>
-                <Icon icon={IconComponent} size={1} style={{margin: '-0.375rem'}} />
+                <Icon icon={IconComponent} size="sm" style={{margin: '-0.375rem'}} />
               </TextWithTone>
               <TextWithTone size={1} tone={tone}>
                 {text}
               </TextWithTone>
-            </Flex>
+            </HStack>
           ))}
-        </Stack>
-      </Card>
-    </Stack>
+        </VStack>
+      </StudioCard>
+    </VStack>
   ),
 }

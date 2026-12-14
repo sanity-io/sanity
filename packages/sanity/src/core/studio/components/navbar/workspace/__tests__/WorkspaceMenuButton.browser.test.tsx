@@ -1,5 +1,5 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {configure} from '@chromatic-com/vitest'
-import {BoundaryElementProvider, Flex} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {of} from 'rxjs'
 import {ActiveWorkspaceMatcherContext, VisibleWorkspacesContext} from 'sanity/_singletons'
@@ -9,6 +9,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../astryx'
 import {createWorkspaceSummaries} from '../../__tests__/workspaceSummaryFixtures'
 import {WorkspaceMenuButton} from '../WorkspaceMenuButton'
 
@@ -47,7 +48,7 @@ const ACTIVE_WORKSPACE_MATCHER = {activeWorkspace: WORKSPACES[0], setActiveWorks
 // The navbar has no pane above it, so its menus measure `constrainSize`
 // against the viewport in the studio. The wrapper's pane is only as tall as
 // its content (one button) and would clamp the open menu to a few pixels.
-// The `Flex` stands in for the navbar's own, so the button shrinks to its
+// The `HStack` stands in for the navbar's own, so the button shrinks to its
 // label and the `bottom-end` menu aligns under it instead of the viewport edge.
 function WorkspaceMenuButtonHarness() {
   return (
@@ -55,9 +56,9 @@ function WorkspaceMenuButtonHarness() {
       <BoundaryElementProvider element={window.document.body}>
         <VisibleWorkspacesContext.Provider value={VISIBLE_WORKSPACES}>
           <ActiveWorkspaceMatcherContext.Provider value={ACTIVE_WORKSPACE_MATCHER}>
-            <Flex>
+            <HStack>
               <WorkspaceMenuButton />
-            </Flex>
+            </HStack>
           </ActiveWorkspaceMatcherContext.Provider>
         </VisibleWorkspacesContext.Provider>
       </BoundaryElementProvider>

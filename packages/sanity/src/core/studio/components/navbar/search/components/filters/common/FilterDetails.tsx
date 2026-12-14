@@ -1,12 +1,41 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
+import * as stylex from '@stylexjs/stylex'
 import {Fragment} from 'react'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
 
+import {
+  iconSizeStyles,
+  mutedStyles,
+} from '../../../../../../../form/inputs/arrays/common/typography'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {type SearchFilter} from '../../../types'
 import {getFieldFromFilter} from '../../../utils/filterUtils'
 import {FilterTitle} from '../../common/FilterTitle'
 import {FilterIcon} from './FilterIcon'
+
+const styles = stylex.create({
+  path: {
+    marginInlineStart: primitives['--sanity-space-4'],
+  },
+  separator: {
+    opacity: 0.75,
+    paddingInline: '0.25em',
+  },
+  chevron: {
+    verticalAlign: 'middle',
+  },
+  // The icon is taller than the line of text it sits next to, and must not grow the row
+  icon: {
+    alignItems: 'center',
+    display: 'flex',
+    flexShrink: 0,
+    height: '10px',
+  },
+})
 
 interface FilterDetailsProps {
   filter: SearchFilter
@@ -16,14 +45,15 @@ export function FilterDetails({filter}: FilterDetailsProps) {
   const {
     state: {definitions},
   } = useSearchState()
+
   const fieldDefinition = getFieldFromFilter(definitions.fields, filter)
 
   return (
     <VStack gap={2}>
       {/* Path */}
       {fieldDefinition?.titlePath && fieldDefinition.titlePath?.length > 1 && (
-        <Box marginLeft={4}>
-          <Text muted size={0} as="div" trim={true}>
+        <div {...stylex.props(styles.path)}>
+          <Text as="div" hasCapsize size="xsm" xstyle={mutedStyles.text}>
             {fieldDefinition.titlePath.slice(0, -1).map((pathTitle, index) => {
               return (
                 <Fragment
@@ -32,19 +62,10 @@ export function FilterDetails({filter}: FilterDetailsProps) {
                 >
                   <span>{pathTitle}</span>
                   {index !== fieldDefinition.titlePath.length - 2 && (
-                    <span
-                      style={{
-                        opacity: 0.75,
-                        paddingLeft: '0.25em',
-                        paddingRight: '0.25em',
-                      }}
-                    >
+                    <span {...stylex.props(styles.separator)}>
                       <Icon
-                        size={0}
                         icon={ChevronRightIcon}
-                        style={{
-                          margin: '-0.3125rem',
-                        }}
+                        xstyle={[iconSizeStyles.size0, styles.chevron]}
                       />
                     </span>
                   )}
@@ -52,17 +73,17 @@ export function FilterDetails({filter}: FilterDetailsProps) {
               )
             })}
           </Text>
-        </Box>
+        </div>
       )}
 
-      <Flex alignItems="flex-start" gap={3}>
-        <Flex style={{flexShrink: 0}}>
+      <HStack align="start" gap={3}>
+        <div {...stylex.props(styles.icon)}>
           <FilterIcon filter={filter} />
-        </Flex>
-        <Text size={1} weight="medium" as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
+        </div>
+        <Text as="div" color="inherit" hasCapsize type="label">
           <FilterTitle filter={filter} />
         </Text>
-      </Flex>
+      </HStack>
     </VStack>
   )
 }

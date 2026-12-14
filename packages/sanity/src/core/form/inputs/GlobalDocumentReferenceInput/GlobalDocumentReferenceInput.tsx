@@ -1,3 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ResetIcon as ClearIcon} from '@sanity/icons/Reset'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {
@@ -5,8 +8,7 @@ import {
   type GlobalDocumentReferenceValue,
   isGlobalDocumentReference,
 } from '@sanity/types'
-import {Card, Inline, useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -19,11 +21,11 @@ import {
   useState,
 } from 'react'
 import {type Observable} from 'rxjs'
-import {Box, Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {StudioCard, useClickOutsideEvent, useStudioToast} from '../../../astryx'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {DashboardLink} from '../../../components/DashboardLink'
@@ -58,6 +60,20 @@ export interface GlobalDocumentReferenceInputProps extends ObjectInputProps<
 
 const NO_FILTER = () => true
 
+const styles = stylex.create({
+  grow: {
+    flex: 1,
+  },
+  menu: {
+    display: 'inline-block',
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  option: {
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-3'],
+  },
+})
+
 const REF_PATH = ['_ref']
 
 /** @internal */
@@ -80,7 +96,7 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
 
   const {t} = useTranslation()
 
-  const {push} = useToast()
+  const {push} = useStudioToast()
   const inputId = useId()
 
   const {searchState, handleQueryChange} = useSearchMachine<SearchHit>({
@@ -251,13 +267,13 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
     (option: FIXME) => {
       return (
         <PreviewCard as="button" type="button" radius={2}>
-          <Box paddingX={3} paddingY={1}>
+          <div {...stylex.props(styles.option)}>
             <OptionPreview
               referenceType={schemaType}
               document={option.hit.published}
               getReferenceInfo={getReferenceInfoMemo}
             />
-          </Box>
+          </div>
         </PreviewCard>
       )
     },
@@ -301,10 +317,10 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                 onKeyDown={handleAutocompleteKeyDown}
                 readOnly={readOnly}
                 disabled={loadableReferenceInfo.isLoading}
+                filterOption={NO_FILTER}
                 onQueryChange={handleQueryChange}
                 searchString={searchState.searchString}
                 onChange={handleChange}
-                filterOption={NO_FILTER}
                 renderOption={renderOption}
                 openButton={{onClick: handleAutocompleteOpenButtonClick}}
                 ref={focusElementRef as unknown as React.Ref<HTMLInputElement>}
@@ -314,11 +330,10 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
         </VStack>
       ) : (
         <ChangeIndicator path={path} isChanged={changed} hasFocus={!!focused}>
-          <Card
-            padding={0}
+          <StudioCard
             border
-            flex={1}
             radius={1}
+            xstyle={styles.grow}
             tone={
               readOnly
                 ? 'transparent'
@@ -327,7 +342,7 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                   : 'default'
             }
           >
-            <Flex alignItems="center" padding={1}>
+            <HStack align="center" padding={1}>
               {studioUrl ? (
                 <PreviewCard
                   as={DashboardLink}
@@ -340,7 +355,7 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                   paddingRight={3}
                   radius={2}
                   tone="inherit"
-                  __unstable_focusRing
+                  focusRing
                   tabIndex={0}
                   onFocus={handleFocus}
                   onBlur={elementProps.onBlur}
@@ -352,11 +367,6 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                     showStudioUrlIcon
                     hasStudioUrl
                     type={schemaType}
-                    tone={
-                      !readOnly && (loadableReferenceInfo.error || errors.length > 0)
-                        ? 'critical'
-                        : undefined
-                    }
                   />
                 </PreviewCard>
               ) : (
@@ -366,7 +376,7 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                   paddingRight={3}
                   radius={2}
                   tone="inherit"
-                  __unstable_focusRing
+                  focusRing
                   tabIndex={0}
                   onFocus={handleFocus}
                   onBlur={elementProps.onBlur}
@@ -376,16 +386,11 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                     value={value}
                     referenceInfo={loadableReferenceInfo}
                     type={schemaType}
-                    tone={
-                      !readOnly && (loadableReferenceInfo.error || errors.length > 0)
-                        ? 'critical'
-                        : undefined
-                    }
                   />
                 </PreviewCard>
               )}
 
-              <Inline paddingX={1}>
+              <div {...stylex.props(styles.menu)}>
                 <MenuButton
                   button={<ContextMenuButton data-testid="menu-button" />}
                   id={`${inputId}-menuButton`}
@@ -413,8 +418,8 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                   }
                   popover={{placement: 'right', portal: true, tone: 'default'}}
                 />
-              </Inline>
-            </Flex>
+              </div>
+            </HStack>
             {showWeakRefMismatch && (
               <ReferenceStrengthMismatchAlertStrip
                 actualStrength={actualStrength}
@@ -428,7 +433,7 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                 onHandleRetry={loadableReferenceInfo.retry}
               />
             )}
-          </Card>
+          </StudioCard>
         </ChangeIndicator>
       )}
     </VStack>

@@ -1,11 +1,16 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {type Placement, PortalProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
+import {
+  PortalProvider,
+  useClickOutsideEvent,
+  useGlobalKeyDown,
+  useStudioToast,
+} from '../../../../../core/astryx'
 import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../../../core/field/diff/components/constants'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
 import {
@@ -16,18 +21,23 @@ import {
   isUnscheduleDocumentVersionEvent,
 } from '../../../../../core/store/events/types'
 import {Button} from '../../../../../ui-components/button/Button'
-import {Popover} from '../../../../../ui-components/popover/Popover'
+import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
 import {TIMELINE_MENU_PORTAL} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
 import {TimelineError} from '../TimelineError'
 import {EventsTimeline} from './EventsTimeline'
-import {root} from './EventsTimelineMenu.css'
+
+const styles = stylex.create({
+  root: {
+    overflow: 'clip',
+  },
+})
 
 interface TimelineMenuProps {
   event: DocumentGroupEvent | null
   events: DocumentGroupEvent[]
   mode: 'rev' | 'since'
-  placement?: Placement
+  placement?: PopoverProps['placement']
 }
 const formatParams = {
   timestamp: {dateStyle: 'medium', timeStyle: 'short'},
@@ -38,7 +48,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
   const [open, setOpen] = useState(false)
   const [button, setButton] = useState<HTMLButtonElement | null>(null)
   const [popoverRef, setPopoverRef] = useState<HTMLElement | null>(null)
-  const toast = useToast()
+  const toast = useStudioToast()
   const {
     nextCursor,
     loading,
@@ -182,7 +192,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
   return (
     <PortalProvider __unstable_elements={portalElements}>
       <Popover
-        className={root}
+        className={stylex.props(styles.root).className}
         data-testid="timeline-menu"
         constrainSize
         content={open && content}
@@ -193,7 +203,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
         portal
         ref={setPopoverRef}
       >
-        <Flex>
+        <HStack>
           <Button
             data-testid={open ? 'timeline-menu-close-button' : 'timeline-menu-open-button'}
             disabled={loading || !events.length}
@@ -210,7 +220,7 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
             iconRight={ChevronDownIcon}
             text={loading ? t('timeline.loading-history') : buttonLabel}
           />
-        </Flex>
+        </HStack>
       </Popover>
     </PortalProvider>
   )

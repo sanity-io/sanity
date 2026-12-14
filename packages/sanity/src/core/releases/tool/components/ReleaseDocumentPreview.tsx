@@ -1,8 +1,9 @@
 import {type ReleaseState} from '@sanity/client'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
 
+import {StudioCard} from '../../../astryx'
 import {type PreviewLayoutKey} from '../../../components/previews/types'
 import {type PerspectiveStack} from '../../../perspective/types'
 import {DocumentPreviewPresence} from '../../../presence/DocumentPreviewPresence'
@@ -26,6 +27,10 @@ interface ReleaseDocumentPreviewProps {
   isCardinalityOneRelease?: boolean
   variantId?: string
 }
+
+const styles = stylex.create({
+  noUnderline: {textDecoration: 'none'},
+})
 
 export function ReleaseDocumentPreview({
   documentId,
@@ -87,7 +92,7 @@ export function ReleaseDocumentPreview({
   })
 
   return (
-    <Card
+    <StudioCard
       tone="inherit"
       as={IntentLink}
       intent="edit"
@@ -95,6 +100,7 @@ export function ReleaseDocumentPreview({
       searchParams={searchParams}
       radius={2}
       data-as="a"
+      xstyle={styles.noUnderline}
     >
       <SanityDefaultPreview
         {...(resolvedPreview || {})}
@@ -102,6 +108,6 @@ export function ReleaseDocumentPreview({
         isPlaceholder={previewLoading}
         layout={layout}
       />
-    </Card>
+    </StudioCard>
   )
 }

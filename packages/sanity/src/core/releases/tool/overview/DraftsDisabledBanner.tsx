@@ -1,12 +1,20 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
 import {type ReleaseDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'
 import {releasesLocaleNamespace} from '../../i18n'
+
+const layout = stylex.create({
+  padding4MarginBottom20: {padding: 4, marginBottom: 20},
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+})
 
 interface DraftsDisabledBannerProps {
   isDraftModelEnabled: boolean
@@ -38,17 +46,22 @@ export const DraftsDisabledBanner = ({
       : t('banner.scheduled-drafts-disabled')
 
   return (
-    <Box padding={1} marginBottom={4}>
-      <Card radius={3} paddingX={2} paddingY={2} tone="caution">
-        <Flex alignItems="center" gap={3} paddingX={2}>
-          <Icon size={0} style={{margin: '-0.3125rem'}} icon={WarningOutlineIcon} tone="caution" />
-          <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2} paddingY={2}>
-            <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+    <div {...stylex.props(layout.padding4MarginBottom20)}>
+      <StudioCard paddingX={2} paddingY={2} radius={3} tone="caution">
+        <HStack align="center" gap={3} paddingInline={2}>
+          <Icon
+            icon={WarningOutlineIcon}
+            size="sm"
+            color="warning"
+            style={{margin: '-0.3125rem'}}
+          />
+          <HStack align="center" gap={2} paddingBlock={2} xstyle={layout.flexBasis0FlexGrow1}>
+            <TextWithTone tone="caution" size={1} weight="medium">
               {getBannerMessage()}
-            </Text>
-          </Flex>
-        </Flex>
-      </Card>
-    </Box>
+            </TextWithTone>
+          </HStack>
+        </HStack>
+      </StudioCard>
+    </div>
   )
 }

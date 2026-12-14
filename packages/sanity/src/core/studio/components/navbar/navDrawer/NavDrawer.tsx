@@ -1,12 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, Layer, usePortal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion, type Transition, type Variants} from 'motion/react'
 import {type KeyboardEvent, memo, useCallback, useMemo} from 'react'
 import TrapFocus, {type ReactFocusLockProps} from 'react-focus-lock'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Layer, StudioCard, usePortal} from '../../../../astryx'
 import {CapabilityGate} from '../../../../components/CapabilityGate'
 import {UserAvatar} from '../../../../components/userAvatar/UserAvatar'
 import {type NavbarAction} from '../../../../config/studio/types'
@@ -18,6 +21,7 @@ import {useToolMenuComponent} from '../../../studio-components-hooks/useToolMenu
 import {useWorkspace} from '../../../workspace'
 import {useWorkspaces} from '../../../workspaces/useWorkspaces'
 import {HomeButton} from '../home/HomeButton'
+import {compactControlsStyle, layoutStyles} from '../layoutStyles'
 import {UserMenuAuthAction} from '../userMenu/UserMenuAuthAction'
 import {WorkspaceMenuButton} from '../workspace/WorkspaceMenuButton'
 import {AppearanceMenu} from './ApperanceMenu'
@@ -50,32 +54,54 @@ const INNER_CARD_VARIANTS: Variants = {
   },
 }
 
-const Root = styled(Layer)`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-`
+const BackdropMotion = motion.create(StudioCard)
+const InnerCardMotion = motion.create(StudioCard)
 
-const BackdropMotion = styled(motion.create(Card))`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--card-shadow-penumbra-color);
-`
-
-const InnerCardMotion = styled(motion.create(Card))`
-  position: relative;
-  pointer-events: all;
-  flex-direction: column;
-  height: 100%;
-  min-width: 200px;
-  max-width: 280px;
-  overflow: auto;
-`
+const styles = stylex.create({
+  root: {
+    height: '100%',
+    left: 0,
+    position: 'fixed',
+    top: 0,
+    width: '100%',
+  },
+  backdrop: {
+    backgroundColor: semantic['--sanity-color-surface-default-backdrop'],
+    bottom: 0,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  innerCard: {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    maxWidth: '280px',
+    minWidth: '200px',
+    overflow: 'auto',
+    pointerEvents: 'all',
+    position: 'relative',
+  },
+  fixedBand: {
+    flex: 'none',
+  },
+  userRow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  userName: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    marginInlineStart: primitives['--sanity-space-3'],
+    minWidth: 0,
+  },
+  scrollArea: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    overflow: 'auto',
+  },
+})
 
 interface NavDrawerProps {
   __internal_actions?: NavbarAction[]
@@ -156,7 +182,7 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
     <AnimatePresence>
       {isOpen && (
         <TrapFocus returnFocus whiteList={trapDrawerFocus}>
-          <Root onKeyDown={handleKeyDown}>
+          <Layer onKeyDown={handleKeyDown} {...stylex.props(styles.root)}>
             <BackdropMotion
               animate="open"
               data-open={isOpen}
@@ -165,39 +191,41 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
               onClick={onClose}
               transition={ANIMATION_TRANSITION}
               variants={BACKDROP_VARIANTS}
+              xstyle={styles.backdrop}
             />
             <InnerCardMotion
               animate="open"
               data-open={isOpen}
-              display="flex"
               exit="closed"
-              height="fill"
               initial="closed"
               shadow={1}
               transition={ANIMATION_TRANSITION}
               variants={INNER_CARD_VARIANTS}
+              xstyle={styles.innerCard}
             >
-              <Card borderBottom>
-                <Flex gap={3} padding={3} flexDirection="column">
-                  <Flex alignItems="center">
+              <StudioCard borderBottom style={compactControlsStyle}>
+                <VStack gap={3} padding={3} xstyle={layoutStyles.shrinkable}>
+                  <HStack align="center" xstyle={layoutStyles.shrinkable}>
                     {/* Current user */}
-                    <Flex flexBasis="0%" flexGrow={1} alignItems="center" paddingRight={2}>
+                    <HStack
+                      align="center"
+                      paddingInlineEnd={2}
+                      xstyle={[layoutStyles.shrinkable, styles.userRow]}
+                    >
                       <CapabilityGate capability="globalUserMenu">
-                        <Flex flexBasis="0%" flexGrow={1} alignItems="center">
+                        <HStack align="center" xstyle={[layoutStyles.shrinkable, styles.userRow]}>
                           <UserAvatar size={1} user="me" />
-                          <Box
-                            flexBasis="0%"
-                            flexGrow={1}
-                            marginLeft={3}
+                          <div
                             title={currentUser?.name || currentUser?.email}
+                            {...stylex.props(styles.userName)}
                           >
-                            <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+                            <Text as="div" hasTruncateTooltip={false} maxLines={1} type="label">
                               {currentUser?.name || currentUser?.email}
                             </Text>
-                          </Box>
-                        </Flex>
+                          </div>
+                        </HStack>
                       </CapabilityGate>
-                    </Flex>
+                    </HStack>
 
                     <Button
                       icon={CloseIcon}
@@ -205,34 +233,28 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
                       onClick={onClose}
                       tooltipProps={{content: t('user-menu.close-menu')}}
                     />
-                  </Flex>
+                  </HStack>
 
                   {workspaces.length > 1 && (
-                    <Flex flexBasis="0%" flexGrow={1} gap={1}>
+                    <HStack gap={1} xstyle={[layoutStyles.shrinkable, styles.userRow]}>
                       <HomeButton />
                       <WorkspaceMenuButton />
-                    </Flex>
+                    </HStack>
                   )}
-                </Flex>
-              </Card>
+                </VStack>
+              </StudioCard>
 
               {showPerspectives && (
-                <Card borderBottom flex="none" padding={3}>
-                  <Flex flexDirection="column" gap={2}>
+                <StudioCard borderBottom padding={3} xstyle={styles.fixedBand}>
+                  <VStack gap={2} xstyle={layoutStyles.shrinkable}>
                     <GlobalPerspectiveNav fullWidth />
-                  </Flex>
-                </Card>
+                  </VStack>
+                </StudioCard>
               )}
 
-              <Flex
-                flexDirection="column"
-                flexBasis="0%"
-                flexGrow={1}
-                justifyContent="space-between"
-                overflow="auto"
-              >
+              <VStack justify="between" xstyle={[layoutStyles.shrinkable, styles.scrollArea]}>
                 {/* Tools */}
-                <Card flex="none" padding={2}>
+                <StudioCard padding={2} xstyle={styles.fixedBand}>
                   {/* oxlint-disable-next-line react/static-components -- ToolMenu comes from useToolMenuComponent(), stable per workspace */}
                   <ToolMenu
                     activeToolName={activeToolName}
@@ -241,13 +263,15 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
                     isSidebarOpen={isOpen}
                     tools={tools}
                   />
-                </Card>
+                </StudioCard>
 
-                <Flex flexDirection="column">
+                <VStack xstyle={layoutStyles.shrinkable}>
                   {actionNodes && (
-                    <Card flex="none" padding={2}>
-                      <VStack gap={1}>{actionNodes}</VStack>
-                    </Card>
+                    <StudioCard padding={2} xstyle={styles.fixedBand}>
+                      <VStack gap={1} xstyle={layoutStyles.shrinkable}>
+                        {actionNodes}
+                      </VStack>
+                    </StudioCard>
                   )}
 
                   {setScheme && <AppearanceMenu setScheme={setScheme} />}
@@ -255,14 +279,14 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
                   <CapabilityGate capability="globalUserMenu">
                     <ManageMenu />
                   </CapabilityGate>
-                </Flex>
-              </Flex>
+                </VStack>
+              </VStack>
 
               <CapabilityGate capability="globalUserMenu">
                 <UserMenuAuthAction layout="drawer" />
               </CapabilityGate>
             </InnerCardMotion>
-          </Root>
+          </Layer>
         </TrapFocus>
       )}
     </AnimatePresence>

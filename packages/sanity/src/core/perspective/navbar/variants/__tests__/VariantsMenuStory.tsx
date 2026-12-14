@@ -1,7 +1,7 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type ReactNode, useState} from 'react'
 import {of} from 'rxjs'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
@@ -67,7 +67,7 @@ export function VariantsMenuStory() {
       schemaTypes={[]}
     >
       <SeedVariantsStore>
-        <Flex alignItems="flex-start" justifyContent="flex-end" style={{minHeight: 360}}>
+        <HStack align="start" justify="end" style={{minHeight: 360}}>
           <VariantsMenu
             trigger={
               <Button
@@ -79,7 +79,7 @@ export function VariantsMenuStory() {
               />
             }
           />
-        </Flex>
+        </HStack>
       </SeedVariantsStore>
     </TestWrapper>
   )

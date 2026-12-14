@@ -71,7 +71,7 @@ describe('CopyReleaseActions', () => {
         `${window.location.origin}/releases/rASAP`,
       )
       expect(mockLog).toHaveBeenCalledWith(expect.objectContaining({name: 'Release Link Copied'}))
-      expect(await screen.findByText('Release link copied to clipboard')).toBeInTheDocument()
+      expect(await screen.findAllByText('Release link copied to clipboard')).not.toHaveLength(0)
     })
 
     it('uses the coreUi base URL when in coreUi mode', async () => {
@@ -96,7 +96,7 @@ describe('CopyReleaseActions', () => {
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith('rASAP')
       expect(mockLog).toHaveBeenCalledWith(expect.objectContaining({name: 'Release ID Copied'}))
-      expect(await screen.findByText('Release ID copied to clipboard')).toBeInTheDocument()
+      expect(await screen.findAllByText('Release ID copied to clipboard')).not.toHaveLength(0)
     })
   })
 
@@ -107,7 +107,7 @@ describe('CopyReleaseActions', () => {
 
       expect(mockClipboardWriteText).toHaveBeenCalledWith('active asap Release')
       expect(mockLog).toHaveBeenCalledWith(expect.objectContaining({name: 'Release Title Copied'}))
-      expect(await screen.findByText('Release title copied to clipboard')).toBeInTheDocument()
+      expect(await screen.findAllByText('Release title copied to clipboard')).not.toHaveLength(0)
     })
 
     it('falls back to "Untitled release" when the release has no title', async () => {

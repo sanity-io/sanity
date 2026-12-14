@@ -1,4 +1,6 @@
-import {BoundaryElementProvider, Card, type CardProps} from '@sanity/ui'
+import {Code} from '@astryxdesign/core/Code'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {
   type HTMLProps,
   type ReactNode,
@@ -11,9 +13,8 @@ import {
   type RefAttributes,
 } from 'react'
 import {PaneContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Code, Flex} from 'ui5'
 
+import {BoundaryElementProvider, StudioCard, type StudioCardOwnProps} from '../../../core/astryx'
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
 import {IsLastPaneProvider} from '../../../core/tasks/context/isLastPane/IsLastPaneProvider'
 import {PANE_COLLAPSED_WIDTH, PANE_DEBUG, PANE_DEFAULT_MIN_WIDTH} from './constants'
@@ -31,13 +32,18 @@ interface PaneProps {
   selected?: boolean
 }
 
-const Root = styled(Card)`
-  outline: none;
+const styles = stylex.create({
+  root: {
+    outline: 'none',
+    // Renders a border on the right side of each pane without taking up physical space.
+    boxShadow: '1px 0 0 var(--card-border-color)',
+  },
+  debug: {
+    whiteSpace: 'pre',
+  },
+})
 
-  // NOTE: This will render a border to the right side of each pane
-  // without taking up physical space.
-  box-shadow: 1px 0 0 var(--card-border-color);
-`
+type PaneCardProps = Omit<StudioCardOwnProps, 'as' | 'overflow' | 'xstyle'>
 
 /**
  * @hidden
@@ -45,8 +51,11 @@ const Root = styled(Card)`
  */
 export function Pane(
   props: PaneProps &
-    Omit<CardProps, 'as' | 'overflow'> &
-    Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'hidden' | 'id' | 'style'> &
+    PaneCardProps &
+    Omit<
+      HTMLProps<HTMLDivElement>,
+      'as' | 'height' | 'hidden' | 'id' | 'style' | keyof PaneCardProps
+    > &
     RefAttributes<HTMLDivElement>,
 ) {
   const {
@@ -196,7 +205,7 @@ export function Pane(
       <LegacyLayerProvider zOffset="pane">
         <PaneContext.Provider value={contextValue}>
           <IsLastPaneProvider isLastPane={isLast}>
-            <Root
+            <StudioCard
               data-testid="pane"
               data-ui="Pane"
               tone="inherit"
@@ -209,10 +218,11 @@ export function Pane(
               data-pane-selected={selected ? '' : undefined}
               ref={setRef}
               style={style}
+              xstyle={styles.root}
             >
               {PANE_DEBUG && (
-                <Card padding={4} tone={expanded ? 'primary' : 'caution'}>
-                  <Code size={1} trim>
+                <StudioCard padding={4} tone={expanded ? 'primary' : 'caution'}>
+                  <Code xstyle={styles.debug}>
                     {[
                       `#${paneIndex}`,
                       `collapsed=${collapsed}`,
@@ -223,17 +233,13 @@ export function Pane(
                       `maxWidth=${maxWidth}`,
                     ].join('\n')}
                   </Code>
-                </Card>
+                </StudioCard>
               )}
 
               <BoundaryElementProvider element={rootElement}>
-                {!hidden && (
-                  <Flex flexDirection="column" height="100%">
-                    {children}
-                  </Flex>
-                )}
+                {!hidden && <VStack height="100%">{children}</VStack>}
               </BoundaryElementProvider>
-            </Root>
+            </StudioCard>
           </IsLastPaneProvider>
         </PaneContext.Provider>
       </LegacyLayerProvider>

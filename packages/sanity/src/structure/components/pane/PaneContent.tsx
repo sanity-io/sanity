@@ -1,13 +1,21 @@
-import {type BoxOverflow} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
 
-import {Root} from './PaneContent.styles'
+import {StudioCard, type StudioCardOwnProps} from '../../../core/astryx'
 import {usePane} from './usePane'
 import {usePaneLayout} from './usePaneLayout'
 
+const styles = stylex.create({
+  root: {
+    flex: 1,
+    outline: 'none',
+    position: 'relative',
+  },
+})
+
 interface PaneContentProps {
   as?: ElementType | keyof React.JSX.IntrinsicElements
-  overflow?: BoxOverflow
+  overflow?: StudioCardOwnProps['overflow']
   padding?: number | number[]
 }
 
@@ -25,18 +33,18 @@ export function PaneContent(
   const {collapsed: layoutCollapsed} = usePaneLayout()
 
   return (
-    <Root
+    <StudioCard
       data-testid="pane-content"
-      forwardedAs={as}
+      as={as}
       {...restProps}
-      flex={1}
       hidden={collapsed}
       overflow={layoutCollapsed ? undefined : overflow}
       padding={padding}
       ref={ref}
       tone="inherit"
+      xstyle={styles.root}
     >
       {children}
-    </Root>
+    </StudioCard>
   )
 }

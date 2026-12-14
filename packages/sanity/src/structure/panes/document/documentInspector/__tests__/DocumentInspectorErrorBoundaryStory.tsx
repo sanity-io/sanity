@@ -1,10 +1,16 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../core/astryx'
 import {DocumentInspectorErrorBoundary} from '../DocumentInspectorErrorBoundary'
 
 const NOOP = () => undefined
-const FRAME_STYLE = {width: 360, height: 280}
+const styles = stylex.create({
+  frame: {
+    height: 280,
+    width: 360,
+  },
+})
 
 function ThrowingInspector(): never {
   throw new Error('Inspector failed to load')
@@ -22,11 +28,11 @@ function ThrowingInspector(): never {
 export function DocumentInspectorErrorBoundaryStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card border style={FRAME_STYLE}>
+      <StudioCard border xstyle={styles.frame}>
         <DocumentInspectorErrorBoundary onClose={NOOP}>
           <ThrowingInspector />
         </DocumentInspectorErrorBoundary>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

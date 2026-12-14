@@ -1,14 +1,19 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {diffInput, wrap} from '@sanity/diff'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
 import {type ReactElement, type ReactNode, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {type DocumentGroupEvent, type ObjectSchemaType, usePerspective} from 'sanity'
 import {DocumentChangeContext} from 'sanity/_singletons'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box, Grid} from 'ui5'
 
+import {BoundaryElementProvider, StudioCard} from '../../../../../core/astryx'
 import {ChangeFieldWrapper} from '../../../../../core/changeIndicators/ChangeFieldWrapper'
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'
 import {ScrollContainer} from '../../../../../core/components/scroll/scrollContainer'
@@ -23,11 +28,48 @@ import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
 import {isNonSelectableTerminalEvent} from '../../../../../core/store/events/types'
 import {structureLocaleNamespace} from '../../../../i18n'
+import {textStyles} from '../../textStyles'
 import {EventsTimelineMenu} from '../../timeline/events/EventsTimelineMenu'
 import {useDocumentPane} from '../../useDocumentPane'
-import {spinnerContainer} from './EventsInspector.css'
 import {getPublishedComparisonBase, getPublishedSiblingScopeId} from './getPublishedComparisonBase'
-import {scroller} from './Scroller.css'
+
+const layoutStyles = stylex.create({
+  header: {
+    position: 'relative',
+  },
+  range: {
+    alignItems: 'center',
+    display: 'grid',
+    gap: '0.25em',
+    gridTemplateColumns: '48px 1fr',
+    paddingBlockEnd: primitives['--sanity-space-2'],
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  spinnerContainer: {
+    bottom: -4,
+    position: 'absolute',
+    width: '100%',
+  },
+  scroller: {
+    height: '100%',
+    overflow: 'auto',
+    position: 'relative',
+    scrollBehavior: 'smooth',
+  },
+  layout1: {
+    marginBlockEnd: primitives['--sanity-space-3'],
+  },
+  layout2: {
+    overflow: 'hidden',
+  },
+  layout3: {
+    flex: 1,
+  },
+  layout4: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 const DIFF_INITIAL_VALUE = {
   diff: null,
@@ -88,13 +130,13 @@ function CompareWithPublishedView() {
     return null
   }
   return (
-    <Flex gap={2} marginBottom={3} flexDirection="column" data-testid="compare-with-published">
-      <Card borderBottom paddingBottom={3}>
-        <Flex gap={3} paddingTop={1} flexDirection="column">
-          <Text size={1} weight="medium" as="div" trim={true}>
+    <VStack gap={2} data-testid="compare-with-published" xstyle={layoutStyles.layout1}>
+      <StudioCard borderBottom paddingBottom={3}>
+        <VStack gap={3} paddingBlockStart={1}>
+          <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
             {t('events.compare-with-published.title')}
           </Text>
-          <Text size={1} muted as="div" trim={true}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
             <Translate
               i18nKey="events.compare-with-published.description"
               t={t}
@@ -105,8 +147,8 @@ function CompareWithPublishedView() {
               }}
             />
           </Text>
-        </Flex>
-      </Card>
+        </VStack>
+      </StudioCard>
       <DocumentChangeContext.Provider
         value={{
           documentId,
@@ -118,11 +160,11 @@ function CompareWithPublishedView() {
           showFromValue: true,
         }}
       >
-        <Box paddingY={1}>
+        <VStack paddingBlock={1}>
           <ChangeList diff={rootDiff} schemaType={schemaType} />
-        </Box>
+        </VStack>
       </DocumentChangeContext.Provider>
-    </Flex>
+    </VStack>
   )
 }
 
@@ -188,28 +230,23 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
   }, [events, toEvent])
   if (!events.length) {
     return (
-      <Box paddingX={2}>
-        <Flex padding={3} gap={3} flexDirection="column">
-          <Text size={1} weight="medium" as="div" trim={true}>
+      <VStack paddingInline={2}>
+        <VStack padding={3} gap={3}>
+          <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
             {t('timeline.error.no-document-history-title')}
           </Text>
-          <Text muted size={1} as="div" trim={true}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
             {t('timeline.error.no-document-history-description')}
           </Text>
-        </Flex>
-      </Box>
+        </VStack>
+      </VStack>
     )
   }
   return (
-    <Flex data-testid="review-changes-pane" flexDirection="column" height="100%" overflow="hidden">
-      <Box padding={3} style={{position: 'relative'}}>
-        <Grid
-          paddingX={2}
-          paddingBottom={2}
-          gridTemplateColumns="48px 1fr"
-          style={{alignItems: 'center', gap: '0.25em'}}
-        >
-          <Text size={1} muted as="div" trim={true}>
+    <VStack data-testid="review-changes-pane" height="100%" xstyle={layoutStyles.layout2}>
+      <VStack padding={3} xstyle={layoutStyles.header}>
+        <div {...stylex.props(layoutStyles.range)}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
             {t('changes.inspector.from-label')}
           </Text>
           <EventsTimelineMenu
@@ -218,7 +255,7 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
             mode="since"
             placement="bottom-start"
           />
-          <Text size={1} muted as="div" trim={true}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
             {t('changes.inspector.to-label')}
           </Text>
           <EventsTimelineMenu
@@ -227,27 +264,31 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
             mode="rev"
             placement="bottom-end"
           />
-        </Grid>
+        </div>
         {diffLoading && (
           <motion.div
             animate={{opacity: 1}}
             initial={{opacity: 0}}
             transition={{delay: 0.2, duration: 0.2}}
           >
-            <Flex className={spinnerContainer} justifyContent="center" alignItems="center" gap={2}>
-              <Text muted size={0} as="div" trim={true}>
+            <HStack justify="center" align="center" gap={2} xstyle={layoutStyles.spinnerContainer}>
+              <Text size="xsm" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
                 {t('changes.loading-changes')}
               </Text>
-              <Spinner size={0} />
-            </Flex>
+              <Spinner size="sm" />
+            </HStack>
           </motion.div>
         )}
-      </Box>
+      </VStack>
 
-      <Card flex={1} paddingX={2} paddingY={2}>
+      <StudioCard paddingX={2} paddingY={2} xstyle={layoutStyles.layout3}>
         <BoundaryElementProvider element={scrollRef}>
-          <ScrollContainer className={scroller} data-ui="Scroller" ref={setScrollRef}>
-            <Box flexBasis="0%" flexGrow={1} paddingX={3} height="100%">
+          <ScrollContainer
+            className={stylex.props(layoutStyles.scroller).className}
+            data-ui="Scroller"
+            ref={setScrollRef}
+          >
+            <VStack paddingInline={3} height="100%" xstyle={layoutStyles.layout4}>
               {showChanges && (
                 <Content
                   documentContext={documentContext}
@@ -260,11 +301,11 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
                   sinceEvent={sinceEvent}
                 />
               )}
-            </Box>
+            </VStack>
           </ScrollContainer>
         </BoundaryElementProvider>
-      </Card>
-    </Flex>
+      </StudioCard>
+    </VStack>
   )
 }
 
@@ -313,9 +354,9 @@ function Content({
 
   return (
     <DocumentChangeContext.Provider value={documentContext}>
-      <Box paddingY={1}>
+      <VStack paddingBlock={1}>
         <ChangeList diff={documentContext.rootDiff} schemaType={schemaType} />
-      </Box>
+      </VStack>
     </DocumentChangeContext.Provider>
   )
 }
@@ -328,14 +369,14 @@ function SameRevisionSelected() {
       initial={{opacity: 0}}
       transition={{delay: 0.2, duration: 0.2}}
     >
-      <Flex gap={3} paddingTop={2} flexDirection="column">
-        <Text size={1} weight="medium" as="h3" trim={true}>
+      <VStack gap={3} paddingBlockStart={2}>
+        <Text type="supporting" color="inherit" weight="medium" as="h3" hasCapsize>
           {t('changes.same-revision-selected-title')}
         </Text>
-        <Text as="p" size={1} muted trim={true}>
+        <Text type="supporting" color="inherit" as="p" hasCapsize xstyle={textStyles.muted}>
           <Translate i18nKey="changes.same-revision-selected-description" t={t} />
         </Text>
-      </Flex>
+      </VStack>
     </motion.div>
   )
 }

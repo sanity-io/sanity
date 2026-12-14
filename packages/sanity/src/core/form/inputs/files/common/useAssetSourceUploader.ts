@@ -5,9 +5,9 @@ import {
   type ImageSchemaType,
   type SchemaType,
 } from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useState} from 'react'
 
+import {useStudioToast} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {isAssetLimitError} from '../../../../limits/context/assets/isAssetLimitError'
 import {set, unset} from '../../../patch/patch'
@@ -46,7 +46,7 @@ export function useAssetSourceUploader(options: UseAssetSourceUploaderOptions) {
     onAllComplete,
   } = options
 
-  const {push} = useToast()
+  const {push} = useStudioToast()
   const {t} = useTranslation()
 
   const [assetSourceUploader, setAssetSourceUploader] = useState<{

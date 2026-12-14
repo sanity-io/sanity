@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
-
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../core/astryx'
 import {NoDocumentTypesScreen} from '../NoDocumentTypesScreen'
 
 const FRAME_STYLE = {height: 320}
@@ -14,11 +13,11 @@ const FRAME_STYLE = {height: 320}
 export function NoDocumentTypesScreenStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
+      <StudioCard padding={4}>
         <div style={FRAME_STYLE}>
           <NoDocumentTypesScreen />
         </div>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

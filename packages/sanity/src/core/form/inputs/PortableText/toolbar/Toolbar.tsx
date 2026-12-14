@@ -3,16 +3,15 @@ import {
   usePortableTextEditor,
   usePortableTextEditorSelection,
 } from '@portabletext/editor'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CollapseIcon} from '@sanity/icons/Collapse'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {type ObjectSchemaType, type Path, type SchemaType} from '@sanity/types'
-import {useElementSize} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {memo, type MouseEvent, useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {useElementSize, useStudioToast} from '../../../../astryx'
 import {useRovingFocus} from '../../../../components/rovingFocus/useRovingFocus'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useResolveInitialValueForType} from '../../../../store/document/useResolveInitialValueForType'
@@ -35,30 +34,70 @@ interface ToolbarProps {
   readOnly?: boolean
 }
 
-const RootFlex = styled(Flex)`
-  width: 100%;
-`
-
-const StyleSelectBox = styled(Box)`
-  width: 8em;
-`
-
-const StyleSelectFlex = styled(Flex)`
-  border-right: 1px solid var(--card-border-color);
-`
-
-const ActionMenuBox = styled(Box)<{$withInsertMenu: boolean}>`
-  ${({$withInsertMenu}) =>
-    $withInsertMenu &&
-    css`
-      max-width: max-content;
-      border-right: 1px solid var(--card-border-color);
-    `}
-`
-
-const FullscreenButtonBox = styled(Box)`
-  border-left: 1px solid var(--card-border-color);
-`
+const styles = stylex.create({
+  // Astryx sizes an icon-only button, and the style select, by the theme's element size, which is
+  // taller than the studio's default button. The toolbar keeps the studio's size, 25px, so the
+  // block styles, the actions and the insert menu fit in a pane as narrow as the document pane.
+  root: {
+    '--size-element-md': primitives['--sanity-font-text-2-icon-size'],
+    'minHeight': 0,
+    'minWidth': 0,
+    'alignItems': 'center',
+    'display': 'flex',
+    'width': '100%',
+  },
+  styleSelectFlex: {
+    minHeight: 0,
+    minWidth: 0,
+    borderRightColor: 'var(--card-border-color)',
+    borderRightStyle: 'solid',
+    borderRightWidth: 1,
+    display: 'flex',
+  },
+  styleSelectFlexCollapsed: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  styleSelectBox: {
+    minHeight: 0,
+    minWidth: 0,
+    width: '8em',
+  },
+  actions: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  grow: {
+    minHeight: 0,
+    minWidth: 0,
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  actionMenuBox: {
+    minHeight: 0,
+    minWidth: 0,
+    maxWidth: 'max-content',
+    borderRightColor: 'var(--card-border-color)',
+    borderRightStyle: 'solid',
+    borderRightWidth: 1,
+  },
+  fullscreenButtonBox: {
+    minHeight: 0,
+    minWidth: 0,
+    borderLeftColor: 'var(--card-border-color)',
+    borderLeftStyle: 'solid',
+    borderLeftWidth: 1,
+  },
+  padding1: {
+    padding: primitives['--sanity-space-1'],
+  },
+  padding2: {
+    padding: primitives['--sanity-space-2'],
+  },
+})
 
 const SLOW_INITIAL_VALUE_LIMIT = 300
 
@@ -100,31 +139,37 @@ const InnerToolbar = memo(function InnerToolbar({
     e.preventDefault()
   }, [])
 
+  const padding = isFullscreen ? styles.padding2 : styles.padding1
+
   return (
-    <RootFlex
-      alignItems="center"
+    <div
+      {...stylex.props(styles.root)}
       ref={setRootElement}
       onMouseDown={preventEditorBlurOnToolbarMouseDown}
     >
       {showBlockStyleSelect && (
-        <StyleSelectFlex {...(collapsed ? {flexBasis: '0%', flexGrow: 1} : undefined)}>
-          <StyleSelectBox padding={isFullscreen ? 2 : 1} data-testid="block-style-select">
+        <div
+          {...stylex.props(styles.styleSelectFlex, collapsed && styles.styleSelectFlexCollapsed)}
+        >
+          <div data-testid="block-style-select" {...stylex.props(styles.styleSelectBox, padding)}>
             <BlockStyleSelect
               disabled={disabled}
               items={blockStyles}
               // send the boundary in cases of PTEs within PTEs
               boundaryElement={rootElement}
             />
-          </StyleSelectBox>
-        </StyleSelectFlex>
+          </div>
+        </div>
       )}
 
-      <Flex flexBasis="0%" flexGrow={1}>
+      <div {...stylex.props(styles.actions)}>
         {showActionMenu && (
-          <ActionMenuBox
-            {...(collapsed ? undefined : {flexBasis: '0%', flexGrow: 1})}
-            padding={isFullscreen ? 2 : 1}
-            $withInsertMenu={showInsertMenu}
+          <div
+            {...stylex.props(
+              !collapsed && styles.grow,
+              padding,
+              showInsertMenu && styles.actionMenuBox,
+            )}
           >
             <ActionMenu
               disabled={disabled}
@@ -132,24 +177,21 @@ const InnerToolbar = memo(function InnerToolbar({
               groups={actionGroups}
               isFullscreen={isFullscreen}
             />
-          </ActionMenuBox>
+          </div>
         )}
 
         {showInsertMenu && (
-          <Box
-            {...(collapsed ? undefined : {flexBasis: '0%', flexGrow: 1})}
-            padding={isFullscreen ? 2 : 1}
-          >
+          <div {...stylex.props(!collapsed && styles.grow, padding)}>
             <InsertMenu
               disabled={disabled}
               collapsed={collapsed}
               items={insertMenuItems}
               isFullscreen={isFullscreen}
             />
-          </Box>
+          </div>
         )}
-      </Flex>
-      <FullscreenButtonBox padding={isFullscreen ? 2 : 1}>
+      </div>
+      <div {...stylex.props(styles.fullscreenButtonBox, padding)}>
         <Button
           aria-label={t('inputs.portable-text.action.expand-editor')}
           icon={isFullscreen ? CollapseIcon : ExpandIcon}
@@ -167,8 +209,8 @@ const InnerToolbar = memo(function InnerToolbar({
             portal: 'default',
           }}
         />
-      </FullscreenButtonBox>
-    </RootFlex>
+      </div>
+    </div>
   )
 })
 
@@ -182,7 +224,7 @@ export function Toolbar(props: ToolbarProps) {
   const resolveInitialValueForType = useResolveInitialValueForType()
   const disabled = readOnly || !selection
 
-  const {push} = useToast()
+  const {push} = useStudioToast()
 
   const resolveInitialValue = useCallback(
     (type: ObjectSchemaType) => {

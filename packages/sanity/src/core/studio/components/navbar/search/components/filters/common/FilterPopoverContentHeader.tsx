@@ -1,16 +1,22 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {SearchIcon} from '@sanity/icons/Search'
-import {type ChangeEvent, type RefAttributes} from 'react'
-import {Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type RefAttributes} from 'react'
 
+import {StudioCard} from '../../../../../../../astryx'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {CustomTextInput} from '../../common/CustomTextInput'
-import {searchHeaderContentFlex} from './FilterPopoverContentHeader.css'
+
+const styles = stylex.create({
+  root: {
+    flexShrink: 0,
+  },
+})
 
 interface FilterPopoverContentHeaderProps {
   ariaInputLabel: string
-  onChange: (e: ChangeEvent<HTMLInputElement>) => void
-  onClear: () => void
+  onChange: (value: string) => void
   typeFilter: string
 }
 
@@ -18,7 +24,6 @@ export function FilterPopoverContentHeader({
   ref,
   ariaInputLabel,
   onChange,
-  onClear,
   typeFilter,
 }: FilterPopoverContentHeaderProps & RefAttributes<HTMLInputElement>) {
   const {
@@ -27,33 +32,22 @@ export function FilterPopoverContentHeader({
   const {t} = useTranslation()
 
   return (
-    <Box borderBottom flexShrink={0}>
-      <Flex
-        alignItems="center"
-        className={searchHeaderContentFlex}
-        flexBasis="0%"
-        flexGrow={1}
-        padding={1}
-      >
+    <StudioCard borderBottom xstyle={styles.root}>
+      <HStack align="center" padding={1}>
         <CustomTextInput
-          __unstable_disableFocusRing
-          $smallClearButton
-          aria-label={ariaInputLabel}
           autoComplete="off"
-          border={false}
-          clearButton={!!typeFilter}
-          fontSize={fullscreen ? 2 : 1}
-          icon={SearchIcon}
-          muted
+          hasClear={!!typeFilter}
+          hasSpellCheck={false}
+          isLabelHidden
+          label={ariaInputLabel}
           onChange={onChange}
-          onClear={onClear}
           placeholder={t('search.filter-placeholder')}
           ref={ref}
-          spellCheck={false}
-          radius={2}
+          size={fullscreen ? 'lg' : 'sm'}
+          startIcon={SearchIcon}
           value={typeFilter}
         />
-      </Flex>
-    </Box>
+      </HStack>
+    </StudioCard>
   )
 }

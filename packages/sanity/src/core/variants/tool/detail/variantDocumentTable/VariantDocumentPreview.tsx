@@ -1,10 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, type RefAttributes} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Flex, Box} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {type PreviewLayoutKey} from '../../../../components/previews/types'
 import {DocumentPreviewPresence} from '../../../../presence/DocumentPreviewPresence'
 import {SanityDefaultPreview} from '../../../../preview/components/SanityDefaultPreview'
@@ -18,6 +19,18 @@ import {encodeVariantLinkParam} from '../../../util/variantSelection'
 import {isPublishedBundleId} from '../../util'
 import {getPrimaryBundle} from '../releaseLane'
 import {type DocumentInVariantGroup} from '../types'
+
+const styles = stylex.create({
+  noGrow: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  link: {
+    flex: 1,
+    minWidth: 0,
+  },
+})
 
 interface VariantDocumentPreviewProps {
   row: DocumentInVariantGroup
@@ -39,7 +52,7 @@ function PrimaryBundleIcon({
   if (!primary) return null
 
   return (
-    <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
+    <div {...stylex.props(styles.noGrow)}>
       {primary.kind === 'published' ? (
         // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
         <ReleaseAvatarIcon tone="positive" />
@@ -52,7 +65,7 @@ function PrimaryBundleIcon({
         // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
         <ReleaseAvatarIcon tone="default" />
       )}
-    </Box>
+    </div>
   )
 }
 
@@ -163,9 +176,9 @@ export function VariantDocumentPreview({
   })
 
   return (
-    <Flex alignItems="center" gap={2}>
+    <HStack align="center" gap={2}>
       <PrimaryBundleIcon releasesById={releasesById} row={row} />
-      <Card
+      <StudioCard
         tone="inherit"
         as={VariantDocumentPreviewLink}
         publishedId={publishedId}
@@ -174,8 +187,7 @@ export function VariantDocumentPreview({
         onClick={handleOpen}
         radius={2}
         data-as="a"
-        flex={1}
-        style={{minWidth: 0}}
+        xstyle={styles.link}
       >
         <SanityDefaultPreview
           {...(resolvedPreview || {})}
@@ -183,7 +195,7 @@ export function VariantDocumentPreview({
           isPlaceholder={previewLoading}
           layout={layout}
         />
-      </Card>
-    </Flex>
+      </StudioCard>
+    </HStack>
   )
 }

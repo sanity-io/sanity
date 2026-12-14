@@ -1,11 +1,12 @@
+import {Text} from '@astryxdesign/core/Text'
 import {diffInput, wrap} from '@sanity/diff'
-import {Card, Text} from '@sanity/ui'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {settleOpenTooltip} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {type AnnotationDetails, type StringDiff} from '../../../types'
 import {DiffTooltip} from '../DiffTooltip'
@@ -25,13 +26,13 @@ function DiffTooltipHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
       <LocaleProvider>
-        <Card padding={4} style={{maxWidth: 480}}>
+        <StudioCard padding={4} style={{maxWidth: 480}}>
           <DiffTooltip diff={STRING_DIFF}>
-            <Card border data-testid="diff-tooltip-trigger" padding={3} radius={2}>
-              <Text size={1}>Hover me</Text>
-            </Card>
+            <StudioCard border data-testid="diff-tooltip-trigger" padding={3} radius={2}>
+              <Text type="supporting">Hover me</Text>
+            </StudioCard>
           </DiffTooltip>
-        </Card>
+        </StudioCard>
       </LocaleProvider>
     </TestWrapper>
   )

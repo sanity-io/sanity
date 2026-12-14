@@ -1,9 +1,9 @@
 import {type SanityClient} from '@sanity/client'
 import {type SchemaType} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import get from 'lodash-es/get.js'
 import {useCallback, useRef} from 'react'
 
+import {useStudioToast} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {setIfMissing, unset} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
@@ -37,7 +37,7 @@ export function useUploadExternalFileToDataset(options: UseUploadExternalFileToD
     uploadFailedDescriptionKey = 'inputs.file.upload-failed.description',
   } = options
 
-  const {push} = useToast()
+  const {push} = useStudioToast()
   const {t} = useTranslation()
   const uploadSubscriptionRef = useRef<{unsubscribe: () => void} | null>(null)
 

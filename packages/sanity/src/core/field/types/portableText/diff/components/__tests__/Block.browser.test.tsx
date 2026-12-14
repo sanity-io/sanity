@@ -1,16 +1,18 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {diffInput, wrap} from '@sanity/diff'
 import {type Path, type PortableTextTextBlock} from '@sanity/types'
-import {Card, Text} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../../astryx'
 import {type ConnectorContextValue} from '../../../../../../changeIndicators/ConnectorContext'
+import {LocaleProvider} from '../../../../../../i18n/components/LocaleProvider'
 import {type AnnotationDetails, type ObjectDiff} from '../../../../../types'
 import {type PortableTextDiff} from '../../types'
 import {Block} from '../Block'
@@ -71,8 +73,8 @@ function BlockHarness() {
 
   return (
     <ReviewChangesContext.Provider value={reviewChanges}>
-      <Card padding={4} style={{maxWidth: 480}}>
-        <VStack gap={4}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
+        <VStack gap={5}>
           <div data-testid="block-paragraph">
             <Block diff={CHANGED_PARAGRAPH} block={CHANGED_PARAGRAPH.displayValue}>
               <span>A paragraph, after</span>
@@ -93,11 +95,11 @@ function BlockHarness() {
               <span>Now a heading</span>
             </Block>
           </div>
-          <Text data-testid="focus-count" size={1}>
+          <Text as="div" data-testid="focus-count" type="supporting">
             {`focus calls: ${focused.length}`}
           </Text>
         </VStack>
-      </Card>
+      </StudioCard>
     </ReviewChangesContext.Provider>
   )
 }
@@ -106,7 +108,10 @@ describe('Block', () => {
   it('wraps a block per style and reports focus for everything but removed blocks', async () => {
     void render(
       <TestWrapper schemaTypes={[]}>
-        <BlockHarness />
+        {/* The annotation tooltips' text renders while they are closed, and reads the locale */}
+        <LocaleProvider>
+          <BlockHarness />
+        </LocaleProvider>
       </TestWrapper>,
     )
 
@@ -120,9 +125,7 @@ describe('Block', () => {
     expect(paragraph.element().querySelector('[data-diff-block-action="changed"]')).not.toBeNull()
 
     await expect.element(header.getByText('A new heading')).toBeVisible()
-    expect(
-      header.element().querySelector('[data-diff-block-action="added"] [data-ui="Heading"]'),
-    ).not.toBeNull()
+    expect(header.element().querySelector('[data-diff-block-action="added"] h2')).not.toBeNull()
 
     await expect.element(blockquote.getByText('A removed quote')).toBeVisible()
     expect(
@@ -133,9 +136,7 @@ describe('Block', () => {
       .element(restyled.getByText('Changed block style from "normal" to "h3"'))
       .toBeVisible()
     expect(
-      restyled
-        .element()
-        .querySelector('[data-block-note="changed_from_style_normal"] [data-ui="Heading"]'),
+      restyled.element().querySelector('[data-block-note="changed_from_style_normal"] h2'),
     ).not.toBeNull()
 
     // Clicking a changed or added block focuses its path; a removed block has

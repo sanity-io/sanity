@@ -1,10 +1,9 @@
-import {Layer, useClickOutsideEvent, useLayer} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import {VStack} from '@astryxdesign/core/VStack'
 import * as PathUtils from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {Fragment, use, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
 
+import {Layer, useClickOutsideEvent, useLayer, useStudioToast} from '../../../astryx'
 import {type DocumentInspectorProps} from '../../../config/document/inspector'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
@@ -40,12 +39,20 @@ interface CommentToDelete {
   isParent: boolean
 }
 
-const RootLayer = styled(Layer)`
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  overflow: hidden;
-`
+const styles = stylex.create({
+  layer: {
+    display: 'flex',
+    flexDirection: 'column',
+    height: '100%',
+    overflow: 'hidden',
+  },
+  root: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    height: '100%',
+    overflow: 'hidden',
+  },
+})
 
 export default function CommentsInspector(props: DocumentInspectorProps) {
   // A document with comments disabled in the config never waits for, or needs, the plan check
@@ -68,9 +75,9 @@ function CommentsInspectorEnabled(props: DocumentInspectorProps) {
   // is the top layer (that is, if there is e.g. a popover open). This is used to determine
   // if we should deselect the selected path when clicking outside the comments inspector.
   return (
-    <RootLayer>
+    <Layer {...stylex.props(styles.layer)}>
       <CommentsInspectorInner {...props} mode={mode} />
-    </RootLayer>
+    </Layer>
   )
 }
 
@@ -107,7 +114,7 @@ function CommentsInspectorInner(
   const {error: addonDatasetError} = useAddonDataset()
   const didScrollToCommentFromParam = useRef<boolean>(false)
 
-  const pushToast = useToast().push
+  const pushToast = useStudioToast().push
   const {isTopLayer} = useLayer()
 
   const {scrollToComment, scrollToField, scrollToInlineComment} = useCommentsScroll({
@@ -410,15 +417,7 @@ function CommentsInspectorInner(
         />
       )}
 
-      <Flex
-        flexDirection="column"
-        flexBasis="0%"
-        flexGrow={1}
-        height="100%"
-        onClick={handleDeselectPath}
-        overflow="hidden"
-        ref={setRootRef}
-      >
+      <VStack onClick={handleDeselectPath} ref={setRootRef} xstyle={styles.root}>
         <CommentsOnboardingPopover
           onDismiss={setDismissed}
           open={!isDismissed}
@@ -455,7 +454,7 @@ function CommentsInspectorInner(
             status={view}
           />
         )}
-      </Flex>
+      </VStack>
     </Fragment>
   )
 }

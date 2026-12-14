@@ -1,9 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {TextInput, type TextInputProps} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddIcon} from '@sanity/icons/Add'
 import {SearchIcon} from '@sanity/icons/Search'
 import {isDeprecatedSchemaType} from '@sanity/types'
-import {Card, TextInput, type TextInputProps, useClickOutsideEvent} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
-  type ChangeEvent,
+  type CSSProperties,
   type KeyboardEvent,
   lazy,
   Suspense,
@@ -13,25 +17,20 @@ import {
   useState,
 } from 'react'
 import ReactFocusLock from 'react-focus-lock'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
+import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {Popover} from '../../../../../ui-components/popover/Popover'
 import {Tooltip, type TooltipProps} from '../../../../../ui-components/tooltip/Tooltip'
+import {StudioCard, useClickOutsideEvent} from '../../../../astryx'
 import {InsufficientPermissionsMessage} from '../../../../components/InsufficientPermissionsMessage'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useGetI18nText} from '../../../../i18n/hooks/useGetI18nText'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../../store/user/hooks'
 import {useColorSchemeValue} from '../../../colorScheme'
+import {layoutStyles} from '../layoutStyles'
 import {filterOptions} from './filter'
-import {
-  DialogHeaderCard,
-  PopoverHeaderCard,
-  PopoverListFlex,
-  RootFlex,
-  StyledDialog,
-  StyledPopover,
-} from './NewDocumentButton.style'
 import {type NewDocumentListProps} from './NewDocumentList'
 import {INLINE_PREVIEW_HEIGHT} from './NewDocumentListOption'
 import {type ModalType, type NewDocumentOption} from './types'
@@ -40,6 +39,50 @@ import {type ModalType, type NewDocumentOption} from './types'
 const NewDocumentList = lazy(() => import('./NewDocumentList.lazy'))
 
 const MAX_DISPLAYED_ITEMS = 10
+
+const styles = stylex.create({
+  popover: {
+    borderRadius: primitives['--sanity-radius-3'],
+    display: 'flex',
+    flexDirection: 'column',
+    overflow: 'clip',
+    position: 'relative',
+    width: '320px',
+  },
+  root: {
+    display: 'flex',
+    flexBasis: '0%',
+    flexDirection: 'column',
+    flexGrow: 1,
+    height: '100%',
+    minHeight: 0,
+    minWidth: 0,
+  },
+  headerCard: {
+    boxSizing: 'border-box',
+    minHeight: 'max-content',
+  },
+  searchControl: {
+    borderWidth: 0,
+    boxShadow: 'none',
+  },
+  dialogList: {
+    overflow: 'hidden',
+  },
+  // The height of the list is that of its items, times the most that show at once
+  popoverList: {
+    maxHeight: 'calc(var(--item-height) * var(--max-items) + var(--list-padding))',
+    minHeight: 'var(--item-height)',
+    overflow: 'hidden',
+    position: 'relative',
+  },
+})
+
+const POPOVER_LIST_STYLE = {
+  '--item-height': `${INLINE_PREVIEW_HEIGHT}px`,
+  '--list-padding': '0.5rem',
+  '--max-items': MAX_DISPLAYED_ITEMS,
+} as CSSProperties
 
 interface NewDocumentButtonProps {
   canCreateDocument: boolean
@@ -88,8 +131,8 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
     [validOptions, searchQuery, getI18nText],
   )
 
-  const handleSearchChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
-    setSearchQuery(event.currentTarget.value)
+  const handleSearchChange = useCallback((value: string) => {
+    setSearchQuery(value)
   }, [])
 
   const handleToggleOpen = useCallback(() => setOpen((v) => !v), [])
@@ -151,15 +194,16 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
   // Shared text input props for the popover and dialog
   const sharedTextInputProps: TextInputProps = useMemo(
     () => ({
-      '__unstable_disableFocusRing': true,
-      'border': false,
+      'controlXstyle': styles.searchControl,
       'data-testid': 'new-document-button-search-input',
-      'defaultValue': searchQuery,
-      'disabled': loading,
-      'icon': SearchIcon,
+      'isDisabled': loading,
+      'isLabelHidden': true,
+      'label': placeholder,
       'onChange': handleSearchChange,
       'placeholder': placeholder,
       'ref': setSearchInputElement,
+      'startIcon': SearchIcon,
+      'value': searchQuery,
     }),
     [handleSearchChange, loading, placeholder, searchQuery],
   )
@@ -182,21 +226,9 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
 
   // Tooltip content for the open button
   const tooltipContent: TooltipProps['content'] = useMemo(() => {
-    if (!hasNewDocumentOptions) {
-      return (
-        <Text size={1} as="div" trim={true}>
-          {t('new-document.no-document-types-label')}
-        </Text>
-      )
-    }
+    if (!hasNewDocumentOptions) return t('new-document.no-document-types-label')
 
-    if (canCreateDocument) {
-      return (
-        <Text size={1} as="div" trim={true}>
-          {t('new-document.create-new-document-label')}
-        </Text>
-      )
-    }
+    if (canCreateDocument) return t('new-document.create-new-document-label')
 
     return (
       <InsufficientPermissionsMessage currentUser={currentUser} context="create-any-document" />
@@ -208,9 +240,8 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
     () => ({
       content: tooltipContent,
       disabled: loading || open,
-      scheme: scheme,
     }),
-    [loading, open, scheme, tooltipContent],
+    [loading, open, tooltipContent],
   )
 
   // Dialog
@@ -218,13 +249,13 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
     return (
       <>
         <Tooltip {...sharedTooltipProps}>
-          <div>
+          <HStack>
             <Button {...sharedOpenButtonProps} />
-          </div>
+          </HStack>
         </Tooltip>
 
         {open && (
-          <StyledDialog
+          <Dialog
             header={title}
             id="create-new-document-dialog"
             onClickOutside={handleClose}
@@ -233,21 +264,18 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
             scheme={scheme}
             width={1}
           >
-            <RootFlex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-              <DialogHeaderCard padding={2} borderBottom>
-                <TextInput
-                  data-testid="new-document-button-search-input"
-                  {...sharedTextInputProps}
-                />
-              </DialogHeaderCard>
+            <VStack xstyle={styles.root}>
+              <StudioCard borderBottom padding={2} xstyle={styles.headerCard}>
+                <TextInput {...sharedTextInputProps} />
+              </StudioCard>
 
-              <Flex flexDirection="column" overflow="hidden">
+              <VStack xstyle={[layoutStyles.shrinkable, styles.dialogList]}>
                 <Suspense fallback={null}>
                   <NewDocumentList {...sharedListProps} />
                 </Suspense>
-              </Flex>
-            </RootFlex>
-          </StyledDialog>
+              </VStack>
+            </VStack>
+          </Dialog>
         )}
       </>
     )
@@ -255,7 +283,7 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
 
   // Popover
   return (
-    <StyledPopover
+    <Popover
       constrainSize
       onKeyDown={handlePopoverKeyDown}
       open={open}
@@ -265,49 +293,38 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
       ref={popoverRef}
       scheme={scheme}
       content={
-        <RootFlex
-          flexDirection="column"
-          flexBasis="0%"
-          flexGrow={1}
-          forwardedAs={ReactFocusLock}
-          height="100%"
-          returnFocus
-        >
-          <PopoverHeaderCard sizing="border">
-            <VStack>
-              <Card borderBottom padding={1}>
-                <TextInput {...sharedTextInputProps} fontSize={1} radius={1} />
-              </Card>
+        <ReactFocusLock className={stylex.props(styles.root).className} returnFocus>
+          <StudioCard xstyle={styles.headerCard}>
+            <VStack xstyle={layoutStyles.shrinkable}>
+              <StudioCard borderBottom padding={1}>
+                <TextInput {...sharedTextInputProps} size="sm" />
+              </StudioCard>
             </VStack>
-          </PopoverHeaderCard>
+          </StudioCard>
 
-          <PopoverListFlex
-            $itemHeight={INLINE_PREVIEW_HEIGHT}
-            $maxDisplayedItems={MAX_DISPLAYED_ITEMS}
-            flexDirection="column"
-            overflow="hidden"
-          >
+          <VStack style={POPOVER_LIST_STYLE} xstyle={[layoutStyles.shrinkable, styles.popoverList]}>
             {open && (
               <Suspense fallback={null}>
                 <NewDocumentList {...sharedListProps} />
               </Suspense>
             )}
-          </PopoverListFlex>
-        </RootFlex>
+          </VStack>
+        </ReactFocusLock>
       }
+      {...stylex.props(styles.popover)}
     >
-      <div>
+      <HStack>
         <Tooltip {...sharedTooltipProps}>
-          <div>
+          <HStack>
             <Button
               {...sharedOpenButtonProps}
               aria-expanded={open}
               aria-haspopup="true"
               onKeyDown={handleOpenButtonKeyDown}
             />
-          </div>
+          </HStack>
         </Tooltip>
-      </div>
-    </StyledPopover>
+      </HStack>
+    </Popover>
   )
 }

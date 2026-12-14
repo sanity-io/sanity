@@ -1471,7 +1471,7 @@ describe('sanity', () => {
     expectTypeOf<AvailabilityResponse>().toBeObject()
   })
   test('AvatarSkeleton', () => {
-    expectTypeOf<typeof AvatarSkeleton>().not.toBeNever()
+    expectTypeOf<typeof AvatarSkeleton>().toBeFunction()
   })
   test('BaseActionDescription', () => {
     expectTypeOf<BaseActionDescription>().toBeObject()
@@ -1507,7 +1507,7 @@ describe('sanity', () => {
     expectTypeOf<BaseSchemaTypeOptions>().toBeObject()
   })
   test('BetaBadgeProps', () => {
-    expectTypeOf<BetaBadgeProps>().not.toBeNever()
+    expectTypeOf<BetaBadgeProps>().toBeObject()
   })
   test('BetaFeatures', () => {
     expectTypeOf<BetaFeatures>().toBeObject()

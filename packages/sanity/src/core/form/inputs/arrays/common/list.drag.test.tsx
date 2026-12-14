@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
@@ -48,8 +47,7 @@ function SortableRows(props: {
   const [handleGeneration, setHandleGeneration] = useState(0)
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <>
       <button type="button" onClick={() => setHandleGeneration((current) => current + 1)}>
         remount handles
       </button>
@@ -62,7 +60,7 @@ function SortableRows(props: {
           </Item>
         ))}
       </List>
-    </ThemeProvider>
+    </>
   )
 }
 

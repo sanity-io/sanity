@@ -5,10 +5,10 @@
  * numbers and the collapsed lines' bar match the editors.
  */
 .codeDiff {
-  --diffs-addition-color-override: var(--card-badge-positive-dot-color);
-  --diffs-deletion-color-override: var(--card-badge-critical-dot-color);
-  --diffs-fg-number-addition-override: var(--card-badge-positive-fg-color);
-  --diffs-fg-number-deletion-override: var(--card-badge-critical-fg-color);
+  --diffs-addition-color-override: var(--sanity-color-badge-positive-dot);
+  --diffs-deletion-color-override: var(--sanity-color-badge-critical-dot);
+  --diffs-fg-number-addition-override: var(--sanity-color-badge-positive-fg);
+  --diffs-fg-number-deletion-override: var(--sanity-color-badge-critical-fg);
   --diffs-fg-number-override: color-mix(in srgb, var(--card-muted-fg-color) 70%, transparent);
   --diffs-gap-style: 1px solid var(--card-border-color);
   --diffs-bg-separator-override: var(--card-code-bg-color);

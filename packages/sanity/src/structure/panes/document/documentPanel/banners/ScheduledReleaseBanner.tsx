@@ -1,7 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
 import {LockIcon} from '@sanity/icons/Lock'
 import {type ReleaseDocument, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, type TextProps} from 'ui5'
 
 import {useFormatRelativeLocalePublishDate} from '../../../../../core/releases/hooks/useFormatRelativeLocalePublishDate'
 import {LATEST} from '../../../../../core/releases/util/const'
@@ -35,7 +35,7 @@ export function ScheduledReleaseBanner({
       icon={LockIcon}
       data-testid="scheduled-release-banner"
       content={
-        <Text size={1} as="div" trim={true} tone={tone as TextProps['tone']}>
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
           <Translate
             t={tCore}
             i18nKey="release.banner.scheduled-for-publishing-on"

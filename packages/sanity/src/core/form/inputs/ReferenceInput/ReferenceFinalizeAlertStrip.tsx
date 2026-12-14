@@ -1,10 +1,12 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReferenceSchemaType} from '@sanity/types'
-import {Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {AlertStrip} from '../../components/AlertStrip'
+import {mutedStyles} from '../arrays/common/typography'
 
 /**
  * Alert strip that shows an explanation and action prompting the user to finalize a reference,
@@ -32,7 +34,7 @@ export function ReferenceFinalizeAlertStrip({
       data-testid="alert-reference-published"
     >
       <VStack gap={3}>
-        <Text as="p" muted size={1} trim={true} tone="positive">
+        <Text as="p" type="supporting" hasCapsize xstyle={mutedStyles.text}>
           <Translate
             t={t}
             i18nKey={

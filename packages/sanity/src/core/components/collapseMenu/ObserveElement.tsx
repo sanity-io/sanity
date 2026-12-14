@@ -1,5 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import type * as stylex from '@stylexjs/stylex'
 import {useLayoutEffect, useRef} from 'react'
-import {Flex} from 'ui5'
 
 import {measureIntersection, reachesThreshold} from './measureIntersection'
 
@@ -13,9 +14,10 @@ export type ObservedIntersection = Pick<IntersectionObserverEntry, 'isIntersecti
 interface ObserveElementProps {
   children: React.JSX.Element
   className?: string
+  xstyle?: stylex.StyleXStyles
   options?: IntersectionObserverInit
   /**
-   * Called with the current intersection of the wrapping `Flex` with `options.root`: once from
+   * Called with the current intersection of the wrapping row with `options.root`: once from
    * the layout effect that mounts the observer, measured synchronously so the first paint can
    * account for it, and then whenever the observer reports a change.
    */
@@ -24,12 +26,12 @@ interface ObserveElementProps {
 
 export function ObserveElement(props: ObserveElementProps) {
   const {onIntersectionChange, children, options, ...rest} = props
-  const ref = useRef<HTMLSpanElement>(null)
+  const ref = useRef<HTMLElement>(null)
 
   // A layout effect, so the observer exists before the browser paints: a passive effect would
   // run after the paint, and the state it feeds would miss another frame.
   useLayoutEffect(() => {
-    const target = ref.current?.closest('[data-ui="Flex"]')
+    const target = ref.current
     if (!target) return undefined
 
     // The observer's entries go through the same threshold test as the measurement below, so the
@@ -57,9 +59,8 @@ export function ObserveElement(props: ObserveElementProps) {
   }, [onIntersectionChange, options])
 
   return (
-    <Flex {...rest}>
+    <HStack {...rest} ref={ref}>
       {children}
-      <span hidden ref={ref} />
-    </Flex>
+    </HStack>
   )
 }

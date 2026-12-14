@@ -1,5 +1,5 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {type ReactNode} from 'react'
-import {Flex} from 'ui5'
 
 import {cx} from '../util/cx'
 import * as styles from './redesign.module.css'
@@ -10,15 +10,15 @@ import * as styles from './redesign.module.css'
  */
 export function ActionRail({children, testId}: {children: ReactNode; testId: string}) {
   return (
-    <Flex
-      alignItems="center"
+    <HStack
+      align="center"
       className={cx(styles.actionRail, styles.bottomBar)}
       data-testid={testId}
       gap={2}
-      justifyContent="flex-end"
-      paddingX={2}
+      justify="end"
+      paddingInline={2}
     >
       {children}
-    </Flex>
+    </HStack>
   )
 }

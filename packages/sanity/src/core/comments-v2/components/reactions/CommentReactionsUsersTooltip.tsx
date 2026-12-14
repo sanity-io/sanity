@@ -1,7 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
-import {clsx} from 'clsx'
-import {type ComponentPropsWithRef} from 'react'
-import {type TextProps, Text, Box, Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type CSSProperties, type ReactNode} from 'react'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useListFormat} from '../../../hooks/useListFormat'
@@ -11,18 +14,55 @@ import {useUser} from '../../../store/user/hooks'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentReactionShortNames} from '../../types'
-import {contentStack, inlineText, textBox, textGroup} from './CommentReactionsUsersTooltip.css'
-import {EmojiText} from './EmojiText.styled'
+import {EmojiText} from './EmojiText'
 
-const TEXT_SIZE: TextProps['size'] = 1
+const styles = stylex.create({
+  content: {
+    maxWidth: '180px',
+    padding: primitives['--sanity-space-1'],
+  },
+  emoji: {
+    paddingBottom: primitives['--sanity-space-2'],
+    paddingTop: primitives['--sanity-space-1'],
+  },
+  emojiText: {
+    fontSize: primitives['--sanity-font-text-4-font-size'],
+    lineHeight: primitives['--sanity-font-text-4-line-height'],
+  },
+  textGroup: {
+    display: 'inline-block',
+  },
+  inlineText: {
+    display: 'inline-block',
+  },
+  inlineTextMuted: {
+    color: 'var(--card-muted-fg-color)',
+    display: 'inline-block',
+  },
+  textBox: {
+    lineHeight: 1,
+    textAlign: 'center',
+  },
+})
 
-type InlineTextProps = TextProps<'div'> & Omit<ComponentPropsWithRef<'div'>, keyof TextProps<'div'>>
+const BREAK_SPACES: CSSProperties = {whiteSpace: 'break-spaces'}
 
-function InlineText(props: InlineTextProps) {
-  const {className, ...rest} = props
+function InlineText(props: {children: ReactNode; muted?: boolean; weight?: 'medium'}) {
+  const {children, muted, weight} = props
 
   return (
-    <Text {...rest} size={TEXT_SIZE} className={clsx(inlineText, className)} as="div" trim={true} />
+    <Text
+      as="div"
+      color="inherit"
+      hasCapsize
+      // StyleX's types do not have `break-spaces`
+      style={BREAK_SPACES}
+      type="supporting"
+      weight={weight}
+      xstyle={muted ? styles.inlineTextMuted : styles.inlineText}
+    >
+      {children}
+    </Text>
   )
 }
 
@@ -106,7 +146,7 @@ function FormattedUserList({
 
       elements.push(
         // Key (value) is user ID, thus unique
-        <div className={textGroup} key={item.value}>
+        <div key={item.value} {...stylex.props(styles.textGroup)}>
           <InlineText weight="medium">
             <UserDisplayName currentUserId={currentUserId} isFirst={i === 0} userId={item.value} />
           </InlineText>
@@ -162,24 +202,22 @@ function CommentReactionsUsersTooltipContent(
   const {t} = useTranslation(commentsLocaleNamespace)
 
   return (
-    <Flex className={contentStack} padding={1} flexDirection="column">
-      <Flex justifyContent="center" paddingBottom={2} paddingTop={1}>
-        <EmojiText size={4}>{COMMENT_REACTION_EMOJIS[reactionName]}</EmojiText>
-      </Flex>
+    <VStack xstyle={styles.content}>
+      <HStack justify="center" xstyle={styles.emoji}>
+        <EmojiText type="inherit" xstyle={styles.emojiText}>
+          {COMMENT_REACTION_EMOJIS[reactionName]}
+        </EmojiText>
+      </HStack>
 
-      <Box className={textBox}>
+      <div {...stylex.props(styles.textBox)}>
         <Translate
           t={t}
           i18nKey="reactions.users-reacted-with-reaction"
           values={{reactionName}}
           components={{UserList, ReactionName, Text: ReactionText}}
-          componentProps={{
-            currentUserId: currentUser.sanityUserId,
-            reactionName,
-            userIds,
-          }}
+          componentProps={{currentUserId: currentUser.sanityUserId, reactionName, userIds}}
         />
-      </Box>
-    </Flex>
+      </div>
+    </VStack>
   )
 }

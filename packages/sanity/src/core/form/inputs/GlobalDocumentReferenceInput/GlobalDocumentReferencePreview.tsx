@@ -1,12 +1,16 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {isImageSource} from '@sanity/asset-utils'
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {createImageUrlBuilder} from '@sanity/image-url'
 import {type GlobalDocumentReferenceType, type PreviewValue} from '@sanity/types'
-import {Badge, Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {isValidElement as reactIsValidElement, useMemo} from 'react'
-import {Text, Flex, Box, type TextProps, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {DefaultPreview} from '../../../components/previews/general/DefaultPreview'
@@ -14,8 +18,40 @@ import {type PreviewMediaDimensions} from '../../../components/previews/types'
 import {type FIXME} from '../../../FIXME'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type DocumentAvailability} from '../../../preview/types'
-import {StyledPreviewFlex} from './GlobalDocumentReferencePreview.styled'
+import {iconSizeStyles, mutedStyles} from '../arrays/common/typography'
 import {resolveProjectDataset} from './utils/resolveProjectDataset'
+
+const styles = stylex.create({
+  // this is a hack to avoid layout jumps while previews are loading
+  // or the message is not tall enough to fill the card
+  // there's probably better ways of solving this
+  previewFlex: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minHeight: '36px',
+    minWidth: 0,
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  unavailable: {
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+  labels: {
+    paddingInlineStart: primitives['--sanity-space-3'],
+  },
+  labelsEnd: {
+    paddingInlineEnd: primitives['--sanity-space-1'],
+  },
+  icon: {
+    margin: '-0.4375rem',
+  },
+  smallIcon: {
+    margin: '-0.375rem',
+  },
+})
 
 /**
  * Used to preview a referenced type
@@ -33,7 +69,6 @@ export function GlobalDocumentReferencePreview(props: {
   resourceId: string
   refType?: GlobalDocumentReferenceType
   showTypeLabel: boolean
-  tone?: TextProps['tone']
 }): React.JSX.Element {
   const {
     refType,
@@ -45,7 +80,6 @@ export function GlobalDocumentReferencePreview(props: {
     id,
     resourceType,
     resourceId,
-    tone,
   } = props
   const notFound = availability?.reason === 'NOT_FOUND'
   const insufficientPermissions = availability?.reason === 'PERMISSION_DENIED'
@@ -87,39 +121,33 @@ export function GlobalDocumentReferencePreview(props: {
   }, [previewMedia, resourceType, resourceId, refType?.icon, t])
 
   return (
-    <StyledPreviewFlex
-      alignItems="center"
-      justifyContent="center"
-      flexBasis="0%"
-      flexGrow={1}
-      data-testid="preview"
-    >
+    <HStack align="center" justify="center" xstyle={styles.previewFlex} data-testid="preview">
       {availability?.available ? (
-        <Box flexBasis="0%" flexGrow={1}>
+        <div {...stylex.props(styles.grow)}>
           <DefaultPreview
             title={preview.published?.title}
             subtitle={preview.published?.subtitle}
             media={media || false}
           />
-        </Box>
+        </div>
       ) : (
-        <Box flexBasis="0%" flexGrow={1}>
-          <Flex alignItems="center">
-            <Box flexBasis="0%" flexGrow={1} paddingY={2}>
-              <Text muted as="div" trim={true} tone={tone}>
+        <div {...stylex.props(styles.grow)}>
+          <HStack align="center">
+            <div {...stylex.props(styles.grow, styles.unavailable)}>
+              <Text display="block" hasCapsize xstyle={mutedStyles.text}>
                 {t('inputs.reference.error.document-unavailable-title')}
               </Text>
-            </Box>
-          </Flex>
-        </Box>
+            </div>
+          </HStack>
+        </div>
       )}
 
-      <Box paddingLeft={3}>
-        <Inline gap={4}>
-          {refType && showTypeLabel && <Badge>{refType.title || refType.type}</Badge>}
+      <div {...stylex.props(styles.labels)}>
+        <HStack align="center" gap={5}>
+          {refType && showTypeLabel && <Badge label={refType.title || refType.type} />}
 
           {(insufficientPermissions || notFound) && (
-            <Box>
+            <div>
               <Tooltip
                 portal
                 content={t(
@@ -131,15 +159,15 @@ export function GlobalDocumentReferencePreview(props: {
               >
                 <Icon
                   icon={insufficientPermissions ? AccessDeniedIcon : HelpCircleIcon}
-                  muted
-                  style={{margin: '-0.4375rem'}}
+                  size="md"
+                  xstyle={[iconSizeStyles.size2, mutedStyles.text, styles.icon]}
                 />
               </Tooltip>
-            </Box>
+            </div>
           )}
 
           {!(notFound || insufficientPermissions) && showStudioUrlIcon && (
-            <Box>
+            <div>
               <Tooltip
                 portal
                 content={t(
@@ -149,16 +177,19 @@ export function GlobalDocumentReferencePreview(props: {
                 )}
               >
                 <Icon
-                  size={1}
                   icon={LaunchIcon}
-                  muted={!hasStudioUrl}
-                  style={{margin: '-0.375rem'}}
+                  size="md"
+                  xstyle={[
+                    iconSizeStyles.size1,
+                    !hasStudioUrl && mutedStyles.text,
+                    styles.smallIcon,
+                  ]}
                 />
               </Tooltip>
-            </Box>
+            </div>
           )}
-        </Inline>
-      </Box>
-    </StyledPreviewFlex>
+        </HStack>
+      </div>
+    </HStack>
   )
 }

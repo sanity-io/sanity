@@ -1,3 +1,8 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {BoltIcon} from '@sanity/icons/Bolt'
 import {CogIcon} from '@sanity/icons/Cog'
 import {DoubleChevronLeftIcon} from '@sanity/icons/DoubleChevronLeft'
@@ -6,13 +11,12 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TransferIcon} from '@sanity/icons/Transfer'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button} from '@sanity/ui'
 import {type ComponentType, type MouseEvent, useCallback, useRef, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
 import {useOnValueChange} from '../../hooks/useOnValueChange'
 import {type VisionDrawer} from '../../store/types'
 import {
@@ -49,23 +53,25 @@ function SidebarItem({
   compact,
   onClick,
 }: SidebarItemProps) {
-  const size = compact ? ({fontSize: 1, padding: 2} as const) : undefined
+  const common = {
+    'aria-pressed': selected ?? false,
+    'className': sidebarStyles.pressable,
+    'data-selected': selected ? '' : undefined,
+    'data-testid': testId,
+    onClick,
+  }
 
   if (expanded) {
     return (
       <div className={cx(styles.sidebarItem, sidebarStyles.railItemExpanded)}>
         <Button
-          aria-label={label}
-          className={sidebarStyles.pressable}
-          data-testid={testId}
-          {...size}
-          icon={icon}
-          justify="flex-start"
-          mode="bleed"
-          onClick={onClick}
-          selected={selected}
-          text={label}
-          width="fill"
+          {...common}
+          icon={<Icon icon={icon} />}
+          label={label}
+          size="sm"
+          variant="ghost"
+          width="100%"
+          xstyle={layoutStyles.justifyStart}
         />
       </div>
     )
@@ -74,16 +80,13 @@ function SidebarItem({
   return (
     <div className={styles.sidebarItem}>
       <VisionTooltip content={label} placement="right">
-        <Button
-          aria-label={label}
-          className={sidebarStyles.pressable}
-          data-testid={testId}
-          {...size}
-          icon={icon}
-          mode="bleed"
-          onClick={onClick}
-          selected={selected}
-          width={compact ? 'fill' : undefined}
+        <IconButton
+          {...common}
+          icon={<Icon icon={icon} />}
+          label={label}
+          size="sm"
+          variant="ghost"
+          width={compact ? '100%' : undefined}
         />
       </VisionTooltip>
     </div>
@@ -132,10 +135,11 @@ export function VisionSidebar({shownDrawer}: VisionSidebarProps) {
 
   const rail = (
     <ViewTransition default={SIDEBAR_PANE}>
-      <Flex
+      <VStack
+        xstyle={layoutStyles.borderRight}
         aria-label={t('vision.sidebar.label')}
         as="nav"
-        borderRight
+
         className={cx(
           styles.sidebarRail,
           sidebarStyles.rail,
@@ -143,14 +147,12 @@ export function VisionSidebar({shownDrawer}: VisionSidebarProps) {
           isMobile && expanded && styles.sidebarRailOverlay,
         )}
         data-testid="vision-sidebar"
-        flexDirection="column"
         gap={1}
         height="100%"
-        // Under a phone's full-width drawer the rail is covered and must not take focus
         inert={isMobile && drawer !== null}
-        justifyContent="space-between"
+        justify="between"
       >
-        <Flex flexDirection="column" gap={1} padding={2}>
+        <VStack gap={1} padding={2}>
           <SidebarItem
             expanded={expanded}
             icon={UsersIcon}
@@ -167,8 +169,8 @@ export function VisionSidebar({shownDrawer}: VisionSidebarProps) {
             selected={drawer === 'closed-tabs'}
             testId="vision-sidebar-closed-tabs"
           />
-          <Box borderTop marginTop={1} paddingTop={1}>
-            <Flex flexDirection="column" gap={1}>
+          <VStack paddingBlockStart={1} xstyle={[layoutStyles.borderTop, layoutStyles.marginTop1]}>
+            <VStack gap={1}>
               <SidebarItem
                 expanded={expanded}
                 icon={EditIcon}
@@ -185,11 +187,11 @@ export function VisionSidebar({shownDrawer}: VisionSidebarProps) {
                 selected={drawer === 'delta'}
                 testId="vision-sidebar-delta"
               />
-            </Flex>
-          </Box>
-        </Flex>
-        <Flex flexDirection="column">
-          <Flex flexDirection="column" gap={1} paddingBottom={1} paddingTop={2} paddingX={2}>
+            </VStack>
+          </VStack>
+        </VStack>
+        <VStack>
+          <VStack gap={1} paddingBlockEnd={1} paddingBlockStart={2} paddingInline={2}>
             <SidebarItem
               expanded={expanded}
               icon={BoltIcon}
@@ -208,14 +210,9 @@ export function VisionSidebar({shownDrawer}: VisionSidebarProps) {
               selected={drawer === 'settings'}
               testId="vision-sidebar-settings"
             />
-          </Flex>
+          </VStack>
           {/* A bottom bar, so its top rule continues the action bar's and the tab header's */}
-          <Flex
-            className={styles.bottomBar}
-            flexDirection="column"
-            justifyContent="center"
-            paddingX={2}
-          >
+          <VStack className={styles.bottomBar} justify="center" paddingInline={2}>
             <SidebarItem
               compact
               expanded={expanded}
@@ -227,16 +224,20 @@ export function VisionSidebar({shownDrawer}: VisionSidebarProps) {
               }}
               testId="vision-sidebar-toggle"
             />
-          </Flex>
-        </Flex>
-      </Flex>
+          </VStack>
+        </VStack>
+      </VStack>
     </ViewTransition>
   )
 
   return (
-    <Flex className={sidebarStyles.sidebar} flexShrink={0} height="100%" minHeight="0">
+    <HStack
+      className={sidebarStyles.sidebar}
+      height="100%"
+      xstyle={[layoutStyles.noShrink, layoutStyles.minHeight0]}
+    >
       {isMobile ? <div className={styles.sidebarSlot}>{rail}</div> : rail}
       {shownDrawer && <SidebarDrawer drawer={shownDrawer} overlay={isMobile} />}
-    </Flex>
+    </HStack>
   )
 }

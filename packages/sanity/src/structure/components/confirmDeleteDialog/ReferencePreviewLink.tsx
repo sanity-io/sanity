@@ -25,7 +25,7 @@ export function ReferencePreviewLink(props: ReferencePreviewLinkProps) {
 
   return (
     <PreviewCard
-      __unstable_focusRing
+      focusRing
       as={ReferenceChildLink}
       documentId={value?._id}
       documentType={type?.name}

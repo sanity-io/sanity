@@ -1,8 +1,8 @@
-import {Card} from '@sanity/ui'
 import {Suspense} from 'react'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {type TasksMode} from '../../../context/enabled/types'
 import {type TasksNavigationContextValue} from '../../../context/navigation/types'
 import {tasksUsEnglishLocaleBundle} from '../../../i18n'
@@ -40,11 +40,11 @@ export function TasksSidebarStory() {
     <TestWrapper i18nBundles={[tasksUsEnglishLocaleBundle]} schemaTypes={[]}>
       <TasksModePromiseContext value={unavailable}>
         <TasksNavigationContext value={openList}>
-          <Card border display="flex" style={{width: 360, height: 480}}>
+          <StudioCard border style={{display: 'flex', width: 360, height: 480}}>
             <Suspense fallback={null}>
               <TasksStudioSidebar />
             </Suspense>
-          </Card>
+          </StudioCard>
         </TasksNavigationContext>
       </TasksModePromiseContext>
     </TestWrapper>

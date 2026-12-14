@@ -14,8 +14,14 @@ import {UserAvatar} from '../UserAvatar'
 vi.mock('../../../store/datastores', () => ({useUserStore: vi.fn()}))
 vi.mock('../../../store/user/hooks', () => ({useCurrentUser: vi.fn()}))
 
-const SKELETON = '[data-ui="Skeleton"]'
-const AVATAR = '[data-ui="Avatar"]'
+const SKELETON = '[data-testid="avatar-skeleton"]'
+const AVATAR = '.astryx-avatar'
+
+/** Astryx draws the initials with CSS, so the avatar shows them in its fallback, not as text. */
+function expectInitialsFallback(avatar: HTMLElement) {
+  expect(avatar.querySelector('.astryx-avatar-fallback')).toBeInTheDocument()
+  expect(avatar.querySelector('img')).not.toBeInTheDocument()
+}
 
 const ada: User = {id: 'pAda', displayName: 'Ada Lovelace'}
 const grace: User = {id: 'pGrace', displayName: 'Grace Hopper'}
@@ -103,7 +109,7 @@ describe('UserAvatar', () => {
       resolveUser(ada)
     })
 
-    expect(screen.getByLabelText('Ada Lovelace')).toHaveTextContent('AL')
+    expectInitialsFallback(screen.getByLabelText('Ada Lovelace'))
     expect(container.querySelector(SKELETON)).not.toBeInTheDocument()
   })
 
@@ -132,7 +138,7 @@ describe('UserAvatar', () => {
     // The failed avatar stays mounted, so its settled promise is still held while the next mounts
     const {container: next} = await renderAvatar(<UserAvatar user={ada.id} />)
 
-    expect(within(next).getByLabelText('Ada Lovelace')).toHaveTextContent('AL')
+    expectInitialsFallback(within(next).getByLabelText('Ada Lovelace'))
     expect(failed.querySelector(SKELETON)).toBeInTheDocument()
     expect(getUser).toHaveBeenCalledTimes(2)
   })
@@ -208,7 +214,7 @@ describe('UserAvatar', () => {
     )
 
     fireEvent.error(container.querySelector('img')!)
-    expect(screen.getByLabelText('Ada Lovelace')).toHaveTextContent('AL')
+    expectInitialsFallback(screen.getByLabelText('Ada Lovelace'))
 
     rerender(<UserAvatar user={{...grace, imageUrl: 'https://images.test/grace.png'}} />)
 
@@ -226,7 +232,7 @@ describe('UserAvatar', () => {
       rerender(<UserAvatar user={grace.id} />)
     })
 
-    expect(screen.getByLabelText('Grace Hopper')).toHaveTextContent('GH')
+    expectInitialsFallback(screen.getByLabelText('Grace Hopper'))
     expect(screen.queryByLabelText('Ada Lovelace')).not.toBeInTheDocument()
   })
 
@@ -253,8 +259,8 @@ describe('UserAvatar', () => {
         </>,
       )
 
-      const [legacy, small, medium] = [...container.querySelectorAll(SKELETON)].map(
-        (skeleton) => getComputedStyle(skeleton).width,
+      const [legacy, small, medium] = [...container.querySelectorAll(SKELETON)].map((skeleton) =>
+        skeleton.getAttribute('data-size'),
       )
       expect(legacy).toBe(small)
       expect(legacy).not.toBe(medium)
@@ -263,7 +269,7 @@ describe('UserAvatar', () => {
         resolveUser(ada)
       })
 
-      expect(screen.getByLabelText('Ada Lovelace')).toHaveTextContent('AL')
+      expectInitialsFallback(screen.getByLabelText('Ada Lovelace'))
     })
 
     it('keeps showing a skeleton when the user cannot be found', async () => {
@@ -287,7 +293,7 @@ describe('UserAvatar', () => {
       // A plain render: nothing suspends, so no act() is needed for a skeleton to resolve
       const {container} = render(<UserAvatar user="me" />, {wrapper})
 
-      expect(screen.getByLabelText('Margaret Hamilton')).toHaveTextContent('MH')
+      expectInitialsFallback(screen.getByLabelText('Margaret Hamilton'))
       expect(container.querySelector(SKELETON)).not.toBeInTheDocument()
       expect(getUser).not.toHaveBeenCalled()
     })

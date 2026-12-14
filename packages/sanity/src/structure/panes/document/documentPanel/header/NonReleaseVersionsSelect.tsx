@@ -1,11 +1,14 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
-import {Container, useClickOutsideEvent} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
+import {useClickOutsideEvent} from '../../../../../core/astryx'
 import {Chip} from '../../../../../core/releases/components/Chip'
 import {VersionChip} from '../../../../../core/releases/components/documentHeader/VersionChip'
 import {type VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
@@ -13,6 +16,13 @@ import {type AgentVersionDisplay} from '../../../../../core/store/agent/useAgent
 import {getPublishedId, getVersionFromId} from '../../../../../core/util/draftUtils'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+
+const styles = stylex.create({
+  container: {
+    maxWidth: primitives['--sanity-container-1'],
+    width: '100%',
+  },
+})
 
 export function NonReleaseVersionsSelect(props: {
   nonReleaseVersions: VersionInfoDocumentStub[]
@@ -107,8 +117,6 @@ export function NonReleaseVersionsSelect(props: {
         >
           <Chip
             mode="bleed"
-            fontSize={1}
-            muted
             selected={nonReleaseDropdownOpen}
             iconRight={nonReleaseDropdownOpen ? ChevronUpIcon : ChevronDownIcon}
             ref={setPopoverReferenceElement}
@@ -128,8 +136,8 @@ export function NonReleaseVersionsSelect(props: {
         referenceElement={popoverReferenceElement}
         zOffset={10}
         content={
-          <Container width={1}>
-            <Flex padding={3} gap={2} flexWrap="wrap">
+          <VStack xstyle={styles.container}>
+            <HStack padding={3} gap={2} wrap="wrap">
               {otherNonReleaseVersions.map((nonReleaseVersion) => {
                 const scopeId = nonReleaseVersion._system.scopeId!
                 const selected = selectedPerspective === scopeId
@@ -157,8 +165,8 @@ export function NonReleaseVersionsSelect(props: {
                   />
                 )
               })}
-            </Flex>
-          </Container>
+            </HStack>
+          </VStack>
         }
       />
     </>

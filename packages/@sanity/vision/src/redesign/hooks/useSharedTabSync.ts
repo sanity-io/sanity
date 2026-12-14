@@ -1,4 +1,3 @@
-import {useToast} from '@sanity/ui/toast'
 import throttle from 'lodash-es/throttle.js'
 import {type RefObject, useEffect, useEffectEvent} from 'react'
 import {filter, take, timeout} from 'rxjs'
@@ -8,6 +7,7 @@ import {useTranslation} from 'sanity/i18n'
 
 import {type VisionCodeMirrorHandle} from '../../codemirror/VisionCodeMirror'
 import {visionLocaleNamespace} from '../../i18n'
+import {useVisionToast} from '../../ui/useVisionToast'
 import {parseQueryUrl} from '../../util/parseQueryUrl'
 import {useVisionActor, useVisionSelector} from '../store/VisionActorContext'
 import {selectDatasets} from '../store/visionMachine'
@@ -53,7 +53,7 @@ export function useSharedTabSync({
   buildUrl,
 }: SharedTabSyncOptions): void {
   const {t} = useTranslation(visionLocaleNamespace)
-  const toast = useToast()
+  const toast = useVisionToast()
   const actorRef = useVisionActor()
   const documentStore = useDocumentStore()
   const datasets = useVisionSelector(selectDatasets)

@@ -1,8 +1,10 @@
+import {DropdownMenuDivider} from '@astryxdesign/core/DropdownMenu'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {SortIcon} from '@sanity/icons/Sort'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box} from 'ui5'
 
 import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'
 import {Button} from '../../../ui-components/button/Button'
@@ -11,6 +13,16 @@ import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
 import {structureLocaleNamespace} from '../../i18n'
 import {type PaneMenuItem} from '../../types'
+
+const styles = stylex.create({
+  label: {
+    paddingInline: primitives['--sanity-space-2'],
+    paddingBottom: primitives['--sanity-space-1'],
+  },
+  menuWrapper: {
+    paddingBottom: primitives['--sanity-space-1'],
+  },
+})
 
 /**
  * Identifier for the (virtual) "relevance" ordering. Relevance isn't one of the
@@ -103,16 +115,22 @@ export const DocumentListPaneSearchOrdering = memo(function DocumentListPaneSear
   // plain, non-interactive label instead of an empty menu.
   if (orderings.length === 0) {
     return (
-      <Box paddingX={2} paddingBottom={1}>
-        <Text muted size={1} data-testid="document-list-search-ordering" as="div" trim={true}>
+      <div {...stylex.props(styles.label)}>
+        <Text
+          as="div"
+          color="secondary"
+          data-testid="document-list-search-ordering"
+          hasCapsize
+          type="supporting"
+        >
           {buttonText}
         </Text>
-      </Box>
+      </div>
     )
   }
 
   return (
-    <Box paddingBottom={1}>
+    <div {...stylex.props(styles.menuWrapper)}>
       <MenuButton
         button={
           <Button
@@ -132,7 +150,7 @@ export const DocumentListPaneSearchOrdering = memo(function DocumentListPaneSear
               pressed={value === RELEVANCE_ORDERING_ID}
               text={relevanceTitle}
             />
-            <MenuDivider />
+            <DropdownMenuDivider />
             {orderings.map((ordering) => {
               const id = getSearchOrderingId(ordering)
               return (
@@ -148,6 +166,6 @@ export const DocumentListPaneSearchOrdering = memo(function DocumentListPaneSear
         }
         popover={{placement: 'bottom-start', portal: true, radius: 2}}
       />
-    </Box>
+    </div>
   )
 })

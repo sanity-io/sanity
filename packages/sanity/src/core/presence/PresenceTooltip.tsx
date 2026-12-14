@@ -1,5 +1,7 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useMemo} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {UserAvatar} from '../components/userAvatar/UserAvatar'
@@ -23,15 +25,15 @@ export function PresenceTooltip(props: PresenceTooltipProps) {
     () => (
       <VStack>
         {items.map((item) => (
-          <Flex key={item.user.id} alignItems="center" gap={2}>
+          <HStack key={item.user.id} align="center" gap={2}>
             <div>
               <UserAvatar user={item.user} status="online" />
             </div>
 
-            <Text size={1} as="div" trim={true}>
+            <Text as="div" type="supporting" hasCapsize>
               {item.user.displayName}
             </Text>
-          </Flex>
+          </HStack>
         ))}
       </VStack>
     ),

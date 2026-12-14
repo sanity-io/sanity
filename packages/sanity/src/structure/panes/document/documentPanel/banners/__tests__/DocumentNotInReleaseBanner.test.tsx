@@ -5,6 +5,7 @@ import {beforeEach, describe, expect, it, type Mock, vi} from 'vitest'
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useVersionOperations} from '../../../../../../core/releases/hooks/useVersionOperations'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {isDisabled} from '../../../__tests__/isDisabled'
 import {DocumentNotInReleaseBanner} from '../DocumentNotInReleaseBanner'
 
 vi.mock('../../../../../../core/releases/hooks/useVersionOperations', () => ({
@@ -58,9 +59,8 @@ async function renderBanner({
 /** The banner's sentence, with the chip's text inline */
 async function sentence() {
   const text = await screen.findByText(
-    (_, element) =>
-      element?.getAttribute('data-ui') === 'Text' &&
-      Boolean(element.textContent?.startsWith("This document isn't in the")),
+    (content, element) =>
+      element?.tagName === 'DIV' && content.startsWith("This document isn't in the"),
   )
   return text.textContent?.replace(/\s+/g, ' ').trim()
 }
@@ -76,7 +76,7 @@ describe('DocumentNotInReleaseBanner', () => {
   it('keeps the earlier copy with Variants off', async () => {
     await renderBanner({currentRelease: release('asap'), variantsEnabled: false})
 
-    expect(await screen.findByRole('button', {name: 'Add to release'})).toBeEnabled()
+    expect(isDisabled(await screen.findByRole('button', {name: 'Add to release'}))).toBe(false)
     expect(screen.getByText(/Not in the/).textContent).toMatch(
       /Not in the\s*Spring launch\s*release\./,
     )
@@ -88,7 +88,7 @@ describe('DocumentNotInReleaseBanner', () => {
       await renderBanner({currentRelease: release(releaseType)})
 
       expect(await sentence()).toBe("This document isn't in the release Spring launch yet.")
-      expect(screen.getByRole('button', {name: 'Add to release'})).toBeEnabled()
+      expect(isDisabled(screen.getByRole('button', {name: 'Add to release'}))).toBe(false)
     },
   )
 

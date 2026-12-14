@@ -1,5 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {useWorkspace} from 'sanity'
-import {Flex} from 'ui5'
 
 import {AgentChangesBadge} from './badges/AgentChangesBadge'
 import {DraftBadge} from './badges/DraftBadge'
@@ -8,6 +9,12 @@ import {useNavigationBadges} from './badges/useNavigationBadges'
 import {DocumentReleasesMenu} from './releases/DocumentReleasesMenu'
 import {DocumentScheduledDraftsMenu} from './scheduledDrafts/DocumentScheduledDraftsMenu'
 import {DocumentVariantsMenu} from './variants/DocumentVariantsMenu'
+
+const styles = stylex.create({
+  root: {
+    flexShrink: 0,
+  },
+})
 
 /**
  * The navigation on the left of the document header, shown when variants or the document group
@@ -21,13 +28,13 @@ export function DocumentPanelNavigation() {
   const {agent, draft, navigate, published} = useNavigationBadges()
 
   return (
-    <Flex alignItems="center" flexShrink={0} gap={1}>
+    <HStack align="center" gap={1} xstyle={styles.root}>
       {beta?.variants?.enabled ? <DocumentVariantsMenu /> : null}
       <PublishedBadge navigate={navigate} state={published} />
       {draft ? <DraftBadge navigate={navigate} state={draft} /> : null}
       <DocumentReleasesMenu />
       <DocumentScheduledDraftsMenu />
       {agent ? <AgentChangesBadge agent={agent} navigate={navigate} /> : null}
-    </Flex>
+    </HStack>
   )
 }

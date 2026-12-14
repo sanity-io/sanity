@@ -1,7 +1,8 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Path, type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {type HTMLProps, memo, type ReactNode, use} from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
-import {Box, VStack} from 'ui5'
 
 import {type DocumentFieldActionNode} from '../../../config/document/fieldActions/types'
 import {type FormNodePresence} from '../../../presence/types'
@@ -11,10 +12,25 @@ import {pathToAnchorIdent} from '../../utils/pathToAnchorIdent'
 import {FormFieldGutter} from '../FormFieldGutter'
 import {FormNodeDivergenceDetail} from '../FormNodeDivergenceDetail'
 import {FormRow} from '../layout/FormRow'
+import {mergeStyleXProps} from '../mergeStyleXProps'
 import {FormFieldBaseHeader} from './FormFieldBaseHeader'
 import {FormFieldHeaderText} from './FormFieldHeaderText'
 
 const EMPTY_ARRAY: never[] = []
+
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-2'],
+  },
+  // A flex item with `min-width: auto` takes its content's minimum width, which a wide editor
+  // toolbar makes wider than the field
+  content: {
+    minHeight: 0,
+    minWidth: 0,
+  },
+})
 
 /** @internal */
 export interface FormFieldProps {
@@ -97,12 +113,12 @@ export const FormField = memo(function FormField(
           />
         }
       >
-        <VStack
+        <div
           {...restProps}
+          {...mergeStyleXProps(stylex.props(styles.root), restProps)}
           data-level={level}
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
-          gap={2}
         >
           {/*
         NOTE: It’s not ideal to hide validation, presence and description when there's no `title`.
@@ -133,8 +149,8 @@ export const FormField = memo(function FormField(
               }
             />
           )}
-          <Box>{children}</Box>
-        </VStack>
+          <div {...stylex.props(styles.content)}>{children}</div>
+        </div>
       </FormRow>
     </FormNodeDivergenceDetail>
   )

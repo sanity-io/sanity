@@ -39,7 +39,7 @@ export function WorkspaceMenuItem({workspace, isSelected, scrollbarWidth}: Works
   }
 
   return (
-    <MenuItem
+    <MenuItem<'a'>
       as="a"
       href={workspace.basePath}
       onClick={handleClick}

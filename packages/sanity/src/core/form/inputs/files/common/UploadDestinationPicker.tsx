@@ -1,13 +1,17 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type AssetSource} from '@sanity/types'
-import {useGlobalKeyDown} from '@sanity/ui'
 import {useCallback} from 'react'
 import {isValidElementType} from 'react-is'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {useGlobalKeyDown} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {getAssetSourceDisplayName, getAssetSourcesWithUpload} from './assetSourceUtils'
+
+const ICON_STYLE = {fontSize: '2rem'}
 
 interface UploadDestinationPickerProps {
   assetSources: AssetSource[]
@@ -52,14 +56,14 @@ export function UploadDestinationPicker(props: UploadDestinationPickerProps) {
       onClose={onClose}
       id="upload-destination-picker"
       header={
-        <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+        <Text as="div" hasTruncateTooltip={false} maxLines={1} type="label">
           {text}
         </Text>
       }
       width={1}
       bodyHeight="stretch"
     >
-      <Box padding={2}>
+      <VStack padding={2}>
         <VStack gap={2}>
           {assetSourcesWithUpload.map((assetSource) => {
             const Icon = assetSource.icon
@@ -74,19 +78,19 @@ export function UploadDestinationPicker(props: UploadDestinationPickerProps) {
                 tone="default"
                 tooltipProps={null}
               >
-                <Flex alignItems="center">
-                  {isValidElementType(Icon) && <Icon style={{fontSize: '2rem'}} />}
-                  <Box>
-                    <Text as="div" trim={true}>
+                <HStack align="center">
+                  {isValidElementType(Icon) && <Icon style={ICON_STYLE} />}
+                  <div>
+                    <Text as="div" color="inherit" hasCapsize type="body">
                       {getAssetSourceDisplayName(assetSource, t)}
                     </Text>
-                  </Box>
-                </Flex>
+                  </div>
+                </HStack>
               </Button>
             )
           })}
         </VStack>
-      </Box>
+      </VStack>
     </Dialog>
   )
 }

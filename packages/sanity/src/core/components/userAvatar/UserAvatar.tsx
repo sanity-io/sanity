@@ -1,17 +1,20 @@
+import {Avatar, AvatarStatusDot} from '@astryxdesign/core/Avatar'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {type User} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {
-  Avatar,
-  type AvatarPosition,
-  type AvatarProps,
-  type AvatarSize,
-  type AvatarStatus,
-  Skeleton,
-} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
-import {type RefAttributes, Suspense, use, useMemo} from 'react'
+  type ComponentProps,
+  type CSSProperties,
+  type HTMLProps,
+  type RefAttributes,
+  Suspense,
+  use,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {catchError, type Observable, of} from 'rxjs'
-import {css, styled} from 'styled-components'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useUserStore} from '../../store/datastores'
@@ -21,30 +24,122 @@ import {useUserColor} from '../../user-color/hooks'
 import {createObservableCache} from '../../util/createObservableCache'
 import {isRecord} from '../../util/isRecord'
 
-interface AvatarSkeletonProps {
+/**
+ * Where an avatar's arrow points.
+ *
+ * @hidden
+ * @beta
+ */
+export type AvatarPosition = 'top' | 'bottom' | 'inside'
+
+/**
+ * The size of an avatar: an index into the avatar sizes of the theme.
+ *
+ * @hidden
+ * @beta
+ */
+export type AvatarSize = 0 | 1 | 2 | 3
+
+/**
+ * The presence status of an avatar.
+ *
+ * @hidden
+ * @beta
+ */
+export type AvatarStatus = 'online' | 'editing' | 'inactive'
+
+/** Astryx takes avatar sizes in the pixel steps of its own scale, the nearest to the theme's. */
+const ASTRYX_SIZES = {0: 20, 1: 24, 2: 32, 3: 48} as const
+
+const styles = stylex.create({
+  // Block-level, as v4's avatar was: an inline one sits on the text baseline of the box around it,
+  // which grows that box by the descender and puts the avatar off its centre
+  root: {
+    display: 'flex',
+  },
+  inactive: {
+    opacity: 0.5,
+  },
+  withArrow: {
+    display: 'inline-flex',
+    position: 'relative',
+  },
+  // The arrow v4 drew beside an avatar whose user is above or below the visible area
+  arrow: {
+    left: '50%',
+    pointerEvents: 'none',
+    position: 'absolute',
+  },
+  arrowTop: {
+    bottom: '100%',
+    transform: 'translateX(-50%)',
+  },
+  arrowBottom: {
+    top: '100%',
+    transform: 'translateX(-50%) rotate(180deg)',
+  },
+})
+
+const ARROW_PATH =
+  'M6.67948 1.50115L11 7L0 7L4.32052 1.50115C4.92109 0.736796 6.07891 0.736795 6.67948 1.50115Z'
+
+const AVATAR_PX = {0: 19, 1: 25, 2: 33, 3: 49} as const
+
+/** The skeleton holds still: Astryx's own pulse has no off switch, and `animated` is v4's. */
+const skeletonStyles = stylex.create({
+  still: {animationName: 'none', opacity: 0.25},
+})
+
+/**
+ * @beta
+ */
+type AvatarSkeletonProps = {
   $size?: AvatarSize
-}
+  /** Whether the skeleton pulses (default `false`, as in `@sanity/ui` 4). */
+  animated?: boolean
+  /** Milliseconds to wait before the skeleton shows. */
+  delay?: number
+} & Omit<HTMLProps<HTMLDivElement>, 'height' | 'ref' | 'width' | 'size' | 'as' | 'children'> &
+  RefAttributes<HTMLDivElement> &
+  Record<`data-${string}`, string | number | boolean | undefined>
 
 /**
  * A loading skeleton element representing a user avatar
  * @beta
  */
-export const AvatarSkeleton = styled(Skeleton)<AvatarSkeletonProps>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const size = props.$size ?? 1
-  return css`
-    border-radius: 50%;
-    width: ${theme.avatar.sizes[size].size}px;
-    height: ${theme.avatar.sizes[size].size}px;
-  `
-})
+export function AvatarSkeleton(props: AvatarSkeletonProps) {
+  const {$size, animated = false, delay, className, ref, style, ...rest} = props
+  const index = $size ?? 1
+  const size = AVATAR_PX[index] ?? AVATAR_PX[1]
+  const [isDelayed, setIsDelayed] = useState(Boolean(delay))
+  useEffect(() => {
+    if (!delay) return undefined
+    const timer = setTimeout(() => setIsDelayed(false), delay)
+    return () => clearTimeout(timer)
+  }, [delay])
+
+  return (
+    <Skeleton
+      data-size={index}
+      data-testid="avatar-skeleton"
+      {...(rest as Omit<ComponentProps<typeof Skeleton>, 'ref'>)}
+      className={className}
+      height={size}
+      radius="rounded"
+      ref={ref}
+      style={isDelayed ? {...style, visibility: 'hidden'} : style}
+      width={size}
+      xstyle={animated ? undefined : skeletonStyles.still}
+    />
+  )
+}
 
 /**
  * @hidden
  * @beta
  */
 export interface UserAvatarProps {
-  __unstable_hideInnerStroke?: AvatarProps['__unstable_hideInnerStroke']
+  __unstable_hideInnerStroke?: boolean
   animateArrowFrom?: AvatarPosition
   /**
    * Leaves out the browser's own name tooltip. For an avatar whose name another label already
@@ -59,23 +154,10 @@ export interface UserAvatarProps {
   withTooltip?: boolean
 }
 
-const symbols = /[^\p{Alpha}\p{White_Space}]/gu
-const whitespace = /\p{White_Space}+/u
-
 const LEGACY_TO_UI_AVATAR_SIZES: {[key: string]: AvatarSize | undefined} = {
   small: 0,
   medium: 1,
   large: 2,
-}
-
-function nameToInitials(fullName: string) {
-  const namesArray = fullName.replace(symbols, '').split(whitespace)
-
-  if (namesArray.length === 1) {
-    return `${namesArray[0].charAt(0)}`.toUpperCase()
-  }
-
-  return `${namesArray[0].charAt(0)}${namesArray[namesArray.length - 1].charAt(0)}`
 }
 
 /**
@@ -118,27 +200,65 @@ function StaticUserAvatar(
     user: User
   } & RefAttributes<HTMLDivElement>,
 ) {
-  const {ref, user, animateArrowFrom, hideTitle, position, size, status, tone, ...restProps} = props
+  const {
+    ref,
+    user,
+    __unstable_hideInnerStroke: _hideInnerStroke,
+    animateArrowFrom: _animateArrowFrom,
+    hideTitle,
+    position,
+    size = 1,
+    status,
+    tone,
+    withTooltip: _withTooltip,
+    ...restProps
+  } = props
   const userColor = useUserColor(user.id)
+  // The colours of the user reach Astryx's avatar as the theme colours its fallback paints with
+  const colorStyle = {
+    '--color-neutral': userColor.background,
+    '--color-text-primary': userColor.text,
+  } as CSSProperties
 
-  return (
+  const avatar = (
     // React can suspend on the `<img>` that `Avatar` renders until the image has loaded
     <Suspense fallback={<AvatarSkeleton $size={size} animated />}>
       <Avatar
-        __unstable_hideInnerStroke
-        animateArrowFrom={animateArrowFrom}
-        arrowPosition={position}
-        color={userColor.name}
-        data-legacy-tone={tone}
-        initials={user?.displayName && nameToInitials(user.displayName)}
-        src={user?.imageUrl}
-        ref={ref}
-        size={size}
-        status={status}
-        title={hideTitle ? undefined : user?.displayName}
         {...restProps}
+        // Astryx's avatar has no `title` prop, but passes it on to its element
+        {...{title: hideTitle ? undefined : user.displayName}}
+        data-arrow-position={position}
+        data-legacy-tone={tone}
+        // Names the avatar as on v4, for the shared e2e specs
+        data-ui="Avatar"
+        name={user?.displayName}
+        ref={ref}
+        size={ASTRYX_SIZES[size] ?? ASTRYX_SIZES[1]}
+        src={user?.imageUrl}
+        status={status === 'editing' ? <AvatarStatusDot variant="success" /> : undefined}
+        style={colorStyle}
+        tooltip={false}
+        xstyle={[styles.root, status === 'inactive' && styles.inactive]}
       />
     </Suspense>
+  )
+
+  if (position !== 'top' && position !== 'bottom') return avatar
+
+  return (
+    <span {...stylex.props(styles.withArrow)}>
+      {avatar}
+      <svg
+        aria-hidden
+        fill="none"
+        height="7"
+        viewBox="0 0 11 7"
+        width="11"
+        {...stylex.props(styles.arrow, position === 'top' ? styles.arrowTop : styles.arrowBottom)}
+      >
+        <path d={ARROW_PATH} fill={userColor.background} />
+      </svg>
+    </span>
   )
 }
 

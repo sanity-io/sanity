@@ -1,10 +1,16 @@
-import {Inline} from '@sanity/ui'
-import {clsx} from 'clsx'
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 
-import {menuActionsWrapper} from './MenuActionsWrapper.css'
+const styles = stylex.create({
+  root: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+})
 
-export function MenuActionsWrapper(props: ComponentProps<typeof Inline>) {
-  const {className, ...rest} = props
-  return <Inline {...rest} className={clsx(menuActionsWrapper, className)} />
+/** The actions menu of a file or image input, in the top end corner of the preview. */
+export function MenuActionsWrapper(props: Omit<ComponentProps<typeof HStack>, 'xstyle'>) {
+  return <HStack {...props} xstyle={styles.root} />
 }

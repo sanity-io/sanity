@@ -1,8 +1,8 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
 import {useState} from 'react'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Surface} from '../../__tests__/storyLayout'
 import {Button} from '../../button/Button'
 import {ConfirmPopover, type ConfirmPopoverProps} from '../ConfirmPopover'
 
@@ -17,7 +17,7 @@ function ConfirmPopoverExample(props: {
   const [referenceElement, setReferenceElement] = useState<HTMLElement | null>(null)
 
   return (
-    <Card padding={5} style={{minHeight: 240, minWidth: 380}}>
+    <Surface padding={5} style={{minHeight: 240, minWidth: 380}}>
       <Button ref={setReferenceElement} text={props.buttonText} tone={props.buttonTone} />
       <ConfirmPopover
         message={props.message}
@@ -28,20 +28,19 @@ function ConfirmPopoverExample(props: {
         referenceElement={referenceElement}
         tone={props.tone}
       />
-    </Card>
+    </Surface>
   )
 }
 
 /**
- * Open confirm popovers in critical and caution tones. Footer buttons inherit
- * card/button tones, so a ui5 migration can change both layout (portal
- * placement, min width) and the confirm treatment without a type error.
+ * Open confirm popovers in critical and caution tones, so a change to the layout (top layer
+ * placement, min width) or to the confirm treatment shows in a snapshot.
  * `TestWrapper` supplies studio i18n for the cancel/confirm labels.
  */
 export function ConfirmPopoverStory() {
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
-      <Flex gap={6} padding={4} flexWrap="wrap">
+      <HStack gap={10} padding={5} wrap="wrap">
         <ConfirmPopoverExample
           buttonText="Delete"
           buttonTone="critical"
@@ -54,7 +53,7 @@ export function ConfirmPopoverStory() {
           message="Unpublish this document? It will no longer be available to the public."
           tone="caution"
         />
-      </Flex>
+      </HStack>
     </TestWrapper>
   )
 }

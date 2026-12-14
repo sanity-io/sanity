@@ -1,14 +1,26 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect} from 'react'
-import {Text, VStack, Flex, Icon} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {iconSizeStyles, mutedStyles} from '../../../inputs/arrays/common/typography'
 import {
   useEnsureMediaLibrary,
   type useEnsureMediaLibraryProps,
 } from '../hooks/useEnsureMediaLibrary'
 import {type MediaLibraryIds} from './MediaLibraryProvider'
+
+const styles = stylex.create({
+  icon: {
+    flexShrink: 0,
+    margin: '-0.375rem',
+  },
+})
 
 export function EnsureMediaLibrary(props: {
   mediaLibraryInfo: useEnsureMediaLibraryProps
@@ -26,43 +38,46 @@ export function EnsureMediaLibrary(props: {
 
   if (status === 'inactive') {
     return (
-      <Card padding={4} radius={4} tone="caution" data-testid="media-library-absent-warning">
-        <Flex gap={3}>
+      <StudioCard padding={4} radius={4} tone="caution" data-testid="media-library-absent-warning">
+        <HStack gap={3}>
           <Icon
-            size={1}
-            muted
+            color="inherit"
             icon={ErrorOutlineIcon}
-            tone="caution"
-            style={{margin: '-0.375rem', flexShrink: 0}}
+            size="md"
+            xstyle={[iconSizeStyles.size1, mutedStyles.text, styles.icon]}
           />
-          <Text size={1} weight="semibold" as="div" trim={true} tone="caution">
+          <Text as="div" color="inherit" hasCapsize type="label" weight="semibold">
             {t('asset-sources.media-library.error.no-media-library-provisioned')}
           </Text>
-        </Flex>
-      </Card>
+        </HStack>
+      </StudioCard>
     )
   }
 
   if (status === 'error' && error) {
     const errorCodeTestId = error.code
     return (
-      <Card padding={4} radius={4} tone="critical" data-testid="media-library-provision-error">
-        <Flex gap={3}>
+      <StudioCard
+        padding={4}
+        radius={4}
+        tone="critical"
+        data-testid="media-library-provision-error"
+      >
+        <HStack gap={3}>
           <Icon
-            size={1}
-            muted
+            color="inherit"
             icon={ErrorOutlineIcon}
-            tone="critical"
-            style={{margin: '-0.375rem', flexShrink: 0}}
+            size="md"
+            xstyle={[iconSizeStyles.size1, mutedStyles.text, styles.icon]}
           />
-          <VStack gap={4} data-testid={errorCodeTestId}>
-            <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
+          <VStack gap={5} data-testid={errorCodeTestId}>
+            <Text as="div" color="inherit" hasCapsize type="label" weight="semibold">
               {error.message ||
                 t('asset-sources.media-library.error.library-could-not-be-resolved')}
             </Text>
           </VStack>
-        </Flex>
-      </Card>
+        </HStack>
+      </StudioCard>
     )
   }
 

@@ -1,32 +1,43 @@
-import {rem} from '@sanity/ui'
-import {styled} from 'styled-components'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
-export const ChangeListWrapper = styled.div`
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-`
+const BORDER = 'inset 1px 0 0 var(--card-border-color)'
+const BORDER_ACTIVE = `inset 2px 0 0 ${semantic['--sanity-color-solid-critical-enabled-bg']}`
 
-export const GroupChangeContainer = styled.div`
-  --field-change-error: ${({theme}) => theme.sanity.color.solid.critical.enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  --diff-inspect-padding-xsmall: ${({theme}) => rem(theme.sanity.space[1]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  --diff-inspect-padding-small: ${({theme}) => rem(theme.sanity.space[2]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
+/** The list of changes of a field or group: a single, shrinkable column. */
+export const changeListStyles = stylex.create({
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+  },
+})
 
-  position: relative;
-  padding: var(--diff-inspect-padding-xsmall) var(--diff-inspect-padding-small);
-
-  &::before {
-    content: '';
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    border-left: 1px solid var(--card-border-color);
-  }
-
-  &[data-error]:hover::before,
-  &[data-revert-group-hover]:hover::before,
-  &[data-revert-all-groups-hover]::before {
-    border-left: 2px solid var(--field-change-error);
-  }
-`
+/**
+ * The rail beside a change: a line along its start edge, which turns critical while the revert
+ * button of the change is hovered, or on hover when the change has an error. An inset shadow draws
+ * it, so it takes no room from the padding.
+ */
+export const changeRailStyles = stylex.create({
+  group: {
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-2'],
+    position: 'relative',
+    boxShadow: BORDER,
+  },
+  field: {
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInlineStart: primitives['--sanity-space-2'],
+    paddingInlineEnd: 0,
+    position: 'relative',
+    boxShadow: BORDER,
+  },
+  active: {
+    boxShadow: BORDER_ACTIVE,
+  },
+  activeOnHover: {
+    boxShadow: {
+      'default': BORDER,
+      ':hover': BORDER_ACTIVE,
+    },
+  },
+})

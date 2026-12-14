@@ -1,7 +1,8 @@
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {type DefinedTelemetryLog} from '@sanity/telemetry'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useTheme_v2} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -12,16 +13,83 @@ import {
   useState,
 } from 'react'
 import {type IntentParameters, useIntentLink} from 'sanity/router'
-import {Box, Flex, IconButton, type PaddingProps} from 'ui5'
 
-import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
-import {detailLink, detailLinkContainer, detailLinkSpace} from './PerspectiveDetailLink.css'
+import {spacePx} from '../../../ui-components/_shared/space'
+import {Button} from '../../../ui-components/button/Button'
 
 /**
- * The arrow is the icon for opening content in another view; tertiary is the quiet level for a
- * secondary action in a row. `detailLinkSpace` reserves this button's width.
+ * The link shows on the active row only: the row whose menu item is selected (the selected
+ * perspective), under the pointer or with keyboard focus, or whose link is hovered (hovering the
+ * link ends the item's own hover, since the link lies outside it) or has keyboard focus. Devices
+ * without hover always show it: an invisible link would still take taps.
+ *
+ * Rows that hold a detail link carry `data-detail-link-row` and the default StyleX marker.
  */
-const LINK_BUTTON_PROPS = {density: 'regular', icon: ArrowTopRightIcon, level: 'tertiary'} as const
+const ACTIVE_ROW = ':has([data-ui="MenuItem"]:is([data-selected], :hover, :focus))'
+const SELECTED_ROW = ':has([data-ui="MenuItem"][data-selected])'
+
+const styles = stylex.create({
+  // Lays the link over the end of its row's menu item, which reserves that space with
+  // `renderWithDetailLinkSpace`. The caller's padding mirrors the menu item's own, so the link
+  // covers the reserved space. Only the link takes the pointer, so the container's padding still
+  // belongs to the menu item.
+  container: {
+    alignItems: 'center',
+    bottom: 0,
+    display: 'flex',
+    opacity: {
+      'default': 0,
+      [stylex.when.ancestor(ACTIVE_ROW)]: 1,
+      ':has(:hover)': 1,
+      ':has(:focus-visible)': 1,
+      '@media (hover: none)': 1,
+    },
+    pointerEvents: 'none',
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  padding: (padding: string, paddingRight: string | undefined) => ({
+    padding,
+    paddingRight: paddingRight ?? padding,
+  }),
+  // The link draws its own box from its text colour: a 1px border and a faint fill, so it reads as
+  // a separate button on the row rather than part of the row's own click target. Both mix
+  // `currentColor`, so the box follows the arrow onto every row state in light and dark mode. While
+  // the row's item is selected, the arrow takes the item's text colour: the link sits beside the
+  // item, not in it, so it does not inherit it.
+  link: {
+    backgroundColor: 'color-mix(in srgb, currentColor 8%, transparent)',
+    borderColor: 'color-mix(in srgb, currentColor 30%, transparent)',
+    borderStyle: 'solid',
+    borderWidth: 1,
+    color: {
+      default: null,
+      [stylex.when.ancestor(SELECTED_ROW)]:
+        semantic['--sanity-color-selectable-default-selected-fg'],
+    },
+    height: 25,
+    padding: 0,
+    pointerEvents: 'auto',
+    width: 25,
+  },
+  // Reserves the link's width only; the container places the link vertically. 25px is the link's
+  // box; `PerspectiveDetailLink.browser.test.tsx` checks the two stay equal.
+  space: {
+    flex: 'none',
+    height: 0,
+    width: 25,
+  },
+  itemContent: {
+    display: 'flex',
+    gap: 12,
+  },
+  itemText: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+})
 
 /**
  * Wires a perspective menu item to the detail link next to it.
@@ -39,7 +107,7 @@ const LINK_BUTTON_PROPS = {density: 'regular', icon: ArrowTopRightIcon, level: '
  */
 export function usePerspectiveDetailLink({selected}: {selected: boolean}) {
   const menuItemRef = useRef<HTMLButtonElement>(null)
-  const linkRef = useRef<HTMLAnchorElement>(null)
+  const linkRef = useRef<HTMLButtonElement>(null)
   const [linkHovered, setLinkHovered] = useState(false)
 
   const handleMenuItemKeyDown = useCallback((event: KeyboardEvent<HTMLButtonElement>) => {
@@ -48,7 +116,7 @@ export function usePerspectiveDetailLink({selected}: {selected: boolean}) {
     linkRef.current.focus()
   }, [])
 
-  const handleLinkKeyDown = useCallback((event: KeyboardEvent<HTMLAnchorElement>) => {
+  const handleLinkKeyDown = useCallback((event: KeyboardEvent<HTMLButtonElement>) => {
     if (event.key === 'ArrowLeft') {
       event.preventDefault()
       menuItemRef.current?.focus()
@@ -115,14 +183,17 @@ export function PerspectiveDetailLink(
     'intent': string
     'params': IntentParameters
     'tooltip': string
-    'onKeyDown': (event: KeyboardEvent<HTMLAnchorElement>) => void
+    'onKeyDown': (event: KeyboardEvent<HTMLButtonElement>) => void
     'onMouseEnter': () => void
     'onMouseLeave': () => void
     'onNavigate'?: () => void
     /** Positions the link's box within the row, as the padding does. */
     'style'?: CSSProperties
-  } & PaddingProps &
-    RefAttributes<HTMLAnchorElement>,
+    /** `@sanity/ui` 4 spacing index of the padding around the link. */
+    'padding'?: number
+    /** `@sanity/ui` 4 spacing index of the padding at the row's end. */
+    'paddingRight'?: number
+  } & RefAttributes<HTMLButtonElement>,
 ) {
   const {
     'aria-label': ariaLabel,
@@ -134,44 +205,46 @@ export function PerspectiveDetailLink(
     onMouseEnter,
     onMouseLeave,
     onNavigate,
+    padding = 0,
+    paddingRight,
     ref,
     style,
-    ...paddingProps
   } = props
   const {href, onClick} = useIntentLink({intent, params, onClick: onNavigate})
-  const {color} = useTheme_v2()
-  // The link sits beside the menu item, not in it, so it does not inherit the colour the item
-  // takes when the menu marks it selected (the active item, under the pointer or keyboard focus).
-  // The link's styles read the same theme value from this variable while the item is selected.
-  const linkStyle = {
-    '--detail-link-selected-fg': color.selectable.default.selected.fg,
-  } as CSSProperties
 
   return (
     // Centred on the row, like the menu item's own right icon
-    <Flex alignItems="center" className={detailLinkContainer} style={style} {...paddingProps}>
-      <Tooltip portal content={tooltip} placement="bottom">
-        <IconButton
-          {...LINK_BUTTON_PROPS}
-          aria-label={ariaLabel}
-          as="a"
-          className={detailLink}
-          data-testid={testId}
-          href={href}
-          onClick={onClick}
-          onKeyDown={onKeyDown}
-          onMouseEnter={onMouseEnter}
-          onMouseLeave={onMouseLeave}
-          ref={ref}
-          // The link sits in a `role="menu"`, whose children must be menu items; the menu's own
-          // arrow-key handling still skips it, since it is not one of the menu's registered items
-          role="menuitem"
-          style={linkStyle}
-          // Menu items leave the tab order to the menu; the right arrow key reaches the link
-          tabIndex={-1}
-        />
-      </Tooltip>
-    </Flex>
+    <div
+      {...stylex.props(
+        styles.container,
+        styles.padding(
+          spacePx(padding),
+          paddingRight === undefined ? undefined : spacePx(paddingRight),
+        ),
+      )}
+      style={style}
+    >
+      <Button
+        aria-label={ariaLabel}
+        as="a"
+        className={stylex.props(styles.link).className}
+        data-testid={testId}
+        href={href}
+        icon={ArrowTopRightIcon}
+        mode="ghost"
+        onClick={onClick}
+        onKeyDown={onKeyDown}
+        onMouseEnter={onMouseEnter}
+        onMouseLeave={onMouseLeave}
+        ref={ref}
+        // The link sits in a `role="menu"`, whose children must be menu items; the menu's own
+        // arrow-key handling still skips it, since it is not one of the menu's registered items
+        role="menuitem"
+        // Menu items leave the tab order to the menu; the right arrow key reaches the link
+        tabIndex={-1}
+        tooltipProps={{content: tooltip, placement: 'bottom', portal: true}}
+      />
+    </div>
   )
 }
 
@@ -186,11 +259,9 @@ export function PerspectiveDetailLink(
  */
 export function renderWithDetailLinkSpace(menuItemContent: ReactNode) {
   return (
-    <Flex gap={3}>
-      <Box flexBasis="0%" flexGrow={1} minWidth="0">
-        {menuItemContent}
-      </Box>
-      <Box className={detailLinkSpace} data-testid="perspective-detail-link-space" flexShrink={0} />
-    </Flex>
+    <div {...stylex.props(styles.itemContent)}>
+      <div {...stylex.props(styles.itemText)}>{menuItemContent}</div>
+      <div data-testid="perspective-detail-link-space" {...stylex.props(styles.space)} />
+    </div>
   )
 }

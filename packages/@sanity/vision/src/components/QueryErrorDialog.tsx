@@ -1,12 +1,13 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ClientPerspective, isHttpError} from '@sanity/client'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
 
 import {visionLocaleNamespace} from '../i18n'
 import {getUnsatisfiedApiVersionCapability} from '../util/apiVersionCapabilities'
 import {prefixApiVersion} from '../util/prefixApiVersion'
+import {ErrorCode} from './ErrorCode'
 import {QueryErrorDetails} from './QueryErrorDetails'
-import {ErrorCode} from './QueryErrorDialog.styled'
 
 interface QueryErrorDialogProps {
   error: Error
@@ -26,16 +27,21 @@ export function QueryErrorDialog(props: QueryErrorDialogProps) {
   })
 
   return (
-    <Flex gap={5} marginTop={2} flexDirection="column">
+    <VStack gap={8} paddingBlockStart={2}>
       {unsatisfiedCapability ? (
-        <Text data-testid="query-error-api-version-capability-hint" size={1} as="div" trim={true}>
+        <Text
+          as="div"
+          data-testid="query-error-api-version-capability-hint"
+          hasCapsize
+          type="supporting"
+        >
           {t(unsatisfiedCapability.explanationKey, {
             apiVersion: prefixApiVersion(unsatisfiedCapability.requiredApiVersion),
           })}
         </Text>
       ) : null}
-      <ErrorCode size={1}>{error.message}</ErrorCode>
+      <ErrorCode>{error.message}</ErrorCode>
       <QueryErrorDetails error={error} />
-    </Flex>
+    </VStack>
   )
 }

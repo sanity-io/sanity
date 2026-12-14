@@ -1,9 +1,14 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon, type IconProps} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, isValidElement, type ReactNode, useMemo} from 'react'
 import {isValidElementType} from 'react-is'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, Icon, type IconProps} from 'ui5'
 
+import {layoutStyles} from '../layoutStyles'
 import {type WorkspaceLoginStatus} from './hooks/useWorkspaceLoginStatus'
 
 export const STATE_TITLES = {
@@ -14,22 +19,46 @@ export const STATE_TITLES = {
 }
 
 type PreviewIconSize = 'small' | 'large'
-interface MediaProps {
-  $size: PreviewIconSize
-}
 
-const Media = styled.div<MediaProps>`
-  width: ${(props) => (props.$size === 'small' ? '25px' : '41px')};
-  height: ${(props) => (props.$size === 'small' ? '25px' : '41px')};
-  border-radius: 0.25rem;
-  padding: 0;
-
-  svg {
-    width: 100%;
-    height: 100%;
-    border-radius: inherit;
-  }
-`
+const styles = stylex.create({
+  // An icon is sized by its own `1em` box, so the font size is what scales it
+  media: {
+    alignItems: 'stretch',
+    borderRadius: '0.25rem',
+    boxSizing: 'border-box',
+    display: 'flex',
+    flex: 'none',
+    justifyContent: 'stretch',
+    overflow: 'hidden',
+    padding: 0,
+  },
+  small: {
+    fontSize: '25px',
+    height: '25px',
+    width: '25px',
+  },
+  large: {
+    fontSize: '41px',
+    height: '41px',
+    width: '41px',
+  },
+  preview: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  texts: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  state: {
+    paddingInlineStart: primitives['--sanity-space-1'],
+  },
+  trailing: {
+    paddingInlineEnd: primitives['--sanity-space-2'],
+    paddingInlineStart: primitives['--sanity-space-3'],
+  },
+})
 
 export const WorkspacePreviewIcon = ({
   icon,
@@ -40,7 +69,7 @@ export const WorkspacePreviewIcon = ({
 }) => {
   const iconComponent = useMemo(() => createIcon(icon), [icon])
 
-  return <Media $size={size}>{iconComponent}</Media>
+  return <div {...stylex.props(styles.media, styles[size])}>{iconComponent}</div>
 }
 
 const createIcon = (iconSource: ComponentType | ReactNode) => {
@@ -65,35 +94,35 @@ export function WorkspacePreview(props: WorkspacePreviewProps) {
   const {state, subtitle, selected, title, icon, iconRight} = props
 
   return (
-    <Flex alignItems="center" flexBasis="auto" flexGrow={0} flexShrink={0} gap={3}>
+    <HStack align="center" gap={3} xstyle={[layoutStyles.shrinkable, styles.preview]}>
       <WorkspacePreviewIcon icon={icon} size="small" />
 
-      <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
-        <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+      <VStack gap={2} xstyle={[layoutStyles.shrinkable, styles.texts]}>
+        <Text as="div" hasTruncateTooltip={false} maxLines={1} type="label">
           {title}
         </Text>
 
         {subtitle && (
-          <Text muted size={1} truncate={1} as="div" trim={true}>
+          <Text as="div" hasTruncateTooltip={false} maxLines={1} type="supporting">
             {subtitle}
           </Text>
         )}
-      </Flex>
+      </VStack>
 
       {state && STATE_TITLES[state] && (
-        <Box paddingLeft={1}>
-          <Text size={1} muted truncate={1} as="div" trim={true}>
+        <div {...stylex.props(layoutStyles.shrinkable, styles.state)}>
+          <Text as="div" hasTruncateTooltip={false} maxLines={1} type="supporting">
             {STATE_TITLES[state]}
           </Text>
-        </Box>
+        </div>
       )}
 
       {(selected || iconRight) && (
-        <Flex alignItems="center" gap={4} paddingLeft={3} paddingRight={2}>
-          {selected && <Icon icon={CheckmarkIcon} style={{margin: '-0.4375rem'}} />}
-          {iconRight && <Icon muted icon={iconRight} style={{margin: '-0.4375rem'}} />}
-        </Flex>
+        <HStack align="center" gap={5} xstyle={[layoutStyles.shrinkable, styles.trailing]}>
+          {selected && <Icon icon={CheckmarkIcon} />}
+          {iconRight && <Icon color="secondary" icon={iconRight} />}
+        </HStack>
       )}
-    </Flex>
+    </HStack>
   )
 }

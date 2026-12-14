@@ -1,9 +1,14 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card, Stack} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Icon, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {layoutStyles} from '../../ui/layout'
+import {VisionCard} from '../../ui/VisionCard'
+import {VisionText} from '../../ui/VisionText'
 
 export interface CdnBlockedNoticeProps {
   testId: string
@@ -17,35 +22,29 @@ export interface CdnBlockedNoticeProps {
 export function CdnBlockedNotice({testId, perspectiveName, onUsePublished}: CdnBlockedNoticeProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   return (
-    <Card border data-testid={testId} padding={3} radius={2} tone="caution">
-      <Flex gap={3}>
-        <Icon
-          size={1}
-          icon={WarningOutlineIcon}
-          muted
-          style={{margin: '-0.375rem'}}
-          tone="caution"
-        />
-        <Stack flex={1} gap={3}>
-          <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+    <VisionCard border data-testid={testId} padding={3} radius={2} tone="caution">
+      <HStack gap={3}>
+        <Icon color="warning" icon={WarningOutlineIcon} size="sm" style={{margin: '-0.375rem'}} />
+        <VStack gap={3} xstyle={layoutStyles.grow}>
+          <VisionText size={1} weight="medium" as="div" tone="caution">
             {t('vision.options.use-cdn.blocked.title')}
-          </Text>
-          <Text size={1} as="div" trim={true} tone="caution">
+          </VisionText>
+          <VisionText size={1} as="div" tone="caution">
             {t('vision.options.use-cdn.blocked', {perspective: perspectiveName})}
-          </Text>
+          </VisionText>
           {onUsePublished && (
-            <Flex>
+            <HStack>
               <Button
+                label={t('vision.options.use-cdn.use-published')}
+                variant="secondary"
+                size="sm"
                 data-testid={`${testId}-use-published`}
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                level="secondary"
                 onClick={onUsePublished}
-                text={t('vision.options.use-cdn.use-published')}
               />
-            </Flex>
+            </HStack>
           )}
-        </Stack>
-      </Flex>
-    </Card>
+        </VStack>
+      </HStack>
+    </VisionCard>
   )
 }

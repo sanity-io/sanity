@@ -2,7 +2,7 @@ import {type SanityClient} from '@sanity/client'
 import {render} from '@testing-library/react'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useRef} from 'react'
-import {MediaLibraryIdsContext} from 'sanity/_singletons'
+import {ColorSchemeValueContext, MediaLibraryIdsContext} from 'sanity/_singletons'
 import {describe, expect, test, vi} from 'vitest'
 
 import {createMockSanityClient} from '../../../../../../test/mocks/mockSanityClient'
@@ -35,11 +35,13 @@ async function renderWithStudioTree(
   })
   return render(
     <TestProvider>
-      <MediaLibraryIdsContext.Provider
-        value={{organizationId: 'test-org-id', libraryId: 'test-library-id'}}
-      >
-        {children}
-      </MediaLibraryIdsContext.Provider>
+      <ColorSchemeValueContext.Provider value="light">
+        <MediaLibraryIdsContext.Provider
+          value={{organizationId: 'test-org-id', libraryId: 'test-library-id'}}
+        >
+          {children}
+        </MediaLibraryIdsContext.Provider>
+      </ColorSchemeValueContext.Provider>
     </TestProvider>,
   )
 }

@@ -12,9 +12,8 @@ import {DiscardVersionDialog} from '../DiscardVersionDialog'
 
 const {previewSpy, toastPush} = vi.hoisted(() => ({previewSpy: vi.fn(), toastPush: vi.fn()}))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: vi.fn(() => ({push: toastPush})),
+vi.mock('../../../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(() => ({push: toastPush})),
 }))
 
 // Capture the props the document preview is rendered with so we can assert the

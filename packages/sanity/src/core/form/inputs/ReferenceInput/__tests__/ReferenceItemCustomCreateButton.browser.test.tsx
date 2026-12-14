@@ -1,7 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {configure} from '@chromatic-com/vitest'
 import {defineArrayMember, defineField, defineType, type ReferenceValue} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Box, Flex} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -12,6 +13,14 @@ import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'
 import {set, setIfMissing} from '../../../patch/patch'
 import {type ObjectItem, type ObjectItemProps} from '../../../types/itemProps'
+
+const styles = stylex.create({
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+})
 
 const CREATED_SECTION_ID = 'deterministic-section-id'
 
@@ -34,10 +43,8 @@ function CustomReferenceItem(props: ObjectItemProps<ReferenceValue & ObjectItem>
   }, [onChange, schemaType.name])
 
   return (
-    <Flex alignItems="center" data-testid="custom-reference-item" gap={3} paddingRight={3}>
-      <Box flexBasis="0%" flexGrow={1}>
-        {props.renderDefault(props)}
-      </Box>
+    <HStack align="center" data-testid="custom-reference-item" gap={3} paddingInlineEnd={3}>
+      <div {...stylex.props(styles.grow)}>{props.renderDefault(props)}</div>
       {value?._ref ? null : (
         <Button
           data-testid="custom-create-new-button"
@@ -46,7 +53,7 @@ function CustomReferenceItem(props: ObjectItemProps<ReferenceValue & ObjectItem>
           text="Create new"
         />
       )}
-    </Flex>
+    </HStack>
   )
 }
 

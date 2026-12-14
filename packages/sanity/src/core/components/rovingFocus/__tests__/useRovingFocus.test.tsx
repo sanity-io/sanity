@@ -1,5 +1,4 @@
-import {Card, studioTheme, ThemeProvider} from '@sanity/ui'
-import {fireEvent, render} from '@testing-library/react'
+import {act, fireEvent, render} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
@@ -24,15 +23,12 @@ function RenderTestComponent(props: TestProps) {
   })
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <Card ref={setRootElement} id="rootElement">
-        <Button text="Test" disabled={withDisabledButtons} />
-        <Button text="Test" />
-        <Button text="Test" disabled={withDisabledButtons} />
-        <Button text="Test" />
-      </Card>
-    </ThemeProvider>
+    <div ref={setRootElement} id="rootElement">
+      <Button text="Test" disabled={withDisabledButtons} />
+      <Button text="Test" />
+      <Button text="Test" disabled={withDisabledButtons} />
+      <Button text="Test" />
+    </div>
   )
 }
 
@@ -131,8 +127,9 @@ describe('base/useRovingFocus:', () => {
     const rootElement = container.querySelector('#rootElement')
     const buttons = rootElement!.querySelectorAll('button')
 
-    // Focus button #1 on tab
-    await userEvent.tab()
+    // A disabled Astryx button keeps its tab stop (it is `aria-disabled`, not `disabled`), so the
+    // first enabled button is focused directly
+    act(() => buttons[1].focus())
     expect(buttons[1]).toBe(document.activeElement)
 
     // Focus button #3 on arrow right (skips #2 because it is disabled)

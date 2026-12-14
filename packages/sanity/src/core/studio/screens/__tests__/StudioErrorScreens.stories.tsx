@@ -1,7 +1,9 @@
-import {Card, Stack, Text} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import noop from 'lodash-es/noop.js'
 
+import {StudioCard} from '../../../astryx'
 import {FallbackErrorScreen} from '../FallbackErrorScreen'
 import {ImportErrorScreen} from '../ImportErrorScreen'
 
@@ -42,25 +44,25 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {error: FALLBACK_ERROR, onReset: noop},
   render: () => (
-    <Card padding={4}>
-      <Stack gap={5}>
-        <Stack gap={2}>
-          <Text muted size={1} weight="medium">
+    <StudioCard padding={4}>
+      <VStack gap={8}>
+        <VStack gap={2}>
+          <Text color="secondary" type="supporting" weight="medium">
             fallback (uncaught error, event ID)
           </Text>
           <div style={FRAME_STYLE}>
             <FallbackErrorScreen error={FALLBACK_ERROR} eventId="evt_fixture_1" onReset={noop} />
           </div>
-        </Stack>
-        <Stack gap={2}>
-          <Text muted size={1} weight="medium">
+        </VStack>
+        <VStack gap={2}>
+          <Text color="secondary" type="supporting" weight="medium">
             import error (manual reload)
           </Text>
           <div style={FRAME_STYLE}>
             <ImportErrorScreen error={IMPORT_ERROR} />
           </div>
-        </Stack>
-      </Stack>
-    </Card>
+        </VStack>
+      </VStack>
+    </StudioCard>
   ),
 }

@@ -1,22 +1,23 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
+import {StudioCard} from '../../../../astryx'
 import {FromTo} from '../FromTo'
 
 function DiffSide({label, detail}: {label: string; detail?: string}) {
   return (
-    <Card border padding={3} radius={2}>
+    <StudioCard border padding={3} radius={2}>
       <VStack gap={2}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+        <Text as="div" hasCapsize type="label">
           {label}
         </Text>
         {detail && (
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="supporting">
             {detail}
           </Text>
         )}
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -34,39 +35,39 @@ const SHORT_TO = <DiffSide label="Current file" />
  */
 export function FromToLayoutStory() {
   return (
-    <Card padding={4} style={{maxWidth: 560}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 560}}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             inline, align top (default)
           </Text>
           <FromTo from={TALL_FROM} to={SHORT_TO} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             inline, align center
           </Text>
           <FromTo align="center" from={TALL_FROM} to={SHORT_TO} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             grid from and to (FileFieldDiff)
           </Text>
           <FromTo from={TALL_FROM} layout="grid" to={SHORT_TO} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             grid, align center (ImageFieldDiff)
           </Text>
           <FromTo align="center" from={TALL_FROM} layout="grid" to={SHORT_TO} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             to only
           </Text>
           <FromTo to={<DiffSide label="Added" />} />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }

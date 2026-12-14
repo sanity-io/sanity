@@ -1,19 +1,19 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument, type SingleActionResult} from '@sanity/client'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useClickOutsideEvent} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {useToast} from '@sanity/ui/toast'
 import {type SetStateAction, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {RouterContext} from 'sanity/_singletons'
 import {useRouter} from 'sanity/router'
-import {Spinner, Text, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {Popover} from '../../../../../ui-components/popover/Popover'
+import {useClickOutsideEvent, useStudioToast} from '../../../../astryx'
 import {type ReleaseActionDescription} from '../../../../config/releases/actions'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate, type TranslateComponentMap} from '../../../../i18n/Translate'
@@ -66,7 +66,7 @@ export const ReleaseMenuButton = ({
   documentsCount,
   documents,
 }: ReleaseMenuButtonProps) => {
-  const toast = useToast()
+  const toast = useStudioToast()
   const router = useRouter()
   const {archive, unarchive, deleteRelease, unschedule, duplicateRelease} = useReleaseOperations()
 
@@ -168,7 +168,7 @@ export const ReleaseMenuButton = ({
             title: (
               // toast children need access to the router
               <RouterContext.Provider value={router}>
-                <Text muted size={1} as="div" trim={true}>
+                <Text as="div" hasCapsize type="supporting" color="secondary">
                   <Translate
                     t={t}
                     components={toastComponents}
@@ -190,7 +190,7 @@ export const ReleaseMenuButton = ({
             toast.push({
               status: 'error',
               title: (
-                <Text muted size={1} as="div" trim={true}>
+                <Text as="div" hasCapsize type="supporting" color="secondary">
                   <Translate
                     t={t}
                     i18nKey={actionValues.toastFailureI18nKey}
@@ -272,10 +272,10 @@ export const ReleaseMenuButton = ({
           },
         }}
       >
-        <Flex gap={4} paddingX={4} paddingBottom={4} flexDirection="column">
+        <VStack gap={5} paddingInline={5} paddingBlockEnd={5}>
           <ReleasePreviewCard release={release} />
           {!!documentsCount && (
-            <Text muted size={1} as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               <Translate
                 t={t}
                 i18nKey={confirmDialog.dialogDescriptionI18nKey}
@@ -285,7 +285,7 @@ export const ReleaseMenuButton = ({
               />
             </Text>
           )}
-        </Flex>
+        </VStack>
       </Dialog>
     )
   }, [
@@ -386,7 +386,8 @@ export const ReleaseMenuButton = ({
       >
         <Button
           disabled={releaseMenuDisabled || isPerformingOperation}
-          icon={isPerformingOperation ? Spinner : EllipsisHorizontalIcon}
+          icon={EllipsisHorizontalIcon}
+          loading={isPerformingOperation}
           mode="bleed"
           tooltipProps={{content: t('menu.tooltip')}}
           aria-label={t('menu.label')}

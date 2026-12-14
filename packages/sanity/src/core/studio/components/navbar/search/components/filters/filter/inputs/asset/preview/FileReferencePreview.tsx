@@ -1,13 +1,38 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {type FileAsset, type ReferenceValue} from '@sanity/types'
-import {Card, TextSkeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
+import {StudioCard} from '../../../../../../../../../../astryx'
+import {
+  iconSizeStyles,
+  mutedStyles,
+} from '../../../../../../../../../../form/inputs/arrays/common/typography'
 import {formatBytes} from '../../../../../../../../../../form/inputs/common/helper'
 import {observeFileAsset} from '../../../../../../../../../../form/studio/inputs/client-adapters/assets'
 import {WithReferencedAsset} from '../../../../../../../../../../form/utils/WithReferencedAsset'
 import {useDocumentPreviewStore} from '../../../../../../../../../../store/datastores'
+
+const styles = stylex.create({
+  info: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    marginInlineStart: primitives['--sanity-space-3'],
+    minWidth: 0,
+  },
+  iconBox: {
+    display: 'block',
+  },
+  fill: {
+    width: '100%',
+  },
+})
 
 interface FileReferencePreviewProps {
   reference: ReferenceValue
@@ -33,36 +58,43 @@ export function FileReferencePreview({reference}: FileReferencePreviewProps) {
 function FilePreview({asset}: {asset: FileAsset}) {
   // todo: consider replacing with <SanityDefaultPreview>
   return (
-    <Card padding={2} shadow={1}>
-      <Flex alignItems="center" justifyContent="space-between" flexWrap="nowrap">
-        <Card padding={3} radius={1} shadow={1} tone="transparent">
-          <Icon icon={BinaryDocumentIcon} style={{margin: '-0.4375rem', display: 'block'}} />
-        </Card>
-        <Flex flexBasis="0%" flexGrow={1} gap={2} marginLeft={3} flexDirection="column">
-          <Text muted size={1} truncate={1} weight="medium" as="div" trim={true}>
+    <StudioCard padding={2} shadow={1}>
+      <HStack align="center" justify="between">
+        <StudioCard padding={3} radius={1} shadow={1} tone="transparent">
+          <Icon icon={BinaryDocumentIcon} xstyle={[iconSizeStyles.size2, styles.iconBox]} />
+        </StudioCard>
+        <VStack gap={2} xstyle={styles.info}>
+          <Text
+            as="div"
+            hasCapsize
+            hasTruncateTooltip={false}
+            maxLines={1}
+            type="label"
+            xstyle={mutedStyles.text}
+          >
             {asset?.originalFilename || asset._id}
           </Text>
-          <Text size={1} muted as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" xstyle={mutedStyles.text}>
             {formatBytes(asset.size)}
           </Text>
-        </Flex>
-      </Flex>
-    </Card>
+        </VStack>
+      </HStack>
+    </StudioCard>
   )
 }
 
 function FileSkeleton() {
   return (
-    <Card padding={2} shadow={1}>
-      <Flex alignItems="center" justifyContent="flex-start">
-        <Card padding={3} radius={1} shadow={1} tone="transparent">
-          <Icon icon={BinaryDocumentIcon} style={{margin: '-0.4375rem', display: 'block'}} />
-        </Card>
-        <Flex flexBasis="0%" flexGrow={1} gap={2} marginLeft={3} flexDirection="column">
-          <TextSkeleton animated style={{width: '100%'}} radius={1} />
-          <TextSkeleton animated style={{width: '100%'}} radius={1} />
-        </Flex>
-      </Flex>
-    </Card>
+    <StudioCard padding={2} shadow={1}>
+      <HStack align="center" justify="start">
+        <StudioCard padding={3} radius={1} shadow={1} tone="transparent">
+          <Icon icon={BinaryDocumentIcon} xstyle={[iconSizeStyles.size2, styles.iconBox]} />
+        </StudioCard>
+        <VStack gap={2} xstyle={styles.info}>
+          <Skeleton height={16} radius={1} width="100%" />
+          <Skeleton height={16} radius={1} width="100%" />
+        </VStack>
+      </HStack>
+    </StudioCard>
   )
 }

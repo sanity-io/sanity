@@ -1,7 +1,8 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {activeASAPRelease} from '../../../../../releases/__fixtures__/release.fixture'
 import {type VariantDocumentVersion} from '../../types'
 import {VariantDocumentBundleChips} from '../VariantDocumentBundleChips'
@@ -37,28 +38,28 @@ const RELEASES_BY_ID = new Map([[activeASAPRelease._id, activeASAPRelease]])
 export function VariantDocumentBundleChipsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 360}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               published
             </Text>
             <VariantDocumentBundleChips releasesById={RELEASES_BY_ID} versions={[PUBLISHED]} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               drafts
             </Text>
             <VariantDocumentBundleChips releasesById={RELEASES_BY_ID} versions={[DRAFTS]} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               release
             </Text>
             <VariantDocumentBundleChips releasesById={RELEASES_BY_ID} versions={[RELEASE]} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               overflow
             </Text>
             <VariantDocumentBundleChips
@@ -67,7 +68,7 @@ export function VariantDocumentBundleChipsStory() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

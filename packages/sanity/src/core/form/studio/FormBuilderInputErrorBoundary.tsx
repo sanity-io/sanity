@@ -1,14 +1,33 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useState} from 'react'
-import {Code, Text, VStack, Box} from 'ui5'
 import {useHotModuleReload} from 'use-hot-module-reload'
 
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'
+import {StudioCard} from '../../astryx'
 import {SchemaError} from '../../config/SchemaError'
 import {isDev} from '../../environment'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {isRecord} from '../../util/isRecord'
 import {Alert} from '../components/Alert'
+
+const styles = stylex.create({
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  stack: {
+    color: 'var(--card-fg-color)',
+    fontFamily: primitives['--sanity-font-family-mono'],
+    fontSize: primitives['--sanity-font-code-1-font-size'],
+    lineHeight: primitives['--sanity-font-code-1-line-height'],
+    margin: 0,
+    maxHeight: '40vh',
+    overflow: 'auto',
+    whiteSpace: 'pre',
+  },
+})
 
 /**
  * @internal
@@ -60,41 +79,40 @@ function ErrorCard(props: {error: unknown; info?: React.ErrorInfo; onRetry: () =
 
   return (
     <Alert status="error" title={<>{t('form.error.unhandled-runtime-error.title')}</>}>
-      <VStack gap={4}>
-        <Text as="p" muted size={1} trim={true} tone="critical">
+      <VStack gap={5}>
+        <Text
+          as="p"
+          type="supporting"
+          color="inherit"
+          display="block"
+          hasCapsize
+          xstyle={styles.muted}
+        >
           <>{t('form.error.unhandled-runtime-error.error-message', {message})}</>
         </Text>
         {callStack && (
-          <Box key="call-stack">
+          <div key="call-stack">
             <VStack gap={2}>
-              <Text as="p" size={1} trim={true} tone="critical">
+              <Text as="p" type="supporting" color="inherit" display="block" hasCapsize>
                 <>{t('form.error.unhandled-runtime-error.call-stack.title')}</>
               </Text>
-              <Card border radius={2} overflow="auto" padding={4} tone="inherit">
-                {callStack && (
-                  <Code size={1} style={{maxHeight: '40vh'}} trim>
-                    {callStack}
-                  </Code>
-                )}
-              </Card>
+              <StudioCard border radius={2} overflow="auto" padding={4} tone="inherit">
+                <pre {...stylex.props(styles.stack)}>{callStack}</pre>
+              </StudioCard>
             </VStack>
-          </Box>
+          </div>
         )}
         {isDev && componentStack && (
-          <Box key="component-stack">
+          <div key="component-stack">
             <VStack gap={2}>
-              <Text as="p" size={1} trim={true} tone="critical">
+              <Text as="p" type="supporting" color="inherit" display="block" hasCapsize>
                 <>{t('form.error.unhandled-runtime-error.component-stack.title')}</>
               </Text>
-              <Card border radius={2} overflow="auto" padding={4} tone="inherit">
-                {componentStack && (
-                  <Code size={1} style={{maxHeight: '40vh'}} trim>
-                    {componentStack}
-                  </Code>
-                )}
-              </Card>
+              <StudioCard border radius={2} overflow="auto" padding={4} tone="inherit">
+                <pre {...stylex.props(styles.stack)}>{componentStack}</pre>
+              </StudioCard>
             </VStack>
-          </Box>
+          </div>
         )}
       </VStack>
     </Alert>

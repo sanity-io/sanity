@@ -1,11 +1,16 @@
-import {type ChangeEvent, useCallback, useMemo, useState} from 'react'
-import {Text, Flex, Box} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useMemo, useState} from 'react'
 
 import {CommandList} from '../../../../../../../components/commandList/CommandList'
 import {
   type CommandListGetItemDisabledCallback,
   type CommandListRenderItemCallback,
 } from '../../../../../../../components/commandList/types'
+import {mutedStyles} from '../../../../../../../form/inputs/arrays/common/typography'
 import {useSchema} from '../../../../../../../hooks/useSchema'
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'
@@ -20,18 +25,16 @@ interface AddFilterPopoverContentProps {
   onClose: () => void
 }
 
-const POPOVER_STYLES = {width: '300px'}
+const styles = stylex.create({
+  noMatches: {
+    padding: primitives['--sanity-space-3'],
+  },
+})
 
 export function AddFilterPopoverContent({onClose}: AddFilterPopoverContentProps) {
   const [inputElement, setInputElement] = useState<HTMLInputElement | null>(null)
   const [titleFilter, setTitleFilter] = useState('')
   const {t} = useTranslation()
-
-  const handleFilterChange = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) => setTitleFilter(e.currentTarget.value),
-    [setTitleFilter],
-  )
-  const handleFilterClear = useCallback(() => setTitleFilter(''), [])
 
   const schema = useSchema()
 
@@ -101,17 +104,16 @@ export function AddFilterPopoverContent({onClose}: AddFilterPopoverContentProps)
   )
 
   return (
-    <Flex flexDirection="column" style={POPOVER_STYLES}>
+    <VStack width={300}>
       {/* Filter header */}
       <FilterPopoverContentHeader
         ariaInputLabel={t('search.filter-by-title-aria-label')}
-        onChange={handleFilterChange}
-        onClear={handleFilterClear}
+        onChange={setTitleFilter}
         ref={setInputElement}
         typeFilter={titleFilter}
       />
 
-      <Flex>
+      <HStack>
         {filteredMenuItems.length > 0 && (
           <CommandList
             activeItemDataAttr="data-hovered"
@@ -131,13 +133,13 @@ export function AddFilterPopoverContent({onClose}: AddFilterPopoverContentProps)
 
         {/* No results */}
         {filteredMenuItems.length == 0 && (
-          <Box padding={3}>
-            <Text muted size={1} truncate={1} as="div" trim={true}>
+          <div {...stylex.props(styles.noMatches)}>
+            <Text as="div" hasCapsize maxLines={1} type="supporting" xstyle={mutedStyles.text}>
               {t('search.filter-no-matches-found', {filter: titleFilter})}
             </Text>
-          </Box>
+          </div>
         )}
-      </Flex>
-    </Flex>
+      </HStack>
+    </VStack>
   )
 }

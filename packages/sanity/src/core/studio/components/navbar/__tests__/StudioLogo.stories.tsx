@@ -1,6 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 
+import {StudioCard} from '../../../../astryx'
 import {StudioLogo} from '../StudioLogo'
 
 /**
@@ -22,8 +22,8 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   args: {title: 'Test Studio'},
   render: (args) => (
-    <Card padding={2} style={{maxWidth: 240}}>
+    <StudioCard padding={2} style={{maxWidth: 240}}>
       <StudioLogo {...args} />
-    </Card>
+    </StudioCard>
   ),
 }

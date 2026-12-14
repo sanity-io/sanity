@@ -1,10 +1,11 @@
 import {cssModulesPattern} from '@repo/css-modules-kit'
+import {stylexTsdown} from '@repo/stylex/tsdown'
 import {defineConfig} from '@repo/tsdown.config'
 import {Features} from 'lightningcss'
 
 import pkg from './package.json' with {type: 'json'}
 
-export default defineConfig({
+const config = await defineConfig({
   entry: './src/index.ts',
   define: {
     // `VISION_VERSION` reads this (see `src/version.ts`). An explicit env var wins so preview
@@ -41,3 +42,10 @@ export default defineConfig({
     },
   },
 })
+
+export default {
+  ...config,
+  // Studio UI stack eval (Astryx arm): compiles the StyleX styles of Vision into `bundle.css`,
+  // after the CSS plugin has emitted it
+  plugins: [config.plugins, stylexTsdown()],
+}

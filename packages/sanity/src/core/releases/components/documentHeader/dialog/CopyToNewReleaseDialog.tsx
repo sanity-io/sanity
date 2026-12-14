@@ -1,13 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {type EditableReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {StudioCard, useStudioToast} from '../../../../astryx'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
+import {TextWithTone} from '../../../../components/textWithTone/TextWithTone'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type TargetPerspective} from '../../../../perspective/types'
@@ -27,6 +29,12 @@ import {getIsScheduledDateInPast} from '../../../util/getIsScheduledDateInPast'
 import {ReleaseForm} from '../../dialog/ReleaseForm'
 import {ReleaseAvatar} from '../../ReleaseAvatar'
 
+const layout = stylex.create({
+  paddingInline8MarginBottom8: {paddingInline: 8, marginBottom: 8},
+  paddingInline32PaddingBlock12: {paddingInline: 32, paddingBlock: 12},
+  marginBottom12: {marginBottom: 12},
+})
+
 export function CopyToNewReleaseDialog(props: {
   onClose: () => void
   versionId: string
@@ -37,7 +45,7 @@ export function CopyToNewReleaseDialog(props: {
 }): React.JSX.Element {
   const {onClose, versionId, documentType, release: sourceRelease, title, onCreateVersion} = props
   const {t} = useTranslation()
-  const toast = useToast()
+  const toast = useStudioToast()
   const createReleaseMetadata = useCreateReleaseMetadata()
   const {releasePromise} = useGuardWithReleaseLimitUpsell()
 
@@ -146,23 +154,22 @@ export function CopyToNewReleaseDialog(props: {
       padding={false}
       width={1}
     >
-      <Box
-        paddingX={2}
-        marginBottom={2}
+      <div
         style={{borderBottom: '1px solid var(--card-border-color)'}}
+        {...stylex.props(layout.paddingInline8MarginBottom8)}
       >
-        <Flex alignItems="center" padding={4} paddingTop={1} justifyContent="space-between">
+        <HStack align="center" justify="between" padding={5} paddingBlockStart={1}>
           {schemaType ? (
             <Preview value={{_id: versionId}} schemaType={schemaType} />
           ) : (
             <LoadingBlock />
           )}
 
-          <Flex
-            alignItems="center"
+          <HStack
+            align="center"
             gap={2}
             padding={1}
-            paddingRight={2}
+            paddingInlineEnd={2}
             style={{
               borderRadius: 999,
               border: '1px solid var(--card-border-color)',
@@ -172,20 +179,28 @@ export function CopyToNewReleaseDialog(props: {
             }}
           >
             <ReleaseAvatar padding={1} release={sourceRelease} />
-            <Text size={1} title={displayTitle} as="div" trim={true}>
-              {displayTitle}
-            </Text>
-          </Flex>
-        </Flex>
-      </Box>
+            <span title={displayTitle}>
+              <Text as="div" hasCapsize type="supporting">
+                {displayTitle}
+              </Text>
+            </span>
+          </HStack>
+        </HStack>
+      </div>
 
-      <Box paddingX={5} paddingY={3}>
+      <div {...stylex.props(layout.paddingInline32PaddingBlock12)}>
         {isScheduledDateInPast && (
-          <Card padding={3} marginBottom={3} radius={2} shadow={1} tone="critical">
-            <Text size={1} as="div" trim={true} tone="critical">
+          <StudioCard
+            padding={3}
+            radius={2}
+            shadow={1}
+            tone="critical"
+            xstyle={layout.marginBottom12}
+          >
+            <TextWithTone tone="critical" size={1}>
               {t('release.schedule-dialog.publish-date-in-past-warning')}
-            </Text>
-          </Card>
+            </TextWithTone>
+          </StudioCard>
         )}
         <ReleaseForm
           onChange={handleOnChange}
@@ -193,7 +208,7 @@ export function CopyToNewReleaseDialog(props: {
           value={release}
         />
 
-        <Flex gap={3} justifyContent="flex-end" paddingTop={3} alignItems="center">
+        <HStack align="center" justify="end" gap={3} paddingBlockStart={3}>
           <Button
             disabled={isSubmitting}
             text={t('common.dialog.cancel-button.text')}
@@ -210,8 +225,8 @@ export function CopyToNewReleaseDialog(props: {
             tone="primary"
             data-testid="confirm-button"
           />
-        </Flex>
-      </Box>
+        </HStack>
+      </div>
     </Dialog>
   )
 }

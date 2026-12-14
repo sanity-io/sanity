@@ -1,0 +1,25 @@
+{
+  "name": "@repo/stylex",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Studio UI stack eval (Astryx arm): StyleX for the sanity package build and the apps that build it from source",
+  "type": "module",
+  "exports": {
+    "./layers.css": {
+      "types": "./src/layers.css.d.ts",
+      "default": "./src/layers.css"
+    },
+    "./options": "./src/options.ts",
+    "./tsdown": "./src/tsdown.ts",
+    "./vite": "./src/vite.ts"
+  },
+  "dependencies": {
+    "@stylexjs/unplugin": "catalog:",
+    "unplugin": "catalog:"
+  },
+  "devDependencies": {
+    "@repo/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "tsdown": "catalog:"
+  }
+}

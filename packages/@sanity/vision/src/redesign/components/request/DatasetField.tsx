@@ -1,11 +1,11 @@
-import {Stack} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useMemo, useRef, useState} from 'react'
 import {type WorkspaceSummary} from 'sanity'
 import {useWorkspaces} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionText} from '../../../ui/VisionText'
 import {type VisionDatasetMode} from '../../store/types'
 import {useVisionSelector} from '../../store/VisionActorContext'
 import {selectProjectId} from '../../store/visionMachine'
@@ -108,7 +108,6 @@ export function DatasetField({
     () => groupDatasets({datasets, workspaceDataset, workspaces, projectId, query}),
     [datasets, workspaceDataset, workspaces, projectId, query],
   )
-  const foldRef = useRef<HTMLDivElement>(null)
   const normalizedQuery = query.trim().toLowerCase()
   const showAuto =
     !normalizedQuery ||
@@ -126,12 +125,11 @@ export function DatasetField({
   )
 
   return (
-    <Stack gap={2}>
-      <Text as="label" htmlFor={elementId} muted size={1} weight="medium" trim={true}>
+    <VStack gap={2}>
+      <VisionText as="label" htmlFor={elementId} muted size={1} weight="medium">
         {t('settings.dataset-label')}
-      </Text>
+      </VisionText>
       <OptionMenuButton
-        foldRef={foldRef}
         id={elementId}
         onOpen={() => setQuery('')}
         onSearchQueryChange={setQuery}
@@ -154,7 +152,6 @@ export function DatasetField({
         )}
         {groups.workspace.length > 0 && (
           <OptionMenuSection
-            ref={foldRef}
             testId={`${id}-group-workspace`}
             title={t('vision.options.dataset.workspace-datasets')}
           >
@@ -173,6 +170,6 @@ export function DatasetField({
           <OptionMenuNoMatches>{t('vision.options.dataset.no-matches')}</OptionMenuNoMatches>
         )}
       </OptionMenuButton>
-    </Stack>
+    </VStack>
   )
 }

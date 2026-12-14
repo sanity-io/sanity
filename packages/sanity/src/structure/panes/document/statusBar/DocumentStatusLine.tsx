@@ -1,13 +1,12 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Skeleton,
-} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {semantic, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion} from 'motion/react'
 import {useCallback, useEffect, useLayoutEffect, useState} from 'react'
 import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
 import {UserAvatar, AvatarSkeleton} from '../../../../core/components/userAvatar/UserAvatar'
 import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../../core/field/diff/components/constants'
@@ -26,8 +25,44 @@ const RELATIVE_TIME_OPTIONS = {
   useTemporalPhrase: true,
 } as const
 
-const MotionButton = motion.create(Button)
-const MotionBox = motion.create(Box)
+const styles = stylex.create({
+  statusButton: {
+    appearance: 'none',
+    boxSizing: 'border-box',
+    cursor: 'pointer',
+    font: 'inherit',
+    margin: 0,
+    padding: primitives['--sanity-space-2'],
+    borderWidth: 0,
+    borderRadius: primitives['--sanity-radius-2'],
+    color: semantic['--sanity-color-bleed-default-enabled-muted-fg'],
+    outline: 'none',
+    backgroundColor: {
+      'default': semantic['--sanity-color-bleed-default-enabled-bg'],
+      ':hover': semantic['--sanity-color-bleed-default-hovered-bg'],
+      ':active': semantic['--sanity-color-bleed-default-pressed-bg'],
+    },
+    boxShadow: {
+      'default': null,
+      ':focus-visible': `0 0 0 ${semantic['--sanity-focus-ring-width']} ${semantic['--sanity-color-focus-ring']}`,
+    },
+  },
+  statusContent: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  avatar: {
+    display: 'flex',
+    margin: -5,
+  },
+  pulse: {
+    paddingInlineStart: primitives['--sanity-space-2'],
+  },
+  skeletonAvatar: {
+    margin: -5,
+  },
+})
 
 function getDocumentStatusKey(timelineKey: string): string {
   // the status line should show a different label than timeline changes view
@@ -39,12 +74,12 @@ function getDocumentStatusKey(timelineKey: string): string {
 
 const ButtonSkeleton = () => {
   return (
-    <Flex alignItems="center" gap={3} paddingLeft={1} paddingRight={2} paddingY={2}>
-      <div style={{margin: -5}}>
+    <HStack align="center" gap={3} paddingInlineStart={1} paddingInlineEnd={2} paddingBlock={2}>
+      <div {...stylex.props(styles.skeletonAvatar)}>
         <AvatarSkeleton $size={0} animated />
       </div>
-      <Skeleton animated style={{width: '80px', height: '15px'}} radius={2} />
-    </Flex>
+      <Skeleton width={80} height={15} radius={2} />
+    </HStack>
   )
 }
 
@@ -71,28 +106,27 @@ const DocumentStatusButton = ({
   }, [isHistoryOpen, onHistoryClose, onHistoryOpen])
 
   return (
-    <MotionButton
+    <motion.button
+      {...stylex.props(styles.statusButton)}
+      type="button"
       data-testid="pane-footer-document-status"
       animate={{opacity: 1}}
       initial={{opacity: 0}}
       exit={{opacity: 0}}
-      mode="bleed"
       onClick={handleStatusClick}
-      padding={2}
-      muted
     >
-      <Flex alignItems="center" flexBasis="auto" flexGrow={0} flexShrink={0} gap={3}>
+      <HStack align="center" gap={3} xstyle={styles.statusContent}>
         {author && (
           // Flex, so the tooltip's inline-block wrapper does not add line height below the avatar
-          <div style={{display: 'flex', margin: -5}}>
+          <div {...stylex.props(styles.avatar)}>
             <UserAvatar user={author} size={0} withTooltip />
           </div>
         )}
-        <Text muted size={1} as="div" trim={true}>
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
           {t(translationKey)} {relativeTime}
         </Text>
-      </Flex>
-    </MotionButton>
+      </HStack>
+    </motion.button>
   )
 }
 
@@ -212,14 +246,14 @@ export function DocumentStatusLine() {
   return (
     <AnimatePresence>
       {status ? (
-        <MotionBox
-          paddingLeft={2}
+        <motion.div
+          {...stylex.props(styles.pulse)}
           animate={{opacity: 1}}
           initial={{opacity: 0}}
           exit={{opacity: 0}}
         >
           <DocumentStatusPulse status={status || undefined} />
-        </MotionBox>
+        </motion.div>
       ) : (
         <EventsStatus />
       )}

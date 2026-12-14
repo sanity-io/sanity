@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {type ErrorInfo, useCallback, useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Code, Flex, VStack, Eyebrow} from 'ui5'
 
 import {getPublishedId} from '../../core/util/draftUtils'
 import {PaneLayout} from '../../structure/components/pane/PaneLayout'
@@ -12,6 +11,7 @@ import {StructureToolProvider} from '../../structure/StructureToolProvider'
 import {type PaneNode} from '../../structure/types'
 import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
 import {ErrorCard} from '../components/ErrorCard'
+import {ErrorDetails} from '../components/ErrorDetails'
 import {presentationLocaleNamespace} from '../i18n'
 import {PresentationPaneRouterProvider} from '../paneRouter/PresentationPaneRouterProvider'
 import {
@@ -22,20 +22,16 @@ import {
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
 
-const RootLayout = styled(PaneLayout)`
-  height: 100%;
-`
+const styles = stylex.create({
+  root: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
-const Root = styled(Flex)`
-  & > div {
-    min-width: none !important;
-    max-width: none !important;
-  }
-`
-
-const WrappedCode = styled(Code)`
-  white-space: pre-wrap;
-`
+// The pane inside sets its own `max-width` inline, so the override needs `!important`. StyleX has
+// no child selectors, hence the stylesheet.
+const ROOT_CSS = `[data-presentation-document-list] > div { max-width: none !important; }`
 
 /**
  * Visual page order seeds the list; `refs` then appends any documents visual
@@ -160,16 +156,9 @@ export function DocumentListPane(props: {
       <ErrorCard flex={1} message={t('document-list-pane.error.text')} onRetry={handleRetry}>
         {devMode && (
           // show runtime error message in dev mode
-          <Card overflow="auto" padding={3} radius={2} tone="critical">
-            <VStack gap={3}>
-              <Eyebrow muted size={0} tone="critical" as="div" trim>
-                {t('presentation-error.label')}
-              </Eyebrow>
-              <WrappedCode size={1} trim>
-                {errorParams.error.message}
-              </WrappedCode>
-            </VStack>
-          </Card>
+          <ErrorDetails label={t('presentation-error.label')}>
+            {errorParams.error.message}
+          </ErrorDetails>
         )}
       </ErrorCard>
     )
@@ -177,7 +166,7 @@ export function DocumentListPane(props: {
 
   return (
     <ErrorBoundary onCatch={setErrorParams}>
-      <RootLayout>
+      <PaneLayout height="fill">
         <StructureToolProvider>
           <PresentationPaneRouterProvider
             onEditReference={onEditReference}
@@ -186,7 +175,10 @@ export function DocumentListPane(props: {
             searchParams={searchParams}
             refs={refs}
           >
-            <Root flexDirection="column" flexBasis="0%" flexGrow={1}>
+            <VStack data-presentation-document-list="" xstyle={styles.root}>
+              <style href="sanity-presentation-document-list" precedence="default">
+                {ROOT_CSS}
+              </style>
               <StructureDocumentListPane
                 index={0}
                 itemId="$root"
@@ -194,10 +186,10 @@ export function DocumentListPane(props: {
                 // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
                 paneKey="$root"
               />
-            </Root>
+            </VStack>
           </PresentationPaneRouterProvider>
         </StructureToolProvider>
-      </RootLayout>
+      </PaneLayout>
     </ErrorBoundary>
   )
 }

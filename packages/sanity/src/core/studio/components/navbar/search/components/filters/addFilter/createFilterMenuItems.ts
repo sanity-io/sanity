@@ -1,8 +1,8 @@
 import {type Schema, type SchemaType} from '@sanity/types'
-import {type ButtonTone} from '@sanity/ui'
 import difference from 'lodash-es/difference.js'
 import startCase from 'lodash-es/startCase.js'
 
+import {type StateTone} from '../../../../../../../../ui-components/_shared/tones'
 import {type TFunction} from '../../../../../../../i18n/types'
 import {isNonNullable} from '../../../../../../../util/isNonNullable'
 import {
@@ -103,7 +103,7 @@ function filterGroup({
   filters: SearchFilter[]
   id: string
   headerTitle?: string
-  tone?: ButtonTone
+  tone?: StateTone
 }): FilterMenuItem[] {
   const header: FilterMenuItemHeader = {
     title: headerTitle || '',

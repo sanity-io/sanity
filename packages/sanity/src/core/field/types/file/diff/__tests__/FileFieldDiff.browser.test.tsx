@@ -1,6 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {useMemo} from 'react'
@@ -9,8 +8,9 @@ import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
-import {isShown, settleOpenTooltip} from '../../../../../../../test/browser/testHelpers'
+import {settleOpenTooltip, visibleTooltips} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {type WorkspaceSummary} from '../../../../../config/types'
 import {useSchema} from '../../../../../hooks/useSchema'
 import {LocaleProvider} from '../../../../../i18n/components/LocaleProvider'
@@ -67,10 +67,7 @@ function PassthroughFieldWrapper(props: {children: React.ReactNode}) {
   return props.children
 }
 
-const openTooltipText = () =>
-  Array.from(document.querySelectorAll('[data-ui="Tooltip"]'))
-    .filter(isShown)
-    .map((tooltip) => tooltip.textContent)
+const openTooltipText = () => visibleTooltips().map((tooltip) => tooltip.textContent)
 
 // A replaced asset (from/to cards with the size delta badge) next to a changed
 // nested field, so both branches of the diff component render.
@@ -95,9 +92,9 @@ function FileFieldDiffHarness() {
 
   return (
     <DocumentChangeContext.Provider value={documentChange}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
         <FileFieldDiff diff={diff} schemaType={schemaType} />
-      </Card>
+      </StudioCard>
     </DocumentChangeContext.Provider>
   )
 }
@@ -134,8 +131,8 @@ describe('FileFieldDiff', () => {
     // nested string diff keeps its own (closed) tooltips mounted, so read the
     // visible one rather than querying the page for its text.
     await userEvent.hover(page.getByText('brochure-2020.pdf', {exact: true}))
-    // Heading, avatar initial, display name, relative time.
-    await expect.poll(openTooltipText).toEqual(['ChangedDDougJun 15, 2020'])
+    // Heading, display name, relative time. The avatar paints its initial without text.
+    await expect.poll(openTooltipText).toEqual(['ChangedDougJun 15, 2020'])
 
     await settleOpenTooltip()
   })

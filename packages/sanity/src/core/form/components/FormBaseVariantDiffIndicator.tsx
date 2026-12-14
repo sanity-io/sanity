@@ -1,7 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion} from 'motion/react'
 import {type ComponentType, type ReactNode, use} from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
-import {Flex, Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -15,7 +18,78 @@ import {getReleaseDocumentIdFromReleaseId} from '../../releases/util/getReleaseD
 import {getReleaseTone} from '../../releases/util/getReleaseTone'
 import {VariantMark} from '../../variants/components/VariantMark'
 import {type BaseFieldProps} from '../types/fieldProps'
-import {chip, chipGlyph, markButton} from './FormBaseVariantDiffIndicator.css'
+
+const styles = stylex.create({
+  // The start gutter is only capable of displaying one indicator at a time. The first element is
+  // always given precedence, with all subsequent elements being hidden.
+  notFirst: {
+    display: {'default': null, ':nth-child(n+2)': 'none'},
+  },
+  // The chips of the mark's tooltip. They keep the inline badge's colours and its square 3px
+  // corners (a pill would look clickable), but sit on the text line as a flex row, so the glyph and
+  // the name share a vertical centre, with a little more room inside than the inline badge has.
+  //
+  // An inline flex box takes its baseline from its first item. In the Draft, Published and release
+  // chips that item is the glyph, which has no text, so the chip lined up by the glyph's bottom edge
+  // and sat about 2px higher than the plain Default chip, on a taller line. Aligning every chip by
+  // its middle instead puts them all on one centre line, whatever comes first inside them.
+  chip: {
+    alignItems: 'center',
+    display: 'inline-flex',
+    gap: '4px',
+    paddingBlock: '2px',
+    paddingInline: '6px',
+    verticalAlign: 'middle',
+  },
+  // A glyph before a chip's name. The release avatar draws a block svg and trims it with an inline
+  // negative margin, which leaves a margin box about as small as the glyph. This box centres that
+  // margin box on the chip's text line.
+  chipGlyph: {
+    alignItems: 'center',
+    display: 'inline-flex',
+    flex: 'none',
+    height: '1em',
+    justifyContent: 'center',
+    width: '1em',
+  },
+  // The mark's button, drawn as the bare icon it was before: no chrome, and a focus ring that
+  // follows the icon so a keyboard user can see where focus is.
+  markButton: {
+    '::before': {
+      borderRadius: '50%',
+      content: '""',
+      inset: '-4px',
+      position: 'absolute',
+    },
+    'alignItems': 'center',
+    'backgroundColor': 'transparent',
+    'borderRadius': '50%',
+    'borderWidth': 0,
+    'color': 'inherit',
+    'cursor': 'default',
+    'display': 'inline-flex',
+    'justifyContent': 'center',
+    // A 24x24 box in the layout whatever the glyph's size (WCAG 2.5.8), so the field title row keeps
+    // its height. The drawn rhombus is smaller. The pointer target reaches 32x32 past that box, so
+    // the tooltip is easy to reach with a mouse without moving anything around the mark.
+    'minHeight': '24px',
+    'minWidth': '24px',
+    'outline': {
+      'default': null,
+      ':focus-visible': `2px solid var(--card-focus-ring-color, ${semantic['--sanity-color-focus-ring']})`,
+    },
+    'outlineOffset': {'default': null, ':focus-visible': '1px'},
+    'padding': 0,
+    'position': 'relative',
+  },
+  tooltip: {
+    flexWrap: 'wrap',
+    gap: primitives['--sanity-space-1'],
+    padding: primitives['--sanity-space-1'],
+  },
+})
+
+const chipClassName = stylex.props(styles.chip).className
 
 type Props = Pick<BaseFieldProps, 'changedFromBaseVariant'>
 
@@ -25,7 +99,8 @@ export const FormBaseVariantDiffIndicator: ComponentType<Props> = ({changedFromB
       {changedFromBaseVariant && (
         <motion.div
           // Lines the gutter up with the title row while this mark is the child it shows
-          // (`formFieldAnchor`), fade-out included.
+          // (`FormFieldGutter`), fade-out included.
+          {...stylex.props(styles.notFirst)}
           data-gutter-label-anchored=""
           data-testid="base-variant-diff-indicator"
           initial={{opacity: 0}}
@@ -54,7 +129,7 @@ function DiffersFromMark() {
     <Tooltip content={<DiffersFrom />} placement="left">
       <button
         type="button"
-        className={markButton}
+        {...stylex.props(styles.markButton)}
         aria-label={
           isReferenceSlot
             ? `${t('changes.from-base-variant.differs-from')} ${slotName}`
@@ -109,7 +184,7 @@ function useComparedSlotName(): string {
 /** A glyph inside a chip, centred on the chip's text line. */
 function ChipGlyph({children}: {children: ReactNode}) {
   return (
-    <span aria-hidden className={chipGlyph}>
+    <span aria-hidden {...stylex.props(styles.chipGlyph)}>
       {children}
     </span>
   )
@@ -126,44 +201,36 @@ function DiffersFrom() {
   if (isReferenceSlot) {
     // The comparison view: the Reference can be any version, so the chip names its role
     return (
-      <Flex
-        alignItems="center"
-        data-testid="base-variant-diff-tooltip"
-        gap={1}
-        padding={1}
-        flexWrap="wrap"
-      >
-        <Text muted size={1}>
-          {t('changes.from-base-variant.differs-from')}
-        </Text>
-        <Text size={1}>
-          <VersionInlineBadge $tone="default" className={chip}>
+      <HStack align="center" data-testid="base-variant-diff-tooltip" xstyle={styles.tooltip}>
+        <Text type="supporting">{t('changes.from-base-variant.differs-from')}</Text>
+        <Text type="supporting" color="primary">
+          <VersionInlineBadge $tone="default" className={chipClassName}>
             {t('changes.from-reference.reference')}
           </VersionInlineBadge>
         </Text>
-      </Flex>
+      </HStack>
     )
   }
   const slot = release ? (
-    <VersionInlineBadge $tone={getReleaseTone(release)} className={chip}>
+    <VersionInlineBadge $tone={getReleaseTone(release)} className={chipClassName}>
       <ChipGlyph>
         <ReleaseAvatarIcon release={release} size="small" />
       </ChipGlyph>
       {release.metadata.title || t('release.placeholder-untitled-release')}
     </VersionInlineBadge>
   ) : isReleaseSlot ? (
-    <VersionInlineBadge $tone="default" className={chip}>
+    <VersionInlineBadge $tone="default" className={chipClassName}>
       {compared}
     </VersionInlineBadge>
   ) : compared === 'published' ? (
-    <VersionInlineBadge $tone="positive" className={chip}>
+    <VersionInlineBadge $tone="positive" className={chipClassName}>
       <ChipGlyph>
         <ReleaseAvatarIcon release={PUBLISHED} size="small" />
       </ChipGlyph>
       {t('release.chip.published')}
     </VersionInlineBadge>
   ) : (
-    <VersionInlineBadge $tone="caution" className={chip}>
+    <VersionInlineBadge $tone="caution" className={chipClassName}>
       <ChipGlyph>
         <ReleaseAvatarIcon release={LATEST} size="small" />
       </ChipGlyph>
@@ -171,22 +238,16 @@ function DiffersFrom() {
     </VersionInlineBadge>
   )
   return (
-    <Flex
-      alignItems="center"
-      data-testid="base-variant-diff-tooltip"
-      gap={1}
-      padding={1}
-      flexWrap="wrap"
-    >
-      <Text muted size={1}>
-        {t('changes.from-base-variant.differs-from')}
-      </Text>
-      <Text size={1}>
-        <VersionInlineBadge $tone="default" className={chip}>
+    <HStack align="center" data-testid="base-variant-diff-tooltip" xstyle={styles.tooltip}>
+      <Text type="supporting">{t('changes.from-base-variant.differs-from')}</Text>
+      <Text type="supporting" color="primary">
+        <VersionInlineBadge $tone="default" className={chipClassName}>
           {t('document-group.base-variant')}
         </VersionInlineBadge>
       </Text>
-      <Text size={1}>{slot}</Text>
-    </Flex>
+      <Text type="supporting" color="primary">
+        {slot}
+      </Text>
+    </HStack>
   )
 }

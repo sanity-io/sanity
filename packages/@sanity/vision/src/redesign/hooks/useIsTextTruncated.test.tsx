@@ -1,5 +1,3 @@
-import {Text, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, render, waitFor} from '@testing-library/react'
 import {useState} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
@@ -29,18 +27,15 @@ class ResizeObserverMock implements ResizeObserver {
 
 /** jsdom lays nothing out: every span reports this content width inside a box of `clientWidth` */
 let layout = {scrollWidth: 0, clientWidth: 0}
-const theme = buildTheme()
 
 function Title({title}: {title: string}) {
   const [element, setElement] = useState<HTMLDivElement | null>(null)
   const truncated = useIsTextTruncated(element)
   return (
-    <ThemeProvider theme={theme}>
-      <Text ref={setElement} textOverflow="ellipsis">
-        {title}
-      </Text>
+    <>
+      <div ref={setElement}>{title}</div>
       <output data-testid="truncated">{String(truncated)}</output>
-    </ThemeProvider>
+    </>
   )
 }
 
@@ -48,7 +43,7 @@ describe('useIsTextTruncated', () => {
   beforeEach(() => {
     ResizeObserverMock.instances = []
     vi.stubGlobal('ResizeObserver', ResizeObserverMock)
-    // @sanity/ui's ThemeProvider reads the color scheme preference
+    // Astryx reads the color scheme and reduced motion preferences
     vi.stubGlobal('matchMedia', (media: string) => ({
       matches: false,
       media,
@@ -85,10 +80,8 @@ describe('useIsTextTruncated', () => {
     expect(getByTestId('truncated').textContent).toBe('true')
 
     const [observer] = ResizeObserverMock.instances
-    // The innermost span, which draws the ellipsis
+    // The element that draws the ellipsis
     const [clip] = observer.observed
-    expect(clip.closest('[data-ui="Text"]')).not.toBeNull()
-    expect(clip.childElementCount).toBe(0)
     expect(clip.textContent).toBe('A title too long for its tab')
 
     layout = {scrollWidth: 200, clientWidth: 240}

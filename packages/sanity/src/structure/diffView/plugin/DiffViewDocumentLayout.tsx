@@ -1,9 +1,9 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {type ComponentType, type PropsWithChildren} from 'react'
 import {type DocumentVariantType} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 
+import {useStudioToast} from '../../../core/astryx'
 import {type DocumentLayoutProps} from '../../../core/config/types'
 import {getDocumentVariantType} from '../../../core/util/getDocumentVariantType'
 import {structureLocaleNamespace} from '../../i18n'
@@ -41,7 +41,7 @@ function paramsErrorDescription(errors: DiffViewStateErrorWithInput[]) {
 export const DiffViewDocumentLayout: ComponentType<
   PropsWithChildren<Pick<DocumentLayoutProps, 'documentId' | 'documentType'>>
 > = ({children, documentId}) => {
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation(structureLocaleNamespace)
   const {log} = useTelemetry()
   const {isActive, documents} = useDiffViewState({

@@ -1,57 +1,58 @@
-import {Card, type Theme} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {isAfter} from 'date-fns/isAfter'
 import {isBefore} from 'date-fns/isBefore'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
 import {useCallback} from 'react'
-import {css, styled} from 'styled-components'
-import {Text} from 'ui5'
 
+import {StudioCard} from '../../../../../../../../../../../astryx'
 import {useCalendar} from './contexts/useDatePicker'
+
+const styles = stylex.create({
+  card: {
+    paddingInline: 0,
+    position: 'relative',
+  },
+  focused: {
+    zIndex: 1,
+  },
+  startDate: {
+    borderEndEndRadius: 0,
+    borderStartEndRadius: 0,
+  },
+  endDate: {
+    borderEndStartRadius: 0,
+    borderStartStartRadius: 0,
+  },
+  withinRange: {
+    borderRadius: 0,
+  },
+  circle: {
+    bottom: 0,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  circleStroke: {
+    fill: 'none',
+    stroke: semantic['--sanity-color-surface-default-border'],
+    strokeWidth: 3,
+  },
+  fg: {
+    color: 'var(--card-fg-color)',
+  },
+  mutedFg: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 interface CalendarDayProps {
   date: Date
   onSelect: (date: Date) => void
 }
-
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const CircleSvg = styled.svg(({theme}: {theme: Theme}) => {
-  return css`
-    bottom: 0;
-    left: 0;
-    position: absolute;
-    right: 0;
-    top: 0;
-
-    circle {
-      stroke: ${theme.sanity.color.card.enabled.border /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-      stroke-width: 3;
-      fill: none;
-    }
-  `
-})
-
-const CustomCard = styled(Card)`
-  position: relative;
-
-  &[data-focused='true'] {
-    z-index: 1;
-  }
-
-  &[data-start-date='true'] {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
-  }
-
-  &[data-end-date='true'] {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-  }
-
-  &[data-within-range='true'] {
-    border-radius: 0;
-  }
-`
 
 export function CalendarDay({date, onSelect}: CalendarDayProps) {
   const handleClick = useCallback(() => {
@@ -78,17 +79,17 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
     isBefore(date, selectedEndDate)
 
   return (
-    <CustomCard
-      __unstable_focusRing
+    <StudioCard
       aria-label={date.toDateString()}
       aria-pressed={isSelected}
+      as="button"
       data-end-date={isEndDate ? true : undefined}
       data-focused={isFocused ? 'true' : ''}
       data-ui="CalendarDay"
       aria-selected={isSelected}
       data-start-date={isStartDate ? true : undefined}
       data-within-range={isWithinRange ? true : undefined}
-      forwardedAs="button"
+      focusRing
       onClick={handleClick}
       paddingX={3}
       paddingY={2}
@@ -97,29 +98,37 @@ export function CalendarDay({date, onSelect}: CalendarDayProps) {
       selected={isSelected || isStartDate || isEndDate}
       tabIndex={-1}
       tone={isWithinRange ? 'primary' : 'default'}
+      type="button"
+      xstyle={[
+        styles.card,
+        isFocused && styles.focused,
+        isStartDate && styles.startDate,
+        isEndDate && styles.endDate,
+        isWithinRange && styles.withinRange,
+      ]}
     >
       {isToday && (
-        <CircleSvg
+        <svg
           height="100%"
           preserveAspectRatio="xMidYMid meet"
           vectorEffect="non-scaling-stroke"
           viewBox="0 0 100 100"
           width="100%"
+          {...stylex.props(styles.circle)}
         >
-          <circle cx="50" cy="50" r="40%" />
-        </CircleSvg>
+          <circle cx="50" cy="50" r="40%" {...stylex.props(styles.circleStroke)} />
+        </svg>
       )}
+
       <Text
-        align="center"
-        muted={!isSelected && !isCurrentMonth}
-        size={1}
-        weight={isCurrentMonth ? 'medium' : 'regular'}
         as="div"
-        trim={true}
-        style={{color: `var(--card${!isSelected && !isCurrentMonth ? '-muted' : ''}-fg-color)`}}
+        hasCapsize
+        justify="center"
+        type={isCurrentMonth ? 'label' : 'supporting'}
+        xstyle={!isSelected && !isCurrentMonth ? styles.mutedFg : styles.fg}
       >
         {date.getDate()}
       </Text>
-    </CustomCard>
+    </StudioCard>
   )
 }

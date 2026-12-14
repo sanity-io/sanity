@@ -1,4 +1,6 @@
-import {Badge, type BadgeTone, Inline} from '@sanity/ui'
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useCallback, useDeferredValue} from 'react'
 import {type DocumentBadgeDescription} from 'sanity'
 
@@ -10,19 +12,28 @@ interface DocumentBadgesInnerProps {
   states: DocumentBadgeDescription[]
 }
 
-const BADGE_TONES: Record<string, BadgeTone | undefined> = {
-  primary: 'primary',
-  success: 'positive',
-  warning: 'caution',
-  danger: 'critical',
+type BadgeVariant = 'info' | 'success' | 'warning' | 'error'
+
+const BADGE_VARIANTS: Record<string, BadgeVariant | undefined> = {
+  primary: 'info',
+  success: 'success',
+  warning: 'warning',
+  danger: 'error',
 }
+
+const styles = stylex.create({
+  badge: {
+    display: 'inline-flex',
+    whiteSpace: 'nowrap',
+  },
+})
 
 const DocumentBadgesInner = memo(function DocumentBadgesInner({states}: DocumentBadgesInnerProps) {
   if (states.length === 0) {
     return null
   }
   return (
-    <Inline gap={1}>
+    <HStack align="center" gap={1} wrap="wrap">
       {states.map((badge, index) => (
         <Tooltip
           key={`${badge.label}-${index}`}
@@ -31,19 +42,15 @@ const DocumentBadgesInner = memo(function DocumentBadgesInner({states}: Document
           placement="top"
           portal
         >
-          <Badge
-            fontSize={1}
-            paddingX={2}
-            paddingY={1}
-            radius={4}
-            tone={badge.color ? BADGE_TONES[badge.color] : undefined}
-            style={{whiteSpace: 'nowrap'}}
-          >
-            {badge.label}
-          </Badge>
+          <span {...stylex.props(styles.badge)}>
+            <Badge
+              label={badge.label}
+              variant={badge.color ? BADGE_VARIANTS[badge.color] : undefined}
+            />
+          </span>
         </Tooltip>
       ))}
-    </Inline>
+    </HStack>
   )
 })
 

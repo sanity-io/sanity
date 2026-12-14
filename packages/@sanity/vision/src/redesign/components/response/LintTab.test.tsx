@@ -1,13 +1,13 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {fireEvent, render, screen} from '@testing-library/react'
 import {type ComponentProps, type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
 import {type QueryLintFinding} from '../../util/groqLint'
 import {LintTab} from './LintTab'
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
 }))
 vi.mock('sanity/i18n', () => ({
@@ -19,7 +19,7 @@ vi.mock('sanity/i18n', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// Astryx reads the color scheme and reduced motion preferences
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -33,8 +33,6 @@ vi.stubGlobal(
     dispatchEvent: vi.fn(),
   })),
 )
-
-const theme = buildTheme()
 
 const findings: QueryLintFinding[] = [
   {
@@ -60,11 +58,9 @@ const findings: QueryLintFinding[] = [
 function renderTab(props: Partial<ComponentProps<typeof LintTab>> = {}) {
   const onReveal = vi.fn()
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <LintTab findings={findings} onReveal={onReveal} {...props} />
-      </LayerProvider>
-    </ThemeProvider>,
+    <VisionTestProvider>
+      <LintTab findings={findings} onReveal={onReveal} {...props} />
+    </VisionTestProvider>,
   )
   return {onReveal}
 }

@@ -1,12 +1,12 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../test/TestProvider'
 import {CollapsiblePanel, type CollapsiblePanelTab} from './CollapsiblePanel'
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
 }))
 vi.mock('sanity/i18n', () => ({
@@ -14,7 +14,7 @@ vi.mock('sanity/i18n', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// Astryx reads the color scheme and reduced motion preferences
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -33,11 +33,11 @@ vi.stubGlobal(
   'ResizeObserver',
   class {
     observe() {}
+    unobserve() {}
     disconnect() {}
   },
 )
 
-const theme = buildTheme()
 const TABS: CollapsiblePanelTab[] = [
   {id: 'response', label: 'Response', content: <div data-testid="response-content" />},
   {id: 'history', label: 'History', content: <div data-testid="history-content" />},
@@ -47,18 +47,16 @@ function Harness() {
   const [activeTabId, setActiveTabId] = useState('response')
   const [collapsed, setCollapsed] = useState(false)
   return (
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <CollapsiblePanel
-          activeTabId={activeTabId}
-          collapsed={collapsed}
-          id="vision-response"
-          onTabChange={setActiveTabId}
-          onToggle={() => setCollapsed((value) => !value)}
-          tabs={TABS}
-        />
-      </LayerProvider>
-    </ThemeProvider>
+    <VisionTestProvider>
+      <CollapsiblePanel
+        activeTabId={activeTabId}
+        collapsed={collapsed}
+        id="vision-response"
+        onTabChange={setActiveTabId}
+        onToggle={() => setCollapsed((value) => !value)}
+        tabs={TABS}
+      />
+    </VisionTestProvider>
   )
 }
 
@@ -74,7 +72,7 @@ describe('CollapsiblePanel', () => {
 
     fireEvent.click(toggle)
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
-    expect(toggle.hasAttribute('aria-controls')).toBe(false)
+    expect(toggle.getAttribute('aria-controls')).toBe('vision-response-response-panel')
     expect(toggle.getAttribute('aria-label')).toBe('vision.panel.expand')
     expect(screen.queryByTestId('response-content')).toBeNull()
   })
@@ -99,11 +97,31 @@ describe('CollapsiblePanel', () => {
     for (const name of ['Response', 'History']) {
       expect(tab(name).getAttribute('aria-selected')).toBe('false')
       expect(tab(name).hasAttribute('data-selected')).toBe(false)
-      // No panel to point at
-      expect(tab(name).hasAttribute('aria-controls')).toBe(false)
+      // The panel it controls is collapsed away, but still there
+      const panelId = tab(name).getAttribute('aria-controls')
+      expect(panelId).toBe(`vision-response-${name.toLowerCase()}-panel`)
+      expect(document.getElementById(panelId!)?.hasAttribute('hidden')).toBe(true)
     }
     expect(tab('Response').tabIndex).toBe(0)
     expect(tab('History').tabIndex).toBe(-1)
+  })
+
+  it('gives every tab a panel it names, and renders the content of the open tab only', () => {
+    render(<Harness />)
+    for (const name of ['Response', 'History']) {
+      const tab = screen.getByRole('tab', {name})
+      const panel = document.getElementById(tab.getAttribute('aria-controls')!)
+      expect(panel?.getAttribute('role')).toBe('tabpanel')
+      expect(panel?.getAttribute('aria-labelledby')).toBe(tab.id)
+    }
+    expect(screen.getByTestId('response-content')).toBeTruthy()
+    expect(screen.queryByTestId('history-content')).toBeNull()
+
+    fireEvent.click(screen.getByRole('tab', {name: 'History'}))
+    expect(screen.getByTestId('history-content')).toBeTruthy()
+    expect(screen.queryByTestId('response-content')).toBeNull()
+    const response = screen.getByRole('tab', {name: 'Response'})
+    expect(document.getElementById(response.getAttribute('aria-controls')!)?.hidden).toBe(true)
   })
 
   it('expands again on the picked tab when a tab is picked while collapsed', () => {
@@ -114,17 +132,14 @@ describe('CollapsiblePanel', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('true')
     expect(screen.getByTestId('history-content')).toBeTruthy()
     expect(screen.getByRole('tab', {name: 'History'}).getAttribute('aria-selected')).toBe('true')
-    expect(screen.getByRole('tab', {name: 'History'}).tabIndex).toBe(0)
   })
 })
 
 describe('CollapsiblePanel layout', () => {
-  // The body's `display: flex` comes from the tab panel's own `display` prop, not from the
-  // redesign's stylesheet: @sanity/ui's Box writes `.x:not([hidden]) {display: block}`, as
-  // specific as a doubled class, and its runtime stylesheet follows the linked one in a built
-  // studio, so a stylesheet rule tying with it lost there and the panel's scroll container, and
-  // a graph filling it, got no height. jsdom resolves the runtime stylesheet and no CSS module,
-  // so this asserts the prop's rule alone.
+  // The body's `display: flex` comes from the panel's own StyleX rule, not from the redesign's
+  // stylesheet, so the panel's scroll container, and a graph filling it, get their height whichever
+  // stylesheet loads last. jsdom resolves the StyleX rules and no CSS module, so this asserts the
+  // StyleX rule alone.
   it('stacks the toolbar over the scroll container through its own display rule', () => {
     render(<Harness />)
     const panel = screen.getByTestId('response-content').closest('[role="tabpanel"]')

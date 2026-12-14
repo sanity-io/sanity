@@ -1,6 +1,6 @@
+import {Text} from '@astryxdesign/core/Text'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {useCallback} from 'react'
-import {Text} from 'ui5'
 
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {TooltipOfDisabled} from '../../../components/TooltipOfDisabled'
@@ -17,7 +17,7 @@ export function FieldActionMenuItem(props: {action: DocumentFieldActionItem}) {
   }, [action])
 
   const disabledTooltipContent = typeof action.disabled === 'object' && (
-    <Text size={1} as="div" trim={true}>
+    <Text type="supporting" color="inherit" display="block" hasCapsize>
       {action.disabled.reason}
     </Text>
   )

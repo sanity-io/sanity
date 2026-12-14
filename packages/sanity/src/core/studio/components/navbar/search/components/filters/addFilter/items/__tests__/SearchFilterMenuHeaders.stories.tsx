@@ -1,7 +1,9 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../../../../../../astryx'
+import {mutedStyles} from '../../../../../../../../../form/inputs/arrays/common/typography'
 import {type FilterMenuItemHeader} from '../../../../../types'
 import {MenuItemHeader} from '../MenuItemHeader'
 
@@ -33,27 +35,27 @@ type Story = StoryObj<typeof meta>
 export const Tones: Story = {
   args: {item: DEFAULT_HEADER},
   render: () => (
-    <Card padding={4} style={{maxWidth: 320}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 320}}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
             default
           </Text>
           <MenuItemHeader item={DEFAULT_HEADER} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
             caution
           </Text>
           <MenuItemHeader item={CAUTION_HEADER} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="label" xstyle={mutedStyles.text}>
             critical
           </Text>
           <MenuItemHeader item={CRITICAL_HEADER} />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

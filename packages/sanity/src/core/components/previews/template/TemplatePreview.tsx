@@ -1,11 +1,14 @@
-import {rem, TextSkeleton} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ElementType, isValidElement, type ReactNode} from 'react'
 import {isValidElementType} from 'react-is'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {Media, type MediaProps} from '../_common/Media'
+import {TextLineSkeleton} from '../_common/TextLineSkeleton'
 import {PREVIEW_SIZES} from '../constants'
 import {type PreviewMediaDimensions} from '../types'
 
@@ -28,31 +31,38 @@ const DEFAULT_MEDIA_DIMENSION: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const Root = styled(Box)`
-  height: 100%;
+const styles = stylex.create({
+  root: {
+    height: '100%',
+  },
+  // `PREVIEW_SIZES.default.media.height` (33px) in rem: StyleX needs a value it can read at build time
+  header: {
+    height: '2.0625rem',
+  },
+  body: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  description: {
+    marginTop: primitives['--sanity-space-3'],
+    whiteSpace: 'break-spaces',
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
-  a {
-    color: currentColor;
-    text-decoration: none;
-  }
-
-  svg[data-sanity-icon] {
-    margin: 0;
-  }
-`
-
-const HeaderFlex = styled(Flex).attrs({alignItems: 'center'})`
-  height: ${rem(PREVIEW_SIZES.default.media.height)};
-`
-
-const TitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1})`
-  max-width: ${rem(160)};
-  width: 80%;
-`
-
-const SubtitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(120)};
-  width: 60%;
+// The title and subtitle are content supplied by the template, so these rules target the links
+// and icons inside it. React hoists the stylesheet into the head once.
+const TEMPLATE_PREVIEW_CSS = `
+[data-template-preview] a {
+  color: currentColor;
+  text-decoration: none;
+}
+[data-template-preview] svg[data-sanity-icon] {
+  margin: 0;
+}
 `
 
 /**
@@ -71,58 +81,94 @@ export function TemplatePreview(props: TemplatePreviewProps) {
 
   if (isPlaceholder) {
     return (
-      <Root>
-        <HeaderFlex>
-          <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
-            <TitleSkeleton />
-            <SubtitleSkeleton />
-          </Flex>
-        </HeaderFlex>
-      </Root>
+      <div data-template-preview="" {...stylex.props(styles.root)}>
+        <style href="sanity-template-preview" precedence="default">
+          {TEMPLATE_PREVIEW_CSS}
+        </style>
+        <HStack align="center" xstyle={styles.header}>
+          <VStack gap={2} xstyle={styles.body}>
+            <TextLineSkeleton maxWidth={160} width="80%" />
+            <TextLineSkeleton maxWidth={120} width="60%" />
+          </VStack>
+        </HStack>
+      </div>
     )
   }
 
   return (
-    <Root>
-      <HeaderFlex>
-        <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
+    <div data-template-preview="" {...stylex.props(styles.root)}>
+      <style href="sanity-template-preview" precedence="default">
+        {TEMPLATE_PREVIEW_CSS}
+      </style>
+      <HStack align="center" xstyle={styles.header}>
+        <VStack gap={2} xstyle={styles.body}>
           {isValidElementType(Title) && (
-            <Text truncate={1} as="div" trim={true}>
+            <Text
+              as="div"
+              color="inherit"
+              hasCapsize
+              hasTruncateTooltip={false}
+              maxLines={1}
+              type="body"
+            >
               <Title layout="default" />
             </Text>
           )}
           {isValidElement(Title) && (
-            <Text truncate={1} as="div" trim={true}>
+            <Text
+              as="div"
+              color="inherit"
+              hasCapsize
+              hasTruncateTooltip={false}
+              maxLines={1}
+              type="body"
+            >
               {Title}
             </Text>
           )}
 
           {isValidElementType(Subtitle) && (
-            <Text muted size={1} truncate={1} as="div" trim={true}>
+            <Text
+              as="div"
+              color="inherit"
+              hasCapsize
+              hasTruncateTooltip={false}
+              maxLines={1}
+              type="supporting"
+              xstyle={styles.muted}
+            >
               <Subtitle layout="default" />
             </Text>
           )}
           {isValidElement(Subtitle) && (
-            <Text muted size={1} truncate={1} as="div" trim={true}>
+            <Text
+              as="div"
+              color="inherit"
+              hasCapsize
+              hasTruncateTooltip={false}
+              maxLines={1}
+              type="supporting"
+              xstyle={styles.muted}
+            >
               {Subtitle}
             </Text>
           )}
-        </Flex>
+        </VStack>
 
         {media && (
-          <Flex alignItems="flex-start" paddingLeft={2}>
+          <HStack align="start" paddingInlineStart={2}>
             <Media dimensions={mediaDimensions} layout="default" media={media} />
-          </Flex>
+          </HStack>
         )}
-      </HeaderFlex>
+      </HStack>
 
       {description && (
-        <Box marginTop={3}>
-          <Text muted size={1} style={{whiteSpace: 'break-spaces'}} as="div" trim={true}>
+        <div {...stylex.props(styles.description)}>
+          <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={styles.muted}>
             {description}
           </Text>
-        </Box>
+        </div>
       )}
-    </Root>
+    </div>
   )
 }

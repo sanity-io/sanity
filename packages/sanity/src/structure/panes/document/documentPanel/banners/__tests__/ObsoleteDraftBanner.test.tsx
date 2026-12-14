@@ -7,6 +7,7 @@ import {createTestProvider} from '../../../../../../../test/testUtils/TestProvid
 import {useDocumentOperation} from '../../../../../../core/hooks/useDocumentOperation'
 import {type TargetDocumentState} from '../../../../../../core/hooks/useTargetDocumentState'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {isDisabled} from '../../../__tests__/isDisabled'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {ObsoleteDraftBanner} from '../ObsoleteDraftBanner'
 
@@ -97,7 +98,7 @@ describe('ObsoleteDraftBanner', () => {
       {wrapper},
     )
 
-    expect(await screen.findByRole('button', {name: 'Publish draft'})).toBeDisabled()
+    expect(isDisabled(await screen.findByRole('button', {name: 'Publish draft'}))).toBe(true)
 
     await hoverButton('Publish draft')
     expect(
@@ -118,7 +119,7 @@ describe('ObsoleteDraftBanner', () => {
       {wrapper},
     )
 
-    expect(await screen.findByRole('button', {name: 'Discard draft'})).toBeDisabled()
+    expect(isDisabled(await screen.findByRole('button', {name: 'Discard draft'}))).toBe(true)
 
     await hoverButton('Discard draft')
     expect(await screen.findByText('This document is not published')).toBeInTheDocument()
@@ -160,7 +161,7 @@ describe('ObsoleteDraftBanner', () => {
     )
 
     const button = await screen.findByRole('button', {name: 'Publish draft'})
-    expect(button).toBeEnabled()
+    expect(isDisabled(button)).toBe(false)
 
     await hoverButton('Publish draft')
     expect(await screen.findByText('Publish draft to continue editing.')).toBeInTheDocument()
@@ -187,7 +188,7 @@ describe('ObsoleteDraftBanner', () => {
       {wrapper},
     )
 
-    expect(await screen.findByRole('button', {name: 'Publish draft'})).toBeEnabled()
+    expect(isDisabled(await screen.findByRole('button', {name: 'Publish draft'}))).toBe(false)
 
     await hoverButton('Publish draft')
     expect(await screen.findByText('Publish draft to continue editing.')).toBeInTheDocument()

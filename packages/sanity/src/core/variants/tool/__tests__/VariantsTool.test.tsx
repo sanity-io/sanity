@@ -253,7 +253,8 @@ describe('VariantsTool', () => {
 
       await user.click(screen.getByRole('button', {name: 'New variant definition'}))
 
-      expect(await screen.findByText('Unable to perform this action')).toBeInTheDocument()
+      // The toast text is also copied into a live region for screen readers
+      expect(await screen.findAllByText('Unable to perform this action')).not.toHaveLength(0)
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     })
   })

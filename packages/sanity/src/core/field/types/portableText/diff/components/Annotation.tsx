@@ -1,8 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {isKeySegment, type ObjectSchemaType, type Path, type PortableTextChild} from '@sanity/types'
-import {useClickOutsideEvent} from '@sanity/ui'
 import {toString} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {
+  type ComponentProps,
   type MouseEvent,
   type ReactNode,
   useCallback,
@@ -13,11 +18,12 @@ import {
   useState,
 } from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
 
 import {Popover} from '../../../../../../ui-components/popover/Popover'
+import {useClickOutsideEvent} from '../../../../../astryx'
 import {useChangeIndicatorsReportedValues} from '../../../../../changeIndicators/tracker'
+import {mergeStyleXProps} from '../../../../../form/components/mergeStyleXProps'
+import {mutedStyles} from '../../../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useDiffAnnotationColor} from '../../../../diff/annotations/hooks'
 import {ChangeList} from '../../../../diff/components/ChangeList'
@@ -34,30 +40,40 @@ interface AnnotationProps {
   children: ReactNode
 }
 
-const AnnotationWrapper = styled.div`
-  text-decoration: none;
-  display: inline;
-  position: relative;
-  border: 0;
-  padding: 0;
-  border-bottom: 2px dotted currentColor;
-  box-shadow: inset 0 0 0 1px var(--card-border-color);
-  white-space: nowrap;
-  align-items: center;
-  background-color: color(var(--card-fg-color) a(10%));
+const styles = stylex.create({
+  wrapper: {
+    alignItems: 'center',
+    borderWidth: 0,
+    borderBottomWidth: 2,
+    borderBottomStyle: 'dotted',
+    borderBottomColor: 'currentColor',
+    boxShadow: 'inset 0 0 0 1px var(--card-border-color)',
+    display: 'inline',
+    padding: 0,
+    position: 'relative',
+    textDecoration: 'none',
+    whiteSpace: 'nowrap',
+  },
+  changed: {
+    cursor: 'pointer',
+  },
+  removed: {
+    textDecoration: 'line-through',
+  },
+  chevron: {
+    paddingInline: primitives['--sanity-space-1'],
+  },
+})
 
-  &[data-changed] {
-    cursor: pointer;
-  }
+function AnnotationWrapper(props: ComponentProps<'div'> & {changed?: boolean; removed?: boolean}) {
+  const {changed, className, removed, style, ...rest} = props
+  const merged = mergeStyleXProps(
+    stylex.props(styles.wrapper, changed && styles.changed, removed && styles.removed),
+    {className, style},
+  )
 
-  &[data-removed] {
-    text-decoration: line-through;
-  }
-
-  &:hover ${PreviewContainer} {
-    opacity: 1;
-  }
-`
+  return <div {...rest} {...merged} />
+}
 
 export function Annotation({
   children,
@@ -170,10 +186,10 @@ function AnnnotationWithDiff({
 
   const popoverContent = (
     <DiffContext.Provider value={value}>
-      <PopoverContainer padding={3}>
+      <PopoverContainer>
         <div>
           {emptyObject && (
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="inherit" hasCapsize type="label" xstyle={mutedStyles.text}>
               {t('changes.portable-text.empty-object-annotation', {
                 annotationType: schemaType.title || schemaType.name,
               })}
@@ -188,22 +204,24 @@ function AnnnotationWithDiff({
   return (
     <AnnotationWrapper
       {...restProps}
+      changed
       onClick={handleOpenPopup}
+      removed={diff.action === 'removed'}
       style={style}
       data-changed=""
       data-removed={diff.action === 'removed' ? '' : undefined}
     >
       <Popover content={popoverContent} open={open} ref={popoverRef} portal>
-        <PreviewContainer paddingLeft={1}>
+        <PreviewContainer paddedStart>
           <DiffTooltip
             annotations={annotations}
             description={t('changes.portable-text.annotation', {context: diff.action})}
           >
-            <InlineBox style={{display: 'inline-flex'}}>
+            <InlineBox inlineFlex>
               <span>{children}</span>
-              <Flex alignItems="center" paddingX={1}>
-                <Icon icon={ChevronDownIcon} size={0} style={{color: 'inherit'}} />
-              </Flex>
+              <HStack align="center" xstyle={styles.chevron}>
+                <Icon color="inherit" icon={ChevronDownIcon} size="sm" />
+              </HStack>
             </InlineBox>
           </DiffTooltip>
         </PreviewContainer>

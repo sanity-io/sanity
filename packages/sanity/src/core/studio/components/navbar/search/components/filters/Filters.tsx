@@ -1,5 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
@@ -8,6 +9,13 @@ import {getFilterKey} from '../../utils/filterUtils'
 import {AddFilterButton} from './addFilter/AddFilterButton'
 import {DocumentTypesButton} from './documentTypes/DocumentTypesButton'
 import {FilterButton} from './filter/FilterButton'
+
+const styles = stylex.create({
+  filters: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 /**
  * @internal
@@ -52,8 +60,8 @@ export function Filters({showTypeFilter = true}: {showTypeFilter?: boolean}) {
 
   return (
     <>
-      <Flex alignItems="flex-start" gap={3} justifyContent="space-between" padding={2}>
-        <Flex flexBasis="0%" flexGrow={1} gap={2} flexWrap="wrap">
+      <HStack align="start" gap={3} justify="between" padding={2}>
+        <HStack gap={2} wrap="wrap" xstyle={styles.filters}>
           {showTypeFilter && <DocumentTypesButton />}
           {filters?.map((filter) => {
             const key = getFilterKey(filter)
@@ -66,15 +74,15 @@ export function Filters({showTypeFilter = true}: {showTypeFilter?: boolean}) {
             )
           })}
           {!fullscreen && <AddFilterButton />}
-        </Flex>
+        </HStack>
         {clearFiltersButtonVisible && !fullscreen && clearFiltersButton}
-      </Flex>
+      </HStack>
 
       {fullscreen && (
-        <Flex justifyContent="space-between" paddingBottom={2} paddingX={2}>
+        <HStack justify="between" paddingBlockEnd={2} paddingInline={2}>
           <AddFilterButton />
           {clearFiltersButtonVisible && clearFiltersButton}
-        </Flex>
+        </HStack>
       )}
     </>
   )

@@ -1,38 +1,33 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {ControlsIcon} from '@sanity/icons/Controls'
 import {SearchIcon} from '@sanity/icons/Search'
-import {SpinnerIcon} from '@sanity/icons/Spinner'
-import {Card} from '@sanity/ui'
-import {type ChangeEvent, useCallback, useEffect, useRef, type RefAttributes} from 'react'
-import {keyframes, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useEffect, useRef, type RefAttributes} from 'react'
 
 import {Button} from '../../../../../../ui-components/button/Button'
+import {StudioCard} from '../../../../../astryx'
 import {StatusButton} from '../../../../../components/StatusButton'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../contexts/search/useSearchState'
 import {hasSearchableTerms} from '../utils/hasSearchableTerms'
 import {CustomTextInput} from './common/CustomTextInput'
 
-const rotate = keyframes`
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-`
-
-const AnimatedSpinnerIcon = styled(SpinnerIcon)`
-  animation: ${rotate} 500ms linear infinite;
-  height: round(1em, 2px);
-  width: round(1em, 2px);
-`
-
-const FilterDiv = styled.div`
-  line-height: 0;
-  position: relative;
-`
+const styles = stylex.create({
+  root: {
+    flex: 'none',
+  },
+  field: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  filterToggle: {
+    lineHeight: 0,
+    position: 'relative',
+  },
+})
 
 interface SearchHeaderProps {
   ariaInputLabel?: string
@@ -73,13 +68,9 @@ export function SearchHeader({
     [dispatch, filtersVisible],
   )
   const handleQueryChange = useCallback(
-    (e: ChangeEvent<HTMLInputElement>) =>
-      dispatch({type: 'TERMS_QUERY_SET', query: e.currentTarget.value}),
+    (nextQuery: string) => dispatch({type: 'TERMS_QUERY_SET', query: nextQuery}),
     [dispatch],
   )
-  const handleQueryClear = useCallback(() => {
-    dispatch({type: 'TERMS_QUERY_SET', query: ''})
-  }, [dispatch])
 
   /**
    * Always show filters on non-fullscreen mode
@@ -97,14 +88,8 @@ export function SearchHeader({
   const notificationBadgeVisible = filters.length > 0 || types.length > 0
 
   return (
-    <Card flex="none">
-      <Flex
-        alignItems="center"
-        flexBasis="0%"
-        flexGrow={1}
-        gap={fullscreen ? 2 : 1}
-        padding={fullscreen ? 2 : 1}
-      >
+    <StudioCard xstyle={styles.root}>
+      <HStack align="center" gap={fullscreen ? 2 : 1} padding={fullscreen ? 2 : 1}>
         {/* (Fullscreen) Close button */}
         {fullscreen && (
           <Button
@@ -118,30 +103,26 @@ export function SearchHeader({
         )}
 
         {/* Search field */}
-        <Box flexBasis="0%" flexGrow={1}>
+        <div {...stylex.props(styles.field)}>
           <CustomTextInput
-            __unstable_disableFocusRing
-            $background={fullscreen}
-            $smallClearButton={fullscreen}
-            aria-label={ariaLabel}
             autoComplete="off"
-            border={false}
-            clearButton={!!query}
-            fontSize={[2, 2, 1]}
-            icon={loading ? AnimatedSpinnerIcon : SearchIcon}
+            hasBackground={fullscreen}
+            hasClear={!!query}
+            hasSpellCheck={false}
+            isLabelHidden
+            label={ariaLabel}
             onChange={handleQueryChange}
-            onClear={handleQueryClear}
             placeholder={t('search.placeholder')}
-            radius={2}
             ref={ref}
-            spellCheck={false}
+            size={fullscreen ? 'lg' : 'md'}
+            startIcon={loading ? <Spinner shade="subtle" size="sm" /> : SearchIcon}
             value={query}
           />
-        </Box>
+        </div>
 
         {/* Filter toggle */}
         {fullscreen && (
-          <FilterDiv>
+          <div {...stylex.props(styles.filterToggle)}>
             <StatusButton
               aria-expanded={filtersVisible}
               aria-label={t('search.action.toggle-filters-aria-label', {
@@ -159,9 +140,9 @@ export function SearchHeader({
                 }),
               }}
             />
-          </FilterDiv>
+          </div>
         )}
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }

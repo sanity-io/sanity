@@ -1,11 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {CloseIcon} from '@sanity/icons/Close'
 import {CollapseIcon} from '@sanity/icons/Collapse'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {SplitVerticalIcon} from '@sanity/icons/SplitVertical'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {
   memo,
   useCallback,
@@ -17,9 +19,8 @@ import {
 } from 'react'
 import {type DocumentActionDescription, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
 
+import {StudioCard} from '../../../../../core/astryx'
 import {useZIndex} from '../../../../../core/components/zOffsets/useZIndex'
 import {useFieldActions} from '../../../../../core/form/field/actions/useFieldActions'
 import {FieldPresenceInner} from '../../../../../core/presence/FieldPresence'
@@ -57,40 +58,50 @@ export interface DocumentPanelHeaderProps {
   menuItems: PaneMenuItem[]
 }
 
-const HorizontalScroller = styled(Card)<{$showGradient: boolean}>((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    z-index: 1;
-    flex: 1;
-    position: relative;
-    > div {
-      /* scrollbar-width is not inherited, so it has to be set on the element that scrolls */
-      scrollbar-width: none;
-      &::-webkit-scrollbar {
-        width: 0;
-        height: 0;
-      }
-    }
-
-    ${
-      props.$showGradient &&
-      css`
-        &::after {
-          content: '';
-          display: block;
-          position: absolute;
-          top: 0;
-          right: 0;
-          bottom: 0;
-          width: 150px;
-          background: linear-gradient(to right, ${rgba(theme.color.bg, 0)}, var(--card-bg-color));
-          transition: 'opacity 300ms ease-out';
-          pointer-events: none;
-        }
-      `
-    }
-  `
+const styles = stylex.create({
+  toolbar: {
+    lineHeight: 0,
+    position: 'relative',
+  },
+  scroller: {
+    flex: 1,
+    position: 'relative',
+    zIndex: 1,
+  },
+  scrollerGradient: {
+    '::after': {
+      backgroundImage: 'linear-gradient(to right, transparent, var(--card-bg-color))',
+      bottom: 0,
+      content: '""',
+      display: 'block',
+      pointerEvents: 'none',
+      position: 'absolute',
+      right: 0,
+      top: 0,
+      width: 150,
+    },
+  },
+  // scrollbar-width is not inherited, so it has to be set on the element that scrolls
+  scrollArea: {
+    'flexBasis': '0%',
+    'flexGrow': 1,
+    'scrollbarWidth': 'none',
+    '::-webkit-scrollbar': {
+      height: 0,
+      width: 0,
+    },
+  },
+  scrollAreaShrink: {
+    minWidth: 0,
+  },
+  actions: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  presence: {
+    marginInlineEnd: primitives['--sanity-space-2'],
+  },
 })
 
 export const DocumentPanelHeader = memo(function DocumentPanelHeader(
@@ -217,55 +228,53 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
           backButton={backButton}
         />
       ) : (
-        <Card
+        <StudioCard
           // Stable CSS hook for hiding the toolbar. Public contract: do not rename or remove.
           data-sanity-document-toolbar=""
           hidden={collapsed}
-          style={{lineHeight: 0, position: 'relative', zIndex: paneHeaderZIndex}}
+          style={{zIndex: paneHeaderZIndex}}
+          xstyle={styles.toolbar}
           borderBottom
         >
-          <Flex gap={3} paddingY={3} justifyContent="space-between" alignItems="center">
+          <HStack gap={3} paddingBlock={3} justify="between" align="center">
             {
               // Variants switch the inventory on today; checking both keeps the navigation for variants if
               // that coupling is ever removed.
               beta?.variants?.enabled === true || hasDocumentGroupInventory ? (
-                <HorizontalScroller $showGradient={showGradient}>
-                  <Flex
-                    flexBasis="0%"
-                    flexGrow={1}
-                    alignItems="center"
-                    overflow="auto"
-                    paddingX={3}
+                <StudioCard xstyle={[styles.scroller, showGradient && styles.scrollerGradient]}>
+                  <HStack
+                    align="center"
+                    isScrollable
+                    paddingInline={3}
                     data-testid="document-panel-navigation"
                     ref={scrollContainerRef}
-                    style={{minWidth: 0}}
+                    xstyle={[styles.scrollArea, styles.scrollAreaShrink]}
                   >
                     <DocumentPanelNavigation />
-                  </Flex>
-                </HorizontalScroller>
+                  </HStack>
+                </StudioCard>
               ) : (
-                <HorizontalScroller $showGradient={showGradient}>
-                  <Flex
-                    flexBasis="0%"
-                    flexGrow={1}
+                <StudioCard xstyle={[styles.scroller, showGradient && styles.scrollerGradient]}>
+                  <HStack
                     gap={1}
-                    overflow="auto"
-                    paddingX={3}
+                    isScrollable
+                    paddingInline={3}
                     data-testid="document-perspective-list"
                     ref={scrollContainerRef}
+                    xstyle={styles.scrollArea}
                   >
                     <DocumentPerspectiveList />
-                  </Flex>
-                </HorizontalScroller>
+                  </HStack>
+                </StudioCard>
               )
             }
 
-            <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingRight={3}>
-              <Flex alignItems="center" gap={1}>
+            <VStack paddingInlineEnd={3} xstyle={styles.actions}>
+              <HStack align="center" gap={1}>
                 {documentLevelPresence.length > 0 && (
-                  <Box data-testid="document-level-presence" marginRight={2}>
+                  <div data-testid="document-level-presence" {...stylex.props(styles.presence)}>
                     <FieldPresenceInner presence={documentLevelPresence} stack />
-                  </Box>
+                  </div>
                 )}
                 {unstable_languageFilter.length > 0 && (
                   <>
@@ -349,10 +358,10 @@ export const DocumentPanelHeader = memo(function DocumentPanelHeader(
                     as={BackLink}
                   />
                 )}
-              </Flex>
-            </Box>
-          </Flex>
-        </Card>
+              </HStack>
+            </VStack>
+          </HStack>
+        </StudioCard>
       )}
     </TooltipDelayGroupProvider>
   )

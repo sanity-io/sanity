@@ -1,12 +1,12 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
 import {type ResultViewCopy} from '../../../components/ResultView'
 import {ResultGraph} from './ResultGraph'
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
 }))
 vi.mock('sanity/i18n', () => ({
@@ -34,8 +34,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 const result = [
   {_id: 'a', name: 'Ada', author: {name: 'Bea', tags: ['x', 'y']}},
   {_id: 'b', name: 'Cy'},
@@ -44,11 +42,9 @@ const result = [
 function renderGraph(value: unknown = result) {
   const copy: ResultViewCopy = {label: 'Copy value', onCopy: vi.fn()}
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <ResultGraph copy={copy} id="vision-result-content" value={value} />
-      </LayerProvider>
-    </ThemeProvider>,
+    <VisionTestProvider>
+      <ResultGraph copy={copy} id="vision-result-content" value={value} />
+    </VisionTestProvider>,
   )
   return {copy}
 }

@@ -1,13 +1,23 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type RefAttributes} from 'react'
-import {Box, type PaddingProps} from 'ui5'
 
+import {Layer, StudioCard} from '../../../core/astryx'
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
-import {Root, RootCard} from './PaneFooter.styles'
 import {usePane} from './usePane'
+
+const styles = stylex.create({
+  root: {
+    position: 'sticky',
+    bottom: 0,
+  },
+  card: {
+    paddingBottom: 'env(safe-area-inset-bottom)',
+  },
+})
 
 interface PaneFooterProps {
   children?: ReactNode
-  padding?: PaddingProps['padding']
+  padding?: number | number[]
 }
 
 /**
@@ -21,17 +31,20 @@ export function PaneFooter(props: PaneFooterProps & RefAttributes<HTMLDivElement
 
   return (
     <LegacyLayerProvider zOffset="paneFooter">
-      <Root
+      <Layer
+        {...stylex.props(styles.root)}
         data-testid="pane-footer"
         // Stable CSS hook for hiding the document footer. Public contract: do not rename or remove.
         data-sanity-document-footer=""
         hidden={collapsed}
         ref={ref}
       >
-        <RootCard tone="inherit">
-          <Box padding={padding}>{children}</Box>
-        </RootCard>
-      </Root>
+        <StudioCard tone="inherit" xstyle={styles.card}>
+          <StudioCard tone="inherit" padding={padding}>
+            {children}
+          </StudioCard>
+        </StudioCard>
+      </Layer>
     </LegacyLayerProvider>
   )
 }

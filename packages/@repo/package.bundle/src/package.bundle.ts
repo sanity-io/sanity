@@ -1,9 +1,11 @@
+import {createHash} from 'node:crypto'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
 import {pandacss} from '@pandacss/vite'
 import {viteBuildTarget} from '@repo/browser-targets'
 import {viteCssModules} from '@repo/css-modules-kit'
+import {sanityStylexBuild} from '@repo/stylex/vite'
 import {MADE_WITH_PANDA_SYMBOL} from '@sanity/pandacss-tsdown-plugin'
 import {removeCascadeLayers} from '@sanity/pandacss-tsdown-plugin/vite'
 import viteReact from '@vitejs/plugin-react'
@@ -106,10 +108,18 @@ export function createDefaultConfig({
             // the package's own `bundle.css` (`removeCascadeLayers()` is the pass behind
             // `cascadeLayers: false`)
             pandacss({transform: true}),
-            removeCascadeLayers(['reset', 'base', 'tokens', 'recipes', 'utilities']),
+            onlyPandaCss(removeCascadeLayers(['reset', 'base', 'tokens', 'recipes', 'utilities'])),
             pandaCssImportPlugin(),
+            // Studio UI stack eval (Astryx arm): the studio-own StyleX styles, compiled into the
+            // same CSS asset
+            ...sanityStylexBuild(),
           ]
-        : []),
+        : [
+            // The StyleX styles of the package (`@sanity/vision`), compiled into the CSS asset
+            // its CSS modules produce
+            ...sanityStylexBuild(),
+          ]),
+      externalizeFontsPlugin(),
       cleanupCssOutputPlugin(),
       ...(preload ? [preloadModulesPlugin(preload)] : []),
       esmExternalRequirePlugin({
@@ -165,6 +175,23 @@ export function libraryEntryIds(
   const list =
     typeof entry === 'string' ? [entry] : Array.isArray(entry) ? entry : Object.values(entry ?? {})
   return new Set(list.map((file) => normalizePath(path.resolve(root, file))))
+}
+
+/**
+ * Narrows `removeCascadeLayers()` to the stylesheet Panda generates. Unnarrowed it unwraps the
+ * named layers of every stylesheet, Astryx's own `@layer reset` included, which would leave
+ * Astryx's reset unlayered and winning over every component style (Studio UI stack eval, Astryx arm).
+ */
+function onlyPandaCss(plugin: Plugin): Plugin {
+  const transform = plugin.transform as Extract<Plugin['transform'], {handler: unknown}>
+  return {
+    ...plugin,
+    // Vite module ids use forward slashes on every platform
+    transform: {
+      ...transform,
+      filter: {id: new RegExp(`^${escapeRegExp(PANDA_CSS.replaceAll('\\', '/'))}(?:\\?|$)`)},
+    },
+  }
 }
 
 /** Prepends the import of the stylesheet `@pandacss/vite` fills (`panda.css`) to an entry module. */
@@ -417,6 +444,74 @@ export function cleanupCssOutputPlugin(): Plugin {
           const escaped = cssName.replace(/\./g, '\\.')
           const pattern = new RegExp(`import\\s+['"][^'"]*${escaped}['"];?\\n?`, 'g')
           chunk.code = chunk.code.replace(pattern, '/* css served separately via <link> tag */\n')
+        }
+      }
+    },
+  }
+}
+
+/**
+ * A fallback `src` entry for a browser that has no WOFF2 support: `,url(data:font/woff;base64,…)format("woff")`.
+ * Every Baseline 2025 browser reads WOFF2, which comes first, so the bundle drops the fallback.
+ */
+const WOFF_FALLBACK_RE =
+  /,\s*url\(\s*["']?data:(?:font|application)\/(?:x-)?(?:font-)?woff;base64,[A-Za-z0-9+/=]+["']?\s*\)\s*format\(\s*["']woff["']\s*\)/g
+const WOFF2_DATA_URL_RE =
+  /url\(\s*["']?data:(?:font|application)\/(?:x-)?(?:font-)?woff2;base64,([A-Za-z0-9+/=]+)["']?\s*\)/g
+
+/** One font file lifted out of a stylesheet. */
+export interface ExternalFont {
+  fileName: string
+  source: Buffer
+}
+
+/**
+ * Lifts the WOFF2 fonts that Vite inlined as `data:` URLs (a library build inlines every asset,
+ * whatever its size) out of a stylesheet into files next to it, and drops the WOFF fallbacks. A
+ * browser fetches only the font files whose `unicode-range` the page uses, instead of downloading
+ * every subset inside the stylesheet that blocks the first paint.
+ */
+export function externalizeFonts(css: string): {css: string; fonts: ExternalFont[]} {
+  const fonts = new Map<string, ExternalFont>()
+  const withoutFallbacks = css.replace(WOFF_FALLBACK_RE, '')
+  const external = withoutFallbacks.replace(WOFF2_DATA_URL_RE, (_match, base64: string) => {
+    const source = Buffer.from(base64, 'base64')
+    const hash = createHash('sha256').update(source).digest('hex').slice(0, 8)
+    const fileName = `font-${hash}.woff2`
+    fonts.set(fileName, {fileName, source})
+    return `url(./${fileName})`
+  })
+  return {css: external, fonts: [...fonts.values()]}
+}
+
+/**
+ * Serves the fonts the bundle's stylesheet references as files of their own, see
+ * {@link externalizeFonts}. The module server serves them next to `index.css`, so the relative URLs
+ * resolve under every version.
+ */
+export function externalizeFontsPlugin(): Plugin {
+  return {
+    name: 'sanity/externalize-fonts',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      // Two stylesheets can carry the same font, and a file name can be emitted only once
+      const emitted = new Set<string>()
+      for (const [fileName, entry] of Object.entries(bundle)) {
+        if (
+          entry.type !== 'asset' ||
+          !fileName.endsWith('.css') ||
+          typeof entry.source !== 'string'
+        ) {
+          continue
+        }
+        const {css, fonts} = externalizeFonts(entry.source)
+        if (fonts.length === 0 && css === entry.source) continue
+        entry.source = css
+        for (const font of fonts) {
+          if (emitted.has(font.fileName) || font.fileName in bundle) continue
+          emitted.add(font.fileName)
+          this.emitFile({type: 'asset', fileName: font.fileName, source: font.source})
         }
       }
     },

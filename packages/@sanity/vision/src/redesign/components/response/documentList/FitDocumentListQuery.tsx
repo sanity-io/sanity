@@ -1,12 +1,16 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityClient} from '@sanity/client'
-import {Button, Card, Stack} from '@sanity/ui'
 import {useCallback} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Button as Ui5Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../../i18n'
+import {VisionCard} from '../../../../ui/VisionCard'
+import {VisionText} from '../../../../ui/VisionText'
 import {useAiCredits} from '../../../hooks/useAiCredits'
 import {type QueryAgent} from '../../../hooks/useQueryAgent'
 import {type VisionTab} from '../../../store/types'
@@ -94,66 +98,70 @@ export function FitDocumentListQuery({
   const atLimit = shownCredits?.granted === false
 
   return (
-    <Stack data-testid="vision-fit-document-list" gap={3}>
-      <Flex alignItems="center" gap={3}>
+    <VStack data-testid="vision-fit-document-list" gap={3}>
+      <HStack align="center" gap={3}>
         <AgentActionsTooltip>
           <Button
+            label={t('vision.result.documents.fit')}
+            variant="primary"
+            icon={<Icon icon={AnimatedSparklesIcon} />}
+            size="sm"
             data-testid="vision-fit-document-list-button"
-            disabled={running || atLimit}
-            fontSize={1}
-            icon={AnimatedSparklesIcon}
-            loading={running}
+            isDisabled={running || atLimit}
+            isLoading={running}
             onClick={fit}
-            padding={2}
-            text={t('vision.result.documents.fit')}
-            tone="primary"
           />
         </AgentActionsTooltip>
         {running ? (
-          <Text data-testid="vision-fit-document-list-progress" muted size={1} as="div">
+          <VisionText data-testid="vision-fit-document-list-progress" muted size={1} as="div">
             {status.attempt > 1
               ? t('vision.generate.progress-retry', {
                   attempt: status.attempt,
                   max: MAX_GENERATE_ATTEMPTS,
                 })
               : t('vision.result.documents.fit.progress')}
-          </Text>
+          </VisionText>
         ) : (
           status.type === 'idle' &&
           !atLimit && (
-            <Text muted size={1} as="div">
+            <VisionText muted size={1} as="div">
               {parsed.ok
                 ? t('vision.result.documents.fit.description', {
                     fields: getMissingRowFields(parsed.documents).join(', '),
                   })
                 : t('vision.result.documents.fit.description-invalid')}
-            </Text>
+            </VisionText>
           )
         )}
-      </Flex>
+      </HStack>
       {status.type === 'failed' && !atLimit && (
-        <Card data-testid="vision-fit-document-list-error" padding={3} radius={2} tone="critical">
-          <Stack gap={3}>
-            <Text size={1} weight="medium" as="div" trim={true} tone="critical">
+        <VisionCard
+          data-testid="vision-fit-document-list-error"
+          padding={3}
+          radius={2}
+          tone="critical"
+        >
+          <VStack gap={3}>
+            <VisionText size={1} weight="medium" as="div" tone="critical">
               {t('vision.result.documents.fit.failed')}
-            </Text>
-            <Text size={1} as="div" trim={true} tone="critical">
+            </VisionText>
+            <VisionText size={1} as="div" tone="critical">
               {status.message}
-            </Text>
+            </VisionText>
             {status.lastAttempt && (
-              <Flex>
-                <Ui5Button
+              <HStack>
+                <Button
+                  label={t('vision.generate.open-anyway')}
+                  variant="secondary"
+                  size="sm"
                   data-testid="vision-fit-document-list-open-anyway"
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                  level="secondary"
                   onClick={openLastAttempt}
-                  text={t('vision.generate.open-anyway')}
                 />
-              </Flex>
+              </HStack>
             )}
-          </Stack>
-        </Card>
+          </VStack>
+        </VisionCard>
       )}
-    </Stack>
+    </VStack>
   )
 }

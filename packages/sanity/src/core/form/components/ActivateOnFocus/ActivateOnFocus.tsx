@@ -1,14 +1,44 @@
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 import {type KeyboardEvent, type ReactNode, useCallback, useMemo, useState} from 'react'
-// This is transitional in order to track usage of the ActivateOnFocusPart part from within the form-builder package
-import {Text} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {
-  CardContainer,
-  ContentContainer,
-  FlexContainer,
-  OverlayContainer,
-} from './ActivateOnFocus.styles'
+
+const styles = stylex.create({
+  overlayContainer: {
+    position: 'relative',
+  },
+  flexContainer: {
+    'alignItems': 'center',
+    'display': 'flex',
+    'height': '100%',
+    'justifyContent': 'center',
+    'left': 0,
+    'position': 'absolute',
+    'top': 0,
+    'width': '100%',
+    // The children read these, as there are no descendant selectors in StyleX
+    '--activate-card-opacity': {'default': 0, ':hover': 0.9, ':focus': 0.9},
+    '--activate-content-opacity': {'default': 0, ':hover': 1, ':focus': 1},
+  },
+  contentContainer: {
+    opacity: 'var(--activate-content-opacity)',
+    transition: 'opacity 300ms linear',
+    zIndex: 13,
+  },
+  cardContainer: {
+    boxSizing: 'border-box',
+    height: '100%',
+    left: 0,
+    opacity: 'var(--activate-card-opacity)',
+    position: 'absolute',
+    top: 0,
+    transition: 'opacity 150ms ease-in-out',
+    width: '100%',
+    zIndex: 12,
+  },
+})
 
 const isTouchDevice = () =>
   (typeof window !== 'undefined' && 'ontouchstart' in window) ||
@@ -87,14 +117,15 @@ export function ActivateOnFocus(props: ActivateOnFocusProps) {
         context: messageContext,
       })
     return (
-      <Text weight="medium" as="div" trim={true}>
+      <Text type="body" weight="medium" display="block" hasCapsize>
         {text}
       </Text>
     )
   }, [focused, message, t])
 
   return (
-    <OverlayContainer
+    <div
+      {...stylex.props(styles.overlayContainer)}
       onBlur={handleBlur}
       onClick={handleClick}
       onFocus={handleOnFocus}
@@ -102,22 +133,19 @@ export function ActivateOnFocus(props: ActivateOnFocusProps) {
       onDragEnter={handleDragEnter}
     >
       {isOverlayActive && (
-        <FlexContainer
-          data-testid="activate-overlay"
-          tabIndex={0}
-          alignItems="center"
-          justifyContent="center"
-        >
-          <CardContainer
+        <div {...stylex.props(styles.flexContainer)} data-testid="activate-overlay" tabIndex={0}>
+          <StudioCard
             // Almost all input elements have radius=1, and this component is
             // typically used for overlaying input elements.
             // @todo Consider making `radius` a component property of `ActivateOnFocus`.
             radius={2}
+            border
+            xstyle={styles.cardContainer}
           />
-          <ContentContainer>{msg}</ContentContainer>
-        </FlexContainer>
+          <div {...stylex.props(styles.contentContainer)}>{msg}</div>
+        </div>
       )}
       {children}
-    </OverlayContainer>
+    </div>
   )
 }

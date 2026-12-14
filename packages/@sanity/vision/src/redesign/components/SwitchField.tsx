@@ -1,7 +1,10 @@
-import {Stack, Switch} from '@sanity/ui'
-import {type ReactNode} from 'react'
-import {Text, Box, Flex} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {type MouseEvent, type ReactNode, useRef} from 'react'
 
+import {layoutStyles} from '../../ui/layout'
+import {VisionSwitch} from '../../ui/VisionSwitch'
+import {VisionText} from '../../ui/VisionText'
 import {HelpPopover} from './HelpPopover'
 
 export interface SwitchFieldProps {
@@ -30,46 +33,55 @@ export function SwitchField(props: SwitchFieldProps) {
   const {checked, onChange, title, description, info, infoLabel, infoDocsUrl} = props
   const {testId, disabled, children} = props
   const singleLine = !description && !children
+  // A click on the title or description toggles the switch, as v4's `<label>` row did. They are no
+  // `<label>`s: the switch is already named, and label text would join its accessible name
+  const inputRef = useRef<HTMLInputElement>(null)
+  const handleTextClick = (event: MouseEvent<HTMLElement>) => {
+    if ((event.target as Element).closest('button, a')) return
+    // As a label would: the switch takes the focus, so the next key goes to it
+    inputRef.current?.focus()
+    inputRef.current?.click()
+  }
   return (
-    // A click on the help button does not toggle the switch: a label skips activation for clicks
-    // on interactive content inside it, and the popover is portaled out of the label
-    <Flex alignItems={singleLine ? 'center' : 'flex-start'} as="label" gap={2}>
-      {/* A ui5 box has no minimum width, so a long description would squeeze it and run over the
-          switch. As a flex container it drops the line box an inline switch would sit on, which
-          would leave room for descenders under it and push it off the centre line. */}
-      <Flex flexShrink={0} paddingTop={singleLine ? 0 : 1}>
-        <Switch
-          checked={checked}
-          data-testid={testId}
-          disabled={disabled}
-          onChange={(event) => onChange(event.currentTarget.checked)}
+    <HStack gap={2}>
+      {/* A flex container drops the line box an inline switch would sit on, which would leave
+          room for descenders under it and push it off the centre line */}
+      <HStack xstyle={layoutStyles.noShrink}>
+        <VisionSwitch
+          isDisabled={disabled}
+          isLabelHidden
+          label={typeof title === 'string' ? title : (infoLabel ?? '')}
+          onChange={onChange}
+          inputRef={inputRef}
+          testId={testId}
+          value={checked}
         />
-      </Flex>
-      <Stack gap={2}>
-        <Flex alignItems="center" gap={1}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+      </HStack>
+      <VStack gap={2}>
+        <HStack align="center" gap={1}>
+          <VisionText size={1} weight="medium" as="div" onClick={handleTextClick}>
             {title}
-          </Text>
+          </VisionText>
           {info && (
             // The help button fills its container, so unwrapped it would take half the row and
             // wrap the title
-            <Flex flexShrink={0}>
+            <HStack xstyle={layoutStyles.noShrink}>
               <HelpPopover
                 content={info}
                 docsUrl={infoDocsUrl}
                 label={infoLabel ?? (typeof title === 'string' ? title : '')}
                 testId={testId ? `${testId}-info` : undefined}
               />
-            </Flex>
+            </HStack>
           )}
-        </Flex>
+        </HStack>
         {description && (
-          <Text muted size={1} as="div" trim={true}>
+          <VisionText muted size={1} as="div" onClick={handleTextClick}>
             {description}
-          </Text>
+          </VisionText>
         )}
         {children}
-      </Stack>
-    </Flex>
+      </VStack>
+    </HStack>
   )
 }

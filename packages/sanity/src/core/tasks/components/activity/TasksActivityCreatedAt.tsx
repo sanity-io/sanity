@@ -1,13 +1,13 @@
-import {TextSkeleton} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
 import {memo} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useUser} from '../../../store/user/hooks'
 import {tasksLocaleNamespace} from '../../i18n'
+import {TasksTextSkeleton} from '../TasksTextSkeleton'
 import {NoWrap, useUpdatedTimeAgo} from './helpers'
-import {userSkeleton} from './TasksActivityCreatedAt.css'
 import {ActivityItem} from './TasksActivityItem'
 
 interface TasksActivityCreatedAtProps {
@@ -23,11 +23,11 @@ export const TasksActivityCreatedAt = memo(
     const {t} = useTranslation(tasksLocaleNamespace)
     return (
       <ActivityItem userId={authorId}>
-        <Flex alignItems="center" paddingTop={1}>
-          <Text size={1} muted as="div" trim={true}>
+        <HStack align="center" paddingBlockStart={1}>
+          <TextWithTone tone="neutral" muted size={1}>
             <strong style={{fontWeight: 600}}>
               {loading ? (
-                <TextSkeleton className={userSkeleton} />
+                <TasksTextSkeleton width="15ch" />
               ) : (
                 (user?.displayName ?? t('panel.activity.unknown-user'))
               )}{' '}
@@ -38,8 +38,8 @@ export const TasksActivityCreatedAt = memo(
                 <time dateTime={createdAt}>{timeAgo}</time>
               </NoWrap>
             </Tooltip>
-          </Text>
-        </Flex>
+          </TextWithTone>
+        </HStack>
       </ActivityItem>
     )
   },

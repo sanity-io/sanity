@@ -1,14 +1,30 @@
-import {Card} from '@sanity/ui'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {type CSSProperties} from 'react'
-import {Code, Text, Flex, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type DiffComponent} from '../../types'
 import {useChangeVerb} from '../hooks/useChangeVerb'
 import {DiffCard} from './DiffCard'
 import {DiffTooltip} from './DiffTooltip'
 import {FromToArrow} from './FromToArrow'
-import {codeWrapper} from './JsonFieldDiff.css'
+
+const styles = stylex.create({
+  // Horizontal scroll only. Avoid `overflow-x: auto` alone on a `pre`: CSS pairs it with
+  // `overflow-y: auto`, which spuriously shows a vertical scrollbar in flex layouts.
+  codeWrapper: {
+    maxWidth: '100%',
+    minWidth: 0,
+    overflowX: 'auto',
+    overflowY: 'hidden',
+  },
+  content: {
+    flexShrink: 0,
+  },
+})
 
 const cardStyles: CSSProperties = {
   flex: 1,
@@ -24,6 +40,22 @@ function jsonify(value: unknown): string {
   return JSON.stringify(value, null, 2)
 }
 
+function JsonCode({code}: {code: string}) {
+  return (
+    <div {...stylex.props(styles.codeWrapper)}>
+      <CodeBlock
+        code={code}
+        container="section"
+        hasCopyButton={false}
+        hasLanguageLabel={false}
+        language="json"
+        size="sm"
+        width="100%"
+      />
+    </div>
+  )
+}
+
 /** @internal */
 export const JsonFieldDiff: DiffComponent = ({diff}) => {
   const {t} = useTranslation()
@@ -31,21 +63,13 @@ export const JsonFieldDiff: DiffComponent = ({diff}) => {
 
   const from = diff.fromValue !== undefined && diff.fromValue !== null && (
     <DiffCard as="del" diff={diff} style={cardStyles}>
-      <div className={codeWrapper}>
-        <Code language="json" size={1} trim>
-          {jsonify(diff.fromValue)}
-        </Code>
-      </div>
+      <JsonCode code={jsonify(diff.fromValue)} />
     </DiffCard>
   )
 
   const to = diff.toValue !== undefined && diff.toValue !== null && (
     <DiffCard as="ins" diff={diff} style={cardStyles}>
-      <div className={codeWrapper}>
-        <Code language="json" size={1} trim>
-          {jsonify(diff.toValue)}
-        </Code>
-      </div>
+      <JsonCode code={jsonify(diff.toValue)} />
     </DiffCard>
   )
 
@@ -69,13 +93,13 @@ export const JsonFieldDiff: DiffComponent = ({diff}) => {
     ) : null
 
   return (
-    <Flex gap={4} paddingY={1} flexDirection="column" flexShrink={0}>
-      <Card border padding={3} radius={2} tone="caution">
-        <Text size={1} as="div" trim={true} tone="caution">
+    <VStack gap={5} paddingBlock={1} xstyle={styles.content}>
+      <StudioCard border padding={3} radius={2} tone="caution">
+        <Text as="div" color="inherit" hasCapsize type="supporting">
           {t('changes.unknown-schema-field.description')}
         </Text>
-      </Card>
+      </StudioCard>
       {content}
-    </Flex>
+    </VStack>
   )
 }

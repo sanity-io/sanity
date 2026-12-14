@@ -3,6 +3,8 @@ import 'blob-polyfill'
 // oxlint-disable-next-line no-unassigned-import
 import './clipboardItemPolyfill'
 // oxlint-disable-next-line no-unassigned-import
+import './dialogPolyfill'
+// oxlint-disable-next-line no-unassigned-import
 import './preferences'
 // oxlint-disable-next-line no-unassigned-import
 import '@testing-library/jest-dom/vitest'
@@ -14,9 +16,12 @@ import '@repo/test-config/vitest/failOnReactDomPropWarnings'
 import {cleanup} from '@testing-library/react'
 import {afterEach, beforeEach, expect, vi} from 'vitest'
 
+import {toBeDisabled, toBeEnabled} from '../matchers/ariaDisabled'
 import {toMatchEmissions} from '../matchers/toMatchEmissions'
 
 expect.extend({
+  toBeDisabled,
+  toBeEnabled,
   toMatchEmissions,
 })
 

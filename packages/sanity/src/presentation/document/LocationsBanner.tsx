@@ -1,16 +1,21 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {DesktopIcon} from '@sanity/icons/Desktop'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type ReactNode, useCallback, use, useState} from 'react'
 import {type ObjectSchemaType} from 'sanity'
 import {PresentationContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
-import {Spinner, Text, Flex, Box, Icon} from 'ui5'
 
+import {StudioCard} from '../../core/astryx'
+import {TextWithTone} from '../../core/components/textWithTone/TextWithTone'
 import {usePaneRouter} from '../../structure/components/paneRouter/usePaneRouter'
 import {DEFAULT_TOOL_NAME, DEFAULT_TOOL_TITLE} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
@@ -29,6 +34,46 @@ const TONE_ICONS: Record<'positive' | 'caution' | 'critical', ComponentType> = {
   caution: WarningOutlineIcon,
   critical: ErrorOutlineIcon,
 }
+
+const ICON_COLORS = {
+  positive: 'success',
+  caution: 'warning',
+  critical: 'error',
+} as const
+
+const styles = stylex.create({
+  inset: {
+    margin: -1,
+  },
+  fixed: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  growColumn: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  chevron: {
+    transitionDuration: '100ms',
+    transitionProperty: 'transform',
+    transitionTimingFunction: 'ease-in-out',
+  },
+  chevronExpanded: {
+    transform: 'rotate(90deg)',
+  },
+  list: {
+    marginTop: 4,
+  },
+  hidden: {
+    display: 'none',
+  },
+})
 
 export function LocationsBanner(props: {
   documentId: string
@@ -69,65 +114,60 @@ export function LocationsBanner(props: {
 
   if (!resolvers || status === 'empty') return null
   return (
-    <Card padding={1} radius={2} border tone={tone}>
-      <div style={{margin: -1}}>
+    <StudioCard padding={1} radius={2} border tone={tone}>
+      <div {...stylex.props(styles.inset)}>
         {!locations && (
-          <Flex alignItems="flex-start" gap={3} padding={3}>
+          <HStack align="start" gap={3} padding={3}>
             {tone && ToneIcon && (
-              <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                <Icon size={1} muted icon={ToneIcon} tone={tone} style={{margin: '-0.375rem'}} />
-              </Box>
+              <div {...stylex.props(styles.fixed)}>
+                <Icon color={ICON_COLORS[tone]} icon={ToneIcon} size="sm" />
+              </div>
             )}
-            <Box flexBasis="0%" flexGrow={1}>
-              <Text size={1} weight="medium" as="div" trim={true} tone={tone}>
+            <div {...stylex.props(styles.grow)}>
+              <TextWithTone tone={tone ?? 'neutral'} size={1} weight="medium">
                 {showPresentationTitle && <>{options.title || DEFAULT_TOOL_TITLE} &middot; </>}
                 {title}
-              </Text>
-            </Box>
-          </Flex>
+              </TextWithTone>
+            </div>
+          </HStack>
         )}
         {locations && (
           <>
-            <Card
+            <StudioCard
               as={locationsCount ? 'button' : undefined}
               onClick={toggle}
               padding={3}
               radius={1}
               tone="inherit"
             >
-              <Flex gap={3}>
-                <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
+              <HStack gap={3}>
+                <div {...stylex.props(styles.fixed)}>
                   {isResolving ? (
-                    <Spinner size={1} />
+                    <Spinner shade="subtle" size="sm" />
                   ) : locationsCount === 0 ? (
                     <Icon
-                      size={1}
+                      color={tone ? ICON_COLORS[tone] : 'inherit'}
                       icon={InfoOutlineIcon}
-                      tone={tone}
-                      style={{margin: '-0.375rem'}}
+                      size="sm"
                     />
                   ) : (
                     <Icon
-                      size={1}
+                      color={tone ? ICON_COLORS[tone] : 'inherit'}
                       icon={ChevronRightIcon}
-                      tone={tone}
-                      style={{
-                        transform: `rotate(${expanded ? '90deg' : 0})`,
-                        transition: 'transform 100ms ease-in-out',
-                        margin: '-0.375rem',
-                      }}
+                      size="sm"
+                      xstyle={[styles.chevron, expanded && styles.chevronExpanded]}
                     />
                   )}
-                </Box>
-                <Box flexBasis="0%" flexGrow={1}>
-                  <Text size={1} weight="medium" as="div" trim={true} tone={tone}>
+                </div>
+                <div {...stylex.props(styles.grow)}>
+                  <TextWithTone tone={tone ?? 'neutral'} size={1} weight="medium">
                     {showPresentationTitle && <>{options.title || DEFAULT_TOOL_TITLE} &middot; </>}
                     {title}
-                  </Text>
-                </Box>
-              </Flex>
-            </Card>
-            <Flex hidden={!expanded} marginTop={1} gap={1} flexDirection="column">
+                  </TextWithTone>
+                </div>
+              </HStack>
+            </StudioCard>
+            <VStack gap={1} hidden={!expanded} xstyle={[styles.list, !expanded && styles.hidden]}>
               {locations.map((l) => {
                 let active = false
                 if (
@@ -149,11 +189,11 @@ export function LocationsBanner(props: {
                   />
                 )
               })}
-            </Flex>
+            </VStack>
           </>
         )}
       </div>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -192,7 +232,7 @@ function LocationItem(props: {
   const IconComponent = node.icon ?? DesktopIcon
 
   return (
-    <Card
+    <StudioCard
       key={node.href}
       {...(isCurrentTool ? {} : presentationLinkProps)}
       as="a"
@@ -202,22 +242,22 @@ function LocationItem(props: {
       pressed={active}
       tone="inherit"
     >
-      <Flex gap={3}>
-        <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-          <Icon size={1} icon={IconComponent} tone={tone} style={{margin: '-0.375rem'}} />
-        </Box>
-        <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
-          <Text size={1} weight="medium" as="div" trim={true} tone={tone}>
+      <HStack gap={3}>
+        <div {...stylex.props(styles.fixed)}>
+          <Icon color={tone ? ICON_COLORS[tone] : 'inherit'} icon={IconComponent} size="sm" />
+        </div>
+        <VStack gap={2} xstyle={styles.growColumn}>
+          <TextWithTone tone={tone ?? 'neutral'} size={1} weight="medium">
             {node.title}
-          </Text>
+          </TextWithTone>
           {node.showHref !== false && (
-            <Text muted size={1} truncate={1} as="div" trim={true} tone={tone}>
+            <TextWithTone tone={tone ?? 'neutral'} muted size={1} truncate={1}>
               {node.href}
-            </Text>
+            </TextWithTone>
           )}
-        </Flex>
-      </Flex>
-    </Card>
+        </VStack>
+      </HStack>
+    </StudioCard>
   )
 }
 

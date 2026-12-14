@@ -1,7 +1,7 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import uniqBy from 'lodash-es/uniqBy.js'
 import {memo, useCallback, useMemo} from 'react'
 import {type InitialValueTemplateItem} from 'sanity'
-import {Flex} from 'ui5'
 
 import {useTemplates} from '../../../core/hooks/useTemplates'
 import {EMPTY_ARRAY, EMPTY_OBJECT} from '../../../core/util/empty'
@@ -182,7 +182,7 @@ export const PaneHeaderActions = memo(function PaneHeaderActions(props: PaneHead
   }, [initialValueTemplateItemFromMenuItems, initialValueTemplateItemsFromStructure])
 
   return (
-    <Flex gap={1}>
+    <HStack gap={1}>
       <PaneHeaderCreateButton templateItems={combinedInitialValueTemplates} />
 
       {actionNodes.map((node) => (
@@ -190,6 +190,6 @@ export const PaneHeaderActions = memo(function PaneHeaderActions(props: PaneHead
       ))}
 
       {hasContextMenuContent && <PaneContextMenuButton nodes={contextMenuNodes} />}
-    </Flex>
+    </HStack>
   )
 })

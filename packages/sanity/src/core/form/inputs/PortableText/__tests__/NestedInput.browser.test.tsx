@@ -235,11 +235,21 @@ describe('Portable Text Input', () => {
         />,
       )
 
-      const annotationDialogs = () =>
-        page
+      const hasAnnotationTitle = (element: Element) =>
+        element.textContent?.includes('Edit Nested annotation')
+      const annotationDialogs = () => {
+        const matching = page
           .getByTestId('popover-edit-dialog')
           .elements()
-          .filter((element) => element.textContent?.includes('Edit Nested annotation'))
+          .filter(hasAnnotationTitle)
+        // A dialog opened from another one renders inside it, so the outer one has the text too
+        return matching.filter(
+          (element) =>
+            !Array.from(element.querySelectorAll('[data-testid="popover-edit-dialog"]')).some(
+              hasAnnotationTitle,
+            ),
+        )
+      }
       await expect.poll(() => annotationDialogs().length).toBe(1)
 
       const $annotationInput = page.getByLabelText('Annotation value')

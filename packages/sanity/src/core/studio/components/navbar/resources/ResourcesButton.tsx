@@ -1,10 +1,10 @@
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {lazy, Suspense, useCallback, useState} from 'react'
 import semver from 'semver'
-import {styled} from 'styled-components'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {StatusButton} from '../../../../components/StatusButton'
 import {STUDIO_DSN} from '../../../../error/sentry/sentryErrorReporter'
@@ -41,10 +41,12 @@ function preloadResourcesDialogs() {
   })
 }
 
-const StyledMenu = styled(Menu)`
-  max-width: 300px;
-  min-width: 200px;
-`
+const styles = stylex.create({
+  menu: {
+    maxWidth: '300px',
+    minWidth: '200px',
+  },
+})
 
 export function ResourcesButton() {
   const {t} = useTranslation()
@@ -127,7 +129,7 @@ export function ResourcesButton() {
         id="menu-button-resources"
         onOpen={preloadResourcesDialogs}
         menu={
-          <StyledMenu data-testid="menu-button-resources">
+          <Menu data-testid="menu-button-resources" {...stylex.props(styles.menu)}>
             {!isInDashboard && feedbackAvailable && (
               <FeedbackMenuItem onClick={handleOpenFeedback} />
             )}
@@ -141,7 +143,7 @@ export function ResourcesButton() {
               resourcesPromise={resourcesPromise}
               onOpenStudioVersionDialog={handleOpenVersionDialog}
             />
-          </StyledMenu>
+          </Menu>
         }
         popover={{constrainSize: true, tone: 'default'}}
       />

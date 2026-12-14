@@ -1,7 +1,8 @@
-import {Card} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../../../../astryx'
+import {TextWithTone} from '../../../../../../../components/textWithTone/TextWithTone'
 import {DescriptionInputBlock} from '../DescriptionInputBlock'
 
 /**
@@ -19,24 +20,24 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {children: 'Review the hero image crop.'},
   render: () => (
-    <Card padding={4} style={{maxWidth: 360}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 360}}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <TextWithTone tone="neutral" muted size={1} weight="medium">
             short
-          </Text>
+          </TextWithTone>
           <DescriptionInputBlock>Review the hero image crop.</DescriptionInputBlock>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <TextWithTone tone="neutral" muted size={1} weight="medium">
             wrapped
-          </Text>
+          </TextWithTone>
           <DescriptionInputBlock>
             A longer task description that should wrap inside the Box padding so a padding-top or
             padding-bottom regression is visible in Chromatic.
           </DescriptionInputBlock>
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

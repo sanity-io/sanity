@@ -196,7 +196,7 @@ describe('ReleasesNav', () => {
 
     expect(screen.getByRole('link', {name: 'active Release'})).toHaveAttribute(
       'href',
-      '/intent/release',
+      '/intent/release/id=rActive/',
     )
     expect(screen.queryByTestId('global-perspective-button-clear')).toBeNull()
   })
@@ -418,6 +418,13 @@ describe('ReleasesNav', () => {
 
           // select a release that has some other nested layer releases
           await userEvent.click(screen.getByText('active Scheduled 2'))
+
+          // Choosing a release closes the menu, and a closed menu holds no rows: open it again to
+          // read the layering for the selected release
+          await userEvent.click(screen.getByTestId('global-perspective-menu-button'))
+          await waitFor(() => {
+            expect(screen.queryByTestId('spinner')).toBeNull()
+          })
         }
 
         it('should set a given perspective from the menu', async () => {

@@ -1,15 +1,52 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type UploadState} from '@sanity/types'
-import {Card, Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect} from 'react'
-import {Code, Text, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {StudioCard} from '../../../../astryx'
 import {LinearProgress} from '../../../../components/progress/LinearProgress'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {STALE_UPLOAD_MS} from '../constants'
-import {codeWrapper} from './UploadProgress.css'
-import {CardWrapper, FlexWrapper, LeftSection} from './UploadProgress.styled'
+import {RatioBox} from '../ImageInput/ImagePreview.styled'
+
+const styles = stylex.create({
+  body: {
+    boxSizing: 'border-box',
+    height: '100%',
+    overflow: 'clip',
+    padding: primitives['--sanity-space-4'],
+    textOverflow: 'ellipsis',
+  },
+  leftSection: {
+    position: 'relative',
+    width: '60%',
+  },
+  heading: {
+    display: 'flex',
+    justifyContent: 'center',
+  },
+  progress: {
+    marginTop: primitives['--sanity-space-3'],
+  },
+  fileName: {
+    position: 'relative',
+    width: '100%',
+  },
+  code: {
+    backgroundColor: 'var(--card-code-bg-color)',
+    color: 'var(--card-code-fg-color)',
+    display: 'block',
+    maxWidth: 200,
+    overflow: 'hidden',
+    position: 'relative',
+    textOverflow: 'ellipsis',
+  },
+})
 
 type Props = {
   uploadState: UploadState
@@ -20,9 +57,11 @@ const elapsedMs = (date: string): number => new Date().getTime() - new Date(date
 
 function FileName({filename}: {children?: React.ReactNode; filename?: string}) {
   return (
-    <Code className={codeWrapper} size={1} trim>
-      {filename ? filename : '…'}
-    </Code>
+    <span {...stylex.props(styles.fileName)}>
+      <Text as="span" color="inherit" hasCapsize type="code" xstyle={styles.code}>
+        {filename ? filename : '…'}
+      </Text>
+    </span>
   )
 }
 
@@ -37,37 +76,26 @@ export function UploadProgress({uploadState, onCancel, onStale}: Props) {
 
   const {t} = useTranslation()
   return (
-    <CardWrapper tone="primary" border>
-      <FlexWrapper
-        padding={4}
-        alignItems="center"
-        justifyContent="space-between"
-        height="100%"
-        flexDirection="row"
-        gap={2}
-      >
-        <LeftSection>
-          <Flex
-            justifyContent="center"
-            gap={[3, 3, 2, 2]}
-            flexDirection={['column', 'column', 'row']}
-          >
-            <Text size={1} as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
-              <Inline gap={2}>
+    <RatioBox border tone="primary">
+      <HStack align="center" gap={2} justify="between" xstyle={styles.body}>
+        <VStack xstyle={styles.leftSection}>
+          <div {...stylex.props(styles.heading)}>
+            <Text as="div" color="inherit" hasCapsize type="supporting">
+              <HStack gap={2} wrap="wrap">
                 <Translate
                   t={t}
                   i18nKey="input.files.common.upload-progress"
                   components={{FileName}}
                   componentProps={{filename}}
                 />
-              </Inline>
+              </HStack>
             </Text>
-          </Flex>
+          </div>
 
-          <Card border marginTop={3} radius={5}>
+          <StudioCard border radius={5} xstyle={styles.progress}>
             <LinearProgress value={uploadState.progress} />
-          </Card>
-        </LeftSection>
+          </StudioCard>
+        </VStack>
 
         {onCancel ? (
           <Button
@@ -77,7 +105,7 @@ export function UploadProgress({uploadState, onCancel, onStale}: Props) {
             tone="critical"
           />
         ) : null}
-      </FlexWrapper>
-    </CardWrapper>
+      </HStack>
+    </RatioBox>
   )
 }

@@ -21,16 +21,16 @@
  * `useFormBuilder` mocked with a `focusPath` that matches the `path` passed in props so the
  * component can mount.
  */
-import {PortalProvider} from '@sanity/ui'
-import {type Autocomplete, type AutocompleteProps} from '@sanity/ui/autocomplete'
 import {render, waitFor} from '@testing-library/react'
 import {type ReactNode, type Ref, useLayoutEffect, useRef, useState} from 'react'
 import {describe, expect, test, vi, beforeEach} from 'vitest'
 
 import {type PopoverProps as UIPopoverProps} from '../../../../ui-components/popover/Popover'
+import {PortalProvider} from '../../../astryx'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {ReferenceAutocomplete as CrossDatasetReferenceAutocomplete} from '../CrossDatasetReferenceInput/ReferenceAutocomplete'
 import {ReferenceAutocomplete as SameDatasetReferenceAutocomplete} from '../ReferenceInput/ReferenceAutocomplete'
+import {type ReferenceComboboxProps} from '../ReferenceInput/ReferenceCombobox'
 import {ReferenceAutocomplete} from './ReferenceAutocomplete'
 
 type PopoverBoundaryCapture = Pick<UIPopoverProps, 'floatingBoundary' | 'referenceBoundary'>
@@ -59,24 +59,20 @@ vi.mock('../../useFormBuilder', () => ({
   }),
 }))
 
-vi.mock('@sanity/ui/autocomplete', async (importOriginal) => {
+vi.mock('../ReferenceInput/ReferenceCombobox', async (importOriginal) => {
   const mod = (await importOriginal()) as Record<string, unknown>
 
   /**
-   * Minimal Autocomplete that always invokes `renderPopover` so StyledPopover mounts (mirrors open search UI).
+   * Minimal combobox that always invokes `renderPopover` so the popover mounts (mirrors open search UI).
    */
-  function AutocompleteStub(props: AutocompleteProps & {ref?: Ref<HTMLInputElement>}) {
+  function ReferenceComboboxStub(
+    props: ReferenceComboboxProps<{value: string}> & {ref?: Ref<HTMLInputElement>},
+  ) {
     const {ref, renderPopover} = props
     const contentRef = useRef<HTMLDivElement>(null)
     const [popover, setPopover] = useState<ReactNode>(null)
 
     useLayoutEffect(() => {
-      if (typeof renderPopover !== 'function') {
-        // TODO(oxlint): remove this suppression in a follow-up when this test setup is refactored
-        // oxlint-disable-next-line react/set-state-in-effect -- pre-existing violation, to be fixed in a follow-up
-        setPopover(null)
-        return
-      }
       const input = document.createElement('input')
       setPopover(
         renderPopover(
@@ -105,16 +101,13 @@ vi.mock('@sanity/ui/autocomplete', async (importOriginal) => {
     )
   }
 
-  // @ts-expect-error -- pre-existing, fix later
-  return {...mod, Autocomplete: AutocompleteStub as Autocomplete}
+  return {...mod, ReferenceCombobox: ReferenceComboboxStub}
 })
 
 // Mock `useBoundaryElement` so we can drive the hook under test without rendering a real
-// `BoundaryElementProvider` (which would require importing from the mocked module and trips
-// hoisting inside `importOriginal`).
-vi.mock('@sanity/ui', async (importOriginal) => ({
-  ...((await importOriginal()) as Record<string, unknown>),
-  useBoundaryElement: () => ({version: 0.0, element: mockBoundaryElement}),
+// `BoundaryElementProvider`.
+vi.mock('../../../astryx/layer/useBoundaryElement', () => ({
+  useBoundaryElement: () => ({element: mockBoundaryElement}),
 }))
 
 vi.mock('../../../i18n/hooks/useTranslation', () => ({

@@ -52,10 +52,11 @@ describe('DateTimeInput', () => {
     const {settleChromaticEndState} = testHelpers()
     void render(<DateTimeInputHarness />)
 
-    // Scope to the field: the time zone button's (closed, mounted) tooltip also renders the title
-    // in an `<em>`, and Vitest 5's `getByText` resolves both, tripping the strict-mode check.
+    // Scope to the field: the time zone button's tooltip also keeps the title in an `<em>`, as the
+    // description of the button, after the label. Vitest 5's `getByText` resolves both, so take
+    // the label, the first.
     await expect
-      .element(page.getByTestId('field-publishedAt').getByText('Published at'))
+      .element(page.getByTestId('field-publishedAt').getByText('Published at').first())
       .toBeVisible()
     await settleChromaticEndState()
   })

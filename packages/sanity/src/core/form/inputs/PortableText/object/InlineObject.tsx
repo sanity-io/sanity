@@ -6,9 +6,11 @@ import {
   type PortableTextChild,
 } from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../../../astryx'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
@@ -29,7 +31,7 @@ import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSc
 import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
-import {PreviewSpan, Root, TooltipBox} from './InlineObject.styles'
+import {styles} from './InlineObject.styles'
 import {InlineObjectToolbarPopover} from './InlineObjectToolbarPopover'
 import {ObjectEditModal} from './modals/ObjectEditModal'
 
@@ -204,13 +206,13 @@ export const InlineObject = (props: InlineObjectProps): React.JSX.Element => {
   const toolTipContent = useMemo(
     () =>
       (tooltipEnabled && (
-        <TooltipBox>
+        <div {...stylex.props(styles.tooltipBox)}>
           <Markers
             markers={markers}
             validation={validation}
             renderCustomMarkers={renderCustomMarkers}
           />
-        </TooltipBox>
+        </div>
       )) ||
       null,
     [Markers, markers, renderCustomMarkers, tooltipEnabled, validation],
@@ -289,9 +291,20 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
     return undefined
   }, [focused, hasError, hasWarning, selected])
 
+  // The border colour is a custom property of the block's own, which the StyleX styles a card takes
+  // do not allow, so it goes on the card's class name. Hovering only changes the border of a block
+  // that is neither focused nor selected, and a selected block still shows the border of its
+  // validation state.
+  const border = stylex.props(
+    focused && styles.focusedBorder,
+    !focused && !selected && (hasError ? styles.hoverDefaultInvalid : styles.hoverDefault),
+    !focused && selected && hasError && styles.invalidHover,
+    !focused && selected && !hasError && hasWarning && styles.warningHover,
+  )
+
   return (
     <>
-      <Root
+      <StudioCard
         aria-label={t('inputs.portable-text.inline-block.aria-label')}
         data-focused={focused || undefined}
         data-invalid={hasError || undefined}
@@ -299,12 +312,21 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
         data-read-only={readOnly || undefined}
         data-selected={selected || undefined}
         data-warning={hasWarning || undefined}
-        forwardedAs="span"
+        as="span"
         onClick={readOnly ? onOpen : undefined}
         onDoubleClick={onOpen}
         tone={tone}
+        {...border}
+        xstyle={[
+          styles.root,
+          hasMarkers && styles.markers,
+          hasWarning && styles.warning,
+          hasError && styles.invalid,
+          focused && styles.focused,
+          selected && styles.selected,
+        ]}
       >
-        <PreviewSpan>
+        <span {...stylex.props(styles.preview)}>
           {renderPreview({
             changed,
             layout: 'inline',
@@ -313,8 +335,8 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
             value,
             fallbackTitle: 'Click to edit',
           })}
-        </PreviewSpan>
-      </Root>
+        </span>
+      </StudioCard>
       {referenceElement && (
         <InlineObjectToolbarPopover
           floatingBoundary={floatingBoundary}

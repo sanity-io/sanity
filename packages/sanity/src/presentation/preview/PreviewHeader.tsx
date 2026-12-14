@@ -1,14 +1,16 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Switch} from '@astryxdesign/core/Switch'
 import {DesktopIcon} from '@sanity/icons/Desktop'
 import {MobileDeviceIcon} from '@sanity/icons/MobileDevice'
 import {PanelLeftIcon} from '@sanity/icons/PanelLeft'
 import {PanelRightIcon} from '@sanity/icons/PanelRight'
 import {RefreshIcon} from '@sanity/icons/Refresh'
-import {Card, Hotkeys, Switch} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useSelector} from '@xstate/react'
 import {type RefObject, useCallback, useMemo, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
+import {StudioCard} from '../../core/astryx'
 import {studioViewTransitionClass} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
@@ -28,6 +30,38 @@ import {SharePreviewMenu} from './SharePreviewMenu'
 const VIEWPORT_TOGGLE = studioViewTransitionClass({
   default: 'none',
   [IFRAME_VIEWPORT_TRANSITION]: 'auto',
+})
+
+const styles = stylex.create({
+  row: {
+    width: '100%',
+  },
+  toggle: {
+    borderRadius: 999,
+    flexShrink: 0,
+    lineHeight: 0,
+    marginInline: 4,
+    userSelect: 'none',
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  fixed: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  header: {
+    minHeight: 0,
+  },
+  root: {
+    flexShrink: 0,
+    position: 'relative',
+  },
+  inset: {
+    padding: 4,
+  },
 })
 
 /** @public */
@@ -109,7 +143,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
   const previewUrlBusy = useSelector(previewUrlRef, (state) => state.hasTag('busy'))
 
   return (
-    <Flex alignItems="center" gap={1} paddingX={1} style={{width: '100%'}}>
+    <HStack align="center" gap={1} paddingInline={1} xstyle={styles.row}>
       {toggleNavigator && (
         <Button
           aria-label={t('preview-frame.navigator.toggle-button.aria-label')}
@@ -118,11 +152,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
           onClick={toggleNavigator}
           selected={navigatorEnabled}
           tooltipProps={{
-            content: (
-              <Text size={1} as="div" trim={true}>
-                {t('preview-frame.navigator.toggle-button.tooltip')}
-              </Text>
-            ),
+            content: t('preview-frame.navigator.toggle-button.tooltip'),
             fallbackPlacements: ['bottom-start'],
             placement: 'bottom',
           }}
@@ -131,75 +161,48 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
 
       <Tooltip
         animate
-        content={
-          <Flex alignItems="center" style={{whiteSpace: 'nowrap'}}>
-            <Box padding={1}>
-              <Text size={1} as="div" trim={true}>
-                {t('preview-frame.overlay.toggle-button.tooltip', {
-                  context: overlaysEnabled ? 'disable' : 'enable',
-                })}
-              </Text>
-            </Box>
-            <Box paddingY={1}>
-              <Hotkeys keys={['Alt']} style={{marginTop: -4, marginBottom: -4}} />
-            </Box>
-          </Flex>
-        }
+        content={t('preview-frame.overlay.toggle-button.tooltip', {
+          context: overlaysEnabled ? 'disable' : 'enable',
+        })}
         fallbackPlacements={['bottom-start']}
+        hotkeys={['Alt']}
         placement="bottom"
         portal
       >
-        <Card
-          as="label"
-          flex="none"
+        <StudioCard
           padding={3}
-          marginX={1}
-          style={{
-            lineHeight: 0,
-            borderRadius: 999,
-            userSelect: 'none',
-          }}
           tone={overlaysEnabled ? 'transparent' : undefined}
+          xstyle={styles.toggle}
         >
-          <Flex alignItems="center" gap={3}>
-            <div style={{margin: -4}}>
-              <Switch
-                indeterminate={!isLoaded}
-                checked={overlaysEnabled}
-                onChange={toggleOverlay}
-                disabled={isLoading || overlaysConnection !== 'connected'}
-              />
-            </div>
-            <Box>
-              <Text muted={!overlaysEnabled} size={1} weight="medium" as="div" trim={true}>
-                {t('preview-frame.overlay.toggle-button.text')}
-              </Text>
-            </Box>
-          </Flex>
-        </Card>
+          <Switch
+            label={t('preview-frame.overlay.toggle-button.text')}
+            isLoading={!isLoaded}
+            value={overlaysEnabled}
+            onChange={toggleOverlay}
+            isDisabled={isLoading || overlaysConnection !== 'connected'}
+          />
+        </StudioCard>
       </Tooltip>
 
-      <Box flexBasis="0%" flexGrow={1}>
+      <div {...stylex.props(styles.grow)}>
         <PreviewLocationInput
           previewUrlRef={previewUrlRef}
           prefix={
-            <Box padding={1}>
+            <div {...stylex.props(styles.inset)}>
               <Tooltip
                 animate
                 content={
-                  <Text size={1} as="div" trim={true}>
-                    {isLoaded
-                      ? t('preview-frame.refresh-button.tooltip')
-                      : t('preview-frame.status', {
-                          context: isLoading
-                            ? 'loading'
-                            : isRefreshing
-                              ? 'refreshing'
-                              : isReloading
-                                ? 'reloading'
-                                : 'unknown',
-                        })}
-                  </Text>
+                  isLoaded
+                    ? t('preview-frame.refresh-button.tooltip')
+                    : t('preview-frame.status', {
+                        context: isLoading
+                          ? 'loading'
+                          : isRefreshing
+                            ? 'refreshing'
+                            : isReloading
+                              ? 'reloading'
+                              : 'unknown',
+                      })
                 }
                 fallbackPlacements={['bottom-end']}
                 placement="bottom"
@@ -214,11 +217,11 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
                   tooltipProps={null}
                 />
               </Tooltip>
-            </Box>
+            </div>
           }
           onChange={onPathChange}
           suffix={
-            <Box padding={1}>
+            <div {...stylex.props(styles.inset)}>
               <OpenPreviewButton
                 openPopup={openPopup}
                 openPreviewUrlRef={openPreviewUrlRef}
@@ -228,27 +231,24 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
                 variant={variant}
                 targetOrigin={targetOrigin}
               />
-            </Box>
+            </div>
           }
           value={previewLocationRoute}
         />
-      </Box>
+      </div>
 
-      <Flex alignItems="center" flexBasis="auto" flexGrow={0} flexShrink={0} gap={1}>
-        <ViewTransition default={VIEWPORT_TOGGLE}>
-          <Tooltip
-            animate
-            content={
-              <Text size={1} as="div" trim={true}>
-                {t('preview-frame.viewport-button.tooltip', {
-                  context: viewport === 'desktop' ? 'narrow' : 'full',
-                })}
-              </Text>
-            }
-            fallbackPlacements={['bottom-start']}
-            placement="bottom"
-            portal
-          >
+      <HStack align="center" gap={1} xstyle={styles.fixed}>
+        <Tooltip
+          animate
+          content={t('preview-frame.viewport-button.tooltip', {
+            context: viewport === 'desktop' ? 'narrow' : 'full',
+          })}
+          fallbackPlacements={['bottom-start']}
+          placement="bottom"
+          portal
+        >
+          {/* Inside the tooltip, whose wrapper has no box of its own to name */}
+          <ViewTransition default={VIEWPORT_TOGGLE}>
             <Button
               data-testid="preview-viewport-toggle"
               data-viewport={viewport}
@@ -258,12 +258,12 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
               onClick={toggleViewportSize}
               tooltipProps={null}
             />
-          </Tooltip>
-        </ViewTransition>
-      </Flex>
+          </ViewTransition>
+        </Tooltip>
+      </HStack>
 
       {canSharePreviewAccess && (
-        <Flex alignItems="center" flexBasis="auto" flexGrow={0} flexShrink={0} gap={1}>
+        <HStack align="center" gap={1} xstyle={styles.fixed}>
           <SharePreviewMenu
             canToggleSharePreviewAccess={canToggleSharePreviewAccess}
             canUseSharedPreviewAccess={canUseSharedPreviewAccess}
@@ -272,7 +272,7 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
             perspective={perspective}
             variant={variant}
           />
-        </Flex>
+        </HStack>
       )}
 
       <Button
@@ -282,16 +282,12 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
         onClick={toggleDocumentPanel}
         selected={documentPanelOpen}
         tooltipProps={{
-          content: (
-            <Text size={1} as="div" trim={true}>
-              {t('preview-frame.document-panel.toggle-button.tooltip')}
-            </Text>
-          ),
+          content: t('preview-frame.document-panel.toggle-button.tooltip'),
           fallbackPlacements: ['bottom-end'],
           placement: 'bottom',
         }}
       />
-    </Flex>
+    </HStack>
   )
 }
 
@@ -311,10 +307,10 @@ export function PreviewHeader(
   )
 
   return (
-    <Card flex="none" padding={2} borderBottom style={{position: 'relative'}}>
-      <Flex alignItems="center" style={{minHeight: 0}}>
+    <StudioCard padding={2} borderBottom xstyle={styles.root}>
+      <HStack align="center" xstyle={styles.header}>
         {header}
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }

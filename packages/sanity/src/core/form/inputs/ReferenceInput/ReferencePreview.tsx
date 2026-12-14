@@ -1,7 +1,9 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Badge, Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Box} from 'ui5'
 
 import {DocumentVersionsMarks} from '../../../components/documentStatus/DocumentVersionsMarks'
 import {DocumentVersionsStatus} from '../../../components/documentStatus/DocumentVersionsStatus'
@@ -12,6 +14,12 @@ import {useDocumentVersions} from '../../../releases/hooks/useDocumentVersions'
 import {useDocumentPresence} from '../../../store/presence/useDocumentPresence'
 import {useWorkspace} from '../../../studio/workspace'
 import {type RenderPreviewCallback} from '../../types/renderCallback'
+
+const styles = stylex.create({
+  children: {
+    paddingInlineStart: primitives['--sanity-space-3'],
+  },
+})
 
 /**
  * Used to preview a referenced type
@@ -46,9 +54,9 @@ export function ReferencePreview(props: {
   const previewProps = useMemo(
     () => ({
       children: (
-        <Box paddingLeft={3}>
-          <Inline gap={3}>
-            {showTypeLabel && <Badge>{refType.title}</Badge>}
+        <div {...stylex.props(styles.children)}>
+          <HStack align="center" gap={3}>
+            {showTypeLabel && <Badge label={refType.title} />}
 
             {documentPresence && documentPresence.length > 0 && (
               <DocumentPreviewPresence presence={documentPresence} />
@@ -63,8 +71,8 @@ export function ReferencePreview(props: {
             ) : (
               <DocumentVersionsStatusIndicator documentVersions={versions} />
             )}
-          </Inline>
-        </Box>
+          </HStack>
+        </div>
       ),
       layout,
       schemaType: refType,

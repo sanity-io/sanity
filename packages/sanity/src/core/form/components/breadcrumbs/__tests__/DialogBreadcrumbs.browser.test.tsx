@@ -83,13 +83,15 @@ function DialogBreadcrumbsHarness() {
   )
 }
 
+/**
+ * The dialog the user sees. Dialogs opened over one another all stay open, and the one opened last
+ * is on top: it comes last in the document, as each one renders in the one it was opened from.
+ */
 function visibleDialogs(): HTMLElement[] {
-  return Array.from(
+  const open = Array.from(
     document.querySelectorAll<HTMLElement>('[data-testid="nested-object-dialog"]'),
-  ).filter((dialog) =>
-    // Dialogs behind the open one stay mounted with a transparent card.
-    dialog.querySelector('[data-ui="DialogCard"]')?.checkVisibility({opacityProperty: true}),
-  )
+  ).filter((dialog) => dialog.checkVisibility())
+  return open.slice(-1)
 }
 
 function scrollParent(element: Element): HTMLElement {

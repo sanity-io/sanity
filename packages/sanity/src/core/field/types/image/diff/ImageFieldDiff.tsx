@@ -1,7 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Image} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../../../astryx'
+import {mutedStyles} from '../../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type TFunction} from '../../../../i18n/types'
 import {getAnnotationAtPath} from '../../../diff/annotations/helpers'
@@ -19,6 +22,15 @@ const BASE_IMAGE_FIELDS = ['asset', 'media', ...IMAGE_META_FIELDS]
 const CARD_STYLES = {
   flex: 1,
 }
+
+const styles = stylex.create({
+  nested: {
+    marginTop: primitives['--sanity-space-3'],
+  },
+  nestedAfterImage: {
+    marginTop: primitives['--sanity-space-4'],
+  },
+})
 
 export const ImageFieldDiff: DiffComponent<ObjectDiff<Image>> = ({diff, schemaType}) => {
   const {t} = useTranslation()
@@ -86,11 +98,18 @@ export const ImageFieldDiff: DiffComponent<ObjectDiff<Image>> = ({diff, schemaTy
 
   if (!from && !to) {
     return (
-      <Card padding={4} radius={2} tone="transparent">
-        <Text muted size={1} align="center" as="div" trim={true}>
+      <StudioCard padding={4} radius={2} tone="transparent">
+        <Text
+          as="div"
+          color="inherit"
+          hasCapsize
+          justify="center"
+          type="supporting"
+          xstyle={mutedStyles.text}
+        >
           {t('changes.image.no-asset-set')}
         </Text>
-      </Card>
+      </StudioCard>
     )
   }
 
@@ -120,9 +139,9 @@ export const ImageFieldDiff: DiffComponent<ObjectDiff<Image>> = ({diff, schemaTy
           imageDiff
         ))}
       {nestedFields.length > 0 && (
-        <Box marginTop={showImageDiff ? 4 : 3}>
+        <div {...stylex.props(showImageDiff ? styles.nestedAfterImage : styles.nested)}>
           <ChangeList diff={diff} schemaType={schemaType} fields={nestedFields} />
-        </Box>
+        </div>
       )}
     </>
   )

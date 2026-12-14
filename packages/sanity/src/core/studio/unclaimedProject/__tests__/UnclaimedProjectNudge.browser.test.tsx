@@ -124,7 +124,7 @@ it('renders the caution banner and warning toast while the claim window is open'
 
   const banner = await expectBanner('Claim this project before', '23:59:59')
   expect(banner).toHaveAttribute('data-tone', 'caution')
-  await expect.element(page.getByText('Keep everything you built.')).toBeVisible()
+  await expect.element(page.getByText('Keep everything you built.', {exact: true})).toBeVisible()
   await expect.element(page.getByRole('button', {name: 'Remind me later'})).toBeEnabled()
   // Banner and toast each carry a claim link.
   await expect.poll(() => page.getByRole('link', {name: 'Claim project'}).elements().length).toBe(2)
@@ -143,8 +143,10 @@ it('switches the banner and toast to critical inside the critical threshold', as
 
   const banner = await expectBanner('Claim this project now.', '00:59:59')
   expect(banner).toHaveAttribute('data-tone', 'critical')
-  await expect.element(page.getByText('Keep everything you built.')).toBeVisible()
-  await expect.poll(() => page.getByText('Claim this project now.').elements().length).toBe(2)
+  await expect.element(page.getByText('Keep everything you built.', {exact: true})).toBeVisible()
+  await expect
+    .poll(() => page.getByText('Claim this project now.', {exact: true}).elements().length)
+    .toBe(2)
 
   await settleChromaticEndState()
 })
@@ -160,7 +162,9 @@ it('points at the original claim link when the claim URL is unknown', async () =
 
   await expectBanner('Claim this project before', '23:59:59')
   // Banner and toast both fall back to the no-claim-URL copy, with no claim button.
-  await expect.poll(() => page.getByText('Open the original claim link.').elements().length).toBe(2)
+  await expect
+    .poll(() => page.getByText('Open the original claim link.', {exact: true}).elements().length)
+    .toBe(2)
   await expect.poll(() => page.getByRole('link', {name: 'Claim project'}).elements().length).toBe(0)
 
   await settleChromaticEndState()

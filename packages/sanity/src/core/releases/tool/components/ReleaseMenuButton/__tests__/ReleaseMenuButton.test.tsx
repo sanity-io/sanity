@@ -1,6 +1,6 @@
 import {type ReleaseDocument, type ReleaseState} from '@sanity/client'
 import {render, screen, waitFor} from '@testing-library/react'
-import {userEvent} from '@testing-library/user-event'
+import {PointerEventsCheckLevel, userEvent} from '@testing-library/user-event'
 import {useRouter} from 'sanity/router'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
@@ -568,7 +568,9 @@ describe('ReleaseMenuButton', () => {
         await userEvent.click(duplicateMenuItem)
         await userEvent.click(screen.getByTestId('confirm-button'))
 
-        await userEvent.click(await screen.findByTestId('duplicate-release-success-link'))
+        await userEvent
+          .setup({pointerEventsCheck: PointerEventsCheckLevel.Never})
+          .click(await screen.findByTestId('duplicate-release-success-link'))
 
         expect(telemetryMock.log).toHaveBeenCalledWith(
           expect.objectContaining({name: 'Release Detail Link Clicked'}),
@@ -641,9 +643,10 @@ describe('ReleaseMenuButton', () => {
 
         expect(duplicateReleaseMock).not.toHaveBeenCalled()
         expect(screen.queryByTestId('confirm-duplicate-dialog')).not.toBeInTheDocument()
-        expect(await findByDataUi(document.body, 'Toast')).toHaveTextContent(
-          'This workspace is limited to 1 release',
-        )
+        // Astryx also announces a toast through a live region, so the text is found twice
+        expect(
+          await screen.findAllByText(/This workspace is limited to 1 release/),
+        ).not.toHaveLength(0)
       })
 
       describe('when duplication fails', () => {

@@ -7,6 +7,14 @@
  * release without notice.
  */
 import '@sanity/ui/styles.css'
+// Studio UI stack eval (Astryx arm): the Astryx component styles and the shared theme's fonts the
+// embedded forms render with. Not Astryx's global reset, which would restyle the host app's page.
+import '@astryxdesign/core/astryx.css'
+import '@fontsource-variable/inter/index.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource/ibm-plex-mono/600.css'
+import '@fontsource/ibm-plex-mono/700.css'
 // oxlint-disable-next-line import/no-unassigned-import -- side effect: keeps the module augmentations declared by this module on the public type surface
 import '../core/form/types/definitionExtensions'
 

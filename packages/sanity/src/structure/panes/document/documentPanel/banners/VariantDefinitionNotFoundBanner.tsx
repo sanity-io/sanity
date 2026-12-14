@@ -1,6 +1,6 @@
+import {Text} from '@astryxdesign/core/Text'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {useSetVariant} from '../../../../../core/perspective/useSetVariant'
 import {structureLocaleNamespace} from '../../../../i18n'
@@ -24,10 +24,10 @@ export function VariantDefinitionNotFoundBanner() {
       icon={WarningOutlineIcon}
       content={
         <Text
-          size={1}
+          type="supporting"
+          color="inherit"
           as="div"
-          trim={true}
-          tone="caution"
+          hasCapsize
           data-testid="variant-definition-not-found-banner"
         >
           {t('banners.variant.definition-not-found-unknown')}

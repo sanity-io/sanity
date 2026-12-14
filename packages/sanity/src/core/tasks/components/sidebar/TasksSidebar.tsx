@@ -1,7 +1,11 @@
-import {Card, Text} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {use, useCallback, useMemo} from 'react'
-import {Spinner, Flex} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
@@ -13,13 +17,46 @@ import {getTargetDocumentId} from '../form/utils'
 import {TasksList} from '../list/TasksList'
 import {TasksUpsellPanel} from '../upsell/TasksUpsellPanel'
 import {TasksListTabs} from './TasksListTabs'
-import {contentFlex, headerStack, rootCard} from './TasksSidebar.css'
 import {TasksSidebarHeader} from './TasksSidebarHeader'
+
+const fadeIn = stylex.keyframes({
+  from: {opacity: 0},
+  to: {opacity: 1},
+})
+
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    flex: 1,
+    flexDirection: 'column',
+    height: '100%',
+  },
+  fadeIn: {
+    animationDuration: '0.2s',
+    animationName: fadeIn,
+    animationTimingFunction: 'ease-out',
+  },
+  header: {
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
+  },
+  content: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    overflowX: 'hidden',
+    overflowY: 'scroll',
+  },
+})
 
 /**
  * @internal
  */
-export function TasksStudioSidebar() {
+export function TasksStudioSidebar(props: {
+  /** Fades the sidebar in, for a sidebar that opens while the studio is already showing. */
+  fadeIn?: boolean
+}) {
+  const {fadeIn: shouldFadeIn = false} = props
   const mode = use(useTasksMode())
   const {activeDocument, data, isLoading} = useTasks()
   const {state, setActiveTab, setViewMode} = useTasksNavigation()
@@ -50,9 +87,9 @@ export function TasksStudioSidebar() {
       // The feature check failed, so whether the plan has tasks is unknown: fail closed, like a
       // failed check disables comments
       return (
-        <Text muted size={1}>
+        <TextWithTone tone="neutral" muted size={1}>
           {t('panel.unavailable.text')}
-        </Text>
+        </TextWithTone>
       )
     }
 
@@ -62,9 +99,9 @@ export function TasksStudioSidebar() {
 
     if (isLoading) {
       return (
-        <Flex alignItems="center" justifyContent="center">
-          <Spinner />
-        </Flex>
+        <HStack align="center" justify="center">
+          <Spinner shade="subtle" />
+        </HStack>
       )
     }
 
@@ -77,26 +114,17 @@ export function TasksStudioSidebar() {
   }, [filteredList, isLoading, onTaskSelect, selectedTask, viewMode, mode, t])
 
   return (
-    <Card className={rootCard} display="flex" height="fill" flex={1} overflow="hidden">
-      <Flex className={headerStack} gap={3} padding={3} flexDirection="column">
+    <StudioCard overflow="hidden" xstyle={[styles.root, shouldFadeIn && styles.fadeIn]}>
+      <VStack gap={3} padding={3} xstyle={styles.header}>
         <TasksSidebarHeader items={filteredList} />
         {mode !== null && viewMode === 'list' && !isLoading && (
           <TasksListTabs activeTabId={activeTabId} onChange={setActiveTab} />
         )}
-      </Flex>
+      </VStack>
 
-      <Flex
-        className={contentFlex}
-        flexDirection="column"
-        flexBasis="0%"
-        flexGrow={1}
-        overflow="auto"
-        padding={3}
-        paddingTop={4}
-        paddingX={4}
-      >
+      <VStack paddingBlockEnd={3} paddingBlockStart={5} paddingInline={5} xstyle={styles.content}>
         {content}
-      </Flex>
-    </Card>
+      </VStack>
+    </StudioCard>
   )
 }

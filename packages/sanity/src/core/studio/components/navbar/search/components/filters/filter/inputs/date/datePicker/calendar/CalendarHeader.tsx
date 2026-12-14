@@ -1,14 +1,26 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import upperFirst from 'lodash-es/upperFirst.js'
 import {useCallback} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../../../../../../../../../../ui-components/button/Button'
 import {useDateTimeFormat} from '../../../../../../../../../../../hooks/useDateTimeFormat'
 import {useTranslation} from '../../../../../../../../../../../i18n/hooks/useTranslation'
 import {useCalendar} from './contexts/useDatePicker'
+
+const styles = stylex.create({
+  root: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  title: {
+    paddingInlineStart: primitives['--sanity-space-2'],
+  },
+})
 
 export function CalendarHeader(props: {
   moveFocusedDate: (by: number) => void
@@ -25,14 +37,14 @@ export function CalendarHeader(props: {
   const handleNextMonthClick = useCallback(() => moveFocusedDate(1), [moveFocusedDate])
 
   return (
-    <Flex alignItems="center" flexBasis="0%" flexGrow={1} justifyContent="space-between">
-      <Inline paddingLeft={2} gap={1}>
+    <HStack align="center" justify="between" xstyle={styles.root}>
+      <div {...stylex.props(styles.title)}>
         {/* Technically not correct to simply uppercase first here, but simplifying for now */}
-        <Text size={1} weight="medium" as="div" trim={true}>
+        <Text as="div" hasCapsize type="label">
           {upperFirst(monthFormatter.format(focusedDate))}
         </Text>
-      </Inline>
-      <Flex alignItems="center">
+      </div>
+      <HStack align="center">
         <Button
           aria-label={t('calendar.action.go-to-today-aria-label')}
           mode="bleed"
@@ -51,7 +63,7 @@ export function CalendarHeader(props: {
           onClick={handleNextMonthClick}
           tooltipProps={{content: t('calendar.action.go-to-next-month')}}
         />
-      </Flex>
-    </Flex>
+      </HStack>
+    </HStack>
   )
 }

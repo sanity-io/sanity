@@ -1,8 +1,10 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReactElement} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {type Placement, Text, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {type Placement} from '../../ui/placement'
+import {VisionText} from '../../ui/VisionText'
 import {VisionTooltip} from './VisionTooltip'
 
 interface AgentActionsTooltipProps {
@@ -24,13 +26,13 @@ export function AgentActionsTooltip(props: AgentActionsTooltipProps) {
       content={
         <VStack gap={2}>
           {title && (
-            <Text size={1} as="div" trim={true}>
+            <VisionText size={1} as="div">
               {title}
-            </Text>
+            </VisionText>
           )}
-          <Text muted size={1} as="div" trim={true}>
+          <VisionText muted size={1} as="div">
             {t('vision.agent-actions.credits')}
-          </Text>
+          </VisionText>
         </VStack>
       }
       placement={placement}

@@ -1,14 +1,15 @@
-import {Card, type CardTone} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useRef} from 'react'
-import {styled} from 'styled-components'
-import {Box, Flex, VStack} from 'ui5'
 
+import {StudioCard, type StudioCardTone} from '../../../../astryx'
 import {useDidUpdate} from '../../../hooks/useDidUpdate'
 import {DragHandle} from '../common/DragHandle'
-import {MOVING_ITEM_CLASS_NAME} from '../common/list'
 
 interface RowLayoutProps {
-  tone?: CardTone
+  tone?: StudioCardTone
   dragHandle?: boolean
   focused?: boolean
   presence?: ReactNode
@@ -20,28 +21,36 @@ interface RowLayoutProps {
   readOnly: boolean
 }
 
-const Root = styled(Card)`
-  position: relative;
-  border: 1px solid transparent;
-  transition: border-color 250ms;
-
-  .${MOVING_ITEM_CLASS_NAME} & {
-    border-color: var(--card-shadow-umbra-color);
-    box-shadow:
-      0 0 0 0,
-      0 8px 17px 2px var(--card-shadow-umbra-color),
-      0 3px 14px 2px var(--card-shadow-penumbra-color),
-      0 5px 5px -3px var(--card-shadow-ambient-color);
-  }
-
-  &:hover {
-    border-color: var(--card-shadow-umbra-color);
-  }
-
-  &[aria-selected='true'] {
-    border-color: var(--card-focus-ring-color);
-  }
-`
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+    borderWidth: 1,
+    borderStyle: 'solid',
+    transitionProperty: 'border-color',
+    transitionDuration: '250ms',
+    // The sortable item being dragged sets these (see `list.tsx`), as `.moving &` did
+    borderColor: {
+      'default': 'var(--array-item-moving-border, transparent)',
+      ':hover': semantic['--sanity-color-shadow-umbra'],
+    },
+    boxShadow: 'var(--array-item-moving-shadow, none)',
+  },
+  selected: {
+    borderColor: 'var(--card-focus-ring-color)',
+  },
+  content: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  aside: {
+    flex: '0 0 auto',
+    lineHeight: 0,
+  },
+  asideItem: {
+    flex: '0 0 auto',
+  },
+})
 
 export function RowLayout(props: RowLayoutProps) {
   const {
@@ -66,47 +75,31 @@ export function RowLayout(props: RowLayoutProps) {
   })
 
   return (
-    <Root
+    <StudioCard
       ref={elementRef}
       selected={selected}
       aria-selected={selected}
       radius={1}
       padding={1}
       tone={tone}
+      xstyle={[styles.root, selected && styles.selected]}
     >
       <VStack gap={1}>
-        <Flex alignItems="center" gap={1}>
+        <HStack align="center" gap={1}>
           {dragHandle && <DragHandle paddingY={3} readOnly={readOnly} />}
 
-          <Box flexBasis="0%" flexGrow={1}>
-            {children}
-          </Box>
+          <div {...stylex.props(styles.content)}>{children}</div>
 
           {(presence || validation || menu) && (
-            <Flex
-              alignItems="center"
-              flexBasis="auto"
-              flexGrow={0}
-              flexShrink={0}
-              gap={2}
-              style={{lineHeight: 0}}
-            >
-              {presence && (
-                <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                  {presence}
-                </Box>
-              )}
-              {validation && (
-                <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                  {validation}
-                </Box>
-              )}
+            <HStack align="center" gap={2} xstyle={styles.aside}>
+              {presence && <div {...stylex.props(styles.asideItem)}>{presence}</div>}
+              {validation && <div {...stylex.props(styles.asideItem)}>{validation}</div>}
               {menu}
-            </Flex>
+            </HStack>
           )}
-        </Flex>
+        </HStack>
         {footer}
       </VStack>
-    </Root>
+    </StudioCard>
   )
 }

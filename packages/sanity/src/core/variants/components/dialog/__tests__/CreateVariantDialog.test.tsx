@@ -37,9 +37,8 @@ vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(() => telemetryMock),
 }))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: vi.fn(() => toastMock),
+vi.mock('../../../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(() => toastMock),
 }))
 
 vi.mock('../../../store/useVariantOperations', () => ({
@@ -225,8 +224,7 @@ describe('CreateVariantDialog', () => {
       expect(screen.getByTestId('variant-form-condition-key')).toHaveValue('locale')
     })
 
-    const openButtons = screen.getAllByRole('button', {name: 'Open'})
-    await user.click(openButtons[1]!)
+    await user.click(screen.getByTestId('variant-form-condition-value-open'))
 
     expect(await screen.findByText('nb-NO')).toBeInTheDocument()
     expect(screen.queryByText('alpha')).not.toBeInTheDocument()
@@ -612,8 +610,8 @@ const mappedConditions = [
 ]
 
 /**
- * Menus stay mounted while closed (`<Activity>`, @sanity/ui v4), so the list is resolved through
- * the trigger it labels rather than by looking it up on the page.
+ * The list is resolved through the trigger it labels rather than by looking it up on the page, as
+ * a menu mounts only while it is open, and more than one dialog row has a menu.
  */
 function getMenuFor(trigger: HTMLElement): HTMLElement {
   const menu = screen
@@ -823,6 +821,8 @@ describe('CreateVariantDialog mapped conditions', () => {
       within(secondKeyMenu).getByTestId('variant-form-condition-key-option-locale'),
     ).toBeInTheDocument()
 
+    // Opening the first menu closes the second: a closed menu holds no rows
+    await user.click(keyMenuButtons[0]!)
     const firstKeyMenu = getMenuFor(keyMenuButtons[0]!)
     expect(
       within(firstKeyMenu).getByTestId('variant-form-condition-key-option-audience'),

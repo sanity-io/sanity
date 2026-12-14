@@ -1,12 +1,18 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {getProviderTitle} from '@sanity/access-ui'
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {useObservable} from 'react-rx'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {StudioCard} from '../../astryx'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
+
+const styles = stylex.create({
+  card: {height: '100%'},
+})
 
 export function NotAuthenticatedScreen() {
   const {activeWorkspace} = useActiveWorkspace()
@@ -21,7 +27,7 @@ export function NotAuthenticatedScreen() {
   const providerHelp = providerTitle ? ` through ${providerTitle}` : ''
 
   return (
-    <Card height="fill">
+    <StudioCard xstyle={styles.card}>
       <Dialog
         id="not-authorized-dialog"
         header="Not authorized"
@@ -34,13 +40,13 @@ export function NotAuthenticatedScreen() {
           },
         }}
       >
-        <VStack gap={4}>
-          <Text as="div" trim={true}>
+        <VStack gap={5}>
+          <Text as="div" hasCapsize>
             You are not authorized to access this studio. Please contact someone with access to
             invite you to this project.
           </Text>
 
-          <Text as="div" trim={true}>
+          <Text as="div" hasCapsize>
             If you think this is an error, verify that you are signed in with the correct account.
             You are currently signed in as{' '}
             <strong>
@@ -50,6 +56,6 @@ export function NotAuthenticatedScreen() {
           </Text>
         </VStack>
       </Dialog>
-    </Card>
+    </StudioCard>
   )
 }

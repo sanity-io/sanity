@@ -1,9 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Tooltip} from '@astryxdesign/core/Tooltip'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CircleIcon} from '@sanity/icons/Circle'
 import {StackCompactIcon} from '@sanity/icons/StackCompact'
-import {Card, Stack} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
-import {MenuDivider} from '@sanity/ui/menu'
-import {Tooltip} from '@sanity/ui/tooltip'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {
@@ -13,25 +14,27 @@ import {
   useScheduledDraftsEnabled,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Icon, VisuallyHidden} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DEFAULT_API_VERSION, VARIANTS_API_VERSION} from '../../../apiVersions'
 import {useVariantsEnabled} from '../../../hooks/useVariantsEnabled'
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionAutocomplete} from '../../../ui/VisionAutocomplete'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {getDefaultPerspective} from '../../../util/defaultPerspective'
 import {prefixApiVersion} from '../../../util/prefixApiVersion'
 import {validateApiVersion} from '../../../util/validateApiVersion'
 import {type VisionPerspective, type VisionVariantMode} from '../../store/types'
 import {type ApiVersionOption, getApiVersionOptions} from '../../util/apiVersionOptions'
-import {cx} from '../../util/cx'
 import {API_CDN_DOCS_URL, PERSPECTIVES_DOCS_URL} from '../../util/docsUrls'
 import {getEffectivePerspective} from '../../util/tabPerspective'
 import {HelpPopover} from '../HelpPopover'
 import * as styles from '../redesign.module.css'
 import {SwitchField} from '../SwitchField'
 import {useTabElementId} from '../tabs/queryTabShown'
-import * as themeStyles from '../themeTokens.module.css'
+import {VisionTooltip} from '../VisionTooltip'
 import {
   OptionItemContent,
   OptionMenuButton,
@@ -45,15 +48,15 @@ import {
 export function FieldLabel({children, htmlFor}: {children: string; htmlFor?: string}) {
   if (!htmlFor) {
     return (
-      <Text as="div" muted size={1} weight="medium" trim={true}>
+      <VisionText as="div" muted size={1} weight="medium">
         {children}
-      </Text>
+      </VisionText>
     )
   }
   return (
-    <Text as="label" htmlFor={htmlFor} muted size={1} weight="medium" trim={true}>
+    <VisionText as="label" htmlFor={htmlFor} muted size={1} weight="medium">
       {children}
-    </Text>
+    </VisionText>
   )
 }
 
@@ -134,7 +137,7 @@ export function ApiVersionField({
   )
 
   const renderOption = useCallback(
-    (option: ApiVersionOption) => {
+    (option: ApiVersionOption, {active}: {active: boolean}) => {
       const index = options.indexOf(option)
       const startsGroup = !isFiltering && index > 0 && options[index - 1].group !== option.group
       return (
@@ -150,6 +153,7 @@ export function ApiVersionField({
               ? todayTitle
               : option.note && t(API_VERSION_NOTE_KEYS[option.note])
           }
+          selected={active}
           testId={`${id}-option-${option.value}`}
           title={option.value}
         />
@@ -159,26 +163,12 @@ export function ApiVersionField({
   )
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <FieldLabel htmlFor={elementId}>{t('settings.api-version-label')}</FieldLabel>
-      {/*
-        Sanity UI 3's tooltip: the lock is explained on the input's wrapper, and Sanity UI 5's
-        tooltip opens only from a button or a link, which cannot hold an input
-      */}
-      <Tooltip
-        animate
-        arrow={false}
-        content={
-          <Box className={themeStyles.themeTokens} padding={1}>
-            <Text as="div" size={1} trim={true}>
-              {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
-            </Text>
-          </Box>
-        }
+      <VisionTooltip
+        content={t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
         disabled={!locked}
-        padding={1}
         placement="bottom"
-        portal
       >
         {/*
           A disabled input gets neither pointer events nor focus, so while the field is locked
@@ -186,7 +176,7 @@ export function ApiVersionField({
           the input's place in the tab order as a group described by the reason for the lock,
           so a keyboard user can reach it too
         */}
-        <Box
+        <VStack
           aria-describedby={locked ? lockedHintId : undefined}
           aria-label={locked ? t('settings.api-version-label') : undefined}
           data-testid={`${id}-wrap`}
@@ -194,17 +184,18 @@ export function ApiVersionField({
           tabIndex={locked ? 0 : undefined}
         >
           {locked && (
-            <VisuallyHidden id={lockedHintId}>
+            <span {...stylex.props(layoutStyles.visuallyHidden)} id={lockedHintId}>
               {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
-            </VisuallyHidden>
+            </span>
           )}
-          <Autocomplete
+          <VisionAutocomplete
             customValidity={isValid ? undefined : t('settings.error.invalid-api-version')}
             data-testid={`${id}-select`}
             disabled={locked}
             filterOption={filterOption}
             fontSize={1}
             id={elementId}
+            matchInputWidth={false}
             maxLength={11}
             onBlur={() => {
               // Typed without the prefix, the version is stored the way it is sent
@@ -227,21 +218,12 @@ export function ApiVersionField({
             options={options}
             padding={2}
             placeholder={DEFAULT_API_VERSION}
-            popover={{
-              animate: true,
-              className: cx(styles.popoverScroll, themeStyles.themeTokens),
-              constrainSize: true,
-              fallbackPlacements: ['top-start'],
-              matchReferenceWidth: false,
-              placement: 'bottom-start',
-              portal: true,
-            }}
             renderOption={renderOption}
             value={heldValue ?? shownValue}
           />
-        </Box>
-      </Tooltip>
-    </Stack>
+        </VStack>
+      </VisionTooltip>
+    </VStack>
   )
 }
 
@@ -252,10 +234,8 @@ interface ApiVersionOptionItemProps {
   /** Opens a new group with a divider, and with `groupLabel` as its heading when there is one */
   divider: boolean
   groupLabel?: string
-  /** Set by the autocomplete on the option it highlights */
+  /** The option the arrow keys are on */
   selected?: boolean
-  disabled?: boolean
-  tabIndex?: number
 }
 
 /**
@@ -270,34 +250,40 @@ function ApiVersionOptionItem({
   divider,
   groupLabel,
   selected,
-  disabled,
-  tabIndex,
 }: ApiVersionOptionItemProps) {
   return (
     <>
       {divider && (
         <div aria-hidden onClick={(event) => event.stopPropagation()}>
-          <Box paddingY={1}>
-            <MenuDivider />
-          </Box>
+          <VStack paddingBlock={1}>
+            <hr {...stylex.props(styles2.divider)} />
+          </VStack>
           {groupLabel && <OptionMenuGroupLabel>{groupLabel}</OptionMenuGroupLabel>}
         </div>
       )}
-      <Card
+      <VisionCard
         data-as="button"
         data-testid={testId}
-        disabled={disabled}
         padding={1}
         radius={2}
         selected={selected}
-        tabIndex={tabIndex}
         tone="inherit"
       >
         <OptionItemContent subtitle={subtitle} title={title} />
-      </Card>
+      </VisionCard>
     </>
   )
 }
+
+const styles2 = stylex.create({
+  divider: {
+    borderWidth: 0,
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
+    margin: 0,
+  },
+})
 
 const API_VERSION_NOTE_KEYS = {
   variants: 'vision.options.api-version.variants',
@@ -371,7 +357,7 @@ const DRAFTS = 'drafts'
 const SCHEDULED = 'scheduled'
 
 /** Trims a size 1 icon to the slot the release avatars take, as `ReleaseAvatarIcon` trims its own */
-const PERSPECTIVE_ICON_STYLE = {margin: '-0.3125rem'}
+const PERSPECTIVE_ICON_STYLE = {margin: '0.125rem'}
 
 /**
  * The icon the perspective menu shows for a perspective: the published and drafts dots, the
@@ -387,9 +373,9 @@ export function PerspectiveIcon({perspective}: {perspective: VisionPerspective})
     case 'drafts':
       return <ReleaseAvatarIcon fontSize={2} release={DRAFTS} size="small" />
     case 'raw':
-      return <Icon icon={StackCompactIcon} size={1} style={PERSPECTIVE_ICON_STYLE} />
+      return <Icon icon={StackCompactIcon} size="sm" style={PERSPECTIVE_ICON_STYLE} />
     case undefined:
-      return <Icon icon={CircleIcon} size={1} style={PERSPECTIVE_ICON_STYLE} />
+      return <Icon icon={CircleIcon} size="sm" style={PERSPECTIVE_ICON_STYLE} />
     case 'scheduledDrafts':
       return <ReleaseAvatarIcon fontSize={2} releaseType={SCHEDULED} size="small" />
     default: {
@@ -510,11 +496,11 @@ export function PerspectiveSelect({id, value, apiVersion, onChange}: Perspective
     .filter(({entries}) => entries.length > 0)
 
   return (
-    <Stack gap={2}>
-      <Flex alignItems="center" gap={1}>
+    <VStack gap={2}>
+      <HStack align="center" gap={1}>
         <FieldLabel htmlFor={elementId}>{t('settings.perspective-label')}</FieldLabel>
         {/* The help button fills its container, so unwrapped it would take half the row */}
-        <Flex flexShrink={0}>
+        <HStack xstyle={layoutStyles.noShrink}>
           <HelpPopover
             content={t('settings.perspectives.description')}
             docsUrl={PERSPECTIVES_DOCS_URL}
@@ -522,8 +508,8 @@ export function PerspectiveSelect({id, value, apiVersion, onChange}: Perspective
             testId={`${id}-help`}
             title={t('settings.perspectives.title')}
           />
-        </Flex>
-      </Flex>
+        </HStack>
+      </HStack>
       <OptionMenuButton
         id={elementId}
         onOpen={() => setQuery('')}
@@ -546,7 +532,7 @@ export function PerspectiveSelect({id, value, apiVersion, onChange}: Perspective
           <OptionMenuNoMatches>{t('vision.options.perspective.no-matches')}</OptionMenuNoMatches>
         )}
       </OptionMenuButton>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -606,7 +592,7 @@ export function VariantSelect({id, value, onChange}: VariantSelectProps) {
   if (!isVariantsEnabled) return null
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <FieldLabel htmlFor={elementId}>{t('vision.options.variant-label')}</FieldLabel>
       <OptionMenuButton
         id={elementId}
@@ -641,6 +627,6 @@ export function VariantSelect({id, value, onChange}: VariantSelectProps) {
           />
         </OptionMenuSection>
       </OptionMenuButton>
-    </Stack>
+    </VStack>
   )
 }

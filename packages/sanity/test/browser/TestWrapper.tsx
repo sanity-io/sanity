@@ -19,9 +19,11 @@ import {ColorSchemeProvider} from 'sanity/_dangerously_use_private_internals_tha
 import {type LocaleResourceBundle} from 'sanity/i18n'
 
 import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/ChangeConnectorRoot'
+import {LocaleProvider} from '../../src/core/i18n/components/LocaleProvider'
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
+import {StudioAstryxRoot} from '../../src/core/studio/StudioThemeProvider'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {UserColorManagerProvider} from '../../src/core/user-color/provider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
@@ -31,7 +33,7 @@ import {Pane} from '../../src/structure/components/pane/Pane'
 import {PaneContent} from '../../src/structure/components/pane/PaneContent'
 import {PaneLayout} from '../../src/structure/components/pane/PaneLayout'
 import {structureUsEnglishLocaleBundle} from '../../src/structure/i18n'
-import {changeConnectorRoot} from '../../src/structure/panes/document/document-layout/DocumentLayout.css'
+import {changeConnectorRoot} from '../../src/structure/panes/document/document-layout/DocumentLayout.styles'
 import {createMockSanityClient} from '../../test/mocks/mockSanityClient'
 import {getMockWorkspace} from '../../test/testUtils/getMockWorkspaceFromConfig'
 
@@ -141,50 +143,56 @@ const TestWrapperContents = (
 
   return (
     <RouterProvider router={router} state={{}} onNavigate={noop}>
-      <ThemeProvider theme={studioThemeConfig}>
-        <ToastProvider>
-          <LayerProvider>
-            <WorkspaceProvider workspace={mockWorkspace}>
-              {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
-              <ResourceProvider
-                projectId={mockWorkspace.projectId}
-                dataset={mockWorkspace.dataset}
-                requestTagPrefix="studio"
-                fallback={null}
-              >
-                <ResourceCacheProvider>
-                  <AssetLimitUpsellProvider>
-                    <CopyPasteProvider>
-                      <ColorSchemeProvider>
-                        <UserColorManagerProvider>
-                          <StyledChangeConnectorRoot
-                            isReviewChangesOpen={false}
-                            onOpenReviewChanges={noop}
-                            onSetFocus={noop}
-                          >
-                            <PerspectiveProvider
-                              selectedPerspectiveName={undefined}
-                              excludedPerspectives={EMPTY_ARRAY}
-                            >
-                              <PaneLayout height="fill">
-                                <Pane id="test-pane">
-                                  <PaneContent>
-                                    <Card padding={3}>{children}</Card>
-                                  </PaneContent>
-                                </Pane>
-                              </PaneLayout>
-                            </PerspectiveProvider>
-                          </StyledChangeConnectorRoot>
-                        </UserColorManagerProvider>
-                      </ColorSchemeProvider>
-                    </CopyPasteProvider>
-                  </AssetLimitUpsellProvider>
-                </ResourceCacheProvider>
-              </ResourceProvider>
-            </WorkspaceProvider>
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>
+      {/* The same nesting as `StudioProvider`: the scheme, then Astryx's root, then the `@sanity/ui` stack the studio still mounts next to it while components are ported */}
+      <ColorSchemeProvider>
+        <StudioAstryxRoot>
+          <ThemeProvider theme={studioThemeConfig}>
+            <ToastProvider>
+              <LayerProvider>
+                <WorkspaceProvider workspace={mockWorkspace}>
+                  {/* The workspace locale, which also hands Astryx the studio's wording for its own strings (a dialog's close button) */}
+                  <LocaleProvider>
+                    {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
+                    <ResourceProvider
+                      projectId={mockWorkspace.projectId}
+                      dataset={mockWorkspace.dataset}
+                      requestTagPrefix="studio"
+                      fallback={null}
+                    >
+                      <ResourceCacheProvider>
+                        <AssetLimitUpsellProvider>
+                          <CopyPasteProvider>
+                            <UserColorManagerProvider>
+                              <StyledChangeConnectorRoot
+                                isReviewChangesOpen={false}
+                                onOpenReviewChanges={noop}
+                                onSetFocus={noop}
+                              >
+                                <PerspectiveProvider
+                                  selectedPerspectiveName={undefined}
+                                  excludedPerspectives={EMPTY_ARRAY}
+                                >
+                                  <PaneLayout height="fill">
+                                    <Pane id="test-pane">
+                                      <PaneContent>
+                                        <Card padding={3}>{children}</Card>
+                                      </PaneContent>
+                                    </Pane>
+                                  </PaneLayout>
+                                </PerspectiveProvider>
+                              </StyledChangeConnectorRoot>
+                            </UserColorManagerProvider>
+                          </CopyPasteProvider>
+                        </AssetLimitUpsellProvider>
+                      </ResourceCacheProvider>
+                    </ResourceProvider>
+                  </LocaleProvider>
+                </WorkspaceProvider>
+              </LayerProvider>
+            </ToastProvider>
+          </ThemeProvider>
+        </StudioAstryxRoot>
+      </ColorSchemeProvider>
     </RouterProvider>
   )
 }

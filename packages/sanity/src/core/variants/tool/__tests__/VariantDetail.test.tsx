@@ -64,9 +64,8 @@ vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(() => telemetryMock),
 }))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: vi.fn(() => toastMock),
+vi.mock('../../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(() => toastMock),
 }))
 
 vi.mock('sanity/router', async (importOriginal) => ({
@@ -377,7 +376,7 @@ describe('VariantDetail', () => {
 
     await user.click(screen.getByRole('button', {name: 'Edit definition'}))
     await user.type(await screen.findByTestId('variant-form-title'), ' updated')
-    await user.click(screen.getByLabelText('Close dialog'))
+    await user.click(screen.getByRole('button', {name: 'Close dialog'}))
 
     await waitFor(() => {
       expect(

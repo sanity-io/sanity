@@ -21,9 +21,8 @@ const variantsMock = vi.hoisted(() => ({
   error: undefined as Error | undefined,
 }))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: vi.fn(() => toastMock),
+vi.mock('../../../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(() => toastMock),
 }))
 
 vi.mock('../../../store/useAllVariants', () => ({
@@ -104,7 +103,7 @@ describe('VariantDialog', () => {
 
     await renderDialog({renderCancelButton: true})
 
-    await user.click(screen.getByLabelText('Close dialog'))
+    await user.click(screen.getByRole('button', {name: 'Close dialog'}))
 
     expect(onCancel).toHaveBeenCalledTimes(1)
     expect(onSubmit).not.toHaveBeenCalled()

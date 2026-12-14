@@ -5,6 +5,7 @@ import {afterEach, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {isDisabled} from '../../../__tests__/isDisabled'
 import {FavoriteToggle} from '../FavoriteToggle'
 
 // The Dashboard's `_context` param, read when the rendering context module loads.
@@ -36,7 +37,7 @@ it('reads the favorite from the Dashboard over Comlink', async () => {
     </TestProvider>,
   )
 
-  await waitFor(() => expect(screen.getByRole('button')).toBeEnabled())
+  await waitFor(() => expect(isDisabled(screen.getByRole('button'))).toBe(false))
   expect(screen.getByRole('button')).toHaveAccessibleName('Remove from favorites')
   expect(fetch).toHaveBeenCalledWith('dashboard/v1/events/favorite/query', {
     document: {

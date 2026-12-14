@@ -1,10 +1,10 @@
-import {Card} from '@sanity/ui'
 import {type RefObject, useEffect, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {type Params} from '../../../util/parseParams'
 import {useParamsInference} from '../../hooks/useParamsInference'
 import {redesignParamsExtensions} from '../../util/editorTheme'
@@ -82,11 +82,11 @@ export function ParamsPanel({
         ref={editorRef}
       />
       {params.error && (
-        <Card borderTop data-testid="vision-params-error" padding={3} tone="critical">
-          <Text size={1} as="div" trim={true} tone="critical">
+        <VisionCard borderTop data-testid="vision-params-error" padding={3} tone="critical">
+          <VisionText size={1} as="div" tone="critical">
             {params.error}
-          </Text>
-        </Card>
+          </VisionText>
+        </VisionCard>
       )}
     </div>
   )

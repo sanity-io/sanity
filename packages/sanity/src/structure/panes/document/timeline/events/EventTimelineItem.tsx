@@ -1,9 +1,10 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
+import {StudioCard} from '../../../../../core/astryx'
 import {Event} from '../../../../../core/field/diff/components/Event'
 import {
   isDeleteDocumentGroupEvent,
@@ -13,6 +14,12 @@ import {
   isUnscheduleDocumentVersionEvent,
 } from '../../../../../core/store/events/types'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+
+const layoutStyles = stylex.create({
+  card: {
+    width: '100%',
+  },
+})
 
 export interface TimelineItemProps {
   event: DocumentGroupEvent
@@ -46,9 +53,9 @@ export function EventTimelineItem({event, isSelected, onSelect, optionsMenu}: Ti
     [onSelect, event, isSelectable],
   )
   return (
-    <Flex gap={1}>
+    <HStack gap={1}>
       <Tooltip content={isSelectable ? '' : t('changes.not-selectable')} disabled={isSelectable}>
-        <Card
+        <StudioCard
           as={isSelectable ? 'button' : 'div'}
           onClick={handleClick}
           padding={2}
@@ -57,15 +64,13 @@ export function EventTimelineItem({event, isSelected, onSelect, optionsMenu}: Ti
           data-ui="timelineItem"
           data-testid="timeline-item-button"
           data-chunk-timestamp={event.timestamp}
-          style={{
-            cursor: isSelectable ? 'pointer' : 'default',
-            width: '100%',
-          }}
+          style={{cursor: isSelectable ? 'pointer' : 'default'}}
+          xstyle={layoutStyles.card}
         >
           <Event event={event} showChangesBy="tooltip" />
-        </Card>
+        </StudioCard>
       </Tooltip>
       {optionsMenu}
-    </Flex>
+    </HStack>
   )
 }

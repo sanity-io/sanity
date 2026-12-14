@@ -1,9 +1,13 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Badge} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -15,6 +19,29 @@ import {getReleaseIdFromReleaseDocumentId} from '../../../../releases/util/getRe
 import {variantsLocaleNamespace} from '../../../i18n'
 import {getSortedRowBundles, type ReleaseLaneKind} from '../releaseLane'
 import {type VariantDocumentVersion} from '../types'
+
+const styles = stylex.create({
+  // Constrains a chip to a single line, so a long release name truncates with an ellipsis instead
+  // of wrapping into a tall, heavy two-line filled badge that dominates the row
+  link: {
+    display: 'inline-flex',
+    maxWidth: '100%',
+    minWidth: 0,
+    textDecoration: 'none',
+  },
+  clip: {
+    overflow: 'hidden',
+  },
+  row: {
+    overflow: 'hidden',
+  },
+  tip: {
+    padding: primitives['--sanity-space-1'],
+  },
+  overflow: {
+    display: 'inline-flex',
+  },
+})
 
 // Only one chip fits comfortably in the fixed-width cell; the rest collapse into a "+N" badge
 // whose hover tooltip lists them, so the row never crops or scrolls horizontally.
@@ -36,10 +63,10 @@ function useChipLabel() {
   }
 }
 
-function getChipTone(kind: ReleaseLaneKind): 'positive' | 'primary' | 'default' {
-  if (kind === 'published') return 'positive'
-  if (kind === 'release') return 'primary'
-  return 'default'
+function getChipVariant(kind: ReleaseLaneKind): 'success' | 'info' | 'neutral' {
+  if (kind === 'published') return 'success'
+  if (kind === 'release') return 'info'
+  return 'neutral'
 }
 
 // The shared perspective-bar iconography (dot / bolt / clock, tone-coloured). Used only in the
@@ -67,25 +94,12 @@ function ReleaseBundleChip({release}: {release: ReleaseDocument}) {
     >
       {({displayTitle}) => (
         <IntentLink
+          {...stylex.props(styles.link)}
           intent={RELEASES_INTENT}
           params={{id: releaseId}}
           onClick={() => telemetry.log(ReleaseDetailLinkClicked, {location: 'variant_detail'})}
         >
-          {/* Constrain to a single line so a long release name truncates with an ellipsis instead
-              of wrapping into a tall, heavy two-line filled badge that dominates the row. */}
-          <Badge
-            radius={2}
-            style={{
-              maxWidth: '100%',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-            title={displayTitle}
-            tone="primary"
-          >
-            {displayTitle}
-          </Badge>
+          <Badge label={displayTitle} variant="info" />
         </IntentLink>
       )}
     </ReleaseTitle>
@@ -96,11 +110,7 @@ function VisibleChip({chip, label}: {chip: ResolvedChip; label: string}) {
   if (chip.kind === 'release' && chip.release) {
     return <ReleaseBundleChip release={chip.release} />
   }
-  return (
-    <Badge radius={2} tone={getChipTone(chip.kind)}>
-      {label}
-    </Badge>
-  )
+  return <Badge label={label} variant={getChipVariant(chip.kind)} />
 }
 
 export function VariantDocumentBundleChips({
@@ -127,39 +137,39 @@ export function VariantDocumentBundleChips({
   const overflow = chips.slice(MAX_VISIBLE_CHIPS)
 
   return (
-    <Flex alignItems="center" gap={2} style={{overflow: 'hidden'}} flexWrap="nowrap">
+    <HStack align="center" gap={2} wrap="nowrap" xstyle={styles.row}>
       {visible.map((chip) => (
-        <Box key={chip.key} style={{overflow: 'hidden'}}>
+        <div key={chip.key} {...stylex.props(styles.clip)}>
           <VisibleChip chip={chip} label={getLabel(chip)} />
-        </Box>
+        </div>
       ))}
       {overflow.length > 0 && (
         <Tooltip
           content={
-            <Flex gap={3} padding={1} flexDirection="column">
-              <Text muted size={0} weight="medium" as="div" trim={true}>
+            <VStack gap={3} xstyle={styles.tip}>
+              <Text as="div" color="secondary" hasCapsize size="xsm" weight="medium">
                 {t('detail.documents.appears-in.also-in')}
               </Text>
               <VStack gap={2}>
                 {overflow.map((chip) => (
-                  <Flex alignItems="center" gap={2} key={chip.key}>
+                  <HStack align="center" gap={2} key={chip.key}>
                     <ChipIcon chip={chip} />
-                    <Text size={1} as="div" trim={true}>
+                    <Text as="div" hasCapsize type="supporting">
                       {getLabel(chip)}
                     </Text>
-                  </Flex>
+                  </HStack>
                 ))}
               </VStack>
-            </Flex>
+            </VStack>
           }
           placement="bottom-start"
           portal
         >
-          <Badge data-testid="variant-bundle-chips-overflow" radius={2} tone="default">
-            {`+${overflow.length}`}
-          </Badge>
+          <span {...stylex.props(styles.overflow)} data-testid="variant-bundle-chips-overflow">
+            <Badge label={`+${overflow.length}`} variant="neutral" />
+          </span>
         </Tooltip>
       )}
-    </Flex>
+    </HStack>
   )
 }

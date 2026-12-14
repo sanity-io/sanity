@@ -1,6 +1,5 @@
 import {type Dispatch, type SetStateAction, useCallback, useState} from 'react'
 import {type SanityDocument} from 'sanity'
-import {Box} from 'ui5'
 
 import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
 import {GetHookCollectionState} from '../../../core/components/hookCollection/GetHookCollectionState'
@@ -34,7 +33,7 @@ const IncomingReferenceDocumentActionsInner = ({
   if (!states.length) return null
   return (
     <>
-      <Box ref={setReferenceElement}>
+      <div ref={setReferenceElement}>
         <MenuButton
           button={<ContextMenuButton loading={isExecutingAction} />}
           id={`${document._id}-menuButton`}
@@ -59,7 +58,7 @@ const IncomingReferenceDocumentActionsInner = ({
           }
           popover={{portal: true, tone: 'default'}}
         />
-      </Box>
+      </div>
       {currentAction && currentAction.dialog && (
         <LegacyLayerProvider zOffset="pane">
           <ActionStateDialog dialog={currentAction.dialog} referenceElement={referenceElement} />

@@ -1,15 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type BadgeTone, usePortal} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  MenuItem,
-} from '@sanity/ui/menu'
-import {useCallback} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps, type ReactNode, useCallback} from 'react'
 import {type PublishDocumentVersionEvent, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex} from 'ui5'
 
+import {StudioCard, usePortal} from '../../../../../core/astryx'
 import {ContextMenuButton} from '../../../../../core/components/contextMenuButton/ContextMenuButton'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
 import {ReleaseDetailLinkClicked} from '../../../../../core/releases/__telemetry__/releases.telemetry'
@@ -28,8 +26,46 @@ import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {TIMELINE_MENU_PORTAL} from '../../constants'
 
+type BadgeTone = ComponentProps<typeof VersionInlineBadge>['$tone']
+
 function VersionBadge({children, tone}: {children?: React.ReactNode; tone?: BadgeTone}) {
   return <VersionInlineBadge $tone={tone}>{children}</VersionInlineBadge>
+}
+
+const styles = stylex.create({
+  row: {
+    textAlign: 'start',
+    width: '100%',
+  },
+})
+
+/**
+ * A menu row with rich content, which the studio's `MenuItem` (one line of text) does not take. The
+ * menus find their rows by `data-ui="MenuItem"`, so this one is a row to them.
+ */
+function RichMenuItem(props: {
+  children?: ReactNode
+  disabled?: boolean
+  onClick?: () => void
+  padding?: number
+}) {
+  const {children, disabled, onClick, padding = 3} = props
+  return (
+    <StudioCard
+      as="button"
+      data-ui="MenuItem"
+      disabled={disabled}
+      onClick={onClick}
+      padding={padding}
+      radius={2}
+      role="menuitem"
+      tabIndex={-1}
+      type="button"
+      xstyle={styles.row}
+    >
+      {children}
+    </StudioCard>
+  )
 }
 
 export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}) {
@@ -119,14 +155,9 @@ export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}
                 }
                 style={{textDecoration: 'none'}}
               >
-                <MenuItem padding={3}>
-                  <Flex alignItems={'center'} justifyContent="flex-start">
-                    <Text
-                      size={1}
-                      style={{textDecoration: 'none', color: 'var(--card-fg-color)'}}
-                      as="div"
-                      trim={true}
-                    >
+                <RichMenuItem padding={3}>
+                  <HStack align="center" justify="start">
+                    <Text type="supporting" color="inherit" as="div" hasCapsize>
                       <ReleaseTitle title={releaseTitle} fallback={releaseFallback}>
                         {({displayTitle}) => (
                           <Translate
@@ -141,12 +172,12 @@ export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}
                         )}
                       </ReleaseTitle>
                     </Text>
-                  </Flex>
-                </MenuItem>
+                  </HStack>
+                </RichMenuItem>
               </IntentLink>
-              <MenuItem onClick={handleOpenReleaseDocument}>
-                <Flex alignItems={'center'} justifyContent="flex-start">
-                  <Text size={1} style={{color: 'var(--card-fg-color)'}} as="div" trim={true}>
+              <RichMenuItem onClick={handleOpenReleaseDocument}>
+                <HStack align="center" justify="start">
+                  <Text type="supporting" color="inherit" as="div" hasCapsize>
                     <ReleaseTitle title={releaseTitle} fallback={releaseFallback}>
                       {({displayTitle}) => (
                         <Translate
@@ -161,13 +192,13 @@ export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}
                       )}
                     </ReleaseTitle>
                   </Text>
-                </Flex>
-              </MenuItem>
+                </HStack>
+              </RichMenuItem>
             </>
           ) : (
-            <MenuItem onClick={handleOpenDraftDocument} disabled={!event.versionRevisionId}>
-              <Flex alignItems={'center'}>
-                <Text size={1} style={{color: 'var(--card-fg-color)'}} as="div" trim={true}>
+            <RichMenuItem onClick={handleOpenDraftDocument} disabled={!event.versionRevisionId}>
+              <HStack align="center">
+                <Text type="supporting" color="inherit" as="div" hasCapsize>
                   <Translate
                     components={{VersionBadge}}
                     componentProps={{tone: 'caution' as const}}
@@ -175,8 +206,8 @@ export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}
                     t={t}
                   />
                 </Text>
-              </Flex>
-            </MenuItem>
+              </HStack>
+            </RichMenuItem>
           )}
         </Menu>
       }

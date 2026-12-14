@@ -1,15 +1,32 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card, type CardTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useMemo, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
 import {ProgressIcon} from '../../../../ui-components/progressIcon/ProgressIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {type StudioCardTone, StudioCard} from '../../../astryx'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
 import {getDocumentValidationLoading} from '../../util/getDocumentValidationLoading'
 import {type DocumentInRelease} from './types'
+
+const styles = stylex.create({
+  pill: {
+    borderRadius: '9999px',
+  },
+  // The progress icon is a glyph on a 25px grid, trimmed to the size of its disc
+  progress: {
+    fontSize: 21,
+    margin: '-0.375rem',
+  },
+  status: {
+    margin: '-0.375rem',
+  },
+})
 
 export function ValidationProgressIndicator({
   documents,
@@ -65,7 +82,7 @@ export function ValidationProgressIndicator({
     return null
   }
 
-  const tone: CardTone = isValidating
+  const tone: StudioCardTone = isValidating
     ? 'neutral'
     : isFinished && showCheckmark && !hasError
       ? 'transparent'
@@ -76,48 +93,41 @@ export function ValidationProgressIndicator({
   const cardBackground = isFinished && showCheckmark && !hasError ? 'transparent' : undefined
 
   return (
-    <Card
+    <StudioCard
       padding={isMinimal ? 0 : 2}
-      radius="full"
       tone={tone}
       style={{
         background: cardBackground,
       }}
+      xstyle={styles.pill}
     >
-      <Flex gap={2}>
+      <HStack gap={2}>
         {isValidating ? (
-          <Icon
-            size={1}
-            style={{margin: '-0.375rem'}}
-            icon={<ProgressIcon progress={validatedCount / totalCount} />}
-          />
+          <span {...stylex.props(styles.progress)}>
+            <ProgressIcon progress={validatedCount / totalCount} />
+          </span>
         ) : (
           <Tooltip
             content={hasError ? t('summary.errors-found') : t('summary.all-documents-validated')}
           >
             <Icon
-              size={1}
-              style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
               icon={hasError ? ErrorOutlineIcon : CheckmarkCircleIcon}
+              size="md"
+              style={{color: 'var(--card-icon-color)'}}
+              xstyle={styles.status}
             />
           </Tooltip>
         )}
         {!showCheckmark && !isMinimal && (
-          <Text
-            muted
-            size={1}
-            as="div"
-            trim={true}
-            tone={tone === 'transparent' ? undefined : tone}
-          >
+          <TextWithTone muted size={1} tone={tone === 'transparent' ? 'neutral' : tone}>
             {isValidating
               ? t('summary.validating-documents', {validatedCount, totalCount})
               : hasError
                 ? t('summary.all-documents-errors-found')
                 : t('summary.all-documents-validated')}
-          </Text>
+          </TextWithTone>
         )}
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }

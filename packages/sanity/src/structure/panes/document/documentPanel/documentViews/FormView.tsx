@@ -1,4 +1,6 @@
-import {focusFirstDescendant} from '@sanity/ui'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {
   type FormEvent,
   useCallback,
@@ -17,8 +19,8 @@ import {
   usePerspective,
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box} from 'ui5'
 
+import {focusFirstDescendant} from '../../../../../core/astryx'
 import {Delay} from '../../../../../core/components/Delay'
 import {FormContainer} from '../../../../../core/form/components/layout/FormContainer'
 import {FormRow} from '../../../../../core/form/components/layout/FormRow'
@@ -34,6 +36,7 @@ import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {CREATE_VARIANT_PARAM} from '../../constants'
 import {isDocumentLoading} from '../../isDocumentLoading'
+import {textStyles} from '../../textStyles'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useDocumentTitle} from '../../useDocumentTitle'
 import {useDocumentTitleField} from '../useDocumentTitleField'
@@ -265,8 +268,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
   return (
     <FormContainer hidden={hidden}>
       <PresenceOverlay margins={margins}>
-        <Box
-          as="form"
+        <form
           onSubmit={preventDefault}
           ref={setRef}
           data-testid="form-view"
@@ -275,30 +277,26 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
           {isDocumentLoading(editState) ? (
             <Delay ms={300}>
               {/* TODO: replace with loading block */}
-              <Flex
-                alignItems="center"
-                flexDirection="column"
-                height="100%"
-                justifyContent="center"
-              >
-                <Spinner
-                  style={{
-                    color: 'var(--sui-foreground-low)',
-                  }}
-                />
-                <Box marginTop={3}>
-                  <Text align="center" muted size={1} as="div" trim={true}>
-                    {t('document-view.form-view.loading')}
-                  </Text>
-                </Box>
-              </Flex>
+              <VStack align="center" gap={3} height="100%" justify="center">
+                <Spinner shade="subtle" />
+                <Text
+                  justify="center"
+                  type="supporting"
+                  color="inherit"
+                  as="div"
+                  hasCapsize
+                  xstyle={textStyles.muted}
+                >
+                  {t('document-view.form-view.loading')}
+                </Text>
+              </VStack>
             </Delay>
           ) : formState === null || hidden ? (
-            <Box padding={2}>
-              <Text as="div" trim={true}>
+            <VStack padding={2}>
+              <Text color="inherit" as="div" hasCapsize>
                 {t('document-view.form-view.form-hidden')}
               </Text>
-            </Box>
+            </VStack>
           ) : (
             <>
               <FormRow>
@@ -347,7 +345,7 @@ export function FormView(props: FormViewProps & RefAttributes<HTMLFormElement>) 
               />
             </>
           )}
-        </Box>
+        </form>
       </PresenceOverlay>
     </FormContainer>
   )

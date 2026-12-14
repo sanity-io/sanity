@@ -6,6 +6,8 @@
   },
   "workspaces": {
     ".": {
+      // Read by the Astryx CLI (`astryx init`/`upgrade`), which knip has no plugin for
+      "entry": ["astryx.config.mjs"],
       "project": ["*.{ts,mts,mjs}"],
       "ignoreDependencies": [
         // Knip does not parse scripts in actions/github-script

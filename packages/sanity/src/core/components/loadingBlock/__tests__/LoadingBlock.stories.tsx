@@ -1,17 +1,19 @@
-import {Card, Flex, Stack} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../astryx'
 import {LoadingBlock} from '../LoadingBlock'
 
 /** A fixed-size bordered frame so the block's centring is visible. */
 function Region(props: {children: ReactNode}) {
   return (
-    <Card border radius={2} style={{height: 140, width: 280}} tone="transparent">
+    <StudioCard border radius={2} style={{height: 140, width: 280}} tone="transparent">
       {props.children}
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -49,58 +51,58 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={4}>
-      <Flex gap={4} wrap="wrap">
-        <Stack gap={2}>
-          <Text muted size={0} as="div" trim={true}>
+    <VStack gap={5}>
+      <HStack gap={5} wrap="wrap">
+        <VStack gap={2}>
+          <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
             spinner only
           </Text>
           <Region>
             <LoadingBlock />
           </Region>
-        </Stack>
-        <Stack gap={2}>
-          <Text muted size={0} as="div" trim={true}>
+        </VStack>
+        <VStack gap={2}>
+          <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
             showText
           </Text>
           <Region>
             <LoadingBlock showText />
           </Region>
-        </Stack>
-        <Stack gap={2}>
-          <Text muted size={0} as="div" trim={true}>
+        </VStack>
+        <VStack gap={2}>
+          <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
             custom title
           </Text>
           <Region>
             <LoadingBlock showText title="Fetching documents" />
           </Region>
-        </Stack>
-      </Flex>
-      <Stack gap={2}>
-        <Text muted size={0} as="div" trim={true}>
+        </VStack>
+      </HStack>
+      <VStack gap={2}>
+        <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
           fill
         </Text>
-        <Card border overflow="hidden" radius={2} style={{width: 320}}>
-          <Flex
+        <StudioCard border overflow="hidden" radius={2} style={{width: 320}}>
+          <HStack
             align="center"
-            justify="space-between"
+            justify="between"
             padding={3}
             style={{borderBottom: '1px solid var(--card-border-color)'}}
           >
-            <Stack gap={2}>
-              <Text size={1} weight="semibold" as="div" trim={true}>
+            <VStack gap={2}>
+              <Text as="div" type="supporting" weight="semibold" color="inherit" hasCapsize>
                 Anna Karenina
               </Text>
-              <Text muted size={0} as="div" trim={true}>
+              <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
                 Book · Draft
               </Text>
-            </Stack>
-          </Flex>
+            </VStack>
+          </HStack>
           <div style={{position: 'relative', height: 200}}>
             <LoadingBlock fill showText title="Loading document" />
           </div>
-        </Card>
-      </Stack>
-    </Stack>
+        </StudioCard>
+      </VStack>
+    </VStack>
   ),
 }

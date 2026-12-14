@@ -1,3 +1,7 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {
   type Path,
   type SchemaType,
@@ -5,7 +9,7 @@ import {
   type DeprecatedProperty,
   type FormNodeValidation,
 } from '@sanity/types'
-import {Badge, type Theme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type FocusEvent,
   type HTMLProps,
@@ -18,8 +22,6 @@ import {
   type RefAttributes,
 } from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
-import {Text, VStack, Flex, Box} from 'ui5'
 
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {type DocumentFieldActionNode} from '../../../config/document/fieldActions/types'
@@ -32,12 +34,11 @@ import {pathToAnchorIdent} from '../../utils/pathToAnchorIdent'
 import {FormFieldGutter} from '../FormFieldGutter'
 import {FormNodeDivergenceCollectionIndicator} from '../FormNodeDivergenceCollectionIndicator'
 import {FormNodeDivergenceDetail} from '../FormNodeDivergenceDetail'
+import {ColumnsGrid} from '../layout/ColumnsGrid'
 import {FormRow} from '../layout/FormRow'
-import {getGridTemplateColumns} from '../layout/getGridTemplateColumns'
 import {FormFieldBaseHeader} from './FormFieldBaseHeader'
 import {FormFieldSetLegend} from './FormFieldSetLegend'
 import {FormFieldValidationStatus} from './FormFieldValidationStatus'
-import {ColumnarGrid, focusRingStyle} from './styles'
 
 /** @internal */
 export interface FormFieldSetProps {
@@ -90,73 +91,59 @@ function getChildren(children: ReactNode | (() => ReactNode)): ReactNode {
   return typeof children === 'function' ? children() : children
 }
 
-const Root = styled(VStack).attrs({forwardedAs: 'fieldset'})`
-  border: none;
+const FOCUS_RING = `var(--card-focus-ring-color, ${semantic['--sanity-color-focus-ring']})`
 
-  /* See: https://thatemil.com/blog/2015/01/03/reset-your-fieldset/ */
-  body:not(:-moz-handler-blocked) & {
-    display: table-cell;
-  }
-`
-
-const Content = styled(Box)<{
-  /*
-   * @note: The dollar sign ($) prefix is a `styled-components` convention for
-   * denoting transient props. See:
-   * https://styled-components.com/docs/api#transient-props
-   */
-  $borderLeft: boolean
-  $focused?: boolean
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  theme: Theme
-}>((props) => {
-  const {$borderLeft, $focused, theme} = props
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {focusRing} = theme.sanity
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {base} = theme.sanity.color
-
-  return css`
-    outline: none;
-    border-left: ${$borderLeft ? '1px solid var(--card-border-color)' : undefined};
-    transition:
-      border-color 0.2s ease-in-out,
-      box-shadow 0.2s ease-in-out;
-
-    ${
-      $borderLeft &&
-      $focused &&
-      `border-left: 1px solid var(--card-focus-ring-color);
-    box-shadow: inset 1px 0 0 var(--card-focus-ring-color);`
-    }
-
-    ${
-      $borderLeft &&
-      !$focused &&
-      `
-      box-shadow: inset 0 0 0 transparent;
-    `
-    }
-
-    &:focus {
-      box-shadow: ${focusRingStyle({base, focusRing: {...focusRing, offset: 2}})};
-    }
-
-    &:focus:not(:focus-visible) {
-      box-shadow: none;
-    }
-  `
+const styles = stylex.create({
+  // A fieldset's min-inline-size defaults to min-content, so it wouldn't shrink with the form
+  root: {
+    borderWidth: 0,
+    margin: 0,
+    minWidth: 0,
+    padding: 0,
+  },
+  content: {
+    outline: 'none',
+    transition: 'border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out',
+  },
+  // The focus ring sits 2px off the content, with a gap in the card's background
+  contentRing: {
+    boxShadow: {
+      'default': null,
+      ':focus-visible': `0 0 0 2px var(--card-bg-color), 0 0 0 calc(2px + ${semantic['--sanity-focus-ring-width']}) ${FOCUS_RING}`,
+    },
+  },
+  contentNested: {
+    borderLeftWidth: 1,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'var(--card-border-color)',
+    paddingLeft: primitives['--sanity-space-3'],
+    boxShadow: {
+      'default': 'inset 0 0 0 transparent',
+      ':focus-visible': `0 0 0 2px var(--card-bg-color), 0 0 0 calc(2px + ${semantic['--sanity-focus-ring-width']}) ${FOCUS_RING}`,
+    },
+  },
+  contentNestedFocused: {
+    borderLeftColor: FOCUS_RING,
+    boxShadow: {
+      'default': `inset 1px 0 0 ${FOCUS_RING}`,
+      ':focus-visible': `0 0 0 2px var(--card-bg-color), 0 0 0 calc(2px + ${semantic['--sanity-focus-ring-width']}) ${FOCUS_RING}`,
+    },
+  },
+  // Anchors the collapsible legend's hit area (see FormFieldSetLegend) to the whole row
+  headerRow: {
+    alignItems: 'center',
+    display: 'flex',
+    position: 'relative',
+  },
+  // Keeps interactive header items above the legend's hit area
+  headerRowItem: {
+    marginLeft: primitives['--sanity-space-2'],
+    position: 'relative',
+  },
+  headerBadge: {
+    marginLeft: primitives['--sanity-space-2'],
+  },
 })
-
-/* Anchors the collapsible legend's hit area (see FormFieldSetLegend) to the whole row */
-const HeaderRow = styled(Flex)`
-  position: relative;
-`
-
-/* Keeps interactive header items above the legend's hit area */
-const HeaderRowItem = styled(Box)`
-  position: relative;
-`
 
 const EMPTY_ARRAY: never[] = []
 
@@ -227,13 +214,9 @@ export function FormFieldSet(
       return null
     }
     return (
-      <ColumnarGrid
-        gridTemplateColumns={columns ? getGridTemplateColumns(columns) : undefined}
-        columnGap={4}
-        rowGap={5}
-      >
+      <ColumnsGrid columns={columns} columnGap={4} rowGap={5}>
         {getChildren(children)}
-      </ColumnarGrid>
+      </ColumnsGrid>
     )
   }, [children, collapsed, columns])
 
@@ -248,12 +231,16 @@ export function FormFieldSet(
       }
     >
       <FormNodeDivergenceDetail path={path} readOnly={readOnly}>
-        <Root
+        <VStack
+          as="fieldset"
           data-level={level}
           {...restProps}
+          // `wrap` is a textarea attribute that clashes with the stack's own `wrap` prop
+          wrap={undefined}
+          xstyle={styles.root}
+          gap={2}
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
-          gap={2}
         >
           <FormFieldBaseHeader
             __internal_comments={comments}
@@ -265,8 +252,8 @@ export function FormFieldSet(
             inputId={inputId}
             content={
               <VStack gap={3}>
-                <HeaderRow
-                  alignItems="center"
+                <div
+                  {...stylex.props(styles.headerRow)}
                   style={
                     comparesWithBaseVariant && Array.isArray(path)
                       ? {anchorName: pathToAnchorIdent('label', path)}
@@ -282,27 +269,29 @@ export function FormFieldSet(
                     />
                   )}
                   {deprecated && (
-                    <Box marginLeft={2}>
-                      <Badge data-testid={`deprecated-badge-${title}`} tone="caution">
-                        {t('form.field.deprecated-label')}
-                      </Badge>
-                    </Box>
+                    <div {...stylex.props(styles.headerBadge)}>
+                      <Badge
+                        data-testid={`deprecated-badge-${title}`}
+                        variant="warning"
+                        label={t('form.field.deprecated-label')}
+                      />
+                    </div>
                   )}
                   {isArraySchemaType(schemaType) && Array.isArray(path) && (
-                    <HeaderRowItem marginLeft={2}>
+                    <div {...stylex.props(styles.headerRowItem)}>
                       <FormNodeDivergenceCollectionIndicator path={path} />
-                    </HeaderRowItem>
+                    </div>
                   )}
                   {hasValidationMarkers && (
-                    <HeaderRowItem marginLeft={2}>
+                    <div {...stylex.props(styles.headerRowItem)}>
                       <FormFieldValidationStatus
                         fontSize={1}
                         placement="top"
                         validation={validation}
                       />
-                    </HeaderRowItem>
+                    </div>
                   )}
-                </HeaderRow>
+                </div>
 
                 {deprecated && (
                   <TextWithTone data-testid={`deprecated-message-${title}`} tone="caution" size={1}>
@@ -312,11 +301,10 @@ export function FormFieldSet(
 
                 {description && (
                   <Text
-                    muted
-                    size={1}
+                    type="supporting"
                     id={createDescriptionId(inputId, description)}
-                    as="div"
-                    trim={true}
+                    display="block"
+                    hasCapsize
                   >
                     {description}
                   </Text>
@@ -324,18 +312,21 @@ export function FormFieldSet(
               </VStack>
             }
           />
-          <Content
-            $borderLeft={level > 0}
-            $focused={Boolean(focused)}
+          <div
+            {...stylex.props(
+              styles.content,
+              level === 0 && styles.contentRing,
+              level > 0 && styles.contentNested,
+              level > 0 && Boolean(focused) && styles.contentNestedFocused,
+            )}
             hidden={collapsed}
-            paddingLeft={level === 0 ? 0 : 3}
             onFocus={typeof tabIndex === 'number' && tabIndex > -1 ? handleFocus : undefined}
             ref={ref}
             tabIndex={tabIndex}
           >
             {!collapsed && content}
-          </Content>
-        </Root>
+          </div>
+        </VStack>
       </FormNodeDivergenceDetail>
     </FormRow>
   )

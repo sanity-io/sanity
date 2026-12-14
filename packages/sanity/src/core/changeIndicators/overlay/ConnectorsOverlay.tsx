@@ -1,5 +1,15 @@
 import {type Path} from '@sanity/types'
-import {use, useCallback, useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {
+  type ComponentProps,
+  use,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useEffectEvent,
+} from 'react'
 import {ScrollContext} from 'sanity/_singletons'
 
 import {type Reported} from '../../components/react-track-elements/types'
@@ -11,8 +21,24 @@ import {isChangeBar} from '../helpers/isChangeBar'
 import {scrollIntoView} from '../helpers/scrollIntoView'
 import {type TrackedArea, type TrackedChange, useChangeIndicatorsReportedValues} from '../tracker'
 import {Connector} from './Connector'
-import {SvgWrapper} from './ConnectorsOverlay.styled'
 import {DebugLayers} from './DebugLayers'
+
+const styles = stylex.create({
+  svgWrapper: {
+    pointerEvents: 'none',
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    right: 0,
+    bottom: 0,
+    width: '100%',
+    height: '100%',
+  },
+})
+
+function SvgWrapper(props: ComponentProps<'svg'>) {
+  return <svg {...props} {...stylex.props(styles.svgWrapper)} />
+}
 
 export interface Rect {
   height: number

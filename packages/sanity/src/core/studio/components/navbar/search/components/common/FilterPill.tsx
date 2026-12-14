@@ -1,8 +1,14 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../../../../../astryx'
 import {type SearchFilter} from '../../types'
 import {FilterLabel} from './FilterLabel'
-import {filterPillCard} from './FilterPill.css'
+
+const styles = stylex.create({
+  card: {
+    cursor: 'default',
+  },
+})
 
 interface FilterPillProps {
   filter: SearchFilter
@@ -10,8 +16,8 @@ interface FilterPillProps {
 
 export function FilterPill({filter}: FilterPillProps) {
   return (
-    <Card border className={filterPillCard} padding={2} radius={2} tone="primary">
+    <StudioCard border padding={2} radius={2} tone="primary" xstyle={styles.card}>
       <FilterLabel filter={filter} />
-    </Card>
+    </StudioCard>
   )
 }

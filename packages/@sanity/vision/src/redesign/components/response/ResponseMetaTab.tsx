@@ -1,13 +1,20 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Grid} from '@astryxdesign/core/Grid'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SyncTag} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Badge, Stack, TextInput} from '@sanity/ui'
 import {type CSSProperties, type ReactNode, useMemo} from 'react'
 import {useNumberFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Badge as Ui5Badge, Text, Box, Flex, Grid, IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionInput} from '../../../ui/inputs'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionText} from '../../../ui/VisionText'
 import {formatDuration, formatMeasuredDuration} from '../../../util/formatDuration'
 import {isApiCdnHost} from '../../../util/parseQueryUrl'
 import {encodedQuerySizeOfUrl, QUERY_URL_SIZE_LIMIT} from '../../../util/queryRequestMethod'
@@ -39,17 +46,10 @@ const WILDCARD_TOOLTIP: CSSProperties = {maxWidth: 280}
 function MetaRow({label, children}: {label: ReactNode; children: ReactNode}) {
   return (
     <>
-      <Text
-        data-testid="vision-response-meta-label"
-        muted
-        size={1}
-        as="div"
-        trim={true}
-        style={LABEL}
-      >
+      <VisionText data-testid="vision-response-meta-label" muted size={1} as="div" style={LABEL}>
         {label}
-      </Text>
-      <Box minWidth="0">{children}</Box>
+      </VisionText>
+      <VStack xstyle={layoutStyles.minWidth0}>{children}</VStack>
     </>
   )
 }
@@ -138,9 +138,9 @@ function SyncTagsRow(props: {
   if (tags.length === 0) {
     return (
       <MetaRow label={label}>
-        <Text muted size={1} as="div" trim={true}>
+        <VisionText muted size={1} as="div">
           {meta ? t('vision.response.sync-tags.none') : notApplicable}
-        </Text>
+        </VisionText>
       </MetaRow>
     )
   }
@@ -184,11 +184,11 @@ function SyncTagsRow(props: {
         )
       }
     >
-      <Stack gap={2}>
-        <Flex
+      <VStack gap={2}>
+        <HStack
           aria-busy={state.status === 'loading' || undefined}
           data-testid="vision-meta-sync-tags"
-          flexWrap="wrap"
+          wrap="wrap"
           gap={1}
         >
           {tags.map((tag) => {
@@ -207,31 +207,27 @@ function SyncTagsRow(props: {
               return (
                 <VisionTooltip
                   content={
-                    <Box style={WILDCARD_TOOLTIP}>
-                      <Text size={1} as="div" trim={true}>
+                    <VStack style={WILDCARD_TOOLTIP}>
+                      <VisionText size={1} as="div">
                         {wholeDataset}
-                      </Text>
-                    </Box>
+                      </VisionText>
+                    </VStack>
                   }
                   key={tag}
                 >
                   <VisionTooltipTarget>
-                    <Ui5Badge
-                      data-resolved={resolved ? meaning !== undefined : undefined}
+                    <Badge
+                      data-resolved={resolved ? String(meaning !== undefined) : undefined}
                       data-wildcard=""
-                      tone="critical"
-                    >
-                      <Text size={0} as="span" trim={true}>
-                        {shown}
-                      </Text>
-                    </Ui5Badge>
+                      label={shown}
+                      variant="error"
+                    />
                   </VisionTooltipTarget>
                 </VisionTooltip>
               )
             }
             return (
-              <Ui5Badge
-                data-resolved={resolved ? meaning !== undefined : undefined}
+              <span
                 key={tag}
                 title={
                   resolved
@@ -240,28 +236,28 @@ function SyncTagsRow(props: {
                       : t('vision.response.sync-tags.unresolved', {budget: MAX_SYNC_TAG_PROBES})
                     : undefined
                 }
-                tone={meaning ? 'positive' : undefined}
               >
-                <Text size={0} as="span" trim={true}>
-                  {shown}
-                </Text>
-              </Ui5Badge>
+                <Badge
+                  data-resolved={resolved ? String(meaning !== undefined) : undefined}
+                  label={shown}
+                  variant={meaning ? 'success' : 'neutral'}
+                />
+              </span>
             )
           })}
-        </Flex>
+        </HStack>
         {note && (
-          <Text
+          <VisionText
             data-testid="vision-meta-sync-tags-note"
             muted
             size={0}
             as="div"
             role="status"
-            trim={true}
           >
             {note}
-          </Text>
+          </VisionText>
         )}
-      </Stack>
+      </VStack>
     </MetaRow>
   )
 }
@@ -288,11 +284,11 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
 
   if (!meta && !url) {
     return (
-      <Box padding={3}>
-        <Text muted size={1} as="div" trim={true}>
+      <VStack padding={3}>
+        <VisionText muted size={1} as="div">
           {t('vision.response.empty')}
-        </Text>
-      </Box>
+        </VisionText>
+      </VStack>
     )
   }
 
@@ -306,95 +302,89 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
   const showCdnHint = !local && !viaCdn && !resolved.useCdn && !resolved.isCdnBlockedByPerspective
 
   return (
-    <Box data-testid="vision-response-meta" padding={3}>
-      <Flex alignItems="flex-start" flexWrap="wrap" gap={4}>
+    <VStack data-testid="vision-response-meta" padding={3}>
+      <HStack align="start" wrap="wrap" gap={5}>
         {meta && (
-          <Stack gap={2}>
+          <VStack gap={2}>
             <NetworkGlobe api={region} local={isLocal} reachedApi={!cacheHit} you={globeLocation} />
             {/* For local answers the crab on the globe is you; it needs no label */}
             {!local && (
-              <Flex alignItems="center" gap={2} justifyContent="center">
-                <Badge fontSize={0} tone="primary">
-                  {t('vision.network.you')}
-                </Badge>
-                {region && (
-                  <Badge fontSize={0} tone="caution">
-                    {region.id}
-                  </Badge>
-                )}
-              </Flex>
+              <HStack align="center" gap={2} justify="center">
+                <Badge label={t('vision.network.you')} variant="info" />
+                {region && <Badge label={region.id} variant="warning" />}
+              </HStack>
             )}
-          </Stack>
+          </VStack>
         )}
-        <Box flexBasis="0%" flexGrow={1} style={DETAILS_MIN_WIDTH}>
-          <Stack gap={4}>
+        <VStack style={DETAILS_MIN_WIDTH} xstyle={layoutStyles.grow}>
+          <VStack gap={5}>
             <Grid
-              alignItems="baseline"
-              columnGap={4}
+              columnGap={5}
               data-testid="vision-response-meta-rows"
-              gridTemplateColumns="max-content minmax(0, 1fr)"
               rowGap={3}
+              xstyle={[
+                layoutStyles.alignBaseline,
+                layoutStyles.gridColumns('max-content minmax(0, 1fr)'),
+              ]}
             >
               {local && meta ? (
                 <MetaRow label={t('vision.network.end-to-end-time')}>
-                  <Stack gap={2}>
-                    <Text data-testid="vision-network-timing" size={1} as="div" trim={true}>
+                  <VStack gap={2}>
+                    <VisionText data-testid="vision-network-timing" size={1} as="div">
                       {formatMeasuredDuration(meta.e2eMs)}
-                    </Text>
+                    </VisionText>
                     {localRoundTrip(meta.e2eMs, local, network?.headersMs).map((row) => {
                       const label = measuredRowLabel(row.name) ?? row.desc ?? row.name
                       const duration = formatMeasuredDuration(row.dur)
                       const entry = `${label}: ${duration}`
                       return (
-                        <Box key={row.name} paddingLeft={ROW_INDENT[row.depth]}>
-                          <Text
+                        <VStack key={row.name}>
+                          <VisionText
                             data-testid={`vision-network-timing-${row.name}`}
                             muted
                             size={0}
                             as="div"
-                            trim={true}
                           >
                             {entry}
-                          </Text>
-                        </Box>
+                          </VisionText>
+                        </VStack>
                       )
                     })}
-                  </Stack>
+                  </VStack>
                 </MetaRow>
               ) : (
                 <>
                   {/* A row each, as no text may follow a time on its line: it would move whenever a
                       refetch takes a digit more or less */}
                   <MetaRow label={t('vision.network.execution-time')}>
-                    <Text data-testid="vision-meta-execution" size={1} as="div" trim={true}>
+                    <VisionText data-testid="vision-meta-execution" size={1} as="div">
                       {meta ? formatDuration(meta.ms) : notApplicable}
-                    </Text>
+                    </VisionText>
                   </MetaRow>
                   <MetaRow label={t('vision.network.end-to-end-time')}>
-                    <Text data-testid="vision-meta-e2e" size={1} as="div" trim={true}>
+                    <VisionText data-testid="vision-meta-e2e" size={1} as="div">
                       {meta ? formatMeasuredDuration(meta.e2eMs) : notApplicable}
-                    </Text>
+                    </VisionText>
                   </MetaRow>
                 </>
               )}
               <MetaRow label={t('vision.response.payload-size')}>
-                <Text data-testid="vision-meta-payload" size={1} as="div" trim={true}>
+                <VisionText data-testid="vision-meta-payload" size={1} as="div">
                   {meta ? formatBytes(meta.payloadBytes) : notApplicable}
-                </Text>
+                </VisionText>
               </MetaRow>
               {meta && (
                 <>
                   <MetaRow label={t('vision.network.endpoint')}>
-                    <Flex alignItems="center" gap={2}>
-                      <Text
+                    <HStack align="center" gap={2}>
+                      <VisionText
                         data-testid="vision-network-endpoint"
                         size={1}
                         weight="medium"
                         as="div"
-                        trim={true}
                       >
                         {endpoint}
-                      </Text>
+                      </VisionText>
                       {showCdnHint && (
                         <span style={INLINE_ICON}>
                           <HelpPopover
@@ -405,86 +395,79 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                           />
                         </span>
                       )}
-                    </Flex>
+                    </HStack>
                   </MetaRow>
                   <MetaRow label={t('vision.network.cache')}>
-                    <Stack gap={2}>
-                      <Text data-testid="vision-network-cache" size={1} as="div" trim={true}>
+                    <VStack gap={2}>
+                      <VisionText data-testid="vision-network-cache" size={1} as="div">
                         {cache}
-                      </Text>
+                      </VisionText>
                       {!local && network?.cacheControl && (
-                        <Text muted size={0} as="div" trim={true}>
+                        <VisionText muted size={0} as="div">
                           {`Cache-Control: ${network.cacheControl}`}
-                        </Text>
+                        </VisionText>
                       )}
-                    </Stack>
+                    </VStack>
                   </MetaRow>
                   <MetaRow label={t('vision.network.method')}>
-                    <Stack gap={2}>
-                      <Text data-testid="vision-network-method" size={1} as="div" trim={true}>
+                    <VStack gap={2}>
+                      <VisionText data-testid="vision-network-method" size={1} as="div">
                         {meta.method === 'POST'
                           ? t('vision.network.method.post')
                           : t('vision.network.method.get')}
-                      </Text>
+                      </VisionText>
                       {meta.method === 'POST' && (
-                        <Text
+                        <VisionText
                           data-testid="vision-network-method-explained"
                           muted
                           size={0}
                           as="div"
-                          trim={true}
                         >
                           {t('vision.network.method.post-explained', {
                             size: encodedQuerySizeOfUrl(meta.url),
                             limit: QUERY_URL_SIZE_LIMIT,
                           })}
-                        </Text>
+                        </VisionText>
                       )}
-                    </Stack>
+                    </VStack>
                   </MetaRow>
                   <MetaRow label={t('vision.network.region')}>
-                    <Stack gap={2}>
-                      <Text data-testid="vision-network-region" size={1} as="div" trim={true}>
+                    <VStack gap={2}>
+                      <VisionText data-testid="vision-network-region" size={1} as="div">
                         {localRegionLabel(
                           local,
                           region,
                           network?.shard,
                           t('vision.network.region.unknown'),
                         )}
-                      </Text>
+                      </VisionText>
                       {localCopy && (
-                        <Text
-                          data-testid="vision-network-local-copy"
-                          muted
-                          size={0}
-                          as="div"
-                          trim={true}
-                        >
+                        <VisionText data-testid="vision-network-local-copy" muted size={0} as="div">
                           {localCopy}
-                        </Text>
+                        </VisionText>
                       )}
                       {!local && region && network?.shard && (
-                        <Text muted size={0} as="div" trim={true}>
+                        <VisionText muted size={0} as="div">
                           {network.shard}
-                        </Text>
+                        </VisionText>
                       )}
-                    </Stack>
+                    </VStack>
                   </MetaRow>
                 </>
               )}
               <SyncTagsRow lookup={syncTagLookup} meta={meta} notApplicable={notApplicable} />
               {!local && network?.traceId && (
                 <MetaRow label={t('vision.network.trace')}>
-                  <Text size={1} truncate={1} as="div" trim={true}>
+                  <VisionText size={1} truncate={1} as="div">
                     <code>{network.traceId}</code>
-                  </Text>
+                  </VisionText>
                 </MetaRow>
               )}
               {url && (
                 <MetaRow label={t('query.url')}>
-                  <Flex gap={1}>
-                    <Box flexBasis="0%" flexGrow={1} minWidth="0">
-                      <TextInput
+                  <HStack gap={1}>
+                    <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
+                      <VisionInput
                         aria-label={t('query.url')}
                         data-testid="vision-query-url"
                         fontSize={1}
@@ -493,13 +476,13 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                         type="url"
                         value={url}
                       />
-                    </Box>
+                    </VStack>
                     <VisionTooltip content={t('action.copy-url-to-clipboard')}>
                       <IconButton
-                        aria-label={t('action.copy-url-to-clipboard')}
-                        icon={CopyIcon}
-                        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                        level="secondary"
+                        label={t('action.copy-url-to-clipboard')}
+                        variant="secondary"
+                        icon={<Icon icon={CopyIcon} />}
+                        size="sm"
                         onClick={() =>
                           void copyToClipboard(url, t('action.copy-url-to-clipboard')).then(
                             (copied) => {
@@ -509,19 +492,19 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                         }
                       />
                     </VisionTooltip>
-                  </Flex>
+                  </HStack>
                 </MetaRow>
               )}
             </Grid>
             {meta?.method === 'POST' && url && (
-              <Text data-testid="vision-query-url-posted" muted size={1} as="div" trim={true}>
+              <VisionText data-testid="vision-query-url-posted" muted size={1} as="div">
                 {t('vision.response.url.sent-as-post')}
-              </Text>
+              </VisionText>
             )}
             {!local && cacheHit && (
-              <Text muted size={1} as="div" trim={true}>
+              <VisionText muted size={1} as="div">
                 {t('vision.network.cache.hit-explained')}
-              </Text>
+              </VisionText>
             )}
             {!local && resolved.isCdnBlockedByPerspective && (
               <CdnBlockedNotice
@@ -529,9 +512,9 @@ export function ResponseMetaTab(props: ResponseMetaTabProps) {
                 testId="vision-network-cdn-blocked"
               />
             )}
-          </Stack>
-        </Box>
-      </Flex>
-    </Box>
+          </VStack>
+        </VStack>
+      </HStack>
+    </VStack>
   )
 }

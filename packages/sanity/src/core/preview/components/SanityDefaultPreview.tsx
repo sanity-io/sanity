@@ -1,3 +1,5 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {isImageSource, isSanityImageUrl, parseImageAssetUrl} from '@sanity/asset-utils'
 import {type SanityClient} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
@@ -7,7 +9,7 @@ import {
   type ImageUrlBuilder,
   type SanityImageSource,
 } from '@sanity/image-url'
-import {Card, Skeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentType,
   type ElementType,
@@ -19,13 +21,13 @@ import {
   useState,
 } from 'react'
 import {isValidElementType} from 'react-is'
-import {Flex} from 'ui5'
 
 import {
   isVideoAssetSource,
   type VideoAssetSource,
 } from '../../../media-library/plugin/preview/isVideoAssetSource'
 import {VideoThumbnail} from '../../../media-library/plugin/preview/VideoThumbnail'
+import {StudioCard} from '../../astryx'
 import {renderPreviewNode, resolveBlockImageDimensions} from '../../components/previews/helpers'
 import {
   type PreviewLayoutKey,
@@ -39,6 +41,13 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../studioClient'
 import {isString} from '../../util/isString'
 import {_previewComponents} from './_previewComponents'
 import {PreviewTooltip, PreviewTooltipAnchor, type PreviewTooltipPlacement} from './PreviewTooltip'
+
+const styles = stylex.create({
+  fill: {
+    height: '100%',
+    width: '100%',
+  },
+})
 
 function FallbackIcon() {
   return <DocumentIcon className="sanity-studio__preview-fallback-icon" />
@@ -120,7 +129,7 @@ function SanityDefaultMedia({
   const handleError = () => setHasImageError(true)
 
   if (isLoading) {
-    return <Skeleton animated style={{width: '100%', height: '100%'}} />
+    return <Skeleton height="100%" width="100%" />
   }
 
   // Show a warning if we have a media library asset that we couldn't check
@@ -129,11 +138,11 @@ function SanityDefaultMedia({
 
   if (showAccessWarning) {
     return (
-      <Card tone="critical" style={{width: '100%', height: '100%'}}>
-        <Flex justifyContent="center" alignItems="center" style={{width: '100%', height: '100%'}}>
+      <StudioCard tone="critical" xstyle={styles.fill}>
+        <HStack align="center" justify="center" xstyle={styles.fill}>
           <WarningOutlineIcon />
-        </Flex>
-      </Card>
+        </HStack>
+      </StudioCard>
     )
   }
 

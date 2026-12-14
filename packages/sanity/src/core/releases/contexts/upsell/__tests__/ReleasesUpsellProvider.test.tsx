@@ -85,7 +85,9 @@ describe('ReleasesUpsellProvider', () => {
       await userEvent.click(screen.getByRole('button', {name: 'reached'}))
     })
 
-    expect(await screen.findByRole('dialog')).toHaveTextContent('You can have 4 active releases')
+    // A loading dialog stands in until the lazily loaded content has arrived, so wait for the copy
+    expect(await screen.findByText('You can have 4 active releases')).toBeInTheDocument()
+    expect(screen.getByRole('dialog')).toHaveTextContent('You can have 4 active releases')
     expect(telemetryLogs.dialogViewed).toHaveBeenCalledWith('navbar')
   })
 })

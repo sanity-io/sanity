@@ -1,13 +1,27 @@
-import {Badge, type BadgeTone, Card} from '@sanity/ui'
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, VStack} from 'ui5'
 
-const TONES: BadgeTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+import {type StateTone} from '../_shared/tones'
+import {Caption, Surface} from './storyLayout'
+
+const TONES: StateTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+
+const VARIANTS = {
+  default: 'neutral',
+  neutral: 'neutral',
+  primary: 'info',
+  suggest: 'purple',
+  positive: 'success',
+  caution: 'warning',
+  critical: 'error',
+} as const
 
 /**
- * Tone sentinel for `@sanity/ui` Badge. Badges are nested inside cards, menus
- * and banners throughout the studio; explicit tones here catch token/radius
- * regressions the Card story's inherited (untinted) Badge would miss.
+ * Tone sentinel for the Astryx Badge. Badges are nested inside cards, menus and banners
+ * throughout the studio; explicit tones here catch token/radius regressions the Card story's
+ * inherited (untinted) Badge would miss.
  */
 const meta = {
   title: 'Sanity UI/Badge Tones',
@@ -18,34 +32,19 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const AllTones: Story = {
+  args: {label: 'Badge'},
   render: () => (
-    <Card padding={4}>
-      <VStack gap={4}>
+    <Surface padding={4}>
+      <VStack gap={5}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
-            fontSize 1
-          </Text>
-          <Flex gap={2} flexWrap="wrap">
+          <Caption weight="medium">default size</Caption>
+          <HStack gap={2} wrap="wrap">
             {TONES.map((tone) => (
-              <Badge key={tone} tone={tone}>
-                {tone}
-              </Badge>
+              <Badge key={tone} label={tone} variant={VARIANTS[tone]} />
             ))}
-          </Flex>
-        </VStack>
-        <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
-            fontSize 0 (menu badges)
-          </Text>
-          <Flex gap={2} flexWrap="wrap">
-            {TONES.map((tone) => (
-              <Badge key={`${tone}-sm`} fontSize={0} tone={tone}>
-                {tone}
-              </Badge>
-            ))}
-          </Flex>
+          </HStack>
         </VStack>
       </VStack>
-    </Card>
+    </Surface>
   ),
 }

@@ -1,5 +1,4 @@
-import {type BadgeTone} from '@sanity/ui'
-
+import {type StateTone} from '../../../ui-components/_shared/tones'
 import {type TargetPerspective} from '../../perspective/types'
 import {isAgentBundleName} from '../../store/agent/createAgentBundlesStore'
 import {isPausedCardinalityOneRelease} from '../../util/releaseUtils'
@@ -8,7 +7,7 @@ import {RELEASE_TYPES_TONES} from './const'
 import {isDraftPerspective, isPublishedPerspective} from './util'
 
 /** @internal */
-export function getReleaseTone(release: TargetPerspective): BadgeTone {
+export function getReleaseTone(release: TargetPerspective): StateTone {
   if (isPublishedPerspective(release)) return 'positive'
   if (isDraftPerspective(release)) return 'default'
 

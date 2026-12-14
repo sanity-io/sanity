@@ -1,17 +1,17 @@
-import {Card, studioTheme, ThemeProvider} from '@sanity/ui'
 import {render} from '@testing-library/react'
 import {afterAll, beforeAll, describe, expect, it} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
+import {VisionCard} from '../../../ui/VisionCard'
 import {ResultJson} from './ResultJson'
 
 function renderResult() {
   return render(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <Card>
+    <VisionTestProvider>
+      <VisionCard>
         <ResultJson id="result" label="Result" value={1} />
-      </Card>
-    </ThemeProvider>,
+      </VisionCard>
+    </VisionTestProvider>,
   )
 }
 

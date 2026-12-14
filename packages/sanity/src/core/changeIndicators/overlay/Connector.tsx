@@ -1,4 +1,6 @@
-import {memo} from 'react'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps, memo} from 'react'
 
 import {
   ARROW_MARGIN_X,
@@ -8,10 +10,55 @@ import {
   INTERACTIVE_STROKE_WIDTH,
   STROKE_WIDTH,
 } from '../constants'
-import {ConnectorPath, DebugRect, InteractivePath, RightBarWrapper} from './Connector.styled'
+import {ClampedRect} from './ClampedRect'
 import {arrowPath, generateConnectorPath} from './connectorPath'
 import {mapConnectorToLine} from './mapConnectorToLine'
 import {type Rect} from './types'
+
+const styles = stylex.create({
+  debugRect: {
+    stroke: '#ccc',
+    fill: 'none',
+    pointerEvents: 'none',
+    strokeLinecap: 'round',
+  },
+  connectorPath: {
+    fill: 'none',
+    pointerEvents: 'none',
+    strokeLinejoin: 'round',
+    stroke: semantic['--sanity-color-badge-caution-dot'],
+  },
+  interactivePath: {
+    fill: 'none',
+    pointerEvents: 'stroke',
+    stroke: 'transparent',
+    cursor: 'pointer',
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    opacity: {'default': 0, ':hover': 0.2},
+  },
+  rightBarWrapper: {
+    stroke: 'none',
+    pointerEvents: 'none',
+    fill: semantic['--sanity-color-badge-caution-dot'],
+  },
+})
+
+function DebugRect(props: ComponentProps<'rect'>) {
+  return <rect {...props} {...stylex.props(styles.debugRect)} />
+}
+
+function ConnectorPath(props: ComponentProps<'path'>) {
+  return <path {...props} {...stylex.props(styles.connectorPath)} />
+}
+
+function InteractivePath(props: ComponentProps<'path'>) {
+  return <path {...props} {...stylex.props(styles.interactivePath)} />
+}
+
+function RightBarWrapper(props: ComponentProps<typeof ClampedRect>) {
+  return <ClampedRect {...props} {...stylex.props(styles.rightBarWrapper)} />
+}
 
 interface Props {
   from: {rect: Rect; bounds: Rect}

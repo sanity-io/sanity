@@ -1,151 +1,155 @@
-import {hues} from '@sanity/color'
-import {Card, type Theme} from '@sanity/ui'
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
-import {DEBUG} from '../../../../changeIndicators/constants'
+const BORDER = 'var(--pte-block-border, var(--card-border-color))'
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export const Root = styled(Card)((props: {theme: Theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {color, radius, space} = props.theme.sanity
+const overlay = {
+  pointerEvents: 'none',
+  content: '""',
+  position: 'absolute',
+  top: `calc(-1 * ${primitives['--sanity-space-1']})`,
+  bottom: `calc(-1 * ${primitives['--sanity-space-1']})`,
+  left: `calc(-1 * ${primitives['--sanity-space-1']})`,
+  right: `calc(-1 * ${primitives['--sanity-space-1']})`,
+  borderRadius: primitives['--sanity-radius-2'],
+} as const
 
-  const overlay = css`
-    pointer-events: none;
-    content: '';
-    position: absolute;
-    top: -${space[1]}px;
-    bottom: -${space[1]}px;
-    left: -${space[1]}px;
-    right: -${space[1]}px;
-    border-radius: ${radius[2]}px;
-    mix-blend-mode: ${color.dark ? 'screen' : 'multiply'};
-  `
-
-  return css`
-    box-shadow: 0 0 0 1px var(--card-border-color);
-    border-radius: ${radius[1]}px;
-    pointer-events: all;
-    position: relative;
-
-    &[data-focused] {
-      --card-border-color: var(--card-focus-ring-color);
-    }
-
-    &:not([data-focused]):not([data-selected]) {
-      @media (hover: hover) {
-        &:hover {
-          --card-border-color: ${color.input.default.hovered.border};
-        }
-      }
-    }
-
-    &[data-markers] {
-      &:after {
-        ${overlay}
-        background-color: ${color.dark ? hues.purple[950].hex : hues.purple[50].hex};
-      }
-    }
-
-    &[data-warning] {
-      &:after {
-        ${overlay}
-        background-color: ${color.muted.caution.hovered.bg};
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          --card-border-color: ${color.muted.caution.hovered.border};
-        }
-      }
-    }
-
-    &[data-invalid] {
-      &:after {
-        ${overlay}
-        background-color: ${color.input.invalid.enabled.bg};
-      }
-
-      @media (hover: hover) {
-        &:hover {
-          --card-border-color: ${color.input.invalid.hovered.border};
-        }
-      }
-    }
-  `
+export const styles = stylex.create({
+  root: {
+    boxShadow: `0 0 0 1px ${BORDER}`,
+    borderRadius: primitives['--sanity-radius-1'],
+    flex: 1,
+    pointerEvents: 'all',
+    position: 'relative',
+  },
+  focused: {
+    '--pte-block-border': 'var(--card-focus-ring-color)',
+  },
+  hoverDefault: {
+    '--pte-block-border': {
+      'default': null,
+      ':hover': {
+        'default': null,
+        '@media (hover: hover)': semantic['--sanity-color-input-default-hovered-border'],
+      },
+    },
+  },
+  hoverWarning: {
+    '--pte-block-border': {
+      'default': null,
+      ':hover': {
+        'default': null,
+        '@media (hover: hover)': semantic['--sanity-color-selectable-caution-hovered-border'],
+      },
+    },
+  },
+  hoverInvalid: {
+    '--pte-block-border': {
+      'default': null,
+      ':hover': {
+        'default': null,
+        '@media (hover: hover)': semantic['--sanity-color-input-invalid-hovered-border'],
+      },
+    },
+  },
+  overlayMarkers: {
+    '::after': {
+      ...overlay,
+      backgroundColor: `light-dark(${primitives['--sanity-palette-purple-50']}, ${primitives['--sanity-palette-purple-950']})`,
+    },
+  },
+  overlayWarning: {
+    '::after': {
+      ...overlay,
+      backgroundColor: semantic['--sanity-color-selectable-caution-hovered-bg'],
+    },
+  },
+  overlayInvalid: {
+    '::after': {
+      ...overlay,
+      backgroundColor: semantic['--sanity-color-input-invalid-enabled-bg'],
+    },
+  },
+  overlayMultiply: {
+    '::after': {mixBlendMode: 'multiply'},
+  },
+  overlayScreen: {
+    '::after': {mixBlendMode: 'screen'},
+  },
+  container: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'block',
+    position: 'relative',
+    width: '100%',
+    userSelect: 'none',
+    pointerEvents: 'all',
+  },
+  outer: {
+    minHeight: 0,
+    minWidth: 0,
+  },
+  row: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    paddingBottom: primitives['--sanity-space-1'],
+    marginBlock: primitives['--sanity-space-3'],
+  },
+  grow: {
+    minHeight: 0,
+    minWidth: 0,
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  changeIndicatorWrapper: {
+    position: 'absolute',
+    width: primitives['--sanity-space-2'],
+    right: 0,
+    top: 0,
+    bottom: 0,
+    paddingLeft: primitives['--sanity-space-1'],
+    paddingRight: primitives['--sanity-space-2'],
+    userSelect: 'none',
+  },
+  changeIndicatorDebug: {
+    borderColor: 'red',
+    borderStyle: 'solid',
+    borderWidth: 1,
+  },
+  changeIndicatorHidden: {
+    display: 'none',
+  },
+  blockActionsOuter: {
+    minHeight: 0,
+    minWidth: 0,
+    width: '25px',
+    position: 'relative',
+    flexShrink: 0,
+    userSelect: 'none',
+    marginRight: primitives['--sanity-space-3'],
+  },
+  blockActionsInner: {
+    minHeight: 0,
+    minWidth: 0,
+    display: 'flex',
+    position: 'absolute',
+    right: 0,
+  },
+  tooltipBox: {
+    minHeight: 0,
+    minWidth: 0,
+    maxWidth: '250px',
+  },
 })
 
-export const PreviewContainer = styled(Flex)`
-  display: block;
-  position: relative;
-  width: 100%;
-  user-select: none;
-  pointer-events: all;
-`
-
-export const ChangeIndicatorWrapper = styled.div<{$hasChanges: boolean}>(
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  ({theme, $hasChanges}: {theme: Theme; $hasChanges: boolean}) => {
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    const {space} = theme.sanity
-
-    return css`
-      position: absolute;
-      width: ${space[2]}px;
-      right: 0;
-      top: 0;
-      bottom: 0;
-      padding-left: ${space[1]}px;
-      padding-right: ${space[2]}px;
-      user-select: none;
-      ${
-        DEBUG &&
-        css`
-          border: 1px solid red;
-        `
-      }
-
-      ${
-        !$hasChanges &&
-        css`
-          display: none;
-        `
-      }
-
-      [data-dragged] & {
-        visibility: hidden;
-      }
-    `
-  },
-)
-
-const InnerFlex = styled(Flex)`
-  position: relative;
-
-  [data-dragged] > & {
-    opacity: 0.5;
-  }
-`
-
-export const BlockActionsOuter = styled(Box)`
-  width: 25px;
-  position: relative;
-  flex-shrink: 0;
-  user-select: none;
-
-  [data-dragged] & {
-    visibility: hidden;
-  }
-`
-
-export const BlockActionsInner = styled(Flex)`
-  position: absolute;
-  right: 0;
-  [data-dragged] & {
-    visibility: hidden;
-  }
-`
-
-export const TooltipBox = styled(Box)`
-  max-width: 250px;
+// While the block is dragged, its actions and change bar hide and the row dims. The drag attribute
+// sits on an ancestor the block does not render, so these are plain rules in a stylesheet that React
+// hoists into the head once.
+export const BLOCK_OBJECT_CSS = `
+[data-dragged] [data-pte-block-change-indicator],
+[data-dragged] [data-pte-block-actions-outer],
+[data-dragged] [data-pte-block-actions-inner] {
+  visibility: hidden;
+}
 `

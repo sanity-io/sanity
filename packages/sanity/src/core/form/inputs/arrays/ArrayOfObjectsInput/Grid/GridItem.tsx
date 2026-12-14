@@ -1,15 +1,15 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddDocumentIcon} from '@sanity/icons/AddDocument'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type SchemaType, type UploadState} from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useImperativeHandle, useMemo, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {StudioCard, type StudioCardTone} from '../../../../../astryx'
 import {ChangeIndicator} from '../../../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../../../components/contextMenuButton/ContextMenuButton'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
@@ -36,22 +36,30 @@ import {useInsertMenuMenuItems} from '../InsertMenuMenuItems'
 
 type GridItemProps<Item extends ObjectItem> = Omit<ObjectItemProps<Item>, 'renderDefault'>
 
-const PreviewCard = styled(Card)`
-  border-top-right-radius: inherit;
-  border-top-left-radius: inherit;
-  height: 100%;
-  position: relative;
-
-  @media (hover: hover) {
-    &:hover {
-      filter: brightness(95%);
-    }
-  }
-
-  &:focus:focus-visible {
-    box-shadow: 0 0 0 2px var(--card-focus-ring-color);
-  }
-`
+const styles = stylex.create({
+  validation: {
+    paddingBlock: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  previewCard: {
+    borderTopLeftRadius: 'inherit',
+    borderTopRightRadius: 'inherit',
+    flex: 1,
+    height: '100%',
+    position: 'relative',
+    filter: {
+      'default': null,
+      '@media (hover: hover)': {
+        'default': null,
+        ':hover': 'brightness(95%)',
+      },
+    },
+    boxShadow: {
+      'default': null,
+      ':focus:focus-visible': '0 0 0 2px var(--card-focus-ring-color)',
+    },
+  },
+})
 
 function getTone({
   readOnly,
@@ -61,7 +69,7 @@ function getTone({
   readOnly: boolean | undefined
   hasErrors: boolean
   hasWarnings: boolean
-}): CardTone {
+}): StudioCardTone {
   if (readOnly) {
     return 'transparent'
   }
@@ -162,9 +170,9 @@ export function GridItem<Item extends ObjectItem = ObjectItem>(props: GridItemPr
   const childValidation = useChildValidation(path, true)
   const validation = useMemo(() => {
     return childValidation.length === 0 ? null : (
-      <Box paddingX={1} paddingY={3}>
+      <div {...stylex.props(styles.validation)}>
         <FormFieldValidationStatus validation={childValidation} __unstable_showSummary />
-      </Box>
+      </div>
     )
   }, [childValidation])
 
@@ -278,19 +286,16 @@ export function GridItem<Item extends ObjectItem = ObjectItem>(props: GridItemPr
       validation={validation}
       tone={tone}
       radius={2}
-      border
       dragHandle={sortable}
       selected={openPortal}
       readOnly={readOnly}
     >
-      <PreviewCard
+      <StudioCard
+        as="button"
         tone="inherit"
         overflow="auto"
-        forwardedAs="button"
         data-ui="PreviewCard"
-        data-as="button"
         type="button"
-        flex={1}
         tabIndex={0}
         disabled={resolvingInitialValue}
         // Use mousedown to trigger open before focus events cause re-renders.
@@ -302,7 +307,7 @@ export function GridItem<Item extends ObjectItem = ObjectItem>(props: GridItemPr
         onClick={handleClick}
         ref={setPreviewCardElement}
         onFocus={onFocus}
-        __unstable_focusRing
+        xstyle={styles.previewCard}
       >
         {renderPreview({
           schemaType,
@@ -314,7 +319,7 @@ export function GridItem<Item extends ObjectItem = ObjectItem>(props: GridItemPr
         })}
 
         {resolvingInitialValue && <LoadingBlock fill />}
-      </PreviewCard>
+      </StudioCard>
     </CellLayout>
   )
 

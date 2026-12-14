@@ -1,33 +1,38 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ArrowUpIcon} from '@sanity/icons/ArrowUp'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, TextInput} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
 import {type CSSProperties, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
+import {StudioCard} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useTableContext} from './TableProvider'
 import {type HeaderProps, type TableHeaderProps} from './types'
+
+const layout = stylex.create({
+  padding8: {padding: 8},
+  flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
+  sortButton: {fontWeight: 600},
+  headerRow: {paddingInline: 'var(--tableInlinePadding)'},
+})
 
 const MotionIcon = motion.create(ArrowUpIcon)
 
 // Column headers are semibold so the header row reads clearly as a header, distinct from the row
 // content below — especially on sparse, single-column tables. For sortable headers (rendered as a
 // button, whose label weight isn't a prop) the same weight is forced onto the inner Text.
-const HeaderSortButton = styled(Button)`
-  & [data-ui='Text'] {
-    font-weight: 600;
-  }
-`
 
 const BasicHeader = ({text}: {text: string}) => (
-  <Box padding={2}>
-    <Text muted size={1} weight="semibold" as="div" trim={true}>
+  <div {...stylex.props(layout.padding8)}>
+    <Text as="div" hasCapsize type="supporting" weight="semibold" color="secondary">
       {text}
     </Text>
-  </Box>
+  </div>
 )
 
 const SortHeaderButton = ({
@@ -51,7 +56,8 @@ const SortHeaderButton = ({
   )
 
   return (
-    <HeaderSortButton
+    <Button
+      className={stylex.props(layout.sortButton).className}
       iconRight={header.sorting && sort?.column === header.id ? sortIcon : undefined}
       onClick={() => setSortColumn(String(header.id))}
       mode="bleed"
@@ -73,27 +79,24 @@ const TableHeaderSearch = ({
   const {setSearchTerm, searchTerm} = useTableContext()
 
   return (
-    <Flex
+    <VStack
+      paddingBlock={2}
+      paddingInlineEnd={3}
       {...headerProps}
-      flexBasis="0%"
-      flexGrow={1}
-      paddingY={2}
-      paddingRight={3}
-      flexDirection="column"
+      xstyle={layout.flexBasis0FlexGrow1}
     >
       <TextInput
-        border={false}
-        fontSize={1}
-        icon={SearchIcon}
+        hasClear={!!searchTerm}
+        isDisabled={searchDisabled}
+        isLabelHidden
+        label={placeholder || t('search.placeholder')}
+        onChange={setSearchTerm}
         placeholder={placeholder || t('search.placeholder')}
-        radius={3}
+        size="sm"
+        startIcon={SearchIcon}
         value={searchTerm || ''}
-        disabled={searchDisabled}
-        onChange={(event) => setSearchTerm(event.currentTarget.value)}
-        onClear={() => setSearchTerm('')}
-        clearButton={!!searchTerm}
       />
-    </Flex>
+    </VStack>
   )
 }
 
@@ -105,13 +108,8 @@ const STICKY_HEADER_STYLE: CSSProperties = {position: 'sticky', top: 0, zIndex: 
  */
 export const TableHeader = ({headers, searchDisabled}: TableHeaderProps) => {
   return (
-    <Card as="thead" borderBottom style={STICKY_HEADER_STYLE}>
-      <Flex
-        as="tr"
-        style={{
-          paddingInline: 'var(--tableInlinePadding)',
-        }}
-      >
+    <StudioCard borderBottom as="thead" style={STICKY_HEADER_STYLE}>
+      <HStack as="tr" xstyle={layout.headerRow}>
         {headers.map(
           ({header: Header, style, width, id, sorting}) =>
             !!Header && (
@@ -127,8 +125,8 @@ export const TableHeader = ({headers, searchDisabled}: TableHeaderProps) => {
               />
             ),
         )}
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }
 

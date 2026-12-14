@@ -1,11 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {TextArea} from '@astryxdesign/core/TextArea'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type EditableReleaseDocument, type ReleaseDocument} from '@sanity/client'
-import {Card, TextArea, TextInput} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
-import {type ChangeEvent, useCallback, useId, useRef, useState} from 'react'
-import {Text, Flex, VStack} from 'ui5'
+import {useCallback, useRef, useState} from 'react'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {StudioCard, useStudioToast} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getDescriptionText} from '../../../util/getDescriptionText'
 import {
@@ -37,9 +39,7 @@ export function EditReleaseDialog({
 }): React.JSX.Element {
   const {updateRelease} = useReleaseOperations()
   const {t} = useTranslation()
-  const toast = useToast()
-  const titleId = useId()
-  const descriptionId = useId()
+  const toast = useStudioToast()
   const {enabled: metadataFieldsEnabled} = useReleaseCustomMetadataFields()
   const canEdit = useCanEditRelease(release)
 
@@ -97,39 +97,23 @@ export function EditReleaseDialog({
       padding={false}
       width={1}
     >
-      <Card padding={4} borderTop>
-        <VStack gap={5}>
-          <VStack gap={3}>
-            <Text as="label" htmlFor={titleId} size={1} weight="medium" trim={true}>
-              {t('release.dialog.edit.title-label')}
-            </Text>
-            <TextInput
-              data-testid="release-form-title"
-              id={titleId}
-              readOnly={!canEdit}
-              onChange={(event: ChangeEvent<HTMLInputElement>) => {
-                const title = event.currentTarget.value
-                setMetadata((current) => ({...current, title}))
-              }}
-              value={typeof metadata.title === 'string' ? metadata.title : ''}
-            />
-          </VStack>
-          <VStack gap={3}>
-            <Text as="label" htmlFor={descriptionId} size={1} weight="medium" trim={true}>
-              {t('release.dialog.edit.description-label')}
-            </Text>
-            <TextArea
-              data-testid="release-form-description"
-              id={descriptionId}
-              readOnly={!canEdit}
-              onChange={(event: ChangeEvent<HTMLTextAreaElement>) => {
-                const description = event.currentTarget.value
-                setMetadata((current) => ({...current, description}))
-              }}
-              rows={6}
-              value={getDescriptionText(metadata.description)}
-            />
-          </VStack>
+      <StudioCard padding={4} borderTop>
+        <VStack gap={8}>
+          <TextInput
+            data-testid="release-form-title"
+            isReadOnly={!canEdit}
+            label={t('release.dialog.edit.title-label')}
+            onChange={(title) => setMetadata((current) => ({...current, title}))}
+            value={typeof metadata.title === 'string' ? metadata.title : ''}
+          />
+          <TextArea
+            data-testid="release-form-description"
+            isReadOnly={!canEdit}
+            label={t('release.dialog.edit.description-label')}
+            onChange={(description) => setMetadata((current) => ({...current, description}))}
+            rows={6}
+            value={getDescriptionText(metadata.description)}
+          />
           {metadataFieldsEnabled ? (
             <ReleaseMetadataForm
               commitInitialValues={false}
@@ -140,7 +124,7 @@ export function EditReleaseDialog({
             />
           ) : null}
         </VStack>
-        <Flex justifyContent="flex-end" paddingTop={5}>
+        <HStack justify="end" paddingBlockStart={8}>
           <Button
             data-testid="save-release-details-button"
             disabled={!metadataValid || !canEdit}
@@ -149,8 +133,8 @@ export function EditReleaseDialog({
             size="large"
             text={t('release.dialog.edit.confirm')}
           />
-        </Flex>
-      </Card>
+        </HStack>
+      </StudioCard>
     </Dialog>
   )
 }

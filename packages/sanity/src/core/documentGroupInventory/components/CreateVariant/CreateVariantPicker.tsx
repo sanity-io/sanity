@@ -1,8 +1,9 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-// oxlint-disable-next-line no-restricted-imports -- the select is a ghost Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
-import {Button as UIButton, Label, TextInput} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentProps,
   type ComponentType,
@@ -17,29 +18,208 @@ import {
   useState,
 } from 'react'
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
-import {Box, Flex, Text} from 'ui5'
 
+import {selectableVars} from '../../../../ui-components/_shared/selectable'
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
-import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
-import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {NativeTextField} from '../../../form/inputs/common/nativeControls'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
-import {
-  createVariantPickerDescription,
-  createVariantPickerField,
-  createVariantPickerGlyph,
-  createVariantPickerInfo,
-  createVariantPickerInfoButton,
-  createVariantPickerMenu,
-  createVariantPickerMutedGlyph,
-  createVariantPickerSelect,
-  createVariantPickerTitleRow,
-} from './CreateVariantPicker.css'
+
+const FOCUS_RING = semantic['--sanity-color-focus-ring']
+
+const styles = stylex.create({
+  // A title over its select, sharing one left edge
+  field: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-2'],
+  },
+  // The title and its info button, on the title's text line
+  titleRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: primitives['--sanity-space-1'],
+  },
+  // The info button's box: zero high with visible overflow, so the button is centred on the title
+  // line without making the line taller
+  info: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    height: 0,
+    overflow: 'visible',
+  },
+  // The info glyph takes the muted foreground, the chevron's colour (about 4.5:1 light, 5.3:1
+  // dark), rather than the bleed button's icon colour
+  infoButton: {
+    appearance: 'none',
+    boxSizing: 'border-box',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    margin: 0,
+    padding: primitives['--sanity-space-1'],
+    borderWidth: 0,
+    borderRadius: primitives['--sanity-radius-2'],
+    cursor: 'pointer',
+    outline: 'none',
+    backgroundColor: {
+      'default': 'transparent',
+      ':hover': semantic['--sanity-color-bleed-default-hovered-bg'],
+      ':active': semantic['--sanity-color-bleed-default-pressed-bg'],
+    },
+    color: {
+      'default': 'var(--card-muted-fg-color)',
+      ':hover': semantic['--sanity-color-bleed-default-hovered-fg'],
+      ':active': semantic['--sanity-color-bleed-default-pressed-fg'],
+    },
+    boxShadow: {
+      'default': null,
+      ':focus-visible': `inset 0 0 0 2px ${FOCUS_RING}`,
+    },
+  },
+  infoIcon: {
+    width: primitives['--sanity-font-text-0-icon-size'],
+    height: primitives['--sanity-font-text-0-icon-size'],
+    color: 'inherit',
+  },
+  // The quieter line under a select
+  description: {
+    minWidth: 0,
+  },
+  // The select, the size of the "Create variant definition" dialog's condition inputs. The height
+  // is in rem, so it grows with the reader's font size. Its 1px edge takes the muted foreground,
+  // the chevron's colour (about 4.5:1 light, 5.3:1 dark): the ghost button's own edge is about
+  // 1.25:1 against the card, which WCAG 1.4.11 asks 3:1 for a component's boundary.
+  select: {
+    appearance: 'none',
+    boxSizing: 'border-box',
+    display: 'block',
+    width: '100%',
+    minWidth: 0,
+    height: '2.0625rem',
+    margin: 0,
+    paddingBlock: 0,
+    paddingInline: primitives['--sanity-space-3'],
+    borderWidth: 0,
+    borderRadius: primitives['--sanity-radius-2'],
+    cursor: 'pointer',
+    font: 'inherit',
+    outline: 'none',
+    textAlign: 'start',
+    backgroundColor: {
+      'default': 'var(--_sel-bg)',
+      ':hover': 'var(--_sel-hovered-bg)',
+      ':active': 'var(--_sel-pressed-bg)',
+      ':is([aria-expanded="true"])': 'var(--_sel-pressed-bg)',
+    },
+    color: {
+      'default': 'var(--_sel-fg)',
+      ':hover': 'var(--_sel-hovered-fg)',
+      ':active': 'var(--_sel-pressed-fg)',
+      ':is([aria-expanded="true"])': 'var(--_sel-pressed-fg)',
+    },
+    boxShadow: {
+      'default': 'inset 0 0 0 1px var(--card-muted-fg-color)',
+      ':focus-visible': `inset 0 0 0 2px ${FOCUS_RING}`,
+    },
+  },
+  selectDisabled: {
+    cursor: 'default',
+    boxShadow: 'inset 0 0 0 1px var(--_sel-border)',
+  },
+  selectContent: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: primitives['--sanity-space-2'],
+    minWidth: 0,
+  },
+  selectValue: {
+    flexBasis: 0,
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  // A glyph in the select keeps its natural size and is centred on the text line. The zero-high
+  // box with visible overflow keeps it from changing the select's height.
+  glyph: {
+    display: 'inline-flex',
+    flexShrink: 0,
+    alignItems: 'center',
+    height: 0,
+    overflow: 'visible',
+    fontSize: '0.9375rem',
+    lineHeight: 0,
+  },
+  // The glyph of an empty select, and the chevron, are muted, whatever colour the glyph owns. A
+  // variant mark paints itself in the variant colour, so it reads the colour set here.
+  mutedGlyph: {
+    '--variant-mark-color': 'var(--card-muted-fg-color)',
+    'color': 'var(--card-muted-fg-color)',
+  },
+  // The menu: as wide as its select, never narrower than `MIN_MENU_WIDTH` (set inline). The search
+  // field stays pinned above the list, which scrolls as in every other studio menu. Long names end
+  // in an ellipsis instead of widening the menu.
+  menu: {
+    maxWidth: `calc(100vw - 2 * ${primitives['--sanity-space-3']})`,
+    display: 'flex',
+    flexDirection: 'column',
+    flex: 1,
+    minHeight: 0,
+    overflow: 'hidden',
+  },
+  search: {
+    flexShrink: 0,
+    padding: primitives['--sanity-space-1'],
+  },
+  scroller: {
+    display: 'flex',
+    flexDirection: 'column',
+    flexGrow: 1,
+    flexShrink: 1,
+    minHeight: 0,
+    overflowY: 'auto',
+  },
+  // The 4px top, with the search field's 4px, puts the first row 8px below the field. The 4px
+  // bottom, with the menu's own 4px, puts the last row 8px above the menu's edge.
+  list: {
+    display: 'flex',
+    flexDirection: 'column',
+    flexShrink: 0,
+    gap: primitives['--sanity-space-1'],
+    padding: primitives['--sanity-space-1'],
+  },
+  sectionLabel: {
+    paddingInline: primitives['--sanity-space-3'],
+    paddingBottom: primitives['--sanity-space-2'],
+  },
+  sectionLabelFirst: {
+    paddingTop: primitives['--sanity-space-2'],
+  },
+  sectionLabelNext: {
+    paddingTop: primitives['--sanity-space-3'],
+  },
+  uppercase: {
+    textTransform: 'uppercase',
+  },
+  noMatches: {
+    paddingInline: primitives['--sanity-space-3'],
+    paddingBlock: primitives['--sanity-space-3'],
+  },
+})
+
+// The search field is the 13px text size of the other fields in the form, 33px high
+const SEARCH_STYLE: CSSProperties = {
+  fontSize: 'var(--sanity-font-text-1-font-size)',
+  lineHeight: 'var(--sanity-font-text-1-line-height)',
+  paddingTop: 'calc(var(--sanity-space-3) - var(--sanity-font-text-1-ascender))',
+  paddingBottom: 'calc(var(--sanity-space-3) - var(--sanity-font-text-1-descender))',
+}
 
 /**
  * The narrowest a select's menu opens, whatever the select's width: wide enough for a long variant
@@ -224,12 +404,18 @@ export const CreateVariantPicker: ComponentType<{
   const empty = typeof value === 'undefined'
   const glyph = empty ? emptyIcon : (value.selectIcon ?? (value.icon as ReactNode))
 
+  const isDisabled =
+    disabled ||
+    // Nothing to pick opens nothing, but a disabled option that says why it is disabled
+    // (Drafts that already has a draft) still opens the menu, so the reason can be read
+    [...leadingOptions, ...options].every((option) => option.disabled === true && !option.subtitle)
+
   return (
-    <div className={createVariantPickerField} data-testid={`${testId}-field`}>
+    <div {...stylex.props(styles.field)} data-testid={`${testId}-field`}>
       {/* A plain title, not a <label>: clicking a label for a button clicks the button, which
           would open the menu from the title. The select takes its name from the title instead. */}
-      <div className={createVariantPickerTitleRow} data-testid={`${testId}-title-row`}>
-        <Text size={1} weight="medium" id={titleId} data-testid={`${testId}-title`}>
+      <div {...stylex.props(styles.titleRow)} data-testid={`${testId}-title-row`}>
+        <Text data-testid={`${testId}-title`} hasCapsize id={titleId} type="label">
           {label}
         </Text>
         {info && <InfoButton info={info} testId={`${testId}-info`} />}
@@ -245,69 +431,64 @@ export const CreateVariantPicker: ComponentType<{
           scrollListToSelection()
         }}
         button={
-          <UIButton
+          <button
+            {...stylex.props(styles.select, isDisabled && styles.selectDisabled)}
             aria-labelledby={`${titleId} ${id}`}
             aria-describedby={description ? descriptionId : undefined}
-            className={createVariantPickerSelect}
             data-testid={`${testId}-button`}
-            disabled={
-              disabled ||
-              // Nothing to pick opens nothing, but a disabled option that says why it is disabled
-              // (Drafts that already has a draft) still opens the menu, so the reason can be read
-              [...leadingOptions, ...options].every(
-                (option) => option.disabled === true && !option.subtitle,
-              )
-            }
-            mode="ghost"
-            padding={3}
-            radius={2}
+            disabled={isDisabled}
+            style={selectableVars('ghost', 'default', {disabled: isDisabled})}
             title={value?.text}
+            type="button"
           >
-            <Flex alignItems="center" gap={2} minWidth="0">
+            <span {...stylex.props(styles.selectContent)}>
               {glyph && (
                 <span
-                  className={empty ? createVariantPickerMutedGlyph : createVariantPickerGlyph}
+                  {...stylex.props(styles.glyph, empty && styles.mutedGlyph)}
                   data-testid={`${testId}-glyph`}
                 >
                   {glyph}
                 </span>
               )}
-              <Box flexGrow={1} minWidth="0">
+              <span {...stylex.props(styles.selectValue)}>
                 <Text
+                  as="div"
+                  color={empty ? 'secondary' : 'inherit'}
                   data-testid={`${testId}-value`}
-                  muted={empty}
-                  size={1}
-                  truncate={1}
-                  weight={empty ? undefined : 'medium'}
+                  hasCapsize
+                  hasTruncateTooltip={false}
+                  maxLines={1}
+                  type={empty ? 'supporting' : 'label'}
                 >
                   {value?.text ?? placeholder}
                 </Text>
-              </Box>
-              <span className={createVariantPickerMutedGlyph}>
+              </span>
+              <span {...stylex.props(styles.glyph, styles.mutedGlyph)}>
                 <ChevronDownIcon />
               </span>
-            </Flex>
-          </UIButton>
+            </span>
+          </button>
         }
         menu={
           <FilterMenu
-            className={createVariantPickerMenu}
+            {...stylex.props(styles.menu)}
             data-testid={testId}
+            // The search field's and the list's own 4px make the 8px; the menu adds none between them
+            gap={0}
             padding={1}
             style={{
-              minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--sui-space-3)))`,
+              minWidth: `min(${MIN_MENU_WIDTH}, calc(100vw - 2 * var(--sanity-space-3)))`,
               width: menuWidth,
             }}
           >
-            <Box flexShrink={0} padding={1}>
-              <TextInput
+            <div {...stylex.props(styles.search)}>
+              <NativeTextField
                 // Named by the same text it shows, so a field with its own placeholder (the variant
                 // search) is not announced as the generic "Search…".
                 aria-label={
                   filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
                 }
                 ref={focusSearchField}
-                fontSize={1}
                 onChange={(event) => {
                   setFilterQuery(event.currentTarget.value)
                   scrollListToTop()
@@ -315,51 +496,47 @@ export const CreateVariantPicker: ComponentType<{
                 placeholder={
                   filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
                 }
-                radius={2}
+                style={SEARCH_STYLE}
                 value={filterQuery}
               />
-            </Box>
+            </div>
             {sections.length === 0 ? (
-              <Box data-testid={`${testId}-no-matches`} paddingX={3} paddingY={3}>
-                <Text muted size={1}>
+              <div {...stylex.props(styles.noMatches)} data-testid={`${testId}-no-matches`}>
+                <Text color="secondary" hasCapsize type="supporting">
                   {t('navbar.filter.no-matches', {filter: filterQuery.trim()})}
                 </Text>
-              </Box>
+              </div>
             ) : (
-              <Flex
-                className={menuOverflowScroller}
-                flexDirection="column"
-                flexGrow={1}
-                flexShrink={1}
-                minHeight="0"
-                overflowY="auto"
-                ref={scrollerRef}
-              >
-                {/* The 4px top, with the search field's 4px, puts the first row 8px below the field.
-                The 4px bottom, with the menu's own 4px, puts the last row 8px above the menu's
-                edge. */}
-                <Flex flexDirection="column" flexShrink={0} gap={1} paddingX={1} paddingY={1}>
+              <div {...stylex.props(menuOverflowScroller, styles.scroller)} ref={scrollerRef}>
+                <div {...stylex.props(styles.list)}>
                   {sections.flatMap((section, index) => [
                     ...(index > 0 ? [<MenuDivider key={`${section.key}-divider`} />] : []),
                     ...(section.label
                       ? [
-                          <Box
+                          <div
                             key={`${section.key}-label`}
-                            paddingX={3}
-                            // The column's 4px top already sits above the first heading
-                            paddingTop={index === 0 ? 2 : 3}
-                            paddingBottom={2}
+                            {...stylex.props(
+                              styles.sectionLabel,
+                              // The column's 4px top already sits above the first heading
+                              index === 0 ? styles.sectionLabelFirst : styles.sectionLabelNext,
+                            )}
                           >
-                            <Label muted size={1} style={{textTransform: 'uppercase'}}>
+                            <Text
+                              as="div"
+                              color="secondary"
+                              hasCapsize
+                              type="label"
+                              xstyle={styles.uppercase}
+                            >
                               {section.label}
-                            </Label>
-                          </Box>,
+                            </Text>
+                          </div>,
                         ]
                       : []),
                     ...section.options.map(renderOption),
                   ])}
-                </Flex>
-              </Flex>
+                </div>
+              </div>
             )}
           </FilterMenu>
         }
@@ -376,11 +553,13 @@ export const CreateVariantPicker: ComponentType<{
       />
       {description && (
         <Text
-          className={createVariantPickerDescription}
+          as="div"
+          color="secondary"
           data-testid={`${testId}-description`}
+          hasCapsize
           id={descriptionId}
-          muted
-          size={1}
+          type="supporting"
+          xstyle={styles.description}
         >
           {description}
         </Text>
@@ -419,20 +598,17 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
   }, [id, reportShown])
 
   return (
-    <span className={createVariantPickerInfo}>
+    <span {...stylex.props(styles.info)}>
       <Tooltip
         // Plain text, so it takes the standard tooltip's text size like every other tooltip
         content={info.text}
         placement="top"
         fallbackPlacements={['bottom']}
       >
-        <UIButton
+        <button
+          {...stylex.props(styles.infoButton)}
           aria-label={info.label}
-          className={createVariantPickerInfoButton}
           data-testid={testId}
-          fontSize={1}
-          icon={InfoOutlineIcon}
-          mode="bleed"
           onBlur={() => {
             focused.current = false
             report()
@@ -449,9 +625,10 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
             hovered.current = false
             report()
           }}
-          padding={1}
-          radius={2}
-        />
+          type="button"
+        >
+          <Icon icon={InfoOutlineIcon} xstyle={styles.infoIcon} />
+        </button>
       </Tooltip>
     </span>
   )

@@ -1,5 +1,10 @@
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type HotspotPreview, type Image, type ImageSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ReactNode,
   useCallback,
@@ -9,8 +14,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Heading, Text, Box, Flex, Grid, VStack} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -25,8 +30,37 @@ import {RatioBox} from '../common/RatioBox'
 import {DEFAULT_CROP, DEFAULT_HOTSPOT} from './imagetool/constants'
 import {HotspotImage} from './imagetool/HotspotImage'
 import {ImageTool} from './imagetool/ImageTool'
-import {placeholder} from './ImageToolInput.css'
 import {useLoadImage} from './useLoadImage'
+
+const styles = stylex.create({
+  vectorWarning: {
+    marginBlock: primitives['--sanity-space-3'],
+  },
+  loadStatus: {
+    overflowWrap: 'break-word',
+  },
+  previews: {
+    display: 'grid',
+    gap: primitives['--sanity-space-1'],
+    gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+    marginTop: primitives['--sanity-space-2'],
+  },
+  preview: {
+    marginTop: primitives['--sanity-space-2'],
+  },
+  previewHeading: {
+    fontSize: primitives['--sanity-font-heading-0-font-size'],
+    lineHeight: primitives['--sanity-font-heading-0-line-height'],
+  },
+  checkered: {
+    backgroundImage:
+      'repeating-conic-gradient(var(--card-bg-color) 0% 25%, var(--card-muted-bg-color) 0% 50%)',
+    backgroundSize: '16px 16px',
+  },
+  placeholder: {
+    minHeight: '6em',
+  },
+})
 
 export interface ImageToolInputProps extends Omit<
   ObjectInputProps<Image, ImageSchemaType>,
@@ -63,14 +97,9 @@ const DEFAULT_VALUE: Partial<Image> = {
 
 function LoadStatus(props: {children: ReactNode}) {
   return (
-    <Flex
-      alignItems="center"
-      justifyContent="center"
-      padding={4}
-      style={{overflowWrap: 'break-word'}}
-    >
+    <HStack align="center" justify="center" padding={5} xstyle={styles.loadStatus}>
       {props.children}
-    </Flex>
+    </HStack>
   )
 }
 
@@ -160,16 +189,16 @@ export function ImageToolInput(props: ImageToolInputProps) {
     >
       {isSvg ? (
         <>
-          <Card padding={3} marginY={3} tone="caution" radius={2}>
-            <VStack gap={4}>
-              <Text size={1} as="div" trim={true} tone="caution">
+          <StudioCard padding={3} tone="caution" radius={2} xstyle={styles.vectorWarning}>
+            <VStack gap={5}>
+              <Text as="div" color="inherit" hasCapsize type="supporting">
                 {t('inputs.imagetool.vector-warning.title')}
               </Text>
               <Details
                 title={t('inputs.imagetool.vector-warning.expand-developer-info')}
                 tone="caution"
               >
-                <Text size={1} as="div" trim={true} tone="caution">
+                <Text as="div" color="inherit" hasCapsize type="supporting">
                   <Translate
                     t={t}
                     i18nKey="inputs.imagetool.vector-warning.developer-info"
@@ -178,42 +207,42 @@ export function ImageToolInput(props: ImageToolInputProps) {
                 </Text>
               </Details>
             </VStack>
-          </Card>
+          </StudioCard>
         </>
       ) : null}
 
       <div>
-        <Card
-          __unstable_checkered
-          __unstable_focusRing
+        <StudioCard
+          focusRing
           tabIndex={0}
           ref={ref}
           onFocus={handleFocus}
           border
+          xstyle={styles.checkered}
         >
           <ChangeIndicator
             path={path.concat(HOTSPOT_PATH)}
             hasFocus={focusPath[0] === 'hotspot'}
             isChanged={changed}
           >
-            <RatioBox $ratio={3 / 2}>
+            <RatioBox ratio={3 / 2}>
               {(isImageLoading || imageLoadError) && (
                 <LoadStatus>
                   {imageLoadError ? (
-                    <Card padding={4} radius={2} tone="critical" border>
-                      <Text as="div" trim={true} tone="critical">
+                    <StudioCard padding={4} radius={2} tone="critical" border>
+                      <Text as="div" color="inherit" hasCapsize type="body">
                         {t('inputs.imagetool.load-error', {
                           errorMessage: imageLoadError.message,
                         })}
                       </Text>
-                    </Card>
+                    </StudioCard>
                   ) : (
                     <LoadingBlock showText />
                   )}
                 </LoadStatus>
               )}
               {!isImageLoading && image && (
-                <Box>
+                <div>
                   <ImageTool
                     value={localValue}
                     src={image.src}
@@ -221,41 +250,39 @@ export function ImageToolInput(props: ImageToolInputProps) {
                     onChangeEnd={handleChangeEnd}
                     onChange={setLocalValue}
                   />
-                </Box>
+                </div>
               )}
             </RatioBox>
           </ChangeIndicator>
-        </Card>
+        </StudioCard>
 
         {hotspotPreviews.length > 0 ? (
-          <Box marginTop={2}>
-            <Grid gridTemplateColumns="repeat(4, minmax(0, 1fr))" gap={1}>
-              {hotspotPreviews.map(({title, aspectRatio}) => (
-                <Box key={title} marginTop={2}>
-                  <Heading as="h4" size={0} trim>
-                    {title}
-                  </Heading>
-                  <Box marginTop={2}>
-                    <RatioBox $ratio={aspectRatio}>
-                      <Card __unstable_checkered border>
-                        {!isImageLoading && image ? (
-                          <HotspotImage
-                            aspectRatio={aspectRatio}
-                            src={image.src}
-                            srcAspectRatio={image.width / image.height}
-                            hotspot={localValue.hotspot || DEFAULT_HOTSPOT}
-                            crop={localValue.crop || DEFAULT_CROP}
-                          />
-                        ) : (
-                          <div className={placeholder} />
-                        )}
-                      </Card>
-                    </RatioBox>
-                  </Box>
-                </Box>
-              ))}
-            </Grid>
-          </Box>
+          <div {...stylex.props(styles.previews)}>
+            {hotspotPreviews.map(({title, aspectRatio}) => (
+              <div key={title} {...stylex.props(styles.preview)}>
+                <Heading hasCapsize level={4} xstyle={styles.previewHeading}>
+                  {title}
+                </Heading>
+                <div {...stylex.props(styles.preview)}>
+                  <RatioBox ratio={aspectRatio}>
+                    <StudioCard border xstyle={styles.checkered}>
+                      {!isImageLoading && image ? (
+                        <HotspotImage
+                          aspectRatio={aspectRatio}
+                          src={image.src}
+                          srcAspectRatio={image.width / image.height}
+                          hotspot={localValue.hotspot || DEFAULT_HOTSPOT}
+                          crop={localValue.crop || DEFAULT_CROP}
+                        />
+                      ) : (
+                        <div {...stylex.props(styles.placeholder)} />
+                      )}
+                    </StudioCard>
+                  </RatioBox>
+                </div>
+              </div>
+            ))}
+          </div>
         ) : null}
       </div>
     </FormField>

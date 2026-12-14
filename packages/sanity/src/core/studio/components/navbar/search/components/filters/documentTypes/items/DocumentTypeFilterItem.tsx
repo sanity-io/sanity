@@ -1,12 +1,14 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {type SchemaType} from '@sanity/types'
 import {memo, useCallback} from 'react'
-import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
+import {spacePx} from '../../../../../../../../../ui-components/_shared/space'
 import {Button} from '../../../../../../../../../ui-components/button/Button'
 import {useSearchState} from '../../../../contexts/search/useSearchState'
 
-interface DocumentTypeFilterItemProps extends MarginProps, PaddingProps {
+interface DocumentTypeFilterItemProps {
+  /** A `@sanity/ui` 4 spacing index. */
+  paddingBottom?: number
   selected: boolean
   type: SchemaType
 }
@@ -14,7 +16,7 @@ interface DocumentTypeFilterItemProps extends MarginProps, PaddingProps {
 export const DocumentTypeFilterItem = memo(function TypeFilterItem({
   selected,
   type,
-  ...rest
+  paddingBottom,
 }: DocumentTypeFilterItemProps) {
   const {dispatch} = useSearchState()
 
@@ -35,7 +37,7 @@ export const DocumentTypeFilterItem = memo(function TypeFilterItem({
   }, [handleTypeAdd, handleTypeRemove, selected])
 
   return (
-    <Box {...rest}>
+    <div style={{paddingBottom: paddingBottom !== undefined ? spacePx(paddingBottom) : undefined}}>
       <Button
         key={type.title ?? type.name}
         iconRight={selected && CheckmarkIcon}
@@ -48,6 +50,6 @@ export const DocumentTypeFilterItem = memo(function TypeFilterItem({
         text={type.title ?? type.name}
         tone={selected ? 'primary' : 'default'}
       />
-    </Box>
+    </div>
   )
 })

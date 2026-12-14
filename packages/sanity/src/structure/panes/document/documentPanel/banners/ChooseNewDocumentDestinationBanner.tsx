@@ -1,10 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type ReleaseDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type ObjectSchemaType} from '@sanity/types'
 import {type ComponentType, type ReactNode, useCallback} from 'react'
 import {type TargetPerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
 
 import {
   isPerspectiveWriteable,
@@ -86,7 +86,7 @@ export const ChooseNewDocumentDestinationBanner: ComponentType<Props> = ({
       data-testid="choose-new-document-destination-banner"
       actions={<ReleasesNav menuItemProps={menuItemProps} />}
       content={
-        <Text size={1} as="div" trim={true} tone="caution">
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
           {reason === 'PUBLISHED_NOT_WRITEABLE' &&
             t('banners.choose-new-document-destination.cannot-create-published-document')}
           {reason === 'DRAFTS_NOT_WRITEABLE' &&

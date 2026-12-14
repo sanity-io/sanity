@@ -273,6 +273,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** Title for the upload dialog (component mode) */
   'asset-sources.media-library.upload-dialog.title': 'Upload to Media Library',
 
+  /** Accessible label of the close button of a dialog, which Astryx otherwise labels with its own "Close" */
+  'astryx.dialog.close-label': 'Close dialog',
+
   /** Banner shown on a document when the selected release has been archived */
   'banners.archived-release-banner.text':
     "The '<strong>{{title}}</strong>' release has been archived.",

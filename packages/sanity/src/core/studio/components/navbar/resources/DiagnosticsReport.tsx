@@ -1,15 +1,106 @@
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
+import {Badge} from '@astryxdesign/core/Badge'
+import {Grid} from '@astryxdesign/core/Grid'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Switch} from '@astryxdesign/core/Switch'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {media, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {DownloadIcon} from '@sanity/icons/Download'
-import {Badge, type BadgeTone, Box, Card, Switch} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useState} from 'react'
-import {Heading, Text, Flex, Grid, type GapProps, type TextProps, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {StudioCard} from '../../../../astryx'
 import {LISTENER_WARNING_THRESHOLD} from '../../../../network/listenerCountWarning'
 import {type StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
 import {type StyleSheetDiagnostic} from '../../../diagnostics/getStylesDiagnostics'
-import {codeValue} from './DiagnosticsReport.css'
+import {layoutStyles} from '../layoutStyles'
 import {RequestPerformanceReport} from './RequestPerformanceReport'
+
+type BadgeVariant = 'neutral' | 'success' | 'warning' | 'error'
+type TextAlign = 'start' | 'center' | 'end'
+
+const styles = stylex.create({
+  code: {
+    fontFamily: primitives['--sanity-font-family-mono'],
+    overflowWrap: 'anywhere',
+  },
+  // The two groups of the header stack from the first breakpoint on
+  headerRow: {
+    alignItems: 'stretch',
+    flexDirection: {
+      default: 'column',
+      [media.media0]: 'row',
+    },
+  },
+  grow: {
+    flex: 1,
+  },
+  twoColumns: {
+    gridTemplateColumns: {
+      default: 'repeat(1, minmax(0, 1fr))',
+      [media.media1]: 'repeat(2, minmax(0, 1fr))',
+    },
+  },
+  metricColumns: {
+    gridTemplateColumns: {
+      default: 'repeat(1, minmax(0, 1fr))',
+      [media.media0]: 'repeat(3, minmax(0, 1fr))',
+    },
+  },
+  requestRow: {
+    alignItems: {
+      default: 'flex-start',
+      [media.media0]: 'center',
+    },
+    flexDirection: {
+      default: 'column',
+      [media.media0]: 'row',
+    },
+  },
+  metricstart: {
+    textAlign: {
+      default: 'start',
+      [media.media0]: 'start',
+    },
+  },
+  metriccenter: {
+    textAlign: {
+      default: 'start',
+      [media.media0]: 'center',
+    },
+  },
+  metricend: {
+    textAlign: {
+      default: 'start',
+      [media.media0]: 'end',
+    },
+  },
+  sectionHeader: {
+    position: 'relative',
+  },
+  sectionAction: {
+    alignItems: 'center',
+    display: 'flex',
+    height: '100%',
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  label: {
+    flex: 1,
+  },
+  wideLabel: {
+    flex: 3,
+  },
+  value: {
+    flex: 2,
+    minWidth: 0,
+    textAlign: 'right',
+  },
+})
 
 type DiagnosticStatus = StudioDiagnostics['network']['protocol']['status']
 
@@ -38,7 +129,7 @@ export function DiagnosticsReport({
   runAgainLabel = 'Run again',
 }: DiagnosticsReportProps) {
   const [useUtc, setUseUtc] = useState(true)
-  const {browser, network, schema, studio, styles, user} = diagnostics
+  const {browser, network, schema, studio, styles: styleDiagnostics, user} = diagnostics
 
   const roles = user.roles.map((role) => role.title || role.name).join(', ')
   const localStorageResult = browser.localStorage
@@ -61,9 +152,9 @@ export function DiagnosticsReport({
 
   return (
     <VStack gap={5}>
-      <Card padding={3} radius={2} tone="transparent">
-        <Flex alignItems="stretch" flexDirection={['column', 'row']} gap={5}>
-          <Box flex={1}>
+      <StudioCard padding={3} radius={2} tone="transparent">
+        <HStack gap={5} xstyle={[layoutStyles.shrinkable, styles.headerRow]}>
+          <div {...stylex.props(layoutStyles.shrinkable, styles.grow)}>
             <MetricGrid
               metrics={[
                 {
@@ -80,43 +171,19 @@ export function DiagnosticsReport({
                 },
               ]}
             />
-          </Box>
-          <Flex alignItems="stretch" flexDirection={['column', 'row']} gap={4}>
-            <VStack gap={2}>
-              <Text muted size={1} as="div" trim={true}>
-                UTC time
-              </Text>
-              <Switch
-                aria-label="UTC time"
-                checked={useUtc}
-                onChange={() => setUseUtc((current) => !current)}
-              />
-            </VStack>
-            <VStack gap={2}>
-              <Text
-                aria-hidden="true"
-                muted
-                size={1}
-                style={{visibility: 'hidden'}}
-                as="div"
-                trim={true}
-              >
-                {runAgainLabel}
-              </Text>
-              <Button mode="default" onClick={onRunAgain} text={runAgainLabel} />
-            </VStack>
-          </Flex>
-        </Flex>
-      </Card>
+          </div>
+          <HStack align="center" gap={5} xstyle={layoutStyles.shrinkable}>
+            <Switch
+              label="UTC time"
+              onChange={() => setUseUtc((current) => !current)}
+              value={useUtc}
+            />
+            <Button mode="default" onClick={onRunAgain} text={runAgainLabel} />
+          </HStack>
+        </HStack>
+      </StudioCard>
 
-      <Grid
-        gap={3}
-        gridTemplateColumns={[
-          'repeat(1, minmax(0, 1fr))',
-          'repeat(1, minmax(0, 1fr))',
-          'repeat(2, minmax(0, 1fr))',
-        ]}
-      >
+      <Grid gap={3} xstyle={[layoutStyles.shrinkable, styles.twoColumns]}>
         <ReportSection testId="diagnostics-studio" title="Studio">
           <DetailRow label="Studio version" monospace value={studio.version} />
           <DetailRow label="React version" monospace value={studio.reactVersion} />
@@ -176,12 +243,12 @@ export function DiagnosticsReport({
 
         <NetworkReport diagnostics={diagnostics} useUtc={useUtc} />
 
-        {styles && styles.styledComponents.length > 0 ? (
-          <StyledComponentsReport sheets={styles.styledComponents} />
+        {styleDiagnostics && styleDiagnostics.styledComponents.length > 0 ? (
+          <StyledComponentsReport sheets={styleDiagnostics.styledComponents} />
         ) : null}
       </Grid>
 
-      <VStack gap={3}>
+      <VStack gap={3} xstyle={layoutStyles.shrinkable}>
         <RequestPerformanceReport
           diagnosticsCompletedAt={diagnostics.generatedAt}
           diagnosticsStartedAt={diagnostics.startedAt}
@@ -189,62 +256,57 @@ export function DiagnosticsReport({
           useUtc={useUtc}
         />
 
-        <VStack gap={2}>
-          <Heading as="h2" size={1} trim>
+        <VStack gap={2} xstyle={layoutStyles.shrinkable}>
+          <Heading hasCapsize level={2} weight="semibold" xstyle={layoutStyles.heading1}>
             Listen connection tests
           </Heading>
           <Grid
             data-testid="diagnostics-listen-connections"
             gap={3}
-            gridTemplateColumns={[
-              'repeat(1, minmax(0, 1fr))',
-              'repeat(1, minmax(0, 1fr))',
-              'repeat(2, minmax(0, 1fr))',
-            ]}
+            xstyle={[layoutStyles.shrinkable, styles.twoColumns]}
           >
-            <Card border data-testid="diagnostics-listen-connection" padding={4} radius={2}>
+            <StudioCard border data-testid="diagnostics-listen-connection" padding={4} radius={2}>
               <ListenReport result={network.listen.first} title="First connection" />
-            </Card>
-            <Card border data-testid="diagnostics-listen-connection" padding={4} radius={2}>
+            </StudioCard>
+            <StudioCard border data-testid="diagnostics-listen-connection" padding={4} radius={2}>
               <ListenReport
                 result={network.listen.secondWhileFirstOpen}
                 title="Second connection while first is open"
               />
-            </Card>
+            </StudioCard>
           </Grid>
         </VStack>
 
-        <VStack gap={2}>
-          <Heading as="h2" size={1} trim>
+        <VStack gap={2} xstyle={layoutStyles.shrinkable}>
+          <Heading hasCapsize level={2} weight="semibold" xstyle={layoutStyles.heading1}>
             API request tests
           </Heading>
-          <VStack gap={2}>
+          <VStack gap={2} xstyle={layoutStyles.shrinkable}>
             {network.requests.map((request) => (
-              <Card border key={request.path} padding={3} radius={2}>
-                <Flex
-                  alignItems={['flex-start', 'center']}
-                  flexDirection={['column', 'row']}
+              <StudioCard border key={request.path} padding={3} radius={2}>
+                <HStack
                   gap={3}
-                  justifyContent="space-between"
+                  justify="between"
+                  xstyle={[layoutStyles.shrinkable, styles.requestRow]}
                 >
-                  <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
-                    <Text size={1} weight="semibold" as="div" trim={true}>
-                      <span className={codeValue}>{request.path}</span>
+                  <VStack gap={2} xstyle={[layoutStyles.shrinkable, layoutStyles.grow]}>
+                    <Text as="div" hasCapsize type="label" weight="semibold">
+                      <span {...stylex.props(styles.code)}>{request.path}</span>
                     </Text>
                     {request.detail || request.error ? (
-                      <Text muted size={1} as="div" trim={true}>
+                      <Text as="div" hasCapsize type="supporting">
                         {request.detail || request.error}
                       </Text>
                     ) : null}
-                  </Flex>
-                  <Flex alignItems="center" gap={3}>
-                    <Text muted size={1} as="div" trim={true}>
+                  </VStack>
+                  <HStack align="center" gap={3} xstyle={layoutStyles.shrinkable}>
+                    <Text as="div" hasCapsize type="supporting">
                       {formatMilliseconds(request.durationMs)}
                     </Text>
                     <StatusBadge status={request.status} />
-                  </Flex>
-                </Flex>
-              </Card>
+                  </HStack>
+                </HStack>
+              </StudioCard>
             ))}
           </VStack>
         </VStack>
@@ -265,21 +327,19 @@ function ReportSection({
   title: string
 }) {
   return (
-    <Card border data-testid={testId} padding={4} radius={2}>
-      <VStack gap={4}>
-        <Flex position="relative">
-          <Heading as="h2" size={1} trim>
+    <StudioCard border data-testid={testId} padding={4} radius={2}>
+      <VStack gap={5} xstyle={layoutStyles.shrinkable}>
+        <HStack xstyle={[layoutStyles.shrinkable, styles.sectionHeader]}>
+          <Heading hasCapsize level={2} weight="semibold" xstyle={layoutStyles.heading1}>
             {title}
           </Heading>
-          {action ? (
-            <Flex alignItems="center" height="100%" position="absolute" right={0} top={0}>
-              {action}
-            </Flex>
-          ) : null}
-        </Flex>
-        <VStack gap={3}>{children}</VStack>
+          {action ? <div {...stylex.props(styles.sectionAction)}>{action}</div> : null}
+        </HStack>
+        <VStack gap={3} xstyle={layoutStyles.shrinkable}>
+          {children}
+        </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -299,24 +359,33 @@ function DetailRow({
   const displayValue = value === undefined || value === '' ? 'Unknown' : value
 
   return (
-    <Flex alignItems="flex-start" gap={3} justifyContent="space-between">
-      <Box flex={wideLabel ? 3 : 1}>
-        <Text muted size={1} as="div" trim={true}>
+    <HStack
+      data-testid="diagnostics-detail-row"
+      gap={3}
+      justify="between"
+      xstyle={layoutStyles.shrinkable}
+    >
+      <div {...stylex.props(layoutStyles.shrinkable, wideLabel ? styles.wideLabel : styles.label)}>
+        <Text as="div" hasCapsize type="supporting">
           {label}
         </Text>
-      </Box>
-      <Box flex={2} style={{minWidth: 0, textAlign: 'right'}}>
+      </div>
+      <div
+        title={truncate && typeof displayValue === 'string' ? displayValue : undefined}
+        {...stylex.props(layoutStyles.shrinkable, styles.value)}
+      >
         <Text
-          size={1}
-          truncate={truncate ? 1 : undefined}
-          title={truncate && typeof displayValue === 'string' ? displayValue : undefined}
           as="div"
-          trim={true}
+          color="primary"
+          hasCapsize={!truncate}
+          hasTruncateTooltip={false}
+          maxLines={truncate ? 1 : undefined}
+          type="supporting"
         >
-          {monospace ? <span className={codeValue}>{displayValue}</span> : displayValue}
+          {monospace ? <span {...stylex.props(styles.code)}>{displayValue}</span> : displayValue}
         </Text>
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 }
 
@@ -338,16 +407,14 @@ function StyledComponentsReport({sheets}: {sheets: StyleSheetDiagnostic[]}) {
         value={versions.join(', ')}
       />
       <DetailRow
-        label={<span className={codeValue}>{'<style data-styled>'}</span>}
+        label={<span {...stylex.props(styles.code)}>{'<style data-styled>'}</span>}
         wideLabel
         value={
           multipleRuntimes ? (
-            <Flex alignItems="center" gap={2} justifyContent="flex-end">
+            <HStack align="center" gap={2} justify="end" xstyle={layoutStyles.shrinkable}>
               {sheets.length}
-              <Badge fontSize={0} tone="caution">
-                Expected 1
-              </Badge>
-            </Flex>
+              <Badge label="Expected 1" variant="warning" />
+            </HStack>
           ) : (
             sheets.length
           )
@@ -357,11 +424,10 @@ function StyledComponentsReport({sheets}: {sheets: StyleSheetDiagnostic[]}) {
       <DetailRow label="CSS size inserted by JS" value={formatByteSize(sizeBytes)} wideLabel />
       {multipleRuntimes ? (
         <Text
-          data-testid="diagnostics-styled-components-sheets"
-          muted
-          size={1}
           as="div"
-          trim={true}
+          data-testid="diagnostics-styled-components-sheets"
+          hasCapsize
+          type="supporting"
         >
           {sheets
             .map(
@@ -418,7 +484,7 @@ function NetworkReport({
         <DetailRow label="TLS" value={formatMilliseconds(timing.secureConnectionMs)} />
       ) : null}
       {protocol.error ? (
-        <Text muted size={1} as="div" trim={true}>
+        <Text as="div" hasCapsize type="supporting">
           {protocol.error}
         </Text>
       ) : null}
@@ -434,13 +500,13 @@ function ListenReport({
   title: string
 }) {
   return (
-    <VStack gap={4}>
-      <Flex alignItems="center" gap={2} flexWrap="wrap">
-        <Text size={1} weight="semibold" as="div" trim={true}>
+    <VStack gap={5} xstyle={layoutStyles.shrinkable}>
+      <HStack align="center" gap={2} wrap="wrap" xstyle={layoutStyles.shrinkable}>
+        <Text as="div" hasCapsize type="label" weight="semibold">
           {title}
         </Text>
         <StatusBadge status={result.status} />
-      </Flex>
+      </HStack>
       <MetricGrid
         gap={3}
         metrics={[
@@ -459,7 +525,7 @@ function ListenReport({
         ]}
       />
       {result.error ? (
-        <Text muted size={1} as="div" trim={true}>
+        <Text as="div" hasCapsize type="supporting">
           {result.error}
         </Text>
       ) : null}
@@ -472,33 +538,32 @@ interface MetricProps {
   value?: string
 }
 
-function MetricGrid({gap = 4, metrics}: {gap?: GapProps['gap']; metrics: MetricProps[]}) {
+function MetricGrid({gap = 5, metrics}: {gap?: 3 | 5; metrics: MetricProps[]}) {
   return (
-    <Grid
-      gap={gap}
-      gridTemplateColumns={['repeat(1, minmax(0, 1fr))', 'repeat(3, minmax(0, 1fr))']}
-    >
+    <Grid gap={gap} xstyle={[layoutStyles.shrinkable, styles.metricColumns]}>
       {metrics.map((metric, index) => (
-        <Metric {...metric} align={['left', getMetricAlignment(index)]} key={metric.label} />
+        <Metric {...metric} align={getMetricAlignment(index)} key={metric.label} />
       ))}
     </Grid>
   )
 }
 
-function getMetricAlignment(index: number): 'center' | 'left' | 'right' {
+function getMetricAlignment(index: number): TextAlign {
   const column = index % 3
   if (column === 1) return 'center'
-  if (column === 2) return 'right'
-  return 'left'
+  if (column === 2) return 'end'
+  return 'start'
 }
 
-function Metric({align, label, value}: MetricProps & {align: TextProps['align']}) {
+function Metric({align, label, value}: MetricProps & {align: TextAlign}) {
+  const alignStyle = styles[`metric${align}`]
+
   return (
-    <VStack gap={2}>
-      <Text align={align} muted size={1} as="div" trim={true}>
+    <VStack gap={2} xstyle={layoutStyles.shrinkable}>
+      <Text as="div" hasCapsize type="supporting" xstyle={alignStyle}>
         {label}
       </Text>
-      <Text align={align} size={1} weight="semibold" as="div" trim={true}>
+      <Text as="div" hasCapsize type="label" weight="semibold" xstyle={alignStyle}>
         {value ?? 'Unknown'}
       </Text>
     </VStack>
@@ -506,18 +571,14 @@ function Metric({align, label, value}: MetricProps & {align: TextProps['align']}
 }
 
 function StatusBadge({status}: {status: DiagnosticStatus}) {
-  return (
-    <Badge fontSize={0} tone={getStatusTone(status)}>
-      {DIAGNOSTIC_STATUS_LABELS[status]}
-    </Badge>
-  )
+  return <Badge label={DIAGNOSTIC_STATUS_LABELS[status]} variant={getStatusVariant(status)} />
 }
 
-function getStatusTone(status: DiagnosticStatus): BadgeTone {
-  if (status === 'success') return 'positive'
-  if (status === 'timeout') return 'caution'
-  if (status === 'error') return 'critical'
-  return 'default'
+function getStatusVariant(status: DiagnosticStatus): BadgeVariant {
+  if (status === 'success') return 'success'
+  if (status === 'timeout') return 'warning'
+  if (status === 'error') return 'error'
+  return 'neutral'
 }
 
 function formatHeaderTime(value: string, useUtc: boolean): string {

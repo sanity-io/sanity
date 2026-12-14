@@ -77,11 +77,11 @@
 
 .splitHandle:hover::after,
 .splitHandle[data-dragging='true']::after {
-  background: var(--card-shadow-ambient-color);
+  background: color-mix(in srgb, var(--card-fg-color) 8%, transparent);
 }
 
 .splitHandle:focus-visible::after {
-  background: var(--card-shadow-ambient-color);
+  background: color-mix(in srgb, var(--card-fg-color) 8%, transparent);
   outline: 2px solid var(--card-focus-ring-color);
   outline-offset: -2px;
 }
@@ -272,17 +272,11 @@
   scrollbar-width: none;
 }
 
-/*
- * TabList is an Inline (inline-block children), so it wraps like text unless told otherwise; the
- * panel scrolls horizontally instead
- */
-.panelTabs [data-ui='TabList'] {
-  white-space: nowrap;
-}
-
-/* As wide as @sanity/ui's `Tab` lets a tab grow */
+/* A tab keeps its width; the strip scrolls sideways instead */
 .panelTab {
+  flex-shrink: 0;
   max-width: 100%;
+  white-space: nowrap;
 }
 
 /*
@@ -483,7 +477,7 @@
   flex-shrink: 0;
   background:
     linear-gradient(var(--card-border-color), var(--card-border-color)) 0 35px / 100% 1px no-repeat,
-    var(--card-bg2-color);
+    var(--card-muted-bg-color);
 }
 
 /* WebKit before `scrollbar-width`, which the studio's `::-webkit-scrollbar` styles would size */
@@ -536,11 +530,6 @@
   .tabScrollThumb[data-dragging='true'] {
     background: color-mix(in srgb, var(--card-muted-fg-color) 75%, transparent);
   }
-}
-
-/* Bleed buttons paint the card background, which reads as white boxes on the tinted strip */
-.tabBar [data-ui='Button']:not(:hover) {
-  background-color: transparent;
 }
 
 /* The reorderable list of tabs (a motion Reorder.Group rendered as a div) */
@@ -606,7 +595,7 @@
 @media (hover: hover) and (pointer: fine) {
   /* Halfway between the strip and its rules: `--card-muted-bg-color` is the strip's own color */
   .tab:not([data-selected='true']):hover {
-    background: color-mix(in srgb, var(--card-border-color) 50%, var(--card-bg2-color));
+    background: color-mix(in srgb, var(--card-border-color) 50%, var(--card-muted-bg-color));
     transition: background-color 100ms ease;
   }
 
@@ -645,7 +634,7 @@
 }
 
 .tabItem[data-dragging='true'] .tab {
-  box-shadow: 0 2px 6px var(--card-shadow-umbra-color);
+  box-shadow: var(--sanity-elevation-2);
 }
 
 /* Fills the tab up to the close button, so the whole tab selects it */
@@ -654,7 +643,7 @@
   flex: 1 1 auto;
   align-items: center;
   align-self: stretch;
-  gap: var(--sui-space-2, 8px);
+  gap: var(--sanity-space-2);
   min-width: 0;
   margin: 0;
   padding: 0 8px 0 12px;
@@ -705,7 +694,7 @@
   display: flex;
   flex-shrink: 0;
   height: 36px;
-  background: var(--card-bg2-color);
+  background: var(--card-muted-bg-color);
   box-shadow:
     -1px 0 0 var(--card-border-color),
     inset 0 -1px 0 var(--card-border-color);
@@ -727,11 +716,6 @@
   overflow: hidden;
   /* Turning critical for a failed fetch, and back, is a color change */
   transition: background-color 200ms ease;
-}
-
-/* The card sets `display: flex` through its `display` prop; see `.panelBody` */
-.resultContainer {
-  flex-direction: column;
 }
 
 /*
@@ -786,33 +770,31 @@
 }
 
 /* The delayed spinner fades in rather than popping up */
-.resultSpinner [data-ui='Spinner'] {
+.resultSpinner {
   transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @starting-style {
-  .resultSpinner [data-ui='Spinner'] {
+  .resultSpinner {
     opacity: 0;
   }
-}
-
-/* Groups the tool's tooltips without a box of its own */
-.tooltipGroup {
-  display: contents;
 }
 
 .tooltipTarget {
   display: inline-flex;
   align-items: center;
   width: auto;
+  padding: 0;
+  border: 0;
   border-radius: 3px;
+  background: none;
+  color: inherit;
+  font: inherit;
   cursor: default;
 }
 
 .tooltipTargetCritical {
-  --sui-press-area-color: light-dark(var(--sui-red-600), var(--sui-red-400));
-  --sui-press-area-color-muted: light-dark(var(--sui-red-600), var(--sui-red-400));
-  color: var(--sui-press-area-color);
+  color: var(--sanity-color-badge-critical-icon);
 }
 
 /* Every text of a `StableLabel` shares one cell, so the widest sets the width */
@@ -829,53 +811,15 @@
 }
 
 /*
- * A button that is unavailable but keeps focus and its tooltip, which says why: it looks like
- * Sanity UI 5's disabled button
+ * A button that is unavailable but keeps focus and its tooltip, which says why: it looks like a
+ * disabled button
  */
 .unavailableButton[aria-disabled='true'],
 .unavailableButton[aria-disabled='true']:hover {
-  background: var(--sui-inert-background);
-  color: var(--sui-inert-foreground);
+  background: var(--sanity-color-selectable-default-disabled-bg);
+  color: var(--sanity-color-selectable-default-disabled-fg);
   cursor: default;
   transform: none;
-}
-
-/*
- * A menu's popover is `fullBleed`, so ui5 adds no padding: this is the menu's inset, the tight one
- * Vision uses. A menu taller than the viewport scrolls inside its popover.
- */
-.visionMenuPopover {
-  max-height: calc(100dvh - 24px);
-  min-width: calc(160px + 2 * var(--sui-space-1));
-  overflow-y: auto;
-}
-
-/* Items sit flush, as in the rest of the redesign; the divider keeps the space between groups */
-.visionMenuPopover > [role='menu'] {
-  gap: 0;
-}
-
-.visionMenuDivider {
-  margin-block: var(--sui-space-1);
-}
-
-.visionMenuItemCritical {
-  --sui-list-color: light-dark(var(--sui-red-800), var(--sui-red-200));
-  --sui-list-color-muted: light-dark(var(--sui-red-600), var(--sui-red-400));
-}
-
-/* A disabled item that explains why in a tooltip: focusable, but looks and acts disabled */
-.visionMenuItemInert {
-  --sui-list-color: var(--sui-inert-foreground);
-  --sui-list-color-muted: var(--sui-inert-foreground);
-  cursor: default;
-}
-
-/* `Menu.Button` fills a focused item, and focuses the item under the pointer; the focus ring alone
- * marks a disabled one */
-.visionMenuItemInert:hover,
-.visionMenuItemInert:focus {
-  --sui-background-color: transparent;
 }
 
 /* The reason a CSV file cannot be built, under the label of its disabled item. The label is one
@@ -1003,14 +947,9 @@
   min-width: 0;
 }
 
-.listItemButton [data-ui='Box'],
-.listItemButton [data-ui='Flex'] {
+.listItemButton > * {
   min-width: 0;
   max-width: 100%;
-}
-
-.listItemButton > [data-ui='Box'] {
-  width: 100%;
 }
 
 /*
@@ -1055,22 +994,30 @@
   overscroll-behavior: none contain;
 }
 
-/*
- * A portaled menu, picker or autocomplete scrolls inside the popover (its wrapper, the menu or the
- * listbox) and never hands the scroll on to whatever is under it. It has no scrollers that should
- * chain, so every element in it gets the rule; on one that does not scroll it does nothing. A menu
- * button's popover takes no class of its own, so its wrapper is found from the menu inside it.
- */
-.popoverScroll,
-.popoverScroll * {
-  overscroll-behavior: none contain;
+/* A tab drawn like a chip takes the colors of the badge of its tone */
+.panelTab[data-tone='primary'],
+.panelTab[data-tone='positive'],
+.panelTab[data-tone='caution'],
+.panelTab[data-tone='critical'] {
+  border-radius: 999px;
 }
 
-[data-ui='Popover__wrapper']:has(.popoverScroll) {
-  overscroll-behavior: none contain;
+.panelTab[data-tone='primary'] {
+  background: var(--sanity-color-badge-primary-bg);
+  color: var(--sanity-color-badge-primary-fg);
 }
 
-/* A document-id field is one grid column. Its menu is wider, so a preview title fits. */
-.documentIdMenu {
-  min-width: 280px;
+.panelTab[data-tone='positive'] {
+  background: var(--sanity-color-badge-positive-bg);
+  color: var(--sanity-color-badge-positive-fg);
+}
+
+.panelTab[data-tone='caution'] {
+  background: var(--sanity-color-badge-caution-bg);
+  color: var(--sanity-color-badge-caution-fg);
+}
+
+.panelTab[data-tone='critical'] {
+  background: var(--sanity-color-badge-critical-bg);
+  color: var(--sanity-color-badge-critical-fg);
 }

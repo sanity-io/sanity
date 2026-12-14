@@ -1,5 +1,6 @@
 import {viteCssModules} from '@repo/css-modules-kit'
 import {sanityPandaCss} from '@repo/pandacss/vite'
+import {sanityStylex} from '@repo/stylex/vite'
 import {defineConfig} from '@repo/test-config/vitest'
 import viteReact from '@vitejs/plugin-react'
 import {type Plugin} from 'vite'
@@ -42,7 +43,7 @@ export default defineConfig({
       './test/setup/cssEscape.ts',
       './test/setup/resizeObserver.ts',
       './test/setup/popover.ts',
-      './test/setup/ui5Polyfills.ts',
+      './test/setup/dialogPolyfill.ts',
       './test/setup/motionFeatures.ts',
     ],
   },
@@ -51,6 +52,7 @@ export default defineConfig({
     // The `sanity` sources the tests resolve to (the `monorepo` condition) are Panda CSS, which
     // this rewrites to class names; without an `entry`, no stylesheet is imported into jsdom
     ...sanityPandaCss(),
+    ...sanityStylex(),
     // React Compiler through `oxc-transform-react` (no babel), same as packages/sanity
     viteReact({compiler: {target: '19'}}),
   ],

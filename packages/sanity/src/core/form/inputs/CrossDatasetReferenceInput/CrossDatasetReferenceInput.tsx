@@ -1,8 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ResetIcon as ClearIcon} from '@sanity/icons/Reset'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {type CrossDatasetReferenceSchemaType, type CrossDatasetReferenceValue} from '@sanity/types'
-import {Card, Inline, useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -14,11 +16,11 @@ import {
   useState,
 } from 'react'
 import {type Observable} from 'rxjs'
-import {Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {StudioCard, useClickOutsideEvent, useStudioToast} from '../../../astryx'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {DashboardLink} from '../../../components/DashboardLink'
@@ -56,6 +58,20 @@ export interface CrossDatasetReferenceInputProps extends ObjectInputProps<
 
 const NO_FILTER = () => true
 
+const styles = stylex.create({
+  grow: {
+    flex: 1,
+  },
+  menu: {
+    display: 'inline-block',
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  option: {
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-3'],
+  },
+})
+
 const REF_PATH = ['_ref']
 const CROSS_DATASET_FEATUREKEY = 'crossDatasetReferences'
 
@@ -80,7 +96,7 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
   const {t} = useTranslation()
   const projectId = useProjectId()
 
-  const {push} = useToast()
+  const {push} = useStudioToast()
   const inputId = useId()
 
   const {searchState, handleQueryChange} = useSearchMachine<CrossDatasetSearchHit>({
@@ -284,10 +300,10 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                     onKeyDown={handleAutocompleteKeyDown}
                     readOnly={readOnly}
                     disabled={loadableReferenceInfo.isLoading}
+                    filterOption={NO_FILTER}
                     onQueryChange={handleQueryChange}
                     searchString={searchState.searchString}
                     onChange={handleChange}
-                    filterOption={NO_FILTER}
                     renderOption={renderOption}
                     openButton={{onClick: handleAutocompleteOpenButtonClick}}
                     ref={focusElementRef as unknown as React.Ref<HTMLInputElement>}
@@ -297,11 +313,10 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
             </VStack>
           ) : (
             <ChangeIndicator path={path} isChanged={changed} hasFocus={!!focused}>
-              <Card
-                padding={0}
+              <StudioCard
                 border
-                flex={1}
                 radius={2}
+                xstyle={styles.grow}
                 tone={
                   readOnly
                     ? 'transparent'
@@ -310,7 +325,7 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                       : 'default'
                 }
               >
-                <Flex alignItems="center" padding={1}>
+                <HStack align="center" padding={1}>
                   {studioUrl ? (
                     <PreviewCard
                       as={DashboardLink}
@@ -322,7 +337,7 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                       paddingRight={3}
                       radius={2}
                       tone="inherit"
-                      __unstable_focusRing
+                      focusRing
                       tabIndex={0}
                       onFocus={handleFocus}
                       onBlur={elementProps.onBlur}
@@ -334,11 +349,6 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                         showStudioUrlIcon
                         hasStudioUrl={!!studioUrl}
                         type={schemaType}
-                        tone={
-                          !readOnly && (loadableReferenceInfo.error || errors.length > 0)
-                            ? 'critical'
-                            : undefined
-                        }
                       />
                     </PreviewCard>
                   ) : (
@@ -347,7 +357,7 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                       paddingRight={3}
                       radius={2}
                       tone="inherit"
-                      __unstable_focusRing
+                      focusRing
                       tabIndex={0}
                       onFocus={handleFocus}
                       onBlur={elementProps.onBlur}
@@ -358,16 +368,11 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                         referenceInfo={loadableReferenceInfo}
                         showStudioUrlIcon
                         type={schemaType}
-                        tone={
-                          !readOnly && (loadableReferenceInfo.error || errors.length > 0)
-                            ? 'critical'
-                            : undefined
-                        }
                       />
                     </PreviewCard>
                   )}
 
-                  <Inline paddingX={1}>
+                  <div {...stylex.props(styles.menu)}>
                     <MenuButton
                       button={<ContextMenuButton data-testid="menu-button" />}
                       id={`${inputId}-menuButton`}
@@ -395,8 +400,8 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                       }
                       popover={{placement: 'right', portal: true, tone: 'default'}}
                     />
-                  </Inline>
-                </Flex>
+                  </div>
+                </HStack>
                 {showWeakRefMismatch && (
                   <ReferenceStrengthMismatchAlertStrip
                     actualStrength={actualStrength}
@@ -410,7 +415,7 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                     onHandleRetry={loadableReferenceInfo.retry}
                   />
                 )}
-              </Card>
+              </StudioCard>
             </ChangeIndicator>
           )}
         </VStack>

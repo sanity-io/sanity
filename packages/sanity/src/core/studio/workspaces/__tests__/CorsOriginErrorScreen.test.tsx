@@ -5,6 +5,8 @@ import {describe, expect, it} from 'vitest'
 
 import {CorsOriginErrorScreen} from '../CorsOriginErrorScreen'
 
+// The `Button` wrapper in `ui-components` still renders `@sanity/ui`, which needs a theme, until
+// the phase A port of the wrappers lands. Drop the provider then.
 const theme = buildTheme()
 const CORS_DOCS_URL = 'https://www.sanity.io/docs/cors'
 const STUDIO_REGISTRATION_DOCS_URL = 'https://www.sanity.io/docs/dashboard/dashboard-configure'

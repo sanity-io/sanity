@@ -1,13 +1,18 @@
 import {FilterIcon} from '@sanity/icons/Filter'
-// oxlint-disable-next-line no-restricted-imports
-import {Button, useClickOutsideEvent} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useRef, useState} from 'react'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {useClickOutsideEvent} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
+
+const styles = stylex.create({
+  button: {borderRadius: '9999px'},
+})
 
 export function CalendarPopover({content, asDialog}: {content: ReactNode; asDialog?: boolean}) {
   const buttonRef = useRef<HTMLButtonElement | null>(null)
@@ -25,16 +30,14 @@ export function CalendarPopover({content, asDialog}: {content: ReactNode; asDial
   const triggerButton = (
     <Tooltip content={t('overview.calendar.tooltip')}>
       <Button
-        name="calendar"
-        data-as="a"
+        className={stylex.props(styles.button).className}
         icon={FilterIcon}
         mode="bleed"
-        padding={2}
-        radius="full"
+        name="calendar"
         selected={isCalendarOpen}
         onClick={() => setIsCalendarOpen((prev) => !prev)}
         ref={buttonRef}
-        gap={2}
+        tooltipProps={null}
       />
     </Tooltip>
   )

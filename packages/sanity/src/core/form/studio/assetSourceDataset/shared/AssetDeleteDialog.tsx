@@ -1,7 +1,9 @@
+import {VStack} from '@astryxdesign/core/VStack'
+import {media, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Asset as AssetType} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
@@ -9,6 +11,26 @@ import {useLegacyReferringDocuments} from '../../../../hooks/useReferringDocumen
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {AssetUsageList} from './AssetUsageList'
 import {ConfirmMessage} from './ConfirmMessage'
+
+const styles = stylex.create({
+  loading: {
+    padding: primitives['--sanity-space-4'],
+  },
+  // The space around the content grows with the viewport
+  results: {
+    paddingBlock: {
+      default: primitives['--sanity-space-3'],
+      [media.media0]: primitives['--sanity-space-3'],
+      [media.media1]: primitives['--sanity-space-3'],
+      [media.media2]: primitives['--sanity-space-4'],
+    },
+    paddingInline: {
+      default: primitives['--sanity-space-2'],
+      [media.media0]: primitives['--sanity-space-3'],
+      [media.media1]: primitives['--sanity-space-4'],
+    },
+  },
+})
 
 export interface UsageDialogProps {
   assetType: 'file' | 'image'
@@ -64,16 +86,11 @@ export function AssetDeleteDialog({
       width={1}
     >
       {isLoading ? (
-        <Box padding={4}>
+        <div {...stylex.props(styles.loading)}>
           <LoadingBlock showText />
-        </Box>
+        </div>
       ) : (
-        <Flex
-          paddingX={hasResults ? [2, 3, 4] : 0}
-          paddingY={hasResults ? [3, 3, 3, 4] : 0}
-          gap={1}
-          flexDirection="column"
-        >
+        <VStack gap={1} xstyle={hasResults ? styles.results : undefined}>
           <ConfirmMessage asset={asset} assetType={assetType} hasResults={hasResults} />
 
           {hasResults && (
@@ -83,7 +100,7 @@ export function AssetDeleteDialog({
               assetType={assetType}
             />
           )}
-        </Flex>
+        </VStack>
       )}
     </Dialog>
   )

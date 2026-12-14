@@ -1,31 +1,92 @@
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps, type RefAttributes} from 'react'
 
-export const InlineBox = styled(Box)`
-  &:not([hidden]) {
-    display: inline;
-    align-items: center;
+import {mergeStyleXProps} from '../../../../../form/components/mergeStyleXProps'
 
-    &[data-changed] {
-      cursor: pointer;
-    }
-  }
+const styles = stylex.create({
+  inlineBox: {
+    alignItems: 'center',
+    display: 'inline',
+  },
+  inlineFlex: {
+    display: 'inline-flex',
+  },
+  changed: {
+    cursor: 'pointer',
+  },
+  previewContainer: {
+    alignItems: 'center',
+    display: 'inline-flex',
+  },
+  paddedStart: {
+    paddingLeft: primitives['--sanity-space-1'],
+  },
+  popoverContainer: {
+    maxHeight: '40vh',
+    minWidth: 160,
+    overflowY: 'auto',
+  },
+  popoverPadding: {
+    padding: primitives['--sanity-space-3'],
+  },
+})
+
+// The preview of an annotation or an inline object is dimmed beside its chevron: its title and
+// icons, which the studio's previews render in markup of their own
+const DIMMED_CSS = `
+[data-pt-diff-preview] [data-pt-diff-inline-box] svg,
+[data-pt-diff-preview] [data-pt-diff-inline-box] [data-testid="inline-preview-title"] {
+  opacity: 0.5;
+}
 `
 
-export const PreviewContainer = styled(Box)`
-  &:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
+/**
+ * The text and previews of a changed block. `data-changed` makes it clickable.
+ */
+export function InlineBox(
+  props: ComponentProps<'div'> & {'inlineFlex'?: boolean; 'data-changed'?: string},
+) {
+  const {className, inlineFlex, style, ...rest} = props
+  const merged = mergeStyleXProps(
+    stylex.props(
+      styles.inlineBox,
+      inlineFlex && styles.inlineFlex,
+      rest['data-changed'] !== undefined && styles.changed,
+    ),
+    {className, style},
+  )
 
-    ${InlineBox} [data-ui='Text'],
-    ${InlineBox} [data-ui="Icon"] {
-      opacity: 0.5;
-    }
-  }
-`
+  return <div data-pt-diff-inline-box="" {...rest} {...merged} />
+}
 
-export const PopoverContainer = styled(Box)`
-  min-width: 160px;
-  max-height: 40vh;
-  overflow-y: auto;
-`
+/** Holds the preview of an annotation or an inline object, and dims it. */
+export function PreviewContainer(
+  props: ComponentProps<'div'> & RefAttributes<HTMLDivElement> & {paddedStart?: boolean},
+) {
+  const {children, className, paddedStart, style, ...rest} = props
+  const merged = mergeStyleXProps(
+    stylex.props(styles.previewContainer, paddedStart && styles.paddedStart),
+    {className, style},
+  )
+
+  return (
+    <div data-pt-diff-preview="" {...rest} {...merged}>
+      <style href="sanity-portable-text-diff-preview" precedence="default">
+        {DIMMED_CSS}
+      </style>
+      {children}
+    </div>
+  )
+}
+
+/** The content of the popover of an annotation or an inline object. */
+export function PopoverContainer(props: ComponentProps<'div'> & RefAttributes<HTMLDivElement>) {
+  const {className, style, ...rest} = props
+  const merged = mergeStyleXProps(stylex.props(styles.popoverPadding, styles.popoverContainer), {
+    className,
+    style,
+  })
+
+  return <div {...rest} {...merged} />
+}

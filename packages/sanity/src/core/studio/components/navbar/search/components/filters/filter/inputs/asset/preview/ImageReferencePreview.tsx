@@ -1,8 +1,8 @@
 import {type ImageAsset, type ReferenceValue} from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
-import {styled} from 'styled-components'
 
+import {StudioCard} from '../../../../../../../../../../astryx'
 import {LoadingBlock} from '../../../../../../../../../../components/loadingBlock/LoadingBlock'
 import {observeImageAsset} from '../../../../../../../../../../form/studio/inputs/client-adapters/assets'
 import {WithReferencedAsset} from '../../../../../../../../../../form/utils/WithReferencedAsset'
@@ -12,20 +12,25 @@ interface ImageReferencePreviewProps {
   reference: ReferenceValue
 }
 
-const Container = styled(Card)`
-  position: relative;
-  padding-bottom: 100%;
-`
-
-const Image = styled.img`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: contain;
-`
+const styles = stylex.create({
+  container: {
+    // The checkered backdrop of a transparent image
+    backgroundImage:
+      'repeating-conic-gradient(var(--card-bg-color) 0% 25%, var(--card-muted-bg-color) 0% 50%)',
+    backgroundSize: '16px 16px',
+    paddingBottom: '100%',
+    position: 'relative',
+  },
+  image: {
+    display: 'block',
+    height: '100%',
+    left: 0,
+    objectFit: 'contain',
+    position: 'absolute',
+    top: 0,
+    width: '100%',
+  },
+})
 
 export function ImageReferencePreview({reference}: ImageReferencePreviewProps) {
   const documentPreviewStore = useDocumentPreviewStore()
@@ -46,9 +51,9 @@ function ImagePreview({asset}: {asset: ImageAsset}) {
   const handleLoad = useCallback(() => setLoaded(true), [])
 
   return (
-    <Container __unstable_checkered border>
+    <StudioCard border xstyle={styles.container}>
       {!loaded && <LoadingBlock fill showText />}
-      <Image onLoad={handleLoad} src={imageUrl} />
-    </Container>
+      <img alt="" onLoad={handleLoad} src={imageUrl} {...stylex.props(styles.image)} />
+    </StudioCard>
   )
 }

@@ -1,8 +1,66 @@
 import {RhombusFilledIcon} from '@sanity/icons/RhombusFilled'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type HTMLAttributes, type RefAttributes, type SVGProps} from 'react'
 
-import {inlineSize, rowSize, variantMark} from './VariantMark.css'
+import {mergeStyleXProps} from '../../form/components/mergeStyleXProps'
+
+const styles = stylex.create({
+  // The box the diamond is drawn in. It is flex-centred and trimmed vertically (`-0.375rem`
+  // either side, as the icon boxes next to text are), so it centres on its line or row without a
+  // wrapper and without growing it. The resting colour is the variant (suggest) purple: inside a
+  // selected or checked item it takes the item's own text colour instead (see `MARK_CSS`), and a
+  // box that holds it can set `--variant-mark-color`.
+  root: {
+    'display': 'inline-flex',
+    'alignItems': 'center',
+    'justifyContent': 'center',
+    'flexShrink': 0,
+    'boxSizing': 'content-box',
+    'height': '1.25rem',
+    'marginBlock': '-0.375rem',
+    'lineHeight': 0,
+    'verticalAlign': '-0.41em',
+    'color': 'var(--variant-mark-color, var(--sanity-color-badge-suggest-icon))',
+    '--card-icon-color': 'var(--variant-mark-color, var(--sanity-color-badge-suggest-icon))',
+  },
+  // Tip to tip
+  inline: {
+    width: '8px',
+  },
+  // Tip to tip: a hair larger than inline so a leading mark carries the weight of a row. The box is
+  // as wide as the 1em glyph box it replaces (the diamond is 9.2px of 21px), so a menu item's icon
+  // slot, which lays out its own icon, keeps the diamond's left inset. A mark in a leading column
+  // of its own trims that box to the glyph by passing `style={{marginInline: '-0.375rem'}}`.
+  row: {
+    width: '21px',
+  },
+  glyph: {
+    display: 'block',
+    width: '100%',
+    height: '100%',
+    overflow: 'visible',
+  },
+  glyphRow: {
+    width: '9.2px',
+    marginInline: 'auto',
+  },
+})
+
+// A mark inside a selected row (a list row, a menu item, a checked row) takes the row's own text
+// colour. A document list row's status slot (`data-status="variant"`) is different: next to the
+// draft ring and published dot, which keep a paler version of their own colour on a selected row,
+// the diamond does the same instead of turning to the row's text colour. A checked row is the item
+// that holds the checkbox as a direct child, or one marked `aria-checked`: a bare `:has(:checked)`
+// would also match every ancestor of the row. StyleX cannot match the ancestors of an element, so
+// these two rules are the stylesheet React hoists into the head once.
+const MARK_CSS = `
+:where([data-selected], [data-ui="MenuItem"][data-selected], [aria-checked="true"], :has(> input:checked), [data-variant-name]:has(input:checked)) [data-ui="VariantMark"] {
+  --variant-mark-color: var(--card-fg-color);
+}
+:where([data-selected]) :where([data-status="variant"]) [data-ui="VariantMark"] {
+  --variant-mark-color: var(--sanity-color-badge-suggest-dot);
+}
+`
 
 /**
  * `RhombusFilledIcon` draws into a 25-unit box with a margin around the glyph. This viewBox crops
@@ -57,27 +115,36 @@ export interface VariantMarkProps
  * @internal
  */
 export function VariantMark(props: VariantMarkProps) {
-  const {className, fill = 'filled', ref, size = 'inline', ...rest} = props
+  const {className, fill = 'filled', ref, size = 'inline', style, ...rest} = props
   const named = rest['aria-label'] !== undefined || rest['aria-labelledby'] !== undefined
   // The glyph opts out of the `[data-sanity-icon]` rules of buttons and menu items, which would
   // repaint it; the mark owns its colour.
   const glyph = {'data-sanity-icon': undefined, 'focusable': false} as const
+  const glyphProps = stylex.props(styles.glyph, size === 'row' && styles.glyphRow)
 
   return (
-    <span
-      aria-hidden={named ? undefined : true}
-      {...rest}
-      className={clsx(variantMark, size === 'row' ? rowSize : inlineSize, className)}
-      data-fill={fill}
-      data-size={size}
-      data-ui="VariantMark"
-      ref={ref}
-    >
-      {fill === 'outline' ? (
-        <OutlineGlyph focusable={false} />
-      ) : (
-        <RhombusFilledIcon {...glyph} viewBox={FILLED_VIEW_BOX} />
-      )}
-    </span>
+    <>
+      <style href="variant-mark" precedence="default">
+        {MARK_CSS}
+      </style>
+      <span
+        aria-hidden={named ? undefined : true}
+        {...rest}
+        {...mergeStyleXProps(
+          stylex.props(styles.root, size === 'row' ? styles.row : styles.inline),
+          {className, style},
+        )}
+        data-fill={fill}
+        data-size={size}
+        data-ui="VariantMark"
+        ref={ref}
+      >
+        {fill === 'outline' ? (
+          <OutlineGlyph focusable={false} {...glyphProps} />
+        ) : (
+          <RhombusFilledIcon {...glyph} {...glyphProps} viewBox={FILLED_VIEW_BOX} />
+        )}
+      </span>
+    </>
   )
 }

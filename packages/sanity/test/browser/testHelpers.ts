@@ -1,5 +1,5 @@
 import {expect, vi} from 'vitest'
-import {page, server, userEvent} from 'vitest/browser'
+import {type Locator, page, server, userEvent} from 'vitest/browser'
 
 import {TOOLTIP_DELAY_PROPS} from '../../src/ui-components/tooltip/constants'
 import {isValidationPending} from './validationPending'
@@ -32,8 +32,50 @@ const PTE_SELECTION_SYNC_MARGIN_MS = 50
 export const isShown = (el: Element): el is HTMLElement =>
   el instanceof HTMLElement && el.checkVisibility({visibilityProperty: true})
 
-const visibleTooltips = (): HTMLElement[] =>
-  Array.from(window.document.querySelectorAll('[data-ui="Tooltip"]')).filter(isShown)
+/**
+ * Astryx marks the surface of a tooltip `role="tooltip"` and keeps it mounted, hidden, while it is
+ * closed. Its trigger's own hidden description (`data-astryx-tooltip-description`) is not a surface.
+ */
+const TOOLTIP_SELECTOR = '[role="tooltip"]'
+
+/**
+ * Resolves once `locator` matches nothing shown. `expect.element(...).not.toBeVisible()` rejects an
+ * element that is gone, and a closed Astryx overlay unmounts after its exit animation, while a
+ * closed `@sanity/ui` one stays mounted, hidden.
+ */
+export async function expectNotShown(locator: Locator): Promise<void> {
+  await expect
+    .poll(() => {
+      const element = locator.query()
+      return element === null || !isShown(element)
+    })
+    .toBe(true)
+}
+
+/**
+ * Resolves once an element with `text` is shown. A tooltip keeps a hidden copy of its text as its
+ * trigger's description, and a closed popover keeps its content mounted, so the first match of a
+ * text is not always the one on screen and a strict locator can match several.
+ */
+export function expectTextShown(text: string): Promise<void> {
+  return expect.poll(() => page.getByText(text).elements().some(isShown)).toBe(true)
+}
+
+/** The tooltips that are open now. */
+export const visibleTooltips = (): HTMLElement[] =>
+  Array.from(window.document.querySelectorAll(TOOLTIP_SELECTOR)).filter(isShown)
+
+/**
+ * An Astryx tooltip opens when its trigger takes keyboard focus and stays open while the trigger
+ * keeps it, so focus returned to a trigger after Escape, or placed on one by a focus lock, shows
+ * its tooltip with no pointer anywhere near it. Parking the pointer cannot close that, only moving
+ * the focus away can. Called once the pointer is parked, when a tooltip that is still open can only
+ * be held by focus.
+ */
+function releaseFocusHeldTooltips(): void {
+  const active = window.document.activeElement
+  if (active instanceof HTMLElement && active !== window.document.body) active.blur()
+}
 
 /** React hover state of field headers: `data-actions-visible` flips after the pointer leaves. */
 const fieldActionsSig = (): string =>
@@ -105,7 +147,7 @@ const FLOATING_UI_SNAP_SELECTOR = [
   '[data-testid="inline-object-toolbar-popover"]',
   '[data-testid="comments-mentions-menu"]',
   '[data-ui="Popover"]',
-  '[data-ui="Tooltip"]',
+  TOOLTIP_SELECTOR,
   '[role="menu"]',
   '[role="listbox"]',
 ].join(', ')
@@ -256,7 +298,7 @@ export async function withSilentIntersectionObserver<T>(fn: () => Promise<T>): P
  * Settle a test whose archived end state is an *open* tooltip — the one case
  * `settleChromaticEndState` rejects by design (it asserts no tooltip is
  * visible). Keeps the real pointer where the test left it (on the trigger),
- * waits for the Floating UI geometry of every visible `@sanity/ui` tooltip to
+ * waits for the geometry of every visible tooltip to
  * stop changing, snaps it to whole pixels and re-reads it as stable. A
  * tooltip that closes meanwhile never reads as stable, so the test times out
  * here instead of archiving a closed state.
@@ -265,7 +307,7 @@ export async function settleOpenTooltip(): Promise<void> {
   if (typeof document.fonts?.ready !== 'undefined') {
     await document.fonts.ready
   }
-  const tooltipSig = present(boxSig('[data-ui="Tooltip"]'))
+  const tooltipSig = present(boxSig(TOOLTIP_SELECTOR))
   await expectStable(tooltipSig)
   snapFloatingUiToIntegerPixels()
   await expectStable(tooltipSig)
@@ -290,9 +332,23 @@ function getPointerPark(): HTMLElement {
   const park = window.document.createElement('div')
   park.setAttribute('data-testid', POINTER_PARK_TESTID)
   park.setAttribute('aria-hidden', 'true')
-  park.style.cssText = 'position:fixed;right:8px;bottom:8px;width:4px;height:4px;z-index:2147483647'
+  // A native modal `<dialog>` and an Astryx overlay render in the top layer, which no `z-index`
+  // outranks, so the park joins it: a manual popover is not light-dismissed and takes no focus.
+  park.setAttribute('popover', 'manual')
+  park.style.cssText =
+    'position:fixed;inset:auto;right:8px;bottom:8px;width:4px;height:4px;margin:0;padding:0;border:0;overflow:visible;background:transparent;z-index:2147483647'
   window.document.body.appendChild(park)
+  park.showPopover()
   return park
+}
+
+/**
+ * The top layer stacks its members in the order they joined it, so a modal dialog opened after the
+ * park covers it. Leave and join again to be the topmost member.
+ */
+function raisePointerPark(park: HTMLElement): void {
+  park.hidePopover()
+  park.showPopover()
 }
 
 /**
@@ -307,18 +363,37 @@ function getPointerPark(): HTMLElement {
  */
 export async function parkPointer(): Promise<HTMLElement> {
   const park = getPointerPark()
-  await userEvent.hover(park)
+  raisePointerPark(park)
+  // A modal dialog makes everything outside it inert, the park included, and the pointer then
+  // lands on the dialog's backdrop whatever the park's stacking: skip the check that the park
+  // receives the pointer, which could never pass.
+  await userEvent.hover(park, {force: elementAtPark(park) !== park})
   return park
+}
+
+/** The element a pointer on the park's centre would hit: the park itself, unless something modal covers it. */
+function elementAtPark(park: HTMLElement): Element | null {
+  const rect = park.getBoundingClientRect()
+  return window.document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
 }
 
 export function removePointerPark(): void {
   window.document.querySelector(`[data-testid="${POINTER_PARK_TESTID}"]`)?.remove()
 }
 
-/** Elements matching `:hover` other than the root, body and the pointer park. */
+/**
+ * Elements matching `:hover` other than the root, body and the pointer park. When a modal dialog
+ * covers the park the pointer is on the dialog, so the dialog and what contains it stay out.
+ */
 function hoveredOutside(park: HTMLElement): Element[] {
+  const covering = elementAtPark(park)
+  const coveredBy = covering && covering !== park ? covering : null
   return Array.from(window.document.querySelectorAll(':hover')).filter(
-    (el) => el !== window.document.documentElement && el !== window.document.body && el !== park,
+    (el) =>
+      el !== window.document.documentElement &&
+      el !== window.document.body &&
+      el !== park &&
+      !el.contains(coveredBy),
   )
 }
 
@@ -515,7 +590,8 @@ export function testHelpers() {
     getFocusedPortableTextInput: async (testId: string) => {
       const $pteField = page.getByTestId(testId)
       await expect.element($pteField).toBeVisible()
-      const $pteTextbox = $pteField.getByRole('textbox')
+      // The editor is the field's first textbox: dialogs and popovers of nested inputs render in place, after it
+      const $pteTextbox = $pteField.getByRole('textbox').first()
       await expect.element($pteTextbox).toBeVisible()
       await activatePTInputOverlay(testId)
       await $pteTextbox.element().focus()
@@ -529,7 +605,8 @@ export function testHelpers() {
     getFocusedPortableTextEditor: async (testId: string) => {
       const $pteField = page.getByTestId(testId)
       await expect.element($pteField).toBeVisible()
-      const $pteTextbox = $pteField.getByRole('textbox')
+      // The editor is the field's first textbox: dialogs and popovers of nested inputs render in place, after it
+      const $pteTextbox = $pteField.getByRole('textbox').first()
       await expect.element($pteTextbox).toBeVisible()
       await activatePTInputOverlay(testId)
       await $pteTextbox.element().focus()
@@ -923,7 +1000,7 @@ export function testHelpers() {
       // Floating UI, but their height follows the lazily rendered form inside,
       // and tests settle with them open, so they must stay open and stop
       // resizing before the archive.
-      const dialogSig = boxSig('[data-ui="DialogCard"]')
+      const dialogSig = boxSig('[data-ui="DialogCard"], dialog[open]')
       // CollapseMenu measures toolbar width asynchronously; button set /
       // x-offsets must stop moving or identical-code captures disagree on
       // overflow "..." vs inline Strong/Italic/etc.
@@ -1000,6 +1077,7 @@ export function testHelpers() {
       await expect
         .poll(() => {
           if (visibleTooltips().length > 0) {
+            releaseFocusHeldTooltips()
             tooltipFreeSince = performance.now()
             return false
           }

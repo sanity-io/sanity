@@ -1,9 +1,15 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {of} from 'rxjs'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {createOAuthLoginComponent} from '../createOAuthLoginComponent'
+
+const styles = stylex.create({
+  card: {maxWidth: 360},
+})
 
 // The authorization server never answers here, so a click leaves the button in its redirecting
 // state instead of navigating away.
@@ -35,9 +41,9 @@ const GenericCallbackLogin = createOAuthLoginComponent({
 export function OAuthLoginComponentStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
+      <StudioCard padding={4} xstyle={styles.card}>
         <OAuthLoginComponent projectId="test-project" redirectPath="/" />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
@@ -50,28 +56,28 @@ export function OAuthLoginComponentStory() {
 export function OAuthLoginErrorsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
+      <StudioCard padding={4} xstyle={styles.card}>
         <VStack gap={5}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" type="label" hasCapsize>
               invalid target
             </Text>
             <InvalidTargetLogin projectId="test-project" redirectPath="/" />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" type="label" hasCapsize>
               authorization refused
             </Text>
             <AuthorizationRefusedLogin projectId="test-project" redirectPath="/" />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" type="label" hasCapsize>
               generic callback error
             </Text>
             <GenericCallbackLogin projectId="test-project" redirectPath="/" />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

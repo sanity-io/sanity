@@ -1,11 +1,12 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {type DocumentSystem} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {PerspectiveContext} from 'sanity/_singletons'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../astryx'
 import {DefaultPreview} from '../../../components/previews/general/DefaultPreview'
 import {type PerspectiveContextValue} from '../../../perspective/types'
 import {
@@ -219,7 +220,7 @@ function DocumentList({
   return (
     <PerspectiveContext.Provider value={perspective}>
       <VStack gap={1}>
-        <Text muted size={1} weight="medium" as="div" trim={true}>
+        <Text as="div" type="label" color="secondary" hasCapsize>
           {heading}
         </Text>
         {documents.map((document) => (
@@ -247,8 +248,8 @@ function DocumentList({
 export function DocumentVersionsStatusIndicatorStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 420}}>
+        <VStack gap={8}>
           <DocumentList documents={DRAFT_DOCUMENTS} heading="Drafts" perspective={DRAFTS} />
           <DocumentList
             documents={DRAFT_VARIANT_DOCUMENTS}
@@ -286,7 +287,7 @@ export function DocumentVersionsStatusIndicatorStory() {
             perspective={UNDECIDED_VARIANT}
           />
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

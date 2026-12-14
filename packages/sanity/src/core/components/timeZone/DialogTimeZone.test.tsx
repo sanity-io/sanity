@@ -1,4 +1,4 @@
-import {render, screen, waitFor, within} from '@testing-library/react'
+import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -74,7 +74,10 @@ describe('DialogTimeZone', () => {
     })
 
     expect(screen.getByText('Select time zone')).toBeInTheDocument()
-    expect(screen.getByDisplayValue('Eastern Time (America/New_York)')).toBeInTheDocument()
+    // The selected time zone shows as the value of the field, and the field itself is for searching
+    expect(
+      screen.getByRole('button', {name: /Eastern Time \(America\/New_York\)/}),
+    ).toBeInTheDocument()
   })
 
   it('shows all options when dropdown button is clicked', async () => {
@@ -85,8 +88,11 @@ describe('DialogTimeZone', () => {
       wrapper,
     })
 
+    // A selected time zone is the value of the field: clear it to see the options
+    await user.click(screen.getByRole('button', {name: /clear/i}))
+
     // Click the dropdown button
-    const dropdownButton = screen.getByRole('button', {name: /open/i})
+    const dropdownButton = screen.getByRole('button', {name: 'Open'})
     await user.click(dropdownButton)
 
     // Wait for the combobox to be expanded
@@ -104,9 +110,11 @@ describe('DialogTimeZone', () => {
       wrapper,
     })
 
-    // Clear and type to search for London
+    // A selected time zone is the value of the field: clear it to search
+    await user.click(screen.getByRole('button', {name: /clear/i}))
+
+    // Type to search for London
     const combobox = screen.getByRole('combobox')
-    await user.clear(combobox)
     await user.type(combobox, 'London')
 
     // Verify the input contains London
@@ -121,18 +129,17 @@ describe('DialogTimeZone', () => {
       wrapper,
     })
 
-    // Find the autocomplete input container
-    const autocomplete = screen.getByRole('combobox')
-    const clearButton = within(autocomplete.parentElement!).getByRole('button', {name: /clear/i})
+    await user.click(screen.getByRole('button', {name: /clear/i}))
 
-    await user.click(clearButton)
-
-    // Input should be empty
+    // The selection is gone
+    expect(
+      screen.queryByRole('button', {name: /Eastern Time \(America\/New_York\)/}),
+    ).not.toBeInTheDocument()
     expect(screen.getByRole('combobox')).toHaveValue('')
 
     // Update button should be disabled
     const updateButton = screen.getByRole('button', {name: 'Update time zone'})
-    expect(updateButton).toBeDisabled()
+    expect(updateButton).toHaveAttribute('aria-disabled', 'true')
   })
 
   it('update button is disabled when timezone unchanged', async () => {
@@ -144,6 +151,6 @@ describe('DialogTimeZone', () => {
 
     // Update button should be disabled when no change has been made
     const updateButton = screen.getByRole('button', {name: 'Update time zone'})
-    expect(updateButton).toBeDisabled()
+    expect(updateButton).toHaveAttribute('aria-disabled', 'true')
   })
 })

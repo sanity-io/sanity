@@ -1,22 +1,21 @@
-import {TextInput} from '@sanity/ui'
-import {type ChangeEvent, useCallback, useState} from 'react'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {useCallback, useState} from 'react'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
 
 export function SearchFilterNumberInput({value, onChange}: OperatorInputComponentProps<number>) {
-  const [uncontrolledValue, setUncontrolledValue] = useState(value ?? '')
-
+  const [uncontrolledValue, setUncontrolledValue] = useState(String(value ?? ''))
   const {
     state: {fullscreen},
   } = useSearchState()
   const {t} = useTranslation()
 
   const handleChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      setUncontrolledValue(event.currentTarget.value)
-      const numValue = parseFloat(event.currentTarget.value)
+    (nextValue: string) => {
+      setUncontrolledValue(nextValue)
+      const numValue = parseFloat(nextValue)
       onChange(Number.isFinite(numValue) ? numValue : null)
     },
     [onChange],
@@ -24,12 +23,12 @@ export function SearchFilterNumberInput({value, onChange}: OperatorInputComponen
 
   return (
     <TextInput
-      fontSize={fullscreen ? 2 : 1}
+      inputMode="decimal"
+      isLabelHidden
+      label={t('search.filter-number-value-placeholder')}
       onChange={handleChange}
       placeholder={t('search.filter-number-value-placeholder')}
-      radius={2}
-      step="any"
-      type="number"
+      size={fullscreen ? 'lg' : 'md'}
       value={uncontrolledValue}
     />
   )

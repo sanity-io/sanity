@@ -1,5 +1,3 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {type Mock, beforeEach, describe, expect, it, vi} from 'vitest'
@@ -8,10 +6,8 @@ import {useWorkspace} from '../../../../studio/workspace'
 import {type TaskDocument} from '../../../types'
 import {TasksCommentsActivity} from './TasksCommentsActivity'
 
-const theme = buildTheme()
-
 function renderWithTheme(ui: ReactNode) {
-  return render(<ThemeProvider theme={theme}>{ui}</ThemeProvider>)
+  return render(ui)
 }
 
 let capturedCommentsProviderProps: Record<string, unknown> | undefined

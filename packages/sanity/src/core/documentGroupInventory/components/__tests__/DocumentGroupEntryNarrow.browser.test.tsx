@@ -183,7 +183,7 @@ describe('DocumentGroupEntry in a narrow panel', () => {
     }
 
     // The long name ends in an ellipsis rather than overflowing
-    const longTitle = getPart(getRow(LONG_NAME_ROW), 'version-title').parentElement!
+    const longTitle = getPart(getRow(LONG_NAME_ROW), 'version-title')
     expect(longTitle.scrollWidth).toBeGreaterThan(longTitle.clientWidth)
     expect(getComputedStyle(longTitle).textOverflow).toBe('ellipsis')
   })

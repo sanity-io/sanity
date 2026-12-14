@@ -1,10 +1,9 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {type CurrentUser} from '@sanity/types'
-// oxlint-disable-next-line no-restricted-imports
-import {Button as UIButton} from '@sanity/ui'
 import {memo, useCallback, useMemo, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
-import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Button} from '../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {COMMENT_REACTION_EMOJIS, COMMENT_REACTION_OPTIONS} from '../../constants'
 import {
@@ -16,8 +15,8 @@ import {
 import {ReactionIcon} from '../icons/ReactionIcon'
 import {CommentReactionsMenuButton} from './CommentReactionsMenuButton'
 import {CommentReactionsUsersTooltip} from './CommentReactionsUsersTooltip'
-import {EmojiText} from './EmojiText.styled'
-import {TransparentCard} from './TransparentCard.styled'
+import {EmojiText} from './EmojiText'
+import {TransparentCard} from './TransparentCard'
 
 /**
  * A function that groups reactions by name. For example:
@@ -60,13 +59,13 @@ function groupReactionsByName(reactions: CommentReactionItem[]) {
 
 const renderMenuButton = ({open, tooltipContent}: {open: boolean; tooltipContent: string}) => {
   return (
-    <UIButton fontSize={1} mode="ghost" padding={0} radius="full" selected={open}>
-      <Flex paddingX={3} paddingY={2}>
-        <Tooltip animate content={tooltipContent} disabled={open}>
-          <Icon size={1} icon={ReactionIcon} style={{margin: '-0.375rem'}} />
-        </Tooltip>
-      </Flex>
-    </UIButton>
+    <Button
+      icon={ReactionIcon}
+      mode="ghost"
+      radius="full"
+      selected={open}
+      tooltipProps={{content: tooltipContent, disabled: open}}
+    />
   )
 }
 
@@ -142,7 +141,7 @@ export const CommentReactionsBar = memo(function CommentReactionsBar(
   }
 
   return (
-    <Flex alignItems="center" gap={1} flexWrap="wrap">
+    <HStack align="center" gap={1} wrap="wrap">
       <TooltipDelayGroupProvider>
         {sortedReactions.map(([name, reactionsList]) => {
           const hasReacted = currentUserReactionNames.includes(name)
@@ -157,25 +156,29 @@ export const CommentReactionsBar = memo(function CommentReactionsBar(
               userIds={userIds}
             >
               <TransparentCard tone="default">
-                <UIButton
+                <Button
                   disabled={readOnly || mode === 'upsell'}
                   mode="ghost"
                   onClick={() => handleSelect(name)}
-                  padding={2}
                   radius="full"
                   selected={hasReacted}
                   tone={hasReacted ? 'primary' : 'default'}
+                  tooltipProps={null}
                 >
-                  <Flex alignItems="center" gap={1}>
-                    <EmojiText size={1} forwardedAs="div" trim={true}>
-                      {emoji}
-                    </EmojiText>
+                  <HStack align="center" gap={1}>
+                    <EmojiText type="supporting">{emoji}</EmojiText>
 
-                    <Text size={0} weight={hasReacted ? 'semibold' : 'medium'} as="div" trim={true}>
+                    <Text
+                      as="div"
+                      color="inherit"
+                      hasCapsize
+                      size="xsm"
+                      weight={hasReacted ? 'semibold' : 'medium'}
+                    >
                       {reactionsList?.length}
                     </Text>
-                  </Flex>
-                </UIButton>
+                  </HStack>
+                </Button>
               </TransparentCard>
             </CommentReactionsUsersTooltip>
           )
@@ -191,6 +194,6 @@ export const CommentReactionsBar = memo(function CommentReactionsBar(
           />
         </TransparentCard>
       </TooltipDelayGroupProvider>
-    </Flex>
+    </HStack>
   )
 })

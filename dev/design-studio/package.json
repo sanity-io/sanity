@@ -41,6 +41,7 @@
   },
   "devDependencies": {
     "@repo/pandacss": "workspace:*",
+    "@repo/stylex": "workspace:*",
     "@types/react": "catalog:",
     "oxc-transform-react": "catalog:",
     "rimraf": "catalog:"

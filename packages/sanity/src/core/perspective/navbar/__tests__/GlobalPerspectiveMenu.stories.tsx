@@ -1,6 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {ReleasesMenu} from '../releases/ReleasesMenu'
@@ -10,7 +10,7 @@ import {ReleasesMenu} from '../releases/ReleasesMenu'
  * studio uses. Once opened, the menu keeps
  * its sticky system perspectives (Published, Drafts) at the top and the
  * releases-tool actions at the bottom. Chromatic sentinel for the menu's
- * zero-gap override on the `@sanity/ui` Menu stack, which is what keeps the
+ * zero-gap menu column, which is what keeps the
  * sticky cards flush against the scrollable release sections.
  *
  * Rendered inside `TestWrapper`: the releases store settles to an empty,
@@ -23,9 +23,9 @@ const meta = {
   decorators: [
     (Story) => (
       <TestWrapper schemaTypes={[]}>
-        <Flex alignItems="flex-start" justifyContent="flex-end" style={{minHeight: 360}}>
+        <HStack align="start" justify="end" style={{minHeight: 360}}>
           <Story />
-        </Flex>
+        </HStack>
       </TestWrapper>
     ),
   ],

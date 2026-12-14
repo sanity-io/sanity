@@ -1,8 +1,8 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type ObjectSchemaType, type Path} from '@sanity/types'
 import {Fragment, type HTMLAttributes, startTransition, useCallback, useMemo, useState} from 'react'
 import {DiffContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
 
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {
@@ -20,7 +20,7 @@ import {ChangeBreadcrumb} from './ChangeBreadcrumb'
 import {DiffErrorBoundary} from './DiffErrorBoundary'
 import {DiffInspectWrapper} from './DiffInspectWrapper'
 import {FallbackDiff} from './FallbackDiff'
-import {DiffBorder, FieldChangeContainer} from './FieldChange.styled'
+import {changeRailStyles} from './GroupChange.styled'
 import {RevertChangesButton} from './RevertChangesButton'
 import {RevertChangesConfirmDialog} from './RevertChangesConfirmDialog'
 import {ValueError} from './ValueError'
@@ -144,7 +144,7 @@ export function FieldChange(
 
   return (
     <>
-      <VStack gap={1} as={FieldChangeContainer} {...restProps}>
+      <VStack gap={1} {...restProps}>
         {change.showHeader && <ChangeBreadcrumb change={change} titlePath={change.titlePath} />}
         <ParentWrapper
           path={fieldPath}
@@ -154,7 +154,11 @@ export function FieldChange(
           <FieldWrapper path={fieldPath} hasRevertHover={revertHovered}>
             <DiffInspectWrapper
               change={change}
-              as={DiffBorder}
+              xstyle={[
+                changeRailStyles.field,
+                change.error && changeRailStyles.activeOnHover,
+                revertHovered && changeRailStyles.active,
+              ]}
               data-revert-field-hover={revertHovered ? '' : undefined}
               data-error={change.error ? '' : undefined}
               data-revert-all-hover

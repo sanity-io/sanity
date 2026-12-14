@@ -1,19 +1,28 @@
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, DialogProvider, TextInput} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useId, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {catchError, map, type Observable, of, startWith} from 'rxjs'
 import {type Role, useClient, useProjectId} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, VStack} from 'ui5'
 
-import {useZIndex} from '../../../core/components/zOffsets/useZIndex'
+import {StudioCard, useStudioToast} from '../../../core/astryx'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {structureLocaleNamespace} from '../../i18n'
 import {AskToEditRequestSent} from './__telemetry__/RequestPermissionDialog.telemetry'
-import {dialogBody} from './RequestPermissionDialog.css'
 import {type AccessRequest} from './useRoleRequestsStatus'
+
+const styles = stylex.create({
+  dialogBody: {
+    boxSizing: 'border-box',
+  },
+  warning: {
+    color: 'var(--card-fg-color)',
+  },
+})
 
 const MAX_NOTE_LENGTH = 150
 // Requested until the project's roles say an editor role exists.
@@ -41,8 +50,7 @@ export function RequestPermissionDialog({
   const dialogId = `request-permissions-${useId()}`
   const projectId = useProjectId()
   const client = useClient({apiVersion: '2024-09-26'})
-  const toast = useToast()
-  const zOffset = useZIndex()
+  const toast = useStudioToast()
 
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -115,71 +123,68 @@ export function RequestPermissionDialog({
   }
 
   return (
-    <DialogProvider position={'fixed'} zOffset={zOffset.fullscreen}>
-      <Dialog
-        width={1}
-        id={dialogId}
-        header={t('request-permission-dialog.header.text')}
-        footer={{
-          cancelButton: {
-            onClick: onClose,
-            text: t('confirm-dialog.cancel-button.fallback-text'),
-          },
-          confirmButton: {
-            onClick: onSubmit,
-            loading: isSubmitting,
-            disabled: hasTooManyRequests || hasBeenDenied,
-            text: t('request-permission-dialog.confirm-button.text'),
-            tone: 'primary',
-            type: 'submit',
-          },
-        }}
-        onClose={onClose}
-        onClickOutside={onClose}
-      >
-        <Box className={dialogBody}>
-          <VStack gap={4}>
-            <Text as="div" trim={true}>
-              {t('request-permission-dialog.description.text')}
-            </Text>
-            {hasTooManyRequests || hasBeenDenied ? (
-              <Card tone={'caution'} padding={3} radius={2} shadow={1}>
-                <Text size={1} as="div" trim={true} tone="caution">
-                  {hasTooManyRequests && (
-                    <>{msgError ?? t('request-permission-dialog.warning.limit-reached.text')}</>
-                  )}
-                  {hasBeenDenied && (
-                    <>{msgError ?? t('request-permission-dialog.warning.denied.text')}</>
-                  )}
-                </Text>
-              </Card>
-            ) : (
-              <Flex gap={3} paddingBottom={0} flexDirection="column">
-                <TextInput
-                  placeholder={t('request-permission-dialog.note-input.placeholder.text')}
-                  disabled={isSubmitting}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') onSubmit()
-                  }}
-                  maxLength={MAX_NOTE_LENGTH}
-                  value={note}
-                  onChange={(e) => {
-                    setNote(e.currentTarget.value)
-                  }}
-                />
+    <Dialog
+      width={1}
+      id={dialogId}
+      header={t('request-permission-dialog.header.text')}
+      footer={{
+        cancelButton: {
+          onClick: onClose,
+          text: t('confirm-dialog.cancel-button.fallback-text'),
+        },
+        confirmButton: {
+          onClick: onSubmit,
+          loading: isSubmitting,
+          disabled: hasTooManyRequests || hasBeenDenied,
+          text: t('request-permission-dialog.confirm-button.text'),
+          tone: 'primary',
+          type: 'submit',
+        },
+      }}
+      onClose={onClose}
+      onClickOutside={onClose}
+    >
+      <div {...stylex.props(styles.dialogBody)}>
+        <VStack gap={5}>
+          <Text as="div" hasCapsize type="body">
+            {t('request-permission-dialog.description.text')}
+          </Text>
+          {hasTooManyRequests || hasBeenDenied ? (
+            <StudioCard tone={'caution'} padding={3} radius={2} shadow={1}>
+              <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={styles.warning}>
+                {hasTooManyRequests && (
+                  <>{msgError ?? t('request-permission-dialog.warning.limit-reached.text')}</>
+                )}
+                {hasBeenDenied && (
+                  <>{msgError ?? t('request-permission-dialog.warning.denied.text')}</>
+                )}
+              </Text>
+            </StudioCard>
+          ) : (
+            <VStack gap={3}>
+              <TextInput
+                isDisabled={isSubmitting}
+                isLabelHidden
+                label={t('request-permission-dialog.note-input.placeholder.text')}
+                onChange={(value) => {
+                  setNote(value.slice(0, MAX_NOTE_LENGTH))
+                }}
+                onEnter={onSubmit}
+                placeholder={t('request-permission-dialog.note-input.placeholder.text')}
+                value={note}
+              />
 
-                <Text
-                  align="right"
-                  muted
-                  size={1}
-                  as="div"
-                  trim={true}
-                >{`${note.length}/${MAX_NOTE_LENGTH}`}</Text>
-              </Flex>
-            )}
-          </VStack>
-        </Box>
-      </Dialog>
-    </DialogProvider>
+              <Text
+                as="div"
+                color="secondary"
+                hasCapsize
+                justify="end"
+                type="supporting"
+              >{`${note.length}/${MAX_NOTE_LENGTH}`}</Text>
+            </VStack>
+          )}
+        </VStack>
+      </div>
+    </Dialog>
   )
 }

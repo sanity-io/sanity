@@ -1,9 +1,11 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {getVersionNameFromId, type VersionId} from '@sanity/id-utils'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useRef, useState} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {useStudioToast} from '../../../astryx'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {useDocumentOperationEvent} from '../../../hooks/useDocumentOperationEvent'
@@ -25,6 +27,11 @@ import {
   isVersionId,
 } from '../../../util/draftUtils'
 import {releasesLocaleNamespace} from '../../i18n'
+
+const layout = stylex.create({
+  marginBottom8: {marginBottom: 8},
+  paddingInline8: {paddingInline: 8},
+})
 
 /**
  * @internal
@@ -72,7 +79,7 @@ export function DiscardVersionDialog(props: {
     discardScopeId ?? getPairTarget(targetDocumentState),
   )
   const schema = useSchema()
-  const toast = useToast()
+  const toast = useStudioToast()
   const [isDiscarding, setIsDiscarding] = useState(false)
   const discardType = isDraftId(versionId) ? 'draft' : 'release'
   const rawReleaseName =
@@ -147,7 +154,7 @@ export function DiscardVersionDialog(props: {
         },
       }}
     >
-      <Flex gap={3} paddingX={3} marginBottom={2} flexDirection="column">
+      <VStack gap={3} paddingInline={3} xstyle={layout.marginBottom8}>
         {schemaType ? (
           <Preview
             value={{_id: isGoingToUnpublish ? publishedId : versionId}}
@@ -165,16 +172,16 @@ export function DiscardVersionDialog(props: {
         ) : (
           <LoadingBlock />
         )}
-        <Box paddingX={2} style={{maxWidth: '400px'}}>
-          <Text size={1} muted as="div" trim={true}>
+        <div style={{maxWidth: '400px'}} {...stylex.props(layout.paddingInline8)}>
+          <Text as="div" hasCapsize type="supporting" color="secondary">
             <Translate
               t={t}
               i18nKey={`discard-version-dialog.description-${discardType}`}
               values={{releaseTitle: releaseName}}
             />
           </Text>
-        </Box>
-      </Flex>
+        </div>
+      </VStack>
     </Dialog>
   )
 }

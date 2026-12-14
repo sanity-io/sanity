@@ -1,6 +1,6 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {addDays} from 'date-fns/addDays'
 import {useCallback, useState} from 'react'
-import {Flex, VStack} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
@@ -83,30 +83,28 @@ export function CommonDateRangeInput({
   return (
     <div>
       <VStack gap={3}>
-        <Flex flexDirection="column" gap={3}>
+        <VStack gap={3}>
           {/* Start date */}
           <ParsedDateTextInput
-            aria-label={t('search.filter-date-range-start-date-aria-label')}
-            fontSize={fullscreen ? 2 : 1}
+            label={t('search.filter-date-range-start-date-aria-label')}
+            size={fullscreen ? 'lg' : 'md'}
             isDateTime={isDateTime}
             isDateTimeFormat={isDateTime && value?.includeTime}
             onChange={handleTextStartDateChange}
             placeholderDate={placeholderStartDate}
-            radius={2}
             value={value?.from}
           />
           {/* End date */}
           <ParsedDateTextInput
-            aria-label={t('search.filter-date-range-end-date-aria-label')}
-            fontSize={fullscreen ? 2 : 1}
+            label={t('search.filter-date-range-end-date-aria-label')}
+            size={fullscreen ? 'lg' : 'md'}
             isDateTime={isDateTime}
             isDateTimeFormat={isDateTime && value?.includeTime}
             onChange={handleTextEndDateChange}
             placeholderDate={placeholderEndDate}
-            radius={2}
             value={value?.to}
           />
-        </Flex>
+        </VStack>
         <DatePicker
           date={value?.from ? new Date(value.from) : undefined}
           endDate={value?.to ? new Date(value.to) : undefined}

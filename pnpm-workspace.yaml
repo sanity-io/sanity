@@ -12,6 +12,9 @@ packages:
   - packages/sanity
 
 allowBuilds:
+  # Studio UI stack eval, arm 1: both postinstalls only print an `astryx init` nudge
+  '@astryxdesign/cli': false
+  '@astryxdesign/core': false
   # Panda CSS dependency; its postinstall is only a fallback downloader, the native binary arrives
   # through platform-specific optionalDependencies
   '@parcel/watcher': false
@@ -26,6 +29,12 @@ allowBuilds:
   unrs-resolver: false
 
 catalog:
+  # Studio UI stack eval, arm 1 (Astryx). Exact versions: beta and pre-1.0
+  '@astryxdesign/cli': 0.7.22
+  '@astryxdesign/core': 0.7.22
+  '@stylexjs/stylex': 0.19.2
+  '@stylexjs/unplugin': 0.19.2
+  unplugin: 2.3.11
   '@oddbird/popover-polyfill': ^0.7.3
   '@optique/core': ^1.4.0
   '@optique/run': ^1.4.0

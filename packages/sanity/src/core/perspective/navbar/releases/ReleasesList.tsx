@@ -1,9 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type JSX, type RefObject, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Spinner, Flex, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CreateReleaseMenuItem} from '../../../releases/components/CreateReleaseMenuItem'
 import {useActiveReleases} from '../../../releases/store/useActiveReleases'
@@ -24,19 +26,59 @@ import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const orderedReleaseTypes: ReleaseType[] = ['asap', 'scheduled', 'undecided']
 
-const StickyCard = styled(Card)`
-  position: sticky;
-  z-index: 2;
-  background: var(--card-bg-color);
-`
-
-const StickyTopCard = styled(StickyCard)`
-  top: 0;
-`
-
-const StickyBottomCard = styled(StickyCard)`
-  bottom: 0;
-`
+const styles = stylex.create({
+  // A pinned group stays in view while the releases scroll under it
+  sticky: {
+    backgroundColor: 'var(--card-bg-color)',
+    position: 'sticky',
+    zIndex: 2,
+  },
+  top: {
+    top: 0,
+  },
+  bottom: {
+    bottom: 0,
+  },
+  classicGroup: {
+    padding: 4,
+  },
+  variantsGroup: {
+    paddingBlock: 4,
+    paddingInline: 8,
+  },
+  borderBottom: {
+    borderBottomColor: 'var(--card-border-color)',
+    borderBottomStyle: 'solid',
+    borderBottomWidth: 1,
+  },
+  borderTop: {
+    borderTopColor: 'var(--card-border-color)',
+    borderTopStyle: 'solid',
+    borderTopWidth: 1,
+  },
+  bottomVariants: {
+    paddingBlockEnd: 8,
+    paddingBlockStart: 4,
+    paddingInline: 8,
+  },
+  bottomClassic: {
+    paddingBlockEnd: 4,
+    paddingBlockStart: 4,
+    paddingInline: 8,
+  },
+  root: {
+    borderRadius: 12,
+  },
+  // Without the pinned footer, the last group's 4px plus these 4px keep the rows 8px from the
+  // menu's bottom edge
+  rootPadded: {
+    paddingBottom: 4,
+  },
+  spinner: {
+    justifyContent: 'center',
+    padding: 20,
+  },
+})
 
 function matchesPerspectiveFilter(label: string, normalizedQuery: string): boolean {
   return label.toLowerCase().includes(normalizedQuery)
@@ -143,13 +185,9 @@ export function ReleasesList({
 
   if (loading) {
     return (
-      <Flex padding={4} justifyContent="center" data-testid="spinner">
-        <Spinner
-          style={{
-            color: 'var(--sui-foreground-low)',
-          }}
-        />
-      </Flex>
+      <HStack data-testid="spinner" xstyle={styles.spinner}>
+        <Spinner shade="subtle" />
+      </HStack>
     )
   }
 
@@ -190,14 +228,19 @@ export function ReleasesList({
   return (
     // Without the pinned footer, the last group's 4px plus these 4px keep the rows 8px from the
     // menu's bottom edge
-    <Card radius={3} paddingBottom={variantsEnabled && !showBottom ? 1 : 0}>
+    <StudioCard
+      radius={3}
+      xstyle={[styles.root, variantsEnabled && !showBottom && styles.rootPadded]}
+    >
       {showTop && (
-        <StickyTopCard
+        <StudioCard
           data-menu-pinned="top"
-          borderBottom={!variantsEnabled}
-          padding={variantsEnabled ? undefined : 1}
-          paddingX={variantsEnabled ? 2 : undefined}
-          paddingY={variantsEnabled ? 1 : undefined}
+          xstyle={[
+            styles.sticky,
+            styles.top,
+            variantsEnabled ? styles.variantsGroup : styles.classicGroup,
+            !variantsEnabled && styles.borderBottom,
+          ]}
         >
           <VStack gap={1}>
             {showPublished && (
@@ -218,19 +261,19 @@ export function ReleasesList({
             )}
           </VStack>
           {hasScrollingGroups && <MenuSectionDivider placement="end" />}
-        </StickyTopCard>
+        </StudioCard>
       )}
       {showAgentBundle && agentBundles[0] && (
-        <Card
-          borderBottom={!variantsEnabled}
-          padding={variantsEnabled ? undefined : 1}
-          paddingX={variantsEnabled ? 2 : undefined}
-          paddingY={variantsEnabled ? 1 : undefined}
+        <StudioCard
+          xstyle={[
+            variantsEnabled ? styles.variantsGroup : styles.classicGroup,
+            !variantsEnabled && styles.borderBottom,
+          ]}
         >
           <VStack gap={1}>
             <AgentBundleMenuItem bundle={agentBundles[0]} variantsEnabled={variantsEnabled} />
           </VStack>
-        </Card>
+        </StudioCard>
       )}
       {areReleasesEnabled && (
         <VStack ref={setScrollContainer} data-ui="scroll-wrapper">
@@ -255,12 +298,14 @@ export function ReleasesList({
       )}
       {!isFiltering && (
         // 8px below the last row: the menu's bottom inset
-        <StickyBottomCard
+        <StudioCard
           data-menu-pinned="bottom"
-          borderTop={!variantsEnabled}
-          paddingX={2}
-          paddingTop={1}
-          paddingBottom={variantsEnabled ? 2 : 1}
+          xstyle={[
+            styles.sticky,
+            styles.bottom,
+            variantsEnabled ? styles.bottomVariants : styles.bottomClassic,
+            !variantsEnabled && styles.borderTop,
+          ]}
         >
           {variantsEnabled && <MenuSectionDivider placement="start" />}
           <VStack gap={1}>
@@ -276,8 +321,8 @@ export function ReleasesList({
               </>
             )}
           </VStack>
-        </StickyBottomCard>
+        </StudioCard>
       )}
-    </Card>
+    </StudioCard>
   )
 }

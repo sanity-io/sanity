@@ -14,6 +14,8 @@ import {PortalBoundaryContext} from 'sanity/_singletons'
  */
 export function usePortalBoundary(): HTMLElement | null {
   const declared = use(PortalBoundaryContext)
+  // The gap kit's `PortalProvider` also provides this v4 context while the port is under way, so it
+  // reflects the innermost portal of either stack
   const {element: portalElement} = usePortal()
 
   if (!declared?.portalElement || declared.portalElement !== portalElement) {

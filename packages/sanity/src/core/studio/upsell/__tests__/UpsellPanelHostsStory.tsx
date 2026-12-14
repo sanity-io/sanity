@@ -1,5 +1,6 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card, Text} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ObservablePromise} from 'react-rx'
 import {
@@ -12,8 +13,8 @@ import {
   type SingleDocReleaseUpsellContextValue,
   TasksUpsellContext,
 } from 'sanity/_singletons'
-import {Flex, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {DocumentLimitsUpsellPanel} from '../../../limits/context/documents/DocumentLimitsUpsellPanel'
 import {type ReleasesUpsellContextValue} from '../../../releases/contexts/upsell/types'
 import {SchedulesUpsell} from '../../../releases/tool/overview/SchedulesUpsell'
@@ -151,20 +152,20 @@ const OVERVIEW_FRAME = {height: 520}
  */
 export function UpsellPanelHostsStory() {
   return (
-    <Card padding={4}>
-      <VStack gap={5}>
+    <StudioCard padding={4}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text color="secondary" type="supporting" weight="medium">
             tasks sidebar
           </Text>
           <TasksUpsellContext.Provider value={TASKS}>
-            <Flex flexDirection="column" padding={3} paddingTop={4} paddingX={4}>
+            <VStack paddingBlockStart={5} paddingBlockEnd={3} paddingInline={5}>
               <TasksUpsellPanel />
-            </Flex>
+            </VStack>
           </TasksUpsellContext.Provider>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text color="secondary" type="supporting" weight="medium">
             document limit reached
           </Text>
           <DocumentLimitUpsellContext.Provider value={DOCUMENT_LIMIT}>
@@ -174,28 +175,28 @@ export function UpsellPanelHostsStory() {
           </DocumentLimitUpsellContext.Provider>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text color="secondary" type="supporting" weight="medium">
             releases overview, releases view
           </Text>
           <ReleasesUpsellContext.Provider value={RELEASES}>
-            <Flex flexDirection="column" style={OVERVIEW_FRAME}>
+            <VStack style={OVERVIEW_FRAME}>
               <SchedulesUpsell cardinalityView="releases" />
-            </Flex>
+            </VStack>
           </ReleasesUpsellContext.Provider>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text color="secondary" type="supporting" weight="medium">
             releases overview, scheduled drafts view
           </Text>
           <SingleDocReleaseEnabledContext.Provider value={SCHEDULED_DRAFTS_ENABLED}>
             <SingleDocReleaseUpsellContext.Provider value={SCHEDULED_DRAFTS}>
-              <Flex flexDirection="column" style={OVERVIEW_FRAME}>
+              <VStack style={OVERVIEW_FRAME}>
                 <SchedulesUpsell cardinalityView="drafts" />
-              </Flex>
+              </VStack>
             </SingleDocReleaseUpsellContext.Provider>
           </SingleDocReleaseEnabledContext.Provider>
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }

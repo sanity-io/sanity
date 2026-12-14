@@ -1,13 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card, type CardProps} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type HTMLProps, type ReactNode} from 'react'
-import {Flex, Box} from 'ui5'
 
+import {StudioCard, type StudioCardProps} from '../../astryx'
 import {Details} from './Details'
 
-interface AlertProps extends Omit<CardProps, 'title'> {
+interface AlertProps extends Omit<StudioCardProps, 'title'> {
   title: ReactNode
   status?: 'warning' | 'error' | 'info'
 }
@@ -24,22 +26,32 @@ const STATUS_ICONS = {
   info: <InfoOutlineIcon />,
 }
 
+const styles = stylex.create({
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  content: {
+    marginLeft: primitives['--sanity-space-3'],
+    marginTop: primitives['--sanity-space-3'],
+  },
+})
+
 export function AlertStrip(props: AlertProps & Omit<HTMLProps<HTMLDivElement>, 'ref'>) {
   const {children, status = 'warning', title, ...rest} = props
 
   return (
-    <Card radius={2} tone={STATUS_TONES[status]} {...rest} data-ui="Alert">
-      <Flex padding={1}>
+    <StudioCard radius={2} tone={STATUS_TONES[status]} {...rest} data-ui="Alert">
+      <HStack padding={1}>
         {children && (
-          <Box flexBasis="0%" flexGrow={1}>
+          <div {...stylex.props(styles.grow)}>
             <Details icon={STATUS_ICONS[status]} title={title} tone={STATUS_TONES[status]}>
-              <Box marginLeft={3} marginTop={3}>
-                {children}
-              </Box>
+              <div {...stylex.props(styles.content)}>{children}</div>
             </Details>
-          </Box>
+          </div>
         )}
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }

@@ -1,8 +1,16 @@
+import * as stylex from '@stylexjs/stylex'
+
 import {DiffFromTo} from '../../../diff/components/DiffFromTo'
 import {DiffString} from '../../../diff/components/DiffString'
 import {type DiffComponent, type StringDiff} from '../../../types'
 import {StringPreview} from '../preview/StringPreview'
-import {stringWrapper} from './StringFieldDiff.css'
+
+const styles = stylex.create({
+  root: {
+    overflowWrap: 'break-word',
+    whiteSpace: 'pre-wrap',
+  },
+})
 
 export const StringFieldDiff: DiffComponent<StringDiff> = ({diff, schemaType}) => {
   const {options} = schemaType
@@ -14,7 +22,7 @@ export const StringFieldDiff: DiffComponent<StringDiff> = ({diff, schemaType}) =
   }
 
   return (
-    <div className={stringWrapper}>
+    <div {...stylex.props(styles.root)}>
       <DiffString diff={diff} />
     </div>
   )

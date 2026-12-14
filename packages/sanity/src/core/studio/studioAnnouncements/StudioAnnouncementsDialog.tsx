@@ -1,8 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {useTelemetry} from '@sanity/telemetry/react'
+import * as stylex from '@stylexjs/stylex'
 import {Fragment, useCallback, useEffect, useMemo, useRef} from 'react'
-import {styled} from 'styled-components'
-import {Text, Grid, Flex, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
@@ -22,27 +24,43 @@ const DATE_FORMAT_OPTIONS: UseDateTimeFormatOptions = {
   day: '2-digit',
 }
 
-const Root = styled(Box)`
-  overflow: auto;
-  max-height: 75vh;
-`
-
-const DialogHeader = styled(Grid)`
-  position: sticky;
-  display: grid;
-  grid-template-columns: 64px 1fr 64px;
-  top: 0;
-  z-index: 1;
-  background: var(--card-bg-color);
-`
-
-const FloatingButtonBox = styled(Box)`
-  position: absolute;
-  top: 12px;
-  right: 24px;
-  z-index: 2;
-`
-const FloatingButton = styled(Button)``
+const styles = stylex.create({
+  root: {
+    height: '100%',
+    maxHeight: '75vh',
+    overflow: 'auto',
+  },
+  header: {
+    backgroundColor: 'var(--card-bg-color)',
+    display: 'grid',
+    gridTemplateColumns: '64px 1fr 64px',
+    padding: primitives['--sanity-space-3'],
+    position: 'sticky',
+    top: 0,
+    zIndex: 1,
+  },
+  date: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+    paddingBlock: primitives['--sanity-space-2'],
+    paddingLeft: primitives['--sanity-space-2'],
+    paddingRight: 0,
+  },
+  dateInner: {paddingLeft: primitives['--sanity-space-2']},
+  title: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    padding: primitives['--sanity-space-2'],
+  },
+  body: {padding: primitives['--sanity-space-4']},
+  floatingButton: {
+    position: 'absolute',
+    right: 24,
+    top: 12,
+    zIndex: 2,
+  },
+})
 
 interface AnnouncementProps {
   announcement: StudioAnnouncementDocument
@@ -126,34 +144,28 @@ function Announcement({announcement, mode, isFirst, parentRef}: AnnouncementProp
   }, [logViewed, parentRef, isFirst])
 
   return (
-    <Box>
-      <DialogHeader padding={3}>
-        <Box flexBasis="auto" flexGrow={0} flexShrink={0} padding={2} paddingRight={0}>
-          <Box paddingLeft={2}>
-            <Text size={1} muted as="div" trim={true}>
+    <div>
+      <div {...stylex.props(styles.header)}>
+        <div {...stylex.props(styles.date)}>
+          <div {...stylex.props(styles.dateInner)}>
+            <Text type="supporting" color="secondary" as="div" hasCapsize>
               {formattedDate}
             </Text>
-          </Box>
-        </Box>
-        <Flex
-          flexBasis="0%"
-          flexGrow={1}
-          padding={2}
-          justifyContent="center"
-          ref={logViewedItemRef}
-        >
-          <Text as="h2" size={1} weight="semibold" trim={true}>
+          </div>
+        </div>
+        <HStack justify="center" xstyle={styles.title} ref={logViewedItemRef}>
+          <Text as="h2" type="supporting" weight="semibold" hasCapsize>
             {announcement.title}
           </Text>
-        </Flex>
-      </DialogHeader>
-      <Box padding={4}>
+        </HStack>
+      </div>
+      <div {...stylex.props(styles.body)}>
         <UpsellDescriptionSerializer
           blocks={announcement.body || []}
           onLinkClick={handleLinkClick}
         />
-      </Box>
-    </Box>
+      </div>
+    </div>
   )
 }
 
@@ -187,7 +199,7 @@ export function StudioAnnouncementsDialog({
       __unstable_hideCloseButton
       __unstable_autoFocus={false}
     >
-      <Root ref={dialogRef} height="100%">
+      <div ref={dialogRef} {...stylex.props(styles.root)}>
         {announcements.map((announcement, index) => (
           <Fragment key={announcement._id}>
             <Announcement
@@ -200,8 +212,8 @@ export function StudioAnnouncementsDialog({
             {index < announcements.length - 1 && <Divider parentRef={dialogRef} />}
           </Fragment>
         ))}
-        <FloatingButtonBox>
-          <FloatingButton
+        <div {...stylex.props(styles.floatingButton)}>
+          <Button
             aria-label={t('announcement.dialog.close-label')}
             icon={CloseIcon}
             mode="bleed"
@@ -210,8 +222,8 @@ export function StudioAnnouncementsDialog({
               content: t('announcement.dialog.close'),
             }}
           />
-        </FloatingButtonBox>
-      </Root>
+        </div>
+      </div>
     </Dialog>
   )
 }

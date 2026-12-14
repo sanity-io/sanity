@@ -1,3 +1,6 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {memo} from 'react'
 import {
   type ReleaseDocument,
@@ -7,7 +10,6 @@ import {
   usePerspective,
 } from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, VStack} from 'ui5'
 
 import {VersionChip} from '../../../../../../core/releases/components/documentHeader/VersionChip'
 import {ReleaseTitle} from '../../../../../../core/releases/components/ReleaseTitle'
@@ -23,20 +25,26 @@ import {useDocumentPane} from '../../../useDocumentPane'
 import {useDocumentPaneInfo} from '../../../useDocumentPaneInfo'
 import {NonReleaseVersionsSelect} from '../NonReleaseVersionsSelect'
 
+const styles = stylex.create({
+  tooltip: {
+    maxWidth: 300,
+  },
+})
+
 const TooltipContent = ({release}: {release: ReleaseDocument}) => {
   const {t} = useTranslation()
   const formatPublishDate = useFormatRelativeLocalePublishDate()
 
   if (release.state === 'archived') {
     return (
-      <Text size={1} as="div" trim={true}>
+      <Text type="supporting" color="inherit" as="div" hasCapsize>
         {t('release.chip.tooltip.archived')}
       </Text>
     )
   }
   if (release.metadata.releaseType === 'asap') {
     return (
-      <Text size={1} as="div" trim={true}>
+      <Text type="supporting" color="inherit" as="div" hasCapsize>
         {t('release.type.asap')}
       </Text>
     )
@@ -46,7 +54,7 @@ const TooltipContent = ({release}: {release: ReleaseDocument}) => {
 
     return (
       release.metadata.intendedPublishAt && (
-        <Text size={1} as="div" trim={true}>
+        <Text type="supporting" color="inherit" as="div" hasCapsize>
           {isActive ? (
             <Translate
               t={t}
@@ -71,7 +79,7 @@ const TooltipContent = ({release}: {release: ReleaseDocument}) => {
 
   if (release.metadata.releaseType === 'undecided') {
     return (
-      <Text size={1} as="div" trim={true}>
+      <Text type="supporting" color="inherit" as="div" hasCapsize>
         {t('release.type.undecided')}
       </Text>
     )
@@ -113,7 +121,7 @@ export const DocumentPerspectiveList = memo(function DocumentPerspectiveList() {
     <>
       <VersionChip
         tooltipContent={
-          <Text size={1} as="div" trim={true}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize>
             {editState?.published && editState?.published?._updatedAt ? (
               <Translate
                 t={t}
@@ -145,7 +153,7 @@ export const DocumentPerspectiveList = memo(function DocumentPerspectiveList() {
       {isDraftModelEnabled && (
         <VersionChip
           tooltipContent={
-            <Text size={1} as="div" trim={true}>
+            <Text type="supporting" color="inherit" as="div" hasCapsize>
               {editState?.draft ? (
                 <>
                   {editState?.draft._updatedAt ? (
@@ -201,8 +209,8 @@ export const DocumentPerspectiveList = memo(function DocumentPerspectiveList() {
             <VersionChip
               tooltipContent={
                 isTruncated ? (
-                  <VStack gap={2} style={{maxWidth: '300px'}}>
-                    <Text size={1} weight="medium" as="div" trim={true}>
+                  <VStack gap={2} xstyle={styles.tooltip}>
+                    <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
                       {fullTitle}
                     </Text>
                     <TooltipContent release={filteredReleases.inCreation!} />
@@ -248,8 +256,8 @@ export const DocumentPerspectiveList = memo(function DocumentPerspectiveList() {
               <VersionChip
                 tooltipContent={
                   isTruncated ? (
-                    <VStack gap={2} style={{maxWidth: '300px'}}>
-                      <Text size={1} weight="medium" as="div" trim={true}>
+                    <VStack gap={2} xstyle={styles.tooltip}>
+                      <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
                         {fullTitle}
                       </Text>
                       <TooltipContent release={release} />

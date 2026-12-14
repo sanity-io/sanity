@@ -1,4 +1,3 @@
-import {type BadgeTone} from '@sanity/ui'
 import {useMemo} from 'react'
 
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -13,10 +12,23 @@ import {useAgentBundles} from './useAgentBundles'
  */
 export type AgentVersionDisplay = {
   displayName: string
-  tone: BadgeTone
+  tone: AgentVersionTone
 }
 
-const AGENT_TONE: BadgeTone = 'suggest'
+/**
+ * The tones a version chip can have, the same set as `@sanity/ui` v4's `BadgeTone`.
+ *
+ * @internal
+ */
+export type AgentVersionTone =
+  | 'default'
+  | 'primary'
+  | 'positive'
+  | 'caution'
+  | 'critical'
+  | 'suggest'
+
+const AGENT_TONE: AgentVersionTone = 'suggest'
 
 /**
  * Filters a list of version document IDs and provides display metadata for

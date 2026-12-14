@@ -11,6 +11,7 @@ import {getFallbackI18nInstance} from '../fallback'
 import {defaultLocale} from '../locales'
 import {storePreferredLocale} from '../localeStore'
 import {type Locale} from '../types'
+import {AstryxLocaleBridge} from './AstryxLocaleBridge'
 
 const fallbackI18n = getFallbackI18nInstance()
 
@@ -26,7 +27,9 @@ const fallbackI18n = getFallbackI18nInstance()
 export function FallbackLocaleProvider({children}: PropsWithChildren) {
   return (
     <Suspense fallback={<LoadingBlock />}>
-      <I18nextProvider i18n={fallbackI18n}>{children}</I18nextProvider>
+      <I18nextProvider i18n={fallbackI18n}>
+        <AstryxLocaleBridge>{children}</AstryxLocaleBridge>
+      </I18nextProvider>
     </Suspense>
   )
 }
@@ -43,7 +46,9 @@ export function ActiveWorkspaceLocaleProvider({children}: PropsWithChildren) {
 
   return (
     <Suspense fallback={<LoadingBlock />}>
-      <I18nextProvider i18n={i18next}>{children}</I18nextProvider>
+      <I18nextProvider i18n={i18next}>
+        <AstryxLocaleBridge>{children}</AstryxLocaleBridge>
+      </I18nextProvider>
     </Suspense>
   )
 }
@@ -118,7 +123,7 @@ export function LocaleProviderBase({
       <I18nextProvider i18n={i18next}>
         {/* Use locale as key to force re-render, updating non-reactive parts */}
         <LocaleContext.Provider key={currentLocale.id} value={context}>
-          {children}
+          <AstryxLocaleBridge>{children}</AstryxLocaleBridge>
         </LocaleContext.Provider>
       </I18nextProvider>
     </Suspense>

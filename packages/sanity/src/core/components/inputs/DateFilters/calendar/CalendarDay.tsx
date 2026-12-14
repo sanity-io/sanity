@@ -1,8 +1,31 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, type CardTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {isWeekend} from 'date-fns/isWeekend'
 import {useCallback} from 'react'
-import {Flex, Icon, Text} from 'ui5'
+
+import {StudioCard, type StudioCardTone} from '../../../../astryx'
+
+const styles = stylex.create({
+  card: {
+    position: 'relative',
+  },
+  center: {
+    display: 'flex',
+    justifyContent: 'center',
+  },
+  closeIcon: {
+    color: 'var(--card-icon-color)',
+    margin: '-0.375rem',
+  },
+  date: {
+    color: 'var(--card-fg-color)',
+  },
+  dimmed: {
+    opacity: 0.35,
+  },
+})
 
 export interface CalendarDayProps {
   date: Date // clock time
@@ -35,7 +58,7 @@ export function CalendarDay(props: CalendarDayProps) {
     }
   }, [date, onSelect, selected])
 
-  let tone: CardTone
+  let tone: StudioCardTone
   if (isToday || selected) {
     tone = 'primary'
   } else if (isWeekend(date)) {
@@ -47,11 +70,11 @@ export function CalendarDay(props: CalendarDayProps) {
 
   return (
     <div aria-selected={selected} data-ui="CalendarDay">
-      <Card
+      <StudioCard
         aria-label={date.toDateString()}
         aria-pressed={selected}
         as="button"
-        __unstable_focusRing
+        focusRing
         data-weekday
         data-focused={focused ? 'true' : ''}
         data-testid={isToday ? 'day-tile-today' : `day-tile-${date.getDate()}-${date.getMonth()}`}
@@ -62,37 +85,27 @@ export function CalendarDay(props: CalendarDayProps) {
         paddingY={4}
         radius={2}
         selected={selected}
-        style={{position: 'relative'}}
         tone={tone}
         disabled={disabled}
+        xstyle={styles.card}
       >
-        <Flex justifyContent="center">
+        <div {...stylex.props(styles.center)}>
           {selected ? (
-            <Icon
-              icon={CloseIcon}
-              size={1}
-              style={{
-                margin: '-0.375rem',
-                color: 'var(--card-icon-color)',
-                ...dateStyles,
-              }}
-            />
+            <Icon icon={CloseIcon} size="sm" style={dateStyles} xstyle={styles.closeIcon} />
           ) : (
             <Text
-              size={1}
-              style={{
-                opacity: !isCurrentMonth ? 0.35 : 1,
-                color: 'var(--card-fg-color)',
-                ...dateStyles,
-              }}
               as="div"
-              trim={true}
+              color="inherit"
+              hasCapsize
+              style={dateStyles}
+              type="supporting"
+              xstyle={[styles.date, !isCurrentMonth && styles.dimmed]}
             >
               {date.getDate()}
             </Text>
           )}
-        </Flex>
-      </Card>
+        </div>
+      </StudioCard>
     </div>
   )
 }

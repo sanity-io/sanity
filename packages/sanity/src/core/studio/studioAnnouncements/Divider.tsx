@@ -1,16 +1,26 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
-const Hr = styled.hr<{$show: boolean}>`
-  height: 1px;
-  background: var(--card-border-color);
-  width: 100%;
-  opacity: ${({$show}) => ($show ? 1 : 0)};
-  transition: opacity 0.3s ease;
-  margin: 0;
-  border: none;
-`
+const styles = stylex.create({
+  outer: {paddingBottom: primitives['--sanity-space-4']},
+  inner: {
+    paddingBlock: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-3'],
+  },
+  hr: {
+    backgroundColor: 'var(--card-border-color)',
+    borderWidth: 0,
+    height: 1,
+    margin: 0,
+    transitionDuration: '0.3s',
+    transitionProperty: 'opacity',
+    transitionTimingFunction: 'ease',
+    width: '100%',
+  },
+  shown: {opacity: 1},
+  hidden: {opacity: 0},
+})
 
 interface DividerProps {
   parentRef: React.RefObject<HTMLDivElement | null>
@@ -53,10 +63,10 @@ export function Divider({parentRef}: DividerProps): React.JSX.Element {
   }, [parentRef])
 
   return (
-    <Box paddingBottom={4}>
-      <Box paddingY={3} paddingX={3}>
-        <Hr ref={itemRef} $show={show} />
-      </Box>
-    </Box>
+    <div {...stylex.props(styles.outer)}>
+      <div {...stylex.props(styles.inner)}>
+        <hr ref={itemRef} {...stylex.props(styles.hr, show ? styles.shown : styles.hidden)} />
+      </div>
+    </div>
   )
 }

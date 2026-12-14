@@ -1,15 +1,46 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, type MouseEvent, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, PressArea, Text} from 'ui5'
 
 import {usePane} from '../../../../components/pane/usePane'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useResolvedPanesList} from '../../../../structureResolvers/useResolvedPanesList'
+import {textStyles} from '../../textStyles'
 import {useDocumentPane} from '../../useDocumentPane'
 import {useDocumentTitle} from '../../useDocumentTitle'
 import {type DocumentTitleField, useDocumentTitleField} from '../useDocumentTitleField'
 import {DocumentHeaderBreadcrumb} from './DocumentHeaderBreadcrumb'
+
+const styles = stylex.create({
+  titleBox: {
+    maxWidth: '100%',
+    width: 'fit-content',
+  },
+  pressArea: {
+    appearance: 'none',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    borderWidth: 0,
+    borderRadius: primitives['--sanity-radius-2'],
+    color: 'inherit',
+    cursor: 'pointer',
+    font: 'inherit',
+    margin: 0,
+    maxWidth: '100%',
+    minWidth: 0,
+    padding: 0,
+    textAlign: 'start',
+    outline: 'none',
+    boxShadow: {
+      'default': null,
+      ':focus-visible': `0 0 0 ${semantic['--sanity-focus-ring-width']} ${semantic['--sanity-color-focus-ring']}`,
+    },
+  },
+})
 
 export function DocumentHeaderTitle(): React.JSX.Element {
   const {connectionState, schemaType, title, value: documentValue, index} = useDocumentPane()
@@ -55,7 +86,7 @@ export function DocumentHeaderTitle(): React.JSX.Element {
       ) : (
         <FocusableDocumentTitle titleField={titleField}>
           {documentTitle || (
-            <span style={{color: 'var(--card-muted-fg-color)'}}>
+            <span {...stylex.props(textStyles.muted)}>
               {t('panes.document-header-title.untitled.text')}
             </span>
           )}
@@ -114,20 +145,27 @@ function TitleFieldButton(props: {focus: () => void; children: ReactNode}) {
 
   // Sized to the title, so a click beside it still collapses the pane.
   return (
-    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- a CSS length, not copy
-    <Flex as="span" maxWidth="100%" width="fit-content" alignItems="center">
-      <PressArea
+    <HStack as="span" align="center" xstyle={styles.titleBox}>
+      <button
+        {...stylex.props(styles.pressArea)}
         data-testid="document-pane-title-field"
         onClick={handleClick}
         onMouseDown={handleMouseDown}
         type="button"
       >
         {/* A button is an atomic inline box, so the header's own ellipsis cannot reach into
-        it. `trim` keeps the line box as short as the header's own trimmed title text. */}
-        <Text as="span" size={1} truncate={1} weight="semibold">
+        it, and the text truncates inside the button instead. */}
+        <Text
+          as="span"
+          type="supporting"
+          color="inherit"
+          weight="semibold"
+          maxLines={1}
+          hasTruncateTooltip={false}
+        >
           {children}
         </Text>
-      </PressArea>
-    </Flex>
+      </button>
+    </HStack>
   )
 }

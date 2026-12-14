@@ -1,9 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {useUnitFormatter} from '../../../../hooks/useUnitFormatter'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ChangeList} from '../../../diff/components/ChangeList'
@@ -16,23 +18,24 @@ import {type DiffComponent, type ObjectDiff} from '../../../types'
 import {getHumanFriendlyBytes, getSizeDiff} from './helpers'
 import {type File, type FileAsset} from './types'
 
-const SizeDiff = styled.div`
-  ${({theme}) => `
-    --size-diff-positive: ${theme.sanity.color.solid.positive.enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    --size-diff-negative: ${theme.sanity.color.solid.critical.enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  `}
-  &:not([hidden]) {
-    display: inline-block;
-  }
-
-  [data-number='positive'] {
-    color: var(--size-diff-positive);
-  }
-
-  [data-number='negative'] {
-    color: var(--size-diff-negative);
-  }
-`
+const styles = stylex.create({
+  nested: {
+    marginTop: primitives['--sanity-space-3'],
+  },
+  nestedAfterAsset: {
+    marginTop: primitives['--sanity-space-4'],
+  },
+  sizeDiff: {
+    display: 'inline-block',
+    marginLeft: primitives['--sanity-space-2'],
+  },
+  positive: {
+    color: semantic['--sanity-color-solid-positive-enabled-bg'],
+  },
+  negative: {
+    color: semantic['--sanity-color-solid-critical-enabled-bg'],
+  },
+})
 
 export const FileFieldDiff: DiffComponent<ObjectDiff<File>> = ({diff, schemaType}) => {
   const {fromValue, toValue, fields} = diff
@@ -65,7 +68,7 @@ export const FileFieldDiff: DiffComponent<ObjectDiff<File>> = ({diff, schemaType
         title={prev.originalFilename || t('changes.file.meta-info-fallback-title')}
         icon={DocumentIcon}
       >
-        <Text size={0} style={{color: 'inherit'}} as="div" trim={true}>
+        <Text as="div" color="inherit" hasCapsize size="xsm">
           {prevSize}
         </Text>
       </MetaInfo>
@@ -78,24 +81,26 @@ export const FileFieldDiff: DiffComponent<ObjectDiff<File>> = ({diff, schemaType
         title={next.originalFilename || t('changes.file.meta-info-fallback-title')}
         icon={DocumentIcon}
       >
-        <Flex alignItems="center">
-          <Text size={0} style={{color: 'inherit'}} as="div" trim={true}>
+        <HStack align="center">
+          <Text as="div" color="inherit" hasCapsize size="xsm">
             {nextSize}
           </Text>
           {pctDiff !== 0 && (
-            <Card radius={2} padding={1} as={SizeDiff} marginLeft={2}>
+            <StudioCard radius={2} padding={1} xstyle={styles.sizeDiff}>
               <Text
-                size={0}
-                data-number={pctDiff > 0 ? 'positive' : 'negative'}
                 as="div"
-                trim={true}
+                color="inherit"
+                data-number={pctDiff > 0 ? 'positive' : 'negative'}
+                hasCapsize
+                size="xsm"
+                xstyle={pctDiff > 0 ? styles.positive : styles.negative}
               >
                 {pctDiff > 0 ? '+' : '-'}
                 {pctDiff}%
               </Text>
-            </Card>
+            </StudioCard>
           )}
-        </Flex>
+        </HStack>
       </MetaInfo>
     </DiffCard>
   )
@@ -129,9 +134,9 @@ export const FileFieldDiff: DiffComponent<ObjectDiff<File>> = ({diff, schemaType
     <>
       {didAssetChange && FileAssetChange}
       {nestedFields.length > 0 && (
-        <Box marginTop={didAssetChange ? 4 : 3}>
+        <div {...stylex.props(didAssetChange ? styles.nestedAfterAsset : styles.nested)}>
           <ChangeList diff={diff} schemaType={schemaType} fields={nestedFields} />
-        </Box>
+        </div>
       )}
     </>
   )

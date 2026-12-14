@@ -1,28 +1,38 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
-import {Text, Box, Flex, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type FieldValueError} from '../../validation'
+
+const styles = stylex.create({
+  body: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
 
 /** @internal */
 export function ValueError({error}: {error: FieldValueError}) {
   const {t} = useTranslation()
   return (
-    <Card tone="critical" padding={3}>
-      <Flex alignItems="flex-start">
-        <Box>
-          <Icon icon={ErrorOutlineIcon} tone="critical" />
-        </Box>
-        <Box flexBasis="0%" flexGrow={1} paddingLeft={3}>
-          <Text size={1} as="p" trim={true} tone="critical">
+    <StudioCard tone="critical" padding={3}>
+      <HStack align="start" gap={3}>
+        <div>
+          <Icon color="inherit" icon={ErrorOutlineIcon} size="md" />
+        </div>
+        <div {...stylex.props(styles.body)}>
+          <Text as="p" color="inherit" hasCapsize type="supporting">
             {t(error.messageKey, {
               expectedType: error.expectedType,
               actualType: error.actualType,
             })}
           </Text>
-        </Box>
-      </Flex>
-    </Card>
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }

@@ -1,24 +1,41 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../../astryx'
 import {Alert} from '../Alert'
 import {AlertStrip} from '../AlertStrip'
 import {Details} from '../Details'
 
+const styles = stylex.create({
+  card: {
+    maxWidth: '480px',
+  },
+  suffix: {
+    padding: primitives['--sanity-space-3'],
+  },
+  critical: {
+    color: semantic['--sanity-color-badge-critical-fg'],
+  },
+  caution: {
+    color: semantic['--sanity-color-badge-caution-fg'],
+  },
+})
+
 const SUFFIX = (
-  <Box padding={3}>
-    <Text size={1} as="div" trim={true} tone="critical">
+  <div {...stylex.props(styles.suffix)}>
+    <Text type="supporting" color="inherit" display="block" hasCapsize xstyle={styles.critical}>
       Reset this field
     </Text>
-  </Box>
+  </div>
 )
 
 /**
- * Chromatic sentinel for form alert primitives after the mixed ui5 Box /
- * Sanity UI Flex migration. Warning vs error tones, suffix divider, closed
- * AlertStrip, and open Details all depend on Box padding against Card tones
- * — a mix TypeScript will not catch. Copy is a fixture (no timestamps).
+ * Chromatic sentinel for form alert primitives. Warning vs error tones, suffix divider, closed
+ * AlertStrip, and open Details all depend on padding against Card tones. Copy is a fixture (no
+ * timestamps).
  */
 const meta = {
   title: 'Form/Alerts',
@@ -31,30 +48,42 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {title: 'Incompatible value'},
   render: () => (
-    <Card padding={4} style={{maxWidth: 480}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} xstyle={styles.card}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text type="label" color="secondary" display="block" hasCapsize>
             alert warning
           </Text>
           <Alert status="warning" title="Incompatible value">
-            <Text size={1} as="div" trim={true} tone="caution">
+            <Text
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.caution}
+            >
               Expected type string, got number.
             </Text>
           </Alert>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text type="label" color="secondary" display="block" hasCapsize>
             alert error with suffix
           </Text>
           <Alert status="error" suffix={SUFFIX} title="Could not resolve value">
-            <Text size={1} as="div" trim={true} tone="critical">
+            <Text
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.critical}
+            >
               The stored value does not match the schema.
             </Text>
           </Alert>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text type="label" color="secondary" display="block" hasCapsize>
             alert strip closed
           </Text>
           <AlertStrip status="warning" title="Missing keys">
@@ -62,16 +91,16 @@ export const States: Story = {
           </AlertStrip>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text type="label" color="secondary" display="block" hasCapsize>
             details open
           </Text>
           <Details open title="Validation details">
-            <Text size={1} as="div" trim={true}>
+            <Text type="supporting" color="primary" display="block" hasCapsize>
               Title is required.
             </Text>
           </Details>
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

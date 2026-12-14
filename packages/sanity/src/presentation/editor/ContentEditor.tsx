@@ -1,11 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {StudioCard} from '../../core/astryx'
 import {PreviewCard} from '../../core/components/previewCard/PreviewCard'
+import {TextWithTone} from '../../core/components/textWithTone/TextWithTone'
 import {useSchema} from '../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../core/preview/components/SanityDefaultPreview'
 import {getPreviewValueWithFallback} from '../../core/preview/utils/getPreviewValueWithFallback'
@@ -22,6 +26,28 @@ import {DocumentBreadcrumb} from './DocumentBreadcrumb'
 import {DocumentListPane} from './DocumentListPane'
 import {DocumentPanel} from './DocumentPanel'
 import usePreviewState from './usePreviewState'
+
+const styles = stylex.create({
+  column: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    height: '100%',
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  growShrinkable: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minHeight: 0,
+  },
+  fixed: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+})
 
 export function ContentEditor(props: {
   documentId?: string
@@ -78,11 +104,11 @@ export function ContentEditor(props: {
         })}
         schemaType={schemaType}
         status={
-          <Card padding={1} radius={2} shadow={1}>
-            <Text muted size={0} weight="medium" as="div" trim={true}>
+          <StudioCard padding={1} radius={2} shadow={1}>
+            <TextWithTone tone="neutral" muted size={0} weight="medium">
               {t('main-document.label')}
-            </Text>
-          </Card>
+            </TextWithTone>
+          </StudioCard>
         }
       />
     )
@@ -90,13 +116,12 @@ export function ContentEditor(props: {
 
   const mainDocumentLink = (
     <PreviewCard
-      __unstable_focusRing
+      focusRing
       as={StateLink}
       state={mainDocumentLinkState}
       data-as="a"
       data-testid="presentation-main-document-link"
       radius={2}
-      sizing="border"
       tone="inherit"
     >
       {preview}
@@ -109,8 +134,8 @@ export function ContentEditor(props: {
       mainDocument && getPublishedId(documentId) !== getPublishedId(mainDocument._id)
 
     return (
-      <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-        <Card padding={3} borderBottom>
+      <VStack xstyle={styles.column}>
+        <StudioCard padding={3} borderBottom>
           <DocumentBreadcrumb
             documentId={documentId}
             documentType={documentType}
@@ -120,8 +145,8 @@ export function ContentEditor(props: {
                 : undefined
             }
           />
-        </Card>
-        <Flex flexDirection="column" flexBasis="0%" flexGrow={1} minHeight="0">
+        </StudioCard>
+        <VStack xstyle={styles.growShrinkable}>
           <DocumentPanel
             documentId={documentId}
             documentType={documentType}
@@ -131,47 +156,37 @@ export function ContentEditor(props: {
             searchParams={searchParams}
             structureParams={structureParams}
           />
-        </Flex>
-      </Flex>
+        </VStack>
+      </VStack>
     )
   }
 
   return (
-    <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
+    <VStack xstyle={styles.column}>
       {mainDocumentState && (
-        <Card padding={3} tone={mainDocumentState.document ? 'inherit' : 'caution'}>
+        <StudioCard padding={3} tone={mainDocumentState.document ? 'inherit' : 'caution'}>
           {mainDocumentState.document ? (
             mainDocumentLink
           ) : (
-            <Card padding={2} radius={2} tone="inherit">
-              <Flex gap={3}>
-                <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                  <Icon
-                    size={1}
-                    icon={WarningOutlineIcon}
-                    tone={mainDocumentState.document ? undefined : 'caution'}
-                    style={{margin: '-0.375rem'}}
-                  />
-                </Box>
-                <Box flexBasis="0%" flexGrow={1}>
-                  <Text
-                    size={1}
-                    as="div"
-                    trim={true}
-                    tone={mainDocumentState.document ? undefined : 'caution'}
-                  >
+            <StudioCard padding={2} radius={2} tone="inherit">
+              <HStack gap={3}>
+                <div {...stylex.props(styles.fixed)}>
+                  <Icon icon={WarningOutlineIcon} size="sm" color="warning" />
+                </div>
+                <div {...stylex.props(styles.grow)}>
+                  <TextWithTone tone="caution" size={1}>
                     <Translate
                       t={t}
                       i18nKey="main-document.missing.text"
                       components={{Code: 'code'}}
                       values={{path: mainDocumentState.path}}
                     />
-                  </Text>
-                </Box>
-              </Flex>
-            </Card>
+                  </TextWithTone>
+                </div>
+              </HStack>
+            </StudioCard>
           )}
-        </Card>
+        </StudioCard>
       )}
 
       <DocumentListPane
@@ -182,6 +197,6 @@ export function ContentEditor(props: {
         refs={refs}
         visualOrderPublishedIds={visualOrderPublishedIds}
       />
-    </Flex>
+    </VStack>
   )
 }

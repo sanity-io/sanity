@@ -1,19 +1,20 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {use, useCallback, useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {StudioCard} from '../../../../astryx'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {set} from '../../../../form/patch/patch'
@@ -39,12 +40,18 @@ import {RemoveTaskDialog} from '../RemoveTaskDialog'
 import {getMentionedUsers} from '../utils'
 import {TasksCommentsActivity} from './TasksCommentsActivity'
 
-const FirstRow = styled(Flex)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    column-gap: ${theme.space[2]}px;
-    row-gap: ${theme.space[3]}px;
-  `
+const styles = stylex.create({
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  firstRow: {
+    columnGap: primitives['--sanity-space-2'],
+    rowGap: primitives['--sanity-space-3'],
+  },
+  rowCard: {
+    marginTop: 12,
+  },
 })
 
 function FormActionsMenu({id, value}: {id: string; value: TaskDocument}) {
@@ -67,7 +74,7 @@ function FormActionsMenu({id, value}: {id: string; value: TaskDocument}) {
 
   return (
     <>
-      <Box paddingTop={3}>
+      <VStack paddingBlockStart={3}>
         <MenuButton
           id="edit-task-menu"
           button={<ContextMenuButton />}
@@ -101,7 +108,7 @@ function FormActionsMenu({id, value}: {id: string; value: TaskDocument}) {
             </Menu>
           }
         />
-      </Box>
+      </VStack>
       <RemoveTaskDialog {...removeTask} />
     </>
   )
@@ -133,25 +140,26 @@ function FormEditInner(props: ObjectInputProps) {
 
   return (
     <>
-      <Flex alignItems="flex-start" gap={3}>
-        <Flex flexBasis="0%" flexGrow={1} flexDirection="column">
+      <HStack align="start" gap={3}>
+        <VStack xstyle={styles.grow}>
           <Title
             onChange={handleChangeAndSubscribe}
             value={props.value?.title}
             path={['title']}
             placeholder={t('form.input.title.placeholder')}
           />
-        </Flex>
+        </VStack>
         <FormActionsMenu id={props.value?._id} value={value} />
-      </Flex>
+      </HStack>
 
-      <Card borderTop marginTop={3}>
-        <FirstRow
-          paddingBottom={3}
-          paddingTop={4}
-          alignItems="flex-start"
-          justifyContent="flex-start"
-          flexWrap="wrap"
+      <StudioCard borderTop xstyle={styles.rowCard}>
+        <HStack
+          align="start"
+          justify="start"
+          paddingBlockEnd={3}
+          paddingBlockStart={5}
+          wrap="wrap"
+          xstyle={styles.firstRow}
         >
           <TooltipDelayGroupProvider>
             <StatusSelector
@@ -171,8 +179,8 @@ function FormEditInner(props: ObjectInputProps) {
               path={['dueBy']}
             />
           </TooltipDelayGroupProvider>
-        </FirstRow>
-      </Card>
+        </HStack>
+      </StudioCard>
 
       {props.renderDefault(props)}
       <CurrentWorkspaceProvider>

@@ -1,11 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {LaunchIcon as OpenInNewTabIcon} from '@sanity/icons/Launch'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Reference} from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {
-  type ComponentProps,
+  type ComponentType,
   type FocusEvent,
   useCallback,
   useEffect,
@@ -15,12 +16,13 @@ import {
   type RefAttributes,
 } from 'react'
 import {IntentLink} from 'sanity/router'
-import {Box, Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {StudioCard, type StudioCardProps, type StudioCardTone} from '../../../astryx'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {withFocusRing} from '../../components/withFocusRing/withFocusRing'
@@ -36,7 +38,19 @@ import {type ReferenceInfo, type ReferenceInputProps} from './types'
 import {type Loadable, useReferenceInfo} from './useReferenceInfo'
 import {useReferenceInput} from './useReferenceInput'
 
-const WithFocusRingCard = withFocusRing(Card)
+const styles = stylex.create({
+  lineHeight: {
+    lineHeight: 0,
+  },
+  grow: {
+    flex: 1,
+  },
+  menu: {
+    flex: '0 0 auto',
+  },
+})
+
+const WithFocusRingCard = withFocusRing(StudioCard as ComponentType<StudioCardProps>)
 
 function getTone({
   readOnly,
@@ -46,7 +60,7 @@ function getTone({
   readOnly: boolean | undefined
   hasErrors: boolean
   hasWarnings: boolean
-}): CardTone {
+}): StudioCardTone {
   if (readOnly) {
     return 'transparent'
   }
@@ -158,7 +172,7 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
   const menu = useMemo(
     () =>
       readOnly ? null : (
-        <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
+        <div {...stylex.props(styles.menu)}>
           <MenuButton
             button={<ContextMenuButton />}
             id={`${inputId}-menuButton`}
@@ -197,7 +211,7 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
             }
             popover={MENU_POPOVER_PROPS}
           />
-        </Box>
+        </div>
       ),
     [handleClear, handleReplace, inputId, readOnly, t, value?._ref, refType?.name],
   )
@@ -219,16 +233,16 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
   }, [focused, cardRef])
 
   if (isEditing) {
-    return <Box>{children}</Box>
+    return <div>{children}</div>
   }
 
   return (
     <WithFocusRingCard border $radius={2} padding={1} tone={tone} ref={setCardRef} tabIndex={-1}>
       <VStack gap={1}>
-        <Flex gap={1} alignItems="center" style={{lineHeight: 0}}>
+        <HStack align="center" gap={1} xstyle={styles.lineHeight}>
           <TooltipDelayGroupProvider>
             <ReferenceLinkCard
-              __unstable_focusRing
+              focusRing
               as={EditReferenceLink}
               data-pressed={pressed ? true : undefined}
               data-selected={selected ? true : undefined}
@@ -236,7 +250,7 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
               documentType={refType?.name}
               parentRefPath={path}
               template={value?._strengthenOnPublish?.template}
-              flex={1}
+              xstyle={styles.grow}
               pressed={pressed}
               radius={2}
               ref={elementRef}
@@ -249,18 +263,11 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
                 referenceInfo={loadableReferenceInfo}
                 renderPreview={renderPreview}
                 type={schemaType}
-                tone={
-                  !readOnly && tone === 'critical'
-                    ? 'critical'
-                    : !readOnly && tone === 'caution'
-                      ? 'caution'
-                      : undefined
-                }
               />
             </ReferenceLinkCard>
-            <Box>{menu}</Box>
+            <div>{menu}</div>
           </TooltipDelayGroupProvider>
-        </Flex>
+        </HStack>
         {footer}
       </VStack>
     </WithFocusRingCard>

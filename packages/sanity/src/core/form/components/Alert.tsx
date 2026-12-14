@@ -1,12 +1,16 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
-import {Children, type ComponentProps, type ReactNode} from 'react'
-import {Text, Flex, Box, VStack, type TextProps, Icon, type IconProps} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactNode} from 'react'
 
-import {suffixBox} from './Alert.css'
+import {StudioCard, type StudioCardProps} from '../../astryx'
 
-interface AlertProps extends Omit<ComponentProps<typeof Card>, 'title'> {
+interface AlertProps extends Omit<StudioCardProps, 'title'> {
   title: ReactNode
   status?: 'warning' | 'error'
   suffix?: ReactNode
@@ -17,46 +21,59 @@ const STATUS_TONES = {
   error: 'critical',
 } as const
 
+const styles = stylex.create({
+  iconBox: {
+    flexShrink: 0,
+  },
+  icon: {
+    color: 'var(--card-muted-fg-color)',
+    margin: '-0.375rem',
+  },
+  body: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    marginLeft: primitives['--sanity-space-3'],
+    minWidth: 0,
+  },
+  suffixBox: {
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
+  },
+})
+
 export function Alert(props: AlertProps) {
   const {children, status = 'warning', suffix, title, ...rest} = props
 
   return (
-    <Card
+    <StudioCard
       radius={2}
       tone={STATUS_TONES[status]}
       {...rest}
       data-ui="Alert"
       data-testid={`alert-${status}`}
     >
-      <Flex padding={4}>
-        <Box flexShrink={0}>
+      <HStack padding={5}>
+        <div {...stylex.props(styles.iconBox)}>
           <Icon
-            size={1}
-            muted
             icon={status === 'warning' ? WarningOutlineIcon : ErrorOutlineIcon}
-            tone={STATUS_TONES[status] as IconProps['tone']}
-            style={{margin: '-0.375rem'}}
+            size="md"
+            xstyle={styles.icon}
           />
-        </Box>
+        </div>
 
-        <Box flexBasis="0%" flexGrow={1} marginLeft={3}>
+        <div {...stylex.props(styles.body)}>
           <VStack gap={3}>
-            <Text
-              size={1}
-              weight="medium"
-              as="div"
-              trim={true}
-              tone={STATUS_TONES[status] as TextProps['tone']}
-            >
+            <Text type="label" color="inherit" display="block" hasCapsize>
               {title}
             </Text>
 
             {children && <VStack gap={0}>{children}</VStack>}
           </VStack>
-        </Box>
-      </Flex>
+        </div>
+      </HStack>
 
-      {suffix && <Box className={suffixBox}>{suffix}</Box>}
-    </Card>
+      {suffix && <div {...stylex.props(styles.suffixBox)}>{suffix}</div>}
+    </StudioCard>
   )
 }

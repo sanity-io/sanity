@@ -1,17 +1,31 @@
 /* oxlint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Card, Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useMemo} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {of, take, timer} from 'rxjs'
 import {map} from 'rxjs/operators'
-import {Heading, Code, Text, Container, VStack, Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {StudioCard} from '../../astryx'
 import {isDev} from '../../environment'
 import {reloadStudio} from '../reloadStudio'
+import {ErrorCodeBlock} from './ErrorCodeBlock'
 
 const COUNTDOWN_SECONDS = 5
+
+const styles = stylex.create({
+  screen: {height: '100%'},
+  sections: {gap: primitives['--sanity-space-6']},
+  container: {maxWidth: primitives['--sanity-container-3'], width: '100%', marginInline: 'auto'},
+  message: {fontWeight: 700, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'},
+})
+
 export function ImportErrorScreen(props: {error: Error; eventId?: string; autoReload?: boolean}) {
   const {error, eventId, autoReload} = props
 
@@ -37,58 +51,47 @@ export function ImportErrorScreen(props: {error: Error; eventId?: string; autoRe
   }, [autoReload, countdownSeconds])
 
   return (
-    <Card
+    <StudioCard
       data-testid="studio-error-screen"
       data-error={error.message || 'Import error'}
-      height="fill"
       overflow="auto"
       paddingY={[4, 5, 6, 7]}
       paddingX={4}
-      sizing="border"
+      xstyle={styles.screen}
     >
-      <Flex alignItems="center" height="100%">
-        <Container size={3}>
-          <VStack gap={6}>
-            <VStack gap={4}>
-              <Heading as="h1" trim>
+      <HStack align="center" height="100%">
+        <div {...stylex.props(styles.container)}>
+          <VStack xstyle={styles.sections}>
+            <VStack gap={5}>
+              <Heading level={1} hasCapsize>
                 Import error
               </Heading>
-              <Text as="div" trim={true}>
+              <Text as="div" hasCapsize>
                 An error occurred during dynamic import.
               </Text>
               {isDev && (
-                <Card border radius={2} overflow="auto" padding={4} tone="critical">
-                  <VStack gap={4}>
+                <StudioCard border radius={2} overflow="auto" padding={4} tone="critical">
+                  <VStack gap={5}>
                     {error.message && (
-                      <Code
-                        size={1}
-                        style={{
-                          fontWeight: 'var(--sui-bold)',
-                        }}
-                        trim
-                      >
+                      <Text as="div" type="code" size="xsm" xstyle={styles.message} hasCapsize>
                         {error.message}
-                      </Code>
+                      </Text>
                     )}
-                    {error.stack && (
-                      <Code size={1} trim>
-                        {error.stack}
-                      </Code>
-                    )}
+                    {error.stack && <ErrorCodeBlock code={error.stack} />}
                     {eventId && (
-                      <Code size={1} trim>
+                      <Text as="div" type="code" size="xsm" hasCapsize>
                         Event ID: {eventId}
-                      </Code>
+                      </Text>
                     )}
                   </VStack>
-                </Card>
+                </StudioCard>
               )}
               {autoReload ? (
-                <Text muted as="div" trim={true}>
+                <Text color="secondary" as="div" hasCapsize>
                   Reloading {countdownSeconds <= 0 ? 'now' : `in ${countdownSeconds}s`}…
                 </Text>
               ) : null}
-              <Inline gap={3}>
+              <HStack gap={3} wrap="wrap">
                 <Button
                   onClick={reloadStudio}
                   text={autoReload ? 'Reload now' : 'Reload'}
@@ -96,11 +99,11 @@ export function ImportErrorScreen(props: {error: Error; eventId?: string; autoRe
                   icon={SyncIcon}
                   size="large"
                 />
-              </Inline>
+              </HStack>
             </VStack>
           </VStack>
-        </Container>
-      </Flex>
-    </Card>
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }

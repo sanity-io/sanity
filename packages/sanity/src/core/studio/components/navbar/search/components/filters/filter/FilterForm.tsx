@@ -1,12 +1,17 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ErrorInfo, Suspense, useCallback, useState} from 'react'
 import FocusLock, {MoveFocusInside} from 'react-focus-lock'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {ErrorBoundary} from '../../../../../../../../ui-components/errorBoundary/ErrorBoundary'
+import {StudioCard} from '../../../../../../../astryx'
 import {LoadingBlock} from '../../../../../../../components/loadingBlock/LoadingBlock'
+import {mutedStyles} from '../../../../../../../form/inputs/arrays/common/typography'
 import {supportsTouch} from '../../../../../../../util/supportsTouch'
 import {useSearchState} from '../../../contexts/search/useSearchState'
 import {getFilterDefinition} from '../../../definitions/filters'
@@ -16,6 +21,18 @@ import {getFieldFromFilter, getFilterKey} from '../../../utils/filterUtils'
 import {FilterDetails} from '../common/FilterDetails'
 import {FilterError} from './FilterError'
 import {OperatorsMenuButton} from './OperatorsMenuButton'
+
+const styles = stylex.create({
+  form: {
+    display: 'flex',
+    flexDirection: 'column-reverse',
+  },
+  details: {
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInlineEnd: primitives['--sanity-space-2'],
+    paddingInlineStart: primitives['--sanity-space-1'],
+  },
+})
 
 interface FilterFormProps {
   filter: SearchFilter
@@ -79,14 +96,14 @@ export function FilterForm({filter}: FilterFormProps) {
   return (
     <ErrorBoundary onCatch={handleCatchError}>
       <FocusLock autoFocus={!supportsTouch} returnFocus>
-        <Flex
-          flexDirection="column-reverse"
+        <div
+          {...stylex.props(styles.form)}
           onKeyDownCapture={handleFormInteraction}
           onPointerDownCapture={handleFormInteraction}
         >
           {/* Value */}
           {Component && (
-            <Card borderTop padding={3}>
+            <StudioCard borderTop padding={3}>
               {/* Operator input components are code-split (see definitions/operators/lazyInputComponents).
                   FocusLock autofocuses when it mounts, before the input has loaded, so once the input
                   is in the DOM focus is moved into it; the wrapper sits outside the operator-keyed input
@@ -102,16 +119,16 @@ export function FilterForm({filter}: FilterFormProps) {
                   />
                 </MoveFocusInside>
               </Suspense>
-            </Card>
+            </StudioCard>
           )}
 
           {/* Title, description and operator */}
-          <Card padding={3}>
+          <StudioCard padding={3}>
             <VStack gap={3}>
-              <Flex alignItems="flex-start" gap={3} justifyContent="space-between">
-                <Box paddingLeft={1} paddingRight={2} paddingY={1}>
+              <HStack align="start" gap={3} justify="between">
+                <div {...stylex.props(styles.details)}>
                   <FilterDetails filter={filter} />
-                </Box>
+                </div>
 
                 {fullscreen && (
                   <Button
@@ -122,18 +139,18 @@ export function FilterForm({filter}: FilterFormProps) {
                     tooltipProps={{content: 'Remove filter'}}
                   />
                 )}
-              </Flex>
+              </HStack>
               {filterDefinition?.description && (
-                <Card border padding={3} radius={2} tone="transparent">
-                  <Text muted size={1} as="div" trim={true}>
+                <StudioCard border padding={3} radius={2} tone="transparent">
+                  <Text as="div" hasCapsize type="supporting" xstyle={mutedStyles.text}>
                     {filterDefinition.description}
                   </Text>
-                </Card>
+                </StudioCard>
               )}
               <OperatorsMenuButton filter={filter} operator={operator} />
             </VStack>
-          </Card>
-        </Flex>
+          </StudioCard>
+        </div>
       </FocusLock>
     </ErrorBoundary>
   )

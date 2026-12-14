@@ -1,5 +1,6 @@
 import {type ReleaseType} from '@sanity/client'
-import {type BadgeTone} from '@sanity/ui'
+
+import {type StateTone} from '../../../ui-components/_shared/tones'
 
 /**
  * @internal
@@ -24,7 +25,7 @@ export const ARCHIVED_RELEASE_STATES = ['archived', 'published']
 /**
  * @internal
  */
-export const RELEASE_TYPES_TONES: Record<ReleaseType, {tone: BadgeTone}> = {
+export const RELEASE_TYPES_TONES: Record<ReleaseType, {tone: StateTone}> = {
   asap: {
     tone: 'caution',
   },

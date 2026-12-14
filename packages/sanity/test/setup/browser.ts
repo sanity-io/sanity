@@ -3,6 +3,8 @@
 
 // oxlint-disable-next-line no-unassigned-import
 import './preferences'
+// Studio UI stack eval (Astryx arm): the cascade layer order, before any stylesheet names a layer
+import '@repo/stylex/layers.css'
 // The studio's own static styles: the `.css.ts` modules under test resolve to class names, and
 // `@repo/pandacss` (vitest.browser.config.mts) fills this stylesheet with their CSS — the
 // counterpart of the `sanity/bundle.css` import the built entry chunks carry, loaded first like it.
@@ -15,6 +17,16 @@ import '@repo/pandacss/panda.css'
 // two stylesheets overlap (resets, tokens, `prefers-reduced-motion` rules).
 import 'ui5/styles.css'
 import '@sanity/ui/styles.css'
+// Studio UI stack eval (Astryx arm): what the `sanity` entry point imports next to the two
+// stylesheets above. Astryx's prebuilt component styles (cascade layer `astryx-base`; the theme
+// tokens join `astryx-theme` when a `<Theme>` mounts) and the shared theme's self-hosted fonts.
+// Astryx's global `reset.css` stays out until `ui5` leaves, as in the studio.
+import '@astryxdesign/core/astryx.css'
+import '@fontsource-variable/inter/index.css'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource/ibm-plex-mono/600.css'
+import '@fontsource/ibm-plex-mono/700.css'
 // Fail any test during which react-dom reports a prop leaking onto a DOM element (see the module
 // for the matched diagnostics). Installed before the console overrides below so those wrap it.
 // oxlint-disable-next-line no-unassigned-import

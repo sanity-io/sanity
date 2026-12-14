@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {releasesUsEnglishLocaleBundle} from '../../../i18n'
 import {type ReleaseEvent} from '../events/types'
@@ -87,7 +87,7 @@ export function ReleaseActivityListItemStory() {
   return (
     <TestWrapper i18nBundles={[releasesUsEnglishLocaleBundle]} schemaTypes={[]}>
       <LocaleProvider>
-        <Card padding={3} style={{maxWidth: 480}}>
+        <StudioCard padding={3} style={{maxWidth: 480}}>
           <VStack gap={1}>
             {EVENTS.map((event) => (
               <ReleaseActivityListItem
@@ -98,7 +98,7 @@ export function ReleaseActivityListItemStory() {
               />
             ))}
           </VStack>
-        </Card>
+        </StudioCard>
       </LocaleProvider>
     </TestWrapper>
   )

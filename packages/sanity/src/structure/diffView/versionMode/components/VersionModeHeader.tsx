@@ -1,25 +1,18 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {CloseIcon} from '@sanity/icons/Close'
 import {LockIcon} from '@sanity/icons/Lock'
 import {TransferIcon} from '@sanity/icons/Transfer'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports -- we need more control over how the `Button` component is rendered
-  Button,
-  // oxlint-disable-next-line no-restricted-imports -- the resolved menu button props are spread onto the `@sanity/ui` Button above
-  type ButtonProps,
-  type ButtonTone,
-} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- the `VersionModeHeader` component needs more control over how the `MenuItem` component is rendered
-  MenuItem,
-} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
-import {type ComponentType, useMemo} from 'react'
+import {type ComponentType, type ReactNode, useMemo} from 'react'
 import {type ReleaseDocument, type TargetPerspective, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {type DocumentLayoutProps} from '../../../../core/config/types'
 import {useEditState} from '../../../../core/hooks/useEditState'
@@ -40,14 +33,50 @@ import {
   getVersionId,
   isSystemBundleName,
 } from '../../../../core/util/draftUtils'
+import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {structureLocaleNamespace} from '../../../i18n'
 import {useDiffViewRouter} from '../../hooks/useDiffViewRouter'
 import {useDiffViewState} from '../../hooks/useDiffViewState'
 import {findRelease} from '../../utils/findRelease'
 import {DocumentGroupPickerMenu} from './DocumentGroupPickerMenu'
-import {versionModeHeaderLayout, versionModeHeaderLayoutSection} from './VersionModeHeader.css'
+
+const styles = stylex.create({
+  layout: {
+    display: 'grid',
+    gridArea: 'header',
+    gridTemplateColumns: '1fr min-content 1fr',
+    borderBlockEndWidth: 1,
+    borderBlockEndStyle: 'solid',
+    borderBlockEndColor: 'var(--card-border-color)',
+  },
+  layoutSection: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    overflow: 'hidden',
+  },
+  title: {
+    padding: primitives['--sanity-space-4'],
+  },
+  arrow: {
+    paddingInline: primitives['--sanity-space-3'],
+  },
+  sideLabel: {
+    minWidth: 0,
+  },
+  icon: {
+    width: primitives['--sanity-font-text-1-icon-size'],
+    height: primitives['--sanity-font-text-1-icon-size'],
+    margin: '-0.375rem',
+  },
+  closeButton: {
+    padding: primitives['--sanity-space-3'],
+    justifySelf: 'end',
+  },
+})
 
 /**
  * The header component that is rendered when diff view is being used to compare versions of a
@@ -141,32 +170,27 @@ export const VersionModeHeader: ComponentType<
   )
 
   const closeButton = (
-    <Box
-      padding={3}
-      style={{
-        justifySelf: 'end',
-      }}
-    >
-      <Button icon={CloseIcon} mode="bleed" onClick={exitDiffView} padding={2} />
-    </Box>
+    <div {...stylex.props(styles.closeButton)}>
+      <Button icon={CloseIcon} mode="bleed" onClick={exitDiffView} tooltipProps={null} />
+    </div>
   )
 
   if (!variantsEnabled) {
     // Without Variants, the header is main's: no side labels, and the swap icon between the sides
     return (
-      <header className={versionModeHeaderLayout}>
-        <div className={versionModeHeaderLayoutSection}>
-          <Box padding={4}>
-            <Text as="h1" size={1} muted trim={true}>
+      <header {...stylex.props(styles.layout)}>
+        <div {...stylex.props(styles.layoutSection)}>
+          <div {...stylex.props(styles.title)}>
+            <Text as="h1" color="secondary" hasCapsize type="supporting">
               {t('compare-versions.title')}
             </Text>
-          </Box>
+          </div>
           {previousMenu}
         </div>
-        <Flex alignItems="center" paddingX={3}>
-          <Icon size={1} icon={TransferIcon} style={{margin: '-0.375rem'}} />
-        </Flex>
-        <div className={versionModeHeaderLayoutSection}>
+        <HStack align="center" xstyle={styles.arrow}>
+          <Icon icon={TransferIcon} xstyle={styles.icon} />
+        </HStack>
+        <div {...stylex.props(styles.layoutSection)}>
           {typeof documents?.next !== 'undefined' &&
             (hasDocumentGroupInventory ? (
               <DocumentGroupPickerMenu
@@ -184,28 +208,28 @@ export const VersionModeHeader: ComponentType<
   }
 
   return (
-    <header className={versionModeHeaderLayout}>
-      <div className={versionModeHeaderLayoutSection}>
-        <Box padding={4}>
-          <Text as="h1" size={1} muted trim={true}>
+    <header {...stylex.props(styles.layout)}>
+      <div {...stylex.props(styles.layoutSection)}>
+        <div {...stylex.props(styles.title)}>
+          <Text as="h1" color="secondary" hasCapsize type="supporting">
             {t('compare-versions.comparison-view.title')}
           </Text>
-        </Box>
-        <Flex alignItems="center" gap={2} style={{minWidth: 0}}>
-          <Text size={1} muted data-testid="diff-view-side-label-previous">
+        </div>
+        <HStack align="center" gap={2} xstyle={styles.sideLabel}>
+          <Text color="secondary" data-testid="diff-view-side-label-previous" type="supporting">
             {t('compare-versions.side.reference')}
           </Text>
           {previousMenu}
-        </Flex>
+        </HStack>
       </div>
-      <Flex alignItems="center" paddingX={3}>
+      <HStack align="center" xstyle={styles.arrow}>
         {/* The right side shows its changes against the left, so the two read as a direction,
             not as a swap (the menu item keeps its compare icon) */}
-        <Icon size={1} icon={ArrowRightIcon} style={{margin: '-0.375rem'}} />
-      </Flex>
-      <div className={versionModeHeaderLayoutSection}>
-        <Flex alignItems="center" gap={2} style={{minWidth: 0}}>
-          <Text size={1} muted data-testid="diff-view-side-label-next">
+        <Icon icon={ArrowRightIcon} xstyle={styles.icon} />
+      </HStack>
+      <div {...stylex.props(styles.layoutSection)}>
+        <HStack align="center" gap={2} xstyle={styles.sideLabel}>
+          <Text color="secondary" data-testid="diff-view-side-label-next" type="supporting">
             {t('compare-versions.side.compared')}
           </Text>
           {hasDocumentGroupInventory && typeof documents?.previous !== 'undefined' ? (
@@ -219,7 +243,7 @@ export const VersionModeHeader: ComponentType<
           ) : (
             nextVersionMenu
           )}
-        </Flex>
+        </HStack>
         {closeButton}
       </div>
     </header>
@@ -266,11 +290,7 @@ const VersionMenu: ComponentType<VersionMenuProps> = ({
   } = useWorkspace()
 
   if (releasesState === 'error') {
-    return (
-      <Badge tone="critical" radius={3}>
-        {tStructure('compare-version.error.loadReleases.title')}
-      </Badge>
-    )
+    return <Badge label={tStructure('compare-version.error.loadReleases.title')} variant="error" />
   }
 
   return (
@@ -280,10 +300,9 @@ const VersionMenu: ComponentType<VersionMenuProps> = ({
         <Button
           type="button"
           mode="bleed"
-          padding={2}
-          paddingRight={3}
           radius="full"
           selected
+          tooltipProps={null}
           {...getMenuButtonProps({selected, tCore, tStructure, releasesState})}
         />
       }
@@ -366,63 +385,46 @@ const VersionMenuItem: ComponentType<VersionMenuItemProps> = ({
     const releasePerspective = type === 'published' ? PUBLISHED : LATEST
 
     return (
-      <MenuItem padding={1} paddingRight={3} onClick={onClick} pressed={isSelected}>
-        <Flex gap={1}>
-          <ReleaseAvatar padding={2} release={releasePerspective} />
-          <Box paddingY={2}>
-            <Text
-              size={1}
-              weight="medium"
-              style={{color: 'var(--card-fg-color)'}}
-              as="div"
-              trim={true}
-            >
-              {tStructure(['compare-versions.status', type].join('.'))}
-            </Text>
-          </Box>
-        </Flex>
-      </MenuItem>
+      <MenuItem
+        onClick={onClick}
+        padding={1}
+        paddingRight={3}
+        preview={<ReleaseAvatar padding={2} release={releasePerspective} />}
+        pressed={isSelected}
+        text={tStructure(['compare-versions.status', type].join('.'))}
+      />
     )
   }
 
+  const releaseSubtitle =
+    release.metadata.releaseType === 'asap' || release.metadata.releaseType === 'undecided'
+      ? tCore(`release.type.${release.metadata.releaseType}`)
+      : release.metadata.releaseType === 'scheduled'
+        ? formatPublishDate(release)
+        : undefined
+
   return (
-    <MenuItem padding={1} paddingRight={3} onClick={onClick} pressed={isSelected}>
-      <Flex gap={1}>
-        <ReleaseAvatar padding={2} release={release} />
-        <Flex
-          flexBasis="0%"
-          flexGrow={1}
-          paddingY={2}
-          paddingRight={2}
-          gap={2}
-          flexDirection="column"
-        >
-          <ReleaseTitle
-            title={release.metadata.title}
-            fallback={tCore('release.placeholder-untitled-release')}
-            textProps={{size: 1, weight: 'medium'}}
-          />
-          {['asap', 'undecided'].includes(release.metadata.releaseType) && (
-            <Text size={1} style={{color: 'var(--card-muted-fg-color)'}} as="div" trim={true}>
-              {tCore(`release.type.${release.metadata.releaseType}`)}
-            </Text>
-          )}
-          {release.metadata.releaseType === 'scheduled' && (
-            <Text size={1} style={{color: 'var(--card-muted-fg-color)'}} as="div" trim={true}>
-              {formatPublishDate(release)}
-            </Text>
-          )}
-        </Flex>
-        <Flex flexBasis="auto" flexGrow={0} flexShrink={0}>
-          {isReleaseScheduledOrScheduling(release) && (
-            <Box padding={2}>
-              <Icon size={1} icon={LockIcon} style={{margin: '-0.375rem'}} />
-            </Box>
-          )}
-        </Flex>
-      </Flex>
-    </MenuItem>
+    <MenuItem
+      __unstable_subtitle={releaseSubtitle}
+      iconRight={isReleaseScheduledOrScheduling(release) ? LockIcon : undefined}
+      onClick={onClick}
+      padding={1}
+      paddingRight={3}
+      preview={<ReleaseAvatar padding={2} release={release} />}
+      pressed={isSelected}
+      text={release.metadata.title || tCore('release.placeholder-untitled-release')}
+    />
   )
+}
+
+type ButtonTone = NonNullable<ButtonProps['tone']>
+
+interface MenuButtonProps {
+  text: string
+  tone: ButtonTone
+  icon?: ReactNode
+  iconRight?: ReactNode
+  disabled?: boolean
 }
 
 function getMenuButtonProps({
@@ -435,7 +437,7 @@ function getMenuButtonProps({
   selected?: TargetPerspective
   tCore: TFunction
   tStructure: TFunction
-}): Pick<ButtonProps, 'text' | 'tone' | 'icon' | 'iconRight' | 'disabled'> {
+}): MenuButtonProps {
   if (releasesState === 'pending') {
     return {
       text: tCore('common.loading'),
@@ -467,7 +469,7 @@ function getMenuButtonProps({
   }
 
   return {
-    text: selected,
+    text: selected ?? '',
     // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
     icon: <ReleaseAvatar padding={1} releaseType="undecided" />,
     tone: 'neutral',

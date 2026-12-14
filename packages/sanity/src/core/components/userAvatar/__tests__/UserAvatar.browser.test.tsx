@@ -51,7 +51,7 @@ it('commits the surrounding content with the avatar skeleton while the image loa
     const observer = new MutationObserver(() => {
       if (content.textContent?.includes('Sibling content')) {
         observer.disconnect()
-        resolve(content.querySelector('[data-ui="Skeleton"]') !== null)
+        resolve(content.querySelector('[data-testid="avatar-skeleton"]') !== null)
       }
     })
     observer.observe(content, {childList: true, subtree: true})

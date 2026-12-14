@@ -1,12 +1,16 @@
+import {Grid} from '@astryxdesign/core/Grid'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {DEFAULT_MAX_FIELD_DEPTH} from '@sanity/schema/_internal'
 import {type SanityDocumentLike} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
 import {map, type Observable} from 'rxjs'
 import {type SanityClient, type SchemaType, type SearchStrategy, useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Grid, Box, Flex} from 'ui5'
 
+import {useStudioToast} from '../../../core/astryx'
 import {ReferenceAutocomplete} from '../../../core/form/inputs/ReferenceInput/ReferenceAutocomplete'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {createSearch} from '../../../core/search/search'
@@ -28,6 +32,12 @@ interface ReferenceSearchHit {
   _id: string
   _type: string
 }
+
+const styles = stylex.create({
+  title: {
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+})
 
 const NO_FILTER = () => true
 
@@ -96,7 +106,7 @@ export function AddIncomingReference({
   creationAllowed: IncomingReferencesOptions['creationAllowed']
 }) {
   const {t} = useTranslation(structureLocaleNamespace)
-  const {push} = useToast()
+  const {push} = useStudioToast()
   const schema = useSchema()
   const schemaType = schema.get(type)
   const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
@@ -147,12 +157,12 @@ export function AddIncomingReference({
   )
 
   return (
-    <Flex gap={2} padding={2} flexDirection="column">
-      <Box paddingY={2}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+    <VStack gap={2} padding={2}>
+      <div {...stylex.props(styles.title)}>
+        <Text as="div" hasCapsize type="label">
           {t('incoming-references-input.reference-from', {type})}
         </Text>
-      </Box>
+      </div>
       <Grid gap={creationAllowed ? 2 : 0} style={{gridTemplateColumns: '1fr min-content'}}>
         <ReferenceAutocomplete
           id={`${type}-autocomplete`}
@@ -178,6 +188,6 @@ export function AddIncomingReference({
           fieldName={fieldName}
         />
       </Grid>
-    </Flex>
+    </VStack>
   )
 }

@@ -1,4 +1,3 @@
-import {PortalProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type ReactElement} from 'react'
@@ -7,10 +6,12 @@ import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
+import {PortalProvider} from '../../../../../core/astryx'
 import {perspectiveContextValueMock} from '../../../../__mocks__/usePerspective.mock'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../i18n'
 import {useStructureTool} from '../../../../useStructureTool'
+import {isDisabled} from '../../__tests__/isDisabled'
 import {DOCUMENT_GROUP_INSPECTOR_NAME} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
 import {DocumentPanel} from '../DocumentPanel'
@@ -52,7 +53,7 @@ const portalBoundaryCapture = vi.hoisted(() => ({current: null as HTMLElement | 
 vi.mock('../documentViews/FormView', async () => {
   const {useState} = await import('react')
   const {createPortal} = await import('react-dom')
-  const {usePortal} = await import('@sanity/ui')
+  const {usePortal} = await import('../../../../../core/astryx')
   const {usePortalBoundary} =
     await import('../../../../../core/components/portalBoundary/usePortalBoundary')
 
@@ -84,7 +85,7 @@ const ANCESTOR_PORTAL_ELEMENT = vi.hoisted(() => 'test-ancestor-portal')
 
 // Portals by name, as `ConfirmDeleteDialog` in the document group inspector does.
 vi.mock('../../documentInspector/DocumentInspectorPanel', async () => {
-  const {Portal} = await import('@sanity/ui')
+  const {Portal} = await import('../../../../../core/astryx')
   const {DOCUMENT_PANEL_PORTAL_ELEMENT} = await import('../../../../constants')
 
   return {
@@ -577,7 +578,7 @@ describe('DocumentPanel Add to release', () => {
 
       const buttons = await screen.findAllByRole('button', {name: 'Add to release'})
       expect(buttons).toHaveLength(1)
-      expect(buttons[0]).toBeEnabled()
+      expect(isDisabled(buttons[0])).toBe(false)
       expect(buttons[0]).toHaveAttribute('data-mode', 'default')
       expect(screen.queryByRole('button', {name: 'Create variant'})).toBeNull()
       expect(

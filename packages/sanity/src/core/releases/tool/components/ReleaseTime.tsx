@@ -1,5 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
 import {LockIcon} from '@sanity/icons/Lock'
-import {Text, Box, Flex, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useReleaseTime} from '../../hooks/useReleaseTime'
@@ -7,6 +10,10 @@ import {releasesLocaleNamespace} from '../../i18n'
 import {ARCHIVED_RELEASE_STATES} from '../../util/const'
 import {isReleaseScheduledOrScheduling} from '../../util/util'
 import {type TableRelease} from '../overview/ReleasesOverview'
+
+const layout = stylex.create({
+  paddingBlock4: {paddingBlock: 4},
+})
 
 export const ReleaseTime: React.FC<{release: TableRelease}> = ({release}) => {
   const {t} = useTranslation()
@@ -17,14 +24,21 @@ export const ReleaseTime: React.FC<{release: TableRelease}> = ({release}) => {
 
   if (metadata.releaseType === 'asap') {
     return (
-      <Text size={1} muted weight="medium" as="div" trim={true}>
+      <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
         {t('release.type.asap')}
       </Text>
     )
   }
   if (metadata.releaseType === 'undecided') {
     return (
-      <Text size={1} muted weight="medium" style={{opacity: 0.5}} as="div" trim={true}>
+      <Text
+        as="div"
+        hasCapsize
+        type="supporting"
+        weight="medium"
+        color="secondary"
+        style={{opacity: 0.5}}
+      >
         {t('release.type.undecided')}
       </Text>
     )
@@ -36,37 +50,37 @@ export const ReleaseTime: React.FC<{release: TableRelease}> = ({release}) => {
   const isInArchivedView = ARCHIVED_RELEASE_STATES.includes(release.state)
 
   return (
-    <Flex gap={1} alignItems="center" flexWrap="wrap">
+    <HStack align="center" gap={1} wrap="wrap">
       {isScheduledOrScheduling && (
-        <Box paddingY={1}>
+        <div {...stylex.props(layout.paddingBlock4)}>
           <Icon
-            size={1}
-            muted
-            style={{margin: '-0.375rem'}}
             icon={LockIcon}
+            size="md"
+            color="secondary"
+            style={{margin: '-0.375rem'}}
             data-testid="release-lock-icon"
           />
-        </Box>
+        </div>
       )}
       {!isInArchivedView && (
         <>
-          <Box paddingY={1}>
-            <Text size={1} muted as="div" trim={true}>
+          <div {...stylex.props(layout.paddingBlock4)}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               {isScheduledOrScheduling ? tRelease('time.scheduled') : tRelease('time.estimated')}
             </Text>
-          </Box>
-          <Box paddingY={1}>
-            <Text size={1} muted as="div" trim={true}>
+          </div>
+          <div {...stylex.props(layout.paddingBlock4)}>
+            <Text as="div" hasCapsize type="supporting" color="secondary">
               {'·'}
             </Text>
-          </Box>
+          </div>
         </>
       )}
-      <Box paddingY={1}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+      <div {...stylex.props(layout.paddingBlock4)}>
+        <Text as="div" hasCapsize type="supporting" weight="medium">
           {getReleaseTime(release)}
         </Text>
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 }

@@ -1,13 +1,17 @@
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {css, styled} from 'styled-components'
-import {Heading, Text, Box, PressArea, VStack} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {structureLocaleNamespace} from '../../../../i18n'
+import {textStyles} from '../../textStyles'
 
 interface DocumentHeaderProps {
   documentId: string
@@ -24,47 +28,51 @@ interface DocumentHeaderProps {
 const preventDefault = (event: MouseEvent<HTMLButtonElement>) => event.preventDefault()
 
 /**
- * Use CSS container queries to conditionally render headings at different sizes.
- * We hide this entire container (including the document type) if container queries
- * not supported in the current browser.
- *
- * Note that usage of container queries in `styled-components` is only supported in `6.x`.
- * As such, studios that include `"styled-components": "<6"` as a dependency will only see
- * the largest heading size here, even if their browser supports it!
+ * Container queries pick the heading size from the width of the title container, so the title
+ * shrinks with the pane rather than with the window.
  */
-
-const TitleContainer = styled(VStack)`
-  ${({theme}) => {
-    return css`
-      @supports not (container-type: inline-size) {
-        display: none !important;
-      }
-
-      container-type: inline-size;
-
-      [data-heading] {
-        font-size: ${theme.sanity.fonts.heading.sizes[4].fontSize /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-        line-height: ${theme.sanity.fonts.heading.sizes[4].lineHeight /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-        overflow-wrap: break-word;
-        text-wrap: pretty;
-      }
-
-      @container (max-width: 560px) {
-        [data-heading] {
-          font-size: ${theme.sanity.fonts.heading.sizes[3].fontSize /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-          line-height: ${theme.sanity.fonts.heading.sizes[3].lineHeight /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-        }
-      }
-
-      @container (max-width: 420px) {
-        [data-heading] {
-          font-size: ${theme.sanity.fonts.heading.sizes[2].fontSize /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-          line-height: ${theme.sanity.fonts.heading.sizes[2].lineHeight /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-        }
-      }
-    `
-  }}
-`
+const styles = stylex.create({
+  titleContainer: {
+    containerType: 'inline-size',
+    marginBottom: primitives['--sanity-space-6'],
+  },
+  heading: {
+    fontSize: {
+      'default': primitives['--sanity-font-heading-4-font-size'],
+      '@container (max-width: 560px)': primitives['--sanity-font-heading-3-font-size'],
+      '@container (max-width: 420px)': primitives['--sanity-font-heading-2-font-size'],
+    },
+    lineHeight: {
+      'default': primitives['--sanity-font-heading-4-line-height'],
+      '@container (max-width: 560px)': primitives['--sanity-font-heading-3-line-height'],
+      '@container (max-width: 420px)': primitives['--sanity-font-heading-2-line-height'],
+    },
+    overflowWrap: 'break-word',
+    textWrap: 'pretty',
+  },
+  titleButtonBox: {
+    display: 'block',
+    width: 'fit-content',
+  },
+  pressArea: {
+    appearance: 'none',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    borderWidth: 0,
+    borderRadius: primitives['--sanity-radius-2'],
+    color: 'inherit',
+    cursor: 'pointer',
+    font: 'inherit',
+    margin: 0,
+    outline: 'none',
+    padding: 0,
+    textAlign: 'start',
+    boxShadow: {
+      'default': null,
+      ':focus-visible': `0 0 0 ${semantic['--sanity-focus-ring-width']} ${semantic['--sanity-color-focus-ring']}`,
+    },
+  },
+})
 
 /**
  * Header containing current document title and type.
@@ -83,10 +91,10 @@ export const FormHeader = ({documentId, schemaType, title, onTitleClick}: Docume
   const titleText = title ?? t('document-view.form-view.form-title-fallback')
 
   return (
-    <TitleContainer marginBottom={6} gap={4}>
+    <VStack gap={5} xstyle={styles.titleContainer}>
       {!isSingleton && (
-        <Inline gap={1}>
-          <Text muted size={1} as="div" trim={true}>
+        <HStack align="center" gap={1} wrap="wrap">
+          <Text type="supporting" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
             {schemaType.title ?? schemaType.name}
           </Text>
           {description && (
@@ -94,33 +102,35 @@ export const FormHeader = ({documentId, schemaType, title, onTitleClick}: Docume
               <InfoOutlineIcon data-testid="schema-description-icon" />
             </Tooltip>
           )}
-        </Inline>
+        </HStack>
       )}
       <Heading
-        as="h2"
+        level={2}
+        color="inherit"
         data-heading
-        style={title ? undefined : {color: 'var(--sui-foreground-low)'}}
+        xstyle={[styles.heading, !title && textStyles.muted]}
         data-testid="document-panel-document-title"
-        trim
+        hasCapsize
       >
         {onTitleClick ? (
           // The heading wraps the button rather than sitting inside it: a button's children are
           // presentational, so a heading inside one loses its role. The text keeps the heading's
-          // container-query sizes, which a v5 Text would override.
-          <Box as="span" width="fit-content">
-            <PressArea
+          // container-query sizes.
+          <span {...stylex.props(styles.titleButtonBox)}>
+            <button
+              {...stylex.props(styles.pressArea)}
               data-testid="document-panel-document-title-field"
               onClick={onTitleClick}
               onMouseDown={preventDefault}
               type="button"
             >
               {titleText}
-            </PressArea>
-          </Box>
+            </button>
+          </span>
         ) : (
           titleText
         )}
       </Heading>
-    </TitleContainer>
+    </VStack>
   )
 }

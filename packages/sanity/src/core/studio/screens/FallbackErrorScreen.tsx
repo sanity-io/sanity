@@ -1,10 +1,16 @@
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
-import {Heading, Code, Text, Container, VStack, Flex} from 'ui5'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../astryx'
 import {ErrorActions} from '../../components/errorActions/ErrorActions'
 import {isDev, isProd} from '../../environment'
 import {isClientRequestError} from '../requestErrors/classify'
+import {ErrorCodeBlock} from './ErrorCodeBlock'
 
 const TIP_SNIPPET = `const {attempt, handle} = useStudioErrorHandler()
 
@@ -13,6 +19,14 @@ const data = await attempt(() => client.fetch(query), {retryable: true})
 
 // or fire-and-surface in a .catch
 client.create(doc).catch(handle)`
+
+const styles = stylex.create({
+  screen: {height: '100%'},
+  sections: {gap: primitives['--sanity-space-6']},
+  container: {maxWidth: primitives['--sanity-container-3'], width: '100%', marginInline: 'auto'},
+  message: {fontWeight: 700, whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'},
+  muted: {color: 'var(--card-muted-fg-color)'},
+})
 
 export function FallbackErrorScreen(props: {
   error: Error
@@ -30,85 +44,84 @@ export function FallbackErrorScreen(props: {
   const showRequestErrorTip = isDev && isClientRequestError(error)
 
   return (
-    <Card
+    <StudioCard
       data-testid="studio-error-screen"
       data-error={message || heading}
-      height="fill"
       overflow="auto"
       paddingY={[4, 5, 6, 7]}
       paddingX={4}
-      sizing="border"
+      xstyle={styles.screen}
     >
-      <Flex alignItems="center" height="100%">
-        <Container size={3}>
-          <VStack gap={6}>
-            <VStack gap={4}>
-              <Heading as="h1" trim>
+      <HStack align="center" height="100%">
+        <div {...stylex.props(styles.container)}>
+          <VStack xstyle={styles.sections}>
+            <VStack gap={5}>
+              <Heading level={1} hasCapsize>
                 {heading}
               </Heading>
-              <Text as="div" trim={true}>
+              <Text as="div" hasCapsize>
                 An error occurred that Sanity Studio was unable to recover from.
               </Text>
               {isProd && (
-                <Text as="div" trim={true}>
+                <Text as="div" hasCapsize>
                   <strong>To report this error,</strong> copy the error details and share them with
                   your development team or Sanity Support.
                 </Text>
               )}
               {isDev && (
-                <Card border radius={2} overflow="auto" padding={4} tone="critical">
-                  <VStack gap={4}>
+                <StudioCard border radius={2} overflow="auto" padding={4} tone="critical">
+                  <VStack gap={5}>
                     {message && (
-                      <Code
-                        size={1}
-                        style={{
-                          fontWeight: 'var(--sui-bold)',
-                        }}
-                        trim
-                      >
+                      <Text as="div" type="code" size="xsm" xstyle={styles.message} hasCapsize>
                         {message}
-                      </Code>
+                      </Text>
                     )}
-                    {stack && (
-                      <Code size={1} trim>
-                        {stack}
-                      </Code>
-                    )}
+                    {stack && <ErrorCodeBlock code={stack} />}
                     {eventId && (
-                      <Code size={1} trim>
+                      <Text as="div" type="code" size="xsm" hasCapsize>
                         Event ID: {eventId}
-                      </Code>
+                      </Text>
                     )}
                   </VStack>
-                </Card>
+                </StudioCard>
               )}
               {showRequestErrorTip && (
-                <Card border radius={2} padding={4} tone="caution">
+                <StudioCard border radius={2} padding={4} tone="caution">
                   <VStack gap={3}>
-                    <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+                    <Text type="supporting" weight="medium" as="div" color="inherit" hasCapsize>
                       Developer tip
                     </Text>
-                    <Text size={1} muted as="div" trim={true} tone="caution">
+                    <Text
+                      type="supporting"
+                      as="div"
+                      color="inherit"
+                      xstyle={styles.muted}
+                      hasCapsize
+                    >
                       Request errors that the Studio can recover from (network failures, 5xx, 429,
                       session expiry) shouldn&apos;t reach this screen. Handle the error where you
                       issue the request, or delegate it to the Studio&apos;s built-in error UI:
                     </Text>
-                    <Card border radius={1} overflow="auto" padding={3} tone="transparent">
-                      <Code size={1} trim>
-                        {TIP_SNIPPET}
-                      </Code>
-                    </Card>
-                    <Text size={1} muted as="div" trim={true} tone="caution">
+                    <StudioCard border radius={1} overflow="auto" padding={3} tone="transparent">
+                      <ErrorCodeBlock code={TIP_SNIPPET} />
+                    </StudioCard>
+                    <Text
+                      type="supporting"
+                      as="div"
+                      color="inherit"
+                      xstyle={styles.muted}
+                      hasCapsize
+                    >
                       This tip is only shown in development.
                     </Text>
                   </VStack>
-                </Card>
+                </StudioCard>
               )}
             </VStack>
             <ErrorActions error={error} eventId={eventId} onRetry={onReset} size="large" />
           </VStack>
-        </Container>
-      </Flex>
-    </Card>
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }

@@ -1,12 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {at, set} from '@sanity/mutate'
 import {applyPatches} from '@sanity/mutate/_unstable_apply'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {type FormEvent, useCallback, useMemo, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {StudioCard, useStudioToast} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {useAllVariants} from '../../store/useAllVariants'
@@ -14,6 +15,15 @@ import {type EditableSystemVariant} from '../../types'
 import {getIsVariantInvalid} from '../../util/getIsVariantInvalid'
 import {getVariantUniquenessValidation} from '../../util/uniquenessValidation'
 import {VariantForm, type VariantFormChangeHandler} from './VariantForm'
+
+const styles = stylex.create({
+  form: {
+    paddingBottom: primitives['--sanity-space-4'],
+  },
+  actions: {
+    paddingTop: primitives['--sanity-space-5'],
+  },
+})
 
 interface VariantDialogProps {
   confirmDataTestId: string
@@ -41,7 +51,7 @@ export function VariantDialog(props: VariantDialogProps): React.JSX.Element {
     onSubmit,
     renderCancelButton = false,
   } = props
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation(variantsLocaleNamespace)
   const [variant, setVariant] = useState(initialValue)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -105,9 +115,9 @@ export function VariantDialog(props: VariantDialogProps): React.JSX.Element {
       padding={false}
       width={1}
     >
-      <Card borderTop padding={4}>
+      <StudioCard borderTop padding={4}>
         <form onSubmit={handleSubmit}>
-          <Box paddingBottom={4}>
+          <div {...stylex.props(styles.form)}>
             <VariantForm
               duplicateConditionsOf={duplicateConditionsOf}
               duplicateTitleOf={duplicateTitleOf}
@@ -118,8 +128,8 @@ export function VariantDialog(props: VariantDialogProps): React.JSX.Element {
               showValidation={showValidation}
               value={variant}
             />
-          </Box>
-          <Flex gap={2} justifyContent="flex-end" paddingTop={5}>
+          </div>
+          <HStack gap={2} justify="end" xstyle={styles.actions}>
             {renderCancelButton && (
               <Button
                 disabled={isSubmitting}
@@ -137,9 +147,9 @@ export function VariantDialog(props: VariantDialogProps): React.JSX.Element {
               text={confirmText}
               type="submit"
             />
-          </Flex>
+          </HStack>
         </form>
-      </Card>
+      </StudioCard>
     </Dialog>
   )
 }

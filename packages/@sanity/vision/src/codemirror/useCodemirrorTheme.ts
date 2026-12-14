@@ -2,27 +2,35 @@ import {HighlightStyle, syntaxHighlighting, type TagStyle} from '@codemirror/lan
 import {type Extension} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
 import {tags as t} from '@lezer/highlight'
-import {rem, type Theme} from '@sanity/ui'
 import {useMemo} from 'react'
 
 import {EDITOR_LINE_HEIGHT} from './editorMetrics'
 
+// The colors of the editors are the custom properties of the studio card they render in, and the
+// fonts and sizes the theme's own, so they follow the theme, custom ones too
+const card = {
+  fg: 'var(--card-fg-color)',
+  bg: 'var(--card-bg-color)',
+  border: 'var(--card-border-color)',
+  muted: {fg: 'var(--card-muted-fg-color)'},
+  link: {fg: 'var(--card-link-color)'},
+}
+
+const fonts = {
+  code: {family: 'var(--sanity-font-family-mono)', size: 'var(--sanity-font-code-1-font-size)'},
+  text: {family: 'var(--sanity-font-family-sans)', size: 'var(--sanity-font-text-1-font-size)'},
+}
+
 // The explicit return type keeps declaration emit portable (TS2883): without it the inferred
 // type references `Extension` from @codemirror/state through a non-portable .pnpm path
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export function useCodemirrorTheme(theme: Theme): Extension[] {
-  const cmTheme = useMemo(() => createTheme(theme), [theme])
-  const cmHighlight = useMemo(() => syntaxHighlighting(createHighlight(theme)), [theme])
+export function useCodemirrorTheme(dark: boolean): Extension[] {
+  const cmTheme = useMemo(() => createTheme(dark), [dark])
+  const cmHighlight = useMemo(() => syntaxHighlighting(createHighlight()), [])
 
   return [cmTheme, cmHighlight]
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-function createTheme(theme: Theme) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {color, fonts} = theme.sanity
-  const card = color.card.enabled
-  // The editors render inside a studio card, so its tokens follow the theme, custom ones too
+function createTheme(dark: boolean) {
   const cursor = 'var(--card-focus-ring-color)'
   const selection = 'color-mix(in srgb, var(--card-focus-ring-color) 22%, transparent)'
 
@@ -43,7 +51,7 @@ function createTheme(theme: Theme) {
 
       '.cm-editor': {
         fontFamily: fonts.code.family,
-        fontSize: rem(fonts.code.sizes[1].fontSize),
+        fontSize: fonts.code.size,
         lineHeight: 'inherit',
       },
 
@@ -90,11 +98,11 @@ function createTheme(theme: Theme) {
       // Function documentation on hover and next to completions, and the extract button
       '.cm-vision-function-doc, .cm-vision-extract-button': {
         fontFamily: fonts.text.family,
-        fontSize: rem(fonts.text.sizes[1].fontSize),
+        fontSize: fonts.text.size,
       },
       '.cm-vision-function-code, .cm-vision-function-doc code': {
         fontFamily: fonts.code.family,
-        fontSize: rem(fonts.code.sizes[1].fontSize),
+        fontSize: fonts.code.size,
       },
       '.cm-vision-function-note': {color: card.muted.fg},
       '.cm-vision-function-link': {color: card.link.fg},
@@ -108,22 +116,28 @@ function createTheme(theme: Theme) {
       },
       '.cm-completionDetail': {color: card.muted.fg, fontStyle: 'normal', marginLeft: '1em'},
     },
-    {dark: color.dark},
+    {dark},
   )
 }
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-function createHighlight(theme: Theme) {
-  return HighlightStyle.define(createHighlightSpecs(theme))
+function createHighlight() {
+  return HighlightStyle.define(createHighlightSpecs())
 }
 
 /** The editors' syntax colors by highlight tag, which code shown outside an editor uses too */
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-export function createHighlightSpecs(theme: Theme): TagStyle[] {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const c = theme.sanity.color.base
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const s = theme.sanity.color.syntax
+export function createHighlightSpecs(): TagStyle[] {
+  const s = {
+    keyword: 'var(--sanity-color-syntax-keyword)',
+    property: 'var(--sanity-color-syntax-property)',
+    function: 'var(--sanity-color-syntax-function)',
+    variable: 'var(--sanity-color-syntax-variable)',
+    constant: 'var(--sanity-color-syntax-constant)',
+    number: 'var(--sanity-color-syntax-number)',
+    operator: 'var(--sanity-color-syntax-operator)',
+    comment: 'var(--sanity-color-syntax-comment)',
+    boolean: 'var(--sanity-color-syntax-boolean)',
+    string: 'var(--sanity-color-syntax-string)',
+  }
   return [
     {tag: t.keyword, color: s.keyword},
     {tag: [t.propertyName, t.name, t.deleted, t.character, t.macroName], color: s.property},
@@ -154,6 +168,6 @@ export function createHighlightSpecs(theme: Theme): TagStyle[] {
     {tag: t.heading, fontWeight: 'bold', color: s.property},
     {tag: [t.atom, t.bool, t.special(t.variableName)], color: s.boolean},
     {tag: [t.processingInstruction, t.string, t.inserted], color: s.string},
-    {tag: t.invalid, color: c.fg},
+    {tag: t.invalid, color: card.fg},
   ]
 }

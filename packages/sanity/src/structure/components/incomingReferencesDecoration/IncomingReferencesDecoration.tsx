@@ -1,8 +1,21 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {IncomingReferencesList} from './IncomingReferencesList'
 import {type IncomingReferencesOptions} from './types'
+
+const styles = stylex.create({
+  header: {
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+  label: {
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+})
 
 /**
  * @beta
@@ -28,21 +41,21 @@ export function IncomingReferencesDecoration(
 
   return (
     <VStack gap={2}>
-      <Box paddingY={2}>
+      <div {...stylex.props(styles.header)}>
         <VStack gap={3}>
-          <Flex alignItems="center" paddingY={1}>
-            <Text as="label" weight="medium" size={1} trim={true}>
+          <HStack align="center" xstyle={styles.label}>
+            <Text as="label" hasCapsize type="label">
               {title || startCase(name)}
             </Text>
-          </Flex>
+          </HStack>
 
           {description && (
-            <Text muted size={1} as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="supporting">
               {description}
             </Text>
           )}
         </VStack>
-      </Box>
+      </div>
       <IncomingReferencesList
         name={name}
         types={types}

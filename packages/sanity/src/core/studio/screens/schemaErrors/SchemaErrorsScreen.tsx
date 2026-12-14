@@ -1,10 +1,15 @@
+import {Grid} from '@astryxdesign/core/Grid'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Schema} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect} from 'react'
-import {Heading, Code, Text, Container, Flex, Grid, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard, useStudioToast} from '../../../astryx'
 import {type SchemaErrorContext} from '../../../config/SchemaError'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCopyToClipboard} from '../../hooks/useCopyToClipboard'
@@ -12,21 +17,27 @@ import {formatSchemaErrorsToMarkdown} from './formatSchemaErrorsToMarkdown'
 import {reportWarnings} from './reportWarnings'
 import {SchemaProblemGroups} from './SchemaProblemGroups'
 
-interface SchemaErrorsScreenProps {
+export interface SchemaErrorsScreenProps {
   schema: Schema
   /** Which workspace and source the schema belongs to, when the thrower knew it */
   context?: SchemaErrorContext
 }
 
+const styles = stylex.create({
+  screen: {height: '100%'},
+  container: {maxWidth: primitives['--sanity-container-1'], width: '100%', marginInline: 'auto'},
+  columns: {gridTemplateColumns: 'max-content auto'},
+})
+
 function ContextRow(props: {label: string; value: string}) {
   return (
     <>
-      <Text size={1} weight="medium" as="div" trim={true}>
+      <Text type="supporting" weight="medium" as="div" hasCapsize>
         {props.label}
       </Text>
-      <Code size={1} trim>
+      <Text type="code" size="xsm" as="div" hasCapsize>
         {props.value}
-      </Code>
+      </Text>
     </>
   )
 }
@@ -39,7 +50,7 @@ export function SchemaErrorsScreen({schema, context}: SchemaErrorsScreenProps) {
 
   useEffect(() => reportWarnings(schema), [schema])
 
-  const toast = useToast()
+  const toast = useStudioToast()
   // Every call carries an inline default: prepareConfig throws above LocaleProvider,
   // so on that path there is no translator and a bare key would reach the screen.
   const {t} = useTranslation('studio')
@@ -79,19 +90,18 @@ export function SchemaErrorsScreen({schema, context}: SchemaErrorsScreenProps) {
   }
 
   return (
-    <Card
+    <StudioCard
       data-testid="studio-error-screen"
       data-error="Schema errors"
-      height="fill"
       overflow="auto"
       paddingY={[4, 5, 6, 7]}
       paddingX={4}
-      sizing="border"
+      xstyle={styles.screen}
     >
-      <Container size={1}>
-        <VStack gap={5}>
-          <Flex justifyContent="space-between" alignItems="center" gap={2}>
-            <Heading as="h1" trim>
+      <div {...stylex.props(styles.container)}>
+        <VStack gap={8}>
+          <HStack justify="between" align="center" gap={2}>
+            <Heading level={1} hasCapsize>
               {t('schema-errors.title', 'Schema errors')}
             </Heading>
             <Button
@@ -101,9 +111,9 @@ export function SchemaErrorsScreen({schema, context}: SchemaErrorsScreenProps) {
               )}
               onClick={handleCopyToClipboard}
             />
-          </Flex>
+          </HStack>
           {context && (
-            <Card
+            <StudioCard
               border
               padding={4}
               radius={2}
@@ -111,10 +121,10 @@ export function SchemaErrorsScreen({schema, context}: SchemaErrorsScreenProps) {
               data-testid="schema-error-location"
             >
               <VStack gap={3}>
-                <Text size={1} weight="medium" as="div" trim={true}>
+                <Text type="supporting" weight="medium" as="div" hasCapsize>
                   {t('schema-errors.location.title', 'Error location')}
                 </Text>
-                <Grid gap={2} gridTemplateColumns="max-content auto">
+                <Grid gap={2} xstyle={styles.columns}>
                   <ContextRow
                     label={t('schema-errors.location.workspace', 'Workspace')}
                     value={context.workspaceName}
@@ -130,11 +140,11 @@ export function SchemaErrorsScreen({schema, context}: SchemaErrorsScreenProps) {
                   />
                 </Grid>
               </VStack>
-            </Card>
+            </StudioCard>
           )}
           <SchemaProblemGroups problemGroups={groupsWithErrors} />
         </VStack>
-      </Container>
-    </Card>
+      </div>
+    </StudioCard>
   )
 }

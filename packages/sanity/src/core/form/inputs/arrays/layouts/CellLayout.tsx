@@ -1,13 +1,13 @@
-import {Card, type CardTone} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps, type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
 
+import {StudioCard, type StudioCardTone} from '../../../../astryx'
 import {DragHandle} from '../common/DragHandle'
-import {MOVING_ITEM_CLASS_NAME} from '../common/list'
 
 interface RowLayoutProps {
-  tone?: CardTone
+  tone?: StudioCardTone
   dragHandle?: boolean
   presence?: ReactNode
   validation?: ReactNode
@@ -15,63 +15,57 @@ interface RowLayoutProps {
   footer?: ReactNode
   selected?: boolean
   children?: ReactNode
+  readOnly?: boolean
+  /** A `@sanity/ui` 4 radius index. */
+  radius?: number
 }
 
-const FooterFlex = styled(Flex)`
-  min-height: 33px;
-`
-const PresenceFlex = styled(Flex)`
-  position: absolute;
-  top: 0;
-  right: 0;
-  height: 33px;
-`
-
-const DragHandleCard = styled(Card)`
-  position: absolute;
-  top: 0;
-  left: 0;
-`
-const Root = styled(Card)`
-  /* Until Card is migrated, this is needed to keep its display styling from overriding Flex */
-  &&:not([hidden]) {
-    display: flex;
-  }
-
-  transition: border-color 250ms;
-  box-sizing: border-box;
-  position: relative;
-
-  @media (hover: hover) {
-    ${DragHandleCard} {
-      opacity: 0;
-    }
-
-    &:hover,
-    &:focus-within {
-      ${DragHandleCard} {
-        opacity: 1;
-      }
-    }
-  }
-
-  .${MOVING_ITEM_CLASS_NAME} & {
-    box-shadow:
-      0 0 0 0,
-      0 8px 17px 2px var(--card-shadow-umbra-color),
-      0 3px 14px 2px var(--card-shadow-penumbra-color),
-      0 5px 5px -3px var(--card-shadow-ambient-color);
-  }
-
-  &[aria-selected='true'] {
-    box-shadow: 0 0 0 2px var(--card-focus-ring-color);
-  }
-`
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    boxSizing: 'border-box',
+    position: 'relative',
+    transitionProperty: 'border-color',
+    transitionDuration: '250ms',
+    // Set on the sortable item that is being dragged (see `list.tsx`), as `.moving &` was
+    boxShadow: 'var(--array-item-moving-shadow, none)',
+  },
+  selected: {
+    boxShadow: `0 0 0 2px var(--card-focus-ring-color)`,
+  },
+  dragHandle: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    display: 'flex',
+    margin: primitives['--sanity-space-1'],
+    // Show the handle while the cell is hovered or has focus inside, when there is a pointer to hover with
+    opacity: {
+      'default': null,
+      '@media (hover: hover)': {
+        default: 0,
+        [stylex.when.ancestor(':hover')]: 1,
+        [stylex.when.ancestor(':focus-within')]: 1,
+      },
+    },
+  },
+  presence: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    height: '33px',
+    marginInline: primitives['--sanity-space-1'],
+  },
+  footer: {
+    minHeight: '33px',
+  },
+})
 
 /**
  * Use this to get the layout for grid items
  */
-export function CellLayout(props: RowLayoutProps & ComponentProps<typeof Root>) {
+export function CellLayout(props: RowLayoutProps & ComponentProps<'div'>) {
   const {
     validation,
     selected,
@@ -82,45 +76,39 @@ export function CellLayout(props: RowLayoutProps & ComponentProps<typeof Root>) 
     menu,
     footer,
     readOnly,
+    radius = 1,
     ...rest
   } = props
 
   return (
-    <Root
-      forwardedAs={Flex}
-      flexDirection="column"
+    <StudioCard
       border
       selected={selected}
       aria-selected={selected}
-      radius={1}
+      radius={radius}
       tone={tone}
       {...rest}
+      xstyle={[stylex.defaultMarker(), styles.root, selected && styles.selected]}
     >
       {children}
 
       {dragHandle && (
-        <DragHandleCard
-          margin={1}
-          radius={2}
-          display="flex"
-          tone="inherit"
-          data-ui="DragHandleCard"
-        >
+        <StudioCard radius={2} tone="inherit" data-ui="DragHandleCard" xstyle={styles.dragHandle}>
           <DragHandle $grid mode="ghost" readOnly={!!readOnly} />
-        </DragHandleCard>
+        </StudioCard>
       )}
 
       {presence && (
-        <PresenceFlex alignItems="center" marginX={1}>
+        <HStack align="center" xstyle={styles.presence}>
           {presence}
-        </PresenceFlex>
+        </HStack>
       )}
 
-      <FooterFlex alignItems="center" paddingX={1} justifyContent="space-between">
-        <Flex>{validation}</Flex>
-        <Box>{footer}</Box>
+      <HStack align="center" justify="between" paddingInline={1} xstyle={styles.footer}>
+        <HStack>{validation}</HStack>
+        <div>{footer}</div>
         {menu}
-      </FooterFlex>
-    </Root>
+      </HStack>
+    </StudioCard>
   )
 }

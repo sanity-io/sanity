@@ -1,8 +1,9 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Caption} from '../../../../ui-components/__tests__/storyLayout'
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {StudioCard} from '../../../astryx'
 import {ViewContentReleasesMenuItem} from '../releases/ViewContentReleasesMenuItem'
 
 /**
@@ -14,18 +15,16 @@ import {ViewContentReleasesMenuItem} from '../releases/ViewContentReleasesMenuIt
 export function ReleasesMenuActionsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 320}}>
+      <StudioCard padding={4} style={{maxWidth: 320}}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
-            view content releases
-          </Text>
-          <Card padding={1} radius={2} shadow={2}>
+          <Caption weight="medium">view content releases</Caption>
+          <StudioCard padding={1} radius={2} shadow={2}>
             <Menu>
               <ViewContentReleasesMenuItem />
             </Menu>
-          </Card>
+          </StudioCard>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

@@ -1,9 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SchemaTypeDefinition} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
+import {StudioCard} from '../../../../../astryx'
 import {CopyToDraftsMenuItem} from '../CopyToDraftsMenuItem'
 
 const ARTICLE_SCHEMA: SchemaTypeDefinition[] = [
@@ -24,12 +25,12 @@ const ARTICLE_SCHEMA: SchemaTypeDefinition[] = [
 export function CopyToDraftsMenuItemStory() {
   return (
     <TestWrapper schemaTypes={ARTICLE_SCHEMA}>
-      <Card padding={4} style={{maxWidth: 320}}>
+      <StudioCard padding={4} style={{maxWidth: 320}}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" hasCapsize type="supporting" weight="medium" color="secondary">
             copy version to drafts
           </Text>
-          <Card padding={1} radius={2} shadow={2}>
+          <StudioCard padding={1} radius={2} shadow={2}>
             <Menu>
               <CopyToDraftsMenuItem
                 documentType="article"
@@ -37,9 +38,9 @@ export function CopyToDraftsMenuItemStory() {
                 onClick={() => Promise.resolve()}
               />
             </Menu>
-          </Card>
+          </StudioCard>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

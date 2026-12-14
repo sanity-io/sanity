@@ -1,7 +1,17 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {COLOR_HUES, hues} from '@sanity/color'
+import * as stylex from '@stylexjs/stylex'
 import {darken, hasBadContrast, lighten, readableColor} from 'color2k'
 import {useState} from 'react'
-import {useTheme} from 'styled-components'
+
+const styles = stylex.create({
+  text: {
+    fontFamily: primitives['--sanity-font-family-sans'],
+    fontWeight: primitives['--sanity-font-text-weight-medium'],
+    fontSize: primitives['--sanity-font-text-1-font-size'],
+    transform: 'translateY(1px)',
+  },
+})
 
 function pseudoRandomNumber(seed: string) {
   const hashCode = seed
@@ -13,14 +23,6 @@ function pseudoRandomNumber(seed: string) {
 const possibleTints = ['300', '400', '500', '600', '700'] as const
 
 function DefaultIcon({title, subtitle}: {title: string; subtitle: string}): React.JSX.Element {
-  const theme = useTheme()
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fontFamily = theme.sanity.fonts.text.family
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fontWeight = theme.sanity.fonts.text.weights.medium
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const fontSize = `${theme.sanity.fonts.text.sizes[1].fontSize}px`
-
   const [rng1] = useState(() => pseudoRandomNumber(`${title} ${subtitle}`))
 
   const huesWithoutGray = COLOR_HUES.filter((hue) => hue !== 'gray')
@@ -60,12 +62,7 @@ function DefaultIcon({title, subtitle}: {title: string; subtitle: string}): Reac
         alignmentBaseline="middle"
         dominantBaseline="middle"
         fill={textColor}
-        style={{
-          fontFamily,
-          fontWeight,
-          fontSize,
-          transform: 'translateY(1px)',
-        }}
+        {...stylex.props(styles.text)}
       >
         {letters}
       </text>

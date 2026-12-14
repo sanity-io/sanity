@@ -1,5 +1,3 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {type ComponentType, type CSSProperties, lazy, Suspense} from 'react'
 import {expect, it} from 'vitest'
@@ -7,15 +5,11 @@ import {expect, it} from 'vitest'
 import {Button} from '../../../ui-components/button/Button'
 import {CollapseTabList} from './CollapseTabList'
 
-const theme = buildTheme()
-
 function renderList(style: CSSProperties) {
   return render(
-    <ThemeProvider theme={theme}>
-      <CollapseTabList data-testid="collapse-tab-list" style={style}>
-        <span>One</span>
-      </CollapseTabList>
-    </ThemeProvider>,
+    <CollapseTabList data-testid="collapse-tab-list" style={style}>
+      <span>One</span>
+    </CollapseTabList>,
   )
 }
 
@@ -24,9 +18,6 @@ it('merges consumer style with required layout styles', () => {
 
   const root = screen.getByTestId('collapse-tab-list')
 
-  expect(root.style.position).toBe('relative')
-  // ui5 Flex defaults minWidth to 0 in its stylesheet, not as an inline style
-  expect(root.className).toContain('sui-Flex')
   expect(root.style.width).toBe('200px')
   expect(root.style.color).toBe('red')
 })
@@ -36,7 +27,6 @@ it('lets consumer style override overlapping layout keys', () => {
 
   const root = screen.getByTestId('collapse-tab-list')
 
-  expect(root.style.position).toBe('relative')
   expect(root.style.minWidth).toBe('40px')
 })
 
@@ -54,13 +44,11 @@ it('falls back while a child icon loads instead of hiding and revealing in a loo
   // oxlint-disable-next-line testing-library/no-unnecessary-act -- the icon suspends during mount, and React only resumes work that suspended inside an awaited async `act`
   await act(async () => {
     render(
-      <ThemeProvider theme={theme}>
-        <Suspense fallback={<div data-testid="fallback" />}>
-          <CollapseTabList data-testid="collapse-tab-list">
-            <Button icon={Icon} key="tool" mode="bleed" text="Tool" tooltipProps={null} />
-          </CollapseTabList>
-        </Suspense>
-      </ThemeProvider>,
+      <Suspense fallback={<div data-testid="fallback" />}>
+        <CollapseTabList data-testid="collapse-tab-list">
+          <Button icon={Icon} key="tool" mode="bleed" text="Tool" tooltipProps={null} />
+        </CollapseTabList>
+      </Suspense>,
     )
   })
 

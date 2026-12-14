@@ -1,28 +1,39 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddIcon} from '@sanity/icons/Add'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
-import {rem} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
-import {styled} from 'styled-components'
-import {Container, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useActiveWorkspace} from '../../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {useVisibleWorkspaces} from '../../../../workspaces/useVisibleWorkspaces'
+import {layoutStyles} from '../../layoutStyles'
 import {WORKSPACES_DOCS_URL} from '../constants'
 import {WorkspacePreview} from '../WorkspacePreview'
 import {Layout} from './Layout'
 import {WorkspaceAuthCard} from './WorkspaceAuthCard'
 
-const StyledContainer = styled(Container)((props) => {
-  const theme = getTheme_v2(props.theme)
-  const {container} = theme
-  return {
-    width: 'auto',
-    minWidth: rem(container[0]),
+const styles = stylex.create({
+  // A container of the theme's size: centered, never wider than its size, never narrower than the
+  // smallest one
+  container: {
+    marginInline: 'auto',
     minHeight: 0,
-  }
+    minWidth: primitives['--sanity-container-0'],
+    width: 'auto',
+  },
+  container0: {
+    maxWidth: primitives['--sanity-container-0'],
+  },
+  container1: {
+    maxWidth: primitives['--sanity-container-1'],
+  },
+  workspaceHeader: {
+    padding: primitives['--sanity-space-3'],
+  },
 })
 
 export function WorkspaceAuth() {
@@ -57,31 +68,36 @@ export function WorkspaceAuth() {
 
   if (LoginComponent && selectedWorkspace && !showChooser) {
     return (
-      <StyledContainer size={0}>
-        <VStack gap={2}>
+      <VStack xstyle={[styles.container, styles.container0]}>
+        <VStack gap={2} xstyle={layoutStyles.shrinkable}>
           {canChooseAnotherWorkspace && (
-            <Flex>
+            <HStack xstyle={layoutStyles.shrinkable}>
               <Button
                 icon={ArrowLeftIcon}
                 mode="bleed"
                 onClick={handleBack}
                 text={t('workspaces.action.choose-another-workspace')}
               />
-            </Flex>
+            </HStack>
           )}
 
           <Layout
             header={
-              <Box padding={3}>
+              <div {...stylex.props(styles.workspaceHeader)}>
                 <WorkspacePreview
                   icon={selectedWorkspace.icon}
                   title={selectedWorkspace.title}
                   subtitle={selectedWorkspace?.subtitle}
                 />
-              </Box>
+              </div>
             }
           >
-            <Flex padding={2} paddingBottom={3} paddingTop={4} flexDirection="column">
+            <VStack
+              paddingBlockEnd={3}
+              paddingBlockStart={5}
+              paddingInline={2}
+              xstyle={layoutStyles.shrinkable}
+            >
               <LoginComponent
                 key={selectedWorkspace.name}
                 projectId={selectedWorkspace.projectId}
@@ -97,19 +113,19 @@ export function WorkspaceAuth() {
                 // the workspace chooser without a full reload.
                 onChooseAnotherWorkspace={canChooseAnotherWorkspace ? handleBack : undefined}
               />
-            </Flex>
+            </VStack>
           </Layout>
         </VStack>
-      </StyledContainer>
+      </VStack>
     )
   }
 
   return (
-    <StyledContainer size={1}>
+    <VStack xstyle={[styles.container, styles.container1]}>
       <Layout
         header={t('workspaces.choose-your-workspace-label')}
         footer={
-          <Flex padding={1} flexDirection="column">
+          <VStack padding={1} xstyle={layoutStyles.shrinkable}>
             <Button
               as="a"
               href={WORKSPACES_DOCS_URL}
@@ -120,10 +136,10 @@ export function WorkspaceAuth() {
               target="__blank"
               text={t('workspaces.action.add-workspace')}
             />
-          </Flex>
+          </VStack>
         }
       >
-        <Flex gap={1} paddingX={1} paddingY={2} flexDirection="column">
+        <VStack gap={1} paddingBlock={2} paddingInline={1} xstyle={layoutStyles.shrinkable}>
           {visibleWorkspaces.map((workspace) => (
             <WorkspaceAuthCard
               key={workspace.name}
@@ -131,8 +147,8 @@ export function WorkspaceAuth() {
               onSelect={() => handleCardSelect(workspace.name)}
             />
           ))}
-        </Flex>
+        </VStack>
       </Layout>
-    </StyledContainer>
+    </VStack>
   )
 }

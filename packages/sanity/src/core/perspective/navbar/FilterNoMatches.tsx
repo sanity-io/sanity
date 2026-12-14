@@ -1,19 +1,34 @@
-import {Box, Text} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 
 import {useTranslation} from '../../i18n/hooks/useTranslation'
+
+const styles = stylex.create({
+  // With variants, 4px top like the menu lists, so the message is 8px below the search field as
+  // the first row is
+  root: {
+    paddingBlockEnd: 8,
+    paddingBlockStart: 0,
+    paddingInline: 12,
+  },
+  withVariants: {
+    paddingBlockStart: 4,
+  },
+  message: {
+    padding: 8,
+  },
+})
 
 export function FilterNoMatches(props: {filter: string; variantsEnabled?: boolean}) {
   const {t} = useTranslation()
 
   return (
-    // With variants, 4px top like the menu lists, so the message is 8px below the search field as
-    // the first row is
-    <Box paddingX={3} paddingTop={props.variantsEnabled ? 1 : 0} paddingBottom={2}>
-      <Box data-testid="perspective-filter-no-matches" padding={2}>
-        <Text muted size={1}>
+    <div {...stylex.props(styles.root, props.variantsEnabled && styles.withVariants)}>
+      <div data-testid="perspective-filter-no-matches" {...stylex.props(styles.message)}>
+        <Text color="secondary" type="supporting">
           {t('navbar.filter.no-matches', {filter: props.filter})}
         </Text>
-      </Box>
-    </Box>
+      </div>
+    </div>
   )
 }

@@ -1,9 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
 import {ReadOnlyIcon} from '@sanity/icons/ReadOnly'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {useMemo, useState} from 'react'
 import {useCurrentUser, useListFormat, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {AskToEditDialogOpened} from '../../../../components/requestPermissionDialog/__telemetry__/RequestPermissionDialog.telemetry'
 import {RequestPermissionDialog} from '../../../../components/requestPermissionDialog/RequestPermissionDialog'
@@ -68,7 +68,7 @@ export function InsufficientPermissionBanner({
     <>
       <Banner
         content={
-          <Text size={1} weight="medium" as="div" trim={true}>
+          <Text type="supporting" color="inherit" weight="medium" as="div" hasCapsize>
             <Translate
               t={t}
               i18nKey="banners.permission-check-banner.missing-permission"

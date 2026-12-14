@@ -1,14 +1,43 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {StudioCard} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {MigrateVariantConditionsDialog} from '../components/dialog/MigrateVariantConditionsDialog'
 import {useMigrateVariantConditions} from '../hooks/useMigrateVariantConditions'
 import {variantsLocaleNamespace} from '../i18n'
 import {type SystemVariant} from '../types'
+
+const styles = stylex.create({
+  banner: {
+    padding: primitives['--sanity-space-2'],
+  },
+  row: {
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  icon: {
+    width: primitives['--sanity-font-text-0-icon-size'],
+    height: primitives['--sanity-font-text-0-icon-size'],
+    margin: '-0.3125rem',
+    color: 'var(--card-icon-color)',
+  },
+  text: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    paddingBlock: primitives['--sanity-space-2'],
+  },
+  action: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+})
 
 /**
  * Warns that `variants` still store their conditions in the legacy object shape, with an action
@@ -41,15 +70,15 @@ export function VariantConditionsMigrationBanner(props: {
 
   return (
     <>
-      <Card data-testid={testId} radius={3} paddingX={2} paddingY={2} tone="caution">
-        <Flex alignItems="center" gap={3} paddingX={2}>
-          <Icon size={0} style={{margin: '-0.3125rem'}} icon={WarningOutlineIcon} tone="caution" />
-          <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2} paddingY={2}>
-            <Text size={1} weight="medium" as="div" trim={true} tone="caution">
+      <StudioCard data-testid={testId} radius={3} tone="caution" xstyle={styles.banner}>
+        <HStack align="center" gap={3} xstyle={styles.row}>
+          <Icon icon={WarningOutlineIcon} xstyle={styles.icon} />
+          <HStack align="center" gap={2} xstyle={styles.text}>
+            <Text as="div" color="inherit" hasCapsize type="label">
               {description}
             </Text>
-          </Flex>
-          <Flex flexBasis="auto" flexGrow={0} flexShrink={0}>
+          </HStack>
+          <HStack xstyle={styles.action}>
             <Button
               data-testid={`${testId}-action`}
               disabled={hasPermission !== true || isMigrating}
@@ -61,9 +90,9 @@ export function VariantConditionsMigrationBanner(props: {
                 hasPermission === false ? {content: t('migration.permission-error')} : undefined
               }
             />
-          </Flex>
-        </Flex>
-      </Card>
+          </HStack>
+        </HStack>
+      </StudioCard>
       {isDialogOpen && (
         <MigrateVariantConditionsDialog
           isMigrating={isMigrating}

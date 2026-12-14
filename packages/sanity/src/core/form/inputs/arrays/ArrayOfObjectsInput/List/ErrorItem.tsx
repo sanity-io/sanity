@@ -1,6 +1,7 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {TrashIcon} from '@sanity/icons/Trash'
+import * as stylex from '@stylexjs/stylex'
 import {useId} from 'react'
-import {Box} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
@@ -10,6 +11,12 @@ import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {type ArrayItemError} from '../../../../store/types/memberErrors'
 import {RowLayout} from '../../layouts/RowLayout'
 import {IncompatibleItemType} from './IncompatibleItemType'
+
+const styles = stylex.create({
+  root: {
+    paddingInline: primitives['--sanity-space-1'],
+  },
+})
 
 const MENU_POPOVER_PROPS = {portal: true, tone: 'default'} as const
 
@@ -25,7 +32,7 @@ export function ErrorItem(props: {
   const {t} = useTranslation()
 
   return (
-    <Box paddingX={1}>
+    <div {...stylex.props(styles.root)}>
       <RowLayout
         dragHandle={sortable}
         readOnly={!!readOnly}
@@ -54,6 +61,6 @@ export function ErrorItem(props: {
           <div>{t('inputs.array.error.unexpected-error', {error: member.error.type})}</div>
         )}
       </RowLayout>
-    </Box>
+    </div>
   )
 }

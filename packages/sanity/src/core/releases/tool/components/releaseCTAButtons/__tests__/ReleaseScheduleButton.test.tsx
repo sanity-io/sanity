@@ -147,7 +147,7 @@ describe('ReleaseScheduleButton', () => {
       expect(useReleaseOperationsMockReturn.updateRelease).toHaveBeenCalled()
     })
 
-    expect(await screen.findByText(/network error/)).toBeInTheDocument()
+    expect(await screen.findAllByText(/network error/)).not.toHaveLength(0)
     expect(useReleaseOperationsMockReturn.schedule).not.toHaveBeenCalled()
   })
 })

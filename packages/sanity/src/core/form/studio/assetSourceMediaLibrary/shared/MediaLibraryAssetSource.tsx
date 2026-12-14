@@ -1,8 +1,8 @@
 import {type AssetSourceComponentProps} from '@sanity/types'
-import {PortalProvider} from '@sanity/ui'
 import {memo, useCallback, useEffect, useMemo, useState, type RefAttributes} from 'react'
 
 import {encodeJsonParams} from '../../../../../router/utils/jsonParamsEncoding'
+import {PortalProvider} from '../../../../astryx'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'
@@ -74,6 +74,46 @@ function MediaLibraryAssetSourceComponent(
 
   const selectAssetType = assetType === 'sanity.video' ? 'video' : assetType
 
+  const dialogs = (
+    <>
+      <SelectAssetsDialog
+        pickerPersistenceKey={pickerPersistenceKey}
+        dialogHeaderTitle={
+          dialogHeaderTitle ||
+          t('asset-sources.media-library.select-dialog.title', {
+            context: selectAssetType,
+            targetTitle: schemaType?.title,
+          })
+        }
+        open={action === 'select'}
+        ref={ref ?? null}
+        onClose={onClose}
+        onSelect={onSelect}
+        selection={[]}
+        schemaType={schemaType}
+        selectAssetType={selectAssetType}
+      />
+      {action === 'openInSource' && assetToOpen && (
+        <OpenInSourceDialog
+          pickerPersistenceKey={pickerPersistenceKey}
+          asset={assetToOpen}
+          dialogHeaderTitle={t('asset-sources.media-library.open-in-source-dialog.title')}
+          selectNewAssetButtonLabel={
+            schemaType?.title
+              ? t('asset-sources.media-library.open-in-source-dialog.button.select-new-asset', {
+                  targetTitle: schemaType.title,
+                })
+              : t(
+                  'asset-sources.media-library.open-in-source-dialog.button.select-new-asset-fallback',
+                )
+          }
+          onClose={onClose}
+          onSelectNewAsset={handleSelectNewAsset}
+        />
+      )}
+    </>
+  )
+
   return (
     <MediaLibraryProvider projectId={projectId} libraryId={libraryIdProp}>
       <UploadAssetsDialog
@@ -83,43 +123,7 @@ function MediaLibraryAssetSourceComponent(
         schemaType={schemaType}
         uploader={uploader}
       />
-      <PortalProvider element={portalElement}>
-        <SelectAssetsDialog
-          pickerPersistenceKey={pickerPersistenceKey}
-          dialogHeaderTitle={
-            dialogHeaderTitle ||
-            t('asset-sources.media-library.select-dialog.title', {
-              context: selectAssetType,
-              targetTitle: schemaType?.title,
-            })
-          }
-          open={action === 'select'}
-          ref={ref ?? null}
-          onClose={onClose}
-          onSelect={onSelect}
-          selection={[]}
-          schemaType={schemaType}
-          selectAssetType={selectAssetType}
-        />
-        {action === 'openInSource' && assetToOpen && (
-          <OpenInSourceDialog
-            pickerPersistenceKey={pickerPersistenceKey}
-            asset={assetToOpen}
-            dialogHeaderTitle={t('asset-sources.media-library.open-in-source-dialog.title')}
-            selectNewAssetButtonLabel={
-              schemaType?.title
-                ? t('asset-sources.media-library.open-in-source-dialog.button.select-new-asset', {
-                    targetTitle: schemaType.title,
-                  })
-                : t(
-                    'asset-sources.media-library.open-in-source-dialog.button.select-new-asset-fallback',
-                  )
-            }
-            onClose={onClose}
-            onSelectNewAsset={handleSelectNewAsset}
-          />
-        )}
-      </PortalProvider>
+      {portalElement ? <PortalProvider element={portalElement}>{dialogs}</PortalProvider> : null}
     </MediaLibraryProvider>
   )
 }
@@ -132,18 +136,26 @@ export const MediaLibraryAssetSource = memo(MediaLibraryAssetSourceComponent)
  * with the pane's `DialogProvider position="absolute"`, would confine the
  * dialog to the pane). Shared by the iframe and federated asset sources.
  *
+ * Returns `null` until the element is connected: a native modal dialog calls
+ * `showModal()` when it mounts and throws `InvalidStateError` inside a node
+ * that is not in the document, so callers render nothing that portals into it
+ * before then.
+ *
  * @internal
  */
-export const useRootPortalElement = (): HTMLDivElement => {
-  const [container] = useState(() => document.createElement('div'))
+export const useRootPortalElement = (): HTMLDivElement | null => {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null)
 
   useEffect(() => {
-    container.classList.add('media-library-portal')
-    document.body.appendChild(container)
+    const element = document.createElement('div')
+    element.classList.add('media-library-portal')
+    document.body.appendChild(element)
+    // oxlint-disable-next-line react/set-state-in-effect -- the host is an external DOM node: callers must not mount a dialog into it before it is connected
+    setContainer(element)
     return () => {
-      document.body.removeChild(container)
+      element.remove()
     }
-  }, [container])
+  }, [])
 
   return container
 }

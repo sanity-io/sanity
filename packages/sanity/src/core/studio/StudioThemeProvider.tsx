@@ -1,10 +1,25 @@
+import {LayerProvider as AstryxLayerProvider} from '@astryxdesign/core/Layer'
+import {Theme} from '@astryxdesign/core/theme'
+import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
 import {LayerProvider, ThemeProvider} from '@sanity/ui'
 import {type RootTheme} from '@sanity/ui/theme'
-import {type ReactNode} from 'react'
+import {lazy, type ReactNode, Suspense} from 'react'
 import {ColorSchemeSetValueContext, ColorSchemeValueContext} from 'sanity/_singletons'
 
+import {LayerProvider as StudioLayerProvider} from '../astryx/layer/LayerProvider'
 import {getDefaultTheme, type StudioTheme} from '../theme'
 import {useActiveWorkspace} from './activeWorkspaceMatcher/useActiveWorkspace'
+import {useColorSchemeValue} from './colorScheme'
+
+// Imported lazily: it pulls in the Astryx toast implementation, which the login screen never needs
+const StudioToastHost = lazy(() => import('../astryx/toast/StudioToastHost'))
+
+/**
+ * Where toasts sit, as `ToastProvider paddingY={7}` placed them in v4: 84px clear of the bottom
+ * edge, above the document footer and its actions, and 20px (v4's default `padding={4}`) from the
+ * side. Astryx stacks toasts at the bottom end of the viewport by default, over those actions.
+ */
+const STUDIO_TOAST_CONFIG = {position: 'bottomEnd', inset: {bottom: 84, end: 20}} as const
 
 interface StudioThemeProviderProps {
   children: ReactNode
@@ -41,7 +56,12 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
       <ColorSchemeSetValueContext.Provider value={false}>
         <ColorSchemeValueContext.Provider value={scheme}>
           <ThemeProvider scheme={scheme} theme={getThemeValues(theme)}>
-            <LayerProvider>{children}</LayerProvider>
+            {/* Nested under the root one in `StudioProvider`: only overrides the scheme */}
+            <Theme theme={sanityTheme} mode={scheme}>
+              <LayerProvider>
+                <StudioLayerProvider>{children}</StudioLayerProvider>
+              </LayerProvider>
+            </Theme>
           </ThemeProvider>
         </ColorSchemeValueContext.Provider>
       </ColorSchemeSetValueContext.Provider>
@@ -50,7 +70,34 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
 
   return (
     <ThemeProvider theme={getThemeValues(theme)}>
-      <LayerProvider>{children}</LayerProvider>
+      {/* Both layer contexts while ported and unported layers mix; v4's leaves in phase D */}
+      <LayerProvider>
+        <StudioLayerProvider>{children}</StudioLayerProvider>
+      </LayerProvider>
     </ThemeProvider>
+  )
+}
+
+/**
+ * The shared Sanity theme for Astryx components and Astryx's overlay root, mounted in
+ * `StudioProvider` right under the color scheme so everything below it (the root error handler's
+ * toasts included) renders in it. Astryx's root `<Theme>` writes `data-theme` and `color-scheme` on
+ * `<html>`, so it gets the studio's resolved scheme rather than its own `system` default, or the
+ * two would disagree.
+ *
+ * @internal
+ */
+export function StudioAstryxRoot({children}: {children: ReactNode}) {
+  const scheme = useColorSchemeValue()
+  return (
+    <Theme theme={sanityTheme} mode={scheme}>
+      {/* Astryx's overlay root: toasts get their viewport here instead of a fallback one */}
+      <AstryxLayerProvider toast={STUDIO_TOAST_CONFIG}>
+        {children}
+        <Suspense fallback={null}>
+          <StudioToastHost />
+        </Suspense>
+      </AstryxLayerProvider>
+    </Theme>
   )
 }

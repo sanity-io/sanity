@@ -1,8 +1,21 @@
-import {useElementSize} from '@sanity/ui'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type Ref, useCallback, useState} from 'react'
-import {Grid} from 'ui5'
 
-import {root} from './AutocompleteContainer.css'
+import {useElementSize} from '../../../astryx'
+
+const styles = stylex.create({
+  root: {
+    display: 'grid',
+    gap: primitives['--sanity-space-1'],
+  },
+  narrow: {
+    gridTemplateColumns: 'minmax(0px, 1fr)',
+  },
+  wide: {
+    gridTemplateColumns: '1fr min-content',
+  },
+})
 
 export function AutocompleteContainer(props: {children: ReactNode; ref?: Ref<HTMLDivElement>}) {
   const {children, ref: forwardedRef} = props
@@ -22,9 +35,9 @@ export function AutocompleteContainer(props: {children: ReactNode; ref?: Ref<HTM
   const narrow = (inputWrapperSize?.border.width || 480) < 480
 
   return (
-    <Grid ref={handleNewRef} gap={1} className={narrow ? root.narrow : root.wide}>
+    <div ref={handleNewRef} {...stylex.props(styles.root, narrow ? styles.narrow : styles.wide)}>
       {children}
-    </Grid>
+    </div>
   )
 }
 

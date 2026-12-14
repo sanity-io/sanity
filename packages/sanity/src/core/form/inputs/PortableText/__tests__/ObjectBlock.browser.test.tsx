@@ -1,7 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {defineArrayMember, defineField, defineType} from '@sanity/types'
 import {type PreviewProps} from 'sanity'
-import {Text, Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -13,12 +13,12 @@ import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 // This is to emulate preview updates to the object without the preview store
 function CustomObjectPreview(props: PreviewProps) {
   return (
-    <Box padding={1}>
-      <Text as="div" trim={true}>
+    <div style={{padding: 4}}>
+      <Text as="div" color="inherit" hasCapsize type="body">
         Custom preview block:
       </Text>{' '}
       {props.renderDefault({...props})}
-    </Box>
+    </div>
   )
 }
 

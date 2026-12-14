@@ -1,8 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type SchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Text} from 'ui5'
 
+import {StudioCard} from '../../../../../../astryx'
+import {mutedStyles} from '../../../../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {documentTypesTruncated} from '../../utils/documentTypesTruncated'
 
@@ -19,10 +20,10 @@ export function DocumentTypesPill({availableCharacters, types}: TypePillsProps) 
   )
 
   return (
-    <Card border padding={2} radius={2}>
-      <Text muted size={1} as="div" trim={true}>
+    <StudioCard border padding={2} radius={2}>
+      <Text as="div" display="block" hasCapsize type="supporting" xstyle={mutedStyles.text}>
         {title}
       </Text>
-    </Card>
+    </StudioCard>
   )
 }

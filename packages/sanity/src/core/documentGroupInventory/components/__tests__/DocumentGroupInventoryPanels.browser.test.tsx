@@ -1,12 +1,11 @@
+import {Text} from '@astryxdesign/core/Text'
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {type ReleaseDocument} from '@sanity/client'
 import {defineField, defineType} from '@sanity/types'
-import {Card, PortalProvider} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, useMemo, useRef, useState} from 'react'
 import {BehaviorSubject} from 'rxjs'
 import {PerspectiveContext} from 'sanity/_singletons'
-import {Text} from 'ui5'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -20,13 +19,19 @@ import {
   setup,
 } from 'xstate'
 
-import {isShown, testHelpers} from '../../../../../test/browser/testHelpers'
+import {
+  expectNotShown,
+  isShown,
+  testHelpers,
+  visibleTooltips,
+} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {
   STATUS_MARKS,
   type StatusMarkName,
   statusMarkGeometry,
 } from '../../../../ui-components/statusMark/statusMarkGeometry'
+import {PortalProvider, StudioCard} from '../../../astryx'
 import {type WorkspaceOptions} from '../../../config/types'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
@@ -197,25 +202,25 @@ const REFERRING_DOCUMENTS: ReferringDocuments = {
 const COMPONENTS: DocumentGroupInventoryComponents = {
   DocTitle: ({document}) => <>{document._id === PUBLISHED_ID ? 'Ursula K. Le Guin' : 'Untitled'}</>,
   ReferencePreviewLink: ({value}) => (
-    <Card padding={2} radius={2} data-testid={`reference-${value._id}`}>
-      <Text size={1} as="div" trim={true}>
+    <StudioCard padding={2} radius={2} data-testid={`reference-${value._id}`}>
+      <Text as="div" hasCapsize type="supporting">
         {value._id}
       </Text>
-    </Card>
+    </StudioCard>
   ),
   VersionsPreviewList: ({documentVersions}) => (
-    <Card padding={3} radius={2} border data-testid="versions-preview-list">
-      <Text size={1} as="div" trim={true}>
+    <StudioCard padding={3} radius={2} border data-testid="versions-preview-list">
+      <Text as="div" hasCapsize type="supporting">
         {documentVersions.join(', ')}
       </Text>
-    </Card>
+    </StudioCard>
   ),
   CompareVersionsAction: () => (
-    <Card padding={2} radius={2} border data-testid="compare-versions-action">
-      <Text size={1} as="div" trim={true}>
+    <StudioCard padding={2} radius={2} border data-testid="compare-versions-action">
+      <Text as="div" hasCapsize type="supporting">
         Compare versions
       </Text>
-    </Card>
+    </StudioCard>
   ),
 }
 
@@ -295,9 +300,9 @@ afterEach(() => {
 function PanelFrame({children}: {children: React.ReactNode}) {
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
-      <Card border radius={3} style={{width: 'fit-content'}}>
+      <StudioCard border radius={3} style={{width: 'fit-content'}}>
         <Container>{children}</Container>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
@@ -355,7 +360,7 @@ const CreateVariantHarness: ComponentType<{
   )
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
-      <Card border radius={3} style={{display: 'flex', width, height: 480}}>
+      <StudioCard border radius={3} style={{display: 'flex', width, height: 480}}>
         <Container>
           {perspective ? (
             <PerspectiveContext.Provider value={perspective}>{form}</PerspectiveContext.Provider>
@@ -364,7 +369,7 @@ const CreateVariantHarness: ComponentType<{
           )}
           <Body />
         </Container>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
@@ -444,7 +449,7 @@ describe('CreateVariant', () => {
     await userEvent.click($variantMenu.getByRole('menuitemradio', {name: 'Summer sale'}))
     await expect.element($variantTrigger).toHaveTextContent('Summer sale')
     await expect.element($create).toBeEnabled()
-    await expect.element($variantMenu).not.toBeVisible()
+    await expectNotShown($variantMenu)
     await settleChromaticEndState()
 
     await userEvent.click($create)
@@ -478,7 +483,7 @@ describe('CreateVariant', () => {
       )
       .toBeVisible()
     await userEvent.keyboard('{Escape}')
-    await expect.element($baseMenu).not.toBeVisible()
+    await expectNotShown($baseMenu)
 
     await userEvent.click($targetTrigger)
     await userEvent.click(
@@ -496,7 +501,7 @@ describe('CreateVariant', () => {
     await expect.element($baseTrigger).toMatchTextContent('Default · Published')
     expect(variantCreationRef.getSnapshot().context.selectedBaseId).toBe(PUBLISHED.id)
 
-    await expect.element($targetMenu).not.toBeVisible()
+    await expectNotShown($targetMenu)
     await settleChromaticEndState()
   })
 
@@ -540,7 +545,7 @@ describe('CreateVariant', () => {
 
     await userEvent.click($variantTrigger)
     await userEvent.click($variantMenu.getByRole('menuitemradio', {name: 'Summer sale'}))
-    await expect.element($variantMenu).not.toBeVisible()
+    await expectNotShown($variantMenu)
 
     await userEvent.click($targetTrigger)
     await expect.element($targetMenu).toBeVisible()
@@ -582,7 +587,7 @@ describe('CreateVariant', () => {
     expect(variantCreationRef.getSnapshot().matches({active: 'configuring'})).toBe(true)
 
     // The menu animates out after a pick; settling while it is still visible would wait for it.
-    await expect.element($variantMenu).not.toBeVisible()
+    await expectNotShown($variantMenu)
     await settleChromaticEndState()
   })
 
@@ -614,7 +619,7 @@ describe('CreateVariant', () => {
       .toHaveTextContent('Nothing matches "zzz"')
 
     await userEvent.keyboard('{Escape}')
-    await expect.element($targetMenu).not.toBeVisible()
+    await expectNotShown($targetMenu)
     await userEvent.click($targetTrigger)
     await expect.element($targetMenu.getByPlaceholder('Search…')).toHaveValue('')
     await expect.element($targetMenu.getByLabelText('Search…')).toHaveValue('')
@@ -630,7 +635,7 @@ describe('CreateVariant', () => {
 
     // The filter only narrows the list; the current option is unchanged.
     await userEvent.keyboard('{Escape}')
-    await expect.element($targetMenu).not.toBeVisible()
+    await expectNotShown($targetMenu)
     await expect.element($targetTrigger).toMatchTextContent('Drafts')
 
     await settleChromaticEndState()
@@ -654,7 +659,7 @@ describe('CreateVariant', () => {
 
     // The menu stays mounted while closed, so the filter is focused again on the next open.
     await userEvent.keyboard('{Escape}')
-    await expect.element($targetMenu).not.toBeVisible()
+    await expectNotShown($targetMenu)
     // Keep the pointer off the options, which take focus when hovered.
     await userEvent.hover(page.getByRole('heading', {name: 'New variant of Ursula K. Le Guin'}))
 
@@ -666,7 +671,7 @@ describe('CreateVariant', () => {
       await userEvent.keyboard(key)
       await expect.element($filter).toHaveFocus()
       await userEvent.keyboard('{Escape}')
-      await expect.element($targetMenu).not.toBeVisible()
+      await expectNotShown($targetMenu)
     }
 
     await openFromKeyboard('{Enter}')
@@ -695,7 +700,7 @@ describe('CreateVariant', () => {
     await userEvent.click($targetTrigger)
     await expect.element($targetMenu).toBeVisible()
     await userEvent.keyboard('{Escape}')
-    await expect.element($targetMenu).not.toBeVisible()
+    await expectNotShown($targetMenu)
     expect(variantCreationRef.getSnapshot().matches({active: 'configuring'})).toBe(true)
 
     $targetTrigger.element().focus()
@@ -747,7 +752,7 @@ describe('CreateVariant', () => {
       await userEvent.click($trigger)
       await expect.element($menu).toBeVisible()
       await userEvent.keyboard('{Escape}')
-      await expect.element($menu).not.toBeVisible()
+      await expectNotShown($menu)
     }
     // The select is still named by its title.
     await expect.element(page.getByRole('button', {name: /^Add to/})).toBeVisible()
@@ -883,7 +888,7 @@ describe('CreateVariant', () => {
 
     // Closed and opened again: back at the top, with the search field still focused.
     await userEvent.keyboard('{Escape}')
-    await expect.element($baseMenu).not.toBeVisible()
+    await expectNotShown($baseMenu)
     await userEvent.click($baseTrigger)
     await expect.element($baseMenu).toBeVisible()
     await expect.poll(() => listScroller()?.scrollTop).toBe(0)
@@ -974,9 +979,8 @@ describe('CreateVariant', () => {
     await userEvent.click($targetTrigger)
     const $row = $targetMenu.getByRole('menuitemradio', {name: 'Drafts'})
     await expect.element($row).toBeVisible()
-    const rowText = $row.element().querySelector('[data-ui="Text"] span')
-    expect(rowText).not.toBeNull()
-    expect(fontSize(valueText)).toBe(fontSize(rowText!))
+    const rowText = $row.getByText('Drafts', {exact: true}).element()
+    expect(fontSize(valueText)).toBe(fontSize(rowText))
     expect(fontSize(valueText)).toBe('13px')
     // The select is the height of the Variants tool's "Create variant definition" dialog inputs.
     expect(Math.round($targetTrigger.element().getBoundingClientRect().height)).toBe(33)
@@ -1061,6 +1065,16 @@ function alpha(color: string): number {
   const match = /rgba?\(([^)]+)\)/.exec(color)
   const parts = match ? match[1].split(/[\s,/]+/).filter(Boolean) : []
   return parts.length > 3 ? Number(parts[3]) : 1
+}
+
+/** Whether a button draws an outline: a visible border, or a ring in its box shadow. */
+function isOutlined(style: CSSStyleDeclaration): boolean {
+  const ring = style.boxShadow !== 'none' && alpha(style.boxShadow) > 0
+  const border =
+    Number.parseFloat(style.borderTopWidth) > 0 &&
+    style.borderTopStyle !== 'none' &&
+    alpha(style.borderTopColor) > 0
+  return ring || border
 }
 
 describe('InventoryHeader', () => {
@@ -1189,15 +1203,15 @@ describe('InventoryHeader', () => {
     // Filled: a solid fill and no outline
     const filledFill = style().backgroundColor
     expect(alpha(filledFill)).toBe(1)
-    expect(alpha(style().boxShadow)).toBe(0)
+    expect(isOutlined(style())).toBe(false)
 
     // The document banner's Add to release is the view's one filled button
     await rerender(
       <InventoryHeaderHarness {...refs} components={COMPONENTS} createVariantSecondary />,
     )
-    // Secondary (ghost): the fill goes, and an outline shows instead
-    await expect.poll(() => style().backgroundColor).not.toBe(filledFill)
-    expect(alpha(style().boxShadow)).toBe(1)
+    // Secondary (ghost): an outline shows. The shared theme paints a ghost button on the surface
+    // colour the neutral filled one has, so the outline is what steps it down.
+    await expect.poll(() => isOutlined(style())).toBe(true)
     await expect.element($createVariant).toBeEnabled()
     await settleChromaticEndState()
   })
@@ -1306,7 +1320,7 @@ function SelectionPanel({
   return (
     // The sets hold variant rows, which carry their marks only with Content Variants on
     <TestWrapper schemaTypes={SCHEMA_TYPES} betaFeatures={VARIANTS_ON}>
-      <Card
+      <StudioCard
         scheme={scheme}
         style={{display: 'flex', flexDirection: 'column', width: 300, height: 600}}
         data-testid="selection-panel"
@@ -1317,7 +1331,7 @@ function SelectionPanel({
             <SelectionSets selectionRef={refs.selectionRef} onOpen={onOpen} openId={openId} />
           </Body>
         </Container>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
@@ -1850,7 +1864,8 @@ describe('Inventory selection', () => {
     void render(<SelectionPanel refs={refs} />)
 
     // Mounted and empty before anything is selected, so the first count is announced
-    const $status = page.getByRole('status')
+    // Scoped by test id: Astryx buttons keep a live region of their own for their loading state
+    const $status = page.getByTestId('selected-count-status')
     await expect.element($status).toBeInTheDocument()
     await expect.element($status).toHaveAttribute('aria-live', 'polite')
     await expect.element($status).toHaveTextContent('')
@@ -2020,11 +2035,7 @@ describe('Inventory selection', () => {
     await userEvent.hover(page.elementLocator(lock))
     // Closed tooltips stay mounted, so look for the open one
     await expect
-      .poll(() =>
-        [...document.querySelectorAll('[data-ui="Tooltip"]')]
-          .filter(isShown)
-          .map((tooltip) => tooltip.textContent),
-      )
+      .poll(() => visibleTooltips().map((tooltip) => tooltip.textContent))
       .toEqual([SCHEDULED_REASON])
     await userEvent.click(page.elementLocator(lock))
     expect(selected(refs)).toEqual([])
@@ -2057,7 +2068,7 @@ describe('Inventory selection', () => {
     const paused: string[] = []
     void render(
       <TestWrapper schemaTypes={SCHEMA_TYPES}>
-        <Card style={{width: 300}}>
+        <StudioCard style={{width: 300}}>
           <DocumentGroupEntry
             variant={IN_SCHEDULED_RELEASE}
             releases={SELECTION_RELEASES}
@@ -2068,7 +2079,7 @@ describe('Inventory selection', () => {
               </button>
             }
           />
-        </Card>
+        </StudioCard>
       </TestWrapper>,
     )
 

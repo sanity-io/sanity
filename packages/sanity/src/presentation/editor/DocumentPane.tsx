@@ -1,9 +1,7 @@
 import {studioPath} from '@sanity/client/csm'
-import {Card} from '@sanity/ui'
 import {type ErrorInfo, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {type Path} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, VStack, Eyebrow} from 'ui5'
 
 import {LoadingBlock} from '../../core/components/loadingBlock/LoadingBlock'
 import {decodeJsonParams} from '../../router/utils/jsonParamsEncoding'
@@ -12,6 +10,7 @@ import {DocumentPane as StructureDocumentPane} from '../../structure/panes/docum
 import {type DocumentPaneNode} from '../../structure/types'
 import {ErrorBoundary} from '../../ui-components/errorBoundary/ErrorBoundary'
 import {ErrorCard} from '../components/ErrorCard'
+import {ErrorDetails} from '../components/ErrorDetails'
 import {presentationLocaleNamespace} from '../i18n'
 import {PresentationPaneRouterProvider} from '../paneRouter/PresentationPaneRouterProvider'
 import {
@@ -21,7 +20,6 @@ import {
   type StructureDocumentPaneParams,
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
-import {wrappedCode} from './DocumentPane.css'
 
 export function DocumentPane(props: {
   documentId: string
@@ -91,16 +89,9 @@ export function DocumentPane(props: {
       <ErrorCard flex={1} message={t('document-pane.error.text')} onRetry={handleRetry}>
         {devMode && (
           // show runtime error message in dev mode
-          <Card overflow="auto" padding={3} radius={2} tone="critical">
-            <VStack gap={3}>
-              <Eyebrow muted size={0} tone="critical" as="div" trim>
-                {t('presentation-error.label')}
-              </Eyebrow>
-              <Code className={wrappedCode} size={1} trim>
-                {errorParams.error.message}
-              </Code>
-            </VStack>
-          </Card>
+          <ErrorDetails label={t('presentation-error.label')}>
+            {errorParams.error.message}
+          </ErrorDetails>
         )}
       </ErrorCard>
     )

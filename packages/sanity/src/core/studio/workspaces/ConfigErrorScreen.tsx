@@ -1,12 +1,16 @@
 /* eslint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card} from '@sanity/ui'
-import {useCallback, useMemo, useState} from 'react'
-import {styled} from 'styled-components'
-import {Heading, Text, Container, Flex, VStack, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactNode, useCallback, useMemo, useState} from 'react'
 
 import {Button} from '../../../ui-components/button/Button'
+import {StudioCard} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
 import {Layout} from '../components/navbar/workspace/WorkspaceAuth/Layout'
@@ -14,39 +18,41 @@ import {WorkspaceAuthCard} from '../components/navbar/workspace/WorkspaceAuth/Wo
 import {type ConfigErrorClassification} from '../requestErrors/classify'
 import {useVisibleWorkspaces} from './useVisibleWorkspaces'
 
-const CenteredContainer = styled(Flex)`
-  min-height: 100vh;
-  box-sizing: border-box;
-`
+const styles = stylex.create({
+  screen: {height: '100%'},
+  centered: {
+    boxSizing: 'border-box',
+    minHeight: '100vh',
+    padding: primitives['--sanity-space-4'],
+  },
+  chooserContainer: {maxWidth: primitives['--sanity-container-1'], width: '100%'},
+  content: {
+    maxWidth: 520,
+    paddingBottom: primitives['--sanity-space-5'],
+    width: '100%',
+  },
+  helpLink: {
+    alignItems: 'center',
+    color: 'var(--card-link-fg-color)',
+    display: 'inline-flex',
+    gap: '0.25em',
+    textDecoration: 'none',
+  },
+  // Inline monospace for config-key names mentioned in prose (e.g. `projectId`)
+  inlineCode: {
+    backgroundColor: 'var(--card-code-bg-color)',
+    borderRadius: 3,
+    color: 'var(--card-code-fg-color)',
+    fontFamily: `var(--card-code-family, ${primitives['--sanity-font-family-mono']})`,
+    fontSize: '0.9em',
+    paddingBlock: '0.1em',
+    paddingInline: '0.35em',
+  },
+})
 
-const ContentWrapper = styled(Box)`
-  width: 100%;
-  max-width: 520px;
-`
-
-const HelpLink = styled.a`
-  color: var(--card-link-fg-color);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-
-  &:hover {
-    text-decoration: underline;
-  }
-`
-
-// Inline monospace for config-key names mentioned in prose (e.g.
-// `projectId`). A plain <code> flows inline with text, unlike @sanity/ui's
-// <Code>, which renders a block-level <pre> that breaks onto its own line.
-const InlineCode = styled.code`
-  font-family: var(--card-code-family, monospace);
-  font-size: 0.9em;
-  background: var(--card-code-bg-color);
-  color: var(--card-code-fg-color);
-  padding: 0.1em 0.35em;
-  border-radius: 3px;
-`
+function InlineCode({children}: {children: ReactNode}) {
+  return <code {...stylex.props(styles.inlineCode)}>{children}</code>
+}
 
 /** @internal */
 export interface ConfigErrorScreenProps {
@@ -140,19 +146,19 @@ function WorkspaceChooserScreen(props: {
   const {t} = useTranslation()
 
   return (
-    <Card
+    <StudioCard
       data-testid="studio-error-screen"
       data-error="Config error workspace chooser"
-      height="fill"
+      xstyle={styles.screen}
     >
-      <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-        <Container size={1}>
+      <HStack align="center" justify="center" xstyle={styles.centered}>
+        <div {...stylex.props(styles.chooserContainer)}>
           <VStack gap={2}>
-            <Flex>
+            <HStack>
               <Button icon={ArrowLeftIcon} mode="bleed" onClick={onBack} text="Back" />
-            </Flex>
+            </HStack>
             <Layout header={t('workspaces.choose-your-workspace-label')}>
-              <Flex gap={1} paddingX={1} paddingY={2} flexDirection="column">
+              <VStack gap={1} paddingInline={1} paddingBlock={2}>
                 {visibleWorkspaces.map((workspace) => (
                   <WorkspaceAuthCard
                     key={workspace.name}
@@ -160,12 +166,12 @@ function WorkspaceChooserScreen(props: {
                     onSelect={() => onSelect(workspace.name)}
                   />
                 ))}
-              </Flex>
+              </VStack>
             </Layout>
           </VStack>
-        </Container>
-      </CenteredContainer>
-    </Card>
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }
 
@@ -174,14 +180,14 @@ function ChooseAnotherWorkspaceButton(props: {onChooseAnotherWorkspace?: () => v
   const {t} = useTranslation()
   if (!props.onChooseAnotherWorkspace) return null
   return (
-    <Flex>
+    <HStack>
       <Button
         icon={ArrowLeftIcon}
         mode="bleed"
         onClick={props.onChooseAnotherWorkspace}
         text={t('workspaces.action.choose-another-workspace')}
       />
-    </Flex>
+    </HStack>
   )
 }
 
@@ -195,29 +201,33 @@ function ConfigErrorLayout(props: {
   onChooseAnotherWorkspace?: () => void
 }) {
   return (
-    <Card data-testid="studio-error-screen" data-error={props.errorLabel} height="fill">
-      <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-        <ContentWrapper paddingBottom={5}>
-          <VStack gap={4}>
+    <StudioCard
+      data-testid="studio-error-screen"
+      data-error={props.errorLabel}
+      xstyle={styles.screen}
+    >
+      <HStack align="center" justify="center" xstyle={styles.centered}>
+        <div {...stylex.props(styles.content)}>
+          <VStack gap={5}>
             <ChooseAnotherWorkspaceButton
               onChooseAnotherWorkspace={props.onChooseAnotherWorkspace}
             />
-            <Heading as="h1" size={2} trim>
+            <Heading level={1} hasCapsize>
               {props.heading}
             </Heading>
-            <Text size={2} muted as="div" trim={true}>
+            <Text color="secondary" as="div" hasCapsize>
               {props.message}
             </Text>
             {props.details}
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div" hasCapsize>
               {props.hint}
             </Text>
-            <Flex paddingTop={2}>{props.action}</Flex>
+            <HStack paddingBlockStart={2}>{props.action}</HStack>
             <DocsLink />
           </VStack>
-        </ContentWrapper>
-      </CenteredContainer>
-    </Card>
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }
 
@@ -226,20 +236,20 @@ function ConfigDetails(props: {rows: Array<{label: string; value?: string}>}) {
   const rows = props.rows.filter((row): row is {label: string; value: string} => Boolean(row.value))
   if (rows.length === 0) return null
   return (
-    <Card border radius={2} padding={3} tone="transparent">
+    <StudioCard border radius={2} padding={3} tone="transparent">
       <VStack gap={3}>
         {rows.map((row) => (
           <VStack key={row.label} gap={2}>
-            <Text size={0} muted weight="medium" as="div" trim={true}>
+            <Text size="xsm" color="secondary" weight="medium" as="div" hasCapsize>
               {row.label}
             </Text>
-            <Text size={1} as="div" trim={true}>
+            <Text type="supporting" as="div" hasCapsize>
               <InlineCode>{row.value}</InlineCode>
             </Text>
           </VStack>
         ))}
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -340,17 +350,17 @@ function DatasetNotFoundScreen(props: {
 
 function DocsLink() {
   return (
-    <Flex justifyContent="flex-end" paddingTop={2}>
-      <Text size={1} as="div" trim={true}>
-        <HelpLink
+    <HStack justify="end" paddingBlockStart={2}>
+      <Text type="supporting" as="div" hasCapsize>
+        <a
           href="https://www.sanity.io/docs/configuration"
           rel="noopener noreferrer"
-          style={{textDecoration: 'none'}}
           target="_blank"
+          {...stylex.props(styles.helpLink)}
         >
           Studio configuration docs &rarr;
-        </HelpLink>
+        </a>
       </Text>
-    </Flex>
+    </HStack>
   )
 }

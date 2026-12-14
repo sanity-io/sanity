@@ -6,14 +6,14 @@ import {
   usePortableTextEditorSelection,
 } from '@portabletext/editor'
 import {NodePlugin} from '@portabletext/editor/plugins'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {isPortableTextSpan, isPortableTextTextBlock} from '@sanity/types'
-import {useClickOutsideEvent} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {dequal as isEqual} from 'dequal/lite'
 import {type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {css, styled} from 'styled-components'
 
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import {useClickOutsideEvent} from '../../../../astryx'
 import {useInitialSelection} from '../../../../form/inputs/PortableText/hooks/useInitialSelection'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../../i18n'
@@ -27,40 +27,22 @@ const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom
 const INLINE_STYLE: React.CSSProperties = {outline: 'none'}
 const EMPTY_ARRAY: [] = []
 
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-wrap: nowrap;
-    display: block;
-  `
-})
-
-const StyledPopover = styled(Popover)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space, radius} = theme.sanity
-
-  return css`
-    &[data-placement='bottom'] {
-      transform: translateY(${space[1]}px);
-    }
-
-    &[data-placement='top'] {
-      transform: translateY(-${space[1]}px);
-    }
-
-    [data-ui='Popover__wrapper'] {
-      border-radius: ${radius[3]}px;
-      display: flex;
-      flex-direction: column;
-      overflow: clip;
-      overflow: hidden;
-      position: relative;
-      width: 300px; // todo: improve
-    }
-  `
+const styles = stylex.create({
+  placeholder: {
+    color: semantic['--sanity-color-input-default-enabled-placeholder'],
+    display: 'block',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    textWrap: 'nowrap',
+  },
+  popover: {
+    borderRadius: primitives['--sanity-radius-3'],
+    display: 'flex',
+    flexDirection: 'column',
+    overflow: 'hidden',
+    position: 'relative',
+    width: '300px', // todo: improve
+  },
 })
 
 interface EditableProps {
@@ -115,7 +97,7 @@ export function Editable(props: EditableProps) {
   })
 
   const renderPlaceholder = useCallback(
-    () => <PlaceholderWrapper>{placeholder}</PlaceholderWrapper>,
+    () => <span {...stylex.props(styles.placeholder)}>{placeholder}</span>,
     [placeholder],
   )
 
@@ -261,17 +243,19 @@ export function Editable(props: EditableProps) {
 
   return (
     <div ref={setRootElement}>
-      <StyledPopover
-        arrow={false}
-        constrainSize
-        content={popoverContent}
-        disabled={!mentionsMenuOpen}
-        fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
-        open={mentionsMenuOpen}
-        placement="bottom"
-        ref={popoverRef}
-        referenceElement={cursorElement}
-      />
+      {mentionsMenuOpen && (
+        <Popover
+          {...stylex.props(styles.popover)}
+          arrow={false}
+          constrainSize
+          content={popoverContent}
+          fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}
+          open
+          placement="bottom"
+          ref={popoverRef}
+          referenceElement={cursorElement}
+        />
+      )}
       <NodePlugin nodes={nodes} />
       <PortableTextEditable
         data-testid="comment-input-editable"

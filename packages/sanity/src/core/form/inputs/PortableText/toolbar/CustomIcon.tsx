@@ -1,6 +1,18 @@
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 
-import {customIconDiv} from './CustomIcon.css'
+const styles = stylex.create({
+  root: {
+    width: '1em',
+    height: '1em',
+    borderRadius: 'inherit',
+    backgroundOrigin: 'content-box',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+    backgroundSize: 'cover',
+    transform: 'scale(0.7)',
+  },
+})
 
 interface Props {
   icon: string
@@ -18,5 +30,7 @@ export function CustomIcon(props: Props) {
     [active, icon],
   )
 
-  return <div className={customIconDiv} style={inlineStyle} />
+  const sx = stylex.props(styles.root)
+
+  return <div className={sx.className} style={{...sx.style, ...inlineStyle}} />
 }

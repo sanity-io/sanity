@@ -1,12 +1,37 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type RefObject} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
+import {iconSizeStyles, mutedStyles} from '../../arrays/common/typography'
 import {formatBytes} from '../../common/helper'
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
 import {OptionsMenuPopover} from '../common/OptionsMenuPopover'
 import {type AssetAccessPolicy} from '../types'
+
+const styles = stylex.create({
+  card: {
+    flex: 1,
+    minWidth: 0,
+  },
+  details: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    marginLeft: primitives['--sanity-space-3'],
+    minWidth: 0,
+  },
+  icon: {
+    margin: '-0.4375rem',
+  },
+  menu: {
+    padding: primitives['--sanity-space-2'],
+  },
+})
 
 type Props = {
   accessPolicy?: AssetAccessPolicy
@@ -36,41 +61,53 @@ export function FileActionsMenu(props: Props) {
   } = props
 
   return (
-    <Flex flexWrap="nowrap" justifyContent="space-between" alignItems="center">
-      <Card
+    <HStack align="center" justify="between">
+      <StudioCard
         as={muted || disabled ? undefined : 'button'}
         radius={2}
         padding={2}
         tone="inherit"
         onClick={onClick}
-        flex={1}
+        xstyle={styles.card}
       >
         {/* todo: consider replacing with <SanityDefaultPreview> */}
-        <Flex flexWrap="nowrap" alignItems="center">
-          <Card padding={3} tone="transparent" shadow={1} radius={1}>
-            <Icon muted={muted} icon={BinaryDocumentIcon} style={{margin: '-0.4375rem'}} />
-          </Card>
-          <Flex flexBasis="0%" flexGrow={1} gap={2} marginLeft={3} flexDirection="column">
+        <HStack align="center">
+          <StudioCard padding={3} tone="transparent" shadow={1} radius={1}>
+            <Icon
+              color="inherit"
+              icon={BinaryDocumentIcon}
+              size="lg"
+              xstyle={[iconSizeStyles.size2, muted && mutedStyles.text, styles.icon]}
+            />
+          </StudioCard>
+          <VStack gap={2} xstyle={styles.details}>
             <Text
-              size={1}
-              truncate={1}
-              muted={muted}
-              data-testid="file-name"
-              weight="medium"
               as="div"
-              trim={true}
+              color="inherit"
+              data-testid="file-name"
+              hasTruncateTooltip={false}
+              maxLines={1}
+              type="label"
+              xstyle={muted ? mutedStyles.text : undefined}
             >
               {originalFilename}
             </Text>
-            <Text size={1} muted data-testid="file-size" as="div" trim={true}>
+            <Text
+              as="div"
+              color="inherit"
+              data-testid="file-size"
+              hasCapsize
+              type="supporting"
+              xstyle={mutedStyles.text}
+            >
               {formatBytes(size)}
             </Text>
-          </Flex>
-        </Flex>
-      </Card>
+          </VStack>
+        </HStack>
+      </StudioCard>
 
-      <Box padding={2}>
-        <Flex justifyContent="center" gap={2}>
+      <div {...stylex.props(styles.menu)}>
+        <HStack gap={2} justify="center">
           {accessPolicy === 'private' && <AccessPolicyBadge />}
           <OptionsMenuPopover
             // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- it's a translation key, not an attribute string literal
@@ -82,8 +119,8 @@ export function FileActionsMenu(props: Props) {
           >
             {children}
           </OptionsMenuPopover>
-        </Flex>
-      </Box>
-    </Flex>
+        </HStack>
+      </div>
+    </HStack>
   )
 }

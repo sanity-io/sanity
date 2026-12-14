@@ -1,6 +1,8 @@
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ResetIcon} from '@sanity/icons/Reset'
 import {isTitledListValue, type TitledListValue} from '@sanity/types'
-import {Card, type CardTone, Radio, Select} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import capitalize from 'lodash-es/capitalize.js'
 import {
   type ChangeEvent,
@@ -10,14 +12,50 @@ import {
   useMemo,
   type RefAttributes,
 } from 'react'
-import {Text, Box, Flex, type TextProps} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {StudioCard} from '../../astryx'
 import {ChangeIndicator} from '../../changeIndicators/ChangeIndicator'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {set, unset} from '../patch/patch'
 import {PatchEvent} from '../patch/PatchEvent'
 import {type StringInputProps} from '../types/inputProps'
+import {NativeRadio, NativeSelect} from './common/nativeControls'
+
+type SelectTone = 'critical' | undefined
+
+const styles = stylex.create({
+  radioRow: {
+    display: 'flex',
+    gap: primitives['--sanity-space-3'],
+    justifyContent: 'space-between',
+  },
+  radioRowHorizontal: {
+    alignItems: 'center',
+  },
+  radioRowVertical: {
+    alignItems: 'flex-end',
+  },
+  group: {
+    display: 'flex',
+    gap: primitives['--sanity-space-3'],
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+  groupHorizontal: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  groupVertical: {
+    flexDirection: 'column',
+  },
+  item: {
+    alignItems: 'center',
+    display: 'flex',
+  },
+  itemTitle: {
+    marginLeft: primitives['--sanity-space-2'],
+  },
+})
 
 function toSelectItem(
   option: TitledListValue<string | number> | string | number,
@@ -46,7 +84,7 @@ export function SelectInput(props: StringInputProps) {
   } = props
 
   const hasErrors = validation?.some((v) => v.level === 'error')
-  const tone: CardTone | undefined = hasErrors ? 'critical' : undefined
+  const tone: SelectTone = hasErrors ? 'critical' : undefined
   const items = useMemo(
     () => (schemaType.options?.list || []).map(toSelectItem),
     [schemaType.options],
@@ -108,8 +146,8 @@ export function SelectInput(props: StringInputProps) {
       customValidity={validationError}
     />
   ) : (
-    <Card tone={tone} radius={2}>
-      <Select
+    <StudioCard tone={tone} radius={2}>
+      <NativeSelect
         {...elementProps}
         customValidity={validationError}
         value={optionValueFromItem(currentItem)}
@@ -121,8 +159,8 @@ export function SelectInput(props: StringInputProps) {
             {item.title}
           </option>
         ))}
-      </Select>
-    </Card>
+      </NativeSelect>
+    </StudioCard>
   )
   return (
     <ChangeIndicator path={path} isChanged={changed} hasFocus={!!focused}>
@@ -141,7 +179,7 @@ function RadioSelect(
     onFocus: (event: FocusEvent<HTMLElement>) => void
     customValidity?: string
     inputId?: string
-    tone?: CardTone
+    tone?: SelectTone
   } & RefAttributes<HTMLInputElement>,
 ) {
   const {ref, items, value, onChange, onFocus, readOnly, customValidity, direction, inputId, tone} =
@@ -156,18 +194,19 @@ function RadioSelect(
   const showClearButton = !readOnly && value
 
   return (
-    <Card border paddingY={2} paddingX={3} radius={2} tone={tone}>
-      <Flex
-        alignItems={isHorizontal ? 'center' : 'flex-end'}
-        gap={3}
-        justifyContent="space-between"
+    <StudioCard border paddingY={2} paddingX={3} radius={2} tone={tone}>
+      <div
+        {...stylex.props(
+          styles.radioRow,
+          isHorizontal ? styles.radioRowHorizontal : styles.radioRowVertical,
+        )}
       >
-        <Flex
-          gap={3}
+        <div
+          {...stylex.props(
+            styles.group,
+            isHorizontal ? styles.groupHorizontal : styles.groupVertical,
+          )}
           role="group"
-          paddingY={1}
-          flexDirection={isHorizontal ? 'row' : 'column'}
-          flexWrap={isHorizontal ? 'wrap' : undefined}
         >
           {items.map((item, index) => (
             <RadioSelectItem
@@ -181,10 +220,9 @@ function RadioSelect(
               readOnly={readOnly}
               ref={index === 0 ? ref : null}
               value={value}
-              tone={tone as TextProps['tone']}
             />
           ))}
-        </Flex>
+        </div>
         {showClearButton && (
           <Button
             icon={ResetIcon}
@@ -193,8 +231,8 @@ function RadioSelect(
             mode="bleed"
           />
         )}
-      </Flex>
-    </Card>
+      </div>
+    </StudioCard>
   )
 }
 
@@ -207,18 +245,17 @@ function RadioSelectItem(
     onFocus: (event: FocusEvent<HTMLElement>) => void
     readOnly?: boolean
     value?: TitledListValue<string | number>
-    tone?: TextProps['tone']
   } & RefAttributes<HTMLInputElement>,
 ) {
-  const {ref, customValidity, inputId, item, onChange, onFocus, readOnly, value, tone} = props
+  const {ref, customValidity, inputId, item, onChange, onFocus, readOnly, value} = props
 
   const handleChange = useCallback(() => {
     onChange(item)
   }, [item, onChange])
   const checked = value === item
   return (
-    <Flex as="label" alignItems="center">
-      <Radio
+    <label {...stylex.props(styles.item)}>
+      <NativeRadio
         ref={ref}
         checked={checked}
         onChange={handleChange}
@@ -228,11 +265,17 @@ function RadioSelectItem(
         name={inputId}
       />
 
-      <Box marginLeft={2}>
-        <Text size={1} weight={checked ? 'medium' : 'regular'} as="div" trim={true} tone={tone}>
+      <div {...stylex.props(styles.itemTitle)}>
+        <Text
+          type="supporting"
+          color="inherit"
+          weight={checked ? 'medium' : 'normal'}
+          display="block"
+          hasCapsize
+        >
           {item.title}
         </Text>
-      </Box>
-    </Flex>
+      </div>
+    </label>
   )
 }

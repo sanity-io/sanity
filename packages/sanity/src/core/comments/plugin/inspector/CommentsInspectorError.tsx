@@ -1,24 +1,26 @@
-import {Card} from '@sanity/ui'
-import {Text, Box, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
+import {textStyles} from '../../components/textStyles'
 import {commentsLocaleNamespace} from '../../i18n'
 
 export function CommentsInspectorError({error}: {error: Error}) {
   const {t} = useTranslation(commentsLocaleNamespace)
 
   return (
-    <Box padding={2}>
-      <Card paddingX={2} paddingY={3} tone="critical" border radius={3}>
+    <VStack padding={2}>
+      <StudioCard border paddingX={2} paddingY={3} radius={3} tone="critical">
         <VStack gap={3}>
-          <Text size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="label">
             {t('inspector-error.title')}
           </Text>
-          <Text size={1} muted as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={textStyles.muted}>
             {error.message}
           </Text>
         </VStack>
-      </Card>
-    </Box>
+      </StudioCard>
+    </VStack>
   )
 }

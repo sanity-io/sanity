@@ -1,12 +1,13 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, waitFor, within} from 'storybook/test'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {Dialog} from '../Dialog'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Dialog.
+ * The studio's `ui-components` wrapper around the Astryx Dialog.
  * Rendered inside `TestWrapper` because the footer's default button labels
  * resolve through the studio i18n instance the mock workspace registers.
  */
@@ -32,7 +33,7 @@ export const Default: Story = {
     width: 1,
     onClose: () => null,
     children: (
-      <Text size={1} as="div" trim={true}>
+      <Text display="block" type="supporting" color="primary">
         Are you sure you want to unpublish this document? It will no longer be available to the
         public.
       </Text>
@@ -48,21 +49,20 @@ export const Default: Story = {
 const overflowingBody = (
   <VStack gap={3}>
     {Array.from({length: 40}, (_, index) => (
-      <Text key={index} size={1} as="div" trim={true}>
+      <Text key={index} display="block" type="supporting" color="primary">
         Paragraph {index + 1}. Scroll to the end to check that body padding is still below this
         text.
       </Text>
     ))}
-    <Text size={1} as="div" trim={true}>
+    <Text display="block" type="supporting" color="primary">
       End of dialog content.
     </Text>
   </VStack>
 )
 
 /**
- * Tall body scrolled to the end so Chromatic can see padding-bottom. ui5 Box
- * with flex-basis 0% + flex-grow 1 (and its default minHeight 0) sizes to the
- * scrollport, which drops that padding out of the scrollable overflow.
+ * Tall body scrolled to the end so Chromatic can see padding-bottom. A body that sizes to the
+ * scrollport instead of its content drops that padding out of the scrollable overflow.
  */
 export const OverflowingBody: Story = {
   args: {

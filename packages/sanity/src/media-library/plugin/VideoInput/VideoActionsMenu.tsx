@@ -1,12 +1,18 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {lazy, type ReactNode, type RefObject, Suspense} from 'react'
-import {Box} from 'ui5'
 
+import {StudioCard} from '../../../core/astryx'
 import {MenuActionsWrapper} from '../../../core/form/inputs/files/common/MenuActionsWrapper.styled'
 import {OptionsMenuPopover} from '../../../core/form/inputs/files/common/OptionsMenuPopover'
 import {RatioBox} from './styles'
 import {type VideoPlaybackTokens} from './types'
 import {VideoSkeleton} from './VideoSkeleton'
+
+const styles = stylex.create({
+  card: {
+    flex: 1,
+  },
+})
 
 const VideoPlayer = lazy(() => import('./VideoPlayer'))
 
@@ -40,14 +46,17 @@ export function VideoActionsMenu(props: Props) {
   } = props
 
   return (
-    <Box>
-      <Card as={muted || disabled ? undefined : 'button'} tone="inherit" onClick={onClick} flex={1}>
+    <div>
+      <StudioCard
+        as={muted || disabled ? undefined : 'button'}
+        tone="inherit"
+        onClick={onClick}
+        xstyle={styles.card}
+      >
         <RatioBox
+          aspectRatio={aspectRatio}
+          isPortrait={aspectRatio !== undefined && aspectRatio < 0.75}
           tone="transparent"
-          $isPortrait={aspectRatio !== undefined && aspectRatio < 0.75}
-          style={{
-            '--aspect-ratio': aspectRatio,
-          }}
         >
           {playbackId && (
             <Suspense fallback={<VideoSkeleton aspectRatio={aspectRatio} />}>
@@ -60,7 +69,7 @@ export function VideoActionsMenu(props: Props) {
             </Suspense>
           )}
         </RatioBox>
-      </Card>
+      </StudioCard>
 
       <MenuActionsWrapper padding={2}>
         <OptionsMenuPopover
@@ -74,6 +83,6 @@ export function VideoActionsMenu(props: Props) {
           {children}
         </OptionsMenuPopover>
       </MenuActionsWrapper>
-    </Box>
+    </div>
   )
 }

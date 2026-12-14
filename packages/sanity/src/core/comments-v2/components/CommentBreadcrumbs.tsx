@@ -1,8 +1,28 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
+import * as stylex from '@stylexjs/stylex'
 import {Fragment, useMemo} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {textStyles} from './textStyles'
+
+const styles = stylex.create({
+  list: {
+    listStyle: 'none',
+    margin: 0,
+    padding: 0,
+  },
+  item: {
+    margin: 0,
+    padding: 0,
+  },
+  separator: {
+    margin: '-0.3125rem',
+  },
+})
 
 export interface CommentBreadcrumbsProps {
   titlePath: string[]
@@ -11,15 +31,29 @@ export interface CommentBreadcrumbsProps {
 
 type Item = string | string[]
 
-const separator = <Icon muted icon={ChevronRightIcon} style={{margin: '-0.4375rem'}} />
+const separator = (
+  <Icon
+    color="inherit"
+    icon={ChevronRightIcon}
+    size="md"
+    xstyle={[styles.separator, textStyles.muted]}
+  />
+)
 
 const renderItem = (item: string, index: number) => {
   return (
-    <Box key={`${item}-${index}`} as="li">
-      <Text truncate={1} size={1} weight="medium" as="div" trim={true}>
+    <li key={`${item}-${index}`} {...stylex.props(styles.item)}>
+      <Text
+        as="div"
+        color="inherit"
+        hasCapsize
+        hasTruncateTooltip={false}
+        maxLines={1}
+        type="label"
+      >
         {item}
       </Text>
-    </Box>
+    </li>
   )
 }
 
@@ -52,12 +86,12 @@ export function CommentBreadcrumbs(props: CommentBreadcrumbsProps) {
           <Fragment key={key}>
             <Tooltip
               content={
-                <Flex gap={2} padding={2} flexDirection="column">
+                <VStack as="ul" gap={2} padding={2} xstyle={styles.list}>
                   {item.map(renderItem)}
-                </Flex>
+                </VStack>
               }
             >
-              <Box>{renderItem('...', index)}</Box>
+              <div>{renderItem('...', index)}</div>
             </Tooltip>
 
             {showSeparator && separator}
@@ -76,8 +110,8 @@ export function CommentBreadcrumbs(props: CommentBreadcrumbsProps) {
   }, [items])
 
   return (
-    <Flex alignItems="center" as="ol" gap={2}>
+    <HStack align="center" as="ol" gap={2} xstyle={styles.list}>
       {nodes}
-    </Flex>
+    </HStack>
   )
 }

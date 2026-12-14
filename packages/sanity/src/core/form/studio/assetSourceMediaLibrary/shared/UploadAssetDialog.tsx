@@ -4,9 +4,9 @@ import {
   type FileSchemaType,
   type ImageSchemaType,
 } from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
 
+import {useStudioToast} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useAuthType} from '../hooks/useAuthType'
 import {useLinkAssets} from '../hooks/useLinkAssets'
@@ -38,7 +38,7 @@ export function UploadAssetsDialog(props: UploadAssetsDialogProps): ReactNode {
 
   const pluginConfig = useSanityMediaLibraryConfig()
   const authType = useAuthType()
-  const toast = useToast()
+  const toast = useStudioToast()
   const {t} = useTranslation()
 
   const appHost = pluginConfig.__internal.hosts.app

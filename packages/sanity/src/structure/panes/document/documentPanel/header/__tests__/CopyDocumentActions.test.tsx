@@ -1,3 +1,4 @@
+import {LayerProvider as AstryxLayerProvider} from '@astryxdesign/core/Layer'
 import {type ReleaseDocument} from '@sanity/client'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
@@ -119,13 +120,15 @@ function renderActions(
 
   return render(
     <TestProvider>
-      <RouterProvider
-        router={router}
-        state={{_searchParams: options.stickyParams ?? []}}
-        onNavigate={noop}
-      >
-        <CopyDocumentActions />
-      </RouterProvider>
+      <AstryxLayerProvider>
+        <RouterProvider
+          router={router}
+          state={{_searchParams: options.stickyParams ?? []}}
+          onNavigate={noop}
+        >
+          <CopyDocumentActions />
+        </RouterProvider>
+      </AstryxLayerProvider>
     </TestProvider>,
   )
 }
@@ -247,9 +250,11 @@ describe('CopyDocumentActions', () => {
       renderActions()
       await clickMenuItem('copy-link-to-document')
 
+      // The toast and its live-region announcement both carry the text
       expect(
-        await screen.findByText('panes.document-operation-results.operation-success_copy-url'),
-      ).toBeInTheDocument()
+        (await screen.findAllByText('panes.document-operation-results.operation-success_copy-url'))
+          .length,
+      ).toBeGreaterThan(0)
     })
 
     it('logs DocumentURLCopied telemetry event', async () => {
@@ -402,8 +407,9 @@ describe('CopyDocumentActions', () => {
       await clickMenuItem('copy-document-id')
 
       expect(
-        await screen.findByText('panes.document-operation-results.operation-success_copy-id'),
-      ).toBeInTheDocument()
+        (await screen.findAllByText('panes.document-operation-results.operation-success_copy-id'))
+          .length,
+      ).toBeGreaterThan(0)
     })
 
     it('logs DocumentIDCopied telemetry event', async () => {

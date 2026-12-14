@@ -1,86 +1,85 @@
-import {getTheme_v2, rgba} from '@sanity/ui/theme'
 import {type ComponentType} from 'react'
-import {createGlobalStyle, css} from 'styled-components'
-
-import {useWorkspace} from './workspace'
 
 const SCROLLBAR_SIZE = 12 // px
 const SCROLLBAR_BORDER_SIZE = 4 // px
 
-// Construct a resize handle icon as a data URI, to be displayed in browsers that support the `::-webkit-resizer` selector.
-function buildResizeHandleDataUri(hexColor: string) {
-  const encodedStrokeColor = encodeURIComponent(hexColor)
-  const encodedSvg = `%3Csvg width='9' height='9' viewBox='0 0 9 9' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 8L8 1' stroke='${encodedStrokeColor}' stroke-linecap='round'/%3E%3Cpath d='M5 8L8 5' stroke='${encodedStrokeColor}' stroke-linecap='round'/%3E%3C/svg%3E%0A`
-  return `url("data:image/svg+xml,${encodedSvg}")`
+/**
+ * Rules that no component owns, in plain CSS because StyleX cannot write global selectors.
+ * Astryx's reset does not cover them: the WebKit scrollbar and resizer, the selection colour, the
+ * document background, the root font and the weight of bold text. Colours and the font are the
+ * shared theme's tokens, so they follow the scheme without a re-render.
+ *
+ * The resize handle is two diagonal lines drawn with gradients (it was an SVG data URI), because a
+ * data URI cannot read a custom property.
+ */
+const GLOBAL_CSS = `
+::-webkit-resizer {
+  background-image:
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.5px),
+      var(--sanity-color-surface-default-icon) calc(50% - 0.5px),
+      var(--sanity-color-surface-default-icon) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(72.2% - 0.5px),
+      var(--sanity-color-surface-default-icon) calc(72.2% - 0.5px),
+      var(--sanity-color-surface-default-icon) calc(72.2% + 0.5px),
+      transparent calc(72.2% + 0.5px)
+    );
+  background-repeat: no-repeat;
+  background-position: bottom right;
+  background-size: 9px 9px;
 }
 
-export const GlobalStyle: ComponentType = () => {
-  const {
-    advancedVersionControl: {enabled: advancedVersionControlEnabled},
-  } = useWorkspace()
-
-  return <GlobalStyleSheet $documentEditorGutterEnabled={advancedVersionControlEnabled} />
+::-webkit-scrollbar {
+  width: ${SCROLLBAR_SIZE}px;
+  height: ${SCROLLBAR_SIZE}px;
 }
 
-interface Props {
-  $documentEditorGutterEnabled: boolean
+::-webkit-scrollbar-corner {
+  background-color: transparent;
 }
 
-const GlobalStyleSheet = createGlobalStyle<Props>(({theme, $documentEditorGutterEnabled}) => {
-  const {color, font} = getTheme_v2(theme)
+::-webkit-scrollbar-thumb {
+  background-clip: content-box;
+  background-color: var(--card-border-color, var(--sanity-color-surface-default-border));
+  border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
+}
 
-  return css`
-    ::-webkit-resizer {
-      background-image: ${buildResizeHandleDataUri(color.icon)};
-      background-repeat: no-repeat;
-      background-position: bottom right;
-    }
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--card-muted-fg-color, var(--sanity-color-surface-default-muted-fg));
+}
 
-    ::-webkit-scrollbar {
-      width: ${SCROLLBAR_SIZE}px;
-      height: ${SCROLLBAR_SIZE}px;
-    }
+::-webkit-scrollbar-track {
+  background: transparent;
+}
 
-    ::-webkit-scrollbar-corner {
-      background-color: transparent;
-    }
+*::selection {
+  background-color: color-mix(in srgb, var(--sanity-color-focus-ring) 30%, transparent);
+}
 
-    ::-webkit-scrollbar-thumb {
-      background-clip: content-box;
-      background-color: var(--card-border-color, ${color.border});
-      border: ${SCROLLBAR_BORDER_SIZE}px solid transparent;
-    }
+html {
+  background-color: var(--sanity-color-surface-default-bg);
+}
 
-    ::-webkit-scrollbar-thumb:hover {
-      background-color: var(--card-muted-fg-color, ${color.muted.fg});
-    }
+body {
+  scrollbar-gutter: stable;
+}
 
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
+#sanity {
+  font-family: var(--sanity-font-family-sans);
+}
 
-    *::selection {
-      background-color: ${rgba(color.focusRing, 0.3)};
-    }
+b {
+  font-weight: var(--sanity-font-text-weight-medium);
+}
 
-    html {
-      background-color: ${color.bg};
-    }
+strong {
+  font-weight: var(--sanity-font-text-weight-medium);
+}
+`
 
-    body {
-      scrollbar-gutter: stable;
-    }
-
-    #sanity {
-      font-family: ${font.text.family};
-    }
-
-    b {
-      font-weight: ${font.text.weights.medium};
-    }
-
-    strong {
-      font-weight: ${font.text.weights.medium};
-    }
-  `
-})
+export const GlobalStyle: ComponentType = () => <style>{GLOBAL_CSS}</style>

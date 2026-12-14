@@ -1,3 +1,7 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {
   isKeySegment,
@@ -6,15 +10,24 @@ import {
   type PortableTextChild,
   type PortableTextObject,
 } from '@sanity/types'
-import {Card, useClickOutsideEvent} from '@sanity/ui'
 import {FOCUS_TERMINATOR, toString} from '@sanity/util/paths'
-import {type MouseEvent, useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {
+  type ComponentProps,
+  type MouseEvent,
+  useCallback,
+  use,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
 
 import {Popover} from '../../../../../../ui-components/popover/Popover'
+import {StudioCard, useClickOutsideEvent} from '../../../../../astryx'
 import {useChangeIndicatorsReportedValues} from '../../../../../changeIndicators/tracker'
+import {mutedStyles} from '../../../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {Preview} from '../../../../../preview/components/Preview'
 import {useDiffAnnotationColor} from '../../../../diff/annotations/hooks'
@@ -31,22 +44,28 @@ interface InlineObjectProps {
   schemaType?: ObjectSchemaType
 }
 
-const InlineObjectWrapper = styled(Card)`
-  &:not([hidden]) {
-    display: inline;
-    cursor: pointer;
-    white-space: nowrap;
-    align-items: center;
+const styles = stylex.create({
+  wrapper: {
+    alignItems: 'center',
+    cursor: 'pointer',
+    display: 'inline',
+    whiteSpace: 'nowrap',
+  },
+  removed: {
+    textDecoration: 'line-through',
+  },
+  chevron: {
+    paddingInline: primitives['--sanity-space-1'],
+  },
+})
 
-    &[data-removed] {
-      text-decoration: line-through;
-    }
+function InlineObjectWrapper(
+  props: Omit<ComponentProps<typeof StudioCard>, 'xstyle'> & {removed?: boolean},
+) {
+  const {removed, ...rest} = props
 
-    ${InlineBox} {
-      display: inline-flex;
-    }
-  }
-`
+  return <StudioCard {...rest} xstyle={[styles.wrapper, removed && styles.removed]} />
+}
 
 export function InlineObject({diff, object, schemaType, ...restProps}: InlineObjectProps) {
   const {t} = useTranslation()
@@ -156,6 +175,7 @@ function InlineObjectWithDiff({
       data-removed={diff.action === 'removed' ? '' : undefined}
       border
       radius={2}
+      removed={diff.action === 'removed'}
     >
       <Popover content={popoverContent} open={open} portal>
         <PreviewContainer>
@@ -163,11 +183,11 @@ function InlineObjectWithDiff({
             annotations={annotations}
             description={t('changes.portable-text.inline-object', {context: diff.action})}
           >
-            <InlineBox>
+            <InlineBox inlineFlex>
               <Preview schemaType={schemaType} value={object} layout="inline" />
-              <Flex alignItems="center" paddingX={1}>
-                <Icon icon={ChevronDownIcon} size={0} style={{color: 'inherit'}} />
-              </Flex>
+              <HStack align="center" xstyle={styles.chevron}>
+                <Icon color="inherit" icon={ChevronDownIcon} size="sm" />
+              </HStack>
             </InlineBox>
           </DiffTooltip>
         </PreviewContainer>
@@ -193,9 +213,9 @@ function PopoverContent({
   useClickOutsideEvent(onClose, () => [popoverRef.current])
 
   return (
-    <PopoverContainer ref={popoverRef} padding={3}>
+    <PopoverContainer ref={popoverRef}>
       {emptyObject && (
-        <Text muted size={1} weight="medium" as="div" trim={true}>
+        <Text as="div" color="inherit" hasCapsize type="label" xstyle={mutedStyles.text}>
           {t('changes.portable-text.empty-inline-object', {
             inlineObjectType: schemaType.title || schemaType.name,
           })}

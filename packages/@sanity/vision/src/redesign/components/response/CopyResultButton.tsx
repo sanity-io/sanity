@@ -1,7 +1,9 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {useEffect, useState} from 'react'
-import {Button, IconButton} from 'ui5'
 
 import {VisionTooltip} from '../VisionTooltip'
 
@@ -47,27 +49,27 @@ export function CopyResultButton({
   const icon = copiedAt !== null ? CheckmarkIcon : CopyIcon
   const button = iconOnly ? (
     <IconButton
-      aria-label={label}
+      label={label}
+      variant="ghost"
+      icon={<Icon icon={icon} />}
+      size="sm"
       data-copied={copiedAt !== null}
       data-testid={testId}
-      disabled={disabled}
-      icon={icon}
-      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-      level="tertiary"
+      isDisabled={disabled}
       onClick={() => void handleClick()}
       tabIndex={tabIndex}
     />
   ) : (
     <Button
+      label={label}
+      variant="secondary"
+      icon={<Icon icon={icon} />}
+      size="sm"
       data-copied={copiedAt !== null}
       data-testid={testId}
-      disabled={disabled}
-      iconStart={icon}
-      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-      level="secondary"
+      isDisabled={disabled}
       onClick={() => void handleClick()}
       tabIndex={tabIndex}
-      text={label}
     />
   )
   return iconOnly ? (

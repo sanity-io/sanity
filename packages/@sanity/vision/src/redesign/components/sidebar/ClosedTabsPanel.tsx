@@ -1,15 +1,22 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {SearchIcon} from '@sanity/icons/Search'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Button, Card, TextInput} from '@sanity/ui'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Code, Flex, IconButton, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionInput} from '../../../ui/inputs'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {type VisionClosedTab} from '../../store/types'
 import {useVisionActor, useVisionSelector} from '../../store/VisionActorContext'
 import {selectClosedTabs} from '../../store/visionMachine'
@@ -81,10 +88,15 @@ export function ClosedTabsPanel() {
   )
 
   return (
-    <Flex flexBasis="0%" flexDirection="column" flexGrow={1} minHeight="0">
-      <Flex alignItems="center" borderBottom flexShrink={0} gap={2} padding={2}>
-        <Box flexBasis="0%" flexGrow={1}>
-          <TextInput
+    <VStack xstyle={[layoutStyles.minHeight0, layoutStyles.grow]}>
+      <HStack
+        align="center"
+        gap={2}
+        padding={2}
+        xstyle={[layoutStyles.noShrink, layoutStyles.borderBottom]}
+      >
+        <VStack xstyle={layoutStyles.grow}>
+          <VisionInput
             fontSize={1}
             icon={SearchIcon}
             onChange={(event) => {
@@ -96,65 +108,66 @@ export function ClosedTabsPanel() {
             placeholder={t('label.search-queries')}
             value={search}
           />
-        </Box>
-      </Flex>
+        </VStack>
+      </HStack>
 
-      <Box className={styles.scrollArea} flexBasis="0%" flexGrow={1}>
+      <VStack className={styles.scrollArea} xstyle={layoutStyles.grow}>
         {visibleItems.length === 0 ? (
-          <Box padding={4}>
-            <Text muted size={1} as="div" trim={true}>
+          <VStack padding={5}>
+            <VisionText muted size={1} as="div">
               {search.trim() ? t('vision.saved.empty-search') : t('vision.closed-tabs.empty')}
-            </Text>
-          </Box>
+            </VisionText>
+          </VStack>
         ) : (
-          <Flex flexDirection="column" minWidth="0">
+          <VStack xstyle={layoutStyles.minWidth0}>
             {visibleItems.map(({closed, title, preview}) => (
-              <Card
+              <VisionCard
                 borderBottom
                 className={sidebarStyles.queryRow}
                 data-testid="vision-closed-tab"
                 key={closed.tab.id}
                 padding={1}
               >
-                <Flex alignItems="flex-start" gap={1}>
-                  <Box flexBasis="0%" flexGrow={1} minWidth="0">
+                <HStack align="start" gap={1}>
+                  <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
                     <Button
+                      label={title}
+                      variant="ghost"
+                      size="sm"
+                      width="100%"
+                      xstyle={layoutStyles.justifyStart}
                       className={cx(styles.listItemButton, sidebarStyles.pressable)}
                       data-testid="vision-closed-tab-restore"
-                      justify="flex-start"
-                      mode="bleed"
                       onClick={() => restore(closed.tab.id)}
-                      padding={2}
-                      width="fill"
                     >
-                      <Flex flexDirection="column" gap={2} minWidth="0">
-                        <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+                      <VStack gap={2} xstyle={layoutStyles.minWidth0}>
+                        <VisionText size={1} truncate={1} weight="medium" as="div">
                           {title}
-                        </Text>
+                        </VisionText>
                         {preview && (
-                          <Box className={styles.previewCode}>
-                            <Code size={0} trim>
+                          <VStack className={styles.previewCode}>
+                            <VisionText code preserveWhitespace size={0}>
                               {preview}
-                            </Code>
-                          </Box>
+                            </VisionText>
+                          </VStack>
                         )}
-                        <Text muted size={0} as="div" trim={true}>
+                        <VisionText muted size={0} as="div">
                           {t('vision.closed-tabs.closed-at', {
                             date: formatDate.format(new Date(closed.closedAt)),
                           })}
-                        </Text>
-                      </Flex>
+                        </VisionText>
+                      </VStack>
                     </Button>
-                  </Box>
-                  <Box className={sidebarStyles.queryRowMenu} paddingTop={1}>
+                  </VStack>
+                  <VStack className={sidebarStyles.queryRowMenu} paddingBlockStart={1}>
                     <VisionMenuButton
                       button={
                         <IconButton
-                          aria-label={t('vision.actions.more')}
-                          icon={EllipsisHorizontalIcon}
+                          label={t('vision.actions.more')}
+                          variant="ghost"
+                          icon={<Icon icon={EllipsisHorizontalIcon} />}
+                          size="sm"
                           id={`vision-closed-tab-menu-${closed.tab.id}`}
-                          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                          level="tertiary"
                         />
                       }
                       menu={
@@ -176,13 +189,13 @@ export function ClosedTabsPanel() {
                       }
                       tooltip={t('vision.actions.more')}
                     />
-                  </Box>
-                </Flex>
-              </Card>
+                  </VStack>
+                </HStack>
+              </VisionCard>
             ))}
-          </Flex>
+          </VStack>
         )}
-      </Box>
-    </Flex>
+      </VStack>
+    </VStack>
   )
 }

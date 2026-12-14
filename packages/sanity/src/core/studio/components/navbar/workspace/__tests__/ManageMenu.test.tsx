@@ -1,11 +1,10 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {preloadObservablePromise} from 'react-rx'
 import {of, Subject} from 'rxjs'
 import {describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider} from '../../../../../astryx'
 import {type WorkspaceSummary} from '../../../../../config/types'
 import {ManageMenu} from '../ManageMenu'
 
@@ -23,14 +22,9 @@ vi.mock('../../../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
   }),
 }))
 
-const theme = buildTheme()
-const wrapper = ({children}: {children: ReactNode}) => (
-  <ThemeProvider theme={theme}>
-    <LayerProvider>{children}</LayerProvider>
-  </ThemeProvider>
-)
+const wrapper = ({children}: {children: ReactNode}) => <LayerProvider>{children}</LayerProvider>
 
-const projectNameSkeleton = () => document.querySelector('[data-ui="TextSkeleton"]')
+const projectNameSkeleton = () => screen.queryByTestId('project-name-skeleton')
 
 describe('ManageMenu', () => {
   it('renders a settled project name on the first render, without a fallback pass', () => {

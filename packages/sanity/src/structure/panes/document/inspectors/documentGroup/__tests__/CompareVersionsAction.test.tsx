@@ -5,6 +5,7 @@ import {test as baseTest, beforeEach, describe, expect, type MockedFunction, vi}
 import {createTestProvider} from '../../../../../../../test/testUtils/TestProvider'
 import {useDocumentVersions} from '../../../../../../core/releases/hooks/useDocumentVersions'
 import {structureUsEnglishLocaleBundle} from '../../../../../i18n'
+import {isDisabled} from '../../../__tests__/isDisabled'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {CompareVersionsAction} from '../CompareVersionsAction'
@@ -85,7 +86,7 @@ describe('CompareVersionsAction', () => {
   test('dispatches the pane menu item that opens the comparison', async ({renderAction}) => {
     const {button, onMenuAction} = await renderAction()
 
-    expect(button).toBeEnabled()
+    expect(isDisabled(button)).toBe(false)
     await userEvent.click(button)
 
     expect(onMenuAction).toHaveBeenCalledTimes(1)
@@ -101,7 +102,7 @@ describe('CompareVersionsAction', () => {
       mockGroupDocumentIds(['doc-123'])
       const {button, onMenuAction} = await renderAction()
 
-      expect(button).toBeDisabled()
+      expect(isDisabled(button)).toBe(true)
       await userEvent.click(button)
       expect(onMenuAction).not.toHaveBeenCalled()
     })
@@ -113,7 +114,7 @@ describe('CompareVersionsAction', () => {
       variantsEnabled = true
       const {button, onMenuAction} = await renderAction()
 
-      expect(button).toBeEnabled()
+      expect(isDisabled(button)).toBe(false)
       await userEvent.click(button)
       expect(onMenuAction).toHaveBeenCalledWith(
         expect.objectContaining({action: 'compareVersions'}),
@@ -128,7 +129,7 @@ describe('CompareVersionsAction', () => {
       mockGroupDocumentIds(['doc-123', 'versions.a1b2c3.doc-123'])
       const {button, onMenuAction} = await renderAction()
 
-      expect(button).toBeEnabled()
+      expect(isDisabled(button)).toBe(false)
       await userEvent.click(button)
       expect(onMenuAction).toHaveBeenCalledTimes(1)
     })

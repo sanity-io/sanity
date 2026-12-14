@@ -1,12 +1,19 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Reference} from '@sanity/types'
-import {Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {Preview} from '../../../../preview/components/Preview'
 import {type FieldPreviewComponent} from '../../../preview/types'
-import {referenceWrapper} from './ReferencePreview.css'
+
+const styles = stylex.create({
+  root: {
+    overflowWrap: 'break-word',
+    padding: primitives['--sanity-space-2'],
+  },
+})
 
 export const ReferencePreview: FieldPreviewComponent<Reference> = ({value, schemaType}) => (
-  <Box className={referenceWrapper} padding={2}>
+  <div {...stylex.props(styles.root)}>
     <Preview schemaType={schemaType} value={value} layout="default" />
-  </Box>
+  </div>
 )

@@ -1,13 +1,13 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
 import {type VisionSavedFunction} from '../../store/types'
 import {parseGroq, readQueryFunctions} from '../../util/groqFunctions'
 import {FunctionsTab} from './FunctionsTab'
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
 }))
 vi.mock('sanity/i18n', () => ({
@@ -18,7 +18,7 @@ vi.mock('sanity/i18n', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
+// Astryx reads the color scheme and reduced motion preferences
 vi.stubGlobal(
   'matchMedia',
   vi.fn((query: string) => ({
@@ -33,8 +33,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 const QUERY = `fn ex::author($ref) = $ref->{name};
 fn ex::tags($tags) = $tags[]->{title};
 fn ex::slug($p) = $p{"slug": slug.current};
@@ -45,11 +43,9 @@ function renderTab(query: string, library: VisionSavedFunction[]) {
   const handlers = {onSave: vi.fn(), onRemove: vi.fn(), onEdit: vi.fn(), onReveal: vi.fn()}
   const declarations = readQueryFunctions(parseGroq(query), query).declarations
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <FunctionsTab declarations={declarations} library={library} query={query} {...handlers} />
-      </LayerProvider>
-    </ThemeProvider>,
+    <VisionTestProvider>
+      <FunctionsTab declarations={declarations} library={library} query={query} {...handlers} />
+    </VisionTestProvider>,
   )
   return {...handlers, declarations}
 }
