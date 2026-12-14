@@ -9,8 +9,8 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Flex, type GapProps} from 'ui5'
 
+import {Flex, type GapProps} from '../../../kit'
 import {type MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
 import {CollapseOverflowMenu} from '../collapseMenu/CollapseOverflowMenu'
 import {type ObservedIntersection, ObserveElement} from '../collapseMenu/ObserveElement'
@@ -175,7 +175,7 @@ export function CollapseTabList(props: CollapseTabListProps & RefAttributes<HTML
 
       {/* Element that always render all the children to keep track of their position and if the available space to render them */}
       <Flex
-        className={stylex.props(styles.hiddenRow).className}
+        xstyle={styles.hiddenRow}
         justifyContent="flex-start"
         gap={gap}
         ref={setRootRef}
@@ -192,7 +192,7 @@ export function CollapseTabList(props: CollapseTabListProps & RefAttributes<HTML
         {rootEl &&
           children.map((child) => (
             <ObserveElement
-              className={stylex.props(styles.optionObserveElement).className}
+              xstyle={styles.optionObserveElement}
               key={`${child.key}_observer`}
               options={intersectionOptions}
               // Entries are delivered oldest first, so the last one is current

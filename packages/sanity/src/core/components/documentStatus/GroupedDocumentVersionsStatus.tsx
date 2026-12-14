@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex'
-import {Box, Flex, Text} from 'ui5'
 
+import {Box, Flex, Text} from '../../../kit'
 import {useCompactTimeAgo} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -110,7 +110,7 @@ function AudienceLine({group, index}: {group: DocumentVersionStatusGroup; index:
       paddingRight={2}
       borderTop={index > 0}
     >
-      <Box className={stylex.props(styles.lineName).className}>
+      <Box xstyle={styles.lineName}>
         <Text size={1} truncate={1}>
           {name}
         </Text>

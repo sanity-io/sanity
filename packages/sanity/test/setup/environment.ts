@@ -49,6 +49,10 @@ if (typeof document !== 'undefined') {
     '[popover][data-open] { display: block; }',
   ].join('\n')
   document.head.append(floatingCardStyles)
+
+  // jsdom lays nothing out, so it has no `scrollIntoView`, which the UI SDK menu calls on the item
+  // it highlights. A test that spies on it assigns its own.
+  Element.prototype.scrollIntoView ??= () => {}
 }
 
 // get rid of context warning

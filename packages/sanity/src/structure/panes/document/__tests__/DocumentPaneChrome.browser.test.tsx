@@ -2,15 +2,15 @@ import {JsonInspector} from '@rexxars/react-json-inspector'
 import {defineType, type ObjectSchemaType, type ValidationMarker} from '@sanity/types'
 import {type ReactNode} from 'react'
 import {createSchema} from 'sanity'
-import {DocumentActionsStateContext} from 'sanity/_singletons'
-import {beforeEach, describe, expect, it, type MockedFunction, vi} from 'vitest'
+import {DocumentActionsStateContext, DocumentPaneContext} from 'sanity/_singletons'
+import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {KitRoot, type KitRootProps} from '../../../../kit'
-import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
 import {type ResolvedAction} from '../../../components/RenderActionCollectionState'
+import {type DocumentPaneContextValue} from '../DocumentPaneContext'
 import {JSONInspectorWrapper} from '../inspectDialog/InspectDialog.styles'
 import {ValidationInspector} from '../inspectors/validation/ValidationInspector'
 import {DocumentStatusBarActions} from '../statusBar/DocumentStatusBarActions'
@@ -18,15 +18,6 @@ import {AnimatedStatusIcon} from '../statusBar/DocumentStatusPulse/AnimatedStatu
 import {DocumentStatusPulse} from '../statusBar/DocumentStatusPulse/DocumentStatusPulse'
 import {RevisionStatusLine} from '../statusBar/RevisionStatusLine'
 import {Root} from '../timeline/timeline.styled'
-import {useDocumentPane} from '../useDocumentPane'
-
-vi.mock('../useDocumentPane', () => ({useDocumentPane: vi.fn()}))
-vi.mock('../../../components/paneRouter/usePaneRouter', () => ({
-  usePaneRouter: vi.fn(() => ({params: {}, setParams: vi.fn()})),
-}))
-
-const mockUseDocumentPane = useDocumentPane as MockedFunction<typeof useDocumentPane>
-const mockUsePaneRouter = usePaneRouter as MockedFunction<typeof usePaneRouter>
 
 const schema = createSchema({
   name: 'default',
@@ -41,41 +32,120 @@ const schema = createSchema({
     }),
   ],
 })
-const authorType = schema.get('author') as ObjectSchemaType
+
+function getAuthorType(): ObjectSchemaType {
+  const type = schema.get('author')
+  if (type?.jsonType !== 'object') throw new Error('author is not an object type')
+  return type
+}
 
 const SCHEMES: Array<NonNullable<KitRootProps['scheme']>> = ['light', 'dark']
 
-function Harness(props: {children: ReactNode; scheme: NonNullable<KitRootProps['scheme']>}) {
-  return (
-    <TestWrapper schemaTypes={[]}>
-      <KitRoot scheme={props.scheme}>{props.children}</KitRoot>
-    </TestWrapper>
-  )
+const DOCUMENT = {
+  _id: 'doc-1',
+  _type: 'author',
+  _createdAt: '2026-11-01T08:00:00Z',
+  _updatedAt: '2026-11-01T09:00:00Z',
+  _rev: 'rev-1',
 }
 
-function paneValue(overrides: Record<string, unknown> = {}) {
+function noop() {}
+
+/** A complete pane context for a connected, ready document, with the fields a test needs replaced. */
+function createPaneValue(
+  overrides: Partial<DocumentPaneContextValue> = {},
+): DocumentPaneContextValue {
   return {
-    displayed: {_id: 'doc-1', _type: 'author', _updatedAt: '2026-11-01T09:00:00Z'},
-    documentId: 'doc-1',
-    documentType: 'author',
+    actions: null,
+    activeViewId: null,
+    badges: null,
+    changesOpen: false,
+    closeInspector: noop,
+    collapsedFieldSets: undefined,
+    collapsedPaths: undefined,
+    compareValue: null,
     connectionState: 'connected',
+    syncState: 'synced',
+    displayed: DOCUMENT,
+    documentId: 'doc-1',
+    documentIdRaw: 'doc-1',
+    documentType: 'author',
     editState: {
       id: 'doc-1',
       type: 'author',
+      transactionSyncLock: null,
       liveEdit: false,
+      liveEditSchemaType: false,
       ready: true,
-      draft: {_id: 'drafts.doc-1', _type: 'author'},
-      published: {_id: 'doc-1', _type: 'author'},
-      version: undefined,
+      draft: {...DOCUMENT, _id: 'drafts.doc-1'},
+      published: DOCUMENT,
+      version: null,
+      release: undefined,
+      scopeId: undefined,
     },
-    onFocus: vi.fn(),
-    onPathOpen: vi.fn(),
-    revisionNotFound: false,
-    schemaType: authorType,
+    fieldActions: [],
+    focusPath: [],
+    hasUpstreamVersion: false,
+    index: 0,
+    inspectOpen: false,
+    inspector: null,
+    inspectors: [],
+    menuItemGroups: [],
+    onBlur: noop,
+    onChange: noop,
+    onFocus: noop,
+    onHistoryClose: noop,
+    onHistoryOpen: noop,
+    onInspectClose: noop,
+    onMenuAction: noop,
+    onPaneClose: noop,
+    onPathOpen: noop,
+    onSetActiveFieldGroup: noop,
+    onSetCollapsedPath: noop,
+    onSetCollapsedFieldSet: noop,
+    maximized: false,
+    openInspector: noop,
+    openPath: [],
+    paneKey: 'document',
+    ready: true,
+    schemaType: getAuthorType(),
+    setTimelineRange: noop,
+    setIsDeleting: noop,
+    targetDocumentState: {status: 'resolving'},
+    timelineError: null,
+    title: null,
     validation: [],
-    value: {_id: 'doc-1', _type: 'author', name: ''},
+    value: {...DOCUMENT, name: ''},
+    views: [],
+    formState: null,
+    // oxlint-disable-next-line no-deprecated -- the context type still requires it
+    selectedReleaseId: undefined,
+    isDeleting: false,
+    isDeleted: false,
+    isPermissionsLoading: false,
+    unstable_languageFilter: [],
+    revisionId: null,
+    revisionNotFound: false,
+    lastNonDeletedRevId: null,
+    lastRevisionDocument: null,
     ...overrides,
-  } as unknown as ReturnType<typeof useDocumentPane>
+  }
+}
+
+function Harness(props: {
+  children: ReactNode
+  pane?: DocumentPaneContextValue
+  scheme: NonNullable<KitRootProps['scheme']>
+}) {
+  return (
+    <TestWrapper schemaTypes={[]}>
+      <KitRoot scheme={props.scheme}>
+        <DocumentPaneContext value={props.pane ?? createPaneValue()}>
+          {props.children}
+        </DocumentPaneContext>
+      </KitRoot>
+    </TestWrapper>
+  )
 }
 
 const ACTIONS: ResolvedAction[] = [
@@ -89,11 +159,6 @@ const MARKERS: ValidationMarker[] = [
   {level: 'warning', message: 'Consider a longer biography', path: ['bio']},
   {level: 'info', message: 'Names are shown on the byline', path: ['name']},
 ]
-
-beforeEach(() => {
-  mockUseDocumentPane.mockReturnValue(paneValue())
-  mockUsePaneRouter.mockReturnValue({params: {}, setParams: vi.fn()} as never)
-})
 
 describe.each(SCHEMES)('document pane chrome (%s)', (scheme) => {
   it('renders the footer actions as a primary button and an actions menu', async () => {
@@ -161,10 +226,8 @@ describe.each(SCHEMES)('document pane chrome (%s)', (scheme) => {
   })
 
   it('shows every validation marker as a toned card with its path', async () => {
-    mockUseDocumentPane.mockReturnValue(paneValue({validation: MARKERS}))
-
     await render(
-      <Harness scheme={scheme}>
+      <Harness pane={createPaneValue({validation: MARKERS})} scheme={scheme}>
         <ValidationInspector onClose={vi.fn()} documentId="doc-1" documentType="author" />
       </Harness>,
     )

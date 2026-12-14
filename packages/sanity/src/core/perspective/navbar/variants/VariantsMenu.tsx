@@ -1,14 +1,12 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SearchIcon} from '@sanity/icons/Search'
-import {TextInput} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, Icon} from 'ui5'
 
-import {Box, MenuItem as KitMenuItem} from '../../../../kit'
+import {Box, Flex, Icon, MenuItem as KitMenuItem, Text, TextInput} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowStyles} from '../../../../ui-components/menuButton/menuOverflow.styles'
@@ -46,6 +44,9 @@ import {
 } from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {AudienceMenuItemContent} from './AudienceMenuItemContent'
+
+/** The kit text input sizes a component icon at 1em of its slot, which is smaller than v4's 17px. */
+const SEARCH_ICON = <SearchIcon style={{fontSize: 17}} />
 
 const styles = stylex.create({
   /**
@@ -302,7 +303,7 @@ export function VariantsMenu({
                 <TextInput
                   aria-label={t('navbar.variant.filter-placeholder')}
                   fontSize={1}
-                  icon={SearchIcon}
+                  icon={SEARCH_ICON}
                   onChange={handleFilterChange}
                   placeholder={t('navbar.variant.filter-placeholder')}
                   radius={2}

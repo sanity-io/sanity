@@ -1,9 +1,14 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
-import {Text, VStack} from 'ui5'
 
-import {Button as KitButton, Card, type ButtonProps as KitButtonProps} from '../../../kit'
+import {
+  Button as KitButton,
+  Card,
+  Text,
+  VStack,
+  type ButtonProps as KitButtonProps,
+} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -27,6 +32,12 @@ const styles = stylex.create({
    * that meet the pill.
    */
   card: {
+    // The kit card draws its border as an inset ring, so the 1px inset that v4's real border took
+    // is padding here: the chip is 33px tall, and the controls never cover the ring
+    paddingTop: 1,
+    paddingRight: 1,
+    paddingBottom: 1,
+    paddingLeft: 1,
     overflow: 'hidden',
     // A block-level card stretches to its parent. The chip should stay as wide
     // as the trigger, including when it is not a flex item.
@@ -223,14 +234,13 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
           <div aria-hidden {...stylex.props(styles.divider)} />
           <Button
             aria-label={clearLabel}
-            className={stylex.props(styles.clear).className}
-
             data-testid="global-perspective-button-clear"
             icon={ClearPerspectiveIcon}
             mode="bleed"
             onClick={handleClear}
             onMouseDown={handleClearMouseDown}
             tooltipProps={{content: clearLabel}}
+            xstyle={styles.clear}
           />
         </>
       ) : null}
