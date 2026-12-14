@@ -1,11 +1,20 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {Avatar as UiSdkAvatar, AvatarFallback, AvatarImage} from '@ui-sdk/react/avatar'
-import {Children, isValidElement, type CSSProperties, type ElementType, type ReactNode} from 'react'
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  type CSSProperties,
+  type ElementType,
+  type ReactElement,
+  type ReactNode,
+} from 'react'
 
 import {sx} from '../sx'
 import {channels} from './layout.styles'
 import {addChannel, type Responsive, type StyleXArg} from './responsive'
+import {Label} from './Text'
 import {primitiveTokens} from './tokens'
 import {avatarHue} from './tones.styles'
 import {type KitOwnProps, type KitProps} from './types'
@@ -27,6 +36,26 @@ const initialsSize = stylex.create({
   s1: {fontSize: `calc(${primitives['--sanity-size-avatar-1']} * 0.4)`},
   s2: {fontSize: `calc(${primitives['--sanity-size-avatar-2']} * 0.4)`},
   s3: {fontSize: `calc(${primitives['--sanity-size-avatar-3']} * 0.4)`},
+})
+
+// v4's counter is as high as an avatar and at least as wide, and grows with its number
+const counterSizes = stylex.create({
+  s0: {
+    minWidth: primitives['--sanity-size-avatar-0'],
+    height: primitives['--sanity-size-avatar-0'],
+  },
+  s1: {
+    minWidth: primitives['--sanity-size-avatar-1'],
+    height: primitives['--sanity-size-avatar-1'],
+  },
+  s2: {
+    minWidth: primitives['--sanity-size-avatar-2'],
+    height: primitives['--sanity-size-avatar-2'],
+  },
+  s3: {
+    minWidth: primitives['--sanity-size-avatar-3'],
+    height: primitives['--sanity-size-avatar-3'],
+  },
 })
 
 const overlap = stylex.create({
@@ -110,9 +139,9 @@ const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'center',
     boxSizing: 'border-box',
-    borderRadius: '50%',
+    borderRadius: '9999px',
+    paddingInline: primitives['--sanity-space-2'],
     fontFamily: primitives['--sanity-font-family-sans'],
-    fontWeight: primitives['--sanity-font-label-weight-medium'],
     color: 'var(--card-muted-fg-color)',
     backgroundColor: 'var(--card-muted-bg-color)',
     boxShadow: 'inset 0 0 0 1px var(--card-border-color)',
@@ -145,6 +174,37 @@ function sizeStyles(size: Responsive<number>, into: StyleXArg[]): void {
     initialsSize[`s${index}` as keyof typeof initialsSize],
   )
 }
+
+const COUNTER_CHANNELS = {
+  minWidth: {
+    styles: Object.fromEntries(
+      [0, 1, 2, 3].map((n) => [String(n), counterSizes[`s${n}` as keyof typeof counterSizes]]),
+    ),
+    dyn: channels.minWidth.dyn,
+  },
+  height: {styles: {}, dyn: channels.height.dyn},
+}
+
+function counterSizeStyles(size: Responsive<number>, into: StyleXArg[]): void {
+  if (Array.isArray(size)) {
+    addChannel(into, COUNTER_CHANNELS.minWidth, size, asAvatarSize)
+    addChannel(into, COUNTER_CHANNELS.height, size, asAvatarSize)
+    return
+  }
+  const index = Math.min(3, Math.max(0, Math.round(size as number)))
+  into.push(counterSizes[`s${index}` as keyof typeof counterSizes])
+}
+
+/** The label size v4 sets the number of a counter in for an avatar size. */
+const COUNTER_LABEL_SIZES = [0, 1, 3, 5]
+const counterLabelSize = (size: Responsive<number>): Responsive<number> =>
+  Array.isArray(size)
+    ? size.map((step) =>
+        step === null || step === undefined
+          ? step
+          : (COUNTER_LABEL_SIZES[Math.min(3, Math.max(0, Math.round(step)))] ?? 0),
+      )
+    : (COUNTER_LABEL_SIZES[Math.min(3, Math.max(0, Math.round(size as number)))] ?? 0)
 
 const firstSize = (size: Responsive<number>): number =>
   Math.min(3, Math.max(0, Math.round(Array.isArray(size) ? (size[0] ?? 1) : (size as number))))
@@ -242,11 +302,13 @@ export function AvatarCounter(
 ) {
   const {count, size = 1, xstyle, className, style, ...rest} = props
   const all: StyleXArg[] = [styles.counter]
-  sizeStyles(size, all)
+  counterSizeStyles(size, all)
   all.push(xstyle)
   return (
     <div data-ui="AvatarCounter" {...rest} {...sx(all, className, style)}>
-      {count}
+      <Label size={counterLabelSize(size)} weight="medium">
+        {count}
+      </Label>
     </div>
   )
 }
@@ -277,7 +339,7 @@ export function AvatarStack(
   ]
   return (
     <div data-ui="AvatarStack" {...rest} {...sx(all, className, style)}>
-      {visible}
+      {visible.map((item) => cloneElement(item as ReactElement<{size?: unknown}>, {size}))}
       {hidden > 0 ? <AvatarCounter key="counter" count={hidden} size={size} /> : null}
     </div>
   )

@@ -207,6 +207,28 @@ describe('Badge and Avatar', () => {
     }
   })
 
+  test('AvatarStack gives its size to every avatar and counter in it, as v4 does', () => {
+    const {container} = render(
+      <AvatarStack size={0}>
+        <Avatar initials="a" />
+        <Avatar initials="b" size={3} />
+        <AvatarCounter count={7} />
+      </AvatarStack>,
+    )
+    const own = (element: React.ReactElement) => {
+      const {container: other, unmount} = render(element)
+      const classes = Array.from(other.firstElementChild?.classList ?? [])
+      unmount()
+      return classes
+    }
+    const [first, second] = Array.from(container.querySelectorAll('[data-ui="Avatar"]'))
+    const counter = container.querySelector('[data-ui="AvatarCounter"]')
+    expect(Array.from(first.classList)).toEqual(own(<Avatar initials="a" size={0} />))
+    expect(Array.from(second.classList)).toEqual(own(<Avatar initials="b" size={0} />))
+    expect(Array.from(counter?.classList ?? [])).toEqual(own(<AvatarCounter count={7} size={0} />))
+    expect(Array.from(counter?.classList ?? [])).not.toEqual(own(<AvatarCounter count={7} />))
+  })
+
   test('AvatarStack leaves a counter the caller adds as it is', () => {
     const {container} = render(
       <AvatarStack maxLength={4}>

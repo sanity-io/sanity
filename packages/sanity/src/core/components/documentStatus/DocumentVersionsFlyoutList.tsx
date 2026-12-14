@@ -184,9 +184,9 @@ function PresenceAvatars({people}: {people: RowPresence[]}) {
         <AvatarStack maxLength={MAX_AVATARS + 2} size={0}>
           {shown.map((person) => (
             // The stack has its own tooltip, so the avatars set no browser title on top of it
-            <UserAvatar hideTitle key={person.user.id} size={0} user={person.user} />
+            <UserAvatar hideTitle key={person.user.id} user={person.user} />
           ))}
-          {hidden > 0 ? <AvatarCounter count={hidden} size={0} /> : null}
+          {hidden > 0 ? <AvatarCounter count={hidden} /> : null}
         </AvatarStack>
       </span>
     </Tooltip>
