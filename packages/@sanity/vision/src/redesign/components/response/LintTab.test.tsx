@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {fireEvent, render, screen} from '@testing-library/react'
 import {type ComponentProps, type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
@@ -18,23 +16,6 @@ vi.mock('sanity/i18n', () => ({
       options ? `${key}:${JSON.stringify(options)}` : key,
   }),
 }))
-
-// @sanity/ui's ThemeProvider reads the color scheme preference
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
-
-const theme = buildTheme()
 
 const findings: QueryLintFinding[] = [
   {
@@ -59,13 +40,7 @@ const findings: QueryLintFinding[] = [
 
 function renderTab(props: Partial<ComponentProps<typeof LintTab>> = {}) {
   const onReveal = vi.fn()
-  render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <LintTab findings={findings} onReveal={onReveal} {...props} />
-      </LayerProvider>
-    </ThemeProvider>,
-  )
+  render(<LintTab findings={findings} onReveal={onReveal} {...props} />)
   return {onReveal}
 }
 

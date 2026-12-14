@@ -1,9 +1,25 @@
 /*
- * Themes the `@rexxars/react-json-inspector` markup, from the theme values `ResultView` sets.
+ * Themes the `@rexxars/react-json-inspector` markup, from the theme values `.resultViewWrapper` sets.
  * Rules that share declarations are repeated rather than listed: Lightning CSS (with browser
  * targets, as the build sets them) wraps a selector list containing `:global()` in `:is()`,
  * which gives every selector in it the specificity of the most specific one.
  */
+
+/* The theme values the rules below read: the code font, the spacing and the syntax colors */
+.resultViewWrapper {
+  --vision-result-code-family: var(--sui-mono);
+  --vision-result-code-font-size: var(--sanity-font-code-2-font-size);
+  --vision-result-code-line-height: var(--sanity-font-code-2-line-height);
+  --vision-result-space-0: var(--sui-space-0);
+  --vision-result-space-2: var(--sui-space-2);
+  --vision-result-space-4: var(--sui-space-4);
+  --vision-result-space-4-half: calc(var(--sui-space-4) / 2);
+  --vision-result-syntax-property: var(--sanity-color-syntax-property);
+  --vision-result-syntax-constant: var(--sanity-color-syntax-constant);
+  --vision-result-syntax-string: var(--sanity-color-syntax-string);
+  --vision-result-syntax-boolean: var(--sanity-color-syntax-boolean);
+  --vision-result-syntax-number: var(--sanity-color-syntax-number);
+}
 
 /* Long keys and values wrap anywhere, so no line is wider than the pane */
 .resultViewWrapper :global(.json-inspector) {

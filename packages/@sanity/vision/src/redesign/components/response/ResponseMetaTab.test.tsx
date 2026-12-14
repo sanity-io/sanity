@@ -3,11 +3,9 @@ import {createRequire} from 'node:module'
 import {dirname, join} from 'node:path'
 
 import {type SyncTag} from '@sanity/client'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {Activity} from 'react'
+import {ToastContext} from 'sanity/_singletons'
 import {afterAll, afterEach, beforeAll, describe, expect, it, onTestFinished, vi} from 'vitest'
 
 import {isShown} from '../../../../test/tooltip'
@@ -63,8 +61,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 function meta(
   network: QueryNetwork | undefined,
   url = 'https://abc.apicdn.sanity.io/v1/data/query/p?query=*',
@@ -81,6 +77,8 @@ function meta(
   }
 }
 
+const TOASTS = {push: () => 'toast'}
+
 const cdnMiss: QueryNetwork = {
   method: 'GET',
   viaCdn: true,
@@ -96,18 +94,14 @@ async function renderTab(
   // The globe loads cobe with a dynamic import, which settles inside the act
   await act(async () => {
     render(
-      <ThemeProvider theme={theme}>
-        <ToastProvider>
-          <LayerProvider>
-            <ResponseMetaTab
-              perspectiveName="published"
-              resolved={{useCdn: true, isCdnBlockedByPerspective: false}}
-              url={props.meta?.url}
-              {...props}
-            />
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>,
+      <ToastContext.Provider value={TOASTS}>
+        <ResponseMetaTab
+          perspectiveName="published"
+          resolved={{useCdn: true, isCdnBlockedByPerspective: false}}
+          url={props.meta?.url}
+          {...props}
+        />
+      </ToastContext.Provider>,
     )
   })
 }
@@ -268,20 +262,16 @@ describe('ResponseMetaTab', () => {
       frame.mockRestore()
     })
     const ui = (mode: 'visible' | 'hidden') => (
-      <ThemeProvider theme={theme}>
-        <ToastProvider>
-          <LayerProvider>
-            <Activity mode={mode}>
-              <ResponseMetaTab
-                meta={meta(cdnMiss)}
-                perspectiveName="published"
-                resolved={{useCdn: true, isCdnBlockedByPerspective: false}}
-                url={meta(cdnMiss).url}
-              />
-            </Activity>
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>
+      <ToastContext.Provider value={TOASTS}>
+        <Activity mode={mode}>
+          <ResponseMetaTab
+            meta={meta(cdnMiss)}
+            perspectiveName="published"
+            resolved={{useCdn: true, isCdnBlockedByPerspective: false}}
+            url={meta(cdnMiss).url}
+          />
+        </Activity>
+      </ToastContext.Provider>
     )
     let view: ReturnType<typeof render> | undefined
     await act(async () => {
@@ -310,20 +300,16 @@ describe('ResponseMetaTab', () => {
       .mockImplementation(((type: string) => (type === '2d' ? {drawImage} : null)) as never)
     onTestFinished(() => getContext.mockRestore())
     const ui = (mode: 'visible' | 'hidden') => (
-      <ThemeProvider theme={theme}>
-        <ToastProvider>
-          <LayerProvider>
-            <Activity mode={mode}>
-              <ResponseMetaTab
-                meta={meta(cdnMiss)}
-                perspectiveName="published"
-                resolved={{useCdn: true, isCdnBlockedByPerspective: false}}
-                url={meta(cdnMiss).url}
-              />
-            </Activity>
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>
+      <ToastContext.Provider value={TOASTS}>
+        <Activity mode={mode}>
+          <ResponseMetaTab
+            meta={meta(cdnMiss)}
+            perspectiveName="published"
+            resolved={{useCdn: true, isCdnBlockedByPerspective: false}}
+            url={meta(cdnMiss).url}
+          />
+        </Activity>
+      </ToastContext.Provider>
     )
     let view: ReturnType<typeof render> | undefined
     await act(async () => {
@@ -580,18 +566,14 @@ describe('ResponseMetaTab', () => {
     // No shard, so no region: only the dot for you, until groq-store-wasm answers
     const remote = meta({...wasmHit, local: undefined})
     const ui = (network: VisionResponseMeta) => (
-      <ThemeProvider theme={theme}>
-        <ToastProvider>
-          <LayerProvider>
-            <ResponseMetaTab
-              meta={network}
-              perspectiveName="published"
-              resolved={{useCdn: true, isCdnBlockedByPerspective: false}}
-              url={network.url}
-            />
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>
+      <ToastContext.Provider value={TOASTS}>
+        <ResponseMetaTab
+          meta={network}
+          perspectiveName="published"
+          resolved={{useCdn: true, isCdnBlockedByPerspective: false}}
+          url={network.url}
+        />
+      </ToastContext.Provider>
     )
     let view: ReturnType<typeof render> | undefined
     await act(async () => {

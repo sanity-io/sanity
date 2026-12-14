@@ -5,7 +5,7 @@ import {useCopyToClipboard} from './useCopyToClipboard'
 
 const toastMocks = vi.hoisted(() => ({push: vi.fn()}))
 
-vi.mock('@sanity/ui/toast', () => ({
+vi.mock('../../components/useToast', () => ({
   useToast: () => toastMocks,
 }))
 

@@ -1,6 +1,5 @@
-import {Card, Label} from '@sanity/ui'
 import {type ReactNode, useEffect, useRef} from 'react'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, Eyebrow} from 'ui5'
 
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {redesignParamsExtensions} from '../../util/editorTheme'
@@ -30,13 +29,13 @@ export function JsonEditor(props: {
   return (
     <Flex flexBasis="0%" flexDirection="column" flexGrow={1} gap={2} minHeight="0">
       <Flex alignItems="center" flexShrink={0} gap={2}>
-        <Label muted size={0}>
+        <Eyebrow as="div" muted size={0}>
           {label}
-        </Label>
+        </Eyebrow>
         <Box flexBasis="0%" flexGrow={1} />
         {actions}
       </Flex>
-      <Card border className={styles.jsonEditorBox} data-testid={testId} radius={2}>
+      <Box border className={styles.jsonEditorBox} data-testid={testId} radius={2} tone="default">
         <VisionCodeMirror
           extensions={redesignParamsExtensions}
           initialValue={value}
@@ -48,7 +47,7 @@ export function JsonEditor(props: {
           ref={editorRef}
           underHeader
         />
-      </Card>
+      </Box>
     </Flex>
   )
 }

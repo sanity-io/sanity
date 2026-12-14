@@ -1,8 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Badge, Card, Label, Stack} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Flex, IconButton, Button} from 'ui5'
+import {Badge, Box, Button, Code, Eyebrow, Flex, IconButton, PressArea, Text, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -20,6 +19,7 @@ import {
 import {EXTRACT_FUNCTION_SHORTCUT} from '../../util/shortcuts'
 import * as styles from '../redesign.module.css'
 import {VisionTooltip} from '../VisionTooltip'
+import * as rows from './responseRows.module.css'
 
 const DECLARATION_EXAMPLE = 'fn my::author($ref) = $ref->{name, "slug": slug.current};'
 
@@ -45,7 +45,7 @@ export interface FunctionsTabProps {
 
 function FunctionPreview({signature, body}: {signature: string; body: string}) {
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <Box className={styles.previewCode}>
         <Code size={1} trim>
           {signature}
@@ -56,7 +56,7 @@ function FunctionPreview({signature, body}: {signature: string; body: string}) {
           {body}
         </Code>
       </Box>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -73,34 +73,30 @@ function DeclaredFunction(props: {
 
   return (
     <Flex alignItems="center" data-testid="vision-declared-function" gap={2}>
-      <Card
+      <PressArea
         aria-label={t('vision.functions.reveal', {name: declaration.id})}
-        as="button"
-        className={cx(styles.lintFindingButton, styles.shrinkable)}
-        flex={1}
+        className={cx(rows.pressRow, rows.pressRowFill)}
         onClick={() => {
           telemetry.functionUsed('reveal')
           onReveal(declaration.range)
         }}
-        paddingX={3}
-        paddingY={2}
-        radius={2}
-        type="button"
       >
         <FunctionPreview
           body={describeBody(declaration)}
           signature={describeSignature(declaration)}
         />
-      </Card>
+      </PressArea>
       <Box flexShrink={0} paddingRight={2}>
         {upToDate ? (
-          <Badge data-testid="vision-function-saved" fontSize={0} tone="positive">
-            {t('vision.functions.saved')}
-          </Badge>
+          <Badge
+            data-testid="vision-function-saved"
+            density="compact"
+            text={t('vision.functions.saved')}
+            tone="positive"
+          />
         ) : (
           <Button
             data-testid="vision-function-save"
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="secondary"
             onClick={() => {
               telemetry.functionUsed('save')
@@ -131,7 +127,6 @@ function LibraryFunction(props: {
     action = (
       <Button
         data-testid="vision-function-add"
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
         level="secondary"
         onClick={() => {
           telemetry.functionUsed('insert')
@@ -144,7 +139,6 @@ function LibraryFunction(props: {
     action = (
       <Button
         data-testid="vision-function-replace"
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
         level="secondary"
         onClick={() => {
           telemetry.functionUsed('replace')
@@ -155,9 +149,11 @@ function LibraryFunction(props: {
     )
   } else if (declared) {
     action = (
-      <Badge data-testid="vision-function-declared" fontSize={0}>
-        {t('vision.functions.declared')}
-      </Badge>
+      <Badge
+        data-testid="vision-function-declared"
+        density="compact"
+        text={t('vision.functions.declared')}
+      />
     )
   }
 
@@ -176,7 +172,6 @@ function LibraryFunction(props: {
             aria-label={t('vision.functions.remove')}
             data-testid="vision-function-remove"
             icon={TrashIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
             onClick={() => {
               telemetry.functionUsed('remove')
@@ -208,13 +203,13 @@ export function FunctionsTab(props: FunctionsTabProps) {
 
   return (
     <Box data-testid="vision-functions" padding={3}>
-      <Stack gap={4}>
-        <Stack gap={2}>
-          <Label muted size={0}>
+      <VStack gap={4}>
+        <VStack gap={2}>
+          <Eyebrow as="div" muted size={0}>
             {t('vision.functions.query.title')}
-          </Label>
+          </Eyebrow>
           {declarations.length === 0 ? (
-            <Stack gap={3}>
+            <VStack gap={3}>
               <Text muted size={1} as="div" trim={true}>
                 {t('vision.functions.query.empty', {
                   shortcut: EXTRACT_FUNCTION_SHORTCUT.keys.join('+'),
@@ -223,7 +218,7 @@ export function FunctionsTab(props: FunctionsTabProps) {
               <Code size={1} trim>
                 {DECLARATION_EXAMPLE}
               </Code>
-            </Stack>
+            </VStack>
           ) : (
             declarations.map((declaration) => (
               <DeclaredFunction
@@ -235,11 +230,11 @@ export function FunctionsTab(props: FunctionsTabProps) {
               />
             ))
           )}
-        </Stack>
-        <Stack gap={2}>
-          <Label muted size={0}>
+        </VStack>
+        <VStack gap={2}>
+          <Eyebrow as="div" muted size={0}>
             {t('vision.functions.library.title')}
-          </Label>
+          </Eyebrow>
           <Text muted size={1} as="div" trim={true}>
             {library.length === 0
               ? t('vision.functions.library.empty')
@@ -255,8 +250,8 @@ export function FunctionsTab(props: FunctionsTabProps) {
               saved={saved}
             />
           ))}
-        </Stack>
-      </Stack>
+        </VStack>
+      </VStack>
     </Box>
   )
 }

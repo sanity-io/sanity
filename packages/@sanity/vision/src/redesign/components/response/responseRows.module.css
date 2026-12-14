@@ -1,0 +1,27 @@
+/* A row that is one button: a block of content that reads as a list row and highlights on hover */
+.pressRow {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--sui-space-3);
+  cursor: pointer;
+  text-align: left;
+}
+
+.pressRow:hover {
+  background: var(--card-muted-bg-color);
+}
+
+/* Rows stacked in a list are set apart by a rule below each */
+.pressRowDivided {
+  border-bottom: 1px solid var(--card-border-color);
+}
+
+/* A row beside other controls: it takes the room they leave and its content truncates instead of widening it */
+.pressRowFill {
+  flex: 1 1 0%;
+  width: auto;
+  min-width: 0;
+  padding: var(--sui-space-2) var(--sui-space-3);
+  border-radius: var(--sui-radius-2);
+}

@@ -56,7 +56,6 @@ export function ResultViewMenu<View extends string>({
           data-testid={`${testId}-button`}
           iconEnd={ChevronDownIcon}
           iconStart={active.icon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
           level="secondary"
         >
           <Text size={1} trim weight="medium">

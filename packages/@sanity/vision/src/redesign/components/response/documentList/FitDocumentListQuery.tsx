@@ -1,9 +1,8 @@
 import {type SanityClient} from '@sanity/client'
-import {Button, Card, Stack} from '@sanity/ui'
 import {useCallback} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Button as Ui5Button} from 'ui5'
+import {Text, Flex, Button, Box, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../../i18n'
@@ -94,19 +93,16 @@ export function FitDocumentListQuery({
   const atLimit = shownCredits?.granted === false
 
   return (
-    <Stack data-testid="vision-fit-document-list" gap={3}>
+    <VStack data-testid="vision-fit-document-list" gap={3}>
       <Flex alignItems="center" gap={3}>
         <AgentActionsTooltip>
           <Button
             data-testid="vision-fit-document-list-button"
             disabled={running || atLimit}
-            fontSize={1}
-            icon={AnimatedSparklesIcon}
+            iconStart={AnimatedSparklesIcon}
             loading={running}
             onClick={fit}
-            padding={2}
             text={t('vision.result.documents.fit')}
-            tone="primary"
           />
         </AgentActionsTooltip>
         {running ? (
@@ -132,8 +128,8 @@ export function FitDocumentListQuery({
         )}
       </Flex>
       {status.type === 'failed' && !atLimit && (
-        <Card data-testid="vision-fit-document-list-error" padding={3} radius={2} tone="critical">
-          <Stack gap={3}>
+        <Box data-testid="vision-fit-document-list-error" padding={3} radius={2} tone="critical">
+          <VStack gap={3}>
             <Text size={1} weight="medium" as="div" trim={true} tone="critical">
               {t('vision.result.documents.fit.failed')}
             </Text>
@@ -142,18 +138,17 @@ export function FitDocumentListQuery({
             </Text>
             {status.lastAttempt && (
               <Flex>
-                <Ui5Button
+                <Button
                   data-testid="vision-fit-document-list-open-anyway"
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"
                   onClick={openLastAttempt}
                   text={t('vision.generate.open-anyway')}
                 />
               </Flex>
             )}
-          </Stack>
-        </Card>
+          </VStack>
+        </Box>
       )}
-    </Stack>
+    </VStack>
   )
 }

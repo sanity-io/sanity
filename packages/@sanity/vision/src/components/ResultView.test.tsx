@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -18,22 +16,6 @@ vi.mock('sanity/router', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
-
-const theme = buildTheme()
 const data = [
   {
     _id: 'drafts.a',
@@ -45,13 +27,7 @@ const data = [
 ]
 
 function renderResult(copy?: ResultViewCopy, datasetName = 'test') {
-  return render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <ResultView copy={copy} data={data} datasetName={datasetName} />
-      </LayerProvider>
-    </ThemeProvider>,
-  )
+  return render(<ResultView copy={copy} data={data} datasetName={datasetName} />)
 }
 
 function copyOf(onCopy = vi.fn(() => Promise.resolve(true))): ResultViewCopy {

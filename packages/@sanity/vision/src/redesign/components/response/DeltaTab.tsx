@@ -1,7 +1,6 @@
-import {Badge, Card, Label, Select, Stack, TextInput} from '@sanity/ui'
 import {useCallback, useEffect, useId, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Grid, Button} from 'ui5'
+import {Text, Box, Flex, Grid, Button, Badge, Eyebrow, Select, VStack, TextInput} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -254,27 +253,24 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
       </Text>
       <Flex alignItems="flex-end" flexShrink={0} gap={2}>
         <Box flexBasis="0%" flexGrow={1}>
-          <Stack gap={2}>
-            <Label as="label" htmlFor={documentIdInputId} muted size={0}>
+          <VStack gap={2}>
+            <Eyebrow as="label" htmlFor={documentIdInputId} muted size={0}>
               {t('vision.delta.document-id')}
-            </Label>
+            </Eyebrow>
             <TextInput
               data-testid="vision-delta-document-id"
-              fontSize={1}
               id={documentIdInputId}
               onChange={(event) => delta.setDocumentId(event.currentTarget.value)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter') load()
               }}
-              padding={2}
               value={state.documentId}
             />
-          </Stack>
+          </VStack>
         </Box>
         <Button
           data-testid="vision-delta-load"
           disabled={!client || !state.documentId.trim() || state.loading}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
           level="secondary"
           loading={state.loading}
           onClick={load}
@@ -304,7 +300,6 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
                   <Select
                     aria-label={t('vision.delta.before')}
                     data-testid="vision-delta-before-revision"
-                    fontSize={1}
                     onChange={(event) =>
                       client &&
                       void delta.select(
@@ -314,7 +309,6 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
                         event.currentTarget.value,
                       )
                     }
-                    padding={2}
                     value={state.beforeRevision}
                   >
                     <option value="">{t('vision.delta.revision.none-before')}</option>
@@ -335,7 +329,6 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
                   <Select
                     aria-label={t('vision.delta.after')}
                     data-testid="vision-delta-after-revision"
-                    fontSize={1}
                     onChange={(event) =>
                       client &&
                       void delta.select(
@@ -345,7 +338,6 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
                         event.currentTarget.value,
                       )
                     }
-                    padding={2}
                     value={state.afterRevision}
                   >
                     {revisionOptions}
@@ -386,13 +378,11 @@ function DeltaResult(props: {
       paddingTop={1}
     >
       <Flex alignItems="center" flexShrink={0} gap={2}>
-        <Label muted size={0}>
+        <Eyebrow as="div" muted size={0}>
           {t('vision.delta.result')}
-        </Label>
+        </Eyebrow>
         {operation && (
-          <Badge data-testid="vision-delta-operation" fontSize={0}>
-            {operation}
-          </Badge>
+          <Badge data-testid="vision-delta-operation" density="compact" text={operation} />
         )}
       </Flex>
       {!request && (
@@ -418,7 +408,7 @@ function DeltaResult(props: {
         </Text>
       )}
       {evaluation.status === 'done' && typeof evaluation.value === 'boolean' && (
-        <Card
+        <Box
           border
           data-testid="vision-delta-match"
           padding={3}
@@ -428,17 +418,17 @@ function DeltaResult(props: {
           <Text size={1} as="div" trim={true} tone={evaluation.value ? 'positive' : 'caution'}>
             {evaluation.value ? t('vision.delta.matches') : t('vision.delta.no-match')}
           </Text>
-        </Card>
+        </Box>
       )}
       {evaluation.status === 'done' && typeof evaluation.value !== 'boolean' && (
-        <Card border className={styles.drawerScroller} padding={3} radius={2}>
+        <Box border className={styles.drawerScroller} padding={3} radius={2} tone="default">
           <HighlightedCode
             code={JSON.stringify(evaluation.value, null, 2) ?? 'null'}
             data-testid="vision-delta-value"
             language="json"
             size={1}
           />
-        </Card>
+        </Box>
       )}
     </Flex>
   )

@@ -1,14 +1,13 @@
-import {Tab, TabList} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import debounce from 'lodash-es/debounce.js'
 import {useCallback, useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, Tabs} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type VisionQueryRunData} from '../../../__telemetry__/vision.telemetry'
 import {type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
+import {useToast} from '../../../components/useToast'
 import {useVariantsEnabled} from '../../../hooks/useVariantsEnabled'
 import {visionLocaleNamespace} from '../../../i18n'
 import {useAutoFormatOnResize} from '../../hooks/useAutoFormatOnResize'
@@ -58,6 +57,7 @@ import {RequestPanel} from '../request/RequestPanel'
 import {ResizableSplit} from '../ResizableSplit'
 import {type QueryEdit} from '../response/FunctionsTab'
 import {ResponsePanel} from '../response/ResponsePanel'
+import * as tabStyles from './queryTab.module.css'
 import {getQueryTabId, QUERY_TAB_PANEL_ID} from './QueryTabBar'
 import {useQueryTabShown, useTabElementId} from './queryTabShown'
 
@@ -681,50 +681,36 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
     // Both panes stay mounted so the editors keep their state while hidden
     return (
       <Flex {...panelProps} flexBasis="0%" flexDirection="column" flexGrow={1} minHeight="0">
-        <Flex borderBottom flexShrink={0} justifyContent="center" paddingY={1}>
-          <TabList gap={1}>
-            <Tab
-              aria-controls={tabElementId('vision-mobile-request-pane')}
-              fontSize={1}
-              id={tabElementId('vision-mobile-request-tab')}
-              label={t('query.label')}
-              onClick={() => setMobilePane('request')}
-              padding={2}
-              selected={mobilePane === 'request'}
-            />
-            <Tab
-              aria-controls={tabElementId('vision-mobile-response-pane')}
-              fontSize={1}
-              id={tabElementId('vision-mobile-response-tab')}
-              label={t('result.label')}
-              onClick={() => setMobilePane('response')}
-              padding={2}
-              selected={mobilePane === 'response'}
-            />
-          </TabList>
-        </Flex>
-        <Box
-          aria-labelledby={tabElementId('vision-mobile-request-tab')}
-          className={styles.paneFill}
-          flexBasis="0%"
-          flexGrow={1}
-          hidden={mobilePane !== 'request'}
-          id={tabElementId('vision-mobile-request-pane')}
-          role="tabpanel"
+        <Tabs
+          className={tabStyles.mobileTabs}
+          onValueChange={(pane) => setMobilePane(pane === 'response' ? 'response' : 'request')}
+          value={mobilePane}
         >
-          {requestPanel}
-        </Box>
-        <Box
-          aria-labelledby={tabElementId('vision-mobile-response-tab')}
-          className={styles.paneFill}
-          flexBasis="0%"
-          flexGrow={1}
-          hidden={mobilePane !== 'response'}
-          id={tabElementId('vision-mobile-response-pane')}
-          role="tabpanel"
-        >
-          {responsePanel}
-        </Box>
+          <Flex borderBottom flexShrink={0} justifyContent="center" paddingY={1}>
+            <Tabs.List aria-label={t('vision.split.request-response')}>
+              <Tabs.Tab label={t('query.label')} value="request" />
+              <Tabs.Tab label={t('result.label')} value="response" />
+            </Tabs.List>
+          </Flex>
+          <Tabs.Panel
+            className={styles.paneFill}
+            flexBasis="0%"
+            flexGrow={1}
+            tabIndex={-1}
+            value="request"
+          >
+            {requestPanel}
+          </Tabs.Panel>
+          <Tabs.Panel
+            className={styles.paneFill}
+            flexBasis="0%"
+            flexGrow={1}
+            tabIndex={-1}
+            value="response"
+          >
+            {responsePanel}
+          </Tabs.Panel>
+        </Tabs>
       </Flex>
     )
   }

@@ -6,10 +6,9 @@ import {EditIcon} from '@sanity/icons/Edit'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {TransferIcon} from '@sanity/icons/Transfer'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button} from '@sanity/ui'
 import {type ComponentType, type MouseEvent, useCallback, useRef, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Button, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -35,7 +34,7 @@ interface SidebarItemProps {
   expanded: boolean
   selected?: boolean
   testId: string
-  /** Sized like the buttons of the bottom action bars, which it lines up with */
+  /** Fills the width of the rail it sits in, like the bottom action bars' buttons */
   compact?: boolean
   onClick: (event: MouseEvent<HTMLElement>) => void
 }
@@ -49,8 +48,6 @@ function SidebarItem({
   compact,
   onClick,
 }: SidebarItemProps) {
-  const size = compact ? ({fontSize: 1, padding: 2} as const) : undefined
-
   if (expanded) {
     return (
       <div className={cx(styles.sidebarItem, sidebarStyles.railItemExpanded)}>
@@ -58,14 +55,12 @@ function SidebarItem({
           aria-label={label}
           className={sidebarStyles.pressable}
           data-testid={testId}
-          {...size}
-          icon={icon}
-          justify="flex-start"
-          mode="bleed"
+          fullWidth
+          iconStart={icon}
+          level="tertiary"
           onClick={onClick}
-          selected={selected}
+          pressed={selected}
           text={label}
-          width="fill"
         />
       </div>
     )
@@ -78,12 +73,11 @@ function SidebarItem({
           aria-label={label}
           className={sidebarStyles.pressable}
           data-testid={testId}
-          {...size}
-          icon={icon}
-          mode="bleed"
+          fullWidth={compact}
+          iconStart={icon}
+          level="tertiary"
           onClick={onClick}
-          selected={selected}
-          width={compact ? 'fill' : undefined}
+          pressed={selected}
         />
       </VisionTooltip>
     </div>

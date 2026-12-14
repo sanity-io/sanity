@@ -516,7 +516,8 @@
                 "maxWidth",
                 "minHeight",
                 "position",
-                "density"
+                "density",
+                "level"
               ]
             }
           }

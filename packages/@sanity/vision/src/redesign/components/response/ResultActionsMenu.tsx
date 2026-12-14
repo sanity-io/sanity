@@ -83,7 +83,6 @@ export function ResultActionsMenu({
             aria-label={moreActions}
             data-testid="vision-result-menu-button"
             icon={EllipsisHorizontalIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
           />
         }

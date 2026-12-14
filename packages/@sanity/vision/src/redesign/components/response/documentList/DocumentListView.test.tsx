@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
@@ -116,8 +114,6 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 function renderParsed(result: unknown, datasetName = 'workspace-dataset') {
   renderList(parseDocumentList(result), datasetName)
 }
@@ -129,17 +125,13 @@ function renderList(
   action?: ReactNode,
 ) {
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <DocumentListView
-          datasetName={datasetName}
-          id="vision-result-content"
-          parsed={parsed}
-          resolvePreviews={resolvePreviews}
-          action={action}
-        />
-      </LayerProvider>
-    </ThemeProvider>,
+    <DocumentListView
+      datasetName={datasetName}
+      id="vision-result-content"
+      parsed={parsed}
+      resolvePreviews={resolvePreviews}
+      action={action}
+    />,
   )
 }
 
