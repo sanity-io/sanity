@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     ".": "./src/options.ts",
-    "./vite": "./src/vite.ts"
+    "./vite": "./src/vite.ts",
+    "./tsdown": "./src/tsdown.ts"
   },
   "dependencies": {
     "@stylexjs/unplugin": "catalog:",
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@repo/tsconfig": "workspace:*",
-    "@types/node": "catalog:"
+    "@types/node": "catalog:",
+    "tsdown": "catalog:"
   }
 }

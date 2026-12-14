@@ -29,6 +29,8 @@ const config: StorybookConfig = {
         ...sanityStylex({runtimeInjection: true}),
         viteReact({compiler: {target: '19'}}),
       ],
+      // Pre-bundled up front: StyleX's `runtimeInjection` imports it from every styled module
+      optimizeDeps: {include: ['@stylexjs/stylex/lib/stylex-inject']},
       resolve: {
         conditions: ['monorepo', ...defaultClientConditions],
         dedupe: ['react', 'react-dom', 'sanity', 'styled-components', 'ui5'],

@@ -1740,6 +1740,9 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.11
+      tsdown:
+        specifier: 'catalog:'
+        version: 0.23.8(@tsdown/css@0.23.8)(@vitejs/devtools@0.9.1)(oxc-resolver@11.24.2)(publint@0.3.25)(tsx@4.23.15)(typescript@7.0.2)
 
   packages/@repo/test-config:
     devDependencies:

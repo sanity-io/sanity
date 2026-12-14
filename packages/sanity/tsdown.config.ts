@@ -1,4 +1,5 @@
 import {STYLEX_OPTIONS} from '@repo/stylex'
+import {stylexCssInject} from '@repo/stylex/tsdown'
 import {defineConfig, deprecatedExports} from '@repo/tsdown.config'
 import stylex from '@stylexjs/unplugin/rolldown'
 
@@ -80,6 +81,9 @@ export default {
   plugins: [
     // Compiles the StyleX of the kit and the theme package, and appends its CSS to `bundle.css`, so
     // the stylesheet every entry already imports carries it
+    // Panda injected `import 'sanity/bundle.css'` into the entries that reach a `.css.ts` module, and
+    // none are left, so this does the same for the modules with StyleX styles
+    stylexCssInject({specifier: 'sanity/bundle.css'}),
     stylex({
       ...STYLEX_OPTIONS,
       cssInjectionTarget: (fileName: string) => fileName === 'bundle.css',
