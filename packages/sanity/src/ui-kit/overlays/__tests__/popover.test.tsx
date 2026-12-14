@@ -82,6 +82,23 @@ describe('Popover', () => {
     expect(screen.getByRole('button', {name: 'reference'})).toBeTruthy()
   })
 
+  test('takes its content out of the DOM when it is disabled after being open, as @sanity/ui does', () => {
+    const {rerender} = render(
+      <Popover content={<span data-testid="content" />} open portal>
+        <button type="button">reference</button>
+      </Popover>,
+    )
+    expect(screen.getByTestId('content')).toBeTruthy()
+
+    rerender(
+      <Popover content={<span data-testid="content" />} disabled open={false} portal>
+        <button type="button">reference</button>
+      </Popover>,
+    )
+    expect(screen.queryByTestId('content')).toBeNull()
+    expect(screen.getByRole('button', {name: 'reference'})).toBeTruthy()
+  })
+
   test('keeps the child`s own ref and props', () => {
     const ref = vi.fn()
     render(

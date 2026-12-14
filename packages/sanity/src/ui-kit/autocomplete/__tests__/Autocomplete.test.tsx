@@ -50,6 +50,24 @@ describe('Autocomplete', () => {
     expect(screen.getByRole('combobox')).toHaveAttribute('aria-expanded', 'true')
   })
 
+  it('keeps the page around it in the accessibility tree while its results are open', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <button type="button">before</button>
+        <Controlled />
+        <button type="button">after</button>
+      </>,
+    )
+    await user.type(screen.getByRole('combobox'), 'ap')
+    await screen.findByRole('listbox')
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- lets the observer see what Base UI marks
+    await act(async () => {})
+
+    expect(screen.getByRole('button', {name: 'before'})).not.toHaveAttribute('aria-hidden')
+    expect(screen.getByRole('button', {name: 'after'})).not.toHaveAttribute('aria-hidden')
+  })
+
   it('uses `filterOption` and `renderOption`', async () => {
     const user = userEvent.setup()
     render(

@@ -29,6 +29,7 @@ import {menuItem, menuItemText} from '../menu/MenuItem.css'
 import {PopupLayer, usePopoverParts} from '../menu/MenuPopover'
 import {selectableTone} from '../menu/selectableTone.css'
 import {baseValue, propsOf, setRef} from '../menu/utils'
+import {useKeepOutsideVisible} from '../overlays/useKeepOutsideVisible'
 import {
   flexChildDefs,
   gapDefs,
@@ -268,6 +269,9 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   const expanded = querying && deferredQuerying
   const listOpen =
     expanded && !popover?.disabled && (renderPopover !== undefined || filteredOptions.length > 0)
+
+  // v4's autocomplete never hid the page behind its results from assistive technology
+  useKeepOutsideVisible(expanded, resultsPopoverElementRef, inputElementRef)
 
   useEffect(() => {
     inputElement?.setCustomValidity(customValidity ?? '')

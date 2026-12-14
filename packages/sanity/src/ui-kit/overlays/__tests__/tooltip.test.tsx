@@ -88,6 +88,50 @@ describe('Tooltip', () => {
     expect(await findOpen('tip')).toBeTruthy()
   })
 
+  test('closes a tooltip opened by focus when the pointer moves anywhere off its reference, as v4 does', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <Tooltip content="Tip" data-testid="tip">
+          <button type="button">reference</button>
+        </Tooltip>
+        <p>elsewhere</p>
+      </>,
+    )
+    await user.tab()
+    await findOpen('tip')
+
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    expect(queryOpen('tip')).not.toBeNull()
+
+    await user.hover(screen.getByText('elsewhere'))
+    await waitFor(() => expect(queryOpen('tip')).toBeNull())
+    expect(screen.getByRole('button', {name: 'reference'})).toHaveFocus()
+  })
+
+  test('stays closed when it is enabled again after being disabled while open', async () => {
+    const user = userEvent.setup()
+    const {rerender} = render(
+      <Tooltip content="Tip" data-testid="tip">
+        <button type="button">reference</button>
+      </Tooltip>,
+    )
+    await user.hover(screen.getByRole('button', {name: 'reference'}))
+    await findOpen('tip')
+
+    rerender(
+      <Tooltip content="Tip" data-testid="tip" disabled>
+        <button type="button">reference</button>
+      </Tooltip>,
+    )
+    rerender(
+      <Tooltip content="Tip" data-testid="tip">
+        <button type="button">reference</button>
+      </Tooltip>,
+    )
+    await waitFor(() => expect(queryOpen('tip')).toBeNull())
+  })
+
   test('closes on a click of its reference, and passes the click on', async () => {
     const user = userEvent.setup()
     const onClick = vi.fn()
