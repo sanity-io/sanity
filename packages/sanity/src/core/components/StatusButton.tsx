@@ -1,5 +1,5 @@
 import {clsx} from 'clsx'
-import {type ElementType, type HTMLProps, type ReactNode, useMemo, type RefAttributes} from 'react'
+import {type HTMLProps, type ReactNode, useMemo, type RefAttributes} from 'react'
 
 import {Button, type ButtonProps} from '../../ui-components/button/Button'
 import {dot, statusButton} from './StatusButton.css'
@@ -14,6 +14,11 @@ export type StatusButtonProps = ButtonProps & {
   disabled?: boolean | {reason: ReactNode}
   mode?: ButtonProps['mode']
   iconRight?: undefined
+}
+
+/** `forwardedAs` is typed as a string, and a string names an intrinsic element when it is set */
+function isElementName(value: string | undefined): value is keyof React.JSX.IntrinsicElements {
+  return typeof value === 'string' && value !== ''
 }
 
 /**
@@ -45,7 +50,7 @@ export function StatusButton(
     <Button
       data-ui="StatusButton"
       {...restProps}
-      as={forwardedAs as ElementType | undefined}
+      as={isElementName(forwardedAs) ? forwardedAs : undefined}
       className={clsx(statusButton, className)}
       aria-label={label}
       disabled={disabled}
