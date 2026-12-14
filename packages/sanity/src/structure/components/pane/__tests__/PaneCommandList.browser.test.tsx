@@ -38,7 +38,7 @@ function Harness({items}: {items: number}) {
     <>
       <style>{SCROLLBAR_STYLE}</style>
       <div style={{height: 400, width: 700}}>
-        <PaneLayout height="fill">
+        <PaneLayout height="100%">
           <Pane id="list" minWidth={320}>
             <PaneHeader title="List" />
             <PaneContent overflow="auto">
