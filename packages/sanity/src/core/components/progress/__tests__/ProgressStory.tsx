@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
-
+import {Card, Text, Flex, VStack} from '../../../../kit'
 import {CircularProgress} from '../CircularProgress'
 import {LinearProgress} from '../LinearProgress'
 

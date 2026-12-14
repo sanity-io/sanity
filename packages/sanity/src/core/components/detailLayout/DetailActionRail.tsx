@@ -1,5 +1,6 @@
 import {type ReactNode} from 'react'
-import {Flex} from 'ui5'
+
+import {Flex} from '../../../kit'
 
 /**
  * The top-right action rail of an entity detail page: optional secondary action(s), one prominent

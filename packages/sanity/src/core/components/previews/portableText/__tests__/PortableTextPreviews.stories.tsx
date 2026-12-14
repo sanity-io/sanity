@@ -1,8 +1,7 @@
 import {ImageIcon} from '@sanity/icons/Image'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Card, Text, Box, Flex, VStack} from '../../../../../kit'
 import {BlockImagePreview} from '../BlockImagePreview'
 import {BlockPreview} from '../BlockPreview'
 

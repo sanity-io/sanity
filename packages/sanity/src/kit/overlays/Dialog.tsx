@@ -209,15 +209,28 @@ export interface DialogProps extends Omit<
 
 /** The close button, named by the caller's label or else the studio's translation of v4's "Close dialog". */
 function CloseButton(props: {label?: string}) {
-  const {t} = useTranslation()
+  return props.label === undefined ? (
+    <TranslatedCloseButton />
+  ) : (
+    <NamedCloseButton label={props.label} />
+  )
+}
+
+function NamedCloseButton(props: {label: string}) {
   return (
-    <DialogClose
-      {...sx(styles.close)}
-      aria-label={props.label ?? t('common.dialog.close-button.aria-label')}
-    >
+    <DialogClose {...sx(styles.close)} aria-label={props.label}>
       <CloseIcon />
     </DialogClose>
   )
+}
+
+/**
+ * `useTranslation` suspends until the studio's strings load, so a dialog that must show before
+ * they have (the crash screen's) names its close button with `closeButtonLabel` and skips this.
+ */
+function TranslatedCloseButton() {
+  const {t} = useTranslation()
+  return <NamedCloseButton label={t('common.dialog.close-button.aria-label')} />
 }
 
 /**

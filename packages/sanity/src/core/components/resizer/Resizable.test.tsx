@@ -51,8 +51,9 @@ describe('Resizable', () => {
     const root = screen.getByTestId('custom-resizable')
 
     expect(root).toHaveAttribute('data-custom-root')
-    expect(root).toHaveClass('sui-flex-basis', 'sui-flex-grow')
-    expect(root.style.getPropertyValue('--sui-flex-basis')).toBe('25%')
-    expect(root.style.getPropertyValue('--sui-flex-grow')).toBe('2')
+    expect(root.getAttributeNames().map((name) => name.toLowerCase())).not.toContain('flexgrow')
+    // A flex basis outside the theme's scales is an inline custom property of the kit's
+    expect(root.getAttribute('style')).toContain('25%')
+    expect(root.className).not.toBe('')
   })
 })

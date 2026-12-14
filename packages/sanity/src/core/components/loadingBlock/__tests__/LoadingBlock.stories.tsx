@@ -1,9 +1,8 @@
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card, Flex, Stack, Text} from '../../../../kit'
 import {LoadingBlock} from '../LoadingBlock'
 
 /** A fixed-size bordered frame so the block's centring is visible. */

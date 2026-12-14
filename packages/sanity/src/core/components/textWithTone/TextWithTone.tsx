@@ -2,6 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 import {type ComponentPropsWithRef, type RefAttributes} from 'react'
 
 import {type ButtonTone, Text, type TextProps} from '../../../kit'
+import {previewCardMarker} from '../previewCard/PreviewCard.stylex'
 
 /** @internal */
 export type TextWithToneProps = Omit<TextProps, 'tone' | 'as'> & {
@@ -9,12 +10,44 @@ export type TextWithToneProps = Omit<TextProps, 'tone' | 'as'> & {
   dimmed?: boolean
 } & Omit<ComponentPropsWithRef<'div'>, keyof TextProps | 'tone' | 'as'>
 
+// Inside a `PreviewCard` that is selected, pressed or active a tone takes the colour of the card's
+// own text instead
 const styles = stylex.create({
-  default: {color: 'var(--card-badge-default-fg-color)'},
-  primary: {color: 'var(--card-badge-primary-fg-color)'},
-  positive: {color: 'var(--card-badge-positive-fg-color)'},
-  caution: {color: 'var(--card-badge-caution-fg-color)'},
-  critical: {color: 'var(--card-badge-critical-fg-color)'},
+  default: {
+    color: {
+      default: 'var(--card-badge-default-fg-color)',
+      [stylex.when.ancestor(':is([data-selected], [data-pressed], :active)', previewCardMarker)]:
+        'inherit',
+    },
+  },
+  primary: {
+    color: {
+      default: 'var(--card-badge-primary-fg-color)',
+      [stylex.when.ancestor(':is([data-selected], [data-pressed], :active)', previewCardMarker)]:
+        'inherit',
+    },
+  },
+  positive: {
+    color: {
+      default: 'var(--card-badge-positive-fg-color)',
+      [stylex.when.ancestor(':is([data-selected], [data-pressed], :active)', previewCardMarker)]:
+        'inherit',
+    },
+  },
+  caution: {
+    color: {
+      default: 'var(--card-badge-caution-fg-color)',
+      [stylex.when.ancestor(':is([data-selected], [data-pressed], :active)', previewCardMarker)]:
+        'inherit',
+    },
+  },
+  critical: {
+    color: {
+      default: 'var(--card-badge-critical-fg-color)',
+      [stylex.when.ancestor(':is([data-selected], [data-pressed], :active)', previewCardMarker)]:
+        'inherit',
+    },
+  },
   dimmed: {opacity: 0.3},
 })
 

@@ -1,7 +1,6 @@
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
+import {Card, Flex, Stack, Text} from '../../../kit'
 import {Hotkeys} from '../Hotkeys'
 
 const SHORTCUTS: {label: string; keys: string[]}[] = [

@@ -1,4 +1,4 @@
-import {rem} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   measureElement,
   type ScrollToOptions,
@@ -20,11 +20,10 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {css, styled} from 'styled-components'
-import {Box, VStack} from 'ui5'
 
+import {Box, VStack} from '../../../kit'
 import {type FIXME} from '../../FIXME'
-import {focusRingStyle} from '../../form/components/formField/styles'
+import {commandListMarker} from './CommandList.stylex'
 import {
   type CommandListElementType,
   type CommandListGetItemDisabledCallback,
@@ -47,70 +46,65 @@ const LIST_ITEM_INTERACTIVE_SELECTOR = 'a,button'
  */
 export const COMMAND_LIST_ACTIVATE_ITEM_EVENT = 'sanity:command-list-activate-item'
 
-/**
- * Conditionally render a focus ring overlay over the command list, with adjustable offset
- */
-const FocusOverlayDiv = styled.div<{$offset: number}>(({theme, $offset}) => {
-  return css`
-    bottom: ${-$offset}px;
-    border-radius: ${rem(theme.sanity.radius[1]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    left: ${-$offset}px;
-    pointer-events: none;
-    position: absolute;
-    right: ${-$offset}px;
-    top: ${-$offset}px;
-    z-index: 2;
+const styles = stylex.create({
+  /**
+   * Conditionally render a focus ring overlay over the command list, with adjustable offset. The
+   * ring is the studio's focus ring (a 1px inset ring) and shows while the list is focused by the
+   * keyboard.
+   */
+  focusOverlay: {
+    borderRadius: 1,
+    pointerEvents: 'none',
+    position: 'absolute',
+    zIndex: 2,
+    boxShadow: {
+      default: null,
+      [stylex.when.ancestor(':focus-visible', commandListMarker)]:
+        'inset 0 0 0 1px var(--card-focus-ring-color)',
+    },
+  },
+  focusOverlayOffset: (offset: number) => ({
+    bottom: -offset,
+    left: -offset,
+    right: -offset,
+    top: -offset,
+  }),
 
-    ${VirtualListBox}:focus-visible & {
-      box-shadow: ${focusRingStyle({
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        base: theme.sanity.color.base,
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        focusRing: theme.sanity.focusRing,
-      })};
-    }
-  `
+  /*
+   * Conditionally appears over command list items to cancel existing :hover states for all child elements.
+   * It should only appear if hover capabilities are available (not on touch devices)
+   */
+  pointerOverlay: {
+    bottom: 0,
+    display: {
+      'default': 'none',
+      ':is([data-enabled="true"])': {'default': 'none', '@media (hover: hover)': 'block'},
+    },
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    zIndex: 1,
+  },
+
+  virtualList: {
+    height: '100%',
+    outline: 'none',
+    overflowX: 'hidden',
+    overflowY: 'auto',
+    overscrollBehavior: 'contain',
+    width: '100%',
+  },
+
+  virtualListChild: {
+    position: 'relative',
+    width: '100%',
+    // The list element carries the browser's list indent and margin otherwise
+    margin: 0,
+    padding: 0,
+    listStyleType: 'none',
+  },
 })
-
-/*
- * Conditionally appears over command list items to cancel existing :hover states for all child elements.
- * It should only appear if hover capabilities are available (not on touch devices)
- */
-const PointerOverlayDiv = styled.div`
-  bottom: 0;
-  display: none;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  z-index: 1;
-
-  @media (hover: hover) {
-    &[data-enabled='true'] {
-      display: block;
-    }
-  }
-`
-
-const VirtualListBox = styled(Box)`
-  height: 100%;
-  outline: none;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  width: 100%;
-`
-
-type VirtualListChildBoxProps = {
-  $height: number
-}
-const VirtualListChildBox = styled(Box) //
-  .attrs<VirtualListChildBoxProps>(({$height}) => ({
-    style: {height: `${$height}px`},
-  }))<VirtualListChildBoxProps>`
-  position: relative;
-  width: 100%;
-`
 
 function CommandListComponent({
   ref,
@@ -598,7 +592,8 @@ function CommandListComponent({
   const rootTabIndex = canReceiveFocus ? 0 : -1
 
   return (
-    <VirtualListBox
+    <Box
+      xstyle={[commandListMarker, styles.virtualList]}
       className={className}
       id={getCommandListChildrenId()}
       onMouseEnter={handleVirtualListMouseEnter}
@@ -608,12 +603,20 @@ function CommandListComponent({
       data-testid={testId}
       {...paddingProps}
     >
-      {canReceiveFocus && <FocusOverlayDiv $offset={focusRingOffset} />}
-      <PointerOverlayDiv aria-hidden="true" data-enabled="false" ref={setPointerOverlayElement} />
+      {canReceiveFocus && (
+        <div {...stylex.props(styles.focusOverlay, styles.focusOverlayOffset(focusRingOffset))} />
+      )}
+      <div
+        {...stylex.props(styles.pointerOverlay)}
+        aria-hidden="true"
+        data-enabled="false"
+        ref={setPointerOverlayElement}
+      />
       {virtualizer && (
-        <VirtualListChildBox
-          forwardedAs="ul"
-          $height={virtualizer.getTotalSize()}
+        <Box
+          xstyle={styles.virtualListChild}
+          as="ul"
+          style={{height: `${virtualizer.getTotalSize()}px`}}
           aria-label={ariaLabel}
           aria-multiselectable={ariaMultiselectable}
           flexBasis="0%"
@@ -660,9 +663,9 @@ function CommandListComponent({
               </CommandListItem>
             )
           })}
-        </VirtualListChildBox>
+        </Box>
       )}
-    </VirtualListBox>
+    </Box>
   )
 }
 

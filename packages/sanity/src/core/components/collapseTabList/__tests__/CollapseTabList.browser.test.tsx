@@ -1,7 +1,5 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {type ReactNode} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -12,10 +10,10 @@ import {
   testHelpers,
   withSilentIntersectionObserver,
 } from '../../../../../test/browser/testHelpers'
+import {KitRoot} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {CollapseTabList} from '../CollapseTabList'
 
-const theme = buildTheme()
 const {settleChromaticEndState} = testHelpers()
 
 const overflowButton = (
@@ -40,13 +38,13 @@ function makeTabs(names: string[]) {
 function TestList(props: {children: ReactNode; width: number}) {
   const {children, width} = props
   return (
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <div style={{width}}>
         <CollapseTabList data-testid="collapse-tab-list" menuButtonProps={{button: overflowButton}}>
           {children}
         </CollapseTabList>
       </div>
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 
@@ -188,7 +186,7 @@ describe('CollapseTabList', () => {
     // least a menu button wider than the children themselves or the last child
     // is measured as overflowing on every mount.
     await render(
-      <ThemeProvider theme={theme}>
+      <KitRoot>
         <div style={{display: 'flex'}}>
           <CollapseTabList
             data-testid="collapse-tab-list"
@@ -197,7 +195,7 @@ describe('CollapseTabList', () => {
             {makeTabs(['Alpha', 'Beta', 'Gamma', 'Delta', 'Echo'])}
           </CollapseTabList>
         </div>
-      </ThemeProvider>,
+      </KitRoot>,
     )
 
     // All tabs stay inline and no interactive overflow button appears.

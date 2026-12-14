@@ -1,8 +1,7 @@
-import {rem, Skeleton, TextSkeleton} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {Box, Flex, Skeleton, Text, TextSkeleton} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
@@ -22,15 +21,21 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const Root = styled(Flex)`
-  height: ${rem(PREVIEW_SIZES.compact.media.height)};
-  box-sizing: content-box;
-`
+// `root.height` is `PREVIEW_SIZES.compact.media.height`: StyleX only takes literals here
+const styles = stylex.create({
+  root: {
+    height: 25,
+    boxSizing: 'content-box',
+  },
+  titleSkeleton: {
+    maxWidth: 160,
+    width: '80%',
+  },
+})
 
-const TitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(160)};
-  width: 80%;
-`
+function TitleSkeleton() {
+  return <TextSkeleton animated radius={1} size={1} xstyle={styles.titleSkeleton} />
+}
 
 /**
  * @hidden
@@ -49,7 +54,8 @@ export function CompactPreview(props: CompactPreviewProps) {
 
   if (isPlaceholder) {
     return (
-      <Root
+      <Flex
+        xstyle={styles.root}
         alignItems="center"
         data-testid="default-preview"
         paddingLeft={media ? 1 : 2}
@@ -71,12 +77,13 @@ export function CompactPreview(props: CompactPreviewProps) {
 
           {statusNode}
         </Flex>
-      </Root>
+      </Flex>
     )
   }
 
   return (
-    <Root
+    <Flex
+      xstyle={styles.root}
       alignItems="center"
       data-testid="compact-preview"
       paddingLeft={media ? 1 : 2}
@@ -120,6 +127,6 @@ export function CompactPreview(props: CompactPreviewProps) {
       </Flex>
 
       {children && <Box marginLeft={1}>{children}</Box>}
-    </Root>
+    </Flex>
   )
 }
