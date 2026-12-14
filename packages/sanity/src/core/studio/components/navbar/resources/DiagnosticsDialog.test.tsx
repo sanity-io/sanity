@@ -11,7 +11,9 @@ const mocks = vi.hoisted(() => ({
   pushToast: vi.fn(),
 }))
 
-vi.mock('@sanity/ui/toast', () => ({useToast: () => ({push: mocks.pushToast})}))
+vi.mock('../../../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: () => ({push: mocks.pushToast}),
+}))
 vi.mock('../../../../../ui-components/dialog/Dialog', () => ({
   Dialog: ({
     children,

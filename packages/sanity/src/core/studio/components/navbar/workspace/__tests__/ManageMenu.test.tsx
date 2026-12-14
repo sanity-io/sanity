@@ -24,7 +24,7 @@ vi.mock('../../../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
 
 const wrapper = ({children}: {children: ReactNode}) => <LayerProvider>{children}</LayerProvider>
 
-const projectNameSkeleton = () => document.querySelector('[data-ui="TextSkeleton"]')
+const projectNameSkeleton = () => screen.queryByTestId('project-name-skeleton')
 
 describe('ManageMenu', () => {
   it('renders a settled project name on the first render, without a fallback pass', () => {

@@ -60,9 +60,6 @@ const styles = stylex.create({
       [media.media0]: 'row',
     },
   },
-  hidden: {
-    visibility: 'hidden',
-  },
   metricstart: {
     textAlign: {
       default: 'start',
@@ -175,24 +172,13 @@ export function DiagnosticsReport({
               ]}
             />
           </div>
-          <HStack gap={5} xstyle={[layoutStyles.shrinkable, styles.headerRow]}>
-            <VStack gap={2} xstyle={layoutStyles.shrinkable}>
-              <Text as="div" hasCapsize type="supporting">
-                UTC time
-              </Text>
-              <Switch
-                isLabelHidden
-                label="UTC time"
-                onChange={() => setUseUtc((current) => !current)}
-                value={useUtc}
-              />
-            </VStack>
-            <VStack gap={2} xstyle={layoutStyles.shrinkable}>
-              <Text aria-hidden="true" as="div" hasCapsize type="supporting" xstyle={styles.hidden}>
-                {runAgainLabel}
-              </Text>
-              <Button mode="default" onClick={onRunAgain} text={runAgainLabel} />
-            </VStack>
+          <HStack align="center" gap={5} xstyle={layoutStyles.shrinkable}>
+            <Switch
+              label="UTC time"
+              onChange={() => setUseUtc((current) => !current)}
+              value={useUtc}
+            />
+            <Button mode="default" onClick={onRunAgain} text={runAgainLabel} />
           </HStack>
         </HStack>
       </StudioCard>
@@ -373,7 +359,12 @@ function DetailRow({
   const displayValue = value === undefined || value === '' ? 'Unknown' : value
 
   return (
-    <HStack gap={3} justify="between" xstyle={layoutStyles.shrinkable}>
+    <HStack
+      data-testid="diagnostics-detail-row"
+      gap={3}
+      justify="between"
+      xstyle={layoutStyles.shrinkable}
+    >
       <div {...stylex.props(layoutStyles.shrinkable, wideLabel ? styles.wideLabel : styles.label)}>
         <Text as="div" hasCapsize type="supporting">
           {label}

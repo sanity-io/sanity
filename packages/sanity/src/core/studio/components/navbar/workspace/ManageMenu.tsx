@@ -58,7 +58,11 @@ export function ManageMenu({
       <HStack align="center" xstyle={layoutStyles.shrinkable}>
         <WorkspacePreviewIcon icon={activeWorkspace.icon} size="large" />
         <VStack gap={2} xstyle={[layoutStyles.shrinkable, styles.texts]}>
-          <Suspense fallback={<Skeleton height="0.6875rem" width="8ch" />}>
+          <Suspense
+            fallback={
+              <Skeleton data-testid="project-name-skeleton" height="0.6875rem" width="8ch" />
+            }
+          >
             <ProjectName promise={projectNamePromise} />
           </Suspense>
           <Text as="div" hasCapsize type="label">

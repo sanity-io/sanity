@@ -178,7 +178,10 @@ function renderNetworkSection(report: StudioDiagnostics) {
 
 function getRowText(label: string): string | null {
   const network = screen.getByTestId('diagnostics-network')
-  return within(network).getByText(label).closest('[data-ui="Flex"]')?.textContent ?? null
+  return (
+    within(network).getByText(label).closest('[data-testid="diagnostics-detail-row"]')
+      ?.textContent ?? null
+  )
 }
 
 describe('DiagnosticsReport', () => {
@@ -311,7 +314,7 @@ describe('DiagnosticsReport', () => {
     expect(listenConnections.getByText('First connection')).toBeInTheDocument()
     expect(listenConnections.getByText('Second connection while first is open')).toBeInTheDocument()
 
-    const timeZoneToggle = screen.getByRole('checkbox', {
+    const timeZoneToggle = screen.getByRole('switch', {
       name: 'UTC time',
     })
     expect(timeZoneToggle).toBeChecked()

@@ -112,27 +112,21 @@ describe('WorkspaceMenuButton', () => {
   it('does not render the closed menu content or subscribe any auth probe at boot', async () => {
     await renderButton()
 
-    // Closed popovers render nothing until the menu opens or its button shows
-    // intent to open it (@sanity/ui v4.4). So: zero requests at boot.
+    // A closed menu renders nothing until it opens. So: zero requests at boot.
     expect(screen.queryByTestId('manage-menu')).not.toBeInTheDocument()
     expect(probeSubscriptions.count).toBe(0)
   })
 
-  it('pre-renders the closed menu content on hover without subscribing its auth probes', async () => {
+  it('keeps the closed menu content unrendered on hover and subscribes only the preload probes', async () => {
     await renderButton()
 
     await userEvent.hover(screen.getByRole('button', {name: /Workspace A/}))
 
-    // Hover is intent to open: the menu content pre-renders hidden
-    // (`<Activity>`), so the item probe observables get created…
-    expect(await screen.findByTestId('manage-menu')).toBeInTheDocument()
-    expect(screen.getByText('Workspace B')).toBeInTheDocument()
+    // Hover is not a request to open: nothing of the menu renders, so its items create no probes.
+    expect(screen.queryByTestId('manage-menu')).not.toBeInTheDocument()
+    expect(screen.queryByText('Workspace B')).not.toBeInTheDocument()
 
-    // …but the only subscriptions are the hover preload's, one per workspace.
-    // Why: with an initialValue, react-rx skips its render-phase warm-up
-    // (react-rx#506). The subscription waits for commit, and hidden
-    // Activity defers commit until the menu opens.
-    // Without the warm-up skip each hidden item would subscribe too.
+    // The only subscriptions are the hover preload's, one per workspace.
     expect(probeSubscriptions.count).toBe(2)
   })
 
@@ -146,11 +140,13 @@ describe('WorkspaceMenuButton', () => {
     await waitFor(() => expect(probeSubscriptions.count).toBe(2))
   })
 
-  it('settles the project name from the visible button while the menu is still closed', async () => {
+  it('settles the project name from the visible button once the menu opens', async () => {
     await renderButton()
 
-    // Hover is intent to open, so the closed menu content pre-renders hidden.
-    await userEvent.hover(screen.getByRole('button', {name: /Workspace A/}))
+    // oxlint-disable-next-line testing-library/no-unnecessary-act -- opening the menu reveals the probe that reads the project name with use()
+    await act(async () => {
+      await userEvent.click(screen.getByRole('button', {name: /Workspace A/}))
+    })
 
     expect(await screen.findByTestId('project-name')).toHaveTextContent('Sanity Studio Test Data')
     expect(screen.queryByTestId('project-name-pending')).not.toBeInTheDocument()
