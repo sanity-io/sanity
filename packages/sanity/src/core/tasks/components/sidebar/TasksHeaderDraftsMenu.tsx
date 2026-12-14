@@ -1,13 +1,15 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Text, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
 import {EMPTY_ARRAY} from '../../../util/empty'
@@ -15,7 +17,12 @@ import {useTasksNavigation} from '../../context/navigation/useTasksNavigation'
 import {useTasks} from '../../context/tasks/useTasks'
 import {tasksLocaleNamespace} from '../../i18n'
 import {type TaskDocument} from '../../types'
-import {styledMenu} from './TasksHeaderDraftsMenu.css'
+
+const styles = stylex.create({
+  menu: {
+    width: 220,
+  },
+})
 
 const MENU_BUTTON_POPOVER_PROPS: MenuButtonProps['popover'] = {
   constrainSize: true,
@@ -85,12 +92,12 @@ export function TasksHeaderDraftsMenu() {
       button={<Button text={t('buttons.draft.text')} mode="ghost" iconRight={ChevronDownIcon} />}
       id="edit-task-menu"
       menu={
-        <Menu className={styledMenu}>
-          <Box padding={3}>
-            <Text size={1} weight="semibold" as="div" trim={true}>
+        <Menu {...stylex.props(styles.menu)}>
+          <VStack padding={3}>
+            <TextWithTone tone="neutral" size={1} weight="semibold">
               {t('panel.drafts.title')}
-            </Text>
-          </Box>
+            </TextWithTone>
+          </VStack>
 
           <MenuDivider />
 

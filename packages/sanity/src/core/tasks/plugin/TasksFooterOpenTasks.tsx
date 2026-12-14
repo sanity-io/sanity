@@ -1,24 +1,27 @@
+import {Badge} from '@astryxdesign/core/Badge'
 import {TaskIcon} from '@sanity/icons/Task'
-import {Badge, useMediaIndex} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {use, useCallback, useMemo} from 'react'
 import {TasksModePromiseContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
 
 import {Button} from '../../../ui-components/button/Button'
+import {useMediaIndex} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {getTargetDocumentId} from '../components/form/utils'
 import {useTasksNavigation} from '../context/navigation/useTasksNavigation'
 import {useTasks} from '../context/tasks/useTasks'
 import {tasksLocaleNamespace} from '../i18n'
 
-const ButtonContainer = styled.div`
-  position: relative;
-  [data-ui='Badge'] {
-    position: absolute;
-    top: -2px;
-    right: -2px;
-  }
-`
+const styles = stylex.create({
+  container: {
+    position: 'relative',
+  },
+  badge: {
+    position: 'absolute',
+    right: -2,
+    top: -2,
+  },
+})
 
 /**
  * Button that shows how many pending tasks are assigned to the current document.
@@ -59,7 +62,7 @@ export default function TasksFooterOpenTasks() {
 
   if (mediaIndex < 3) {
     return (
-      <ButtonContainer>
+      <div {...stylex.props(styles.container)}>
         <Button
           mode="bleed"
           icon={TaskIcon}
@@ -71,10 +74,10 @@ export default function TasksFooterOpenTasks() {
             }),
           }}
         />
-        <Badge data-testid="tasks-badge" tone="primary" fontSize={0}>
-          {pendingTasks.length}
-        </Badge>
-      </ButtonContainer>
+        <span {...stylex.props(styles.badge)} data-testid="tasks-badge">
+          <Badge label={pendingTasks.length} variant="info" />
+        </span>
+      </div>
     )
   }
   return (
