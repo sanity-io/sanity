@@ -143,6 +143,8 @@ minimumReleaseAgeExclude:
   - 'oxfmt'
   - 'oxlint'
   - 'oxlint-tsgolint'
+  # Fresh patch; exclude so 8.5.35 can install before the age gate (required by vite@8.4.3)
+  - 'postcss@8.5.35'
   - 'react'
   - 'react-dom'
   - 'react-hook-form'
