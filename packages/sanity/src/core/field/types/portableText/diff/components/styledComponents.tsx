@@ -1,31 +1,43 @@
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
+import {Box, Flex} from 'ui5'
 
-export const InlineBox = styled(Box)`
-  &:not([hidden]) {
-    display: inline;
-    align-items: center;
+import {inlineBox, inlineFlexBox, popoverContainer, previewContainer} from './styledComponents.css'
 
-    &[data-changed] {
-      cursor: pointer;
-    }
-  }
-`
+export function InlineBox(props: ComponentProps<'div'> & {inlineFlex?: boolean}) {
+  const {className, inlineFlex, ...rest} = props
 
-export const PreviewContainer = styled(Box)`
-  &:not([hidden]) {
-    display: inline-flex;
-    align-items: center;
+  return (
+    <div
+      {...rest}
+      className={clsx(inlineBox, inlineFlex && inlineFlexBox, className)}
+      data-inline-box=""
+    />
+  )
+}
 
-    ${InlineBox} [data-ui='Text'],
-    ${InlineBox} [data-ui="Icon"] {
-      opacity: 0.5;
-    }
-  }
-`
+export function PreviewContainer(props: ComponentProps<typeof Flex>) {
+  const {className, ...rest} = props
 
-export const PopoverContainer = styled(Box)`
-  min-width: 160px;
-  max-height: 40vh;
-  overflow-y: auto;
-`
+  return (
+    <Flex
+      alignItems="center"
+      display="inline-flex"
+      {...rest}
+      className={clsx(previewContainer, className)}
+    />
+  )
+}
+
+export function PopoverContainer(props: ComponentProps<typeof Box>) {
+  const {className, ...rest} = props
+
+  return (
+    <Box
+      maxHeight="40vh"
+      overflowY="auto"
+      {...rest}
+      className={clsx(popoverContainer, className)}
+    />
+  )
+}

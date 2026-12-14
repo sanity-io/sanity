@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {HStack, Text, VStack} from 'ui5'
+import {Box, HStack, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {type Annotation} from '../../../types'
@@ -20,7 +19,7 @@ const ANNOTATION: Annotation = {author: 'doug', timestamp: '2020-06-15T12:00:00.
 export function ChangeTitleSegmentStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <Box tone="default" padding={4} maxWidth="480px">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -64,7 +63,7 @@ export function ChangeTitleSegmentStory() {
             </HStack>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

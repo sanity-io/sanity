@@ -6,22 +6,40 @@ import {
   type PortableTextChild,
   type PortableTextObject,
 } from '@sanity/types'
-import {Card, useClickOutsideEvent} from '@sanity/ui'
 import {FOCUS_TERMINATOR, toString} from '@sanity/util/paths'
-import {type MouseEvent, useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
+import {clsx} from 'clsx'
+import {
+  type ComponentProps,
+  type CSSProperties,
+  type MouseEvent,
+  useCallback,
+  use,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
+import {Flex, Icon, Text} from 'ui5'
 
+import {useClickOutsideEvent} from '../../../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../../../ui-components/popover/Popover'
+import {toneClassName} from '../../../../../../ui-components/tones/tones'
 import {useChangeIndicatorsReportedValues} from '../../../../../changeIndicators/tracker'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {Preview} from '../../../../../preview/components/Preview'
 import {useDiffAnnotationColor} from '../../../../diff/annotations/hooks'
 import {ChangeList} from '../../../../diff/components/ChangeList'
 import {DiffTooltip} from '../../../../diff/components/DiffTooltip'
+import {inheritColor} from '../../../../diff/components/MetaInfo.css'
 import {type ObjectDiff} from '../../../../types'
 import {isEmptyObject} from '../helpers'
+import {
+  inlineObjectBorder,
+  inlineObjectRadius1,
+  inlineObjectRadius2,
+  inlineObjectWrapper,
+} from './InlineObject.css'
 import {InlineBox, PopoverContainer, PreviewContainer} from './styledComponents'
 
 interface InlineObjectProps {
@@ -31,37 +49,36 @@ interface InlineObjectProps {
   schemaType?: ObjectSchemaType
 }
 
-const InlineObjectWrapper = styled(Card)`
-  &:not([hidden]) {
-    display: inline;
-    cursor: pointer;
-    white-space: nowrap;
-    align-items: center;
+function InlineObjectWrapper(props: ComponentProps<'div'> & {radius?: 1 | 2; border?: boolean}) {
+  const {border, className, radius, ...rest} = props
 
-    &[data-removed] {
-      text-decoration: line-through;
-    }
+  return (
+    <div
+      {...rest}
+      className={clsx(
+        toneClassName('default'),
+        inlineObjectWrapper,
+        border && inlineObjectBorder,
+        radius === 1 && inlineObjectRadius1,
+        radius === 2 && inlineObjectRadius2,
+        className,
+      )}
+    />
+  )
+}
 
-    ${InlineBox} {
-      display: inline-flex;
-    }
-  }
-`
-
-export function InlineObject({diff, object, schemaType, ...restProps}: InlineObjectProps) {
+export function InlineObject({diff, object, path, schemaType}: InlineObjectProps) {
   const {t} = useTranslation()
   if (!schemaType) {
     return (
-      <InlineObjectWrapper {...restProps} border radius={1}>
+      <InlineObjectWrapper border radius={1}>
         {t('changes.portable-text.unknown-inline-object-schema-type', {schemaType: object._type})}
       </InlineObjectWrapper>
     )
   }
 
   if (diff) {
-    return (
-      <InlineObjectWithDiff {...restProps} diff={diff} object={object} schemaType={schemaType} />
-    )
+    return <InlineObjectWithDiff diff={diff} object={object} path={path} schemaType={schemaType} />
   }
 
   return (
@@ -78,19 +95,16 @@ interface InlineObjectWithDiffProps {
   schemaType: ObjectSchemaType
 }
 
-function InlineObjectWithDiff({
-  diff,
-  object,
-  path,
-  schemaType,
-  ...restProps
-}: InlineObjectWithDiffProps) {
+function InlineObjectWithDiff({diff, object, path, schemaType}: InlineObjectWithDiffProps) {
   const {path: fullPath} = use(DiffContext)
   const {onSetFocus} = use(ReviewChangesContext)
   const {t} = useTranslation()
   const color = useDiffAnnotationColor(diff, [])
   const style = useMemo(
-    () => (color ? {background: color.background, color: color.text} : {}),
+    () =>
+      color
+        ? ({'--annotation-bg': color.background, '--annotation-fg': color.text} as CSSProperties)
+        : undefined,
     [color],
   )
   const [open, setOpen] = useState(false)
@@ -150,7 +164,6 @@ function InlineObjectWithDiff({
 
   return (
     <InlineObjectWrapper
-      {...restProps}
       onClick={handleOpenPopup}
       style={style}
       data-removed={diff.action === 'removed' ? '' : undefined}
@@ -163,10 +176,10 @@ function InlineObjectWithDiff({
             annotations={annotations}
             description={t('changes.portable-text.inline-object', {context: diff.action})}
           >
-            <InlineBox>
+            <InlineBox inlineFlex>
               <Preview schemaType={schemaType} value={object} layout="inline" />
               <Flex alignItems="center" paddingX={1}>
-                <Icon icon={ChevronDownIcon} size={0} style={{color: 'inherit'}} />
+                <Icon className={inheritColor} icon={ChevronDownIcon} size={0} />
               </Flex>
             </InlineBox>
           </DiffTooltip>

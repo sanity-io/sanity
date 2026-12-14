@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack, Box} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
@@ -12,7 +11,7 @@ export function ChangesError({error}: {error?: Error | null}) {
   const {t} = useTranslation()
   const revisionNotFoundError = error instanceof MissingSinceDocumentError
   return (
-    <Card tone="caution" padding={3}>
+    <Box tone="caution" padding={3}>
       <VStack gap={3}>
         <Text size={1} weight="medium" as="h3" trim={true} tone="caution">
           {t('changes.error-title')}
@@ -33,6 +32,6 @@ export function ChangesError({error}: {error?: Error | null}) {
           </Box>
         )}
       </VStack>
-    </Card>
+    </Box>
   )
 }

@@ -8,8 +8,8 @@ import {PublishIcon} from '@sanity/icons/Publish'
 import {TimelineIcon} from '@sanity/icons/Timeline'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {type ThemeColorAvatarColorKey} from '@sanity/ui/theme'
 
+import {type AvatarHue} from '../../../components/userAvatar/StudioAvatar'
 import {type StudioLocaleResourceKeys} from '../../../i18n/bundles/studio'
 import {type DocumentVersionEventType} from '../../../store/events/types'
 import {type DocumentVariantType} from '../../../util/getDocumentVariantType'
@@ -28,20 +28,19 @@ export const TIMELINE_ICON_COMPONENTS: Record<DocumentVersionEventType, IconComp
   unscheduleDocumentVersion: CircleIcon,
 }
 
-export const TIMELINE_ITEM_EVENT_TONE: Record<DocumentVersionEventType, ThemeColorAvatarColorKey> =
-  {
-    historyCleared: 'orange',
-    createDocumentVersion: 'green',
-    createLiveDocument: 'blue',
-    updateLiveDocument: 'green',
-    editDocumentVersion: 'yellow',
-    unpublishDocument: 'orange',
-    deleteDocumentVersion: 'orange',
-    deleteDocumentGroup: 'orange',
-    scheduleDocumentVersion: 'cyan',
-    unscheduleDocumentVersion: 'cyan',
-    publishDocumentVersion: 'green',
-  }
+export const TIMELINE_ITEM_EVENT_TONE: Record<DocumentVersionEventType, AvatarHue> = {
+  historyCleared: 'orange',
+  createDocumentVersion: 'green',
+  createLiveDocument: 'blue',
+  updateLiveDocument: 'green',
+  editDocumentVersion: 'yellow',
+  unpublishDocument: 'orange',
+  deleteDocumentVersion: 'orange',
+  deleteDocumentGroup: 'orange',
+  scheduleDocumentVersion: 'cyan',
+  unscheduleDocumentVersion: 'cyan',
+  publishDocumentVersion: 'green',
+}
 
 /**
  * @internal

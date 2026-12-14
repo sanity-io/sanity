@@ -1,7 +1,6 @@
 import {type Path} from '@sanity/types'
-import {Card, Inline} from '@sanity/ui'
-import {type ReactNode} from 'react'
-import {Text, Flex, VStack} from 'ui5'
+import {type CSSProperties, type ReactNode} from 'react'
+import {Box, Flex, HStack, Text, VStack} from 'ui5'
 
 import {Tooltip, type TooltipProps} from '../../../../ui-components/tooltip/Tooltip'
 import {LegacyLayerProvider} from '../../../components/transitional/LegacyLayerProvider'
@@ -13,6 +12,8 @@ import {type AnnotationDetails, type Diff} from '../../types'
 import {getAnnotationAtPath} from '../annotations/helpers'
 import {useAnnotationColor} from '../annotations/hooks'
 import {Event} from '../components/Event'
+import {cardBorderColor} from './CardBorder.css'
+import {annotationAuthor, annotationAuthorName, tooltipContent} from './DiffTooltip.css'
 
 /** @internal */
 export interface DiffTooltipProps extends TooltipProps {
@@ -50,7 +51,7 @@ function DiffTooltipWithAnnotation(props: DiffTooltipWithAnnotationsProps) {
   }
 
   const content = (
-    <Flex gap={2} style={{minWidth: '240px'}} paddingTop={1} flexDirection="column" flexShrink={0}>
+    <Flex className={tooltipContent} gap={2} paddingTop={1} flexDirection="column" flexShrink={0}>
       <Text muted size={1} weight="medium" as="div" trim={true}>
         {description || t('changes.changed-label')}
       </Text>
@@ -83,35 +84,37 @@ function AnnotationItem({annotation}: {annotation: AnnotationDetails}) {
     <>
       {annotation.event ? (
         <>
-          <Card borderBottom marginBottom={2} />
+          <Box borderBottom className={cardBorderColor} marginBottom={2} />
           <Event event={annotation.event} showChangesBy="inline" />
         </>
       ) : (
-        <Inline gap={2}>
+        <HStack gap={2}>
           <Flex
             alignItems="center"
             paddingRight={3}
-            style={{
-              backgroundColor: color.background,
-              color: color.text,
-              borderRadius: 'calc(23px / 2)',
-            }}
+            className={annotationAuthor}
+            style={
+              {
+                '--annotation-bg': color.background,
+                '--annotation-fg': color.text,
+              } as CSSProperties
+            }
           >
             {author && (
               <>
                 <UserAvatar user={author} />
-                <Inline paddingLeft={2}>
-                  <Text muted size={1} style={{color: color.text}} as="div" trim={true}>
+                <Box paddingLeft={2}>
+                  <Text muted size={1} className={annotationAuthorName} as="div" trim={true}>
                     {user ? user.displayName : t('changes.loading-author')}
                   </Text>
-                </Inline>
+                </Box>
               </>
             )}
           </Flex>
           <Text as="time" muted size={1} dateTime={timestamp} trim={true}>
             {timeAgo}
           </Text>
-        </Inline>
+        </HStack>
       )}
     </>
   )

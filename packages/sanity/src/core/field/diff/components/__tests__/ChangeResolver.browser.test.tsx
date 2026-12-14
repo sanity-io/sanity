@@ -1,12 +1,11 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {diffInput, wrap} from '@sanity/diff'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {useMemo} from 'react'
 import {DocumentChangeContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -95,7 +94,7 @@ function ChangeResolverHarness() {
 
   return (
     <DocumentChangeContext.Provider value={documentChange}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <Box tone="default" padding={4} maxWidth="480px">
         <VStack gap={5}>
           {changes.map((change) => (
             <ChangeResolver
@@ -105,7 +104,7 @@ function ChangeResolverHarness() {
             />
           ))}
         </VStack>
-      </Card>
+      </Box>
     </DocumentChangeContext.Provider>
   )
 }

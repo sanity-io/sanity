@@ -1,5 +1,4 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -98,7 +97,7 @@ function EventHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
       <LocaleProvider>
-        <Card padding={4} style={{maxWidth: 420}}>
+        <Box tone="default" padding={4} maxWidth="420px">
           <VStack gap={5}>
             <EventRow label="editDocumentVersion, changes-by tooltip" testId="event-edit">
               <Event event={EDIT_EVENT} showChangesBy="tooltip" />
@@ -116,7 +115,7 @@ function EventHarness() {
               <Event event={EDIT_EVENT} showChangesBy="inline" />
             </EventRow>
           </VStack>
-        </Card>
+        </Box>
       </LocaleProvider>
     </TestWrapper>
   )

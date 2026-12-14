@@ -1,11 +1,10 @@
-import {type AvatarSize, AvatarStack, Skeleton} from '@sanity/ui'
-import {getTheme_v2, type ThemeColorAvatarColorKey} from '@sanity/ui/theme'
-import {useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, VStack, Icon} from 'ui5'
+import {type ReactNode, useMemo} from 'react'
+import {AvatarStack, type AvatarStackProps, Box, Flex, Icon, Text, VStack} from 'ui5'
 
+import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
-import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
+import {type AvatarHue} from '../../../components/userAvatar/StudioAvatar'
+import {AvatarSkeleton, UserAvatar} from '../../../components/userAvatar/UserAvatar'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
 import {type RelativeTimeOptions, useRelativeTime} from '../../../hooks/useRelativeTime'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -26,11 +25,12 @@ import {
   TIMELINE_ITEM_EVENT_TONE,
   TIMELINE_ITEM_I18N_KEY_MAPPING,
 } from './constants'
+import {iconBox, nameSkeleton} from './Event.css'
 
 interface UserAvatarStackProps {
   maxLength?: number
   userIds: string[]
-  size?: AvatarSize
+  size?: AvatarStackProps['size']
   withTooltip?: boolean
 }
 
@@ -44,59 +44,32 @@ function UserAvatarStack({maxLength, userIds, size, withTooltip = true}: UserAva
   )
 }
 
-const IconBox = styled(Flex)<{$color: ThemeColorAvatarColorKey}>((props) => {
-  const theme = getTheme_v2(props.theme)
-  const color = props.$color
-
-  return css`
-    background-color: ${theme.color.avatar[color].bg};
-    box-shadow: 0 0 0 1px var(--card-bg-color);
-
-    position: absolute;
-    width: ${theme.avatar.sizes[0].size}px;
-    height: ${theme.avatar.sizes[0].size}px;
-    right: -3px;
-    bottom: -3px;
-    border-radius: 50%;
-
-    & svg {
-      --sui-icon-color: ${theme.color.avatar[color].fg};
-    }
-  `
-})
+function IconBox(props: {color: AvatarHue; children: ReactNode}) {
+  const {color, children} = props
+  return (
+    <Flex alignItems="center" justifyContent="center" className={iconBox} data-color={color}>
+      {children}
+    </Flex>
+  )
+}
 
 const RELATIVE_TIME_OPTIONS: RelativeTimeOptions = {
   minimal: true,
   useTemporalPhrase: true,
 }
 
-const AvatarSkeleton = styled(Skeleton)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    border-radius: 50%;
-    width: ${theme.avatar.sizes[1].size}px;
-    height: ${theme.avatar.sizes[1].size}px;
-  `
-})
-
-const NameSkeleton = styled(Skeleton)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    width: 6ch;
-    height: ${theme.font.text.sizes[0].lineHeight}px;
-  `
-})
-
 const UserLine = ({userId}: {userId: string}) => {
   const [user, loading] = useUser(userId)
 
   return (
     <Flex key={userId} alignItems="center" gap={2} padding={1}>
-      <Box>{loading || !user ? <AvatarSkeleton animated /> : <UserAvatar user={user} />}</Box>
+      <Box>
+        {loading || !user ? <AvatarSkeleton $size={1} animated /> : <UserAvatar user={user} />}
+      </Box>
       <Box>
         {loading || !user?.displayName ? (
           <Text size={1} as="div" trim={true}>
-            <NameSkeleton animated />
+            <Skeleton animated className={nameSkeleton} />
           </Text>
         ) : (
           <Text muted size={1} as="div" trim={true}>
@@ -188,16 +161,12 @@ export function Event({event, showChangesBy = 'tooltip'}: TimelineItemProps) {
   return (
     <>
       <Flex alignItems="center" gap={3}>
-        <div style={{position: 'relative'}}>
+        <Box position="relative">
           <UserAvatarStack maxLength={3} userIds={userIds.filter(Boolean)} size={2} />
-          <IconBox
-            alignItems="center"
-            justifyContent="center"
-            $color={TIMELINE_ITEM_EVENT_TONE[type]}
-          >
+          <IconBox color={TIMELINE_ITEM_EVENT_TONE[type]}>
             {IconComponent && <Icon icon={IconComponent} size={0} />}
           </IconBox>
-        </div>
+        </Box>
         <VStack gap={2}>
           <Text size={1} weight="medium" as="div" trim={true}>
             {t(TIMELINE_ITEM_I18N_KEY_MAPPING[documentVariantType][type])}

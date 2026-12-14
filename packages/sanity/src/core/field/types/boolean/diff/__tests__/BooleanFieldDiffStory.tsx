@@ -1,7 +1,6 @@
 import {type BooleanSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {DocumentChangeContext} from 'sanity/_singletons'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {type DocumentChangeContextInstance} from '../../../../diff/contexts/DocumentChangeContext'
@@ -59,7 +58,7 @@ export function BooleanFieldDiffStory() {
   return (
     <TestWrapper schemaTypes={[]}>
       <DocumentChangeContext.Provider value={DOCUMENT_CHANGE}>
-        <Card padding={4} style={{maxWidth: 420}}>
+        <Box tone="default" padding={4} maxWidth="420px">
           <VStack gap={5}>
             <VStack gap={2}>
               <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -80,7 +79,7 @@ export function BooleanFieldDiffStory() {
               <BooleanFieldDiff diff={ADDED} schemaType={SWITCH_SCHEMA} />
             </VStack>
           </VStack>
-        </Card>
+        </Box>
       </DocumentChangeContext.Provider>
     </TestWrapper>
   )

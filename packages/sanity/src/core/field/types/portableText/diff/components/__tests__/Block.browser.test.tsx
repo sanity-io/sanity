@@ -1,9 +1,8 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type Path, type PortableTextTextBlock} from '@sanity/types'
-import {Card, Text} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -71,7 +70,7 @@ function BlockHarness() {
 
   return (
     <ReviewChangesContext.Provider value={reviewChanges}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <Box tone="default" padding={4} maxWidth="480px">
         <VStack gap={4}>
           <div data-testid="block-paragraph">
             <Block diff={CHANGED_PARAGRAPH} block={CHANGED_PARAGRAPH.displayValue}>
@@ -97,7 +96,7 @@ function BlockHarness() {
             {`focus calls: ${focused.length}`}
           </Text>
         </VStack>
-      </Card>
+      </Box>
     </ReviewChangesContext.Provider>
   )
 }
