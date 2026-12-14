@@ -17,7 +17,7 @@ import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useProjectStore} from '../../../../store/datastores'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {useVisibleWorkspaces} from '../../../workspaces/useVisibleWorkspaces'
-import {layoutStyles} from '../layoutStyles'
+import {compactControlsStyle, layoutStyles} from '../layoutStyles'
 import {ManageMenu} from './ManageMenu'
 import {WorkspaceMenuItem} from './WorkspaceMenuItem'
 
@@ -85,6 +85,7 @@ export function WorkspaceMenuButton() {
         <HStack
           onFocus={handlePreload}
           onPointerEnter={handlePreload}
+          style={compactControlsStyle}
           xstyle={layoutStyles.shrinkable}
         >
           <Tooltip content={t('workspaces.select-workspace-tooltip')} portal>

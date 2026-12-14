@@ -21,7 +21,7 @@ import {useToolMenuComponent} from '../../../studio-components-hooks/useToolMenu
 import {useWorkspace} from '../../../workspace'
 import {useWorkspaces} from '../../../workspaces/useWorkspaces'
 import {HomeButton} from '../home/HomeButton'
-import {layoutStyles} from '../layoutStyles'
+import {compactControlsStyle, layoutStyles} from '../layoutStyles'
 import {UserMenuAuthAction} from '../userMenu/UserMenuAuthAction'
 import {WorkspaceMenuButton} from '../workspace/WorkspaceMenuButton'
 import {AppearanceMenu} from './ApperanceMenu'
@@ -203,7 +203,7 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
               variants={INNER_CARD_VARIANTS}
               xstyle={styles.innerCard}
             >
-              <StudioCard borderBottom>
+              <StudioCard borderBottom style={compactControlsStyle}>
                 <VStack gap={3} padding={3} xstyle={layoutStyles.shrinkable}>
                   <HStack align="center" xstyle={layoutStyles.shrinkable}>
                     {/* Current user */}

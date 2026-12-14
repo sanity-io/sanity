@@ -1,5 +1,6 @@
-import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import {components, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
+import {type CSSProperties} from 'react'
 
 export const layoutStyles = stylex.create({
   /**
@@ -38,3 +39,13 @@ export const layoutStyles = stylex.create({
     lineHeight: primitives['--sanity-font-heading-2-line-height'],
   },
 })
+
+/**
+ * The height of the controls in the navbar: they fill the bar between its padding, so the bar is
+ * `--sanity-navbar-height` tall. Astryx sizes a button from `--size-element-md`, and everything
+ * below the element that sets it follows. A custom property is not a StyleX style, so this is an
+ * inline style.
+ */
+export const compactControlsStyle = {
+  '--size-element-md': `calc(${components['--sanity-navbar-height']} - 2 * ${components['--sanity-navbar-padding']})`,
+} as CSSProperties

@@ -1,3 +1,4 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {TextInput, type TextInputProps} from '@astryxdesign/core/TextInput'
 import {VStack} from '@astryxdesign/core/VStack'
 import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
@@ -248,9 +249,9 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
     return (
       <>
         <Tooltip {...sharedTooltipProps}>
-          <div>
+          <HStack>
             <Button {...sharedOpenButtonProps} />
-          </div>
+          </HStack>
         </Tooltip>
 
         {open && (
@@ -312,18 +313,18 @@ export function NewDocumentButton(props: NewDocumentButtonProps) {
       }
       {...stylex.props(styles.popover)}
     >
-      <div>
+      <HStack>
         <Tooltip {...sharedTooltipProps}>
-          <div>
+          <HStack>
             <Button
               {...sharedOpenButtonProps}
               aria-expanded={open}
               aria-haspopup="true"
               onKeyDown={handleOpenButtonKeyDown}
             />
-          </div>
+          </HStack>
         </Tooltip>
-      </div>
+      </HStack>
     </Popover>
   )
 }

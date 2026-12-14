@@ -31,7 +31,7 @@ import {ConfigIssuesButton} from './configIssues/ConfigIssuesButton'
 import {FreeTrial} from './free-trial/FreeTrial'
 import {FreeTrialProvider} from './free-trial/FreeTrialProvider'
 import {HomeButton} from './home/HomeButton'
-import {layoutStyles} from './layoutStyles'
+import {compactControlsStyle, layoutStyles} from './layoutStyles'
 import {navbarStyles} from './navbarStyles'
 import {NavDrawer} from './navDrawer/NavDrawer'
 import {NewDocumentButton} from './new-document/NewDocumentButton'
@@ -56,10 +56,8 @@ const styles = stylex.create({
     position: 'sticky',
     top: 0,
   },
-  rootCard: {
-    lineHeight: 0,
-  },
   userMenu: {
+    display: 'flex',
     flexBasis: 'auto',
     flexGrow: 0,
     flexShrink: 0,
@@ -206,7 +204,8 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
           data-ui="Navbar"
           padding={3}
           shadow={1}
-          xstyle={[navbarStyles.container, styles.rootCard]}
+          style={compactControlsStyle}
+          xstyle={navbarStyles.container}
         >
           <Grid gap={1} xstyle={[layoutStyles.shrinkable, navbarStyles.grid]}>
             {/** Left flex */}

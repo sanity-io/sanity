@@ -22,7 +22,9 @@ export const INLINE_PREVIEW_HEIGHT = 33
 
 const styles = stylex.create({
   card: {
+    display: 'block',
     marginBlockEnd: primitives['--sanity-space-1'],
+    width: '100%',
   },
   // The row is as tall as the trimmed text it holds (cap height, without the line's leading), so
   // the card around it is `INLINE_PREVIEW_HEIGHT` tall with its 12px padding. An icon taller
