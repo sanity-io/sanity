@@ -1,7 +1,7 @@
-import {PortalProvider} from '@sanity/ui'
 import {type MouseEvent, type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
 
 import {Popover, type PopoverProps} from '../../../ui-components/popover/Popover'
+import {PortalProvider} from '../../../ui-components/portal/PortalProvider'
 import {TOOLTIP_DELAY_PROPS} from '../../../ui-components/tooltip/constants'
 import {Tooltip, type TooltipProps} from '../../../ui-components/tooltip/Tooltip'
 import {useWorkspace} from '../../studio/workspace'

@@ -1,6 +1,5 @@
-import {Card, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
+import {Box, Text, TextInput, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {ElementWithChangeBar} from '../ElementWithChangeBar'
@@ -31,7 +30,7 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {isChanged: true, children: null},
   render: () => (
-    <Card padding={4}>
+    <Box tone="default" padding={4}>
       <VStack gap={4}>
         <VStack gap={2}>
           <Text muted size={1} as="div" trim={true}>
@@ -58,6 +57,6 @@ export const States: Story = {
           </ElementWithChangeBar>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

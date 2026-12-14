@@ -1,5 +1,4 @@
 import {type Path} from '@sanity/types'
-import {useLayer} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {pathToString} from '@sanity/validation/_internal'
 import {
@@ -15,6 +14,7 @@ import {
 import {ReviewChangesContext} from 'sanity/_singletons'
 import {Text} from 'ui5'
 
+import {useLayer} from '../../ui-components/layer/useLayer'
 import {EMPTY_ARRAY} from '../util/empty'
 import {DEBUG} from './constants'
 import {ElementWithChangeBar} from './ElementWithChangeBar'

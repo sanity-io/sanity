@@ -174,6 +174,7 @@ describe('SanityDefaultPreview - video media', () => {
     const VideoMediaPreview = capturedMedia as ComponentType<{
       dimensions: PreviewMediaDimensions
     }>
+    // The video thumbnail's `Media` frame is still a `@sanity/ui` 4 themed styled component
     render(
       <V4ThemeBridge scheme="light">
         <VideoMediaPreview dimensions={dimensions} />

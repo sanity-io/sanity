@@ -1,7 +1,6 @@
-import {Card, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, waitFor} from 'storybook/test'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, TextInput, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {ChangeFieldWrapper} from '../ChangeFieldWrapper'
@@ -37,7 +36,7 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {path: TITLE_PATH, hasFocus: false, isChanged: true},
   render: () => (
-    <Card padding={4}>
+    <Box tone="default" padding={4}>
       <VStack gap={4}>
         <VStack gap={2}>
           <Text muted size={1} as="div" trim={true}>
@@ -72,7 +71,7 @@ export const States: Story = {
           </ChangeIndicator>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }
 
@@ -101,11 +100,11 @@ export const Connector: Story = {
               review changes
             </Text>
             <ChangeFieldWrapper path={TITLE_PATH} hasRevertHover={false}>
-              <Card border padding={3} radius={2}>
+              <Box tone="default" border padding={3} radius={2}>
                 <Text size={1} as="div" trim={true}>
                   <del>An old title</del> A brave new title
                 </Text>
-              </Card>
+              </Box>
             </ChangeFieldWrapper>
           </VStack>
         </Flex>

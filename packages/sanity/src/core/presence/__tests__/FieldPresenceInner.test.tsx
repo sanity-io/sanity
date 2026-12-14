@@ -2,7 +2,6 @@ import {render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
-import {V4ThemeBridge} from '../../studio/transitional/V4ThemeBridge'
 import {DEFAULT_MAX_AVATARS_FIELDS, MAX_AVATARS_DOCK} from '../constants'
 import {FieldPresenceInner} from '../FieldPresence'
 import {type FormNodePresence} from '../types'
@@ -40,11 +39,7 @@ function presence(
 
 const users = (count: number) => Array.from({length: count}, (_, i) => presence(`u${i + 1}`))
 
-function Wrapper({children}: {children: ReactNode}) {
-  return <V4ThemeBridge scheme="light">{children}</V4ThemeBridge>
-}
-
-const renderInner = (ui: ReactNode) => render(ui, {wrapper: Wrapper})
+const renderInner = (ui: ReactNode) => render(ui)
 
 const avatars = () => screen.queryAllByTestId('user-avatar')
 const avatarUserIds = () => avatars().map((el) => el.getAttribute('data-user-id'))

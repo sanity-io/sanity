@@ -1,14 +1,14 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {UploadIcon} from '@sanity/icons/Upload'
-import {Card} from '@sanity/ui'
-import {Text, VStack, Flex, Icon} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {toneProps} from '../../../ui-components/tones/tones'
 import {FileInputButton} from '../../form/inputs/files/common/FileInputButton/FileInputButton'
 import {fileTarget} from '../../form/inputs/files/common/fileTarget/fileTarget'
 import {useFeedbackTranslation} from '../i18n/useFeedbackTranslation'
 
-const FileTargetCard = fileTarget(Card)
+const FileTargetBox = fileTarget(Box)
 
 /** @internal */
 export interface ImageAttachmentProps {
@@ -59,7 +59,7 @@ export function ImageAttachment(props: ImageAttachmentProps) {
         <Text size={1} weight="medium" as="div" trim={true}>
           {t('feedback.attachment.label')}
         </Text>
-        <Card padding={3} radius={2} border>
+        <Box tone="default" padding={3} radius={2} border>
           <Flex alignItems="center" justifyContent="space-between">
             <Text size={1} muted as="div" trim={true}>
               {imageFile.name}
@@ -71,7 +71,7 @@ export function ImageAttachment(props: ImageAttachmentProps) {
               onClick={onRemove}
             />
           </Flex>
-        </Card>
+        </Box>
       </VStack>
     )
   }
@@ -81,11 +81,11 @@ export function ImageAttachment(props: ImageAttachmentProps) {
       <Text size={1} weight="medium" as="div" trim={true}>
         {t('feedback.attachment.label')}
       </Text>
-      <FileTargetCard
+      <FileTargetBox
         padding={3}
         radius={2}
         border
-        tone={dragOver ? 'primary' : 'default'}
+        {...toneProps(dragOver ? 'primary' : 'default')}
         onFiles={onFiles}
         onFilesOver={onFilesOver}
         onFilesOut={onFilesOut}
@@ -104,7 +104,7 @@ export function ImageAttachment(props: ImageAttachmentProps) {
             onSelect={onFiles}
           />
         </Flex>
-      </FileTargetCard>
+      </FileTargetBox>
       {error && (
         <Text size={1} style={{color: 'var(--card-badge-critical-fg-color)'}} as="div" trim={true}>
           {error}

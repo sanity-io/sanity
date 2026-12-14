@@ -1,4 +1,6 @@
+import {clsx} from 'clsx'
 import {
+  type CSSProperties,
   type ReactNode,
   useCallback,
   useLayoutEffect,
@@ -22,13 +24,18 @@ import {
 } from '../types'
 import {createIntersectionObserver} from './intersectionObserver'
 import {
-  BottomRegionWrapper,
-  ContentWrapper,
-  MiddleRegionWrapper,
-  OverlayWrapper,
-  RootWrapper,
-  TopRegionWrapper,
-} from './RegionsWithIntersections.styled'
+  bottomRegionWrapper,
+  bottomRegionWrapperDebug,
+  contentWrapper,
+  middleRegionWrapper,
+  middleRegionWrapperDebug,
+  overlayWrapper,
+  rootWrapper,
+  topRegionOffsetVar,
+  topRegionWrapper,
+  topRegionWrapperDebug,
+} from './RegionsWithIntersections.css'
+import {WithIntersection} from './WithIntersection'
 
 interface RegionsWithIntersectionsProps {
   regions: ReportedRegionWithRect<FieldPresenceData>[]
@@ -160,24 +167,24 @@ export function RegionsWithIntersections(
   )
 
   return (
-    <RootWrapper ref={ref}>
-      <TopRegionWrapper
-        $debug={DEBUG}
+    <div className={rootWrapper} ref={ref}>
+      <WithIntersection
+        className={clsx(topRegionWrapper, DEBUG && topRegionWrapperDebug)}
+        style={{[topRegionOffsetVar]: `${mt - 1}px`} as CSSProperties}
         io={io}
         id="::top"
         onIntersection={onIntersection}
-        $margins={margins}
       />
-      <ContentWrapper>{children}</ContentWrapper>
-      <OverlayWrapper ref={overlayRef}>
+      <div className={contentWrapper}>{children}</div>
+      <div className={overlayWrapper} ref={overlayRef}>
         {overlayWidth && render(regionsWithIntersectionDetails, overlayWidth)}
-      </OverlayWrapper>
+      </div>
       {regions.map((region) => {
         const forceWidth = region.rect.width === 0
         return (
-          <MiddleRegionWrapper
+          <WithIntersection
             key={region.id}
-            $debug={DEBUG}
+            className={clsx(middleRegionWrapper, DEBUG && middleRegionWrapperDebug)}
             io={io}
             onIntersection={onIntersection}
             id={region.id}
@@ -190,7 +197,12 @@ export function RegionsWithIntersections(
           />
         )
       })}
-      <BottomRegionWrapper $debug={DEBUG} id="::bottom" io={io} onIntersection={onIntersection} />
-    </RootWrapper>
+      <WithIntersection
+        className={clsx(bottomRegionWrapper, DEBUG && bottomRegionWrapperDebug)}
+        id="::bottom"
+        io={io}
+        onIntersection={onIntersection}
+      />
+    </div>
   )
 }

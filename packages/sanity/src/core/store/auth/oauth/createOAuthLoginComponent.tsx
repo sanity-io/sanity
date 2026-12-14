@@ -1,8 +1,7 @@
-import {Card, Stack, Text} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {type Observable, of} from 'rxjs'
-import {Heading} from 'ui5'
+import {Box, Heading, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -71,44 +70,48 @@ export function createOAuthLoginComponent({
     }, [redirectPath])
 
     return (
-      <Stack gap={4}>
+      <VStack gap={4}>
         <Heading as="h2" align="center" size={1} trim>
           {t('login.oauth.title')}
         </Heading>
         {startError && (
-          <Card data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
-            <Stack gap={2}>
-              <Text size={1} weight="medium">
+          <Box data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
+            <VStack gap={2}>
+              <Text as="div" size={1} weight="medium">
                 {t('login.oauth.sign-in-failed')}
               </Text>
-              <Text size={1}>{startError.message}</Text>
-            </Stack>
-          </Card>
+              <Text as="div" size={1}>
+                {startError.message}
+              </Text>
+            </VStack>
+          </Box>
         )}
         {callbackError && (
-          <Card data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
-            <Stack gap={3}>
-              <Stack gap={2}>
-                <Text size={1} weight="medium">
+          <Box data-testid="oauth-login-error" padding={3} radius={2} tone="critical">
+            <VStack gap={3}>
+              <VStack gap={2}>
+                <Text as="div" size={1} weight="medium">
                   {t('login.oauth.authorization-failed')}
                 </Text>
                 {callbackError.error === 'invalid_target' ? (
                   // In place of the server's description, which on purpose does not say why it
                   // refused the project, and calls the project a "resource".
-                  <Text data-testid="oauth-login-error-hint" size={1}>
+                  <Text as="div" data-testid="oauth-login-error-hint" size={1}>
                     {t('login.oauth.invalid-target-hint')}
                   </Text>
                 ) : (
-                  <Text size={1}>{callbackError.description ?? callbackError.error}</Text>
+                  <Text as="div" size={1}>
+                    {callbackError.description ?? callbackError.error}
+                  </Text>
                 )}
-              </Stack>
+              </VStack>
               {(callbackError.description || callbackError.error === 'invalid_target') && (
-                <Text muted size={0}>
+                <Text as="div" muted size={0}>
                   {t('login.oauth.error-code', {code: callbackError.error})}
                 </Text>
               )}
-            </Stack>
-          </Card>
+            </VStack>
+          </Box>
         )}
         <Button
           autoFocus
@@ -122,7 +125,7 @@ export function createOAuthLoginComponent({
           tone="primary"
           width="fill"
         />
-      </Stack>
+      </VStack>
     )
   }
 

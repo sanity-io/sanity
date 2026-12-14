@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {of} from 'rxjs'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {createOAuthLoginComponent} from '../createOAuthLoginComponent'
@@ -35,9 +34,9 @@ const GenericCallbackLogin = createOAuthLoginComponent({
 export function OAuthLoginComponentStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
+      <Box tone="default" padding={4} maxWidth="360px">
         <OAuthLoginComponent projectId="test-project" redirectPath="/" />
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }
@@ -50,7 +49,7 @@ export function OAuthLoginComponentStory() {
 export function OAuthLoginErrorsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
+      <Box tone="default" padding={4} maxWidth="360px">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -71,7 +70,7 @@ export function OAuthLoginErrorsStory() {
             <GenericCallbackLogin projectId="test-project" redirectPath="/" />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

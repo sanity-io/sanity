@@ -7,7 +7,6 @@ import {
   type ImageUrlBuilder,
   type SanityImageSource,
 } from '@sanity/image-url'
-import {Card, Skeleton} from '@sanity/ui'
 import {
   type ComponentType,
   type ElementType,
@@ -19,13 +18,14 @@ import {
   useState,
 } from 'react'
 import {isValidElementType} from 'react-is'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {
   isVideoAssetSource,
   type VideoAssetSource,
 } from '../../../media-library/plugin/preview/isVideoAssetSource'
 import {VideoThumbnail} from '../../../media-library/plugin/preview/VideoThumbnail'
+import {Skeleton} from '../../../ui-components/skeleton/Skeleton'
 import {renderPreviewNode, resolveBlockImageDimensions} from '../../components/previews/helpers'
 import {
   type PreviewLayoutKey,
@@ -120,7 +120,7 @@ function SanityDefaultMedia({
   const handleError = () => setHasImageError(true)
 
   if (isLoading) {
-    return <Skeleton animated style={{width: '100%', height: '100%'}} />
+    return <Skeleton animated width="100%" height="100%" />
   }
 
   // Show a warning if we have a media library asset that we couldn't check
@@ -129,11 +129,11 @@ function SanityDefaultMedia({
 
   if (showAccessWarning) {
     return (
-      <Card tone="critical" style={{width: '100%', height: '100%'}}>
-        <Flex justifyContent="center" alignItems="center" style={{width: '100%', height: '100%'}}>
+      <Box tone="critical" width="100%" height="100%">
+        <Flex justifyContent="center" alignItems="center" width="100%" height="100%">
           <WarningOutlineIcon />
         </Flex>
-      </Card>
+      </Box>
     )
   }
 
