@@ -8,6 +8,10 @@ import {type TsdownPlugin} from 'tsdown'
 import pkg from './package.json' with {type: 'json'}
 
 const FONTS_SPECIFIER = '@repo/eval-sanity-theme/css/fonts.css'
+const FONTS_IMPORT = new RegExp(
+  `^import\\s+["']${FONTS_SPECIFIER.replaceAll('/', '\\/')}["'];?\\n`,
+  'm',
+)
 const FONTS_FILE = 'fonts.css'
 const FONTS_DIR = 'fonts'
 
@@ -60,6 +64,10 @@ function bundledFonts(): TsdownPlugin {
     },
     renderChunk(code, chunk) {
       if (!code.includes(FONTS_SPECIFIER)) return null
+      if (/\.d\.[cm]?ts$/.test(chunk.fileName)) {
+        // A stylesheet import says nothing about types, and the private package is not installable
+        return {code: code.replace(FONTS_IMPORT, ''), map: null}
+      }
       const relative = posix.relative(posix.dirname(chunk.fileName), FONTS_FILE)
       return {
         code: code.replaceAll(
