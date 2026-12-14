@@ -1,14 +1,17 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Path, type PortableTextBlock} from '@sanity/types'
 import {uuid} from '@sanity/uuid'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion, type Variants} from 'motion/react'
 import {useMemo, useState} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {CommentDeleteDialog} from '../../../comments-v2/components/CommentDeleteDialog'
 import {useComments} from '../../../comments-v2/hooks/useComments'
 import {CommentDeleteDialog as CommentDeleteDialogLegacy} from '../../../comments/components/CommentDeleteDialog'
 import {useComments as useCommentsLegacy} from '../../../comments/hooks/useComments'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {set} from '../../../form/patch/patch'
 import {type PatchEvent} from '../../../form/patch/PatchEvent'
 import {type FormPatch} from '../../../form/patch/types'
@@ -40,6 +43,16 @@ const VARIANTS: Variants = {
 }
 
 const MotionStack = motion.create(VStack)
+
+const styles = stylex.create({
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  activity: {
+    marginTop: 4,
+  },
+})
 
 interface TasksActivityLogProps {
   onChange: (patch: FormPatch | PatchEvent | FormPatch[]) => void
@@ -374,13 +387,13 @@ function TasksActivityLogFeed(props: TasksActivityLogFeedProps) {
         />
       )}
 
-      <VStack gap={5}>
-        <Flex alignItems="center">
-          <Box flexBasis="0%" flexGrow={1}>
-            <Text size={2} weight="semibold" as="div" trim={true}>
+      <VStack gap={8}>
+        <HStack align="center">
+          <div {...stylex.props(styles.grow)}>
+            <TextWithTone tone="neutral" size={2} weight="semibold">
               {t('panel.activity.title')}
-            </Text>
-          </Box>
+            </TextWithTone>
+          </div>
 
           {currentUser?.id && (
             <TasksSubscribers
@@ -390,24 +403,24 @@ function TasksActivityLogFeed(props: TasksActivityLogFeedProps) {
               path={path}
             />
           )}
-        </Flex>
+        </HStack>
 
         {loading && <LoadingBlock showText title="Loading activity" />}
 
         <AnimatePresence>
           {!loading && (
-            <MotionStack animate="visible" initial="hidden" gap={4} variants={VARIANTS}>
+            <MotionStack animate="visible" initial="hidden" gap={5} variants={VARIANTS}>
               {value.createdByUser && (
-                <Flex paddingBottom={1} flexDirection="column">
+                <VStack paddingBlockEnd={1}>
                   <TasksActivityCreatedAt
                     createdAt={value.createdByUser}
                     authorId={value.authorId}
                   />
-                </Flex>
+                </VStack>
               )}
 
               {currentUser && (
-                <Flex gap={4} marginTop={1} flexDirection="column">
+                <VStack gap={5} xstyle={styles.activity}>
                   {activity.map((item) => {
                     if (item._type === 'activity') {
                       return <EditedAt key={item.timestamp} activity={item.payload} />
@@ -431,7 +444,7 @@ function TasksActivityLogFeed(props: TasksActivityLogFeedProps) {
                     mentionOptions={mentionOptions}
                     onSubmit={handleCommentCreate}
                   />
-                </Flex>
+                </VStack>
               )}
             </MotionStack>
           )}
