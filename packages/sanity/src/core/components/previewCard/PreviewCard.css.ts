@@ -18,7 +18,8 @@ export const previewCard = css({
  * the default cursor because the surface itself isn't a control.
  */
 export const staticPreviewCardState = css({
-  '&&&&': {cursor: 'default'},
+  // `SelectableCard`'s width rule would replace a `width` prop (ui5's `--sui-width`) with `auto`
+  '&&&&': {cursor: 'default', width: 'var(--sui-width, auto)'},
 })
 
 /** Avoids layout jumps while previews are loading. */
