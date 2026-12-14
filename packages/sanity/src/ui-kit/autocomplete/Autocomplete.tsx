@@ -24,6 +24,7 @@ import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../core/i18n/localeNamespaces'
 import {Button} from '../controls/button/Button'
 import {ControlText} from '../controls/internal/ControlText'
+import {inputPadding} from '../controls/internal/inputMetrics.css'
 import {renderIcon} from '../controls/internal/renderIcon'
 import {popupPortal} from '../layer/Portal.css'
 import {menuItem, menuItemText} from '../menu/MenuItem.css'
@@ -33,7 +34,6 @@ import {baseValue, propsOf} from '../menu/utils'
 import {useKeepOutsideVisible} from '../overlays/useKeepOutsideVisible'
 import {
   flexChildDefs,
-  gapDefs,
   marginDefs,
   overflowDefs,
   paddingDefs,
@@ -43,6 +43,7 @@ import {
 } from '../props'
 import {
   autocompleteAffix,
+  autocompleteButtonBox,
   autocompleteDefaultOption,
   autocompleteField,
   autocompleteIcon,
@@ -505,10 +506,15 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     )
   }
 
+  // The padding is the input's and its icons', not the field's: the buttons at the end of the field sit
+  // in boxes of their own that reach its edge, so a padded field would be taller than its input. The
+  // input's is `padding - ascender` above and `padding - descender` below, as in a text field
   const field = resolveProps(
-    {className, fontSize, gap: padding, padding, radius, style},
-    {...gapDefs, ...paddingDefs, ...shapeDefs, fontSize: autocompleteFontSize},
+    {className, fontSize, padding, radius, style},
+    {...shapeDefs, fontSize: autocompleteFontSize, padding: inputPadding},
   )
+  const leadingPadding = propsOf({paddingLeft: padding}, paddingDefs)
+  const trailingPadding = propsOf({paddingRight: padding}, paddingDefs)
   const boxPadding = propsOf({padding: mapScale(padding, boxPaddingOf)}, paddingDefs)
   const buttonPadding = mapScale(padding, buttonPaddingOf)
 
@@ -552,9 +558,19 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
           ref={setFieldElement}
           style={field.style}
         >
-          {prefix && <span className={autocompleteAffix}>{prefix}</span>}
+          {prefix && (
+            <span
+              className={clsx(autocompleteAffix, leadingPadding.className)}
+              style={leadingPadding.style}
+            >
+              {prefix}
+            </span>
+          )}
           {icon && (
-            <span className={autocompleteIcon}>
+            <span
+              className={clsx(autocompleteIcon, leadingPadding.className)}
+              style={leadingPadding.style}
+            >
               <ControlText size={fontSize}>{renderIcon(icon)}</ControlText>
             </span>
           )}
@@ -573,7 +589,10 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
             ref={handleInputRef}
           />
           {loading && (
-            <span className={autocompleteIcon}>
+            <span
+              className={clsx(autocompleteIcon, trailingPadding.className)}
+              style={trailingPadding.style}
+            >
               <ControlText size={fontSize}>
                 <SpinnerIcon className={autocompleteSpinner} />
               </ControlText>
@@ -581,7 +600,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
           )}
           {showClearButton && (
             <span
-              className={clsx(autocompleteAffix, boxPadding.className)}
+              className={clsx(autocompleteAffix, autocompleteButtonBox, boxPadding.className)}
               style={boxPadding.style}
             >
               <Button
@@ -599,12 +618,15 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
             </span>
           )}
           {(suffix || showOpenButton) && (
-            <span className={autocompleteAffix}>
+            <span
+              className={clsx(autocompleteAffix, suffix && trailingPadding.className)}
+              style={suffix ? trailingPadding.style : undefined}
+            >
               {suffix}
               {!suffix && showOpenButton && (
                 <span
                   aria-hidden={querying}
-                  className={boxPadding.className}
+                  className={clsx(autocompleteButtonBox, boxPadding.className)}
                   style={boxPadding.style}
                 >
                   <Button

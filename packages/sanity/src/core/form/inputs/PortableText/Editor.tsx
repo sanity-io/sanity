@@ -191,17 +191,11 @@ export function Editor(props: EditorProps): ReactNode {
       data-testid="pt-editor"
       display="flex"
       ref={setRootElement}
-      tone="inherit"
     >
       {isActive && !hideToolbar && (
         <BoundaryElementProvider element={isFullscreen ? rootElement : boundaryElement}>
           <TooltipDelayGroupProvider>
-            <Card
-              className={toolbarCard}
-              data-testid="pt-editor__toolbar-card"
-              shadow={1}
-              tone="inherit"
-            >
+            <Card className={toolbarCard} data-testid="pt-editor__toolbar-card" shadow={1}>
               <Toolbar
                 collapsible={collapsibleToolbar}
                 hotkeys={hotkeys}

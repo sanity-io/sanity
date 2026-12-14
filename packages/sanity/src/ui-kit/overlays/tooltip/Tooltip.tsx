@@ -23,7 +23,7 @@ import {useLayer} from '../../layer/useLayer'
 import {paddingDefs, shapeDefs, resolveProps} from '../../props'
 import {PortalThemeProvider, usePortalTheme} from '../../theme/portalTheme'
 import {type KitScheme} from '../../theme/types'
-import {useFallbackPlacement} from '../fallbackPlacement'
+import {useFallbackPlacementState} from '../fallbackPlacement'
 import {
   CLIPPING_ANCESTORS,
   DEFAULT_TOOLTIP_FALLBACK_PLACEMENTS,
@@ -265,7 +265,7 @@ function TooltipLayer(props: {
   // Base UI can only flip a tooltip to the opposite side: the list of fallback placements (the
   // tooltip's own, or the one `@sanity/ui` falls back to) is resolved here, and Base UI is given the
   // placement that fits
-  const resolvedPlacement = useFallbackPlacement({
+  const {placement: resolvedPlacement, settled} = useFallbackPlacementState({
     boundary: boundaryElement,
     fallbackPlacements: fallbackPlacements ?? DEFAULT_TOOLTIP_FALLBACK_PLACEMENTS[placement],
     placement,
@@ -284,6 +284,17 @@ function TooltipLayer(props: {
       collisionPadding={4}
       data-ui="Tooltip"
       ref={positionerRef}
+      // Until the placement is measured, and Base UI has put the tooltip on it, the tooltip would show
+      // on the side that was asked for, squeezed into whatever room that has
+      render={(positionerProps, state) => (
+        <div
+          {...positionerProps}
+          style={{
+            ...positionerProps.style,
+            visibility: settled && state.side === side ? undefined : 'hidden',
+          }}
+        />
+      )}
       side={side}
       sideOffset={4}
       style={{zIndex}}

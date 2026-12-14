@@ -15,8 +15,8 @@ async function pixelsOf(testId: string): Promise<ImageData> {
 }
 
 describe('the resize handle of a textarea', () => {
-  // `::-webkit-resizer` is Chromium's and WebKit's: the handle is the browser's own in Firefox
-  it.skipIf(server.browser === 'firefox')(
+  // `::-webkit-resizer` is Chromium's: the handle is the browser's own elsewhere (WebKit ignores the styling of a textarea's)
+  it.skipIf(server.browser !== 'chromium')(
     'draws two diagonal strokes, not a filled square',
     async () => {
       document.documentElement.className = globalStyle

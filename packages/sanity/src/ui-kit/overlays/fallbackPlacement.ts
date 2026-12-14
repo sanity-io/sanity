@@ -60,10 +60,36 @@ function overflowOf(rect: Rect, boundary: Rect, padding: number): Record<Side, n
 }
 
 /**
- * The placement the popup takes: the first of `placement` and `fallbackPlacements` that fits, as the
- * `flip` middleware of Floating UI (what `@sanity/ui` v4 used) chooses it. A placement fits when the
- * popup does not stick out of the boundary on the side it is placed on, nor along that side. When
- * none fits, the one that sticks out the least wins (`bestFit`).
+ * The side of a placement the popup extends towards along its alignment axis, the one Floating UI's
+ * `flip` reads second (`getAlignmentSides`): `shift` can move the popup away from it.
+ */
+function extensionSide(placement: Placement, reference: Rect, popup: Size): Side {
+  const {side, align} = splitPlacement(placement)
+  const vertical = side === 'top' || side === 'bottom'
+  let sideOfEnd: Side
+  let referenceLength: number
+  let popupLength: number
+  if (vertical) {
+    sideOfEnd = align === 'start' ? 'right' : 'left'
+    referenceLength = reference.right - reference.left
+    popupLength = popup.width
+  } else {
+    sideOfEnd = align === 'start' ? 'bottom' : 'top'
+    referenceLength = reference.bottom - reference.top
+    popupLength = popup.height
+  }
+  if (referenceLength <= popupLength) return sideOfEnd
+  const opposite: Record<Side, Side> = {top: 'bottom', bottom: 'top', left: 'right', right: 'left'}
+  return opposite[sideOfEnd]
+}
+
+/**
+ * The placement the popup takes, as the `flip` middleware of Floating UI (what `@sanity/ui` v4 used)
+ * chooses it: the first of `placement` and `fallbackPlacements` that fits, which is when the popup
+ * sticks out of the boundary neither on the side it is placed on nor at either end along that side.
+ * When none does, the placements that at least fit on their own side come first, the one that sticks
+ * out the least at the end it extends towards winning: `shift` brings the rest into view. When no
+ * placement fits on its own side the one that sticks out the least in total wins (`bestFit`).
  *
  * Base UI has no list of fallback placements: it can only flip to the opposite side, then to the
  * other axis. So the kit decides, and gives Base UI the placement that fits.
@@ -90,8 +116,12 @@ export function resolvePlacement(options: {
   } = options
 
   const candidates = [placement, ...fallbackPlacements.filter((fallback) => fallback !== placement)]
-  let best = placement
-  let bestOverflow = Number.POSITIVE_INFINITY
+  const measured: {
+    candidate: Placement
+    extension: number
+    fitsOnSide: boolean
+    total: number
+  }[] = []
 
   for (const candidate of candidates) {
     const overflow = overflowOf(
@@ -108,13 +138,20 @@ export function resolvePlacement(options: {
     ]
     if (checked.every((value) => value <= 0)) return candidate
 
-    const total = checked.reduce((sum, value) => sum + Math.max(0, value), 0)
-    if (total < bestOverflow) {
-      best = candidate
-      bestOverflow = total
-    }
+    measured.push({
+      candidate,
+      extension: overflow[extensionSide(candidate, reference, popup)],
+      fitsOnSide: overflow[side] <= 0,
+      total: checked.reduce((sum, value) => sum + Math.max(0, value), 0),
+    })
   }
-  return best
+
+  const fitsOnSide = measured
+    .filter((entry) => entry.fitsOnSide)
+    .toSorted((a, b) => a.extension - b.extension)
+  if (fitsOnSide[0]) return fitsOnSide[0].candidate
+
+  return measured.toSorted((a, b) => a.total - b.total)[0]?.candidate ?? placement
 }
 
 function intersect(a: Rect, b: Rect): Rect {
@@ -162,10 +199,16 @@ function getBoundary(boundaryElement: Element | null, positioner: Element): Rect
 function getPopupSize(popup: HTMLElement): Size {
   // Layout sizes: an enter transition scales the popup, which `getBoundingClientRect()` reports
   const wrapper = popup.querySelector<HTMLElement>('[data-ui="Popover__wrapper"]')
+  if (!wrapper) {
+    // A tooltip has no wrapper and is as narrow as the room Base UI measured for the side it is on
+    // (`max-width`), which wraps its content: measure it as wide as its content wants to be
+    const {maxWidth} = popup.style
+    popup.style.maxWidth = 'none'
+    const size = {width: popup.offsetWidth, height: popup.offsetHeight}
+    popup.style.maxWidth = maxWidth
+    return size
+  }
   const {offsetWidth: width, offsetHeight: height} = popup
-  // A tooltip has no wrapper: what does not fit its `max-width` overflows the popup itself
-  if (!wrapper)
-    return {width: Math.max(width, popup.scrollWidth), height: Math.max(height, popup.scrollHeight)}
   return {
     width: Math.max(width, width - wrapper.clientWidth + wrapper.scrollWidth),
     height: Math.max(height, height - wrapper.clientHeight + wrapper.scrollHeight),
@@ -180,7 +223,11 @@ function getPopupSize(popup: HTMLElement): Size {
  *
  * @internal
  */
-export function useFallbackPlacement(options: {
+export function useFallbackPlacement(options: FallbackPlacementOptions): Placement {
+  return useFallbackPlacementState(options).placement
+}
+
+interface FallbackPlacementOptions {
   boundary: Element | null
   fallbackPlacements: Placement[] | undefined
   placement: Placement
@@ -188,7 +235,18 @@ export function useFallbackPlacement(options: {
   popupSelector?: string
   positioner: RefObject<HTMLElement | null>
   reference: Pick<Element, 'getBoundingClientRect'> | null
-}): Placement {
+}
+
+/**
+ * `useFallbackPlacement`, and whether the placement is the one measured for the popup yet. Until it
+ * is, a popup that shows is on the side that was asked for, which may be the one with no room.
+ *
+ * @internal
+ */
+export function useFallbackPlacementState(options: FallbackPlacementOptions): {
+  placement: Placement
+  settled: boolean
+} {
   const {
     boundary,
     fallbackPlacements,
@@ -211,10 +269,24 @@ export function useFallbackPlacement(options: {
     const fallbacks = fallbackKey ? (fallbackKey.split(',') as Placement[]) : []
 
     let frame = 0
+    let idleFrame = 0
     const update = () => {
       const size = getPopupSize(popup)
-      // A popup that is not painted has no size to place
-      if (size.width === 0 && size.height === 0) return
+      // A popup that is not painted has no size to place. If it still has none a frame later there
+      // is no layout to wait for (a test DOM), and nothing to show in the wrong place
+      if (size.width === 0 && size.height === 0) {
+        cancelAnimationFrame(idleFrame)
+        idleFrame = requestAnimationFrame(() => {
+          idleFrame = requestAnimationFrame(() => {
+            const idle = getPopupSize(popup)
+            if (idle.width === 0 && idle.height === 0) {
+              setResolved((current) => (current?.key === key ? current : {key, placement}))
+            }
+          })
+        })
+        return
+      }
+      cancelAnimationFrame(idleFrame)
       const next = resolvePlacement({
         boundary: getBoundary(boundary, element),
         fallbackPlacements: fallbacks,
@@ -239,11 +311,15 @@ export function useFallbackPlacement(options: {
     document.addEventListener('scroll', schedule, {capture: true, passive: true})
     return () => {
       cancelAnimationFrame(frame)
+      cancelAnimationFrame(idleFrame)
       observer.disconnect()
       window.removeEventListener('resize', schedule)
       document.removeEventListener('scroll', schedule, {capture: true})
     }
   }, [boundary, fallbackKey, key, placement, popupSelector, positioner, reference])
 
-  return resolved?.key === key ? resolved.placement : placement
+  if (fallbackKey === undefined) return {placement, settled: true}
+  return resolved?.key === key
+    ? {placement: resolved.placement, settled: true}
+    : {placement, settled: false}
 }
