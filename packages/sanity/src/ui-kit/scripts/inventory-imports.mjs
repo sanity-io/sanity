@@ -210,6 +210,13 @@ export function inventory(
 
   return {
     filesPerModule: Object.fromEntries([...filesPerModule].map(([m, set]) => [m, set.size])),
+    filesPerModuleAndArea: Object.fromEntries(
+      [...filesPerModule].map(([m, set]) => {
+        const areas = new Map()
+        for (const file of set) areas.set(areaOf(file), (areas.get(areaOf(file)) ?? 0) + 1)
+        return [m, Object.fromEntries([...areas].sort(([a], [b]) => a.localeCompare(b)))]
+      }),
+    ),
     specifiers: Object.fromEntries(
       [...bySpecifier].map(([s, set]) => [s, set.size]).sort((a, b) => b[1] - a[1]),
     ),

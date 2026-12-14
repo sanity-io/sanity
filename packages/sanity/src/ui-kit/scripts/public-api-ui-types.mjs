@@ -242,8 +242,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const rows = result.report.filter((r) => r.entry === entry)
         console.log(`\n### \`${entry}\` (${rows.length} names)\n`)
         console.log(
-          '| Exported name | v4 / ui5 / styled-components types it mentions |',
-          '\n| --- | --- |',
+          '| Exported name | v4 / ui5 / styled-components types it mentions |\n| --- | --- |',
         )
         for (const row of rows)
           console.log(`| \`${row.name}\` | ${row.types.map((t) => `\`${t}\``).join(', ')} |`)

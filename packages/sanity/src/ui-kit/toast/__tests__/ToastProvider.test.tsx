@@ -1,6 +1,6 @@
 import {act, render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import {useEffect} from 'react'
+import {StrictMode, useEffect} from 'react'
 import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {type ToastContextValue, type ToastParams, ToastProvider, useToast} from '..'
@@ -158,6 +158,26 @@ describe('ToastProvider', () => {
     )
 
     expect(texts()).toEqual(['Pushed on mount'])
+  })
+
+  test('shows one toast for an id that is pushed twice by the effects of StrictMode', () => {
+    function PushOnMount() {
+      const {push: pushToast} = useToast()
+      useEffect(() => {
+        pushToast({id: 'strict', title: 'Strict'})
+      }, [pushToast])
+      return null
+    }
+
+    render(
+      <StrictMode>
+        <ToastProvider>
+          <PushOnMount />
+        </ToastProvider>
+      </StrictMode>,
+    )
+
+    expect(texts()).toEqual(['Strict'])
   })
 
   test('keeps the push function stable across renders', () => {
