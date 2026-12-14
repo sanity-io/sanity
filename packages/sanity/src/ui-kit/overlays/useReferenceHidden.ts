@@ -12,7 +12,7 @@ const PADDING = 4
  * Tracked only while `enabled` (the popup is open).
  */
 export function useReferenceHidden(
-  reference: Element | null,
+  reference: Pick<Element, 'getBoundingClientRect'> | null,
   boundary: Element | null | undefined,
   enabled: boolean,
 ): boolean {
@@ -32,9 +32,11 @@ export function useReferenceHidden(
       )
     }
 
-    // The observer reports once when it starts, which measures the reference for the first time
+    // The observer reports once when it starts, which measures the reference for the first time. A
+    // virtual reference (an object with `getBoundingClientRect()`, as a text selection) has no
+    // size to observe: it is measured when the boundary does, and when the page scrolls or resizes
     const observer = new ResizeObserver(update)
-    observer.observe(reference)
+    if (reference instanceof Element) observer.observe(reference)
     observer.observe(boundary)
     // Scrolling does not bubble: capture it on the document to hear every scroll container
     document.addEventListener('scroll', update, {capture: true, passive: true})
