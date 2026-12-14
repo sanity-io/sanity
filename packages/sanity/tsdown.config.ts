@@ -61,7 +61,10 @@ const config = await defineConfig({
   // The entry points import each other through `sanity/...` self-references (e.g.
   // `sanity/_singletons`), which must stay external so they resolve through the exports map at
   // runtime instead of being inlined into every chunk that imports them
-  deps: {neverBundle: [/^sanity(\/|$)/]},
+  // The theme's font stylesheet stays an import of the built entries: bundling it would copy the
+  // `@font-face` rules to `lib/style.css`, which nothing imports, and leave the `url()`s of the
+  // font files pointing at files the build does not emit
+  deps: {neverBundle: [/^sanity(\/|$)/, /^@repo\/eval-sanity-theme\/css\//]},
   // Emits `lib/analyze-data.md` (LLM-friendly module/chunk breakdown). Opt-in because analysis
   // adds work to the tsdown build. Usage: `pnpm analyze:sanity` from the repo root (see AGENTS.md).
   bundleAnalyzer: process.env.ENABLE_BUNDLE_ANALYZER === 'true',
