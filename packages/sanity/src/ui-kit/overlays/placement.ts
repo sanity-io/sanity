@@ -17,6 +17,27 @@ export type Placement =
   | 'left-start'
   | 'left-end'
 
+/**
+ * The placements a `Popover` falls back to when it has no `fallbackPlacements` of its own, in the
+ * order `@sanity/ui` v4 tries them: the opposite side, then the sides at the ends of the axis.
+ *
+ * @internal
+ */
+export const DEFAULT_FALLBACK_PLACEMENTS: Record<Placement, Placement[]> = {
+  'top': ['bottom', 'left', 'right'],
+  'top-start': ['bottom-start', 'left-start', 'right-start'],
+  'top-end': ['bottom-end', 'left-end', 'right-end'],
+  'bottom': ['top', 'left', 'right'],
+  'bottom-start': ['top-start', 'left-start', 'right-start'],
+  'bottom-end': ['top-end', 'left-end', 'right-end'],
+  'left': ['right', 'top', 'bottom'],
+  'left-start': ['right-start', 'top-start', 'bottom-start'],
+  'left-end': ['right-end', 'top-end', 'bottom-end'],
+  'right': ['left', 'top', 'bottom'],
+  'right-start': ['left-start', 'top-start', 'bottom-start'],
+  'right-end': ['left-end', 'top-end', 'bottom-end'],
+}
+
 /** Base UI's default boundary: the ancestors that clip the popup. */
 export const CLIPPING_ANCESTORS = 'clipping-ancestors'
 

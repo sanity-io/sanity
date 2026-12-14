@@ -25,6 +25,7 @@ import {containerWidthToPx} from '../containerSizes'
 import {useFallbackPlacement} from '../fallbackPlacement'
 import {
   CLIPPING_ANCESTORS,
+  DEFAULT_FALLBACK_PLACEMENTS,
   getCollisionAvoidance,
   type Placement,
   joinPlacement,
@@ -83,6 +84,10 @@ export interface PopoverProps extends Omit<LayerProps, 'as'> {
   constrainSize?: boolean
   content?: ReactNode
   disabled?: boolean
+  /**
+   * The placements to try, in order, when `placement` does not fit: the first one that does is
+   * taken. Defaults to the opposite side, then the sides at the ends of the axis, as in `@sanity/ui`.
+   */
   fallbackPlacements?: Placement[]
   floatingBoundary?: HTMLElement | null
   /**
@@ -388,12 +393,13 @@ function PopoverLayer(props: {
     positionerStyle,
     referenceHidden,
   } = props
-  // Base UI can only flip a popup to the opposite side: a list of fallback placements is resolved
-  // here, and Base UI is given the one that fits
-  const hasFallbackPlacements = avoidCollisions && fallbackPlacements !== undefined
+  // Base UI can only flip a popup to the opposite side: the list of fallback placements (the
+  // popover's own, or the one `@sanity/ui` falls back to) is resolved here, and Base UI is given
+  // the placement that fits
+  const fallbacks = fallbackPlacements ?? DEFAULT_FALLBACK_PLACEMENTS[placement]
   const resolvedPlacement = useFallbackPlacement({
     boundary: floatingBoundary,
-    fallbackPlacements: hasFallbackPlacements ? fallbackPlacements : undefined,
+    fallbackPlacements: avoidCollisions ? fallbacks : undefined,
     placement,
     positioner: positionerRef,
     reference: anchor,
@@ -407,9 +413,8 @@ function PopoverLayer(props: {
       className={positionerClass}
       collisionAvoidance={getCollisionAvoidance({
         avoidCollisions,
-        fallbackPlacements,
         placement,
-        resolved: hasFallbackPlacements,
+        resolved: true,
       })}
       collisionBoundary={floatingBoundary ?? CLIPPING_ANCESTORS}
       collisionPadding={4}

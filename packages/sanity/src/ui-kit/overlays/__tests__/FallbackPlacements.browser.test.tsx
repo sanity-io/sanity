@@ -5,8 +5,9 @@ import {page} from 'vitest/browser'
 import {Popover} from '..'
 import {LayerProvider} from '../../layer'
 import {KitProvider} from '../../theme'
+import {type Placement} from '../placement'
 
-function Harness(props: {left: number; fallback?: boolean}) {
+function Harness(props: {left: number; fallback?: boolean; placement?: Placement}) {
   return (
     <KitProvider scheme="light">
       <LayerProvider>
@@ -16,7 +17,7 @@ function Harness(props: {left: number; fallback?: boolean}) {
           data-testid="popover"
           fallbackPlacements={props.fallback === false ? undefined : ['bottom-end']}
           open
-          placement="right-start"
+          placement={props.placement ?? 'right-start'}
           portal
         >
           <button
@@ -62,8 +63,20 @@ describe('Popover fallbackPlacements', () => {
       .toEqual({below: 4, endAligned: 0})
   })
 
-  it('flips to the opposite side without them, as Base UI does', async () => {
+  it('falls back to the opposite side by default, as @sanity/ui does', async () => {
     await render(<Harness fallback={false} left={1160} />)
+
+    await expect.element(page.getByTestId('popover')).toBeVisible()
+    await expect
+      .poll(() => page.getByTestId('popover').element().getAttribute('data-placement'))
+      .toBe('left-start')
+  })
+
+  it('opens to the left of a reference at the edge when it was asked to open below it, as @sanity/ui does', async () => {
+    // The popover does not fit `bottom-start` (it would reach past the edge), nor `top-start`:
+    // `left-start` is the first of the default fallbacks that does. Base UI shifts it along the
+    // reference and keeps it below
+    await render(<Harness fallback={false} left={1160} placement="bottom-start" />)
 
     await expect.element(page.getByTestId('popover')).toBeVisible()
     await expect
