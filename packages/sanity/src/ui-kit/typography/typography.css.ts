@@ -268,11 +268,4 @@ export const tone = {
     '--card-link-color': '{colors.surface.critical.link}',
     '--card-accent-fg-color': '{colors.surface.critical.accent-fg}',
   }),
-  primary: css({
-    '--card-fg-color': '{colors.surface.primary.fg}',
-    '--card-muted-fg-color': '{colors.surface.primary.muted-fg}',
-    '--card-icon-color': '{colors.surface.primary.icon}',
-    '--card-link-color': '{colors.surface.primary.link}',
-    '--card-accent-fg-color': '{colors.surface.primary.accent-fg}',
-  }),
 }

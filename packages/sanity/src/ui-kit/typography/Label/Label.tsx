@@ -30,7 +30,7 @@ export function Label<E extends ElementType = 'div'>({
 }: LabelProps<E>) {
   const {className, data, inner, rest, style} = resolveTypography(
     {...props, size, trim},
-    {base: labelBase, sizes: labelSize, weights: labelWeight, weight: 'regular'},
+    {base: labelBase, sizes: labelSize, weights: labelWeight, weight: 'regular', color: 'inherit'},
     defs,
   )
   const Component: ElementType = as || 'div'

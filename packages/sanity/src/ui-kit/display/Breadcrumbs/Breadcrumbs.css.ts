@@ -46,11 +46,15 @@ export const positioner = css({
   zIndex: '{zIndex.popover}',
 })
 
+/**
+ * The popup renders in a portal, out of the Card the breadcrumbs sit in, so its colors fall back to
+ * the default surface when the page root has no `--card-*` variables.
+ */
 export const popup = css({
-  background: 'var(--card-bg-color)',
+  background: 'var(--card-bg-color, {colors.surface.default.bg})',
   borderRadius: '{radii.3}',
   boxShadow: '{shadows.elevation.2}',
-  color: 'var(--card-fg-color)',
+  color: 'var(--card-fg-color, {colors.surface.default.fg})',
   maxHeight: 'var(--available-height)',
   maxWidth: 'var(--available-width)',
   outline: 'none',

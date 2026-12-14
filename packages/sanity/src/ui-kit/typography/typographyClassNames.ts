@@ -19,8 +19,8 @@ interface Family {
   sizes: UnionClassMap
   weights: Record<FontWeight, string>
   weight: FontWeight
-  /** The color a text has when neither `muted` nor `accent` is set */
-  color?: keyof typeof colorClasses
+  /** The color a text has when neither `muted` nor `accent` is set: `inherit` sets none */
+  color?: keyof typeof colorClasses | 'inherit'
 }
 
 interface Input extends TypographyProps {
@@ -77,11 +77,14 @@ export function resolveTypography<P extends Input>(
     truncate === undefined ? undefined : truncate === 1 ? truncateLine : truncateClamp
   const innerTruncate = truncate !== undefined && Boolean(trim || textOverflow === 'ellipsis')
 
+  const defaultColor = family.color ?? 'fg'
   const color = muted
     ? colorClasses.muted
     : accent
       ? colorClasses.accent
-      : colorClasses[family.color ?? 'fg']
+      : defaultColor === 'inherit'
+        ? undefined
+        : colorClasses[defaultColor]
   const fontWeight = weight ?? family.weight
 
   return {

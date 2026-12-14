@@ -30,7 +30,13 @@ export function Heading<E extends ElementType = 'h2'>({
 }: HeadingProps<E>) {
   const {className, data, inner, rest, style} = resolveTypography(
     {...props, size},
-    {base: headingBase, sizes: headingSize, weights: headingWeight, weight: 'regular'},
+    {
+      base: headingBase,
+      sizes: headingSize,
+      weights: headingWeight,
+      weight: 'regular',
+      color: 'inherit',
+    },
     defs,
   )
   const Component: ElementType = as || 'h2'
