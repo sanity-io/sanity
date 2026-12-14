@@ -2,8 +2,6 @@ import {useTelemetry} from '@sanity/telemetry/react'
 import {isKeySegment, type Path, type SchemaType} from '@sanity/types'
 // oxlint-disable-next-line no-restricted-imports
 import {Badge, Button, Inline, useElementSize} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports
-import {MenuItem} from '@sanity/ui/menu'
 import {isEqual} from '@sanity/util/paths'
 import {
   type PropsWithChildren,
@@ -18,6 +16,7 @@ import {Text, Box, Flex, PressArea} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {useFormValue} from '../../contexts/FormValue'
 import {useBreadcrumbPreview} from '../../hooks/useBreadcrumbPreview'
 import {useBreadcrumbSiblingInfo} from '../../hooks/useBreadcrumbSiblingInfo'
@@ -172,7 +171,7 @@ function BreadcrumbButton({
 
 /**
  * Menu item version of breadcrumb for overflow dropdown.
- * Uses sanity-ui MenuItem for proper keyboard navigation within Menu.
+ * Uses the studio MenuItem for proper keyboard navigation within Menu.
  */
 function BreadcrumbMenuItem({
   itemPath,
@@ -195,30 +194,33 @@ function BreadcrumbMenuItem({
   }, [onPathSelect, itemPath])
 
   return (
-    <MenuItem padding={1} onClick={handleClick}>
-      <Flex alignItems="center" style={{minWidth: 0, maxWidth: '250px'}}>
-        {siblingInfo && <Badge>#{siblingInfo.index}</Badge>}
-        <Box
-          paddingLeft={siblingInfo?.index ? 1 : 0}
-          paddingY={1}
-          style={{
-            minWidth: 0,
-            overflow: 'hidden',
-          }}
-        >
-          <Text
-            size={1}
-            truncate={1}
-            style={{whiteSpace: 'nowrap', textTransform: 'capitalize'}}
-            title={title}
-            as="div"
-            trim={true}
+    <MenuItem
+      onClick={handleClick}
+      renderMenuItem={() => (
+        <Flex alignItems="center" style={{minWidth: 0, maxWidth: '250px'}}>
+          {siblingInfo && <Badge>#{siblingInfo.index}</Badge>}
+          <Box
+            paddingLeft={siblingInfo?.index ? 1 : 0}
+            paddingY={1}
+            style={{
+              minWidth: 0,
+              overflow: 'hidden',
+            }}
           >
-            {title}
-          </Text>
-        </Box>
-      </Flex>
-    </MenuItem>
+            <Text
+              size={1}
+              truncate={1}
+              style={{whiteSpace: 'nowrap', textTransform: 'capitalize'}}
+              title={title}
+              as="div"
+              trim={true}
+            >
+              {title}
+            </Text>
+          </Box>
+        </Flex>
+      )}
+    />
   )
 }
 

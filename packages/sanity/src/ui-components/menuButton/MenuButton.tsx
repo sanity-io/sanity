@@ -81,7 +81,7 @@ function menuItems(popover: HTMLElement): HTMLElement[] {
   return list ? eligibleMenuRows(list) : []
 }
 
-const MENU_ITEM = '[role="menuitem"]'
+const MENU_ITEM = '[role^="menuitem"]'
 const SUBMENU_TRIGGER = '[aria-haspopup="menu"]'
 const DISABLED_ITEM = ':disabled, [aria-disabled="true"]'
 

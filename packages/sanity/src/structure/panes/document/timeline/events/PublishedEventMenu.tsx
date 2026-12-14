@@ -1,9 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type BadgeTone, usePortal} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  MenuItem,
-} from '@sanity/ui/menu'
 import {useCallback} from 'react'
 import {type PublishDocumentVersionEvent, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
@@ -24,6 +20,7 @@ import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {getVersionFromId} from '../../../../../core/util/draftUtils'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {TIMELINE_MENU_PORTAL} from '../../constants'
@@ -111,22 +108,16 @@ export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}
         <Menu padding={1}>
           {release ? (
             <>
-              <IntentLink
+              <MenuItem
+                as={IntentLink}
                 intent={RELEASES_INTENT}
-                params={{id: getReleaseIdFromReleaseDocumentId(release._id)}}
                 onClick={() =>
                   telemetry.log(ReleaseDetailLinkClicked, {location: 'document_history'})
                 }
-                style={{textDecoration: 'none'}}
-              >
-                <MenuItem padding={3}>
+                params={{id: getReleaseIdFromReleaseDocumentId(release._id)}}
+                renderMenuItem={() => (
                   <Flex alignItems={'center'} justifyContent="flex-start">
-                    <Text
-                      size={1}
-                      style={{textDecoration: 'none', color: 'var(--card-fg-color)'}}
-                      as="div"
-                      trim={true}
-                    >
+                    <Text size={1} as="div" trim={true}>
                       <ReleaseTitle title={releaseTitle} fallback={releaseFallback}>
                         {({displayTitle}) => (
                           <Translate
@@ -142,41 +133,49 @@ export function PublishedEventMenu({event}: {event: PublishDocumentVersionEvent}
                       </ReleaseTitle>
                     </Text>
                   </Flex>
-                </MenuItem>
-              </IntentLink>
-              <MenuItem onClick={handleOpenReleaseDocument}>
-                <Flex alignItems={'center'} justifyContent="flex-start">
-                  <Text size={1} style={{color: 'var(--card-fg-color)'}} as="div" trim={true}>
-                    <ReleaseTitle title={releaseTitle} fallback={releaseFallback}>
-                      {({displayTitle}) => (
-                        <Translate
-                          components={{VersionBadge}}
-                          componentProps={{tone: releaseBadgeTone}}
-                          i18nKey="events.inspect.release"
-                          values={{
-                            releaseTitle: displayTitle,
-                          }}
-                          t={t}
-                        />
-                      )}
-                    </ReleaseTitle>
-                  </Text>
-                </Flex>
-              </MenuItem>
+                )}
+                style={{textDecoration: 'none'}}
+              />
+              <MenuItem
+                onClick={handleOpenReleaseDocument}
+                renderMenuItem={() => (
+                  <Flex alignItems={'center'} justifyContent="flex-start">
+                    <Text size={1} as="div" trim={true}>
+                      <ReleaseTitle title={releaseTitle} fallback={releaseFallback}>
+                        {({displayTitle}) => (
+                          <Translate
+                            components={{VersionBadge}}
+                            componentProps={{tone: releaseBadgeTone}}
+                            i18nKey="events.inspect.release"
+                            values={{
+                              releaseTitle: displayTitle,
+                            }}
+                            t={t}
+                          />
+                        )}
+                      </ReleaseTitle>
+                    </Text>
+                  </Flex>
+                )}
+              />
             </>
           ) : (
-            <MenuItem onClick={handleOpenDraftDocument} disabled={!event.versionRevisionId}>
-              <Flex alignItems={'center'}>
-                <Text size={1} style={{color: 'var(--card-fg-color)'}} as="div" trim={true}>
-                  <Translate
-                    components={{VersionBadge}}
-                    componentProps={{tone: 'caution' as const}}
-                    i18nKey="events.open.draft"
-                    t={t}
-                  />
-                </Text>
-              </Flex>
-            </MenuItem>
+            <MenuItem
+              disabled={!event.versionRevisionId}
+              onClick={handleOpenDraftDocument}
+              renderMenuItem={() => (
+                <Flex alignItems={'center'}>
+                  <Text size={1} as="div" trim={true}>
+                    <Translate
+                      components={{VersionBadge}}
+                      componentProps={{tone: 'caution' as const}}
+                      i18nKey="events.open.draft"
+                      t={t}
+                    />
+                  </Text>
+                </Flex>
+              )}
+            />
           )}
         </Menu>
       }

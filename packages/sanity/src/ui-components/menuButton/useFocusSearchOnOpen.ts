@@ -52,7 +52,7 @@ export function useFocusSearchOnOpen(): (element: HTMLInputElement | null) => ((
       const menu = element.closest('[data-ui="Menu"]')
       const rows = [
         ...(menu?.querySelectorAll<HTMLElement>(
-          '[role="menuitem"]:not([disabled]):not([aria-disabled="true"])',
+          '[role^="menuitem"]:not([disabled]):not([aria-disabled="true"])',
         ) ?? []),
       ]
       // A section the menu hides (a footer hidden while filtering), not a wrapper of the menu

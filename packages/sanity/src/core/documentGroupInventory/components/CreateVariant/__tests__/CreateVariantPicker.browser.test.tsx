@@ -62,7 +62,7 @@ describe('CreateVariantPicker menu', () => {
       const input = menuElement.querySelector('input')
       const search = input?.closest('[data-ui="TextInput"]') ?? input
       if (!search) throw new Error('search field not found')
-      const rows = [...menuElement.querySelectorAll('[data-ui="MenuItem"]')]
+      const rows = [...menuElement.querySelectorAll('[data-ui-menu-item]')]
       const first = rows[0].getBoundingClientRect()
       const last = rows[rows.length - 1]
       const box = menuElement.getBoundingClientRect()
@@ -103,7 +103,7 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
   function geometry() {
     const field = menu().querySelector('[data-ui="TextInput"]')!.getBoundingClientRect()
     const box = list().getBoundingClientRect()
-    const rows = [...list().querySelectorAll('[data-ui="MenuItem"]')].map((row) =>
+    const rows = [...list().querySelectorAll('[data-ui-menu-item]')].map((row) =>
       row.getBoundingClientRect(),
     )
     const visible = rows.filter((row) => row.bottom > box.top + 0.5 && row.top < box.bottom - 0.5)
@@ -133,7 +133,7 @@ describe('CreateVariantPicker menu: reopening a scrolled list', () => {
 
   /** Leaves the list scrolled so a row is cut in half at its top. */
   function scrollToHalfRow() {
-    const row = list().querySelector('[data-ui="MenuItem"]')!.getBoundingClientRect()
+    const row = list().querySelector('[data-ui-menu-item]')!.getBoundingClientRect()
     list().scrollTop = row.height * 3 + row.height / 2
   }
 

@@ -34,7 +34,7 @@ describe('PopoverDialog', () => {
     await render(<Harness />)
     await expect.element(page.getByTestId('popover-dialog')).toBeVisible()
 
-    const wrapper = document.querySelector<HTMLElement>('[data-ui="Popover__wrapper"]')!
+    const wrapper = document.querySelector<HTMLElement>('[data-ui-popover-frame]')!
     expect(wrapper).not.toBeNull()
     await expect.poll(() => wrapper.getBoundingClientRect().height).toBeGreaterThan(0)
     expect(getComputedStyle(wrapper).position).toBe('relative')

@@ -51,7 +51,7 @@ const StyledPopover = styled(Popover)(({theme}) => {
       transform: translateY(-${space[1]}px);
     }
 
-    [data-ui='Popover__wrapper'] {
+    &&[data-ui-popover-frame] {
       border-radius: ${radius[3]}px;
       display: flex;
       flex-direction: column;

@@ -1,7 +1,7 @@
 import {type KeyboardEvent} from 'react'
 
 const MENU = '[role="menu"]'
-const ROW = '[role="menuitem"]'
+const ROW = '[role^="menuitem"]'
 
 /**
  * The rows of one menu list that arrow keys can land on: its own rows, not those of a submenu

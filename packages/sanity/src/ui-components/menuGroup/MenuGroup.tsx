@@ -40,6 +40,7 @@ export const MenuGroup = (
       <UIMenu.Trigger>
         <UIMenu.Button
           {...rest}
+          data-ui-menu-item=""
           className={[itemToneClassName(tone), className].filter(Boolean).join(' ') || undefined}
           start={icon ? <Icon icon={icon as IconProps['icon']} size={1} trim={true} /> : undefined}
           text={text}

@@ -46,7 +46,7 @@ export const releasesMenuVariantsLayout = css({
  * colour.
  */
 export const releasesMenuLockIcon = css({
-  '[data-ui="MenuItem"][data-selected] &': {
+  '[data-ui-menu-item]:is([data-selected], :hover, :focus-visible) &': {
     '& svg': {
       '--icon-color': 'var(--card-fg-color)',
       'color': 'var(--card-fg-color)',
