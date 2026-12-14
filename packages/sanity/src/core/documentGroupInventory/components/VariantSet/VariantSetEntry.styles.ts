@@ -106,13 +106,16 @@ export const entryStyles = stylex.create({
   // Hidden at rest, in a gutter that is always reserved, so nothing moves when it shows. It shows
   // on the row's hover and on keyboard focus inside the row, always on a device without hover,
   // and everywhere once anything is checked (select mode, in Body). Visibility keeps its box: a
-  // hidden checkbox is out of the accessibility tree and the tab order until it shows.
+  // hidden checkbox is out of the accessibility tree and the tab order until it shows. The focus
+  // is tracked by the entry (`data-focus-within`) rather than read with `:focus-within`: WebKit
+  // does not move focus to an element whose visibility comes from `:focus-within` while a toast
+  // region is in the page, so Tab would skip the checkbox it has just shown.
   selectionCheckbox: {
     display: 'flex',
     visibility: {
       'default': 'hidden',
       [stylex.when.ancestor(':hover', entryMarker)]: 'visible',
-      [stylex.when.ancestor(':focus-within', entryMarker)]: 'visible',
+      [stylex.when.ancestor(':is([data-focus-within])', entryMarker)]: 'visible',
       [stylex.when.ancestor(
         ':has(.selection-checkbox [role="checkbox"][aria-checked="true"], .selection-checkbox [role="checkbox"][aria-checked="mixed"])',
         bodyMarker,

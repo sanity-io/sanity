@@ -1,4 +1,4 @@
-import {type ComponentProps} from 'react'
+import {type ComponentProps, type FocusEvent, useState} from 'react'
 
 import {sx, type StyleXArg} from '../../../../kit'
 import {entryMarker} from './VariantSet.stylex'
@@ -16,6 +16,8 @@ export function VariantSetEntry({
   xstyle,
   className,
   style,
+  onBlur,
+  onFocus,
   ...props
 }: ComponentProps<'div'> & {
   as?: 'div' | 'header'
@@ -26,9 +28,20 @@ export function VariantSetEntry({
   /** StyleX styles from the caller, applied last. */
   xstyle?: StyleXArg
 }) {
+  const [focusWithin, setFocusWithin] = useState(false)
+
   return (
     <Element
       {...props}
+      data-focus-within={focusWithin ? '' : undefined}
+      onBlur={(event: FocusEvent<HTMLDivElement>) => {
+        onBlur?.(event)
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocusWithin(false)
+      }}
+      onFocus={(event: FocusEvent<HTMLDivElement>) => {
+        onFocus?.(event)
+        setFocusWithin(true)
+      }}
       data-current={current ? '' : undefined}
       data-pending={pending ? '' : undefined}
       {...sx(
