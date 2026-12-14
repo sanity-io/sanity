@@ -6,6 +6,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {
   Autocomplete,
+  Avatar,
   Checkbox,
   Dialog,
   Menu,
@@ -178,5 +179,14 @@ describe('kit', () => {
 
     await page.getByRole('button', {exact: true, name: 'Dialog'}).click()
     await expect.element(page.getByRole('dialog')).toBeVisible()
+  })
+})
+
+describe('Avatar', () => {
+  test('rounds the avatar itself, so the colour behind the initials is a circle', async () => {
+    void render(<Avatar initials="D" size={2} title="Doug" />)
+    const avatar = page.getByRole('img', {name: 'Doug'})
+    await expect.element(avatar).toBeVisible()
+    expect(getComputedStyle(avatar.element()).borderTopLeftRadius).toBe('50%')
   })
 })

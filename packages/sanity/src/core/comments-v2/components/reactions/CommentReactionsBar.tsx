@@ -177,7 +177,7 @@ export const CommentReactionsBar = memo(function CommentReactionsBar(
           )
         })}
 
-        <TransparentCard tone="default">
+        <TransparentCard display="flex" tone="default">
           <CommentReactionsMenuButton
             mode={mode}
             onSelect={(o) => handleSelect(o.shortName)}
