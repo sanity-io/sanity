@@ -123,6 +123,18 @@
       "skillPath": "skills/modern-web-guidance/SKILL.md",
       "computedHash": "8ea2818acb8fc266fd58123427700e9fe424e03f9913089ee4f3d1b041d72841"
     },
+    "panda-css": {
+      "source": "chakra-ui/panda",
+      "sourceType": "github",
+      "skillPath": "skills/panda-css/SKILL.md",
+      "computedHash": "051f93085c5593fe82da0c20cbb41b35e667d16008beb56698cf145eee49970e"
+    },
+    "panda-css-theming": {
+      "source": "chakra-ui/panda",
+      "sourceType": "github",
+      "skillPath": "skills/panda-css-theming/SKILL.md",
+      "computedHash": "793675c6f46633bbe9d7affeba4966855ea1d0ee64978706895da01335c1f9f1"
+    },
     "performance-optimization": {
       "source": "addyosmani/agent-skills",
       "sourceType": "github",
