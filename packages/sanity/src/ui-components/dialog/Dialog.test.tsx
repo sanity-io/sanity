@@ -1,8 +1,21 @@
+import * as stylex from '@stylexjs/stylex'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {Dialog} from './Dialog'
+
+const testStyles = stylex.create({
+  hidden: {
+    'opacity': 0,
+    'pointerEvents': 'none',
+    '::backdrop': {
+      backgroundColor: 'transparent',
+      display: 'none',
+      pointerEvents: 'none',
+    },
+  },
+})
 
 describe('Dialog', () => {
   // jsdom has no modal dialogs
@@ -67,5 +80,29 @@ describe('Dialog', () => {
 
     expect(screen.queryByTestId('confirm-button')).toBeNull()
     expect(document.querySelector('[data-ui="DialogContent"]')).toHaveTextContent('Body')
+  })
+
+  it('forwards style and xstyle to the underlying dialog element', () => {
+    render(
+      <>
+        <Dialog data-testid="visible-dialog" id="visible">
+          Visible
+        </Dialog>
+        <Dialog
+          data-testid="hidden-dialog"
+          id="hidden"
+          style={{zIndex: 42}}
+          xstyle={testStyles.hidden}
+        >
+          Hidden
+        </Dialog>
+      </>,
+    )
+
+    const visibleDialog = screen.getByTestId('visible-dialog')
+    const hiddenDialog = screen.getByTestId('hidden-dialog')
+
+    expect(hiddenDialog.style.zIndex).toBe('42')
+    expect(hiddenDialog.className).not.toBe(visibleDialog.className)
   })
 })

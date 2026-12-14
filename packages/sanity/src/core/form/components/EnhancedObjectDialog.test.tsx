@@ -36,17 +36,30 @@ vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: () => telemetryLogger,
 }))
 
+let lastDialogProps: {xstyle?: unknown} | undefined
+
 // Render the dialog chrome as plain pass-throughs so the test stays focused on the
 // global keydown handler (no theme/portal/presence setup required). Partial mocks
 // preserve the other real exports (e.g. Button used by DialogBreadcrumbs).
 vi.mock('../../../ui-components/dialog/Dialog', async (importActual) => ({
   ...((await importActual()) as Record<string, unknown>),
-  Dialog: ({children, onClose}: {children: React.ReactNode; onClose?: () => void}) => (
-    <div data-testid="dialog">
-      <button type="button" aria-label="Close" data-testid="dialog-close" onClick={onClose} />
-      {children}
-    </div>
-  ),
+  Dialog: ({
+    children,
+    onClose,
+    xstyle,
+  }: {
+    children: React.ReactNode
+    onClose?: () => void
+    xstyle?: unknown
+  }) => {
+    lastDialogProps = {xstyle}
+    return (
+      <div data-testid="dialog">
+        <button type="button" aria-label="Close" data-testid="dialog-close" onClick={onClose} />
+        {children}
+      </div>
+    )
+  },
 }))
 vi.mock('../../components/popoverDialog/PopoverDialog', async (importActual) => ({
   ...((await importActual()) as Record<string, unknown>),
@@ -254,5 +267,32 @@ describe('EnhancedObjectDialog: header close button', () => {
 
     expect(close).toHaveBeenCalledTimes(1)
     expect(close).toHaveBeenCalledWith()
+  })
+})
+
+describe('EnhancedObjectDialog: non-top visibility', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+    lastDialogProps = undefined
+  })
+
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
+  it('passes hidden xstyle when not the top dialog and omits it when on top', () => {
+    mockState = {isTop: false, stack: [{id: 'dialog-1', path: ['sections', {_key: 'a'}]}]}
+    const {rerender} = renderDialog()
+
+    expect(lastDialogProps?.xstyle).toBeDefined()
+
+    mockState = {isTop: true, stack: [{id: 'dialog-1', path: ['sections', {_key: 'a'}]}]}
+    rerender(
+      <EnhancedObjectDialog type="dialog" header="Header" width={1}>
+        <div />
+      </EnhancedObjectDialog>,
+    )
+
+    expect(lastDialogProps?.xstyle).toBeUndefined()
   })
 })

@@ -35,9 +35,14 @@ import {DialogBreadcrumbs} from './breadcrumbs/DialogBreadcrumbs'
 const styles = stylex.create({
   // Keeps non-top dialogs in the DOM, with their state, but hides the dialog card and backdrop
   hiddenDialog: {
-    backgroundColor: 'transparent',
-    opacity: 0,
-    pointerEvents: 'none',
+    'backgroundColor': 'transparent',
+    'opacity': 0,
+    'pointerEvents': 'none',
+    '::backdrop': {
+      backgroundColor: 'transparent',
+      display: 'none',
+      pointerEvents: 'none',
+    },
   },
   container: {
     minHeight: 'min(calc(100vh - 200px), 500px)',
@@ -231,7 +236,7 @@ export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JS
           containerElement={containerElement}
         >
           <Dialog
-            {...stylex.props(!isTop && styles.hiddenDialog)}
+            xstyle={isTop ? undefined : styles.hiddenDialog}
             __unstable_autoFocus={isTop ? props.autofocus : false}
             contentRef={handleContentRef}
             data-testid="nested-object-dialog"

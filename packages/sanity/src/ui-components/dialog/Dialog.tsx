@@ -123,12 +123,15 @@ export function Dialog({
   width,
   __unstable_hideCloseButton,
   className,
+  style,
+  xstyle,
   'data-testid': testId,
   onDragEnter,
   onDrop,
 }: DialogProps &
-  Pick<HTMLProps<HTMLDivElement>, 'className' | 'onDragEnter' | 'onDrop'> & {
+  Pick<HTMLProps<HTMLDivElement>, 'className' | 'onDragEnter' | 'onDrop' | 'style'> & {
     'data-testid'?: string
+    'xstyle'?: stylex.StyleXStyles
   } & RefAttributes<HTMLDivElement>) {
   const {t} = useTranslation()
   const isTopLayer = useIsTopLayer()
@@ -161,7 +164,9 @@ export function Dialog({
       // stack own Escape, while the backdrop click stays with `onClickOutside`.
       purpose="form"
       ref={ref as Ref<HTMLDialogElement> | undefined}
+      style={style}
       width={toDialogWidth(width)}
+      xstyle={xstyle}
     >
       {header ? (
         <div {...stylex.props(styles.header)}>
