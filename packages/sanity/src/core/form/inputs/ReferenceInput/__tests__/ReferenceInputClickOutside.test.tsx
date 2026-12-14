@@ -299,6 +299,9 @@ describe('ReferenceInput click outside handling', () => {
     const {onChange, onPathFocus} = await renderReferenceInput({
       value: POPULATED_VALUE,
     })
+    // The kit autocomplete reports the focus it takes on mount (`autoFocus`); only the outside
+    // mousedown is under test
+    onPathFocus.mockClear()
 
     // oxlint-disable-next-line testing-library/prefer-user-event -- click-outside is handled on mousedown
     fireEvent.mouseDown(screen.getByTestId('outside-button'))

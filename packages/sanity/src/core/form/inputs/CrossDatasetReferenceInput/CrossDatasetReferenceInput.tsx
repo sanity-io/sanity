@@ -1,8 +1,6 @@
 import {ResetIcon as ClearIcon} from '@sanity/icons/Reset'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {type CrossDatasetReferenceSchemaType, type CrossDatasetReferenceValue} from '@sanity/types'
-import {Card, Inline, useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -14,15 +12,15 @@ import {
   useState,
 } from 'react'
 import {type Observable} from 'rxjs'
-import {Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {Card, Flex, Inline, useClickOutsideEvent, useToast, VStack} from '../../../../ui-kit'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {DashboardLink} from '../../../components/DashboardLink'
-import {PreviewCard, ReferenceInputPreviewCard} from '../../../components/previewCard/PreviewCard'
+import {PreviewCard} from '../../../components/previewCard/PreviewCard'
 import {type FIXME} from '../../../FIXME'
 import {useFeatureEnabled, FEATURES} from '../../../hooks/useFeatureEnabled'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -34,6 +32,7 @@ import {type ObjectInputProps} from '../../types/inputProps'
 import {useArrayItemRootElementRef} from '../arrays/common/useArrayItemRootElementRef'
 import {ReferenceMetadataLoadErrorAlertStrip} from '../ReferenceInput/ReferenceMetadataLoadFailure'
 import {ReferenceStrengthMismatchAlertStrip} from '../ReferenceInput/ReferenceStrengthMismatchAlertStrip'
+import {optionPreviewCard} from './CrossDatasetReferenceInput.css'
 import {DisabledFeatureWarning} from './DisabledFeatureWarning'
 import {OptionPreview} from './OptionPreview'
 import {PreviewReferenceValue} from './PreviewReferenceValue'
@@ -230,13 +229,19 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
   const renderOption = useCallback(
     (option: FIXME) => {
       return (
-        <ReferenceInputPreviewCard forwardedAs="button" type="button" radius={2} tone="inherit">
+        <PreviewCard
+          as="button"
+          className={optionPreviewCard}
+          type="button"
+          radius={2}
+          tone="inherit"
+        >
           <OptionPreview
             referenceType={schemaType}
             document={option.hit.published}
             getReferenceInfo={getReferenceInfoMemo}
           />
-        </ReferenceInputPreviewCard>
+        </PreviewCard>
       )
     },
     [schemaType, getReferenceInfoMemo],

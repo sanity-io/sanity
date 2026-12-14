@@ -1,5 +1,4 @@
 import {type DragStartEvent} from '@dnd-kit/core'
-import {Card, type CardTone, useTheme} from '@sanity/ui'
 import {
   defaultRangeExtractor,
   elementScroll,
@@ -8,8 +7,15 @@ import {
   type VirtualizerOptions,
 } from '@tanstack/react-virtual'
 import {useCallback, useLayoutEffect, useRef, useState} from 'react'
-import {type GapProps, type PaddingProps} from 'ui5'
 
+import {
+  Card,
+  type CardProps,
+  type CardTone,
+  type GapProps,
+  type PaddingProps,
+  useKitTheme,
+} from '../../../../../../ui-kit'
 import {ArrayOfObjectsItem} from '../../../../members/array/items/ArrayOfObjectsItem'
 import {type ArrayOfObjectsInputProps} from '../../../../types/inputProps'
 import {type ObjectItem} from '../../../../types/itemProps'
@@ -37,7 +43,7 @@ interface VirtualizedArrayListProps<Item extends ObjectItem> {
   renderPreview: ArrayOfObjectsInputProps<Item>['renderPreview']
   listGridGap: number
   paddingY: number
-  radius: number
+  radius: CardProps['radius']
   tone?: CardTone
 }
 
@@ -72,8 +78,7 @@ export function VirtualizedArrayList<Item extends ObjectItem>(
     tone,
   } = props
 
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {space} = useTheme().sanity
+  const {space} = useKitTheme()
   const {scrollElement, containerElement} = useVirtualizerScrollInstance()
   const parentRef = useRef<HTMLDivElement>(null)
 

@@ -1,9 +1,9 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
-import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
+import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitProvider} from '../../../../../ui-kit'
 import {DragHandle} from './DragHandle'
 import {Item, List} from './list'
 
@@ -48,8 +48,7 @@ function SortableRows(props: {
   const [handleGeneration, setHandleGeneration] = useState(0)
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <KitProvider>
       <button type="button" onClick={() => setHandleGeneration((current) => current + 1)}>
         remount handles
       </button>
@@ -62,7 +61,7 @@ function SortableRows(props: {
           </Item>
         ))}
       </List>
-    </ThemeProvider>
+    </KitProvider>
   )
 }
 
@@ -81,6 +80,12 @@ async function dragDownOneRow(handle: HTMLElement) {
 }
 
 describe('sortable list drag and drop', () => {
+  // The drag handle's tooltip loads lazily, and the handle remounts when it has loaded. Without this,
+  // that remount lands while the keyboard drag starts and the activator ref keeps updating state
+  beforeAll(async () => {
+    await import('../../../../../ui-components/tooltip/Tooltip.lazy')
+  })
+
   let rectSpy: ReturnType<typeof mockRowRects>
 
   beforeEach(() => {

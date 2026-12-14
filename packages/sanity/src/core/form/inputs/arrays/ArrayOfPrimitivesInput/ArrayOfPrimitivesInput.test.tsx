@@ -1,10 +1,10 @@
 import {type ArraySchemaType, type Path} from '@sanity/types'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {KitProvider} from '../../../../../ui-kit'
 import {type ArrayOfPrimitivesInputProps} from '../../../types/inputProps'
 import {useArrayValidation} from '../common/ArrayValidationContext'
 import {ArrayOfPrimitivesInput} from './ArrayOfPrimitivesInput'
@@ -82,10 +82,7 @@ function renderArrayOfPrimitivesInput(options: {
   } as unknown as ArrayOfPrimitivesInputProps
 
   return render(<ArrayOfPrimitivesInput {...props} />, {
-    wrapper: ({children}: {children: ReactNode}) => (
-      // oxlint-disable-next-line no-deprecated -- matches the surrounding array input tests
-      <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
-    ),
+    wrapper: ({children}: {children: ReactNode}) => <KitProvider>{children}</KitProvider>,
   })
 }
 

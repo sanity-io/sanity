@@ -1,8 +1,7 @@
 import {type DragStartEvent} from '@dnd-kit/core'
-import {Card, type CardTone} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {Text, VStack} from 'ui5'
 
+import {Card, type CardTone, Text, VStack} from '../../../../../../ui-kit'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {shallowEquals} from '../../../../../util/shallowEquals'
 import {useItemComponent} from '../../../../form-components-hooks/useItemComponent'

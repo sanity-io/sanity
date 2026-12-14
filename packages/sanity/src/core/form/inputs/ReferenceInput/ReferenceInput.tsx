@@ -1,5 +1,3 @@
-import {useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {uuid} from '@sanity/uuid'
 import {
   type FocusEvent,
@@ -10,10 +8,10 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
-import {ReferenceInputPreviewCard} from '../../../components/previewCard/PreviewCard'
+import {Flex, Text, useClickOutsideEvent, useToast, VStack} from '../../../../ui-kit'
+import {PreviewCard} from '../../../components/previewCard/PreviewCard'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {usePerspective} from '../../../perspective/usePerspective'
@@ -28,6 +26,7 @@ import {AutocompleteContainer} from './AutocompleteContainer'
 import {CreateButton} from './CreateButton'
 import {OptionPreview} from './OptionPreview'
 import {ReferenceAutocomplete} from './ReferenceAutocomplete'
+import {optionPreviewCard} from './ReferenceInput.css'
 import {ReferenceInputPreview} from './ReferenceInputPreview'
 import {
   type CreateReferenceOption,
@@ -230,14 +229,20 @@ export function ReferenceInput(props: ReferenceInputProps) {
   const renderOption = useCallback(
     (option: AutocompleteOption) => {
       return (
-        <ReferenceInputPreviewCard forwardedAs="button" type="button" radius={2} tone="inherit">
+        <PreviewCard
+          as="button"
+          className={optionPreviewCard}
+          type="button"
+          radius={2}
+          tone="inherit"
+        >
           <OptionPreview
             id={option.hit.id}
             type={option.hit.type}
             renderPreview={renderPreview}
             referenceType={schemaType}
           />
-        </ReferenceInputPreviewCard>
+        </PreviewCard>
       )
     },
     [schemaType, renderPreview],
