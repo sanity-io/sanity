@@ -90,6 +90,8 @@ describe('HelpPopover', () => {
     const dialog = await open()
     await act(async () => {
       fireEvent.keyDown(dialog, {key: 'Escape'})
+      // The popover closes and hands the focus back in the task after the key
+      await new Promise((resolve) => setTimeout(resolve, 50))
     })
     expect(isOpen()).toBe(false)
     expect(document.activeElement).toBe(button())
