@@ -1,14 +1,8 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {type BadgeTone, usePortal} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  MenuItem,
-} from '@sanity/ui/menu'
 import {useCallback} from 'react'
 import {type PublishDocumentVersionEvent, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex} from 'ui5'
 
 import {ContextMenuButton} from '../../../../../core/components/contextMenuButton/ContextMenuButton'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
@@ -22,6 +16,7 @@ import {getReleaseDocumentIdFromReleaseId} from '../../../../../core/releases/ut
 import {getReleaseIdFromReleaseDocumentId} from '../../../../../core/releases/util/getReleaseIdFromReleaseDocumentId'
 import {getReleaseTone} from '../../../../../core/releases/util/getReleaseTone'
 import {getVersionFromId} from '../../../../../core/util/draftUtils'
+import {type BadgeTone, Flex, MenuItem, Text, usePortal} from '../../../../../kit'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'

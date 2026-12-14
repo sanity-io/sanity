@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Code, Text, VStack} from 'ui5'
 
 import {isDev} from '../../../../core/environment'
+import {Card, Code, Text, VStack} from '../../../../kit'
 import {structureLocaleNamespace} from '../../../i18n'
 import {ErrorPane} from '../../error'
 

@@ -1,8 +1,7 @@
 import {CommentIcon} from '@sanity/icons/Comment'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {DocumentInspectorHeader} from '../DocumentInspectorHeader'
 

@@ -1,22 +1,24 @@
 import {RestoreIcon} from '@sanity/icons/Restore'
+import * as stylex from '@stylexjs/stylex'
 import {format} from 'date-fns/format'
-import {use} from 'react'
+import {type ReactNode, use} from 'react'
 import {EventsContext} from 'sanity/_singletons'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {Box, Flex, Icon, Text} from '../../../../kit'
 import {useDocumentPane} from '../useDocumentPane'
 
-const StatusText = styled(Text)`
-  color: var(--card-muted-fg-color);
+const styles = stylex.create({
+  date: {
+    color: 'var(--card-fg-color)',
+    fontStyle: 'normal',
+    fontWeight: 500,
+  },
+})
 
-  em {
-    color: var(--card-fg-color);
-    font-weight: 500;
-    font-style: normal;
-  }
-`
+function RevisionDate(props: {children?: ReactNode}) {
+  return <em {...stylex.props(styles.date)}>{props.children}</em>
+}
 
 export function RevisionStatusLine(): React.JSX.Element {
   const {displayed, revisionNotFound} = useDocumentPane()
@@ -38,6 +40,7 @@ export function RevisionStatusLine(): React.JSX.Element {
         values={{
           date: format(new Date(date), `MMM d, yyyy '@' pp`),
         }}
+        components={{em: RevisionDate}}
       />
     ) : null,
     tone: 'caution',
@@ -50,13 +53,13 @@ export function RevisionStatusLine(): React.JSX.Element {
           <Icon muted size={1} icon={RestoreIcon} style={{margin: '-0.375rem'}} />
         </Box>
         <Box flexBasis="0%" flexGrow={1}>
-          <StatusText size={1} truncate={1} forwardedAs="div" trim={true}>
+          <Text as="div" muted size={1} truncate={1} trim={true}>
             {revisionNotFound ? (
               <Translate t={t} i18nKey="document-status.revision-not-found" />
             ) : (
               message.text
             )}
-          </StatusText>
+          </Text>
         </Box>
       </Flex>
     </>
