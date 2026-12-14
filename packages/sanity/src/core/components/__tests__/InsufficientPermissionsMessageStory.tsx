@@ -1,6 +1,5 @@
 import {type CurrentUser} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {InsufficientPermissionsMessage} from '../InsufficientPermissionsMessage'
@@ -30,7 +29,7 @@ const MULTI_ROLE: CurrentUser = {
 export function InsufficientPermissionsMessageStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box tone="default" padding={4} maxWidth="420px">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -57,7 +56,7 @@ export function InsufficientPermissionsMessageStory() {
             <InsufficientPermissionsMessage context="create-new-reference" currentUser={EDITOR} />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

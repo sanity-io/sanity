@@ -1,9 +1,8 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {type CurrentUser} from '@sanity/types'
-import {Inline} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {Fragment, useMemo} from 'react'
-import {Text, Box, Icon} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
 import {useListFormat} from '../hooks/useListFormat'
 import {useTranslation} from '../i18n/hooks/useTranslation'
@@ -66,13 +65,13 @@ export function InsufficientPermissionsMessage({
 
   return (
     <Box>
-      <Inline gap={2}>
+      <Flex alignItems="center" flexWrap="wrap" gap={2}>
         <Icon size={0} icon={AccessDeniedIcon} style={{margin: '-0.3125rem'}} />
         <Text size={1} weight="medium" as="div" trim={true}>
           {t('insufficient-permissions-message.title')}
         </Text>
-      </Inline>
-      <Inline marginTop={4}>
+      </Flex>
+      <Box marginTop={4}>
         <Text size={1} as="div" trim={true}>
           <Translate
             i18nKey="insufficient-permissions-message.not-authorized-explanation"
@@ -80,8 +79,8 @@ export function InsufficientPermissionsMessage({
             context={context}
           />
         </Text>
-      </Inline>
-      <Inline marginTop={4} marginBottom={1}>
+      </Box>
+      <Box marginBottom={1} marginTop={4}>
         <Text size={1} as="div" trim={true}>
           <Translate
             i18nKey="insufficient-permissions-message.roles"
@@ -90,7 +89,7 @@ export function InsufficientPermissionsMessage({
             componentProps={{parts: roleParts}}
           />
         </Text>
-      </Inline>
+      </Box>
     </Box>
   )
 }

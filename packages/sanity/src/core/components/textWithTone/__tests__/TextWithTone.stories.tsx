@@ -2,10 +2,10 @@ import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Icon, Text} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
+import {type ButtonTone} from '../../../../ui-components/tones/tones'
 import {TextWithTone} from '../TextWithTone'
 
 // The five tones the component styles; any other ButtonTone falls through to
@@ -43,11 +43,11 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5} padding={4}>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
-        <Stack gap={3}>
+    <Flex flexDirection="column" gap={5} padding={4}>
+      <Box tone="default" padding={3} radius={2} shadow={1} maxWidth="360px">
+        <VStack gap={3}>
           {TONES.map((tone) => (
-            <Flex align="center" gap={3} justify="space-between" key={tone}>
+            <Flex alignItems="center" gap={3} justifyContent="space-between" key={tone}>
               <TextWithTone size={1} tone={tone}>
                 The quick brown fox
               </TextWithTone>
@@ -56,25 +56,25 @@ export const AllVariants: Story = {
               </Text>
             </Flex>
           ))}
-        </Stack>
-      </Card>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
-        <Flex gap={4} justify="space-between">
+        </VStack>
+      </Box>
+      <Box tone="default" padding={3} radius={2} shadow={1} maxWidth="360px">
+        <Flex gap={4} justifyContent="space-between">
           {(['positive', 'caution', 'critical'] as const).map((tone) => (
-            <Stack gap={2} key={tone} style={{textAlign: 'center'}}>
+            <VStack gap={2} key={tone} style={{textAlign: 'center'}}>
               <TextWithTone size={1} tone={tone}>
                 Normal
               </TextWithTone>
               <TextWithTone dimmed size={1} tone={tone}>
                 Dimmed
               </TextWithTone>
-            </Stack>
+            </VStack>
           ))}
         </Flex>
-      </Card>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
-        <Stack gap={3}>
-          <Flex align="center" gap={3} justify="space-between">
+      </Box>
+      <Box tone="default" padding={3} radius={2} shadow={1} maxWidth="360px">
+        <VStack gap={3}>
+          <Flex alignItems="center" gap={3} justifyContent="space-between">
             <TextWithTone size={1} tone="critical">
               Toned critical
             </TextWithTone>
@@ -82,7 +82,7 @@ export const AllVariants: Story = {
               tone applies
             </Text>
           </Flex>
-          <Flex align="center" gap={3} justify="space-between">
+          <Flex alignItems="center" gap={3} justifyContent="space-between">
             <TextWithTone muted size={1} tone="critical">
               Muted critical
             </TextWithTone>
@@ -90,12 +90,12 @@ export const AllVariants: Story = {
               tone suppressed by muted
             </Text>
           </Flex>
-        </Stack>
-      </Card>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 360}}>
-        <Stack gap={3}>
+        </VStack>
+      </Box>
+      <Box tone="default" padding={3} radius={2} shadow={1} maxWidth="360px">
+        <VStack gap={3}>
           {STATUS_ROWS.map(({tone, icon: IconComponent, text}) => (
-            <Flex align="center" gap={2} key={tone}>
+            <Flex alignItems="center" gap={2} key={tone}>
               <TextWithTone size={1} tone={tone}>
                 <Icon icon={IconComponent} size={1} style={{margin: '-0.375rem'}} />
               </TextWithTone>
@@ -104,8 +104,8 @@ export const AllVariants: Story = {
               </TextWithTone>
             </Flex>
           ))}
-        </Stack>
-      </Card>
-    </Stack>
+        </VStack>
+      </Box>
+    </Flex>
   ),
 }

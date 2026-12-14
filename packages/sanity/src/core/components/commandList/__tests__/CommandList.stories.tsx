@@ -1,12 +1,13 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Badge, Box, Card, Flex, Stack, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode, useMemo, useState} from 'react'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Icon, Text} from 'ui5'
+import {Badge, Box, Flex, Icon, Text, VStack} from 'ui5'
 
+import {SelectableCard} from '../../../../ui-components/selectableCard/SelectableCard'
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
 import {CommandList} from '../CommandList'
 import {type CommandListItemContext} from '../types'
 
@@ -39,34 +40,34 @@ const ITEM_HEIGHT = 45
 /** A fixed-height, bordered viewport that the list fills. */
 function ListFrame(props: {children: ReactNode; height?: number}) {
   return (
-    <Card border overflow="hidden" radius={2} style={{height: props.height ?? 320}}>
+    <Box tone="default" border height={`${props.height ?? 320}px`} overflow="hidden" radius={2}>
       {props.children}
-    </Card>
+    </Box>
   )
 }
 
 /**
- * One row renderer for every story: a `Card as="button"`, the `a,button`
+ * One row renderer for every story: a `SelectableCard`, the `a,button`
  * interactive element `CommandList` routes Enter-to-activate through and
  * toggles the active-item data attribute on. `activeItemDataAttr="data-hovered"`
- * makes the Card paint its own hovered background as the active index moves.
+ * makes the card paint its own hovered background as the active index moves.
  */
 function renderRow(item: Row, context: CommandListItemContext, showSelection = false) {
   return (
-    <Card as="button" padding={3} radius={2}>
-      <Flex align="center" gap={3}>
+    <SelectableCard padding={3} radius={2}>
+      <Flex alignItems="center" gap={3}>
         <Icon muted size={2} icon={DocumentIcon} style={{margin: '-0.4375rem'}} />
-        <Box flex={1}>
+        <Box flexBasis="0%" flexGrow={1}>
           <Text size={1} truncate={1} as="div" trim={true}>
             {item.title}
           </Text>
         </Box>
-        <Badge fontSize={0}>{item.type}</Badge>
+        <Badge density="compact" text={item.type} />
         {showSelection && context.selected && (
           <Icon size={1} icon={CheckmarkIcon} style={{margin: '-0.375rem'}} />
         )}
       </Flex>
-    </Card>
+    </SelectableCard>
   )
 }
 
@@ -88,7 +89,7 @@ function ComboboxStory() {
   )
 
   return (
-    <Stack gap={3} style={{maxWidth: 480}}>
+    <VStack gap={3} style={{maxWidth: 480}}>
       <TextInput
         aria-label="Filter documents"
         icon={SearchIcon}
@@ -110,14 +111,14 @@ function ComboboxStory() {
             renderItem={renderPlainRow}
           />
         ) : (
-          <Flex align="center" height="fill" justify="center" padding={4}>
+          <Flex alignItems="center" height="100%" justifyContent="center" padding={4}>
             <Text muted size={1} as="div" trim={true}>
               No results for “{query}”
             </Text>
           </Flex>
         )}
       </ListFrame>
-    </Stack>
+    </VStack>
   )
 }
 

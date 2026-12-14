@@ -1,13 +1,14 @@
-import {rem} from '@sanity/ui'
 import {
   measureElement,
   type ScrollToOptions,
   useVirtualizer,
   type Virtualizer,
 } from '@tanstack/react-virtual'
+import {clsx} from 'clsx'
 import throttle from 'lodash-es/throttle.js'
 import {
   cloneElement,
+  type CSSProperties,
   Fragment,
   isValidElement,
   memo,
@@ -20,11 +21,17 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {css, styled} from 'styled-components'
 import {Box, VStack} from 'ui5'
 
 import {type FIXME} from '../../FIXME'
-import {focusRingStyle} from '../../form/components/formField/styles'
+import {
+  focusOverlay,
+  focusRingOffsetVar,
+  pointerOverlay,
+  totalSizeVar,
+  virtualListBox,
+  virtualListChild,
+} from './CommandList.css'
 import {
   type CommandListElementType,
   type CommandListGetItemDisabledCallback,
@@ -46,71 +53,6 @@ const LIST_ITEM_INTERACTIVE_SELECTOR = 'a,button'
  * @internal
  */
 export const COMMAND_LIST_ACTIVATE_ITEM_EVENT = 'sanity:command-list-activate-item'
-
-/**
- * Conditionally render a focus ring overlay over the command list, with adjustable offset
- */
-const FocusOverlayDiv = styled.div<{$offset: number}>(({theme, $offset}) => {
-  return css`
-    bottom: ${-$offset}px;
-    border-radius: ${rem(theme.sanity.radius[1]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    left: ${-$offset}px;
-    pointer-events: none;
-    position: absolute;
-    right: ${-$offset}px;
-    top: ${-$offset}px;
-    z-index: 2;
-
-    ${VirtualListBox}:focus-visible & {
-      box-shadow: ${focusRingStyle({
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        base: theme.sanity.color.base,
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        focusRing: theme.sanity.focusRing,
-      })};
-    }
-  `
-})
-
-/*
- * Conditionally appears over command list items to cancel existing :hover states for all child elements.
- * It should only appear if hover capabilities are available (not on touch devices)
- */
-const PointerOverlayDiv = styled.div`
-  bottom: 0;
-  display: none;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  z-index: 1;
-
-  @media (hover: hover) {
-    &[data-enabled='true'] {
-      display: block;
-    }
-  }
-`
-
-const VirtualListBox = styled(Box)`
-  height: 100%;
-  outline: none;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  width: 100%;
-`
-
-type VirtualListChildBoxProps = {
-  $height: number
-}
-const VirtualListChildBox = styled(Box) //
-  .attrs<VirtualListChildBoxProps>(({$height}) => ({
-    style: {height: `${$height}px`},
-  }))<VirtualListChildBoxProps>`
-  position: relative;
-  width: 100%;
-`
 
 function CommandListComponent({
   ref,
@@ -598,8 +540,8 @@ function CommandListComponent({
   const rootTabIndex = canReceiveFocus ? 0 : -1
 
   return (
-    <VirtualListBox
-      className={className}
+    <Box
+      className={clsx(virtualListBox, className)}
       id={getCommandListChildrenId()}
       onMouseEnter={handleVirtualListMouseEnter}
       onMouseLeave={handleVirtualListMouseLeave}
@@ -608,18 +550,30 @@ function CommandListComponent({
       data-testid={testId}
       {...paddingProps}
     >
-      {canReceiveFocus && <FocusOverlayDiv $offset={focusRingOffset} />}
-      <PointerOverlayDiv aria-hidden="true" data-enabled="false" ref={setPointerOverlayElement} />
+      {canReceiveFocus && (
+        <div
+          className={focusOverlay}
+          data-ui="CommandListFocusOverlay"
+          style={{[focusRingOffsetVar]: `${focusRingOffset}px`} as CSSProperties}
+        />
+      )}
+      <div
+        aria-hidden="true"
+        className={pointerOverlay}
+        data-enabled="false"
+        ref={setPointerOverlayElement}
+      />
       {virtualizer && (
-        <VirtualListChildBox
-          forwardedAs="ul"
-          $height={virtualizer.getTotalSize()}
+        <Box
+          as="ul"
           aria-label={ariaLabel}
           aria-multiselectable={ariaMultiselectable}
           flexBasis="0%"
           flexGrow={1}
+          className={virtualListChild}
           ref={setChildContainerElement}
           role="listbox"
+          style={{[totalSizeVar]: `${virtualizer.getTotalSize()}px`} as CSSProperties}
         >
           {virtualizer.getVirtualItems().map((virtualRow) => {
             const virtualIndex = virtualRow.index // visible index in the DOM
@@ -660,9 +614,9 @@ function CommandListComponent({
               </CommandListItem>
             )
           })}
-        </VirtualListChildBox>
+        </Box>
       )}
-    </VirtualListBox>
+    </Box>
   )
 }
 

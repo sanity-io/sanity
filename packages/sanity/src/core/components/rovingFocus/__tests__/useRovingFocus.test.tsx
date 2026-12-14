@@ -1,11 +1,10 @@
-import {Card} from '@sanity/ui'
 import {fireEvent, render} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {useState} from 'react'
+import {Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 
 import {Button} from '../../../../ui-components/button/Button'
-import {V4ThemeBridge} from '../../../studio/transitional/V4ThemeBridge'
 import {type RovingFocusProps} from '../types'
 import {useRovingFocus} from '../useRovingFocus'
 
@@ -25,14 +24,12 @@ function RenderTestComponent(props: TestProps) {
   })
 
   return (
-    <V4ThemeBridge scheme="light">
-      <Card ref={setRootElement} id="rootElement">
-        <Button text="Test" disabled={withDisabledButtons} />
-        <Button text="Test" />
-        <Button text="Test" disabled={withDisabledButtons} />
-        <Button text="Test" />
-      </Card>
-    </V4ThemeBridge>
+    <Box ref={setRootElement} id="rootElement" tone="default">
+      <Button text="Test" disabled={withDisabledButtons} />
+      <Button text="Test" />
+      <Button text="Test" disabled={withDisabledButtons} />
+      <Button text="Test" />
+    </Box>
   )
 }
 

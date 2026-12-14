@@ -1,6 +1,6 @@
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Inline} from '@sanity/ui'
 import {type ComponentProps, type ComponentType, useCallback, useState} from 'react'
+import {Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {ErrorDetailsDialog} from './ErrorDetailsDialog'
@@ -31,7 +31,7 @@ export const ErrorActions: ComponentType<ErrorActionsProps> = ({
   const closeDetails = useCallback(() => setDetailsOpen(false), [])
 
   return (
-    <Inline gap={3}>
+    <Flex alignItems="center" flexWrap="wrap" gap={3}>
       {onRetry && (
         <Button
           disabled={isRetrying}
@@ -51,6 +51,6 @@ export const ErrorActions: ComponentType<ErrorActionsProps> = ({
         size={size}
       />
       {detailsOpen && <ErrorDetailsDialog error={error} eventId={eventId} onClose={closeDetails} />}
-    </Inline>
+    </Flex>
   )
 }

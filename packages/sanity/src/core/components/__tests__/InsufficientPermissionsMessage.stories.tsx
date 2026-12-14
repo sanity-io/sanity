@@ -1,7 +1,6 @@
 import {type CurrentUser} from '@sanity/types'
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {
@@ -59,16 +58,16 @@ export const States: Story = {}
 export const AllContexts: Story = {
   render: () => (
     <TestWrapper schemaTypes={[]}>
-      <Flex gap={4} wrap="wrap">
+      <Flex gap={4} flexWrap="wrap">
         {CONTEXTS.map((context) => (
-          <Card key={context} padding={4} radius={2} shadow={1} style={{width: 300}}>
-            <Stack gap={3}>
+          <Box tone="default" key={context} padding={4} radius={2} shadow={1} width="300px">
+            <VStack gap={3}>
               <Text muted size={0} weight="medium" as="div" trim={true}>
                 {context}
               </Text>
               <InsufficientPermissionsMessage context={context} currentUser={editor} />
-            </Stack>
-          </Card>
+            </VStack>
+          </Box>
         ))}
       </Flex>
     </TestWrapper>

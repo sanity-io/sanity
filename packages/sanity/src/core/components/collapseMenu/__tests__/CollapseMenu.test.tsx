@@ -50,4 +50,24 @@ describe('CollapseMenu', () => {
     expect(screen.getByTestId('collapse-menu')).toBeVisible()
     expect(screen.getAllByTestId('lazy-icon').length).toBeGreaterThan(0)
   })
+
+  // The overflow menu anchors to its trigger by a name derived from the id of its `MenuButton`, so
+  // two menus on one page that shared an id would open at whichever trigger comes last.
+  test('gives every collapsed menu its own id', () => {
+    render(
+      <>
+        {['first', 'second'].map((name) => (
+          <CollapseMenu collapsed key={name}>
+            <CollapseMenuButton aria-label={name} key={name} mode="bleed" text={name} />
+          </CollapseMenu>
+        ))}
+      </>,
+    )
+
+    const ids = screen
+      .getAllByRole('button')
+      .map((button) => button.getAttribute('aria-controls') ?? button.id)
+
+    expect(new Set(ids).size).toBe(2)
+  })
 })

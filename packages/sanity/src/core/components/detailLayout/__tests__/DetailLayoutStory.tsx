@@ -1,8 +1,7 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {DetailBackButton} from '../DetailBackButton'
@@ -29,7 +28,7 @@ const CLAMPED_DESCRIPTION =
 export function DetailLayoutStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 720}}>
+      <Box tone="default" padding={4} maxWidth="720px">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -73,7 +72,7 @@ export function DetailLayoutStory() {
             <DetailBackButton onClick={noop} text="Back to all variants" />
           </Flex>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

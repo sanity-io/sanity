@@ -1,9 +1,12 @@
-import {Layer} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {Spinner, Text} from 'ui5'
 
+import {Layer} from '../../../ui-components/layer/Layer'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {card, cardDebug, cardFill, cardFlow, spinner, text} from './LoadingBlock.css'
+
+// `Layer` sets its own inline `position: relative`, which only an inline style can override
+const FILL_STYLE = {position: 'absolute'} as const
 
 // Enable to force debug background
 const DEBUG_MODE = false
@@ -29,14 +32,13 @@ interface LoadingTestProps {
  * @internal
  */
 export function LoadingBlock({fill, showText, title}: LoadingTestProps) {
-  // The styled-components original passed this to `styled(Card)` as `as`, which replaced the Card
-  // outright: the root was never a Card, only a `div` or a `Layer`.
   const Root = fill ? Layer : 'div'
 
   return (
     <Root
       className={clsx(card, fill ? cardFill : cardFlow, DEBUG_MODE && cardDebug)}
       data-testid="loading-block"
+      style={fill ? FILL_STYLE : undefined}
     >
       {/* The fade runs on a wrapper: the ui5 Spinner's own `animation` is its rotation */}
       <span className={spinner}>

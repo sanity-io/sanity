@@ -1,11 +1,12 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-// oxlint-disable-next-line no-restricted-imports -- the ui-components Dialog calls `useTranslation`, which suspends the crash screen (see below)
-import {Card, Dialog} from '@sanity/ui'
-import {useCallback, useId, useMemo, useState} from 'react'
-import {Box, Code, Flex, Text, VStack} from 'ui5'
+import {type SyntheticEvent, useCallback, useId, useMemo, useState} from 'react'
+import {Box, Code, Dialog, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {dialog, dialogContent, dialogFooter} from '../../../ui-components/dialog/Dialog.css'
+import {toneClassName} from '../../../ui-components/tones/tones'
+import {detailsCode} from './ErrorDetailsDialog.css'
 import {strings} from './strings'
 import {stringifyErrorDetails, useCopyErrorDetails} from './useCopyErrorDetails'
 
@@ -35,21 +36,53 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
   const [copied, setCopied] = useState(false)
   const handleCopied = useCallback(() => setCopied(true), [])
   const copyErrorDetails = useCopyErrorDetails(error, eventId, handleCopied)
+  // React can unmount and mount the dialog again (StrictMode in development): its cleanup closes
+  // the dialog, and the `close` event arrives after the dialog opened again. A dialog that closes
+  // for real is not open anymore.
+  const handleClose = useCallback(
+    (event: SyntheticEvent<HTMLDialogElement>) => {
+      if (!event.currentTarget.open) onClose()
+    },
+    [onClose],
+  )
 
   return (
     // This is not the ui-components Dialog: that one calls `useTranslation`, and on the root crash
     // screen (under `FallbackLocaleProvider`) that suspends until the studio strings load,
-    // replacing the crash screen with a loading block. The layout below copies its padding and
-    // footer.
+    // replacing the crash screen with a loading block. It draws the same frame, with the classes
+    // of the ui-components Dialog.
     <Dialog
+      className={dialog}
       id={`error-details-dialog-${id}`}
       data-testid="error-details-dialog"
       header={strings['error-details-dialog.header']}
-      onClose={onClose}
-      onClickOutside={onClose}
-      width={2}
-      animate
-      footer={
+      onClose={handleClose}
+      open
+      size={2}
+    >
+      <Dialog.Content className={dialogContent}>
+        <Box padding={4}>
+          <VStack gap={4}>
+            <Text size={1} muted as="p" trim={true}>
+              {strings['error-details-dialog.description']}
+            </Text>
+            {details === undefined ? (
+              <Text size={1} as="p" trim={true}>
+                {strings['error-details-dialog.serialize-failed']}
+              </Text>
+            ) : (
+              <Box border className={toneClassName('transparent')} overflow="hidden" radius={2}>
+                <Box maxHeight="50vh" overflow="auto" padding={4}>
+                  <Code className={detailsCode} data-testid="error-details" size={1}>
+                    {details}
+                  </Code>
+                </Box>
+              </Box>
+            )}
+          </VStack>
+        </Box>
+      </Dialog.Content>
+      <Dialog.Footer className={dialogFooter}>
         <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
           <Button
             disabled={details === undefined}
@@ -62,32 +95,7 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
           />
           <Button onClick={onClose} text={strings['error-details-dialog.close']} tone="primary" />
         </Flex>
-      }
-    >
-      <Box paddingX={4} paddingTop={4}>
-        <VStack gap={4}>
-          <Text size={1} muted as="p" trim={true}>
-            {strings['error-details-dialog.description']}
-          </Text>
-          {details === undefined ? (
-            <Text size={1} as="p" trim={true}>
-              {strings['error-details-dialog.serialize-failed']}
-            </Text>
-          ) : (
-            <Card border radius={2} overflow="hidden" tone="transparent">
-              <Box padding={4} overflow="auto" style={{maxHeight: '50vh'}}>
-                <Code
-                  size={1}
-                  data-testid="error-details"
-                  style={{whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'}}
-                >
-                  {details}
-                </Code>
-              </Box>
-            </Card>
-          )}
-        </VStack>
-      </Box>
+      </Dialog.Footer>
     </Dialog>
   )
 }

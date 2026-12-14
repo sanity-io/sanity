@@ -2,16 +2,16 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {EditIcon} from '@sanity/icons/Edit'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Text} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {type ButtonTone} from '../../../../ui-components/tones/tones'
 import {ContextMenuButton} from '../ContextMenuButton'
 
 const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
@@ -65,47 +65,47 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5}>
-      <Flex align="center" gap={3}>
+    <VStack gap={5}>
+      <Flex alignItems="center" gap={3}>
         {TONES.map((tone) => (
-          <Stack gap={3} key={tone}>
+          <VStack gap={3} key={tone}>
             <ContextMenuButton tone={tone} />
             <Text align="center" muted size={0} as="div" trim={true}>
               {tone}
             </Text>
-          </Stack>
+          </VStack>
         ))}
       </Flex>
-      <Stack gap={4}>
+      <VStack gap={4}>
         {SIZES.map((size) => (
-          <Flex align="center" gap={3} key={size}>
+          <Flex alignItems="center" gap={3} key={size}>
             <Text muted size={0} style={{width: 48}} as="div" trim={true}>
               {size}
             </Text>
             {MODES.map((mode) => (
-              <Stack gap={3} key={mode}>
+              <VStack gap={3} key={mode}>
                 <ContextMenuButton mode={mode} size={size} />
                 <Text align="center" muted size={0} as="div" trim={true}>
                   {mode}
                 </Text>
-              </Stack>
+              </VStack>
             ))}
           </Flex>
         ))}
-      </Stack>
-      <Flex align="center" gap={4}>
+      </VStack>
+      <Flex alignItems="center" gap={4}>
         {STATES.map(({label, props}) => (
-          <Stack gap={3} key={label}>
-            <Card border padding={1} radius={2}>
+          <VStack gap={3} key={label}>
+            <Box tone="default" border padding={1} radius={2}>
               <ContextMenuButton {...props} />
-            </Card>
+            </Box>
             <Text align="center" muted size={0} as="div" trim={true}>
               {label}
             </Text>
-          </Stack>
+          </VStack>
         ))}
       </Flex>
-    </Stack>
+    </VStack>
   ),
 }
 
@@ -116,17 +116,19 @@ export const AllVariants: Story = {
  */
 export const Open: Story = {
   render: () => (
-    <Flex align="flex-start" style={{minHeight: 320}}>
-      <Card padding={2} radius={2} shadow={1} style={{width: 360}}>
-        <Flex align="center" gap={3} paddingLeft={2}>
-          <Stack flex={1} gap={2}>
-            <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
-              Leo Tolstoy
-            </Text>
-            <Text muted size={0} as="div" trim={true}>
-              Author
-            </Text>
-          </Stack>
+    <Flex alignItems="flex-start" minHeight="320px">
+      <Box tone="default" padding={2} radius={2} shadow={1} width="360px">
+        <Flex alignItems="center" gap={3} paddingLeft={2}>
+          <Box flexBasis="0%" flexGrow={1}>
+            <VStack gap={2}>
+              <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+                Leo Tolstoy
+              </Text>
+              <Text muted size={0} as="div" trim={true}>
+                Author
+              </Text>
+            </VStack>
+          </Box>
           <MenuButton
             button={<ContextMenuButton />}
             id="context-menu-open"
@@ -134,7 +136,7 @@ export const Open: Story = {
             popover={{portal: true}}
           />
         </Flex>
-      </Card>
+      </Box>
     </Flex>
   ),
   play: async ({canvasElement}) => {

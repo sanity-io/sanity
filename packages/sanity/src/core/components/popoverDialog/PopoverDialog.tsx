@@ -1,52 +1,24 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Layer, type ResponsiveWidthProps, type Theme, usePortal} from '@sanity/ui'
 import {type Dispatch, type ReactNode, type SetStateAction, useCallback} from 'react'
 import TrapFocus, {type ReactFocusLockProps} from 'react-focus-lock'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {type ContainerWidth} from '../../../ui-components/dialog/containerWidth'
+import {Layer} from '../../../ui-components/layer/Layer'
 import {Popover, type PopoverProps} from '../../../ui-components/popover/Popover'
+import {usePortal} from '../../../ui-components/portal/usePortal'
 import {PopoverContainer} from './PopoverContainer'
+import {popover, stickyLayer} from './PopoverDialog.css'
 
-const StyledPopover = styled(Popover)(() => {
-  return css`
-    /* Make the popover scrollable if it overflows the viewport.
-     * Reserve space for the scrollbar so content that grows past the viewport
-     * (e.g. when switching tabs) doesn't cause a horizontal layout shift.
-     * position:relative makes the wrapper an offsetParent so change-connector
-     * geometry subtracts its scrollTop. */
-    &&[data-ui-popover-frame] {
-      overflow: auto;
-      position: relative;
-      scrollbar-gutter: stable;
-    }
-  `
-})
-
-// This layer is sticky so that the header is always visible when scrolling
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const StickyLayer = styled(Layer)((props: {theme: Theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const radii = props.theme.sanity.radius[3]
-
-  return css`
-    position: sticky;
-    top: 0;
-    width: 100%;
-    background: var(--card-bg-color);
-    border-bottom: 1px solid var(--card-border-color);
-    border-top-left-radius: ${radii}px;
-    border-top-right-radius: ${radii}px;
-  `
-})
+const STICKY_STYLE = {position: 'sticky'} as const
 
 interface PopoverDialogProps {
   children: ReactNode
   header?: ReactNode
   onClose: () => void
   referenceElement: PopoverProps['referenceElement']
-  width: ResponsiveWidthProps['width']
+  width?: ContainerWidth
   containerRef?: Dispatch<SetStateAction<HTMLDivElement | null>>
 }
 
@@ -80,7 +52,7 @@ export function PopoverDialog(props: PopoverDialogProps) {
     <PopoverContainer width={width} data-testid="popover-dialog">
       <TrapFocus autoFocus whiteList={trapPaneFocus}>
         <VStack ref={containerRef}>
-          <StickyLayer>
+          <Layer className={stickyLayer} style={STICKY_STYLE}>
             <Box padding={2} paddingLeft={4}>
               <Flex alignItems="center" gap={2}>
                 <Box flexBasis="0%" flexGrow={1}>
@@ -96,7 +68,7 @@ export function PopoverDialog(props: PopoverDialogProps) {
                 />
               </Flex>
             </Box>
-          </StickyLayer>
+          </Layer>
           <Box padding={4}>{children}</Box>
         </VStack>
       </TrapFocus>
@@ -109,11 +81,13 @@ export function PopoverDialog(props: PopoverDialogProps) {
   //  - clickOutside needs to work through portals. So if you have an array inside here that opens its items in a dialog/portal,
   //    any clicks inside such dialogs or portals should not cause _this_ popover to close
   return (
-    <StyledPopover
-      portal
+    <Popover
+      className={popover}
       constrainSize
       content={content}
       open
+      overflow="auto"
+      portal
       referenceElement={referenceElement}
     />
   )

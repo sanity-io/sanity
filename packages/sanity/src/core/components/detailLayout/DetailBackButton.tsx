@@ -1,13 +1,7 @@
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Restricted Button: needs textWeight="regular", which the ui-components wrapper does not expose.
-} from '@sanity/ui'
 
-// The bleed back-button carries its own horizontal padding, which would push the label right of the
-// title/table left edge. Cancel that padding so the button sits on the same hard left line as
-// everything below it, framing the pane.
-const BACK_ALIGN_STYLE = {marginLeft: -8}
+import {Button} from '../../../ui-components/button/Button'
+import {backButton} from './DetailBackButton.css'
 
 /**
  * `← Back to all <X>` — the single back affordance at the top-left of a detail page. The entity
@@ -24,13 +18,11 @@ export function DetailBackButton(props: {
   const {text, onClick, testId} = props
   return (
     <Button
+      className={backButton}
       icon={ArrowLeftIcon}
       mode="bleed"
       onClick={onClick}
       text={text}
-      textWeight="regular"
-      padding={2}
-      style={BACK_ALIGN_STYLE}
       data-testid={testId}
     />
   )

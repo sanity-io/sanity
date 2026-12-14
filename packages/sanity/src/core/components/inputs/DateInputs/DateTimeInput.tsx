@@ -1,5 +1,4 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Card, LayerProvider, useClickOutsideEvent, useLayer} from '@sanity/ui'
 import {isPast} from 'date-fns/isPast'
 import {
   type FocusEvent,
@@ -14,9 +13,12 @@ import {
   type RefAttributes,
 } from 'react'
 import FocusLock from 'react-focus-lock'
-import {Text, Flex, Box} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
+import {LayerProvider} from '../../../../ui-components/layer/LayerProvider'
+import {useLayer} from '../../../../ui-components/layer/useLayer'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import useDialogTimeZone from '../../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
@@ -24,6 +26,7 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type CalendarProps} from './calendar/Calendar'
 import {type CalendarLabels} from './calendar/types'
 import {DatePicker} from './DatePicker'
+import {calendarButton, calendarButtonBox} from './DateTimeInput.css'
 import {LazyTextInput} from './LazyTextInput'
 
 export interface DateTimeInputProps {
@@ -145,15 +148,15 @@ export function DateTimeInput(props: DateTimeInputProps & RefAttributes<HTMLInpu
   )
 
   const suffix = readOnly ? null : (
-    <Flex style={{padding: '5px'}}>
+    <Flex className={calendarButtonBox}>
       <Button
         disabled={readOnly}
         aria-label={calendarLabels.ariaLabel}
         ref={buttonRef}
         icon={CalendarIcon}
         mode="bleed"
+        className={calendarButton}
         onClick={handleClick}
-        style={{display: 'block'}}
         data-testid="select-date-button"
         tooltipProps={{content: calendarLabels.tooltipText}}
       />
@@ -186,11 +189,11 @@ export function DateTimeInput(props: DateTimeInputProps & RefAttributes<HTMLInpu
                     <Box overflow="auto">
                       <FocusLock onDeactivation={handleDeactivation}>
                         {isDateInPastWarningShown && (
-                          <Card margin={1} padding={2} radius={2} shadow={1} tone="critical">
+                          <Box margin={1} padding={2} radius={2} shadow={1} tone="critical">
                             <Text size={1} as="div" trim={true} tone="critical">
                               {t('inputs.dateTime.past-date-warning')}
                             </Text>
-                          </Card>
+                          </Box>
                         )}
                         <DatePicker
                           monthPickerVariant={monthPickerVariant}

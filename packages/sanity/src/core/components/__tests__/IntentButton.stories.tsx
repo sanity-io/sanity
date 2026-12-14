@@ -1,9 +1,9 @@
 import {EditIcon} from '@sanity/icons/Edit'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {type ButtonTone} from '../../../ui-components/tones/tones'
 import {IntentButton} from '../IntentButton'
 
 const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
@@ -40,41 +40,43 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5}>
-      <Flex align="center" gap={3}>
+    <VStack gap={5}>
+      <Flex alignItems="center" gap={3}>
         {TONES.map((tone) => (
-          <Stack gap={3} key={tone}>
+          <VStack gap={3} key={tone}>
             <IntentButton intent="edit" params={PARAMS} text="Edit" tone={tone} />
             <Text align="center" muted size={0} as="div" trim={true}>
               {tone}
             </Text>
-          </Stack>
+          </VStack>
         ))}
       </Flex>
-      <Flex align="center" gap={4}>
-        <Stack gap={3}>
+      <Flex alignItems="center" gap={4}>
+        <VStack gap={3}>
           <IntentButton intent="edit" mode="ghost" params={PARAMS} text="Edit author" />
           <Text align="center" muted size={0} as="div" trim={true}>
             enabled: anchor with href
           </Text>
-        </Stack>
-        <Stack gap={3}>
+        </VStack>
+        <VStack gap={3}>
           <IntentButton disabled intent="edit" mode="ghost" params={PARAMS} text="Edit author" />
           <Text align="center" muted size={0} as="div" trim={true}>
             disabled: aria-disabled link
           </Text>
-        </Stack>
+        </VStack>
       </Flex>
-      <Card padding={2} radius={2} shadow={1} style={{maxWidth: 420}}>
-        <Flex align="center" gap={3} paddingLeft={2}>
-          <Stack flex={1} gap={2}>
-            <Text muted size={0} as="div" trim={true}>
-              Author
-            </Text>
-            <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
-              Leo Tolstoy
-            </Text>
-          </Stack>
+      <Box tone="default" padding={2} radius={2} shadow={1} maxWidth="420px">
+        <Flex alignItems="center" gap={3} paddingLeft={2}>
+          <Box flexBasis="0%" flexGrow={1}>
+            <VStack gap={2}>
+              <Text muted size={0} as="div" trim={true}>
+                Author
+              </Text>
+              <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+                Leo Tolstoy
+              </Text>
+            </VStack>
+          </Box>
           <IntentButton
             icon={EditIcon}
             intent="edit"
@@ -83,7 +85,7 @@ export const AllVariants: Story = {
             text="Open author"
           />
         </Flex>
-      </Card>
-    </Stack>
+      </Box>
+    </VStack>
   ),
 }

@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {CircularProgress} from '../CircularProgress'
 import {LinearProgress} from '../LinearProgress'
@@ -15,7 +14,7 @@ const PERCENTS = [0, 25, 50, 75, 100]
  */
 export function ProgressStory() {
   return (
-    <Card padding={4} style={{maxWidth: 360}}>
+    <Box tone="default" padding={4} maxWidth="360px">
       <VStack gap={5}>
         <VStack gap={3}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -46,6 +45,6 @@ export function ProgressStory() {
           </Flex>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }

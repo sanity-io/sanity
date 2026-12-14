@@ -1,8 +1,7 @@
 import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
-import {Inline} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
-import {Text, Box, Icon} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -63,7 +62,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                     text={`${timeZone.city}`}
                   />
                 ) : (
-                  <Inline gap={2} padding={2}>
+                  <Flex alignItems="center" flexWrap="wrap" gap={2} padding={2}>
                     <Icon size={1} muted icon={EarthAmericasIcon} style={{margin: '-0.375rem'}} />
                     <Text
                       weight={'medium'}
@@ -71,7 +70,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                       as="div"
                       trim={true}
                     >{`${timeZone.city}`}</Text>
-                  </Inline>
+                  </Flex>
                 )}
               </Box>
               <Box className="button-large">
@@ -85,7 +84,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                     text={`${timeZone.alternativeName} (${timeZone.namePretty})`}
                   />
                 ) : (
-                  <Inline gap={2} padding={2}>
+                  <Flex alignItems="center" flexWrap="wrap" gap={2} padding={2}>
                     <Icon size={1} muted icon={EarthAmericasIcon} style={{margin: '-0.375rem'}} />
                     <Text
                       weight={'medium'}
@@ -93,7 +92,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                       as="div"
                       trim={true}
                     >{`${timeZone.alternativeName} (${timeZone.namePretty})`}</Text>
-                  </Inline>
+                  </Flex>
                 )}
               </Box>
             </>
@@ -108,7 +107,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                   text={`${timeZone.alternativeName} (${timeZone.namePretty})`}
                 />
               ) : (
-                <Inline gap={2} padding={2}>
+                <Flex alignItems="center" flexWrap="wrap" gap={2} padding={2}>
                   <Icon size={1} muted icon={EarthAmericasIcon} style={{margin: '-0.375rem'}} />
                   <Text
                     weight={'medium'}
@@ -116,7 +115,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                     as="div"
                     trim={true}
                   >{`${timeZone.alternativeName} (${timeZone.namePretty})`}</Text>
-                </Inline>
+                </Flex>
               )}
             </>
           )}

@@ -3,7 +3,6 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {getAllByDataUi} from '../../../../../../../test/setup/customQueries'
 import {useCurrentLocale} from '../../../../../i18n/hooks/useLocale'
-import {V4ThemeBridge} from '../../../../../studio/transitional/V4ThemeBridge'
 import {type CalendarDayProps} from '../CalendarDay'
 import {CalendarMonth} from '../CalendarMonth'
 
@@ -31,14 +30,12 @@ describe('CalendarMonth', () => {
 
   it('aligns weekday headers and dates with the locale week start', () => {
     const {container} = render(
-      <V4ThemeBridge scheme="light">
-        <CalendarMonth
-          date={new Date('2026-08-01T12:00:00Z')}
-          onSelect={vi.fn()}
-          renderCalendarDay={renderCalendarDay}
-          timeZoneScope={{type: 'contentReleases'}}
-        />
-      </V4ThemeBridge>,
+      <CalendarMonth
+        date={new Date('2026-08-01T12:00:00Z')}
+        onSelect={vi.fn()}
+        renderCalendarDay={renderCalendarDay}
+        timeZoneScope={{type: 'contentReleases'}}
+      />,
     )
 
     expect(getAllByDataUi(container, 'Eyebrow').map((eyebrow) => eyebrow.textContent)).toEqual([

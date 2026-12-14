@@ -1,32 +1,48 @@
-import {Hotkeys as UIHotkeys, type HotkeysProps as UIHotkeysProps} from '@sanity/ui'
-import {type HTMLProps, type RefAttributes} from 'react'
+import {type RefAttributes} from 'react'
+import {Hotkeys as UIHotkeys, type HotkeysProps as UIHotkeysProps} from 'ui5'
 
 /**
  * Properties for the `Hotkeys` component.
  *
  * @public
  */
-export type HotkeysProps = UIHotkeysProps & {
+export type HotkeysProps = Omit<UIHotkeysProps, 'ref'> & {
+  /** No effect: the size of the keycaps is fixed. */
+  fontSize?: number | number[]
+  /** No effect: the space between the keycaps is fixed. */
+  gap?: number | number[]
+  /** No effect: the padding of the keycaps is fixed. */
+  padding?: number | number[]
+  /** No effect: the radius of the keycaps is fixed. */
+  radius?: number | number[]
   /**
    * Whether to make the keys platform-aware (eg `alt` to `option` on Apple devices).
    *
    * @defaultValue true
    */
   makePlatformAware?: boolean
-} & Omit<HTMLProps<HTMLElement>, 'ref' | 'size' | 'as'> &
-  RefAttributes<HTMLElement>
+} & RefAttributes<HTMLElement>
 
 /**
  * Renders given `keys` as "keycaps" visually.
  *
- * This is a wrapper around `@sanity/ui`'s `Hotkeys` component, which allows for altering keys
+ * This is a wrapper around Sanity UI's `Hotkeys` component, which allows for altering keys
  * (eg `alt` to `option`) on Apple devices unless `makePlatformAware` is set to `false`.
  *
  * @param props - Properties to render with
  * @returns React element
  * @public
  */
-export function Hotkeys({makePlatformAware = true, keys: hotKeys = [], ...props}: HotkeysProps) {
+export function Hotkeys({
+  makePlatformAware = true,
+  keys: hotKeys = [],
+  // Props of the v4 `Hotkeys` that the keycaps no longer take
+  fontSize: _fontSize,
+  gap: _gap,
+  padding: _padding,
+  radius: _radius,
+  ...props
+}: HotkeysProps) {
   const keys = makePlatformAware ? hotKeys.map(platformifyKey) : hotKeys
   return <UIHotkeys {...props} keys={keys} />
 }

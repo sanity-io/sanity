@@ -5,10 +5,9 @@ import {PublishIcon} from '@sanity/icons/Publish'
 import {StarIcon} from '@sanity/icons/Star'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Text} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../ui-components/button/Button'
@@ -106,20 +105,20 @@ type Story = StoryObj<typeof meta>
  */
 export const Widths: Story = {
   render: () => (
-    <Stack gap={4}>
+    <VStack gap={4}>
       {WIDTHS.map((width) => (
-        <Stack gap={2} key={width}>
+        <VStack gap={2} key={width}>
           <Text muted size={0} as="div" trim={true}>
             {width}px
           </Text>
-          <Card border padding={1} radius={2} style={{width}}>
+          <Box tone="default" border padding={1} radius={2} width={`${width}px`}>
             <CollapseMenu gap={1} menuButtonProps={{button: overflowButton}}>
               {ACTIONS}
             </CollapseMenu>
-          </Card>
-        </Stack>
+          </Box>
+        </VStack>
       ))}
-    </Stack>
+    </VStack>
   ),
 }
 
@@ -132,12 +131,12 @@ export const Widths: Story = {
 export const OverflowMenuOpen: Story = {
   args: {collapsed: true},
   render: () => (
-    <Flex align="flex-start" style={{minHeight: 360}}>
-      <Card border padding={1} radius={2}>
+    <Flex alignItems="flex-start" minHeight="360px">
+      <Box tone="default" border padding={1} radius={2}>
         <CollapseMenu collapsed gap={1} menuButtonProps={{button: overflowButton}}>
           {ACTIONS}
         </CollapseMenu>
-      </Card>
+      </Box>
     </Flex>
   ),
   play: async ({canvasElement}) => {

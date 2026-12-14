@@ -1,6 +1,5 @@
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {Hotkeys} from '../Hotkeys'
 
@@ -38,17 +37,17 @@ export const Default: Story = {}
  */
 export const Legend: Story = {
   render: () => (
-    <Card padding={3} radius={2} shadow={1} style={{maxWidth: 320}}>
-      <Stack gap={3}>
+    <Box tone="default" padding={3} radius={2} shadow={1} maxWidth="320px">
+      <VStack gap={3}>
         {SHORTCUTS.map(({label, keys}) => (
-          <Flex align="center" gap={4} justify="space-between" key={label}>
+          <Flex alignItems="center" gap={4} justifyContent="space-between" key={label}>
             <Text size={1} as="div" trim={true}>
               {label}
             </Text>
             <Hotkeys keys={keys} makePlatformAware={false} />
           </Flex>
         ))}
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   ),
 }

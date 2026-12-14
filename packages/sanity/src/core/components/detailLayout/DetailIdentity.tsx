@@ -1,35 +1,10 @@
-import {getTheme_v2} from '@sanity/ui/theme'
 import {type ElementType} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {clampedDescription, placeholderTitle, tooltipDescription} from './DetailIdentity.css'
 
 const DESCRIPTION_TOOLTIP_MAX_WIDTH = 360
-
-// Bounded, four-line description: title + up to four lines makes the identity block sit at (and
-// never exceed) the height of the properties panel beside it, so the top band is one even zone.
-// Full text lives in the hover tooltip; maxWidth keeps the line length fixed rather than stretching
-// across the whole pane.
-//
-// This is a plain styled.div rather than @sanity/ui <Text> on purpose: <Text> forces its own
-// `display` (flow-root), which defeats `-webkit-line-clamp` (that needs display:-webkit-box) and
-// collapses the box, clipping the first line. Owning the element lets the clamp work correctly.
-const ClampedDescription = styled.div((props) => {
-  const {font} = getTheme_v2(props.theme)
-  return css`
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    overflow: hidden;
-    max-width: 560px;
-    margin: 0;
-    font-family: ${font.text.family};
-    font-size: ${font.text.sizes[2].fontSize}px;
-    line-height: ${font.text.sizes[2].lineHeight}px;
-    color: var(--card-muted-fg-color);
-  `
-})
 
 /**
  * The identity block (title + description) of an entity detail page, as a read-only **display**
@@ -61,7 +36,7 @@ export function DetailIdentity(props: {
             weight="bold"
             truncate={1}
             title={title || undefined}
-            style={title ? undefined : {opacity: 0.5}}
+            className={title ? undefined : placeholderTitle}
             data-testid={titleTestId}
             trim={true}
           >
@@ -74,14 +49,16 @@ export function DetailIdentity(props: {
         <Tooltip
           placement="bottom-start"
           content={
-            <Box padding={2} style={{maxWidth: DESCRIPTION_TOOLTIP_MAX_WIDTH}}>
-              <Text muted size={1} style={{whiteSpace: 'pre-wrap'}} as="div" trim={true}>
+            <Box padding={2} maxWidth={`${DESCRIPTION_TOOLTIP_MAX_WIDTH}px`}>
+              <Text muted size={1} className={tooltipDescription} as="div" trim={true}>
                 {description}
               </Text>
             </Box>
           }
         >
-          <ClampedDescription data-testid={descriptionTestId}>{description}</ClampedDescription>
+          <div className={clampedDescription} data-testid={descriptionTestId}>
+            {description}
+          </div>
         </Tooltip>
       )}
     </VStack>
