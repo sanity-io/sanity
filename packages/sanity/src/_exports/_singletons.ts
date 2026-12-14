@@ -93,6 +93,14 @@ export {
 } from '../_singletons/context/HoveredFieldContext'
 export {IsLastPaneContext} from '../_singletons/context/IsLastPaneContext'
 export {
+  type BoundaryElementContextValue,
+  KitBoundaryElementContext,
+} from '../_singletons/context/KitBoundaryElementContext'
+export {type DialogContextValue, KitDialogContext} from '../_singletons/context/KitDialogContext'
+export {KitLayerContext, type LayerContextValue} from '../_singletons/context/KitLayerContext'
+export {KitPortalContext, type PortalContextValue} from '../_singletons/context/KitPortalContext'
+export {KitTooltipDelayGroupContext} from '../_singletons/context/KitTooltipDelayGroupContext'
+export {
   LiveUserApplicationContext,
   type LiveUserApplicationContextValue,
 } from '../_singletons/context/LiveUserApplicationContext'
