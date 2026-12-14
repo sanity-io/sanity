@@ -25,7 +25,6 @@ import {
   NewVariantDefinitionMenuItem,
   ViewVariantDefinitionsMenuItem,
 } from './VariantDefinitionMenuItems'
-import {VariantMenuSection} from './VariantMenuSection'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const orderedReleaseTypes: ReleaseType[] = ['asap', 'scheduled', 'undecided']
@@ -59,6 +58,8 @@ export function ReleasesList({
   onNavigateToRelease,
   variantsEnabled = false,
   filterQuery = '',
+  section = 'all',
+  hideNoMatches = false,
 }: {
   areReleasesEnabled: boolean
   setScrollContainer: (el: HTMLElement | null) => void
@@ -72,6 +73,13 @@ export function ReleasesList({
   /** The variants beta's layout: rules between groups and a leading icon column. */
   variantsEnabled?: boolean
   filterQuery?: string
+  /**
+   * Which part of the list to show: everything, only Published and Drafts (the menu's first view,
+   * where releases sit behind their summary row), or only the releases (the release view).
+   */
+  section?: 'all' | 'system' | 'releases'
+  /** Leaves out the "no matches" note, when other results (variants) show below the list. */
+  hideNoMatches?: boolean
 }): JSX.Element {
   const {t} = useTranslation()
   const {loading, data: allReleases} = useActiveReleases()
@@ -160,12 +168,17 @@ export function ReleasesList({
   }
 
   const showStackLine = !isFiltering
+  const showSystem = section !== 'releases'
+  const showReleases = areReleasesEnabled && section !== 'system'
   const showPublished =
-    !isFiltering || matchesPerspectiveFilter(t('release.navbar.published'), normalizedQuery)
+    showSystem &&
+    (!isFiltering || matchesPerspectiveFilter(t('release.navbar.published'), normalizedQuery))
   const showDrafts =
+    showSystem &&
     isDraftModelEnabled &&
     (!isFiltering || matchesPerspectiveFilter(t('release.navbar.drafts'), normalizedQuery))
   const showAgentBundle =
+    showSystem &&
     Boolean(agentBundles[0]) &&
     (!isFiltering ||
       matchesPerspectiveFilter(t('version.agent-bundle.proposed-changes'), normalizedQuery))
@@ -175,9 +188,10 @@ export function ReleasesList({
     (releaseType) => sortedReleaseTypeReleases[releaseType].length > 0,
   )
   const hasMatches =
-    showPublished || showDrafts || showAgentBundle || (areReleasesEnabled && hasReleaseMatches)
+    showPublished || showDrafts || showAgentBundle || (showReleases && hasReleaseMatches)
 
   if (isFiltering && !hasMatches) {
+    if (hideNoMatches) return <></>
     return <FilterNoMatches filter={filterQuery.trim()} variantsEnabled={variantsEnabled} />
   }
 
@@ -186,7 +200,7 @@ export function ReleasesList({
   // follow, the footer's above it. A scrolling group draws one above itself unless it comes first
   // or right below the header.
   const showTop = showPublished || showDrafts
-  const firstReleaseType = areReleasesEnabled
+  const firstReleaseType = showReleases
     ? orderedReleaseTypes.find((releaseType) => sortedReleaseTypeReleases[releaseType].length > 0)
     : undefined
   const shownReleaseCount = orderedReleaseTypes.reduce(
@@ -232,15 +246,6 @@ export function ReleasesList({
           {hasScrollingGroups && <MenuSectionDivider placement="end" />}
         </StickyTopCard>
       )}
-      {variantsEnabled && (
-        // The variant the whole studio shows, between the versions above and the releases below.
-        // The top group's rule sits above it when groups scroll below; otherwise it draws its own.
-        <VariantMenuSection
-          filterQuery={filterQuery}
-          withDividerAbove={showTop && !hasScrollingGroups}
-          withDividerBelow={hasScrollingGroups}
-        />
-      )}
       {showAgentBundle && agentBundles[0] && (
         <Card
           borderBottom={!variantsEnabled}
@@ -253,9 +258,9 @@ export function ReleasesList({
           </VStack>
         </Card>
       )}
-      {areReleasesEnabled && (
+      {showReleases && (
         <VStack ref={setScrollContainer} data-ui="scroll-wrapper">
-          {variantsEnabled && firstReleaseType && (
+          {variantsEnabled && firstReleaseType && section !== 'releases' && (
             // One heading names the section; the release types below it are its subtitles
             <Box paddingX={2} paddingTop={1} data-testid="releases-menu-section-heading">
               {showAgentBundle && agentBundles[0] && <MenuSectionDivider placement="start" />}

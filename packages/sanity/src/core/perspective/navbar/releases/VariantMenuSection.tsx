@@ -1,6 +1,6 @@
 // oxlint-disable-next-line no-restricted-imports -- variant rows lay out their own content (mark and title), which the ui-components MenuItem does not take
 import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
-import {useCallback, useMemo, useState, type JSX} from 'react'
+import {useCallback, useMemo, type JSX} from 'react'
 import {Box, Flex, Text} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -14,9 +14,6 @@ import {usePerspective} from '../../usePerspective'
 import {useSetVariant} from '../../useSetVariant'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {AudienceMenuItemContent} from '../variants/VariantsMenu'
-
-/** Rows shown before "Show all": Default plus a handful, so the releases below stay in view. */
-const COLLAPSED_ROW_COUNT = 6
 
 function VariantRow(props: {
   id: string | undefined
@@ -53,35 +50,20 @@ function VariantRow(props: {
  */
 export function VariantMenuSection(props: {
   filterQuery: string
+  /** Shows the "Variant" heading. The variant view of the menu names it in its back row instead. */
+  showHeading?: boolean
   /** Draws the rule above the section, when a group comes before it without its own rule. */
   withDividerAbove: boolean
   /** Draws the rule below the section, when groups follow it. */
   withDividerBelow: boolean
 }): JSX.Element | null {
-  const {filterQuery, withDividerAbove, withDividerBelow} = props
+  const {filterQuery, showHeading = true, withDividerAbove, withDividerBelow} = props
   const {t} = useTranslation()
   const setVariant = useSetVariant()
-  const {data: variants} = useAllVariants()
   const {selectedVariantNames} = usePerspective()
   const selectedId = getDefaultVariant(selectedVariantNames)
-  const defaultTitle = t('navbar.variant.default')
 
-  const normalizedQuery = filterQuery.trim().toLowerCase()
-  const rows = useMemo(() => {
-    const all = [
-      {id: undefined, documentId: undefined, title: defaultTitle},
-      ...variants
-        .filter((variant) => getVariantType(variant) === DEFAULT_VARIANT_TYPE_KEY)
-        .map((variant) => ({
-          id: getVariantId(variant._id),
-          documentId: variant._id,
-          title: getVariantTitle(variant),
-        })),
-    ]
-    return normalizedQuery
-      ? all.filter((row) => row.title.toLowerCase().includes(normalizedQuery))
-      : all
-  }, [defaultTitle, normalizedQuery, variants])
+  const rows = useVariantRows(filterQuery)
 
   const handleSelect = useCallback(
     (documentId: SystemVariant['_id'] | undefined) =>
@@ -89,33 +71,20 @@ export function VariantMenuSection(props: {
     [setVariant],
   )
 
-  const [expanded, setExpanded] = useState(false)
-  // Searching shows every match; otherwise the first rows, plus the picked one when it is further
-  // down, so the menu always shows what the studio shows
-  const isFiltering = normalizedQuery.length > 0
-  const collapsed = !isFiltering && !expanded && rows.length > COLLAPSED_ROW_COUNT
-  const visibleRows = collapsed
-    ? [
-        ...rows.slice(0, COLLAPSED_ROW_COUNT),
-        ...rows.slice(COLLAPSED_ROW_COUNT).filter((row) => row.id === selectedId),
-      ]
-    : rows
-  const hiddenCount = rows.length - visibleRows.length
-
   // Without variant definitions there is nothing to pick: Default is the only view
-  if (variants.length === 0 || rows.length === 0) return null
+  if (rows.length === 0) return null
 
   return (
     <Box paddingX={2} paddingY={1} data-testid="navbar-variant-section">
       {withDividerAbove && <MenuSectionDivider placement="start" />}
-      <Box paddingX={2} paddingTop={2} paddingBottom={1}>
-        <Flex alignItems="center" gap={2}>
+      {showHeading && (
+        <Box paddingX={3} paddingTop={2} paddingBottom={1}>
           <Text size={1} weight="medium" as="div" trim>
             {t('navbar.variant.menu.section-variant')}
           </Text>
-        </Flex>
-      </Box>
-      {visibleRows.map((row) => (
+        </Box>
+      )}
+      {rows.map((row) => (
         <VariantRow
           documentId={row.documentId}
           id={row.id}
@@ -126,24 +95,6 @@ export function VariantMenuSection(props: {
           title={row.title}
         />
       ))}
-      {collapsed && hiddenCount > 0 && (
-        <UIMenuItem
-          data-testid="navbar-variant-show-all"
-          onClick={(event) => {
-            // Keep the menu open: this only reveals more rows
-            event.preventDefault()
-            event.stopPropagation()
-            setExpanded(true)
-          }}
-          padding={1}
-        >
-          <Box paddingX={3} paddingY={2}>
-            <Text muted size={1} as="div" trim style={{color: 'var(--card-muted-fg-color)'}}>
-              {t('navbar.variant.menu.show-all-variants', {count: hiddenCount})}
-            </Text>
-          </Box>
-        </UIMenuItem>
-      )}
       {withDividerBelow && <MenuSectionDivider placement="end" />}
     </Box>
   )
@@ -162,4 +113,35 @@ export function useSelectedVariantTitle(): string | undefined {
   if (!selectedId) return undefined
   const variant = variants.find((item) => getVariantId(item._id) === selectedId)
   return variant ? getVariantTitle(variant) : undefined
+}
+
+/**
+ * The rows of the Variant section: Default, then each variant definition of the default type,
+ * filtered by the menu search.
+ *
+ * @internal
+ */
+export function useVariantRows(
+  filterQuery: string,
+): {id: string | undefined; documentId: SystemVariant['_id'] | undefined; title: string}[] {
+  const {t} = useTranslation()
+  const {data: variants} = useAllVariants()
+  const defaultTitle = t('navbar.variant.default')
+  const normalizedQuery = filterQuery.trim().toLowerCase()
+  return useMemo(() => {
+    if (variants.length === 0) return []
+    const all = [
+      {id: undefined, documentId: undefined, title: defaultTitle},
+      ...variants
+        .filter((variant) => getVariantType(variant) === DEFAULT_VARIANT_TYPE_KEY)
+        .map((variant) => ({
+          id: getVariantId(variant._id),
+          documentId: variant._id,
+          title: getVariantTitle(variant),
+        })),
+    ]
+    return normalizedQuery
+      ? all.filter((row) => row.title.toLowerCase().includes(normalizedQuery))
+      : all
+  }, [defaultTitle, normalizedQuery, variants])
 }

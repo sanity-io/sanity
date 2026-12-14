@@ -16,6 +16,7 @@ import {ReleaseDetailLinkClicked} from '../../../releases/__telemetry__/releases
 import {ReleaseAvatarIcon} from '../../../releases/components/ReleaseAvatar'
 import {useReleasesUpsell} from '../../../releases/contexts/upsell/useReleasesUpsell'
 import {isReleaseDocument} from '../../../releases/store/types'
+import {VariantMark} from '../../../variants/components/VariantMark'
 import {isVariantId} from '../../../variants/types'
 import {DEFAULT_VARIANT_TYPE_KEY} from '../../../variants/util/variantType'
 import {oversizedButtonStyle} from '../../styles'
@@ -27,6 +28,7 @@ import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 import {MenuSectionDivider} from '../MenuSectionDivider'
 import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
+import {PerspectiveMenuBackRow, PerspectiveMenuSummaryRow} from './PerspectiveMenuRows'
 import {ReleasesList, ReleasesMenuFooter} from './ReleasesList'
 import {
   globalPerspectiveMenu,
@@ -36,7 +38,7 @@ import {
 } from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
-import {useSelectedVariantTitle} from './VariantMenuSection'
+import {useSelectedVariantTitle, useVariantRows, VariantMenuSection} from './VariantMenuSection'
 
 const OversizedButton = styled(Button)`
   ${oversizedButtonStyle}
@@ -157,6 +159,9 @@ export function ReleasesMenu({
       : t('release.navbar.filter-placeholder-no-releases')
   const [createBundleDialogOpen, setCreateBundleDialogOpen] = useState(false)
   const [filterQuery, setFilterQuery] = useState('')
+  // With variants the menu shows one dimension per row and opens a dimension's full list in place:
+  // 'root' is the first view, 'variant' and 'release' the full lists
+  const [view, setView] = useState<'root' | 'variant' | 'release'>('root')
   const {handleOpenDialog: handleOpenReleasesUpsellDialog, mode: releasesUpsellMode} =
     useReleasesUpsell()
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
@@ -230,7 +235,33 @@ export function ReleasesMenu({
     resetRangeVisibility()
     resetMenuWidth()
     setFilterQuery('')
+    setView('root')
   }, [resetMenuWidth, resetRangeVisibility])
+
+  const openView = useCallback((next: 'root' | 'variant' | 'release') => {
+    setFilterQuery('')
+    setView(next)
+  }, [])
+  const variantTitle = useSelectedVariantTitle()
+  const {displayTitle: perspectiveTitle, selectedPerspective} = useReleasesLabel()
+  const selectedReleaseTitle = isReleaseDocument(selectedPerspective) ? perspectiveTitle : undefined
+  const variantMatchCount = useVariantRows(view === 'root' ? filterQuery : '').length
+  const isFiltering = filterQuery.trim().length > 0
+  // With variants, the first view shows Published and Drafts and puts the releases behind their
+  // row; a search lists every match
+  const listSection: 'all' | 'system' | 'releases' = !variantsEnabled
+    ? 'all'
+    : view === 'release'
+      ? 'releases'
+      : isFiltering
+        ? 'all'
+        : 'system'
+  const viewPlaceholder =
+    view === 'variant'
+      ? t('navbar.variant.menu.search-variants')
+      : view === 'release'
+        ? t('release.navbar.search-releases')
+        : filterPlaceholder
 
   const {triggerRef, handleNavigate: handleNavigateToRelease} = usePerspectiveDetailLinkTrigger(
     ReleaseDetailLinkClicked,
@@ -282,7 +313,7 @@ export function ReleasesMenu({
                 fontSize={1}
                 icon={SearchIcon}
                 onChange={handleFilterChange}
-                placeholder={filterPlaceholder}
+                placeholder={variantsEnabled ? viewPlaceholder : filterPlaceholder}
                 radius={2}
                 value={filterQuery}
               />
@@ -296,20 +327,72 @@ export function ReleasesMenu({
               overflowY="auto"
               ref={variantsEnabled ? menuScrollerRef : undefined}
             >
-              <ReleasesList
-                areReleasesEnabled={areReleasesEnabled}
-                filterQuery={filterQuery}
-                setScrollContainer={setScrollContainer}
-                isRangeVisible={isRangeVisible}
-                scrollElementRef={scrollElementRef}
-                selectedPerspectiveName={selectedPerspectiveName}
-                handleOpenBundleDialog={handleOpenBundleDialog}
-                menuItemProps={menuItemProps}
-                onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
-                variantsEnabled={variantsEnabled}
-              />
+              {variantsEnabled && view !== 'root' && (
+                <Box paddingX={2} paddingTop={1}>
+                  <PerspectiveMenuBackRow
+                    label={
+                      view === 'variant'
+                        ? t('navbar.variant.menu.section-variant')
+                        : t('release.navbar.section-release')
+                    }
+                    onBack={() => openView('root')}
+                    testId={`perspective-menu-back-${view}`}
+                  />
+                </Box>
+              )}
+              {(!variantsEnabled || view !== 'variant') && (
+                <ReleasesList
+                  areReleasesEnabled={areReleasesEnabled}
+                  filterQuery={filterQuery}
+                  setScrollContainer={setScrollContainer}
+                  isRangeVisible={isRangeVisible}
+                  scrollElementRef={scrollElementRef}
+                  selectedPerspectiveName={selectedPerspectiveName}
+                  handleOpenBundleDialog={handleOpenBundleDialog}
+                  menuItemProps={menuItemProps}
+                  onNavigateToRelease={showDetailLinks ? handleNavigateToRelease : undefined}
+                  variantsEnabled={variantsEnabled}
+                  section={listSection}
+                  hideNoMatches={variantsEnabled && view === 'root' && variantMatchCount > 0}
+                />
+              )}
+              {variantsEnabled && view === 'root' && !isFiltering && (
+                <Box paddingX={2} paddingBottom={1}>
+                  <MenuSectionDivider placement="start" />
+                  <PerspectiveMenuSummaryRow
+                    icon={variantTitle ? <VariantMark size="inline" /> : undefined}
+                    label={t('navbar.variant.menu.section-variant')}
+                    onOpen={() => openView('variant')}
+                    testId="perspective-menu-variant-row"
+                    value={variantTitle ?? t('navbar.variant.default')}
+                  />
+                  {areReleasesEnabled && (
+                    <PerspectiveMenuSummaryRow
+                      label={t('release.navbar.section-release')}
+                      onOpen={() => openView('release')}
+                      testId="perspective-menu-release-row"
+                      value={selectedReleaseTitle ?? t('release.navbar.no-release')}
+                    />
+                  )}
+                </Box>
+              )}
+              {variantsEnabled && view === 'root' && isFiltering && (
+                <VariantMenuSection
+                  filterQuery={filterQuery}
+                  withDividerAbove
+                  withDividerBelow={false}
+                />
+              )}
+              {variantsEnabled && view === 'variant' && (
+                <VariantMenuSection
+                  filterQuery={filterQuery}
+                  showHeading={false}
+                  withDividerAbove={false}
+                  withDividerBelow={false}
+                />
+              )}
             </Flex>
-            {variantsEnabled && filterQuery.trim().length === 0 && (
+            {variantsEnabled && view === 'root' && filterQuery.trim().length === 0 && (
               <ReleasesMenuFooter
                 areReleasesEnabled={areReleasesEnabled}
                 handleOpenBundleDialog={handleOpenBundleDialog}
