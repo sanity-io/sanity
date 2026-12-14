@@ -42,6 +42,7 @@ import {
   type Responsive,
 } from '../interactive/responsive'
 import {shared} from '../interactive/styles'
+import {Layer} from '../overlays/Layer'
 import {sx} from '../sx'
 
 const styles = stylex.create({
@@ -143,6 +144,9 @@ const styles = stylex.create({
   },
   indicator: {
     display: 'flex',
+  },
+  contents: {
+    display: 'contents',
   },
 })
 
@@ -388,15 +392,19 @@ export function Select(props: SelectProps) {
       <SelectContent
         {...sx([shared.popupSurface, shared.surfaceVars, shared.popupMotion, styles.content])}
       >
-        {entries.map((entry, index) =>
-          'type' in entry ? (
-            <SelectGroup key={`${entry.label}-${index}`}>
-              <SelectGroupLabel {...sx(styles.groupLabel)}>{entry.label}</SelectGroupLabel>
-              {entry.items.map((option) => renderItem(option, entry.disabled))}
-            </SelectGroup>
-          ) : (
-            renderItem(entry)
-          ),
+        {(state) => (
+          <Layer xstyle={styles.contents} open={state.open}>
+            {entries.map((entry, index) =>
+              'type' in entry ? (
+                <SelectGroup key={`${entry.label}-${index}`}>
+                  <SelectGroupLabel {...sx(styles.groupLabel)}>{entry.label}</SelectGroupLabel>
+                  {entry.items.map((option) => renderItem(option, entry.disabled))}
+                </SelectGroup>
+              ) : (
+                renderItem(entry)
+              ),
+            )}
+          </Layer>
         )}
       </SelectContent>
       <select

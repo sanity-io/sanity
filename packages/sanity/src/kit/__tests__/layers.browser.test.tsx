@@ -10,6 +10,8 @@ import {
   MenuButton,
   MenuItem,
   Popover,
+  PortalProvider,
+  Select,
   Tooltip,
   useClickOutsideEvent,
   useGlobalKeyDown,
@@ -18,7 +20,12 @@ import {
 } from '..'
 
 /** What a call site does with a popover: it owns `open` and closes it on Escape or an outside press while it is the top layer. */
-function ClosablePopover(props: {children: ReactNode; label: string; onClosed?: () => void}) {
+function ClosablePopover(props: {
+  children: ReactNode
+  label: string
+  onClosed?: () => void
+  portal?: boolean
+}) {
   const [open, setOpen] = useState(true)
   const [element, setElement] = useState<HTMLDivElement | null>(null)
   return (
@@ -31,6 +38,7 @@ function ClosablePopover(props: {children: ReactNode; label: string; onClosed?: 
         </Closer>
       }
       open={open}
+      portal={props.portal}
     >
       <button onClick={() => setOpen((current) => !current)} type="button">
         {props.label}
@@ -150,6 +158,31 @@ describe('layers', () => {
     )
     await page.getByRole('button', {name: 'Open menu'}).click()
     await page.getByRole('menuitem', {name: 'Item'}).click()
+    expect(onPopoverClosed).not.toHaveBeenCalled()
+  })
+
+  test('a select inside a portalled popover leaves the popover open on a press in its list', async () => {
+    const onPopoverClosed = vi.fn()
+    function Host() {
+      const [host, setHost] = useState<HTMLDivElement | null>(null)
+      return (
+        <>
+          <div ref={setHost} />
+          <PortalProvider element={host}>
+            <ClosablePopover label="Anchor" onClosed={onPopoverClosed} portal>
+              <Select defaultValue="a" fontSize={1} padding={2}>
+                <option value="a">Alpha</option>
+                <option value="b">Beta</option>
+              </Select>
+            </ClosablePopover>
+          </PortalProvider>
+        </>
+      )
+    }
+    await render(<Host />)
+    await page.getByRole('combobox').click()
+    await page.getByRole('option', {name: 'Beta'}).click()
+    await expect.element(page.getByRole('combobox')).toHaveTextContent('Beta')
     expect(onPopoverClosed).not.toHaveBeenCalled()
   })
 
