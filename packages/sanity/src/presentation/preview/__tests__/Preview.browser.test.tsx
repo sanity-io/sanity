@@ -257,6 +257,21 @@ describe('Preview refresh validation', () => {
     expect(getIframe().src).toBe(`${INITIAL_URL.origin}/refreshed`)
   })
 
+  test('reloads the iframe when previewUrl matches a trusted cross-origin initialUrl', async () => {
+    const previewUrlRef = await startPreviewUrlActor([new URLPattern('https://site.example.com')])
+    await render(
+      <PreviewHarness
+        previewUrlRef={previewUrlRef}
+        previewUrl={INITIAL_URL.toString()}
+        onRefresh={(fallback) => fallback()}
+      />,
+    )
+
+    await page.getByRole('button', {name: 'Refresh preview'}).click()
+
+    expect(getIframe().src).toBe(INITIAL_URL.toString())
+  })
+
   test.each([
     'https://evil.com/phish',
     'javascript:alert(1)',

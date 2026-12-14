@@ -83,7 +83,12 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
       if (!iframeRef.current) {
         return
       }
-      const nextUrl = resolveAllowedPreviewUrl(previewUrl || '/', targetOrigin, allowOrigins)
+      const nextUrl =
+        resolveAllowedPreviewUrl(previewUrl || '/', targetOrigin, allowOrigins) ??
+        ((!previewUrl || previewUrl === initialUrl.toString()) &&
+        (initialUrl.protocol === 'http:' || initialUrl.protocol === 'https:')
+          ? initialUrl
+          : null)
       if (!nextUrl) {
         return
       }
