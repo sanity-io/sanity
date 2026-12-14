@@ -6,7 +6,7 @@ import {Button, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
-import {Box, Flex} from 'ui5'
+import {Box, Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
@@ -382,46 +382,55 @@ export function ReleasesMenu({
               )}
               {variantsEnabled && view === 'root' && !isFiltering && (
                 // Option B: one group per dimension, each with its heading, its current value
-                // (opens the full list in place), its links and its create action
-                <Box paddingX={2} paddingBottom={2}>
-                  <MenuSectionDivider placement="start" />
-                  <PerspectiveMenuGroupHeading
-                    icon={<VariantsMark />}
-                    label={t('navbar.variant.menu.section-variant')}
-                    testId="perspective-menu-variant-group"
-                  />
-                  <PerspectiveMenuSummaryRow
-                    mark={variantMark}
-                    markHidden={!variantTitle}
-                    onOpen={() => openView('variant')}
-                    testId="perspective-menu-variant-row"
-                    value={variantTitle ?? t('navbar.variant.default')}
-                  />
-                  <ViewVariantDefinitionsMenuItem
-                    text={t('navbar.variant.menu.all-variant-definitions')}
-                  />
-                  <NewVariantDefinitionMenuItem onCreate={handleCreateVariantDefinition} />
-                  {areReleasesEnabled && (
-                    <>
-                      <MenuSectionDivider placement="start" />
+                // (opens the full list in place), its links and its create action. Each group is
+                // padded like the menu's other groups, with its rule first, so the space above
+                // and below every rule is the same.
+                <>
+                  <Box paddingX={2} paddingY={1}>
+                    <MenuSectionDivider placement="start" />
+                    <VStack gap={1}>
                       <PerspectiveMenuGroupHeading
-                        icon={CalendarIcon}
-                        label={t('release.navbar.section-release')}
-                        testId="perspective-menu-release-group"
+                        icon={<VariantsMark />}
+                        iconColor="var(--card-badge-suggest-icon-color)"
+                        label={t('navbar.variant.menu.section-variant')}
+                        testId="perspective-menu-variant-group"
                       />
                       <PerspectiveMenuSummaryRow
-                        mark={releaseMark}
-                        markHidden={!selectedReleaseTitle}
-                        onOpen={() => openView('release')}
-                        testId="perspective-menu-release-row"
-                        value={selectedReleaseTitle ?? t('release.navbar.no-release')}
+                        mark={variantMark}
+                        markHidden={!variantTitle}
+                        onOpen={() => openView('variant')}
+                        testId="perspective-menu-variant-row"
+                        value={variantTitle ?? t('navbar.variant.default')}
                       />
-                      <ViewContentReleasesMenuItem text={t('release.menu.all-releases')} />
-                      <ScheduledDraftsMenuItem text={t('release.menu.scheduled-drafts-short')} />
-                      <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
-                    </>
+                      <ViewVariantDefinitionsMenuItem
+                        text={t('navbar.variant.menu.all-variant-definitions')}
+                      />
+                      <NewVariantDefinitionMenuItem onCreate={handleCreateVariantDefinition} />
+                    </VStack>
+                  </Box>
+                  {areReleasesEnabled && (
+                    <Box paddingX={2} paddingTop={1} paddingBottom={2}>
+                      <MenuSectionDivider placement="start" />
+                      <VStack gap={1}>
+                        <PerspectiveMenuGroupHeading
+                          icon={CalendarIcon}
+                          label={t('release.navbar.section-release')}
+                          testId="perspective-menu-release-group"
+                        />
+                        <PerspectiveMenuSummaryRow
+                          mark={releaseMark}
+                          markHidden={!selectedReleaseTitle}
+                          onOpen={() => openView('release')}
+                          testId="perspective-menu-release-row"
+                          value={selectedReleaseTitle ?? t('release.navbar.no-release')}
+                        />
+                        <ViewContentReleasesMenuItem text={t('release.menu.all-releases')} />
+                        <ScheduledDraftsMenuItem text={t('release.menu.scheduled-drafts-short')} />
+                        <CreateReleaseMenuItem onCreateRelease={handleOpenBundleDialog} />
+                      </VStack>
+                    </Box>
                   )}
-                </Box>
+                </>
               )}
               {variantsEnabled && view === 'root' && isFiltering && (
                 <VariantMenuSection

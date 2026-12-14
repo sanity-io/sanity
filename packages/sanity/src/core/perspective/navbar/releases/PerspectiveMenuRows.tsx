@@ -135,10 +135,12 @@ export function PerspectiveMenuBackRow(props: {
  */
 export function PerspectiveMenuGroupHeading(props: {
   icon: IconProps['icon']
+  /** The icon's colour, when the dimension has its own (the variant colour); else the menu's. */
+  iconColor?: string
   label: string
   testId: string
 }): JSX.Element {
-  const {icon, label, testId} = props
+  const {icon, iconColor, label, testId} = props
   return (
     <Flex
       alignItems="center"
