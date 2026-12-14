@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -26,6 +26,16 @@ function NamedPortalProbe() {
       <span data-testid="named-portal-content">Named</span>
     </Portal>
   )
+}
+
+const firstPortalTargets: (HTMLElement | null)[] = []
+
+function FirstPortalTargetProbe() {
+  const {element} = usePortal()
+  useEffect(() => {
+    firstPortalTargets.push(element)
+  }, [element])
+  return null
 }
 
 function PortalProbe() {
@@ -156,6 +166,20 @@ describe('Dialog', () => {
         </Dialog>,
       )
       await expect.element(page.getByTestId('portal-inside')).toHaveTextContent('true')
+    })
+
+    it('gives content no portal target outside the modal, also on the first commit', async () => {
+      firstPortalTargets.length = 0
+      await renderDialog(
+        <Dialog header="First commit" id="first-commit" onClose={() => undefined}>
+          <FirstPortalTargetProbe />
+        </Dialog>,
+      )
+      await expect.poll(() => firstPortalTargets.some(Boolean)).toBe(true)
+      const dialog = document.querySelector('dialog')!
+      expect(firstPortalTargets.filter(Boolean).every((target) => dialog.contains(target))).toBe(
+        true,
+      )
     })
 
     it('runs a row of a menu opened inside the dialog', async () => {

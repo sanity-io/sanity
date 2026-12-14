@@ -354,7 +354,9 @@ export function Dialog({
         <DialogOpenContext value={openStore}>
           <PortalProvider
             __unstable_elements={dialogPortalElements}
-            element={dialogPortalElement ?? portalElement}
+            // Until the dialog's own target is stored, portalled content waits: the outer target is
+            // outside the modal, and inert
+            element={dialogPortalElement}
           >
             <V4PortalBridge element={dialogPortalElement}>
               <PortalBoundaryProvider element={bodyElement} portalElement={dialogPortalElement}>

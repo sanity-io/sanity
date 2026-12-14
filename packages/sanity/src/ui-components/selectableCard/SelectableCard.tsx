@@ -96,6 +96,7 @@ export function SelectableCard({
   return (
     <Box
       data-ui="SelectableCard"
+      data-as={typeof as === 'string' ? as : as ? undefined : 'button'}
       {...(flex === undefined ? undefined : {flexBasis: '0%', flexGrow: flex, flexShrink: 1})}
       {...(props as object)}
       as={Press}
@@ -104,7 +105,6 @@ export function SelectableCard({
         tone !== 'inherit' && toneClassName(tone === 'neutral' ? 'default' : tone),
         className,
       )}
-      data-as={typeof as === 'string' ? as : as ? undefined : 'button'}
       data-display={display}
       data-focus-ring={__unstable_focusRing ? '' : undefined}
       data-muted={muted ? '' : undefined}
