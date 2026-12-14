@@ -32,25 +32,12 @@ export function MenuMarkSlot(props: {children: ReactNode}): JSX.Element {
 }
 
 /**
- * “No release”: the Drafts ring at the same size, in grey. With no release applied you see the
- * versions themselves, so the row takes their mark, muted (Default has the grey rhombus).
+ * “No release”: Drafts' ring (the `ReleaseAvatarIcon` small drafts glyph), as an icon component so
+ * it sits in the menu's icon column like every other mark. The row draws it muted.
  *
  * @internal
  */
-export function NoReleaseMark(): JSX.Element {
-  // Drafts' ring at Drafts' size (`ReleaseAvatarIcon` with `size="small"`), in the muted colour
-  return (
-    <Icon
-      icon={RingIcon}
-      size={1}
-      style={{
-        color: 'var(--card-muted-fg-color)',
-        ['--card-icon-color' as string]: 'var(--card-muted-fg-color)',
-        ['--sui-icon-color' as string]: 'var(--card-muted-fg-color)',
-      }}
-    />
-  )
-}
+export const NoReleaseMark = RingIcon
 
 /**
  * Draws a mark in the menu's icon column. An icon component goes through `Icon`, with the menu
@@ -105,11 +92,13 @@ export function PerspectiveMenuSummaryRow(props: {
   label?: string
   /** Keeps the mark's column empty, so the value stays in the title column. */
   markHidden?: boolean
+  /** The mark's colour (the variant colour, or muted); else the menu's icon colour. */
+  markColor?: string
   onOpen: () => void
   testId: string
   value: string
 }): JSX.Element {
-  const {label, mark, markHidden, onOpen, testId, value} = props
+  const {label, mark, markColor, markHidden, onOpen, testId, value} = props
   return (
     <Card
       as="button"
@@ -122,9 +111,10 @@ export function PerspectiveMenuSummaryRow(props: {
       type="button"
     >
       <Flex alignItems="center" gap={2} paddingLeft={3} paddingRight={3} paddingY={3}>
-        <MenuMarkSlot>
-          <MenuMark hidden={markHidden} mark={mark} />
-        </MenuMarkSlot>
+        {/* The menu items' icon column: 4px after a 25px glyph box pulled in by 0.375rem */}
+        <Box paddingRight={1}>
+          <MenuMark color={markColor} hidden={markHidden} mark={mark} />
+        </Box>
         {label && (
           <Box flexShrink={0} style={{width: 64}}>
             <Text as="div" size={1} trim style={{color: 'var(--card-muted-fg-color)'}}>

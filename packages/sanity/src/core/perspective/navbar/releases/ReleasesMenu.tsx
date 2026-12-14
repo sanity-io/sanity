@@ -1,6 +1,7 @@
 import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {RhombusFilledIcon} from '@sanity/icons/RhombusFilled'
 import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
@@ -53,12 +54,7 @@ import {
   NewVariantDefinitionMenuItem,
   ViewVariantDefinitionsMenuItem,
 } from './VariantDefinitionMenuItems'
-import {
-  DefaultVariantMark,
-  useSelectedVariantTitle,
-  useVariantRows,
-  VariantMenuSection,
-} from './VariantMenuSection'
+import {useSelectedVariantTitle, useVariantRows, VariantMenuSection} from './VariantMenuSection'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const OversizedButton = styled(Button)`
@@ -68,6 +64,11 @@ const OversizedButton = styled(Button)`
 // Opened from the menu, so the dialog (form, date handling) is fetched on first use rather
 // than with the navbar. Opening the menu starts the fetch, so the chunk is normally there by
 // the time the item is clicked and the dialog opens without a wait.
+/** The variant colour, as `VariantMark` paints it. */
+const VARIANT_MARK_COLOR = 'var(--card-badge-suggest-icon-color)'
+/** Default and No release: real but neutral (Default) or absent (No release), so muted. */
+const MUTED_MARK_COLOR = 'var(--card-muted-fg-color)'
+
 const importCreateReleaseDialog = () =>
   import('../../../releases/components/dialog/CreateReleaseDialog.lazy')
 
@@ -280,13 +281,14 @@ export function ReleasesMenu({
   const isFiltering = filterQuery.trim().length > 0
   // Each dimension keeps one mark on its row and on its full list's back row, so the two read as
   // one place: the variant mark, and the calendar the release links in the footer use
-  const variantMark = <VariantMark size="row" />
+  // Marks as icon components, so they sit in the menu's icon column like every other icon
+  const variantMark = RhombusFilledIcon
   // A picked release shows its own type icon, as a picked variant shows its rhombus; with none
   // picked, an empty ring says nothing is applied
   const releaseMark = isReleaseDocument(selectedPerspective) ? (
     <ReleaseAvatarIcon release={selectedPerspective} size="small" />
   ) : (
-    <NoReleaseMark />
+    NoReleaseMark
   )
   // With variants, the first view shows Published and Drafts and puts the releases behind their
   // row; a search lists every match
@@ -424,7 +426,8 @@ export function ReleasesMenu({
                         testId="perspective-menu-variant-group"
                       />
                       <PerspectiveMenuSummaryRow
-                        mark={variantTitle ? variantMark : <DefaultVariantMark />}
+                        mark={variantMark}
+                        markColor={variantTitle ? VARIANT_MARK_COLOR : MUTED_MARK_COLOR}
                         onOpen={() => openView('variant')}
                         testId="perspective-menu-variant-row"
                         value={variantTitle ?? t('navbar.variant.default')}
@@ -447,6 +450,7 @@ export function ReleasesMenu({
                         />
                         <PerspectiveMenuSummaryRow
                           mark={releaseMark}
+                          markColor={selectedReleaseTitle ? undefined : MUTED_MARK_COLOR}
                           onOpen={() => openView('release')}
                           testId="perspective-menu-release-row"
                           value={selectedReleaseTitle ?? t('release.navbar.no-release')}
