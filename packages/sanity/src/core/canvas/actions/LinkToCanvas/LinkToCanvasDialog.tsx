@@ -1,6 +1,5 @@
 import {type SanityDocument} from '@sanity/client'
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
-import {Card} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {useCallback, useId} from 'react'
 import {Text, Box} from 'ui5'
@@ -78,11 +77,11 @@ export const LinkToCanvasDialog = ({
             exit={{opacity: 0}}
             transition={{duration: 0.3}}
           >
-            <Card border tone="critical" padding={4} radius={3}>
+            <Box border tone="critical" padding={4} radius={3}>
               <Text size={1} weight="medium" as="div" trim={true} tone="critical">
                 {error || t('dialog.link-to-canvas.error')}
               </Text>
-            </Card>
+            </Box>
           </motion.div>
         )}
         {status === 'diff' && response && (

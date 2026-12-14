@@ -3,7 +3,6 @@ import {DesktopIcon} from '@sanity/icons/Desktop'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {type ComponentType, type ReactNode, useCallback, use, useState} from 'react'
 import {type ObjectSchemaType} from 'sanity'
 import {PresentationContext} from 'sanity/_singletons'
@@ -12,6 +11,7 @@ import {useIntentLink} from 'sanity/router'
 import {Spinner, Text, Flex, Box, Icon} from 'ui5'
 
 import {usePaneRouter} from '../../structure/components/paneRouter/usePaneRouter'
+import {SelectableCard} from '../../ui-components/selectableCard/SelectableCard'
 import {DEFAULT_TOOL_NAME, DEFAULT_TOOL_TITLE} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
 import {
@@ -68,8 +68,38 @@ export function LocationsBanner(props: {
   const ToneIcon = tone ? TONE_ICONS[tone] : undefined
 
   if (!resolvers || status === 'empty') return null
+
+  const summary = (
+    <Flex gap={3}>
+      <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
+        {isResolving ? (
+          <Spinner size={1} />
+        ) : locationsCount === 0 ? (
+          <Icon size={1} icon={InfoOutlineIcon} tone={tone} style={{margin: '-0.375rem'}} />
+        ) : (
+          <Icon
+            size={1}
+            icon={ChevronRightIcon}
+            tone={tone}
+            style={{
+              transform: `rotate(${expanded ? '90deg' : 0})`,
+              transition: 'transform 100ms ease-in-out',
+              margin: '-0.375rem',
+            }}
+          />
+        )}
+      </Box>
+      <Box flexBasis="0%" flexGrow={1}>
+        <Text size={1} weight="medium" as="div" trim={true} tone={tone}>
+          {showPresentationTitle && <>{options.title || DEFAULT_TOOL_TITLE} &middot; </>}
+          {title}
+        </Text>
+      </Box>
+    </Flex>
+  )
+
   return (
-    <Card padding={1} radius={2} border tone={tone}>
+    <Box padding={1} radius={2} border tone={tone ?? 'default'}>
       <div style={{margin: -1}}>
         {!locations && (
           <Flex alignItems="flex-start" gap={3} padding={3}>
@@ -88,46 +118,22 @@ export function LocationsBanner(props: {
         )}
         {locations && (
           <>
-            <Card
-              as={locationsCount ? 'button' : undefined}
-              onClick={toggle}
-              padding={3}
-              radius={1}
-              tone="inherit"
+            {locationsCount ? (
+              <SelectableCard onClick={toggle} padding={3} radius={1} tone="inherit">
+                {summary}
+              </SelectableCard>
+            ) : (
+              <Box padding={3} radius={1}>
+                {summary}
+              </Box>
+            )}
+            <Flex
+              display={expanded ? 'flex' : 'none'}
+              hidden={!expanded}
+              marginTop={1}
+              gap={1}
+              flexDirection="column"
             >
-              <Flex gap={3}>
-                <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                  {isResolving ? (
-                    <Spinner size={1} />
-                  ) : locationsCount === 0 ? (
-                    <Icon
-                      size={1}
-                      icon={InfoOutlineIcon}
-                      tone={tone}
-                      style={{margin: '-0.375rem'}}
-                    />
-                  ) : (
-                    <Icon
-                      size={1}
-                      icon={ChevronRightIcon}
-                      tone={tone}
-                      style={{
-                        transform: `rotate(${expanded ? '90deg' : 0})`,
-                        transition: 'transform 100ms ease-in-out',
-                        margin: '-0.375rem',
-                      }}
-                    />
-                  )}
-                </Box>
-                <Box flexBasis="0%" flexGrow={1}>
-                  <Text size={1} weight="medium" as="div" trim={true} tone={tone}>
-                    {showPresentationTitle && <>{options.title || DEFAULT_TOOL_TITLE} &middot; </>}
-                    {title}
-                  </Text>
-                </Box>
-              </Flex>
-            </Card>
-            <Flex hidden={!expanded} marginTop={1} gap={1} flexDirection="column">
               {locations.map((l) => {
                 let active = false
                 if (
@@ -153,7 +159,7 @@ export function LocationsBanner(props: {
           </>
         )}
       </div>
-    </Card>
+    </Box>
   )
 }
 
@@ -192,7 +198,7 @@ function LocationItem(props: {
   const IconComponent = node.icon ?? DesktopIcon
 
   return (
-    <Card
+    <SelectableCard
       key={node.href}
       {...(isCurrentTool ? {} : presentationLinkProps)}
       as="a"
@@ -217,7 +223,7 @@ function LocationItem(props: {
           )}
         </Flex>
       </Flex>
-    </Card>
+    </SelectableCard>
   )
 }
 

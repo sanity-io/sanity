@@ -1,7 +1,7 @@
 import {defineField, defineType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type ComponentProps} from 'react'
 import {type StateLink} from 'sanity/router'
+import {Box} from 'ui5'
 import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -52,13 +52,13 @@ function DocumentBreadcrumbHarness(props: {
   return (
     <TestWrapper schemaTypes={[pageType]} i18nBundles={[presentationUsEnglishLocaleBundle]}>
       <RouterProvider router={router} state={{}} onNavigate={() => {}}>
-        <Card padding={3} borderBottom>
+        <Box tone="default" padding={3} borderBottom>
           <DocumentBreadcrumb
             documentId={props.documentId ?? 'referenced-page'}
             documentType="page"
             mainDocument={props.mainDocument}
           />
-        </Card>
+        </Box>
       </RouterProvider>
     </TestWrapper>
   )

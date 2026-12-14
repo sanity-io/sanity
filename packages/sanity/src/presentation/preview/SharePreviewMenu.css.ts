@@ -8,3 +8,7 @@ export const styledSanityMonogram = css({
   height: '24px', // QrCodeLogoSize
   width: '24px', // QrCodeLogoSize
 })
+
+export const qrCodeBox = css({
+  '&&': {aspectRatio: '1 / 1'},
+})

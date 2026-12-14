@@ -11,7 +11,6 @@ import {
   urlSearchParamVercelSetBypassCookie,
   type VercelSetBypassCookieValue,
 } from '@sanity/preview-url-secret/constants'
-import {Card, usePrefersReducedMotion} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {AnimatePresence, motion, MotionConfig} from 'motion/react'
 import {
@@ -29,11 +28,13 @@ import {
 } from 'react'
 import {useCurrentUser} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Spinner, Code, Text, Flex, VStack, Eyebrow} from 'ui5'
+import {Box, Code, Eyebrow, Flex, Spinner, Text, VStack} from 'ui5'
 
 import {STUDIO_RESIZE_TRANSITION_TYPE} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'
+import {usePrefersReducedMotion} from '../../ui-components/hooks/useMediaQuery'
 import {useToast} from '../../ui-components/toast/useToast'
+import {toneProps} from '../../ui-components/tones/tones'
 import {TooltipDelayGroupProvider} from '../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ErrorCard} from '../components/ErrorCard'
 import {presentationLocaleNamespace} from '../i18n'
@@ -415,7 +416,7 @@ export const Preview = memo(function PreviewComponent(
     <MotionConfig transition={prefersReducedMotion ? {duration: 0} : undefined}>
       <TooltipDelayGroupProvider>
         {previewHeader}
-        <Card flex={1} tone="transparent">
+        <Box flexBasis="0%" flexGrow={1} flexShrink={1} {...toneProps('transparent')}>
           <Flex
             alignItems="center"
             height="100%"
@@ -444,7 +445,9 @@ export const Preview = memo(function PreviewComponent(
                   }}
                 >
                   <MissingPreviewAccessCard
-                    flex={1}
+                    flexBasis="0%"
+                    flexGrow={1}
+                    flexShrink={1}
                     roles={currentUser?.roles}
                     onContinueAnyway={handleContinueWithoutPreviewSecret}
                   />
@@ -487,9 +490,11 @@ export const Preview = memo(function PreviewComponent(
                         style={{opacity: 0}}
                       />
                     )}
-                    <Card
+                    <Box
                       radius={2}
-                      tone={overlaysConnectionTimedOut ? 'caution' : 'inherit'}
+                      {...(overlaysConnectionTimedOut
+                        ? {tone: 'caution' as const}
+                        : toneProps('transparent'))}
                       padding={4}
                       shadow={1}
                     >
@@ -516,7 +521,7 @@ export const Preview = memo(function PreviewComponent(
                             : t('preview-frame.status', {context: 'connecting'})}
                         </Text>
                       </Flex>
-                    </Card>
+                    </Box>
                     {overlaysConnectionTimedOut && (
                       <Button
                         // mode="ghost"
@@ -576,7 +581,9 @@ export const Preview = memo(function PreviewComponent(
                   }}
                 >
                   <ErrorCard
-                    flex={1}
+                    flexBasis="0%"
+                    flexGrow={1}
+                    flexShrink={1}
                     message={t('preview-frame.connection.error.text')}
                     onRetry={handleRetry}
                     onContinueAnyway={handleContinueAnyway}
@@ -584,7 +591,7 @@ export const Preview = memo(function PreviewComponent(
                     {devMode && (
                       <>
                         {overlaysConnection !== 'connected' && (
-                          <Card padding={3} radius={2} tone="critical">
+                          <Box padding={3} radius={2} tone="critical">
                             <VStack gap={3}>
                               <Eyebrow muted size={0} tone="critical" as="div" trim>
                                 {t('preview-frame.overlay.connection-status.label')}
@@ -593,11 +600,11 @@ export const Preview = memo(function PreviewComponent(
                                 {t('channel.status', {context: overlaysConnection})}
                               </Code>
                             </VStack>
-                          </Card>
+                          </Box>
                         )}
 
                         {loadersConnection !== 'connected' && (
-                          <Card padding={3} radius={2} tone="critical">
+                          <Box padding={3} radius={2} tone="critical">
                             <VStack gap={3}>
                               <Eyebrow muted size={0} tone="critical" as="div" trim>
                                 {t('preview-frame.loader.connection-status.label')}
@@ -606,7 +613,7 @@ export const Preview = memo(function PreviewComponent(
                                 {t('channel.status', {context: loadersConnection})}
                               </Code>
                             </VStack>
-                          </Card>
+                          </Box>
                         )}
                       </>
                     )}
@@ -625,7 +632,7 @@ export const Preview = memo(function PreviewComponent(
               variants={iframeVariants}
             />
           </Flex>
-        </Card>
+        </Box>
       </TooltipDelayGroupProvider>
     </MotionConfig>
   )

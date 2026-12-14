@@ -1,5 +1,4 @@
 import {ResetIcon} from '@sanity/icons/Reset'
-import {TextInput, type TextInputClearButtonProps} from '@sanity/ui'
 import {
   type ChangeEvent,
   type KeyboardEvent,
@@ -13,21 +12,25 @@ import {
 import {useTranslation} from 'sanity/i18n'
 
 import {useActiveWorkspace} from '../../core/studio/activeWorkspaceMatcher/useActiveWorkspace'
+import {
+  TextInput,
+  type TextInputClearButtonProps,
+  type TextInputProps,
+} from '../../ui-components/textInput/TextInput'
 import {presentationLocaleNamespace} from '../i18n'
 import {type PreviewUrlRef} from '../machines/preview-url'
 import {useAllowPatterns} from '../useAllowPatterns'
 import {useTargetOrigin} from '../useTargetOrigin'
 
 export function PreviewLocationInput(props: {
-  fontSize?: number
   onChange: (value: string) => void
   previewUrlRef: PreviewUrlRef
-  padding?: number
+  padding?: TextInputProps['padding']
   prefix?: ReactNode
   suffix?: ReactNode
   value: string
 }): React.JSX.Element {
-  const {fontSize = 1, onChange, padding = 3, prefix, suffix, value, previewUrlRef} = props
+  const {onChange, padding = 3, prefix, suffix, value, previewUrlRef} = props
   const allowOrigins = useAllowPatterns(previewUrlRef)
   const targetOrigin = useTargetOrigin(previewUrlRef)
 
@@ -126,17 +129,13 @@ export function PreviewLocationInput(props: {
       <TextInput
         clearButton={customValidity ? resetButton : undefined}
         customValidity={customValidity}
-        fontSize={fontSize}
         onBlur={handleBlur}
         onClear={handleClear}
         onChange={handleChange}
         onKeyDownCapture={handleKeyDown}
         padding={padding}
         prefix={prefix}
-        style={{zIndex: 1}}
-        radius={2}
         ref={inputRef}
-        gap={padding}
         suffix={suffix}
         value={sessionValue === undefined ? new URL(value, targetOrigin).toString() : sessionValue}
       />

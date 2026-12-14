@@ -8,26 +8,27 @@ import {
   enablePreviewAccessSharing,
 } from '@sanity/preview-url-secret/toggle-preview-access-sharing'
 import {setSecretSearchParams} from '@sanity/preview-url-secret/without-secret-search-params'
-import {Card, Switch} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
+import {clsx} from 'clsx'
 import {AnimatePresence, motion} from 'motion/react'
 import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {useClient, useCurrentUser} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Grid, Box, VStack} from 'ui5'
+import {Box, Flex, Grid, Spinner, Switch, Text, VStack} from 'ui5'
 
 import {pauseWhileDocumentHidden} from '../../core/store/listenerGate/listenerGate'
 import {Button} from '../../ui-components/button/Button'
 import {Menu} from '../../ui-components/menu/Menu'
+import {MenuDivider} from '../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../ui-components/menuItem/MenuItem'
 import {useToast} from '../../ui-components/toast/useToast'
+import {toneProps} from '../../ui-components/tones/tones'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
 import {API_VERSION} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
 import {encodeStudioPerspective} from '../util/encodeStudioPerspective'
 import {type PreviewProps} from './Preview'
-import {styledSanityMonogram} from './SharePreviewMenu.css'
+import {qrCodeBox, styledSanityMonogram} from './SharePreviewMenu.css'
 
 const QRCodeSVG = lazy(() => import('./QRCodeSVG'))
 
@@ -203,6 +204,17 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
     }
   }, [client])
 
+  const handleToggle = () => {
+    if (enabling || disabling) return
+    if (!canToggleSharePreviewAccess) {
+      handleUnableToToggle()
+    } else if (url) {
+      void handleDisableSharing()
+    } else {
+      void handleEnableSharing()
+    }
+  }
+
   return (
     <MenuButton
       button={
@@ -248,15 +260,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                   >
                     <Switch
                       checked={enabling || (url !== null && !disabling)}
-                      readOnly={enabling || disabling}
-                      indeterminate={loading}
-                      onChange={
-                        !canToggleSharePreviewAccess
-                          ? handleUnableToToggle
-                          : url
-                            ? handleDisableSharing
-                            : handleEnableSharing
-                      }
+                      onChange={handleToggle}
                     />
                   </Tooltip>
                   <Text size={1} weight="medium" as="div" trim={true}>
@@ -270,15 +274,14 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
               </label>
               <Box padding={3} paddingTop={2}>
                 <VStack gap={3}>
-                  <Card
-                    tone={busy || !url ? 'transparent' : undefined}
-                    style={{
-                      position: 'relative',
-                      aspectRatio: '1 / 1',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
+                  <Flex
+                    alignItems="center"
+                    justifyContent="center"
+                    position="relative"
+                    className={clsx(
+                      qrCodeBox,
+                      (busy || !url) && toneProps('transparent').className,
+                    )}
                   >
                     <AnimatePresence>
                       {busy ? (
@@ -321,7 +324,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                         </MotionText>
                       )}
                     </AnimatePresence>
-                  </Card>
+                  </Flex>
                   <Text muted size={1} as="div" trim={true}>
                     {t('share-preview-menu.qr-code.instructions')}
                   </Text>
@@ -336,11 +339,11 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
               />
             </>
           ) : (
-            <Card padding={2} tone="caution" radius={3}>
+            <Box padding={2} tone="caution" radius={3}>
               <Text style={{textWrap: 'pretty'}} as="div" trim={true} tone="caution">
                 {t('share-preview-menu.error', {context: 'missing-grants'})}
               </Text>
-            </Card>
+            </Box>
           )}
         </Menu>
       }

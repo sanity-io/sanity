@@ -1,21 +1,21 @@
-import {Card, type CardProps, Inline} from '@sanity/ui'
-import {type ReactNode} from 'react'
+import {type ComponentProps, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Container, Flex, Box, VStack} from 'ui5'
 
 import {Button} from '../../ui-components/button/Button'
 import {presentationLocaleNamespace} from '../i18n'
 
-export function ErrorCard(
-  props: {
-    children?: ReactNode
-    title?: string
-    message: string
-    continueAnywayText?: string
-    onRetry?: () => void
-    onContinueAnyway?: () => void
-  } & CardProps,
-): React.JSX.Element {
+/** @internal */
+export type ErrorCardProps = {
+  children?: ReactNode
+  title?: string
+  message: string
+  continueAnywayText?: string
+  onRetry?: () => void
+  onContinueAnyway?: () => void
+} & Omit<ComponentProps<typeof Box>, 'as' | 'children' | 'title' | 'tone'>
+
+export function ErrorCard(props: ErrorCardProps): React.JSX.Element {
   const {children, title, message, continueAnywayText, onRetry, onContinueAnyway, ...restProps} =
     props
 
@@ -34,7 +34,7 @@ export function ErrorCard(
   )
 
   return (
-    <Card height="fill" {...restProps}>
+    <Box tone="default" height="100%" {...restProps}>
       <Flex alignItems="center" height="100%" justifyContent="center">
         <Container padding={4} size={0}>
           <VStack gap={4}>
@@ -50,10 +50,10 @@ export function ErrorCard(
             {children}
 
             {onRetry && onContinueAnyway ? (
-              <Inline gap={2}>
+              <Flex gap={2} flexWrap="wrap" alignItems="center">
                 {retryButton}
                 {continueAnywayButton}
-              </Inline>
+              </Flex>
             ) : onRetry ? (
               <Box>{retryButton}</Box>
             ) : onContinueAnyway ? (
@@ -62,6 +62,6 @@ export function ErrorCard(
           </VStack>
         </Container>
       </Flex>
-    </Card>
+    </Box>
   )
 }

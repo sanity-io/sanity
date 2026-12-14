@@ -1,5 +1,5 @@
 import {css} from '#styled-system/css'
 
 export const wrappedCode = css({
-  whiteSpace: 'pre-wrap',
+  '&&': {whiteSpace: 'pre-wrap'},
 })
