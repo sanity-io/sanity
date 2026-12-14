@@ -19,7 +19,8 @@ export function SelectableRow(props: SelectableRowProps) {
       {...rest}
       as={(as ?? 'button') as 'button'}
       className={className ? `${styles.row} ${className}` : styles.row}
-      data-as={typeof as === 'string' ? as : 'a'}
+      // A component `as` is a link component (an intent or state link)
+      data-as={as === undefined ? 'button' : typeof as === 'string' ? as : 'a'}
       data-pressed={pressed ? '' : undefined}
       data-selected={selected ? '' : undefined}
     />
