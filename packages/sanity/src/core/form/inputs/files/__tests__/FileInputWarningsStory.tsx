@@ -1,8 +1,10 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import noop from 'lodash-es/noop.js'
-import {Text, Flex, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
 import {UploadWarning} from '../common/UploadWarning'
 import {InvalidFileWarning} from '../FileInput/InvalidFileWarning'
@@ -20,36 +22,36 @@ import {InvalidImageWarning} from '../ImageInput/InvalidImageWarning'
 export function FileInputWarningsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 420}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               invalid image
             </Text>
             <InvalidImageWarning onClearValue={noop} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               invalid file
             </Text>
             <InvalidFileWarning onClearValue={noop} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               stale upload
             </Text>
             <UploadWarning onClearStale={noop} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               access policy (FileActionsMenu row)
             </Text>
-            <Flex justifyContent="center" gap={2}>
+            <HStack justify="center" gap={2}>
               <AccessPolicyBadge />
-            </Flex>
+            </HStack>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

@@ -1,6 +1,7 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {type AssetSource, type SchemaType} from '@sanity/types'
-import {type CardTone} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import uniqBy from 'lodash-es/uniqBy.js'
 import {
   type ComponentType,
@@ -13,8 +14,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {type StudioCardTone, useStudioToast} from '../../../../../astryx'
 import {type FIXME} from '../../../../../FIXME'
 import {useClient} from '../../../../../hooks/useClient'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
@@ -38,7 +39,12 @@ import {DropMessage} from '../DropMessage'
 import {type FileInfo, fileTarget} from '../fileTarget/fileTarget'
 import {UploadDestinationPicker} from '../UploadDestinationPicker'
 import {Overlay} from './styles'
-import {root} from './uploadTarget.css'
+
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+  },
+})
 
 type FileEntry = {
   file: File
@@ -65,7 +71,7 @@ export interface UploadTargetProps {
    * Useful when the parent already has a filtered list (e.g. VideoInput with Media Library only).
    */
   assetSources?: AssetSource[]
-  tone?: CardTone
+  tone?: StudioCardTone
   children?: ReactNode
 }
 
@@ -91,7 +97,7 @@ export function uploadTarget<Props>(
       pasteTarget,
       ...rest
     } = props
-    const {push: pushToast} = useToast()
+    const {push: pushToast} = useStudioToast()
     const {t} = useTranslation()
     const client = useClient(DEFAULT_STUDIO_CLIENT_OPTIONS)
     const workspace = useWorkspace()
@@ -134,18 +140,18 @@ export function uploadTarget<Props>(
           }),
           description: rejected.map((task, i) => (
             // oxlint-disable-next-line no-array-index-key
-            <Flex key={i} gap={2} padding={2}>
-              <Box>
-                <Text weight="medium" as="div" trim={true}>
+            <HStack key={i} gap={2} padding={2}>
+              <div>
+                <Text as="div" color="inherit" hasCapsize type="label">
                   {task.file.name}
                 </Text>
-              </Box>
-              <Box>
-                <Text size={1} as="div" trim={true}>
+              </div>
+              <div>
+                <Text as="div" color="inherit" hasCapsize type="supporting">
                   ({task.file.type})
                 </Text>
-              </Box>
-            </Flex>
+              </div>
+            </HStack>
           )),
         })
       },
@@ -317,7 +323,7 @@ export function uploadTarget<Props>(
     // Derived on every render rather than stored in state: `isReadOnly` changes after mount (the
     // form is read-only until the document pair is ready and while reconnecting), and a tone
     // captured once at mount would keep the read-only look after the form becomes editable.
-    const tone: CardTone =
+    const tone: StudioCardTone =
       toneFromProps ??
       getHoverTone(hoveringFiles, isFileAccepted) ??
       (isReadOnly ? 'transparent' : 'default')
@@ -367,7 +373,7 @@ export function uploadTarget<Props>(
     )
 
     return (
-      <div className={root}>
+      <div {...stylex.props(styles.root)}>
         {showAssetSourceDestinationPicker && (
           <UploadDestinationPicker
             assetSources={assetSourcesWithUploadByName}
@@ -404,7 +410,7 @@ export function uploadTarget<Props>(
 function getHoverTone(
   hoveringFiles: FileInfo[],
   isFileAccepted: (file: FileInfo) => boolean,
-): CardTone | undefined {
+): StudioCardTone | undefined {
   if (hoveringFiles.length === 0) {
     return undefined
   }

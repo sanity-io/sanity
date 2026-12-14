@@ -1,12 +1,20 @@
-import {Card, type CardProps} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType} from 'react'
-import {styled} from 'styled-components'
 
+import {StudioCard, type StudioCardProps} from '../../../../../astryx'
 import {withFocusRing} from '../../../../components/withFocusRing/withFocusRing'
 import {uploadTarget} from './uploadTarget'
 
-const StyledCard = styled(Card as ComponentType<CardProps>)`
-  height: 100%;
-`
+const styles = stylex.create({
+  root: {
+    height: '100%',
+  },
+})
 
-export const UploadTargetCard = withFocusRing(uploadTarget(StyledCard))
+function UploadCard(props: StudioCardProps) {
+  return <StudioCard {...props} xstyle={styles.root} />
+}
+
+export const UploadTargetCard = withFocusRing(
+  uploadTarget(UploadCard as ComponentType<StudioCardProps>),
+)

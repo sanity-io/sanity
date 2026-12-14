@@ -52,11 +52,9 @@ describe('FileInput with empty state', () => {
     expect(screen.getByTestId(fileBrowseTestId('test-source'))).toBeInTheDocument()
     // Upload button should NOT be present
     expect(screen.queryByTestId('file-input-upload-button-test-source')).not.toBeInTheDocument()
-    // The browse button's parent flex container should have justify-content: flex-end
+    // The browse button's parent container should have justify-content: flex-end
     const browseButton = screen.getByTestId(fileBrowseTestId('test-source'))
-    const flexContainer = browseButton.closest('[data-ui="Flex"]')
-    expect(flexContainer).toBeInTheDocument()
-    expect(flexContainer).toHaveClass('sui-justify-content-flex-end')
+    expect(getComputedStyle(browseButton.parentElement!).justifyContent).toBe('flex-end')
   })
 
   it('shows invalid file warning when asset ref is not a valid file source', async () => {

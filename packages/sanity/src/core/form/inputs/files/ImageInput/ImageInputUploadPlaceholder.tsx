@@ -1,8 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {memo, useCallback} from 'react'
-import {Flex} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'
 import {type BaseImageInputProps} from './types'
 
@@ -40,11 +40,17 @@ function ImageInputUploadPlaceholderComponent(props: {
 
   return (
     <div style={{padding: 1}}>
-      <Card tone={readOnly ? 'transparent' : 'inherit'} border paddingX={3} paddingY={2} radius={2}>
+      <StudioCard
+        tone={readOnly ? 'transparent' : 'inherit'}
+        border
+        paddingX={3}
+        paddingY={2}
+        radius={2}
+      >
         {disableNew ? (
-          <Flex alignItems="center" justifyContent="flex-end">
+          <HStack align="center" justify="end">
             {renderBrowser()}
-          </Flex>
+          </HStack>
         ) : (
           <UploadPlaceholder
             assetSources={assetSources}
@@ -57,7 +63,7 @@ function ImageInputUploadPlaceholderComponent(props: {
             type="image"
           />
         )}
-      </Card>
+      </StudioCard>
     </div>
   )
 }

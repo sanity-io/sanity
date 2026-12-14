@@ -1,13 +1,26 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {type IconComponent} from '@sanity/icons'
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {ImageIcon} from '@sanity/icons/Image'
 import {ReadOnlyIcon} from '@sanity/icons/ReadOnly'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type FileLike} from '../../../studio/uploads/types'
-import {root} from './PlaceholderText.css'
+import {iconSizeStyles, mutedStyles} from '../../arrays/common/typography'
+
+const styles = stylex.create({
+  root: {
+    pointerEvents: 'none',
+  },
+  icon: {
+    margin: '-0.375rem',
+  },
+})
 
 interface Props {
   readOnly?: boolean
@@ -24,19 +37,19 @@ export function PlaceholderText(props: Props) {
 
   const {t} = useTranslation()
 
-  const messageIcon = useMemo(() => {
+  const messageIcon = useMemo((): IconComponent => {
     if (readOnly) {
-      return <ReadOnlyIcon />
+      return ReadOnlyIcon
     }
 
     if (
       (hoveringFiles && typeof rejectedFilesCount !== 'undefined' && rejectedFilesCount > 0) ||
       directUploads === false
     ) {
-      return <AccessDeniedIcon />
+      return AccessDeniedIcon
     }
 
-    return isFileType ? <BinaryDocumentIcon /> : <ImageIcon />
+    return isFileType ? BinaryDocumentIcon : ImageIcon
   }, [directUploads, hoveringFiles, isFileType, readOnly, rejectedFilesCount])
 
   const messageText = useMemo(() => {
@@ -63,12 +76,17 @@ export function PlaceholderText(props: Props) {
   }, [acceptedFiles, directUploads, hoveringFiles, readOnly, rejectedFilesCount, t, type])
 
   return (
-    <Flex alignItems="center" className={root} gap={3} justifyContent="center" paddingLeft={1}>
-      <Icon muted size={1} icon={messageIcon} style={{margin: '-0.375rem'}} />
+    <HStack align="center" gap={3} justify="center" paddingInlineStart={1} xstyle={styles.root}>
+      <Icon
+        color="inherit"
+        icon={messageIcon}
+        size="md"
+        xstyle={[iconSizeStyles.size1, mutedStyles.text, styles.icon]}
+      />
 
-      <Text size={1} muted as="div" trim={true}>
+      <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={mutedStyles.text}>
         {messageText}
       </Text>
-    </Flex>
+    </HStack>
   )
 }

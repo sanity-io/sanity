@@ -1,5 +1,5 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {lazy, Suspense} from 'react'
-import {VStack} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
@@ -43,7 +43,7 @@ export function ImageInputHotspotInput(props: {
       width={1}
     >
       <PresenceOverlay>
-        <VStack gap={5}>
+        <VStack gap={8}>
           {withImageTool &&
             (imageUrl ? (
               <Suspense fallback={<LoadingBlock />}>

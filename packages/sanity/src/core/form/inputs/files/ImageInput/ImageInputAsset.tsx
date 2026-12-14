@@ -1,13 +1,20 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {getImageDimensions} from '@sanity/asset-utils'
 import {type AssetSource, type UploadState} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {type CSSProperties, type FocusEvent, memo, useCallback, useMemo} from 'react'
-import {Box} from 'ui5'
 
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {type InputOnSelectFileFunctionProps, type InputProps} from '../../../types/inputProps'
 import {UploadTargetCard} from '../common/uploadTarget/UploadTargetCard'
 import {UploadWarning} from '../common/UploadWarning'
 import {type BaseImageInputProps, type BaseImageInputValue} from './types'
+
+const styles = stylex.create({
+  warning: {
+    marginBottom: primitives['--sanity-space-2'],
+  },
+})
 
 const ASSET_FIELD_PATH = ['asset'] as const
 
@@ -76,9 +83,9 @@ function ImageInputAssetComponent(props: {
   return (
     <div style={customProperties}>
       {isStale && (
-        <Box marginBottom={2}>
+        <div {...stylex.props(styles.warning)}>
           <UploadWarning onClearStale={handleClearUploadState} />
-        </Box>
+        </div>
       )}
       <ChangeIndicator path={path} hasFocus={!!inputProps.focused} isChanged={inputProps.changed}>
         {value?._upload ? (
@@ -93,7 +100,6 @@ function ImageInputAssetComponent(props: {
             onOpenSourceForUpload={onOpenSourceForUpload}
             onSelectFile={handleSelectFile}
             radius={2}
-            sizing="border"
             tabIndex={0}
             types={[schemaType]}
           >

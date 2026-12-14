@@ -1,3 +1,4 @@
+import {components} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {isImageSource} from '@sanity/asset-utils'
 import {
   type AssetFromSource,
@@ -5,12 +6,12 @@ import {
   type ImageAsset,
   type UploadState,
 } from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import get from 'lodash-es/get.js'
 import {Fragment, memo, type ReactNode, useCallback, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
-import {VStack} from 'ui5'
 
+import {useStudioToast} from '../../../../astryx'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useAssetLimitsUpsellContext} from '../../../../limits/context/assets/AssetLimitUpsellProvider'
 import {FormInput} from '../../../components/FormInput'
@@ -40,6 +41,14 @@ import {useAccessPolicy} from './useAccessPolicy'
 
 export {BaseImageInputProps}
 
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: components['--sanity-field-gap'],
+  },
+})
+
 function BaseImageInputComponent(props: BaseImageInputProps): React.JSX.Element {
   const {
     assetSources,
@@ -66,7 +75,7 @@ function BaseImageInputComponent(props: BaseImageInputProps): React.JSX.Element 
     schemaType,
     value,
   } = props
-  const {push} = useToast()
+  const {push} = useStudioToast()
   const {t} = useTranslation()
   const renderedMembers = useRenderMembers(schemaType, members)
 
@@ -452,7 +461,7 @@ function BaseImageInputComponent(props: BaseImageInputProps): React.JSX.Element 
 
   return (
     // The Stack space should match the space in ObjectInput
-    <VStack gap={5} data-testid="image-input">
+    <div data-testid="image-input" {...stylex.props(styles.root)}>
       {renderedMembers.map((member) => {
         if (member.kind === 'field' && (member.name === 'crop' || member.name === 'hotspot')) {
           // we're rendering these separately
@@ -521,7 +530,7 @@ function BaseImageInputComponent(props: BaseImageInputProps): React.JSX.Element 
         />
       )}
       {selectedAssetSource && renderAssetSource()}
-    </VStack>
+    </div>
   )
 }
 
