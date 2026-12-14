@@ -7,7 +7,6 @@ import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
 import {Box, Flex} from 'ui5'
 
-import {specificity} from '../../../../kit/specificity.stylex'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
@@ -41,16 +40,8 @@ const styles = stylex.create({
    */
   globalPerspectiveMenu: {
     '--perspective-menu-viewport-inset': '12px',
-    'minWidth': {
-      default: null,
-      [specificity.outrank]:
-        'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
-    },
-    'maxWidth': {
-      default: null,
-      [specificity.outrank]:
-        'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
-    },
+    'minWidth': 'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'maxWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
   },
   /**
    * The variants beta's menu layout: the layer line runs through the centre of the 21px leading
@@ -68,7 +59,7 @@ const styles = stylex.create({
     backgroundColor: 'var(--card-bg-color)',
   },
   menuItemIcon: {
-    display: {default: null, [specificity.outrank]: 'inline'},
+    display: 'inline',
   },
 })
 
@@ -263,6 +254,7 @@ export function ReleasesMenu({
             }
             data-testid="release-menu"
             ref={menuRef}
+            gap={0}
             padding={0}
             style={menuStyle}
           >

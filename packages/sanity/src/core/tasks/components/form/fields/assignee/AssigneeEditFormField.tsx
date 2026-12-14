@@ -9,7 +9,6 @@ import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
-import {specificity} from '../../../../../../kit/specificity.stylex'
 import {Tooltip} from '../../../../../../ui-components/tooltip/Tooltip'
 import {useFormValue} from '../../../../../form/contexts/FormValue'
 import {set} from '../../../../../form/patch/patch'
@@ -24,10 +23,10 @@ import {AssigneeSelectionMenu} from './AssigneeSelectionMenu'
 const styles = stylex.create({
   // Button sets `padding: 0` on its root; these win over it regardless of sheet order.
   styledButton: {
-    paddingTop: {default: null, [specificity.outrank]: 3},
-    paddingBottom: {default: null, [specificity.outrank]: 3},
-    paddingLeft: {default: null, [specificity.outrank]: 6},
-    paddingRight: {default: null, [specificity.outrank]: 6},
+    paddingTop: 3,
+    paddingBottom: 3,
+    paddingLeft: 6,
+    paddingRight: 6,
   },
 })
 

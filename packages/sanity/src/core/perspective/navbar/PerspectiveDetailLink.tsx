@@ -15,7 +15,6 @@ import {
 import {type IntentParameters, useIntentLink} from 'sanity/router'
 import {Box, Flex, IconButton, type PaddingProps} from 'ui5'
 
-import {specificity} from '../../../kit/specificity.stylex'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 
 /**
@@ -63,15 +62,9 @@ const styles = stylex.create({
    * pointer or keyboard focus), not only the selected perspective, so this follows the attribute.
    */
   detailLink: {
-    '--background-color': {
-      default: null,
-      [specificity.outrank]: 'color-mix(in srgb, currentColor 8%, transparent)',
-    },
-    '--border-color': {
-      default: null,
-      [specificity.outrank]: 'color-mix(in srgb, currentColor 30%, transparent)',
-    },
-    'pointerEvents': {default: null, [specificity.outrank]: 'auto'},
+    '--background-color': 'color-mix(in srgb, currentColor 8%, transparent)',
+    '--border-color': 'color-mix(in srgb, currentColor 30%, transparent)',
+    'pointerEvents': 'auto',
     '--foreground-color': {
       default: null,
       [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',

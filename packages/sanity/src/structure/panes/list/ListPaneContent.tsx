@@ -1,4 +1,3 @@
-import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
 import {styled} from 'styled-components'
@@ -8,7 +7,7 @@ import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListItemContext} from '../../../core/components/commandList/types'
 import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'
 import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
-import {paneCommandListStyles} from '../../components/pane/PaneCommandList.styles'
+import {paneCommandListClassName} from '../../components/pane/PaneCommandList.styles'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {usePaneLayout} from '../../components/pane/usePaneLayout'
 import {PaneItem} from '../../components/paneItem/PaneItem'
@@ -141,7 +140,7 @@ export function ListPaneContent(props: ListPaneContentProps) {
           activeItemDataAttr="data-hovered"
           ariaLabel={title}
           canReceiveFocus
-          className={stylex.props(paneCommandListStyles.paneCommandList).className}
+          className={paneCommandListClassName}
           getItemDisabled={getItemDisabled}
           itemHeight={51}
           items={items}

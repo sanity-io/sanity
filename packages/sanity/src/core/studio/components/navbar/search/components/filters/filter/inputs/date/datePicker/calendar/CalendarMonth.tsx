@@ -1,7 +1,6 @@
 import * as stylex from '@stylexjs/stylex'
 import {Text, Grid, Box} from 'ui5'
 
-import {specificity} from '../../../../../../../../../../../../kit/specificity.stylex'
 import {useTranslation} from '../../../../../../../../../../../i18n/hooks/useTranslation'
 import {CalendarDay} from './CalendarDay'
 import {SHORT_WEEK_DAY_KEYS} from './constants'
@@ -10,7 +9,7 @@ import {useWeeksOfMonth} from './utils'
 
 const styles = stylex.create({
   customGrid: {
-    gridTemplateColumns: {default: null, [specificity.outrank]: 'repeat(7, minmax(44px, auto))'},
+    gridTemplateColumns: 'repeat(7, minmax(44px, auto))',
   },
 })
 

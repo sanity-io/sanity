@@ -20,7 +20,6 @@ import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldAct
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
 import {useDocumentIdStack} from '../../../../core/hooks/useDocumentIdStack'
 import {useGlobalCopyPasteElementHandler} from '../../../../core/hooks/useGlobalCopyPasteElementHandler'
-import {specificity} from '../../../../kit/specificity.stylex'
 import {Pane} from '../../../components/pane/Pane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
@@ -40,20 +39,9 @@ import {DocumentActionShortcuts} from '../keyboardShortcuts/DocumentActionShortc
 import {getMenuItems} from '../menuItems'
 import {useCompareVersionsDocuments} from '../useCompareVersionsDocuments'
 import {useDocumentPane} from '../useDocumentPane'
+import {documentLayoutStyles} from './DocumentLayout.styles'
 import {DocumentLayoutError} from './DocumentLayoutError'
 import {DocumentLayoutFooter} from './DocumentLayoutFooter'
-
-const styles = stylex.create({
-  changeConnectorRoot: {
-    flexGrow: {default: null, [specificity.outrank]: 1},
-    flexShrink: {default: null, [specificity.outrank]: 1},
-    flexBasis: {default: null, [specificity.outrank]: '0%'},
-    display: {default: null, [specificity.outrank]: 'flex'},
-    flexDirection: {default: null, [specificity.outrank]: 'column'},
-    minHeight: {default: null, [specificity.outrank]: 0},
-    minWidth: {default: null, [specificity.outrank]: 0},
-  },
-})
 
 const EMPTY_ARRAY: [] = []
 
@@ -71,7 +59,7 @@ function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorR
   return (
     <ChangeConnectorRoot
       {...restProps}
-      className={clsx(stylex.props(styles.changeConnectorRoot).className, className)}
+      className={clsx(stylex.props(documentLayoutStyles.changeConnectorRoot).className, className)}
     />
   )
 }

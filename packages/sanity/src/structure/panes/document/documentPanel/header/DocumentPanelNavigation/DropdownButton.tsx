@@ -7,7 +7,6 @@ import {useTranslation} from 'sanity/i18n'
 
 import {ClearPerspectiveIcon} from '../../../../../../core/perspective/navbar/ClearPerspectiveIcon'
 import {truncateString} from '../../../../../../core/util/unicodeString'
-import {specificity} from '../../../../../../kit/specificity.stylex'
 import {Button, type ButtonProps} from '../../../../../../ui-components/button/Button'
 
 /** Large enough that the controls become a pill whatever their height. */
@@ -23,7 +22,7 @@ const styles = stylex.create({
   dropdownButtonCard: {
     overflow: 'hidden',
     width: 'fit-content',
-    alignItems: {default: null, [specificity.outrank]: 'center'},
+    alignItems: 'center',
   },
   /**
    * The corners follow the pill. While something is selected the clear control sits beside the
@@ -32,25 +31,19 @@ const styles = stylex.create({
    * trigger, which made it an only child.
    */
   dropdownButtonTrigger: {
-    borderTopLeftRadius: {default: null, [specificity.outrank]: PILL_RADIUS},
-    borderBottomLeftRadius: {default: null, [specificity.outrank]: PILL_RADIUS},
-    borderTopRightRadius: {
-      default: null,
-      [specificity.outrank]: {default: PILL_RADIUS, [HAS_SELECTION_CHILD]: 0},
-    },
-    borderBottomRightRadius: {
-      default: null,
-      [specificity.outrank]: {default: PILL_RADIUS, [HAS_SELECTION_CHILD]: 0},
-    },
-    zIndex: {default: null, [specificity.outrank]: 1},
+    borderTopLeftRadius: PILL_RADIUS,
+    borderBottomLeftRadius: PILL_RADIUS,
+    borderTopRightRadius: {default: PILL_RADIUS, [HAS_SELECTION_CHILD]: 0},
+    borderBottomRightRadius: {default: PILL_RADIUS, [HAS_SELECTION_CHILD]: 0},
+    zIndex: 1,
   },
   dropdownButtonClear: {
-    borderTopLeftRadius: {default: null, [specificity.outrank]: 0},
-    borderBottomLeftRadius: {default: null, [specificity.outrank]: 0},
-    borderTopRightRadius: {default: null, [specificity.outrank]: PILL_RADIUS},
-    borderBottomRightRadius: {default: null, [specificity.outrank]: PILL_RADIUS},
-    marginLeft: {default: null, [specificity.outrank]: -1},
-    zIndex: {default: null, [specificity.outrank]: {'default': null, ':hover': 2}},
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0,
+    borderTopRightRadius: PILL_RADIUS,
+    borderBottomRightRadius: PILL_RADIUS,
+    marginLeft: -1,
+    zIndex: {'default': null, ':hover': 2},
   },
 })
 

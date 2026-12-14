@@ -10,7 +10,6 @@ import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
 import {Text, Flex, Box, Icon} from 'ui5'
 
-import {specificity} from '../../../../kit/specificity.stylex'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
@@ -60,21 +59,13 @@ const styles = stylex.create({
    */
   variantsMenu: {
     '--perspective-menu-viewport-inset': '12px',
-    'minWidth': {
-      default: null,
-      [specificity.outrank]:
-        'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
-    },
-    'maxWidth': {
-      default: null,
-      [specificity.outrank]:
-        'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
-    },
-    'flexGrow': {default: null, [specificity.outrank]: 1},
-    'flexShrink': {default: null, [specificity.outrank]: 1},
-    'flexBasis': {default: null, [specificity.outrank]: '0%'},
-    'minHeight': {default: null, [specificity.outrank]: 0},
-    'maxHeight': {default: null, [specificity.outrank]: '100%'},
+    'minWidth': 'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'maxWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'flexGrow': 1,
+    'flexShrink': 1,
+    'flexBasis': '0%',
+    'minHeight': 0,
+    'maxHeight': '100%',
   },
   /** Keeps the filter field in view while the menu scrolls. */
   stickyFilter: {
@@ -303,6 +294,7 @@ export function VariantsMenu({
                 ? 'variants-nav-menu'
                 : `variants-nav-menu-${typeKey}`
             }
+            gap={0}
             padding={0}
             ref={menuRef}
             style={menuStyle}

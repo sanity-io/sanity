@@ -4,7 +4,6 @@ import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId}
 import {useTranslation} from 'sanity/i18n'
 import {Box, Flex, Eyebrow} from 'ui5'
 
-import {specificity} from '../../../../../../../kit/specificity.stylex'
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow.css'
@@ -27,21 +26,13 @@ const styles = stylex.create({
    */
   documentNavigationMenu: {
     '--perspective-menu-viewport-inset': '12px',
-    'minWidth': {
-      default: null,
-      [specificity.outrank]:
-        'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
-    },
-    'maxWidth': {
-      default: null,
-      [specificity.outrank]:
-        'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
-    },
-    'flexGrow': {default: null, [specificity.outrank]: 1},
-    'flexShrink': {default: null, [specificity.outrank]: 1},
-    'flexBasis': {default: null, [specificity.outrank]: '0%'},
-    'minHeight': {default: null, [specificity.outrank]: 0},
-    'maxHeight': {default: null, [specificity.outrank]: '100%'},
+    'minWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'maxWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'flexGrow': 1,
+    'flexShrink': 1,
+    'flexBasis': '0%',
+    'minHeight': 0,
+    'maxHeight': '100%',
   },
   /** Keeps the filter field in view while the menu scrolls. */
   stickyFilter: {
@@ -56,7 +47,7 @@ const styles = stylex.create({
    * from the menu's. The browser test checks that the label and the row text line up.
    */
   menuSectionLabel: {
-    paddingLeft: {default: null, [specificity.outrank]: 33},
+    paddingLeft: 33,
   },
 })
 
@@ -138,6 +129,7 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
         <Menu
           className={stylex.props(styles.documentNavigationMenu).className}
           data-testid={testId}
+          gap={0}
           padding={1}
         >
           <Box className={stylex.props(styles.stickyFilter).className} flexShrink={0} padding={1}>

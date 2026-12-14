@@ -15,7 +15,7 @@ import {isDev} from '../../../core/environment'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
 import {getPublishedId} from '../../../core/util/draftUtils'
-import {paneCommandListStyles} from '../../components/pane/PaneCommandList.styles'
+import {paneCommandListClassName} from '../../components/pane/PaneCommandList.styles'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {usePane} from '../../components/pane/usePane'
 import {usePaneLayout} from '../../components/pane/usePaneLayout'
@@ -299,7 +299,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
             activeItemDataAttr="data-hovered"
             ariaLabel={paneTitle}
             canReceiveFocus
-            className={stylex.props(paneCommandListStyles.paneCommandList).className}
+            className={paneCommandListClassName}
             inputElement={searchInputElement}
             itemHeight={51}
             items={items}

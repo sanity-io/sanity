@@ -1,8 +1,6 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 
-import {specificity} from '../../../kit/specificity.stylex'
-
 /**
  * Scroller of the `CommandList` rendered by the list panes (`ListPaneContent`,
  * `DocumentListPaneContent`). Pair it with `paddingLeft={3}`; this class owns the right edge.
@@ -24,15 +22,24 @@ import {specificity} from '../../../kit/specificity.stylex'
  *
  * `overflow-y` must beat `CommandList`'s own `overflow-y: auto`.
  */
-export const paneCommandListStyles = stylex.create({
-  paneCommandList: {
-    paddingRight: {
-      'default': primitives['--sanity-space-3'],
-      '@supports selector(::-webkit-scrollbar)': 0,
-    },
-    overflowY: {
-      default: null,
-      [specificity.outrank]: {'default': null, '@supports selector(::-webkit-scrollbar)': 'scroll'},
-    },
+const styles = stylex.create({
+  base: {
+    paddingRight: primitives['--sanity-space-3'],
+  },
+  withWebkitScrollbar: {
+    overflowY: 'scroll',
+    paddingRight: 0,
   },
 })
+
+/**
+ * `@supports selector(::-webkit-scrollbar)` as a JS check: StyleX's build rewrites the selector
+ * inside the `@supports` condition, so the condition cannot be written in the styles.
+ */
+const supportsWebkitScrollbar =
+  typeof CSS !== 'undefined' && CSS.supports('selector(::-webkit-scrollbar)')
+
+export const paneCommandListClassName = stylex.props(
+  styles.base,
+  supportsWebkitScrollbar && styles.withWebkitScrollbar,
+).className

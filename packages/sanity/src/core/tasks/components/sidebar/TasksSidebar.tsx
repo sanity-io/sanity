@@ -3,7 +3,6 @@ import * as stylex from '@stylexjs/stylex'
 import {use, useCallback, useMemo} from 'react'
 import {Spinner, Flex} from 'ui5'
 
-import {specificity} from '../../../../kit/specificity.stylex'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'
 import {useTasksMode} from '../../context/enabled/useTasksMode'
@@ -43,8 +42,8 @@ const styles = stylex.create({
   contentFlex: {
     // The ui5 Flex also gets `overflow="auto"` (`.sui-overflow-auto`, in the static ui5 sheet), so
     // these win over it.
-    overflowY: {default: null, [specificity.outrank]: 'scroll'},
-    overflowX: {default: null, [specificity.outrank]: 'hidden'},
+    overflowY: 'scroll',
+    overflowX: 'hidden',
   },
 })
 

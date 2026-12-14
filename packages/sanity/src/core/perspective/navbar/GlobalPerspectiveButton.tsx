@@ -5,7 +5,6 @@ import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
 import {Text, VStack} from 'ui5'
 
-import {specificity} from '../../../kit/specificity.stylex'
 import {Button} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -33,7 +32,7 @@ const styles = stylex.create({
     // A block-level card stretches to its parent. The chip should stay as wide
     // as the trigger, including when it is not a flex item.
     width: 'fit-content',
-    alignItems: {default: null, [specificity.outrank]: 'center'},
+    alignItems: 'center',
   },
   /**
    * In the navbar row, whose buttons are 25px tall. Like the classic releases pill, the 33px chip
@@ -41,8 +40,8 @@ const styles = stylex.create({
    * navbar taller. It wins over the card's own margin.
    */
   cardInline: {
-    marginTop: {default: null, [specificity.outrank]: -4},
-    marginBottom: {default: null, [specificity.outrank]: -4},
+    marginTop: -4,
+    marginBottom: -4,
   },
   /**
    * `fullWidth`: the chip fills its parent instead of fitting the trigger. The nav drawer stacks
@@ -63,15 +62,15 @@ const styles = stylex.create({
    * inner span, so these win on both.
    */
   clear: {
-    height: {default: null, [specificity.outrank]: PILL_HEIGHT},
-    paddingTop: {default: null, [specificity.outrank]: 0},
-    paddingBottom: {default: null, [specificity.outrank]: 0},
-    paddingLeft: {default: null, [specificity.outrank]: 2},
-    paddingRight: {default: null, [specificity.outrank]: 2},
-    borderTopRightRadius: {default: null, [specificity.outrank]: PILL_RADIUS},
-    borderBottomRightRadius: {default: null, [specificity.outrank]: PILL_RADIUS},
-    borderTopLeftRadius: {default: null, [specificity.outrank]: 0},
-    borderBottomLeftRadius: {default: null, [specificity.outrank]: 0},
+    height: PILL_HEIGHT,
+    paddingTop: 0,
+    paddingBottom: 0,
+    paddingLeft: 2,
+    paddingRight: 2,
+    borderTopRightRadius: PILL_RADIUS,
+    borderBottomRightRadius: PILL_RADIUS,
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0,
   },
   /**
    * Trigger. The button root ships `padding: 0` and `radius={0}`; these win over both. The left
@@ -79,24 +78,20 @@ const styles = stylex.create({
    * button beside it keeps that edge square.
    */
   trigger: {
-    height: {default: null, [specificity.outrank]: PILL_HEIGHT},
-    paddingLeft: {default: null, [specificity.outrank]: 6},
-    paddingRight: {default: null, [specificity.outrank]: 4},
-    borderTopLeftRadius: {default: null, [specificity.outrank]: PILL_RADIUS},
-    borderBottomLeftRadius: {default: null, [specificity.outrank]: PILL_RADIUS},
+    height: PILL_HEIGHT,
+    paddingLeft: 6,
+    paddingRight: 4,
+    borderTopLeftRadius: PILL_RADIUS,
+    borderBottomLeftRadius: PILL_RADIUS,
     borderTopRightRadius: {'default': null, ':only-child': PILL_RADIUS},
     borderBottomRightRadius: {'default': null, ':only-child': PILL_RADIUS},
   },
-  /**
-   * `fullWidth`: the trigger takes the width the clear control leaves. The label's box inside the
-   * button (between the icon and the caret) is not reachable from here, so a long label is cut by
-   * the chip's `overflow: hidden` rather than by an ellipsis.
-   */
+  /** `fullWidth`: the trigger takes the width the clear control leaves. */
   triggerFullWidth: {
-    flexGrow: {default: null, [specificity.outrank]: 1},
-    flexShrink: {default: null, [specificity.outrank]: 1},
-    flexBasis: {default: null, [specificity.outrank]: '0%'},
-    minWidth: {default: null, [specificity.outrank]: 0},
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '0%',
+    minWidth: 0,
   },
 })
 

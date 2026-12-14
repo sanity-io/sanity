@@ -4,11 +4,9 @@ import * as stylex from '@stylexjs/stylex'
 import {Fragment, type ReactNode} from 'react'
 import {Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
 
-import {specificity} from '../../../../../../kit/specificity.stylex'
-
 const styles = stylex.create({
   footerLink: {
-    color: {default: null, [specificity.outrank]: 'inherit'},
+    color: 'inherit',
   },
 })
 
