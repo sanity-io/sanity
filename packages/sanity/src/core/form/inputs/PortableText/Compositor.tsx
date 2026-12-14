@@ -22,6 +22,7 @@ import {ListIndexProvider, useListIndex} from '@portabletext/plugin-list-index'
 import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {type Path, type PortableTextBlock, type PortableTextTextBlock} from '@sanity/types'
 import {toString as pathToString} from '@sanity/util/paths'
+import {clsx} from 'clsx'
 import {type ReactNode, Suspense, useCallback, useMemo, useRef, useState} from 'react'
 
 import {
@@ -46,10 +47,10 @@ import {
   type PortableTextInputProps,
 } from '../../types/inputProps'
 import {pathToAnchorIdent} from '../../utils/pathToAnchorIdent'
+import {stringDiffContainer} from '../common/diff/string/stringDiffContainer.css'
 import {UploadTargetCard} from '../files/common/uploadTarget/UploadTargetCard'
 import {BlockObjectFallback, TextBlockFallback} from './BlockFallback'
-import {expandedLayer} from './Compositor.css'
-import {Root, StringDiffContainer} from './Compositor.styles'
+import {expandedLayer, root, stringDiffContainerRoot} from './Compositor.css'
 import {useSetPortableTextMemberItemElementRef} from './contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
 import {SelectedAnnotationsProvider} from './contexts/SelectedAnnotationsContext'
@@ -652,7 +653,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
         tabIndex={-1}
         types={schemaTypes.portableText.of}
       >
-        <StringDiffContainer>
+        <div className={clsx(stringDiffContainer, stringDiffContainerRoot)}>
           <Editor
             ariaDescribedBy={ariaDescribedBy}
             elementRef={elementRef}
@@ -673,7 +674,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
             scrollElement={scrollElement}
             setScrollElement={setScrollElement}
           />
-        </StringDiffContainer>
+        </div>
       </UploadTargetCard>
     ),
 
@@ -742,7 +743,8 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                     isChanged={changed}
                     path={path}
                   >
-                    <Root
+                    <div
+                      className={root}
                       data-focused={editorFocused ? '' : undefined}
                       data-read-only={readOnly ? '' : undefined}
                     >
@@ -766,7 +768,7 @@ export function Compositor(props: Omit<InputProps, 'schemaType' | 'arrayFunction
                         </Portal>
                       </Box>
                       <div data-border="" />
-                    </Root>
+                    </div>
                   </ChangeIndicator>
                 </ActivateOnFocus>
               </BoundaryElementProvider>

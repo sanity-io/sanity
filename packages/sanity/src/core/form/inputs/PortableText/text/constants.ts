@@ -1,5 +1,6 @@
 import {type ElementType} from 'react'
-import {type PaddingProps} from 'ui5'
+
+import {type PaddingProps} from '../../../../../ui-kit'
 
 export const TEXT_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 

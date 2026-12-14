@@ -9,7 +9,6 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card, PortalProvider, usePortal} from '@sanity/ui'
 import {useMemo, useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -17,12 +16,13 @@ import {page, userEvent} from 'vitest/browser'
 
 import {isShown, testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, PortalProvider, usePortal} from '../../../../../../ui-kit'
 import {useSchema} from '../../../../../hooks/useSchema'
 import {
   PortableTextMemberSchemaTypesProvider,
   usePortableTextMemberSchemaTypes,
 } from '../../contexts/PortableTextMemberSchemaTypes'
-import {ToolbarCard} from '../../Editor.styles'
+import {toolbarCard} from '../../Editor.css'
 import {BlockStyleSelect} from '../BlockStyleSelect'
 import {getBlockStyles} from '../helpers'
 
@@ -102,11 +102,11 @@ function BlockStyleSelectHarness() {
         <EditorProvider initialConfig={initialConfig}>
           <div ref={setBoundaryElement} style={{minHeight: 480}}>
             <Card border radius={1} style={{maxWidth: 480}}>
-              <ToolbarCard shadow={1}>
+              <Card className={toolbarCard} shadow={1} tone="inherit">
                 <div data-testid="block-style-select" style={{maxWidth: 200}}>
                   <StyleSelect boundaryElement={boundaryElement} />
                 </div>
-              </ToolbarCard>
+              </Card>
               <Card padding={3}>
                 <PortableTextEditable data-testid="editable" style={{outline: 'none'}} />
               </Card>

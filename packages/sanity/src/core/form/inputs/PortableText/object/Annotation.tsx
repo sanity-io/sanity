@@ -4,6 +4,7 @@ import {isEqual} from '@sanity/util/paths'
 import {type ComponentType, useCallback, useEffect, useMemo, useState} from 'react'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {Box} from '../../../../../ui-kit'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {EMPTY_ARRAY} from '../../../../util/empty'
@@ -28,7 +29,7 @@ import {debugRender} from '../debugRender'
 import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
-import {Root, TooltipBox} from './Annotation.styles'
+import {tone, tooltipBox} from './Annotation.css'
 
 interface AnnotationProps {
   children: React.JSX.Element
@@ -132,13 +133,13 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
           placement="bottom"
           portal="default"
           content={
-            <TooltipBox>
+            <Box as="span" className={tooltipBox}>
               <Markers
                 markers={markers}
                 renderCustomMarkers={renderCustomMarkers}
                 validation={validation}
               />
-            </TooltipBox>
+            </Box>
           }
         >
           {text}
@@ -326,8 +327,8 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
   }, [isLink, hasError, hasWarning])
 
   return (
-    <Root
-      $toneKey={toneKey}
+    <span
+      className={tone[toneKey]}
       aria-label={t('inputs.portable-text.annotation-aria-label')}
       data-link={isLink ? '' : undefined}
       data-error={hasError ? '' : undefined}
@@ -336,6 +337,6 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
       onClick={readOnly ? onOpen : undefined}
     >
       {textElement}
-    </Root>
+    </span>
   )
 }

@@ -1,12 +1,11 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
-import {Card} from '@sanity/ui'
-import {Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {expectStable, testHelpers} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Text} from '../../../../../../ui-kit'
 import {type FormNodePresence} from '../../../../../presence/types'
 import {UserPresenceCursor} from '../UserPresenceCursor'
 
