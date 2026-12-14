@@ -1,4 +1,3 @@
-import {BoundaryElementProvider as LegacyBoundaryElementProvider} from '@sanity/ui'
 import {renderHook} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {describe, expect, test} from 'vitest'
@@ -21,12 +20,12 @@ describe('useBoundaryElement', () => {
     expect(result.current.element).toBe(element)
   })
 
-  test('a nested v4 provider that sets null wins over an outer kit provider', () => {
+  test('a nested kit provider that sets null wins over an outer kit provider', () => {
     const outer = document.createElement('div')
     const {result} = renderHook(() => useBoundaryElement(), {
       wrapper: ({children}: {children: ReactNode}) => (
         <BoundaryElementProvider element={outer}>
-          <LegacyBoundaryElementProvider element={null}>{children}</LegacyBoundaryElementProvider>
+          <BoundaryElementProvider element={null}>{children}</BoundaryElementProvider>
         </BoundaryElementProvider>
       ),
     })

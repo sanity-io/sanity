@@ -5,13 +5,18 @@ export {
   submitAccessRequest,
 } from './accessRequests'
 export {deriveAccessRequestState} from './deriveAccessRequestState'
-export {type RequestAccessLabels} from './labels'
+export {type RequestAccessLabels, type ResolvedRequestAccessLabels} from './labels'
 export {getProviderTitle} from './providerTitle'
+export {type RequestAccessView, type RequestAccessViewState} from './requestAccessViewState'
 export {
-  RequestAccessForm,
-  type RequestAccessFormProps,
-  type RequestAccessView,
-} from './RequestAccessForm'
+  getInitials,
+  type LoadedAccessRequestData,
+  type RequestAccessFormState,
+  type RequestAccessLoad,
+  type RequestAccessOptions,
+  useRequestAccessForm,
+  useRequestAccessLoad,
+} from './useRequestAccess'
 export {
   type AccessRequest,
   type AccessRequestState,

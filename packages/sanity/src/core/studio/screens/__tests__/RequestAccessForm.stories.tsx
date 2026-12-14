@@ -1,10 +1,9 @@
+import {type AccessRequestEligibilityState, type AccessUser} from '@sanity/access-ui'
 import {type SanityClient} from '@sanity/client'
-import {Card, Stack, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Grid} from 'ui5'
 
+import {Card, Grid, Stack, Text} from '../../../../kit'
 import {RequestAccessForm} from '../RequestAccessForm'
-import {type AccessRequestEligibilityState, type AccessUser} from '../types'
 
 const RESOURCE_ID = 'project-a'
 const SSO_LOGIN_URL = 'https://www.sanity.io/login/sso/acme'

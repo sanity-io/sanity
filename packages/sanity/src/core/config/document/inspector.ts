@@ -1,5 +1,6 @@
-import {type ButtonTone} from '@sanity/ui'
 import {type ComponentType} from 'react'
+
+import {type ButtonTone} from '../../../kit'
 
 /** @hidden @beta */
 export interface DocumentInspectorProps {

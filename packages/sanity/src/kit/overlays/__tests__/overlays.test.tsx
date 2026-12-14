@@ -1,4 +1,3 @@
-import {Portal as LegacyPortal} from '@sanity/ui'
 import {render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
@@ -345,20 +344,16 @@ describe('Dialog', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('renders portals inside itself, kit and @sanity/ui v4, so they stay in the top layer', () => {
+  it('renders portals inside itself, so they stay in the top layer', () => {
     render(
       <Dialog header="Title" id="dialog">
         <Portal>
           <p>Kit portal</p>
         </Portal>
-        <LegacyPortal>
-          <p>Legacy portal</p>
-        </LegacyPortal>
       </Dialog>,
     )
     const dialog = screen.getByRole('dialog', {hidden: true})
     expect(dialog).toContainElement(screen.getByText('Kit portal'))
-    expect(dialog).toContainElement(screen.getByText('Legacy portal'))
   })
 
   it('passes the content ref the scrolling body', () => {

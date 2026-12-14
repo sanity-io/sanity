@@ -1,4 +1,3 @@
-import {Portal as LegacyPortal} from '@sanity/ui'
 import {type ReactNode, useRef, useState} from 'react'
 import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -59,21 +58,6 @@ function Closer(props: {children: ReactNode; element: HTMLElement | null; onClos
 }
 
 describe('layers', () => {
-  test('a legacy @sanity/ui Portal inside a kit Dialog stays interactive', async () => {
-    const onClick = vi.fn()
-    await render(
-      <Dialog header="Dialog" id="dialog" onClose={() => {}}>
-        <LegacyPortal>
-          <button onClick={onClick} type="button">
-            Legacy portal button
-          </button>
-        </LegacyPortal>
-      </Dialog>,
-    )
-    await page.getByRole('button', {name: 'Legacy portal button'}).click({timeout: 3000})
-    expect(onClick).toHaveBeenCalledTimes(1)
-  })
-
   test('Escape closes a popover inside a dialog first, then the dialog', async () => {
     const onClose = vi.fn()
     const onPopoverClosed = vi.fn()

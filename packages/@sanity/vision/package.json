@@ -129,7 +129,6 @@
     "react-dom": "catalog:",
     "sanity": "workspace:*",
     "storybook": "catalog:",
-    "styled-components": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
