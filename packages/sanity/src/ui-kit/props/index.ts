@@ -1,2 +1,10 @@
 export * from './defs'
-export {resolveProps, type Responsive, toPx} from './resolve'
+export {
+  type AliasPropDef,
+  type FreePropDef,
+  type PropDefs,
+  resolveProps,
+  type Responsive,
+  toPx,
+  type UnionClassMap,
+} from './resolve'

@@ -839,6 +839,7 @@ exports[`exports snapshot 1`] = `
     "KitDialogContext": "object",
     "KitLayerContext": "object",
     "KitPortalContext": "object",
+    "KitThemeContext": "object",
     "KitTooltipDelayGroupContext": "object",
     "LiveUserApplicationContext": "object",
     "LocaleContext": "object",
