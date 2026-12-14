@@ -264,6 +264,20 @@ describe('Portable Text Input', () => {
       await expect.poll(() => field?.querySelector('[data-focused]') ?? null).toBeNull()
     })
 
+    it('draws the theme focus ring outside the focused editor', async () => {
+      const {getFocusedPortableTextEditor} = testHelpers()
+      void render(<ObjectBlockHarness />)
+      await getFocusedPortableTextEditor('field-body')
+
+      const field = window.document.querySelector('[data-testid="field-body"]')
+      await expect
+        .poll(() => field?.querySelector('[data-focused] [data-border]') ?? null)
+        .not.toBeNull()
+      const border = field!.querySelector<HTMLElement>('[data-focused] [data-border]')!
+      expect(getComputedStyle(border).outlineStyle).not.toBe('none')
+      expect(Number.parseFloat(getComputedStyle(border).outlineWidth)).toBeGreaterThan(0)
+    })
+
     it('Double-clicking opens a block', async () => {
       const {getFocusedPortableTextEditor, settleChromaticEndState} = testHelpers()
       void render(<ObjectBlockHarness />)

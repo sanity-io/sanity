@@ -28,9 +28,12 @@ export const root = css({
     pointerEvents: 'none',
   },
 
+  // The theme's focus ring outside the border, as ui5's own text inputs draw it
   '&:not([data-read-only])[data-focused] [data-border]': {
     '--input-box-shadow':
       'inset 0 0 0 1px var(--card-focus-ring-color), inset 0 0 0 1px var(--sanity-color-input-default-enabled-border)',
+    'outline': 'var(--sui-focus-outline)',
+    'outlineOffset': 'var(--sui-focus-offset)',
   },
 })
 
