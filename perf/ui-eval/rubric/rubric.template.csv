@@ -1,0 +1,10 @@
+area,title,weight,computedPoints,inputs,method,astryx,stylex-uisdk,panda-baseui,ui5
+fidelity,Visual fidelity to v4 baseline,20,20,diff.surfaceMedian.maskedSsim diff.surfaceMedian.maskedPixelDiffPct,"mean of masked SSIM relative to the best arm and (100 − masked pixel %) relative to the best arm, × 20",,,,
+theme,Theme and brand conformance,10,10,theme.score,"share of sampled style values that resolve to a token, × 10",,,,
+judge,"Blind judge ""looks like Sanity"" and polish",10,0,,manual: (mean judge score − 1) / 4 × 10,,,,
+a11y,Accessibility,10,10,axe.weighted axe.keyboard.*.indicatorVisibleShare,"7 × (best weighted axe + 1) / (weighted axe + 1), + 3 × mean share of focus stops with a visible indicator",,,,
+firstload,First load and login graph,15,15,firstload.closure.brotli firstload.tests,"10 × min(1, baseline brotli bytes / arm brotli bytes) (best arm when no baseline run is given), + 5 if both guard tests pass, else 0 (hard penalty)",,,,
+bench,Runtime perf (bench),15,10,bench.verdicts,10 × clamp(0.5 + (🟢 − 🔴) / (2 × gated metrics)); ⚪ counts as nothing. The remaining 5 points for magnitude are manual,,,,
+correctness,Correctness,10,0,,manual: from the lead’s correctness runs,,,,
+traces,Zero traces and port cost,5,3,traces.zeroTraces,3 if the zero-traces check passes; the 2 cost points are manual,,,,
+tooling,Agent tooling quality (qualitative),5,0,,manual,,,,

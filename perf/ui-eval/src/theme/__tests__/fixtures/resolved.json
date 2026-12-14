@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "accent": "#FF4100",
+  "light": {
+    "color.accent.base": "#FF4100",
+    "color.bg.default": "oklch(1 0 0)",
+    "color.fg.default": "#0B0B0B",
+    "color.fg.muted": "#4A4A4A",
+    "color.border.default": "#D6D6D6",
+    "radius.0": "0px",
+    "radius.1": "1px",
+    "radius.2": "3px",
+    "radius.3": "6px",
+    "space.1": "4px",
+    "space.2": "8px",
+    "space.3": "12px",
+    "space.4": "20px",
+    "font.family.text": "\"Inter Variable\", Inter, sans-serif",
+    "font.family.code": "\"IBM Plex Mono\", monospace",
+    "font.text.size.1": "13px"
+  },
+  "dark": {
+    "color.accent.base": "#FF4100",
+    "color.bg.default": "#0B0B0B",
+    "color.fg.default": "oklch(1 0 0)",
+    "color.fg.muted": "#A0A0A0",
+    "color.border.default": "#2A2A2A",
+    "radius.0": "0px",
+    "radius.1": "1px",
+    "radius.2": "3px",
+    "radius.3": "6px",
+    "space.1": "4px",
+    "space.2": "8px",
+    "space.3": "12px",
+    "space.4": "20px",
+    "font.family.text": "\"Inter Variable\", Inter, sans-serif",
+    "font.family.code": "\"IBM Plex Mono\", monospace",
+    "font.text.size.1": "13px"
+  }
+}

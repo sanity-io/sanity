@@ -1,0 +1,29 @@
+{
+  "name": "ui-eval",
+  "version": "6.9.2",
+  "private": true,
+  "description": "Studio UI stack eval harness: screenshots, visual diffs, theme conformance, accessibility, bench and first-load wrappers",
+  "license": "MIT",
+  "author": "Sanity.io <hello@sanity.io>",
+  "type": "module",
+  "scripts": {
+    "eval": "tsx cli/index.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "oxc-parser": "catalog:",
+    "pixelmatch": "^8.0.0",
+    "playwright": "catalog:",
+    "pngjs": "^7.0.0",
+    "ssim.js": "^5.0.1",
+    "tsx": "^4.23.15"
+  },
+  "devDependencies": {
+    "@repo/test-config": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/pngjs": "^6.0.5",
+    "vitest": "catalog:"
+  }
+}
