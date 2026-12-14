@@ -46,9 +46,6 @@
     "./lib/structure.js"
   ],
   "types": "./lib/index.d.ts",
-  "imports": {
-    "#styled-system/*": "./styled-system/*/index.js"
-  },
   "exports": {
     ".": {
       "monorepo": "./src/_exports/index.ts",

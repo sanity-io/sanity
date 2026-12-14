@@ -8,15 +8,15 @@ export function isHTMLElement(node: unknown): node is HTMLElement {
   )
 }
 
-export function isHTMLAnchorElement(element: unknown): element is HTMLAnchorElement {
+function isHTMLAnchorElement(element: unknown): element is HTMLAnchorElement {
   return isHTMLElement(element) && element.nodeName === 'A'
 }
 
-export function isHTMLInputElement(element: unknown): element is HTMLInputElement {
+function isHTMLInputElement(element: unknown): element is HTMLInputElement {
   return isHTMLElement(element) && element.nodeName === 'INPUT'
 }
 
-export function isHTMLButtonElement(element: unknown): element is HTMLButtonElement {
+function isHTMLButtonElement(element: unknown): element is HTMLButtonElement {
   return isHTMLElement(element) && element.nodeName === 'BUTTON'
 }
 

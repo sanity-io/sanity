@@ -77,10 +77,7 @@ export {
   focusFirstDescendant,
   focusLastDescendant,
   isFocusable,
-  isHTMLAnchorElement,
-  isHTMLButtonElement,
   isHTMLElement,
-  isHTMLInputElement,
   isHTMLSelectElement,
   isHTMLTextAreaElement,
 } from './hooks/focus'
