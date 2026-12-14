@@ -103,6 +103,12 @@ Contract every kit component keeps:
    listbox, dialog, tablist, …) next to an installed UI SDK is a bug.
 5. Popups use the browser top layer and render in place: no Portal, no z-index wars. Rules that
    target a parent's children must skip open popups (see `docs/popups.md`).
+6. Kit `Text`, `Heading` and `Label` default to a trimmed `div`, as v4 does. `ui5`'s defaulted to an
+   untrimmed `span`: when porting a `ui5` call site, add `as="span"` or `trim={false}` where the old
+   rendering depends on it.
+7. During the transition, the kit's and v4's `Portal`, `Layer` and `BoundaryElement` contexts are
+   separate: a v4 popover below a kit provider doesn't see it. Don't work around this per call site;
+   report the case. The lead bridges the providers in the kit until phase D removes v4.
 
 ## Porting a file
 
@@ -157,6 +163,7 @@ suffix) off the arm branch and open **no PR**. Only the arm lead merges into
 ## Report
 
 End with: the branch and head SHA, files ported, remaining `@sanity/ui`, `ui5` and
-`styled-components` imports in your area (`rg -n "from '(styled-components|@sanity/ui(/[a-z-]+)?|ui5)'" <area>`),
+`styled-components` references in your area (`rg -n "['\"](styled-components|@sanity/ui(/[a-z-]+)?|ui5(/[a-z-]+)?)['\"]" <area>`,
+which also catches `import('@sanity/ui')` and `vi.mock('ui5')`),
 checks run with their exit codes, changed public types, kit gaps you worked around, and every place
 the StyleX docs, the UI SDK skill or docs helped or misled you.
