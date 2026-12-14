@@ -40,7 +40,7 @@ export function ResetIgnoredPerspective({
         id: `ignored-perspective-toast-${name}`,
         status: 'warning',
         title: (
-          <Text muted size={1} as="div">
+          <Text muted size={1} as="div" trim={false}>
             {t(titleKey, {name})}
           </Text>
         ),
