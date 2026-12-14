@@ -1,4 +1,4 @@
-import {render, screen, waitFor} from '@testing-library/react'
+import {fireEvent, render, screen, waitFor} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, test, vi} from 'vitest'
 
@@ -86,6 +86,27 @@ describe('Tooltip', () => {
     )
     await user.tab()
     expect(await findOpen('tip')).toBeTruthy()
+  })
+
+  test('closes a tooltip opened by focus when the pointer moves anywhere off its reference, as v4 does', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <Tooltip content="Tip" data-testid="tip">
+          <button type="button">reference</button>
+        </Tooltip>
+        <p>elsewhere</p>
+      </>,
+    )
+    await user.tab()
+    await findOpen('tip')
+
+    fireEvent.mouseMove(screen.getByRole('button', {name: 'reference'}))
+    expect(queryOpen('tip')).not.toBeNull()
+
+    fireEvent.mouseMove(screen.getByText('elsewhere'))
+    await waitFor(() => expect(queryOpen('tip')).toBeNull())
+    expect(screen.getByRole('button', {name: 'reference'})).toHaveFocus()
   })
 
   test('closes on a click of its reference, and passes the click on', async () => {

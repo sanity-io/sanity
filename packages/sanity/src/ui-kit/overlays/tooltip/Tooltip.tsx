@@ -7,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
   use,
+  useEffect,
   useState,
 } from 'react'
 import {KitTooltipDelayGroupContext} from 'sanity/_singletons'
@@ -120,11 +121,26 @@ export function Tooltip(
   const boundaryElementFromContext = useBoundaryElement().element
   const boundaryElement = boundaryElementProp ?? boundaryElementFromContext
   const {container, inline} = usePopupContainer(portal)
-  const {child} = useReferenceChild(children)
+  const {child, element: referenceElement} = useReferenceChild(children)
   const portalTheme = usePortalTheme('inherit', scheme)
   const [open, setOpen] = useState(false)
   const visibility = useOverlayVisibility(open)
   const handleFocus = useSuppressedFocus()
+
+  // A tooltip that is not in a delay group closes as soon as the pointer moves over anything but
+  // its reference, whatever opened it. Base UI keeps a tooltip that focus opened until the blur, so
+  // a script's focus on a button (a drawer's first one) would leave it open under a pointer that
+  // is elsewhere.
+  useEffect(() => {
+    if (!open || inGroup || !referenceElement) return undefined
+    const handleMouseMove = (event: MouseEvent) => {
+      const target = event.target
+      if (target instanceof Node && referenceElement.contains(target)) return
+      setOpen(false)
+    }
+    window.addEventListener('mousemove', handleMouseMove)
+    return () => window.removeEventListener('mousemove', handleMouseMove)
+  }, [inGroup, open, referenceElement])
 
   if (!child) return <></>
 
