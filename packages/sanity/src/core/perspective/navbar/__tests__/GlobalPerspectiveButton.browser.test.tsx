@@ -10,6 +10,8 @@ import {GlobalPerspectiveButton} from '../GlobalPerspectiveButton'
 
 const LONG_LABEL = 'A release title long enough to overflow the drawer pill'
 const CONTAINER_WIDTH = 220
+/** The trigger's right padding and the button's own inner padding, in px */
+const CARET_EDGE_TOLERANCE = 12
 
 describe('GlobalPerspectiveButton', () => {
   it('truncates a long label in a full-width chip and keeps the caret inside it', async () => {
@@ -45,10 +47,39 @@ describe('GlobalPerspectiveButton', () => {
     // `text-overflow` only shortens inline text. Wrapped in the width animation's inline-block,
     // the label is clipped mid-glyph with no ellipsis.
     expect(label.firstElementChild).toBeNull()
-    expect(caret.getBoundingClientRect().right).toBeLessThanOrEqual(
-      trigger.element().getBoundingClientRect().right,
-    )
+    const triggerRect = trigger.element().getBoundingClientRect()
+    const caretRect = caret.getBoundingClientRect()
+    expect(caretRect.right).toBeLessThanOrEqual(triggerRect.right)
+    // The label gives way, so the caret sits at the trigger's right edge (its padding aside)
+    expect(triggerRect.right - caretRect.right).toBeLessThanOrEqual(CARET_EDGE_TOLERANCE)
+    expect(label.getBoundingClientRect().right).toBeLessThanOrEqual(caretRect.left)
   })
+
+  it('keeps the caret at the far edge of a full-width chip when the label is short', async () => {
+    void render(
+      <TestWrapper schemaTypes={[]}>
+        <div style={{width: CONTAINER_WIDTH}}>
+          <GlobalPerspectiveButton
+            data-testid="short-full-width-trigger"
+            fullWidth
+            icon={<VariantMark />}
+            text="Default"
+          />
+        </div>
+      </TestWrapper>,
+    )
+
+    const trigger = page.getByTestId('short-full-width-trigger')
+    await expect.element(trigger).toBeVisible()
+    const caret = trigger.element().querySelector('[data-sanity-icon="chevron-down"]')
+    if (!caret) throw new Error('caret not found')
+
+    await expectStable(() => String(caret.getBoundingClientRect().right))
+    expect(
+      trigger.element().getBoundingClientRect().right - caret.getBoundingClientRect().right,
+    ).toBeLessThanOrEqual(CARET_EDGE_TOLERANCE)
+  })
+
   it('cuts a long label so the chip does not push the navbar aside, and keeps it in full for the tooltip', async () => {
     const longName = 'Regional Marketing Launch: birmingham / rich-customers / brand-z'
     void render(
