@@ -1,6 +1,7 @@
 import {usePopover} from '@astryxdesign/core/Popover'
 import * as stylex from '@stylexjs/stylex'
 import {
+  Activity,
   type CSSProperties,
   type HTMLProps,
   type ReactNode,
@@ -204,7 +205,9 @@ export function Popover(
         ...style,
       }}
     >
-      {content}
+      {/* Closed content stays mounted with its state but runs no effects, as v4's popovers did:
+          effects inside a closed menu (permission checks, subscriptions) wait until it opens */}
+      <Activity mode={open && !disabled ? 'visible' : 'hidden'}>{content}</Activity>
     </div>
   )
 
