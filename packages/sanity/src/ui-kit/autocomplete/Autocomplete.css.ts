@@ -94,7 +94,10 @@ export const autocompleteInput = css({
   'minWidth': '0',
   'width': '100%',
   'margin': '0',
-  'padding': '0',
+  'paddingTop': 'calc(var(--input-padding) - var(--input-ascender))',
+  'paddingBottom': 'calc(var(--input-padding) - var(--input-descender))',
+  'paddingLeft': 'var(--input-padding)',
+  'paddingRight': 'var(--input-padding)',
   'border': '0',
   'borderRadius': '0',
   'outline': 'none',
@@ -117,6 +120,9 @@ export const autocompleteIcon = css({
   flexShrink: '0',
   color: 'var(--input-fg)',
 })
+
+/** The box around an icon button at the end of the field: as high as the button and its padding */
+export const autocompleteButtonBox = css({display: 'flex'})
 
 export const autocompleteAffix = css({
   display: 'flex',

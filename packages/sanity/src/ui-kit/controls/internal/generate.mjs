@@ -82,8 +82,8 @@ fs.writeFileSync(
     ),
 )
 
-// The input of the autocomplete: its font size, and the margin that trims its line to the cap height
-// like the text of the kit. The class sits on the field, which holds the input.
+// The input of the autocomplete: its font size, and the metrics its padding is derived from (as in
+// a text field, so the text sits on the grid). The class sits on the field, which holds the input.
 fs.writeFileSync(
   path.join(controlsDir, '../autocomplete/autocompleteFontSize.css.ts'),
   header().replace('controls/internal/generate.mjs', 'controls/internal/generate.mjs') +
@@ -94,11 +94,12 @@ fs.writeFileSync(
       (size) => {
         const s = `text.${size}`
         return {
+          '--input-ascender': `{sizes.font.${s}.ascender}`,
+          '--input-descender': `{sizes.font.${s}.descender}`,
           '& [data-ui=AutocompleteInput]': {
             fontSize: `{fontSizes.${s}}`,
             lineHeight: `{lineHeights.${s}}`,
             letterSpacing: `{letterSpacings.${s}}`,
-            marginBlock: `calc(-0.5 * ({sizes.font.${s}.ascender} + {sizes.font.${s}.descender}))`,
           },
         }
       },

@@ -5,99 +5,104 @@ import {css} from '#styled-system/css'
 export const autocompleteFontSize = [
   {
     '0': css({
+      '--input-ascender': '{sizes.font.text.0.ascender}',
+      '--input-descender': '{sizes.font.text.0.descender}',
       '& [data-ui=AutocompleteInput]': {
         fontSize: '{fontSizes.text.0}',
         lineHeight: '{lineHeights.text.0}',
         letterSpacing: '{letterSpacings.text.0}',
-        marginBlock: 'calc(-0.5 * ({sizes.font.text.0.ascender} + {sizes.font.text.0.descender}))',
       },
     }),
     '1': css({
+      '--input-ascender': '{sizes.font.text.1.ascender}',
+      '--input-descender': '{sizes.font.text.1.descender}',
       '& [data-ui=AutocompleteInput]': {
         fontSize: '{fontSizes.text.1}',
         lineHeight: '{lineHeights.text.1}',
         letterSpacing: '{letterSpacings.text.1}',
-        marginBlock: 'calc(-0.5 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}))',
       },
     }),
     '2': css({
+      '--input-ascender': '{sizes.font.text.2.ascender}',
+      '--input-descender': '{sizes.font.text.2.descender}',
       '& [data-ui=AutocompleteInput]': {
         fontSize: '{fontSizes.text.2}',
         lineHeight: '{lineHeights.text.2}',
         letterSpacing: '{letterSpacings.text.2}',
-        marginBlock: 'calc(-0.5 * ({sizes.font.text.2.ascender} + {sizes.font.text.2.descender}))',
       },
     }),
     '3': css({
+      '--input-ascender': '{sizes.font.text.3.ascender}',
+      '--input-descender': '{sizes.font.text.3.descender}',
       '& [data-ui=AutocompleteInput]': {
         fontSize: '{fontSizes.text.3}',
         lineHeight: '{lineHeights.text.3}',
         letterSpacing: '{letterSpacings.text.3}',
-        marginBlock: 'calc(-0.5 * ({sizes.font.text.3.ascender} + {sizes.font.text.3.descender}))',
       },
     }),
     '4': css({
+      '--input-ascender': '{sizes.font.text.4.ascender}',
+      '--input-descender': '{sizes.font.text.4.descender}',
       '& [data-ui=AutocompleteInput]': {
         fontSize: '{fontSizes.text.4}',
         lineHeight: '{lineHeights.text.4}',
         letterSpacing: '{letterSpacings.text.4}',
-        marginBlock: 'calc(-0.5 * ({sizes.font.text.4.ascender} + {sizes.font.text.4.descender}))',
       },
     }),
   },
   {
     '0': css({
       '@media screen and (min-width: 360px)': {
+        '--input-ascender': '{sizes.font.text.0.ascender}',
+        '--input-descender': '{sizes.font.text.0.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.0}',
           lineHeight: '{lineHeights.text.0}',
           letterSpacing: '{letterSpacings.text.0}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.0.ascender} + {sizes.font.text.0.descender}))',
         },
       },
     }),
     '1': css({
       '@media screen and (min-width: 360px)': {
+        '--input-ascender': '{sizes.font.text.1.ascender}',
+        '--input-descender': '{sizes.font.text.1.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.1}',
           lineHeight: '{lineHeights.text.1}',
           letterSpacing: '{letterSpacings.text.1}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}))',
         },
       },
     }),
     '2': css({
       '@media screen and (min-width: 360px)': {
+        '--input-ascender': '{sizes.font.text.2.ascender}',
+        '--input-descender': '{sizes.font.text.2.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.2}',
           lineHeight: '{lineHeights.text.2}',
           letterSpacing: '{letterSpacings.text.2}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.2.ascender} + {sizes.font.text.2.descender}))',
         },
       },
     }),
     '3': css({
       '@media screen and (min-width: 360px)': {
+        '--input-ascender': '{sizes.font.text.3.ascender}',
+        '--input-descender': '{sizes.font.text.3.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.3}',
           lineHeight: '{lineHeights.text.3}',
           letterSpacing: '{letterSpacings.text.3}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.3.ascender} + {sizes.font.text.3.descender}))',
         },
       },
     }),
     '4': css({
       '@media screen and (min-width: 360px)': {
+        '--input-ascender': '{sizes.font.text.4.ascender}',
+        '--input-descender': '{sizes.font.text.4.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.4}',
           lineHeight: '{lineHeights.text.4}',
           letterSpacing: '{letterSpacings.text.4}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.4.ascender} + {sizes.font.text.4.descender}))',
         },
       },
     }),
@@ -105,56 +110,56 @@ export const autocompleteFontSize = [
   {
     '0': css({
       '@media screen and (min-width: 600px)': {
+        '--input-ascender': '{sizes.font.text.0.ascender}',
+        '--input-descender': '{sizes.font.text.0.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.0}',
           lineHeight: '{lineHeights.text.0}',
           letterSpacing: '{letterSpacings.text.0}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.0.ascender} + {sizes.font.text.0.descender}))',
         },
       },
     }),
     '1': css({
       '@media screen and (min-width: 600px)': {
+        '--input-ascender': '{sizes.font.text.1.ascender}',
+        '--input-descender': '{sizes.font.text.1.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.1}',
           lineHeight: '{lineHeights.text.1}',
           letterSpacing: '{letterSpacings.text.1}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}))',
         },
       },
     }),
     '2': css({
       '@media screen and (min-width: 600px)': {
+        '--input-ascender': '{sizes.font.text.2.ascender}',
+        '--input-descender': '{sizes.font.text.2.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.2}',
           lineHeight: '{lineHeights.text.2}',
           letterSpacing: '{letterSpacings.text.2}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.2.ascender} + {sizes.font.text.2.descender}))',
         },
       },
     }),
     '3': css({
       '@media screen and (min-width: 600px)': {
+        '--input-ascender': '{sizes.font.text.3.ascender}',
+        '--input-descender': '{sizes.font.text.3.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.3}',
           lineHeight: '{lineHeights.text.3}',
           letterSpacing: '{letterSpacings.text.3}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.3.ascender} + {sizes.font.text.3.descender}))',
         },
       },
     }),
     '4': css({
       '@media screen and (min-width: 600px)': {
+        '--input-ascender': '{sizes.font.text.4.ascender}',
+        '--input-descender': '{sizes.font.text.4.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.4}',
           lineHeight: '{lineHeights.text.4}',
           letterSpacing: '{letterSpacings.text.4}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.4.ascender} + {sizes.font.text.4.descender}))',
         },
       },
     }),
@@ -162,56 +167,56 @@ export const autocompleteFontSize = [
   {
     '0': css({
       '@media screen and (min-width: 900px)': {
+        '--input-ascender': '{sizes.font.text.0.ascender}',
+        '--input-descender': '{sizes.font.text.0.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.0}',
           lineHeight: '{lineHeights.text.0}',
           letterSpacing: '{letterSpacings.text.0}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.0.ascender} + {sizes.font.text.0.descender}))',
         },
       },
     }),
     '1': css({
       '@media screen and (min-width: 900px)': {
+        '--input-ascender': '{sizes.font.text.1.ascender}',
+        '--input-descender': '{sizes.font.text.1.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.1}',
           lineHeight: '{lineHeights.text.1}',
           letterSpacing: '{letterSpacings.text.1}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}))',
         },
       },
     }),
     '2': css({
       '@media screen and (min-width: 900px)': {
+        '--input-ascender': '{sizes.font.text.2.ascender}',
+        '--input-descender': '{sizes.font.text.2.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.2}',
           lineHeight: '{lineHeights.text.2}',
           letterSpacing: '{letterSpacings.text.2}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.2.ascender} + {sizes.font.text.2.descender}))',
         },
       },
     }),
     '3': css({
       '@media screen and (min-width: 900px)': {
+        '--input-ascender': '{sizes.font.text.3.ascender}',
+        '--input-descender': '{sizes.font.text.3.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.3}',
           lineHeight: '{lineHeights.text.3}',
           letterSpacing: '{letterSpacings.text.3}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.3.ascender} + {sizes.font.text.3.descender}))',
         },
       },
     }),
     '4': css({
       '@media screen and (min-width: 900px)': {
+        '--input-ascender': '{sizes.font.text.4.ascender}',
+        '--input-descender': '{sizes.font.text.4.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.4}',
           lineHeight: '{lineHeights.text.4}',
           letterSpacing: '{letterSpacings.text.4}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.4.ascender} + {sizes.font.text.4.descender}))',
         },
       },
     }),
@@ -219,56 +224,56 @@ export const autocompleteFontSize = [
   {
     '0': css({
       '@media screen and (min-width: 1200px)': {
+        '--input-ascender': '{sizes.font.text.0.ascender}',
+        '--input-descender': '{sizes.font.text.0.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.0}',
           lineHeight: '{lineHeights.text.0}',
           letterSpacing: '{letterSpacings.text.0}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.0.ascender} + {sizes.font.text.0.descender}))',
         },
       },
     }),
     '1': css({
       '@media screen and (min-width: 1200px)': {
+        '--input-ascender': '{sizes.font.text.1.ascender}',
+        '--input-descender': '{sizes.font.text.1.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.1}',
           lineHeight: '{lineHeights.text.1}',
           letterSpacing: '{letterSpacings.text.1}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}))',
         },
       },
     }),
     '2': css({
       '@media screen and (min-width: 1200px)': {
+        '--input-ascender': '{sizes.font.text.2.ascender}',
+        '--input-descender': '{sizes.font.text.2.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.2}',
           lineHeight: '{lineHeights.text.2}',
           letterSpacing: '{letterSpacings.text.2}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.2.ascender} + {sizes.font.text.2.descender}))',
         },
       },
     }),
     '3': css({
       '@media screen and (min-width: 1200px)': {
+        '--input-ascender': '{sizes.font.text.3.ascender}',
+        '--input-descender': '{sizes.font.text.3.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.3}',
           lineHeight: '{lineHeights.text.3}',
           letterSpacing: '{letterSpacings.text.3}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.3.ascender} + {sizes.font.text.3.descender}))',
         },
       },
     }),
     '4': css({
       '@media screen and (min-width: 1200px)': {
+        '--input-ascender': '{sizes.font.text.4.ascender}',
+        '--input-descender': '{sizes.font.text.4.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.4}',
           lineHeight: '{lineHeights.text.4}',
           letterSpacing: '{letterSpacings.text.4}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.4.ascender} + {sizes.font.text.4.descender}))',
         },
       },
     }),
@@ -276,56 +281,56 @@ export const autocompleteFontSize = [
   {
     '0': css({
       '@media screen and (min-width: 1800px)': {
+        '--input-ascender': '{sizes.font.text.0.ascender}',
+        '--input-descender': '{sizes.font.text.0.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.0}',
           lineHeight: '{lineHeights.text.0}',
           letterSpacing: '{letterSpacings.text.0}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.0.ascender} + {sizes.font.text.0.descender}))',
         },
       },
     }),
     '1': css({
       '@media screen and (min-width: 1800px)': {
+        '--input-ascender': '{sizes.font.text.1.ascender}',
+        '--input-descender': '{sizes.font.text.1.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.1}',
           lineHeight: '{lineHeights.text.1}',
           letterSpacing: '{letterSpacings.text.1}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}))',
         },
       },
     }),
     '2': css({
       '@media screen and (min-width: 1800px)': {
+        '--input-ascender': '{sizes.font.text.2.ascender}',
+        '--input-descender': '{sizes.font.text.2.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.2}',
           lineHeight: '{lineHeights.text.2}',
           letterSpacing: '{letterSpacings.text.2}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.2.ascender} + {sizes.font.text.2.descender}))',
         },
       },
     }),
     '3': css({
       '@media screen and (min-width: 1800px)': {
+        '--input-ascender': '{sizes.font.text.3.ascender}',
+        '--input-descender': '{sizes.font.text.3.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.3}',
           lineHeight: '{lineHeights.text.3}',
           letterSpacing: '{letterSpacings.text.3}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.3.ascender} + {sizes.font.text.3.descender}))',
         },
       },
     }),
     '4': css({
       '@media screen and (min-width: 1800px)': {
+        '--input-ascender': '{sizes.font.text.4.ascender}',
+        '--input-descender': '{sizes.font.text.4.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.4}',
           lineHeight: '{lineHeights.text.4}',
           letterSpacing: '{letterSpacings.text.4}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.4.ascender} + {sizes.font.text.4.descender}))',
         },
       },
     }),
@@ -333,56 +338,56 @@ export const autocompleteFontSize = [
   {
     '0': css({
       '@media screen and (min-width: 2400px)': {
+        '--input-ascender': '{sizes.font.text.0.ascender}',
+        '--input-descender': '{sizes.font.text.0.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.0}',
           lineHeight: '{lineHeights.text.0}',
           letterSpacing: '{letterSpacings.text.0}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.0.ascender} + {sizes.font.text.0.descender}))',
         },
       },
     }),
     '1': css({
       '@media screen and (min-width: 2400px)': {
+        '--input-ascender': '{sizes.font.text.1.ascender}',
+        '--input-descender': '{sizes.font.text.1.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.1}',
           lineHeight: '{lineHeights.text.1}',
           letterSpacing: '{letterSpacings.text.1}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.1.ascender} + {sizes.font.text.1.descender}))',
         },
       },
     }),
     '2': css({
       '@media screen and (min-width: 2400px)': {
+        '--input-ascender': '{sizes.font.text.2.ascender}',
+        '--input-descender': '{sizes.font.text.2.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.2}',
           lineHeight: '{lineHeights.text.2}',
           letterSpacing: '{letterSpacings.text.2}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.2.ascender} + {sizes.font.text.2.descender}))',
         },
       },
     }),
     '3': css({
       '@media screen and (min-width: 2400px)': {
+        '--input-ascender': '{sizes.font.text.3.ascender}',
+        '--input-descender': '{sizes.font.text.3.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.3}',
           lineHeight: '{lineHeights.text.3}',
           letterSpacing: '{letterSpacings.text.3}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.3.ascender} + {sizes.font.text.3.descender}))',
         },
       },
     }),
     '4': css({
       '@media screen and (min-width: 2400px)': {
+        '--input-ascender': '{sizes.font.text.4.ascender}',
+        '--input-descender': '{sizes.font.text.4.descender}',
         '& [data-ui=AutocompleteInput]': {
           fontSize: '{fontSizes.text.4}',
           lineHeight: '{lineHeights.text.4}',
           letterSpacing: '{letterSpacings.text.4}',
-          marginBlock:
-            'calc(-0.5 * ({sizes.font.text.4.ascender} + {sizes.font.text.4.descender}))',
         },
       },
     }),
