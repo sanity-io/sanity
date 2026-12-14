@@ -1,9 +1,11 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Icon} from '@astryxdesign/core/Icon'
 import {StopIcon} from '@sanity/icons/Stop'
 import {SyncIcon} from '@sanity/icons/Sync'
 import {useTranslation} from 'sanity/i18n'
-import {Button, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionText} from '../../../ui/VisionText'
 import * as styles from '../redesign.module.css'
 import {StableLabel} from '../StableLabel'
 import {VisionTooltip} from '../VisionTooltip'
@@ -42,22 +44,19 @@ export function LiveButton({active, supported, canFetch, connected, onToggle}: L
         sync tags the button is only marked disabled: it keeps its tooltip, which says why
       */}
       <Button
+        icon={<Icon icon={live ? StopIcon : SyncIcon} />}
+        label={live ? stopLabel : startLabel}
+        size="sm"
         aria-disabled={unavailable || undefined}
         className={styles.unavailableButton}
         data-live-status={live ? (connected ? 'connected' : 'connecting') : undefined}
         data-testid="vision-auto-refetch"
-        // Like Fetch it needs something to fetch, but a running session can always be stopped
-        disabled={!unavailable && !live && !canFetch}
-        iconStart={live ? StopIcon : SyncIcon}
-        // Idle matches the copy buttons. Stop stays a solid critical button.
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-        level={live ? 'primary' : 'tertiary'}
+        isDisabled={!unavailable && !live && !canFetch}
         onClick={unavailable ? undefined : onToggle}
-        tone={live ? 'critical' : 'neutral'}
       >
-        <Text size={1} trim weight="medium">
+        <VisionText as="span" size={1} weight="medium">
           <StableLabel labels={[startLabel, stopLabel]} value={live ? stopLabel : startLabel} />
-        </Text>
+        </VisionText>
       </Button>
     </VisionTooltip>
   )

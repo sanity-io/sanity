@@ -1,11 +1,16 @@
-import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import {Button} from '@astryxdesign/core/Button'
+import {Icon} from '@astryxdesign/core/Icon'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type ComponentType} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Button, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
-import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
+import {
+  VisionMenu,
+  VisionMenuButton,
+  VisionMenuRadioGroup,
+  VisionMenuRadioItem,
+} from '../VisionMenu'
 
 /** A way the result panel can show the result */
 export interface ResultViewOption<View extends string> {
@@ -54,33 +59,30 @@ export function ResultViewMenu<View extends string>({
         <Button
           aria-label={buttonLabel ?? t('vision.result.view.button', {view: active.label})}
           data-testid={`${testId}-button`}
-          iconEnd={ChevronDownIcon}
-          iconStart={active.icon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-          level="secondary"
-        >
-          <Text size={1} trim weight="medium">
-            {active.label}
-          </Text>
-        </Button>
+          endContent={<Icon icon={ChevronDownIcon} />}
+          icon={<Icon icon={active.icon} />}
+          label={active.label}
+          size="sm"
+          variant="secondary"
+        />
       }
       menu={
-        <VisionMenu
-          aria-label={menuLabel ?? t('vision.result.view.label')}
-          data-testid={`${testId}-menu`}
-        >
-          {views.map((view) => (
-            <VisionMenuItem
-              aria-checked={view.id === active.id}
-              data-testid={`${testId}-${view.id}`}
-              icon={view.icon}
-              iconRight={view.id === active.id ? CheckmarkIcon : undefined}
-              key={view.id}
-              onClick={() => onChange(view.id)}
-              role="menuitemradio"
-              text={view.label}
-            />
-          ))}
+        <VisionMenu aria-label={menuLabel ?? t('vision.result.view.label')}>
+          <VisionMenuRadioGroup
+            label={menuLabel ?? t('vision.result.view.label')}
+            onChange={onChange}
+            value={active.id}
+          >
+            {views.map((view) => (
+              <VisionMenuRadioItem
+                data-testid={`${testId}-${view.id}`}
+                icon={view.icon}
+                key={view.id}
+                text={view.label}
+                value={view.id}
+              />
+            ))}
+          </VisionMenuRadioGroup>
         </VisionMenu>
       }
       placement={placement}

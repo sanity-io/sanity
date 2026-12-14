@@ -1,20 +1,23 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CodeIcon} from '@sanity/icons/Code'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Button} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton, Text, Button as Ui5Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionText} from '../../../ui/VisionText'
 import {type QueryRequestBuilder} from '../../hooks/useQueryRequestBuilder'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {useShareTab} from '../../hooks/useShareTab'
 import {type QueryRequest, type VisionTab} from '../../store/types'
 import {usePendingEdits} from '../../store/VisionActorContext'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionDialog} from '../VisionDialog'
 import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'
 import {ExportQueryDialog} from './ExportQueryDialog'
@@ -49,11 +52,11 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
       <VisionMenuButton
         button={
           <IconButton
-            aria-label={t('vision.query.actions')}
+            label={t('vision.query.actions')}
+            variant="ghost"
+            icon={<Icon icon={EllipsisHorizontalIcon} />}
+            size="sm"
             data-testid="vision-query-menu-button"
-            icon={EllipsisHorizontalIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
           />
         }
         menu={
@@ -100,34 +103,34 @@ export function QueryActionsMenu(props: QueryActionsMenuProps) {
       )}
       {shareTab.confirming && (
         <VisionDialog
-          animate
           data-testid="vision-share-tab-dialog"
           footer={
-            <Flex gap={2} justifyContent="flex-end" padding={3}>
-              <Ui5Button
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                level="tertiary"
+            <HStack gap={2} justify="end" padding={3}>
+              <Button
+                label={t('action.query-cancel')}
+                variant="ghost"
+                size="sm"
                 onClick={shareTab.cancelShare}
-                text={t('action.query-cancel')}
               />
               <Button
+                label={t('label.share')}
+                variant="primary"
+                size="sm"
                 data-testid="vision-share-tab-confirm"
                 onClick={() => void shareTab.confirmShare()}
-                text={t('label.share')}
-                tone="primary"
               />
-            </Flex>
+            </HStack>
           }
           header={t('vision.tabs.share')}
           id="vision-share-tab-dialog"
           onClose={shareTab.cancelShare}
           width={0}
         >
-          <Box className={themeStyles.themeTokens} padding={4}>
-            <Text size={1} as="div" trim={true}>
+          <VStack padding={5}>
+            <VisionText size={1} as="div">
               {t('save-query.share-warning')}
-            </Text>
-          </Box>
+            </VisionText>
+          </VStack>
         </VisionDialog>
       )}
     </>

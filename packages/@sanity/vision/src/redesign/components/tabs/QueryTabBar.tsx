@@ -1,7 +1,10 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {AddIcon} from '@sanity/icons/Add'
 import {CloseIcon} from '@sanity/icons/Close'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Text, TextInput} from '@sanity/ui'
 import {type Transition, Reorder, useDragControls, useReducedMotion} from 'motion/react'
 import {
   type KeyboardEvent,
@@ -15,10 +18,12 @@ import {
   useState,
 } from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionInput} from '../../../ui/inputs'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionText} from '../../../ui/VisionText'
 import {useIsTextTruncated} from '../../hooks/useIsTextTruncated'
 import {useOverlayScrollThumb} from '../../hooks/useOverlayScrollThumb'
 import {useVisionTabShortcuts} from '../../hooks/useVisionTabShortcuts'
@@ -88,8 +93,8 @@ function TabTitleInput({title, onCommit, onCancel}: TabTitleInputProps) {
   }
 
   return (
-    <Box className={styles.tabTitleInput} paddingX={1}>
-      <TextInput
+    <VStack className={styles.tabTitleInput} paddingInline={1}>
+      <VisionInput
         autoFocus
         data-testid="vision-tab-title-input"
         fontSize={1}
@@ -104,7 +109,7 @@ function TabTitleInput({title, onCommit, onCancel}: TabTitleInputProps) {
         placeholder={t('vision.tabs.title-placeholder')}
         value={draft}
       />
-    </Box>
+    </VStack>
   )
 }
 
@@ -154,7 +159,7 @@ function TabHandle(props: TabHandleProps) {
   const title = getTabTitle(tab, t('vision.tabs.untitled'))
   const dragControls = useDragControls()
   const [dragging, setDragging] = useState(false)
-  const [titleElement, setTitleElement] = useState<HTMLDivElement | null>(null)
+  const [titleElement, setTitleElement] = useState<HTMLElement | null>(null)
   const truncated = useIsTextTruncated(titleElement)
 
   const handleAuxClick = useCallback(
@@ -200,15 +205,12 @@ function TabHandle(props: TabHandleProps) {
       transition={layoutTransition}
       value={tab}
     >
-      <Flex
-        alignItems="center"
+      <HStack
+        align="center"
         className={styles.tab}
-        // On the inner element: motion owns the item's transform
         data-entering={entering ? 'true' : undefined}
         data-selected={selected ? 'true' : undefined}
         data-testid="vision-tab"
-        // The tab's own padding and rule are not focusable, so a press on them would drop the
-        // focus to the page; keeping it where it was leaves the tab shortcuts working
         onMouseDown={(event) => {
           if (event.target === event.currentTarget) event.preventDefault()
         }}
@@ -240,36 +242,34 @@ function TabHandle(props: TabHandleProps) {
               type="button"
             >
               {shared && (
-                <Text className={styles.tabSharedIcon} muted size={1}>
+                <VisionText className={styles.tabSharedIcon} muted size={1}>
                   <UsersIcon aria-label={t('vision.tabs.shared')} role="img" />
-                </Text>
+                </VisionText>
               )}
-              <Text
+              <VisionText
                 className={styles.tabTitle}
                 muted={!selected}
                 ref={setTitleElement}
                 size={1}
-                textOverflow="ellipsis"
+                truncate
               >
                 {title}
-              </Text>
+              </VisionText>
             </button>
           </VisionTooltip>
         )}
         <IconButton
-          // Out of the tablist's owned children, which must be tabs: the pointer closes a tab here,
-          // and a focused tab closes with the Delete key
+          label={t('vision.tabs.close-tab')}
+          variant="ghost"
+          icon={<Icon icon={CloseIcon} />}
+          size="sm"
           aria-hidden
-          aria-label={t('vision.tabs.close-tab')}
           className={styles.tabCloseButton}
           data-testid="vision-tab-close"
-          icon={CloseIcon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-          level="tertiary"
           onClick={onClose}
           tabIndex={-1}
         />
-      </Flex>
+      </HStack>
     </Reorder.Item>
   )
 }
@@ -582,13 +582,13 @@ export function QueryTabBar({rootElement}: QueryTabBarProps) {
 
   return (
     <div className={styles.tabStrip}>
-      <Flex
-        alignItems="stretch"
+      <HStack
+        align="stretch"
         className={styles.tabBar}
         data-testid="vision-tab-bar"
-        flexShrink={0}
         onPointerDownCapture={() => setKeyboardDriven(false)}
         ref={barRef}
+        xstyle={layoutStyles.noShrink}
       >
         <Reorder.Group
           aria-label={t('vision.tabs.label')}
@@ -631,17 +631,17 @@ export function QueryTabBar({rootElement}: QueryTabBarProps) {
             placement="bottom"
           >
             <IconButton
-              aria-label={t('vision.tabs.new-tab')}
+              label={t('vision.tabs.new-tab')}
+              variant="ghost"
+              icon={<Icon icon={AddIcon} />}
+              size="sm"
               className={styles.newTabButton}
               data-testid="vision-new-tab"
-              icon={AddIcon}
-              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-              level="tertiary"
               onClick={addTabByClick}
             />
           </VisionTooltip>
         </div>
-      </Flex>
+      </HStack>
       <div
         aria-hidden
         className={styles.tabScrollThumb}

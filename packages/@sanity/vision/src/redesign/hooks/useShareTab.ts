@@ -1,10 +1,10 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {type QueryConfig, type SharedQueryFields} from '../../hooks/useSavedQueries'
 import {visionLocaleNamespace} from '../../i18n'
+import {useVisionToast} from '../../ui/useVisionToast'
 import {type VisionTab} from '../store/types'
 import {
   usePendingEdits,
@@ -62,7 +62,7 @@ export function useShareTab(
   }: Pick<QueryRequestBuilder, 'request' | 'buildRequest'> & {resolved: ResolvedRequest},
 ): ShareTab {
   const {t} = useTranslation(visionLocaleNamespace)
-  const toast = useToast()
+  const toast = useVisionToast()
   const actorRef = useVisionActor()
   const pendingEdits = usePendingEdits()
   const telemetry = useVisionTelemetry()

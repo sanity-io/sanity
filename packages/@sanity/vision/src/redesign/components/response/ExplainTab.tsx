@@ -1,14 +1,20 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityClient} from '@sanity/client'
 import {BoltIcon} from '@sanity/icons/Bolt'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Button, Card, type CardTone, Label, Stack} from '@sanity/ui'
 import {type ComponentType, useId, useMemo, useState} from 'react'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Code, Text, Box, Flex, Button as Ui5Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionCard, type VisionCardTone} from '../../../ui/VisionCard'
+import {VisionLabel} from '../../../ui/VisionLabel'
+import {VisionText} from '../../../ui/VisionText'
 import {useAiFeatures} from '../../aiFeatures'
 import {useAiCredits} from '../../hooks/useAiCredits'
 import {type QueryAgent} from '../../hooks/useQueryAgent'
@@ -49,7 +55,7 @@ const VERDICTS = {
   },
 } as const satisfies Record<
   QueryVerdict,
-  {tone: CardTone; icon: ComponentType; title: `vision.explain.verdict.${QueryVerdict}`}
+  {tone: VisionCardTone; icon: ComponentType; title: `vision.explain.verdict.${QueryVerdict}`}
 >
 
 const BLOCKER_MESSAGES = {
@@ -63,9 +69,9 @@ function Paragraphs({text, muted}: {text: string; muted?: boolean}) {
     .split(/\n+/)
     .filter((paragraph) => paragraph.trim())
     .map((paragraph, index) => (
-      <Text key={index} muted={muted} size={1} as="div" trim={true}>
+      <VisionText key={index} muted={muted} size={1} as="div">
         <RichText text={paragraph.trim()} />
-      </Text>
+      </VisionText>
     ))
 }
 
@@ -88,7 +94,7 @@ function Explanation({explanation, improve}: ExplanationProps) {
   const VerdictIcon = verdictCopy.icon
 
   return (
-    <Card
+    <VisionCard
       border
       className={motion.reveal}
       data-testid="vision-explanation"
@@ -96,85 +102,85 @@ function Explanation({explanation, improve}: ExplanationProps) {
       radius={2}
       tone="transparent"
     >
-      <Stack gap={4}>
-        <Stack data-testid="vision-explanation-summary" gap={3}>
+      <VStack gap={5}>
+        <VStack data-testid="vision-explanation-summary" gap={3}>
           <Paragraphs text={summary} />
-        </Stack>
-        <Card
+        </VStack>
+        <VisionCard
           data-testid="vision-explain-verdict"
           data-verdict={verdict}
           padding={3}
           radius={2}
           tone={verdictCopy.tone}
         >
-          <Flex gap={3}>
-            <Text size={1} as="div">
+          <HStack gap={3}>
+            <VisionText size={1} as="div">
               <VerdictIcon />
-            </Text>
-            <Stack gap={2} flex={1}>
-              <Text size={1} weight="semibold" as="div" trim={true}>
+            </VisionText>
+            <VStack gap={2} xstyle={layoutStyles.grow}>
+              <VisionText size={1} weight="semibold" as="div">
                 {t(verdictCopy.title)}
-              </Text>
+              </VisionText>
               {verdictReason && (
-                <Text size={1} as="div" trim={true}>
+                <VisionText size={1} as="div">
                   <RichText text={verdictReason} />
-                </Text>
+                </VisionText>
               )}
-            </Stack>
-          </Flex>
-        </Card>
+            </VStack>
+          </HStack>
+        </VisionCard>
         {suggestions.length > 0 && (
-          <Stack data-testid="vision-explain-suggestions" gap={3}>
-            <Text size={1} weight="semibold" as="div" trim={true}>
+          <VStack data-testid="vision-explain-suggestions" gap={3}>
+            <VisionText size={1} weight="semibold" as="div">
               {t('vision.explain.suggestions.title')}
-            </Text>
-            <Stack as="ol" gap={3} style={{margin: 0, padding: 0, listStyle: 'none'}}>
+            </VisionText>
+            <VStack as="ol" gap={3} style={{margin: 0, padding: 0, listStyle: 'none'}}>
               {suggestions.map((suggestion, index) => (
-                <Flex as="li" data-testid="vision-explain-suggestion" gap={2} key={index}>
-                  <Text muted size={1} as="span" trim={true}>
+                <HStack as="li" data-testid="vision-explain-suggestion" gap={2} key={index}>
+                  <VisionText muted size={1} as="span">
                     {index + 1}.
-                  </Text>
-                  <Text size={1} as="div" trim={true}>
+                  </VisionText>
+                  <VisionText size={1} as="div">
                     <RichText text={suggestion} />
-                  </Text>
-                </Flex>
+                  </VisionText>
+                </HStack>
               ))}
-            </Stack>
+            </VStack>
             {improve && <ImproveQuery {...improve} summary={summary} suggestions={suggestions} />}
-          </Stack>
+          </VStack>
         )}
         {details && (
-          <Stack gap={3}>
-            <Flex>
-              <Ui5Button
+          <VStack gap={3}>
+            <HStack>
+              <Button
+                label={t('vision.explain.details')}
+                variant="ghost"
+                icon={
+                  <span className={motion.chevron}>
+                    <Icon icon={ChevronRightIcon} />
+                  </span>
+                }
+                size="sm"
                 aria-controls={detailsId}
                 aria-expanded={detailsOpen}
                 data-testid="vision-explanation-details-toggle"
-                iconStart={
-                  <span className={motion.chevron}>
-                    <ChevronRightIcon />
-                  </span>
-                }
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                level="tertiary"
                 onClick={() => setDetailsOpen((open) => !open)}
-                text={t('vision.explain.details')}
               />
-            </Flex>
+            </HStack>
             {detailsOpen && (
-              <Stack
+              <VStack
                 className={motion.reveal}
                 data-testid="vision-explanation-details"
                 gap={3}
                 id={detailsId}
               >
                 <Paragraphs muted text={details} />
-              </Stack>
+              </VStack>
             )}
-          </Stack>
+          </VStack>
         )}
-      </Stack>
-    </Card>
+      </VStack>
+    </VisionCard>
   )
 }
 
@@ -251,42 +257,41 @@ export function ExplainTab(props: ExplainTabProps) {
         : undefined
 
   return (
-    <Box data-testid="vision-explain" padding={3}>
-      <Stack gap={4}>
-        <Text muted size={1} as="div" trim={true}>
+    <VStack data-testid="vision-explain" padding={3}>
+      <VStack gap={5}>
+        <VisionText muted size={1} as="div">
           {aiExplain ? t('vision.explain.description') : t('vision.explain.description-plan')}
-        </Text>
-        <Flex flexWrap="wrap" gap={2}>
+        </VisionText>
+        <HStack wrap="wrap" gap={2}>
           {aiExplain && (
             <AgentActionsTooltip>
               <Button
+                label={t('vision.explain.explain')}
+                variant="primary"
+                icon={<Icon icon={AnimatedSparklesIcon} />}
+                size="sm"
                 data-testid="vision-explain-button"
-                disabled={!canExplain || explaining}
-                fontSize={1}
-                icon={AnimatedSparklesIcon}
-                loading={explaining}
+                isDisabled={!canExplain || explaining}
+                isLoading={explaining}
                 onClick={onExplain}
-                padding={2}
-                text={t('vision.explain.explain')}
-                tone="primary"
               />
             </AgentActionsTooltip>
           )}
-          <Ui5Button
+          <Button
+            label={t('vision.explain.plan')}
+            variant="secondary"
+            size="sm"
             data-testid="vision-explain-plan-button"
-            disabled={!canExplain || plan.status === 'loading'}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="secondary"
-            loading={plan.status === 'loading' && !explaining}
+            isDisabled={!canExplain || plan.status === 'loading'}
+            isLoading={plan.status === 'loading' && !explaining}
             onClick={onShowPlan}
-            text={t('vision.explain.plan')}
           />
-        </Flex>
+        </HStack>
         {aiExplain && <ExplainCredits client={client} limit={limit} />}
         {blocker && (
-          <Text data-testid="vision-explain-blocker" muted size={1} as="div" trim={true}>
+          <VisionText data-testid="vision-explain-blocker" muted size={1} as="div">
             {t(BLOCKER_MESSAGES[blocker])}
-          </Text>
+          </VisionText>
         )}
         {explanation.status === 'done' && (
           <Explanation
@@ -296,22 +301,22 @@ export function ExplainTab(props: ExplainTabProps) {
           />
         )}
         {explanation.status === 'failed' && !limit && (
-          <Text data-testid="vision-explain-error" size={1} as="div" trim={true}>
+          <VisionText data-testid="vision-explain-error" size={1} as="div">
             {t('vision.explain.failed', {message: explanation.message})}
-          </Text>
+          </VisionText>
         )}
         {plan.status === 'failed' && (
-          <Text data-testid="vision-explain-error" size={1} as="div" trim={true}>
+          <VisionText data-testid="vision-explain-error" size={1} as="div">
             {t('vision.explain.plan-failed', {message: plan.message})}
-          </Text>
+          </VisionText>
         )}
         {plan.status === 'done' && presented.insights.length > 0 && (
-          <Stack className={motion.reveal} data-testid="vision-plan-insights" gap={2}>
-            <Label muted size={0}>
+          <VStack className={motion.reveal} data-testid="vision-plan-insights" gap={2}>
+            <VisionLabel muted size={0}>
               {t('vision.explain.insights.title')}
-            </Label>
+            </VisionLabel>
             {presented.insights.map((insight, index) => (
-              <Card
+              <VisionCard
                 border
                 data-testid="vision-plan-insight"
                 key={`${insight.kind}:${index}`}
@@ -319,42 +324,42 @@ export function ExplainTab(props: ExplainTabProps) {
                 radius={2}
                 tone={insight.tone}
               >
-                <Stack gap={3}>
-                  <Text size={1} as="div" trim={true} tone={insight.tone}>
+                <VStack gap={3}>
+                  <VisionText size={1} as="div" tone={insight.tone}>
                     {t(insight.message)}
-                  </Text>
+                  </VisionText>
                   {insight.expression && (
-                    <Code size={1} trim>
+                    <VisionText code preserveWhitespace size={1}>
                       {insight.expression}
-                    </Code>
+                    </VisionText>
                   )}
-                </Stack>
-              </Card>
+                </VStack>
+              </VisionCard>
             ))}
             {presented.showGuide && (
-              <Text muted size={1} as="div" trim={true}>
+              <VisionText muted size={1} as="div">
                 <a href={HIGH_PERFORMANCE_GROQ_URL} rel="noreferrer" target="_blank">
                   {t('vision.explain.insights.guide')}
                 </a>
-              </Text>
+              </VisionText>
             )}
-          </Stack>
+          </VStack>
         )}
         {plan.status === 'done' && (
-          <Stack
+          <VStack
             className={cx(motion.reveal, presented.insights.length > 0 && motion.revealSecond)}
             data-testid="vision-query-plan"
             gap={2}
           >
-            <Label muted size={0}>
+            <VisionLabel muted size={0}>
               {t('vision.explain.plan-title')}
-            </Label>
-            <Code size={1} trim>
+            </VisionLabel>
+            <VisionText code preserveWhitespace size={1}>
               {plan.result}
-            </Code>
-          </Stack>
+            </VisionText>
+          </VStack>
         )}
-      </Stack>
-    </Box>
+      </VStack>
+    </VStack>
   )
 }

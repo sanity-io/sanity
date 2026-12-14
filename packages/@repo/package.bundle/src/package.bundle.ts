@@ -114,7 +114,11 @@ export function createDefaultConfig({
             // same CSS asset
             ...sanityStylexBuild(),
           ]
-        : []),
+        : [
+            // The StyleX styles of the package (`@sanity/vision`), compiled into the CSS asset
+            // its CSS modules produce
+            ...sanityStylexBuild(),
+          ]),
       externalizeFontsPlugin(),
       cleanupCssOutputPlugin(),
       ...(preload ? [preloadModulesPlugin(preload)] : []),

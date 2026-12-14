@@ -1,4 +1,5 @@
-import {BoundaryElementProvider} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {
   type Dispatch,
   type ReactNode,
@@ -12,7 +13,6 @@ import {
   ViewTransition,
 } from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {type VisionPanelTab} from '../../__telemetry__/vision.telemetry'
@@ -111,7 +111,7 @@ export function SplitWithBottomPanel(props: SplitWithBottomPanelProps) {
   const panelState = state ?? uncontrolled
   const setPanelState = onStateChange ?? setUncontrolled
   const containerRef = useRef<HTMLDivElement>(null)
-  const [boundaryElement, setBoundaryElement] = useState<HTMLDivElement | null>(null)
+  const [boundaryElement, setBoundaryElement] = useState<HTMLElement | null>(null)
   const columnHeight = useContentSize(boundaryElement)?.height
   const defaultSize = defaultBottomPanelSize({
     column,
@@ -247,57 +247,55 @@ export function SplitWithBottomPanel(props: SplitWithBottomPanelProps) {
   // Tooltips, popovers and menus opened in this column stay inside it, rather than spilling over
   // the divider into the other one
   return (
-    <Flex data-testid={testId} flexDirection="column" height="100%" ref={setBoundaryElement}>
-      <BoundaryElementProvider element={boundaryElement}>
-        <Box className={styles.splitPaneContainer} ref={containerRef}>
-          <ResizableSplit
-            label={
-              column === 'request'
-                ? t('vision.split.request-bottom-panel')
-                : t('vision.split.bottom-panel')
-            }
-            minSecondarySize={minMainHeight}
-            minSize={PANEL_HEADER_HEIGHT}
-            onChange={(size) => {
-              setDragSize(size)
-              setPanelState((current) =>
-                current.collapsed
-                  ? current
-                  : {...current, bottomSizes: {...current.bottomSizes, [layout]: size}},
-              )
-            }}
-            onResizeEnd={resizeEnded}
-            onReset={() =>
-              setPanelState((current) => ({
-                ...current,
-                bottomSizes: {...current.bottomSizes, [layout]: undefined},
-              }))
-            }
-            primary="second"
-            size={dragSize ?? (panelState.collapsed ? PANEL_HEADER_HEIGHT : bottomSize)}
-            split="horizontal"
-            testId={`${testId}-split`}
-          >
-            <ViewTransition default={PANEL_PANE}>
-              <Flex className={styles.paneFill}>{children}</Flex>
-            </ViewTransition>
-            <ViewTransition default={PANEL_PANE}>
-              <Box className={styles.paneFill}>
-                <CollapsiblePanel
-                  activeTabId={panelState.activeTabId}
-                  collapsed={shownCollapsed}
-                  id={id}
-                  onTabChange={selectTab}
-                  onTabDoubleClick={fitOnTabDoubleClick ? requestFit : undefined}
-                  onToggle={toggle}
-                  tabs={tabs}
-                />
-              </Box>
-            </ViewTransition>
-          </ResizableSplit>
-        </Box>
-        {footer}
-      </BoundaryElementProvider>
-    </Flex>
+    <VStack data-testid={testId} height="100%" ref={setBoundaryElement}>
+      <VStack className={styles.splitPaneContainer} ref={containerRef}>
+        <ResizableSplit
+          label={
+            column === 'request'
+              ? t('vision.split.request-bottom-panel')
+              : t('vision.split.bottom-panel')
+          }
+          minSecondarySize={minMainHeight}
+          minSize={PANEL_HEADER_HEIGHT}
+          onChange={(size) => {
+            setDragSize(size)
+            setPanelState((current) =>
+              current.collapsed
+                ? current
+                : {...current, bottomSizes: {...current.bottomSizes, [layout]: size}},
+            )
+          }}
+          onResizeEnd={resizeEnded}
+          onReset={() =>
+            setPanelState((current) => ({
+              ...current,
+              bottomSizes: {...current.bottomSizes, [layout]: undefined},
+            }))
+          }
+          primary="second"
+          size={dragSize ?? (panelState.collapsed ? PANEL_HEADER_HEIGHT : bottomSize)}
+          split="horizontal"
+          testId={`${testId}-split`}
+        >
+          <ViewTransition default={PANEL_PANE}>
+            <HStack className={styles.paneFill}>{children}</HStack>
+          </ViewTransition>
+          <ViewTransition default={PANEL_PANE}>
+            <VStack className={styles.paneFill}>
+              <CollapsiblePanel
+                activeTabId={panelState.activeTabId}
+                collapsed={shownCollapsed}
+                id={id}
+                onTabChange={selectTab}
+                onTabDoubleClick={fitOnTabDoubleClick ? requestFit : undefined}
+                onToggle={toggle}
+                tabs={tabs}
+              />
+            </VStack>
+          </ViewTransition>
+        </ResizableSplit>
+      </VStack>
+      {footer}
+    </VStack>
   )
 }

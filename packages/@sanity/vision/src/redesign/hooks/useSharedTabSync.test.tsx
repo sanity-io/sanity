@@ -32,9 +32,9 @@ vi.mock('sanity/i18n', async (importOriginal) => ({
   ...(await importOriginal()),
   useTranslation: () => ({t: (key: string) => key}),
 }))
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
+vi.mock('../../ui/useVisionToast', async (importOriginal) => ({
   ...(await importOriginal()),
-  useToast: () => ({push: mocks.toast}),
+  useVisionToast: () => ({push: mocks.toast}),
 }))
 
 const defaults = {

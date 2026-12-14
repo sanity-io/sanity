@@ -1,10 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CloseIcon} from '@sanity/icons/Close'
 import {type KeyboardEvent, type ReactNode, useCallback, ViewTransition} from 'react'
 import TrapFocus from 'react-focus-lock'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionText} from '../../../ui/VisionText'
 import {type VisionDrawer} from '../../store/types'
 import {useTabDrawerSlot, useVisionActor} from '../../store/VisionActorContext'
 import {cx} from '../../util/cx'
@@ -52,14 +57,11 @@ function TabDrawerSlotElement({drawer}: {drawer: VisionDrawer}) {
     [element],
   )
   return (
-    <Box
+    <VStack
       className={styles.nestedScroll}
       data-testid={`vision-drawer-${drawer}-content`}
-      flexBasis="0%"
-      flexGrow={1}
-      minHeight="0"
-      overflow="auto"
       ref={attach}
+      xstyle={[layoutStyles.minHeight0, layoutStyles.overflowAuto, layoutStyles.grow]}
     />
   )
 }
@@ -72,15 +74,12 @@ function DrawerContent({drawer}: {drawer: VisionDrawer}): ReactNode {
       return <QueryListPanel />
     case 'settings':
       return (
-        <Box
+        <VStack
           className={styles.nestedScroll}
-          flexBasis="0%"
-          flexGrow={1}
-          minHeight="0"
-          overflow="auto"
+          xstyle={[layoutStyles.minHeight0, layoutStyles.overflowAuto, layoutStyles.grow]}
         >
           <SettingsPanel />
-        </Box>
+        </VStack>
       )
     case 'delta':
     case 'mutate':
@@ -117,10 +116,11 @@ export function SidebarDrawer({drawer, overlay}: SidebarDrawerProps) {
   // Swapping one drawer for another resizes it, like the tabs area next to it
   const drawerElement = (
     <ViewTransition default={SIDEBAR_PANE} enter={DRAWER_ENTER} exit={DRAWER_EXIT}>
-      <Flex
+      <VStack
+        xstyle={layoutStyles.borderRight}
         aria-label={overlay ? title : undefined}
         aria-modal={overlay || undefined}
-        borderRight
+
         className={cx(
           styles.sidebarDrawer,
           sidebarStyles.drawer,
@@ -129,35 +129,34 @@ export function SidebarDrawer({drawer, overlay}: SidebarDrawerProps) {
           overlay && sidebarStyles.drawerOverlay,
         )}
         data-testid={`vision-drawer-${drawer}`}
-        flexDirection="column"
         height="100%"
         onKeyDown={handleKeyDown}
         role={overlay ? 'dialog' : undefined}
       >
-        <Flex
-          alignItems="center"
-          borderBottom
-          flexShrink={0}
+        <HStack
+          align="center"
+
           gap={2}
-          justifyContent="space-between"
-          paddingLeft={3}
-          paddingRight={2}
-          paddingY={2}
+          justify="between"
+          paddingInlineStart={3}
+          paddingInlineEnd={2}
+          paddingBlock={2}
+          xstyle={[layoutStyles.noShrink, layoutStyles.borderBottom]}
         >
-          <Text size={1} weight="medium" as="div" trim={true}>
+          <VisionText size={1} weight="medium" as="div">
             {title}
-          </Text>
+          </VisionText>
           <IconButton
-            aria-label={t('vision.drawer.close')}
+            label={t('vision.drawer.close')}
+            variant="ghost"
+            icon={<Icon icon={CloseIcon} />}
+            size="sm"
             className={sidebarStyles.pressable}
-            icon={CloseIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
             onClick={close}
           />
-        </Flex>
+        </HStack>
         <DrawerContent drawer={drawer} />
-      </Flex>
+      </VStack>
     </ViewTransition>
   )
 

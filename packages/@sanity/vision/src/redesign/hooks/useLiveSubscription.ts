@@ -1,11 +1,11 @@
 import {type SanityClient} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {useEffect, useEffectEvent} from 'react'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {useVisionToast} from '../../ui/useVisionToast'
 import {type QueryRunnerRef} from '../store/queryRunnerMachine'
 import {LIVE_EVENTS_API_VERSION} from '../util/syncTags'
 
@@ -57,7 +57,7 @@ export function useLiveSubscription({
   onFailed,
 }: LiveSubscriptionOptions): void {
   const {t} = useTranslation(visionLocaleNamespace)
-  const toast = useToast()
+  const toast = useVisionToast()
   const handleFailed = useEffectEvent(onFailed)
   const liveError = useSelector(runnerRef, (snapshot) => snapshot.context.liveError)
 

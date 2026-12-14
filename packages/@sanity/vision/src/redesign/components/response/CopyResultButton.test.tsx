@@ -1,8 +1,7 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {VisionTestProvider} from '../../../../test/TestProvider'
 import {COPIED_FEEDBACK_MS, CopyResultButton} from './CopyResultButton'
 
 vi.stubGlobal(
@@ -19,15 +18,11 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 function renderButton(onCopy: () => Promise<boolean>) {
   render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <CopyResultButton label="Copy result" onCopy={onCopy} />
-      </LayerProvider>
-    </ThemeProvider>,
+    <VisionTestProvider>
+      <CopyResultButton label="Copy result" onCopy={onCopy} />
+    </VisionTestProvider>,
   )
 }
 
@@ -102,11 +97,9 @@ describe('CopyResultButton', () => {
   it('copies nothing while disabled', async () => {
     const onCopy = vi.fn(() => Promise.resolve(true))
     render(
-      <ThemeProvider theme={theme}>
-        <LayerProvider>
-          <CopyResultButton disabled label="Copy result" onCopy={onCopy} />
-        </LayerProvider>
-      </ThemeProvider>,
+      <VisionTestProvider>
+        <CopyResultButton disabled label="Copy result" onCopy={onCopy} />
+      </VisionTestProvider>,
     )
     await click()
     expect(onCopy).not.toHaveBeenCalled()
@@ -114,16 +107,14 @@ describe('CopyResultButton', () => {
 
   it.each([false, true])('passes tabIndex to the button when iconOnly is %s', (iconOnly) => {
     render(
-      <ThemeProvider theme={theme}>
-        <LayerProvider>
-          <CopyResultButton
-            iconOnly={iconOnly}
-            label="Copy result"
-            onCopy={() => Promise.resolve(true)}
-            tabIndex={-1}
-          />
-        </LayerProvider>
-      </ThemeProvider>,
+      <VisionTestProvider>
+        <CopyResultButton
+          iconOnly={iconOnly}
+          label="Copy result"
+          onCopy={() => Promise.resolve(true)}
+          tabIndex={-1}
+        />
+      </VisionTestProvider>,
     )
     expect(button().getAttribute('tabindex')).toBe('-1')
   })

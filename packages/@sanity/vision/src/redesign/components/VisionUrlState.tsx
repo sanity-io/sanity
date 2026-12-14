@@ -1,9 +1,9 @@
-import {useToast} from '@sanity/ui/toast'
 import {useEffect, useRef, useEffectEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {useVisionToast} from '../../ui/useVisionToast'
 import {parseQueryUrlResult, type QueryUrlProblem} from '../../util/parseQueryUrl'
 import {useQueryRequestBuilder} from '../hooks/useQueryRequestBuilder'
 import {resolveRequestOptions, useRequestEnvironment} from '../hooks/useResolvedRequest'
@@ -28,7 +28,7 @@ const WRITE_DELAY_MS = 500
  */
 export function VisionUrlState({tab}: {tab: VisionTab}) {
   const {t} = useTranslation(visionLocaleNamespace)
-  const toast = useToast()
+  const toast = useVisionToast()
   const router = useRouter()
   const actorRef = useVisionActor()
   const datasets = useVisionSelector(selectDatasets)

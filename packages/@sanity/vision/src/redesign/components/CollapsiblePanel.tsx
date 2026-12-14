@@ -1,17 +1,17 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Tab, TabList} from '@astryxdesign/core/TabList'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {Button, TabList, TabPanel, type ButtonTone} from '@sanity/ui'
-import {
-  type FocusEvent,
-  type MouseEvent,
-  type ReactNode,
-  type SVGProps,
-  useEffect,
-  useRef,
-} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactElement, type ReactNode, type SVGProps, useEffect, useRef} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {layoutStyles} from '../../ui/layout'
 import {useScrolledFromTop} from '../hooks/useScrolledFromTop'
 import {cx} from '../util/cx'
 import * as motion from './CollapsiblePanel.module.css'
@@ -28,16 +28,21 @@ export const BOTTOM_BAR_HEIGHT = PANEL_HEADER_HEIGHT + 1
 /** The rule between the tab header and the panel's body (`.panelBody`) */
 export const PANEL_BODY_BORDER = 1
 
+/** The tone of a tab that is drawn like a chip */
+export type PanelTabTone = 'default' | 'primary' | 'positive' | 'caution' | 'critical' | 'neutral'
+
 export interface CollapsiblePanelTab {
   id: string
-  label: ReactNode
-  /** Rendered after the label, for instance a count or a warning icon */
+  label: string
+  /** Shown in a badge after the label, when it is above zero */
+  count?: number
+  /** Rendered after the label, for instance a warning icon */
   icon?: ReactNode
   /**
    * Draws the tab like a Content Releases filter chip. The Lint tab uses the tone of the worst
    * finding once the query has any, so the count in its label reads as a soft pill in the tab row.
    */
-  tone?: ButtonTone
+  tone?: PanelTabTone
   /** Softens `tone`, the way the releases Errors chip does */
   muted?: boolean
   /**
@@ -52,6 +57,10 @@ export interface CollapsiblePanelTab {
   toolbar?: ReactNode
   content: ReactNode
 }
+
+const bodyStyles = stylex.create({
+  root: {display: 'flex', flex: 1},
+})
 
 export interface CollapsiblePanelProps {
   /** Prefix for the tab and panel element ids */
@@ -116,24 +125,32 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
   }, [activeTab.id, idPrefix, tabElementId, tabIds])
 
   return (
-    <Flex data-testid={`${idPrefix}-panel`} flexDirection="column" height="100%" minHeight="0">
-      <Flex alignItems="center" className={styles.panelBar} gap={2} justifyContent="space-between">
-        <Box className={styles.panelTabs} ref={stripRef}>
-          <TabList gap={1}>
+    <VStack data-testid={`${idPrefix}-panel`} height="100%" xstyle={layoutStyles.minHeight0}>
+      <HStack align="center" className={styles.panelBar} gap={2} justify="between">
+        <VStack className={styles.panelTabs} ref={stripRef}>
+          <TabList
+            role="tablist"
+            hasDivider={false}
+            onChange={(tabId) => {
+              onTabChange(tabId)
+              if (collapsed) onToggle()
+            }}
+            size="sm"
+            // No tab is selected while the panel is collapsed
+            value={collapsed ? '' : activeTab.id}
+          >
             {tabs.map((tab) => (
-              <PanelTab
+              <Tab
                 aria-controls={collapsed ? undefined : elementId(`${tab.id}-panel`)}
-                // The tab that was open stays the tablist's tab stop while no tab is selected
-                focusable={tab.id === activeTab.id}
-                icon={tab.icon}
+                className={styles.panelTab}
+                data-muted={tab.muted ? '' : undefined}
+                data-tone={tab.tone}
+                endContent={
+                  tab.count ? <Badge label={tab.count} /> : (tab.icon as ReactElement | undefined)
+                }
                 id={elementId(`${tab.id}-tab`)}
                 key={tab.id}
                 label={tab.label}
-                muted={tab.muted}
-                onClick={() => {
-                  onTabChange(tab.id)
-                  if (collapsed) onToggle()
-                }}
                 onDoubleClick={
                   onTabDoubleClick
                     ? (event) => {
@@ -142,26 +159,24 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
                       }
                     : undefined
                 }
-                selected={!collapsed && tab.id === activeTab.id}
-                tone={tab.tone}
+                value={tab.id}
               />
             ))}
           </TabList>
-        </Box>
+        </VStack>
         <PanelToggle
           collapsed={collapsed}
           controls={elementId(`${activeTab.id}-panel`)}
           onToggle={onToggle}
           testId={`${idPrefix}-panel-toggle`}
         />
-      </Flex>
+      </HStack>
       {!collapsed && (
-        <TabPanel
+        <div
           aria-labelledby={elementId(`${activeTab.id}-tab`)}
-          className={cx(motion.body, styles.panelBody)}
-          display="flex"
-          flex={1}
+          className={cx(stylex.props(bodyStyles.root).className, motion.body, styles.panelBody)}
           id={elementId(`${activeTab.id}-panel`)}
+          role="tabpanel"
         >
           {activeTab.toolbar && (
             <div
@@ -190,9 +205,9 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
               {activeTab.content}
             </div>
           </div>
-        </TabPanel>
+        </div>
       )}
-    </Flex>
+    </VStack>
   )
 }
 
@@ -215,76 +230,15 @@ function PanelToggle(props: PanelToggleProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   return (
     <IconButton
+      label={collapsed ? t('vision.panel.expand') : t('vision.panel.collapse')}
+      variant="ghost"
+      icon={<Icon icon={ToggleChevron} />}
+      size="sm"
       aria-controls={collapsed ? undefined : controls}
       aria-expanded={!collapsed}
-      aria-label={collapsed ? t('vision.panel.expand') : t('vision.panel.collapse')}
       className={motion.toggle}
       data-testid={testId}
-      icon={ToggleChevron}
-      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-      level="tertiary"
       onClick={onToggle}
-    />
-  )
-}
-
-interface PanelTabProps {
-  'aria-controls': string | undefined
-  'id': string
-  'label': ReactNode
-  'icon'?: ReactNode
-  'tone'?: ButtonTone
-  'muted'?: boolean
-  'selected': boolean
-  /** Whether the tab is the tablist's tab stop, which \@sanity/ui's `Tab` ties to `selected` */
-  'focusable': boolean
-  /** Set by `TabList` while the arrow keys move through the tabs */
-  'focused'?: boolean
-  'onFocus'?: (event: FocusEvent<HTMLButtonElement>) => void
-  'onClick': () => void
-  'onDoubleClick'?: (event: MouseEvent<HTMLButtonElement>) => void
-}
-
-/**
- * A tab of the panel's header. \@sanity/ui's `Tab`, except that it can be the tab stop without
- * being selected: a collapsed panel shows no tab as selected, and keyboard users still reach the
- * tab that was open.
- */
-function PanelTab(props: PanelTabProps) {
-  const {focusable, focused, label, onFocus, selected, tone, ...rest} = props
-  const ref = useRef<HTMLButtonElement>(null)
-  const focusedRef = useRef(false)
-
-  useEffect(() => {
-    if (focused && !focusedRef.current) {
-      ref.current?.focus()
-      focusedRef.current = true
-    }
-  }, [focused])
-
-  return (
-    <Button
-      {...rest}
-      aria-selected={selected}
-      className={styles.panelTab}
-      data-tone={tone}
-      fontSize={1}
-      mode="bleed"
-      onBlur={() => {
-        focusedRef.current = false
-      }}
-      onFocus={(event) => {
-        focusedRef.current = true
-        onFocus?.(event)
-      }}
-      padding={2}
-      ref={ref}
-      role="tab"
-      selected={selected}
-      tabIndex={focusable ? 0 : -1}
-      text={label}
-      tone={tone}
-      type="button"
     />
   )
 }

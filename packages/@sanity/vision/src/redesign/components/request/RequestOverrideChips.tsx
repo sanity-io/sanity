@@ -1,5 +1,6 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Icon} from '@astryxdesign/core/Icon'
 import {DatabaseIcon} from '@sanity/icons/Database'
-import {Button} from '@sanity/ui'
 import {Fragment, type ReactNode, useMemo} from 'react'
 import {usePerspective} from 'sanity'
 import {
@@ -46,14 +47,13 @@ function OverrideChip({testId, icon, text, ariaLabel, tooltip, onClick}: Overrid
     <VisionTooltip content={tooltip} placement="top">
       {/* Sanity UI 3: the perspective icon reads the badge colors a Sanity UI 3 button sets */}
       <Button
+        label={text}
+        variant="ghost"
+        icon={icon}
+        size="sm"
         aria-label={ariaLabel}
         data-testid={testId}
-        fontSize={1}
-        icon={icon}
-        mode="bleed"
         onClick={onClick}
-        padding={2}
-        text={text}
       />
     </VisionTooltip>
   )
@@ -85,7 +85,7 @@ export function RequestOverrideChips({
     dataset: overrides.dataset && (
       <OverrideChip
         ariaLabel={t('vision.overrides.dataset.button', {dataset: overrides.dataset.dataset})}
-        icon={<DatabaseIcon />}
+        icon={<Icon icon={DatabaseIcon} />}
         onClick={() => onReveal('dataset')}
         testId="vision-override-dataset-button"
         text={overrides.dataset.dataset}

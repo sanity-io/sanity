@@ -1,15 +1,16 @@
-import {Stack} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Hotkeys} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionKeys} from '../../../ui/VisionKeys'
+import {VisionText} from '../../../ui/VisionText'
 import {useVisionActor} from '../../store/VisionActorContext'
 import {
   EDITOR_SHORTCUTS,
   VISION_SHORTCUT_LIST,
   VISION_TAB_SHORTCUT_LIST,
 } from '../../util/shortcuts'
-import * as themeStyles from '../themeTokens.module.css'
 import {VisionDialog} from '../VisionDialog'
 
 const VSCODE_TAB_KEYS = VISION_TAB_SHORTCUT_LIST.map(({vscodeKeys}) => vscodeKeys.join('+')).join(
@@ -18,12 +19,12 @@ const VSCODE_TAB_KEYS = VISION_TAB_SHORTCUT_LIST.map(({vscodeKeys}) => vscodeKey
 
 function ShortcutRow({keys, label}: {keys: string[]; label: string}) {
   return (
-    <Flex alignItems="center" gap={3} justifyContent="space-between">
-      <Text size={1} as="div" trim={true}>
+    <HStack align="center" gap={3} justify="between">
+      <VisionText size={1} as="div">
         {label}
-      </Text>
-      <Hotkeys keys={keys} />
-    </Flex>
+      </VisionText>
+      <VisionKeys keys={keys} />
+    </HStack>
   )
 }
 
@@ -34,7 +35,6 @@ export function ShortcutsDialog() {
 
   return (
     <VisionDialog
-      animate
       data-testid="vision-shortcuts-dialog"
       header={t('vision.shortcuts.title')}
       id="vision-shortcuts-dialog"
@@ -42,8 +42,8 @@ export function ShortcutsDialog() {
       onClose={close}
       width={0}
     >
-      <Box className={themeStyles.themeTokens} padding={4}>
-        <Stack gap={4}>
+      <VStack padding={5}>
+        <VStack gap={5}>
           {[...VISION_SHORTCUT_LIST, ...VISION_TAB_SHORTCUT_LIST].map((shortcut) => (
             <ShortcutRow
               key={shortcut.labelKey}
@@ -51,9 +51,9 @@ export function ShortcutsDialog() {
               label={t(shortcut.labelKey)}
             />
           ))}
-          <Text muted size={1} as="div">
+          <VisionText muted size={1} as="div">
             {t('vision.shortcuts.tabs-app-window', {keys: VSCODE_TAB_KEYS})}
-          </Text>
+          </VisionText>
           {EDITOR_SHORTCUTS.map((shortcut) => (
             <ShortcutRow
               key={shortcut.labelKey}
@@ -61,12 +61,12 @@ export function ShortcutsDialog() {
               label={t(shortcut.labelKey)}
             />
           ))}
-          <Text muted size={1} as="div">
+          <VisionText muted size={1} as="div">
             {t('vision.shortcuts.leave-editor')}
-          </Text>
+          </VisionText>
           <ShortcutRow keys={['Esc']} label={t('vision.shortcuts.close')} />
-        </Stack>
-      </Box>
+        </VStack>
+      </VStack>
     </VisionDialog>
   )
 }

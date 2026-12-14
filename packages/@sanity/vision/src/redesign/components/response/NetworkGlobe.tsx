@@ -1,6 +1,6 @@
-import {useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {type Arc, type COBEOptions, type Marker} from 'cobe'
 import {useEffect, useRef} from 'react'
+import {useColorSchemeValue} from 'sanity'
 
 import {type ApproximateLocation} from '../../util/timeZoneLocation'
 import * as styles from './NetworkGlobe.module.css'
@@ -163,7 +163,7 @@ export interface NetworkGlobeProps {
 export function NetworkGlobe({you, api: apiProp, reachedApi, local = false}: NetworkGlobeProps) {
   const api = local ? undefined : apiProp
   const containerRef = useRef<HTMLDivElement>(null)
-  const dark = useThemeV2().color._dark
+  const dark = useColorSchemeValue() === 'dark'
   const settledRef = useRef<{key: string; still: HTMLCanvasElement} | null>(null)
 
   useEffect(() => {

@@ -1,13 +1,17 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityClient} from '@sanity/client'
-import {Button, Card, Stack} from '@sanity/ui'
 import JSON5 from 'json5'
 import {useCallback, useMemo} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Button as Ui5Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionText} from '../../../ui/VisionText'
 import {useAiCredits} from '../../hooks/useAiCredits'
 import {type QueryAgent} from '../../hooks/useQueryAgent'
 import {type VisionTab} from '../../store/types'
@@ -110,62 +114,59 @@ export function LintFix({tab, params, findings, client, agent, onApplyFixes}: Li
   const atLimit = needsAgent && shownCredits?.granted === false
 
   return (
-    <Card borderBottom data-testid="vision-lint-fix-panel">
-      <Flex alignItems="center" className={styles.panelBar} gap={2}>
+    <VisionCard borderBottom data-testid="vision-lint-fix-panel">
+      <HStack align="center" className={styles.panelBar} gap={2}>
         <AgentActionsTooltip>
           <Button
+            label={needsAgent ? t('vision.lint.fix') : t('vision.lint.fix.suggestions')}
+            variant="ghost"
+            icon={<Icon icon={AnimatedSparklesIcon} />}
+            size="sm"
             data-testid="vision-lint-fix"
             data-fix-mode={needsAgent ? 'agent' : 'suggestions'}
-            disabled={running || atLimit}
-            fontSize={1}
-            gap={2}
-            icon={AnimatedSparklesIcon}
-            mode="bleed"
+            isDisabled={running || atLimit}
             onClick={fix}
-            padding={2}
-            text={needsAgent ? t('vision.lint.fix') : t('vision.lint.fix.suggestions')}
-            tone="primary"
           />
         </AgentActionsTooltip>
         {running && (
-          <Text data-testid="vision-lint-fix-progress" muted size={1} as="div" trim={true}>
+          <VisionText data-testid="vision-lint-fix-progress" muted size={1} as="div">
             {status.attempt > 1
               ? t('vision.generate.progress-retry', {
                   attempt: status.attempt,
                   max: MAX_GENERATE_ATTEMPTS,
                 })
               : t('vision.lint.fix.progress')}
-          </Text>
+          </VisionText>
         )}
-      </Flex>
-      <Stack gap={2} paddingBottom={2} paddingX={2}>
+      </HStack>
+      <VStack gap={2} paddingBlockEnd={2} paddingInline={2}>
         {status.type === 'failed' && !atLimit && (
-          <Card data-testid="vision-lint-fix-error" padding={3} radius={2} tone="critical">
-            <Stack gap={3}>
-              <Text size={1} weight="medium" as="div" trim={true} tone="critical">
+          <VisionCard data-testid="vision-lint-fix-error" padding={3} radius={2} tone="critical">
+            <VStack gap={3}>
+              <VisionText size={1} weight="medium" as="div" tone="critical">
                 {t('vision.lint.fix.failed')}
-              </Text>
-              <Text size={1} as="div" trim={true} tone="critical">
+              </VisionText>
+              <VisionText size={1} as="div" tone="critical">
                 {status.message}
-              </Text>
+              </VisionText>
               {status.lastAttempt && (
-                <Flex>
-                  <Ui5Button
+                <HStack>
+                  <Button
+                    label={t('vision.lint.fix.open-anyway')}
+                    variant="secondary"
+                    size="sm"
                     data-testid="vision-lint-fix-open-anyway"
-                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                    level="secondary"
                     onClick={openLastAttempt}
-                    text={t('vision.lint.fix.open-anyway')}
                   />
-                </Flex>
+                </HStack>
               )}
-            </Stack>
-          </Card>
+            </VStack>
+          </VisionCard>
         )}
         {needsAgent && (
           <AiCreditsStatus apiHost={client.config().apiHost} credits={shownCredits} size={0} />
         )}
-      </Stack>
-    </Card>
+      </VStack>
+    </VisionCard>
   )
 }

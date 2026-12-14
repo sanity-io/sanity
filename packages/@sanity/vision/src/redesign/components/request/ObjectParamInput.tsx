@@ -1,13 +1,16 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {EditIcon} from '@sanity/icons/Edit'
-import {Button, Dialog, Stack} from '@sanity/ui'
 import {type FocusEvent, type ReactNode, useId, useState} from 'react'
 import {InlineCode, useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionText} from '../../../ui/VisionText'
 import {isPlainObject, objectFields, previewObject, setObjectKey} from '../../util/objectParams'
 import {type InferredParam} from '../../util/paramInference'
-import * as themeStyles from '../themeTokens.module.css'
+import {VisionDialog} from '../VisionDialog'
 
 export interface ObjectParamInputProps {
   id: string
@@ -44,68 +47,67 @@ export function ObjectParamInput(props: ObjectParamInputProps) {
   return (
     <>
       <Button
+        variant="ghost"
+        size="sm"
+        width="100%"
+        xstyle={layoutStyles.justifyStart}
         aria-haspopup="dialog"
-        aria-label={t('vision.params-form.object.edit', {name: label})}
+        label={t('vision.params-form.object.edit', {name: label})}
         data-testid={`vision-params-form-${param.name}-object`}
-        disabled={disabled}
+        isDisabled={disabled}
         id={id}
-        justify="flex-start"
-        mode="ghost"
         onBlur={onBlur}
         onClick={() => setOpen(true)}
         onFocus={onFocus}
-        padding={2}
-        width="fill"
       >
-        <Flex alignItems="center" gap={2}>
-          <Box flexBasis="0%" flexGrow={1} minWidth="0">
-            <Text
+        <HStack align="center" gap={2}>
+          <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
+            <VisionText
               data-testid={`vision-params-form-${param.name}-object-preview`}
               muted={!preview}
               size={1}
               truncate={1}
               as="div"
-              trim={true}
             >
               {preview || t('vision.params-form.not-set')}
-            </Text>
-          </Box>
-          <Text muted size={1} as="div" trim={true}>
+            </VisionText>
+          </VStack>
+          <VisionText muted size={1} as="div">
             <EditIcon />
-          </Text>
-        </Flex>
+          </VisionText>
+        </HStack>
       </Button>
       {open && (
-        <Dialog
+        <VisionDialog
           data-testid={`vision-params-form-${param.name}-dialog`}
           header={
-            <Text className={themeStyles.themeTokens} size={1} weight="medium" as="div" trim={true}>
+            <VisionText size={1} weight="medium" as="div">
               <InlineCode>{label}</InlineCode>
-            </Text>
+            </VisionText>
           }
           id={dialogId}
           onClose={() => setOpen(false)}
           width={1}
         >
-          <Stack className={themeStyles.themeTokens} gap={4} padding={4}>
+          <VStack gap={5} padding={5}>
             {fields.length === 0 ? (
-              <Text muted size={1} as="div" trim={true}>
+              <VisionText muted size={1} as="div">
                 {t('vision.params-form.object.empty')}
-              </Text>
+              </VisionText>
             ) : (
               fields.map((field) => (
-                <Box key={field.name}>
+                <VStack key={field.name}>
                   {renderField(
                     field,
                     object[field.name],
                     Object.hasOwn(object, field.name),
                     (next) => onChange(setObjectKey(value, field.name, next)),
                   )}
-                </Box>
+                </VStack>
               ))
             )}
-          </Stack>
-        </Dialog>
+          </VStack>
+        </VisionDialog>
       )}
     </>
   )

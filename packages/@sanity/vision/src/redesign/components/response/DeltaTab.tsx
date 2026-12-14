@@ -1,10 +1,18 @@
-import {Badge, Card, Label, Select, Stack, TextInput} from '@sanity/ui'
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Grid} from '@astryxdesign/core/Grid'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useCallback, useEffect, useId, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Grid, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionInput, VisionSelect} from '../../../ui/inputs'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionLabel} from '../../../ui/VisionLabel'
+import {VisionText} from '../../../ui/VisionText'
 import {type QueryRequest} from '../../store/types'
 import {
   deltaOperation,
@@ -240,25 +248,24 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
 
   return (
     // Scrolls only in a drawer too short for the least room the documents take
-    <Flex
+    <VStack
       className={styles.nestedScroll}
       data-testid="vision-delta"
-      flexDirection="column"
-      gap={4}
+      gap={5}
       height="100%"
-      overflow="auto"
       padding={3}
+      xstyle={layoutStyles.overflowAuto}
     >
-      <Text muted size={1} as="div" trim={true}>
+      <VisionText muted size={1} as="div">
         {t('vision.delta.description')}
-      </Text>
-      <Flex alignItems="flex-end" flexShrink={0} gap={2}>
-        <Box flexBasis="0%" flexGrow={1}>
-          <Stack gap={2}>
-            <Label as="label" htmlFor={documentIdInputId} muted size={0}>
+      </VisionText>
+      <HStack align="end" gap={2} xstyle={layoutStyles.noShrink}>
+        <VStack xstyle={layoutStyles.grow}>
+          <VStack gap={2}>
+            <VisionLabel as="label" htmlFor={documentIdInputId} muted size={0}>
               {t('vision.delta.document-id')}
-            </Label>
-            <TextInput
+            </VisionLabel>
+            <VisionInput
               data-testid="vision-delta-document-id"
               fontSize={1}
               id={documentIdInputId}
@@ -269,39 +276,37 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
               padding={2}
               value={state.documentId}
             />
-          </Stack>
-        </Box>
+          </VStack>
+        </VStack>
         <Button
+          label={t('vision.delta.load')}
+          variant="secondary"
+          size="sm"
           data-testid="vision-delta-load"
-          disabled={!client || !state.documentId.trim() || state.loading}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-          level="secondary"
-          loading={state.loading}
+          isDisabled={!client || !state.documentId.trim() || state.loading}
+          isLoading={state.loading}
           onClick={load}
-          text={t('vision.delta.load')}
         />
-      </Flex>
+      </HStack>
       {state.loadError && (
-        <Text data-testid="vision-delta-load-error" size={1} as="div" trim={true}>
+        <VisionText data-testid="vision-delta-load-error" size={1} as="div">
           {t('vision.delta.load-failed', {message: state.loadError})}
-        </Text>
+        </VisionText>
       )}
       {/* The result is as tall as it needs up to two fifths of the room, its value scrolling past
           that; the two documents share the rest */}
       <Grid
-        flexBasis="0%"
-        flexGrow={1}
-        gap={4}
-        gridTemplateRows="fit-content(40%) minmax(0, 1fr)"
-        minHeight="320px"
+        gap={5}
+        minHeight={320}
+        xstyle={[layoutStyles.grow, layoutStyles.gridRows('fit-content(40%) minmax(0, 1fr)')]}
       >
         <DeltaResult evaluation={evaluation} operation={operation} request={request} />
-        <Flex flexDirection="column" gap={3} minHeight="0">
+        <VStack gap={3} xstyle={layoutStyles.minHeight0}>
           <JsonEditor
             actions={
               state.revisions && (
-                <Box flexShrink={1} minWidth="0">
-                  <Select
+                <VStack xstyle={[layoutStyles.shrink, layoutStyles.minWidth0]}>
+                  <VisionSelect
                     aria-label={t('vision.delta.before')}
                     data-testid="vision-delta-before-revision"
                     fontSize={1}
@@ -319,8 +324,8 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
                   >
                     <option value="">{t('vision.delta.revision.none-before')}</option>
                     {revisionOptions}
-                  </Select>
-                </Box>
+                  </VisionSelect>
+                </VStack>
               )
             }
             label={t('vision.delta.before')}
@@ -331,8 +336,8 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
           <JsonEditor
             actions={
               state.revisions && (
-                <Box flexShrink={1} minWidth="0">
-                  <Select
+                <VStack xstyle={[layoutStyles.shrink, layoutStyles.minWidth0]}>
+                  <VisionSelect
                     aria-label={t('vision.delta.after')}
                     data-testid="vision-delta-after-revision"
                     fontSize={1}
@@ -350,8 +355,8 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
                   >
                     {revisionOptions}
                     <option value="">{t('vision.delta.revision.none-after')}</option>
-                  </Select>
-                </Box>
+                  </VisionSelect>
+                </VStack>
               )
             }
             label={t('vision.delta.after')}
@@ -359,9 +364,9 @@ export function DeltaTab({delta, request}: DeltaTabProps) {
             testId="vision-delta-after"
             value={state.afterText}
           />
-        </Flex>
+        </VStack>
       </Grid>
-    </Flex>
+    </VStack>
   )
 }
 
@@ -373,74 +378,66 @@ function DeltaResult(props: {
   const {operation, request, evaluation} = props
   const {t} = useTranslation(visionLocaleNamespace)
   return (
-    <Flex
+    <VStack
       className={styles.nestedScroll}
       data-testid="vision-delta-result"
-      flexDirection="column"
       gap={3}
-      minHeight="0"
-      overflow="auto"
-      // Room for the first and last lines of text, which `Label` and `Text` draw a few pixels
-      // outside their trimmed boxes, where this container's `overflow` would clip them
-      paddingBottom={2}
-      paddingTop={1}
+      paddingBlockEnd={2}
+      paddingBlockStart={1}
+      xstyle={[layoutStyles.minHeight0, layoutStyles.overflowAuto]}
     >
-      <Flex alignItems="center" flexShrink={0} gap={2}>
-        <Label muted size={0}>
+      <HStack align="center" gap={2} xstyle={layoutStyles.noShrink}>
+        <VisionLabel muted size={0}>
           {t('vision.delta.result')}
-        </Label>
-        {operation && (
-          <Badge data-testid="vision-delta-operation" fontSize={0}>
-            {operation}
-          </Badge>
-        )}
-      </Flex>
+        </VisionLabel>
+        {operation && <Badge label={operation} data-testid="vision-delta-operation" />}
+      </HStack>
       {!request && (
-        <Text muted size={1} as="div" trim={true}>
+        <VisionText muted size={1} as="div">
           {t('vision.delta.no-request')}
-        </Text>
+        </VisionText>
       )}
       {request && evaluation.status === 'idle' && (
-        <Text muted size={1} as="div" trim={true}>
+        <VisionText muted size={1} as="div">
           {t('vision.delta.empty')}
-        </Text>
+        </VisionText>
       )}
       {evaluation.status === 'invalid' && (
-        <Text size={1} as="div" trim={true}>
+        <VisionText size={1} as="div">
           {evaluation.side === 'before'
             ? t('vision.delta.invalid-before', {message: evaluation.message})
             : t('vision.delta.invalid-after', {message: evaluation.message})}
-        </Text>
+        </VisionText>
       )}
       {evaluation.status === 'failed' && (
-        <Text size={1} as="div" trim={true}>
+        <VisionText size={1} as="div">
           {t('vision.delta.failed', {message: evaluation.message})}
-        </Text>
+        </VisionText>
       )}
       {evaluation.status === 'done' && typeof evaluation.value === 'boolean' && (
-        <Card
+        <VisionCard
           border
           data-testid="vision-delta-match"
           padding={3}
           radius={2}
           tone={evaluation.value ? 'positive' : 'caution'}
         >
-          <Text size={1} as="div" trim={true} tone={evaluation.value ? 'positive' : 'caution'}>
+          <VisionText size={1} as="div" tone={evaluation.value ? 'positive' : 'caution'}>
             {evaluation.value ? t('vision.delta.matches') : t('vision.delta.no-match')}
-          </Text>
-        </Card>
+          </VisionText>
+        </VisionCard>
       )}
       {evaluation.status === 'done' && typeof evaluation.value !== 'boolean' && (
-        <Card border className={styles.drawerScroller} padding={3} radius={2}>
+        <VisionCard border className={styles.drawerScroller} padding={3} radius={2}>
           <HighlightedCode
             code={JSON.stringify(evaluation.value, null, 2) ?? 'null'}
             data-testid="vision-delta-value"
             language="json"
             size={1}
           />
-        </Card>
+        </VisionCard>
       )}
-    </Flex>
+    </VStack>
   )
 }
 

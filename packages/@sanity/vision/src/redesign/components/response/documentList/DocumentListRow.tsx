@@ -1,3 +1,5 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {type MouseEvent, type ReactNode, useCallback, useMemo} from 'react'
@@ -21,7 +23,6 @@ import {
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
-import {IconButton} from 'ui5'
 
 import {useVisionTelemetry} from '../../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../../i18n'
@@ -202,13 +203,13 @@ function OpenInNewTabButton({id, type, tabIndex}: {id: string; type: string; tab
   return (
     <VisionTooltip content={label} placement="bottom">
       <IconButton
-        aria-label={label}
+        label={label}
+        variant="ghost"
+        icon={<Icon icon={LaunchIcon} />}
+        size="sm"
         as="a"
         data-testid="vision-document-list-open"
         href={href}
-        icon={LaunchIcon}
-        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-        level="tertiary"
         onClick={() => telemetry.documentOpened('document-list')}
         rel="noopener noreferrer"
         tabIndex={tabIndex}

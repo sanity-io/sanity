@@ -1,14 +1,24 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Grid} from '@astryxdesign/core/Grid'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {VStack} from '@astryxdesign/core/VStack'
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Badge, type BadgeTone, Card, Label, Stack} from '@sanity/ui'
 import {Suspense, useCallback, useId, useMemo, useState} from 'react'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Grid, Button as Ui5Button, IconButton, Button} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'
 import {visionLocaleNamespace} from '../../../i18n'
+import {BADGE_VARIANTS} from '../../../ui/badge'
+import {layoutStyles} from '../../../ui/layout'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionLabel} from '../../../ui/VisionLabel'
+import {VisionText} from '../../../ui/VisionText'
 import {useAiFeatures} from '../../aiFeatures'
 import {type AiCreditsClient} from '../../util/aiCredits'
 import {type GenerateMutationsClient} from '../../util/generateMutations'
@@ -174,7 +184,7 @@ function describeOperation(operation: ChangeOperation, t: TFunction<'vision'>): 
   }
 }
 
-const OPERATION_TONES: Record<ChangeOperation, BadgeTone> = {
+const OPERATION_TONES: Record<ChangeOperation, keyof typeof BADGE_VARIANTS> = {
   create: 'positive',
   update: 'primary',
   delete: 'critical',
@@ -192,48 +202,46 @@ function ChangeRow(props: {change: DocumentChange; hiddenPaths: string[][]; expa
   const diffId = useId()
   const changed = change.operation !== 'none'
   return (
-    <Card borderBottom data-testid="vision-mutate-change" paddingX={3} paddingY={2}>
-      <Flex alignItems="center" gap={2}>
+    <VisionCard borderBottom data-testid="vision-mutate-change" paddingX={3} paddingY={2}>
+      <HStack align="center" gap={2}>
         <Badge
+          label={describeOperation(change.operation, t)}
+          variant={BADGE_VARIANTS[OPERATION_TONES[change.operation]]}
           data-testid="vision-mutate-operation"
-          fontSize={0}
-          tone={OPERATION_TONES[change.operation]}
-        >
-          {describeOperation(change.operation, t)}
-        </Badge>
-        <Box flexBasis="0%" flexGrow={1} minWidth="0">
-          <Text data-testid="vision-mutate-document-id" size={1} truncate={1} as="div" trim={true}>
+        />
+        <VStack xstyle={[layoutStyles.minWidth0, layoutStyles.grow]}>
+          <VisionText data-testid="vision-mutate-document-id" size={1} truncate={1} as="div">
             <code>{change.id}</code>
-          </Text>
-        </Box>
+          </VisionText>
+        </VStack>
         {changed && (
           <Button
+            label={t('vision.mutate.changes')}
+            variant="ghost"
+            icon={<Icon icon={expanded ? ChevronDownIcon : ChevronRightIcon} />}
+            size="sm"
             aria-controls={diffId}
             aria-expanded={expanded}
             data-testid="vision-mutate-change-toggle"
-            iconStart={expanded ? ChevronDownIcon : ChevronRightIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
             onClick={() => setExpanded((value) => !value)}
-            text={t('vision.mutate.changes')}
           />
         )}
-      </Flex>
+      </HStack>
       {changed && expanded && (
-        <Box id={diffId} paddingTop={2}>
+        <VStack id={diffId} paddingBlockStart={2}>
           <DiffBoundary
             renderFallback={(retry) => (
-              <Flex alignItems="center" gap={2}>
-                <Text muted size={1} as="div" trim={true}>
+              <HStack align="center" gap={2}>
+                <VisionText muted size={1} as="div">
                   {t('vision.mutate.changes-failed')}
-                </Text>
+                </VisionText>
                 <Button
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                  level="secondary"
+                  label={t('vision.mutate.changes-retry')}
+                  variant="secondary"
+                  size="sm"
                   onClick={retry}
-                  text={t('vision.mutate.changes-retry')}
                 />
-              </Flex>
+              </HStack>
             )}
           >
             <Suspense fallback={<DelayedSpinner />}>
@@ -244,9 +252,9 @@ function ChangeRow(props: {change: DocumentChange; hiddenPaths: string[][]; expa
               />
             </Suspense>
           </DiffBoundary>
-        </Box>
+        </VStack>
       )}
-    </Card>
+    </VisionCard>
   )
 }
 
@@ -261,26 +269,26 @@ function PreviewResult(props: {
   const hiddenPaths = useMemo(() => parseFieldPaths(hiddenFields), [hiddenFields])
   const changed = preview.changes.filter((change) => change.operation !== 'none').length
   return (
-    <Flex data-testid="vision-mutate-preview-result" flexDirection="column" gap={3} minHeight="0">
-      <Flex alignItems="center" flexShrink={0} flexWrap="wrap" gap={2}>
-        <Label muted size={0}>
+    <VStack data-testid="vision-mutate-preview-result" gap={3} xstyle={layoutStyles.minHeight0}>
+      <HStack align="center" wrap="wrap" gap={2} xstyle={layoutStyles.noShrink}>
+        <VisionLabel muted size={0}>
           {t('vision.mutate.preview-heading')}
-        </Label>
-        <Text data-testid="vision-mutate-summary" muted size={1} as="div" trim={true}>
+        </VisionLabel>
+        <VisionText data-testid="vision-mutate-summary" muted size={1} as="div">
           {t('vision.mutate.summary', {changed, unchanged: preview.changes.length - changed})}
-        </Text>
-      </Flex>
+        </VisionText>
+      </HStack>
       {stale && (
-        <Text data-testid="vision-mutate-stale" size={1} as="div" trim={true}>
+        <VisionText data-testid="vision-mutate-stale" size={1} as="div">
           {t('vision.mutate.stale')}
-        </Text>
+        </VisionText>
       )}
       {preview.changes.length === 0 ? (
-        <Text muted size={1} as="div" trim={true}>
+        <VisionText muted size={1} as="div">
           {t('vision.mutate.no-documents')}
-        </Text>
+        </VisionText>
       ) : (
-        <Card border className={styles.drawerScroller} radius={2}>
+        <VisionCard border className={styles.drawerScroller} radius={2}>
           {preview.changes.map((change, index) => (
             <ChangeRow
               change={change}
@@ -289,19 +297,19 @@ function PreviewResult(props: {
               key={change.id}
             />
           ))}
-        </Card>
+        </VisionCard>
       )}
       {preview.notShown > 0 && (
-        <Text muted size={1} as="div" trim={true}>
+        <VisionText muted size={1} as="div">
           {t('vision.mutate.not-shown', {count: preview.notShown})}
-        </Text>
+        </VisionText>
       )}
       {hiddenFields.length > 0 && changed > 0 && (
-        <Text muted size={1} as="div" trim={true}>
+        <VisionText muted size={1} as="div">
           {t('vision.mutate.hiding', {fields: hiddenFields.join(', ')})}
-        </Text>
+        </VisionText>
       )}
-    </Flex>
+    </VStack>
   )
 }
 
@@ -370,21 +378,17 @@ export function MutateTab(props: MutateTabProps) {
     state.failure !== undefined || state.applied !== undefined || state.preview !== undefined
 
   return (
-    <Flex data-testid="vision-mutate" flexDirection="column" height="100%">
+    <VStack data-testid="vision-mutate" height="100%">
       {/* Scrolls only in a drawer too short for the least room the editor takes */}
-      <Flex
+      <VStack
         className={styles.nestedScroll}
-        flexBasis="0%"
-        flexDirection="column"
-        flexGrow={1}
-        gap={4}
-        minHeight="0"
-        overflow="auto"
+        gap={5}
         padding={3}
+        xstyle={[layoutStyles.minHeight0, layoutStyles.overflowAuto, layoutStyles.grow]}
       >
-        <Text muted size={1} as="div" trim={true}>
+        <VisionText muted size={1} as="div">
           {t('vision.mutate.description')}
-        </Text>
+        </VisionText>
         {generatorOpen && (
           <GenerateMutationsBar
             client={client}
@@ -405,39 +409,40 @@ export function MutateTab(props: MutateTabProps) {
         {/* What a dry run or an apply returned is as tall as it needs up to half the room, its
             changes scrolling past that; the editor takes the rest */}
         <Grid
-          flexBasis="0%"
-          flexGrow={1}
-          gap={4}
-          gridTemplateRows={
-            hasOutcome ? 'minmax(140px, 1fr) fit-content(50%)' : 'minmax(140px, 1fr)'
-          }
-          minHeight="280px"
+          gap={5}
+          minHeight={280}
+          xstyle={[
+            layoutStyles.grow,
+            layoutStyles.gridRows(
+              hasOutcome ? 'minmax(140px, 1fr) fit-content(50%)' : 'minmax(140px, 1fr)',
+            ),
+          ]}
         >
-          <Flex flexDirection="column" gap={2} minHeight="0">
+          <VStack gap={2} xstyle={layoutStyles.minHeight0}>
             <JsonEditor
               actions={
-                <Flex alignItems="center" gap={1}>
+                <HStack align="center" gap={1}>
                   {canGenerate && !generatorOpen && (
                     <AgentActionsTooltip title={t('vision.mutate.generate.button')}>
                       <IconButton
-                        aria-label={t('vision.mutate.generate.button')}
+                        label={t('vision.mutate.generate.button')}
+                        variant="ghost"
+                        icon={<Icon icon={AnimatedSparklesIcon} />}
+                        size="sm"
                         data-testid="vision-mutate-generate"
-                        icon={AnimatedSparklesIcon}
-                        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                        level="tertiary"
                         onClick={() => setGeneratorOpen(true)}
                       />
                     </AgentActionsTooltip>
                   )}
                   <VisionMenuButton
                     button={
-                      <Ui5Button
+                      <Button
+                        label={t('vision.mutate.add')}
+                        variant="ghost"
+                        icon={<Icon icon={AddIcon} />}
+                        size="sm"
                         data-testid="vision-mutate-add"
-                        disabled={!canAdd}
-                        iconStart={AddIcon}
-                        // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-                        level="tertiary"
-                        text={t('vision.mutate.add')}
+                        isDisabled={!canAdd}
                       />
                     }
                     menu={
@@ -468,7 +473,7 @@ export function MutateTab(props: MutateTabProps) {
                       </VisionMenu>
                     }
                   />
-                </Flex>
+                </HStack>
               }
               label={t('vision.mutate.mutations')}
               onChange={mutate.setText}
@@ -476,82 +481,78 @@ export function MutateTab(props: MutateTabProps) {
               value={state.text}
             />
             {input.status === 'invalid-json' && (
-              <Text data-testid="vision-mutate-invalid" size={1} as="div" trim={true}>
+              <VisionText data-testid="vision-mutate-invalid" size={1} as="div">
                 {t('vision.mutate.invalid-json', {message: input.message})}
-              </Text>
+              </VisionText>
             )}
             {input.status === 'not-a-list' && (
-              <Text data-testid="vision-mutate-invalid" size={1} as="div" trim={true}>
+              <VisionText data-testid="vision-mutate-invalid" size={1} as="div">
                 {t('vision.mutate.not-a-list')}
-              </Text>
+              </VisionText>
             )}
             {input.status === 'invalid-mutation' && (
-              <Text data-testid="vision-mutate-invalid" size={1} as="div" trim={true}>
+              <VisionText data-testid="vision-mutate-invalid" size={1} as="div">
                 {t('vision.mutate.invalid-mutation', {index: input.index})}
-              </Text>
+              </VisionText>
             )}
-          </Flex>
+          </VStack>
           {hasOutcome && (
-            <Flex
+            <VStack
               className={styles.nestedScroll}
               data-testid="vision-mutate-outcome"
-              flexDirection="column"
-              gap={4}
-              minHeight="0"
-              overflow="auto"
-              // Room for the last line of text, which Text draws a few pixels below its box
-              paddingBottom={2}
+              gap={5}
+              paddingBlockEnd={2}
+              xstyle={[layoutStyles.minHeight0, layoutStyles.overflowAuto]}
             >
               {state.failure && (
-                <Card
+                <VisionCard
                   border
                   data-testid="vision-mutate-failure"
                   padding={3}
                   radius={2}
                   tone="critical"
                 >
-                  <Stack gap={3}>
-                    <Text size={1} weight="medium" as="div" trim={true} tone="critical">
+                  <VStack gap={3}>
+                    <VisionText size={1} weight="medium" as="div" tone="critical">
                       {state.failure.action === 'preview'
                         ? t('vision.mutate.preview-failed')
                         : t('vision.mutate.apply-failed')}
-                    </Text>
-                    <Text size={1} as="div" trim={true} tone="critical">
+                    </VisionText>
+                    <VisionText size={1} as="div" tone="critical">
                       {state.failure.failure.message}
-                    </Text>
+                    </VisionText>
                     {state.failure.failure.items.map((item) => (
-                      <Text
+                      <VisionText
                         key={`${item.index}:${item.message}`}
                         size={1}
                         as="div"
-                        trim={true}
                         tone="critical"
                       >
                         {t('vision.mutate.failure-item', {
                           index: item.index,
                           message: item.message,
                         })}
-                      </Text>
+                      </VisionText>
                     ))}
-                  </Stack>
-                </Card>
+                  </VStack>
+                </VisionCard>
               )}
               {state.applied && (
-                <Card
+                <VisionCard
                   border
                   data-testid="vision-mutate-applied"
                   padding={3}
                   radius={2}
                   tone="positive"
                 >
-                  <Text size={1} as="div" trim={true} tone="positive">
+                  <VisionText size={1} as="div" tone="positive">
                     {t('vision.mutate.applied', {
                       dataset: state.applied.dataset,
                       transactionId: state.applied.transactionId,
                       count: state.applied.documentCount,
                     })}
-                  </Text>
-                </Card>
+                  </VisionText>
+                </VisionCard>
               )}
               {state.preview && (
                 <PreviewResult
@@ -560,12 +561,12 @@ export function MutateTab(props: MutateTabProps) {
                   stale={!previewIsCurrent}
                 />
               )}
-            </Flex>
+            </VStack>
           )}
         </Grid>
-      </Flex>
-      <Box borderTop flexShrink={0} padding={3}>
-        <Stack gap={4}>
+      </VStack>
+      <VStack padding={3} xstyle={[layoutStyles.noShrink, layoutStyles.borderTop]}>
+        <VStack gap={5}>
           <SwitchField
             checked={state.autoGenerateArrayKeys}
             description={t('vision.mutate.auto-keys.description')}
@@ -573,36 +574,37 @@ export function MutateTab(props: MutateTabProps) {
             testId="vision-mutate-auto-keys"
             title={t('vision.mutate.auto-keys')}
           />
-          <Flex alignItems="center" flexWrap="wrap" gap={2}>
+          <HStack align="center" wrap="wrap" gap={2}>
             <Button
+              label={t('vision.mutate.preview')}
+              variant="secondary"
+              size="sm"
               data-testid="vision-mutate-preview"
-              disabled={!run || !canRequest || state.pending !== undefined}
-              // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-              level="secondary"
-              loading={state.pending === 'preview'}
+              isDisabled={!run || !canRequest || state.pending !== undefined}
+              isLoading={state.pending === 'preview'}
               onClick={() => {
                 if (!run) return
                 telemetry.mutateUsed('preview')
                 void mutate.preview(client, run)
               }}
-              text={t('vision.mutate.preview')}
             />
             <Button
+              label={t('vision.mutate.apply', {dataset})}
+              variant="destructive"
+              size="sm"
               data-testid="vision-mutate-apply"
-              disabled={!canApply}
-              loading={state.pending === 'apply'}
+              isDisabled={!canApply}
+              isLoading={state.pending === 'apply'}
               onClick={() => void applyPreviewed()}
-              text={t('vision.mutate.apply', {dataset})}
-              tone="critical"
             />
             {run && !previewIsCurrent && (
-              <Text muted size={1} as="div" trim={true}>
+              <VisionText muted size={1} as="div">
                 {t('vision.mutate.apply-needs-preview')}
-              </Text>
+              </VisionText>
             )}
-          </Flex>
-        </Stack>
-      </Box>
-    </Flex>
+          </HStack>
+        </VStack>
+      </VStack>
+    </VStack>
   )
 }

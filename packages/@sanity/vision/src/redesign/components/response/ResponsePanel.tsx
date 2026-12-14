@@ -1,13 +1,13 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {JsonIcon} from '@sanity/icons/Json'
 import {SchemaIcon} from '@sanity/icons/Schema'
-import {Badge, Card, Label} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useSelector} from '@xstate/react'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {firstEditorLineStyle} from '../../../codemirror/editorMetrics'
@@ -15,6 +15,11 @@ import {DelayedSpinner} from '../../../components/DelayedSpinner'
 import {QueryErrorDialog} from '../../../components/QueryErrorDialog'
 import {ResultView, type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
+import {useVisionToast} from '../../../ui/useVisionToast'
+import {VisionCard} from '../../../ui/VisionCard'
+import {VisionLabel} from '../../../ui/VisionLabel'
+import {VisionText} from '../../../ui/VisionText'
 import {describeKeypath} from '../../../util/getAtKeypath'
 import {canEncodeCsv, getCsvBlobUrl, getJsonBlobUrl} from '../../../util/getBlobUrl'
 import {useAiFeatures} from '../../aiFeatures'
@@ -81,7 +86,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
   const {t} = useTranslation(visionLocaleNamespace)
   const tabElementId = useTabElementId()
   const resultContentId = tabElementId('vision-result-content')
-  const toast = useToast()
+  const toast = useVisionToast()
   const {state: panelState, setState: setPanelState} = useResponseBottomPanel()
 
   const status = useSelector(runnerRef, selectRequestStatus)
@@ -282,15 +287,8 @@ export function ResponsePanel(props: ResponsePanelProps) {
       },
       {
         id: 'history',
-        label:
-          history.length > 0 ? (
-            <Flex alignItems="center" as="span" gap={2}>
-              {t('vision.panel.history')}
-              <Badge fontSize={0}>{history.length}</Badge>
-            </Flex>
-          ) : (
-            t('vision.panel.history')
-          ),
+        label: t('vision.panel.history'),
+        count: history.length,
         content: <HistoryTab hiddenFields={hiddenDiffFields} history={history} />,
       },
       {
@@ -316,7 +314,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
         fill: hasSourceMap && sourceMapView !== 'tree',
         // Picks the view, above it; there is nothing to pick while there is no source map
         toolbar: hasSourceMap ? (
-          <Flex alignItems="center" data-testid="vision-source-map-toolbar" gap={2} padding={2}>
+          <HStack align="center" data-testid="vision-source-map-toolbar" gap={2} padding={2}>
             <ResultViewMenu
               onChange={setSourceMapView}
               placement="bottom-start"
@@ -325,11 +323,11 @@ export function ResponsePanel(props: ResponsePanelProps) {
               views={resultViews}
             />
             {meta?.resultSourceMap === undefined && (
-              <Text data-testid="vision-source-map-one-off" muted size={1} trim={true}>
+              <VisionText data-testid="vision-source-map-one-off" muted size={1}>
                 {t('vision.source-map.one-off')}
-              </Text>
+              </VisionText>
             )}
-          </Flex>
+          </HStack>
         ) : undefined,
         content: (
           <SourceMapTab
@@ -420,23 +418,22 @@ export function ResponsePanel(props: ResponsePanelProps) {
         tabs={shownPanelTabs}
         testId="vision-response-panel"
       >
-        <Card
+        <VisionCard
           className={styles.resultContainer}
-          // The shown result stays while a newer fetch is in flight, and dims if that takes long
           data-refreshing={hasResult && status === 'fetching'}
           data-testid="vision-result"
-          display="flex"
           tone={status === 'failed' ? 'critical' : 'default'}
+          xstyle={layoutStyles.flexColumn}
         >
           <div
             className={cx(styles.paneToolbar, styles.paneToolbarMain)}
             data-scrolled={resultScrolled}
             data-testid="vision-result-toolbar"
           >
-            <Label className={styles.paneToolbarLabel} muted size={1}>
+            <VisionLabel className={styles.paneToolbarLabel} muted size={1}>
               {t('result.label')}
-            </Label>
-            <Flex alignItems="center" data-testid="vision-result-actions" gap={1}>
+            </VisionLabel>
+            <HStack align="center" data-testid="vision-result-actions" gap={1}>
               <ResultViewMenu onChange={setResultView} value={resultView} views={resultViews} />
               <CopyButton
                 disabled={!hasResult}
@@ -458,7 +455,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
                 resultIsCurrent={resultIsCurrent}
                 tab={tab}
               />
-            </Flex>
+            </HStack>
           </div>
           <div
             className={styles.paneScroll}
@@ -504,18 +501,16 @@ export function ResponsePanel(props: ResponsePanelProps) {
                 value={result}
               />
             ) : (
-              <Box
+              <VStack
                 className={hasResult && resultView === 'tree' ? styles.treeContent : undefined}
                 id={resultContentId}
-                paddingBottom={3}
-                // The empty state takes its top offset from the query editor's first line instead
-                paddingTop={status === 'idle' ? 0 : 3}
-                paddingX={3}
+                paddingBlockEnd={3}
+                paddingInline={3}
               >
                 {status === 'fetching' && (
-                  <Box className={styles.resultSpinner} marginTop={3}>
+                  <VStack className={styles.resultSpinner} xstyle={layoutStyles.marginTop3}>
                     <DelayedSpinner />
-                  </Box>
+                  </VStack>
                 )}
                 {status === 'failed' && error && (
                   <div className={styles.resultEnter}>
@@ -539,7 +534,7 @@ export function ResponsePanel(props: ResponsePanelProps) {
                   </div>
                 )}
                 {status === 'idle' && (
-                  <Text
+                  <VisionText
                     as="div"
                     data-testid="vision-result-empty"
                     muted
@@ -547,12 +542,12 @@ export function ResponsePanel(props: ResponsePanelProps) {
                     style={firstEditorLineStyle}
                   >
                     {t('vision.result.empty')}
-                  </Text>
+                  </VisionText>
                 )}
-              </Box>
+              </VStack>
             )}
           </div>
-        </Card>
+        </VisionCard>
       </SplitWithBottomPanel>
     </>
   )

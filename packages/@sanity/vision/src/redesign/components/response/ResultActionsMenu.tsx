@@ -1,3 +1,5 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
 import {CodeIcon} from '@sanity/icons/Code'
 import {DocumentSheetIcon} from '@sanity/icons/DocumentSheet'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
@@ -5,10 +7,10 @@ import {JsonIcon} from '@sanity/icons/Json'
 import {PackageIcon} from '@sanity/icons/Package'
 import {useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {IconButton, Text} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
+import {VisionText} from '../../../ui/VisionText'
 import {type VisionTab} from '../../store/types'
 import * as styles from '../redesign.module.css'
 import {VisionMenu, VisionMenuButton, VisionMenuDivider, VisionMenuItem} from '../VisionMenu'
@@ -80,11 +82,11 @@ export function ResultActionsMenu({
       <VisionMenuButton
         button={
           <IconButton
-            aria-label={moreActions}
+            label={moreActions}
+            variant="ghost"
+            icon={<Icon icon={EllipsisHorizontalIcon} />}
+            size="sm"
             data-testid="vision-result-menu-button"
-            icon={EllipsisHorizontalIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
           />
         }
         menu={
@@ -104,9 +106,9 @@ export function ResultActionsMenu({
               text={t('vision.result.export-csv')}
             >
               {csvUnavailable ? (
-                <Text className={styles.exportUnavailableHint} muted size={1}>
+                <VisionText className={styles.exportUnavailableHint} muted size={1}>
                   {csvUnavailableHint}
-                </Text>
+                </VisionText>
               ) : null}
             </VisionMenuItem>
             <VisionMenuDivider />

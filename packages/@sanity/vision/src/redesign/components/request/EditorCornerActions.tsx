@@ -1,9 +1,14 @@
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
+import * as stylex from '@stylexjs/stylex'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, VisuallyHidden, IconButton, Button} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
+import {layoutStyles} from '../../../ui/layout'
 import {VISION_SHORTCUTS} from '../../util/shortcuts'
 import {PrettifyIcon} from '../PrettifyIcon'
 import {VisionTooltip} from '../VisionTooltip'
@@ -30,7 +35,7 @@ export function EditorCornerActions(props: EditorCornerActionsProps) {
   const {t} = useTranslation(visionLocaleNamespace)
 
   return (
-    <Flex alignItems="center" gap={1}>
+    <HStack align="center" gap={1}>
       {formatLabel && onFormat && (
         <VisionTooltip
           content={formatLabel}
@@ -38,13 +43,13 @@ export function EditorCornerActions(props: EditorCornerActionsProps) {
           placement="bottom"
         >
           <Button
+            label={t('vision.editor.format')}
+            variant="ghost"
+            icon={<Icon icon={PrettifyIcon} />}
+            size="sm"
             aria-label={formatLabel}
             data-testid={`${testIdPrefix}-format`}
-            iconStart={PrettifyIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-            level="tertiary"
             onClick={onFormat}
-            text={t('vision.editor.format')}
           />
         </VisionTooltip>
       )}
@@ -54,16 +59,18 @@ export function EditorCornerActions(props: EditorCornerActionsProps) {
         placement="bottom"
       >
         <IconButton
-          aria-label={copied ? t('vision.editor.copied') : copyLabel}
+          label={copied ? t('vision.editor.copied') : copyLabel}
+          variant="ghost"
+          icon={<Icon icon={copied ? CheckmarkIcon : CopyIcon} />}
+          size="sm"
           data-copied={copied}
           data-testid={`${testIdPrefix}-copy`}
-          icon={copied ? CheckmarkIcon : CopyIcon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
-          level="tertiary"
           onClick={onCopy}
         />
       </VisionTooltip>
-      <VisuallyHidden aria-live="polite">{copied ? t('vision.editor.copied') : ''}</VisuallyHidden>
-    </Flex>
+      <span {...stylex.props(layoutStyles.visuallyHidden)} aria-live="polite">
+        {copied ? t('vision.editor.copied') : ''}
+      </span>
+    </HStack>
   )
 }

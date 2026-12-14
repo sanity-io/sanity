@@ -2277,6 +2277,9 @@ importers:
 
   packages/@sanity/vision:
     dependencies:
+      '@astryxdesign/core':
+        specifier: 'catalog:'
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
       '@codemirror/autocomplete':
         specifier: ^6.20.4
         version: 6.20.4
@@ -2334,12 +2337,12 @@ importers:
       '@sanity/telemetry':
         specifier: 'catalog:'
         version: 1.1.0(react@19.3.1)
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/uuid':
         specifier: ^3.0.3
         version: 3.0.3
+      '@stylexjs/stylex':
+        specifier: 'catalog:'
+        version: 0.19.2
       '@tanstack/react-virtual':
         specifier: ^3.14.32
         version: 3.14.32(react-dom@19.3.1)(react@19.3.1)
@@ -2385,9 +2388,6 @@ importers:
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       xstate:
         specifier: ^5.33.5
         version: 5.33.5
@@ -2398,6 +2398,9 @@ importers:
       '@repo/css-modules-kit':
         specifier: workspace:*
         version: link:../../@repo/css-modules-kit
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../@repo/eval-sanity-theme
       '@repo/package.bundle':
         specifier: workspace:*
         version: link:../../@repo/package.bundle
@@ -2461,9 +2464,6 @@ importers:
       storybook:
         specifier: 'catalog:'
         version: 11.0.3(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.8(@tsdown/css@0.23.8)(@vitejs/devtools@0.9.1)(oxc-resolver@11.24.2)(publint@0.3.25)(tsx@4.23.15)(typescript@7.0.2)

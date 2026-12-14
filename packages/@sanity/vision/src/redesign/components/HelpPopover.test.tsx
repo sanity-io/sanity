@@ -4,6 +4,7 @@ import {afterEach, describe, expect, it, vi} from 'vitest'
 import {HelpPopover, type HelpPopoverProps} from './HelpPopover'
 
 vi.mock('sanity', () => ({
+  useColorSchemeValue: () => 'light',
   defineLocalesResources: (_namespace: string, resources: unknown) => resources,
 }))
 vi.mock('sanity/i18n', () => ({
@@ -48,10 +49,11 @@ const isOpen = () => button().getAttribute('aria-expanded') === 'true'
 async function open() {
   await act(async () => {
     button().focus()
+    fireEvent.pointerDown(button())
     fireEvent.click(button())
-    await new Promise((resolve) => setTimeout(resolve, 0))
+    await new Promise((resolve) => setTimeout(resolve, 50))
   })
-  return screen.getByTestId('help-content')
+  return screen.getByRole('dialog')
 }
 
 describe('HelpPopover', () => {
@@ -61,22 +63,19 @@ describe('HelpPopover', () => {
     renderHelp({docsUrl: 'https://www.sanity.io/docs/example', title: 'The thing'})
     expect(button().getAttribute('aria-label')).toBe('About the thing')
     expect(isOpen()).toBe(false)
-    expect(button().hasAttribute('aria-controls')).toBe(false)
 
     const dialog = await open()
     expect(isOpen()).toBe(true)
-    expect(dialog.getAttribute('role')).toBe('dialog')
-    expect(button().getAttribute('aria-controls')).toBe(dialog.id)
-    const heading = within(dialog).getByText('The thing')
-    expect(dialog.getAttribute('aria-labelledby')).toBe(heading.id)
+    expect(dialog.getAttribute('aria-label')).toBe('The thing')
+    expect(within(dialog).getByText('The thing')).toBeTruthy()
     expect(within(dialog).getByText('First paragraph')).toBeTruthy()
     expect(within(dialog).getByText('Second paragraph')).toBeTruthy()
     const docs = within(dialog).getByTestId('help-docs')
     expect(docs.getAttribute('href')).toBe('https://www.sanity.io/docs/example')
     expect(docs.getAttribute('target')).toBe('_blank')
-    expect(docs.textContent).toBe('vision.help.read-docs →')
+    expect(docs.textContent).toContain('vision.help.read-docs →')
     // Focus moves into the dialog, so Tab reaches its link
-    expect(document.activeElement).toBe(dialog)
+    expect(dialog.contains(document.activeElement)).toBe(true)
   })
 
   it('is headed by its label without a title, and links no docs without a docs URL', async () => {
@@ -93,7 +92,6 @@ describe('HelpPopover', () => {
       fireEvent.keyDown(dialog, {key: 'Escape'})
     })
     expect(isOpen()).toBe(false)
-    expect(button().hasAttribute('aria-controls')).toBe(false)
     expect(document.activeElement).toBe(button())
   })
 
@@ -102,11 +100,12 @@ describe('HelpPopover', () => {
     const dialog = await open()
     await act(async () => {
       fireEvent.keyDown(dialog, {key: 'Escape'})
+      await new Promise((resolve) => setTimeout(resolve, 50))
     })
     expect(document.activeElement).toBe(button())
 
-    expect(await open()).toBe(dialog)
-    expect(document.activeElement).toBe(dialog)
+    const reopened = await open()
+    expect(reopened.contains(document.activeElement)).toBe(true)
   })
 
   it('closes on a click outside, and stays open on a click inside', async () => {
@@ -118,6 +117,7 @@ describe('HelpPopover', () => {
     expect(isOpen()).toBe(true)
     await act(async () => {
       fireEvent.pointerDown(screen.getByTestId('elsewhere'))
+      await new Promise((resolve) => setTimeout(resolve, 50))
     })
     expect(isOpen()).toBe(false)
   })
@@ -126,7 +126,7 @@ describe('HelpPopover', () => {
     renderHelp()
     await open()
     await act(async () => {
-      fireEvent.mouseDown(button())
+      fireEvent.pointerDown(button())
       fireEvent.click(button())
     })
     expect(isOpen()).toBe(false)

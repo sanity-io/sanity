@@ -1,9 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Icon} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
+import {VisionCard} from '../../ui/VisionCard'
+import {VisionText} from '../../ui/VisionText'
 import {type ResolvedRequest} from '../hooks/useResolvedRequest'
 import {usePerspectiveOptionName} from './request/OptionFields'
 
@@ -44,19 +46,13 @@ export interface PerspectiveNotSentNoticeProps {
 /** Says that the tab's perspective is not sent, because the API version is too old for it */
 export function PerspectiveNotSentNotice({testId, message}: PerspectiveNotSentNoticeProps) {
   return (
-    <Card border data-testid={testId} padding={3} radius={2} tone="caution">
-      <Flex gap={3}>
-        <Icon
-          size={1}
-          icon={WarningOutlineIcon}
-          muted
-          style={{margin: '-0.375rem'}}
-          tone="caution"
-        />
-        <Text size={1} as="div" trim={true} tone="caution">
+    <VisionCard border data-testid={testId} padding={3} radius={2} tone="caution">
+      <HStack gap={3}>
+        <Icon color="warning" icon={WarningOutlineIcon} size="sm" style={{margin: '-0.375rem'}} />
+        <VisionText size={1} as="div" tone="caution">
           {message}
-        </Text>
-      </Flex>
-    </Card>
+        </VisionText>
+      </HStack>
+    </VisionCard>
   )
 }

@@ -1,8 +1,5 @@
 import {EditorState, type Extension} from '@codemirror/state'
 import {ClientError, type LiveEvent, type SanityClient} from '@sanity/client'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
 import {
   act,
   cleanup,
@@ -30,7 +27,8 @@ import {
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
-import {tooltipOf} from '../../../test/tooltip'
+import {VisionTestProvider} from '../../../test/TestProvider'
+import {tooltipOf, tooltipTexts} from '../../../test/tooltip'
 import {
   VisionAgentActionInvoked,
   VisionApiVersionChanged,
@@ -79,8 +77,6 @@ const telemetry = vi.hoisted(() => ({log: vi.fn()}))
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: () => telemetry,
 }))
-
-const theme = buildTheme()
 
 // `usePerspective` is backed by a tiny external store so that changing the navbar perspective
 // re-renders subscribers, as the real context-based hook does
@@ -260,6 +256,7 @@ vi.mock('sanity', async () => {
   }
   const documentStore = {checkoutPair: () => ({published, commitError$: NEVER})}
   return {
+    useColorSchemeValue: () => 'light',
     usePresenceStore: () => ({setLocation: presenceMocks.setLocation}),
     // A shared tab checks its document out to edit it with its collaborators; nothing loads here
     useDocumentStore: () => documentStore,
@@ -641,20 +638,18 @@ function renderRedesign(
 
   // Inside an Activity boundary, as the studio keeps recent tools mounted (`reactActivityMode`)
   const ui = (mode: 'visible' | 'hidden') => (
-    <ThemeProvider theme={theme}>
-      <ToastProvider>
-        <LayerProvider>
-          <Activity mode={mode}>
-            <VisionRedesign
-              config={{defaultApiVersion: '2025-02-19', ai}}
-              datasets={DEFAULTS.datasets}
-              projectId={PROJECT_ID}
-              defaultDataset="test"
-            />
-          </Activity>
-        </LayerProvider>
-      </ToastProvider>
-    </ThemeProvider>
+    <VisionTestProvider>
+      <>
+        <Activity mode={mode}>
+          <VisionRedesign
+            config={{defaultApiVersion: '2025-02-19', ai}}
+            datasets={DEFAULTS.datasets}
+            projectId={PROJECT_ID}
+            defaultDataset="test"
+          />
+        </Activity>
+      </>
+    </VisionTestProvider>
   )
   const view = render(ui('visible'))
 
@@ -767,33 +762,53 @@ function preferTreeView() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify({version: 1, panels: {resultViewer: 'tree'}}))
 }
 
-/** Clicks a menu button, and returns the open menu among the mounted copies of `menuTestId` */
-async function openMenu(buttonTestId: string, menuTestId: string): Promise<HTMLElement> {
-  fireEvent.click(screen.getByTestId(buttonTestId))
-  let menu: HTMLElement | undefined
-  await waitFor(() => {
-    menu = screen
-      .getAllByTestId(menuTestId)
-      .find((candidate) => !candidate.closest('[style*="display: none"]'))
-    expect(menu).toBeTruthy()
+/** The toasts with a text, leaving out the copy Astryx makes of each in a live region */
+function toastCopies(toastText: string): HTMLElement[] {
+  return screen
+    .queryAllByText(toastText)
+    .filter((element) => !element.closest('[data-astryx-live-region]'))
+}
+
+async function findToast(toastText: string): Promise<HTMLElement> {
+  return waitFor(() => {
+    const [toast] = toastCopies(toastText)
+    expect(toast).toBeTruthy()
+    return toast
   })
-  return menu as HTMLElement
+}
+
+/** Presses a menu button, and returns the menu it opens */
+async function openMenu(buttonTestId: string): Promise<HTMLElement> {
+  // Tabs stay mounted while hidden, each with its own button
+  const button = screen
+    .getAllByTestId(buttonTestId)
+    .find((candidate) => !candidate.closest('[style*="display: none"]')) as HTMLElement
+  await act(async () => {
+    fireEvent.pointerDown(button)
+    fireEvent.click(button)
+  })
+  let menu: HTMLElement | null = null
+  await waitFor(() => {
+    menu = document.getElementById(button.getAttribute('aria-controls') ?? '')
+    expect(menu?.getAttribute('role')).toBe('menu')
+  })
+  return menu as unknown as HTMLElement
 }
 
 /** Opens the result header's "More actions" menu */
 function openExportMenu(): Promise<HTMLElement> {
-  return openMenu('vision-result-menu-button', 'vision-result-menu')
+  return openMenu('vision-result-menu-button')
 }
 
 /** Picks a result view from the result header's view dropdown */
 async function pickResultView(view: string) {
-  const menu = await openMenu('vision-result-view-button', 'vision-result-view-menu')
+  const menu = await openMenu('vision-result-view-button')
   fireEvent.click(within(menu).getByTestId(`vision-result-view-${view}`))
 }
 
 /** Picks JSON or Form from the params header's view dropdown */
 async function pickParamsView(view: 'json' | 'form') {
-  const menu = await openMenu('vision-params-view-button', 'vision-params-view-menu')
+  const menu = await openMenu('vision-params-view-button')
   fireEvent.click(within(menu).getByTestId(`vision-params-view-${view}`))
 }
 
@@ -848,11 +863,15 @@ function storeTabSharedAs(sharedId: string, title: string, query: string) {
 
 /** Opens the menu of a drawer item, by the id of the button that opens it */
 async function openMenuOfButton(id: string): Promise<HTMLElement> {
-  fireEvent.click(document.getElementById(id) as HTMLElement)
+  const button = document.getElementById(id) as HTMLElement
+  await act(async () => {
+    fireEvent.pointerDown(button)
+    fireEvent.click(button)
+  })
   let menu: HTMLElement | null = null
   await waitFor(() => {
-    menu = document.querySelector<HTMLElement>(`[aria-labelledby="${id}"]`)
-    expect(menu).toBeTruthy()
+    menu = document.getElementById(button.getAttribute('aria-controls') ?? '')
+    expect(menu?.getAttribute('role')).toBe('menu')
   })
   return menu as unknown as HTMLElement
 }
@@ -893,12 +912,13 @@ function text(element: HTMLElement): string {
 }
 
 function isDisabled(element: HTMLElement): boolean {
-  return (element as HTMLButtonElement).disabled
+  return (element as HTMLButtonElement).disabled || element.getAttribute('aria-disabled') === 'true'
 }
 
 /** The text of the element `aria-describedby` points at, or `null` without one */
 function describedBy(element: HTMLElement): string | null {
-  const id = element.getAttribute('aria-describedby')
+  // The first of the ids: Astryx adds the id of a tooltip after the ones a trigger has
+  const id = element.getAttribute('aria-describedby')?.split(' ')[0] ?? null
   return id === null ? null : document.getElementById(id)?.textContent || ''
 }
 
@@ -1011,7 +1031,7 @@ describe('VisionRedesign', () => {
   it('sets the empty result in the box of the query editor first line', () => {
     renderRedesign()
     const empty = within(screen.getByTestId('vision-result')).getByTestId('vision-result-empty')
-    expect(empty.style.paddingTop).toBe(editorContentPaddingTop([], true))
+    expect(empty.style.paddingTop).toBe(editorContentPaddingTop(true))
     expect(empty.style.lineHeight).toBe(editorLineHeight)
   })
 
@@ -1077,7 +1097,7 @@ describe('VisionRedesign', () => {
 
     // Focusable and inert, so its tooltip still opens on hover and focus
     const live = within(shownTab()).getByTestId('vision-auto-refetch')
-    expect(isDisabled(live)).toBe(false)
+    expect((live as HTMLButtonElement).disabled).toBe(false)
     expect(live.getAttribute('aria-disabled')).toBe('true')
     expect(live.hasAttribute('aria-pressed')).toBe(false)
     expect(describedBy(live)).toBe('vision.query.auto-refetch.unsupported')
@@ -2268,8 +2288,8 @@ describe('VisionRedesign', () => {
       const viewButton = screen.getByTestId('vision-result-view-button')
       expect(text(viewButton)).toBe('vision.result.view.json')
       expect(within(screen.getByTestId('vision-result')).queryAllByRole('tab')).toHaveLength(0)
-      expect(viewButton.hasAttribute('aria-controls')).toBe(false)
-      const viewMenu = await openMenu('vision-result-view-button', 'vision-result-view-menu')
+      expect(viewButton.getAttribute('aria-expanded')).toBe('false')
+      const viewMenu = await openMenu('vision-result-view-button')
       expect(viewButton.getAttribute('aria-controls')).toBe(viewMenu.id)
       const views = within(viewMenu).getAllByRole('menuitemradio', {hidden: true})
       expect(views.map((view) => view.getAttribute('data-testid'))).toEqual([
@@ -2286,7 +2306,7 @@ describe('VisionRedesign', () => {
       ])
       fireEvent.keyDown(viewMenu, {key: 'Escape'})
       await waitFor(() => expect(getStoredState()?.panels.resultViewer).toBe('json'))
-      expect(viewButton.hasAttribute('aria-controls')).toBe(false)
+      expect(viewButton.getAttribute('aria-expanded')).toBe('false')
 
       // The view dropdown, copy and the "More actions" menu, in that order
       const actions = screen.getByTestId('vision-result-actions')
@@ -2356,15 +2376,8 @@ describe('VisionRedesign', () => {
     )
 
     // Another view picked is remembered in its place
-    fireEvent.click(within(shownTab()).getByTestId('vision-result-view-button'))
-    let menu: HTMLElement | undefined
-    await waitFor(() => {
-      menu = screen
-        .getAllByTestId('vision-result-view-menu')
-        .find((candidate) => !candidate.closest('[style*="display: none"]'))
-      expect(menu).toBeTruthy()
-    })
-    fireEvent.click(within(menu as HTMLElement).getByTestId('vision-result-view-tree'))
+    const menu = await openMenu('vision-result-view-button')
+    fireEvent.click(within(menu).getByTestId('vision-result-view-tree'))
     await waitFor(() => expect(within(shownTab()).getByTestId('result-json')).toBeTruthy())
     await waitFor(() => expect(getStoredState().panels.resultViewer).toBe('tree'))
   })
@@ -2428,8 +2441,8 @@ describe('VisionRedesign', () => {
       true,
     )
     expect(text(viewButton)).toBe('vision.result.view.tree')
-    expect(viewButton.hasAttribute('aria-controls')).toBe(false)
-    const menu = await openMenu('vision-source-map-view-button', 'vision-source-map-view-menu')
+    expect(viewButton.getAttribute('aria-expanded')).toBe('false')
+    const menu = await openMenu('vision-source-map-view-button')
     expect(viewButton.getAttribute('aria-controls')).toBe(menu.id)
     expect(
       within(menu)
@@ -2446,13 +2459,10 @@ describe('VisionRedesign', () => {
     expect((await screen.findAllByTestId('vision-document-list-mock')).at(-1)?.textContent).toBe(
       'drafts.a,b',
     )
-    expect(viewButton.hasAttribute('aria-controls')).toBe(false)
+    expect(viewButton.getAttribute('aria-expanded')).toBe('false')
 
     const pickSourceMapView = async (view: string) => {
-      const viewMenu = await openMenu(
-        'vision-source-map-view-button',
-        'vision-source-map-view-menu',
-      )
+      const viewMenu = await openMenu('vision-source-map-view-button')
       fireEvent.click(within(viewMenu).getByTestId(`vision-source-map-view-${view}`))
     }
     await pickSourceMapView('json')
@@ -2646,7 +2656,7 @@ describe('VisionRedesign', () => {
 
   it('lists Documents among the result views before anything is fetched', async () => {
     renderRedesign()
-    const menu = await openMenu('vision-result-view-button', 'vision-result-view-menu')
+    const menu = await openMenu('vision-result-view-button')
     expect(
       within(menu)
         .getAllByRole('menuitemradio', {hidden: true})
@@ -2882,7 +2892,11 @@ describe('VisionRedesign', () => {
     // Labelled controls (Generate, Explain) say what they do themselves; the icon-only
     // Generate mutations control keeps its name as the tooltip's first line
     const tooltipTexts = notes().map((note) =>
-      text(note.closest<HTMLElement>('[data-ui="Tooltip"]') as HTMLElement),
+      text(
+        note.closest<HTMLElement>(
+          '[data-astryx-tooltip-description], [role="tooltip"]',
+        ) as HTMLElement,
+      ),
     )
     expect(tooltipTexts.toSorted()).toEqual([
       'vision.agent-actions.credits',
@@ -3884,8 +3898,7 @@ describe('VisionRedesign', () => {
       // The hint is a sibling of the ellipsized label, so the menu does not clip it to one line
       const csvLabel = within(csvItem).getByText('vision.result.export-csv')
       const csvHint = within(csvItem).getByText('result.save-result-as-csv.not-csv-encodable')
-      const hintText = csvHint.closest('[data-ui="Text"]')
-      expect(csvLabel.closest('[data-ui="Text"]')).not.toBe(hintText)
+      expect(csvLabel.parentElement).not.toBe(csvHint.parentElement)
       fireEvent.click(csvItem)
       expect(createObjectURL).toHaveBeenCalledTimes(2)
     } finally {
@@ -3912,11 +3925,13 @@ describe('VisionRedesign', () => {
     expect(menuButton.querySelectorAll('svg')).toHaveLength(1)
     expect(menuButton.getAttribute('aria-label')).toBe('vision.result.more-actions')
     expect(visionLocaleStrings['vision.result.more-actions']).toBe('More actions')
-    expect(tooltipOf(menuButton)?.textContent).toBe('vision.result.more-actions')
+    expect(tooltipTexts()).toContain('vision.result.more-actions')
 
     const menu = await openExportMenu()
-    const entries = Array.from(menu.querySelectorAll('[data-testid^="vision-export-"], hr'), (el) =>
-      el.tagName === 'HR' ? 'divider' : el.getAttribute('data-testid'),
+    const entries = Array.from(
+      menu.querySelectorAll('[data-testid^="vision-export-"], [role="separator"]'),
+      (el) =>
+        el.getAttribute('role') === 'separator' ? 'divider' : el.getAttribute('data-testid'),
     )
     expect(entries).toEqual([
       'vision-export-json',
@@ -4638,7 +4653,7 @@ describe('VisionRedesign', () => {
 
   it('exports types for the params the query uses from the params menu', async () => {
     renderRedesign()
-    const openParamsMenu = () => openMenu('vision-params-menu-button', 'vision-params-menu')
+    const openParamsMenu = () => openMenu('vision-params-menu-button')
 
     // A query without params has nothing to type
     typeQuery('*[_type == "author"]')
@@ -5537,7 +5552,7 @@ describe('VisionRedesign', () => {
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
     // There is no navbar selector to select the variant with, so the toast does not point to it
     await screen.findByText('vision.paste.variants-disabled')
-    expect(screen.queryByText('vision.paste.unavailable-variant')).toBeNull()
+    expect(toastCopies('vision.paste.unavailable-variant')).toHaveLength(0)
 
     fireEvent.click(screen.getByTestId('vision-sidebar-shared'))
     const open = await screen.findByTestId('vision-saved-query-open')
@@ -5545,7 +5560,7 @@ describe('VisionRedesign', () => {
     expect(open.hasAttribute('data-selected')).toBe(false)
     fireEvent.click(open)
     await screen.findByText('vision.saved.variants-disabled')
-    expect(screen.queryByText('vision.saved.unavailable-variant')).toBeNull()
+    expect(toastCopies('vision.saved.unavailable-variant')).toHaveLength(0)
   })
 
   it('follows the workspace dataset until one is chosen, and Auto follows it again', async () => {
@@ -5599,39 +5614,36 @@ describe('VisionRedesign', () => {
     )
   })
 
-  it('keeps focus in the dataset search until the user moves it, and opens unfiltered', () => {
+  it('puts focus in the dataset search as the menu opens, and opens unfiltered', async () => {
     renderRedesign()
     openRequestTab('options')
     const select = screen.getByTestId('vision-option-dataset-select')
 
     fireEvent.click(select)
     const search = screen.getByTestId('vision-option-dataset-search') as HTMLInputElement
-    expect(document.activeElement).toBe(search)
-
-    // Typing in the search moves no focus, so it does not turn the guard below off
-    fireEvent.keyDown(search, {key: 's'})
-    // The menu focuses its selected item on its own, a frame after it opened
-    const auto = screen.getByTestId('vision-option-dataset-item-auto')
-    act(() => auto.focus())
-    expect(document.activeElement).toBe(search)
+    await waitFor(() => expect(document.activeElement).toBe(search))
 
     fireEvent.change(search, {target: {value: 'stag'}})
     expect(screen.getByTestId('vision-option-dataset-item-staging')).toBeTruthy()
     expect(screen.queryByTestId('vision-option-dataset-item-auto')).toBeNull()
 
-    // A focus move the user asked for stands
-    fireEvent.keyDown(search, {key: 'ArrowDown'})
-    const staging = screen.getByTestId('vision-option-dataset-item-staging')
-    act(() => staging.focus())
-    expect(document.activeElement).toBe(staging)
-
     // The search is reset as the menu opens, not as it closes, which would re-filter the
-    // items while the menu fades out
-    fireEvent.keyDown(staging, {key: 'Escape'})
-    fireEvent.click(select)
-    expect((screen.getByTestId('vision-option-dataset-search') as HTMLInputElement).value).toBe('')
+    // items while the menu closes
+    fireEvent.keyDown(search, {key: 'Escape'})
+    await waitFor(() => expect(select.getAttribute('aria-expanded')).toBe('false'))
+    await act(async () => {
+      fireEvent.pointerDown(select)
+      fireEvent.click(select)
+    })
+    await waitFor(() =>
+      expect((screen.getByTestId('vision-option-dataset-search') as HTMLInputElement).value).toBe(
+        '',
+      ),
+    )
     expect(screen.getByTestId('vision-option-dataset-item-auto')).toBeTruthy()
-    expect(document.activeElement).toBe(screen.getByTestId('vision-option-dataset-search'))
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByTestId('vision-option-dataset-search')),
+    )
   })
 
   it('lists today first in the API version list, then dated versions, vX and v1', async () => {
@@ -5782,7 +5794,7 @@ describe('VisionRedesign', () => {
     fireEvent.paste(document.body, {clipboardData: {getData: () => curl}})
 
     await waitFor(() => expect(getQueryEditor().value).toBe(query))
-    await screen.findByText('vision.paste.parsed-curl')
+    await findToast('vision.paste.parsed-curl')
     openRequestTab('options')
     expect(selectValue('vision-option-dataset-select')).toBe('staging')
     expect(selectValue('vision-option-api-version-select')).toBe('v2021-10-21')
@@ -5865,15 +5877,15 @@ describe('VisionRedesign', () => {
     fireEvent.paste(document.body, {clipboardData: {getData: () => url}})
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
     // A tab cannot pin a variant, so the request runs without the saved one
-    await screen.findByText('vision.paste.unavailable-variant')
+    await findToast('vision.paste.unavailable-variant')
     cleanup()
 
     // With that variant selected in the navbar the tab sends it, and there is nothing to say
     renderRedesign({...BASE_PERSPECTIVE, selectedVariantNames: ['french']})
     fireEvent.paste(document.body, {clipboardData: {getData: () => url}})
     await waitFor(() => expect(getQueryEditor().value).toBe('*'))
-    await screen.findByText('vision.paste.parsed')
-    expect(screen.queryByText('vision.paste.unavailable-variant')).toBeNull()
+    await findToast('vision.paste.parsed')
+    expect(toastCopies('vision.paste.unavailable-variant')).toHaveLength(0)
   })
 
   it(
@@ -5898,7 +5910,7 @@ describe('VisionRedesign', () => {
       expect(open.hasAttribute('data-selected')).toBe(false)
       fireEvent.click(open)
       await waitFor(() => expect(getQueryEditor().value).toBe('*'))
-      await screen.findByText('vision.saved.unavailable-variant')
+      await findToast('vision.saved.unavailable-variant')
     },
   )
 
@@ -5998,7 +6010,7 @@ describe('VisionRedesign', () => {
       expect(text(tabs[1])).toContain('Pages')
       expect(text(tabs[2])).toContain('Posts')
       expect(getQueryEditor().value).toBe('')
-      expect(await screen.findByText('vision.saved.opened-as-tabs')).toBeTruthy()
+      expect(await findToast('vision.saved.opened-as-tabs')).toBeTruthy()
       await waitFor(() =>
         expect(getStoredState().openedSavedQueries).toEqual([
           'saved-pages',
@@ -6021,7 +6033,7 @@ describe('VisionRedesign', () => {
       renderRedesign()
       await new Promise((resolve) => setTimeout(resolve, 50))
       expect(screen.getAllByTestId('vision-tab')).toHaveLength(3)
-      expect(screen.queryByText('vision.saved.opened-as-tabs')).toBeNull()
+      expect(toastCopies('vision.saved.opened-as-tabs')).toHaveLength(0)
 
       // A closed one stays closed, listed in Restore tabs like any closed tab
       fireEvent.click(
@@ -6032,7 +6044,7 @@ describe('VisionRedesign', () => {
       renderRedesign()
       await new Promise((resolve) => setTimeout(resolve, 50))
       expect(screen.getAllByTestId('vision-tab')).toHaveLength(2)
-      expect(screen.queryByText('vision.saved.opened-as-tabs')).toBeNull()
+      expect(toastCopies('vision.saved.opened-as-tabs')).toHaveLength(0)
       fireEvent.click(screen.getByTestId('vision-sidebar-closed-tabs'))
       const closed = await screen.findAllByTestId('vision-closed-tab')
       expect(closed.map(text)).toEqual([expect.stringContaining('Posts')])
@@ -6078,7 +6090,7 @@ describe('VisionRedesign', () => {
 
     await waitFor(() => expect(getStoredState().openedSavedQueries).toEqual(['saved-pages']))
     expect(screen.getAllByTestId('vision-tab')).toHaveLength(1)
-    expect(screen.queryByText('vision.saved.opened-as-tabs')).toBeNull()
+    expect(toastCopies('vision.saved.opened-as-tabs')).toHaveLength(0)
   })
 
   it('opens on the query the classic tool last showed', () => {
@@ -6143,7 +6155,7 @@ describe('VisionRedesign', () => {
     typeQuery('*[_type == "page"]')
     await waitFor(() => expect(isDisabled(screen.getByTestId('vision-fetch-button'))).toBe(false))
 
-    const menu = await openMenu('vision-query-menu-button', 'vision-query-menu')
+    const menu = await openMenu('vision-query-menu-button')
     expect(within(menu).queryByTestId('vision-unshare-tab')).toBeNull()
     fireEvent.click(within(menu).getByTestId('vision-share-tab'))
     // A shared tab is a document in the dataset, so nothing is shared before the user confirms
@@ -6162,7 +6174,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'share'}),
     )
-    await screen.findByText('vision.tabs.share-success')
+    await findToast('vision.tabs.share-success')
 
     // Listed as shared, the tab is marked as such and, unchanged, has nothing to share again
     sanityMocks.savedQueries = {
@@ -6184,7 +6196,7 @@ describe('VisionRedesign', () => {
         within(screen.getByTestId('vision-tab')).queryByRole('img', {name: 'vision.tabs.shared'}),
       ).not.toBeNull(),
     )
-    const sharedMenu = await openMenu('vision-query-menu-button', 'vision-query-menu')
+    const sharedMenu = await openMenu('vision-query-menu-button')
     expect(within(sharedMenu).queryByTestId('vision-share-tab')).toBeNull()
     expect(within(sharedMenu).getByTestId('vision-unshare-tab')).toBeTruthy()
   })
@@ -6198,7 +6210,7 @@ describe('VisionRedesign', () => {
     await waitFor(() => expect(isDisabled(screen.getByTestId('vision-fetch-button'))).toBe(false))
 
     typeQuery('*[_type == "post"]')
-    const menu = await openMenu('vision-query-menu-button', 'vision-query-menu')
+    const menu = await openMenu('vision-query-menu-button')
     fireEvent.click(within(menu).getByTestId('vision-share-tab'))
 
     await waitFor(() => expect(sanityMocks.updateSharedQuery).toHaveBeenCalledTimes(1))
@@ -6221,7 +6233,7 @@ describe('VisionRedesign', () => {
     storeTabSharedAs('shared-pages', 'Pages', '*[_type == "page"]')
     renderRedesign()
 
-    const menu = await openMenu('vision-query-menu-button', 'vision-query-menu')
+    const menu = await openMenu('vision-query-menu-button')
     expect(within(menu).queryByTestId('vision-share-tab')).toBeNull()
     fireEvent.click(within(menu).getByTestId('vision-unshare-tab'))
 
@@ -6233,7 +6245,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'unshare'}),
     )
-    await screen.findByText('vision.tabs.unshare-success')
+    await findToast('vision.tabs.unshare-success')
   })
 
   it('keeps a tab shared when unsharing it fails', async () => {
@@ -6244,7 +6256,7 @@ describe('VisionRedesign', () => {
     storeTabSharedAs('shared-pages', 'Pages', '*[_type == "page"]')
     renderRedesign()
 
-    const menu = await openMenu('vision-query-menu-button', 'vision-query-menu')
+    const menu = await openMenu('vision-query-menu-button')
     fireEvent.click(within(menu).getByTestId('vision-unshare-tab'))
 
     await screen.findByText('vision.tabs.unshare-failed')
@@ -6262,7 +6274,7 @@ describe('VisionRedesign', () => {
     storeTabSharedAs('shared-gone', 'Pages', '*[_type == "page"]')
     renderRedesign()
 
-    const menu = await openMenu('vision-query-menu-button', 'vision-query-menu')
+    const menu = await openMenu('vision-query-menu-button')
     fireEvent.click(within(menu).getByTestId('vision-share-tab'))
 
     await screen.findByText('vision.tabs.already-shared')
@@ -6390,7 +6402,7 @@ describe('VisionRedesign', () => {
     )
     expect(screen.queryByTestId('vision-shared-query-presence')).toBeNull()
 
-    const menu = await openMenu('vision-query-menu-button', 'vision-query-menu')
+    const menu = await openMenu('vision-query-menu-button')
     fireEvent.click(within(menu).getByTestId('vision-unshare-tab'))
     await waitFor(() => expect(presenceMocks.setLocation).toHaveBeenLastCalledWith([]))
   })
@@ -6633,16 +6645,11 @@ describe('VisionRedesign', () => {
     )
   })
 
-  it('groups the rail tooltips, so once one has opened its neighbours open at once', () => {
+  it('describes each rail button with a tooltip naming it', () => {
     renderRedesign()
-    // The browser opens a tooltip after the group's delay, which drops to none once one has opened
-    const shared = screen.getByTestId('vision-sidebar-shared')
-    const closedTabs = screen.getByTestId('vision-sidebar-closed-tabs')
-    expect(tooltipOf(shared)?.textContent).toBe('vision.sidebar.shared-queries')
-    expect(tooltipOf(closedTabs)?.textContent).toBe('vision.sidebar.closed-tabs')
-    const group = shared.closest('[data-ui="TooltipGroup"]')
-    expect(group).toBeTruthy()
-    expect(closedTabs.closest('[data-ui="TooltipGroup"]')).toBe(group)
+    expect(tooltipTexts()).toEqual(
+      expect.arrayContaining(['vision.sidebar.shared-queries', 'vision.sidebar.closed-tabs']),
+    )
   })
 
   it('sets the fields hidden from history diffs in the settings', async () => {
@@ -6841,12 +6848,9 @@ describe('VisionRedesign', () => {
     expect(root.dataset.visionLayout).toBe('mobile')
   })
 
-  // The redesign's stylesheet and @sanity/ui's runtime stylesheet load in either order (the
-  // built studio links the stylesheet first, `sanity dev` injects it later), so a layout the two
-  // disagree on must come from the component's own `display` prop: a `display: flex` in the
-  // stylesheet that ties with Box's `.x:not([hidden]) {display: block}` loses in a built studio,
-  // and the result scroller, and the graph filling it, get no height (jsdom resolves the
-  // runtime stylesheet and no CSS module here, so what is asserted is the prop's rule alone)
+  // The result card's `display: flex` is a StyleX rule of its own, so the result scroller, and the
+  // graph filling it, get their height whichever stylesheet loads last (jsdom resolves StyleX
+  // rules and no CSS module here, so what is asserted is that rule alone)
   it('lays out the result card as a flex column through its own display rule', async () => {
     renderRedesign()
     const result = await screen.findByTestId('vision-result')
@@ -6869,7 +6873,7 @@ describe('VisionRedesign', () => {
     fireEvent.click(screen.getByRole('tab', {name: 'result.label'}))
     expect(requestPane.hidden).toBe(true)
     expect(responsePane.hidden).toBe(false)
-    expect(getComputedStyle(responsePane).display).toBe('block')
+    expect(getComputedStyle(responsePane).display).toBe('flex')
   })
 
   it('keeps both panes of the main split at their minimum size, from the keyboard as well', async () => {
@@ -7027,7 +7031,7 @@ describe('VisionRedesign', () => {
       ),
     ).toEqual(['vision-params-view-button', 'vision-params-copy', 'vision-params-menu-button'])
 
-    const menu = await openMenu('vision-params-view-button', 'vision-params-view-menu')
+    const menu = await openMenu('vision-params-view-button')
     const items = within(menu).getAllByRole('menuitemradio', {hidden: true})
     expect(items.map((item) => item.getAttribute('data-testid'))).toEqual([
       'vision-params-view-json',

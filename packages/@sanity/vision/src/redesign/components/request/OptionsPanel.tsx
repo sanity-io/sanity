@@ -1,7 +1,6 @@
-import {Stack} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
 import {Fragment, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box} from 'ui5'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
@@ -78,7 +77,7 @@ export function OptionsPanel({options, resolved, onChange}: OptionsPanelProps) {
       />
     ),
     caching: (
-      <Stack gap={2}>
+      <VStack gap={2}>
         <FieldLabel>{t('vision.options.caching-label')}</FieldLabel>
         <OptionsGridToggleCell>
           <UseCdnField
@@ -89,7 +88,7 @@ export function OptionsPanel({options, resolved, onChange}: OptionsPanelProps) {
             testId="vision-option-use-cdn"
           />
         </OptionsGridToggleCell>
-      </Stack>
+      </VStack>
     ),
     sourceMap: sourceMapEnabled && (
       <OptionsGridToggleCell wide>
@@ -106,8 +105,8 @@ export function OptionsPanel({options, resolved, onChange}: OptionsPanelProps) {
   }
 
   return (
-    <Box data-testid="vision-options" padding={3}>
-      <Stack gap={4}>
+    <VStack data-testid="vision-options" padding={3}>
+      <VStack gap={5}>
         <OptionsGrid>
           {OPTION_FIELD_ORDER.map((field) => (
             <Fragment key={field}>{fields[field]}</Fragment>
@@ -126,7 +125,7 @@ export function OptionsPanel({options, resolved, onChange}: OptionsPanelProps) {
             testId="vision-option-use-cdn-blocked"
           />
         )}
-      </Stack>
-    </Box>
+      </VStack>
+    </VStack>
   )
 }

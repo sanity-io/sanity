@@ -1,5 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback} from 'react'
+
+import {useVisionToast} from '../../ui/useVisionToast'
 
 /**
  * Copies text to the clipboard and confirms with a toast titled `successTitle`; without one, the
@@ -8,7 +9,7 @@ import {useCallback} from 'react'
  * Resolves whether the text was copied.
  */
 export function useCopyToClipboard(): (text: string, successTitle?: string) => Promise<boolean> {
-  const toast = useToast()
+  const toast = useVisionToast()
 
   return useCallback(
     async (text: string, successTitle?: string) => {
