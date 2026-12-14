@@ -219,13 +219,7 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
                             title={currentUser?.name || currentUser?.email}
                             {...stylex.props(styles.userName)}
                           >
-                            <Text
-                              as="div"
-                              hasCapsize
-                              hasTruncateTooltip={false}
-                              maxLines={1}
-                              type="label"
-                            >
+                            <Text as="div" hasTruncateTooltip={false} maxLines={1} type="label">
                               {currentUser?.name || currentUser?.email}
                             </Text>
                           </div>

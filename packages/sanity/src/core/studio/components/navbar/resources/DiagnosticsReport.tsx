@@ -377,7 +377,7 @@ function DetailRow({
         <Text
           as="div"
           color="primary"
-          hasCapsize
+          hasCapsize={!truncate}
           hasTruncateTooltip={false}
           maxLines={truncate ? 1 : undefined}
           type="supporting"

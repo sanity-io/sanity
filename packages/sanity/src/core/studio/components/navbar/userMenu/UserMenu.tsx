@@ -85,11 +85,11 @@ export function UserMenu() {
               </Tooltip>
 
               <VStack gap={2} xstyle={[layoutStyles.shrinkable, styles.details]}>
-                <Text as="div" hasCapsize hasTruncateTooltip={false} maxLines={1} type="label">
+                <Text as="div" hasTruncateTooltip={false} maxLines={1} type="label">
                   {currentUser?.name}
                 </Text>
 
-                <Text as="div" hasCapsize hasTruncateTooltip={false} maxLines={1} type="supporting">
+                <Text as="div" hasTruncateTooltip={false} maxLines={1} type="supporting">
                   {currentUser?.email}
                 </Text>
               </VStack>

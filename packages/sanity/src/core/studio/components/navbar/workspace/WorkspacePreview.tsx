@@ -98,12 +98,12 @@ export function WorkspacePreview(props: WorkspacePreviewProps) {
       <WorkspacePreviewIcon icon={icon} size="small" />
 
       <VStack gap={2} xstyle={[layoutStyles.shrinkable, styles.texts]}>
-        <Text as="div" hasCapsize hasTruncateTooltip={false} maxLines={1} type="label">
+        <Text as="div" hasTruncateTooltip={false} maxLines={1} type="label">
           {title}
         </Text>
 
         {subtitle && (
-          <Text as="div" hasCapsize hasTruncateTooltip={false} maxLines={1} type="supporting">
+          <Text as="div" hasTruncateTooltip={false} maxLines={1} type="supporting">
             {subtitle}
           </Text>
         )}
@@ -111,7 +111,7 @@ export function WorkspacePreview(props: WorkspacePreviewProps) {
 
       {state && STATE_TITLES[state] && (
         <div {...stylex.props(layoutStyles.shrinkable, styles.state)}>
-          <Text as="div" hasCapsize hasTruncateTooltip={false} maxLines={1} type="supporting">
+          <Text as="div" hasTruncateTooltip={false} maxLines={1} type="supporting">
             {STATE_TITLES[state]}
           </Text>
         </div>
