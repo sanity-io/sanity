@@ -1,3 +1,4 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {isAfter} from 'date-fns/isAfter'
 import {isBefore} from 'date-fns/isBefore'
@@ -28,11 +29,17 @@ const styles = stylex.create({
     borderBottomLeftRadius: 0,
     borderTopLeftRadius: 0,
   },
+  // The days between the start and the end of a range are tinted, as v4's primary card is
   withinRange: {
-    borderBottomLeftRadius: 0,
-    borderBottomRightRadius: 0,
-    borderTopLeftRadius: 0,
-    borderTopRightRadius: 0,
+    '--card-bg-color': {
+      'default': semantic['--sanity-color-surface-primary-bg'],
+      ':hover': semantic['--sanity-color-selectable-primary-hovered-bg'],
+      ':active': semantic['--sanity-color-selectable-primary-pressed-bg'],
+    },
+    'borderBottomLeftRadius': 0,
+    'borderBottomRightRadius': 0,
+    'borderTopLeftRadius': 0,
+    'borderTopRightRadius': 0,
   },
   todayCircle: {
     bottom: 0,

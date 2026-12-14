@@ -16,7 +16,9 @@ const styles = stylex.create({
       ':is(*) > div': 'transparent',
       ':is(*) > div:hover': 'transparent',
     },
-    // v4 draws no border at all when `border` is off, and trims its padding by the border width
+  },
+  // v4 draws no border at all when `border` is off, and trims its padding by the border width
+  borderless: {
     borderWidth: {
       'default': null,
       ':is(*) > div': 0,
@@ -93,18 +95,29 @@ function renderFieldIcon(icon: TextInputProps['icon'], fontSize: number | undefi
 }
 
 export function CustomTextInput(props: CustomTextInputProps & RefAttributes<HTMLInputElement>) {
-  const {ref, background, fontSize: fontSizeProp, icon, smallClearButton, xstyle, ...rest} = props
+  const {
+    ref,
+    background,
+    border,
+    fontSize: fontSizeProp,
+    icon,
+    smallClearButton,
+    xstyle,
+    ...rest
+  } = props
   const fontSize = useFieldFontSize(fontSizeProp)
 
   return (
     <Box xstyle={styles.box}>
       <TextInput
         {...rest}
+        border={border}
         fontSize={fontSize}
         icon={renderFieldIcon(icon, fontSize)}
         ref={ref}
         xstyle={[
           styles.field,
+          border === false && styles.borderless,
           background && styles.fieldBackground,
           styles.clearButton,
           smallClearButton && styles.clearButtonSmall,

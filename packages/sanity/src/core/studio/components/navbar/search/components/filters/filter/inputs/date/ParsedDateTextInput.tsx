@@ -163,18 +163,20 @@ export function ParsedDateTextInput({
       placement="top"
       portal
     >
-      {/* HACK: Wrapping element required for <Tooltip> to function */}
-      <CustomTextInput
-        {...rest}
-        clearButton={!!inputValue}
-        customValidity={customValidity}
-        onBlur={handleTextInputBlur}
-        onChange={handleTextInputChange}
-        onClear={handleTextInputClear}
-        onKeyDown={handleTextInputKeyDown}
-        placeholder={formattedPlaceholder}
-        value={inputValue}
-      />
+      {/* The wrapping element takes the tooltip's trigger props: they would turn an input into a button */}
+      <div>
+        <CustomTextInput
+          {...rest}
+          clearButton={!!inputValue}
+          customValidity={customValidity}
+          onBlur={handleTextInputBlur}
+          onChange={handleTextInputChange}
+          onClear={handleTextInputClear}
+          onKeyDown={handleTextInputKeyDown}
+          placeholder={formattedPlaceholder}
+          value={inputValue}
+        />
+      </div>
     </Tooltip>
   )
 }
