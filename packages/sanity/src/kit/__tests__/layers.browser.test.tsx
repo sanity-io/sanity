@@ -212,6 +212,9 @@ describe('layers', () => {
     await userEvent.keyboard('{Escape}')
     await expect.element(page.getByRole('option', {name: 'beta'})).not.toBeInTheDocument()
     expect(onPopoverClosed).not.toHaveBeenCalled()
+
+    await userEvent.keyboard('{Escape}')
+    await vi.waitFor(() => expect(onPopoverClosed).toHaveBeenCalledTimes(1))
   })
 
   test('a tooltip that never opened leaves its parent the top layer', async () => {

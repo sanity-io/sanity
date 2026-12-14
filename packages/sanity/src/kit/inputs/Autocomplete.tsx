@@ -327,8 +327,12 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
           anchor={popupAnchor}
           ref={popupRef}
         >
-          {/* A layer while open, so a popover or dialog around the field ignores presses in it */}
-          <Layer xstyle={styles.popupLayer}>{popup}</Layer>
+          {/* A layer while open, so Escape in the list leaves a popover or dialog around it open */}
+          {(state) => (
+            <Layer open={state.open} xstyle={styles.popupLayer}>
+              {popup}
+            </Layer>
+          )}
         </AutocompleteContent>
       )}
     </UiAutocomplete>
