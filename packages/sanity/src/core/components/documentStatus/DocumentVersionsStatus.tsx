@@ -1,7 +1,11 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Text, Flex, Box, VStack} from 'ui5'
 
+import {StudioCard} from '../../astryx'
 import {useDocumentVersionTitle} from '../../hooks/useDocumentVersionTitle'
 import {useRelativeTime} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'
@@ -11,7 +15,6 @@ import {useActiveReleases} from '../../releases/store/useActiveReleases'
 import {useWorkspace} from '../../studio/workspace'
 import {type SystemVariant} from '../../variants/types'
 import {DocumentVersionIcons} from './DocumentVersionIcons'
-import {titleStack, updatedAtText, versionStatusItem} from './DocumentVersionsStatus.css'
 import {getDocumentVersionStatusTimestampKey} from './getDocumentVersionStatusTimestampKey'
 import {GroupedDocumentVersionsStatus} from './GroupedDocumentVersionsStatus'
 import {
@@ -19,6 +22,27 @@ import {
   groupDocumentVersionsForStatus,
   SHOW_AGENT_VERSIONS_IN_STATUS,
 } from './sortDocumentVersionsForStatus'
+
+const styles = stylex.create({
+  loading: {
+    padding: primitives['--sanity-space-2'],
+  },
+  item: {
+    paddingBlock: 2,
+  },
+  titleStack: {
+    minWidth: 0,
+    width: '100%',
+  },
+  updatedAt: {
+    color: 'var(--card-muted-fg-color)',
+    flex: 'none',
+    whiteSpace: 'nowrap',
+  },
+  iconBox: {
+    paddingRight: primitives['--sanity-space-2'],
+  },
+})
 
 const NO_VARIANTS = new Map<string, SystemVariant>()
 
@@ -56,18 +80,18 @@ function VersionStatusList({documentGroupId}: {documentGroupId: string}) {
 
   if (loading) {
     return (
-      <Box padding={2}>
-        <Text muted size={1} as="div" trim={true}>
+      <div {...stylex.props(styles.loading)}>
+        <Text as="div" color="secondary" hasCapsize type="supporting">
           {t('common.loading')}
         </Text>
-      </Box>
+      </div>
     )
   }
 
   return (
     <VStack gap={1}>
       {versionGroups.map((group, groupIndex, allGroups) => (
-        <Card
+        <StudioCard
           borderBottom={groupIndex < allGroups.length - 1}
           key={group.variantId ?? 'default'}
           paddingBottom={groupIndex < allGroups.length - 1 ? 1 : 0}
@@ -75,7 +99,7 @@ function VersionStatusList({documentGroupId}: {documentGroupId: string}) {
           {group.items.map((item) => (
             <VersionStatus key={item.version._id} {...item} />
           ))}
-        </Card>
+        </StudioCard>
       ))}
     </VStack>
   )
@@ -97,26 +121,22 @@ function VersionStatus({version}: DocumentVersionStatusItem) {
   })
 
   return (
-    <Box className={versionStatusItem}>
-      <Flex gap={2} justifyContent="space-between" paddingY={2}>
-        <VStack className={titleStack} gap={2}>
-          <Text
-            size={1}
-            title={isTruncated ? fullTitle : undefined}
-            weight="medium"
-            as="div"
-            trim={true}
-          >
-            {title}
-          </Text>
-          <Text className={updatedAtText} muted size={1} as="div" trim={true}>
+    <div {...stylex.props(styles.item)}>
+      <HStack gap={2} justify="between" paddingBlock={2}>
+        <VStack gap={2} xstyle={styles.titleStack}>
+          <div title={isTruncated ? fullTitle : undefined}>
+            <Text as="div" color="inherit" hasCapsize type="label">
+              {title}
+            </Text>
+          </div>
+          <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={styles.updatedAt}>
             {timestampLabel}
           </Text>
         </VStack>
-        <Box paddingRight={2}>
+        <div {...stylex.props(styles.iconBox)}>
           <DocumentVersionIcons version={version} />
-        </Box>
-      </Flex>
-    </Box>
+        </div>
+      </HStack>
+    </div>
   )
 }

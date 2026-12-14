@@ -1,12 +1,18 @@
+import {AvatarGroup, AvatarGroupOverflow} from '@astryxdesign/core/AvatarGroup'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {LockIcon} from '@sanity/icons/Lock'
-import {AvatarCounter, AvatarStack, Card} from '@sanity/ui'
-import {type ReactNode, useMemo, useState} from 'react'
-import {Flex, Icon, Text} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type FocusEvent, type ReactNode, useMemo, useState} from 'react'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../astryx'
 import {useCompactTimeAgo} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -25,13 +31,6 @@ import {getVersionFilterLabel} from '../../variants/plugin/components/getVersion
 import {getVariantId} from '../../variants/tool/util'
 import {PreviewCard} from '../previewCard/PreviewCard'
 import {UserAvatar} from '../userAvatar/UserAvatar'
-import {
-  audienceDetail,
-  audienceLead,
-  audienceLine,
-  audienceSeparator,
-  root,
-} from './DocumentVersionsFlyoutList.css'
 import {
   type AudienceLine,
   type AudienceLineDetail,
@@ -60,13 +59,13 @@ type RowPresence = Omit<DocumentPresence, 'path'>
 const MAX_AUDIENCES = 5
 
 /** The trailing column of status marks: as wide on every row, so the marks line up at the right edge. */
-const MARK_COLUMN_WIDTH = 25
+const MARK_COLUMN_WIDTH_PX = 25
 
 /**
  * The avatar column just before the marks, on a row with someone on it. Wide enough for two avatars
  * and a count. A row with no one has no column, so its trailing text keeps its place.
  */
-const AVATAR_COLUMN_WIDTH = 52
+const AVATAR_COLUMN_WIDTH_PX = 52
 
 /** The people on a row, or none: only a row with someone on it gets the avatar column. */
 function nonEmpty(people: RowPresence[] | undefined): RowPresence[] | undefined {
@@ -100,16 +99,15 @@ function PresenceAvatars({people}: {people: RowPresence[]}) {
         data-testid="document-versions-flyout-avatars"
         // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- can't be an img: the stack is markup, named as one image for screen readers
         role="img"
-        style={{display: 'inline-flex'}}
+        {...stylex.props(styles.avatars)}
       >
-        {/* `maxLength` above the number of children, so the stack draws exactly what is given */}
-        <AvatarStack maxLength={MAX_AVATARS + 2} size={0}>
+        <AvatarGroup size={20}>
           {shown.map((person) => (
             // The stack has its own tooltip, so the avatars set no browser title on top of it
             <UserAvatar hideTitle key={person.user.id} size={0} user={person.user} />
           ))}
-          {hidden > 0 ? <AvatarCounter count={hidden} /> : null}
-        </AvatarStack>
+          {hidden > 0 ? <AvatarGroupOverflow count={hidden} /> : null}
+        </AvatarGroup>
       </span>
     </Tooltip>
   )
@@ -117,36 +115,144 @@ function PresenceAvatars({people}: {people: RowPresence[]}) {
 
 /**
  * The flyout's colours: the ones the document list and the version inventory use. Grey is for
- * moving through the rows (hover and keyboard focus), the strong blue is for the version that is
- * open, and the open version stays blue when it is hovered or focused. UI 5 declares these
- * variables on `:root`; where a token is only defined per tone (`.sui-tone-*`), the value is the
- * palette steps that token resolves to, as in the inventory. The selected blue names the blue
- * primitives directly: UI 5 moved its `--active-*` tokens from blue to grey in 5.0.0-alpha.24, and
- * Studio keeps the blue, at the steps those tokens used up to alpha.23.
+ * moving through the rows (hover and keyboard focus), the strong selected colour is for the
+ * version that is open, and the open version keeps it when it is hovered or focused. The open row
+ * is a selected `primary` card, so its text and icons take the colours of that state.
  */
-const COLORS = {
-  /** The open version's row: the strong selected blue (blue-600 / blue-400). */
-  viewedBackground: 'light-dark(var(--sui-blue-600), var(--sui-blue-400))',
-  /** Its title: white / black on that blue. */
-  viewedTitle: 'light-dark(var(--sui-white), var(--sui-black))',
-  /** Its subtitle: the low-emphasis selected foreground step of the blue (blue-100 / blue-900). */
-  viewedSubtitle: 'light-dark(var(--sui-blue-100), var(--sui-blue-900))',
-  /** Its variant diamond: the suggest tone's `--sui-foreground-low-emphasized` (purple-100 / purple-900). */
-  viewedMark: 'light-dark(var(--sui-purple-100), var(--sui-purple-900))',
+const styles = stylex.create({
+  root: {
+    boxSizing: 'border-box',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-2'],
+    maxWidth: '100vw',
+    // 8px on every side, between the panel's edge and the rows
+    padding: primitives['--sanity-space-2'],
+    width: '400px',
+  },
+  row: {
+    cursor: 'pointer',
+    display: 'block',
+    textAlign: 'left',
+    width: '100%',
+  },
   /**
-   * The row of the variant picked in the studio, on a document that is not open: the inventory's
-   * checked-row tint, the pale selected blue (blue-50 / blue-950). Quieter than the open version's
-   * blue, since nothing is open there yet; picking the row opens it in that variant.
+   * The row of the variant picked in the studio, on a document that is not open: a pale tint of the
+   * selected colour. Quieter than the open version's, since nothing is open there yet; picking the
+   * row opens it in that variant.
    */
-  pickedBackground: 'light-dark(var(--sui-blue-50), var(--sui-blue-950))',
-  /**
-   * A hovered or focused row: `--sui-background-low` (gray-50) in light. In dark that token is gray-950,
-   * the panel's own background, so dark takes the next step, gray-900.
-   */
-  hoverBackground: 'light-dark(var(--sui-gray-50), var(--sui-gray-900))',
+  picked: {
+    backgroundColor: semantic['--sanity-color-badge-primary-bg'],
+  },
+  /** A hovered or focused row. */
+  highlighted: {
+    backgroundColor: semantic['--sanity-color-selectable-default-hovered-bg'],
+  },
   /** Keyboard focus, on any row: the 1px focus ring the form fields and buttons draw. */
-  focusOutline: '1px solid var(--card-focus-ring-color)',
-} as const
+  focused: {
+    outline: '1px solid var(--card-focus-ring-color)',
+    // A 1px gap, like a button's focus ring, so it shows on the open version's row too
+    outlineOffset: 1,
+  },
+  /** The row's box: the same as a document list row (`DefaultPreview`), with a 33px media slot. */
+  body: {
+    minHeight: 33,
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  media: {
+    alignItems: 'center',
+    display: 'flex',
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+    height: 33,
+    justifyContent: 'center',
+    width: 33,
+  },
+  texts: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  subtitle: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  presenceColumn: {
+    alignItems: 'center',
+    display: 'flex',
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+    justifyContent: 'flex-end',
+    width: AVATAR_COLUMN_WIDTH_PX,
+  },
+  marksColumn: {
+    alignItems: 'center',
+    display: 'flex',
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+    justifyContent: 'center',
+    width: MARK_COLUMN_WIDTH_PX,
+  },
+  /** The variant diamond on the open version's row: the lightest step of its tone. */
+  viewedMark: {
+    color: `light-dark(${primitives['--sanity-palette-purple-100']}, ${primitives['--sanity-palette-purple-900']})`,
+  },
+  title: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  avatars: {
+    display: 'inline-flex',
+  },
+  mark: {
+    alignItems: 'center',
+    display: 'flex',
+    height: 25,
+  },
+  versionMark: {
+    alignItems: 'center',
+    display: 'flex',
+    gap: 4,
+    height: 25,
+  },
+  lock: {
+    margin: '-0.375rem',
+  },
+  markIcon: {
+    marginInline: '-0.375rem',
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  /** An audience row's subtitle: the lead, then the detail, on one line. */
+  audienceLine: {
+    display: 'flex',
+    minWidth: 0,
+    whiteSpace: 'nowrap',
+  },
+  /** The lead and its date always show: it never shrinks below its text, only to the row's width. */
+  audienceLead: {
+    flex: '0 0 auto',
+    maxWidth: '100%',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  },
+  /** The detail is cut short first when the line is too long. */
+  audienceDetail: {
+    flex: '0 1 auto',
+    minWidth: 0,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  },
+  /** Keeps the spaces around the dot between the lead and the detail. */
+  audienceSeparator: {
+    whiteSpace: 'pre',
+  },
+})
 
 function FlyoutRow(props: {
   testId: string
@@ -182,11 +288,6 @@ function FlyoutRow(props: {
   // blue, and focus also draws the focus outline, so it shows on the blue row too.
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
-  let backgroundColor: string | undefined
-  if (viewed) backgroundColor = COLORS.viewedBackground
-  else if (picked) backgroundColor = COLORS.pickedBackground
-  else if (hovered || focused) backgroundColor = COLORS.hoverBackground
-
   return (
     <PreviewCard
       aria-current={viewed || picked ? 'true' : undefined}
@@ -200,84 +301,63 @@ function FlyoutRow(props: {
       onClick={props.onClick}
       // Only keyboard focus draws the outline and the grey: a mouse press also focuses the button,
       // and the row should not show an outline while the button is held down
-      onFocus={(event) => setFocused(event.currentTarget.matches(':focus-visible'))}
+      onFocus={(event: FocusEvent<HTMLElement>) =>
+        setFocused(event.currentTarget.matches(':focus-visible'))
+      }
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       radius={2}
       role="menuitem"
-      sizing="border"
-      style={{
-        display: 'block',
-        width: '100%',
-        textAlign: 'left',
-        cursor: 'pointer',
-        backgroundColor,
-        color: viewed ? COLORS.viewedTitle : undefined,
-        outline: focused ? COLORS.focusOutline : undefined,
-        // A 1px gap, like a button's focus ring, so it shows on the blue of the open version too
-        outlineOffset: focused ? 1 : undefined,
-      }}
+      selected={viewed}
       tabIndex={-1}
-      tone="inherit"
+      tone={viewed ? 'primary' : 'inherit'}
       type="button"
+      xstyle={[
+        styles.row,
+        picked && styles.picked,
+        !viewed && !picked && (hovered || focused) && styles.highlighted,
+        focused && styles.focused,
+      ]}
     >
       {/* The same box as a document list row (`DefaultPreview`): 8px padding, a 33px media slot, a title and a muted subtitle 8px apart, both trimmed. */}
-      <Flex alignItems="center" padding={2} paddingLeft={props.renderMedia ? 2 : 3}>
-        <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2} style={{minHeight: 33}}>
+      <HStack align="center" padding={2} paddingInlineStart={props.renderMedia ? 2 : 3}>
+        <HStack align="center" gap={2} xstyle={styles.body}>
           {props.renderMedia ? (
-            <Flex
-              alignItems="center"
-              flexBasis="auto"
-              flexGrow={0}
-              flexShrink={0}
-              justifyContent="center"
-              style={{width: 33, height: 33}}
-            >
-              {props.renderMedia()}
-            </Flex>
+            <div {...stylex.props(styles.media)}>{props.renderMedia()}</div>
           ) : null}
-          <Flex flexBasis="0%" flexDirection="column" flexGrow={1} gap={2} style={{minWidth: 0}}>
+          <VStack gap={2} xstyle={styles.texts}>
             {props.title}
             {props.subtitle ? (
               <Text
                 as="div"
-                muted
-                size={1}
-                style={{color: viewed ? COLORS.viewedSubtitle : 'var(--card-muted-fg-color)'}}
-                trim
-                truncate={typeof props.subtitle === 'string' ? 1 : undefined}
+                color="inherit"
+                hasCapsize
+                hasTruncateTooltip={false}
+                maxLines={typeof props.subtitle === 'string' ? 1 : undefined}
+                type="supporting"
+                xstyle={styles.subtitle}
               >
                 {props.subtitle}
               </Text>
             ) : null}
-          </Flex>
+          </VStack>
           {props.presence ? (
-            <Flex
-              alignItems="center"
+            <div
               data-testid="document-versions-flyout-row-presence"
-              flexBasis="auto"
-              flexGrow={0}
-              flexShrink={0}
-              justifyContent="flex-end"
-              style={{width: AVATAR_COLUMN_WIDTH}}
+              {...stylex.props(styles.presenceColumn)}
             >
               {props.presence.length > 0 ? <PresenceAvatars people={props.presence} /> : null}
-            </Flex>
+            </div>
           ) : null}
-          <Flex
-            alignItems="center"
+          <div
             aria-hidden
             data-testid="document-versions-flyout-row-marks"
-            flexBasis="auto"
-            flexGrow={0}
-            flexShrink={0}
-            justifyContent="center"
-            style={{width: MARK_COLUMN_WIDTH}}
+            {...stylex.props(styles.marksColumn)}
           >
             {props.renderTrailing?.(viewed)}
-          </Flex>
-        </Flex>
-      </Flex>
+          </div>
+        </HStack>
+      </HStack>
     </PreviewCard>
   )
 }
@@ -358,13 +438,16 @@ function AudienceLineText({line, fallbackTime}: {line: AudienceLine; fallbackTim
   }
 
   return (
-    <span className={audienceLine} data-testid="document-versions-flyout-row-line">
-      <span className={audienceLead} data-testid="document-versions-flyout-row-lead">
+    <span data-testid="document-versions-flyout-row-line" {...stylex.props(styles.audienceLine)}>
+      <span data-testid="document-versions-flyout-row-lead" {...stylex.props(styles.audienceLead)}>
         {leadText(line.lead)}
       </span>
       {line.detail ? (
-        <span className={audienceDetail} data-testid="document-versions-flyout-row-detail">
-          <span aria-hidden className={audienceSeparator}>
+        <span
+          data-testid="document-versions-flyout-row-detail"
+          {...stylex.props(styles.audienceDetail)}
+        >
+          <span aria-hidden {...stylex.props(styles.audienceSeparator)}>
             {' · '}
           </span>
           {detailText(line.detail)}
@@ -407,20 +490,24 @@ function AudienceRow({
       picked={picked}
       testId="document-versions-flyout-row"
       renderTrailing={(isViewed) => (
-        <span style={{display: 'flex', height: 25, alignItems: 'center'}}>
+        <span {...stylex.props(styles.mark)}>
           {group.variantId ? (
             <VariantMark
               size="row"
-              style={{
-                marginInline: '-0.375rem',
-                ...(isViewed ? {color: COLORS.viewedMark} : undefined),
-              }}
+              {...stylex.props(styles.markIcon, isViewed && styles.viewedMark)}
             />
           ) : null}
         </span>
       )}
       title={
-        <Text as="div" size={1} style={{color: 'inherit'}} trim truncate={1} weight="medium">
+        <Text
+          as="div"
+          color="inherit"
+          hasCapsize
+          hasTruncateTooltip={false}
+          maxLines={1}
+          type="label"
+        >
           {name}
         </Text>
       }
@@ -498,22 +585,28 @@ function VersionRow({
         <span
           data-testid="document-versions-flyout-version-mark"
           data-version-type={type}
-          style={{display: 'flex', height: 25, alignItems: 'center', gap: 4}}
+          {...stylex.props(styles.versionMark)}
         >
           {release && isReleaseScheduledOrScheduling(release) ? (
-            <Icon
+            <span
               data-testid="document-versions-flyout-version-lock"
-              icon={LockIcon}
-              muted
-              size={1}
-              style={{margin: '-0.375rem'}}
-            />
+              {...stylex.props(styles.lock)}
+            >
+              <Icon color="secondary" icon={LockIcon} size="sm" />
+            </span>
           ) : null}
           <ReleaseAvatarIcon fontSize={1} release={perspective} size="small" />
         </span>
       )}
       title={
-        <Text as="div" size={1} style={{color: 'inherit'}} trim truncate={1} weight="medium">
+        <Text
+          as="div"
+          color="inherit"
+          hasCapsize
+          hasTruncateTooltip={false}
+          maxLines={1}
+          type="label"
+        >
           {name}
         </Text>
       }
@@ -628,29 +721,29 @@ export function DocumentVersionsFlyoutList(props: {
 
   if (loading) {
     return (
-      <Card
+      <StudioCard
         aria-label={t('document-group.flyout.title')}
         border
         data-testid="document-versions-flyout-loading"
         padding={3}
         radius={3}
       >
-        <Text muted size={1}>
+        <Text color="secondary" type="supporting">
           {t('common.loading')}
         </Text>
-      </Card>
+      </StudioCard>
     )
   }
 
   return (
-    <Card
+    <StudioCard
       aria-label={t('document-group.flyout.title')}
       border
       data-testid="document-versions-flyout"
       radius={3}
       role="menu"
     >
-      <div className={root}>
+      <div {...stylex.props(styles.root)}>
         {variantsEnabled
           ? null
           : shownItems.map((item) => {
@@ -687,13 +780,20 @@ export function DocumentVersionsFlyoutList(props: {
           />
         ))}
         <FlyoutRow
-          renderMedia={() => <Icon icon={DocumentsIcon} size={2} />}
+          renderMedia={() => <Icon icon={DocumentsIcon} size="md" />}
           onClick={onOpenInventory}
           presence={nonEmpty(footerPeople)}
           testId="document-versions-flyout-inventory"
           title={
-            <Flex alignItems="center" gap={2} justifyContent="space-between">
-              <Text as="div" size={1} style={{color: 'inherit'}} trim truncate={1} weight="medium">
+            <HStack align="center" gap={2} justify="between">
+              <Text
+                as="div"
+                color="inherit"
+                hasCapsize
+                hasTruncateTooltip={false}
+                maxLines={1}
+                type="label"
+              >
                 {footerTitle}
               </Text>
               {hiddenCount > 0 ? (
@@ -702,19 +802,20 @@ export function DocumentVersionsFlyoutList(props: {
                   aria-label={t('document-group.flyout.footer.hidden-count.aria-label', {
                     count: hiddenCount,
                   })}
+                  color="inherit"
                   data-testid="document-versions-flyout-hidden-count"
-                  muted
-                  size={1}
-                  trim
+                  hasCapsize
+                  type="supporting"
+                  xstyle={styles.muted}
                 >
                   {t('document-group.flyout.footer.hidden-count', {count: hiddenCount})}
                 </Text>
               ) : null}
-            </Flex>
+            </HStack>
           }
-          renderTrailing={() => <Icon icon={ChevronRightIcon} size={1} />}
+          renderTrailing={() => <Icon icon={ChevronRightIcon} size="sm" />}
         />
       </div>
-    </Card>
+    </StudioCard>
   )
 }

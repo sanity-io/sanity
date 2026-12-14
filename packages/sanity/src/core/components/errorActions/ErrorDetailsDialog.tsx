@@ -1,13 +1,52 @@
+import {Code} from '@astryxdesign/core/Code'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-// oxlint-disable-next-line no-restricted-imports -- the ui-components Dialog calls `useTranslation`, which suspends the crash screen (see below)
-import {Card, Dialog} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useId, useMemo, useState} from 'react'
-import {Box, Code, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {strings} from './strings'
 import {stringifyErrorDetails, useCopyErrorDetails} from './useCopyErrorDetails'
+
+const styles = stylex.create({
+  header: {
+    borderBottom: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    flex: 'none',
+    padding: primitives['--sanity-space-3'],
+  },
+  body: {
+    boxSizing: 'border-box',
+    flex: '1 1 auto',
+    minHeight: 'min-content',
+    overflow: 'auto',
+    paddingInline: primitives['--sanity-space-4'],
+    paddingTop: primitives['--sanity-space-4'],
+  },
+  footer: {
+    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    flex: 'none',
+  },
+  details: {
+    border: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderRadius: primitives['--sanity-radius-2'],
+    overflow: 'hidden',
+  },
+  detailsScroller: {
+    boxSizing: 'border-box',
+    maxHeight: '50vh',
+    overflow: 'auto',
+    padding: primitives['--sanity-space-4'],
+  },
+  code: {
+    overflowWrap: 'anywhere',
+    whiteSpace: 'pre-wrap',
+  },
+})
 
 interface ErrorDetailsDialogProps {
   error: unknown
@@ -42,15 +81,46 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
     // replacing the crash screen with a loading block. The layout below copies its padding and
     // footer.
     <Dialog
-      id={`error-details-dialog-${id}`}
       data-testid="error-details-dialog"
-      header={strings['error-details-dialog.header']}
-      onClose={onClose}
-      onClickOutside={onClose}
-      width={2}
-      animate
-      footer={
-        <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
+      id={`error-details-dialog-${id}`}
+      isOpen
+      onOpenChange={(isOpen: boolean) => {
+        if (!isOpen) onClose()
+      }}
+      padding={0}
+      width="var(--sanity-container-2)"
+    >
+      <div {...stylex.props(styles.header)}>
+        <DialogHeader
+          hasDivider={false}
+          onOpenChange={(isOpen: boolean) => {
+            if (!isOpen) onClose()
+          }}
+          title={strings['error-details-dialog.header']}
+        />
+      </div>
+      <div {...stylex.props(styles.body)} data-ui="DialogContent">
+        <VStack gap={5}>
+          <Text as="p" color="secondary" hasCapsize type="supporting">
+            {strings['error-details-dialog.description']}
+          </Text>
+          {details === undefined ? (
+            <Text as="p" color="inherit" hasCapsize type="supporting">
+              {strings['error-details-dialog.serialize-failed']}
+            </Text>
+          ) : (
+            <div {...stylex.props(styles.details)}>
+              <div {...stylex.props(styles.detailsScroller)}>
+                <Code data-testid="error-details" xstyle={styles.code}>
+                  {details}
+                </Code>
+              </div>
+            </div>
+          )}
+        </VStack>
+      </div>
+      <div {...stylex.props(styles.footer)}>
+        <HStack align="center" gap={3} justify="end" padding={3}>
           <Button
             disabled={details === undefined}
             icon={copied ? CheckmarkIcon : CopyIcon}
@@ -61,33 +131,8 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
             }
           />
           <Button onClick={onClose} text={strings['error-details-dialog.close']} tone="primary" />
-        </Flex>
-      }
-    >
-      <Box paddingX={4} paddingTop={4}>
-        <VStack gap={4}>
-          <Text size={1} muted as="p" trim={true}>
-            {strings['error-details-dialog.description']}
-          </Text>
-          {details === undefined ? (
-            <Text size={1} as="p" trim={true}>
-              {strings['error-details-dialog.serialize-failed']}
-            </Text>
-          ) : (
-            <Card border radius={2} overflow="hidden" tone="transparent">
-              <Box padding={4} overflow="auto" style={{maxHeight: '50vh'}}>
-                <Code
-                  size={1}
-                  data-testid="error-details"
-                  style={{whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'}}
-                >
-                  {details}
-                </Code>
-              </Box>
-            </Card>
-          )}
-        </VStack>
-      </Box>
+        </HStack>
+      </div>
     </Dialog>
   )
 }

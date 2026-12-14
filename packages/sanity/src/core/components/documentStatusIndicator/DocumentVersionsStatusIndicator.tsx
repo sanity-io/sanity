@@ -1,6 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Flex, Icon} from 'ui5'
 
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {getDefaultVariant} from '../../perspective/getDefaultVariant'
@@ -26,58 +28,47 @@ interface DocumentStatusProps {
 
 const VARIANT_MARKS: ReadonlySet<DocumentStatusIconKind> = new Set(['variant', 'variant-empty'])
 
-const ICON_SLOT_WIDTH = 15
-
-const IconSlotRoot = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: ${ICON_SLOT_WIDTH}px;
-  flex-shrink: 0;
-
-  &[data-status='published'] {
-    --card-icon-color: var(--card-badge-positive-dot-color);
-  }
-  &[data-status='published'] svg {
-    --sui-icon-color: var(--card-badge-positive-dot-color);
-  }
-  &[data-status='draft'] {
-    --card-icon-color: var(--card-badge-caution-dot-color);
-  }
-  &[data-status='draft'] svg {
-    --sui-icon-color: var(--card-badge-caution-dot-color);
-  }
-  &[data-status='variant'] {
-    --card-icon-color: var(--card-badge-suggest-dot-color);
-  }
-  &[data-status='variant'] svg {
-    --sui-icon-color: var(--card-badge-suggest-dot-color);
-  }
-
-  & svg {
-    flex-shrink: 0;
-  }
-`
-
-/**
- * The cluster when a variant is selected: room for three slots, packed to the right. Every row ends
- * with the filled or outline diamond, so the diamond sits at one x down a list and the status marks
- * sit directly before it.
- */
-const VariantClusterRoot = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  width: ${ICON_SLOT_WIDTH * 3}px;
-  flex-shrink: 0;
-`
+const styles = stylex.create({
+  slot: {
+    alignItems: 'center',
+    display: 'flex',
+    flexShrink: 0,
+    justifyContent: 'center',
+    width: 15,
+  },
+  published: {
+    '--card-icon-color': semantic['--sanity-color-badge-positive-dot'],
+    'color': semantic['--sanity-color-badge-positive-dot'],
+  },
+  draft: {
+    '--card-icon-color': semantic['--sanity-color-badge-caution-dot'],
+    'color': semantic['--sanity-color-badge-caution-dot'],
+  },
+  variant: {
+    '--card-icon-color': semantic['--sanity-color-badge-suggest-dot'],
+    'color': semantic['--sanity-color-badge-suggest-dot'],
+  },
+  // The cluster when a variant is selected: room for three slots, packed to the right. Every row
+  // ends with the filled or outline diamond, so the diamond sits at one x down a list and the
+  // status marks sit directly before it.
+  cluster: {
+    alignItems: 'center',
+    display: 'flex',
+    flexShrink: 0,
+    justifyContent: 'flex-end',
+    width: 45,
+  },
+  glyph: {
+    flexShrink: 0,
+    height: 15,
+    width: 15,
+  },
+})
 
 /**
- * Centers a status glyph in a fixed 15px column. Draft, published, and variant slots set
- * `--sui-icon-color` on the svg (ui5 `Icon` re-declares that variable on the element, shadowing an
- * ancestor) and `--card-icon-color` on the root for v4 call sites. Release uses
- * `ReleaseAvatarIcon`, which sets both variables inline on its `Icon`. Glyphs use ui5
- * `Icon size={2}` (or `ReleaseAvatarIcon` with `fontSize={2}`), not v4 `Text` descendant rules.
+ * Centers a status glyph in a fixed 15px column. The slot sets its tone as `color`, which the
+ * glyphs paint with, and as `--card-icon-color` for call sites that read it. Release uses
+ * `ReleaseAvatarIcon`, which sets its own colours.
  */
 function IconSlot({
   status,
@@ -90,9 +81,14 @@ function IconSlot({
   children: ReactNode
 }) {
   return (
-    <IconSlotRoot data-status={status} role={label ? 'img' : undefined} aria-label={label}>
+    <div
+      {...stylex.props(styles.slot, status && styles[status])}
+      aria-label={label}
+      data-status={status}
+      role={label ? 'img' : undefined}
+    >
       {children}
-    </IconSlotRoot>
+    </div>
   )
 }
 
@@ -133,13 +129,13 @@ export function DocumentStatusIcon({
     case 'draft':
       return (
         <IconSlot status="draft">
-          <Icon icon={RingIcon} size={2} />
+          <Icon icon={RingIcon} xstyle={styles.glyph} />
         </IconSlot>
       )
     case 'published':
       return (
         <IconSlot status="published">
-          <Icon icon={CircleSmallIcon} size={2} />
+          <Icon icon={CircleSmallIcon} xstyle={styles.glyph} />
         </IconSlot>
       )
     default: {
@@ -188,7 +184,7 @@ export function DocumentVersionsStatusIndicator({
   if (selectedVariant && variantMarks) {
     const variant = getVariantTitle(selectedVariant)
     return (
-      <VariantClusterRoot data-testid="document-status-indicator">
+      <div data-testid="document-status-indicator" {...stylex.props(styles.cluster)}>
         {icons.map((icon) => {
           let label: string | undefined
           if (icon === 'variant') {
@@ -205,15 +201,15 @@ export function DocumentVersionsStatusIndicator({
             />
           )
         })}
-      </VariantClusterRoot>
+      </div>
     )
   }
 
   return (
-    <Flex alignItems="center" data-testid="document-status-indicator">
+    <HStack align="center" data-testid="document-status-indicator">
       {icons.map((icon) => (
         <DocumentStatusIcon key={icon} kind={icon} release={selectedPerspective} />
       ))}
-    </Flex>
+    </HStack>
   )
 }

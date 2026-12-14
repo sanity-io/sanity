@@ -1,5 +1,5 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Inline} from '@sanity/ui'
 import {type ComponentProps, type ComponentType, useCallback, useState} from 'react'
 
 import {Button} from '../../../ui-components/button/Button'
@@ -31,7 +31,7 @@ export const ErrorActions: ComponentType<ErrorActionsProps> = ({
   const closeDetails = useCallback(() => setDetailsOpen(false), [])
 
   return (
-    <Inline gap={3}>
+    <HStack gap={3} wrap="wrap">
       {onRetry && (
         <Button
           disabled={isRetrying}
@@ -51,6 +51,6 @@ export const ErrorActions: ComponentType<ErrorActionsProps> = ({
         size={size}
       />
       {detailsOpen && <ErrorDetailsDialog error={error} eventId={eventId} onClose={closeDetails} />}
-    </Inline>
+    </HStack>
   )
 }

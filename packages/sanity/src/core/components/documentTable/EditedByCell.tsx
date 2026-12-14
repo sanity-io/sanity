@@ -1,5 +1,6 @@
-import {styled} from 'styled-components'
-import {Text, Flex} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import * as stylex from '@stylexjs/stylex'
 
 import {useDocumentLastEditedBy} from '../../store/translog/useDocumentLastEditedBy'
 import {useUser} from '../../store/user/hooks'
@@ -10,17 +11,23 @@ import {AvatarSkeleton, UserAvatar} from '../userAvatar/UserAvatar'
 // nothing is lost when the label is hidden. `width: 100%` is required: `container-type: inline-size`
 // imposes size containment, so without a definite width the element collapses to ~0 (a shrink-to-fit
 // flex item derives no intrinsic width once contained) and the query would report "narrow" always.
-const CellRoot = styled(Flex)`
-  container-type: inline-size;
-  width: 100%;
-  min-width: 0;
-`
-const NameText = styled(Text)`
-  min-width: 0;
-  @container (max-width: 108px) {
-    display: none;
-  }
-`
+const styles = stylex.create({
+  cell: {
+    containerType: 'inline-size',
+    minWidth: 0,
+    width: '100%',
+  },
+  name: {
+    display: {
+      'default': null,
+      '@container (max-width: 108px)': 'none',
+    },
+    minWidth: 0,
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 /**
  * Presentation for an "Edited by" cell: the avatar + display name of a resolved editor id. A
@@ -49,14 +56,22 @@ export function EditedByAvatar({
   }
 
   return (
-    <CellRoot alignItems="center" gap={2}>
+    <HStack align="center" gap={2} xstyle={styles.cell}>
       <UserAvatar size={0} user={userId} withTooltip />
       {user?.displayName && (
-        <NameText muted size={1} truncate={1} forwardedAs="div" trim={true}>
+        <Text
+          as="div"
+          color="inherit"
+          hasCapsize
+          hasTruncateTooltip={false}
+          maxLines={1}
+          type="supporting"
+          xstyle={[styles.name, styles.muted]}
+        >
           {user.displayName}
-        </NameText>
+        </Text>
       )}
-    </CellRoot>
+    </HStack>
   )
 }
 

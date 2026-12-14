@@ -1,44 +1,49 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Layer, type ResponsiveWidthProps, type Theme, usePortal} from '@sanity/ui'
+import {usePortal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type Dispatch, type ReactNode, type SetStateAction, useCallback} from 'react'
 import TrapFocus, {type ReactFocusLockProps} from 'react-focus-lock'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Popover, type PopoverProps} from '../../../ui-components/popover/Popover'
-import {PopoverContainer} from './PopoverContainer'
+import {usePortal as useStudioPortal} from '../../astryx/layer/usePortal'
+import {PopoverContainer, type PopoverContainerWidth} from './PopoverContainer'
 
-const StyledPopover = styled(Popover)(() => {
-  return css`
-    /* Make the popover scrollable if it overflows the viewport.
-     * Reserve space for the scrollbar so content that grows past the viewport
-     * (e.g. when switching tabs) doesn't cause a horizontal layout shift.
-     * position:relative makes the wrapper an offsetParent so change-connector
-     * geometry subtracts its scrollTop. */
-    [data-ui='Popover__wrapper'] {
-      overflow: auto;
-      position: relative;
-      scrollbar-gutter: stable;
-    }
-  `
-})
-
-// This layer is sticky so that the header is always visible when scrolling
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const StickyLayer = styled(Layer)((props: {theme: Theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const radii = props.theme.sanity.radius[3]
-
-  return css`
-    position: sticky;
-    top: 0;
-    width: 100%;
-    background: var(--card-bg-color);
-    border-bottom: 1px solid var(--card-border-color);
-    border-top-left-radius: ${radii}px;
-    border-top-right-radius: ${radii}px;
-  `
+const styles = stylex.create({
+  // Make the popover scrollable if it overflows the viewport.
+  // Reserve space for the scrollbar so content that grows past the viewport
+  // (e.g. when switching tabs) doesn't cause a horizontal layout shift.
+  // position:relative makes the wrapper an offsetParent so change-connector
+  // geometry subtracts its scrollTop.
+  popover: {
+    overflow: 'auto',
+    position: 'relative',
+    scrollbarGutter: 'stable',
+  },
+  // The header is sticky so that it is always visible when scrolling
+  header: {
+    backgroundColor: 'var(--card-bg-color)',
+    borderBottom: '1px solid var(--card-border-color)',
+    borderTopLeftRadius: primitives['--sanity-radius-3'],
+    borderTopRightRadius: primitives['--sanity-radius-3'],
+    position: 'sticky',
+    top: 0,
+    width: '100%',
+    zIndex: 1,
+  },
+  column: {
+    display: 'flex',
+    flexDirection: 'column',
+  },
+  title: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
 })
 
 interface PopoverDialogProps {
@@ -46,14 +51,17 @@ interface PopoverDialogProps {
   header?: ReactNode
   onClose: () => void
   referenceElement: PopoverProps['referenceElement']
-  width: ResponsiveWidthProps['width']
+  width: PopoverContainerWidth | PopoverContainerWidth[]
   containerRef?: Dispatch<SetStateAction<HTMLDivElement | null>>
 }
 
 /** @internal */
 export function PopoverDialog(props: PopoverDialogProps) {
   const {children, header, onClose, referenceElement, containerRef, width} = props
+  // Studio UI stack eval (Astryx arm): a surface may provide its portal through the v4 or the gap
+  // kit's `PortalProvider` while the port is under way; the v4 read leaves with v4 in phase D
   const portal = usePortal()
+  const studioPortal = useStudioPortal()
 
   const handleClose = useCallback(() => {
     onClose()
@@ -73,32 +81,45 @@ export function PopoverDialog(props: PopoverDialogProps) {
   //
   // https://github.com/theKashey/react-focus-lock/issues/97#issuecomment-594844115
   const trapPaneFocus: ReactFocusLockProps['whiteList'] = (interactionElement) =>
-    !portal.element || portal.element.contains(interactionElement)
+    !portal.element ||
+    portal.element.contains(interactionElement) ||
+    Boolean(studioPortal.element?.contains(interactionElement))
 
   // @todo: these use the same styles as dialogs, can this be shared?
   const content = (
     <PopoverContainer width={width} data-testid="popover-dialog">
       <TrapFocus autoFocus whiteList={trapPaneFocus}>
-        <VStack ref={containerRef}>
-          <StickyLayer>
-            <Box padding={2} paddingLeft={4}>
-              <Flex alignItems="center" gap={2}>
-                <Box flexBasis="0%" flexGrow={1}>
-                  <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
-                    {header}
-                  </Text>
-                </Box>
-                <Button
-                  icon={CloseIcon}
-                  mode="bleed"
-                  onClick={handleClose}
-                  tooltipProps={{content: 'Close'}}
-                />
-              </Flex>
-            </Box>
-          </StickyLayer>
-          <Box padding={4}>{children}</Box>
-        </VStack>
+        <div ref={containerRef} {...stylex.props(styles.column)}>
+          <div {...stylex.props(styles.header)}>
+            <HStack
+              align="center"
+              gap={2}
+              paddingBlock={2}
+              paddingInlineEnd={2}
+              paddingInlineStart={5}
+            >
+              <div {...stylex.props(styles.title)}>
+                <Text
+                  as="div"
+                  color="inherit"
+                  hasCapsize
+                  hasTruncateTooltip={false}
+                  maxLines={1}
+                  type="label"
+                >
+                  {header}
+                </Text>
+              </div>
+              <Button
+                icon={CloseIcon}
+                mode="bleed"
+                onClick={handleClose}
+                tooltipProps={{content: 'Close'}}
+              />
+            </HStack>
+          </div>
+          <VStack padding={5}>{children}</VStack>
+        </div>
       </TrapFocus>
     </PopoverContainer>
   )
@@ -109,7 +130,8 @@ export function PopoverDialog(props: PopoverDialogProps) {
   //  - clickOutside needs to work through portals. So if you have an array inside here that opens its items in a dialog/portal,
   //    any clicks inside such dialogs or portals should not cause _this_ popover to close
   return (
-    <StyledPopover
+    <Popover
+      {...stylex.props(styles.popover)}
       portal
       constrainSize
       content={content}

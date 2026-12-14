@@ -1,4 +1,5 @@
-import {Flex} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 
 import {ReleaseAvatar} from '../../releases/components/ReleaseAvatar'
 import {type VersionInfoDocumentStub} from '../../releases/store/types'
@@ -8,6 +9,14 @@ import {getDocumentVersionVariantId} from '../../util/getDocumentVersionVariant'
 import {VariantMark} from '../../variants/components/VariantMark'
 import {useAllVariants} from '../../variants/store/useAllVariants'
 import {getReleasePerspective} from './getReleasePerspective'
+
+const styles = stylex.create({
+  root: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+})
 
 /**
  * Renders the variant rhombus (when the version belongs to a named variant) and the release
@@ -28,7 +37,7 @@ export function DocumentVersionIcons({version}: {version: VersionInfoDocumentStu
   const variant = variantId ? variantsById.get(variantId) : undefined
 
   return (
-    <Flex alignItems="center" flexBasis="auto" flexGrow={0} flexShrink={0} gap={1}>
+    <HStack align="center" gap={1} xstyle={styles.root}>
       {variantsEnabled && variant ? <VariantMark size="inline" /> : null}
       <ReleaseAvatar
         fontSize={2}
@@ -36,6 +45,6 @@ export function DocumentVersionIcons({version}: {version: VersionInfoDocumentStu
         release={getReleasePerspective({release, version})}
         padding={0}
       />
-    </Flex>
+    </HStack>
   )
 }
