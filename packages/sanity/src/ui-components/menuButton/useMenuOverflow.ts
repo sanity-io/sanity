@@ -16,7 +16,7 @@ const MAX_WAIT_FRAMES = 10
 function selectedRow(scroller: HTMLElement): HTMLElement | null {
   return (
     scroller.querySelector<HTMLElement>('[aria-checked="true"]') ??
-    scroller.querySelector<HTMLElement>('[data-ui="MenuItem"][data-selected]')
+    scroller.querySelector<HTMLElement>('[role="menuitem"][data-selected]')
   )
 }
 

@@ -3,22 +3,22 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {EditIcon} from '@sanity/icons/Edit'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {MenuDivider} from '@sanity/ui/menu'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
 import {Flex} from 'ui5'
 
 import {Button} from '../../button/Button'
 import {Menu} from '../../menu/Menu'
+import {MenuDivider} from '../../menu/MenuDivider'
 import {MenuItem} from '../../menuItem/MenuItem'
 import {MenuButton} from '../MenuButton'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` MenuButton,
- * which enforces popover animation. The caller composes the trigger and the
+ * The studio's `ui-components` MenuButton, over the native popover menu of
+ * `@sanity/ui` 5. The caller composes the trigger and the
  * `Menu`; the wrapper takes care of the popover wiring (open/close, focus,
  * dismissal) following the WAI-ARIA menu button pattern. `Menu` is the studio
- * wrapper (4px on every side); `MenuDivider` is used raw from `@sanity/ui`.
+ * wrapper (4px on every side); `MenuDivider` is the studio's.
  * The `play` function opens the menu so the snapshot captures the portaled
  * popover, not just the trigger.
  */

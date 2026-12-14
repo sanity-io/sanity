@@ -1,14 +1,28 @@
-/* oxlint-disable no-restricted-imports */
-import {MenuGroup as UIMenuGroup, type MenuGroupProps as UIMenuGroupProps} from '@sanity/ui/menu'
-import {type ComponentProps} from 'react'
+import {type ComponentProps, type ElementType, type ReactNode} from 'react'
+import {MenuContentContext} from 'sanity/_singletons'
+import {Icon, type IconProps, Menu as UIMenu} from 'ui5'
 
+import {type PopoverProps} from '../popover/Popover'
+import {toneClassName, type CardTone} from '../tones/tones'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 
 /** @internal */
-export type MenuGroupProps = Pick<UIMenuGroupProps, 'icon' | 'popover' | 'text' | 'tone'>
+export type MenuGroupProps = {
+  icon?: ElementType | ReactNode
+  /** Where the group's rows open: only `placement` takes effect. */
+  popover?: Pick<PopoverProps, 'placement'> & Omit<PopoverProps, 'content' | 'open' | 'children'>
+  text?: string
+  tone?: CardTone
+}
+
+function itemToneClassName(tone: CardTone | undefined): string | undefined {
+  if (!tone || tone === 'default' || tone === 'primary' || tone === 'transparent') return undefined
+  return `sui-tone-${tone}`
+}
 
 /**
- * Customized Sanity UI <MenuGroup> component with pre-defined layout options.
+ * Customized Sanity UI <MenuGroup> component with pre-defined layout options. A row that opens its
+ * children in a submenu.
  *
  * @internal
  */
@@ -18,18 +32,37 @@ export const MenuGroup = (
       tooltipProps?: TooltipProps | null
     },
 ) => {
-  const {tooltipProps, ...rest} = props
+  const {children, className, icon, popover, text, tone, tooltipProps, ...rest} = props
 
-  const children = <UIMenuGroup {...rest} fontSize={1} padding={3} />
+  const group = (
+    <UIMenu.Submenu>
+      <UIMenu.Trigger>
+        <UIMenu.Button
+          {...rest}
+          className={[itemToneClassName(tone), className].filter(Boolean).join(' ') || undefined}
+          start={icon ? <Icon icon={icon as IconProps['icon']} size={1} trim={true} /> : undefined}
+          text={text}
+        />
+      </UIMenu.Trigger>
+      <UIMenu.Content
+        aria-label={text ?? ''}
+        className={toneClassName('default')}
+        placement={popover?.placement}
+        portal={false}
+      >
+        <MenuContentContext.Provider value>{children}</MenuContentContext.Provider>
+      </UIMenu.Content>
+    </UIMenu.Submenu>
+  )
 
   if (tooltipProps) {
     return (
-      <Tooltip content={tooltipProps?.content} portal {...tooltipProps}>
+      <Tooltip content={tooltipProps?.content} {...tooltipProps}>
         {/* This div is needed to make the tooltip work in disabled menu items */}
-        <div>{children}</div>
+        <div>{group}</div>
       </Tooltip>
     )
   }
 
-  return children
+  return group
 }

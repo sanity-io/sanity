@@ -1,16 +1,15 @@
-import {Box, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Grid} from 'ui5'
+import {Box, Text, Flex, Grid, VStack} from 'ui5'
 
 import {Button} from '../../button/Button'
 import {Popover} from '../Popover'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Popover. The
- * only behavioural difference from the primitive is that `animate` defaults
- * to `true`, so every studio popover animates in unless a nested popover opts
- * out to avoid AnimatePresence conflicts. Everything floating in the studio
- * (menus, hover cards, inline pickers) sits on this surface.
+ * The studio's `ui-components` popover: controlled by `open`, anchored to its
+ * child or `referenceElement`, and drawn in the browser's top layer with CSS
+ * anchor positioning, so it fades in and flips at the viewport edge without a
+ * portal. Everything floating in the studio (hover cards, inline pickers) sits
+ * on this surface.
  */
 const meta = {
   title: 'UI Components/Popover',
@@ -23,14 +22,14 @@ type Story = StoryObj<typeof meta>
 
 const popoverContent = (
   <Box padding={3} style={{maxWidth: 220}}>
-    <Stack gap={3}>
+    <VStack gap={3}>
       <Text size={1} weight="medium" as="div" trim={true}>
         Popover content
       </Text>
       <Text size={1} muted as="div" trim={true}>
         Animates in by default.
       </Text>
-    </Stack>
+    </VStack>
   </Box>
 )
 

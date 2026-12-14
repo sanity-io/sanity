@@ -6,10 +6,9 @@ import {Button} from '../../button/Button'
 import {Tooltip} from '../Tooltip'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Tooltip. It
- * removes the `arrow`/`padding`/`shadow` options and applies shared defaults:
- * a 400ms open delay, `placement="bottom"` with corner fallbacks, animation
- * and a portal. A `string` `content` is wrapped in `Text size={1}` and padded;
+ * The studio's `ui-components` tooltip. It opens on hover or keyboard focus
+ * after a shared 400ms delay, with `placement="bottom"`, over the native
+ * popover API, on any trigger element. A `string` `content` is wrapped in `Text size={1}` and padded;
  * strings are strongly preferred over ReactNode content to keep i18n simple.
  * Each story hovers its trigger in `play` so the open tooltip is what gets
  * snapshotted.

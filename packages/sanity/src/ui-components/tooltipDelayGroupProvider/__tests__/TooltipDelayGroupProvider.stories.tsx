@@ -10,8 +10,8 @@ import {Button} from '../../button/Button'
 import {TooltipDelayGroupProvider} from '../TooltipDelayGroupProvider'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui`
- * TooltipDelayGroupProvider, hard-coding the shared studio delay (400ms open).
+ * The studio's `ui-components` tooltip delay group, which shares the studio
+ * delay (400ms open).
  * Wrap a cluster of controls (a formatting toolbar, for example) in the
  * provider: the first tooltip still waits the full open delay, but once one is
  * showing, moving between siblings reveals their tooltips instantly instead of
