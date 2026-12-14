@@ -29,6 +29,10 @@ function getToast(title: string) {
   return screen.getAllByText(title)[0].closest('[data-ui="Toast"]')
 }
 
+function Greeting() {
+  return <span>Hello</span>
+}
+
 describe('ToastProvider', () => {
   it('shows a pushed toast with its title and description', async () => {
     const {pushes} = renderToasts()
@@ -39,6 +43,24 @@ describe('ToastProvider', () => {
 
     expect(getToast('Published')).toBeInTheDocument()
     expect(screen.getAllByText('The document is live').length).toBeGreaterThan(0)
+  })
+
+  it('does not announce a component description or title as [object Object]', async () => {
+    const {pushes} = renderToasts()
+
+    await act(async () => {
+      pushes[0].push({
+        status: 'warning',
+        title: 'Heads up',
+        description: <Greeting />,
+        duration: Infinity,
+      })
+      pushes[0].push({status: 'error', title: <Greeting />, duration: Infinity})
+    })
+
+    expect(screen.getAllByText('Hello').length).toBeGreaterThan(0)
+    expect(document.body.textContent).not.toContain('[object Object]')
+    expect(document.body.innerHTML).not.toContain('[object Object]')
   })
 
   it.each([
