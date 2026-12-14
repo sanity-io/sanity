@@ -1,21 +1,23 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type Card} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {type ComponentProps, useCallback, useState} from 'react'
-import {Icon, Text} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type AssetAccessPolicy} from '../types'
-import {ErrorIconWrapper, FlexOverlay, Overlay, RatioBox} from './ImagePreview.styled'
+import {errorIconWrapper, flexOverlay, overlay, ratioBox} from './ImagePreview.css'
 
 interface ImagePreviewProps {
   alt: string
   accessPolicy?: AssetAccessPolicy
+  readOnly?: boolean
   src?: string
 }
 
-export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewProps) {
-  const {accessPolicy = 'public', src, ...rest} = props
+export function ImagePreview(props: Omit<ComponentProps<typeof Box>, 'tone'> & ImagePreviewProps) {
+  const {accessPolicy = 'public', alt, className, readOnly: _readOnly, src, ...rest} = props
   // Keyed by src so a load that fires before effects run can't be reset; another src reads as loading.
   const [result, setResult] = useState<{src: string; status: 'loaded' | 'error'} | null>(null)
   const status = result && result.src === src ? result.status : 'loading'
@@ -32,7 +34,7 @@ export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewPr
   const showLoading = status !== 'loaded' && !showAccessWarning
 
   return (
-    <RatioBox {...rest} tone="transparent">
+    <Box {...rest} className={clsx(ratioBox, toneProps('transparent').className, className)}>
       {showAccessWarning && <AccessWarningOverlay />}
       {showLoading && <LoadingOverlay />}
 
@@ -40,23 +42,28 @@ export function ImagePreview(props: ComponentProps<typeof Card> & ImagePreviewPr
         <img
           src={src}
           data-testid="hotspot-image-input"
-          alt={props.alt}
+          alt={alt}
           onLoad={handleLoad}
           onError={handleError}
           referrerPolicy="strict-origin-when-cross-origin"
         />
       )}
-    </RatioBox>
+    </Box>
   )
 }
 
 function LoadingOverlay() {
   return (
-    <Overlay padding={3} tone="transparent">
-      <FlexOverlay flexDirection="column" alignItems="center" justifyContent="center">
+    <Box padding={3} className={clsx(overlay, toneProps('transparent').className)}>
+      <Flex
+        className={flexOverlay}
+        flexDirection="column"
+        alignItems="center"
+        justifyContent="center"
+      >
         <LoadingBlock showText />
-      </FlexOverlay>
-    </Overlay>
+      </Flex>
+    </Box>
   )
 }
 
@@ -64,18 +71,24 @@ function AccessWarningOverlay() {
   const {t} = useTranslation()
 
   return (
-    <Overlay padding={3} tone="critical" border>
-      <FlexOverlay flexDirection="column" alignItems="center" justifyContent="center" gap={2}>
-        <ErrorIconWrapper>
+    <Box padding={3} tone="critical" border className={overlay}>
+      <Flex
+        className={flexOverlay}
+        flexDirection="column"
+        alignItems="center"
+        justifyContent="center"
+        gap={2}
+      >
+        <div className={errorIconWrapper}>
           <Icon
             icon={WarningOutlineIcon}
             style={{color: 'var(--card-icon-color)', fontSize: '1.5em'}}
           />
-        </ErrorIconWrapper>
+        </div>
         <Text muted size={1} as="div" trim={true} tone="critical">
           {t('inputs.image.error.possible-access-restriction')}
         </Text>
-      </FlexOverlay>
-    </Overlay>
+      </Flex>
+    </Box>
   )
 }

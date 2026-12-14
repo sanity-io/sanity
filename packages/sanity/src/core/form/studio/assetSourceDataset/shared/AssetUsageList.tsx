@@ -1,9 +1,9 @@
 import {type Asset as AssetType, type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
-import {IntentLink} from 'sanity/router'
-import {Text, Flex} from 'ui5'
+import {useIntentLink} from 'sanity/router'
+import {Box, Flex, Text} from 'ui5'
 
+import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
@@ -22,7 +22,7 @@ export const AssetUsageList = ({
   const count = referringDocuments.length
   return (
     <>
-      <Card borderBottom={count > 0} marginTop={2} paddingBottom={2} marginBottom={1}>
+      <Box tone="default" borderBottom={count > 0} marginTop={2} paddingBottom={2} marginBottom={1}>
         <Text size={1} as="h2" weight="medium" trim={true}>
           <Translate
             t={t}
@@ -31,7 +31,7 @@ export const AssetUsageList = ({
             values={{filename: asset.originalFilename, count}}
           />
         </Text>
-      </Card>
+      </Box>
       {referringDocuments.map((document: SanityDocument) => (
         <DocumentLink key={document._id} document={document} />
       ))}
@@ -43,8 +43,10 @@ const DocumentLink = ({document}: {document: SanityDocument}) => {
   const schema = useSchema()
   const params = useMemo(() => ({id: document._id, type: document._type}), [document])
 
+  const {href, onClick} = useIntentLink({intent: 'edit', params})
+
   return (
-    <Card as={IntentLink} intent="edit" params={params} radius={2} data-as="a" tabIndex={0}>
+    <SelectableCard as="a" href={href} onClick={onClick} radius={2} data-as="a" tabIndex={0}>
       <Flex alignItems="center" gap={2}>
         <Preview
           layout="default"
@@ -52,6 +54,6 @@ const DocumentLink = ({document}: {document: SanityDocument}) => {
           schemaType={schema.get(document._type)!}
         />
       </Flex>
-    </Card>
+    </SelectableCard>
   )
 }

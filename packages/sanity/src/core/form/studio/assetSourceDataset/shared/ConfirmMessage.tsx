@@ -1,10 +1,10 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {type CSSProperties} from 'react'
-import {Text, Flex, Grid, Icon} from 'ui5'
+import {Box, Flex, Grid, Icon, Text} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
+import {checkered} from '../../../inputs/files/common/checkered.css'
 import {type UsageDialogProps} from './AssetDeleteDialog'
 
 type ConfirmMessageProps = Omit<UsageDialogProps, 'onClose' | 'onDelete'> & {
@@ -32,7 +32,7 @@ export const ConfirmMessage = ({asset, assetType, hasResults = false}: ConfirmMe
 
   if (hasResults) {
     return (
-      <Card tone="caution" padding={[3, 3, 4]} border radius={2} marginBottom={3}>
+      <Box tone="caution" padding={[3, 3, 4]} border radius={2} marginBottom={3}>
         <Grid gridTemplateColumns="repeat(3, minmax(0, 1fr))" gap={[2, 3, 4]}>
           <Flex
             gap={[3, 4]}
@@ -53,7 +53,7 @@ export const ConfirmMessage = ({asset, assetType, hasResults = false}: ConfirmMe
             </Text>
           </Flex>
           {isImage && (
-            <Card __unstable_checkered border radius={1} style={STYLE_CONFIRM_CARD}>
+            <Box tone="default" className={checkered} border radius={1} style={STYLE_CONFIRM_CARD}>
               <Flex alignItems="center" justifyContent="center" style={STYLE_IMAGE_WRAPPER}>
                 <img
                   src={`${asset.url}?w=200`}
@@ -62,15 +62,15 @@ export const ConfirmMessage = ({asset, assetType, hasResults = false}: ConfirmMe
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
               </Flex>
-            </Card>
+            </Box>
           )}
         </Grid>
-      </Card>
+      </Box>
     )
   }
 
   return (
-    <Card paddingX={[2, 3, 4]} paddingY={[3, 3, 3, 4]}>
+    <Box tone="default" paddingX={[2, 3, 4]} paddingY={[3, 3, 3, 4]}>
       <Grid gridTemplateColumns="repeat(3, minmax(0, 1fr))" gap={3}>
         <Flex style={{gridColumn: isImage ? 'span 2' : 'span 3'}} alignItems="center">
           <Text as="div" trim={true}>
@@ -83,7 +83,7 @@ export const ConfirmMessage = ({asset, assetType, hasResults = false}: ConfirmMe
           </Text>
         </Flex>
         {isImage && (
-          <Card __unstable_checkered border radius={1} style={STYLE_CONFIRM_CARD}>
+          <Box tone="default" className={checkered} border radius={1} style={STYLE_CONFIRM_CARD}>
             <Flex alignItems="center" justifyContent="center" style={STYLE_IMAGE_WRAPPER}>
               <img
                 src={`${asset.url}?w=200`}
@@ -92,9 +92,9 @@ export const ConfirmMessage = ({asset, assetType, hasResults = false}: ConfirmMe
                 referrerPolicy="strict-origin-when-cross-origin"
               />
             </Flex>
-          </Card>
+          </Box>
         )}
       </Grid>
-    </Card>
+    </Box>
   )
 }

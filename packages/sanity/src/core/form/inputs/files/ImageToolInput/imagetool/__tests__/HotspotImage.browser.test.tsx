@@ -1,7 +1,8 @@
-import {Card} from '@sanity/ui'
+import {Box} from 'ui5'
 import {beforeAll, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 
+import {checkered} from '../../../common/checkered.css'
 import {RatioBox} from '../../../common/RatioBox'
 import {HotspotImage} from '../HotspotImage'
 
@@ -27,7 +28,7 @@ function renderPreview(aspectRatio: number, srcAspectRatio: number) {
   return render(
     <div style={{width: 147}}>
       <RatioBox $ratio={aspectRatio}>
-        <Card __unstable_checkered border>
+        <Box border tone="default" className={checkered}>
           <HotspotImage
             aspectRatio={aspectRatio}
             src={SRC}
@@ -35,7 +36,7 @@ function renderPreview(aspectRatio: number, srcAspectRatio: number) {
             hotspot={HOTSPOT}
             crop={CROP}
           />
-        </Card>
+        </Box>
       </RatioBox>
     </div>,
   )

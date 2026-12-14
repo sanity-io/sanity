@@ -1,11 +1,11 @@
 import {CropIcon} from '@sanity/icons/Crop'
-import {Skeleton} from '@sanity/ui'
 import {type MouseEventHandler, type ReactNode, type RefObject} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
-import {MenuActionsWrapper} from '../common/MenuActionsWrapper.styled'
+import {MenuActionsWrapper} from '../common/MenuActionsWrapper'
 import {OptionsMenuPopover} from '../common/OptionsMenuPopover'
 
 export const ImageActionsMenuWaitPlaceholder = () => (

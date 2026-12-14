@@ -1,10 +1,10 @@
-import {Card} from '@sanity/ui'
 import {lazy, type ReactNode, type RefObject, Suspense} from 'react'
 import {Box} from 'ui5'
 
-import {MenuActionsWrapper} from '../../../core/form/inputs/files/common/MenuActionsWrapper.styled'
+import {MenuActionsWrapper} from '../../../core/form/inputs/files/common/MenuActionsWrapper'
 import {OptionsMenuPopover} from '../../../core/form/inputs/files/common/OptionsMenuPopover'
-import {RatioBox} from './styles'
+import {SelectableCard} from '../../../ui-components/selectableCard/SelectableCard'
+import {RatioBox} from './RatioBox'
 import {type VideoPlaybackTokens} from './types'
 import {VideoSkeleton} from './VideoSkeleton'
 
@@ -24,6 +24,24 @@ type Props = {
   menuButtonRef: RefObject<HTMLButtonElement | null>
 }
 
+function Wrapper(props: {children: ReactNode; interactive: boolean; onClick?: () => void}) {
+  const {children, interactive, onClick} = props
+
+  if (interactive) {
+    return (
+      <SelectableCard tone="inherit" onClick={onClick} flex={1}>
+        {children}
+      </SelectableCard>
+    )
+  }
+
+  return (
+    <Box onClick={onClick} flexGrow={1} flexShrink={1} flexBasis="0%">
+      {children}
+    </Box>
+  )
+}
+
 export function VideoActionsMenu(props: Props) {
   const {
     customDomain,
@@ -41,7 +59,7 @@ export function VideoActionsMenu(props: Props) {
 
   return (
     <Box>
-      <Card as={muted || disabled ? undefined : 'button'} tone="inherit" onClick={onClick} flex={1}>
+      <Wrapper interactive={!muted && !disabled} onClick={onClick}>
         <RatioBox
           tone="transparent"
           $isPortrait={aspectRatio !== undefined && aspectRatio < 0.75}
@@ -60,7 +78,7 @@ export function VideoActionsMenu(props: Props) {
             </Suspense>
           )}
         </RatioBox>
-      </Card>
+      </Wrapper>
 
       <MenuActionsWrapper padding={2}>
         <OptionsMenuPopover

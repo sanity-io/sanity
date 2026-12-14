@@ -1,5 +1,4 @@
 import {type HotspotPreview, type Image, type ImageSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {
   type ReactNode,
   useCallback,
@@ -11,6 +10,7 @@ import {
 } from 'react'
 import {Heading, Text, Box, Flex, Grid, VStack} from 'ui5'
 
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -18,9 +18,11 @@ import {Translate} from '../../../../i18n/Translate'
 import {EMPTY_ARRAY} from '../../../../util/empty'
 import {Details} from '../../../components/Details'
 import {FormField} from '../../../components/formField/FormField'
+import {withFocusRing} from '../../../components/withFocusRing/withFocusRing'
 import {useDidUpdate} from '../../../hooks/useDidUpdate'
 import {set} from '../../../patch/patch'
 import {type ObjectInputProps} from '../../../types/inputProps'
+import {checkered} from '../common/checkered.css'
 import {RatioBox} from '../common/RatioBox'
 import {DEFAULT_CROP, DEFAULT_HOTSPOT} from './imagetool/constants'
 import {HotspotImage} from './imagetool/HotspotImage'
@@ -60,6 +62,8 @@ const DEFAULT_VALUE: Partial<Image> = {
   crop: DEFAULT_CROP,
   hotspot: DEFAULT_HOTSPOT,
 }
+
+const FocusRingBox = withFocusRing(Box)
 
 function LoadStatus(props: {children: ReactNode}) {
   return (
@@ -160,7 +164,7 @@ export function ImageToolInput(props: ImageToolInputProps) {
     >
       {isSvg ? (
         <>
-          <Card padding={3} marginY={3} tone="caution" radius={2}>
+          <Box padding={3} marginY={3} tone="caution" radius={2}>
             <VStack gap={4}>
               <Text size={1} as="div" trim={true} tone="caution">
                 {t('inputs.imagetool.vector-warning.title')}
@@ -178,18 +182,19 @@ export function ImageToolInput(props: ImageToolInputProps) {
                 </Text>
               </Details>
             </VStack>
-          </Card>
+          </Box>
         </>
       ) : null}
 
       <div>
-        <Card
-          __unstable_checkered
-          __unstable_focusRing
+        <FocusRingBox
+          {...toneProps('default')}
+          className={checkered}
           tabIndex={0}
           ref={ref}
           onFocus={handleFocus}
           border
+          $border
         >
           <ChangeIndicator
             path={path.concat(HOTSPOT_PATH)}
@@ -200,13 +205,13 @@ export function ImageToolInput(props: ImageToolInputProps) {
               {(isImageLoading || imageLoadError) && (
                 <LoadStatus>
                   {imageLoadError ? (
-                    <Card padding={4} radius={2} tone="critical" border>
+                    <Box padding={4} radius={2} tone="critical" border>
                       <Text as="div" trim={true} tone="critical">
                         {t('inputs.imagetool.load-error', {
                           errorMessage: imageLoadError.message,
                         })}
                       </Text>
-                    </Card>
+                    </Box>
                   ) : (
                     <LoadingBlock showText />
                   )}
@@ -225,7 +230,7 @@ export function ImageToolInput(props: ImageToolInputProps) {
               )}
             </RatioBox>
           </ChangeIndicator>
-        </Card>
+        </FocusRingBox>
 
         {hotspotPreviews.length > 0 ? (
           <Box marginTop={2}>
@@ -237,7 +242,7 @@ export function ImageToolInput(props: ImageToolInputProps) {
                   </Heading>
                   <Box marginTop={2}>
                     <RatioBox $ratio={aspectRatio}>
-                      <Card __unstable_checkered border>
+                      <Box border tone="default" className={checkered}>
                         {!isImageLoading && image ? (
                           <HotspotImage
                             aspectRatio={aspectRatio}
@@ -249,7 +254,7 @@ export function ImageToolInput(props: ImageToolInputProps) {
                         ) : (
                           <div className={placeholder} />
                         )}
-                      </Card>
+                      </Box>
                     </RatioBox>
                   </Box>
                 </Box>

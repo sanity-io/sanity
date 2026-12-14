@@ -1,7 +1,6 @@
 import {defineField, defineType} from '@sanity/types'
-import {Card, type CardProps, Stack} from '@sanity/ui'
 import {type ComponentType} from 'react'
-import {Text} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -12,9 +11,7 @@ import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {type FileLike} from '../../../../studio/uploads/types'
 import {type ObjectInputProps} from '../../../../types/inputProps'
 import {DropMessage} from '../DropMessage'
-import {uploadTarget} from '../uploadTarget/uploadTarget'
-
-const ImageUploadTarget = uploadTarget(Card as ComponentType<CardProps>)
+import {UploadTargetCard as ImageUploadTarget} from '../uploadTarget/UploadTargetCard'
 
 const PNG: FileLike = {type: 'image/png', name: 'photo.png'}
 const PDF: FileLike = {type: 'application/pdf', name: 'brief.pdf'}
@@ -28,13 +25,20 @@ const DROP_MESSAGE_VARIANTS = [
 function DropMessageVariantsInput(props: ObjectInputProps) {
   const types = [props.schemaType]
   return (
-    <Stack gap={3}>
+    <VStack gap={3}>
       {DROP_MESSAGE_VARIANTS.map(({name, files}) => (
-        <Card key={name} data-testid={`drop-message-${name}`} border radius={2} paddingX={3}>
+        <Box
+          tone="default"
+          key={name}
+          data-testid={`drop-message-${name}`}
+          border
+          radius={2}
+          paddingX={3}
+        >
           <DropMessage hoveringFiles={files} types={types} />
-        </Card>
+        </Box>
       ))}
-    </Stack>
+    </VStack>
   )
 }
 

@@ -1,9 +1,9 @@
 import {isFileSource} from '@sanity/asset-utils'
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {Flex, Box} from 'ui5'
 
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {AssetSourceBrowser} from '../common/AssetSourceBrowser'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'
@@ -98,7 +98,6 @@ export function FileAsset(props: FileAssetProps) {
             onOpenSourceForUpload={onOpenSourceForUpload}
             onSelectFile={({assetSource, file}) => handleSelectFiles(assetSource, [file])}
             radius={2}
-            sizing="border"
             style={{padding: 1}}
             tabIndex={0}
             types={[schemaType]}
@@ -148,7 +147,13 @@ function FileUploadPlaceHolder(props: FileAssetProps & {disableNew?: boolean}) {
   )
 
   return (
-    <Card tone={readOnly ? 'transparent' : 'inherit'} border paddingX={3} paddingY={2} radius={2}>
+    <Box
+      {...toneProps(readOnly ? 'transparent' : undefined)}
+      border
+      paddingX={3}
+      paddingY={2}
+      radius={2}
+    >
       {disableNew ? (
         <Flex alignItems="center" justifyContent="flex-end">
           {browseElement}
@@ -165,6 +170,6 @@ function FileUploadPlaceHolder(props: FileAssetProps & {disableNew?: boolean}) {
           type="file"
         />
       )}
-    </Card>
+    </Box>
   )
 }

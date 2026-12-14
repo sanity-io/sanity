@@ -1,8 +1,16 @@
 import {type AssetSourceComponentProps} from '@sanity/types'
-import {PortalProvider} from '@sanity/ui'
-import {memo, useCallback, useEffect, useMemo, useState, type RefAttributes} from 'react'
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  useSyncExternalStore,
+  type RefAttributes,
+} from 'react'
 
 import {encodeJsonParams} from '../../../../../router/utils/jsonParamsEncoding'
+import {PortalProvider} from '../../../../../ui-components/portal/PortalProvider'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'
@@ -23,7 +31,7 @@ function MediaLibraryAssetSourceComponent(
      * inside the federated source, which reports the outcome itself.
      */
     resolution?: MediaLibraryAssetSourceIframeResolution
-  } & RefAttributes<HTMLDivElement>,
+  } & RefAttributes<HTMLDialogElement>,
 ) {
   const {
     ref,
@@ -134,16 +142,36 @@ export const MediaLibraryAssetSource = memo(MediaLibraryAssetSourceComponent)
  *
  * @internal
  */
-export const useRootPortalElement = (): HTMLDivElement => {
-  const [container] = useState(() => document.createElement('div'))
+export const useRootPortalElement = (): HTMLDivElement | null => {
+  const [store] = useState(createRootPortalStore)
+  return useSyncExternalStore(store.subscribe, store.getSnapshot, getServerSnapshot)
+}
 
-  useEffect(() => {
-    container.classList.add('media-library-portal')
-    document.body.appendChild(container)
-    return () => {
-      document.body.removeChild(container)
-    }
-  }, [container])
+function getServerSnapshot(): null {
+  return null
+}
 
-  return container
+/**
+ * A `div` in the document body for as long as something subscribes to it. The element is only
+ * handed out once it is in the document: a native dialog rendered into a detached element cannot
+ * open.
+ */
+function createRootPortalStore() {
+  let element: HTMLDivElement | null = null
+
+  return {
+    getSnapshot: () => element,
+    subscribe: (onChange: () => void) => {
+      const container = document.createElement('div')
+      container.classList.add('media-library-portal')
+      document.body.appendChild(container)
+      element = container
+      onChange()
+
+      return () => {
+        document.body.removeChild(container)
+        element = null
+      }
+    },
+  }
 }

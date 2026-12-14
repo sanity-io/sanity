@@ -1,7 +1,6 @@
 import {DownloadIcon} from '@sanity/icons/Download'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type Asset, type AssetFromSource, type AssetSourceComponentProps} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import uniqueId from 'lodash-es/uniqueId.js'
 import {
   type KeyboardEvent,
@@ -14,11 +13,12 @@ import {
   type RefAttributes,
 } from 'react'
 import {type Subscription} from 'rxjs'
-import {Text, Flex, VStack, Icon} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useToast} from '../../../../../ui-components/toast/useToast'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {useClient} from '../../../../hooks/useClient'
 import {useListFormat} from '../../../../hooks/useListFormat'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -255,7 +255,7 @@ function SelectAssetsComponent(
     >
       <VStack gap={5}>
         {!isImageOnlyWildCard && !isLoading && accept?.length > 0 && (
-          <Card tone="primary" padding={3} border radius={2}>
+          <Box {...toneProps('primary')} padding={3} border radius={2}>
             <Flex gap={3} alignItems="center">
               <Icon
                 size={1}
@@ -272,7 +272,7 @@ function SelectAssetsComponent(
                 />
               </Text>
             </Flex>
-          </Card>
+          </Box>
         )}
         {assetType === 'file' && (
           <FileListView
@@ -295,7 +295,7 @@ function SelectAssetsComponent(
           />
         )}
         {assets.length > 0 && !isLastPage && (
-          <Card className={cardLoadMore} tone="default" padding={4}>
+          <Box className={cardLoadMore} tone="default" padding={4}>
             <Flex flexDirection="column">
               <Button
                 type="button"
@@ -307,7 +307,7 @@ function SelectAssetsComponent(
                 tone="primary"
               />
             </Flex>
-          </Card>
+          </Box>
         )}
       </VStack>
     </Dialog>

@@ -1,11 +1,11 @@
 import {ResetIcon} from '@sanity/icons/Reset'
-import {Skeleton} from '@sanity/ui'
-import {Text, Flex} from 'ui5'
+import {Flex, Text} from 'ui5'
 
 import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
 import {Button} from '../../../ui-components/button/Button'
+import {Skeleton} from '../../../ui-components/skeleton/Skeleton'
 import {mediaLibraryLocaleNamespace} from '../i18n'
-import {RatioBox} from './styles'
+import {RatioBox} from './RatioBox'
 
 interface VideoSkeletonProps {
   error?: Error

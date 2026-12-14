@@ -1,8 +1,8 @@
 import {type Asset} from '@sanity/types'
-import {Card, useMediaIndex} from '@sanity/ui'
 import {type KeyboardEvent, type MouseEvent} from 'react'
 import {Spinner, Text, VStack, Flex, Grid, Box} from 'ui5'
 
+import {useMediaIndex} from '../../../../../ui-components/hooks/useMediaQuery'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {AssetRow} from './AssetRow'
 
@@ -26,7 +26,7 @@ export function FileListView(props: Props) {
   const {t} = useTranslation()
   return (
     <Box>
-      <Card borderBottom paddingBottom={2} marginBottom={1}>
+      <Box tone="default" borderBottom paddingBottom={2} marginBottom={1}>
         {isMobile ? (
           <Grid style={STYLES_GRID}>
             <Box flexBasis="0%" flexGrow={2} paddingLeft={5}>
@@ -59,7 +59,7 @@ export function FileListView(props: Props) {
             </Box>
           </Grid>
         )}
-      </Card>
+      </Box>
       <VStack>
         {isLoading && assets.length === 0 && (
           <Box paddingTop={4} paddingBottom={2}>

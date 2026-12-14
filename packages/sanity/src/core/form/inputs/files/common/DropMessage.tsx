@@ -1,8 +1,7 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type SchemaType} from '@sanity/types'
-import {Inline} from '@sanity/ui'
-import {Text, Box, Icon} from 'ui5'
+import {Box, Flex, Icon, Text} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {resolveUploadAssetSources} from '../../../studio/uploads/resolveUploadAssetSources'
@@ -33,7 +32,7 @@ export function DropMessage(props: Props) {
     >
       {acceptedFiles.length > 0 ? (
         <>
-          <Inline gap={2}>
+          <Flex gap={2} flexWrap="wrap" alignItems="center">
             <Icon icon={UploadIcon} style={{margin: '-0.4375rem'}} />
             {multiple
               ? t('inputs.files.common.drop-message.drop-to-upload-multi', {
@@ -41,29 +40,34 @@ export function DropMessage(props: Props) {
                 })
               : t('inputs.files.common.drop-message.drop-to-upload')}
             <Text as="div" trim={true} />
-          </Inline>
+          </Flex>
           {rejectedFilesCount > 0 && (
             <Box marginTop={4}>
-              <Inline gap={2}>
+              <Flex gap={2} flexWrap="wrap" alignItems="center">
                 <Icon muted size={1} icon={AccessDeniedIcon} style={{margin: '-0.375rem'}} />
                 <Text muted size={1} as="div" trim={true}>
                   {t('inputs.files.common.drop-message.drop-to-upload.rejected-file-message', {
                     count: rejectedFilesCount,
                   })}
                 </Text>
-              </Inline>
+              </Flex>
             </Box>
           )}
         </>
       ) : (
-        <Inline data-testid="upload-target-drop-message-not-allowed" gap={2}>
+        <Flex
+          data-testid="upload-target-drop-message-not-allowed"
+          gap={2}
+          flexWrap="wrap"
+          alignItems="center"
+        >
           <Icon icon={AccessDeniedIcon} style={{margin: '-0.4375rem'}} />
           <Text as="div" trim={true}>
             {t('inputs.files.common.drop-message.drop-to-upload.no-accepted-file-message', {
               count: hoveringFiles.length,
             })}
           </Text>
-        </Inline>
+        </Flex>
       )}
     </Box>
   )

@@ -1,8 +1,8 @@
 import {type AssetSource} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {memo, useCallback} from 'react'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'
 import {type BaseImageInputProps} from './types'
 
@@ -40,7 +40,13 @@ function ImageInputUploadPlaceholderComponent(props: {
 
   return (
     <div style={{padding: 1}}>
-      <Card tone={readOnly ? 'transparent' : 'inherit'} border paddingX={3} paddingY={2} radius={2}>
+      <Box
+        {...toneProps(readOnly ? 'transparent' : undefined)}
+        border
+        paddingX={3}
+        paddingY={2}
+        radius={2}
+      >
         {disableNew ? (
           <Flex alignItems="center" justifyContent="flex-end">
             {renderBrowser()}
@@ -57,7 +63,7 @@ function ImageInputUploadPlaceholderComponent(props: {
             type="image"
           />
         )}
-      </Card>
+      </Box>
     </div>
   )
 }

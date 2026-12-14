@@ -177,7 +177,7 @@ export function MenuItem<E extends ElementType = 'button'>({
         undefined
       }
       current={selected || pressed}
-      data-disabled={disabled || undefined}
+      data-disabled={disabled ? '' : undefined}
       data-pressed={pressed || undefined}
       data-selected={selected || undefined}
       data-ui-menu-item=""

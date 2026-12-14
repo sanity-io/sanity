@@ -1,8 +1,7 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {MediaLibraryIdsContext} from 'sanity/_singletons'
-import {Text, VStack, Flex, Icon} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {ErrorBoundary} from '../../../../../ui-components/errorBoundary/ErrorBoundary'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -59,7 +58,7 @@ export function MediaLibraryProvider({
 
   if (unexpectedError) {
     return (
-      <Card padding={4} radius={4} tone="critical" data-testid="media-library-provision-error">
+      <Box padding={4} radius={4} tone="critical" data-testid="media-library-provision-error">
         <Flex gap={3}>
           <Icon
             size={1}
@@ -75,7 +74,7 @@ export function MediaLibraryProvider({
             </Text>
           </VStack>
         </Flex>
-      </Card>
+      </Box>
     )
   }
 
