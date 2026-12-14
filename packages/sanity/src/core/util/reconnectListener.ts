@@ -1,4 +1,4 @@
-import {type ReconnectEvent} from '@sanity/client'
+import {type ReconnectEvent, type SanityClient} from '@sanity/client'
 import {
   catchError,
   concat,
@@ -23,6 +23,7 @@ import {
   timer,
 } from 'rxjs'
 
+import {isConnectionSessionError, isUnauthorizedError} from './apiErrors'
 import {type ListenerErrorHandler, registeredListenerErrorHandler} from './listenerErrorHandlers'
 import {isListenerConnectionError, isTransientListenerError} from './listenerErrors'
 
@@ -47,6 +48,11 @@ export interface ReconnectListenerOptions {
    * (`registerListenerErrorHandler`). Without either, the error is passed on.
    */
   errorHandler?: ListenerErrorHandler
+  /**
+   * Client used to check the credential via `/users/me` when the listener is rejected with HTTP
+   * 401, letting the client's request handler renew the token or trigger forced logout.
+   */
+  client?: SanityClient
 }
 
 /**
@@ -59,6 +65,19 @@ class ClientReconnectsExceededError extends Error {
     this.name = 'ClientReconnectsExceededError'
   }
 }
+
+/**
+ * Raised when a 401 listener rejection cannot be recovered by reauthorizing through the client,
+ * so the stream terminates cleanly rather than crashing the consumer.
+ */
+class CredentialCheckFailedError extends Error {
+  constructor() {
+    super('Listener credential could not be restored')
+    this.name = 'CredentialCheckFailedError'
+  }
+}
+
+const MAX_CREDENTIAL_CHECKS = 2
 
 const RECONNECT: ReconnectEvent = {type: 'reconnect'}
 
@@ -167,7 +186,8 @@ export function reconnectDelay(
 export function reconnectListener<T extends {type: string}>(
   options: ReconnectListenerOptions = {},
 ): OperatorFunction<T, T | ReconnectEvent> {
-  const {maxClientReconnects = 2, welcomeTimeoutMs = 10_000, errorHandler} = options
+  const {maxClientReconnects = 2, welcomeTimeoutMs = 10_000, errorHandler, client} = options
+  const canReauthorize = typeof client?.observable?.request === 'function'
   return (listener$) => {
     // A single connection: subscribing to it opens it. `connect` subscribes every branch before
     // the listener, so they all see the events of a listener that emits as soon as it is
@@ -193,10 +213,14 @@ export function reconnectListener<T extends {type: string}>(
     return defer(() => {
       // Failed attempts since a connection last opened, which sets the backoff.
       let attempt = 0
+      let credentialChecks = 0
 
       // Hands a listener that failed irrecoverably to the error handler, which keeps it down until
       // it rejects, if it ever does.
       function handOver(error: unknown): Observable<ReconnectEvent> {
+        if (error instanceof CredentialCheckFailedError) {
+          return EMPTY
+        }
         // Looked up as the listener fails: the handler may have been registered after the listener
         // was set up.
         const handler = errorHandler ?? registeredListenerErrorHandler()
@@ -207,15 +231,34 @@ export function reconnectListener<T extends {type: string}>(
       }
 
       return defer(() => openConnection(attempt > 0)).pipe(
-        // A failure the backoff recovers from starts an outage before the next attempt.
+        // A failure the backoff or credential check recovers from starts an outage before the next
+        // attempt.
         catchError((error) =>
           concat(
-            isRecoverable(error) ? of(RECONNECT) : EMPTY,
+            isRecoverable(error) || (canReauthorize && isConnectionSessionError(error))
+              ? of(RECONNECT)
+              : EMPTY,
             throwError(() => error),
           ),
         ),
         retry({
           delay: (error) => {
+            if (canReauthorize && client && isConnectionSessionError(error)) {
+              credentialChecks += 1
+              if (credentialChecks > MAX_CREDENTIAL_CHECKS) {
+                return throwError(() => new CredentialCheckFailedError())
+              }
+              return client.observable
+                .request({url: '/users/me', tag: 'listener.reauthorize'})
+                .pipe(
+                  catchError((checkError: unknown) => {
+                    if (isUnauthorizedError(checkError) || isConnectionSessionError(checkError)) {
+                      return throwError(() => new CredentialCheckFailedError())
+                    }
+                    return of(undefined)
+                  }),
+                )
+            }
             if (!isRecoverable(error)) return throwError(() => error)
             const delayMs = reconnectDelay(attempt, options)
             attempt += 1
@@ -223,7 +266,10 @@ export function reconnectListener<T extends {type: string}>(
           },
         }),
         tap((event) => {
-          if (isConnected(event)) attempt = 0
+          if (isConnected(event)) {
+            attempt = 0
+            credentialChecks = 0
+          }
         }),
         catchError(handOver),
         announceEachOutageOnce(),

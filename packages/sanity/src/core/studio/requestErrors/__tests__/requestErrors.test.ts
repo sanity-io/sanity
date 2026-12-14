@@ -482,6 +482,30 @@ describe('createRequestErrorChannel', () => {
       await new Promise((resolve) => setTimeout(resolve, 0))
       expect(await latestClaim(channel)).toMatchObject({type: 'unauthorized', projectId: 'abc123'})
     })
+
+    it('clears an unauthorized claim so a subsequent session expiry claims again', async () => {
+      const channel = createRequestErrorChannel()
+      void channel.handle(expiredSessionError())
+      const firstClaim = await latestClaim(channel)
+      expect(firstClaim).toMatchObject({type: 'unauthorized', projectId: 'abc123'})
+
+      channel.clearUnauthorized()
+      expect(await latestClaim(channel)).toBeUndefined()
+
+      void channel.handle(expiredSessionError())
+      const secondClaim = await latestClaim(channel)
+      expect(secondClaim).toMatchObject({type: 'unauthorized', projectId: 'abc123'})
+      expect(secondClaim).not.toBe(firstClaim)
+    })
+
+    it('does not clear non-unauthorized claims on clearUnauthorized()', async () => {
+      const channel = createRequestErrorChannel()
+      void channel.handle(networkError())
+      expect(await latestClaim(channel)).toMatchObject({type: 'networkError'})
+
+      channel.clearUnauthorized()
+      expect(await latestClaim(channel)).toMatchObject({type: 'networkError'})
+    })
   })
 })
 

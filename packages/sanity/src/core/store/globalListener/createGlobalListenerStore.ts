@@ -105,7 +105,7 @@ export function createGlobalListenerStore({
       },
     )
     .pipe(
-      reconnectListener(),
+      reconnectListener({client}),
       // `reconnect` replaces the replayed `welcome`, so a subscriber that arrives while the
       // listener is paused waits for the new connection instead of trusting the old one
       pauseWhileDocumentHidden({onPause: (): ReconnectEvent => ({type: 'reconnect'})}),

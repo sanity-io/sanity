@@ -149,4 +149,6 @@ export interface RequestErrorChannel extends StudioErrorHandler {
   claim$: Observable<RequestErrorClaim | undefined>
   /** Re-runs all parked retryable requests and clears the claim. */
   retry(): void
+  /** Clears an active `unauthorized` claim once the user has re-authenticated. */
+  clearUnauthorized(): void
 }

@@ -12,7 +12,7 @@ import {
   useEffectEvent,
 } from 'react'
 import {useSyncObservable, useObservableSubject} from 'react-rx'
-import {firstValueFrom} from 'rxjs'
+import {firstValueFrom, type Subscription} from 'rxjs'
 import {take} from 'rxjs/operators'
 import {
   ConfigErrorContext,
@@ -24,7 +24,7 @@ import {
 
 import {prepareConfig} from '../../config/prepareConfig'
 import {type Config, type WorkspaceSummary} from '../../config/types'
-import {type AuthStore} from '../../store/auth/types'
+import {type AuthState, type AuthStore} from '../../store/auth/types'
 import {registerListenerErrorHandler} from '../../util/listenerErrorHandlers'
 import {getApiErrorCode} from '../requestErrors/classify'
 import {createRequestErrorChannel} from '../requestErrors/createRequestErrorChannel'
@@ -213,6 +213,52 @@ export function WorkspacesProvider({
   // dialog for them instead of crashing the tool that listens. See `registerListenerErrorHandler`.
   useEffect(() => registerListenerErrorHandler(requestErrorChannel), [requestErrorChannel])
 
+  // Clear an active `unauthorized` claim once the logged-out auth store
+  // re-authenticates without a full page reload (cross-tab login, token
+  // hash, or dashboard token refresh), so a later expiry logs out again.
+  // Lives in the outer provider so a CORS takeover unmounting
+  // `WorkspacesClaimProvider` does not miss re-authentication.
+  useEffect(() => {
+    if (!workspaces) return
+
+    let authStateSubscription: Subscription | undefined
+    const claimSubscription = requestErrorChannel.claim$.subscribe((claim) => {
+      authStateSubscription?.unsubscribe()
+      authStateSubscription = undefined
+      if (claim?.type !== 'unauthorized') return
+
+      const auth = resolveUnauthorizedAuthStore(workspaces, claim)
+      if (!auth?.state) return
+
+      let initialSession: SessionIdentity | undefined
+      let hasSeenInitial = false
+      let sawUnauthenticated = false
+
+      authStateSubscription = auth.state.subscribe((state) => {
+        if (!hasSeenInitial) {
+          hasSeenInitial = true
+          initialSession = sessionIdentityOf(state)
+          if (!state.authenticated) {
+            sawUnauthenticated = true
+          }
+          return
+        }
+        if (!state.authenticated) {
+          sawUnauthenticated = true
+          return
+        }
+        if (sawUnauthenticated || !isSameSession(initialSession, sessionIdentityOf(state))) {
+          requestErrorChannel.clearUnauthorized()
+        }
+      })
+    })
+
+    return () => {
+      authStateSubscription?.unsubscribe()
+      claimSubscription.unsubscribe()
+    }
+  }, [requestErrorChannel, workspaces])
+
   // Survives the CORS (and loading) early returns. Those replace
   // `WorkspacesClaimProvider`, and `claim$` keeps the unauthorized claim
   // with no retry path that clears it, so a remount would log out again.
@@ -296,10 +342,43 @@ export function WorkspacesProvider({
   )
 }
 
+interface SessionIdentity {
+  token: string | undefined
+  userId: string | undefined
+}
+
+// Clients are re-created on ordinary auth emissions, so compare the credentials and user
+// they carry rather than the client object.
+function sessionIdentityOf(state: AuthState): SessionIdentity {
+  return {token: state.client.config().token, userId: state.currentUser?.id}
+}
+
+function isSameSession(a: SessionIdentity | undefined, b: SessionIdentity): boolean {
+  return a?.token === b.token && a?.userId === b.userId
+}
+
 function loggedOutReasonOf(
   claim: Extract<RequestErrorClaim, {type: 'unauthorized'}>,
 ): 'session-expired' | 'session-not-found' {
   return getApiErrorCode(claim.error) === 'SIO-401-AEX' ? 'session-expired' : 'session-not-found'
+}
+
+function resolveUnauthorizedAuthStore(
+  workspaces: WorkspaceSummary[] | null,
+  unauthorizedClaim: Extract<RequestErrorClaim, {type: 'unauthorized'}>,
+): AuthStore | undefined {
+  if (!workspaces) return undefined
+  // The claim names the auth store when the rejected request went
+  // through one of its clients, which matters when workspaces of one
+  // project have different stores (an OAuth workspace keeps its own
+  // session). Otherwise, the first workspace matching the projectId: legacy
+  // sessions are project-scoped, so any of them has the right logout.
+  return (
+    unauthorizedClaim.authStore ??
+    (unauthorizedClaim.projectId
+      ? workspaces.find((workspace) => workspace.projectId === unauthorizedClaim.projectId)?.auth
+      : workspaces[0]?.auth)
+  )
 }
 
 function WorkspacesClaimProvider({
@@ -334,18 +413,7 @@ function WorkspacesClaimProvider({
   // Need access to the current `workspaces` without triggering setup/teardown on change
   const handleLogout = useEffectEvent(
     (unauthorizedClaim: Extract<RequestErrorClaim, {type: 'unauthorized'}>) => {
-      if (!workspaces) return
-      // The claim names the auth store when the rejected request went
-      // through one of its clients, which matters when workspaces of one
-      // project have different stores (an OAuth workspace keeps its own
-      // session). Otherwise, the first workspace matching the projectId: legacy
-      // sessions are project-scoped, so any of them has the right logout.
-      const auth =
-        unauthorizedClaim.authStore ??
-        (unauthorizedClaim.projectId
-          ? workspaces.find((workspace) => workspace.projectId === unauthorizedClaim.projectId)
-              ?.auth
-          : workspaces[0]?.auth)
+      const auth = resolveUnauthorizedAuthStore(workspaces, unauthorizedClaim)
       if (!auth?.logout) return
       auth.logout({reason: loggedOutReasonOf(unauthorizedClaim)}).catch((logoutErr) => {
         // The logout request itself failed (likely network). The channel's
@@ -354,6 +422,7 @@ function WorkspacesClaimProvider({
       })
     },
   )
+
   // Fire forced logout on a verified `unauthorized` claim. Done in an
   // effect so the logout call doesn't run during a render commit.
   useEffect(() => {

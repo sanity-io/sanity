@@ -104,6 +104,12 @@ export function createRequestErrorChannel(): RequestErrorChannel {
     }
   }
 
+  function clearUnauthorized(): void {
+    if (claimSubject.getValue()?.type !== 'unauthorized') return
+    parked = []
+    claimSubject.next(undefined)
+  }
+
   async function handle(err: unknown, owner?: {authStore?: AuthStore}): Promise<never> {
     // A rejection handler can't re-run the request (it already happened),
     // so handled errors are never retryable.
@@ -140,6 +146,7 @@ export function createRequestErrorChannel(): RequestErrorChannel {
     attempt,
     handle,
     retry,
+    clearUnauthorized,
     claim$: claimSubject.asObservable(),
   }
 }

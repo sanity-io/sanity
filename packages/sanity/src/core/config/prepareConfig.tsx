@@ -253,6 +253,9 @@ export function prepareConfig(
 
   warnOnDivergentProjectAuth(workspaceOptions)
 
+  // Workspaces that share a pre-built auth store must share its wrapper too, so they keep one
+  // store identity (sign-out dedupes logouts by reference).
+  const wrappedPrebuiltAuthStores = new Map<AuthStore, AuthStore>()
   const workspaces = workspaceOptions.map((rawWorkspace): WorkspaceSummary => {
     if (preparedWorkspaces.has(rawWorkspace)) {
       return preparedWorkspaces.get(rawWorkspace)!
@@ -269,6 +272,7 @@ export function prepareConfig(
       createStudioRequestHandler: options?.createStudioRequestHandler,
       requestErrorChannel: options?.requestErrorChannel,
       requestFailureDiagnostics: options?.requestFailureDiagnostics,
+      wrappedPrebuiltAuthStores,
     })
     // Deferred until the active workspace's login screen renders or the authenticated workspace
     // loads. The default plugins are only loaded with the workspace, so their locale bundles are
@@ -344,6 +348,46 @@ function createMemoizedGetter<T>(factory: () => T): () => T {
   }
 }
 
+/**
+ * Wraps clients emitted by a pre-built `AuthStore` with the studio request handler so every
+ * consumer of `auth.state.client` (workspace resolution, preloads, manifest registration) runs
+ * invalid-session 401 handling and request diagnostics.
+ */
+function wrapPrebuiltAuthStore(
+  authStore: AuthStore,
+  createStudioRequestHandler: (
+    getClient: () => SanityClient,
+    getAuthStore?: () => AuthStore | undefined,
+  ) => RequestHandler,
+): AuthStore {
+  const wrappedClients = new WeakMap<SanityClient, SanityClient>()
+  let wrappedAuthStore: AuthStore
+  const wrapClient = (client: SanityClient): SanityClient => {
+    if (typeof client.withConfig !== 'function' || typeof client.config !== 'function') {
+      return client
+    }
+    const cached = wrappedClients.get(client)
+    if (cached) return cached
+    let wrapped: SanityClient
+    const studioRequestHandler = createStudioRequestHandler(
+      () => wrapped,
+      () => wrappedAuthStore,
+    )
+    wrapped = client.withConfig({
+      requestHandler: composeRequestHandlers(studioRequestHandler, client.config().requestHandler),
+    })
+    wrappedClients.set(client, wrapped)
+    return wrapped
+  }
+  const wrappedState = authStore.state.pipe(
+    map((state) => ({...state, client: wrapClient(state.client)})),
+  )
+  wrappedAuthStore = Object.create(authStore, {
+    state: {value: wrappedState, enumerable: true},
+  })
+  return wrappedAuthStore
+}
+
 function getAuthStore(
   config: WorkspaceOptions,
   {
@@ -351,6 +395,7 @@ function getAuthStore(
     createStudioRequestHandler,
     requestErrorChannel,
     requestFailureDiagnostics,
+    wrappedPrebuiltAuthStores,
   }: {
     /** The workspace base path, joined with the root path. */
     basePath: string
@@ -360,10 +405,16 @@ function getAuthStore(
     ) => RequestHandler
     requestErrorChannel?: StudioErrorHandler
     requestFailureDiagnostics?: RequestFailureDiagnostics
+    wrappedPrebuiltAuthStores: Map<AuthStore, AuthStore>
   },
 ): AuthStore {
   if (isAuthStore(config.auth)) {
-    return config.auth
+    if (!createStudioRequestHandler) return config.auth
+    const existing = wrappedPrebuiltAuthStores.get(config.auth)
+    if (existing) return existing
+    const wrapped = wrapPrebuiltAuthStore(config.auth, createStudioRequestHandler)
+    wrappedPrebuiltAuthStores.set(config.auth, wrapped)
+    return wrapped
   }
 
   const clientFactory = config.unstable_clientFactory ?? createClient

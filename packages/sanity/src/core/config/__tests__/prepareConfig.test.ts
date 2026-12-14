@@ -1,8 +1,9 @@
 import {createClient, type RequestHandler} from '@sanity/client'
-import {firstValueFrom, merge} from 'rxjs'
+import {firstValueFrom, merge, of} from 'rxjs'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {type LocaleDefinition} from '../../i18n/types'
+import {type AuthStore} from '../../store/auth/types'
 import {getCollectedConfigWarnings} from '../configWarnings'
 import {prepareConfig} from '../prepareConfig'
 import {SchemaError} from '../SchemaError'
@@ -288,6 +289,111 @@ describe('prepareConfig — studio request handler', () => {
     expect(new Set(authStoreGetters.map((getAuthStore) => getAuthStore()))).toEqual(
       new Set(workspaces.map((workspace) => workspace.auth)),
     )
+  })
+
+  it('installs the studio request handler on clients from a pre-built AuthStore', async () => {
+    const order: string[] = []
+    const existingHandler: RequestHandler = (request, next) => {
+      order.push('existing')
+      return next(request)
+    }
+    const studioHandler: RequestHandler = (request, next) => {
+      order.push('studio')
+      return next(request)
+    }
+
+    const baseClient = createClient({
+      projectId: 'prebuilt',
+      dataset: 'test',
+      apiVersion: '2024-08-27',
+      useCdn: false,
+      requestHandler: existingHandler,
+    })
+
+    const customAuthStore: AuthStore = {
+      state: of({
+        authenticated: true,
+        client: baseClient,
+        currentUser: null,
+      }),
+      logout: async () => {},
+      token: of(null),
+      LoginComponent: () => null,
+    }
+
+    const authStoreGetters: Array<() => unknown> = []
+    const {workspaces} = prepareConfig(
+      createWorkspace({projectId: 'prebuilt', auth: customAuthStore}),
+      {
+        createStudioRequestHandler: (_getClient, getAuthStore) => {
+          if (getAuthStore) authStoreGetters.push(getAuthStore)
+          return studioHandler
+        },
+      },
+    )
+
+    // Direct `auth.state.client` consumers (preloads, manifest registration, etc.)
+    // must get the wrapped client too, not only `resolveWorkspace`.
+    const directState = await firstValueFrom(workspaces[0].auth.state)
+    const directHandler = directState.client.config().requestHandler
+    expect(directHandler).toBeDefined()
+    order.length = 0
+    await directHandler!(
+      {url: 'https://prebuilt.api.sanity.io/v2024-08-27/users/me'},
+      async () => 'ok',
+    )
+    expect(order).toEqual(['studio', 'existing'])
+
+    const resolved = await firstValueFrom(workspaces[0].workspace$)
+    const resolvedClient = resolved.getClient({apiVersion: '2024-08-27'})
+    const handler = resolvedClient.config().requestHandler
+    expect(handler).toBeDefined()
+
+    order.length = 0
+    await handler!({url: 'https://prebuilt.api.sanity.io/v2024-08-27/users/me'}, async () => 'ok')
+    expect(order).toEqual(['studio', 'existing'])
+    expect(authStoreGetters.map((get) => get())).toEqual([workspaces[0].auth])
+  })
+
+  it('gives workspaces that share a pre-built AuthStore one wrapped store', () => {
+    const studioHandler: RequestHandler = (request, next) => next(request)
+    const sharedAuthStore: AuthStore = {
+      state: of({
+        authenticated: true,
+        client: createClient({
+          projectId: 'shared',
+          dataset: 'test',
+          apiVersion: '2024-08-27',
+          useCdn: false,
+        }),
+        currentUser: null,
+      }),
+      logout: async () => {},
+      token: of(null),
+      LoginComponent: () => null,
+    }
+
+    const {workspaces} = prepareConfig(
+      [
+        createWorkspace({
+          name: 'first',
+          basePath: '/first',
+          projectId: 'shared',
+          dataset: 'first',
+          auth: sharedAuthStore,
+        }),
+        createWorkspace({
+          name: 'second',
+          basePath: '/second',
+          projectId: 'shared',
+          dataset: 'second',
+          auth: sharedAuthStore,
+        }),
+      ],
+      {createStudioRequestHandler: () => studioHandler},
+    )
+
+    expect(workspaces[0].auth).toBe(workspaces[1].auth)
   })
 })
 
