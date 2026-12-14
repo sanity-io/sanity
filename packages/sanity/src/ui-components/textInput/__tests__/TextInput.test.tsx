@@ -78,4 +78,87 @@ describe('TextInput', () => {
     rerender(<TextInput aria-label="Name" clearButton disabled />)
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
+
+  describe('toggling adornments', () => {
+    function Toggles({
+      customValidity,
+      on,
+      onRef,
+    }: {
+      customValidity?: string
+      on: boolean
+      onRef: (node: HTMLInputElement | null) => void
+    }) {
+      return (
+        <TextInput
+          aria-label="Name"
+          clearButton={on}
+          customValidity={customValidity}
+          icon={on ? SearchIcon : undefined}
+          iconRight={on ? SearchIcon : undefined}
+          prefix={on ? 'https://' : undefined}
+          ref={onRef}
+          suffix={on ? '.com' : undefined}
+        />
+      )
+    }
+
+    it('keeps the same input, its focus, its validity and its ref', () => {
+      const refs: Array<HTMLInputElement | null> = []
+      const onRef = (node: HTMLInputElement | null) => {
+        refs.push(node)
+      }
+      const {rerender} = render(<Toggles customValidity="Not a name" on={false} onRef={onRef} />)
+      const input = screen.getByRole<HTMLInputElement>('textbox', {name: 'Name'})
+      input.focus()
+      expect(input).toHaveFocus()
+
+      for (const on of [true, false, true]) {
+        rerender(<Toggles customValidity="Not a name" on={on} onRef={onRef} />)
+
+        expect(screen.getByRole('textbox', {name: 'Name'})).toBe(input)
+        expect(input).toHaveFocus()
+        expect(input.validationMessage).toBe('Not a name')
+        expect(input).toHaveAttribute('aria-invalid', 'true')
+      }
+      expect(new Set(refs.filter(Boolean))).toEqual(new Set([input]))
+    })
+
+    it('keeps following the input when the validity message changes at the same time', () => {
+      const onRef = vi.fn()
+      const {rerender} = render(<Toggles customValidity="First" on={false} onRef={onRef} />)
+      const input = screen.getByRole<HTMLInputElement>('textbox', {name: 'Name'})
+
+      rerender(<Toggles customValidity="Second" on onRef={onRef} />)
+
+      expect(screen.getByRole('textbox', {name: 'Name'})).toBe(input)
+      expect(input.validationMessage).toBe('Second')
+    })
+
+    it('hands the forwarded ref the current element after a ref change', () => {
+      let first: HTMLInputElement | null = null
+      let second: HTMLInputElement | null = null
+      const {rerender} = render(
+        <Toggles
+          on={false}
+          onRef={(node) => {
+            first = node
+          }}
+        />,
+      )
+      const input = screen.getByRole('textbox', {name: 'Name'})
+
+      rerender(
+        <Toggles
+          on
+          onRef={(node) => {
+            second = node
+          }}
+        />,
+      )
+
+      expect(first).toBe(null)
+      expect(second).toBe(input)
+    })
+  })
 })
