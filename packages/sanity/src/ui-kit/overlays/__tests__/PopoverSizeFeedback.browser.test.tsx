@@ -87,4 +87,24 @@ describe('Popover whose height depends on the side it is on', () => {
     } as never)
     expect(clicks).toBe(1)
   })
+
+  it('keeps a scrolled menu where it is when the popover is measured again', async () => {
+    await render(<Harness onClick={() => undefined} />)
+    await expect.element(page.getByTestId('popover')).toBeVisible()
+    await new Promise((resolve) => setTimeout(resolve, 500))
+
+    const popup = page.getByTestId('popover').element()
+    const scroller = [popup, ...popup.querySelectorAll('*')].find(
+      (element) => element.scrollHeight > element.clientHeight + 1,
+    )
+    expect(scroller).toBeDefined()
+    scroller!.scrollTop = 20
+    const scrollTop = scroller!.scrollTop
+    expect(scrollTop).toBeGreaterThan(0)
+
+    // A window resize measures the popover again
+    window.dispatchEvent(new Event('resize'))
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    expect(scroller!.scrollTop).toBe(scrollTop)
+  })
 })

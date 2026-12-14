@@ -205,6 +205,14 @@ function getBoundary(boundaryElement: Element | null, positioner: Element): Rect
  */
 function getPopupSize(popup: HTMLElement): Size {
   const {maxHeight, maxWidth} = popup.style
+  // Without the constraints a scrolled list fits and the browser resets its scroll position, which
+  // restoring the constraints does not bring back
+  const scrolled: [Element, number, number][] = []
+  for (const element of [popup, ...popup.querySelectorAll('*')]) {
+    if (element.scrollTop || element.scrollLeft) {
+      scrolled.push([element, element.scrollTop, element.scrollLeft])
+    }
+  }
   popup.style.maxHeight = 'none'
   popup.style.maxWidth = 'none'
   try {
@@ -220,6 +228,10 @@ function getPopupSize(popup: HTMLElement): Size {
   } finally {
     popup.style.maxHeight = maxHeight
     popup.style.maxWidth = maxWidth
+    for (const [element, top, left] of scrolled) {
+      element.scrollTop = top
+      element.scrollLeft = left
+    }
   }
 }
 
