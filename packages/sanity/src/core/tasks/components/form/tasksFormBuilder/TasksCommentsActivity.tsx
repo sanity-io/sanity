@@ -1,4 +1,4 @@
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {toneProps} from '../../../../../ui-components/tones/tones'
 import {CommentsProvider} from '../../../../comments-v2/context/comments/CommentsProvider'

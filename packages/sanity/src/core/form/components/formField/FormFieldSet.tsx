@@ -5,6 +5,7 @@ import {
   type DeprecatedProperty,
   type FormNodeValidation,
 } from '@sanity/types'
+import {Badge, Text, VStack, Flex, Box, Grid} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   type FocusEvent,
@@ -18,7 +19,6 @@ import {
   type RefAttributes,
 } from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
-import {Badge, Text, VStack, Flex, Box, Grid} from 'ui5'
 
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {type DocumentFieldActionNode} from '../../../config/document/fieldActions/types'

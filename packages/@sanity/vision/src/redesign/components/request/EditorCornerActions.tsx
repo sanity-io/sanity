@@ -1,7 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, VisuallyHidden, IconButton, Button} from 'ui5'
+import {Flex, VisuallyHidden, IconButton, Button} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {VISION_SHORTCUTS} from '../../util/shortcuts'

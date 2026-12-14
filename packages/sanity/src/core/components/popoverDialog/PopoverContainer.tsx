@@ -1,6 +1,6 @@
+import {Container, type ContainerProps} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type CSSProperties, type ReactNode, type RefAttributes} from 'react'
-import {Container, type ContainerProps} from 'ui5'
 
 import {type ContainerWidth} from '../../../ui-components/dialog/containerWidth'
 import {popoverContainer, widthVars} from './PopoverContainer.css'

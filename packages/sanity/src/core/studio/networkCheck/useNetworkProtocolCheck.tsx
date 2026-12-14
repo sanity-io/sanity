@@ -1,9 +1,9 @@
 import {generateHelpUrl} from '@sanity/generate-help-url'
 import {LaunchIcon} from '@sanity/icons/Launch'
+import {Text, Flex} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {of} from 'rxjs'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {useClient} from '../../hooks/useClient'

@@ -1,6 +1,6 @@
 import {type Asset} from '@sanity/types'
+import {Spinner, Text, VStack, Flex, Grid, Box} from '@sanity/ui'
 import {type KeyboardEvent, type MouseEvent} from 'react'
-import {Spinner, Text, VStack, Flex, Grid, Box} from 'ui5'
 
 import {useMediaIndex} from '../../../../../ui-components/hooks/useMediaQuery'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

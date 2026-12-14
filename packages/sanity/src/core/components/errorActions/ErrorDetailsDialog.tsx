@@ -1,7 +1,8 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
+// oxlint-disable-next-line no-restricted-imports -- the ui-components Dialog calls `useTranslation`, which suspends the crash screen
+import {Box, Code, Dialog, Flex, Text, VStack} from '@sanity/ui'
 import {type SyntheticEvent, useCallback, useId, useMemo, useState} from 'react'
-import {Box, Code, Dialog, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {dialog, dialogContent, dialogFooter} from '../../../ui-components/dialog/Dialog.css'

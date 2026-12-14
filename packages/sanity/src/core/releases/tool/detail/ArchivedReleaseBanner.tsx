@@ -1,9 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
+import {Box, Text, Flex, VStack, Icon, Link} from '@sanity/ui'
 import {addDays} from 'date-fns/addDays'
 import {format} from 'date-fns/format'
 import {useMemo} from 'react'
-import {Box, Text, Flex, VStack, Icon, Link} from 'ui5'
 
 import {toneProps} from '../../../../ui-components/tones/tones'
 import {useProjectSubscriptions} from '../../../hooks/useProjectSubscriptions'

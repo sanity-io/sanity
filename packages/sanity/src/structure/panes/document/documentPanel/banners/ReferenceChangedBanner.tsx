@@ -9,7 +9,7 @@ import {concat, type Observable, of} from 'rxjs'
 import {distinctUntilChanged, map} from 'rxjs/operators'
 import {type EditStateFor, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {useTargetScopeId} from '../../../../../core/hooks/useTargetScopeId'
 import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'

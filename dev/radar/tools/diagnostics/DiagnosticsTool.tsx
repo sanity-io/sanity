@@ -4,7 +4,7 @@ import {
   DiagnosticsReport,
   parseStudioDiagnostics,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Box, Button, Container, Flex, Heading, Text, TextArea, VStack} from 'ui5'
+import {Box, Button, Container, Flex, Heading, Text, TextArea, VStack} from '@sanity/ui'
 
 /**
  * The in-studio twin of dev/studio-diagnostics-viewer: paste the JSON copied

@@ -1,7 +1,7 @@
 import {type UploadState} from '@sanity/types'
+import {Box, Code, Flex, Text} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {useEffect} from 'react'
-import {Box, Code, Flex, Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {toneProps} from '../../../../../ui-components/tones/tones'

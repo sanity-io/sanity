@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {useEffect, useRef, useState} from 'react'
-import {Box} from 'ui5'
 
 import {hr} from './Divider.css'
 

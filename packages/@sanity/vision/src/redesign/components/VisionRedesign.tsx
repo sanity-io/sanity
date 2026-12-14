@@ -9,7 +9,7 @@ import {
   useState,
   ViewTransition,
 } from 'react'
-import {Flex, TooltipGroup} from 'ui5'
+import {Flex, TooltipGroup} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../__telemetry__/useVisionTelemetry'
 import {useSavedQueries} from '../../hooks/useSavedQueries'

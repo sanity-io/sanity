@@ -1,8 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Text, Box} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {IntentLink} from 'sanity/router'
-import {Text, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'

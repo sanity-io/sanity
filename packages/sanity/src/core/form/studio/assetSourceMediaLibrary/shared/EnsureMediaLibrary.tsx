@@ -1,6 +1,6 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 import {useEffect} from 'react'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {

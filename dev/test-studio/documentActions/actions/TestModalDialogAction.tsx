@@ -1,7 +1,7 @@
 import {CopyIcon} from '@sanity/icons/Copy'
 import {useState} from 'react'
 import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
-import {Text, Grid} from 'ui5'
+import {Text, Grid} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 import {useToast} from '../../ui/useToast'

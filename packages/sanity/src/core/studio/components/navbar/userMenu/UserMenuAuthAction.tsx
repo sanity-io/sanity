@@ -1,7 +1,7 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {LeaveIcon} from '@sanity/icons/Leave'
+import {Box, VStack} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Box, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'

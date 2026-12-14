@@ -1,6 +1,6 @@
 import {type AssetSource} from '@sanity/types'
+import {Box, Flex} from '@sanity/ui'
 import {memo, useCallback} from 'react'
-import {Box, Flex} from 'ui5'
 
 import {toneProps} from '../../../../../ui-components/tones/tones'
 import {UploadPlaceholder} from '../common/UploadPlaceholder'

@@ -1,6 +1,6 @@
+import {Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {Fragment, type ReactNode} from 'react'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {toneClassName} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

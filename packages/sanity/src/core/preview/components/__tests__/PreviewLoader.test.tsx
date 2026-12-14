@@ -6,7 +6,6 @@ import {assert, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {type PreviewProps} from '../../../components/previews/types'
 import {createSchema} from '../../../schema/createSchema'
-import {V4ThemeBridge} from '../../../studio/transitional/V4ThemeBridge'
 import {useValuePreview} from '../../useValuePreview'
 import {useVisibility} from '../../useVisibility'
 import {PreviewLoader} from '../PreviewLoader'
@@ -274,14 +273,14 @@ describe('PreviewLoader', () => {
       vi.mocked(useValuePreview).mockReturnValue({isLoading: false, value: {title: 'Test Title'}})
 
       render(
-        <V4ThemeBridge scheme="light">
+        <>
           <PreviewLoader
             component={SanityDefaultPreview}
             schemaType={schemaType}
             value={{_id: 'test', _type: 'testDoc'}}
             skipVisibilityCheck
           />
-        </V4ThemeBridge>,
+        </>,
       )
 
       // oxlint-disable-next-line testing-library/no-node-access -- the icon is an <svg> without a role or test id
@@ -326,7 +325,7 @@ describe('PreviewLoader', () => {
       // oxlint-disable-next-line testing-library/no-unnecessary-act -- the lazy preview suspends during mount, and React only resumes work that suspended inside an awaited async `act`
       const mounted = act(async () => {
         render(
-          <V4ThemeBridge scheme="light">
+          <>
             <PreviewLoader
               component={LazyPreview}
               schemaType={schemaType}
@@ -334,7 +333,7 @@ describe('PreviewLoader', () => {
               value={{_id: 'test', _type: 'testDoc'}}
               skipVisibilityCheck
             />
-          </V4ThemeBridge>,
+          </>,
         )
       })
       return {mounted, resolve: (component: LoadedPreview) => resolveComponent(component)}

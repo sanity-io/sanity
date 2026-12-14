@@ -1,7 +1,7 @@
 import {clsx} from 'clsx'
 import {type HTMLProps, useEffect, useMemo, useState} from 'react'
 import {PaneLayoutContext} from 'sanity/_singletons'
-import {Flex, type LayoutProps} from 'ui5'
+import {Flex, type LayoutProps} from '@sanity/ui'
 
 import {useElementSize} from '../../../ui-components/hooks/useElementSize'
 import {type CardTone, toneClassName} from '../../../ui-components/tones/tones'

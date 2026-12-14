@@ -1,8 +1,8 @@
+import {AvatarCounter, Flex} from '@sanity/ui'
 import sortBy from 'lodash-es/sortBy.js'
 import uniqBy from 'lodash-es/uniqBy.js'
 import {memo, useCallback, use, useId, useMemo, useState} from 'react'
 import {FormFieldPresenceContext} from 'sanity/_singletons'
-import {AvatarCounter, Flex} from 'ui5'
 
 import {type AvatarPosition, UserAvatar} from '../components/userAvatar/UserAvatar'
 import {AVATAR_DISTANCE, AVATAR_SIZE, DEFAULT_MAX_AVATARS_FIELDS} from './constants'

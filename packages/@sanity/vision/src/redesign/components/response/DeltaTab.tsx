@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useId, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Grid, Button, Badge, Eyebrow, Select, VStack, TextInput} from 'ui5'
+import {Text, Box, Flex, Grid, Button, Badge, Eyebrow, Select, VStack, TextInput} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

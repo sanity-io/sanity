@@ -1,3 +1,4 @@
+import {Box, Heading, Text, Flex, VStack} from '@sanity/ui'
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals, @sanity/i18n/no-attribute-template-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
 import {
   type CSSProperties,
@@ -7,7 +8,6 @@ import {
   useMemo,
   useState,
 } from 'react'
-import {Box, Heading, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {

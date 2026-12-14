@@ -1,7 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
+import {Box, Flex, VStack} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {useCallback} from 'react'
-import {Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {toneClassName} from '../../../../../ui-components/tones/tones'

@@ -1,5 +1,5 @@
+import {Text, Box} from '@sanity/ui'
 import {useCallback, useMemo, useRef} from 'react'
-import {Text, Box} from 'ui5'
 
 import {Button} from '../../../../../../../ui-components/button/Button'
 import {useMediaIndex} from '../../../../../../../ui-components/hooks/useMediaQuery'

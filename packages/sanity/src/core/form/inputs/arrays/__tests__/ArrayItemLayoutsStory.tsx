@@ -1,8 +1,8 @@
 import {ImageIcon} from '@sanity/icons/Image'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type FormNodeValidation} from '@sanity/types'
+import {Box, Flex, Icon, Text, TextInput, VStack} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Box, Flex, Icon, Text, TextInput, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Menu} from '../../../../../ui-components/menu/Menu'

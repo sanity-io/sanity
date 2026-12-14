@@ -4,7 +4,7 @@ import {useSyncObservable} from 'react-rx'
 import {catchError, map, type Observable, of, startWith} from 'rxjs'
 import {type Role, useClient, useProjectId} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, VStack} from 'ui5'
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {TextInput} from '../../../ui-components/textInput/TextInput'

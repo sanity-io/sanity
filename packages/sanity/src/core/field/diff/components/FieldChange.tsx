@@ -1,8 +1,8 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type ObjectSchemaType, type Path} from '@sanity/types'
+import {VStack} from '@sanity/ui'
 import {Fragment, type HTMLAttributes, startTransition, useCallback, useMemo, useState} from 'react'
 import {DiffContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
 
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {

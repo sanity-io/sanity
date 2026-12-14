@@ -1,4 +1,4 @@
-import {Box, Flex} from 'ui5'
+import {Box, Flex} from '@sanity/ui'
 
 import {WorkspaceAuth} from '../components/navbar/workspace/WorkspaceAuth/WorkspaceAuth'
 import {LoggedOutToast} from './LoggedOutToast'

@@ -2,7 +2,7 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {useCallback, useEffect, useState} from 'react'
 import {type SystemBundle, type TargetPerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, type TextProps} from 'ui5'
+import {Text, type TextProps} from '@sanity/ui'
 
 import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'

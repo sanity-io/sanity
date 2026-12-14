@@ -1,7 +1,7 @@
 import {isFileSource} from '@sanity/asset-utils'
 import {type AssetSource} from '@sanity/types'
+import {Flex, Box} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {toneProps} from '../../../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'

@@ -1,7 +1,16 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {
+  Text,
+  Flex,
+  Box,
+  VStack,
+  type BoxProps,
+  type TextProps,
+  Icon,
+  type IconProps,
+} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text, Flex, Box, VStack, type BoxProps, type TextProps, Icon, type IconProps} from 'ui5'
 
 import {toneProps} from '../../../ui-components/tones/tones'
 import {suffixBox} from './Alert.css'

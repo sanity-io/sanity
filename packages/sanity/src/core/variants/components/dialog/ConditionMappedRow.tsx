@@ -1,6 +1,6 @@
 import {TrashIcon} from '@sanity/icons/Trash'
+import {Flex, Box, Text, VStack} from '@sanity/ui'
 import {useId} from 'react'
-import {Flex, Box, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'

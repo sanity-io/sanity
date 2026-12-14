@@ -1,5 +1,5 @@
 import {type ReactNode} from 'react'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {usePane} from '../../components/pane/usePane'
 import {root} from './UserComponentPaneContent.css'

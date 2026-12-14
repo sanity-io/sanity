@@ -10,7 +10,7 @@ import {type SchemaType} from '@sanity/types'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import noop from 'lodash-es/noop.js'
 import {type ComponentType} from 'react'
-import {Box, Flex, Text, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 
 import {toneProps} from '../../ui-components/tones/tones'
 import {InsertMenu, type InsertMenuProps} from '../InsertMenu'

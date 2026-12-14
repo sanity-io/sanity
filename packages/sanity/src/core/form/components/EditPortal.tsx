@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {type DragEvent, type ReactNode, useRef, useState} from 'react'
-import {Box} from 'ui5'
 
 import {BoundaryElementProvider} from '../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {type ContainerWidth} from '../../../ui-components/dialog/containerWidth'

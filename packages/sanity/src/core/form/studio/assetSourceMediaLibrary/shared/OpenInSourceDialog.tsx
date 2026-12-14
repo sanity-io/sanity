@@ -1,7 +1,7 @@
 import {type PluginPayload} from '@sanity/media-library-types/plugin'
 import {type Asset} from '@sanity/types'
+import {Flex, Box} from '@sanity/ui'
 import {type ReactNode, useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

@@ -27,7 +27,7 @@ import {
 } from 'react'
 import {type SanityDocument, type Tool, useDataset, useProjectId, useWorkspace} from 'sanity'
 import {type RouterContextValue, useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {COMMENTS_INSPECTOR_NAME} from '../core/comments/constants'
 import {type CommentIntentGetter} from '../core/comments/types'

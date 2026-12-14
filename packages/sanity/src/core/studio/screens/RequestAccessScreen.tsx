@@ -1,7 +1,7 @@
 import {RequestAccessForm} from '@sanity/access-ui'
+import {Box, Container, Flex} from '@sanity/ui'
 import {useCallback} from 'react'
 import {useSyncObservable} from 'react-rx'
-import {Box, Container, Flex} from 'ui5'
 
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'

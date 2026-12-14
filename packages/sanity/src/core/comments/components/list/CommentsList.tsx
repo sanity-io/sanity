@@ -1,6 +1,6 @@
 import {type CurrentUser} from '@sanity/types'
+import {Flex} from '@sanity/ui'
 import {memo, useMemo, useState, type RefAttributes} from 'react'
-import {Flex} from 'ui5'
 
 import {BoundaryElementProvider} from '../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'

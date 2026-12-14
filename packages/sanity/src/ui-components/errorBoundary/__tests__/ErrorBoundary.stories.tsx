@@ -1,5 +1,5 @@
+import {Box, Flex, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box, Flex, Text} from 'ui5'
 
 import {ErrorBoundary} from '../ErrorBoundary'
 

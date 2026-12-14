@@ -1,8 +1,8 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {type CurrentUser} from '@sanity/types'
+import {Box, Flex, Icon, Text} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {Fragment, useMemo} from 'react'
-import {Box, Flex, Icon, Text} from 'ui5'
 
 import {useListFormat} from '../hooks/useListFormat'
 import {useTranslation} from '../i18n/hooks/useTranslation'

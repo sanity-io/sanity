@@ -1,5 +1,5 @@
+import {Flex, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Flex, Text} from 'ui5'
 
 import {SelectableCard} from '../SelectableCard'
 

@@ -1,9 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {RestoreIcon} from '@sanity/icons/Restore'
+import {Box, Container, Flex, Icon, Text} from '@sanity/ui'
 import {type Dispatch, type SetStateAction, useCallback} from 'react'
 import {useRouter} from 'sanity/router'
-import {Box, Container, Flex, Icon, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {DetailBackButton} from '../../../components/detailLayout'

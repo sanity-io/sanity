@@ -1,9 +1,9 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {type Path} from '@sanity/types'
+import {Flex, Box} from '@sanity/ui'
 import {DEFAULT_DATE_FORMAT, format, parse} from '@sanity/util/legacyDateFormat'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import ReactFocusLock from 'react-focus-lock'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useClickOutsideEvent} from '../../../../../ui-components/hooks/useClickOutsideEvent'

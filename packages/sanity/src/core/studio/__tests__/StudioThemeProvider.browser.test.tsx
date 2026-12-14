@@ -1,6 +1,6 @@
+import {Box, Text} from '@sanity/ui'
 /* oxlint-disable no-deprecated -- the legacy theme is deprecated, and these tests keep it working as on v6 */
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
-import {Box, Text} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 

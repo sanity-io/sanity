@@ -48,9 +48,9 @@
   "dependencies": {
     "@sanity/client": "catalog:",
     "@sanity/icons": "^5.4.1",
+    "@sanity/ui": "catalog:",
     "react-rx": "catalog:",
-    "rxjs": "^7.8.2",
-    "ui5": "catalog:"
+    "rxjs": "^7.8.2"
   },
   "devDependencies": {
     "@repo/test-config": "workspace:*",

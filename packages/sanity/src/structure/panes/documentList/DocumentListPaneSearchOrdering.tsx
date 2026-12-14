@@ -1,7 +1,7 @@
 import {SortIcon} from '@sanity/icons/Sort'
 import {memo, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box} from 'ui5'
+import {Text, Box} from '@sanity/ui'
 
 import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'
 import {Button} from '../../../ui-components/button/Button'

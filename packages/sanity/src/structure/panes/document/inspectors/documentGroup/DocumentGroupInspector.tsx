@@ -12,7 +12,7 @@ import {
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {
   DocumentGroupInventory,

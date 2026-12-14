@@ -1,7 +1,7 @@
 import {LinkIcon} from '@sanity/icons/Link'
 import {useCallback} from 'react'
 import {type ObjectItemProps, type Slug, useFormValue} from 'sanity'
-import {Flex, Box} from 'ui5'
+import {Flex, Box} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 import {useToast} from '../../ui/useToast'

@@ -2,7 +2,7 @@ import {type ReleaseDocument} from '@sanity/client'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, VStack} from 'ui5'
+import {Text, VStack} from '@sanity/ui'
 
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'

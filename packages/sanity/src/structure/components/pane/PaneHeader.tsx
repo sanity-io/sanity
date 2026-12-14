@@ -1,5 +1,5 @@
 import {type ReactNode, type RefAttributes, useCallback, useMemo} from 'react'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Flex, Text} from '@sanity/ui'
 
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
 import {useElementSize} from '../../../ui-components/hooks/useElementSize'

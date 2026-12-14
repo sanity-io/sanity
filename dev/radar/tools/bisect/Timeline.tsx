@@ -6,7 +6,7 @@ import {LaunchIcon} from '@sanity/icons/Launch'
 import {PlayIcon} from '@sanity/icons/Play'
 import {UndoIcon} from '@sanity/icons/Undo'
 import {type CSSProperties, type ReactNode, useMemo, useState} from 'react'
-import {Badge, Box, Button, Flex, Link, Text, VStack} from 'ui5'
+import {Badge, Box, Button, Flex, Link, Text, VStack} from '@sanity/ui'
 
 import {badgeTone, type SurfaceTone} from '../../ui/tones'
 import {commitUrl, compareUrl} from '../trends/links'

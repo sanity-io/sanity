@@ -1,7 +1,7 @@
+import {Text} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentType, type CSSProperties, isValidElement, type ReactNode} from 'react'
 import {isValidElementType} from 'react-is'
-import {Text} from 'ui5'
 
 import {rem} from '../../../../ui-components/hooks/units'
 import {PREVIEW_SIZES} from '../constants'

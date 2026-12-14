@@ -1,6 +1,6 @@
 import {DocumentIcon} from '@sanity/icons/Document'
+import {Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {toneClassName} from '../../../../ui-components/tones/tones'
 import {TextWithTone} from '../../textWithTone/TextWithTone'

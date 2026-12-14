@@ -1,7 +1,7 @@
 import {configure} from '@chromatic-com/vitest'
 import {type ReleaseDocument} from '@sanity/client'
+import {Box} from '@sanity/ui'
 import {of} from 'rxjs'
-import {Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

@@ -1,7 +1,7 @@
 import {isValidationError} from '@sanity/types'
 import {useCallback, useState, type RefAttributes} from 'react'
 import {type ObjectInputProps, type ObjectSchemaType, set, unset} from 'sanity'
-import {Select, Text, VStack} from 'ui5'
+import {Select, Text, VStack} from '@sanity/ui'
 
 type Value = {title: string; value: string}
 

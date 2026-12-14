@@ -1,7 +1,7 @@
 import {defineField, defineType} from '@sanity/types'
 import {type ComponentProps} from 'react'
 import {type StateLink} from 'sanity/router'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

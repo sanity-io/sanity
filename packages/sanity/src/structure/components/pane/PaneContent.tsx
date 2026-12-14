@@ -1,6 +1,6 @@
 import {clsx} from 'clsx'
 import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
-import {Box, type Overflow, type PaddingProps} from 'ui5'
+import {Box, type Overflow, type PaddingProps} from '@sanity/ui'
 
 import {paneContentRoot} from './PaneContent.css'
 import {usePane} from './usePane'

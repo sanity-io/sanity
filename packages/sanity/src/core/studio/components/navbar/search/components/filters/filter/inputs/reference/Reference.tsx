@@ -4,8 +4,8 @@ import {
   type ReferenceValue,
   type SchemaType,
 } from '@sanity/types'
+import {Box, VStack} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Box, VStack} from 'ui5'
 
 import {Button} from '../../../../../../../../../../ui-components/button/Button'
 import {useSchema} from '../../../../../../../../../hooks/useSchema'

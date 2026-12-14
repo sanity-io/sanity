@@ -1,5 +1,5 @@
+import {Box, Flex, Icon, type IconProps, Text} from '@sanity/ui'
 import {type ComponentType, type ReactNode} from 'react'
-import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
 
 import {inheritColor} from './MetaInfo.css'
 

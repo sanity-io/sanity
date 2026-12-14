@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {lazy, Suspense, use, useEffect} from 'react'
-import {Box} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {useToast} from '../../../ui-components/toast/useToast'

@@ -12,7 +12,7 @@ import {
 import {type ErrorInfo, Fragment, type MouseEvent, useCallback, useMemo, useState} from 'react'
 import {type DocumentInspectorProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
+import {Text, Flex, Box, VStack, Icon} from '@sanity/ui'
 
 import {mergeParseErrors} from '../../../../../core/form/store/utils/mergeParseErrors'
 import {useParseErrors} from '../../../../../core/form/studio/contexts/ParseErrors'

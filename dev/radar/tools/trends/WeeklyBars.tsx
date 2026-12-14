@@ -5,7 +5,7 @@ import {ParentSize} from '@visx/responsive'
 import {scaleBand, scaleLinear} from '@visx/scale'
 import {Bar} from '@visx/shape'
 import {useRef, useState} from 'react'
-import {Badge, Box, Flex, IconButton, Popover, Text, VStack} from 'ui5'
+import {Badge, Box, Flex, IconButton, Popover, Text, VStack} from '@sanity/ui'
 
 import {badgeTone} from '../../ui/tones'
 import {

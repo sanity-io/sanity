@@ -2,7 +2,7 @@
 import {EditIcon} from '@sanity/icons/Edit'
 import {useState} from 'react'
 import {type InputProps} from 'sanity'
-import {Box, Text, VStack} from 'ui5'
+import {Box, Text, VStack} from '@sanity/ui'
 
 import {Button} from '../../../ui/Button'
 import {Dialog} from '../../../ui/Dialog'

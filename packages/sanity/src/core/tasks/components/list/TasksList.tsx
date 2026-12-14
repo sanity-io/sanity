@@ -1,6 +1,6 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Divider, Flex, Icon, Text} from '@sanity/ui'
 import {Fragment, useMemo} from 'react'
-import {Divider, Flex, Icon, Text} from 'ui5'
 
 import {TASK_STATUS} from '../../constants/TaskStatus'
 import {type TaskDocument, type TaskStatus} from '../../types'

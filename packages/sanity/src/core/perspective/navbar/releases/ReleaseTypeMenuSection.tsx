@@ -1,6 +1,6 @@
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
+import {Box, Flex, VStack, Eyebrow} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Box, Flex, VStack, Eyebrow} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getReleaseIdFromReleaseDocumentId} from '../../../releases/util/getReleaseIdFromReleaseDocumentId'

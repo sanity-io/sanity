@@ -1,7 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {SelectableCard} from '../../../../ui-components/selectableCard/SelectableCard'

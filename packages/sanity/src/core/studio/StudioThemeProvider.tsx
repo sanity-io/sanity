@@ -9,7 +9,6 @@ import {LayerProvider} from '../../ui-components/layer/LayerProvider'
 import {type StudioTheme} from '../theme'
 import {useActiveWorkspace} from './activeWorkspaceMatcher/useActiveWorkspace'
 import {setDocumentColorScheme} from './documentColorScheme'
-import {V4ThemeBridge} from './transitional/V4ThemeBridge'
 
 interface StudioThemeProviderProps {
   children: ReactNode
@@ -62,8 +61,6 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
   const outerScheme = use(ColorSchemeValueContext)
   const outerSystemScheme = use(ColorSchemeSystemValueContext)
   const legacyScheme = theme.__legacy ? (theme.__dark ? 'dark' : 'light') : undefined
-  const scheme =
-    (outerScheme === 'system' ? outerSystemScheme : outerScheme) === 'dark' ? 'dark' : 'light'
 
   useThemeCssVariables(theme.__cssVariables)
   usePinnedDocumentColorScheme(legacyScheme, outerScheme, outerSystemScheme)
@@ -72,17 +69,11 @@ export function StudioThemeProvider({children}: StudioThemeProviderProps) {
     return (
       <ColorSchemeSetValueContext.Provider value={false}>
         <ColorSchemeValueContext.Provider value={legacyScheme}>
-          <LayerProvider>
-            <V4ThemeBridge scheme={legacyScheme}>{children}</V4ThemeBridge>
-          </LayerProvider>
+          <LayerProvider>{children}</LayerProvider>
         </ColorSchemeValueContext.Provider>
       </ColorSchemeSetValueContext.Provider>
     )
   }
 
-  return (
-    <LayerProvider>
-      <V4ThemeBridge scheme={scheme}>{children}</V4ThemeBridge>
-    </LayerProvider>
-  )
+  return <LayerProvider>{children}</LayerProvider>
 }

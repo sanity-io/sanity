@@ -1,5 +1,5 @@
+import {Box, Code, Text, Grid, VStack} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Box, Code, Text, Grid, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {isDev} from '../../../environment'

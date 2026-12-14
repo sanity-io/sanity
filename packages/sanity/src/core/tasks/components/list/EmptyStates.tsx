@@ -1,6 +1,6 @@
 import {AddIcon} from '@sanity/icons/Add'
+import {Text, Flex, Box, VStack} from '@sanity/ui'
 import {use, useCallback} from 'react'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

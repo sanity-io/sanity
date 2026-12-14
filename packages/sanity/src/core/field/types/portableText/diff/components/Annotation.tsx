@@ -1,5 +1,6 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {isKeySegment, type ObjectSchemaType, type Path, type PortableTextChild} from '@sanity/types'
+import {Flex, Icon, Text} from '@sanity/ui'
 import {toString} from '@sanity/util/paths'
 import {clsx} from 'clsx'
 import {
@@ -15,7 +16,6 @@ import {
   useState,
 } from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {Flex, Icon, Text} from 'ui5'
 
 import {useClickOutsideEvent} from '../../../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../../../ui-components/popover/Popover'

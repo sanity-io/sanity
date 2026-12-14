@@ -1,7 +1,7 @@
 import {type SanityDocument, type SanityDocumentLike} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {motion, type Variants} from 'motion/react'
 import {useEffect, useMemo, useState} from 'react'
-import {Box} from 'ui5'
 
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {createPatchChannel} from '../../../../form/patch/PatchChannel'

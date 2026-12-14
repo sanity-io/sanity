@@ -5,11 +5,11 @@ import {
   type Path,
   type ReferenceSchemaType,
 } from '@sanity/types'
+import {Box, TextInput, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps, useCallback, useState} from 'react'
 import {of} from 'rxjs'
 import {FormBuilderContext} from 'sanity/_singletons'
-import {Box, TextInput, VStack} from 'ui5'
 import {describe, expect, test, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

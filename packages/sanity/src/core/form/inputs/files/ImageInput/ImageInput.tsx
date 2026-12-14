@@ -5,10 +5,10 @@ import {
   type ImageAsset,
   type UploadState,
 } from '@sanity/types'
+import {VStack} from '@sanity/ui'
 import get from 'lodash-es/get.js'
 import {Fragment, memo, type ReactNode, useCallback, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
-import {VStack} from 'ui5'
 
 import {useToast} from '../../../../../ui-components/toast/useToast'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

@@ -1,7 +1,7 @@
 import {configure} from '@chromatic-com/vitest'
 import {defineArrayMember, defineField, defineType, type ReferenceValue} from '@sanity/types'
+import {Box, Flex} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Box, Flex} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

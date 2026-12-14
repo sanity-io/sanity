@@ -1,6 +1,6 @@
 import {type DocumentInspectorProps} from 'sanity'
 import {DocumentInspectorHeader} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
-import {Text, Flex, Box} from 'ui5'
+import {Text, Flex, Box} from '@sanity/ui'
 
 export function CustomInspector(props: DocumentInspectorProps) {
   const {onClose} = props

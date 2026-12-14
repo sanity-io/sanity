@@ -13,7 +13,7 @@ import {
   useWorkspace,
 } from 'sanity'
 import {PreviewCardContext} from 'sanity/_singletons'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {DocumentVersionsFlyoutList} from '../../../core/components/documentStatus/DocumentVersionsFlyoutList'
 import {DocumentVersionsStatus} from '../../../core/components/documentStatus/DocumentVersionsStatus'

@@ -1,4 +1,4 @@
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
 import {type AssetAccessPolicy} from '../types'

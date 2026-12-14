@@ -1,7 +1,7 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {DetailBackButton} from '../DetailBackButton'

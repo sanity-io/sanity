@@ -4,8 +4,8 @@ import {
   type AssetSourceComponentProps,
   type ValidationMarker,
 } from '@sanity/types'
+import {Box, Flex, Text} from '@sanity/ui'
 import {type ReactNode, type Ref, useCallback, useMemo, useState} from 'react'
-import {Box, Flex, Text} from 'ui5'
 
 import {encodeJsonParams} from '../../../../router/utils/jsonParamsEncoding'
 import {Button} from '../../../../ui-components/button/Button'

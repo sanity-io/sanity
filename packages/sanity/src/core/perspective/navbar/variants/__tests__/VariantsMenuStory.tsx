@@ -1,7 +1,7 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Flex} from '@sanity/ui'
 import {type ReactNode, useState} from 'react'
 import {of} from 'rxjs'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'

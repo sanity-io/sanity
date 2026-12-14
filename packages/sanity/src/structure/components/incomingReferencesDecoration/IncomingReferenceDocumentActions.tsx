@@ -1,6 +1,6 @@
 import {type Dispatch, type SetStateAction, useCallback, useState} from 'react'
 import {type SanityDocument} from 'sanity'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
 import {GetHookCollectionState} from '../../../core/components/hookCollection/GetHookCollectionState'

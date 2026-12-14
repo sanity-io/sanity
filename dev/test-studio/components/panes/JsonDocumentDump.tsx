@@ -2,7 +2,7 @@ import {type SanityDocument} from '@sanity/types'
 import {type Ref, useCallback, useEffect, useImperativeHandle, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
 import {useClient} from 'sanity'
-import {Spinner, Code, Text, Flex, Box} from 'ui5'
+import {Spinner, Code, Text, Flex, Box} from '@sanity/ui'
 
 export function JsonDocumentDump(props: {
   itemId: string

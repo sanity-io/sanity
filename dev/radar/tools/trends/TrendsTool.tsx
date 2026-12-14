@@ -37,7 +37,7 @@ import {
   Tabs,
   Text,
   VStack,
-} from 'ui5'
+} from '@sanity/ui'
 
 import {ActionMenu} from '../../ui/ActionMenu'
 import {Dialog} from '../../ui/Dialog'

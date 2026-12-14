@@ -1,7 +1,7 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type ObjectSchemaType} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

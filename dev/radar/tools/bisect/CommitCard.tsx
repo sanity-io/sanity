@@ -1,5 +1,5 @@
 import {type CSSProperties, type ReactNode} from 'react'
-import {Box, Text, Flex, VStack, Link} from 'ui5'
+import {Box, Text, Flex, VStack, Link} from '@sanity/ui'
 
 import {surfaceTone} from '../../ui/tones'
 import {commitUrl, prUrl} from '../trends/links'

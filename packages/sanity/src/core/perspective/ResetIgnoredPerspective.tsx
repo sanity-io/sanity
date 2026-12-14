@@ -1,5 +1,5 @@
+import {Text} from '@sanity/ui'
 import {useEffect, useEffectEvent} from 'react'
-import {Text} from 'ui5'
 
 import {useToast} from '../../ui-components/toast/useToast'
 import {useTranslation} from '../i18n/hooks/useTranslation'

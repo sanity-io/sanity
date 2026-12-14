@@ -4,7 +4,7 @@ import {useCallback, useMemo} from 'react'
 import {map, type Observable} from 'rxjs'
 import {type SanityClient, type SchemaType, type SearchStrategy, useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Grid, Box, Flex} from 'ui5'
+import {Text, Grid, Box, Flex} from '@sanity/ui'
 
 import {ReferenceAutocomplete} from '../../../core/form/inputs/ReferenceInput/ReferenceAutocomplete'
 import {useSchema} from '../../../core/hooks/useSchema'

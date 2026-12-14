@@ -8,7 +8,7 @@ import {
   type PortableTextInputProps,
   BlockEditor,
 } from 'sanity'
-import {Text, Box} from 'ui5'
+import {Text, Box} from '@sanity/ui'
 
 function CustomEditor(props: PortableTextInputProps) {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR

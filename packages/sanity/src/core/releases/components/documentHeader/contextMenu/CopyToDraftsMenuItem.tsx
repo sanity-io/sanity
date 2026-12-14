@@ -1,5 +1,5 @@
+import {Text, Box, Flex} from '@sanity/ui'
 import {memo} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {useSchema} from '../../../../hooks/useSchema'

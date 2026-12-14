@@ -1,7 +1,7 @@
 import {createPreviewSecret} from '@sanity/preview-url-secret/create-secret'
 import {useClient} from 'sanity'
 import {IntentLink, RouteScope, StateLink, useRouter, useStateLink} from 'sanity/router'
-import {Box, Code, Text, Flex, VStack} from 'ui5'
+import {Box, Code, Text, Flex, VStack} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 

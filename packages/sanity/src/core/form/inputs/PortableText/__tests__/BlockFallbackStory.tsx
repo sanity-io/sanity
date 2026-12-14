@@ -1,4 +1,4 @@
-import {Box, Text, VStack} from 'ui5'
+import {Box, Text, VStack} from '@sanity/ui'
 
 import {BlockObjectFallback, TextBlockFallback} from '../BlockFallback'
 

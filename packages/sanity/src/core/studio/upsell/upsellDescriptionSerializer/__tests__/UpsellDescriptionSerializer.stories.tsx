@@ -5,8 +5,8 @@ import {
   type PortableTextSpan,
   type PortableTextTextBlock,
 } from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box} from 'ui5'
 
 import {UpsellDescriptionSerializer} from '../UpsellDescriptionSerializer'
 

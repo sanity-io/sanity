@@ -1,5 +1,5 @@
+import {Text} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text} from 'ui5'
 
 import {normalText} from './NormalBlock.css'
 

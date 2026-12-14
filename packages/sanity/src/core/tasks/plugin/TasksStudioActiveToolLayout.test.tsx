@@ -26,7 +26,7 @@ const tool: Tool = {name: 'structure', title: 'Structure', component: () => null
 // the path through the package manifest.
 const ui5Styles = document.createElement('style')
 beforeAll(() => {
-  const ui5Manifest = createRequire(import.meta.url).resolve('ui5/package.json')
+  const ui5Manifest = createRequire(import.meta.url).resolve('@sanity/ui/package.json')
   ui5Styles.textContent = readFileSync(join(dirname(ui5Manifest), 'dist/styles.css'), 'utf8')
   document.head.append(ui5Styles)
 })

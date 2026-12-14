@@ -1,6 +1,6 @@
+import {Box, type BoxProps} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
-import {Box, type BoxProps} from 'ui5'
 
 import {releasesMenuItemIndicator, releasesMenuLabelIndicator} from './ReleasesLayerIndicator.css'
 

@@ -1,7 +1,8 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+// oxlint-disable-next-line no-restricted-imports -- the trigger lays out icon + title + chevron as custom children, which the studio Button wrapper does not support
+import {Button as UIButton, Spinner, Text, Box, Flex, Icon} from '@sanity/ui'
 import {type ComponentProps, type ComponentType, useId} from 'react'
-import {Button as UIButton, Spinner, Text, Box, Flex, Icon} from 'ui5'
 
 import {BoundaryElementProvider} from '../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {Menu} from '../../../../ui-components/menu/Menu'

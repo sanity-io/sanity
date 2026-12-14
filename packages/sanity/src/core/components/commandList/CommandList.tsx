@@ -1,3 +1,4 @@
+import {Box, VStack} from '@sanity/ui'
 import {
   measureElement,
   type ScrollToOptions,
@@ -21,7 +22,6 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Box, VStack} from 'ui5'
 
 import {type FIXME} from '../../FIXME'
 import {

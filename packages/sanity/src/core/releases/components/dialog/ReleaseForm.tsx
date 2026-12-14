@@ -1,6 +1,7 @@
 import {type EditableReleaseDocument, type ReleaseType} from '@sanity/client'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
+import {Text, Flex, VStack, Icon} from '@sanity/ui'
 import {addHours} from 'date-fns/addHours'
 import {startOfHour} from 'date-fns/startOfHour'
 import {
@@ -12,7 +13,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'

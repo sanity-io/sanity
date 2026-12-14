@@ -1,4 +1,4 @@
-import {Box, Flex, Text, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 
 import {CircularProgress} from '../CircularProgress'
 import {LinearProgress} from '../LinearProgress'

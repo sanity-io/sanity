@@ -7,7 +7,7 @@ import {
   UserAvatar,
   usePresenceStore,
 } from 'sanity'
-import {Box, Spinner, Text, Flex, VStack} from 'ui5'
+import {Box, Spinner, Text, Flex, VStack} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 import {Dialog} from '../../ui/Dialog'

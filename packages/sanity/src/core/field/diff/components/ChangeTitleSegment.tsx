@@ -1,4 +1,4 @@
-import {Box, Text} from 'ui5'
+import {Box, Text} from '@sanity/ui'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type Annotation, type FieldChangeNode, type FromToIndex} from '../../types'

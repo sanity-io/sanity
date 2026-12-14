@@ -1,3 +1,4 @@
+import {Flex, type GapProps} from '@sanity/ui'
 import {
   Children,
   cloneElement,
@@ -8,7 +9,6 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Flex, type GapProps} from 'ui5'
 
 import {type MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
 import {CollapseOverflowMenu} from '../collapseMenu/CollapseOverflowMenu'

@@ -1,5 +1,5 @@
+import {Text} from '@sanity/ui'
 import {type MouseEvent, useCallback} from 'react'
-import {Text} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

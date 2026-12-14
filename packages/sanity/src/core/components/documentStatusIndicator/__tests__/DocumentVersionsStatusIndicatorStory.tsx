@@ -1,8 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {type DocumentSystem} from '@sanity/types'
+import {Box, Text, VStack} from '@sanity/ui'
 import {PerspectiveContext} from 'sanity/_singletons'
-import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {toneClassName} from '../../../../ui-components/tones/tones'

@@ -1,7 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import {Text, Box, Flex, Icon, type IconProps} from '@sanity/ui'
 import {type ComponentType, isValidElement, type ReactNode, useMemo} from 'react'
 import {isValidElementType} from 'react-is'
-import {Text, Box, Flex, Icon, type IconProps} from 'ui5'
 
 import {type WorkspaceLoginStatus} from './hooks/useWorkspaceLoginStatus'
 import {media} from './WorkspacePreview.css'

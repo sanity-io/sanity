@@ -1,6 +1,6 @@
 import {type ReactNode} from 'react'
 import {usePaneRouter} from 'sanity/structure'
-import {Box, Button, Code, Flex} from 'ui5'
+import {Box, Button, Code, Flex} from '@sanity/ui'
 
 export function CustomPane(props: any) {
   return (

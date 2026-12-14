@@ -7,9 +7,9 @@ import {
   type SlugSourceFn,
   type SlugValue,
 } from '@sanity/types'
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {type FormEvent, useCallback, useImperativeHandle, useMemo, useRef} from 'react'
-import {Box, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TextInput} from '../../../../ui-components/textInput/TextInput'

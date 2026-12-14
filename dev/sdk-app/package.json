@@ -18,7 +18,6 @@
     "@sanity/sdk-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sanity": "workspace:*",
-    "styled-components": "catalog:"
+    "sanity": "workspace:*"
   }
 }

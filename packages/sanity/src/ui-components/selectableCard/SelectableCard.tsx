@@ -1,6 +1,6 @@
+import {Box, type LayoutProps, PressArea} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentPropsWithRef, type CSSProperties, type ElementType} from 'react'
-import {Box, type LayoutProps, PressArea} from 'ui5'
 
 import {type CardTone, toneClassName} from '../tones/tones'
 import {selectableCard} from './SelectableCard.css'

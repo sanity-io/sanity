@@ -1,6 +1,6 @@
+import {Box} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
-import {Box} from 'ui5'
 
 import {toneClassName} from '../../../../ui-components/tones/tones'
 import {toolbarCard} from './Editor.css'

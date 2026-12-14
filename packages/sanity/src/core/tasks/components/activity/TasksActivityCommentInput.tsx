@@ -1,6 +1,6 @@
 import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {use, useCallback, useMemo, useRef, useState} from 'react'
-import {Box} from 'ui5'
 
 import {toneProps} from '../../../../ui-components/tones/tones'
 import {

@@ -1,8 +1,8 @@
 import {ArrowUpIcon} from '@sanity/icons/ArrowUp'
 import {SearchIcon} from '@sanity/icons/Search'
+import {Box, Flex, Text} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {useMemo} from 'react'
-import {Box, Flex, Text} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
 import {TextInput} from '../../../../../ui-components/textInput/TextInput'

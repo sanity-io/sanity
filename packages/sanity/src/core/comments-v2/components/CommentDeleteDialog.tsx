@@ -1,5 +1,5 @@
+import {Text, VStack} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {TextWithTone} from '../../components/textWithTone/TextWithTone'

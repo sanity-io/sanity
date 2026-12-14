@@ -1,4 +1,4 @@
-import {Box, Flex, Text, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'

@@ -2,7 +2,7 @@ import {DocumentsIcon} from '@sanity/icons/Documents'
 import {useCallback, useMemo, useState} from 'react'
 import {type SystemVariant, useListFormat, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, Text} from 'ui5'
+import {Flex, Text} from '@sanity/ui'
 
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'

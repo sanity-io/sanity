@@ -1,6 +1,6 @@
+import {Avatar, Text} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, type ElementType, useEffect, useState} from 'react'
-import {Avatar, Text} from 'ui5'
 
 import {arrow, image, initials as initialsClass, ring, root} from './StudioAvatar.css'
 

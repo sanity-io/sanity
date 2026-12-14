@@ -1,5 +1,5 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Checkbox, Icon} from 'ui5'
+import {Checkbox, Icon} from '@sanity/ui'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 

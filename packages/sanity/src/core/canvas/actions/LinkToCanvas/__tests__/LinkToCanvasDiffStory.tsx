@@ -1,5 +1,5 @@
 import {type SanityDocument} from '@sanity/types'
-import {Box, Text, VStack} from 'ui5'
+import {Box, Text, VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {LinkToCanvasDiff} from '../LinkToCanvasDiff'

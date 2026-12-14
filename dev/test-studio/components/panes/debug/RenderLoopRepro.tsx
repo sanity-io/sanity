@@ -3,7 +3,7 @@ import {useObservable} from 'react-rx'
 import {combineLatest} from 'rxjs'
 import {useDocumentPreviewStore} from 'sanity'
 import {useDocumentValues} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Badge, Box, Flex, Text, VStack} from 'ui5'
+import {Badge, Box, Flex, Text, VStack} from '@sanity/ui'
 
 /**
  * Reproduces a document-pane stall caused by list previews creating a new

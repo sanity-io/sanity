@@ -3,7 +3,7 @@ import {type ComponentProps, useCallback} from 'react'
 import {type PublishDocumentVersionEvent, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {IntentLink} from 'sanity/router'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {ContextMenuButton} from '../../../../../core/components/contextMenuButton/ContextMenuButton'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'

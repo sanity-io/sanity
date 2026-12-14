@@ -1,4 +1,4 @@
-import {Box, Text, VStack} from 'ui5'
+import {Box, Text, VStack} from '@sanity/ui'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'

@@ -3,7 +3,7 @@ import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type DocumentPreviewStore} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'

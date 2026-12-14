@@ -1,5 +1,5 @@
+import {Grid} from '@sanity/ui'
 import {type ReactNode, type Ref, useCallback, useState} from 'react'
-import {Grid} from 'ui5'
 
 import {useElementSize} from '../../../../ui-components/hooks/useElementSize'
 import {root} from './AutocompleteContainer.css'

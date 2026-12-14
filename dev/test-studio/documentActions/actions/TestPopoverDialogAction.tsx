@@ -1,7 +1,7 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {useState} from 'react'
 import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
-import {Text, Flex} from 'ui5'
+import {Text, Flex} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 import {useToast} from '../../ui/useToast'

@@ -1,10 +1,10 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {CloseIcon} from '@sanity/icons/Close'
+import {Text, Box, Flex} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {AnimatePresence, motion} from 'motion/react'
 import {type ComponentProps, useEffect} from 'react'
 import TrapFocus from 'react-focus-lock'
-import {Text, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Layer} from '../../../../ui-components/layer/Layer'

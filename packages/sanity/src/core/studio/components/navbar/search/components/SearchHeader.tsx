@@ -2,6 +2,7 @@ import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {ControlsIcon} from '@sanity/icons/Controls'
 import {SearchIcon} from '@sanity/icons/Search'
 import {SpinnerIcon} from '@sanity/icons/Spinner'
+import {Flex, Box} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   type ChangeEvent,
@@ -11,7 +12,6 @@ import {
   useRef,
   type RefAttributes,
 } from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
 import {StatusButton} from '../../../../../components/StatusButton'

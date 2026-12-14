@@ -6,6 +6,7 @@ import {
   type PortableTextBlock,
   type UploadState,
 } from '@sanity/types'
+import {Flex, Box, type PaddingProps} from '@sanity/ui'
 import {isEqual} from '@sanity/util/paths'
 import {clsx} from 'clsx'
 import {
@@ -17,7 +18,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Flex, Box, type PaddingProps} from 'ui5'
 
 import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'

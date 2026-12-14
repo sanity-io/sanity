@@ -1,5 +1,5 @@
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../i18n/components/LocaleProvider'

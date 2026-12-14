@@ -1,4 +1,4 @@
-import {Container, Box} from 'ui5'
+import {Container, Box} from '@sanity/ui'
 
 import {UpsellPanel} from '../../../studio/upsell/UpsellPanel'
 import {useTasksUpsell} from '../../context/upsell/useTasksUpsell'

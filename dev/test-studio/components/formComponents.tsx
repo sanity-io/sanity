@@ -7,7 +7,7 @@ import {
   type ItemProps,
   type PreviewProps,
 } from 'sanity'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {toneProps} from '../ui/tones'
 

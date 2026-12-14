@@ -1,6 +1,6 @@
+import {Flex} from '@sanity/ui'
 import {Suspense} from 'react'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {toneProps} from '../../../../../ui-components/tones/tones'

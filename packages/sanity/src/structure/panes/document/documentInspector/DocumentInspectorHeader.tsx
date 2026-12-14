@@ -2,7 +2,7 @@ import {CloseIcon} from '@sanity/icons/Close'
 import {clsx} from 'clsx'
 import {type ComponentProps, type ElementType, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
+import {Text, Flex, Box, Icon, type IconProps} from '@sanity/ui'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../../i18n'

@@ -1,5 +1,5 @@
+import {Flex, type FlexProps, Grid, type GridProps} from '@sanity/ui'
 import {type HTMLProps, type ReactNode, type RefAttributes} from 'react'
-import {Flex, type FlexProps, Grid, type GridProps} from 'ui5'
 
 import {FromToArrow} from './FromToArrow'
 

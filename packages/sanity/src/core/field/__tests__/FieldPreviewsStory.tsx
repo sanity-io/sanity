@@ -1,4 +1,4 @@
-import {Box, Text, VStack} from 'ui5'
+import {Box, Text, VStack} from '@sanity/ui'
 
 import {NumberPreview} from '../types/number/preview/NumberPreview'
 import {SlugPreview} from '../types/slug/preview/SlugPreview'

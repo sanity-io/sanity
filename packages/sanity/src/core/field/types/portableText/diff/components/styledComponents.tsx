@@ -1,6 +1,6 @@
+import {Box, Flex} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
-import {Box, Flex} from 'ui5'
 
 import {inlineBox, inlineFlexBox, popoverContainer, previewContainer} from './styledComponents.css'
 

@@ -2,7 +2,7 @@ import {preloadFeatures} from 'motion/react'
 import {Fragment, type ReactNode, Suspense, use} from 'react'
 import {type ObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {DelayedSpinner} from '../components/DelayedSpinner'
 import {useDatasets} from '../hooks/useDatasets'

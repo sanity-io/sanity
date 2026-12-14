@@ -10,7 +10,7 @@ import {
   type PreviewProps,
   ArrayOfPrimitivesFunctions,
 } from 'sanity'
-import {Heading, Text, Box, Flex, Grid, HStack, VStack} from 'ui5'
+import {Heading, Text, Box, Flex, Grid, HStack, VStack} from '@sanity/ui'
 
 import {Button} from '../../../../ui/Button'
 

@@ -20,7 +20,7 @@ import {
   useState,
 } from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {IconButton, type Placement, Spinner, Text, TextInput} from 'ui5'
+import {IconButton, type Placement, Spinner, Text, TextInput} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {cx} from '../util/cx'

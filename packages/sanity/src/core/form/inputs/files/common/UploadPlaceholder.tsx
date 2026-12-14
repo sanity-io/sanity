@@ -1,8 +1,8 @@
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type AssetSource, type SchemaType} from '@sanity/types'
+import {Flex} from '@sanity/ui'
 import get from 'lodash-es/get.js'
 import {memo, type ReactNode, useCallback, useMemo, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useElementSize} from '../../../../../ui-components/hooks/useElementSize'

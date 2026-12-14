@@ -8,9 +8,9 @@ import {
   type ObjectSchemaType,
   type UploadState,
 } from '@sanity/types'
+import {Box, Text, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type CSSProperties, useRef} from 'react'
-import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../../ui-components/button/Button'

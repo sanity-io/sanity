@@ -1,6 +1,6 @@
 import {type EditableReleaseDocument, type ReleaseDocument} from '@sanity/client'
+import {Box, Text, Flex, VStack} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useId, useRef, useState} from 'react'
-import {Box, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'

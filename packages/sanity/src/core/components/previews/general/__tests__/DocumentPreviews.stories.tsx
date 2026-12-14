@@ -1,7 +1,7 @@
 import {BookIcon} from '@sanity/icons/Book'
+import {Box, Flex, Grid, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
-import {Box, Flex, Grid, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {BlockImagePreview} from '../../portableText/BlockImagePreview'

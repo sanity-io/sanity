@@ -1,5 +1,5 @@
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Hotkeys, VStack} from 'ui5'
+import {Text, Box, Flex, Hotkeys, VStack} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {useVisionActor} from '../../store/VisionActorContext'

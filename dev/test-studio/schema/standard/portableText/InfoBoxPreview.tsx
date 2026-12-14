@@ -1,5 +1,5 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Text, Flex, Box, Icon} from 'ui5'
+import {Text, Flex, Box, Icon} from '@sanity/ui'
 
 interface InfoBoxPreviewProps {
   value?: {_type: 'infobox'; body: unknown[]; title: string}

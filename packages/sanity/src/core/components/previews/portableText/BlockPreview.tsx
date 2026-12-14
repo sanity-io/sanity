@@ -1,4 +1,4 @@
-import {Text, Flex, Box, VStack} from 'ui5'
+import {Text, Flex, Box, VStack} from '@sanity/ui'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {rem} from '../../../../ui-components/hooks/units'

@@ -1,4 +1,4 @@
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {toneClassName} from '../../../ui-components/tones/tones'
 import {bar} from './LinearProgress.css'

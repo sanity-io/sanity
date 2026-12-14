@@ -1,5 +1,5 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Icon} from 'ui5'
+import {Icon} from '@sanity/ui'
 
 import {type ChangeTitlePath, type FieldChangeNode} from '../../types'
 import {Breadcrumbs} from './Breadcrumbs'

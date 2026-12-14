@@ -1,5 +1,5 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Flex, Icon, VStack} from 'ui5'
+import {Flex, Icon, VStack} from '@sanity/ui'
 
 import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'

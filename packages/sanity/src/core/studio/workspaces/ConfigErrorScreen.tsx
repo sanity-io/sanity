@@ -1,8 +1,8 @@
 /* eslint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {LaunchIcon} from '@sanity/icons/Launch'
+import {Heading, Text, Container, Flex, VStack, Box} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
-import {Heading, Text, Container, Flex, VStack, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {toneProps} from '../../../ui-components/tones/tones'

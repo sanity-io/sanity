@@ -1,4 +1,5 @@
 import {CalendarIcon} from '@sanity/icons/Calendar'
+import {Box, Flex, Text} from '@sanity/ui'
 import {isPast} from 'date-fns/isPast'
 import {
   type FocusEvent,
@@ -13,7 +14,6 @@ import {
   type RefAttributes,
 } from 'react'
 import FocusLock from 'react-focus-lock'
-import {Box, Flex, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'

@@ -1,5 +1,6 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
+import {Flex, Text, VStack} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   type ComponentPropsWithoutRef,
@@ -7,7 +8,6 @@ import {
   type RefAttributes,
   useCallback,
 } from 'react'
-import {Flex, Text, VStack} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../ui-components/button/Button'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'

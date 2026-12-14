@@ -1,5 +1,5 @@
+import {AvatarStack, Box} from '@sanity/ui'
 import {useMemo} from 'react'
-import {AvatarStack, Box} from 'ui5'
 
 import {Tooltip, type TooltipProps} from '../../ui-components/tooltip/Tooltip'
 import {UserAvatar} from '../components/userAvatar/UserAvatar'

@@ -1,5 +1,5 @@
 import {type LayoutProps} from 'sanity'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 export function StudioLayout(props: LayoutProps & {testId: string}) {
   const {testId} = props

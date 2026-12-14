@@ -1,7 +1,7 @@
 import {type Asset as AssetType, type SanityDocument} from '@sanity/types'
+import {Box, Flex, Text} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Box, Flex, Text} from 'ui5'
 
 import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 import {useSchema} from '../../../../hooks/useSchema'

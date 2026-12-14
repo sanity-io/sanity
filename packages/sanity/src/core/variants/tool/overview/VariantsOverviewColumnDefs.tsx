@@ -1,6 +1,6 @@
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Text, Flex, Box, VStack} from '@sanity/ui'
 import {StateLink} from 'sanity/router'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
 import {PreviewCard} from '../../../components/previewCard/PreviewCard'

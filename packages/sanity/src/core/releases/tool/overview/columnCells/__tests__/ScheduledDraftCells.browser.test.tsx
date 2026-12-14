@@ -1,6 +1,6 @@
 import {configure} from '@chromatic-com/vitest'
+import {Box} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Box} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

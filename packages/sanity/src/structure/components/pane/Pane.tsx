@@ -11,7 +11,7 @@ import {
   type RefAttributes,
 } from 'react'
 import {PaneContext} from 'sanity/_singletons'
-import {Box, Code, Flex, type LayoutProps} from 'ui5'
+import {Box, Code, Flex, type LayoutProps} from '@sanity/ui'
 
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
 import {IsLastPaneProvider} from '../../../core/tasks/context/isLastPane/IsLastPaneProvider'

@@ -20,7 +20,7 @@ import {
   VARIANTS_STUDIO_CLIENT_OPTIONS,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {getTargetDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Code, Text, Box, Grid, HStack, VStack, Icon, Link} from 'ui5'
+import {Code, Text, Box, Grid, HStack, VStack, Icon, Link} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 import {Dialog} from '../../ui/Dialog'

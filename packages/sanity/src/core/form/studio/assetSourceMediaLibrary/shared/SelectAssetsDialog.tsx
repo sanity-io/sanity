@@ -10,9 +10,9 @@ import {
   type SanityDocument,
   type ValidationMarker,
 } from '@sanity/types'
+import {Flex, Box} from '@sanity/ui'
 import {validateItem} from '@sanity/validation/_internal'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useToast} from '../../../../../ui-components/toast/useToast'

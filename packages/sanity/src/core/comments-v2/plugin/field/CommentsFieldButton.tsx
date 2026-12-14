@@ -1,8 +1,8 @@
 import {AddCommentIcon} from '@sanity/icons/AddComment'
 import {CommentIcon} from '@sanity/icons/Comment'
 import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
+import {Text, Flex, Icon} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'

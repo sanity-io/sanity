@@ -4,7 +4,7 @@ import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {UsersIcon} from '@sanity/icons/Users'
 import {useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Button, Flex, IconButton, Text} from 'ui5'
+import {Box, Button, Flex, IconButton, Text} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

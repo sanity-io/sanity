@@ -1,5 +1,5 @@
+import {Spinner, Text} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {Spinner, Text} from 'ui5'
 
 import {Layer} from '../../../ui-components/layer/Layer'
 import {useTranslation} from '../../i18n/hooks/useTranslation'

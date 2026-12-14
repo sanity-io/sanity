@@ -1,6 +1,6 @@
+import {Box, Flex, type FlexProps} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ReactNode} from 'react'
-import {Box, Flex, type FlexProps} from 'ui5'
 
 import {type CardTone, toneProps} from '../../../../../ui-components/tones/tones'
 import {DragHandle} from '../common/DragHandle'

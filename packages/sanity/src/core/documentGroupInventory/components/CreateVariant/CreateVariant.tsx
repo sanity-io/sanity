@@ -1,9 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
+import {Box, Text} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {clsx} from 'clsx'
 import {type ComponentType, type ReactNode, useCallback, useEffect, useId, useRef} from 'react'
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
-import {Box, Text} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../../ui-components/button/Button'

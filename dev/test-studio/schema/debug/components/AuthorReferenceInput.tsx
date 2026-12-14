@@ -11,7 +11,7 @@ import {
 } from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {type ObjectInputProps, set, setIfMissing, unset, useClient} from 'sanity'
-import {Spinner} from 'ui5'
+import {Spinner} from '@sanity/ui'
 
 import {Button} from '../../../ui/Button'
 import * as styles from './AuthorReferenceInput.module.css'

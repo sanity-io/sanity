@@ -1,6 +1,6 @@
 import {ToggleArrowRightIcon} from '@sanity/icons/ToggleArrowRight'
+import {Text, Box, Icon} from '@sanity/ui'
 import {memo, type ReactNode} from 'react'
-import {Text, Box, Icon} from 'ui5'
 
 import {legend, toggleButton, toggleIconBox} from './FormFieldSetLegend.css'
 

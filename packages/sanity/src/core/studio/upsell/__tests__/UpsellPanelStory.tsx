@@ -1,7 +1,7 @@
 import {type PortableTextBlock} from '@sanity/types'
+import {Box, Text, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps} from 'react'
-import {Box, Text, VStack} from 'ui5'
 
 import {type UpsellData, type UpsellDataResult} from '../types'
 import {UpsellPanel} from '../UpsellPanel'

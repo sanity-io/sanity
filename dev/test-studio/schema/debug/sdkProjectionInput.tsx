@@ -7,7 +7,7 @@ import {
   type ArrayOfObjectsInputProps,
   useFormValue,
 } from 'sanity'
-import {Text, Box} from 'ui5'
+import {Text, Box} from '@sanity/ui'
 
 type ProjectionData = {
   models: {name?: string}[] | null

@@ -1,6 +1,6 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
+import {Text, Box, Flex, Icon} from '@sanity/ui'
 import {Fragment, useMemo} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 

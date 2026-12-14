@@ -1,6 +1,6 @@
 import {lazy, Suspense, type SyntheticEvent, useCallback, useId, useRef, useState} from 'react'
 import {type StudioDiagnostics} from 'sanity'
-import {Box, Button, Flex, Heading, Text, TextArea, VStack} from 'ui5'
+import {Box, Button, Flex, Heading, Text, TextArea, VStack} from '@sanity/ui'
 
 // Loaded on demand so the initial paste screen doesn't carry the sanity
 // package; the report and the parser share the same lazy chunk. Module-scope

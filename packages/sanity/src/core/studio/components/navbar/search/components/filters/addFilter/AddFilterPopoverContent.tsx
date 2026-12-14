@@ -1,5 +1,5 @@
+import {Text, Flex, Box} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useMemo, useState} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../../../../../components/commandList/CommandList'
 import {

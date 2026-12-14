@@ -1,8 +1,8 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {DocumentIcon} from '@sanity/icons/Document'
+import {Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {LayerProvider} from '../../../../../ui-components/layer/LayerProvider'

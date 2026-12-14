@@ -1,7 +1,7 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {type ArraySchemaType, isReferenceSchemaType} from '@sanity/types'
+import {Grid} from '@sanity/ui'
 import {useCallback, useId, useMemo} from 'react'
-import {Grid} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'

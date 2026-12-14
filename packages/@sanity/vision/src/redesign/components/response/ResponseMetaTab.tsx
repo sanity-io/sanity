@@ -3,7 +3,7 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {type CSSProperties, type ReactNode, useMemo} from 'react'
 import {useNumberFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Grid, IconButton, Badge, VStack, TextInput} from 'ui5'
+import {Text, Box, Flex, Grid, IconButton, Badge, VStack, TextInput} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {badgeToneProps} from '../../../components/tones'

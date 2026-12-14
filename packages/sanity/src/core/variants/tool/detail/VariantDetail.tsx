@@ -1,7 +1,7 @@
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Text, Container, Flex, Box, VStack} from '@sanity/ui'
 import {useCallback, useEffect, useMemo} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Container, Flex, Box, VStack} from 'ui5'
 
 import {toneClassName} from '../../../../ui-components/tones/tones'
 import {DetailBackButton, DetailIdentity} from '../../../components/detailLayout'

@@ -1,5 +1,5 @@
 /* oxlint-disable i18next/no-literal-string */
-import {Box, Code, Container, Flex, Heading, Text, VStack} from 'ui5'
+import {Box, Code, Container, Flex, Heading, Text, VStack} from '@sanity/ui'
 
 import {toneProps} from '../../../ui-components/tones/tones'
 import {ErrorActions} from '../../components/errorActions/ErrorActions'

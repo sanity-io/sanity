@@ -1,6 +1,6 @@
+import {Text, Grid, Box} from '@sanity/ui'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
-import {Text, Grid, Box} from 'ui5'
 
 import {useCurrentLocale} from '../../../../i18n/hooks/useLocale'
 import {CalendarDay} from './CalendarDay'

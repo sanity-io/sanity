@@ -2,7 +2,7 @@ import {AddDocumentIcon} from '@sanity/icons/AddDocument'
 import {useActiveWorkspace} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {usePresentationNavigate, usePresentationParams} from 'sanity/presentation'
 import {useIntentLink} from 'sanity/router'
-import {Box, Flex, Text, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 import {SelectableRow} from '../../ui/SelectableRow'

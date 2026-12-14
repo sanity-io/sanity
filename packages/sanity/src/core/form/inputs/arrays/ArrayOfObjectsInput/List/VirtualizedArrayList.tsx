@@ -1,4 +1,5 @@
 import {type DragStartEvent} from '@dnd-kit/core'
+import {Box, type Radius, type Space} from '@sanity/ui'
 import {
   defaultRangeExtractor,
   elementScroll,
@@ -7,7 +8,6 @@ import {
   type VirtualizerOptions,
 } from '@tanstack/react-virtual'
 import {useCallback, useLayoutEffect, useRef, useState} from 'react'
-import {Box, type Radius, type Space} from 'ui5'
 
 import {type CardTone, toneProps} from '../../../../../../ui-components/tones/tones'
 import {ArrayOfObjectsItem} from '../../../../members/array/items/ArrayOfObjectsItem'

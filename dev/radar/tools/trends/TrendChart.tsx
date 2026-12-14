@@ -3,7 +3,7 @@ import {Group} from '@visx/group'
 import {scaleLinear, scaleTime} from '@visx/scale'
 import {Area, LinePath} from '@visx/shape'
 import {useRef, useState} from 'react'
-import {Box, Text, Flex, VStack} from 'ui5'
+import {Box, Text, Flex, VStack} from '@sanity/ui'
 
 import {
   CALIBRATION_EXPLAINER,

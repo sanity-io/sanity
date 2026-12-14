@@ -2,9 +2,9 @@ import {getImageDimensions, isDefaultCrop, isDefaultHotspot} from '@sanity/asset
 import {hues} from '@sanity/color'
 import {ImageIcon} from '@sanity/icons/Image'
 import {createImageUrlBuilder} from '@sanity/image-url'
+import {Box, Flex, Text} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type CSSProperties, type SyntheticEvent, useMemo, useState} from 'react'
-import {Box, Flex, Text} from 'ui5'
 
 import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {useClient} from '../../../../hooks/useClient'

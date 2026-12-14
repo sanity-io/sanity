@@ -1,8 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
+import {Spinner} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Spinner} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'

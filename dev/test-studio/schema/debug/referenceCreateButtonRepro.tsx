@@ -19,7 +19,7 @@ import {
   setIfMissing,
 } from 'sanity'
 import {usePaneRouter} from 'sanity/structure'
-import {Flex, Box} from 'ui5'
+import {Flex, Box} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 

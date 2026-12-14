@@ -1,5 +1,5 @@
+import {Text, Flex, Box, Icon} from '@sanity/ui'
 import {memo} from 'react'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {getChangeDetails, NoWrap, UserName, useUpdatedTimeAgo} from './helpers'

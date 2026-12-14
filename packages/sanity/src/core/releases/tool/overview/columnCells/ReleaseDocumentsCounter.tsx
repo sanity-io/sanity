@@ -1,4 +1,4 @@
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 type Props = {
   documentCount: number | undefined

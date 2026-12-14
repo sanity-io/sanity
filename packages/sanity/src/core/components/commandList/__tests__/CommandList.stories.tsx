@@ -1,10 +1,10 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {SearchIcon} from '@sanity/icons/Search'
+import {Badge, Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode, useMemo, useState} from 'react'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Badge, Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {SelectableCard} from '../../../../ui-components/selectableCard/SelectableCard'
 import {TextInput} from '../../../../ui-components/textInput/TextInput'

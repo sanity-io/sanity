@@ -1,7 +1,7 @@
 import {useCallback} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'

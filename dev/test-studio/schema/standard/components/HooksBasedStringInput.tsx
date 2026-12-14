@@ -1,6 +1,6 @@
 import {useState, type RefAttributes} from 'react'
 import {set, type StringInputProps} from 'sanity'
-import {HStack, Text} from 'ui5'
+import {HStack, Text} from '@sanity/ui'
 
 export function HooksBasedStringInput(props: StringInputProps & RefAttributes<any>) {
   const {ref, value, schemaType, onChange} = props

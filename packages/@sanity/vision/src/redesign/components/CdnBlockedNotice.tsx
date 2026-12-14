@@ -1,6 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Button, Flex, Icon, Text} from 'ui5'
+import {Box, Button, Flex, Icon, Text} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../i18n'
 

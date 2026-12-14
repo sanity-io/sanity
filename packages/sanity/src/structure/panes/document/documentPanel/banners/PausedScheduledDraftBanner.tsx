@@ -1,6 +1,6 @@
 import {PauseIcon} from '@sanity/icons/Pause'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {structureLocaleNamespace} from '../../../../i18n'
 import {Banner} from './Banner'

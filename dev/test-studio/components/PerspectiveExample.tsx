@@ -1,6 +1,6 @@
 import {useObservable} from 'react-rx'
 import {type Observable} from 'rxjs'
-import {Text, Box, Container, Flex} from 'ui5'
+import {Text, Box, Container, Flex} from '@sanity/ui'
 
 interface Document {
   string?: string

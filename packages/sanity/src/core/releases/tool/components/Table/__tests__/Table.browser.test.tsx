@@ -1,5 +1,5 @@
+import {Text, Flex} from '@sanity/ui'
 import {useState} from 'react'
-import {Text, Flex} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 

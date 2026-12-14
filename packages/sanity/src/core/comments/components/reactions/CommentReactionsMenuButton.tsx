@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {cloneElement, useCallback, useMemo, useRef, useState} from 'react'
-import {Box} from 'ui5'
 
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover, type PopoverProps} from '../../../../ui-components/popover/Popover'

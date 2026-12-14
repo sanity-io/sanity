@@ -1,7 +1,7 @@
 import {useCallback, useMemo} from 'react'
 import {useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex, type TextProps} from 'ui5'
+import {Text, Flex, type TextProps} from '@sanity/ui'
 
 import {useSetPerspective} from '../../../../../core/perspective/useSetPerspective'
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'

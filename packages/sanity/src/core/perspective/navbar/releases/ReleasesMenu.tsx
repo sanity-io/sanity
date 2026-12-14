@@ -1,8 +1,8 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
+import {Box, Flex} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
-import {Box, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'

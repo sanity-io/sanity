@@ -1,8 +1,8 @@
 import {type Path} from '@sanity/types'
+import {Text} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {type ReactNode, type SyntheticEvent, useCallback, use, useMemo, useState} from 'react'
 import {ReviewChangesContext} from 'sanity/_singletons'
-import {Text} from 'ui5'
 
 import {useZIndex} from '../components/zOffsets/useZIndex'
 import {pathToString} from '../field/paths/helpers'

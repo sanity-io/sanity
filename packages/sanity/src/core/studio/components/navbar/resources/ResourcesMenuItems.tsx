@@ -2,10 +2,10 @@
 // 'ui-components/menuItem/MenuItem.tsx' since we want both a subtitle and a version badge.
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {Badge, Box, Flex, Icon, Menu as UIMenu} from '@sanity/ui'
 import {Fragment, Suspense, use, useCallback} from 'react'
 import {type ObservablePromise} from 'react-rx'
 import {type SemVer} from 'semver'
-import {Badge, Box, Flex, Icon, Menu as UIMenu} from 'ui5'
 
 import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'

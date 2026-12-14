@@ -1,8 +1,8 @@
 import {BulbOutlineIcon} from '@sanity/icons/BulbOutline'
 import {UnknownIcon} from '@sanity/icons/Unknown'
+import {Code, Text, Box, Flex, VStack, type TextProps, Icon} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
 import {type FocusEvent, useCallback, useRef, useState} from 'react'
-import {Code, Text, Box, Flex, VStack, type TextProps, Icon} from 'ui5'
 
 import {useClickOutsideEvent} from '../../../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../../../ui-components/popover/Popover'

@@ -1,7 +1,7 @@
 /* oxlint-disable i18next/no-literal-string */
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {Box, Text, VStack} from '@sanity/ui'
 import {useCallback, useId, useState} from 'react'
-import {Box, Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {StatusButton} from '../../../../components/StatusButton'

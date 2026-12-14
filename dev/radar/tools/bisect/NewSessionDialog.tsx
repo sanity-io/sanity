@@ -12,7 +12,7 @@ import {
   TextArea,
   TextInput,
   VStack,
-} from 'ui5'
+} from '@sanity/ui'
 
 import {Dialog} from '../../ui/Dialog'
 import {badgeTone, surfaceTone} from '../../ui/tones'

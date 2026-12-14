@@ -1,5 +1,5 @@
+import {Box, type BoxProps} from '@sanity/ui'
 import {type ComponentProps} from 'react'
-import {Box, type BoxProps} from 'ui5'
 
 /** @internal */
 export type TabPanelProps = Omit<ComponentProps<'div'>, 'role'> &

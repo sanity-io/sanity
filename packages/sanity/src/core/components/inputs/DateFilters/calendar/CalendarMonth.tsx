@@ -1,6 +1,6 @@
+import {Grid, Box, Eyebrow} from '@sanity/ui'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
-import {Grid, Box, Eyebrow} from 'ui5'
 
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {useCurrentLocale} from '../../../../i18n/hooks/useLocale'

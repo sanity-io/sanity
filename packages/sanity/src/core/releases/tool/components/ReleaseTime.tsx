@@ -1,5 +1,5 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Text, Box, Flex, Icon} from 'ui5'
+import {Text, Box, Flex, Icon} from '@sanity/ui'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useReleaseTime} from '../../hooks/useReleaseTime'

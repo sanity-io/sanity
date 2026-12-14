@@ -135,7 +135,7 @@ export default defineConfig({
   ],
   resolve: {
     conditions: ['monorepo', ...defaultClientConditions],
-    dedupe: ['react', 'react-dom', 'sanity', 'styled-components'],
+    dedupe: ['react', 'react-dom', 'sanity'],
   },
   test: {
     name: 'sanity-browser',

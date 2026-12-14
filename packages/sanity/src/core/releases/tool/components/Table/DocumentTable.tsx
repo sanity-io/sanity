@@ -1,4 +1,5 @@
 import {SearchIcon} from '@sanity/icons/Search'
+import {Badge, Box, Checkbox, Container, Flex} from '@sanity/ui'
 import {
   type CSSProperties,
   type MouseEvent,
@@ -9,7 +10,6 @@ import {
   useState,
 } from 'react'
 import {DocumentTableSelectionContext} from 'sanity/_singletons'
-import {Badge, Box, Checkbox, Container, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useMediaIndex} from '../../../../../ui-components/hooks/useMediaQuery'

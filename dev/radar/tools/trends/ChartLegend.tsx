@@ -1,4 +1,4 @@
-import {Text, Flex} from 'ui5'
+import {Text, Flex} from '@sanity/ui'
 
 import {CALIBRATION_EXPLAINER, formatValue, lineName, type TrendSeries, type TrendTag} from './data'
 import {baselineDetail, baselineLabel, type DriftResult} from './drift'

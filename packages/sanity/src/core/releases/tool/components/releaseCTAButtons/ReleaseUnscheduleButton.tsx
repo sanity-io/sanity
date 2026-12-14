@@ -1,8 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {CloseCircleIcon} from '@sanity/icons/CloseCircle'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Text} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
-import {Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'

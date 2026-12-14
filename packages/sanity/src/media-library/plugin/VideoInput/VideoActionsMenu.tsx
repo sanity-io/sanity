@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {lazy, type ReactNode, type RefObject, Suspense} from 'react'
-import {Box} from 'ui5'
 
 import {MenuActionsWrapper} from '../../../core/form/inputs/files/common/MenuActionsWrapper'
 import {OptionsMenuPopover} from '../../../core/form/inputs/files/common/OptionsMenuPopover'

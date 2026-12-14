@@ -1,7 +1,7 @@
 import {at, set} from '@sanity/mutate'
 import {applyPatches} from '@sanity/mutate/_unstable_apply'
+import {Flex, Box} from '@sanity/ui'
 import {type FormEvent, useCallback, useMemo, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'

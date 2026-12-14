@@ -1,5 +1,6 @@
 /* oxlint-disable @sanity/i18n/no-attribute-template-literals */
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Box, Flex} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {
   Activity,
@@ -16,7 +17,6 @@ import {
 } from 'react'
 import {MountedToolsContext, NavbarContext, RouterContext} from 'sanity/_singletons'
 import {RouteScope, useRouterState} from 'sanity/router'
-import {Box, Flex} from 'ui5'
 
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {isDefaultRouteTool} from '../config/isDefaultRouteTool'

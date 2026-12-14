@@ -1,6 +1,6 @@
 import {type ImageAsset, type ReferenceValue} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {Box} from 'ui5'
 
 import {LoadingBlock} from '../../../../../../../../../../components/loadingBlock/LoadingBlock'
 import {observeImageAsset} from '../../../../../../../../../../form/studio/inputs/client-adapters/assets'

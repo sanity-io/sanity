@@ -1,7 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {useEffect, useState} from 'react'
-import {Button, IconButton} from 'ui5'
+import {Button, IconButton} from '@sanity/ui'
 
 import {VisionTooltip} from '../VisionTooltip'
 

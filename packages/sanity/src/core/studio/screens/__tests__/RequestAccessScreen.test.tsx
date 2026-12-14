@@ -4,7 +4,6 @@ import {userEvent} from '@testing-library/user-event'
 import {Subject} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {V4ThemeBridge} from '../../transitional/V4ThemeBridge'
 import {RequestAccessScreen} from '../RequestAccessScreen'
 
 vi.mock('../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
@@ -43,9 +42,9 @@ async function renderScreen() {
   await act(async () => {
     // `RequestAccessForm` from `@sanity/access-ui` still renders `@sanity/ui` 4 components
     render(
-      <V4ThemeBridge scheme="light">
+      <>
         <RequestAccessScreen />
-      </V4ThemeBridge>,
+      </>,
     )
   })
 }

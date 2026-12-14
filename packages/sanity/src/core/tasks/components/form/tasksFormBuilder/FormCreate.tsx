@@ -1,7 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Box, Flex, Switch, Text} from '@sanity/ui'
 import {useCallback, useEffect, useId, useState, useEffectEvent} from 'react'
-import {Box, Flex, Switch, Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useToast} from '../../../../../ui-components/toast/useToast'

@@ -1,5 +1,5 @@
 import {type RenderCustomMarkers} from 'sanity'
-import {Text, VStack, Box} from 'ui5'
+import {Text, VStack, Box} from '@sanity/ui'
 
 import {toneProps} from '../../../../ui/tones'
 

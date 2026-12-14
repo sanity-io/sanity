@@ -1,3 +1,13 @@
+/* oxlint-disable no-restricted-imports */
+
+import {
+  Button as UIButton,
+  type ButtonProps as UIButtonProps,
+  IconButton as UIIconButton,
+  type IconButtonProps as UIIconButtonProps,
+  type Responsive,
+  type Space,
+} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   type CSSProperties,
@@ -6,14 +16,6 @@ import {
   type ReactNode,
   type RefAttributes,
 } from 'react'
-import {
-  Button as UIButton,
-  type ButtonProps as UIButtonProps,
-  IconButton as UIIconButton,
-  type IconButtonProps as UIIconButtonProps,
-  type Responsive,
-  type Space,
-} from 'ui5'
 
 import {type ButtonTone} from '../tones/tones'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'

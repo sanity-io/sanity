@@ -2,7 +2,7 @@ import {JsonInspector} from '@rexxars/react-json-inspector'
 import {type SanityDocument} from '@sanity/types'
 import {useCallback} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Box, Code, Flex} from 'ui5'
+import {Box, Code, Flex} from '@sanity/ui'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {Tab} from '../../../../ui-components/tab/Tab'

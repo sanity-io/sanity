@@ -5,7 +5,7 @@ import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, combineLatest, map, type Observable, of} from 'rxjs'
 import {useDocumentStore} from 'sanity'
-import {Badge, Box, Button, Flex, Grid, Link, Spinner, Text, VStack} from 'ui5'
+import {Badge, Box, Button, Flex, Grid, Link, Spinner, Text, VStack} from '@sanity/ui'
 
 import {badgeTone} from '../../ui/tones'
 import {CALIBRATION_EXPLAINER, type TrendTag} from './data'

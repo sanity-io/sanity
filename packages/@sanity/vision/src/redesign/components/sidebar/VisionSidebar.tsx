@@ -8,7 +8,7 @@ import {TransferIcon} from '@sanity/icons/Transfer'
 import {UsersIcon} from '@sanity/icons/Users'
 import {type ComponentType, type MouseEvent, useCallback, useRef, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Button, Flex} from 'ui5'
+import {Box, Button, Flex} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

@@ -1,5 +1,5 @@
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react'
-import {Popover} from 'ui5'
+import {Popover} from '@sanity/ui'
 import {afterEach, describe, expect, it} from 'vitest'
 
 import {VisionTooltip} from './VisionTooltip'

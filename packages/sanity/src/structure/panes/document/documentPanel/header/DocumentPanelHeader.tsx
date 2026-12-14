@@ -17,7 +17,7 @@ import {
 } from 'react'
 import {type DocumentActionDescription, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex, Box} from 'ui5'
+import {Flex, Box} from '@sanity/ui'
 
 import {useZIndex} from '../../../../../core/components/zOffsets/useZIndex'
 import {useFieldActions} from '../../../../../core/form/field/actions/useFieldActions'

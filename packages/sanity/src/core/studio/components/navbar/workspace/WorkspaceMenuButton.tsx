@@ -1,8 +1,8 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 import {type CSSProperties, useCallback, useMemo, useState} from 'react'
 import {useObservablePromise} from 'react-rx'
 import {take} from 'rxjs/operators'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'

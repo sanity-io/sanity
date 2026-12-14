@@ -19,6 +19,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 import {CSS} from '@dnd-kit/utilities'
+import {Grid, Box, type BoxProps} from '@sanity/ui'
 import {
   type ComponentProps,
   type DOMAttributes,
@@ -35,7 +36,6 @@ import {
   type SortableItemHandleContextValue,
   SortableItemIdContext,
 } from 'sanity/_singletons'
-import {Grid, Box, type BoxProps} from 'ui5'
 
 import {restrictToParentElementWithMargins} from './dndkit-modifier/restrictToParentElementWithMargins'
 

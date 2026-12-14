@@ -1,5 +1,5 @@
+import {Flex, Text} from '@sanity/ui'
 import {type ComponentType} from 'react'
-import {Flex, Text} from 'ui5'
 
 interface TableEmptyStateProps {
   emptyState: string | ComponentType

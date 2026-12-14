@@ -1,7 +1,7 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {UserIcon} from '@sanity/icons/User'
 import {defineField, defineType} from '@sanity/types'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

@@ -1,6 +1,6 @@
 import {ImageIcon} from '@sanity/icons/Image'
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box, Flex, Text, VStack} from 'ui5'
 
 import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {BlockImagePreview} from '../BlockImagePreview'

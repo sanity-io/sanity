@@ -1,8 +1,8 @@
 import {CloseIcon} from '@sanity/icons/Close'
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 import {AnimatePresence, motion, type Transition, type Variants} from 'motion/react'
 import {type CSSProperties, type KeyboardEvent, memo, useCallback, useMemo} from 'react'
 import TrapFocus, {type ReactFocusLockProps} from 'react-focus-lock'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Layer} from '../../../../../ui-components/layer/Layer'

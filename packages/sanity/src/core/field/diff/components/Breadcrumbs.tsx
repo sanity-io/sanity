@@ -1,3 +1,4 @@
+import {Box, Flex, Text} from '@sanity/ui'
 import {
   Children,
   Fragment,
@@ -8,7 +9,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Box, Flex, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'

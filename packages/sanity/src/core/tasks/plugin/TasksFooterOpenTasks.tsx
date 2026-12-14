@@ -1,8 +1,8 @@
 import {TaskIcon} from '@sanity/icons/Task'
+import {Badge} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {use, useCallback, useMemo} from 'react'
 import {TasksModePromiseContext} from 'sanity/_singletons'
-import {Badge} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {useMediaIndex} from '../../../ui-components/hooks/useMediaQuery'

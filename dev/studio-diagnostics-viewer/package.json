@@ -14,11 +14,10 @@
     "start": "pnpm preview"
   },
   "dependencies": {
+    "@sanity/ui": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sanity": "workspace:*",
-    "styled-components": "catalog:",
-    "ui5": "catalog:"
+    "sanity": "workspace:*"
   },
   "devDependencies": {
     "@repo/pandacss": "workspace:*",

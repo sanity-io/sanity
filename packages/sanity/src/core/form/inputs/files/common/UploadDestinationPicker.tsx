@@ -1,7 +1,7 @@
 import {type AssetSource} from '@sanity/types'
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 import {useCallback} from 'react'
 import {isValidElementType} from 'react-is'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'

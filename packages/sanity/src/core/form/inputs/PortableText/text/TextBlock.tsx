@@ -1,9 +1,9 @@
 import {type EditorSelection, PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
 import {type ObjectSchemaType, type Path, type PortableTextTextBlock} from '@sanity/types'
+import {Text, Flex, Box, type PaddingProps} from '@sanity/ui'
 import {isEqual} from '@sanity/util/paths'
 import {clsx} from 'clsx'
 import {type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useState} from 'react'
-import {Text, Flex, Box, type PaddingProps} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useHoveredChange} from '../../../../changeIndicators/useHoveredChange'

@@ -1,9 +1,9 @@
-import 'ui5/styles.css'
+import '@sanity/ui/styles.css'
 import './preview.css'
 
 import {Suspense, useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Box, Flex, Tabs} from 'ui5'
+import {Box, Flex, Tabs} from '@sanity/ui'
 
 import {FieldGroups} from './FieldGroups'
 import {InitialValues} from './InitialValues'

@@ -1,5 +1,5 @@
+import {Box, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box, Text, VStack} from 'ui5'
 
 import {toneProps} from '../../../../../../../../ui-components/tones/tones'
 import {DescriptionInputBlock} from '../DescriptionInputBlock'

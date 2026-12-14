@@ -1,5 +1,5 @@
+import {AvatarStack, type AvatarStackProps, Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 import {type ReactNode, useMemo} from 'react'
-import {AvatarStack, type AvatarStackProps, Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'

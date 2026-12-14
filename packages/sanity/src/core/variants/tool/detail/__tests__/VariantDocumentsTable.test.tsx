@@ -54,12 +54,6 @@ vi.mock('../../../../releases/store/useActiveReleases', () => ({
   })),
 }))
 
-// Pin a wide viewport so responsive rendering is deterministic across tests.
-vi.mock('@sanity/ui', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useMediaIndex: vi.fn(() => 4),
-}))
-
 setupVirtualListEnv()
 
 const defaultValidation = {

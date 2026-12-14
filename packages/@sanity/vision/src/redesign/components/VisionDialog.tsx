@@ -9,7 +9,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Dialog} from 'ui5'
+import {Dialog} from '@sanity/ui'
 
 import {cx} from '../util/cx'
 import * as themeStyles from './themeTokens.module.css'

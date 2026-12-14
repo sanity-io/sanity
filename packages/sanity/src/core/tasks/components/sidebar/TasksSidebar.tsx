@@ -1,5 +1,5 @@
+import {Flex, Spinner, Text} from '@sanity/ui'
 import {use, useCallback, useMemo} from 'react'
-import {Flex, Spinner, Text} from 'ui5'
 
 import {toneProps} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

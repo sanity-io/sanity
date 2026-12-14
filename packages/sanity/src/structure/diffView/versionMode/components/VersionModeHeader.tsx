@@ -7,7 +7,7 @@ import {type TFunction} from 'i18next'
 import {type ComponentType, useMemo} from 'react'
 import {type ReleaseDocument, type TargetPerspective, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Badge, Box, Flex, Icon, Text} from 'ui5'
+import {Badge, Box, Flex, Icon, Text} from '@sanity/ui'
 
 import {type DocumentLayoutProps} from '../../../../core/config/types'
 import {useEditState} from '../../../../core/hooks/useEditState'

@@ -1,7 +1,7 @@
 import {type EditableReleaseDocument} from '@sanity/client'
+import {Box} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {useState} from 'react'
-import {Box} from 'ui5'
 import {afterEach, beforeEach, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

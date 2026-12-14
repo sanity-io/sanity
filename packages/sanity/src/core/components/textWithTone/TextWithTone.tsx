@@ -1,6 +1,6 @@
+import {Text, type TextProps} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentPropsWithRef, type RefAttributes} from 'react'
-import {Text, type TextProps} from 'ui5'
 
 import {type ButtonTone} from '../../../ui-components/tones/tones'
 import {textWithTone} from './TextWithTone.css'

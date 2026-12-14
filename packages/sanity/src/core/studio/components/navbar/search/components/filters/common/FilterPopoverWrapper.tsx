@@ -1,8 +1,8 @@
+import {Flex} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, type ReactNode, useCallback, useEffect, useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {Flex} from 'ui5'
 
 import {useGlobalKeyDown} from '../../../../../../../../ui-components/hooks/useGlobalKeyDown'
 import {useLayer} from '../../../../../../../../ui-components/layer/useLayer'

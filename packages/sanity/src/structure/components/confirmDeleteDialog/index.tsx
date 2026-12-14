@@ -1,6 +1,6 @@
 import {type ComponentProps, useCallback, useId, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box} from 'ui5'
+import {Text, Box} from '@sanity/ui'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'

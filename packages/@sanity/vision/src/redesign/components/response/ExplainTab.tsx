@@ -5,7 +5,7 @@ import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type ComponentType, useId, useMemo, useState} from 'react'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Code, Text, Box, Flex, Button, Eyebrow, VStack} from 'ui5'
+import {Code, Text, Box, Flex, Button, Eyebrow, VStack} from '@sanity/ui'
 
 import {type CardTone, toneProps} from '../../../components/tones'
 import {visionLocaleNamespace} from '../../../i18n'

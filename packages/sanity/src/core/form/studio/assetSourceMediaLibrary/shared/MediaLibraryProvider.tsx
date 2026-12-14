@@ -1,7 +1,7 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {MediaLibraryIdsContext} from 'sanity/_singletons'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {ErrorBoundary} from '../../../../../ui-components/errorBoundary/ErrorBoundary'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

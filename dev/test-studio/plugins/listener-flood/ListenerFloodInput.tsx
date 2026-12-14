@@ -1,7 +1,7 @@
 import {Suspense, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type StringInputProps, useDocumentStore} from 'sanity'
-import {Text, VStack} from 'ui5'
+import {Text, VStack} from '@sanity/ui'
 
 const LISTEN_QUERY_COUNT = 60
 const LISTEN_QUERY_INDEXES = [...Array(LISTEN_QUERY_COUNT).keys()]

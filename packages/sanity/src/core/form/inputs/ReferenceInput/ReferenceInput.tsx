@@ -1,3 +1,4 @@
+import {Text, Flex, VStack} from '@sanity/ui'
 import {uuid} from '@sanity/uuid'
 import {
   type FocusEvent,
@@ -8,7 +9,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'

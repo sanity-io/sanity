@@ -4,7 +4,7 @@ import {type ObjectSchemaType} from '@sanity/types'
 import {type ComponentType, type ReactNode, useCallback} from 'react'
 import {type TargetPerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
+import {Text, Flex} from '@sanity/ui'
 
 import {
   isPerspectiveWriteable,

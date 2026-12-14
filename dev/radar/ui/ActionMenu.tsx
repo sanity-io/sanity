@@ -1,5 +1,5 @@
 import {type MouseEvent, type ReactElement, type ReactNode} from 'react'
-import {Menu, type Placement} from 'ui5'
+import {Menu, type Placement} from '@sanity/ui'
 
 function closeAfterChoice(event: MouseEvent<HTMLDivElement>) {
   const row = event.target instanceof Element ? event.target.closest('[role^="menuitem"]') : null

@@ -1,5 +1,5 @@
+import {Flex} from '@sanity/ui'
 import {type ComponentType} from 'react'
-import {Flex} from 'ui5'
 
 import {useReleasesToolAvailable} from '../../../schedules/hooks/useReleasesToolAvailable'
 import {useWorkspace} from '../../../studio/workspace'

@@ -1,9 +1,9 @@
+import {Text} from '@sanity/ui'
 import {isAfter} from 'date-fns/isAfter'
 import {isBefore} from 'date-fns/isBefore'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
 import {useCallback} from 'react'
-import {Text} from 'ui5'
 
 import {SelectableCard} from '../../../../../../../../../../../../ui-components/selectableCard/SelectableCard'
 import {calendarDay, circleSvg} from './CalendarDay.css'

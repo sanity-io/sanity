@@ -1,5 +1,5 @@
 import {type CSSProperties, useState} from 'react'
-import {Link, Text} from 'ui5'
+import {Link, Text} from '@sanity/ui'
 
 import {releaseUrl} from '../trends/links'
 import {type TagSlice} from './data'

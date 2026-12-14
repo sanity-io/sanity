@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {type ReactNode, Suspense, useId, useRef, useState} from 'react'
-import {Box} from 'ui5'
 
 import {BoundaryElementProvider} from '../../../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {Dialog} from '../../../../../../ui-components/dialog/Dialog'

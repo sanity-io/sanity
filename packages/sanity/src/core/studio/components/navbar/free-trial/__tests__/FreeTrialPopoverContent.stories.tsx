@@ -1,6 +1,6 @@
 import {type PortableTextBlock} from '@sanity/types'
+import {Box, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box, Text, VStack} from 'ui5'
 
 import {PopoverContent} from '../PopoverContent'
 import {type FreeTrialDialog} from '../types'

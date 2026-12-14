@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 import {type TargetPerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {ReleaseTitle} from '../../../../../core/releases/components/ReleaseTitle'
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'

@@ -1,6 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
+import {Flex} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Flex} from 'ui5'
 
 import {RelativeTime} from '../../../components/RelativeTime'
 import {AvatarSkeleton, UserAvatar} from '../../../components/userAvatar/UserAvatar'

@@ -1,5 +1,5 @@
+import {Badge, Box, Flex, Text} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Badge, Box, Flex, Text} from 'ui5'
 
 import {TextSkeleton} from '../../../../../../ui-components/skeleton/TextSkeleton'
 import {toneProps} from '../../../../../../ui-components/tones/tones'

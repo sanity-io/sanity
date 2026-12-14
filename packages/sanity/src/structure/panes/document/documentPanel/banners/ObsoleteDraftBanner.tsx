@@ -4,7 +4,7 @@ import {useTelemetry} from '@sanity/telemetry/react'
 import {type ComponentType, useCallback, useState} from 'react'
 import {type ObjectSchemaType, usePerspective, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
+import {Text, Flex} from '@sanity/ui'
 
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
 import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentState'

@@ -1,6 +1,6 @@
 import {type FunctionComponent, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Flex} from '@sanity/ui'
 
 import {Tab} from '../../ui-components/tab/Tab'
 import {TabList} from '../../ui-components/tabList/TabList'

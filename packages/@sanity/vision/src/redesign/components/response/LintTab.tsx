@@ -1,6 +1,6 @@
 import {type ReactNode} from 'react'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Badge, Box, Flex, PressArea, Text, VStack} from 'ui5'
+import {Badge, Box, Flex, PressArea, Text, VStack} from '@sanity/ui'
 
 import {badgeToneProps} from '../../../components/tones'
 import {visionLocaleNamespace} from '../../../i18n'

@@ -13,7 +13,7 @@ import {AnimatePresence, motion} from 'motion/react'
 import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {useClient, useCurrentUser} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Grid, Spinner, Switch, Text, VStack} from 'ui5'
+import {Box, Flex, Grid, Spinner, Switch, Text, VStack} from '@sanity/ui'
 
 import {pauseWhileDocumentHidden} from '../../core/store/listenerGate/listenerGate'
 import {Button} from '../../ui-components/button/Button'

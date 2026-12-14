@@ -1,5 +1,5 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Flex, Text} from '@sanity/ui'
 
 import {useUnitFormatter} from '../../../../hooks/useUnitFormatter'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

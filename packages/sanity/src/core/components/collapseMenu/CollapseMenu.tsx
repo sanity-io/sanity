@@ -1,3 +1,4 @@
+import {Flex, type MarginProps, type GapProps} from '@sanity/ui'
 import difference from 'lodash-es/difference.js'
 import {
   Children,
@@ -11,7 +12,6 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Flex, type MarginProps, type GapProps} from 'ui5'
 
 import {type MenuButtonProps} from '../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'

@@ -1,5 +1,6 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
+import {Box, type BoxProps, Icon, IconButton, Spinner, Text, TextInput} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   type ComponentProps,
@@ -20,7 +21,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Box, type BoxProps, Icon, IconButton, Spinner, Text, TextInput} from 'ui5'
 
 import {focusFirstDescendant} from '../hooks/focus'
 import {Popover, type PopoverProps} from '../popover/Popover'

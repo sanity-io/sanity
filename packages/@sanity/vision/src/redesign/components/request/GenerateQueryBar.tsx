@@ -2,7 +2,7 @@ import {type SanityClient} from '@sanity/client'
 import {useCallback, useEffect, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Button, Code, Flex, Text, VStack} from 'ui5'
+import {Box, Button, Code, Flex, Text, VStack} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

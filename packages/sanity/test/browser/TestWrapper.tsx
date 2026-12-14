@@ -1,5 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 import {ResourceProvider} from '@sanity/sdk-react'
+import {Box} from '@sanity/ui'
 import {clsx} from 'clsx'
 import memoize from 'lodash-es/memoize.js'
 import noop from 'lodash-es/noop.js'
@@ -14,13 +15,11 @@ import {
 } from 'sanity'
 import {ColorSchemeProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {type LocaleResourceBundle} from 'sanity/i18n'
-import {Box} from 'ui5'
 
 import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/ChangeConnectorRoot'
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
 import {PerspectiveProvider} from '../../src/core/perspective/PerspectiveProvider'
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
-import {V4ThemeBridge} from '../../src/core/studio/transitional/V4ThemeBridge'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {UserColorManagerProvider} from '../../src/core/user-color/provider'
 import {EMPTY_ARRAY} from '../../src/core/util/empty'
@@ -142,7 +141,7 @@ const TestWrapperContents = (
     <RouterProvider router={router} state={{}} onNavigate={noop}>
       <ToastProvider>
         <LayerProvider>
-          <V4ThemeBridge scheme="light">
+          <>
             <WorkspaceProvider workspace={mockWorkspace}>
               {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
               <ResourceProvider
@@ -183,7 +182,7 @@ const TestWrapperContents = (
                 </ResourceCacheProvider>
               </ResourceProvider>
             </WorkspaceProvider>
-          </V4ThemeBridge>
+          </>
         </LayerProvider>
       </ToastProvider>
     </RouterProvider>

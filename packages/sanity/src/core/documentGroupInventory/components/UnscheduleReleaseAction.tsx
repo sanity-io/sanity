@@ -1,6 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
+import {Text} from '@sanity/ui'
 import {type MouseEvent, useState} from 'react'
-import {Text} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'

@@ -1,5 +1,5 @@
+import {VStack} from '@sanity/ui'
 import {useCallback} from 'react'
-import {VStack} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'

@@ -1,5 +1,5 @@
+import {Text} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
-import {Text, Button as Ui5Button} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
 import {Button} from '../../../ui-components/button/Button'
@@ -66,8 +66,8 @@ export function InventoryHeader({
         {/* Sizes the row: one of each kind of button below, never seen or reached */}
         <div className="toolbar-sizer" aria-hidden="true" inert>
           <Button text={SIZER_TEXT} />
-          <Ui5Button level="tertiary" text={SIZER_TEXT} />
-          <Ui5Button level="secondary" text={SIZER_TEXT} />
+          <Button mode="bleed" text={SIZER_TEXT} />
+          <Button mode="ghost" text={SIZER_TEXT} />
         </div>
         {selectedCount === 0 ? (
           <div className="atom">
@@ -86,14 +86,14 @@ export function InventoryHeader({
           // Clear, then Delete at the far right, in visual and keyboard order. Delete is outlined: the
           // filled critical button belongs to the confirmation dialog, the step that deletes.
           <div className="atom">
-            <Ui5Button
-              level="tertiary"
+            <Button
+              mode="bleed"
               text={t('document-group.clear-selection')}
               onClick={() => selectionRef.send({type: 'selection.clear'})}
             />
             {canRequestDeletion && (
-              <Ui5Button
-                level="secondary"
+              <Button
+                mode="ghost"
                 tone="critical"
                 text={t('document-group.delete.confirm-button.text')}
                 onClick={() => deletionRef.send({type: 'delete.request'})}

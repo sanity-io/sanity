@@ -1,6 +1,6 @@
+import {Box} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, useEffect, useState} from 'react'
-import {Box} from 'ui5'
 
 import {skeleton, skeletonAnimated, skeletonHidden} from './Skeleton.css'
 

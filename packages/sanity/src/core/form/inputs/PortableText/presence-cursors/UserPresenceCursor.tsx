@@ -1,4 +1,5 @@
 import {type ColorTints} from '@sanity/color'
+import {Text, Box} from '@sanity/ui'
 import {AnimatePresence, motion, type Transition, type Variants} from 'motion/react'
 import {
   type CSSProperties,
@@ -9,7 +10,6 @@ import {
   useReducer,
   useState,
 } from 'react'
-import {Text, Box} from 'ui5'
 
 import {usePresenceReporter} from '../../../../presence/overlay/tracker'
 import {type FieldPresenceData, type FormNodePresence} from '../../../../presence/types'

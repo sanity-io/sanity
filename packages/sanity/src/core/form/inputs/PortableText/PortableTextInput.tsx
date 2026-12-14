@@ -15,6 +15,7 @@ import {getSpan} from '@portabletext/editor/traversal'
 import {sanitySchemaToPortableTextSchema} from '@portabletext/sanity-bridge'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type Path, type PortableTextBlock} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {randomKey} from '@sanity/util/content'
 import {fromString, startsWith} from '@sanity/util/paths'
 import {pathToString} from '@sanity/validation/_internal'
@@ -30,7 +31,6 @@ import {
   type RefAttributes,
   useEffectEvent,
 } from 'react'
-import {Box} from 'ui5'
 
 import {useToast} from '../../../../ui-components/toast/useToast'
 import {usePerspective} from '../../../perspective/usePerspective'

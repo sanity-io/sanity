@@ -7,7 +7,7 @@ import {
   useSetPerspective,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
-import {Box, Text, Flex, TextInput, VStack} from 'ui5'
+import {Box, Text, Flex, TextInput, VStack} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 import {Dialog} from '../../ui/Dialog'

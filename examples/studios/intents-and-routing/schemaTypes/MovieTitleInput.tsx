@@ -1,5 +1,5 @@
 import {IntentLink} from 'sanity/router'
-import {Flex, VStack} from 'ui5'
+import {Flex, VStack} from '@sanity/ui'
 
 export function MovieTitleInput(props) {
   return (

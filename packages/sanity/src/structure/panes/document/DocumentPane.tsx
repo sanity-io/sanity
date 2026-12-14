@@ -3,7 +3,7 @@ import {fromString as pathFromString} from '@sanity/util/paths'
 import {memo, Suspense, useMemo} from 'react'
 import {usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, VStack} from 'ui5'
+import {Text, VStack} from '@sanity/ui'
 
 import {ReferenceInputOptionsProvider} from '../../../core/form/studio/contexts/ReferenceInputOptions'
 import {

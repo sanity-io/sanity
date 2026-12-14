@@ -1,6 +1,6 @@
 import {DocumentIcon} from '@sanity/icons/Document'
+import {Text, Flex, Icon} from '@sanity/ui'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex, Icon} from 'ui5'
 
 import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'
 import {useSchema} from '../../../hooks/useSchema'

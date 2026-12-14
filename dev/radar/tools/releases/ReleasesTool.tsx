@@ -32,7 +32,7 @@ import {
   Text,
   Tooltip,
   VStack,
-} from 'ui5'
+} from '@sanity/ui'
 
 import {badgeTone, surfaceTone} from '../../ui/tones'
 import {useToast} from '../../ui/useToast'

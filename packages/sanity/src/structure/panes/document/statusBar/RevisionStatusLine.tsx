@@ -3,7 +3,7 @@ import {format} from 'date-fns/format'
 import {use} from 'react'
 import {EventsContext} from 'sanity/_singletons'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, Icon} from 'ui5'
+import {Text, Flex, Box, Icon} from '@sanity/ui'
 
 import {useDocumentPane} from '../useDocumentPane'
 import {statusText} from './RevisionStatusLine.css'

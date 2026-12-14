@@ -1,7 +1,7 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {type MouseEvent, useCallback} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Text, Box, Eyebrow} from 'ui5'
+import {Text, Box, Eyebrow} from '@sanity/ui'
 
 import {TooltipOfDisabled} from '../../../core/components/TooltipOfDisabled'
 import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'

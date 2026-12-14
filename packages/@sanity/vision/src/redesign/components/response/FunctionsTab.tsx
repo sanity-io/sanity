@@ -1,7 +1,7 @@
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Badge, Box, Button, Code, Eyebrow, Flex, IconButton, PressArea, Text, VStack} from 'ui5'
+import {Badge, Box, Button, Code, Eyebrow, Flex, IconButton, PressArea, Text, VStack} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

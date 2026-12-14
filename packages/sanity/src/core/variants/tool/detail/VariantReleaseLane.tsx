@@ -1,4 +1,4 @@
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {TabList} from '../../../../ui-components/tabList/TabList'

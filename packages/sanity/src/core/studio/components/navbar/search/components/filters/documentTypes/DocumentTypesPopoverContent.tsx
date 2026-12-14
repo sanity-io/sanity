@@ -1,7 +1,7 @@
 import {type Schema, type SchemaType} from '@sanity/types'
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 import partition from 'lodash-es/partition.js'
 import {type ChangeEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {MenuDivider} from '../../../../../../../../ui-components/menu/MenuDivider'

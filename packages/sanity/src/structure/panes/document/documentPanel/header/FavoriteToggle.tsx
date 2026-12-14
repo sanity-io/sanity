@@ -4,7 +4,7 @@ import {useFavorite, useUpdateFavorite} from '@sanity/sdk-react'
 import {Suspense, useOptimistic, useTransition} from 'react'
 import {useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Icon, Text} from 'ui5'
+import {Icon, Text} from '@sanity/ui'
 
 import {useManageFavorite} from '../../../../../core/hooks/useManageFavorite'
 import {useRenderingContextStore} from '../../../../../core/store/datastores'

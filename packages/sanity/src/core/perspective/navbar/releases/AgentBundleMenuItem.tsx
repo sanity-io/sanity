@@ -1,6 +1,6 @@
 import {SparkleIcon} from '@sanity/icons/Sparkle'
+import {Text, Box, Flex, Icon} from '@sanity/ui'
 import {memo, useCallback} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'

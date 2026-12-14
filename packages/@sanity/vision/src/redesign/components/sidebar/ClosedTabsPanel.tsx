@@ -4,7 +4,7 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Button, Code, Flex, IconButton, SearchInput, Text} from 'ui5'
+import {Box, Button, Code, Flex, IconButton, SearchInput, Text} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

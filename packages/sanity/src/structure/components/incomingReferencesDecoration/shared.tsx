@@ -1,5 +1,5 @@
 import {type ReactNode} from 'react'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 export const INCOMING_REFERENCES_ITEM_HEIGHT = 51
 const INCOMING_REFERENCES_MAX_VISIBLE_ITEMS = 10

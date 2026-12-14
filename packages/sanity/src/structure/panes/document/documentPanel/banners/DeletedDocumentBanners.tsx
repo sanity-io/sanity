@@ -4,7 +4,7 @@ import {useCallback} from 'react'
 import {type ReleaseDocument, usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {useDocumentOperation} from '../../../../../core/hooks/useDocumentOperation'
 import {isReleaseDocument} from '../../../../../core/releases/store/types'

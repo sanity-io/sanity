@@ -3,7 +3,7 @@ import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
 import {PackageIcon} from '@sanity/icons/Package'
 import {useCallback, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {IconButton} from 'ui5'
+import {IconButton} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

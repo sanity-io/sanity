@@ -1,5 +1,5 @@
+import {Flex, Box} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {TextInput} from '../../../../../../../../../../ui-components/textInput/TextInput'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'

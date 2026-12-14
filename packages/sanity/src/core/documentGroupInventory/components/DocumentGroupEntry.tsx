@@ -1,6 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
+import {Text} from '@sanity/ui'
 import {type KeyboardEvent, type MouseEventHandler, type ReactNode, type Ref, useId} from 'react'
-import {Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {getDocumentVersionStatusTimestampKey} from '../../components/documentStatus/getDocumentVersionStatusTimestampKey'

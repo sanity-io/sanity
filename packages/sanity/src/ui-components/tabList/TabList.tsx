@@ -1,5 +1,5 @@
+import {Flex, type Responsive, type SpaceInherit} from '@sanity/ui'
 import {type ComponentProps, type KeyboardEvent} from 'react'
-import {Flex, type Responsive, type SpaceInherit} from 'ui5'
 
 /** @internal */
 export type TabListProps = Omit<ComponentProps<'div'>, 'role'> & {

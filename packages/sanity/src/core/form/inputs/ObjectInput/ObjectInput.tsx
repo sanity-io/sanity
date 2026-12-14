@@ -1,7 +1,7 @@
 import {isKeySegment} from '@sanity/types'
+import {Box, Grid, VStack} from '@sanity/ui'
 import last from 'lodash-es/last.js'
 import {type FocusEvent, Fragment, memo, useCallback, useMemo, useRef} from 'react'
-import {Box, Grid, VStack} from 'ui5'
 
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {FormRow} from '../../components/layout/FormRow'

@@ -2,7 +2,7 @@ import {motion, type Variants} from 'motion/react'
 import {useState} from 'react'
 import {type SanityDocument} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Flex, Text} from '@sanity/ui'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'

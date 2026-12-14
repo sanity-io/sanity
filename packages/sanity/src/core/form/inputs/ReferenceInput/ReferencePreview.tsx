@@ -1,6 +1,6 @@
 import {type ObjectSchemaType} from '@sanity/types'
+import {Badge, Box, Flex} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Badge, Box, Flex} from 'ui5'
 
 import {DocumentVersionsMarks} from '../../../components/documentStatus/DocumentVersionsMarks'
 import {DocumentVersionsStatus} from '../../../components/documentStatus/DocumentVersionsStatus'

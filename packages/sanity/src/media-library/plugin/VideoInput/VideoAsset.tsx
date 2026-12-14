@@ -1,6 +1,6 @@
 import {type AssetSource} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Box} from 'ui5'
 
 import {ChangeIndicator} from '../../../core/changeIndicators/ChangeIndicator'
 import {AssetSourceBrowser} from '../../../core/form/inputs/files/common/AssetSourceBrowser'

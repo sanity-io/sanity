@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box} from 'ui5'
 
 import {ErrorMessage, type ErrorMessageProps} from '../ErrorMessage'
 

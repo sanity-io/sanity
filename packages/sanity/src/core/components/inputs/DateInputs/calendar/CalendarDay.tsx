@@ -1,6 +1,6 @@
+import {Text} from '@sanity/ui'
 import {isPast} from 'date-fns/isPast'
 import {useCallback} from 'react'
-import {Text} from 'ui5'
 
 import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 

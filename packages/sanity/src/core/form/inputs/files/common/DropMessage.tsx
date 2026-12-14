@@ -1,7 +1,7 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type SchemaType} from '@sanity/types'
-import {Box, Flex, Icon, Text} from 'ui5'
+import {Box, Flex, Icon, Text} from '@sanity/ui'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {resolveUploadAssetSources} from '../../../studio/uploads/resolveUploadAssetSources'

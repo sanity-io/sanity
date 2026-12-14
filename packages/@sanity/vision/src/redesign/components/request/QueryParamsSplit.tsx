@@ -1,7 +1,7 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type ReactNode, useCallback, useLayoutEffect, useRef, useState, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Eyebrow, Flex, Text} from 'ui5'
+import {Box, Eyebrow, Flex, Text} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {useContentSize} from '../../hooks/useContentSize'

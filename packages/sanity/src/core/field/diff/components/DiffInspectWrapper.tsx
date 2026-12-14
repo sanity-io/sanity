@@ -1,5 +1,5 @@
+import {Box, type BoxProps, Code, Text, VStack} from '@sanity/ui'
 import {type ElementType, type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
-import {Box, type BoxProps, Code, Text, VStack} from 'ui5'
 
 import {toneProps} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

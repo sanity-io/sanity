@@ -1,5 +1,6 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type ConditionalProperty, type SanityDocument} from '@sanity/types'
+import {Text, VStack, Box} from '@sanity/ui'
 import {
   Fragment,
   type HTMLAttributes,
@@ -11,7 +12,6 @@ import {
   useState,
 } from 'react'
 import {DiffContext} from 'sanity/_singletons'
-import {Text, VStack, Box} from 'ui5'
 
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {

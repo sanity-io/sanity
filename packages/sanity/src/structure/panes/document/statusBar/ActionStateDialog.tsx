@@ -1,6 +1,6 @@
 import {type ReactNode, useId} from 'react'
 import {type DocumentActionDialogProps} from 'sanity'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {PortalProvider} from '../../../../ui-components/portal/PortalProvider'

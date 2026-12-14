@@ -1,7 +1,7 @@
 import {CircleIcon} from '@sanity/icons/Circle'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box, Flex, Text, VStack} from 'ui5'
 
 import {type ButtonTone} from '../../../ui-components/tones/tones'
 import {StatusButton} from '../StatusButton'

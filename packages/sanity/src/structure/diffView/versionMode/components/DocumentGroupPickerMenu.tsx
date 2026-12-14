@@ -2,7 +2,7 @@ import {LockIcon} from '@sanity/icons/Lock'
 import {type ComponentType, type RefAttributes, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Badge, Flex} from 'ui5'
+import {Badge, Flex} from '@sanity/ui'
 
 import {DocumentVersionIcons} from '../../../../core/components/documentStatus/DocumentVersionIcons'
 import {DocumentGroupInventory} from '../../../../core/documentGroupInventory/components/DocumentGroupInventory'

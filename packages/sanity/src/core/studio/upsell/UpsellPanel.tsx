@@ -1,8 +1,8 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
+import {Flex, Box, type FlexParentProps} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ReactNode, Suspense, use, useEffect} from 'react'
 import {type ObservablePromise} from 'react-rx'
-import {Flex, Box, type FlexParentProps} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'

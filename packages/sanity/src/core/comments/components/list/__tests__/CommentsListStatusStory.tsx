@@ -1,5 +1,5 @@
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'

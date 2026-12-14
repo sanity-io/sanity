@@ -8,7 +8,7 @@ import {type ObjectSchemaType} from 'sanity'
 import {PresentationContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
 import {useIntentLink} from 'sanity/router'
-import {Spinner, Text, Flex, Box, Icon} from 'ui5'
+import {Spinner, Text, Flex, Box, Icon} from '@sanity/ui'
 
 import {usePaneRouter} from '../../structure/components/paneRouter/usePaneRouter'
 import {SelectableCard} from '../../ui-components/selectableCard/SelectableCard'

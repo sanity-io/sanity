@@ -1,7 +1,7 @@
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {UsersIcon} from '@sanity/icons/Users'
+import {Text, Box, VStack} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, Box, VStack} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'

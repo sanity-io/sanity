@@ -1,4 +1,4 @@
-import {Text, Box, Flex} from 'ui5'
+import {Text, Box, Flex} from '@sanity/ui'
 
 import {useDiffAnnotationColor} from '../../../diff/annotations/hooks'
 import {DiffTooltip} from '../../../diff/components/DiffTooltip'

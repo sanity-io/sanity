@@ -1,7 +1,7 @@
 /* oxlint-disable @sanity/i18n/no-attribute-string-literals */
 /* oxlint-disable i18next/no-literal-string */
 import {Component, type PropsWithChildren} from 'react'
-import {Heading, Code, Container, VStack, Button, Box} from 'ui5'
+import {Heading, Code, Container, VStack, Button, Box} from '@sanity/ui'
 
 import {clearLocalStorage} from '../util/localStorage'
 

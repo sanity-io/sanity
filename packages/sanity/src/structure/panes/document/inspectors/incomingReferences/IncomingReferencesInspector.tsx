@@ -1,6 +1,6 @@
 import {type DocumentInspectorComponent, type DocumentInspectorProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Flex} from '@sanity/ui'
 
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {IncomingReferencesList} from './IncomingReferencesList'

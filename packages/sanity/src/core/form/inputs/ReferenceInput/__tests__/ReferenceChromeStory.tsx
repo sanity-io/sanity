@@ -8,9 +8,9 @@ import {
   type Reference,
   type ReferenceSchemaType,
 } from '@sanity/types'
+import {Box, Text, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
-import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {toneProps} from '../../../../../ui-components/tones/tones'

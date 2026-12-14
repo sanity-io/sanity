@@ -1,5 +1,5 @@
 import {ControlsIcon} from '@sanity/icons/Controls'
-import {Text, Flex, Icon} from 'ui5'
+import {Text, Flex, Icon} from '@sanity/ui'
 
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../../i18n/Translate'

@@ -1,6 +1,5 @@
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
 import {DownloadIcon} from '@sanity/icons/Download'
-import {type ReactNode, useState} from 'react'
 import {
   Badge,
   Box,
@@ -12,7 +11,8 @@ import {
   Switch,
   type TextProps,
   VStack,
-} from 'ui5'
+} from '@sanity/ui'
+import {type ReactNode, useState} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {type BadgeTone, badgeToneProps, toneProps} from '../../../../../ui-components/tones/tones'

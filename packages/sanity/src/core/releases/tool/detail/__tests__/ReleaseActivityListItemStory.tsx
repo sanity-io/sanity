@@ -1,4 +1,4 @@
-import {Box, VStack} from 'ui5'
+import {Box, VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'

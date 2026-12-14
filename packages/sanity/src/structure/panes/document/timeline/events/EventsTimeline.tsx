@@ -2,7 +2,7 @@ import {motion, type Variants} from 'motion/react'
 import {type CSSProperties, useCallback, useEffect, useMemo, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box} from 'ui5'
+import {Spinner, Text, Flex, Box} from '@sanity/ui'
 
 import {CommandList} from '../../../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../core/components/commandList/types'

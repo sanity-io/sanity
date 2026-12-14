@@ -1,6 +1,6 @@
 import {CATALOGUE_SUITE_IDS, type CatalogueSuiteStatus} from '@repo/utils/engine-confidence'
 import {type ReactNode} from 'react'
-import {Badge, Box, Flex, Grid, Spinner, Text, VStack} from 'ui5'
+import {Badge, Box, Flex, Grid, Spinner, Text, VStack} from '@sanity/ui'
 
 import {badgeTone} from '../../ui/tones'
 import {type TrendSeries, type TrendTag} from './data'

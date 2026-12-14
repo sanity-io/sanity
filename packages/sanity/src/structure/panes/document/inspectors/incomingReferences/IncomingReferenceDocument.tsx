@@ -1,7 +1,7 @@
 import {motion} from 'motion/react'
 import {type SanityDocument} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
+import {Text, Flex, Box} from '@sanity/ui'
 
 import {useSchema} from '../../../../../core/hooks/useSchema'
 import {getReferencePaths} from '../../../../../core/util/getReferencePaths'

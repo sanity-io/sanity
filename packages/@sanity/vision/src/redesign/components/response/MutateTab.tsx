@@ -14,7 +14,7 @@ import {
   Badge,
   Eyebrow,
   VStack,
-} from 'ui5'
+} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'

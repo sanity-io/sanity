@@ -5,7 +5,7 @@ import {UnknownIcon} from '@sanity/icons/Unknown'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {useCallback} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'

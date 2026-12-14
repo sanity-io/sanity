@@ -15,7 +15,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Box, Eyebrow, Flex, Text, VStack} from 'ui5'
+import {Box, Eyebrow, Flex, Text, VStack} from '@sanity/ui'
 
 import {cx} from '../../util/cx'
 import * as redesignStyles from '../redesign.module.css'

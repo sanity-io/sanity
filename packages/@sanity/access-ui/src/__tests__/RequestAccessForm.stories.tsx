@@ -1,6 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box, Grid, Text, VStack} from 'ui5'
+import {Box, Grid, Text, VStack} from '@sanity/ui'
 
 import {RequestAccessForm} from '../RequestAccessForm'
 import {type AccessRequestEligibilityState, type AccessUser} from '../types'

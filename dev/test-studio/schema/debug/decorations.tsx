@@ -1,6 +1,6 @@
 import {ConfettiIcon} from '@sanity/icons/Confetti'
 import {defineField, defineType} from 'sanity'
-import {Icon, Text, Box} from 'ui5'
+import {Icon, Text, Box} from '@sanity/ui'
 
 export function Decoration({title}: {title: string}) {
   return (

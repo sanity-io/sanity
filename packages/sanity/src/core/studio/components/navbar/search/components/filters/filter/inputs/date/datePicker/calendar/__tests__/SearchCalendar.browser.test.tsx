@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {CalendarContext} from 'sanity/_singletons'
-import {Box} from 'ui5'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

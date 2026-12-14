@@ -1,6 +1,6 @@
 import {type ComponentProps, type ReactNode, useEffect, useMemo, useRef, useState} from 'react'
 import {PortalContext} from 'sanity/_singletons'
-import {Dialog as UIDialog} from 'ui5'
+import {Dialog as UIDialog} from '@sanity/ui'
 
 type DialogSize = 0 | 1 | 2 | 3 | 4 | 5
 

@@ -6,7 +6,7 @@ import {
   getCalendarLabels,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, IconButton} from 'ui5'
+import {Box, Flex, IconButton} from '@sanity/ui'
 
 import {cx} from '../../util/cx'
 import * as styles from '../redesign.module.css'

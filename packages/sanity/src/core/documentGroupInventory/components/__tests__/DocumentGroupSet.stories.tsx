@@ -1,6 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
+import {Box} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {

@@ -1,6 +1,6 @@
 import {CogIcon} from '@sanity/icons/Cog'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {Flex, Text, VStack} from 'ui5'
+import {Flex, Text, VStack} from '@sanity/ui'
 
 import {TabList} from '../../tabList/TabList'
 import {type ButtonTone} from '../../tones/tones'

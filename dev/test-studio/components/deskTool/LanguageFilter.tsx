@@ -1,5 +1,5 @@
 import {type SchemaType} from '@sanity/types'
-import {Text, Box} from 'ui5'
+import {Text, Box} from '@sanity/ui'
 
 export function LanguageFilter(props: {schemaType: SchemaType}) {
   return (

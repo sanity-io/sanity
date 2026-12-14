@@ -1,6 +1,6 @@
 import {type ClientPerspective, isHttpError} from '@sanity/client'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
+import {Text, Flex} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../i18n'
 import {getUnsatisfiedApiVersionCapability} from '../util/apiVersionCapabilities'

@@ -1,6 +1,7 @@
 import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {type DefinedTelemetryLog} from '@sanity/telemetry'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Box, Flex, IconButton, type PaddingProps} from '@sanity/ui'
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -11,7 +12,6 @@ import {
   useState,
 } from 'react'
 import {type IntentParameters, useIntentLink} from 'sanity/router'
-import {Box, Flex, IconButton, type PaddingProps} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {detailLink, detailLinkContainer, detailLinkSpace} from './PerspectiveDetailLink.css'

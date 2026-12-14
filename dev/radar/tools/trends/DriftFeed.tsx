@@ -2,7 +2,7 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {useState} from 'react'
-import {Badge, Box, Button, Flex, Menu, Text, type TextProps, VStack} from 'ui5'
+import {Badge, Box, Button, Flex, Menu, Text, type TextProps, VStack} from '@sanity/ui'
 
 import {ActionMenu} from '../../ui/ActionMenu'
 import {badgeTone, surfaceTone} from '../../ui/tones'

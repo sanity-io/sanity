@@ -2,7 +2,7 @@ import {type PortableTextBlock} from '@portabletext/editor'
 import {CommentIcon} from '@sanity/icons/Comment'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
 import {type RenderBlockActionsCallback} from 'sanity'
-import {IconButton, Popover, Text, TextArea, VStack} from 'ui5'
+import {IconButton, Popover, Text, TextArea, VStack} from '@sanity/ui'
 
 import {Button} from '../../../../ui/Button'
 

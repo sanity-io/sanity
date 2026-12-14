@@ -1,6 +1,6 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
+import {Box, Flex, Icon, Text} from '@sanity/ui'
 import {type ReactNode, type RefObject} from 'react'
-import {Box, Flex, Icon, Text} from 'ui5'
 
 import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 import {toneProps} from '../../../../../ui-components/tones/tones'

@@ -1,3 +1,4 @@
+import {Box, Flex, type Placement, Text} from '@sanity/ui'
 import {
   type ComponentProps,
   type ReactElement,
@@ -6,7 +7,6 @@ import {
   useCallback,
   type RefAttributes,
 } from 'react'
-import {Box, Flex, type Placement, Text} from 'ui5'
 
 import {Autocomplete} from '../../../../ui-components/autocomplete/Autocomplete'
 import {Popover} from '../../../../ui-components/popover/Popover'

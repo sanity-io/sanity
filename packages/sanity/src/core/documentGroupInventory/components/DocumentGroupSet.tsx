@@ -1,3 +1,4 @@
+import {Flex, Text} from '@sanity/ui'
 import {
   type ComponentType,
   type CSSProperties,
@@ -6,7 +7,6 @@ import {
   useId,
   useState,
 } from 'react'
-import {Flex, Text} from 'ui5'
 
 import {type StatusMarkName} from '../../../ui-components/statusMark/statusMarkGeometry'
 import {type BadgeTone} from '../../../ui-components/tones/tones'

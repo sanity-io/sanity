@@ -1,5 +1,5 @@
+import {Text, Box} from '@sanity/ui'
 import {memo} from 'react'
-import {Text, Box} from 'ui5'
 
 import {toneProps} from '../../../../../../../../../ui-components/tones/tones'
 import {type FilterMenuItemHeader} from '../../../../types'

@@ -3,7 +3,7 @@ import {useCallback, useState} from 'react'
 import {type TargetPerspective, usePerspective} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {useConditionalToast} from '../../../../../core/hooks/useConditionalToast'
 import {getDefaultVariant} from '../../../../../core/perspective/getDefaultVariant'

@@ -1,5 +1,5 @@
 import {type ReferenceSchemaType} from '@sanity/types'
-import {Text, VStack} from 'ui5'
+import {Text, VStack} from '@sanity/ui'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

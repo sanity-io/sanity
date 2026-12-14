@@ -1,7 +1,7 @@
+import {Box, type LayoutProps} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type HTMLAttributes, type Ref, useMemo} from 'react'
 import {PreviewCardContext} from 'sanity/_singletons'
-import {Box, type LayoutProps} from 'ui5'
 
 import {
   SelectableCard,

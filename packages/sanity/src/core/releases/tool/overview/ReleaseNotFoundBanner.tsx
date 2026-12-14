@@ -1,6 +1,6 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Text, Box, Flex, Icon} from 'ui5'
+import {Text, Box, Flex, Icon} from '@sanity/ui'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

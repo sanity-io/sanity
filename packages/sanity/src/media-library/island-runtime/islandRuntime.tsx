@@ -1,3 +1,5 @@
+// oxlint-disable-next-line no-restricted-imports -- islands render in their own React root outside the studio's providers, with the plain library bundled into the remote
+import {Box, Button, Checkbox, Select, Text, TextArea, TextInput, VStack} from '@sanity/ui'
 /**
  * The island-mount runtime for Media Library config apps. The workbench CLI
  * exposes it from each config app's module-federation remote as
@@ -34,7 +36,6 @@ import {
   type LocaleContextValue,
 } from 'sanity/_singletons'
 import {type Locale} from 'sanity/i18n'
-import {Box, Button, Checkbox, Select, Text, TextArea, TextInput, VStack} from 'ui5'
 
 import {ChangeIndicatorsTracker} from '../../core/changeIndicators/tracker'
 import {PatchEvent} from '../../core/form/patch/PatchEvent'

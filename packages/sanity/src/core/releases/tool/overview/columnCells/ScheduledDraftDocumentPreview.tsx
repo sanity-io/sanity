@@ -1,5 +1,5 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Text, Box, Flex, Icon} from 'ui5'
+import {Text, Box, Flex, Icon} from '@sanity/ui'
 
 import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'

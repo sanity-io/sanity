@@ -1,8 +1,8 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {CloseIcon} from '@sanity/icons/Close'
+import {Text, Flex, Box} from '@sanity/ui'
 import {use, useCallback} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

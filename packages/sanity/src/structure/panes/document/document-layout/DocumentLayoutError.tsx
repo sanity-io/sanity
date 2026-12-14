@@ -1,5 +1,5 @@
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Box, Code, Text, VStack} from 'ui5'
+import {Box, Code, Text, VStack} from '@sanity/ui'
 
 import {isDev} from '../../../../core/environment'
 import {structureLocaleNamespace} from '../../../i18n'

@@ -1,5 +1,5 @@
+import {Flex, Box, Select} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
-import {Flex, Box, Select} from 'ui5'
 
 import {TextInput} from '../../../../../../../../../../ui-components/textInput/TextInput'
 import {type StudioLocaleResourceKeys} from '../../../../../../../../../i18n/bundles/studio'

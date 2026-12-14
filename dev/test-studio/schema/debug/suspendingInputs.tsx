@@ -1,6 +1,6 @@
 import {type ComponentType, lazy, Suspense, use, useState} from 'react'
 import {defineField, defineType, type StringInputProps} from 'sanity'
-import {Text, Box} from 'ui5'
+import {Text, Box} from '@sanity/ui'
 
 import {toneProps} from '../../ui/tones'
 

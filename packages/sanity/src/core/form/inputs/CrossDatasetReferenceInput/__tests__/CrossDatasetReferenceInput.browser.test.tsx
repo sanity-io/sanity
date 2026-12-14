@@ -5,10 +5,10 @@ import {
   defineType,
   type ObjectSchemaType,
 } from '@sanity/types'
+import {Box, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps, useCallback, useState} from 'react'
 import {of} from 'rxjs'
-import {Box, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

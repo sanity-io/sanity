@@ -1,7 +1,7 @@
 import {LockIcon} from '@sanity/icons/Lock'
 import {type ReleaseDocument, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, type TextProps} from 'ui5'
+import {Text, type TextProps} from '@sanity/ui'
 
 import {useFormatRelativeLocalePublishDate} from '../../../../../core/releases/hooks/useFormatRelativeLocalePublishDate'
 import {LATEST} from '../../../../../core/releases/util/const'

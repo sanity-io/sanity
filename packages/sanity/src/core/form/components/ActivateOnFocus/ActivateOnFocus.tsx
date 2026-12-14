@@ -1,6 +1,6 @@
-import {type KeyboardEvent, type ReactNode, useCallback, useMemo, useState} from 'react'
 // This is transitional in order to track usage of the ActivateOnFocusPart part from within the form-builder package
-import {Box, Flex, Text} from 'ui5'
+import {Box, Flex, Text} from '@sanity/ui'
+import {type KeyboardEvent, type ReactNode, useCallback, useMemo, useState} from 'react'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {

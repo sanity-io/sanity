@@ -1,7 +1,7 @@
 import {type GlobalDocumentReferenceSchemaType} from '@sanity/types'
+import {Text, Flex} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {type Observable} from 'rxjs'
-import {Text, Flex} from 'ui5'
 
 import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

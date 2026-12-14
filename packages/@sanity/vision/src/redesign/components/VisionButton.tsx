@@ -1,5 +1,5 @@
 import {type ComponentProps, type ElementType, type ReactNode} from 'react'
-import {Button} from 'ui5'
+import {Button} from '@sanity/ui'
 
 import {cx} from '../util/cx'
 import * as styles from './VisionButton.module.css'

@@ -1,5 +1,5 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Box, Text, VStack} from 'ui5'
+import {Box, Text, VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

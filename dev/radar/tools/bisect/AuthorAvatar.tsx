@@ -1,4 +1,4 @@
-import {Avatar} from 'ui5'
+import {Avatar} from '@sanity/ui'
 
 import {useAuthorAvatarUrl} from './useGravatar'
 

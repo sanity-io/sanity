@@ -1,7 +1,7 @@
 import {InfoFilledIcon} from '@sanity/icons/InfoFilled'
 import {type ReactNode} from 'react'
 import {InlineCode, Translate, useTranslation} from 'sanity/i18n'
-import {Icon, Text, VStack, Box} from 'ui5'
+import {Icon, Text, VStack, Box} from '@sanity/ui'
 
 export function TranslateExample() {
   const {t} = useTranslation('testStudio')

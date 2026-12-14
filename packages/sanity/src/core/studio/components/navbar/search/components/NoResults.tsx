@@ -1,4 +1,4 @@
-import {Text, Container, Flex} from 'ui5'
+import {Text, Container, Flex} from '@sanity/ui'
 
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 

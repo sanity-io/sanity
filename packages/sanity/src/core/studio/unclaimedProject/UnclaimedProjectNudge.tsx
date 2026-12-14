@@ -1,7 +1,7 @@
 import {ClockIcon} from '@sanity/icons/Clock'
 import {LaunchIcon} from '@sanity/icons/Launch'
+import {Badge, Box, Flex, Text} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
-import {Badge, Box, Flex, Text} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {badgeToneProps, toneProps} from '../../../ui-components/tones/tones'

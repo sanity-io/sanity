@@ -1,6 +1,6 @@
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {Fragment} from 'react'
-import {Text, Flex, Box} from 'ui5'
+import {Text, Flex, Box} from '@sanity/ui'
 
 import {LOADING_PANE} from '../../../../constants'
 import {type Panes} from '../../../../structureResolvers/useResolvedPanes'

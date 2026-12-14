@@ -1,4 +1,4 @@
-import {Flex, Box, type Space} from 'ui5'
+import {Flex, Box, type Space} from '@sanity/ui'
 
 import {TasksUserAvatar} from '../TasksUserAvatar'
 import {activityChildrenRoot, activityItemChildrenContainer} from './TasksActivityItem.css'

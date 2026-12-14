@@ -1,5 +1,5 @@
 import {type ComponentType, type PropsWithChildren} from 'react'
-import {Badge, Box, VStack} from 'ui5'
+import {Badge, Box, VStack} from '@sanity/ui'
 
 import {badgeToneProps} from '../../../../ui/tones'
 

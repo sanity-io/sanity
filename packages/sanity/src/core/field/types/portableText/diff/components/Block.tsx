@@ -1,7 +1,7 @@
 import {type Path, type PortableTextTextBlock} from '@sanity/types'
+import {Box, Text, VStack} from '@sanity/ui'
 import {type CSSProperties, type MouseEvent, useCallback, use} from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {Box, Text, VStack} from 'ui5'
 
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useDiffAnnotationColor} from '../../../../diff/annotations/hooks'

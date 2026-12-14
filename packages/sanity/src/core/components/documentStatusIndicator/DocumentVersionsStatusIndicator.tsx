@@ -1,5 +1,5 @@
+import {Flex, Icon} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Flex, Icon} from 'ui5'
 
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {getDefaultVariant} from '../../perspective/getDefaultVariant'

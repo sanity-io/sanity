@@ -1,4 +1,5 @@
 import {type PortableTextBlock} from '@sanity/types'
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ObservablePromise} from 'react-rx'
 import {
@@ -11,7 +12,6 @@ import {
   type SingleDocReleaseUpsellContextValue,
   TasksUpsellContext,
 } from 'sanity/_singletons'
-import {Box, Flex, Text, VStack} from 'ui5'
 
 import {DocumentLimitsUpsellPanel} from '../../../limits/context/documents/DocumentLimitsUpsellPanel'
 import {type ReleasesUpsellContextValue} from '../../../releases/contexts/upsell/types'

@@ -1,6 +1,6 @@
 import {type DragStartEvent} from '@dnd-kit/core'
+import {Box, Text, VStack} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {Box, Text, VStack} from 'ui5'
 
 import {toneProps} from '../../../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'

@@ -1,5 +1,5 @@
 import {type ComponentProps, type ElementType} from 'react'
-import {PressArea} from 'ui5'
+import {PressArea} from '@sanity/ui'
 
 import * as styles from './selectableRow.module.css'
 

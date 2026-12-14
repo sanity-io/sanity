@@ -1,7 +1,7 @@
 import {EditIcon} from '@sanity/icons/Edit'
 import {type FocusEvent, type ReactNode, useId, useState} from 'react'
 import {InlineCode, useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Flex, Text} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {isPlainObject, objectFields, previewObject, setObjectKey} from '../../util/objectParams'

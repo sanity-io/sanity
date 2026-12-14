@@ -1,5 +1,5 @@
+import {Box, Text, VStack} from '@sanity/ui'
 import {of} from 'rxjs'
-import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {createOAuthLoginComponent} from '../createOAuthLoginComponent'

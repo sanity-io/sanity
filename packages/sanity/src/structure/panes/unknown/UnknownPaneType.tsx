@@ -1,5 +1,5 @@
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Box} from 'ui5'
+import {Text, Box} from '@sanity/ui'
 
 import {isRecord} from '../../../core/util/isRecord'
 import {Pane} from '../../components/pane/Pane'

@@ -3,9 +3,9 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type SchemaType} from '@sanity/types'
+import {Box, type BoxProps, Flex, Icon, Text} from '@sanity/ui'
 import sortBy from 'lodash-es/sortBy.js'
 import {type ComponentType, type ReactNode, type RefAttributes, useCallback, useState} from 'react'
-import {Box, type BoxProps, Flex, Icon, Text} from 'ui5'
 
 import {Layer} from '../../../../../ui-components/layer/Layer'
 import {useToast} from '../../../../../ui-components/toast/useToast'

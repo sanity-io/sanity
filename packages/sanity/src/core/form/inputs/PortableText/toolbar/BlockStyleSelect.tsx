@@ -1,8 +1,8 @@
 import {useEditor} from '@portabletext/editor'
 import {isActiveStyle} from '@portabletext/editor/selectors'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Text} from '@sanity/ui'
 import {memo, type ReactNode, useCallback, useMemo} from 'react'
-import {Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'

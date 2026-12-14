@@ -1,5 +1,5 @@
 import {type NavbarProps} from 'sanity'
-import {VStack} from 'ui5'
+import {VStack} from '@sanity/ui'
 
 export function StudioNavbar(props: NavbarProps & {testId: string}) {
   const {testId} = props

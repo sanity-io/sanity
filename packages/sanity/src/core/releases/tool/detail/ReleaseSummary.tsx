@@ -1,8 +1,8 @@
 import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {AddIcon} from '@sanity/icons/Add'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Box, Container, Flex, Text, VStack} from '@sanity/ui'
 import {type CSSProperties, useCallback, useEffect, useMemo, useState} from 'react'
-import {Box, Container, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useToast} from '../../../../ui-components/toast/useToast'

@@ -32,6 +32,7 @@
     "@sanity/preview-url-secret": "^4.1.5",
     "@sanity/sdk-react": "catalog:",
     "@sanity/types": "workspace:*",
+    "@sanity/ui": "catalog:",
     "@sanity/util": "workspace:*",
     "@sanity/uuid": "^3.0.3",
     "@sanity/vision": "workspace:*",
@@ -44,9 +45,7 @@
     "react-dom": "catalog:",
     "react-rx": "catalog:",
     "rxjs": "^7.8.2",
-    "sanity": "workspace:*",
-    "styled-components": "catalog:",
-    "ui5": "catalog:"
+    "sanity": "workspace:*"
   },
   "devDependencies": {
     "@repo/css-modules-kit": "workspace:*",

@@ -1,7 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
+import {Text, Flex, Box, Icon, type IconProps} from '@sanity/ui'
 import {type MouseEvent, useCallback, useMemo} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
 import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'

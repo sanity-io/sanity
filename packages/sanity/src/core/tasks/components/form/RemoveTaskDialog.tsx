@@ -1,4 +1,4 @@
-import {Text, VStack} from 'ui5'
+import {Text, VStack} from '@sanity/ui'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

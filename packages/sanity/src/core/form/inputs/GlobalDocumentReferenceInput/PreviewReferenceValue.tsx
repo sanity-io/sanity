@@ -2,7 +2,7 @@ import {
   type GlobalDocumentReferenceSchemaType,
   type GlobalDocumentReferenceValue,
 } from '@sanity/types'
-import {Text, Flex, type TextProps} from 'ui5'
+import {Text, Flex, type TextProps} from '@sanity/ui'
 
 import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

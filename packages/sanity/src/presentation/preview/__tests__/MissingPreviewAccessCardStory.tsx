@@ -1,6 +1,6 @@
 import {type Role} from '@sanity/types'
 import noop from 'lodash-es/noop.js'
-import {Box, Text, VStack} from 'ui5'
+import {Box, Text, VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../core/i18n/components/LocaleProvider'

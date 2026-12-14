@@ -1,4 +1,4 @@
-import {Text, Box} from 'ui5'
+import {Text, Box} from '@sanity/ui'
 
 import {type LogoProps} from '../../../config/studio/types'
 

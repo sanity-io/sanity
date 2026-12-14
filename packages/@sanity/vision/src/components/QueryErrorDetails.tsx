@@ -1,5 +1,5 @@
 import {useTranslation} from 'sanity/i18n'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../i18n'
 import {ErrorCode} from './QueryErrorDialog.styled'

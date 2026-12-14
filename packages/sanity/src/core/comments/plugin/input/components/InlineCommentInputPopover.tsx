@@ -1,6 +1,6 @@
 import {type CurrentUser} from '@sanity/types'
+import {Flex} from '@sanity/ui'
 import {useCallback, useRef} from 'react'
-import {Flex} from 'ui5'
 
 import {BoundaryElementProvider} from '../../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {useClickOutsideEvent} from '../../../../../ui-components/hooks/useClickOutsideEvent'

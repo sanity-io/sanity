@@ -1,7 +1,7 @@
 import {generateHelpUrl} from '@sanity/generate-help-url'
 import {SyncIcon} from '@sanity/icons/Sync'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Code, Container, Flex, Heading, Link, Text, VStack} from 'ui5'
+import {Box, Code, Container, Flex, Heading, Link, Text, VStack} from '@sanity/ui'
 
 import {Button} from '../../../ui-components/button/Button'
 import {toneClassName} from '../../../ui-components/tones/tones'

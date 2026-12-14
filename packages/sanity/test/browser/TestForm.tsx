@@ -5,6 +5,7 @@ import {
   type ValidationContext,
   type ValidationMarker,
 } from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState} from 'react'
 import {
   type DocumentFieldAction,
@@ -15,7 +16,6 @@ import {
   useWorkspace,
   type Workspace,
 } from 'sanity'
-import {Box} from 'ui5'
 
 import {ScrollContainer} from '../../src/core/components/scroll/scrollContainer'
 import {VirtualizerScrollInstanceProvider} from '../../src/core/form/inputs/arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'

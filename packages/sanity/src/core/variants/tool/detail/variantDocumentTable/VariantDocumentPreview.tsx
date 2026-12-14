@@ -1,8 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Flex, Box} from '@sanity/ui'
 import {useCallback, useMemo, type RefAttributes} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Flex, Box} from 'ui5'
 
 import {PreviewCard} from '../../../../components/previewCard/PreviewCard'
 import {type PreviewLayoutKey} from '../../../../components/previews/types'

@@ -1,5 +1,5 @@
+import {Box, Flex, Text} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Box, Flex, Text} from 'ui5'
 
 import {audienceMarkSlot, audienceTrailingSlot} from './VariantsMenu.css'
 

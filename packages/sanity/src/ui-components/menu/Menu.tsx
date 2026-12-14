@@ -1,6 +1,6 @@
+import {Flex, type Space} from '@sanity/ui'
 import {type ComponentProps, type RefAttributes, use, useEffect, useMemo, useRef} from 'react'
 import {MenuContentContext} from 'sanity/_singletons'
-import {Flex, type Space} from 'ui5'
 
 import {composeRefs} from '../hooks/composeRefs'
 import {eligibleMenuRows, handleMenuNavigationKeys} from './menuNavigation'

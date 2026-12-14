@@ -1,6 +1,6 @@
 import {getProviderTitle} from '@sanity/access-ui'
+import {Text, Box, Flex} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'

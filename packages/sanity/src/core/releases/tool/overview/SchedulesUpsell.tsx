@@ -1,6 +1,6 @@
+import {Container, Box, Flex} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {type ComponentProps} from 'react'
-import {Container, Box, Flex} from 'ui5'
 
 import {useSingleDocReleaseEnabled} from '../../../singleDocRelease/context/SingleDocReleaseEnabledProvider'
 import {useSingleDocReleaseUpsell} from '../../../singleDocRelease/context/SingleDocReleaseUpsellProvider'

@@ -11,7 +11,7 @@ import {
 } from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {catchError, combineLatest, defer, of} from 'rxjs'
-import {Avatar, Box, Button, Flex, Spinner, Text, TextArea, VStack} from 'ui5'
+import {Avatar, Box, Button, Flex, Spinner, Text, TextArea, VStack} from '@sanity/ui'
 
 import {
   fetchAccessRequestStatus,

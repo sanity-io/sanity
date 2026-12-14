@@ -1,6 +1,6 @@
 import {type CurrentUser} from '@sanity/types'
+import {Text, Flex} from '@sanity/ui'
 import {memo, useCallback, useMemo, useState} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'

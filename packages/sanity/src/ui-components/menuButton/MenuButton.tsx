@@ -1,3 +1,4 @@
+import {Menu as UIMenu} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   cloneElement,
@@ -16,7 +17,6 @@ import {
   useState,
 } from 'react'
 import {MenuContentContext} from 'sanity/_singletons'
-import {Menu as UIMenu} from 'ui5'
 
 import {composeRefs} from '../hooks/composeRefs'
 import {menuContent} from '../menu/Menu.css'

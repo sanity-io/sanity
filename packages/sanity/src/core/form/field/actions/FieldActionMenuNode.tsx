@@ -1,4 +1,4 @@
-import {Text, Box} from 'ui5'
+import {Text, Box} from '@sanity/ui'
 
 import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuGroup, type MenuGroupProps} from '../../../../ui-components/menuGroup/MenuGroup'

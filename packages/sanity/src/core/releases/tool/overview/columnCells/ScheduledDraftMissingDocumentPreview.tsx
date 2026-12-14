@@ -1,6 +1,6 @@
+import {Box} from '@sanity/ui'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Box} from 'ui5'
 
 import {PreviewCard} from '../../../../components/previewCard/PreviewCard'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

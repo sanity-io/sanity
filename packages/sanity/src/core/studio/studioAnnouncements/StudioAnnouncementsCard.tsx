@@ -1,7 +1,7 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Text, VStack, Box} from '@sanity/ui'
 import {useEffect} from 'react'
-import {Text, VStack, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Popover} from '../../../ui-components/popover/Popover'

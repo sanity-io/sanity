@@ -1,7 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {Text, Box, Flex, Icon} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {isCardinalityOneRelease} from '../../../util/releaseUtils'

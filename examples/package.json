@@ -7,7 +7,6 @@
     "@sanity/functions": "^1.10.1",
     "@sanity/ui": "catalog:",
     "sanity": "workspace:*",
-    "ui5": "catalog:",
     "vite": "catalog:"
   }
 }

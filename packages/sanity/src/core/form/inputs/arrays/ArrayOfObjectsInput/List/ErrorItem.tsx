@@ -1,6 +1,6 @@
 import {TrashIcon} from '@sanity/icons/Trash'
+import {Box} from '@sanity/ui'
 import {useId} from 'react'
-import {Box} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'

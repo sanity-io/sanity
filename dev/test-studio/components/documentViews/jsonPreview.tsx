@@ -1,4 +1,4 @@
-import {Code, Box} from 'ui5'
+import {Code, Box} from '@sanity/ui'
 
 import {toneProps} from '../../ui/tones'
 

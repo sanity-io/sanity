@@ -1,6 +1,6 @@
 import {CloseIcon} from '@sanity/icons/Close'
+import {Flex} from '@sanity/ui'
 import {type KeyboardEvent, useCallback, useRef, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {useClickOutsideEvent} from '../../../../../../../../ui-components/hooks/useClickOutsideEvent'

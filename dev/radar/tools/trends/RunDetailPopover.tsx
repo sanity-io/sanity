@@ -5,7 +5,7 @@ import {LaunchIcon} from '@sanity/icons/Launch'
 import {RobotIcon} from '@sanity/icons/Robot'
 import {useEffect, useRef, useState} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Badge, Box, Button, Flex, IconButton, Text, VStack} from 'ui5'
+import {Badge, Box, Button, Flex, IconButton, Text, VStack} from '@sanity/ui'
 
 import {useClickOutsideEvent, useGlobalKeyDown} from '../../ui/hooks'
 import {Popover} from '../../ui/Popover'

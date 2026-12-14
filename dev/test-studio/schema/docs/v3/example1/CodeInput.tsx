@@ -1,6 +1,6 @@
 import {type FieldMember, type ObjectInputProps} from 'sanity'
 import {MemberField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {VStack} from 'ui5'
+import {VStack} from '@sanity/ui'
 
 export function CodeInput(props: ObjectInputProps) {
   const {members, renderField, renderItem} = props

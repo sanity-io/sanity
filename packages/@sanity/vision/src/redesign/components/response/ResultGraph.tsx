@@ -17,7 +17,7 @@ import {
   useEffectEvent,
 } from 'react'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, IconButton} from 'ui5'
+import {Text, IconButton} from '@sanity/ui'
 
 import {type ResultViewCopy} from '../../../components/ResultView'
 import {visionLocaleNamespace} from '../../../i18n'

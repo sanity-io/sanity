@@ -1,6 +1,6 @@
 import {type Asset} from '@sanity/types'
+import {Spinner, Text, Grid, Flex, Box} from '@sanity/ui'
 import {type KeyboardEvent, type MouseEvent} from 'react'
-import {Spinner, Text, Grid, Flex, Box} from 'ui5'
 
 import {AssetThumb} from './AssetThumb'
 import {thumbGrid} from './ImageListView.css'

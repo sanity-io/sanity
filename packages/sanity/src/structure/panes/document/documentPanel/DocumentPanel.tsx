@@ -1,7 +1,7 @@
 import {clsx} from 'clsx'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, usePerspective, useWorkspace} from 'sanity'
-import {Flex, Box} from 'ui5'
+import {Flex, Box} from '@sanity/ui'
 
 import {PortalBoundaryProvider} from '../../../../core/components/portalBoundary/PortalBoundaryProvider'
 import {ScrollContainer} from '../../../../core/components/scroll/scrollContainer'

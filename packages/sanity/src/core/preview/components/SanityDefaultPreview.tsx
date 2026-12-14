@@ -7,6 +7,7 @@ import {
   type ImageUrlBuilder,
   type SanityImageSource,
 } from '@sanity/image-url'
+import {Box, Flex} from '@sanity/ui'
 import {
   type ComponentType,
   type ElementType,
@@ -18,7 +19,6 @@ import {
   useState,
 } from 'react'
 import {isValidElementType} from 'react-is'
-import {Box, Flex} from 'ui5'
 
 import {
   isVideoAssetSource,

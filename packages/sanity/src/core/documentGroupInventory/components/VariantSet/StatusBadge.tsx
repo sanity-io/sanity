@@ -1,6 +1,6 @@
+import {Badge} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
-import {Badge} from 'ui5'
 
 import {badgeToneProps, type BadgeTone} from '../../../../ui-components/tones/tones'
 import {statusBadge} from './StatusBadge.css'

@@ -1,4 +1,4 @@
-import 'ui5/styles.css'
+import '@sanity/ui/styles.css'
 
 import {visionTool} from '@sanity/vision'
 import {defineConfig} from 'sanity'

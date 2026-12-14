@@ -1,6 +1,6 @@
+import {Box, Code, Text, Flex, VStack} from '@sanity/ui'
 import isPlainObject from 'lodash-es/isPlainObject.js'
 import {useCallback, useImperativeHandle, useMemo, type RefAttributes} from 'react'
-import {Box, Code, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {isDev} from '../../../environment'

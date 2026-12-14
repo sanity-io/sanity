@@ -2,7 +2,7 @@ import {type ComponentProps} from 'react'
 import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'
-import {Box, Flex, PressArea} from 'ui5'
+import {Box, Flex, PressArea} from '@sanity/ui'
 
 import {
   BreadcrumbItemContent,

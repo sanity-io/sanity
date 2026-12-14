@@ -3,7 +3,7 @@ import {type ReactNode, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type SchemaType, type TargetPerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text, type TextProps, VStack} from 'ui5'
+import {Box, Flex, Text, type TextProps, VStack} from '@sanity/ui'
 
 import {getReleasePerspective} from '../../../core/components/documentStatus/getReleasePerspective'
 import {useDocumentVersionTitle} from '../../../core/hooks/useDocumentVersionTitle'

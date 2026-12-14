@@ -1,6 +1,6 @@
 import {SearchIcon} from '@sanity/icons/Search'
+import {Flex, Link, Text, VStack} from '@sanity/ui'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
-import {Flex, Link, Text, VStack} from 'ui5'
 
 import {Autocomplete} from '../../../ui-components/autocomplete/Autocomplete'
 import {Dialog} from '../../../ui-components/dialog/Dialog'

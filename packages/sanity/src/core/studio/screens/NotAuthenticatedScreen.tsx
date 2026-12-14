@@ -1,8 +1,8 @@
 import {getProviderTitle} from '@sanity/access-ui'
+import {Box, Text, VStack} from '@sanity/ui'
 /* oxlint-disable i18next/no-literal-string */
 import {useCallback} from 'react'
 import {useObservable} from 'react-rx'
-import {Box, Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'

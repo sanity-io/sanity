@@ -1,6 +1,6 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Flex} from '@sanity/ui'
 import {useCallback, useId} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../../../ui-components/menu/Menu'

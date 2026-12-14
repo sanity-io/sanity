@@ -1,4 +1,4 @@
-import 'ui5/styles.css'
+import '@sanity/ui/styles.css'
 import './styles.css'
 
 import {createRoot} from 'react-dom/client'

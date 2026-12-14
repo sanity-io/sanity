@@ -1,9 +1,9 @@
 import {FaceHappyIcon} from '@sanity/icons/FaceHappy'
 import {FaceIndifferentIcon} from '@sanity/icons/FaceIndifferent'
 import {FaceSadIcon} from '@sanity/icons/FaceSad'
+import {Box, Flex, Switch, Text, TextArea, VStack} from '@sanity/ui'
 import {type ChangeEvent, type ClipboardEvent, useCallback, use, useId, useState} from 'react'
 import {FeedbackContext} from 'sanity/_singletons'
-import {Box, Flex, Switch, Text, TextArea, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'

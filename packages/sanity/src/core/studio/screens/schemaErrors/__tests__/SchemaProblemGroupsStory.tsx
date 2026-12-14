@@ -1,5 +1,5 @@
 import {type SchemaValidationProblemGroup} from '@sanity/types'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {SchemaProblemGroups} from '../SchemaProblemGroups'

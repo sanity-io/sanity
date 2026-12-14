@@ -2,7 +2,7 @@ import {useSelector} from '@xstate/react'
 import debounce from 'lodash-es/debounce.js'
 import {useCallback, useEffect, useMemo, useRef, useState, useEffectEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Tabs} from 'ui5'
+import {Box, Flex, Tabs} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {type VisionQueryRunData} from '../../../__telemetry__/vision.telemetry'

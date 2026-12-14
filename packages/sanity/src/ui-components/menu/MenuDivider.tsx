@@ -1,4 +1,4 @@
-import {Menu as UIMenu, type MenuDividerProps as UIMenuDividerProps} from 'ui5'
+import {Menu as UIMenu, type MenuDividerProps as UIMenuDividerProps} from '@sanity/ui'
 
 /** @internal */
 export type MenuDividerProps = UIMenuDividerProps

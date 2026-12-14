@@ -1,6 +1,6 @@
+import {Box, VStack} from '@sanity/ui'
 import get from 'lodash-es/get.js'
 import {PureComponent} from 'react'
-import {Box, VStack} from 'ui5'
 
 import {toneProps} from '../../../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'

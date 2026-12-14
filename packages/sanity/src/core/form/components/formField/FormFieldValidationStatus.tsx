@@ -1,5 +1,5 @@
 import {type FormNodeValidation} from '@sanity/types'
-import {Text, Box, Flex, VStack, type Placement, type TextProps} from 'ui5'
+import {Text, Box, Flex, VStack, type Placement, type TextProps} from '@sanity/ui'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useListFormat} from '../../../hooks/useListFormat'

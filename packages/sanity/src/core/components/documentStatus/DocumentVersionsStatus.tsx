@@ -1,5 +1,5 @@
+import {Text, Flex, Box, VStack} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {useDocumentVersionTitle} from '../../hooks/useDocumentVersionTitle'
 import {useRelativeTime} from '../../hooks/useRelativeTime'

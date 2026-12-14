@@ -1,6 +1,6 @@
+import {Box, Flex, VStack} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ReactNode, useRef} from 'react'
-import {Box, Flex, VStack} from 'ui5'
 
 import {type CardTone, toneProps} from '../../../../../ui-components/tones/tones'
 import {useDidUpdate} from '../../../hooks/useDidUpdate'

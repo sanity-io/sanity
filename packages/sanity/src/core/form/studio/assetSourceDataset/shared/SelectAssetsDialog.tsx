@@ -1,6 +1,7 @@
 import {DownloadIcon} from '@sanity/icons/Download'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type Asset, type AssetFromSource, type AssetSourceComponentProps} from '@sanity/types'
+import {Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 import uniqueId from 'lodash-es/uniqueId.js'
 import {
   type KeyboardEvent,
@@ -13,7 +14,6 @@ import {
   type RefAttributes,
 } from 'react'
 import {type Subscription} from 'rxjs'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'

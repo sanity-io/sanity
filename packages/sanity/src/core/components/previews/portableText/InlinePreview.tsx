@@ -1,4 +1,4 @@
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {PREVIEW_SIZES} from '../constants'

@@ -1,6 +1,6 @@
 import {useCallback, useMemo, useState, useSyncExternalStore} from 'react'
 import {type StudioThemeColorSchemeKey, StudioLayout, Studio, StudioProvider} from 'sanity'
-import {Box, Button, Flex} from 'ui5'
+import {Box, Button, Flex} from '@sanity/ui'
 
 import config from '../sanity.config'
 

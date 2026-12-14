@@ -1,5 +1,6 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type CurrentUser} from '@sanity/types'
+import {type PaddingProps, Flex, VStack} from '@sanity/ui'
 import {
   type KeyboardEvent,
   memo,
@@ -9,7 +10,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {type PaddingProps, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useLayer} from '../../../../ui-components/layer/useLayer'

@@ -1,5 +1,6 @@
 import {ResetIcon} from '@sanity/icons/Reset'
 import {isTitledListValue, type TitledListValue} from '@sanity/types'
+import {Radio, Select, Text, Box, Flex, type TextProps} from '@sanity/ui'
 import capitalize from 'lodash-es/capitalize.js'
 import {
   type ChangeEvent,
@@ -10,7 +11,6 @@ import {
   useMemo,
   type RefAttributes,
 } from 'react'
-import {Radio, Select, Text, Box, Flex, type TextProps} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {useCustomValidity} from '../../../ui-components/hooks/useCustomValidity'

@@ -1,9 +1,9 @@
 import {MenuIcon} from '@sanity/icons/Menu'
+import {Grid, Flex, Box} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type CSSProperties, useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
 import {NavbarContext} from 'sanity/_singletons'
 import {type RouterState, useRouterState} from 'sanity/router'
-import {Grid, Flex, Box} from 'ui5'
 
 import {BoundaryElementProvider} from '../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {Button} from '../../../../ui-components/button/Button'

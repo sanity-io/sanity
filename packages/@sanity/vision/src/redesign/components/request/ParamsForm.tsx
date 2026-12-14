@@ -19,7 +19,7 @@ import {
   useState,
 } from 'react'
 import {InlineCode, useTranslation, type TFunction} from 'sanity/i18n'
-import {Box, Button, Checkbox, Flex, Icon, IconButton, Text, TextArea, VStack} from 'ui5'
+import {Box, Button, Checkbox, Flex, Icon, IconButton, Text, TextArea, VStack} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type Params} from '../../../util/parseParams'

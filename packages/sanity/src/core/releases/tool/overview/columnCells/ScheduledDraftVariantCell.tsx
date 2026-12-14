@@ -1,4 +1,4 @@
-import {Box, Flex} from 'ui5'
+import {Box, Flex} from '@sanity/ui'
 
 import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {useScheduledDraftDocument} from '../../../../singleDocRelease/hooks/useScheduledDraftDocument'

@@ -1,6 +1,6 @@
 import {DocumentIcon} from '@sanity/icons/Document'
+import {Box, Text, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {NewDocumentListOption} from '../NewDocumentListOption'

@@ -1,8 +1,8 @@
 import {type StackablePerspective} from '@sanity/client'
+import {Box, Flex} from '@sanity/ui'
 import {motion, type Transition, type Variants} from 'motion/react'
 import {type CSSProperties, type RefObject, useState} from 'react'
 import FocusLock from 'react-focus-lock'
-import {Box, Flex} from 'ui5'
 
 import {Portal} from '../../../../../../ui-components/portal/Portal'
 import {supportsTouch} from '../../../../../util/supportsTouch'

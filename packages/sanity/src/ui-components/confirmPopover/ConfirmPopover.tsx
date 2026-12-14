@@ -1,7 +1,7 @@
+import {Text, Flex, Grid, Box} from '@sanity/ui'
 /* oxlint-disable @sanity/i18n/no-i18next-import */
 import {type ComponentType, type ReactNode, useCallback, useRef} from 'react'
 import {useTranslation} from 'react-i18next'
-import {Text, Flex, Grid, Box} from 'ui5'
 
 import {Button} from '../button/Button'
 import {useClickOutsideEvent} from '../hooks/useClickOutsideEvent'

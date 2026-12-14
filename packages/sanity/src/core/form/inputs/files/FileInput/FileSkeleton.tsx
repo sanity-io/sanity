@@ -1,4 +1,4 @@
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {TextSkeleton} from '../../../../../ui-components/skeleton/TextSkeleton'

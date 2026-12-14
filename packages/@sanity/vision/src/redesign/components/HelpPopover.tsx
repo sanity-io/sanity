@@ -1,7 +1,7 @@
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {type KeyboardEvent, type ReactNode, useId, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Link, type Placement, Popover, PressArea, Text, VStack} from 'ui5'
+import {Link, type Placement, Popover, PressArea, Text, VStack} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../i18n'
 import * as styles from './HelpPopover.module.css'

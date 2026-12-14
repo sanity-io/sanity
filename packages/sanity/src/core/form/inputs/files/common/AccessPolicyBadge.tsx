@@ -1,5 +1,5 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Box, Flex, Icon, Text} from 'ui5'
+import {Box, Flex, Icon, Text} from '@sanity/ui'
 
 import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'

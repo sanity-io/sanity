@@ -1,3 +1,4 @@
+import {Box, Flex, type Placement, Text} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   cloneElement,
@@ -18,7 +19,6 @@ import {
 } from 'react'
 import {createPortal} from 'react-dom'
 import {TooltipDelayGroupContext} from 'sanity/_singletons'
-import {Box, Flex, type Placement, Text} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
 import {composeRefs} from '../hooks/composeRefs'

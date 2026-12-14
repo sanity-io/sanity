@@ -1,6 +1,6 @@
 import {type ReleaseDocument, type ReleaseType} from '@sanity/client'
+import {Box, Spinner, Flex, VStack} from '@sanity/ui'
 import {type JSX, type RefObject, useMemo} from 'react'
-import {Box, Spinner, Flex, VStack} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CreateReleaseMenuItem} from '../../../releases/components/CreateReleaseMenuItem'

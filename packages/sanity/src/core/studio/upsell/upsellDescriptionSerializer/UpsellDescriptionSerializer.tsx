@@ -7,10 +7,10 @@ import {
 import {Icon as IconWrapper, type IconSymbol} from '@sanity/icons'
 import {LinkIcon} from '@sanity/icons/Link'
 import {type PortableTextBlock} from '@sanity/types'
+import {Box, Flex, Heading, Icon, Text} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ReactNode, use, useEffect, useMemo, useState} from 'react'
 import {UpsellDescriptionSerializerContext} from 'sanity/_singletons'
-import {Box, Flex, Heading, Icon, Text} from 'ui5'
 
 import {interpolateTemplate} from '../../../util/interpolateTemplate'
 import {transformBlocks} from './helpers'

@@ -1,9 +1,9 @@
 import {PinIcon} from '@sanity/icons/Pin'
 import {PinFilledIcon} from '@sanity/icons/PinFilled'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Box, Flex, Text} from '@sanity/ui'
 import {useCallback} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Box, Flex, Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'

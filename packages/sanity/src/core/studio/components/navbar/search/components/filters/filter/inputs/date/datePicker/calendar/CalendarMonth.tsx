@@ -1,4 +1,4 @@
-import {Text, Grid, Box} from 'ui5'
+import {Text, Grid, Box} from '@sanity/ui'
 
 import {useTranslation} from '../../../../../../../../../../../i18n/hooks/useTranslation'
 import {CalendarDay} from './CalendarDay'

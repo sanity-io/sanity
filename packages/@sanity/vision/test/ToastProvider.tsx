@@ -1,6 +1,6 @@
 import {type ReactNode, useLayoutEffect, useMemo, useRef} from 'react'
 import {ToastContext, type ToastContextValue, type ToastParams} from 'sanity/_singletons'
-import {Toaster, type ToastParams as ToasterParams, useToast as useToaster} from 'ui5'
+import {Toaster, type ToastParams as ToasterParams, useToast as useToaster} from '@sanity/ui'
 
 const TONES = {
   error: 'critical',

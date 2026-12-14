@@ -1,4 +1,4 @@
-import {Box, Flex, Spinner, Text, VStack} from 'ui5'
+import {Box, Flex, Spinner, Text, VStack} from '@sanity/ui'
 
 import {useQuery} from './loader'
 

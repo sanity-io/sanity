@@ -1,7 +1,7 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
 import {fn, expect, screen, userEvent, within} from 'storybook/test'
-import {Box, Eyebrow, Flex, Text, VStack} from 'ui5'
+import {Box, Eyebrow, Flex, Text, VStack} from '@sanity/ui'
 
 import {HighlightedCode} from '../HighlightedCode'
 import {VisionTooltip} from '../VisionTooltip'

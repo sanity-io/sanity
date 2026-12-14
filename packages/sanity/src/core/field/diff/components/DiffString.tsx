@@ -1,5 +1,5 @@
+import {Text} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {Text} from 'ui5'
 
 import {toneClassName} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

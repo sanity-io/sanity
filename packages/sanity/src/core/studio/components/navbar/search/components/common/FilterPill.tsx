@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {Box} from 'ui5'
 
 import {toneProps} from '../../../../../../../ui-components/tones/tones'
 import {type SearchFilter} from '../../types'

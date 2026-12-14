@@ -6,7 +6,7 @@ import {PackageIcon} from '@sanity/icons/Package'
 import {RocketIcon} from '@sanity/icons/Rocket'
 import {TrendUpwardIcon} from '@sanity/icons/TrendUpward'
 import {defineArrayMember, defineField, defineType, type PreviewProps} from 'sanity'
-import {Text, Flex} from 'ui5'
+import {Text, Flex} from '@sanity/ui'
 
 export const articleImage = defineType({
   type: 'image',

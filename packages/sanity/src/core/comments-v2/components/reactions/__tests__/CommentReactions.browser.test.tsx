@@ -1,7 +1,7 @@
 import {configure} from '@chromatic-com/vitest'
 import {type CurrentUser} from '@sanity/types'
+import {Box, Text} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Box, Text} from 'ui5'
 import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

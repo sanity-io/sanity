@@ -1,5 +1,5 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Box, Flex, Icon, type PaddingProps, VStack} from 'ui5'
+import {Box, Flex, Icon, type PaddingProps, VStack} from '@sanity/ui'
 
 import {TextWithTone} from '../../../../../../../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'

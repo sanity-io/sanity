@@ -4,7 +4,7 @@ import {type CSSProperties, useCallback, useEffect, useMemo, useRef, useState} f
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {type SanityClient, useDocumentStore} from 'sanity'
-import {Badge, Box, Button, Text, Container, Flex, VStack, Link, type ToastContextValue} from 'ui5'
+import {Badge, Box, Button, Text, Container, Flex, VStack, Link, type ToastContextValue} from '@sanity/ui'
 
 import {Dialog} from '../../ui/Dialog'
 import {useToast} from '../../ui/useToast'

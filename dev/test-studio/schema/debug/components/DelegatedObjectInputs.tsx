@@ -25,7 +25,7 @@ import {
   FileInput,
   ImageInput,
 } from 'sanity'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 /* These ensure that all the native inputs are exported and assignable to defineField.components.input*/
 function DelegateBorder({children}: {children?: ReactNode | undefined}) {

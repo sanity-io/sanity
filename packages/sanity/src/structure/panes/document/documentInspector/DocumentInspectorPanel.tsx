@@ -1,5 +1,5 @@
 import {Suspense, useCallback} from 'react'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {Resizable} from '../../../../core/components/resizer/Resizable'
 import {usePane} from '../../../components/pane/usePane'

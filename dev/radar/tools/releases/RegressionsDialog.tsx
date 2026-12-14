@@ -3,7 +3,7 @@ import {LaunchIcon} from '@sanity/icons/Launch'
 import {type CSSProperties, useMemo, useState} from 'react'
 import {type SanityClient} from 'sanity'
 import {useLink} from 'sanity/router'
-import {Badge, Box, Button, Flex, Icon, IconButton, Link, Select, Text, VStack} from 'ui5'
+import {Badge, Box, Button, Flex, Icon, IconButton, Link, Select, Text, VStack} from '@sanity/ui'
 
 import {Dialog} from '../../ui/Dialog'
 import {badgeTone, surfaceTone} from '../../ui/tones'

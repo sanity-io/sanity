@@ -7,7 +7,7 @@ import {
   useEffect,
   useState,
 } from 'react'
-import {Flex, Hotkeys, PressArea, Text, Tooltip, type TooltipProps} from 'ui5'
+import {Flex, Hotkeys, PressArea, Text, Tooltip, type TooltipProps} from '@sanity/ui'
 
 import {cx} from '../util/cx'
 import * as styles from './redesign.module.css'

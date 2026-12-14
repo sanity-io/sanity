@@ -8,7 +8,7 @@ import {
   useEffect,
   useRef,
 } from 'react'
-import {Icon, TextInput} from 'ui5'
+import {Icon, TextInput} from '@sanity/ui'
 
 import {cx} from '../util/cx'
 import * as styles from './VisionTextInput.module.css'

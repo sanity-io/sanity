@@ -3,7 +3,7 @@ import {useObservable} from 'react-rx'
 import {isObservable, type Observable, of} from 'rxjs'
 import {map} from 'rxjs/operators'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {Delay} from '../../../core/components/Delay'
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'

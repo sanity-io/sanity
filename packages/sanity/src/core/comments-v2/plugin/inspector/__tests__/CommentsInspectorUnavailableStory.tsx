@@ -1,4 +1,4 @@
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'

@@ -1,6 +1,6 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
+import {Box, Flex, Icon, Text} from '@sanity/ui'
 import {Component, type ReactNode} from 'react'
-import {Box, Flex, Icon, Text} from 'ui5'
 
 import {isDev} from '../../../environment'
 import {type TFunction} from '../../../i18n/types'

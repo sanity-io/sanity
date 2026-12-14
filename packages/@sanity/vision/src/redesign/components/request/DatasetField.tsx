@@ -2,7 +2,7 @@ import {useMemo, useRef, useState} from 'react'
 import {type WorkspaceSummary} from 'sanity'
 import {useWorkspaces} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Text, VStack} from 'ui5'
+import {Text, VStack} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionDatasetMode} from '../../store/types'

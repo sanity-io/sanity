@@ -1,7 +1,7 @@
 import {SearchIcon} from '@sanity/icons/Search'
 import {SpinnerIcon} from '@sanity/icons/Spinner'
+import {Flex, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Flex, Text} from 'ui5'
 
 import {TextInput} from '../TextInput'
 

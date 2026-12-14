@@ -1,6 +1,6 @@
+import {VStack} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {useMemo} from 'react'
-import {VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {type Tool} from '../../../../config/types'

@@ -1,5 +1,5 @@
 /* oxlint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
-import {Heading, VStack, Flex} from 'ui5'
+import {Heading, VStack, Flex} from '@sanity/ui'
 
 import {Button} from '../../../ui-components/button/Button'
 

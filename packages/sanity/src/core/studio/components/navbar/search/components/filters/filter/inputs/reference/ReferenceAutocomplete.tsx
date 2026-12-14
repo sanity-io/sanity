@@ -1,6 +1,6 @@
 import {type ReferenceValue, type SchemaType} from '@sanity/types'
+import {Text, Flex, Box} from '@sanity/ui'
 import {useCallback, useId, useMemo, useRef, useState, type Ref, type RefAttributes} from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Autocomplete} from '../../../../../../../../../../ui-components/autocomplete/Autocomplete'
 import {Popover} from '../../../../../../../../../../ui-components/popover/Popover'

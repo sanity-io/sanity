@@ -1,6 +1,6 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Box, Text, type TextProps, VStack} from 'ui5'
+import {Box, Text, type TextProps, VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {type CardTone} from '../../../../../../ui-components/tones/tones'

@@ -1,5 +1,5 @@
+import {Text, Box, VStack} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {Text, Box, VStack} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {toneClassName} from '../../../../ui-components/tones/tones'

@@ -11,7 +11,7 @@ import {
   useId,
   useLayoutEffect,
 } from 'react'
-import {Flex, type Placement} from 'ui5'
+import {Flex, type Placement} from '@sanity/ui'
 
 interface PopoverProps {
   /** The element the popover anchors to, when `referenceElement` is not set. */

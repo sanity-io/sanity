@@ -2,7 +2,7 @@ import {stegaClean} from '@sanity/client/stega'
 import {createDataAttribute} from '@sanity/visual-editing-csm'
 import {registerLanguage} from 'react-refractor'
 import markdown from 'refractor/markdown'
-import {Code, Text, Box, VStack} from 'ui5'
+import {Code, Text, Box, VStack} from '@sanity/ui'
 
 import {useQuery} from './loader'
 

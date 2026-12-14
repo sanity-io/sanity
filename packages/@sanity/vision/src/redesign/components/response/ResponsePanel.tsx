@@ -5,7 +5,7 @@ import {useSelector} from '@xstate/react'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Badge, Eyebrow} from 'ui5'
+import {Text, Box, Flex, Badge, Eyebrow} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {firstEditorLineStyle} from '../../../codemirror/editorMetrics'

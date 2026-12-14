@@ -1,6 +1,6 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {type Placement} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {type Placement} from 'ui5'
 
 import {Button} from '../../../../../../../../ui-components/button/Button'
 import {useClickOutsideEvent} from '../../../../../../../../ui-components/hooks/useClickOutsideEvent'

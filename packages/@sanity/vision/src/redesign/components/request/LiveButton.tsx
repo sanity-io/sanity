@@ -1,7 +1,7 @@
 import {StopIcon} from '@sanity/icons/Stop'
 import {SyncIcon} from '@sanity/icons/Sync'
 import {useTranslation} from 'sanity/i18n'
-import {Button, Text} from 'ui5'
+import {Button, Text} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import * as styles from '../redesign.module.css'

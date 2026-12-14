@@ -1,6 +1,6 @@
 import {type BooleanSchemaType} from '@sanity/types'
+import {Box, Text, VStack} from '@sanity/ui'
 import {DocumentChangeContext} from 'sanity/_singletons'
-import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {type DocumentChangeContextInstance} from '../../../../diff/contexts/DocumentChangeContext'

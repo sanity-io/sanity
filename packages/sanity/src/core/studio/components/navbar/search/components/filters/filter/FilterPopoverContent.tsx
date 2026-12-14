@@ -1,4 +1,4 @@
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {type SearchFilter} from '../../../types'
 import {FilterForm} from './FilterForm'

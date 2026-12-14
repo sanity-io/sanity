@@ -5,7 +5,7 @@ import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useClient, useCurrentUser, useDocumentStore} from 'sanity'
 import {InlineCode} from 'sanity/i18n'
-import {Badge, Box, Button, Text, Container, Flex, VStack, Icon, Link} from 'ui5'
+import {Badge, Box, Button, Text, Container, Flex, VStack, Icon, Link} from '@sanity/ui'
 
 import {badgeTone} from '../../ui/tones'
 import {useToast} from '../../ui/useToast'

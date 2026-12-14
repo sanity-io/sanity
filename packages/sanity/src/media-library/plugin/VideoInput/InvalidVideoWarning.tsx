@@ -1,6 +1,6 @@
 import {ResetIcon} from '@sanity/icons/Reset'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 
 import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
 import {Button} from '../../../ui-components/button/Button'

@@ -1,4 +1,4 @@
-import {Flex, Box} from 'ui5'
+import {Flex, Box} from '@sanity/ui'
 
 import {DashboardLink} from '../../../../core/components/DashboardLink'
 import {PreviewCard} from '../../../../core/components/previewCard/PreviewCard'

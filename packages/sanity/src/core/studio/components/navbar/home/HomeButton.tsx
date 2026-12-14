@@ -1,5 +1,5 @@
+import {Box, Flex} from '@sanity/ui'
 import {useStateLink} from 'sanity/router'
-import {Box, Flex} from 'ui5'
 
 import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'

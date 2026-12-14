@@ -1,5 +1,5 @@
 import {type ArraySchemaType, type FormNodeValidation} from '@sanity/types'
-import {Box, Text} from 'ui5'
+import {Box, Text} from '@sanity/ui'
 
 import {toneProps} from '../../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

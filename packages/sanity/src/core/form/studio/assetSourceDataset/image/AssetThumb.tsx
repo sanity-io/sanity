@@ -1,8 +1,8 @@
 import {type Asset} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {memo, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
-import {Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useToast} from '../../../../../ui-components/toast/useToast'

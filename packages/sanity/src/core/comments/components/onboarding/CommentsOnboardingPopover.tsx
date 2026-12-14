@@ -1,4 +1,4 @@
-import {Text, Box, Flex, VStack} from 'ui5'
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover, type PopoverProps} from '../../../../ui-components/popover/Popover'

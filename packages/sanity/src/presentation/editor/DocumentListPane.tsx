@@ -1,6 +1,6 @@
 import {type ErrorInfo, useCallback, useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Code, Eyebrow, Flex, VStack} from 'ui5'
+import {Box, Code, Eyebrow, Flex, VStack} from '@sanity/ui'
 
 import {getPublishedId} from '../../core/util/draftUtils'
 import {PaneLayout} from '../../structure/components/pane/PaneLayout'

@@ -1,4 +1,5 @@
 import {CloseIcon} from '@sanity/icons/Close'
+import {Text, Flex, Box} from '@sanity/ui'
 import {
   type ComponentProps,
   type ReactNode,
@@ -10,7 +11,6 @@ import {
 } from 'react'
 import FocusLock from 'react-focus-lock'
 import {type PortableTextEditorElement} from 'sanity/_singletons'
-import {Text, Flex, Box} from 'ui5'
 
 import {BoundaryElementProvider} from '../../../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {Button} from '../../../../../../ui-components/button/Button'

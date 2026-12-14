@@ -1,5 +1,5 @@
+import {Flex, Box, type TextProps} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Flex, Box, type TextProps} from 'ui5'
 
 import {TextWithTone} from '../../../../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'

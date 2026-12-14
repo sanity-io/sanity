@@ -5,7 +5,7 @@ import {type InsertMenuOptions, type SchemaType} from '@sanity/types'
 import startCase from 'lodash-es/startCase.js'
 import {useEffect, useReducer, useRef, useState, type ChangeEvent} from 'react'
 import {isValidElementType} from 'react-is'
-import {Box, Flex, Grid, Icon, type IconProps, Text} from 'ui5'
+import {Box, Flex, Grid, Icon, type IconProps, Text} from '@sanity/ui'
 
 import {Button} from '../ui-components/button/Button'
 import {Menu} from '../ui-components/menu/Menu'

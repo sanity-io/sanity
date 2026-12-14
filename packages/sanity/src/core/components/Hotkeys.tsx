@@ -1,5 +1,5 @@
+import {Hotkeys as UIHotkeys, type HotkeysProps as UIHotkeysProps} from '@sanity/ui'
 import {type RefAttributes} from 'react'
-import {Hotkeys as UIHotkeys, type HotkeysProps as UIHotkeysProps} from 'ui5'
 
 /**
  * Properties for the `Hotkeys` component.

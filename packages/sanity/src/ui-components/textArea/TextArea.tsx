@@ -1,4 +1,4 @@
-import {TextArea as UITextArea, type TextAreaProps as UITextAreaProps} from 'ui5'
+import {TextArea as UITextArea, type TextAreaProps as UITextAreaProps} from '@sanity/ui'
 
 import {useCustomValidity} from '../hooks/useCustomValidity'
 

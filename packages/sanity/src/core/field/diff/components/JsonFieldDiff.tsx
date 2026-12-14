@@ -1,4 +1,4 @@
-import {Box, Code, Flex, Text, VStack} from 'ui5'
+import {Box, Code, Flex, Text, VStack} from '@sanity/ui'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type DiffComponent} from '../../types'

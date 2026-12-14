@@ -1,6 +1,6 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Icon, VStack} from 'ui5'
+import {Box, Flex, Icon, VStack} from '@sanity/ui'
 
 import {TextWithTone} from '../../../../core/components/textWithTone/TextWithTone'
 

@@ -1,4 +1,4 @@
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {type Tool} from '../../../../config/types'

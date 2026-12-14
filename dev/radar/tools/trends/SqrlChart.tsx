@@ -3,7 +3,7 @@ import {Group} from '@visx/group'
 import {scaleLinear, scaleTime} from '@visx/scale'
 import {LinePath} from '@visx/shape'
 import {useState} from 'react'
-import {Box, Text, VStack} from 'ui5'
+import {Box, Text, VStack} from '@sanity/ui'
 
 import {resolveTagPositions, type TrendTag} from './data'
 import {

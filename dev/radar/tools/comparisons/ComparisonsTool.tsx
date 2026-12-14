@@ -6,7 +6,7 @@ import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useDocumentStore} from 'sanity'
 import {InlineCode} from 'sanity/i18n'
-import {Badge, Box, Button, Container, Flex, Link, Text, VStack} from 'ui5'
+import {Badge, Box, Button, Container, Flex, Link, Text, VStack} from '@sanity/ui'
 
 import {badgeTone, type SurfaceTone} from '../../ui/tones'
 import {formatValue, scenarioDisplayName} from '../trends/data'

@@ -5,7 +5,7 @@ import {useMemo} from 'react'
 import {type InputProps, isDocumentSchemaType} from 'sanity'
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {usePaneRouter} from 'sanity/structure'
-import {Code, Box, VStack, Eyebrow} from 'ui5'
+import {Code, Box, VStack, Eyebrow} from '@sanity/ui'
 
 import {Button} from '../../../ui/Button'
 import * as styles from './DebugStega.module.css'

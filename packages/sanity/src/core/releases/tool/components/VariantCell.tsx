@@ -1,5 +1,5 @@
+import {Text, Box, Flex} from '@sanity/ui'
 import {memo} from 'react'
-import {Text, Box, Flex} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {VariantMark} from '../../../variants/components/VariantMark'

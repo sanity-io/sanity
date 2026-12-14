@@ -19,7 +19,6 @@ import {perspectiveContextValueMock} from '../../src/core/perspective/__mocks__/
 import {ResourceCacheProvider} from '../../src/core/store/ResourceCacheProvider'
 import {ActiveWorkspaceMatcherProvider} from '../../src/core/studio/activeWorkspaceMatcher/ActiveWorkspaceMatcherProvider'
 import {CopyPasteProvider} from '../../src/core/studio/copyPaste/CopyPasteProvider'
-import {V4ThemeBridge} from '../../src/core/studio/transitional/V4ThemeBridge'
 import {type UpsellData, type UpsellDataResult} from '../../src/core/studio/upsell/types'
 import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {route} from '../../src/router/route'
@@ -126,7 +125,7 @@ export async function createTestProvider({
         <ResourceCacheProvider>
           <ToastProvider>
             <LayerProvider>
-              <V4ThemeBridge scheme="light">
+              <>
                 <WorkspaceProvider workspace={workspace}>
                   <ActiveWorkspaceMatcherProvider
                     activeWorkspace={activeWorkspace}
@@ -148,7 +147,7 @@ export async function createTestProvider({
                     </ResolvedPanesProvider>
                   </ActiveWorkspaceMatcherProvider>
                 </WorkspaceProvider>
-              </V4ThemeBridge>
+              </>
             </LayerProvider>
           </ToastProvider>
         </ResourceCacheProvider>

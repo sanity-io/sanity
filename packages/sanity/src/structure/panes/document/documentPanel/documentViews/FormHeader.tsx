@@ -2,7 +2,7 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type ObjectSchemaType} from '@sanity/types'
 import {type MouseEvent} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Heading, PressArea, Text} from 'ui5'
+import {Box, Flex, Heading, PressArea, Text} from '@sanity/ui'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {structureLocaleNamespace} from '../../../../i18n'

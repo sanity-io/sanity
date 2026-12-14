@@ -1,7 +1,7 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
+import {Box, Eyebrow, Flex} from '@sanity/ui'
 import {memo, useMemo, useState} from 'react'
-import {Box, Eyebrow, Flex} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'

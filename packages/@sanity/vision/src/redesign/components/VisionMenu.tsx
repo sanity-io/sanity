@@ -15,7 +15,7 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Icon, Menu, type Placement, Popover, type PopoverContentProps} from 'ui5'
+import {Icon, Menu, type Placement, Popover, type PopoverContentProps} from '@sanity/ui'
 
 import {cx} from '../util/cx'
 import * as styles from './redesign.module.css'

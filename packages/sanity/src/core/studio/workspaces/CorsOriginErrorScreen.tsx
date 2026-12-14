@@ -1,7 +1,7 @@
 /* eslint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
 import {LaunchIcon} from '@sanity/icons/Launch'
+import {Heading, Text, Flex, VStack, Grid, Box} from '@sanity/ui'
 import {type ReactNode, useMemo} from 'react'
-import {Heading, Text, Flex, VStack, Grid, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {isProd} from '../../environment'

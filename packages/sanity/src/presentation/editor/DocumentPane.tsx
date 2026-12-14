@@ -2,7 +2,7 @@ import {studioPath} from '@sanity/client/csm'
 import {type ErrorInfo, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {type Path} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Code, Eyebrow, VStack} from 'ui5'
+import {Box, Code, Eyebrow, VStack} from '@sanity/ui'
 
 import {LoadingBlock} from '../../core/components/loadingBlock/LoadingBlock'
 import {decodeJsonParams} from '../../router/utils/jsonParamsEncoding'

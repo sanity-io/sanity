@@ -3,7 +3,7 @@ import {CloseIcon} from '@sanity/icons/Close'
 import {clsx} from 'clsx'
 import {type ComponentProps, type MouseEvent, useCallback} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {truncateString} from '../../../../../../core/util/unicodeString'
 import {Button, type ButtonProps} from '../../../../../../ui-components/button/Button'

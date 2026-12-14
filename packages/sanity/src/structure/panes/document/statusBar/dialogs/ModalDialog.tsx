@@ -1,6 +1,6 @@
 import {useId} from 'react'
 import {type DocumentActionModalDialogProps} from 'sanity'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {LegacyLayerProvider} from '../../../../../core/components/transitional/LegacyLayerProvider'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'

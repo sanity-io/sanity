@@ -1,6 +1,6 @@
 import {configure} from '@chromatic-com/vitest'
+import {Box} from '@sanity/ui'
 import {of} from 'rxjs'
-import {Box} from 'ui5'
 import {afterAll, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

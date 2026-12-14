@@ -1,5 +1,5 @@
+import {Code, Text, VStack, Box} from '@sanity/ui'
 import {useState} from 'react'
-import {Code, Text, VStack, Box} from 'ui5'
 import {useHotModuleReload} from 'use-hot-module-reload'
 
 import {ErrorBoundary} from '../../../ui-components/errorBoundary/ErrorBoundary'

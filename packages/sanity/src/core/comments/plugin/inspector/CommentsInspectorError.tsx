@@ -1,4 +1,4 @@
-import {Text, Box, VStack} from 'ui5'
+import {Text, Box, VStack} from '@sanity/ui'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../i18n'

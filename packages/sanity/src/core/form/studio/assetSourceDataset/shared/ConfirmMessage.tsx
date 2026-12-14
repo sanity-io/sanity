@@ -1,6 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {Box, Flex, Grid, Icon, Text} from '@sanity/ui'
 import {type CSSProperties} from 'react'
-import {Box, Flex, Grid, Icon, Text} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'

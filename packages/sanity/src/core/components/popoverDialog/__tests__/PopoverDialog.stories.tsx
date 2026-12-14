@@ -1,6 +1,6 @@
+import {Flex, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {useState} from 'react'
-import {Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {type ContainerWidth} from '../../../../ui-components/dialog/containerWidth'

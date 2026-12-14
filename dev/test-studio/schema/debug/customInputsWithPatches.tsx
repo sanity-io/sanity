@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef} from 'react'
 import {defineField, type ObjectInputProps, type Path, set, unset} from 'sanity'
-import {Grid} from 'ui5'
+import {Grid} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 

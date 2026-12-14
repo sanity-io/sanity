@@ -1,5 +1,5 @@
+import {Grid, Text} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
-import {Grid, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

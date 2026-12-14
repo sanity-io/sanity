@@ -1,5 +1,5 @@
+import {Box, Flex, Spinner} from '@sanity/ui'
 import {lazy, type ReactNode, Suspense, useState} from 'react'
-import {Box, Flex, Spinner} from 'ui5'
 
 import {useMediaIndex} from '../../../ui-components/hooks/useMediaQuery'
 import {LayerProvider} from '../../../ui-components/layer/LayerProvider'

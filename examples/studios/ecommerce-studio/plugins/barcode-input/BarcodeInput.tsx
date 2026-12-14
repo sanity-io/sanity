@@ -6,7 +6,7 @@ import {useState} from 'react'
 import Barcode from 'react-barcode'
 import {type FieldMember, type ObjectInputProps} from 'sanity'
 import {MemberField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Box, Text} from 'ui5'
+import {Box, Text} from '@sanity/ui'
 
 interface BarcodeValue {
   barcode?: string

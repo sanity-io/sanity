@@ -1,5 +1,5 @@
+import {Box, type MarginProps, type PaddingProps} from '@sanity/ui'
 import {memo, useCallback} from 'react'
-import {Box, type MarginProps, type PaddingProps} from 'ui5'
 
 import {SelectableCard} from '../../../../../../../../../ui-components/selectableCard/SelectableCard'
 import {useSearchState} from '../../../../contexts/search/useSearchState'

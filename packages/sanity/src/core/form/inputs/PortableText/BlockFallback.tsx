@@ -1,4 +1,4 @@
-import {Box, Flex, type PaddingProps} from 'ui5'
+import {Box, Flex, type PaddingProps} from '@sanity/ui'
 
 import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
 import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'

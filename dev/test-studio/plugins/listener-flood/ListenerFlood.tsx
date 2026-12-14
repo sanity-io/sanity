@@ -1,6 +1,6 @@
 import {useEffect, useState, type ChangeEvent} from 'react'
 import {useClient} from 'sanity'
-import {Box, Flex, Text, TextInput, VStack} from 'ui5'
+import {Box, Flex, Text, TextInput, VStack} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 

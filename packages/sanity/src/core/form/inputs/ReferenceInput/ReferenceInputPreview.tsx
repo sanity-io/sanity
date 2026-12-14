@@ -2,6 +2,7 @@ import {LaunchIcon as OpenInNewTabIcon} from '@sanity/icons/Launch'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Reference} from '@sanity/types'
+import {Box, Flex, VStack} from '@sanity/ui'
 import {
   type ComponentProps,
   type FocusEvent,
@@ -13,7 +14,6 @@ import {
   type RefAttributes,
 } from 'react'
 import {IntentLink} from 'sanity/router'
-import {Box, Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'

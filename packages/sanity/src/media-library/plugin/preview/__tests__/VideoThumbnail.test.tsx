@@ -2,7 +2,6 @@ import {fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useClient} from '../../../../core/hooks/useClient'
-import {V4ThemeBridge} from '../../../../core/studio/transitional/V4ThemeBridge'
 import {type VideoPlaybackInfoLoadable} from '../../VideoInput/useVideoPlaybackInfo'
 import {
   getVideoThumbnailParams,
@@ -34,9 +33,9 @@ const playbackInfo = {
 
 function renderContent(state: VideoPlaybackInfoLoadable) {
   return render(
-    <V4ThemeBridge scheme="light">
+    <>
       <VideoThumbnailContent state={state} />
-    </V4ThemeBridge>,
+    </>,
   )
 }
 
@@ -151,9 +150,9 @@ describe('VideoThumbnail', () => {
 
   it('loads a thumbnail through useVideoPlaybackInfo with a mocked client', async () => {
     render(
-      <V4ThemeBridge scheme="light">
+      <>
         <VideoThumbnail value={value} dimensions={dimensions} />
-      </V4ThemeBridge>,
+      </>,
     )
 
     expect(screen.getByTestId('video-thumbnail-loading')).toBeInTheDocument()

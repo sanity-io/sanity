@@ -1,4 +1,4 @@
-import {Box, HStack, Text, VStack} from 'ui5'
+import {Box, HStack, Text, VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {type Annotation} from '../../../types'

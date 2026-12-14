@@ -1,7 +1,7 @@
 import {type StackablePerspective} from '@sanity/client'
+import {Box, Flex} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type MouseEvent, useCallback, useDeferredValue} from 'react'
-import {Box, Flex} from 'ui5'
 
 import {CommandList} from '../../../../../../components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../../../../components/commandList/types'

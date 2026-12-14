@@ -227,8 +227,8 @@ catalogs:
       specifier: ^0.35.5
       version: 0.35.5
     '@sanity/ui':
-      specifier: ^4.4.16
-      version: 4.4.16
+      specifier: 5.0.0-alpha.31
+      version: 5.0.0-alpha.31
     '@tsdown/css':
       specifier: ^0.23.8
       version: 0.23.8
@@ -298,18 +298,12 @@ catalogs:
     storybook:
       specifier: ^11.0.2
       version: 11.0.3
-    styled-components:
-      specifier: ^6.7.0
-      version: 6.7.0
     tsdown:
       specifier: ^0.23.8
       version: 0.23.8
     typescript:
       specifier: ^7.0.2
       version: 7.0.2
-    ui5:
-      specifier: npm:@sanity/ui@5.0.0-alpha.31
-      version: 5.0.0-alpha.31
     vite:
       specifier: ^8.4.1
       version: 8.4.1
@@ -443,9 +437,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
     devDependencies:
       '@repo/pandacss':
         specifier: workspace:*
@@ -471,15 +462,15 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
 
   dev/design-studio:
     dependencies:
       '@sanity/icons':
         specifier: ^5.4.1
         version: 5.4.1(react@19.3.1)
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -489,12 +480,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       vite:
         specifier: 'catalog:'
         version: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
@@ -523,9 +508,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
     devDependencies:
       '@playwright/test':
         specifier: 'catalog:'
@@ -545,6 +527,9 @@ importers:
 
   dev/embedded-studio:
     dependencies:
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -554,12 +539,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@types/react':
         specifier: 'catalog:'
@@ -600,9 +579,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
     devDependencies:
       rimraf:
         specifier: 'catalog:'
@@ -625,6 +601,9 @@ importers:
       '@sanity/types':
         specifier: workspace:*
         version: link:../../packages/@sanity/types
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       '@sanity/visual-editing-csm':
         specifier: ^3.0.19
         version: 3.0.19(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)(typescript@7.0.2)
@@ -640,9 +619,6 @@ importers:
       refractor:
         specifier: ^5.0.0
         version: 5.0.0
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@types/react':
         specifier: 'catalog:'
@@ -674,6 +650,9 @@ importers:
       '@sanity/icons':
         specifier: ^5.4.1
         version: 5.4.1(react@19.3.1)
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       '@visx/axis':
         specifier: ^4.0.0
         version: 4.0.0(@types/react@19.3.3)(react@19.3.1)
@@ -707,12 +686,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       vite:
         specifier: 'catalog:'
         version: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
@@ -753,9 +726,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
 
   dev/starter-studio:
     dependencies:
@@ -771,9 +741,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
     devDependencies:
       rimraf:
         specifier: 'catalog:'
@@ -783,7 +750,7 @@ importers:
     dependencies:
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -793,12 +760,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@chromatic-com/storybook':
         specifier: ^5.6.1
@@ -848,6 +809,9 @@ importers:
 
   dev/studio-diagnostics-viewer:
     dependencies:
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -857,12 +821,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@repo/pandacss':
         specifier: workspace:*
@@ -897,6 +855,9 @@ importers:
       '@sanity/icons':
         specifier: ^5.4.1
         version: 5.4.1(react@19.3.1)
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       '@sanity/vision':
         specifier: workspace:*
         version: link:../../packages/@sanity/vision
@@ -915,12 +876,6 @@ importers:
       sanity-test-studio:
         specifier: workspace:*
         version: link:../test-studio
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       urlpattern-polyfill:
         specifier: ^10.1.0
         version: 10.1.0
@@ -946,9 +901,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
     devDependencies:
       rimraf:
         specifier: 'catalog:'
@@ -1001,6 +953,9 @@ importers:
       '@sanity/types':
         specifier: workspace:*
         version: link:../../packages/@sanity/types
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       '@sanity/util':
         specifier: workspace:*
         version: link:../../packages/@sanity/util
@@ -1040,12 +995,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@repo/css-modules-kit':
         specifier: workspace:*
@@ -1189,9 +1138,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
 
   examples/studios/clean-studio:
     dependencies:
@@ -1204,12 +1150,12 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
 
   examples/studios/ecommerce-studio:
     dependencies:
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1222,12 +1168,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       rimraf:
         specifier: 'catalog:'
@@ -1235,6 +1175,9 @@ importers:
 
   examples/studios/intents-and-routing:
     dependencies:
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       '@sanity/vision':
         specifier: workspace:*
         version: link:../../../packages/@sanity/vision
@@ -1247,12 +1190,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
 
   examples/studios/movies-studio:
     dependencies:
@@ -1268,9 +1205,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
     devDependencies:
       rimraf:
         specifier: 'catalog:'
@@ -1849,15 +1783,15 @@ importers:
       '@sanity/icons':
         specifier: ^5.4.1
         version: 5.4.1(react@19.3.1)
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       react-rx:
         specifier: 'catalog:'
         version: 7.1.0(react@19.3.1)(rxjs@7.8.2)
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@repo/test-config':
         specifier: workspace:*
@@ -2249,6 +2183,9 @@ importers:
       '@sanity/telemetry':
         specifier: 'catalog:'
         version: 1.1.0(react@19.3.1)
+      '@sanity/ui':
+        specifier: 'catalog:'
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       '@sanity/uuid':
         specifier: ^3.0.3
         version: 3.0.3
@@ -2297,9 +2234,6 @@ importers:
       rxjs:
         specifier: ^7.8.2
         version: 7.8.2
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       xstate:
         specifier: ^5.33.5
         version: 5.33.5
@@ -2370,9 +2304,6 @@ importers:
       storybook:
         specifier: 'catalog:'
         version: 11.0.3(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.8(@tsdown/css@0.23.8)(@vitejs/devtools@0.9.1)(oxc-resolver@11.24.2)(publint@0.3.25)(tsx@4.23.15)(typescript@7.0.2)
@@ -2551,7 +2482,7 @@ importers:
         version: link:../@sanity/types
       '@sanity/ui':
         specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)
       '@sanity/util':
         specifier: workspace:*
         version: link:../@sanity/util
@@ -2687,9 +2618,6 @@ importers:
       swr:
         specifier: ^2.5.1
         version: 2.5.1(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       use-device-pixel-ratio:
         specifier: ^2.0.0
         version: 2.0.0(react@19.3.1)
@@ -2820,9 +2748,6 @@ importers:
       storybook:
         specifier: 'catalog:'
         version: 11.0.3(@types/react@19.3.3)(prettier@3.10.1)(react@19.3.1)
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       tsdown:
         specifier: 'catalog:'
         version: 0.23.8(@tsdown/css@0.23.8)(@vitejs/devtools@0.9.1)(oxc-resolver@11.24.2)(publint@0.3.25)(tsx@4.23.15)(typescript@7.0.2)
@@ -2898,9 +2823,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
       tsx:
         specifier: ^4.23.15
         version: 4.23.15
@@ -2950,9 +2872,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
     devDependencies:
       '@repo/tsconfig':
         specifier: workspace:*
@@ -4598,12 +4517,6 @@ packages:
   '@emnapi/wasi-threads@1.2.2':
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
 
-  '@emotion/is-prop-valid@1.4.0':
-    resolution: {integrity: sha512-QgD4fyscGcbbKwJmqNvUMSE02OsHUa+lAWKdEUIJKgqe5IwRSKd7+KhibEWdaKwgjLj0DRSHA9biAIqGBk05lw==}
-
-  '@emotion/memoize@0.9.0':
-    resolution: {integrity: sha512-30FAj7/EoJ5mwVPOWhAyCX+FPfMDrVecJAM+Iw9NRoSl4BBAQeqj4cApHHUXOVvIPgLVDsCFoz/hGD+5QQD1GQ==}
-
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
     engines: {node: '>=18'}
@@ -4808,12 +4721,6 @@ packages:
 
   '@floating-ui/dom@1.8.0':
     resolution: {integrity: sha512-yXSrzeHZBTZadLOlfyhCkJHNeLJnHRnRInwdZ40L7ZiaAtrBwoYlsDrX3v5zB1Utk7CLfzcOVnVVWoXEky7Ceg==}
-
-  '@floating-ui/react-dom@2.1.9':
-    resolution: {integrity: sha512-JDjEFGCpImxDCA7JJKviA0M9+RtmJdj0m/NVU5IMgBK+AmZouAQQ7/+2GLH0GXXY0YMw9oXPB8hKdbPYg5QLYg==}
-    peerDependencies:
-      react: '>=16.8.0'
-      react-dom: '>=16.8.0'
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
@@ -8239,14 +8146,6 @@ packages:
       oxc-transform-react:
         optional: true
 
-  '@sanity/ui@4.4.16':
-    resolution: {integrity: sha512-jLcBx4M+wxxQSEAtDEqiTOCBnsdx/eRK5WlvBWNFvmt3eQwQPwvgbpAsfApmgXTPLyi6snykHYAq8DbLwvKMjg==}
-    engines: {node: '>=22.12'}
-    peerDependencies:
-      react: ^19.2
-      react-dom: ^19.2
-      styled-components: ^6.1 || ^7.0.0-0
-
   '@sanity/ui@5.0.0-alpha.31':
     resolution: {integrity: sha512-A46wkUdtRVZLBxGkNDFZxTQU5APOG102KbK3/IA7DjT70YUooiZv0OJVd/0lv7QG+aVdlhw42s0R/PwMpsfYSw==}
     engines: {node: '>=20.19 <22 || >=22.12'}
@@ -8928,9 +8827,6 @@ packages:
 
   '@types/speakingurl@13.0.6':
     resolution: {integrity: sha512-ywkRHNHBwq0mFs/2HRgW6TEBAzH66G8f2Txzh1aGR0UC9ZoAUHfHxLZGDhwMpck4BpSnB61eNFIFmlV+TJ+KUA==}
-
-  '@types/stylis@4.2.7':
-    resolution: {integrity: sha512-VgDNokpBoKF+wrdvhAAfS55OMQpL6QRglwTwNC3kIgBrzZxA4WsFj+2eLfEA/uMUDzBcEhYmjSbwQakn/i3ajA==}
 
   '@types/tough-cookie@4.0.5':
     resolution: {integrity: sha512-/Ad8+nIOV7Rl++6f1BdKxFSMgmoqEoYbHRpPcx3JEfv8VRsQe9Z4mCXeJBzxs7mbHY/XOZZuXlRNfhpVPbs6ZA==}
@@ -10033,9 +9929,6 @@ packages:
     resolution: {integrity: sha512-8WB3Jcas3swSvjIeA2yvCJ+Miyz5l1ZmB6HFb9R1317dt9LCQoswg/BGrmAmkWVEszSrrg4RwmO46qIm2OEnSA==}
     engines: {node: '>=16'}
 
-  camelize@1.0.1:
-    resolution: {integrity: sha512-dU+Tx2fsypxTgtLoE36npi3UqcjSSMNYfkqgmoEhtZrraP5VWq0K7FkWVTYa8eMPtnU/G2txVsfdCJTn9uzpuQ==}
-
   caniuse-lite@1.0.30001829:
     resolution: {integrity: sha512-FeVvlaVr3r+cdHIYXyZhtVkqroSYjYaoNxItxQNjusurUE+IqODawDsbzk02HJgi2RdKiaGGFm+EKbXku+yITg==}
 
@@ -10373,15 +10266,8 @@ packages:
   crypt@0.0.2:
     resolution: {integrity: sha512-mCxBlsHFYh9C+HVpiEacem8FEBnMXgU9gy4zmNC+SXAZNB/1idgp/aulFJ4FgCi7GPEVbfyng092GqL2k2rmow==}
 
-  css-color-keywords@1.0.0:
-    resolution: {integrity: sha512-FyyrDHZKEjXDpNJYvVsV960FiqQyXc/LlYmsxl2BcdMb2WPx0OGRVgTg55rPSyLSNMqP52R9r8geSp7apN3Ofg==}
-    engines: {node: '>=4'}
-
   css-select@5.2.2:
     resolution: {integrity: sha512-TizTzUddG/xYLA3NXodFM0fSbNizXjOKhqiQQwvhlspadZokn1KDy0NZFS0wuEubIYAV5/c1/lAr0TaaFXEXzw==}
-
-  css-to-react-native@3.2.0:
-    resolution: {integrity: sha512-e8RKaLXMOFii+02mOlqwjbD00KSEKqblnpO9e++1aXS1fPQOpS1YoqdVHBqPjHNoxeF2mimzVqawm2KCbEdtHQ==}
 
   css-tree@3.2.1:
     resolution: {integrity: sha512-X7sjQzceUhu1u7Y/ylrRZFU2FS6LRiFVp6rKLPg23y3x3c3DOKAwuXGDp+PAGjh6CSnCjYeAul8pcT8bAl+lSA==}
@@ -10397,9 +10283,6 @@ packages:
   cssstyle@6.2.0:
     resolution: {integrity: sha512-Fm5NvhYathRnXNVndkUsCCuR63DCLVVwGOOwQw782coXFi5HhkXdu289l59HlXZBawsyNccXfWRYvLzcDCdDig==}
     engines: {node: '>=20'}
-
-  csstype@3.2.3:
-    resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
 
   csstype@3.2.4:
     resolution: {integrity: sha512-PoKaoPzQapnEoqUSnHx1u6W6ku8CVEgKsnpmmzU3m1nwkidpPBQ8V/Zq2+bWNrsOKoKLwTGdbx6xF7BXP1zLVQ==}
@@ -14323,25 +14206,6 @@ packages:
   style-mod@4.1.5:
     resolution: {integrity: sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg==}
 
-  styled-components@6.7.0:
-    resolution: {integrity: sha512-bXQPHHWVSyNtLfCd8GM4yg4i5Cq+y7pDuj5gs/hm5+3vQ3G4QieAQ9QybKl4p1THR3qqEiDa/w4kqVDjZ/sO5Q==}
-    engines: {node: '>= 16'}
-    peerDependencies:
-      css-to-react-native: '>= 3.2.0'
-      react: '>= 16.8.0'
-      react-dom: '>= 16.8.0'
-      react-native: '>= 0.68.0'
-    peerDependenciesMeta:
-      css-to-react-native:
-        optional: true
-      react-dom:
-        optional: true
-      react-native:
-        optional: true
-
-  stylis@4.3.6:
-    resolution: {integrity: sha512-yQ3rwFWRfwNUY7H5vpU0wfdkNSnvnJinhF9830Swlaxl03zsOjCfmX0ugac+3LtK0lYSgwL/KXc8oYL3mG4YFQ==}
-
   supports-color@7.2.0:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
@@ -14797,11 +14661,6 @@ packages:
     engines: {node: '>=22.12'}
     peerDependencies:
       react: ^18.0.0 || ^19.0.0
-
-  use-effect-event@2.0.4:
-    resolution: {integrity: sha512-il5ezAwTIxg1dr+eXP+1SS1EpXe6IFy1oADvGxmiCNGCDX1X+ygERRDOFoCyzc+r6ktqag3VITmrw1ZPfoig1g==}
-    peerDependencies:
-      react: ^18.3 || ^19.0.0-0
 
   use-hot-module-reload@2.0.0:
     resolution: {integrity: sha512-RbL/OY1HjHNf5BYSFV3yDtQhIGKjCx9ntEjnUBYsOGc9fTo94nyFTcjtD42/twJkPgMljWpszUIpTGD3LuwHSg==}
@@ -17382,12 +17241,6 @@ snapshots:
     dependencies:
       tslib: 2.9.1
 
-  '@emotion/is-prop-valid@1.4.0':
-    dependencies:
-      '@emotion/memoize': 0.9.0
-
-  '@emotion/memoize@0.9.0': {}
-
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
 
@@ -17515,12 +17368,6 @@ snapshots:
     dependencies:
       '@floating-ui/core': 1.8.0
       '@floating-ui/utils': 0.2.12
-
-  '@floating-ui/react-dom@2.1.9(react-dom@19.3.1)(react@19.3.1)':
-    dependencies:
-      '@floating-ui/dom': 1.8.0
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.12': {}
 
@@ -20833,23 +20680,6 @@ snapshots:
       - '@types/node'
       - vite
 
-  '@sanity/ui@4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)':
-    dependencies:
-      '@floating-ui/react-dom': 2.1.9(react-dom@19.3.1)(react@19.3.1)
-      '@sanity/color': 3.0.9
-      '@sanity/icons': 5.4.1(react@19.3.1)
-      clsx: 2.1.1
-      csstype: 3.2.3
-      motion: 15.0.2(react-dom@19.3.1)(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-      react-is: 19.3.1
-      react-refractor: 4.0.0(react@19.3.1)
-      styled-components: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      use-effect-event: 2.0.4(react@19.3.1)
-    transitivePeerDependencies:
-      - remix
-
   '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)':
     dependencies:
       '@sanity-labs/design-tokens': 0.0.2-alpha.13
@@ -21627,8 +21457,6 @@ snapshots:
   '@types/semver@7.8.0': {}
 
   '@types/speakingurl@13.0.6': {}
-
-  '@types/stylis@4.2.7': {}
 
   '@types/tough-cookie@4.0.5': {}
 
@@ -22722,8 +22550,6 @@ snapshots:
 
   camelcase@8.0.0: {}
 
-  camelize@1.0.1: {}
-
   caniuse-lite@1.0.30001829: {}
 
   cardinal@2.1.1:
@@ -23040,8 +22866,6 @@ snapshots:
 
   crypt@0.0.2: {}
 
-  css-color-keywords@1.0.0: {}
-
   css-select@5.2.2:
     dependencies:
       boolbase: 1.0.0
@@ -23049,12 +22873,6 @@ snapshots:
       domhandler: 5.0.3
       domutils: 3.2.2
       nth-check: 2.1.1
-
-  css-to-react-native@3.2.0:
-    dependencies:
-      camelize: 1.0.1
-      css-color-keywords: 1.0.0
-      postcss-value-parser: 4.2.0
 
   css-tree@3.2.1:
     dependencies:
@@ -23071,8 +22889,6 @@ snapshots:
       '@csstools/css-syntax-patches-for-csstree': 1.1.17(css-tree@3.2.1)
       css-tree: 3.2.1
       lru-cache: 11.5.3
-
-  csstype@3.2.3: {}
 
   csstype@3.2.4: {}
 
@@ -27574,19 +27390,6 @@ snapshots:
 
   style-mod@4.1.5: {}
 
-  styled-components@6.7.0(react-dom@19.3.1)(react@19.3.1):
-    dependencies:
-      '@emotion/is-prop-valid': 1.4.0
-      '@types/stylis': 4.2.7
-      css-to-react-native: 3.2.0
-      csstype: 3.2.3
-      react: 19.3.1
-      stylis: 4.3.6
-    optionalDependencies:
-      react-dom: 19.3.1(react@19.3.1)
-
-  stylis@4.3.6: {}
-
   supports-color@7.2.0:
     dependencies:
       has-flag: 4.0.0
@@ -28079,10 +27882,6 @@ snapshots:
       '@types/react': 19.3.3
 
   use-device-pixel-ratio@2.0.0(react@19.3.1):
-    dependencies:
-      react: 19.3.1
-
-  use-effect-event@2.0.4(react@19.3.1):
     dependencies:
       react: 19.3.1
 

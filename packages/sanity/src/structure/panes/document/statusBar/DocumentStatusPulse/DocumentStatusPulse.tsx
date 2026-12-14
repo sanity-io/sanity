@@ -1,5 +1,5 @@
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex} from 'ui5'
+import {Text, Flex} from '@sanity/ui'
 
 import {TextWithTone} from '../../../../../core/components/textWithTone/TextWithTone'
 import {structureLocaleNamespace} from '../../../../i18n'

@@ -1,6 +1,6 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import {Text} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Text} from 'ui5'
 
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {TooltipOfDisabled} from '../../../components/TooltipOfDisabled'

@@ -1,5 +1,5 @@
+import {Text} from '@sanity/ui'
 import {useId} from 'react'
-import {Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'

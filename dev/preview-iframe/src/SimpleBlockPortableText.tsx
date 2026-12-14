@@ -3,7 +3,7 @@ import {stegaClean} from '@sanity/client/stega'
 import {type PortableTextBlock} from '@sanity/types'
 import {createDataAttribute} from '@sanity/visual-editing-csm'
 import {createContext, use, useMemo} from 'react'
-import {Flex, Spinner} from 'ui5'
+import {Flex, Spinner} from '@sanity/ui'
 
 import {imageBuilder, useQuery} from './loader'
 

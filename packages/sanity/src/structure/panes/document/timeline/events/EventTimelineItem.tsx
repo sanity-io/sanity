@@ -1,7 +1,7 @@
 import {type MouseEvent, useCallback} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
+import {Box, Flex} from '@sanity/ui'
 
 import {Event} from '../../../../../core/field/diff/components/Event'
 import {

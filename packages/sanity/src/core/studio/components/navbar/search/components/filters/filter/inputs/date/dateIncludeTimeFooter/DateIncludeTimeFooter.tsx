@@ -1,4 +1,4 @@
-import {Text, Flex, Switch, VStack} from 'ui5'
+import {Text, Flex, Switch, VStack} from '@sanity/ui'
 
 import {useTranslation} from '../../../../../../../../../../i18n/hooks/useTranslation'
 import {timeLabelText} from './DateIncludeTimeFooter.css'

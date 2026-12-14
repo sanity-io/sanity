@@ -3,7 +3,7 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
 import {useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Container, Flex} from 'ui5'
+import {Container, Flex} from '@sanity/ui'
 
 import {Chip} from '../../../../../core/releases/components/Chip'
 import {VersionChip} from '../../../../../core/releases/components/documentHeader/VersionChip'

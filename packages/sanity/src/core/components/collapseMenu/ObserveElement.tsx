@@ -1,5 +1,5 @@
+import {Flex} from '@sanity/ui'
 import {useLayoutEffect, useRef} from 'react'
-import {Flex} from 'ui5'
 
 import {measureIntersection, reachesThreshold} from './measureIntersection'
 

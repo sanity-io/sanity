@@ -3,6 +3,7 @@ import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CloseIcon} from '@sanity/icons/Close'
 import {FilterIcon} from '@sanity/icons/Filter'
 import {SearchIcon} from '@sanity/icons/Search'
+import {Text, Flex, Box, Icon} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   type ComponentType,
@@ -14,7 +15,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'

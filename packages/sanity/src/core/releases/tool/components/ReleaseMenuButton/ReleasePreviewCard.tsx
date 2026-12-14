@@ -1,5 +1,5 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Box, Text, Flex, VStack} from 'ui5'
+import {Box, Text, Flex, VStack} from '@sanity/ui'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ReleaseAvatar} from '../../../components/ReleaseAvatar'

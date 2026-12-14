@@ -1,6 +1,6 @@
 import {type ReleaseState} from '@sanity/client'
+import {Container, Box, Flex} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Container, Box, Flex} from 'ui5'
 
 import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {Tab} from '../../../../../ui-components/tab/Tab'

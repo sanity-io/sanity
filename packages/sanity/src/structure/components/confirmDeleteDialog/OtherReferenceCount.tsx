@@ -1,6 +1,6 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Icon, Text} from 'ui5'
+import {Box, Flex, Icon, Text} from '@sanity/ui'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {structureLocaleNamespace} from '../../i18n'

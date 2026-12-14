@@ -1,6 +1,7 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {SearchIcon} from '@sanity/icons/Search'
 import {isDeprecatedSchemaType} from '@sanity/types'
+import {Box, Text, Flex, VStack} from '@sanity/ui'
 import {
   type ChangeEvent,
   type CSSProperties,
@@ -13,7 +14,6 @@ import {
   useState,
 } from 'react'
 import ReactFocusLock from 'react-focus-lock'
-import {Box, Text, Flex, VStack} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'

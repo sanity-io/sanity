@@ -2,7 +2,7 @@ import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {useMemo} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'
-import {Text, Flex, Box, Icon} from 'ui5'
+import {Text, Flex, Box, Icon} from '@sanity/ui'
 
 import {PreviewCard} from '../../core/components/previewCard/PreviewCard'
 import {useSchema} from '../../core/hooks/useSchema'

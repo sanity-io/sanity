@@ -1,5 +1,5 @@
 import noop from 'lodash-es/noop.js'
-import {Box, Text, VStack} from 'ui5'
+import {Box, Text, VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {toneClassName} from '../../../../ui-components/tones/tones'

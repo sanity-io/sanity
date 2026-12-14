@@ -16,9 +16,7 @@
     "@sanity/ui": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sanity": "workspace:*",
-    "styled-components": "catalog:",
-    "ui5": "catalog:"
+    "sanity": "workspace:*"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "^5.6.1",

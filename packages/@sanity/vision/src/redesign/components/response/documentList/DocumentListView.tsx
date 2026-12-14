@@ -2,7 +2,7 @@ import {useVirtualizer} from '@tanstack/react-virtual'
 import {type KeyboardEvent, type ReactNode, useEffect, useRef, useState} from 'react'
 import {useDataset} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Text} from 'ui5'
+import {Box, Flex, Text} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../../i18n'
 import {

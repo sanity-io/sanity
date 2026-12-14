@@ -16,7 +16,7 @@ import {
   usePerspective,
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box} from 'ui5'
+import {Spinner, Text, Flex, Box} from '@sanity/ui'
 
 import {Delay} from '../../../../../core/components/Delay'
 import {FormContainer} from '../../../../../core/form/components/layout/FormContainer'

@@ -1,7 +1,7 @@
 import {defineField, defineType, type SanityDocument} from '@sanity/types'
+import {Box, Text, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps} from 'react'
-import {Box, Text, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

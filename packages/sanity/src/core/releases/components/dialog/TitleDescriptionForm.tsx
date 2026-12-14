@@ -1,6 +1,6 @@
 import {type EditableReleaseDocument} from '@sanity/client'
+import {VStack} from '@sanity/ui'
 import {type ChangeEvent, useCallback, useEffect, useRef, useState} from 'react'
-import {VStack} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {getDescriptionText} from '../../../util/getDescriptionText'

@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {Spinner} from 'ui5'
+import {Spinner} from '@sanity/ui'
 
 interface DelayedSpinnerProps {
   delay?: number

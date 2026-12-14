@@ -1,3 +1,4 @@
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 import deburr from 'lodash-es/deburr.js'
 import {
   type Ref,
@@ -8,7 +9,6 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {CommandList} from '../../../components/commandList/CommandList'
 import {type CommandListHandle} from '../../../components/commandList/types'

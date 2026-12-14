@@ -4,7 +4,7 @@ import {dequal} from 'dequal/lite'
 import {type ReactNode, Suspense, use, useId, useMemo, useState} from 'react'
 import {useDateTimeFormat} from 'sanity'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Box, Flex, Button, Badge, VStack} from 'ui5'
+import {Text, Box, Flex, Button, Badge, VStack} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DelayedSpinner} from '../../../components/DelayedSpinner'

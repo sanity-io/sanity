@@ -1,7 +1,7 @@
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 import {isThisISOWeek} from 'date-fns/isThisISOWeek'
 import {isToday} from 'date-fns/isToday'
 import {useMemo} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {toneProps} from '../../../../ui-components/tones/tones'

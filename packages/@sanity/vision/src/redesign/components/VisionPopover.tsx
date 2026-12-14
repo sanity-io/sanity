@@ -10,7 +10,7 @@ import {
   useId,
   useLayoutEffect,
 } from 'react'
-import {type Placement} from 'ui5'
+import {type Placement} from '@sanity/ui'
 
 import {cx} from '../util/cx'
 import * as styles from './VisionPopover.module.css'

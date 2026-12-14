@@ -3,7 +3,7 @@ import {clsx} from 'clsx'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Box, Container, Flex, Heading, Text} from 'ui5'
+import {Box, Container, Flex, Heading, Text} from '@sanity/ui'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'

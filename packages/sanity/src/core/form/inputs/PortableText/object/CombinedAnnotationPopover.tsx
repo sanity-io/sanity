@@ -1,6 +1,7 @@
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
 import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
+import {Text, Flex, Box} from '@sanity/ui'
 import {
   type CSSProperties,
   type ReactNode,
@@ -11,7 +12,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {useBoundaryElement} from '../../../../../ui-components/boundaryElement/useBoundaryElement'
 import {Button} from '../../../../../ui-components/button/Button'

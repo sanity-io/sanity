@@ -1,7 +1,7 @@
 import {type SanityDocument} from '@sanity/client'
+import {Text, VStack, Box} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {useId} from 'react'
-import {Text, VStack, Box} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {useSchema} from '../../../hooks/useSchema'

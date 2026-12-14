@@ -1,7 +1,7 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
+import {Badge, Box, Flex, Icon, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type CSSProperties} from 'react'
-import {Badge, Box, Flex, Icon, Text} from 'ui5'
 
 import {type BadgeTone} from '../../tones/tones'
 import {ToneIcon} from '../ToneIcon'

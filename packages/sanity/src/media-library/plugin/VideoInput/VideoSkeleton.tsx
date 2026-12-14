@@ -1,5 +1,5 @@
 import {ResetIcon} from '@sanity/icons/Reset'
-import {Flex, Text} from 'ui5'
+import {Flex, Text} from '@sanity/ui'
 
 import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
 import {Button} from '../../../ui-components/button/Button'

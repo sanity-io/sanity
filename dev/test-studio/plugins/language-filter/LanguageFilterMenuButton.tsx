@@ -1,7 +1,7 @@
 import {TranslateIcon} from '@sanity/icons/Translate'
 import {type FormEvent, useCallback} from 'react'
 import {type ObjectSchemaType} from 'sanity'
-import {Box, Checkbox, Flex, IconButton, Popover, Text} from 'ui5'
+import {Box, Checkbox, Flex, IconButton, Popover, Text} from '@sanity/ui'
 
 import {toneProps} from '../../ui/tones'
 import {type LanguageFilterPluginOptions} from './types'

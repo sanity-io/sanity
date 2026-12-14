@@ -28,7 +28,7 @@ import {
 } from 'react'
 import {useCurrentUser} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Box, Code, Eyebrow, Flex, Spinner, Text, VStack} from 'ui5'
+import {Box, Code, Eyebrow, Flex, Spinner, Text, VStack} from '@sanity/ui'
 
 import {STUDIO_RESIZE_TRANSITION_TYPE} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'

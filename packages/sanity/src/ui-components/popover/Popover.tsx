@@ -1,3 +1,4 @@
+import {type Overflow, type Placement, type Radius, type Shadow, type Space, Flex} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   cloneElement,
@@ -11,7 +12,6 @@ import {
   useLayoutEffect,
   useMemo,
 } from 'react'
-import {type Overflow, type Placement, type Radius, type Shadow, type Space, Flex} from 'ui5'
 
 import {composeRefs} from '../hooks/composeRefs'
 import {LayerProvider} from '../layer/LayerProvider'

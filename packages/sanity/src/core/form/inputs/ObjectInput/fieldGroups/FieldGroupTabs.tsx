@@ -1,6 +1,6 @@
 import {type FormNodeValidation, type Path} from '@sanity/types'
+import {Select} from '@sanity/ui'
 import {type ChangeEvent, memo, useCallback} from 'react'
-import {Select} from 'ui5'
 
 import {TabList} from '../../../../../ui-components/tabList/TabList'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

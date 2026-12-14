@@ -1,6 +1,6 @@
+import {Text, Flex, Box} from '@sanity/ui'
 import {type ElementType, isValidElement, type ReactNode} from 'react'
 import {isValidElementType} from 'react-is'
-import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {rem} from '../../../../ui-components/hooks/units'

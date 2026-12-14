@@ -1,8 +1,8 @@
 import {AccessDeniedIcon} from '@sanity/icons/AccessDenied'
 import {HelpCircleIcon} from '@sanity/icons/HelpCircle'
 import {type Reference, type ReferenceSchemaType} from '@sanity/types'
+import {Badge, Box, Flex, Icon, Text, type TextProps, VStack} from '@sanity/ui'
 import {type ComponentType, Fragment, type ReactNode} from 'react'
-import {Badge, Box, Flex, Icon, Text, type TextProps, VStack} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {type PreviewLayoutKey} from '../../../components/previews/types'

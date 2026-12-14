@@ -1,5 +1,5 @@
 import {useLayoutEffect, useMemo, useRef} from 'react'
-import {type ToastContextValue, useToast as useToaster} from 'ui5'
+import {type ToastContextValue, useToast as useToaster} from '@sanity/ui'
 
 /**
  * `useToast` of `@sanity/ui` 5 with a `push` that keeps its identity: the one of the Toaster is a

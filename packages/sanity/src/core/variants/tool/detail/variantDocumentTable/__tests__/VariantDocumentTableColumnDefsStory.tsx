@@ -1,6 +1,6 @@
+import {Box, Flex} from '@sanity/ui'
 import {type ReactNode, useState} from 'react'
 import {of} from 'rxjs'
-import {Box, Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {toneClassName} from '../../../../../../ui-components/tones/tones'

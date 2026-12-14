@@ -1,6 +1,6 @@
 import {TransferIcon} from '@sanity/icons/Transfer'
 import {useTranslation} from 'sanity/i18n'
-import {Icon, Text} from 'ui5'
+import {Icon, Text} from '@sanity/ui'
 
 import {structureLocaleNamespace} from '../../i18n'
 import {emptyDiffViewPane} from './EmptyDiffViewPane.css'

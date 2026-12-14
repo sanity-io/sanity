@@ -1,7 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
+import {Flex} from '@sanity/ui'
 import {memo} from 'react'
-import {Flex} from 'ui5'
 
 import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuGroup} from '../../../../../ui-components/menuGroup/MenuGroup'

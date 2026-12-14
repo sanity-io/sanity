@@ -1,5 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
-import {Flex, Text} from 'ui5'
+import {Flex, Text} from '@sanity/ui'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

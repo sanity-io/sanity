@@ -1,4 +1,4 @@
-import {Text, Container, Flex, VStack} from 'ui5'
+import {Text, Container, Flex, VStack} from '@sanity/ui'
 
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

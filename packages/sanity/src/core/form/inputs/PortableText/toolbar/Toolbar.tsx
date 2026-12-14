@@ -6,9 +6,9 @@ import {
 import {CollapseIcon} from '@sanity/icons/Collapse'
 import {ExpandIcon} from '@sanity/icons/Expand'
 import {type ObjectSchemaType, type Path, type SchemaType} from '@sanity/types'
+import {Flex, Box} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {memo, type MouseEvent, useCallback, useMemo, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useElementSize} from '../../../../../ui-components/hooks/useElementSize'

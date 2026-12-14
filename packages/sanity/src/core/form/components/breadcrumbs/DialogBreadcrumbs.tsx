@@ -1,5 +1,6 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {isKeySegment, type Path, type SchemaType} from '@sanity/types'
+import {Badge, Text, Box, Flex, PressArea} from '@sanity/ui'
 import {isEqual} from '@sanity/util/paths'
 import {
   type PropsWithChildren,
@@ -10,7 +11,6 @@ import {
   type RefAttributes,
 } from 'react'
 import {EnhancedObjectDialogScrollContext} from 'sanity/_singletons'
-import {Badge, Text, Box, Flex, PressArea} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useElementSize} from '../../../../ui-components/hooks/useElementSize'

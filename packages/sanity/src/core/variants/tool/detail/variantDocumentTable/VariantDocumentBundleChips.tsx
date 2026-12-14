@@ -1,9 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Badge, Text, Flex, Box, VStack} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Badge, Text, Flex, Box, VStack} from 'ui5'
 
 import {badgeToneProps} from '../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'

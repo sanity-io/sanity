@@ -19,7 +19,7 @@ import {
   useState,
 } from 'react'
 import {type GeneralPreviewLayoutKey, useNumberFormat} from 'sanity'
-import {Badge, Box, Flex, Icon, type MarginProps} from 'ui5'
+import {Badge, Box, Flex, Icon, type MarginProps} from '@sanity/ui'
 
 import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'

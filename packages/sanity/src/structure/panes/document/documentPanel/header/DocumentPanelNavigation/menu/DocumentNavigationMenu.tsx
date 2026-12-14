@@ -1,6 +1,6 @@
 import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Eyebrow, Text} from 'ui5'
+import {Box, Flex, Eyebrow, Text} from '@sanity/ui'
 
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'

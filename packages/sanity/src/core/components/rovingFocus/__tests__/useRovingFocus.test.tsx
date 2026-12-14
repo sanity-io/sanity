@@ -1,7 +1,7 @@
+import {Box} from '@sanity/ui'
 import {fireEvent, render} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {useState} from 'react'
-import {Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 
 import {Button} from '../../../../ui-components/button/Button'

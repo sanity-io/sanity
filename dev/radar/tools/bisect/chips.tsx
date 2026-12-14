@@ -1,7 +1,7 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {useState} from 'react'
-import {Box, Button, Flex, IconButton, Menu, Text} from 'ui5'
+import {Box, Button, Flex, IconButton, Menu, Text} from '@sanity/ui'
 
 import {ActionMenu} from '../../ui/ActionMenu'
 import {useToast} from '../../ui/useToast'

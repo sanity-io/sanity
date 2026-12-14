@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react'
-import {Dialog as UIDialog, type DialogProps} from 'ui5'
+import {Dialog as UIDialog, type DialogProps} from '@sanity/ui'
 
 /**
  * `Dialog` of `@sanity/ui` 5 that is safe to mount already open. Its effect closes the native

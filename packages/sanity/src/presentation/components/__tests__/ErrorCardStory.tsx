@@ -1,5 +1,5 @@
 import noop from 'lodash-es/noop.js'
-import {Box, Code, Eyebrow, Text, VStack} from 'ui5'
+import {Box, Code, Eyebrow, Text, VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'

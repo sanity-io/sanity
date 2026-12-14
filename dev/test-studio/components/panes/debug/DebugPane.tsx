@@ -4,7 +4,7 @@ import {ControlsIcon} from '@sanity/icons/Controls'
 import {LinkIcon} from '@sanity/icons/Link'
 import {useState} from 'react'
 import {type UserComponent, usePaneRouter} from 'sanity/structure'
-import {Box, Code, Flex, Icon, Text, VStack} from 'ui5'
+import {Box, Code, Flex, Icon, Text, VStack} from '@sanity/ui'
 
 import {SelectableRow} from '../../../ui/SelectableRow'
 

@@ -1,7 +1,7 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {PublishIcon} from '@sanity/icons/Publish'
+import {Flex, Grid, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Flex, Grid, Text, VStack} from 'ui5'
 
 import {type ButtonTone} from '../../tones/tones'
 import {Button} from '../Button'

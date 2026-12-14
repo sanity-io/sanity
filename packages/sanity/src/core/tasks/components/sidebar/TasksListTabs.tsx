@@ -1,5 +1,5 @@
+import {Text} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Text} from 'ui5'
 
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {TabList} from '../../../../ui-components/tabList/TabList'

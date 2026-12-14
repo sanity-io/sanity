@@ -2,7 +2,7 @@ import {LaunchIcon} from '@sanity/icons/Launch'
 import {useSelector} from '@xstate/react'
 import {useCallback, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {Button} from '../../ui-components/button/Button'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'

@@ -1,6 +1,6 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {Box, Text, Flex, Icon} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {Box, Text, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {toneClassName} from '../../../ui-components/tones/tones'

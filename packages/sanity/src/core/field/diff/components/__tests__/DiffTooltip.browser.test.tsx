@@ -1,5 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
-import {Box, Text} from 'ui5'
+import {Box, Text} from '@sanity/ui'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

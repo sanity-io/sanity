@@ -1,5 +1,5 @@
+import {Flex, Box} from '@sanity/ui'
 import {type CSSProperties, type ReactNode, useCallback, useEffect, useMemo, useState} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {type DocumentFieldActionNode} from '../../../config/document/fieldActions/types'

@@ -12,8 +12,8 @@ import {
 } from '@portabletext/plugin-table/ui'
 import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {TrashIcon} from '@sanity/icons/Trash'
+import {Switch, Text, Flex} from '@sanity/ui'
 import {useId, useMemo} from 'react'
-import {Switch, Text, Flex} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'

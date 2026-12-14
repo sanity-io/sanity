@@ -1,6 +1,6 @@
 import {ToggleArrowRightIcon} from '@sanity/icons/ToggleArrowRight'
+import {Text, Flex, Box, type MarginProps, Icon, type TextProps} from '@sanity/ui'
 import {type ReactNode, useCallback, useEffect, useState} from 'react'
-import {Text, Flex, Box, type MarginProps, Icon, type TextProps} from 'ui5'
 
 import {header, headerButton, iconBox} from './Details.css'
 

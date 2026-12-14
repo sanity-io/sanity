@@ -1,6 +1,6 @@
 import {type ComponentType, type ElementType, type ReactNode} from 'react'
 import {useWorkspace} from 'sanity'
-import {Box, Flex, Icon, type Space} from 'ui5'
+import {Box, Flex, Icon, type Space} from '@sanity/ui'
 
 import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
 import {type ButtonTone, type CardTone, toneProps} from '../../../../../ui-components/tones/tones'

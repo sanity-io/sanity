@@ -1,5 +1,5 @@
 import {useFormValue} from 'sanity'
-import {Badge, Box, Flex, Text, VStack} from 'ui5'
+import {Badge, Box, Flex, Text, VStack} from '@sanity/ui'
 
 import {platformConfig, type Platform} from '../schemaTypes/documents/socialPost'
 

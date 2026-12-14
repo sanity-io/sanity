@@ -1,8 +1,8 @@
 import {ClockIcon} from '@sanity/icons/Clock'
 import {CloseIcon} from '@sanity/icons/Close'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Text, Box, Flex, type MarginProps, type PaddingProps, Icon} from '@sanity/ui'
 import {type MouseEvent, useCallback} from 'react'
-import {Text, Box, Flex, type MarginProps, type PaddingProps, Icon} from 'ui5'
 
 import {SelectableCard} from '../../../../../../../../ui-components/selectableCard/SelectableCard'
 import {RecentSearchClicked} from '../../../__telemetry__/search.telemetry'

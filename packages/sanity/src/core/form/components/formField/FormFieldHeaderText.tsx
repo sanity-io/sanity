@@ -1,6 +1,6 @@
 import {type DeprecatedProperty, type FormNodeValidation} from '@sanity/types'
+import {Badge, Text, Box, Flex, VStack, type TextProps} from '@sanity/ui'
 import {memo, type ReactNode} from 'react'
-import {Badge, Text, Box, Flex, VStack, type TextProps} from 'ui5'
 
 import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

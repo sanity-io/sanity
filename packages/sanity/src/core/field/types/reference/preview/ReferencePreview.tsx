@@ -1,5 +1,5 @@
 import {type Reference} from '@sanity/types'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {Preview} from '../../../../preview/components/Preview'
 import {type FieldPreviewComponent} from '../../../preview/types'

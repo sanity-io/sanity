@@ -1,7 +1,7 @@
 import {SortIcon} from '@sanity/icons/Sort'
+import {Box, Flex} from '@sanity/ui'
 import {dequal as isEqual} from 'dequal/lite'
 import {useCallback, useId, useMemo} from 'react'
-import {Box, Flex} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../../ui-components/menu/Menu'

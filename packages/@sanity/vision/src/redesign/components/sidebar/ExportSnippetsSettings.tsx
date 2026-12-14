@@ -3,7 +3,7 @@ import {ArrowUpIcon} from '@sanity/icons/ArrowUp'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {dequal} from 'dequal/lite'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, IconButton, Button, VStack} from 'ui5'
+import {Text, Box, Flex, IconButton, Button, VStack} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type VisionExportSnippetId} from '../../store/types'

@@ -9,7 +9,7 @@ import {
   useScheduledDraftsEnabled,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Divider, Flex, Icon, PressArea, Text, VStack} from 'ui5'
+import {Box, Divider, Flex, Icon, PressArea, Text, VStack} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DEFAULT_API_VERSION, VARIANTS_API_VERSION} from '../../../apiVersions'

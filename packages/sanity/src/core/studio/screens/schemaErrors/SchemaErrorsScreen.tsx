@@ -1,6 +1,6 @@
 import {type Schema} from '@sanity/types'
+import {Box, Code, Container, Flex, Grid, Heading, Text, VStack} from '@sanity/ui'
 import {useEffect} from 'react'
-import {Box, Code, Container, Flex, Grid, Heading, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useToast} from '../../../../ui-components/toast/useToast'

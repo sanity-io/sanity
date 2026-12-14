@@ -1,9 +1,9 @@
 import {type Path, type PortableTextBlock} from '@sanity/types'
+import {VStack} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {uuid} from '@sanity/uuid'
 import {AnimatePresence, motion, type Variants} from 'motion/react'
 import {use, useCallback, useMemo, useRef, useState} from 'react'
-import {VStack} from 'ui5'
 
 import {useBoundaryElement} from '../../../../ui-components/boundaryElement/useBoundaryElement'
 import {type FieldProps} from '../../../form/types/fieldProps'

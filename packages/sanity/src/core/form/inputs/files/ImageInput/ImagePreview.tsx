@@ -1,7 +1,7 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
+import {Box, Flex, Icon, Text} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, useCallback, useState} from 'react'
-import {Box, Flex, Icon, Text} from 'ui5'
 
 import {toneProps} from '../../../../../ui-components/tones/tones'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'

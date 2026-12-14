@@ -1,5 +1,5 @@
 import {type ReactNode, type RefAttributes} from 'react'
-import {Box, type PaddingProps} from 'ui5'
+import {Box, type PaddingProps} from '@sanity/ui'
 
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
 import {paneFooterCard, paneFooterRoot} from './PaneFooter.css'

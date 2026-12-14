@@ -1,6 +1,6 @@
 import {type CurrentUser} from '@sanity/types'
+import {Text, Flex} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {CommandList} from '../../../../components/commandList/CommandList'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'

@@ -21,6 +21,7 @@ import {DndProvider, useDropPosition} from '@portabletext/plugin-dnd'
 import {ListIndexProvider, useListIndex} from '@portabletext/plugin-list-index'
 import {getSanitySubSchema} from '@portabletext/sanity-bridge'
 import {type Path, type PortableTextBlock, type PortableTextTextBlock} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {toString as pathToString} from '@sanity/util/paths'
 import {
   type CSSProperties,
@@ -31,7 +32,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Box} from 'ui5'
 
 import {BoundaryElementProvider} from '../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {useBoundaryElement} from '../../../../ui-components/boundaryElement/useBoundaryElement'

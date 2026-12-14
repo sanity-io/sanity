@@ -1,4 +1,5 @@
 import {type HotspotPreview, type Image, type ImageSchemaType} from '@sanity/types'
+import {Heading, Text, Box, Flex, Grid, VStack} from '@sanity/ui'
 import {
   type ReactNode,
   useCallback,
@@ -8,7 +9,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Heading, Text, Box, Flex, Grid, VStack} from 'ui5'
 
 import {toneProps} from '../../../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'

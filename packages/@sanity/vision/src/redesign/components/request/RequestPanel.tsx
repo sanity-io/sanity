@@ -14,7 +14,7 @@ import {
 import {createPortal} from 'react-dom'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Badge, Box, Eyebrow, Flex, Text} from 'ui5'
+import {Badge, Box, Eyebrow, Flex, Text} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {groqExtensions} from '../../../codemirror/extensions'

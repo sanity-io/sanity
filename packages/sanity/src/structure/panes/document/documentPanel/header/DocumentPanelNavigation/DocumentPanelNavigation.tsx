@@ -1,5 +1,5 @@
 import {useWorkspace} from 'sanity'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {AgentChangesBadge} from './badges/AgentChangesBadge'
 import {DraftBadge} from './badges/DraftBadge'

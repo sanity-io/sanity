@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {Box, PressArea, Text, Tooltip} from 'ui5'
+import {Box, PressArea, Text, Tooltip} from '@sanity/ui'
 
 import {relativeDate} from './dates'
 

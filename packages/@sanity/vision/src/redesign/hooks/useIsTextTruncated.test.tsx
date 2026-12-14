@@ -1,6 +1,6 @@
 import {act, cleanup, render, waitFor} from '@testing-library/react'
 import {useState} from 'react'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {useIsTextTruncated} from './useIsTextTruncated'

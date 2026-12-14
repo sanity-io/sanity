@@ -1,5 +1,5 @@
+import {Badge, Box, Flex, Text} from '@sanity/ui'
 import {type CSSProperties, useCallback} from 'react'
-import {Badge, Box, Flex, Text} from 'ui5'
 
 import {SelectableCard} from '../../../../ui-components/selectableCard/SelectableCard'
 import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'

@@ -1,4 +1,4 @@
-import {Box, Text, Flex, Icon} from 'ui5'
+import {Box, Text, Flex, Icon} from '@sanity/ui'
 
 import {toneClassName} from '../../../../ui-components/tones/tones'
 import {CircleSmallIcon} from '../../../components/temporary-icons/CircleSmall'

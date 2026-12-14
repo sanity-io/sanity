@@ -4,7 +4,7 @@ import {isValidationErrorMarker} from '@sanity/types'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {type DocumentActionComponent, useCurrentUser, usePerspective} from 'sanity'
 import {useTranslation, type TFunction} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {InsufficientPermissionsMessage} from '../../core/components/InsufficientPermissionsMessage'
 import {useDocumentOperation} from '../../core/hooks/useDocumentOperation'

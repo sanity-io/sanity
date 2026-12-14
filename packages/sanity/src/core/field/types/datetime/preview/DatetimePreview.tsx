@@ -1,11 +1,11 @@
 import {type SchemaType, type StringSchemaType} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {
   DEFAULT_DATE_FORMAT,
   DEFAULT_TIME_FORMAT,
   format,
   parse,
 } from '@sanity/util/legacyDateFormat'
-import {Box} from 'ui5'
 
 import {type FieldPreviewComponent} from '../../../preview/types'
 import {datetimeWrapper} from './DatetimePreview.css'

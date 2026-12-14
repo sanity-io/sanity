@@ -1,6 +1,7 @@
 import {ResetIcon as ClearIcon} from '@sanity/icons/Reset'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {type CrossDatasetReferenceSchemaType, type CrossDatasetReferenceValue} from '@sanity/types'
+import {Box, Flex, VStack} from '@sanity/ui'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -12,7 +13,6 @@ import {
   useState,
 } from 'react'
 import {type Observable} from 'rxjs'
-import {Box, Flex, VStack} from 'ui5'
 
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {Menu} from '../../../../ui-components/menu/Menu'

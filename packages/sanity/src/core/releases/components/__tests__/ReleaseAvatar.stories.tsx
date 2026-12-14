@@ -1,5 +1,5 @@
+import {Box, Text, VStack, Flex} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Box, Text, VStack, Flex} from 'ui5'
 
 import {type BadgeTone} from '../../../../ui-components/tones/tones'
 import {

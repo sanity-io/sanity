@@ -1,4 +1,5 @@
 import {type AssetSource, type SchemaType} from '@sanity/types'
+import {Text, Flex, Box} from '@sanity/ui'
 import uniqBy from 'lodash-es/uniqBy.js'
 import {
   type ComponentType,
@@ -11,7 +12,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {useToast} from '../../../../../../ui-components/toast/useToast'
 import {type CardTone} from '../../../../../../ui-components/tones/tones'

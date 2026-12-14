@@ -1,5 +1,5 @@
+import {Box} from '@sanity/ui'
 import {type CSSProperties, type RefAttributes} from 'react'
-import {Box} from 'ui5'
 
 export interface IframeProps {
   src: string

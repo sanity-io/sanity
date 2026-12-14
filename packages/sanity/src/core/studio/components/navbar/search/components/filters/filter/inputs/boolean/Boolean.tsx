@@ -1,5 +1,5 @@
+import {Select} from '@sanity/ui'
 import {type ChangeEvent, useCallback} from 'react'
-import {Select} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'

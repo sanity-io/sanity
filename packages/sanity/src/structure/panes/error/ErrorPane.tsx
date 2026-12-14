@@ -1,4 +1,4 @@
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {type CardTone} from '../../../ui-components/tones/tones'
 import {Pane} from '../../components/pane/Pane'

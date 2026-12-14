@@ -1,5 +1,5 @@
 import {useCallback} from 'react'
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 import {describe, expect, it} from 'vitest'
 import {cleanup, render} from 'vitest-browser-react'
 import {page, server} from 'vitest/browser'

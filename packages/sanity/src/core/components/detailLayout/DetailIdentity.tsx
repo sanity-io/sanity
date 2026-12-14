@@ -1,5 +1,5 @@
+import {Box, Flex, Text, VStack} from '@sanity/ui'
 import {type ElementType} from 'react'
-import {Box, Flex, Text, VStack} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {clampedDescription, placeholderTitle, tooltipDescription} from './DetailIdentity.css'

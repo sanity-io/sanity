@@ -1,6 +1,6 @@
+import {Box, Text, Flex, VStack} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import uniq from 'lodash-es/uniq.js'
-import {Box, Text, Flex, VStack} from 'ui5'
 
 import {toneProps} from '../../../../../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../../../../../ui-components/tooltip/Tooltip'

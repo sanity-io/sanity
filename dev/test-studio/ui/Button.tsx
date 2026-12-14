@@ -4,7 +4,7 @@ import {
   type ButtonProps as UIButtonProps,
   IconButton,
   type IconButtonProps,
-} from 'ui5'
+} from '@sanity/ui'
 
 type ButtonMode = 'default' | 'ghost' | 'bleed'
 type ButtonTone = 'default' | 'primary' | 'positive' | 'caution' | 'critical' | 'suggest'

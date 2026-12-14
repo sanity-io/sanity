@@ -1,6 +1,6 @@
 import {SearchIcon} from '@sanity/icons/Search'
+import {Flex, Box} from '@sanity/ui'
 import {type ChangeEvent, type RefAttributes} from 'react'
-import {Flex, Box} from 'ui5'
 
 import {useTranslation} from '../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../contexts/search/useSearchState'

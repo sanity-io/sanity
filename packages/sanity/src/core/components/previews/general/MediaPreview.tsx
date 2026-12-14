@@ -1,5 +1,5 @@
+import {Box, Flex, Text} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Box, Flex, Text} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'

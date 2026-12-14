@@ -1,7 +1,7 @@
 import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
+import {Box, Flex, Icon, Text} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
-import {Box, Flex, Icon, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'

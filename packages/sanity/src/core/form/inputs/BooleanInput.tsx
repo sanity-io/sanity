@@ -1,6 +1,6 @@
+import {Checkbox, Flex, Box, Switch} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, useLayoutEffect, useMemo, useRef} from 'react'
-import {Checkbox, Flex, Box, Switch} from 'ui5'
 
 import {composeRefs} from '../../../ui-components/hooks/composeRefs'
 import {type CardTone, toneProps} from '../../../ui-components/tones/tones'

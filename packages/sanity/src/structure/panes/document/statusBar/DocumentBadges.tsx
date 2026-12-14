@@ -1,6 +1,6 @@
 import {memo, useCallback, useDeferredValue} from 'react'
 import {type DocumentBadgeDescription} from 'sanity'
-import {Badge, Flex} from 'ui5'
+import {Badge, Flex} from '@sanity/ui'
 
 import {badgeToneProps, type BadgeTone} from '../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'

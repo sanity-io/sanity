@@ -1,6 +1,6 @@
+import {Box, Flex, Text, TextInput, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, waitFor} from 'storybook/test'
-import {Box, Flex, Text, TextInput, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {ChangeFieldWrapper} from '../ChangeFieldWrapper'

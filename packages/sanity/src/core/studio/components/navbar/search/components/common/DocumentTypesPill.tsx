@@ -1,6 +1,6 @@
 import {type SchemaType} from '@sanity/types'
+import {Box, Text} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Box, Text} from 'ui5'
 
 import {useTranslation} from '../../../../../../i18n/hooks/useTranslation'
 import {documentTypesTruncated} from '../../utils/documentTypesTruncated'

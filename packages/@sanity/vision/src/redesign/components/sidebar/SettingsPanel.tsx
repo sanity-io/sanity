@@ -3,7 +3,7 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {dequal} from 'dequal/lite'
 import {type ChangeEvent, useCallback, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button, Select, VStack, TextArea} from 'ui5'
+import {Text, Box, Flex, Button, Select, VStack, TextArea} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

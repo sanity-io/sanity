@@ -1,4 +1,5 @@
 import {type Path} from '@sanity/types'
+import {Box, Flex, type Placement, Text} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {
   type ComponentProps,
@@ -8,7 +9,6 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Box, Flex, type Placement, Text} from 'ui5'
 
 import {Autocomplete} from '../../../../ui-components/autocomplete/Autocomplete'
 import {Popover} from '../../../../ui-components/popover/Popover'

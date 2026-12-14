@@ -1,7 +1,7 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {type FileAsset, type ReferenceValue} from '@sanity/types'
+import {Box, Text, Flex, Icon} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Box, Text, Flex, Icon} from 'ui5'
 
 import {TextSkeleton} from '../../../../../../../../../../../ui-components/skeleton/TextSkeleton'
 import {toneProps} from '../../../../../../../../../../../ui-components/tones/tones'

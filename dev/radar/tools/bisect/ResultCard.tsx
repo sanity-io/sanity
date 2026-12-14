@@ -1,7 +1,7 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {UndoIcon} from '@sanity/icons/Undo'
 import {type CSSProperties} from 'react'
-import {Badge, Box, Button, Flex, Link, Text, TextArea, VStack} from 'ui5'
+import {Badge, Box, Button, Flex, Link, Text, TextArea, VStack} from '@sanity/ui'
 
 import {commitUrl, compareUrl} from '../trends/links'
 import {type deriveBisectState} from './bisect'

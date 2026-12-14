@@ -1,5 +1,5 @@
+import {Container, Flex} from '@sanity/ui'
 import {lazy, Suspense} from 'react'
-import {Container, Flex} from 'ui5'
 
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {FallbackErrorScreen} from '../../../studio/screens/FallbackErrorScreen'

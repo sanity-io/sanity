@@ -1,6 +1,6 @@
 import {type RefObject, useEffect, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Text} from 'ui5'
+import {Box, Text} from '@sanity/ui'
 
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {visionLocaleNamespace} from '../../../i18n'

@@ -1,5 +1,5 @@
+import {Heading, type HeadingSize} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Heading, type HeadingSize} from 'ui5'
 
 import {inlineHeading} from './Header.css'
 

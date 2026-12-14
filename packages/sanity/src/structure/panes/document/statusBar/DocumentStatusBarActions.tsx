@@ -1,7 +1,7 @@
 import {lazy, memo, Suspense, use, useEffect, useMemo, useState} from 'react'
 import {isSanityDefinedAction, usePerspective} from 'sanity'
 import {TasksModePromiseContext} from 'sanity/_singletons'
-import {Text, Flex, VStack} from 'ui5'
+import {Text, Flex, VStack} from '@sanity/ui'
 
 import {Hotkeys} from '../../../../core/components/Hotkeys'
 import {usePausedScheduledDraft} from '../../../../core/singleDocRelease/hooks/usePausedScheduledDraft'

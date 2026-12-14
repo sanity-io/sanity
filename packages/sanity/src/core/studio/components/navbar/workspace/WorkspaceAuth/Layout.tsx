@@ -1,6 +1,6 @@
 import {SanityLogo} from '@sanity/logos'
+import {Heading, Text, Box, Flex, VStack, Icon, Link} from '@sanity/ui'
 import {Fragment, type ReactNode} from 'react'
-import {Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
 
 import {usePrefersDark} from '../../../../../../ui-components/hooks/useMediaQuery'
 import {footerLink} from './Layout.css'

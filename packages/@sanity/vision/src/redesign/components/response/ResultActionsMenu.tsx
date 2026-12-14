@@ -5,7 +5,7 @@ import {JsonIcon} from '@sanity/icons/Json'
 import {PackageIcon} from '@sanity/icons/Package'
 import {useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {IconButton, Text} from 'ui5'
+import {IconButton, Text} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

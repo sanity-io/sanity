@@ -3,7 +3,7 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {useState} from 'react'
 import {type DocumentInspectorProps, type TargetPerspective, usePerspective} from 'sanity'
 import {Translate, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Flex, Box, Icon} from 'ui5'
+import {Text, Flex, Box, Icon} from '@sanity/ui'
 
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {Button} from '../../../../../ui-components/button/Button'

@@ -4,7 +4,7 @@ import {useActorRef, useSelector} from '@xstate/react'
 import {Activity, memo, useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey, useClient, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, VStack} from 'ui5'
+import {Box, VStack} from '@sanity/ui'
 
 import {useReconnectingToast} from '../../../core/hooks/useReconnectingToast'
 import {useSchema} from '../../../core/hooks/useSchema'

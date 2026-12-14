@@ -1,6 +1,6 @@
 import {type Path} from '@sanity/types'
+import {Box, Flex, HStack, Text, VStack} from '@sanity/ui'
 import {type CSSProperties, type ReactNode} from 'react'
-import {Box, Flex, HStack, Text, VStack} from 'ui5'
 
 import {Tooltip, type TooltipProps} from '../../../../ui-components/tooltip/Tooltip'
 import {LegacyLayerProvider} from '../../../components/transitional/LegacyLayerProvider'

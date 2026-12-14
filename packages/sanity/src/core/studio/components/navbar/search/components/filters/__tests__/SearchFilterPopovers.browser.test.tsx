@@ -1,7 +1,7 @@
 import {takeSnapshot} from '@chromatic-com/vitest'
+import {Box} from '@sanity/ui'
 import {useEffect, useRef} from 'react'
 import {defineField, defineType} from 'sanity'
-import {Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

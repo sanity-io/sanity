@@ -1,8 +1,8 @@
 import {TranslateIcon} from '@sanity/icons/Translate'
 import {UsersIcon} from '@sanity/icons/Users'
+import {Box, Flex, Text} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
-import {Box, Flex, Text} from 'ui5'
 
 import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {ConditionMenu, ConditionMenuButton, type ConditionMenuOption} from '../ConditionMenuButton'

@@ -3,7 +3,7 @@ import {lazy, type ReactNode, useCallback, useEffect, useMemo, useRef, useState}
 import {useClient, useProjectId, useStudioErrorHandler} from 'sanity'
 import {CorsOriginErrorScreen} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useRouter} from 'sanity/router'
-import {Heading, Code, Text, Container, Flex, Box, Tabs, VStack} from 'ui5'
+import {Heading, Code, Text, Container, Flex, Box, Tabs, VStack} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 import {toneProps} from '../../ui/tones'

@@ -1,6 +1,6 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
+import {Box, VStack} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Box, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useLocale} from '../../../../i18n/hooks/useLocale'

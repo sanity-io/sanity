@@ -1,5 +1,5 @@
 import {useMemo, useState} from 'react'
-import {Box, Button, Flex, Select, Text, TextArea, TextInput, VStack} from 'ui5'
+import {Box, Button, Flex, Select, Text, TextArea, TextInput, VStack} from '@sanity/ui'
 
 import {Dialog} from '../../ui/Dialog'
 import {type BisectCommit, buildChain} from '../bisect/bisect'

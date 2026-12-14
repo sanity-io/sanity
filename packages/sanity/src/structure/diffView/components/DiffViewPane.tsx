@@ -15,7 +15,7 @@ import {
 import {type EditStateFor, type TargetPerspective, useWorkspace} from 'sanity'
 import {CommentsEnabledContext, ReviewChangesContext} from 'sanity/_singletons'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Container, Text} from 'ui5'
+import {Box, Container, Text} from '@sanity/ui'
 
 import {ChangeIndicatorsTracker} from '../../../core/changeIndicators/tracker'
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'

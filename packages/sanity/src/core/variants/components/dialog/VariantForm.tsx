@@ -4,6 +4,7 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {type Path} from '@sanity/mutate'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type PortableTextBlock} from '@sanity/types'
+import {Text, Flex, Box, TextArea, VStack} from '@sanity/ui'
 import {randomKey} from '@sanity/util/content'
 import {
   type ChangeEvent,
@@ -16,7 +17,6 @@ import {
   useState,
 } from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex, Box, TextArea, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TextInput} from '../../../../ui-components/textInput/TextInput'

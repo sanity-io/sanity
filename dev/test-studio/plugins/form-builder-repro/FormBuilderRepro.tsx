@@ -5,7 +5,7 @@ import {
   ChangeIndicatorsTracker,
   useDocumentForm,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Box, Heading, Text, VStack} from 'ui5'
+import {Box, Heading, Text, VStack} from '@sanity/ui'
 
 export const FORM_BUILDER_REPRO_TYPE = 'formBuilderReproDoc'
 

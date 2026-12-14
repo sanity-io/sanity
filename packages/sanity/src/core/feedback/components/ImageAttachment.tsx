@@ -1,6 +1,6 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
 import {UploadIcon} from '@sanity/icons/Upload'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from '@sanity/ui'
 
 import {Button} from '../../../ui-components/button/Button'
 import {toneProps} from '../../../ui-components/tones/tones'

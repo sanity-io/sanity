@@ -1,4 +1,4 @@
-import {Box, type BoxProps} from 'ui5'
+import {Box, type BoxProps} from '@sanity/ui'
 
 import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
 import {useLayer} from '../../../ui-components/layer/useLayer'

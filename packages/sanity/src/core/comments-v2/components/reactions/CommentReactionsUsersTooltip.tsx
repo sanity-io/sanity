@@ -1,6 +1,6 @@
 import {type CurrentUser} from '@sanity/types'
+import {type TextProps, Text, Box, Flex} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type TextProps, Text, Box, Flex} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useListFormat} from '../../../hooks/useListFormat'

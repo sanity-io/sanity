@@ -1,7 +1,7 @@
 import {UserIcon} from '@sanity/icons/User'
+import {Badge, Box, Container, Flex, Text} from '@sanity/ui'
 import deburr from 'lodash-es/deburr.js'
 import {type ChangeEvent, type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {Badge, Box, Container, Flex, Text} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'

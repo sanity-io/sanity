@@ -1,4 +1,4 @@
-import {Heading, Container, Flex, Box} from 'ui5'
+import {Heading, Container, Flex, Box} from '@sanity/ui'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {UpsellDescriptionSerializer} from '../../../upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'

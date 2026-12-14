@@ -1,8 +1,8 @@
 import {DashboardIcon} from '@sanity/icons/Dashboard'
 import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {MasterDetailIcon} from '@sanity/icons/MasterDetail'
+import {Box, Text, VStack} from '@sanity/ui'
 import {RouterProvider} from 'sanity/router'
-import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {type Tool} from '../../../../../config/types'

@@ -1,6 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
+import {Text, Flex} from '@sanity/ui'
 import {type CSSProperties, useCallback, useEffect, useRef, useState} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {useToast} from '../../../../ui-components/toast/useToast'

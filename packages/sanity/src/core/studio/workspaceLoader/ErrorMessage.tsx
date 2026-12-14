@@ -1,7 +1,7 @@
+import {Code, Text, Flex, Box} from '@sanity/ui'
 /* oxlint-disable i18next/no-literal-string */
 import startCase from 'lodash-es/startCase.js'
 import {useEffect} from 'react'
-import {Code, Text, Flex, Box} from 'ui5'
 
 /**
  * @internal

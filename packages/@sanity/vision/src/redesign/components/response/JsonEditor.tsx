@@ -1,5 +1,5 @@
 import {type ReactNode, useEffect, useRef} from 'react'
-import {Box, Flex, Eyebrow} from 'ui5'
+import {Box, Flex, Eyebrow} from '@sanity/ui'
 
 import {VisionCodeMirror, type VisionCodeMirrorHandle} from '../../../codemirror/VisionCodeMirror'
 import {redesignParamsExtensions} from '../../util/editorTheme'

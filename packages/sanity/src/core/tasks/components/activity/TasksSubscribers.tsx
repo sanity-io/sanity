@@ -1,7 +1,7 @@
 import {type Path} from '@sanity/types'
+import {AvatarStack, Flex} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {useCallback, useMemo} from 'react'
-import {AvatarStack, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {set} from '../../../form/patch/patch'

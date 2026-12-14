@@ -1,4 +1,4 @@
-import {Box} from 'ui5'
+import {Box} from '@sanity/ui'
 
 import {type FieldPreviewComponent} from '../../../preview/types'
 import {stringWrapper} from './StringPreview.css'

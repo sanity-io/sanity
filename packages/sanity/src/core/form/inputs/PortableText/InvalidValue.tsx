@@ -1,7 +1,7 @@
 import {type InvalidValueResolution} from '@portabletext/editor'
 import {useTelemetry} from '@sanity/telemetry/react'
+import {Code, Text, Box, Flex, Grid, VStack} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Code, Text, Box, Flex, Grid, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

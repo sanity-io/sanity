@@ -1,6 +1,6 @@
 import {CopyIcon} from '@sanity/icons/Copy'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Button, Flex, Text, VStack} from 'ui5'
+import {Box, Button, Flex, Text, VStack} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {useCopyToClipboard} from '../hooks/useCopyToClipboard'

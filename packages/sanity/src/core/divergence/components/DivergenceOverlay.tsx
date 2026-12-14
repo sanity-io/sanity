@@ -1,8 +1,8 @@
 import {type Path} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type CSSProperties, type ComponentProps} from 'react'
 import {type LayerContextValue} from 'sanity/_singletons'
-import {Box} from 'ui5'
 
 import {pathToAnchorIdent} from '../../form/utils/pathToAnchorIdent'
 import {divergenceOverlay} from './DivergenceOverlay.css'

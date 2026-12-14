@@ -1,4 +1,4 @@
-import {VStack} from 'ui5'
+import {VStack} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {FormFieldSetLegend} from '../FormFieldSetLegend'

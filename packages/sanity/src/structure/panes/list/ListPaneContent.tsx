@@ -1,6 +1,6 @@
 import {useCallback} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
-import {Box, Text} from 'ui5'
+import {Box, Text} from '@sanity/ui'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListItemContext} from '../../../core/components/commandList/types'

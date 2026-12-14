@@ -1,5 +1,5 @@
 import {type ToolMenuProps} from 'sanity'
-import {VStack} from 'ui5'
+import {VStack} from '@sanity/ui'
 
 export function StudioToolMenu(props: ToolMenuProps & {testId: string}) {
   const {testId} = props

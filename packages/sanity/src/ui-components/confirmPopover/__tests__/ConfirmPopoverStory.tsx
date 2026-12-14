@@ -1,5 +1,5 @@
+import {Box, Flex} from '@sanity/ui'
 import {useState} from 'react'
-import {Box, Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {Button} from '../../button/Button'

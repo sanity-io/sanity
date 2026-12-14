@@ -2,7 +2,7 @@ import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type ComponentType} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Button, Text} from 'ui5'
+import {Button, Text} from '@sanity/ui'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {VisionMenu, VisionMenuButton, VisionMenuItem} from '../VisionMenu'

@@ -1,6 +1,6 @@
 /* oxlint-disable i18next/no-literal-string */
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Box, Container, Flex, Icon, Text} from 'ui5'
+import {Box, Container, Flex, Icon, Text} from '@sanity/ui'
 
 export function ToolNotFoundScreen(props: {toolName: string}) {
   const {toolName} = props

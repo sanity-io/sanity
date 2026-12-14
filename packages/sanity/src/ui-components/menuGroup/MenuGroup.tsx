@@ -1,7 +1,7 @@
+import {Icon, type IconProps, Menu as UIMenu} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, type ElementType, type ReactNode} from 'react'
 import {MenuContentContext} from 'sanity/_singletons'
-import {Icon, type IconProps, Menu as UIMenu} from 'ui5'
 
 import {menuContent} from '../menu/Menu.css'
 import {handleMenuNavigationKeys} from '../menu/menuNavigation'

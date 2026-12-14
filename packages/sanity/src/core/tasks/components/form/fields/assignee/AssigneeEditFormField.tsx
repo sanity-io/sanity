@@ -1,6 +1,6 @@
 import {type Path} from '@sanity/types'
+import {Badge, Box, Flex, Text} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Badge, Box, Flex, Text} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
 import {TextSkeleton} from '../../../../../../ui-components/skeleton/TextSkeleton'

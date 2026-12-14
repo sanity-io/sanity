@@ -1,5 +1,5 @@
+import {Text, type TextProps, Box} from '@sanity/ui'
 import {type ReactElement, type ReactNode} from 'react'
-import {Text, type TextProps, Box} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {getReleaseTitleDetails} from '../util/getReleaseTitleDetails'

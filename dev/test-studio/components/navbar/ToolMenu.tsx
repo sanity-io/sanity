@@ -1,5 +1,5 @@
 import {type ToolMenuProps, ToolLink} from 'sanity'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 

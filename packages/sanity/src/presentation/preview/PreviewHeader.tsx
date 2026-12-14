@@ -7,7 +7,7 @@ import {useSelector} from '@xstate/react'
 import {clsx} from 'clsx'
 import {type RefObject, useCallback, useMemo, ViewTransition} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Switch, Text} from 'ui5'
+import {Box, Flex, Switch, Text} from '@sanity/ui'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
 import {studioViewTransitionClass} from '../../core/viewTransitions/transitionTypes'

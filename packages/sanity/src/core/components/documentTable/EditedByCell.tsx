@@ -1,4 +1,4 @@
-import {Flex, Text} from 'ui5'
+import {Flex, Text} from '@sanity/ui'
 
 import {useDocumentLastEditedBy} from '../../store/translog/useDocumentLastEditedBy'
 import {useUser} from '../../store/user/hooks'

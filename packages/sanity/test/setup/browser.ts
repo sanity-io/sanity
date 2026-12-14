@@ -12,7 +12,7 @@ import '@repo/pandacss/panda.css'
 // entry point, which would otherwise render `ui5` components unstyled. Same order as the studio
 // entry point (`src/_exports/index.ts`) and the Storybook preview, so the cascade Chromatic
 // archives is the one production renders.
-import 'ui5/styles.css'
+import '@sanity/ui/styles.css'
 import '@repo/eval-sanity-theme/css/fonts.css'
 // Fail any test during which react-dom reports a prop leaking onto a DOM element (see the module
 // for the matched diagnostics). Installed before the console overrides below so those wrap it.

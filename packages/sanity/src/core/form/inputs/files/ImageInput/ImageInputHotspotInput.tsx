@@ -1,5 +1,5 @@
+import {VStack} from '@sanity/ui'
 import {lazy, Suspense} from 'react'
-import {VStack} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'

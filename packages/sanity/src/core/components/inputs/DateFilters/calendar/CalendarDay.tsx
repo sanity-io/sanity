@@ -1,7 +1,7 @@
 import {CloseIcon} from '@sanity/icons/Close'
+import {Flex, Icon, Text} from '@sanity/ui'
 import {isWeekend} from 'date-fns/isWeekend'
 import {useCallback} from 'react'
-import {Flex, Icon, Text} from 'ui5'
 
 import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 import {type CardTone} from '../../../../../ui-components/tones/tones'

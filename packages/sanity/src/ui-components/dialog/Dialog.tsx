@@ -1,4 +1,6 @@
+/* oxlint-disable no-restricted-imports */
 import {CloseIcon} from '@sanity/icons/Close'
+import {Box, type BoxProps, Dialog as UIDialog, Flex, IconButton, Text} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   type ComponentProps,
@@ -17,10 +19,8 @@ import {
 } from 'react'
 import {createPortal} from 'react-dom'
 import {useTranslation} from 'react-i18next'
-import {Box, type BoxProps, Dialog as UIDialog, Flex, IconButton, Text} from 'ui5'
 
 import {PortalBoundaryProvider} from '../../core/components/portalBoundary/PortalBoundaryProvider'
-import {V4PortalBridge} from '../../core/studio/transitional/V4PortalBridge'
 import {Button} from '../button/Button'
 import {composeRefs} from '../hooks/composeRefs'
 import {focusFirstDescendant} from '../hooks/focus'
@@ -360,71 +360,69 @@ function DialogFrame({
           // outside the modal, and inert
           element={dialogPortalElement}
         >
-          <V4PortalBridge element={dialogPortalElement}>
-            <PortalBoundaryProvider element={bodyElement} portalElement={dialogPortalElement}>
-              {onClose && !hideClose && (
-                <IconButton
-                  aria-label={t('common.dialog.close-button.aria-label')}
-                  className={closeButton}
-                  icon={CloseIcon}
-                  level={TERTIARY}
-                  onClick={onClose}
-                />
-              )}
-              {/* The dialog's own box, for selectors written against v4's `DialogCard` (the
+          <PortalBoundaryProvider element={bodyElement} portalElement={dialogPortalElement}>
+            {onClose && !hideClose && (
+              <IconButton
+                aria-label={t('common.dialog.close-button.aria-label')}
+                className={closeButton}
+                icon={CloseIcon}
+                level={TERTIARY}
+                onClick={onClose}
+              />
+            )}
+            {/* The dialog's own box, for selectors written against v4's `DialogCard` (the
                   native dialog's `data-ui` is ui5's). Fills the dialog, invisible and click-through. */}
-              <div aria-hidden="true" className={dialogCardMarker} data-ui="DialogCard" />
-              <UIDialog.Content className={dialogContent} ref={bodyRefs}>
-                {bodyHeaderNode && (
-                  <Box id={headerId} paddingX={4} paddingBottom={2}>
-                    {bodyHeaderNode}
-                  </Box>
-                )}
-                <Box
-                  height={bodyHeight}
-                  minHeight={bodyHeight === undefined ? 'min-content' : undefined}
-                  padding={padding ? 4 : 0}
-                >
-                  {children}
+            <div aria-hidden="true" className={dialogCardMarker} data-ui="DialogCard" />
+            <UIDialog.Content className={dialogContent} ref={bodyRefs}>
+              {bodyHeaderNode && (
+                <Box id={headerId} paddingX={4} paddingBottom={2}>
+                  {bodyHeaderNode}
                 </Box>
-              </UIDialog.Content>
-              {footerContent && (
-                <UIDialog.Footer className={dialogFooter}>{footerContent}</UIDialog.Footer>
               )}
-              {!footerContent && (footer?.confirmButton || footer?.cancelButton) && (
-                <UIDialog.Footer className={dialogFooter}>
-                  <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
-                    {footer?.description && (
-                      <Box flexBasis="0%" flexGrow={1} paddingLeft={1}>
-                        <Text size={1} muted as="div" trim={true}>
-                          {footer.description}
-                        </Text>
-                      </Box>
-                    )}
-                    {onClose && (
-                      <Button
-                        mode="bleed"
-                        tone="default"
-                        onClick={onClose}
-                        data-testid="cancel-button"
-                        {...footer.cancelButton}
-                        text={footer.cancelButton?.text ?? t('common.dialog.cancel-button.text')}
-                      />
-                    )}
-                    {footer.confirmButton && (
-                      <Button
-                        mode="default"
-                        tone="critical"
-                        data-testid="confirm-button"
-                        {...footer.confirmButton}
-                        text={footer.confirmButton.text ?? t('common.dialog.confirm-button.text')}
-                      />
-                    )}
-                  </Flex>
-                </UIDialog.Footer>
-              )}
-            </PortalBoundaryProvider>
-          </V4PortalBridge>
+              <Box
+                height={bodyHeight}
+                minHeight={bodyHeight === undefined ? 'min-content' : undefined}
+                padding={padding ? 4 : 0}
+              >
+                {children}
+              </Box>
+            </UIDialog.Content>
+            {footerContent && (
+              <UIDialog.Footer className={dialogFooter}>{footerContent}</UIDialog.Footer>
+            )}
+            {!footerContent && (footer?.confirmButton || footer?.cancelButton) && (
+              <UIDialog.Footer className={dialogFooter}>
+                <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
+                  {footer?.description && (
+                    <Box flexBasis="0%" flexGrow={1} paddingLeft={1}>
+                      <Text size={1} muted as="div" trim={true}>
+                        {footer.description}
+                      </Text>
+                    </Box>
+                  )}
+                  {onClose && (
+                    <Button
+                      mode="bleed"
+                      tone="default"
+                      onClick={onClose}
+                      data-testid="cancel-button"
+                      {...footer.cancelButton}
+                      text={footer.cancelButton?.text ?? t('common.dialog.cancel-button.text')}
+                    />
+                  )}
+                  {footer.confirmButton && (
+                    <Button
+                      mode="default"
+                      tone="critical"
+                      data-testid="confirm-button"
+                      {...footer.confirmButton}
+                      text={footer.confirmButton.text ?? t('common.dialog.confirm-button.text')}
+                    />
+                  )}
+                </Flex>
+              </UIDialog.Footer>
+            )}
+          </PortalBoundaryProvider>
         </PortalProvider>
 
         <div className={portalTarget} data-ui="DialogPortal" ref={setDialogPortalElement} />

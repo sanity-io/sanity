@@ -6,7 +6,7 @@ import {useSyncObservable} from 'react-rx'
 import {type DocumentGroupEvent, type ObjectSchemaType, usePerspective} from 'sanity'
 import {DocumentChangeContext} from 'sanity/_singletons'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Flex, Box, Grid} from 'ui5'
+import {Spinner, Text, Flex, Box, Grid} from '@sanity/ui'
 
 import {ChangeFieldWrapper} from '../../../../../core/changeIndicators/ChangeFieldWrapper'
 import {LoadingBlock} from '../../../../../core/components/loadingBlock/LoadingBlock'

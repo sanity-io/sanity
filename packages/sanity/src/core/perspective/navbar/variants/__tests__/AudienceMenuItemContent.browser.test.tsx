@@ -1,6 +1,6 @@
 import {configure} from '@chromatic-com/vitest'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Icon} from 'ui5'
+import {Icon} from '@sanity/ui'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'

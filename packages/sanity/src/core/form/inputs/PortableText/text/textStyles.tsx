@@ -1,6 +1,6 @@
+import {Heading, Text} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, type ComponentType, type HTMLProps} from 'react'
-import {Heading, Text} from 'ui5'
 
 import {blockQuote, textContainer} from './textStyles.css'
 

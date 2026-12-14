@@ -1,4 +1,4 @@
-import {Code, type CodeProps} from 'ui5'
+import {Code, type CodeProps} from '@sanity/ui'
 
 import * as styles from './QueryErrorDialog.module.css'
 

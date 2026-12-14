@@ -273,7 +273,6 @@
     "semver": "^7.8.6",
     "speakingurl": "^14.0.1",
     "swr": "^2.5.1",
-    "ui5": "catalog:",
     "use-device-pixel-ratio": "^2.0.0",
     "use-hot-module-reload": "^2.0.0",
     "use-sync-external-store": "^1.7.0",
@@ -319,7 +318,6 @@
     "react-dom": "catalog:",
     "rxjs-etc": "^10.6.2",
     "storybook": "catalog:",
-    "styled-components": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
@@ -329,8 +327,7 @@
   },
   "peerDependencies": {
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "styled-components": "^6.7.0"
+    "react-dom": "^19.3.1"
   },
   "browserslist": [
     "node >=22.21",

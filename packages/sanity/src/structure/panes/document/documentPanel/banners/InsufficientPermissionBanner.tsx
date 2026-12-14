@@ -3,7 +3,7 @@ import {useTelemetry} from '@sanity/telemetry/react'
 import {useMemo, useState} from 'react'
 import {useCurrentUser, useListFormat, useWorkspace} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {AskToEditDialogOpened} from '../../../../components/requestPermissionDialog/__telemetry__/RequestPermissionDialog.telemetry'
 import {RequestPermissionDialog} from '../../../../components/requestPermissionDialog/RequestPermissionDialog'

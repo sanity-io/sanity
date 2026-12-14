@@ -1,6 +1,6 @@
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
+import {Text, Box, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Box, VStack} from 'ui5'
 
 import {toneProps} from '../../../../../../../ui-components/tones/tones'
 import {WorkspacePreview} from '../../WorkspacePreview'

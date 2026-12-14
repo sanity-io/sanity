@@ -1,6 +1,6 @@
+import {Box, type BoxProps, type LayoutProps} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ElementType, type HTMLProps, useCallback, useMemo, useRef, useState} from 'react'
-import {Box, type BoxProps, type LayoutProps} from 'ui5'
 
 import {resizable} from './Resizable.css'
 import {Resizer} from './Resizer'

@@ -1,6 +1,6 @@
+import {Box, Text, VStack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useMemo} from 'react'
-import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
 import {PortalProvider} from '../../../../../../../ui-components/portal/PortalProvider'

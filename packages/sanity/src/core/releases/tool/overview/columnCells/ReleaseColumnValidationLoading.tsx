@@ -1,4 +1,4 @@
-import {Spinner} from 'ui5'
+import {Spinner} from '@sanity/ui'
 
 import {getReleaseIdFromReleaseDocumentId} from '../../../util/getReleaseIdFromReleaseDocumentId'
 import {useReleaseDocuments} from '../../detail/useReleaseDocuments'

@@ -1,5 +1,5 @@
+import {Badge, Box, Grid, Text, VStack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Badge, Box, Grid, Text, VStack} from 'ui5'
 
 import {SelectableCard} from '../selectableCard/SelectableCard'
 import {type CardTone, toneProps} from '../tones/tones'

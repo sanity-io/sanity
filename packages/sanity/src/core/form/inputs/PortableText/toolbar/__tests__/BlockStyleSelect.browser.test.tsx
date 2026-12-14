@@ -9,8 +9,8 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {useMemo, useState} from 'react'
-import {Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'

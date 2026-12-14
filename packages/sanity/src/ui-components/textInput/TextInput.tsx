@@ -1,4 +1,10 @@
 import {CloseIcon} from '@sanity/icons/Close'
+import {
+  Icon,
+  type Responsive,
+  TextInput as UITextInput,
+  type TextInputProps as UITextInputProps,
+} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {
   type ComponentProps,
@@ -9,12 +15,6 @@ import {
   useCallback,
   useRef,
 } from 'react'
-import {
-  Icon,
-  type Responsive,
-  TextInput as UITextInput,
-  type TextInputProps as UITextInputProps,
-} from 'ui5'
 
 import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {Button} from '../button/Button'

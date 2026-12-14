@@ -1,4 +1,4 @@
-import {Box, Code} from 'ui5'
+import {Box, Code} from '@sanity/ui'
 
 export function JSONPreviewDocumentView(props: any) {
   return (

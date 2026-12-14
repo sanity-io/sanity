@@ -1,6 +1,6 @@
 import {PortableText, type PortableTextComponents} from '@portabletext/react'
+import {VStack} from '@sanity/ui'
 import {Fragment, type PropsWithChildren, useMemo} from 'react'
-import {VStack} from 'ui5'
 
 import {type CommentMessage} from '../../types'
 import {transformChildren} from '../../utils/transform-children'

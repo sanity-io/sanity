@@ -1,9 +1,9 @@
+import {Box, Flex, type FlexProps, Text} from '@sanity/ui'
 import {useVirtualizer, type VirtualItem} from '@tanstack/react-virtual'
 import {clsx} from 'clsx'
 import {isValid} from 'date-fns/isValid'
 import get from 'lodash-es/get.js'
 import {type CSSProperties, Fragment, useMemo} from 'react'
-import {Box, Flex, type FlexProps, Text} from 'ui5'
 
 import {type CardTone, toneProps} from '../../../../../ui-components/tones/tones'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'

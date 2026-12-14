@@ -1,8 +1,8 @@
 import {type Path, type PortableTextBlock} from '@sanity/types'
+import {Text, Box, Flex, VStack} from '@sanity/ui'
 import {uuid} from '@sanity/uuid'
 import {AnimatePresence, motion, type Variants} from 'motion/react'
 import {useMemo, useState} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {CommentDeleteDialog} from '../../../comments-v2/components/CommentDeleteDialog'
 import {useComments} from '../../../comments-v2/hooks/useComments'

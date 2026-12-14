@@ -3,7 +3,7 @@ import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {useState} from 'react'
 import {pathToString, type ObjectInputProps, type Path, type RenderInputCallback} from 'sanity'
 import {FormInput} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Box, Checkbox, Flex, HStack, Text, VStack} from 'ui5'
+import {Box, Checkbox, Flex, HStack, Text, VStack} from '@sanity/ui'
 
 import {Button} from '../../ui/Button'
 

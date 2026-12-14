@@ -6,7 +6,7 @@ import {UnpublishIcon} from '@sanity/icons/Unpublish'
 import {type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {useDateTimeFormat, UserAvatar} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Box, Button, Flex, IconButton, SearchInput, TextInput} from 'ui5'
+import {Code, Text, Box, Button, Flex, IconButton, SearchInput, TextInput} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {toneProps} from '../../../components/tones'

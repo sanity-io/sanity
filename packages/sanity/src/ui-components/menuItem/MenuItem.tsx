@@ -1,3 +1,4 @@
+import {Badge, Box, Flex, Icon, type IconProps, Menu as UIMenu} from '@sanity/ui'
 import {
   type ComponentPropsWithoutRef,
   type ElementType,
@@ -8,7 +9,6 @@ import {
   useMemo,
   useRef,
 } from 'react'
-import {Badge, Box, Flex, Icon, type IconProps, Menu as UIMenu} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
 import {composeRefs} from '../hooks/composeRefs'

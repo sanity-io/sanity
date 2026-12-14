@@ -1,5 +1,5 @@
+import {Text, Flex} from '@sanity/ui'
 import {memo} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'

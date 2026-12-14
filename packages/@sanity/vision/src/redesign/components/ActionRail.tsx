@@ -1,5 +1,5 @@
 import {type ReactNode} from 'react'
-import {Flex} from 'ui5'
+import {Flex} from '@sanity/ui'
 
 import {cx} from '../util/cx'
 import * as styles from './redesign.module.css'

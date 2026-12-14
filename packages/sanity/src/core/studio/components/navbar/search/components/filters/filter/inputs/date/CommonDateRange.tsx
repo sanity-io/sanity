@@ -1,6 +1,6 @@
+import {Flex, VStack} from '@sanity/ui'
 import {addDays} from 'date-fns/addDays'
 import {useCallback, useState} from 'react'
-import {Flex, VStack} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../i18n/hooks/useTranslation'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'

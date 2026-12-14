@@ -1,5 +1,5 @@
+import {Box, Text} from '@sanity/ui'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
-import {Box, Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {toneProps} from '../../../../ui-components/tones/tones'

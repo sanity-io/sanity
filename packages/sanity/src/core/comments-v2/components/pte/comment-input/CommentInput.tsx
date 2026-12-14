@@ -10,6 +10,7 @@ import {getValue} from '@portabletext/editor/selectors'
 import {OneLinePlugin} from '@portabletext/plugin-one-line'
 import {sanitySchemaToPortableTextSchema} from '@portabletext/sanity-bridge'
 import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
+import {VStack} from '@sanity/ui'
 import {
   type FocusEvent,
   type FormEvent,
@@ -23,7 +24,6 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {VStack} from 'ui5'
 
 import {focusFirstDescendant, focusLastDescendant} from '../../../../../ui-components/hooks/focus'
 import {type AvatarSize} from '../../../../components/userAvatar/StudioAvatar'

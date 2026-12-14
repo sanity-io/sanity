@@ -1,5 +1,6 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type Path} from '@sanity/types'
+import {Box} from '@sanity/ui'
 import {isEqual} from '@sanity/util/paths'
 import {
   type DragEvent,
@@ -12,7 +13,6 @@ import {
   useState,
 } from 'react'
 import {EnhancedObjectDialogScrollContext} from 'sanity/_singletons'
-import {Box} from 'ui5'
 
 import {BoundaryElementProvider} from '../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {type ContainerWidth} from '../../../ui-components/dialog/containerWidth'

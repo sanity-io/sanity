@@ -1,5 +1,5 @@
+import {Text, Box} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text, Box} from 'ui5'
 
 import {normalText} from './DescriptionInputBlock.css'
 

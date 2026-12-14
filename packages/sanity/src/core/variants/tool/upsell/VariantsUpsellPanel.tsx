@@ -1,5 +1,5 @@
+import {Container, Box, Flex} from '@sanity/ui'
 import {motion} from 'motion/react'
-import {Container, Box, Flex} from 'ui5'
 
 import {UpsellPanel} from '../../../studio/upsell/UpsellPanel'
 import {useVariantsUpsell} from '../../contexts/upsell/useVariantsUpsell'

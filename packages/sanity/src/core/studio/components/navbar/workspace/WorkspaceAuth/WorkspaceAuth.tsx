@@ -1,7 +1,7 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
+import {Container, Box, Flex, VStack} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {Container, Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'

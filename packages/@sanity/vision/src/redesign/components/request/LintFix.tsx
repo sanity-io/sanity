@@ -3,7 +3,7 @@ import JSON5 from 'json5'
 import {useCallback, useMemo} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Button, Flex, Text, VStack} from 'ui5'
+import {Box, Button, Flex, Text, VStack} from '@sanity/ui'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'

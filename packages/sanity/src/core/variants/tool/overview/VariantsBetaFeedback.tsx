@@ -1,8 +1,8 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {FeedbackIcon} from '@sanity/icons/Feedback'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
+import {Box, Flex, Icon, Text} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {Box, Flex, Icon, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {toneClassName} from '../../../../ui-components/tones/tones'

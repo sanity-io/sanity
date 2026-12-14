@@ -1,6 +1,6 @@
+import {Flex} from '@sanity/ui'
 import * as PathUtils from '@sanity/util/paths'
 import {Fragment, use, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {Layer} from '../../../../ui-components/layer/Layer'

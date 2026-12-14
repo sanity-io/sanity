@@ -1,5 +1,5 @@
 import {type ComponentProps, type KeyboardEvent, type ReactNode} from 'react'
-import {Text} from 'ui5'
+import {Text} from '@sanity/ui'
 
 import {cx} from '../util/cx'
 import {VisionButton, type VisionButtonTone} from './VisionButton'
