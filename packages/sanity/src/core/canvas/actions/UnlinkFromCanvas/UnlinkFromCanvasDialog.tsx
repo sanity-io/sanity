@@ -66,7 +66,7 @@ export const UnlinkFromCanvasDialog = ({
       <VStack gap={3}>
         <VStack gap={3}>
           <VStack paddingBlockEnd={2}>
-            <TextWithTone tone="default" size={1} muted>
+            <TextWithTone tone="neutral" size={1} muted>
               <Translate
                 t={t}
                 i18nKey="dialog.unlink-from-canvas.unlinking"
@@ -75,7 +75,7 @@ export const UnlinkFromCanvasDialog = ({
             </TextWithTone>
           </VStack>
           <VStack>
-            <TextWithTone tone="default" size={1} muted>
+            <TextWithTone tone="neutral" size={1} muted>
               {t('dialog.unlink-from-canvas.description')}
             </TextWithTone>
           </VStack>

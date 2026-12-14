@@ -25,7 +25,7 @@ export function LinkToCanvasDiffStory() {
     <TestWrapper schemaTypes={[]}>
       <StudioCard padding={4} style={{maxWidth: 480}}>
         <VStack gap={2}>
-          <TextWithTone tone="default" muted size={1} weight="medium">
+          <TextWithTone tone="neutral" muted size={1} weight="medium">
             draft to published chips
           </TextWithTone>
           <LinkToCanvasDiff originalDocument={DRAFT} mappedDocument={undefined} />
