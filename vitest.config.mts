@@ -50,6 +50,7 @@ export default defineConfig({
       'dev/test-studio',
       'packages/@repo/browser-targets',
       'packages/@repo/debug-proxy',
+      'packages/@repo/eval-sanity-theme',
       'packages/@repo/oxlint-plugin-i18n',
       'packages/@repo/oxlint-plugin-studio',
       'packages/@repo/release-notes',

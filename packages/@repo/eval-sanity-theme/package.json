@@ -1,0 +1,41 @@
+{
+  "name": "@repo/eval-sanity-theme",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Studio UI stack eval: the shared Sanity theme as DTCG tokens, with a generated adapter per stack",
+  "type": "module",
+  "exports": {
+    "./swatch": "./src/Swatch.tsx",
+    "./token-paths": "./generated/token-paths.ts",
+    "./resolved.json": "./generated/resolved.json",
+    "./css/*": "./generated/css/*",
+    "./astryx/*": "./generated/astryx/*",
+    "./stylex/*": "./generated/stylex/*",
+    "./panda/*": "./generated/panda/*",
+    "./ui5/*": "./generated/ui5/*"
+  },
+  "scripts": {
+    "extract-seed": "node src/extract-seed.ts",
+    "generate": "tsx src/generate.ts",
+    "seed-tokens": "node src/seed-tokens.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2"
+  },
+  "devDependencies": {
+    "@repo/test-config": "workspace:*",
+    "@repo/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "tsx": "^4.23.15",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  }
+}
