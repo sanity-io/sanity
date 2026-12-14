@@ -1,12 +1,41 @@
 import {
-  // oxlint-disable-next-line no-restricted-imports
-  ErrorBoundary as UIErrorBoundary,
-  type ErrorBoundaryProps as UIErrorBoundaryProps,
-} from '@sanity/ui'
-import {useCallback, use} from 'react'
+  Component,
+  type ErrorInfo,
+  type PropsWithChildren,
+  type ReactNode,
+  useCallback,
+  use,
+} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
 
-export type ErrorBoundaryProps = UIErrorBoundaryProps
+export type ErrorBoundaryProps = PropsWithChildren<{
+  onCatch: (params: {error: Error; info: ErrorInfo}) => void
+}>
+
+class UIErrorBoundary extends Component<ErrorBoundaryProps, {error: Error | null}> {
+  state: {error: Error | null} = {error: null}
+
+  static getDerivedStateFromError(error: Error) {
+    return {error}
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    this.props.onCatch({error, info})
+  }
+
+  render(): ReactNode {
+    const {error} = this.state
+    if (error) {
+      const message = typeof error?.message === 'string' ? error.message : 'Error'
+      return (
+        <pre data-ui="ErrorBoundary">
+          <code>{message}</code>
+        </pre>
+      )
+    }
+    return this.props.children
+  }
+}
 
 /**
  * ErrorBoundary component that catches errors and uses onUncaughtError config property

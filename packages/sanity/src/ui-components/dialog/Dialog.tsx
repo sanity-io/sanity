@@ -1,37 +1,89 @@
-/* oxlint-disable no-restricted-imports */
-import {Button as UIButton, Dialog as UIDialog, type DialogProps as UIDialogProps} from '@sanity/ui'
-import {type ComponentProps, type HTMLProps, type ReactNode, type RefAttributes} from 'react'
+import {Dialog as AstryxDialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {
+  type CSSProperties,
+  type HTMLProps,
+  type MouseEvent,
+  type ReactNode,
+  type Ref,
+  type RefAttributes,
+  useEffect,
+  useEffectEvent,
+} from 'react'
 import {useTranslation} from 'react-i18next'
-import {Text, Flex, Box, type BoxProps} from 'ui5'
+
+import {useGlobalKeyDown, useIsTopLayer} from '../_shared/overlayEvents'
+import {Button, type LooseButtonProps} from '../button/Button'
+
+const styles = stylex.create({
+  body: {
+    boxSizing: 'border-box',
+    flex: '1 1 auto',
+    minHeight: 0,
+    overflow: 'auto',
+  },
+  header: {
+    borderBottom: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    flex: 'none',
+    padding: primitives['--sanity-space-3'],
+  },
+  padded: {
+    padding: primitives['--sanity-space-4'],
+  },
+  footer: {
+    alignItems: 'center',
+    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    display: 'flex',
+    flex: 'none',
+    gap: primitives['--sanity-space-3'],
+    justifyContent: 'flex-end',
+    padding: primitives['--sanity-space-3'],
+  },
+  description: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    paddingInlineStart: primitives['--sanity-space-1'],
+  },
+})
+
+type DialogWidth = 'auto' | number | ('auto' | number)[]
 
 /** @internal */
-export type DialogProps = Pick<
-  UIDialogProps,
-  | '__unstable_autoFocus'
-  | '__unstable_hideCloseButton'
-  | 'animate'
-  | 'contentRef'
-  | 'header'
-  | 'id'
-  | 'onActivate'
-  | 'onClickOutside'
-  | 'onClose'
-  | 'portal'
-  | 'position'
-  | 'scheme'
-  | 'width'
-> & {
+export type DialogProps = {
+  /** Whether the dialog takes the focus when it opens. Astryx focuses its title or first control. */
+  __unstable_autoFocus?: boolean
+  __unstable_hideCloseButton?: boolean
+  /** Dialogs animate in with Astryx's own motion. */
+  animate?: boolean
+  contentRef?: Ref<HTMLDivElement>
+  header?: ReactNode
+  id: string
+  /** Called when the dialog becomes the topmost one. */
+  onActivate?: () => void
+  onClickOutside?: () => void
+  onClose?: () => void
+  /** Dialogs render in the top layer, so there is no portal to pick. */
+  portal?: string
+  position?: 'absolute' | 'fixed'
+  scheme?: 'light' | 'dark'
+  /**
+   * A container width index (`0` to `5`), or `auto`. A list of them, one for each breakpoint, takes
+   * the last one: Astryx keeps a dialog inside a narrow viewport by itself.
+   */
+  width?: DialogWidth
   /**
    * Dialog body height.
    * Set this to '100%' if you want overflow body content to be contained
    * and not trigger dynamic border visibility.
    */
-  bodyHeight?: BoxProps['height']
+  bodyHeight?: CSSProperties['height']
   children?: ReactNode
   zOffset?: number
   footer?: {
-    cancelButton?: Omit<ComponentProps<typeof UIButton>, 'fontSize' | 'padding'>
-    confirmButton?: Omit<ComponentProps<typeof UIButton>, 'fontSize' | 'padding'>
+    cancelButton?: Omit<LooseButtonProps, 'size'>
+    confirmButton?: Omit<LooseButtonProps, 'size'>
     /**
      * Description to be displayed side by side with the buttons.
      */
@@ -43,74 +95,129 @@ export type DialogProps = Pick<
   padding?: boolean
 }
 
+function toDialogWidth(width: DialogWidth | undefined): string | undefined {
+  const single = Array.isArray(width) ? width.at(-1) : width
+  if (single === undefined) return undefined
+  return single === 'auto' ? 'auto' : `var(--sanity-container-${single})`
+}
+
 /**
- * Customized Sanity UI <Dialog> that enforces an opinionated footer layout with a max of two buttons (confirm and cancel).
+ * Customized Astryx <Dialog> that enforces an opinionated footer layout with a max of two buttons (confirm and cancel).
+ *
+ * The dialog is open while it is mounted, as the `@sanity/ui` dialog it replaces was.
  *
  * @internal
  */
 export function Dialog({
   ref,
-  animate = true,
   bodyHeight,
   children,
+  contentRef,
   footer,
+  header,
+  id,
+  onActivate,
+  onClickOutside,
+  onClose,
   padding = true,
-  zOffset,
-  ...props
+  width,
+  __unstable_hideCloseButton,
+  className,
+  onDragEnter,
+  onDrop,
 }: DialogProps &
   Pick<HTMLProps<HTMLDivElement>, 'className' | 'onDragEnter' | 'onDrop'> &
   RefAttributes<HTMLDivElement>) {
   const {t} = useTranslation()
+  const isTopLayer = useIsTopLayer()
+
+  useGlobalKeyDown((event) => {
+    if (event.key === 'Escape' && isTopLayer) onClose?.()
+  })
+
+  const activate = useEffectEvent(() => onActivate?.())
+  useEffect(() => {
+    if (isTopLayer) activate()
+  }, [isTopLayer])
+
+  const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
+    if (event.target === event.currentTarget) onClickOutside?.()
+  }
+
+  const hasFooterButtons = footer?.confirmButton || footer?.cancelButton
 
   return (
-    <UIDialog
-      {...props}
-      animate={animate}
-      zOffset={zOffset}
-      ref={ref}
-      footer={
-        (footer?.confirmButton || footer?.cancelButton) && (
-          <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
-            {footer?.description && (
-              <Box flexBasis="0%" flexGrow={1} paddingLeft={1}>
-                <Text size={1} muted as="div" trim={true}>
-                  {footer.description}
-                </Text>
-              </Box>
-            )}
-            {props.onClose && (
-              <UIButton
-                mode="bleed"
-                padding={2}
-                text={t('common.dialog.cancel-button.text')}
-                tone="default"
-                onClick={props.onClose}
-                data-testid="cancel-button"
-                {...footer.cancelButton}
-              />
-            )}
-            {footer.confirmButton && (
-              <UIButton
-                mode="default"
-                padding={2}
-                text={t('common.dialog.confirm-button.text')}
-                tone="critical"
-                data-testid="confirm-button"
-                {...footer.confirmButton}
-              />
-            )}
-          </Flex>
-        )
-      }
+    <AstryxDialog
+      className={className}
+      id={id}
+      isOpen
+      onClick={handleClick}
+      onDragEnter={onDragEnter as never}
+      onDrop={onDrop as never}
+      onOpenChange={(isOpen: boolean) => {
+        if (!isOpen) onClose?.()
+      }}
+      padding={0}
+      purpose="required"
+      ref={ref as Ref<HTMLDialogElement> | undefined}
+      width={toDialogWidth(width)}
     >
-      <Box
-        height={bodyHeight}
-        //  oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
-        minHeight={bodyHeight === undefined ? 'min-content' : undefined}
-        padding={padding ? 4 : 0}
+      {header ? (
+        <div {...stylex.props(styles.header)}>
+          <DialogHeader
+            hasDivider={false}
+            onOpenChange={
+              __unstable_hideCloseButton || !onClose
+                ? undefined
+                : (isOpen: boolean) => {
+                    if (!isOpen) onClose()
+                  }
+            }
+            title={header}
+          />
+        </div>
+      ) : null}
+      <div
+        {...stylex.props(styles.body, padding ? styles.padded : null)}
+        data-ui="DialogContent"
+        ref={contentRef}
+        style={{
+          height: bodyHeight,
+          minHeight: bodyHeight === undefined ? 'min-content' : undefined,
+        }}
       >
         {children}
-      </Box>
-    </UIDialog>
+      </div>
+      {hasFooterButtons ? (
+        <div {...stylex.props(styles.footer)}>
+          {footer?.description ? (
+            <div {...stylex.props(styles.description)}>
+              <Text type="supporting" color="secondary" display="block">
+                {footer.description}
+              </Text>
+            </div>
+          ) : null}
+          {onClose ? (
+            <Button
+              data-testid="cancel-button"
+              mode="bleed"
+              onClick={onClose}
+              text={t('common.dialog.cancel-button.text')}
+              tone="default"
+              {...footer.cancelButton}
+            />
+          ) : null}
+          {footer.confirmButton ? (
+            <Button
+              data-testid="confirm-button"
+              mode="default"
+              text={t('common.dialog.confirm-button.text')}
+              tone="critical"
+              {...footer.confirmButton}
+            />
+          ) : null}
+        </div>
+      ) : null}
+    </AstryxDialog>
   )
 }

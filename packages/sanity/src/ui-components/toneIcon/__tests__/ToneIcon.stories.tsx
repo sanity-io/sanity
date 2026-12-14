@@ -1,17 +1,28 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Badge, Card} from '@sanity/ui'
-import {type ThemeColorStateToneKey} from '@sanity/ui/theme'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Caption, Surface} from '../../__tests__/storyLayout'
+import {type StateTone} from '../../_shared/tones'
 import {ToneIcon} from '../ToneIcon'
 
-const TONES: ThemeColorStateToneKey[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES: StateTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+
+const BADGE_VARIANTS = {
+  default: 'neutral',
+  neutral: 'neutral',
+  primary: 'info',
+  suggest: 'purple',
+  positive: 'success',
+  caution: 'warning',
+  critical: 'error',
+} as const
 
 /**
- * The studio's `ui-components` ToneIcon, which colors an icon via the
- * `--card-badge-*-icon-color` CSS custom properties. Tone-related coverage is
- * prioritized for the ui5 migration since these variables cascade from Card.
+ * The studio's `ui-components` ToneIcon, which colors an icon with the badge icon colour of a
+ * theme tone.
  */
 const meta = {
   title: 'UI Components/Tone Icon',
@@ -24,23 +35,19 @@ type Story = StoryObj<typeof meta>
 export const AllTones: Story = {
   args: {tone: 'default', icon: InfoOutlineIcon},
   render: () => (
-    <Card padding={4}>
-      <Flex gap={4}>
+    <Surface padding={4}>
+      <HStack gap={5}>
         {TONES.map((tone) => (
-          <Flex key={tone} alignItems="center" flexDirection="column" gap={2}>
-            <Badge tone={tone === 'default' ? undefined : tone}>
-              <Icon
-                size={1}
-                icon={<ToneIcon icon={InfoOutlineIcon} tone={tone} />}
-                style={{margin: '-0.375rem'}}
-              />
-            </Badge>
-            <Text muted size={0} as="div" trim={true}>
-              {tone}
-            </Text>
-          </Flex>
+          <VStack align="center" gap={2} key={tone}>
+            <Badge
+              icon={<ToneIcon icon={InfoOutlineIcon} tone={tone} />}
+              label=""
+              variant={BADGE_VARIANTS[tone]}
+            />
+            <Caption>{tone}</Caption>
+          </VStack>
         ))}
-      </Flex>
-    </Card>
+      </HStack>
+    </Surface>
   ),
 }

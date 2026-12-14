@@ -1,34 +1,43 @@
-import {type HotkeysProps} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Tooltip as UITooltip,
-  // oxlint-disable-next-line no-restricted-imports
-  type TooltipProps as UITooltipProps,
-} from '@sanity/ui/tooltip'
-import {type RefAttributes} from 'react'
-import {Text, Flex, Box} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Tooltip as AstryxTooltip} from '@astryxdesign/core/Tooltip'
+import {type CSSProperties, type HTMLAttributes, type ReactNode, type RefAttributes} from 'react'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
+import {type Delay, type Placement, resolveDelay, toAstryxPlacement} from '../_shared/placement'
 import {TOOLTIP_DELAY_PROPS} from './constants'
+import {noteTooltipOpenChange, useTooltipGroupWarm} from './delayGroup'
 
 /** @internal */
-
-export type TooltipProps = Omit<UITooltipProps, 'arrow' | 'padding' | 'shadow'> & {
-  hotkeys?: HotkeysProps['keys']
+export type TooltipProps = {
+  /** The element the tooltip describes. */
+  children?: React.JSX.Element
+  content?: ReactNode
+  disabled?: boolean
+  /**
+   * Adds a delay to open or close the tooltip. A single `number` is used for both opening and
+   * closing, `{open, close}` sets each one.
+   */
+  delay?: Delay
+  /** Astryx flips a tooltip that does not fit by itself, so the list is not needed. */
+  fallbackPlacements?: Placement[]
+  placement?: Placement
+  /** Tooltips render in the top layer, so there is no portal to pick. */
+  portal?: boolean | string
+  /** Astryx keeps a tooltip inside the viewport, so a boundary element has no effect. */
+  boundaryElement?: HTMLElement | null
+  animate?: boolean
+  /** Not used: a tooltip follows the colour scheme of the page. */
+  scheme?: 'light' | 'dark'
+  /** Not used: Astryx paints the tooltip's own radius. */
+  radius?: number | number[]
+  zOffset?: number | number[]
+  hotkeys?: string[]
 }
 
-const TOOLTIP_SHARED_PROPS: UITooltipProps = {
-  animate: true,
-  arrow: false,
-  boundaryElement: null,
-  delay: TOOLTIP_DELAY_PROPS,
-  fallbackPlacements: ['bottom-start', 'bottom-end', 'top-start', 'top-end'],
-  placement: 'bottom',
-  portal: true,
-}
+const NO_SHRINK: CSSProperties = {flexGrow: 0, flexShrink: 0}
 
 /**
- * Customized Sanity UI <Tooltip> with limited layout options and support for showing hotkeys.
+ * Customized Astryx <Tooltip> with limited layout options and support for showing hotkeys.
  *
  * In just about all cases, its strongly recommended that you pass a string to the `content` prop.
  * This helps simplify i18n and encourages short and concise.
@@ -37,35 +46,50 @@ const TOOLTIP_SHARED_PROPS: UITooltipProps = {
  *
  * @internal
  */
-export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
-  const {ref, content, hotkeys, ...rest} = props
+export function Tooltip(
+  props: TooltipProps &
+    Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'content'> &
+    RefAttributes<HTMLDivElement>,
+) {
+  const {
+    children,
+    content,
+    delay = TOOLTIP_DELAY_PROPS,
+    disabled,
+    hotkeys,
+    placement: placementProp = 'bottom',
+  } = props
+  const isWarm = useTooltipGroupWarm()
+  const {placement, alignment} = toAstryxPlacement(placementProp)
+  const {open, close} = resolveDelay(delay)
 
-  if (typeof content === 'string') {
-    return (
-      <UITooltip
-        {...TOOLTIP_SHARED_PROPS}
-        content={
-          <Flex alignItems="center">
-            {content && (
-              <Box flexBasis="0%" flexGrow={1} padding={1}>
-                <Text size={1} as="div" trim={true}>
-                  {content}
-                </Text>
-              </Box>
-            )}
-            {hotkeys && (
-              <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
-                <Hotkeys keys={hotkeys} />
-              </Box>
-            )}
-          </Flex>
-        }
-        padding={1}
-        ref={ref}
-        {...rest}
-      />
+  const hasContent =
+    content !== undefined && content !== null && content !== false && content !== ''
+
+  const tooltipContent =
+    typeof content === 'string' && hotkeys ? (
+      <HStack align="center" gap={2}>
+        <span>{content}</span>
+        <span style={NO_SHRINK}>
+          <Hotkeys keys={hotkeys} />
+        </span>
+      </HStack>
+    ) : (
+      content
     )
-  }
 
-  return <UITooltip {...TOOLTIP_SHARED_PROPS} content={content} ref={ref} {...rest} />
+  return (
+    <AstryxTooltip
+      alignment={alignment}
+      content={tooltipContent}
+      delay={isWarm ? 0 : open}
+      hideDelay={close}
+      hasHoverIndication={false}
+      isEnabled={!disabled && hasContent}
+      onOpenChange={noteTooltipOpenChange}
+      placement={placement}
+    >
+      {children}
+    </AstryxTooltip>
+  )
 }

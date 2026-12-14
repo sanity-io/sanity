@@ -1,8 +1,8 @@
-import {type BadgeTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {type CSSProperties, type ReactNode, type RefAttributes, type SVGAttributes} from 'react'
 
-import {statusMark} from './StatusMark.css'
+import {type StateTone, themeTone} from '../_shared/tones'
 import {
   STATUS_MARK_STROKE,
   STATUS_MARKS,
@@ -11,18 +11,29 @@ import {
   statusMarkGeometry,
 } from './statusMarkGeometry'
 
+const styles = stylex.create({
+  // A status mark is its own box: the svg's width and height are the mark's box in whole pixels.
+  // It does not shrink in a flex row, and paints outside its box where a stroke's anti-aliasing
+  // needs to.
+  root: {
+    display: 'block',
+    flexShrink: 0,
+    overflow: 'visible',
+  },
+})
+
 /**
- * A tone's `--foreground-low-emphasized` in `@sanity/ui` 5: its colour on a strong selected
- * background. UI 5 defines it per tone on `.sui-tone-*`; the palette steps it uses are on `:root`.
+ * A tone's emphasized foreground on a strong selected background: the lightest palette step of
+ * the tone in light mode and the darkest in dark mode.
  */
-const SELECTED_COLORS: Record<BadgeTone, string> = {
-  default: 'light-dark(var(--sui-gray-100), var(--sui-gray-900))',
-  neutral: 'light-dark(var(--sui-gray-100), var(--sui-gray-900))',
-  primary: 'light-dark(var(--sui-blue-100), var(--sui-blue-900))',
-  positive: 'light-dark(var(--sui-green-100), var(--sui-green-900))',
-  caution: 'light-dark(var(--sui-yellow-100), var(--sui-yellow-900))',
-  critical: 'light-dark(var(--sui-red-100), var(--sui-red-900))',
-  suggest: 'light-dark(var(--sui-purple-100), var(--sui-purple-900))',
+const SELECTED_COLORS: Record<StateTone, string> = {
+  default: 'light-dark(var(--sanity-palette-gray-100), var(--sanity-palette-gray-900))',
+  neutral: 'light-dark(var(--sanity-palette-gray-100), var(--sanity-palette-gray-900))',
+  primary: 'light-dark(var(--sanity-palette-blue-100), var(--sanity-palette-blue-900))',
+  positive: 'light-dark(var(--sanity-palette-green-100), var(--sanity-palette-green-900))',
+  caution: 'light-dark(var(--sanity-palette-yellow-100), var(--sanity-palette-yellow-900))',
+  critical: 'light-dark(var(--sanity-palette-red-100), var(--sanity-palette-red-900))',
+  suggest: 'light-dark(var(--sanity-palette-purple-100), var(--sanity-palette-purple-900))',
 }
 
 /** Strokes stay 1.2px at any size, so lines never thin out on a small mark. */
@@ -84,7 +95,7 @@ export interface StatusMarkProps
    */
   size?: StatusMarkSize
   /** Overrides the mark's own tone, as for an archived or paused release. */
-  tone?: BadgeTone
+  tone?: StateTone
   /**
    * Whether the mark sits on the strong selected blue (blue-600 / blue-400). It then takes its
    * tone's emphasized foreground.
@@ -102,11 +113,12 @@ export interface StatusMarkProps
  */
 export function StatusMark(props: StatusMarkProps) {
   const {className, mark, ref, selected, size = 'row', style, tone, ...rest} = props
+  const {className: styleClassName, style: styleProps} = stylex.props(styles.root)
   const {box, viewBox} = statusMarkGeometry(mark, size)
   const resolvedTone = tone ?? STATUS_MARKS[mark].tone
   const color = selected
     ? SELECTED_COLORS[resolvedTone]
-    : `var(--card-badge-${resolvedTone}-icon-color)`
+    : `var(--sanity-color-badge-${themeTone(resolvedTone)}-icon)`
   const named = rest['aria-label'] !== undefined || rest['aria-labelledby'] !== undefined
 
   return (
@@ -116,7 +128,7 @@ export function StatusMark(props: StatusMarkProps) {
       fill="none"
       {...rest}
       ref={ref}
-      className={clsx(statusMark, className)}
+      className={clsx(styleClassName, className)}
       data-ui="StatusMark"
       data-mark={mark}
       data-size={size}
@@ -124,7 +136,7 @@ export function StatusMark(props: StatusMarkProps) {
       width={box}
       height={box}
       viewBox={viewBox}
-      style={{color, ...style} as CSSProperties}
+      style={{...styleProps, color, ...style} as CSSProperties}
     >
       {DRAWINGS[mark]}
     </svg>
