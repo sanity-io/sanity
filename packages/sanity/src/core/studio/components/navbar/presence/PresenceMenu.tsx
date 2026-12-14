@@ -1,10 +1,13 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {UsersIcon} from '@sanity/icons/Users'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
-import {Text, Box, VStack} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {StatusButton} from '../../../../components/StatusButton'
@@ -13,9 +16,23 @@ import {useGlobalPresence} from '../../../../store/presence/useGlobalPresence'
 import {useColorSchemeValue} from '../../../colorScheme'
 import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsiteUrl'
 import {useWorkspace} from '../../../workspace'
+import {layoutStyles} from '../layoutStyles'
 import {useCanInviteProjectMembers} from '../useCanInviteMembers'
-import {footerStack, menu} from './PresenceMenu.css'
 import {PresenceMenuItem} from './PresenceMenuItem'
+
+const styles = stylex.create({
+  menu: {
+    maxWidth: '260px',
+  },
+  empty: {
+    padding: primitives['--sanity-space-3'],
+  },
+  footer: {
+    backgroundColor: 'var(--card-bg-color)',
+    bottom: 0,
+    position: 'sticky',
+  },
+})
 
 export function PresenceMenu() {
   const presence = useGlobalPresence()
@@ -84,7 +101,7 @@ export function PresenceMenu() {
       id="global-presence-menu"
       onOpen={() => setOpen(true)}
       menu={
-        <Menu className={menu}>
+        <Menu {...stylex.props(styles.menu)}>
           {hasPresence &&
             presence.map((item) => (
               <PresenceMenuItem
@@ -97,21 +114,21 @@ export function PresenceMenu() {
             ))}
 
           {!hasPresence && (
-            <Box padding={3}>
-              <VStack gap={3}>
-                <Text weight="medium" size={1} as="div" trim={true}>
+            <div {...stylex.props(layoutStyles.shrinkable, styles.empty)}>
+              <VStack gap={3} xstyle={layoutStyles.shrinkable}>
+                <Text as="div" hasCapsize type="label">
                   {t('presence.no-one-else-title')}
                 </Text>
 
-                <Text size={1} muted as="div" trim={true}>
+                <Text as="div" hasCapsize type="supporting">
                   {t('presence.no-one-else-description')}
                 </Text>
               </VStack>
-            </Box>
+            </div>
           )}
 
           {canInviteMembers && (
-            <VStack className={footerStack} gap={1}>
+            <VStack gap={1} xstyle={[layoutStyles.shrinkable, styles.footer]}>
               <MenuDivider />
 
               <MenuItem

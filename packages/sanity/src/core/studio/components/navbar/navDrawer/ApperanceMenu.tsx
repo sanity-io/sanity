@@ -1,11 +1,10 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type StudioThemeColorSchemeKey} from '../../../../theme'
 import {useColorSchemeOptions} from '../../../colorScheme'
+import {DrawerList, DrawerListItem, DrawerSection} from './DrawerSection'
 
 export function AppearanceMenu({
   setScheme,
@@ -18,10 +17,10 @@ export function AppearanceMenu({
   const options = useColorSchemeOptions(setScheme, t)
 
   return (
-    <Card borderTop flex="none" padding={2} overflow="auto">
-      <VStack as="ul" gap={1}>
+    <DrawerSection isScrollable>
+      <DrawerList>
         {options.map(({icon, label, name, onSelect, selected, title}) => (
-          <VStack key={name} as="li">
+          <DrawerListItem key={name}>
             <Button
               aria-label={label}
               icon={icon}
@@ -33,9 +32,9 @@ export function AppearanceMenu({
               size="large"
               text={title}
             />
-          </VStack>
+          </DrawerListItem>
         ))}
-      </VStack>
-    </Card>
+      </DrawerList>
+    </DrawerSection>
   )
 }

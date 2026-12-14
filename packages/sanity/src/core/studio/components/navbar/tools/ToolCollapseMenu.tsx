@@ -1,6 +1,8 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
 import {useMemo, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
@@ -10,7 +12,13 @@ import {type Tool} from '../../../../config/types'
 import {useColorSchemeValue} from '../../../colorScheme'
 import {ToolLink} from './ToolLink'
 
-const TOOL_COLLAPSE_MENU_STYLE = {minWidth: 0} as const
+const styles = stylex.create({
+  root: {
+    marginInline: primitives['--sanity-space-4'],
+    minHeight: 0,
+    minWidth: 0,
+  },
+})
 
 interface ToolCollapseMenuProps {
   activeToolName?: string
@@ -63,7 +71,7 @@ export function ToolCollapseMenu(props: ToolCollapseMenuProps) {
   )
 
   return (
-    <Flex justifyContent="center" marginX={4} style={TOOL_COLLAPSE_MENU_STYLE}>
+    <HStack justify="center" xstyle={styles.root}>
       <CollapseTabList
         data-testid="tool-collapse-menu"
         gap={1}
@@ -72,6 +80,6 @@ export function ToolCollapseMenu(props: ToolCollapseMenuProps) {
       >
         {children}
       </CollapseTabList>
-    </Flex>
+    </HStack>
   )
 }

@@ -1,7 +1,5 @@
 import {AddUserIcon} from '@sanity/icons/AddUser'
 import {CogIcon} from '@sanity/icons/Cog'
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -9,6 +7,7 @@ import {useEnvAwareSanityWebsiteUrl} from '../../../hooks/useEnvAwareSanityWebsi
 import {useWorkspace} from '../../../workspace'
 import {FreeTrial} from '../free-trial/FreeTrial'
 import {useCanInviteProjectMembers} from '../useCanInviteMembers'
+import {DrawerList, DrawerListItem, DrawerSection} from './DrawerSection'
 
 export function ManageMenu() {
   const {projectId} = useWorkspace()
@@ -18,13 +17,13 @@ export function ManageMenu() {
   const canInviteMembers = useCanInviteProjectMembers()
 
   return (
-    <Card borderTop flex="none" padding={2}>
-      <VStack as="ul" gap={1}>
-        <VStack as="li">
+    <DrawerSection>
+      <DrawerList>
+        <DrawerListItem>
           <FreeTrial type="sidebar" />
-        </VStack>
+        </DrawerListItem>
 
-        <VStack as="li">
+        <DrawerListItem>
           <Button
             aria-label={t('user-menu.action.manage-project-aria-label')}
             as="a"
@@ -36,10 +35,10 @@ export function ManageMenu() {
             target="_blank"
             text={t('user-menu.action.manage-project')}
           />
-        </VStack>
+        </DrawerListItem>
 
         {canInviteMembers && (
-          <VStack as="li">
+          <DrawerListItem>
             <Button
               aria-label={t('user-menu.action.invite-members-aria-label')}
               as="a"
@@ -51,9 +50,9 @@ export function ManageMenu() {
               target="_blank"
               text={t('user-menu.action.invite-members')}
             />
-          </VStack>
+          </DrawerListItem>
         )}
-      </VStack>
-    </Card>
+      </DrawerList>
+    </DrawerSection>
   )
 }

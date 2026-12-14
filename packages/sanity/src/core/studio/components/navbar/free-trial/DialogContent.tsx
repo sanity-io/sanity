@@ -1,6 +1,9 @@
+import {Heading} from '@astryxdesign/core/Heading'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
-import {styled} from 'styled-components'
-import {Heading, Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type CSSProperties} from 'react'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
@@ -9,36 +12,51 @@ import {UpsellDescriptionSerializer} from '../../../upsell/upsellDescriptionSeri
 import {type TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'
 import {type FreeTrialDialog} from './types'
 
-/**
- * Absolute positioned button to close the dialog.
- */
-const StyledButton = styled(Button)`
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 20;
-  background: transparent;
-  border-radius: 9999px;
-  box-shadow: none;
-  color: white;
-  --card-fg-color: white;
-  :hover {
-    --card-fg-color: white;
-  }
-`
+const styles = stylex.create({
+  // Absolutely positioned button that closes the dialog
+  closeButton: {
+    borderRadius: '9999px',
+    position: 'absolute',
+    right: primitives['--sanity-space-3'],
+    top: primitives['--sanity-space-3'],
+    zIndex: 20,
+  },
+  dialog: {
+    maxWidth: '22.5rem',
+  },
+  image: {
+    height: '196px',
+    objectFit: 'cover',
+    width: '100%',
+  },
+  heading: {
+    fontSize: primitives['--sanity-font-heading-2-font-size'],
+    lineHeight: primitives['--sanity-font-heading-2-line-height'],
+  },
+  headingBox: {
+    marginBlockStart: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  description: {
+    marginBlockStart: primitives['--sanity-space-4'],
+    paddingBlockEnd: primitives['--sanity-space-3'],
+  },
+})
 
-const Image = styled.img`
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  height: 196px;
-`
+// The close button sits on the image: it stays white in every colour scheme, and without a
+// background or shadow of its own
+const CLOSE_BUTTON_STYLE = {
+  '--_sel-bg': 'transparent',
+  '--_sel-fg': 'white',
+  '--_sel-hovered-bg': 'transparent',
+  '--_sel-hovered-fg': 'white',
+  '--_sel-icon': 'white',
+  '--_sel-pressed-bg': 'transparent',
+  '--_sel-pressed-fg': 'white',
+  'boxShadow': 'none',
+  'color': 'white',
+} as CSSProperties
 
-const StyledDialog = styled(Dialog)`
-  > [data-ui='DialogCard'] {
-    max-width: 22.5rem;
-  }
-`
 interface ModalContentProps {
   content: FreeTrialDialog
   onClose: (action?: TrialDialogDismissedInfo['dialogDismissAction']) => void
@@ -66,7 +84,8 @@ export function DialogContent({
   const schemeValue = useColorSchemeValue()
   if (!open) return null
   return (
-    <StyledDialog
+    <Dialog
+      {...stylex.props(styles.dialog)}
       id="free-trial-modal"
       onClose={onClose}
       onClickOutside={handleClickOutside}
@@ -100,27 +119,33 @@ export function DialogContent({
         },
       }}
     >
-      <StyledButton
+      <Button
+        {...stylex.props(styles.closeButton)}
         icon={CloseIcon}
         mode="bleed"
         tone="default"
         onClick={handleClose}
+        style={CLOSE_BUTTON_STYLE}
         tabIndex={-1}
         tooltipProps={null}
       />
       {content.image && (
-        <Image src={content.image.asset.url} alt={content.image.asset.altText ?? ''} />
+        <img
+          {...stylex.props(styles.image)}
+          src={content.image.asset.url}
+          alt={content.image.asset.altText ?? ''}
+        />
       )}
-      <Flex padding={3} flexDirection={'column'}>
-        <Box paddingX={2} marginTop={3}>
-          <Heading as="h2" size={2} trim>
+      <VStack padding={3}>
+        <div {...stylex.props(styles.headingBox)}>
+          <Heading hasCapsize level={2} weight="semibold" xstyle={styles.heading}>
             {content.headingText}
           </Heading>
-        </Box>
-        <Box marginTop={4} paddingBottom={3}>
+        </div>
+        <div {...stylex.props(styles.description)}>
           <UpsellDescriptionSerializer blocks={content.descriptionText} />
-        </Box>
-      </Flex>
-    </StyledDialog>
+        </div>
+      </VStack>
+    </Dialog>
   )
 }

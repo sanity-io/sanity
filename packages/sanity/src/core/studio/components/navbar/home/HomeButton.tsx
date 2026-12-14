@@ -1,38 +1,31 @@
-import {Card, rem} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useStateLink} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
 
-import {focusRingStyle} from '../../../../form/components/withFocusRing/helpers'
+import {StudioCard} from '../../../../astryx'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {WorkspacePreviewIcon} from '../workspace/WorkspacePreview'
 
 const LOGO_MARK_SIZE = 25 // width and height, px
-const RADIUS = 2
 
-const LogoMarkContainer = styled(Card).attrs({
-  overflow: 'hidden',
-  radius: RADIUS,
-})`
-  height: ${LOGO_MARK_SIZE}px;
-  width: ${LOGO_MARK_SIZE}px;
-`
-
-const StyledCard = styled(Card)`
-  border-radius: ${({theme}) => rem(theme.sanity.radius[RADIUS]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  display: flex;
-  outline: none;
-  text-decoration: none;
-  &:focus-visible {
-    box-shadow: ${({theme}) =>
-      focusRingStyle({
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        base: theme.sanity.color.base,
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        focusRing: {...theme.sanity.focusRing, offset: 1},
-      })};
-  }
-`
+const styles = stylex.create({
+  link: {
+    borderRadius: primitives['--sanity-radius-2'],
+    boxShadow: {
+      'default': null,
+      ':focus-visible': `0 0 0 1px var(--card-bg-color), 0 0 0 calc(1px + ${semantic['--sanity-focus-ring-width']}) ${semantic['--sanity-color-focus-ring']}`,
+    },
+    display: 'flex',
+    outline: 'none',
+    textDecoration: 'none',
+  },
+  logoMark: {
+    height: `${LOGO_MARK_SIZE}px`,
+    overflow: 'hidden',
+    width: `${LOGO_MARK_SIZE}px`,
+  },
+})
 
 /**
  * Home button in the main navbar.
@@ -44,14 +37,14 @@ export function HomeButton() {
   const {href: rootHref, onClick: handleRootClick} = useStateLink({state: {}})
 
   return (
-    <StyledCard as="a" href={rootHref} onClick={handleRootClick}>
-      <Flex alignItems="center">
-        <LogoMarkContainer>
-          <Flex alignItems="center" height="100%" justifyContent="center">
+    <StudioCard as="a" href={rootHref} onClick={handleRootClick} xstyle={styles.link}>
+      <HStack align="center">
+        <StudioCard overflow="hidden" radius={2} xstyle={styles.logoMark}>
+          <HStack align="center" height="100%" justify="center">
             <WorkspacePreviewIcon icon={activeWorkspace.icon} size="small" />
-          </Flex>
-        </LogoMarkContainer>
-      </Flex>
-    </StyledCard>
+          </HStack>
+        </StudioCard>
+      </HStack>
+    </StudioCard>
   )
 }

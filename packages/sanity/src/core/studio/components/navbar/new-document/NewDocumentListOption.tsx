@@ -1,10 +1,20 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {type MouseEvent, useCallback, useMemo} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {
+  type ComponentType,
+  isValidElement,
+  type MouseEvent,
+  useCallback,
+  useMemo,
+} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../../../astryx'
 import {InsufficientPermissionsMessage} from '../../../../components/InsufficientPermissionsMessage'
 import {useI18nText} from '../../../../i18n/hooks/useI18nText'
 import {usePerspective} from '../../../../perspective/usePerspective'
@@ -15,6 +25,24 @@ import {type NewDocumentOption, type PreviewLayout} from './types'
 // from here to make it easier to maintain the value in the future
 // if the design changes.
 export const INLINE_PREVIEW_HEIGHT = 33
+
+const styles = stylex.create({
+  card: {
+    marginBlockEnd: primitives['--sanity-space-1'],
+  },
+  // The row is as tall as the trimmed text it holds (cap height, without the line's leading), so
+  // the card around it is `INLINE_PREVIEW_HEIGHT` tall with its 12px padding. An icon taller
+  // than that overflows the row evenly instead of stretching it.
+  contentInline: {
+    height: '9px',
+  },
+  contentDefault: {
+    height: '11px',
+  },
+  noPermission: {
+    color: 'var(--card-fg-color)',
+  },
+})
 
 interface NewDocumentListOptionProps {
   currentUser: CurrentUser | null
@@ -47,30 +75,33 @@ export function NewDocumentListOption(props: NewDocumentListOptionProps) {
   const cardIcon = option.icon
 
   const cardContent = (
-    <Flex alignItems="center" gap={3}>
-      {cardIcon && (
-        <Box>
+    <HStack
+      align="center"
+      gap={3}
+      xstyle={[
+        preview === 'inline' ? styles.contentInline : styles.contentDefault,
+        !option.hasPermission && styles.noPermission,
+      ]}
+    >
+      {cardIcon &&
+        (isValidElement(cardIcon) ? (
+          cardIcon
+        ) : (
           <Icon
-            icon={cardIcon as IconProps['icon']}
-            size={preview === 'inline' ? 1 : 2}
-            style={{
-              margin: preview === 'inline' ? '-0.375rem' : '-0.4375rem',
-              ...(!option.hasPermission && {
-                color: 'var(--card-fg-color)',
-              }),
-            }}
+            color="inherit"
+            icon={cardIcon as ComponentType}
+            size={preview === 'inline' ? 'md' : 'lg'}
           />
-        </Box>
-      )}
+        ))}
       <Text
-        size={preview === 'inline' ? 1 : undefined}
         as="div"
-        trim={true}
-        style={option.hasPermission ? {} : {color: 'var(--card-fg-color)'}}
+        color="inherit"
+        hasCapsize
+        type={preview === 'inline' ? 'supporting' : 'body'}
       >
         {title}
       </Text>
-    </Flex>
+    </HStack>
   )
 
   return (
@@ -84,29 +115,29 @@ export function NewDocumentListOption(props: NewDocumentListOptionProps) {
     >
       <div>
         {option.hasPermission ? (
-          <Card
+          <StudioCard
             as="a"
             data-testid={`create-new-${option.templateId}`}
             href={href}
-            marginBottom={1}
             onClick={handleDocumentClick}
             padding={preview === 'inline' ? 3 : 4}
             radius={2}
+            xstyle={styles.card}
           >
             {cardContent}
-          </Card>
+          </StudioCard>
         ) : (
-          <Card
+          <StudioCard
             as="button"
             data-testid={`create-new-${option.templateId}`}
             disabled
-            marginBottom={1}
             onClick={handleDocumentClick}
             padding={preview === 'inline' ? 3 : 4}
             radius={2}
+            xstyle={styles.card}
           >
             {cardContent}
-          </Card>
+          </StudioCard>
         )}
       </div>
     </Tooltip>

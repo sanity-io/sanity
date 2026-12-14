@@ -1,16 +1,24 @@
 /* oxlint-disable i18next/no-literal-string */
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useId, useState} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {StudioCard} from '../../../../astryx'
 import {StatusButton} from '../../../../components/StatusButton'
 import {getCollectedConfigWarnings} from '../../../../config/configWarnings'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useColorSchemeValue} from '../../../colorScheme'
 import {SchemaProblemGroups} from '../../../screens/schemaErrors/SchemaProblemGroups'
+
+const styles = stylex.create({
+  warning: {
+    whiteSpace: 'pre-wrap',
+  },
+})
 
 export function ConfigIssuesButton() {
   const schema = useSchema()
@@ -54,7 +62,7 @@ export function ConfigIssuesButton() {
         selected={isDialogOpen}
         tone="caution"
         aria-label={t('configuration-issues.button.label')}
-        tooltipProps={{scheme, content: t('configuration-issues.button.tooltip')}}
+        tooltipProps={{content: t('configuration-issues.button.tooltip')}}
       />
 
       {isDialogOpen && (
@@ -69,10 +77,10 @@ export function ConfigIssuesButton() {
         >
           <VStack gap={4}>
             <VStack gap={3}>
-              <Text as="h2" size={1} weight="medium" trim={true}>
+              <Text as="h2" hasCapsize type="label">
                 Found {totalWarnings} configuration warning{totalWarnings === 1 ? '' : 's'}
               </Text>{' '}
-              <Text muted size={1} as="div" trim={true}>
+              <Text as="div" hasCapsize type="supporting">
                 Configuration checks are only performed during development and will not be visible
                 in production builds
               </Text>
@@ -81,7 +89,7 @@ export function ConfigIssuesButton() {
             {configWarnings.length > 0 && (
               <VStack gap={3}>
                 {configWarnings.map((warning, index) => (
-                  <Card
+                  <StudioCard
                     key={`${warning.type}-${warning.projectId}-${index}`}
                     padding={3}
                     radius={2}
@@ -89,20 +97,20 @@ export function ConfigIssuesButton() {
                     tone="caution"
                   >
                     <VStack gap={2}>
-                      <Text size={1} weight="medium" tone="caution" as="div" trim={true}>
+                      <Text as="div" color="inherit" hasCapsize type="label">
                         Divergent auth config
                       </Text>
                       <Text
-                        size={1}
-                        tone="caution"
-                        style={{whiteSpace: 'pre-wrap'}}
                         as="div"
-                        trim={true}
+                        color="inherit"
+                        hasCapsize
+                        type="supporting"
+                        xstyle={styles.warning}
                       >
                         {warning.message}
                       </Text>
                     </VStack>
-                  </Card>
+                  </StudioCard>
                 ))}
               </VStack>
             )}

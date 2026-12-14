@@ -1,12 +1,13 @@
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {LeaveIcon} from '@sanity/icons/Leave'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
-import {VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {StudioCard} from '../../../../astryx'
 import {isDev} from '../../../../environment'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {isDashboardAuthStore} from '../../../../store/auth/legacy/createLegacyAuthStore'
@@ -15,6 +16,12 @@ import {useUnclaimedProjectContext} from '../../../unclaimedProject/UnclaimedPro
 import {useUnclaimedProjectClock} from '../../../unclaimedProject/useUnclaimedProjectClock'
 import {useWorkspace} from '../../../workspace'
 import {useWorkspaces} from '../../../workspaces/useWorkspaces'
+
+const styles = stylex.create({
+  drawer: {
+    flex: 'none',
+  },
+})
 
 interface UserMenuAuthActionProps {
   layout: 'drawer' | 'menu'
@@ -60,7 +67,7 @@ function UserMenuAuthActionInner({
 
   if (layout === 'drawer') {
     return (
-      <Card flex="none" padding={2} borderTop>
+      <StudioCard borderTop padding={2} xstyle={styles.drawer}>
         <VStack>
           <Button
             iconRight={icon}
@@ -71,7 +78,7 @@ function UserMenuAuthActionInner({
             {...actionProps}
           />
         </VStack>
-      </Card>
+      </StudioCard>
     )
   }
 

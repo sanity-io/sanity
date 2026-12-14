@@ -1,20 +1,22 @@
+import {Grid} from '@astryxdesign/core/Grid'
+import {HStack} from '@astryxdesign/core/HStack'
 import {MenuIcon} from '@sanity/icons/Menu'
-import {
-  BoundaryElementProvider,
-  Card,
-  Layer,
-  LayerProvider,
-  PortalProvider,
-  useMediaIndex,
-} from '@sanity/ui'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
 import {NavbarContext} from 'sanity/_singletons'
 import {type RouterState, useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Grid, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {
+  BoundaryElementProvider,
+  Layer,
+  LayerProvider,
+  PortalProvider,
+  StudioCard,
+  useMediaIndex,
+} from '../../../astryx'
 import {CapabilityGate} from '../../../components/CapabilityGate'
 import {type NavbarProps} from '../../../config/studio/types'
 import {isDev} from '../../../environment'
@@ -38,25 +40,32 @@ import {SearchPopover} from './search/components/SearchPopover'
 import {SearchProvider} from './search/contexts/search/SearchProvider'
 import {SearchButton} from './search/SearchButton'
 import {SearchDialog} from './search/SearchDialog'
-import {navbar, navGrid, navTools} from './StudioNavbar.css'
+import {layoutStyles} from './layoutStyles'
+import {navbarStyles} from './navbarStyles'
 import {UserMenu} from './userMenu/UserMenu'
 import {WorkspaceMenuButton} from './workspace/WorkspaceMenuButton'
 
 const EMPTY_ARRAY: [] = []
 
-const RootLayer = styled(Layer)`
-  min-height: auto;
-  position: relative;
-
-  &[data-search-open='true'] {
-    top: 0;
-    position: sticky;
-  }
-`
-
-const RootCard = styled(Card)`
-  line-height: 0;
-`
+const styles = stylex.create({
+  rootLayer: {
+    minHeight: 'auto',
+    position: 'relative',
+  },
+  rootLayerSearchOpen: {
+    position: 'sticky',
+    top: 0,
+  },
+  rootCard: {
+    lineHeight: 0,
+  },
+  userMenu: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+    marginInlineStart: primitives['--sanity-space-1'],
+  },
+})
 
 /**
  * @hidden
@@ -186,21 +195,24 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
 
   return (
     <FreeTrialProvider>
-      <RootLayer zOffset={100} data-search-open={searchFullscreenOpen}>
-        <RootCard
-          className={navbar}
+      <Layer
+        zOffset={100}
+        data-search-open={searchFullscreenOpen}
+        {...stylex.props(styles.rootLayer, searchFullscreenOpen && styles.rootLayerSearchOpen)}
+      >
+        <StudioCard
           tone={variantsEnabled ? 'default' : getReleaseTone(selectedPerspective)}
           data-testid="studio-navbar"
           data-ui="Navbar"
           padding={3}
           shadow={1}
-          sizing="border"
+          xstyle={[navbarStyles.container, styles.rootCard]}
         >
-          <Grid className={navGrid} gap={1}>
+          <Grid gap={1} xstyle={[layoutStyles.shrinkable, navbarStyles.grid]}>
             {/** Left flex */}
             <TooltipDelayGroupProvider>
-              <Flex alignItems="center" gap={2} justifyContent="flex-start">
-                <Flex alignItems="center" gap={2}>
+              <HStack align="center" gap={2} justify="start" xstyle={layoutStyles.shrinkable}>
+                <HStack align="center" gap={2} xstyle={layoutStyles.shrinkable}>
                   {/* Menu button */}
                   {!shouldRender.tools && (
                     <Button
@@ -213,11 +225,11 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
                   )}
 
                   {/* Home + workspace menu buttons */}
-                  <Flex gap={1}>
+                  <HStack gap={1} xstyle={layoutStyles.shrinkable}>
                     <HomeButton />
                     <WorkspaceMenuButton />
-                  </Flex>
-                </Flex>
+                  </HStack>
+                </HStack>
                 {/* New document button */}
                 <NewDocumentButton
                   {...newDocumentOptions}
@@ -227,11 +239,11 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
                 {!shouldRender.searchFullscreen && (
                   <SearchButton onClick={handleOpenSearch} ref={setSearchOpenButtonEl} />
                 )}
-              </Flex>
+              </HStack>
             </TooltipDelayGroupProvider>
 
             {/** Center flex */}
-            <Flex alignItems="center" className={navTools} justifyContent="center">
+            <HStack align="center" justify="center" xstyle={navbarStyles.tools}>
               {shouldRender.tools && (
                 // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
                 <ToolMenu
@@ -242,11 +254,11 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
                   tools={tools}
                 />
               )}
-            </Flex>
+            </HStack>
 
             {/** Right flex */}
             <TooltipDelayGroupProvider>
-              <Flex alignItems="center" gap={1} justifyContent="flex-end">
+              <HStack align="center" gap={1} justify="end" xstyle={layoutStyles.shrinkable}>
                 {/* Search */}
                 <LayerProvider>
                   <SearchProvider fullscreen={shouldRender.searchFullscreen}>
@@ -288,15 +300,15 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
 
                 {shouldRender.tools && (
                   <CapabilityGate capability="globalUserMenu">
-                    <Box flexBasis="auto" flexGrow={0} flexShrink={0} marginLeft={1}>
+                    <div {...stylex.props(styles.userMenu)}>
                       <UserMenu />
-                    </Box>
+                    </div>
                   </CapabilityGate>
                 )}
-              </Flex>
+              </HStack>
             </TooltipDelayGroupProvider>
           </Grid>
-        </RootCard>
+        </StudioCard>
 
         {!shouldRender.tools && (
           <NavDrawer
@@ -308,7 +320,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
             tools={tools}
           />
         )}
-      </RootLayer>
+      </Layer>
     </FreeTrialProvider>
   )
 }

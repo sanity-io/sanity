@@ -1,21 +1,49 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-// oxlint-disable-next-line no-restricted-imports
-import {Button as UIButton} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservablePromise} from 'react-rx'
 import {take} from 'rxjs/operators'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useProjectStore} from '../../../../store/datastores'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {useVisibleWorkspaces} from '../../../workspaces/useVisibleWorkspaces'
+import {layoutStyles} from '../layoutStyles'
 import {ManageMenu} from './ManageMenu'
 import {WorkspaceMenuItem} from './WorkspaceMenuItem'
+
+const styles = stylex.create({
+  menu: {
+    maxWidth: '350px',
+    minWidth: '250px',
+    overflowY: 'hidden',
+  },
+  divider: {
+    padding: 0,
+  },
+  switcher: {
+    paddingBlockEnd: primitives['--sanity-space-1'],
+    paddingBlockStart: primitives['--sanity-space-2'],
+  },
+  switcherTitle: {
+    paddingBlockEnd: primitives['--sanity-space-3'],
+    paddingInlineEnd: primitives['--sanity-space-5'],
+    paddingInlineStart: primitives['--sanity-space-4'],
+  },
+  list: {
+    maxHeight: '40vh',
+    overflowY: 'auto',
+  },
+})
 
 const POPOVER_PROPS: MenuButtonProps['popover'] = {
   constrainSize: true,
@@ -35,7 +63,7 @@ export function WorkspaceMenuButton() {
     useMemo(() => projectStore.getProjectName(), [projectStore]),
   )
 
-  const stackRef = useCallback((node: HTMLDivElement | null) => {
+  const stackRef = useCallback((node: HTMLElement | null) => {
     if (node) {
       const hasScroll = node.scrollHeight > node.clientHeight
       setScrollbarWidth(hasScroll ? node.offsetWidth - node.clientWidth : 0)
@@ -54,39 +82,39 @@ export function WorkspaceMenuButton() {
   return (
     <MenuButton
       button={
-        <Flex onPointerEnter={handlePreload} onFocus={handlePreload}>
+        <HStack
+          onFocus={handlePreload}
+          onPointerEnter={handlePreload}
+          xstyle={layoutStyles.shrinkable}
+        >
           <Tooltip content={t('workspaces.select-workspace-tooltip')} portal>
-            {/* Not a ui5 `Text` child: its trimmed size 1 label is 9.5px tall, which makes this
-                button 25.5px and puts the navbar's bottom edge, and its shadow, on a half pixel. */}
-            <UIButton
-              gap={2}
+            <Button
               iconRight={ChevronDownIcon}
               mode="bleed"
-              padding={2}
               text={activeWorkspace.title}
               width="fill"
             />
           </Tooltip>
-        </Flex>
+        </HStack>
       }
       id="workspace-menu"
       menu={
-        <Menu padding={0} style={{maxWidth: '350px', minWidth: '250px', overflowY: 'hidden'}}>
+        <Menu padding={0} {...stylex.props(styles.menu)}>
           <ManageMenu
             multipleWorkspaces={visibleWorkspaces.length > 1}
             projectNamePromise={projectNamePromise}
           />
           {visibleWorkspaces.length > 1 && (
             <>
-              <MenuDivider style={{padding: 0}} />
-              <Box paddingTop={2} paddingBottom={1}>
-                <Box paddingRight={5} paddingLeft={4} paddingBottom={3}>
-                  <Text size={0} weight="medium" as="div" trim={true}>
+              <MenuDivider {...stylex.props(styles.divider)} />
+              <div {...stylex.props(layoutStyles.shrinkable, styles.switcher)}>
+                <div {...stylex.props(layoutStyles.shrinkable, styles.switcherTitle)}>
+                  <Text as="div" hasCapsize size="xsm" weight="medium">
                     {t('workspaces.action.switch-workspace')}
                   </Text>
-                </Box>
+                </div>
 
-                <VStack ref={stackRef} gap={1} style={{overflowY: 'auto', maxHeight: '40vh'}}>
+                <VStack ref={stackRef} gap={1} xstyle={[layoutStyles.shrinkable, styles.list]}>
                   {visibleWorkspaces.map((workspace) => (
                     <WorkspaceMenuItem
                       key={workspace.name}
@@ -96,7 +124,7 @@ export function WorkspaceMenuButton() {
                     />
                   ))}
                 </VStack>
-              </Box>
+              </div>
             </>
           )}
         </Menu>
