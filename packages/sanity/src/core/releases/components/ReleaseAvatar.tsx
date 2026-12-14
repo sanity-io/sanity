@@ -177,7 +177,7 @@ export function ReleaseAvatar({
 }: ReleaseAvatarIconProps & {
   padding?: Space
 }): React.JSX.Element {
-  // A flex container blockifies the glyph even when a v4 `Text` ancestor makes it inline (see
+  // A flex container blockifies the glyph even when a `Text` ancestor makes it inline (see
   // `ReleaseAvatar.css.ts`), so the padded box keeps the same size in both contexts.
   return (
     <Flex flexBasis="auto" flexGrow={0} flexShrink={0} padding={padding} style={{borderRadius: 3}}>

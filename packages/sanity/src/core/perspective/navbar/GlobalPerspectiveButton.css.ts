@@ -1,6 +1,6 @@
 import {css} from '#styled-system/css'
 
-/** `@sanity/ui` `radius="full"`. Large enough that the 31px controls become a pill. */
+/** The `full` radius. Large enough that the 31px controls become a pill. */
 const pillRadius = '9999px'
 
 /**
