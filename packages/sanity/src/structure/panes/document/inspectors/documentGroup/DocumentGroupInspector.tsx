@@ -1,4 +1,6 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {DocumentsIcon} from '@sanity/icons/Documents'
+import * as stylex from '@stylexjs/stylex'
 import {useEffect, useMemo, useRef, useState} from 'react'
 import {
   type DocumentInspectorProps,
@@ -12,7 +14,6 @@ import {
 } from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
 
 import {
   DocumentGroupInventory,
@@ -43,8 +44,20 @@ import {CREATE_VARIANT_PARAM, EMPTY_PARAMS} from '../../constants'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {CompareVersionsAction} from './CompareVersionsAction'
-import {documentGroupInventoryContainer} from './DocumentGroupInspector.css'
 import {isAddToReleaseShown} from './isAddToReleaseShown'
+
+const layoutStyles = stylex.create({
+  inventoryContainer: {
+    borderBlockStart: '1px solid var(--card-border-color)',
+    display: 'flex',
+    flexDirection: 'column',
+    flexGrow: 1,
+    minBlockSize: 0,
+  },
+  layout1: {
+    overflow: 'hidden',
+  },
+})
 
 const documentGroupInventoryComponents: DocumentGroupInventoryComponents = {
   DocTitle,
@@ -169,7 +182,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
     })
 
   return (
-    <Flex flexDirection="column" height="100%" overflow="hidden">
+    <VStack height="100%" xstyle={layoutStyles.layout1}>
       <DocumentInspectorHeader
         actions={
           inventory && <DocumentGroupInventoryFeedbackAction inventory={inventory.inventory} />
@@ -183,7 +196,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
         title={t('document-group-inventory.panel-title')}
       />
       <div
-        className={documentGroupInventoryContainer}
+        {...stylex.props(layoutStyles.inventoryContainer)}
         data-testid="document-group-inspector-content"
         data-document-group-inventory-scroll={layoutCollapsed ? 'ancestor' : undefined}
       >
@@ -211,7 +224,7 @@ export function DocumentGroupInspector(props: DocumentInspectorProps): React.JSX
           />
         )}
       </div>
-    </Flex>
+    </VStack>
   )
 }
 

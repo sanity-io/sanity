@@ -1,15 +1,28 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {motion} from 'motion/react'
 import {type SanityDocument} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
+import {StudioCard} from '../../../../../core/astryx'
 import {useSchema} from '../../../../../core/hooks/useSchema'
 import {getReferencePaths} from '../../../../../core/util/getReferencePaths'
 import {IncomingReferencePreview} from '../../../../components/incomingReferencesDecoration/IncomingReferencePreview'
 import {structureLocaleNamespace} from '../../../../i18n'
 
-const FadeInFlex = motion.create(Flex)
+const layoutStyles = stylex.create({
+  layout1: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  fadeIn: {
+    alignItems: 'center',
+    display: 'flex',
+    gap: primitives['--sanity-space-1'],
+  },
+})
 
 export const IncomingReferenceDocument = (props: {
   document: SanityDocument
@@ -23,22 +36,26 @@ export const IncomingReferenceDocument = (props: {
   const schemaType = schema.get(document._type)
   if (!schemaType)
     return (
-      <Card radius={2} tone="critical">
-        <Box paddingY={4} paddingX={3}>
-          <Text size={1} as="div" trim={true} tone="critical">
+      <StudioCard radius={2} tone="critical">
+        <VStack paddingBlock={5} paddingInline={3}>
+          <Text type="supporting" color="inherit" as="div" hasCapsize>
             {t('incoming-references-pane.schema-type-not-found', {type: document._type})}
           </Text>
-        </Box>
-      </Card>
+        </VStack>
+      </StudioCard>
     )
 
   return (
-    <Card radius={2} tone="default">
-      <FadeInFlex initial={{opacity: 0}} animate={{opacity: 1}} gap={1} alignItems="center">
-        <Box flexBasis="0%" flexGrow={1}>
+    <StudioCard radius={2} tone="default">
+      <motion.div
+        {...stylex.props(layoutStyles.fadeIn)}
+        initial={{opacity: 0}}
+        animate={{opacity: 1}}
+      >
+        <VStack xstyle={layoutStyles.layout1}>
           <IncomingReferencePreview type={schemaType} value={document} path={referencePaths[0]} />
-        </Box>
-      </FadeInFlex>
-    </Card>
+        </VStack>
+      </motion.div>
+    </StudioCard>
   )
 }

@@ -1,11 +1,17 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {TabList} from '@astryxdesign/core/TabList'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Card, TabList, TabPanel} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useState} from 'react'
 import {type DocumentInspectorProps, type TargetPerspective, usePerspective} from 'sanity'
 import {Translate, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {StudioCard} from '../../../../../core/astryx'
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Tab} from '../../../../../ui-components/tab/Tab'
@@ -17,13 +23,46 @@ import {
   HISTORY_INSPECTOR_NAME,
   resolveChangesInspectorTab,
 } from '../../constants'
-import {fadeInFlex} from './ChangesTabs.css'
+import {textStyles} from '../../textStyles'
 import {EventsInspector} from './EventsInspector'
 import {EventsSelector} from './EventsSelector'
 
+const NOOP = () => {}
+
+const ICON_STYLE = {margin: '-0.3125rem'}
+
+const layoutStyles = stylex.create({
+  fadeIn: {
+    opacity: 0,
+    transitionDuration: '200ms',
+    transitionProperty: 'opacity',
+  },
+  fadeInReady: {
+    opacity: 1,
+  },
+  tabs: {
+    flex: 1,
+  },
+  panel: {
+    flex: 1,
+    minHeight: 0,
+  },
+  tooltipIcon: {
+    display: 'inline-flex',
+  },
+  layout1: {
+    marginBlockEnd: primitives['--sanity-space-3'],
+    marginInline: primitives['--sanity-space-3'],
+  },
+  layout2: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
+
 export function ChangesTabs(props: DocumentInspectorProps) {
   const {params, setParams} = usePaneRouter()
-  const [parentRef, setParentRef] = useState<HTMLDivElement | null>(null)
+  const [parentRef, setParentRef] = useState<HTMLElement | null>(null)
   const {t} = useTranslation(structureLocaleNamespace)
   const {t: tCore} = useTranslation()
   const isReady = params?.inspect === HISTORY_INSPECTOR_NAME
@@ -40,17 +79,20 @@ export function ChangesTabs(props: DocumentInspectorProps) {
     })
 
   return (
-    <Flex
-      className={fadeInFlex}
-      flexDirection="column"
+    <VStack
       padding={0}
       height="100%"
       data-ready={isReady ? '' : undefined}
       ref={setParentRef}
+      xstyle={[layoutStyles.fadeIn, isReady && layoutStyles.fadeInReady]}
     >
-      <Card paddingBottom={1}>
-        <Flex alignItems="center" padding={3} gap={2}>
-          <TabList gap={1} flex={1}>
+      <StudioCard paddingBottom={1}>
+        <HStack align="center" padding={3} gap={2}>
+          <TabList
+            value={paneRouterTab === 'history' ? 'history-tab' : 'changes-tab'}
+            onChange={NOOP}
+            xstyle={layoutStyles.tabs}
+          >
             <Tab
               aria-controls="history-panel"
               id="history-tab"
@@ -73,25 +115,27 @@ export function ChangesTabs(props: DocumentInspectorProps) {
             onClick={props.onClose}
             tooltipProps={{content: t('document-inspector.close-button.tooltip')}}
           />
-        </Flex>
-      </Card>
-      <Card padding={2} marginBottom={3} marginX={3} tone="neutral" border radius={3}>
-        <Flex gap={2} alignItems="flex-start">
+        </HStack>
+      </StudioCard>
+      <StudioCard padding={2} tone="neutral" border radius={3} xstyle={layoutStyles.layout1}>
+        <HStack gap={2} align="start">
           <Tooltip
             portal
             placement="bottom-end"
             boundaryElement={parentRef}
             content={
-              <Box flexBasis="0%" flexGrow={1} padding={1}>
-                <Text size={1} as="div" trim={true}>
+              <VStack padding={1} xstyle={layoutStyles.layout2}>
+                <Text type="supporting" color="inherit" as="div" hasCapsize>
                   <Translate t={t} i18nKey="changes.banner.tooltip" />
                 </Text>
-              </Box>
+              </VStack>
             }
           >
-            <Icon size={0} muted icon={InfoOutlineIcon} style={{margin: '-0.3125rem'}} />
+            <span {...stylex.props(layoutStyles.tooltipIcon)}>
+              <Icon size="sm" icon={InfoOutlineIcon} style={ICON_STYLE} xstyle={textStyles.muted} />
+            </span>
           </Tooltip>
-          <Text size={0} muted as="div" trim={true}>
+          <Text size="xsm" color="inherit" as="div" hasCapsize xstyle={textStyles.muted}>
             <Translate
               t={t}
               values={{
@@ -100,29 +144,31 @@ export function ChangesTabs(props: DocumentInspectorProps) {
               i18nKey="changes.banner.description"
             />
           </Text>
-        </Flex>
-      </Card>
+        </HStack>
+      </StudioCard>
 
-      <TabPanel
+      <div
+        {...stylex.props(layoutStyles.panel)}
         aria-labelledby="history-tab"
-        height="fill"
         hidden={paneRouterTab !== 'history'}
         id="history-panel"
+        role="tabpanel"
       >
         <EventsSelector showList={paneRouterTab === 'history'} />
-      </TabPanel>
+      </div>
 
-      <TabPanel
+      <div
+        {...stylex.props(layoutStyles.panel)}
         aria-labelledby="review-tab"
         hidden={paneRouterTab !== 'review'}
         id="review-panel"
-        height="fill"
+        role="tabpanel"
       >
         {paneRouterTab === 'review' ? (
           <EventsInspector showChanges={paneRouterTab === 'review'} />
         ) : null}
-      </TabPanel>
-    </Flex>
+      </div>
+    </VStack>
   )
 }
 
