@@ -2,7 +2,7 @@ import {render, screen} from '@testing-library/react'
 import {Component, type ComponentType, type ReactNode, Suspense} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 
-import {createLazyComponent} from '../createLazyComponent'
+import {createLazyComponent, createPreloadableLazyComponent} from '../createLazyComponent'
 
 function createDeferredLoad<TProps extends object>() {
   let resolve!: (component: ComponentType<TProps>) => void
@@ -143,5 +143,38 @@ describe('createLazyComponent', () => {
     )
 
     expect(spy).toHaveBeenCalledTimes(1)
+  })
+
+  it('renders the implementation synchronously once preload() has resolved, and loads once', async () => {
+    const {load, resolve} = createDeferredLoad<{label: string}>()
+    const loader = vi.fn(load)
+    const Lazy = createPreloadableLazyComponent(loader, {fallback: <span>loading</span>})
+
+    const preloaded = Lazy.preload()
+    expect(Lazy.preload()).toBe(preloaded)
+    resolve(({label}) => <span data-testid="impl">{label}</span>)
+    await preloaded
+
+    render(<Lazy label="ready" />)
+    expect(screen.getByTestId('impl').textContent).toBe('ready')
+    expect(screen.queryByText('loading')).toBeNull()
+    expect(loader).toHaveBeenCalledTimes(1)
+  })
+
+  it('does not throw from preload() when the load fails, and the facade reports the error', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const {load, reject} = createDeferredLoad<{label: string}>()
+    const Lazy = createPreloadableLazyComponent(load)
+
+    const preloaded = Lazy.preload()
+    reject(new Error('chunk failed'))
+    await expect(preloaded).resolves.toBeUndefined()
+
+    render(
+      <ErrorBoundary>
+        <Lazy label="x" />
+      </ErrorBoundary>,
+    )
+    expect(screen.getByTestId('error').textContent).toBe('chunk failed')
   })
 })

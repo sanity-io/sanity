@@ -18,6 +18,21 @@ interface LazyComponentOptions {
 }
 
 /**
+ * A facade made by `createLazyComponent`: it renders like the component it stands for, and
+ * `preload()` starts loading the implementation ahead of the first render.
+ *
+ * @internal
+ */
+export type LazyComponentFacade<TProps extends object> = FunctionComponent<TProps> & {
+  /**
+   * Starts loading the implementation, if it is not loading yet, and resolves when it is ready
+   * or has failed (a failure surfaces when the facade renders). Once it has resolved the facade
+   * renders the implementation in its first render, without suspending.
+   */
+  preload: () => Promise<void>
+}
+
+/**
  * Wraps a dynamically imported component so the result can be exported and rendered like the
  * original while its implementation loads on first render. Used for public components whose code
  * should not be part of the static import graph of the `sanity` entry: with auto-updating studios
@@ -35,6 +50,19 @@ export function createLazyComponent<TProps extends object>(
   load: () => Promise<LazyModule<TProps>>,
   options: LazyComponentOptions = {},
 ): FunctionComponent<TProps> {
+  return createPreloadableLazyComponent(load, options)
+}
+
+/**
+ * `createLazyComponent` for a facade that something else warms up: the facade has a `preload()`.
+ * It is a separate function so that facades on public entries keep their plain component type.
+ *
+ * @internal
+ */
+export function createPreloadableLazyComponent<TProps extends object>(
+  load: () => Promise<LazyModule<TProps>>,
+  options: LazyComponentOptions = {},
+): LazyComponentFacade<TProps> {
   const cache: {
     Resolved?: ComponentType<TProps>
     error?: unknown
@@ -48,13 +76,7 @@ export function createLazyComponent<TProps extends object>(
    * retry the subtree once it settles. A failed load has to throw the *error* on the retry, not
    * the rejected promise again, or React has nothing to hand the error boundary.
    */
-  function read(): ComponentType<TProps> {
-    if (cache.Resolved) {
-      return cache.Resolved
-    }
-    if ('error' in cache) {
-      throw cache.error
-    }
+  function start(): Promise<void> {
     if (!cache.pending) {
       cache.pending = load().then(
         (module) => {
@@ -67,7 +89,17 @@ export function createLazyComponent<TProps extends object>(
         },
       )
     }
-    throw cache.pending
+    return cache.pending
+  }
+
+  function read(): ComponentType<TProps> {
+    if (cache.Resolved) {
+      return cache.Resolved
+    }
+    if ('error' in cache) {
+      throw cache.error
+    }
+    throw start()
   }
 
   function LazyComponent(props: TProps) {
@@ -80,14 +112,15 @@ export function createLazyComponent<TProps extends object>(
   }
 
   if (!('fallback' in options)) {
-    return LazyComponent
+    return Object.assign(LazyComponent, {preload: start})
   }
 
-  return function LazyComponentBoundary(props: TProps) {
+  function LazyComponentBoundary(props: TProps) {
     return (
       <Suspense fallback={options.fallback}>
         <LazyComponent {...props} />
       </Suspense>
     )
   }
+  return Object.assign(LazyComponentBoundary, {preload: start})
 }
