@@ -1,6 +1,6 @@
-import {TextInput} from '@sanity/ui'
 import {useEffect, useImperativeHandle, useRef} from 'react'
 
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
 import {type NumberInputProps} from '../../types/inputProps'
 import {getValidationRule} from '../../utils/getValidationRule'
 

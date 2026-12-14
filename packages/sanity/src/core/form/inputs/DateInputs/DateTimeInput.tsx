@@ -1,5 +1,4 @@
 import {isKeySegment} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {
   DEFAULT_DATE_FORMAT,
   DEFAULT_TIME_FORMAT,
@@ -216,12 +215,13 @@ export function DateTimeInput(props: DateTimeInputProps) {
   )
   const calendarLabels: CalendarLabels = useMemo(() => getCalendarLabels(t), [t])
   return (
-    <Card
+    <Box
       className={root}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       data-testid={`field-${id}`}
       radius={2}
+      tone="default"
     >
       <Flex flexDirection={'column'}>
         <Box flexBasis="0%" flexGrow={1} paddingY={2}>
@@ -295,6 +295,6 @@ export function DateTimeInput(props: DateTimeInputProps) {
           </div>
         </ChangeIndicator>
       </Flex>
-    </Card>
+    </Box>
   )
 }

@@ -1,9 +1,8 @@
-import {TextInput} from '@sanity/ui'
-
+import {TextInput} from '../../../../../ui-components/textInput/TextInput'
 import {type StringInputProps} from '../../../types/inputProps'
 
 /**
- * This is the default string input implementation, powered by Sanity UI's `TextInput` component. It
+ * This is the default string input implementation, powered by the studio's `TextInput` component. It
  * will likely be superseded by the Portable Text Editor based implementation in the future.
  *
  * @hidden

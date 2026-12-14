@@ -1,8 +1,7 @@
 import {isKeySegment} from '@sanity/types'
 import last from 'lodash-es/last.js'
 import {type FocusEvent, Fragment, memo, useCallback, useMemo, useRef} from 'react'
-import {styled} from 'styled-components'
-import {VStack} from 'ui5'
+import {Box, Grid, VStack} from 'ui5'
 
 import {EMPTY_ARRAY} from '../../../util/empty'
 import {FormRow} from '../../components/layout/FormRow'
@@ -11,16 +10,8 @@ import {ObjectInputMembers} from '../../members/object/ObjectInputMembers'
 import {useRenderMembers} from '../../members/object/useRenderMembers'
 import {type ObjectInputProps} from '../../types/inputProps'
 import {FieldGroupTabs} from './fieldGroups/FieldGroupTabs'
-import {AlignedBottomGrid, FieldGroupTabsWrapper} from './ObjectInput.styled'
+import {rootStack} from './ObjectInput.css'
 import {UnknownFields} from './UnknownFields'
-
-const RootStack = styled(VStack)`
-  /* Disable focus ring for the object block. We instead highlight the left border on the fieldset
-  for level > 0 to signal that you have focused on the object */
-  &:focus {
-    outline: none;
-  }
-`
 
 /**
  * @hidden
@@ -129,14 +120,21 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
   }
 
   return (
-    <RootStack
+    <VStack
+      className={rootStack}
       gap={6}
       tabIndex={isFocusable ? 0 : undefined}
       onFocus={handleFocus}
       ref={wrapperRef}
     >
       {groups.length > 0 ? (
-        <FieldGroupTabsWrapper $level={level} data-testid="field-groups">
+        // The negative margin removes the extra space between the tabs and the fields when inside of a grid
+        <Box
+          data-testid="field-groups"
+          marginBottom={level === 0 ? 0 : -5}
+          paddingBottom={4}
+          tone="default"
+        >
           <FieldGroupTabs
             path={path}
             groups={groups}
@@ -145,7 +143,7 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
             // autofocus is taken care of either by focusPath or focusFirstDescendant in the parent component
             shouldAutoFocus={false}
           />
-        </FieldGroupTabsWrapper>
+        </Box>
       ) : null}
 
       <Fragment
@@ -154,18 +152,19 @@ export const ObjectInput = memo(function ObjectInput(props: ObjectInputProps) {
         key={selectedGroup?.name}
       >
         {columns ? (
-          <AlignedBottomGrid
+          <Grid
+            alignItems="flex-end"
             gridTemplateColumns={getGridTemplateColumns(columns)}
             gap={4}
             marginTop={1}
           >
             {renderObjectMembers()}
-          </AlignedBottomGrid>
+          </Grid>
         ) : (
           renderObjectMembers()
         )}
       </Fragment>
       {renderedUnknownFields}
-    </RootStack>
+    </VStack>
   )
 })

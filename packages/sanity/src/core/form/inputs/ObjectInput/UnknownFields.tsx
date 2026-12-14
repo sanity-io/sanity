@@ -5,7 +5,6 @@ import {
   isReference,
   isReferenceSchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {Code, Text, Box, VStack} from 'ui5'
 
@@ -128,15 +127,15 @@ function UnknownField({
   const referenceId = isReferenceValue ? value._ref : null
 
   return (
-    <Card as="li" overflow="hidden" radius={2} shadow={1} tone="caution">
-      <Card padding={3} shadow={1} tone="inherit">
+    <Box as="li" overflow="hidden" radius={2} shadow={1} tone="caution">
+      <Box padding={3} shadow={1}>
         <Code size={1} trim>
           {fieldName}
         </Code>
-      </Card>
+      </Box>
 
       {isReferenceValue && (
-        <Card border padding={1} radius={2} tone="default" margin={2}>
+        <Box border padding={1} radius={2} tone="default" margin={2}>
           {referenceSchemaType
             ? renderPreview({
                 layout: 'default',
@@ -146,7 +145,7 @@ function UnknownField({
             : t('inputs.object.unknown-fields.reference.preview.unavailable', {
                 documentId: referenceId,
               })}
-        </Card>
+        </Box>
       )}
 
       <Box overflow="auto" padding={3}>
@@ -164,7 +163,7 @@ function UnknownField({
       )}
 
       {!readOnly && (
-        <Card padding={3} shadow={1} tone="inherit">
+        <Box padding={3} shadow={1}>
           <Button
             icon={TrashIcon}
             mode="ghost"
@@ -173,8 +172,8 @@ function UnknownField({
             tone="critical"
             text={t('inputs.object.unknown-fields.remove-field-button.text')}
           />
-        </Card>
+        </Box>
       )}
-    </Card>
+    </Box>
   )
 }

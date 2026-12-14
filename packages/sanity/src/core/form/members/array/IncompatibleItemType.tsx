@@ -1,18 +1,15 @@
 import {BulbOutlineIcon} from '@sanity/icons/BulbOutline'
 import {UnknownIcon} from '@sanity/icons/Unknown'
-import {Card, type Theme, useClickOutsideEvent} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
 import {type FocusEvent, useCallback, useRef, useState} from 'react'
-import {styled} from 'styled-components'
 import {Code, Text, VStack, Flex, Box, Icon} from 'ui5'
 
+import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../ui-components/popover/Popover'
+import {SelectableCard} from '../../../../ui-components/selectableCard/SelectableCard'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
-
-const PopoverCard = styled(Card)`
-  max-width: ${({theme}: {theme: Theme}) => theme.sanity.container[1] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-`
+import {popoverCard} from './IncompatibleItemType.css'
 
 interface Props {
   value: unknown
@@ -52,7 +49,15 @@ export function IncompatibleItemType(props: Props) {
       constrainSize
       tone="default"
       content={
-        <PopoverCard margin={1} padding={3} onKeyDown={handleKeyDown} tabIndex={0} overflow="auto">
+        <Box
+          className={popoverCard}
+          margin={1}
+          padding={3}
+          onKeyDown={handleKeyDown}
+          tabIndex={0}
+          overflow="auto"
+          tone="default"
+        >
           <VStack gap={4}>
             <Text weight="medium" as="div" trim={true}>
               <Translate
@@ -85,17 +90,17 @@ export function IncompatibleItemType(props: Props) {
               <Text size={1} weight="medium" as="div" trim={true}>
                 {t('inputs.array.error.json-representation-description')}
               </Text>
-              <Card padding={2} overflow="auto" border>
+              <Box padding={2} overflow="auto" border tone="default">
                 <Code size={1} language="json" trim>
                   {JSON.stringify(value, null, 2)}
                 </Code>
-              </Card>
+              </Box>
             </VStack>
           </VStack>
-        </PopoverCard>
+        </Box>
       }
     >
-      <Card
+      <SelectableCard
         as="button"
         type="button"
         radius={2}
@@ -124,7 +129,7 @@ export function IncompatibleItemType(props: Props) {
             </Text>
           </Box>
         </Flex>
-      </Card>
+      </SelectableCard>
     </Popover>
   )
 }

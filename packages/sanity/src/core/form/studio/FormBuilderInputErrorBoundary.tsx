@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {useState} from 'react'
 import {Code, Text, VStack, Box} from 'ui5'
 import {useHotModuleReload} from 'use-hot-module-reload'
@@ -70,13 +69,13 @@ function ErrorCard(props: {error: unknown; info?: React.ErrorInfo; onRetry: () =
               <Text as="p" size={1} trim={true} tone="critical">
                 <>{t('form.error.unhandled-runtime-error.call-stack.title')}</>
               </Text>
-              <Card border radius={2} overflow="auto" padding={4} tone="inherit">
+              <Box border radius={2} overflow="auto" padding={4}>
                 {callStack && (
                   <Code size={1} style={{maxHeight: '40vh'}} trim>
                     {callStack}
                   </Code>
                 )}
-              </Card>
+              </Box>
             </VStack>
           </Box>
         )}
@@ -86,13 +85,13 @@ function ErrorCard(props: {error: unknown; info?: React.ErrorInfo; onRetry: () =
               <Text as="p" size={1} trim={true} tone="critical">
                 <>{t('form.error.unhandled-runtime-error.component-stack.title')}</>
               </Text>
-              <Card border radius={2} overflow="auto" padding={4} tone="inherit">
+              <Box border radius={2} overflow="auto" padding={4}>
                 {componentStack && (
                   <Code size={1} style={{maxHeight: '40vh'}} trim>
                     {componentStack}
                   </Code>
                 )}
-              </Card>
+              </Box>
             </VStack>
           </Box>
         )}

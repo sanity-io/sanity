@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Code, Text, Grid, VStack} from 'ui5'
+import {Box, Code, Text, Grid, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {isDev} from '../../../environment'
@@ -127,11 +126,11 @@ export function UntypedValueInput({validTypes, value, onChange}: UntypedValueInp
               {t('inputs.untyped-value.details.json-dump-prefix')}
             </Text>
 
-            <Card border overflow="auto" padding={2} radius={2} tone="inherit">
+            <Box border overflow="auto" padding={2} radius={2}>
               <Code language="json" trim>
                 {JSON.stringify(value, null, 2)}
               </Code>
-            </Card>
+            </Box>
           </VStack>
 
           <Grid
