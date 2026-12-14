@@ -118,6 +118,25 @@ export function hiddenInputOf(button: HTMLElement | null | undefined): HTMLInput
 }
 
 /**
+ * Marks the textarea the UI SDK `Select` renders after its content (its `select-form-input`) as
+ * `readonly` while the select is read-only. The part never sets the attribute, so, with only the
+ * `aria-hidden` and `tabindex` it has, a read-only select would still show up as an editable text
+ * control to anything that looks for one. `getAnchor` returns the last node the kit renders inside
+ * the `Select` root, which the textarea follows.
+ */
+export function useReadOnlyFormInput(
+  getAnchor: () => Element | null | undefined,
+  readOnly: boolean | undefined,
+): void {
+  useEffect(() => {
+    const sibling = getAnchor()?.nextElementSibling
+    if (sibling instanceof HTMLTextAreaElement && sibling.dataset.slot === 'select-form-input') {
+      sibling.readOnly = Boolean(readOnly)
+    }
+  })
+}
+
+/**
  * A `ChangeEvent` for a control the UI SDK reports on without dispatching a native `change`:
  * `target` and `currentTarget` are the native control itself, so `.checked`, `.value`, `.name`,
  * `.form` and `.validity` read as they do in v4.

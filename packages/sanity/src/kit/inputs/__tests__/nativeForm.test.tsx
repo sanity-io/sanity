@@ -189,6 +189,29 @@ describe('Select as a native select', () => {
     )
     expect(container.querySelector('form')!.checkValidity()).toBe(false)
   })
+
+  it('leaves no editable text control behind while read-only', () => {
+    const editableText =
+      'input:not([type="hidden"], [readonly], [disabled]), textarea:not([readonly], [disabled]), [contenteditable="true"]'
+    const options = <option value="apple">Apple</option>
+    const {container, rerender} = render(
+      <Select aria-label="Fruit" readOnly>
+        {options}
+      </Select>,
+    )
+    expect(container.querySelectorAll(editableText)).toHaveLength(0)
+    expect(container.querySelector('textarea')).toHaveAttribute('readonly')
+
+    rerender(<Select aria-label="Fruit">{options}</Select>)
+    expect(container.querySelector('textarea')).not.toHaveAttribute('readonly')
+
+    rerender(
+      <Select aria-label="Fruit" readOnly>
+        {options}
+      </Select>,
+    )
+    expect(container.querySelectorAll(editableText)).toHaveLength(0)
+  })
 })
 
 describe('Checkbox as a native checkbox', () => {
