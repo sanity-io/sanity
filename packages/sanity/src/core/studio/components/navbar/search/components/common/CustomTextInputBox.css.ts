@@ -24,7 +24,7 @@ export const transparentBackground = css({
 
 export const mutedBackground = css({
   '& input + span': {
-    backgroundColor: 'var(--card-muted-bg-color)',
+    backgroundColor: '{colors.surface.default.bg}',
   },
 })
 
