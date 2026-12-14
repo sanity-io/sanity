@@ -65,9 +65,9 @@ const P3_TO_SRGB = [
 ]
 
 function hslToRgba(h: number, s: number, l: number, a: number): Rgba {
-  const hue = ((h % 360) + 360) % 360
+  const degrees = ((h % 360) + 360) % 360
   const f = (n: number) => {
-    const k = (n + hue / 30) % 12
+    const k = (n + degrees / 30) % 12
     const amount = s * Math.min(l, 1 - l)
     return l - amount * Math.max(-1, Math.min(k - 3, 9 - k, 1))
   }
@@ -107,12 +107,13 @@ function alphaOf(token: string | undefined): number {
   return clamp(num(token), 0, 1)
 }
 
+const expandHexDigit = (value: string) => value + value
+
 function parseHex(hex: string): Rgba | null {
   const digits = hex.slice(1)
   if (!/^[0-9a-f]+$/i.test(digits)) return null
-  const expand = (value: string) => (value.length === 1 ? value + value : value)
   let parts: string[]
-  if (digits.length === 3 || digits.length === 4) parts = [...digits].map(expand)
+  if (digits.length === 3 || digits.length === 4) parts = digits.split('').map(expandHexDigit)
   else if (digits.length === 6 || digits.length === 8) parts = digits.match(/../g) ?? []
   else return null
   const [r, g, b, a] = parts.map((part) => Number.parseInt(part, 16))
@@ -181,11 +182,12 @@ export function quantize(color: Rgba): Rgba {
   }
 }
 
+const hexByte = (value: number) => value.toString(16).padStart(2, '0')
+
 export function toHex(color: Rgba): string {
   const q = quantize(color)
-  const hex = (value: number) => value.toString(16).padStart(2, '0')
-  const base = `#${hex(q.r)}${hex(q.g)}${hex(q.b)}`
-  return q.a < 1 ? `${base}${hex(Math.round(q.a * 255))}` : base
+  const base = `#${hexByte(q.r)}${hexByte(q.g)}${hexByte(q.b)}`
+  return q.a < 1 ? `${base}${hexByte(Math.round(q.a * 255))}` : base
 }
 
 /**
