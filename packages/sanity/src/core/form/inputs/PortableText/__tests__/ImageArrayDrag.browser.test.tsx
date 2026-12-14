@@ -107,7 +107,7 @@ describe('Portable Text Input - ImageArrayDrag', () => {
     await expect.element(page.getByTestId('nested-object-dialog')).toBeVisible()
 
     // Close the dialog to create an empty image slideshow block
-    await page.getByRole('button', {name: 'Close dialog'}).click()
+    await page.getByTestId('nested-object-dialog').getByRole('button', {name: 'Close'}).click()
 
     await expect.element(page.getByTestId('nested-object-dialog')).not.toBeInTheDocument()
 
@@ -117,7 +117,11 @@ describe('Portable Text Input - ImageArrayDrag', () => {
     // Drag the block to a different position
     await dragAndDrop('[data-pt-editor] [draggable="true"]', '[data-testid="text-block"]')
 
-    // Check that no error toast appeared (the range-out-of-bounds toast)
-    await expect.element(page.getByRole('alert')).not.toBeInTheDocument()
+    // Check that no error toast appeared (the range-out-of-bounds toast). The toaster keeps empty
+    // live regions mounted, so look for an alert that says something.
+    const alertTexts = Array.from(window.document.querySelectorAll('[role="alert"]'))
+      .map((alert) => alert.textContent?.trim())
+      .filter(Boolean)
+    expect(alertTexts).toEqual([])
   })
 })

@@ -138,7 +138,9 @@ function findTableMenuButton(): HTMLButtonElement | null {
   let node = table?.parentElement ?? null
   while (node && !node.matches('[data-testid="field-body"]')) {
     const button = Array.from(
-      node.querySelectorAll<HTMLButtonElement>('button[aria-haspopup="true"]'),
+      node.querySelectorAll<HTMLButtonElement>(
+        'button[aria-haspopup="menu"], button[aria-haspopup="true"]',
+      ),
     ).find((candidate) => !candidate.closest('td'))
     if (button) return button
     node = node.parentElement
@@ -182,6 +184,10 @@ describe('Portable Text table plugin', () => {
     const menuElement = $menu.element()
     await userEvent.keyboard('{Escape}')
     await expect.poll(() => isShown(menuElement), {timeout: 5_000}).toBe(false)
+    // Closing the menu hands the focus back to its button, which shows its tooltip for keyboard
+    // focus. Blur the button so the end state is the closed table without it.
+    await expect.element(page.elementLocator(menuButton)).toHaveFocus()
+    menuButton.blur()
     await settleChromaticEndState()
     await takeSnapshot('table-with-header-row')
   })

@@ -12,16 +12,14 @@ import {
 } from '@portabletext/plugin-table/ui'
 import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Switch, usePortal} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {useId, useMemo} from 'react'
-import {createGlobalStyle, useTheme} from 'styled-components'
-import {Text, Flex} from 'ui5'
+import {Switch, Text, Flex} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {usePortal} from '../../../../../ui-components/portal/usePortal'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useColorSchemeValue} from '../../../../studio/colorScheme'
@@ -95,7 +93,6 @@ export function PortableTextTablePlugin(props: {containers?: TableContainers}): 
 
   return (
     <>
-      <HeaderCellWeight />
       <table.Plugin />
       <BehaviorPlugin behaviors={scaffoldBehaviors} />
     </>
@@ -136,54 +133,45 @@ function StudioTable(props: ContainerRenderProps): React.JSX.Element {
 // plugin's own elements including the portal layers, so each table
 // instance carries its own set.
 function useTableTokens(): TableTokens {
-  const theme = useTheme()
   const scheme = useColorSchemeValue()
 
-  return useMemo(() => {
-    const {color, font, radius, space} = getTheme_v2(theme)
-    return {
-      '--pt-plugin-table-accent': color.focusRing,
-      '--pt-plugin-table-bg': color.bg,
-      '--pt-plugin-table-fg': color.fg,
-      '--pt-plugin-table-border': color.border,
-      '--pt-plugin-table-header-bg': color.muted.bg,
-      '--pt-plugin-table-header-weight': String(font.text.weights.semibold),
-      '--pt-plugin-table-selected-bg': `color-mix(in srgb, ${color.focusRing} ${
+  return useMemo(
+    () => ({
+      '--pt-plugin-table-accent': 'var(--sanity-color-focus-ring)',
+      '--pt-plugin-table-bg': 'var(--sanity-color-surface-default-bg)',
+      '--pt-plugin-table-fg': 'var(--sanity-color-surface-default-fg)',
+      '--pt-plugin-table-border': 'var(--sanity-color-surface-default-border)',
+      '--pt-plugin-table-header-bg': 'var(--sanity-color-surface-default-muted-bg)',
+      '--pt-plugin-table-header-weight': 'var(--sanity-font-text-weight-semibold)',
+      '--pt-plugin-table-selected-bg': `color-mix(in srgb, var(--sanity-color-focus-ring) ${
         scheme === 'dark' ? 16 : 8
       }%, transparent)`,
-      '--pt-plugin-table-lane-bg': color.muted.bg,
-      '--pt-plugin-table-lane-bg-hover': color.selectable.default.hovered.bg,
-      '--pt-plugin-table-lane-icon': color.icon,
-      '--pt-plugin-table-lane-icon-hover': color.fg,
-      '--pt-plugin-table-handle-rest': color.border,
-      '--pt-plugin-table-handle-bg': color.bg,
-      '--pt-plugin-table-handle-dots': color.icon,
-      '--pt-plugin-table-boundary-dot': color.border,
-      '--pt-plugin-table-trash-bg': color.fg,
-      '--pt-plugin-table-trash-fg': color.bg,
-      '--pt-plugin-table-danger': color.button.default.critical.enabled.bg,
-      '--pt-plugin-table-menu-bg': color.bg,
-      '--pt-plugin-table-menu-border': color.border,
-      '--pt-plugin-table-menu-hover': color.selectable.default.hovered.bg,
-      '--pt-plugin-table-toggle-track': color.border,
-      '--pt-plugin-table-toggle-track-on': color.focusRing,
-      '--pt-plugin-table-toggle-knob': color.bg,
-      '--pt-plugin-table-scrollbar': color.border,
-      '--pt-plugin-table-scrollbar-hover': color.icon,
-      '--pt-plugin-table-radius': `${radius[2]}px`,
-      '--pt-plugin-table-cell-padding': `${space[2]}px ${space[3]}px`,
-      '--pt-plugin-table-font-family': font.text.family,
-    }
-  }, [theme, scheme])
+      '--pt-plugin-table-lane-bg': 'var(--sanity-color-surface-default-muted-bg)',
+      '--pt-plugin-table-lane-bg-hover': 'var(--sanity-color-selectable-default-hovered-bg)',
+      '--pt-plugin-table-lane-icon': 'var(--sanity-color-surface-default-icon)',
+      '--pt-plugin-table-lane-icon-hover': 'var(--sanity-color-surface-default-fg)',
+      '--pt-plugin-table-handle-rest': 'var(--sanity-color-surface-default-border)',
+      '--pt-plugin-table-handle-bg': 'var(--sanity-color-surface-default-bg)',
+      '--pt-plugin-table-handle-dots': 'var(--sanity-color-surface-default-icon)',
+      '--pt-plugin-table-boundary-dot': 'var(--sanity-color-surface-default-border)',
+      '--pt-plugin-table-trash-bg': 'var(--sanity-color-surface-default-fg)',
+      '--pt-plugin-table-trash-fg': 'var(--sanity-color-surface-default-bg)',
+      '--pt-plugin-table-danger': 'var(--sanity-color-solid-critical-enabled-bg)',
+      '--pt-plugin-table-menu-bg': 'var(--sanity-color-surface-default-bg)',
+      '--pt-plugin-table-menu-border': 'var(--sanity-color-surface-default-border)',
+      '--pt-plugin-table-menu-hover': 'var(--sanity-color-selectable-default-hovered-bg)',
+      '--pt-plugin-table-toggle-track': 'var(--sanity-color-surface-default-border)',
+      '--pt-plugin-table-toggle-track-on': 'var(--sanity-color-focus-ring)',
+      '--pt-plugin-table-toggle-knob': 'var(--sanity-color-surface-default-bg)',
+      '--pt-plugin-table-scrollbar': 'var(--sanity-color-surface-default-border)',
+      '--pt-plugin-table-scrollbar-hover': 'var(--sanity-color-surface-default-icon)',
+      '--pt-plugin-table-radius': 'var(--sui-radius-2)',
+      '--pt-plugin-table-cell-padding': 'var(--sui-space-2) var(--sui-space-3)',
+      '--pt-plugin-table-font-family': 'var(--sui-sans)',
+    }),
+    [scheme],
+  )
 }
-
-// The plugin sets `font-weight` on the `<td>`, but Sanity UI's `Text` sets
-// its own weight and breaks the inheritance, so header text needs this rule.
-const HeaderCellWeight = createGlobalStyle`
-  .pt-plugin-table td[data-pt-plugin-table-header] [data-ui='Text'] {
-    font-weight: var(--pt-plugin-table-header-weight, 600);
-  }
-`
 
 const tableIcons = {trash: <TrashIcon />}
 

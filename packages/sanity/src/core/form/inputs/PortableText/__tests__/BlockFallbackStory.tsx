@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {BlockObjectFallback, TextBlockFallback} from '../BlockFallback'
 
@@ -17,7 +16,7 @@ const LIST_ITEM = {...DEFAULT_GUTTER, listItem: 'bullet'}
  */
 export function BlockFallbackStory() {
   return (
-    <Card padding={4} style={{maxWidth: 640}}>
+    <Box padding={4} style={{maxWidth: 640}} tone="default">
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -68,6 +67,6 @@ export function BlockFallbackStory() {
           <BlockObjectFallback hasBlockActions isFullscreen nested={false} />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   )
 }

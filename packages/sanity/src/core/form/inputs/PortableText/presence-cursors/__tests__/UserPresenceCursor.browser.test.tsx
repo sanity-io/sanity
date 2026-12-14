@@ -1,6 +1,5 @@
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
-import {Card} from '@sanity/ui'
-import {Text} from 'ui5'
+import {Box, Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -37,13 +36,13 @@ const USER_B = presenceFor('user-B', 'User B', 15)
 function UserPresenceCursorHarness() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={5} style={{maxWidth: 480}}>
+      <Box padding={5} style={{maxWidth: 480}} tone="default">
         <Text as="div" trim={true}>
           Hello, <UserPresenceCursor presence={USER_A} />
           this is <UserPresenceCursor presence={USER_B} />
           some text in the editor.
         </Text>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

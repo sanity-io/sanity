@@ -6,8 +6,10 @@ import {
   type PortableTextChild,
 } from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
+import {clsx} from 'clsx'
 import {useCallback, useMemo, useState} from 'react'
 
+import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -24,12 +26,13 @@ import {
   type RenderPreviewCallback,
 } from '../../../types/renderCallback'
 import {useFormBuilder} from '../../../useFormBuilder'
+import {TooltipBox} from '../_common/TooltipBox'
 import {type SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
 import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
-import {PreviewSpan, Root, TooltipBox} from './InlineObject.styles'
+import {previewSpan, root} from './InlineObject.css'
 import {InlineObjectToolbarPopover} from './InlineObjectToolbarPopover'
 import {ObjectEditModal} from './modals/ObjectEditModal'
 
@@ -291,20 +294,19 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
 
   return (
     <>
-      <Root
+      <span
         aria-label={t('inputs.portable-text.inline-block.aria-label')}
+        className={clsx(toneClassName(tone), root)}
         data-focused={focused || undefined}
         data-invalid={hasError || undefined}
         data-markers={hasMarkers || undefined}
         data-read-only={readOnly || undefined}
         data-selected={selected || undefined}
         data-warning={hasWarning || undefined}
-        forwardedAs="span"
         onClick={readOnly ? onOpen : undefined}
         onDoubleClick={onOpen}
-        tone={tone}
       >
-        <PreviewSpan>
+        <span className={previewSpan}>
           {renderPreview({
             changed,
             layout: 'inline',
@@ -313,8 +315,8 @@ export const DefaultInlineObjectComponent = (props: BlockProps): React.JSX.Eleme
             value,
             fallbackTitle: 'Click to edit',
           })}
-        </PreviewSpan>
-      </Root>
+        </span>
+      </span>
       {referenceElement && (
         <InlineObjectToolbarPopover
           floatingBoundary={floatingBoundary}

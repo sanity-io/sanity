@@ -8,10 +8,9 @@ import {
   type ObjectSchemaType,
   type PortableTextBlock,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {useMemo, useState} from 'react'
-import {Text} from 'ui5'
+import {Box, Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -68,7 +67,7 @@ function InlineObjectToolbar() {
   return (
     <EditorProvider initialConfig={initialConfig}>
       <div ref={setBoundaryElement} style={{paddingTop: 80}}>
-        <Card border padding={4} radius={2}>
+        <Box border padding={4} radius={2} tone="default">
           <Text as="div" trim={true}>
             Text with an{' '}
             <span data-testid="inline-object" ref={setReferenceElement}>
@@ -76,7 +75,7 @@ function InlineObjectToolbar() {
             </span>{' '}
             in the middle.
           </Text>
-        </Card>
+        </Box>
       </div>
       <InlineObjectToolbarPopover
         floatingBoundary={boundaryElement}

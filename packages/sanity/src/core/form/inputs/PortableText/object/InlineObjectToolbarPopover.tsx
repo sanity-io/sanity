@@ -1,13 +1,15 @@
 import {PortableTextEditor, usePortableTextEditor} from '@portabletext/editor'
 import {EditIcon} from '@sanity/icons/Edit'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {useGlobalKeyDown, useTheme} from '@sanity/ui'
 import {type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {useGlobalKeyDown} from '../../../../../ui-components/hooks/useGlobalKeyDown'
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {useIsDarkColorScheme} from '../hooks/useIsDarkColorScheme'
+import {darkPopover, lightPopover} from './ToolbarPopover.css'
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top', 'bottom']
 
@@ -34,13 +36,11 @@ export function InlineObjectToolbarPopover(props: InlineObjectToolbarPopoverProp
     title,
   } = props
   const [popoverOpen, setPopoverOpen] = useState<boolean>(false)
-  const {sanity} = useTheme()
+  const isDark = useIsDarkColorScheme()
   const {t} = useTranslation()
   const editButtonRef = useRef<HTMLButtonElement | null>(null)
   const deleteButtonRef = useRef<HTMLButtonElement | null>(null)
   const focusTrappedRef = useRef<HTMLButtonElement | null>(null)
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const popoverScheme = sanity.color.dark ? 'light' : 'dark'
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const editor = usePortableTextEditor()
   const contentRef = useRef<HTMLDivElement | null>(null)
@@ -117,6 +117,7 @@ export function InlineObjectToolbarPopover(props: InlineObjectToolbarPopoverProp
     <Popover
       open={!inlineObjectOpen && popoverOpen}
       floatingBoundary={floatingBoundary}
+      className={isDark ? lightPopover : darkPopover}
       constrainSize
       content={
         <Box padding={1} data-testid="inline-object-toolbar-popover" ref={contentRef}>
@@ -156,7 +157,6 @@ export function InlineObjectToolbarPopover(props: InlineObjectToolbarPopoverProp
       preventOverflow
       referenceBoundary={referenceBoundary}
       referenceElement={referenceElement}
-      scheme={popoverScheme}
     />
   )
 }

@@ -20,6 +20,7 @@ import {
   type RenderPreviewCallback,
 } from '../../../types/renderCallback'
 import {useFormBuilder} from '../../../useFormBuilder'
+import {TooltipBox} from '../_common/TooltipBox'
 import {DefaultMarkers} from '../_legacyDefaultParts/Markers'
 import {type SetPortableTextMemberItemElementRef} from '../contexts/PortableTextMemberItemElementRefsProvider'
 import {usePortableTextMemberSchemaTypes} from '../contexts/PortableTextMemberSchemaTypes'
@@ -28,7 +29,7 @@ import {debugRender} from '../debugRender'
 import {useMemberValidation} from '../hooks/useMemberValidation'
 import {usePortableTextMarkers} from '../hooks/usePortableTextMarkers'
 import {usePortableTextMemberItem} from '../hooks/usePortableTextMembers'
-import {Root, TooltipBox} from './Annotation.styles'
+import {annotation} from './Annotation.css'
 
 interface AnnotationProps {
   children: React.JSX.Element
@@ -326,8 +327,8 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
   }, [isLink, hasError, hasWarning])
 
   return (
-    <Root
-      $toneKey={toneKey}
+    <span
+      className={annotation[toneKey]}
       aria-label={t('inputs.portable-text.annotation-aria-label')}
       data-link={isLink ? '' : undefined}
       data-error={hasError ? '' : undefined}
@@ -336,6 +337,6 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
       onClick={readOnly ? onOpen : undefined}
     >
       {textElement}
-    </Root>
+    </span>
   )
 }

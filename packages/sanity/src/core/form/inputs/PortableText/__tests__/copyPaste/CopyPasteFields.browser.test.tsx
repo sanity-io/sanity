@@ -176,7 +176,7 @@ async function activateFieldActionFromKeyboard(
 
 /**
  * No Copy/Paste field-actions menu item is rendered visible any more. The
- * menus stay mounted while closed (`@sanity/ui` `<Activity>`), so this checks
+ * menus stay mounted while closed (`<Activity>`), so this checks
  * visibility rather than presence.
  */
 async function expectFieldActionsMenuClosed() {

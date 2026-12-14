@@ -1,10 +1,11 @@
 import {type PortableTextBlock} from '@sanity/types'
-import {Card, PortalProvider, usePortal} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useMemo} from 'react'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {PortalProvider} from '../../../../../../ui-components/portal/PortalProvider'
+import {usePortal} from '../../../../../../ui-components/portal/usePortal'
 import {BlockObjectActionsMenu} from '../BlockObjectActionsMenu'
 
 const IMAGE_BLOCK: PortableTextBlock = {_type: 'image', _key: 'img1'}
@@ -16,11 +17,11 @@ const REFERENCE_BLOCK: PortableTextBlock = {
 
 function Preview({label}: {label: string}) {
   return (
-    <Card border padding={3} radius={2}>
+    <Box border padding={3} radius={2} tone="default">
       <Text size={1} as="div" trim={true}>
         {label}
       </Text>
-    </Card>
+    </Box>
   )
 }
 
@@ -46,7 +47,7 @@ export function BlockObjectActionsMenuStory() {
   return (
     <TestWrapper schemaTypes={[]}>
       <DefaultPortal>
-        <Card padding={4} style={{maxWidth: 360}}>
+        <Box padding={4} style={{maxWidth: 360}} tone="default">
           <VStack gap={5}>
             <VStack gap={2}>
               <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -89,7 +90,7 @@ export function BlockObjectActionsMenuStory() {
               </BlockObjectActionsMenu>
             </VStack>
           </VStack>
-        </Card>
+        </Box>
       </DefaultPortal>
     </TestWrapper>
   )
@@ -103,11 +104,11 @@ export function BlockObjectActionsMenuOpenStory() {
   return (
     <TestWrapper schemaTypes={[]}>
       <DefaultPortal>
-        <Card padding={4} style={{minHeight: 240, maxWidth: 360}}>
+        <Box padding={4} style={{minHeight: 240, maxWidth: 360}} tone="default">
           <BlockObjectActionsMenu focused onOpen={noop} onRemove={noop} value={IMAGE_BLOCK}>
             <Preview label="Image" />
           </BlockObjectActionsMenu>
-        </Card>
+        </Box>
       </DefaultPortal>
     </TestWrapper>
   )
