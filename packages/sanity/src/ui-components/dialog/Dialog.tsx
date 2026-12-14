@@ -17,6 +17,7 @@ import {
 } from 'react'
 import {useTranslation} from 'react-i18next'
 
+import {focusFirstDescendant} from '../../core/astryx/hooks/focus'
 import {PortalBoundaryProvider} from '../../core/components/portalBoundary/PortalBoundaryProvider'
 import {usePortalBoundary} from '../../core/components/portalBoundary/usePortalBoundary'
 import {useIsTopLayer} from '../_shared/overlayEvents'
@@ -71,8 +72,9 @@ type DialogWidth = 'auto' | number | ('auto' | number)[]
 /** @internal */
 export type DialogProps = {
   /**
-   * Ignored: a native modal dialog always moves the focus into itself when it opens, and Astryx
-   * focuses its title or first control.
+   * Whether to focus the first focusable element when the dialog opens, as the `@sanity/ui` 4
+   * dialog did (default `true`). Astryx focuses the dialog title, and this moves the focus on from
+   * there, unless a control inside the dialog already has it.
    */
   __unstable_autoFocus?: boolean
   __unstable_hideCloseButton?: boolean
@@ -143,6 +145,7 @@ export function Dialog({
   onClose,
   padding = true,
   width,
+  '__unstable_autoFocus': autoFocus = true,
   __unstable_hideCloseButton,
   className,
   'data-testid': testId,
@@ -171,6 +174,18 @@ export function Dialog({
   useEffect(() => {
     if (isTopLayer) activate()
   }, [isTopLayer])
+
+  useEffect(() => {
+    if (!autoFocus || !dialogElement) return
+    const active = dialogElement.ownerDocument.activeElement
+    const isOnTitle =
+      active instanceof HTMLElement &&
+      dialogElement.contains(active) &&
+      active.matches('[data-autofocus="dialog-title"]')
+    if (isOnTitle || active === dialogElement || !dialogElement.contains(active)) {
+      focusFirstDescendant(dialogElement)
+    }
+  }, [autoFocus, dialogElement])
 
   const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
     if (event.target === event.currentTarget) onClickOutside?.()
