@@ -19,6 +19,7 @@ import {
   useMemo,
   useState,
 } from 'react'
+import {createPortal} from 'react-dom'
 
 import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {
@@ -45,23 +46,50 @@ const styles = stylex.create({
     inset: 0,
     position: 'fixed',
   },
-  content: {
+  backdropInline: {
+    position: 'absolute',
+    zIndex: primitives['--sanity-layer-dialog'],
+  },
+  root: {
+    alignItems: 'center',
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    boxSizing: 'border-box',
+    color: semantic['--sanity-color-surface-default-fg'],
+    display: 'flex',
+    fontFamily: primitives['--sanity-font-family-sans'],
+    height: '100%',
+    inset: 0,
+    justifyContent: 'center',
+    margin: 0,
+    maxHeight: 'none',
+    maxWidth: 'none',
+    overflow: 'hidden',
+    padding: primitives['--sanity-space-2'],
+    // A dialog nested in a hidden one (in the DOM, since popups render in place) still shows.
+    pointerEvents: 'auto',
+    visibility: 'visible',
+    width: '100%',
+  },
+  rootInline: {
+    position: 'absolute',
+    zIndex: primitives['--sanity-layer-dialog'],
+  },
+  card: {
     backgroundColor: semantic['--sanity-color-surface-default-bg'],
     borderRadius: primitives['--sanity-radius-3'],
-    borderWidth: 0,
     boxSizing: 'border-box',
     color: semantic['--sanity-color-surface-default-fg'],
     display: 'flex',
     flexDirection: 'column',
     fontFamily: primitives['--sanity-font-family-sans'],
-    height: 'fit-content',
-    inset: 0,
-    marginBlock: 'auto',
-    marginInline: 'auto',
-    maxHeight: 'calc(100dvh - 2 * 8px)',
-    maxWidth: 'calc(100vw - 2 * 8px)',
+    maxHeight: '100%',
     overflow: 'hidden',
-    padding: 0,
+    width: '100%',
+  },
+  cardHidden: {
+    pointerEvents: 'none',
+    visibility: 'hidden',
   },
   contents: {
     display: 'contents',
@@ -137,31 +165,40 @@ export interface DialogProps extends Omit<
   'as' | 'id' | 'width' | 'ref' | 'content' | 'height'
 > {
   /** StyleX styles from the caller, applied last. */
-  xstyle?: stylex.StyleXStyles
+  'xstyle'?: stylex.StyleXStyles
   /** @beta */
-  __unstable_autoFocus?: boolean
+  '__unstable_autoFocus'?: boolean
   /** @beta */
-  __unstable_hideCloseButton?: boolean
-  animate?: boolean
-  cardRadius?: Responsive<Radius>
-  cardShadow?: number
-  contentRef?: ForwardedRef<HTMLDivElement>
-  footer?: ReactNode
-  header?: ReactNode
-  closeButtonLabel?: string
-  id: string
-  onActivate?: (props: {activeElement: HTMLElement | null}) => void
-  onClickOutside?: () => void
-  onClose?: () => void
-  padding?: Responsive<number>
-  /** Popups render in place, in the top layer, so there is nothing to portal. */
-  portal?: string
-  position?: DialogPosition | DialogPosition[]
+  '__unstable_hideCloseButton'?: boolean
+  'animate'?: boolean
+  'cardRadius'?: Responsive<Radius>
+  'cardShadow'?: number
+  'contentRef'?: ForwardedRef<HTMLDivElement>
+  /**
+   * Keeps the dialog mounted behind another one: its card is hidden and it has no backdrop. The
+   * attribute stays on the dialog's element.
+   */
+  'data-dialog-hidden'?: string
+  'footer'?: ReactNode
+  'header'?: ReactNode
+  'closeButtonLabel'?: string
+  'id': string
+  'onActivate'?: (props: {activeElement: HTMLElement | null}) => void
+  'onClickOutside'?: () => void
+  'onClose'?: () => void
+  'padding'?: Responsive<number>
+  /**
+   * The name of the portal element the dialog renders into, as in v4. Without one it renders into
+   * the portal provider's element, or in place when there is none. A dialog inside another dialog
+   * lands in that dialog's portal element.
+   */
+  'portal'?: string
+  'position'?: DialogPosition | DialogPosition[]
   /** The dialog's element. */
-  ref?: Ref<HTMLDivElement>
-  scheme?: 'light' | 'dark'
-  width?: number | 'auto' | Array<number | 'auto'>
-  zOffset?: number | number[]
+  'ref'?: Ref<HTMLDivElement>
+  'scheme'?: 'light' | 'dark'
+  'width'?: number | 'auto' | Array<number | 'auto'>
+  'zOffset'?: number | number[]
 }
 
 /** The close button, named by the caller's label or else the studio's translation of v4's "Close dialog". */
@@ -194,8 +231,13 @@ function attachPortalHost(host: HTMLElement | null) {
 
 /**
  * Same props as v4's `Dialog`. It is open while it is mounted: `onClose` runs on Escape and the
- * close button, and `onClickOutside` on a press outside it (which never closes it on its own), so
- * the caller unmounts it, as with v4. `position="absolute"` renders it inside its parent.
+ * close button, and `onClickOutside` on a press outside the card (which never closes it on its
+ * own), so the caller unmounts it, as with v4. `position="absolute"` renders it inside its parent.
+ *
+ * The DOM is v4's: the element with the `id`, `data-testid` and `role="dialog"` fills the viewport
+ * (or its parent) and holds the card, `data-ui="DialogCard"`. A press whose target is that
+ * element, not the card, is the press outside: the UI SDK's own outside press never fires, since
+ * the dialog's element covers the page.
  */
 export function Dialog(props: DialogProps) {
   const {
@@ -208,6 +250,7 @@ export function Dialog(props: DialogProps) {
     closeButtonLabel,
     className,
     contentRef,
+    'data-dialog-hidden': dialogHidden,
     footer,
     header,
     id,
@@ -215,13 +258,13 @@ export function Dialog(props: DialogProps) {
     onClickOutside,
     onClose,
     padding = 0,
-    portal: _portal,
-    position: positionProp,
+    portal,
+    'position': positionProp,
     scheme,
     style,
     width = 0,
     xstyle,
-    zOffset: zOffsetProp,
+    'zOffset': zOffsetProp,
     ...rest
   } = props
   const context = use(DialogContext)
@@ -230,35 +273,33 @@ export function Dialog(props: DialogProps) {
   const position = positionProp ?? context.position ?? 'fixed'
   const zOffset = zOffsetProp ?? context.zOffset
   const positionValue = Array.isArray(position) ? position[0] : position
+  const inline = positionValue === 'absolute'
+  const hidden = dialogHidden !== undefined
 
-  return (
+  const target = (portal ? parentPortal.elements?.[portal] : undefined) ?? parentPortal.element
+
+  const dialog = (
     <UiDialog
-      closeOnOutsidePress={Boolean(onClickOutside)}
+      closeOnOutsidePress={false}
       onOpenChange={(open, details) => {
         if (open) return
-        if (details.reason === 'outside-press') {
-          details.cancel()
-          onClickOutside?.()
-          return
-        }
         details.cancel()
         onClose?.()
       }}
       open
     >
-      {positionValue === 'absolute' ? null : <DialogBackdrop {...sx(styles.backdrop)} />}
+      <DialogBackdrop {...sx([styles.backdrop, inline && styles.backdropInline])} />
       <DialogContent
         {...rest}
+        data-dialog-hidden={dialogHidden}
         {...sx(
           [
-            styles.content,
+            styles.root,
+            inline && styles.rootInline,
             shared.surfaceVars,
             animate && styles.motion,
             scheme === 'dark' && styles.dark,
             scheme === 'light' && styles.light,
-            layoutStyles({shadow: cardShadow}),
-            containerWidthStyles(width),
-            radiusStyles(cardRadius),
             xstyle,
           ],
           className,
@@ -266,7 +307,11 @@ export function Dialog(props: DialogProps) {
         )}
         id={id}
         initialFocus={__unstable_autoFocus === false ? 'none' : 'auto'}
-        inline={positionValue === 'absolute'}
+        inline={inline}
+        onPointerDown={(event) => {
+          rest.onPointerDown?.(event)
+          if (event.target === event.currentTarget) onClickOutside?.()
+        }}
       >
         <Layer {...sx(styles.contents)} onActivate={onActivate} zOffset={zOffset}>
           <PortalProvider
@@ -275,16 +320,28 @@ export function Dialog(props: DialogProps) {
             __unstable_elements={parentPortal.elements}
           >
             <LegacyPortalBridge element={portalHost}>
-              {header || !__unstable_hideCloseButton ? (
-                <div {...sx(styles.header)}>
-                  <DialogTitle {...sx(styles.title)}>{header}</DialogTitle>
-                  {__unstable_hideCloseButton ? null : <CloseButton label={closeButtonLabel} />}
+              <div
+                {...sx([
+                  styles.card,
+                  hidden && styles.cardHidden,
+                  shared.surfaceVars,
+                  layoutStyles({shadow: cardShadow}),
+                  containerWidthStyles(width),
+                  radiusStyles(cardRadius),
+                ])}
+                data-ui="DialogCard"
+              >
+                {header || !__unstable_hideCloseButton ? (
+                  <div {...sx(styles.header)}>
+                    <DialogTitle {...sx(styles.title)}>{header}</DialogTitle>
+                    {__unstable_hideCloseButton ? null : <CloseButton label={closeButtonLabel} />}
+                  </div>
+                ) : null}
+                <div {...sx([styles.body, paddingStyles(padding)])} ref={contentRef}>
+                  {children}
                 </div>
-              ) : null}
-              <div {...sx([styles.body, paddingStyles(padding)])} ref={contentRef}>
-                {children}
+                {footer ? <div {...sx(styles.footer)}>{footer}</div> : null}
               </div>
-              {footer ? <div {...sx(styles.footer)}>{footer}</div> : null}
               <div {...sx(styles.contents)} ref={attachPortalHost(portalHost)} />
             </LegacyPortalBridge>
           </PortalProvider>
@@ -292,6 +349,8 @@ export function Dialog(props: DialogProps) {
       </DialogContent>
     </UiDialog>
   )
+
+  return target ? createPortal(dialog, target) : dialog
 }
 
 /** @beta */

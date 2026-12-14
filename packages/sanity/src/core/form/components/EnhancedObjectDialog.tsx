@@ -1,7 +1,6 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type Path} from '@sanity/types'
 import {isEqual} from '@sanity/util/paths'
-import * as stylex from '@stylexjs/stylex'
 import {
   type DragEvent,
   type ReactNode,
@@ -36,18 +35,6 @@ import {
 } from '../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
 import {useFormBuilder} from '../useFormBuilder'
 import {DialogBreadcrumbs} from './breadcrumbs/DialogBreadcrumbs'
-
-/**
- * Keeps a non-top dialog in the DOM, but hides its card. Its backdrop hides itself when the dialog
- * carries `data-dialog-hidden`.
- */
-const styles = stylex.create({
-  hidden: {
-    opacity: 0,
-    pointerEvents: 'none',
-    transform: 'scale(0.95)',
-  },
-})
 
 const PRESENCE_MARGINS: [number, number, number, number] = [0, 0, 1, 0]
 
@@ -236,7 +223,7 @@ export function EnhancedObjectDialog(props: EnhancedObjectDialogProps): React.JS
           containerElement={containerElement}
         >
           <Dialog
-            className={isTop ? undefined : stylex.props(styles.hidden).className}
+            // A non-top dialog stays in the DOM with its card and backdrop hidden
             data-dialog-hidden={isTop ? undefined : ''}
             __unstable_autoFocus={isTop ? props.autofocus : false}
             contentRef={handleContentRef}
