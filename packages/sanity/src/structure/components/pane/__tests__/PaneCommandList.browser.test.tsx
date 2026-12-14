@@ -1,19 +1,23 @@
-import {Card, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
+import '@astryxdesign/core/reset.css'
+import '@astryxdesign/core/astryx.css'
+import '@repo/eval-sanity-theme/css/sanity-theme.css'
+
+import {Theme} from '@astryxdesign/core/theme'
+import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
 import {useCallback} from 'react'
 import {describe, expect, it} from 'vitest'
 import {cleanup, render} from 'vitest-browser-react'
 import {page, server} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {StudioCard} from '../../../../core/astryx'
 import {CommandList} from '../../../../core/components/commandList/CommandList'
 import {Pane} from '../Pane'
-import {paneCommandList} from '../PaneCommandList.css'
+import {paneCommandList} from '../PaneCommandList.styles'
 import {PaneContent} from '../PaneContent'
 import {PaneHeader} from '../PaneHeader'
 import {PaneLayout} from '../PaneLayout'
 
-const theme = buildTheme()
 const {settleChromaticEndState} = testHelpers()
 
 // Studio's `GlobalStyle` gives WebKit and Blink a classic 12px scrollbar; the strip the list
@@ -28,15 +32,17 @@ const SCROLLBAR_STYLE = `
 function Harness({items}: {items: number}) {
   const renderItem = useCallback(
     (item: number) => (
-      <Card data-testid="item" marginBottom={1} padding={3} radius={2} tone="transparent">
-        Item {item}
-      </Card>
+      <div style={{marginBottom: 4}}>
+        <StudioCard data-testid="item" padding={3} radius={2} tone="transparent">
+          Item {item}
+        </StudioCard>
+      </div>
     ),
     [],
   )
 
   return (
-    <ThemeProvider theme={theme}>
+    <Theme theme={sanityTheme} mode="light">
       <style>{SCROLLBAR_STYLE}</style>
       <div style={{height: 400, width: 700}}>
         <PaneLayout height="fill">
@@ -65,7 +71,7 @@ function Harness({items}: {items: number}) {
           </Pane>
         </PaneLayout>
       </div>
-    </ThemeProvider>
+    </Theme>
   )
 }
 

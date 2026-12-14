@@ -1,5 +1,9 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
+import '@astryxdesign/core/reset.css'
+import '@astryxdesign/core/astryx.css'
+import '@repo/eval-sanity-theme/css/sanity-theme.css'
+
+import {Theme} from '@astryxdesign/core/theme'
+import {sanityTheme} from '@repo/eval-sanity-theme/astryx/sanity.theme.ts'
 import {beforeEach, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -9,13 +13,12 @@ import {Pane} from '../Pane'
 import {PaneHeader} from '../PaneHeader'
 import {PaneLayout} from '../PaneLayout'
 
-const theme = buildTheme()
 const {settleChromaticEndState} = testHelpers()
 
 // Width props of the built-in list panes (ListPane) and document panes (DocumentLayout)
 function Harness({documents}: {documents: number}) {
   return (
-    <ThemeProvider theme={theme}>
+    <Theme theme={sanityTheme} mode="light">
       <PaneLayout data-testid="pane-layout">
         <Pane id="content" currentMaxWidth={350} maxWidth={640} minWidth={320}>
           <PaneHeader title="Content" />
@@ -35,7 +38,7 @@ function Harness({documents}: {documents: number}) {
           </Pane>
         ))}
       </PaneLayout>
-    </ThemeProvider>
+    </Theme>
   )
 }
 
@@ -151,7 +154,7 @@ describe('PaneLayout', () => {
   it('scrolls its content when collapsed inside a clipped container', async () => {
     await page.viewport(390, 664)
     await render(
-      <ThemeProvider theme={theme}>
+      <Theme theme={sanityTheme} mode="light">
         <div style={{display: 'flex', height: 400, overflow: 'hidden'}}>
           {/* Stands in for the studio's tool frame, which scrolls the active tool */}
           <div data-testid="tool-frame" style={{flex: 1, overflow: 'auto'}}>
@@ -163,7 +166,7 @@ describe('PaneLayout', () => {
             </PaneLayout>
           </div>
         </div>
-      </ThemeProvider>,
+      </Theme>,
     )
 
     const frame = window.document.querySelector<HTMLElement>('[data-testid="tool-frame"]')!

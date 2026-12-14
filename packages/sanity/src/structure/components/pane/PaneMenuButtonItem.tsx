@@ -1,8 +1,10 @@
+import {DropdownMenuDivider} from '@astryxdesign/core/DropdownMenu'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Text, Box, Eyebrow} from 'ui5'
 
 import {TooltipOfDisabled} from '../../../core/components/TooltipOfDisabled'
 import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'
@@ -13,6 +15,21 @@ import {type PopoverProps} from '../../../ui-components/popover/Popover'
 import {type Intent} from '../../structureBuilder/Intent'
 import {toLowerCaseNoSpaces} from '../../util/toLowerCaseNoSpaces'
 import {type _PaneMenuItem, type _PaneMenuNode} from './types'
+
+const styles = stylex.create({
+  groupTitle: {
+    paddingTop: primitives['--sanity-space-3'],
+    paddingRight: primitives['--sanity-space-3'],
+    paddingBottom: primitives['--sanity-space-2'],
+    paddingLeft: primitives['--sanity-space-3'],
+  },
+  eyebrow: {
+    fontSize: primitives['--sanity-font-label-1-font-size'],
+    lineHeight: primitives['--sanity-font-label-1-line-height'],
+    letterSpacing: primitives['--sanity-font-label-1-letter-spacing'],
+    textTransform: 'uppercase',
+  },
+})
 
 const MENU_GROUP_POPOVER_PROPS: PopoverProps = {
   constrainSize: true,
@@ -29,7 +46,7 @@ export function PaneMenuButtonItem(props: {
   const getI18nText = useGetI18nText('i18n' in node ? node : undefined)
 
   if (node.type === 'divider') {
-    return <MenuDivider />
+    return <DropdownMenuDivider />
   }
 
   const {title} = getI18nText(node)
@@ -42,13 +59,20 @@ export function PaneMenuButtonItem(props: {
     if (node.expanded) {
       return (
         <>
-          {isAfterGroup && <MenuDivider />}
+          {isAfterGroup && <DropdownMenuDivider />}
           {title && (
-            <Box padding={3} paddingBottom={2}>
-              <Eyebrow size={1} as="div" trim>
+            <div {...stylex.props(styles.groupTitle)}>
+              <Text
+                as="div"
+                color="secondary"
+                hasCapsize
+                type="label"
+                weight="semibold"
+                xstyle={styles.eyebrow}
+              >
                 {title}
-              </Eyebrow>
-            </Box>
+              </Text>
+            </div>
           )}
           {node.children.map((child, childIndex) => (
             <PaneMenuButtonItem
@@ -64,7 +88,7 @@ export function PaneMenuButtonItem(props: {
 
     return (
       <>
-        {isAfterGroup && <MenuDivider />}
+        {isAfterGroup && <DropdownMenuDivider />}
         <MenuGroup
           disabled={disabled}
           icon={node.icon}
@@ -86,7 +110,7 @@ export function PaneMenuButtonItem(props: {
 
   return (
     <>
-      {isAfterGroup && <MenuDivider />}
+      {isAfterGroup && <DropdownMenuDivider />}
       <PaneContextMenuItemResolver disabled={disabled} node={node} />
     </>
   )
@@ -105,7 +129,7 @@ function PaneContextMenuItemResolver(props: {disabled?: boolean; node: _PaneMenu
 function PaneContextMenuItem(props: {disabled?: boolean; node: _PaneMenuItem}) {
   const {disabled, node} = props
   const tooltipContent = typeof node.disabled === 'object' && (
-    <Text size={1} as="div" trim>
+    <Text as="div" hasCapsize type="supporting">
       {node.disabled.reason}
     </Text>
   )
@@ -137,7 +161,7 @@ function PaneContextIntentMenuItem(props: {
 }) {
   const {disabled, intent, node} = props
   const tooltipContent = typeof node.disabled === 'object' && (
-    <Text size={1} as="div" trim>
+    <Text as="div" hasCapsize type="supporting">
       {node.disabled.reason}
     </Text>
   )

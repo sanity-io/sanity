@@ -1,4 +1,4 @@
-import {MenuDivider} from '@sanity/ui/menu'
+import {DropdownMenuDivider} from '@astryxdesign/core/DropdownMenu'
 import {type ReactNode, useId} from 'react'
 
 import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
@@ -54,7 +54,7 @@ export function PaneContextMenuButton(props: PaneContextMenuButtonProps) {
           {actionsNodes && (
             <>
               {actionsNodes}
-              <MenuDivider />
+              <DropdownMenuDivider />
             </>
           )}
           {nodes.map((node, nodeIndex) => {
