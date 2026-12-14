@@ -5,12 +5,12 @@ import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
 import {type WorkspaceSummary} from '../../../../config/types'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {useWorkspaceLoginStatus} from './hooks/useWorkspaceLoginStatus'
+import {workspaceItem} from './WorkspaceMenuButton.css'
 import {STATE_TITLES, WorkspacePreviewIcon} from './WorkspacePreview'
 
 interface WorkspaceMenuItemProps {
   workspace: WorkspaceSummary
   isSelected: boolean
-  scrollbarWidth: number
 }
 
 /**
@@ -21,7 +21,7 @@ interface WorkspaceMenuItemProps {
  *
  * @internal
  */
-export function WorkspaceMenuItem({workspace, isSelected, scrollbarWidth}: WorkspaceMenuItemProps) {
+export function WorkspaceMenuItem({workspace, isSelected}: WorkspaceMenuItemProps) {
   const state = useWorkspaceLoginStatus(workspace)
   const {setActiveWorkspace} = useActiveWorkspace()
 
@@ -50,11 +50,7 @@ export function WorkspaceMenuItem({workspace, isSelected, scrollbarWidth}: Works
       selected={isSelected}
       __unstable_subtitle={workspace.subtitle}
       text={workspace?.title || workspace.name}
-      style={{
-        marginLeft: '1rem',
-        marginRight: `calc(1.25rem - ${scrollbarWidth}px)`,
-        flexShrink: 0,
-      }}
+      className={workspaceItem}
       __unstable_space={0}
     />
   )

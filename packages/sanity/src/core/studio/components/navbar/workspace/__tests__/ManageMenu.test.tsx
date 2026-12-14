@@ -6,7 +6,6 @@ import {describe, expect, it, vi} from 'vitest'
 
 import {LayerProvider} from '../../../../../../ui-components/layer/LayerProvider'
 import {type WorkspaceSummary} from '../../../../../config/types'
-import {V4ThemeBridge} from '../../../../transitional/V4ThemeBridge'
 import {ManageMenu} from '../ManageMenu'
 
 vi.mock('../../../../../i18n/hooks/useTranslation', () => ({
@@ -23,11 +22,7 @@ vi.mock('../../../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
   }),
 }))
 
-const wrapper = ({children}: {children: ReactNode}) => (
-  <V4ThemeBridge scheme="light">
-    <LayerProvider>{children}</LayerProvider>
-  </V4ThemeBridge>
-)
+const wrapper = ({children}: {children: ReactNode}) => <LayerProvider>{children}</LayerProvider>
 
 const projectNameSkeleton = () => document.querySelector('[data-ui="TextSkeleton"]')
 

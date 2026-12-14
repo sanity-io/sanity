@@ -1,6 +1,6 @@
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
-import {Card} from '@sanity/ui'
 
+import {SelectableCard} from '../../../../../../ui-components/selectableCard/SelectableCard'
 import {type WorkspaceSummary} from '../../../../../config/types'
 import {useWorkspaceLoginStatus} from '../hooks/useWorkspaceLoginStatus'
 import {WorkspacePreview} from '../WorkspacePreview'
@@ -20,7 +20,7 @@ export function WorkspaceAuthCard({workspace, onSelect}: WorkspaceAuthCardProps)
   const state = useWorkspaceLoginStatus(workspace)
 
   return (
-    <Card as="button" radius={2} padding={2} onClick={onSelect}>
+    <SelectableCard onClick={onSelect} padding={2} radius={2}>
       <WorkspacePreview
         icon={workspace?.icon}
         iconRight={ChevronRightIcon}
@@ -28,6 +28,6 @@ export function WorkspaceAuthCard({workspace, onSelect}: WorkspaceAuthCardProps)
         subtitle={workspace?.subtitle}
         title={workspace?.title || workspace.name}
       />
-    </Card>
+    </SelectableCard>
   )
 }

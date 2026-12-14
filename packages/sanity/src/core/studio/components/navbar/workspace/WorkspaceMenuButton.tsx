@@ -1,13 +1,12 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-// oxlint-disable-next-line no-restricted-imports
-import {Button as UIButton} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {useCallback, useMemo, useState} from 'react'
+import {type CSSProperties, useCallback, useMemo, useState} from 'react'
 import {useObservablePromise} from 'react-rx'
 import {take} from 'rxjs/operators'
 import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -15,11 +14,11 @@ import {useProjectStore} from '../../../../store/datastores'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
 import {useVisibleWorkspaces} from '../../../workspaces/useVisibleWorkspaces'
 import {ManageMenu} from './ManageMenu'
+import {menu, workspaceList} from './WorkspaceMenuButton.css'
 import {WorkspaceMenuItem} from './WorkspaceMenuItem'
 
 const POPOVER_PROPS: MenuButtonProps['popover'] = {
   constrainSize: true,
-  fallbackPlacements: ['bottom-end', 'bottom'],
   placement: 'bottom-end',
   tone: 'default',
 }
@@ -55,15 +54,12 @@ export function WorkspaceMenuButton() {
     <MenuButton
       button={
         <Flex onPointerEnter={handlePreload} onFocus={handlePreload}>
-          <Tooltip content={t('workspaces.select-workspace-tooltip')} portal>
-            {/* Not a ui5 `Text` child: its trimmed size 1 label is 9.5px tall, which makes this
-                button 25.5px and puts the navbar's bottom edge, and its shadow, on a half pixel. */}
-            <UIButton
-              gap={2}
+          <Tooltip content={t('workspaces.select-workspace-tooltip')}>
+            <Button
               iconRight={ChevronDownIcon}
               mode="bleed"
-              padding={2}
               text={activeWorkspace.title}
+              tooltipProps={null}
               width="fill"
             />
           </Tooltip>
@@ -71,14 +67,14 @@ export function WorkspaceMenuButton() {
       }
       id="workspace-menu"
       menu={
-        <Menu padding={0} style={{maxWidth: '350px', minWidth: '250px', overflowY: 'hidden'}}>
+        <Menu className={menu} padding={0}>
           <ManageMenu
             multipleWorkspaces={visibleWorkspaces.length > 1}
             projectNamePromise={projectNamePromise}
           />
           {visibleWorkspaces.length > 1 && (
             <>
-              <MenuDivider style={{padding: 0}} />
+              <MenuDivider />
               <Box paddingTop={2} paddingBottom={1}>
                 <Box paddingRight={5} paddingLeft={4} paddingBottom={3}>
                   <Text size={0} weight="medium" as="div" trim={true}>
@@ -86,13 +82,19 @@ export function WorkspaceMenuButton() {
                   </Text>
                 </Box>
 
-                <VStack ref={stackRef} gap={1} style={{overflowY: 'auto', maxHeight: '40vh'}}>
+                <VStack
+                  className={workspaceList}
+                  ref={stackRef}
+                  gap={1}
+                  style={
+                    {'--workspace-list-scrollbar-width': `${scrollbarWidth}px`} as CSSProperties
+                  }
+                >
                   {visibleWorkspaces.map((workspace) => (
                     <WorkspaceMenuItem
                       key={workspace.name}
                       workspace={workspace}
                       isSelected={workspace.name === activeWorkspace.name}
-                      scrollbarWidth={scrollbarWidth}
                     />
                   ))}
                 </VStack>

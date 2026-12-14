@@ -7,7 +7,6 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {LayerProvider} from '../../../../../../ui-components/layer/LayerProvider'
 import {type WorkspaceSummary} from '../../../../../config/types'
-import {V4ThemeBridge} from '../../../../transitional/V4ThemeBridge'
 import {WorkspaceMenuButton} from '../WorkspaceMenuButton'
 
 const {probeSubscriptions, projectName$, projectNameSubscriptions, setActiveWorkspace} = vi.hoisted(
@@ -98,11 +97,7 @@ vi.mock('../../../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
   useActiveWorkspace: () => ({activeWorkspace: workspaceA, setActiveWorkspace}),
 }))
 
-const wrapper = ({children}: {children: ReactNode}) => (
-  <V4ThemeBridge scheme="light">
-    <LayerProvider>{children}</LayerProvider>
-  </V4ThemeBridge>
-)
+const wrapper = ({children}: {children: ReactNode}) => <LayerProvider>{children}</LayerProvider>
 
 describe('WorkspaceMenuButton', () => {
   beforeEach(() => {
@@ -117,28 +112,21 @@ describe('WorkspaceMenuButton', () => {
   it('does not render the closed menu content or subscribe any auth probe at boot', async () => {
     await renderButton()
 
-    // Closed popovers render nothing until the menu opens or its button shows
-    // intent to open it (@sanity/ui v4.4). So: zero requests at boot.
+    // A closed menu renders nothing until it opens. So: zero requests at boot.
     expect(screen.queryByTestId('manage-menu')).not.toBeInTheDocument()
     expect(probeSubscriptions.count).toBe(0)
   })
 
-  it('pre-renders the closed menu content on hover without subscribing its auth probes', async () => {
+  it('preloads the auth probes on hover without rendering the closed menu content', async () => {
     await renderButton()
 
     await userEvent.hover(screen.getByRole('button', {name: /Workspace A/}))
 
-    // Hover is intent to open: the menu content pre-renders hidden
-    // (`<Activity>`), so the item probe observables get created…
-    expect(await screen.findByTestId('manage-menu')).toBeInTheDocument()
-    expect(screen.getByText('Workspace B')).toBeInTheDocument()
-
-    // …but the only subscriptions are the hover preload's, one per workspace.
-    // Why: with an initialValue, react-rx skips its render-phase warm-up
-    // (react-rx#506). The subscription waits for commit, and hidden
-    // Activity defers commit until the menu opens.
-    // Without the warm-up skip each hidden item would subscribe too.
+    // Hover is intent to open: the probes are buffered so the badges are there when the menu opens…
     expect(probeSubscriptions.count).toBe(2)
+    // …but the closed menu renders nothing, so no menu item subscribes anything itself.
+    expect(screen.queryByTestId('manage-menu')).not.toBeInTheDocument()
+    expect(screen.queryByText('Workspace B')).not.toBeInTheDocument()
   })
 
   it('subscribes the auth probes when the menu opens without a preceding hover or focus', async () => {
@@ -147,29 +135,20 @@ describe('WorkspaceMenuButton', () => {
     // oxlint-disable-next-line testing-library/prefer-user-event -- userEvent.click emits hover and focus first, which would trigger the preload; this test needs a bare click so the only probe trigger is the reveal itself
     fireEvent.click(screen.getByRole('button', {name: /Workspace A/}))
 
-    // Open → Activity flips visible → effects mount → each item subscribes.
+    // Opening mounts the items, and each one subscribes.
     await waitFor(() => expect(probeSubscriptions.count).toBe(2))
   })
 
-  it('settles the project name from the visible button while the menu is still closed', async () => {
+  it('settles the project name before the menu content renders it', async () => {
     await renderButton()
 
-    // Hover is intent to open, so the closed menu content pre-renders hidden.
-    await userEvent.hover(screen.getByRole('button', {name: /Workspace A/}))
+    expect(projectNameSubscriptions.count).toBe(1)
+
+    await openMenuItem('Workspace B')
 
     expect(await screen.findByTestId('project-name')).toHaveTextContent('Sanity Studio Test Data')
     expect(screen.queryByTestId('project-name-pending')).not.toBeInTheDocument()
     expect(projectNameSubscriptions.count).toBe(1)
-  })
-
-  it('subscribes the auth probes on hover while the menu stays closed', async () => {
-    await renderButton()
-
-    await userEvent.hover(screen.getByRole('button', {name: /Workspace A/}))
-
-    // Hover preload: one probe per workspace, buffered before the click.
-    // The hidden menu items themselves still subscribe nothing.
-    expect(probeSubscriptions.count).toBe(2)
   })
 
   it('switches workspace in place instead of loading the page', async () => {

@@ -1,25 +1,25 @@
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {Text, Box, VStack} from 'ui5'
 
+import {toneProps} from '../../../../../../../ui-components/tones/tones'
 import {WorkspacePreview} from '../../WorkspacePreview'
 import {Layout} from '../Layout'
 
 const BODY = (
-  <Card padding={4}>
+  <Box padding={4}>
     <Text size={1} as="div" trim={true}>
       Sign in to continue
     </Text>
-  </Card>
+  </Box>
 )
 
 const FOOTER = (
-  <Card padding={3} tone="transparent">
+  <Box padding={3} {...toneProps('transparent')}>
     <Text muted size={1} as="div" trim={true}>
       Choose another workspace
     </Text>
-  </Card>
+  </Box>
 )
 
 // The login screen (WorkspaceAuth) passes the workspace preview as a node
@@ -49,7 +49,7 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {header: 'Production', children: BODY},
   render: () => (
-    <Card padding={4} style={{maxWidth: 420}}>
+    <Box maxWidth="420px" padding={4} tone="default">
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -72,6 +72,6 @@ export const States: Story = {
           <Layout header={NODE_HEADER}>{BODY}</Layout>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }
