@@ -42,3 +42,13 @@ export const buttonRoot = css({
   top: '2px',
   right: '6px',
 })
+
+// `Popover` of `@sanity/ui` 4 sat at these offsets of the page, 320px wide (`width={0}`)
+export const floatingCard = css({
+  '&&': {
+    position: 'fixed',
+    bottom: '12px',
+    left: '12px',
+    width: '{sizes.container.0}',
+  },
+})

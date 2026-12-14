@@ -3,12 +3,11 @@ import {useTelemetry} from '@sanity/telemetry/react'
 import {useEffect} from 'react'
 
 import {Button} from '../../../ui-components/button/Button'
-import {Popover} from '../../../ui-components/popover/Popover'
-import {Box, Card, Text, VStack} from '../../../ui-kit'
+import {Box, Card, Layer, LAYER_Z_OFFSET, Portal, Text, VStack} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {SANITY_VERSION} from '../../version'
 import {ProductAnnouncementCardSeen} from './__telemetry__/studioAnnouncements.telemetry'
-import {buttonRoot, root} from './StudioAnnouncementsCard.css'
+import {buttonRoot, floatingCard, root} from './StudioAnnouncementsCard.css'
 
 interface StudioAnnouncementCardProps {
   title: string
@@ -48,54 +47,50 @@ export function StudioAnnouncementsCard({
     }
   }, [telemetry, id, title, isOpen, name])
 
+  if (!isOpen) return null
+
+  // The card floats in the bottom-left corner of the page, with no element to anchor to, which the
+  // kit's `Popover` cannot do: it stays hidden until it has a reference
   return (
-    <Popover
-      open={isOpen}
-      shadow={3}
-      portal
-      style={{
-        bottom: 12,
-        left: 12,
-        top: 'none',
-      }}
-      width={0}
-      placement="bottom-start"
-      content={
-        <div className={root} data-ui="whats-new-root">
-          <Card
-            data-ui="whats-new-card"
-            padding={3}
-            radius={3}
-            onClick={onCardClick}
-            role="button"
-            aria-label={t('announcement.floating-button.open-label')}
-          >
-            <VStack gap={3}>
-              <Box marginRight={6}>
-                <Text as={'h3'} size={1} muted trim={true}>
-                  {preHeader}
+    <Portal>
+      <Layer className={floatingCard} zOffset={LAYER_Z_OFFSET.popover}>
+        <Card radius={3} shadow={3}>
+          <div className={root} data-ui="whats-new-root">
+            <Card
+              data-ui="whats-new-card"
+              padding={3}
+              radius={3}
+              onClick={onCardClick}
+              role="button"
+              aria-label={t('announcement.floating-button.open-label')}
+            >
+              <VStack gap={3}>
+                <Box marginRight={6}>
+                  <Text as={'h3'} size={1} muted trim={true}>
+                    {preHeader}
+                  </Text>
+                </Box>
+                <Text size={1} weight="medium" as="div" trim={true}>
+                  {title}
                 </Text>
-              </Box>
-              <Text size={1} weight="medium" as="div" trim={true}>
-                {title}
-              </Text>
-            </VStack>
-          </Card>
-          <div className={buttonRoot}>
-            <Button
-              id="close-floating-button"
-              mode="bleed"
-              onClick={onCardDismiss}
-              icon={CloseIcon}
-              tone="default"
-              aria-label={t('announcement.floating-button.dismiss-label')}
-              tooltipProps={{
-                content: t('announcement.floating-button.dismiss'),
-              }}
-            />
+              </VStack>
+            </Card>
+            <div className={buttonRoot}>
+              <Button
+                id="close-floating-button"
+                mode="bleed"
+                onClick={onCardDismiss}
+                icon={CloseIcon}
+                tone="default"
+                aria-label={t('announcement.floating-button.dismiss-label')}
+                tooltipProps={{
+                  content: t('announcement.floating-button.dismiss'),
+                }}
+              />
+            </div>
           </div>
-        </div>
-      }
-    />
+        </Card>
+      </Layer>
+    </Portal>
   )
 }

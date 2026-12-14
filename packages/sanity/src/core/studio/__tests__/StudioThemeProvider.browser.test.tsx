@@ -79,11 +79,16 @@ describe('StudioThemeProvider with buildLegacyTheme', () => {
     },
   )
 
-  test('styles the document from the legacy theme through GlobalStyle', async () => {
-    await renderStudioTheme(
+  test('styles the document from the kit theme through GlobalStyle', async () => {
+    // The kit does not read the `theme` option of the workspace: the page takes the background of
+    // the default surface of the scheme, whatever the legacy theme says
+    const screen = await renderStudioTheme(
       buildLegacyTheme({'--component-bg': '#ff0000', '--white': '#ff0000'}),
       'light',
     )
-    expect(getComputedStyle(document.documentElement).backgroundColor).toBe('rgb(255, 0, 0)')
+    await expect.element(screen.getByTestId('card')).toBeVisible()
+    expect(getComputedStyle(document.documentElement).backgroundColor).toBe(
+      getComputedStyle(screen.getByTestId('card').element()).backgroundColor,
+    )
   })
 })

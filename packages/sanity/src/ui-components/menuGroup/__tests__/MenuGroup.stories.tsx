@@ -9,7 +9,15 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
 
-import {type MenuTone, Card, Flex, MenuDivider, Text} from '../../../ui-kit'
+import {
+  type MenuTone,
+  Card,
+  KitProvider,
+  LayerProvider,
+  Flex,
+  MenuDivider,
+  Text,
+} from '../../../ui-kit'
 import {Button} from '../../button/Button'
 import {Menu} from '../../menu/Menu'
 import {MenuButton} from '../../menuButton/MenuButton'
@@ -45,6 +53,15 @@ const SUBMENU_POPOVER: MenuGroupProps['popover'] = {
 const meta = {
   title: 'UI Components/Menu Group',
   component: MenuGroup,
+  decorators: [
+    (Story) => (
+      <KitProvider>
+        <LayerProvider>
+          <Story />
+        </LayerProvider>
+      </KitProvider>
+    ),
+  ],
 } satisfies Meta<typeof MenuGroup>
 
 export default meta

@@ -3,7 +3,7 @@ import {
   ThemeProvider as LegacyThemeProvider,
 } from '@sanity/ui'
 import {type RootTheme} from '@sanity/ui/theme'
-import {type ReactNode} from 'react'
+import {type ReactNode, useState} from 'react'
 import {ColorSchemeSetValueContext, ColorSchemeValueContext} from 'sanity/_singletons'
 
 import {KitProvider, LayerProvider, PortalProvider} from '../../ui-kit'
@@ -41,11 +41,16 @@ function getThemeValues(theme: StudioTheme): RootTheme {
  * `@sanity/ui` v4 provider, which keeps serving the trees that are not ported to the kit yet.
  */
 function KitRoot({children, scheme}: {children: ReactNode; scheme: 'light' | 'dark'}) {
+  // The popups of the kit render in this element, inside the provider, so that they take the scheme
+  // of the studio rather than the one of the document
+  const [portalElement, setPortalElement] = useState<HTMLElement | null>(null)
+
   return (
     <KitProvider scheme={scheme}>
       <LayerProvider>
-        <PortalProvider>{children}</PortalProvider>
+        <PortalProvider element={portalElement}>{children}</PortalProvider>
       </LayerProvider>
+      <div data-portal="" ref={setPortalElement} />
     </KitProvider>
   )
 }

@@ -1,5 +1,6 @@
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 
+import {KitProvider, LayerProvider} from '../../../ui-kit'
 import {MenuItemStory} from './MenuItemStory'
 
 /**
@@ -10,6 +11,15 @@ import {MenuItemStory} from './MenuItemStory'
 const meta = {
   title: 'UI Components/Menu Item',
   component: MenuItemStory,
+  decorators: [
+    (Story) => (
+      <KitProvider>
+        <LayerProvider>
+          <Story />
+        </LayerProvider>
+      </KitProvider>
+    ),
+  ],
 } satisfies Meta<typeof MenuItemStory>
 
 export default meta
