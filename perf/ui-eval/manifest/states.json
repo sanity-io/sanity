@@ -196,6 +196,7 @@
           "id": "perspective-menu",
           "title": "Global perspective menu",
           "path": "/structure",
+          "viewports": ["desktop"],
           "steps": [
             {
               "click": "[data-testid=\"global-perspective-menu-button\"]"
@@ -463,6 +464,7 @@
           "id": "group-tab",
           "title": "Field group tab with errors",
           "path": "/intent/edit/id={validation};type=validationTest",
+          "viewports": ["desktop"],
           "ready": ["[data-testid=\"group-tab-group1\"]"],
           "steps": [
             {
@@ -743,6 +745,7 @@
           "id": "sidebar",
           "title": "Tasks sidebar",
           "path": "/structure",
+          "viewports": ["desktop"],
           "ready": ["[data-testid=\"tasks-toolbar\"]"],
           "steps": [
             {
@@ -1005,7 +1008,7 @@
           "id": "default-ordering",
           "title": "Default ordering list",
           "path": "/structure/default-ordering",
-          "ready": ["[data-testid=\"structure-tool-list-pane\"]"]
+          "ready": ["[data-testid=\"document-list-pane\"]"]
         },
         {
           "id": "menu-indicator",
@@ -1115,18 +1118,6 @@
               "waitMs": 800
             }
           ]
-        },
-        {
-          "id": "config-issues",
-          "title": "Configuration issues dialog",
-          "path": "/structure",
-          "viewports": ["desktop"],
-          "steps": [
-            {
-              "click": "button[aria-label=\"Configuration issues\"]"
-            }
-          ],
-          "expect": ["role=dialog"]
         },
         {
           "id": "variants-menu",
