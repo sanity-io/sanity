@@ -122,21 +122,14 @@ describe('WorkspaceMenuButton', () => {
     expect(probeSubscriptions.count).toBe(0)
   })
 
-  it('pre-renders the closed menu content on hover without subscribing its auth probes', async () => {
+  it('renders no menu content on hover, and subscribes only the preload probes', async () => {
     await renderButton()
 
     await userEvent.hover(screen.getByRole('button', {name: /Workspace A/}))
 
-    // Hover is intent to open: the menu content pre-renders hidden
-    // (`<Activity>`), so the item probe observables get created…
-    expect(await screen.findByTestId('manage-menu')).toBeInTheDocument()
-    expect(screen.getByText('Workspace B')).toBeInTheDocument()
-
-    // …but the only subscriptions are the hover preload's, one per workspace.
-    // Why: with an initialValue, react-rx skips its render-phase warm-up
-    // (react-rx#506). The subscription waits for commit, and hidden
-    // Activity defers commit until the menu opens.
-    // Without the warm-up skip each hidden item would subscribe too.
+    // The kit's menu mounts its content when it opens, so hovering only runs the preload: one
+    // probe per workspace.
+    expect(screen.queryByTestId('manage-menu')).not.toBeInTheDocument()
     expect(probeSubscriptions.count).toBe(2)
   })
 
@@ -150,11 +143,10 @@ describe('WorkspaceMenuButton', () => {
     await waitFor(() => expect(probeSubscriptions.count).toBe(2))
   })
 
-  it('settles the project name from the visible button while the menu is still closed', async () => {
+  it('shows the project name the visible button already settled when the menu opens', async () => {
     await renderButton()
 
-    // Hover is intent to open, so the closed menu content pre-renders hidden.
-    await userEvent.hover(screen.getByRole('button', {name: /Workspace A/}))
+    await userEvent.click(screen.getByRole('button', {name: /Workspace A/}))
 
     expect(await screen.findByTestId('project-name')).toHaveTextContent('Sanity Studio Test Data')
     expect(screen.queryByTestId('project-name-pending')).not.toBeInTheDocument()

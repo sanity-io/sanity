@@ -320,7 +320,7 @@ describe('DiagnosticsReport', () => {
     expect(listenConnections.getByText('First connection')).toBeInTheDocument()
     expect(listenConnections.getByText('Second connection while first is open')).toBeInTheDocument()
 
-    const timeZoneToggle = screen.getByRole('checkbox', {
+    const timeZoneToggle = screen.getByRole('switch', {
       name: 'UTC time',
     })
     expect(timeZoneToggle).toBeChecked()

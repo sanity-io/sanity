@@ -139,6 +139,7 @@ describe('UserMenuAuthAction', () => {
       renderAction(layout)
 
       const claimAction = screen.getByRole(layout === 'menu' ? 'menuitem' : 'link', {
+        hidden: layout === 'menu',
         name: 'Claim this project',
       })
       expect(claimAction).toHaveAttribute('href', CLAIM_URL)
@@ -150,7 +151,7 @@ describe('UserMenuAuthAction', () => {
 
   it('keeps sign out for robot sessions without minted-project provenance', async () => {
     renderAction('menu')
-    await userEvent.click(screen.getByRole('menuitem', {name: 'Sign out'}))
+    await userEvent.click(screen.getByRole('menuitem', {hidden: true, name: 'Sign out'}))
 
     expect(mockLogout).toHaveBeenCalledTimes(1)
   })
@@ -174,13 +175,15 @@ describe('UserMenuAuthAction', () => {
       expiresAt: new Date(Date.now() + 60_000),
     })
     const {unmount} = renderAction('menu')
-    expect(screen.getByRole('menuitem', {name: 'Claim this project'})).toBeInTheDocument()
+    expect(
+      screen.getByRole('menuitem', {hidden: true, name: 'Claim this project'}),
+    ).toBeInTheDocument()
 
     unmount()
     mockUseUnclaimedProject.mockReturnValue({status: 'claimed'})
     renderAction('menu')
 
-    expect(screen.getByRole('menuitem', {name: 'Sign out'})).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', {hidden: true, name: 'Sign out'})).toBeInTheDocument()
     expect(screen.queryByText('Claim this project')).not.toBeInTheDocument()
   })
 
@@ -210,7 +213,7 @@ describe('UserMenuAuthAction', () => {
     })
     renderAction('menu')
 
-    await userEvent.click(screen.getByRole('menuitem', {name: 'Claim this project'}))
+    await userEvent.click(screen.getByRole('menuitem', {hidden: true, name: 'Claim this project'}))
 
     expect(mockUseUnclaimedProject).toHaveBeenLastCalledWith({
       claimAttemptedAt: expect.any(Number),
@@ -246,7 +249,7 @@ describe('UserMenuAuthAction', () => {
 
     renderAction('menu')
 
-    expect(screen.getByRole('menuitem', {name: 'Sign out'})).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', {hidden: true, name: 'Sign out'})).toBeInTheDocument()
     expect(screen.queryByText('Claim this project')).not.toBeInTheDocument()
     expect(mockUseUnclaimedProject).not.toHaveBeenCalled()
   })
@@ -256,13 +259,13 @@ describe('UserMenuAuthAction', () => {
 
     const {container} = render(<UserMenuAuthAction layout="drawer" />, {wrapper})
 
-    expect(container).toBeEmptyDOMElement()
+    expect(container.querySelector('[data-ui="KitRoot"]')).toBeEmptyDOMElement()
   })
 
   describe('sign out', () => {
     async function clickSignOut() {
       renderAction('menu')
-      await userEvent.click(screen.getByRole('menuitem', {name: 'Sign out'}))
+      await userEvent.click(screen.getByRole('menuitem', {hidden: true, name: 'Sign out'}))
     }
 
     function resolved() {
@@ -384,7 +387,7 @@ describe('UserMenuAuthAction', () => {
 
         const {container} = render(<UserMenuAuthAction layout="drawer" />, {wrapper})
 
-        expect(container).toBeEmptyDOMElement()
+        expect(container.querySelector('[data-ui="KitRoot"]')).toBeEmptyDOMElement()
       },
     )
   })

@@ -78,7 +78,7 @@ describe('ResourcesMenuItems', () => {
     await renderMenuItems(preloadObservablePromise(response$))
     const versionRow = screen.getByTestId('menu-item-studio-version')
     const loadingBlock = screen.getByTestId('loading-block')
-    const [divider] = screen.getAllByRole('separator')
+    const [divider] = screen.getAllByRole('separator', {hidden: true})
     // The boundary sits below the version row and the divider, so only the sections slot waits
     expect(precedes(versionRow, divider)).toBe(true)
     expect(precedes(divider, loadingBlock)).toBe(true)

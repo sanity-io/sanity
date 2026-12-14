@@ -3,10 +3,10 @@ import {useCallback, useMemo, useState} from 'react'
 import {useObservablePromise} from 'react-rx'
 import {take} from 'rxjs/operators'
 
-import {Box, Button as UIButton, Flex, MenuDivider, Text, VStack} from '../../../../../kit'
+import {Box, MenuDivider, Text, VStack} from '../../../../../kit'
+import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
-import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useProjectStore} from '../../../../store/datastores'
 import {useActiveWorkspace} from '../../../activeWorkspaceMatcher/useActiveWorkspace'
@@ -51,20 +51,15 @@ export function WorkspaceMenuButton() {
   return (
     <MenuButton
       button={
-        <Flex onPointerEnter={handlePreload} onFocus={handlePreload}>
-          <Tooltip content={t('workspaces.select-workspace-tooltip')} portal>
-            {/* Not a ui5 `Text` child: its trimmed size 1 label is 9.5px tall, which makes this
-                button 25.5px and puts the navbar's bottom edge, and its shadow, on a half pixel. */}
-            <UIButton
-              gap={2}
-              iconRight={ChevronDownIcon}
-              mode="bleed"
-              padding={2}
-              text={activeWorkspace.title}
-              width="fill"
-            />
-          </Tooltip>
-        </Flex>
+        <Button
+          iconRight={ChevronDownIcon}
+          mode="bleed"
+          onFocus={handlePreload}
+          onPointerEnter={handlePreload}
+          text={activeWorkspace.title}
+          tooltipProps={{content: t('workspaces.select-workspace-tooltip')}}
+          width="fill"
+        />
       }
       id="workspace-menu"
       menu={
