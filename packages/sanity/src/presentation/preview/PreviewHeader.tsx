@@ -235,20 +235,21 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
       </Box>
 
       <Flex alignItems="center" flexBasis="auto" flexGrow={0} flexShrink={0} gap={1}>
-        <ViewTransition default={VIEWPORT_TOGGLE}>
-          <Tooltip
-            animate
-            content={
-              <Text size={1} as="div" trim={true}>
-                {t('preview-frame.viewport-button.tooltip', {
-                  context: viewport === 'desktop' ? 'narrow' : 'full',
-                })}
-              </Text>
-            }
-            fallbackPlacements={['bottom-start']}
-            placement="bottom"
-            portal
-          >
+        <Tooltip
+          animate
+          content={
+            <Text size={1} as="div" trim={true}>
+              {t('preview-frame.viewport-button.tooltip', {
+                context: viewport === 'desktop' ? 'narrow' : 'full',
+              })}
+            </Text>
+          }
+          fallbackPlacements={['bottom-start']}
+          placement="bottom"
+          portal
+        >
+          {/* Inside the tooltip, whose wrapper has no box of its own to name */}
+          <ViewTransition default={VIEWPORT_TOGGLE}>
             <Button
               data-testid="preview-viewport-toggle"
               data-viewport={viewport}
@@ -258,8 +259,8 @@ const PreviewHeaderDefault = (props: Omit<PreviewHeaderProps, 'renderDefault'>) 
               onClick={toggleViewportSize}
               tooltipProps={null}
             />
-          </Tooltip>
-        </ViewTransition>
+          </ViewTransition>
+        </Tooltip>
       </Flex>
 
       {canSharePreviewAccess && (

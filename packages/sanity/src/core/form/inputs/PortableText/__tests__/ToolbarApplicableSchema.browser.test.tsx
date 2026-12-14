@@ -322,7 +322,10 @@ function actionState(): Record<string, 'enabled' | 'disabled'> {
       continue
     }
     const key = button.getAttribute('data-testid')!.replace('action-button-', '')
-    state[key] = button.matches('[disabled], [data-disabled="true"]') ? 'disabled' : 'enabled'
+    // Astryx marks a disabled button `aria-disabled` and keeps it focusable
+    state[key] = button.matches('[disabled], [aria-disabled="true"], [data-disabled="true"]')
+      ? 'disabled'
+      : 'enabled'
   }
   return state
 }

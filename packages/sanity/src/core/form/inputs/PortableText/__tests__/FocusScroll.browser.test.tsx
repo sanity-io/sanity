@@ -104,8 +104,9 @@ const GROW_WITH_CONTENT_CSS = `
  */
 const PUSH_FIELD_BELOW_THE_FOLD_CSS = `
   [data-testid='field-body'] {
-    margin-top: 1200px;
-    margin-bottom: 1200px;
+    /* The studio's own margin reset (StyleX) outranks a plain selector */
+    margin-top: 1200px !important;
+    margin-bottom: 1200px !important;
   }
 `
 

@@ -207,7 +207,8 @@ describe('Preview viewport', () => {
     expect(transitions).toEqual([
       {
         types: ['sanity-iframe-viewport', 'sanity-studio-resize'],
-        named: ['Tooltip', 'iframe', 'preview-viewport-toggle'],
+        // The tooltip is in the top layer, outside the elements the transition names
+        named: ['iframe', 'preview-viewport-toggle'],
       },
     ])
   })
