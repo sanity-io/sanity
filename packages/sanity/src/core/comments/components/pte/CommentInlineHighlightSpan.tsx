@@ -1,62 +1,40 @@
-import {hues} from '@sanity/color'
-import {type Theme} from '@sanity/ui'
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type RefAttributes} from 'react'
-import {css, styled} from 'styled-components'
 
-import {COMMENTS_HIGHLIGHT_HUE_KEY} from '../../constants'
+import {sx, useRootTheme} from '../../../../kit'
 
-// oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-const HighlightSpan = styled.span(({theme}: {theme: Theme}) => {
-  const isDark = theme.sanity.v2?.color._dark
-
-  // Colors used when a comment is added
-  const addedBg = hues[COMMENTS_HIGHLIGHT_HUE_KEY][isDark ? 800 : 100].hex
-  const addedBorder = hues[COMMENTS_HIGHLIGHT_HUE_KEY][isDark ? 700 : 300].hex
-
-  const addedHoverBg = hues[COMMENTS_HIGHLIGHT_HUE_KEY][isDark ? 700 : 200].hex
-  const addedHoverBorder = hues[COMMENTS_HIGHLIGHT_HUE_KEY][isDark ? 600 : 400].hex
-
+// The comments highlight is the `yellow` hue (COMMENTS_HIGHLIGHT_HUE_KEY)
+const styles = stylex.create({
+  base: {
+    boxSizing: 'border-box',
+    transitionDuration: '100ms',
+    transitionProperty: 'background-color, border-color',
+    transitionTimingFunction: 'ease',
+  },
+  // Make sure that child elements appropriately blend with the background of the highlight span
+  multiply: {
+    mixBlendMode: {'default': null, ':is(*) *': 'multiply'},
+  },
+  screen: {
+    mixBlendMode: {'default': null, ':is(*) *': 'screen'},
+  },
+  // Colors used when a comment is added or being authored
+  added: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-yellow-100']}, ${primitives['--sanity-palette-yellow-800']})`,
+    borderBottomColor: `light-dark(${primitives['--sanity-palette-yellow-300']}, ${primitives['--sanity-palette-yellow-700']})`,
+    borderBottomStyle: 'solid',
+    borderBottomWidth: 2,
+  },
   // Colors used when a comment is added and it is a nested comment
-  const addedNestedBg = hues[COMMENTS_HIGHLIGHT_HUE_KEY][isDark ? 700 : 200].hex
-  const addedNesterBorder = hues[COMMENTS_HIGHLIGHT_HUE_KEY][isDark ? 600 : 400].hex
-
-  // Colors used when a comment is being authored.
-  // For now, we use the same colors as when a comment is added.
-  const authoringBg = addedBg
-  const authoringBorder = addedBorder
-
-  return css`
-    box-sizing: border-box;
-    transition:
-      background-color 100ms ease,
-      border-color 100ms ease;
-
-    // Make sure that child elements appropriately blend with the
-    // background of the highlight span
-    * {
-      mix-blend-mode: ${isDark ? 'screen' : 'multiply'};
-    }
-
-    &[data-inline-comment-state='added'][data-inline-comment-nested='false'] {
-      background-color: ${addedBg};
-      border-bottom: 2px solid ${addedBorder};
-    }
-
-    &[data-inline-comment-state='added'][data-inline-comment-nested='true'] {
-      background-color: ${addedNestedBg};
-      border-bottom: 2px solid ${addedNesterBorder};
-    }
-
-    &[data-inline-comment-state='added'][data-inline-comment-nested='false'][data-hovered='true'] {
-      background-color: ${addedHoverBg};
-      border-bottom: 2px solid ${addedHoverBorder};
-    }
-
-    &[data-inline-comment-state='authoring'] {
-      background-color: ${authoringBg};
-      border-bottom: 2px solid ${authoringBorder};
-    }
-  `
+  addedNested: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-yellow-200']}, ${primitives['--sanity-palette-yellow-700']})`,
+    borderBottomColor: `light-dark(${primitives['--sanity-palette-yellow-400']}, ${primitives['--sanity-palette-yellow-600']})`,
+  },
+  addedHovered: {
+    backgroundColor: `light-dark(${primitives['--sanity-palette-yellow-200']}, ${primitives['--sanity-palette-yellow-700']})`,
+    borderBottomColor: `light-dark(${primitives['--sanity-palette-yellow-400']}, ${primitives['--sanity-palette-yellow-600']})`,
+  },
 })
 
 interface CommentInlineHighlightSpanProps {
@@ -75,19 +53,33 @@ export function CommentInlineHighlightSpan(
     React.HTMLProps<HTMLSpanElement> &
     RefAttributes<HTMLSpanElement>,
 ) {
-  const {ref, children, isAdded, isAuthoring, isHovered, isNested, ...rest} = props
+  const {ref, children, isAdded, isAuthoring, isHovered, isNested, className, style, ...rest} =
+    props
+  const {scheme} = useRootTheme()
 
   const state = isAdded ? 'added' : isAuthoring ? 'authoring' : undefined
+  const stylexProps = sx(
+    [
+      styles.base,
+      scheme === 'dark' ? styles.screen : styles.multiply,
+      state && styles.added,
+      state === 'added' && isNested && styles.addedNested,
+      state === 'added' && !isNested && isHovered && styles.addedHovered,
+    ],
+    className,
+    style,
+  )
 
   return (
-    <HighlightSpan
+    <span
       {...rest}
+      {...stylexProps}
       data-hovered={isHovered ? 'true' : 'false'}
       data-inline-comment-nested={isNested ? 'true' : 'false'}
       data-inline-comment-state={state}
       ref={ref}
     >
       {children}
-    </HighlightSpan>
+    </span>
   )
 }

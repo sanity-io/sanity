@@ -1,9 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
 import * as stylex from '@stylexjs/stylex'
-import {clsx} from 'clsx'
-import {type ComponentPropsWithRef} from 'react'
-import {type TextProps, Text, Box, Flex} from 'ui5'
 
+import {type TextProps, Text, Box, Flex} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useListFormat} from '../../../hooks/useListFormat'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -12,7 +10,7 @@ import {useUser} from '../../../store/user/hooks'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentReactionShortNames} from '../../types'
-import {EmojiText} from './EmojiText.styled'
+import {EmojiText} from './EmojiText'
 
 const styles = stylex.create({
   contentStack: {
@@ -34,20 +32,10 @@ const styles = stylex.create({
 
 const TEXT_SIZE: TextProps['size'] = 1
 
-type InlineTextProps = TextProps<'div'> & Omit<ComponentPropsWithRef<'div'>, keyof TextProps<'div'>>
+function InlineText(props: TextProps) {
+  const {xstyle, ...rest} = props
 
-function InlineText(props: InlineTextProps) {
-  const {className, ...rest} = props
-
-  return (
-    <Text
-      {...rest}
-      size={TEXT_SIZE}
-      className={clsx(stylex.props(styles.inlineText).className, className)}
-      as="div"
-      trim={true}
-    />
-  )
+  return <Text size={TEXT_SIZE} {...rest} xstyle={[styles.inlineText, xstyle]} />
 }
 
 const LEADING_NON_WHITESPACE_RE = /^\S+/
@@ -186,16 +174,14 @@ function CommentReactionsUsersTooltipContent(
   const {t} = useTranslation(commentsLocaleNamespace)
 
   return (
-    <Flex
-      className={stylex.props(styles.contentStack).className}
-      padding={1}
-      flexDirection="column"
-    >
+    <Flex padding={1} flexDirection="column" xstyle={styles.contentStack}>
       <Flex justifyContent="center" paddingBottom={2} paddingTop={1}>
-        <EmojiText size={4}>{COMMENT_REACTION_EMOJIS[reactionName]}</EmojiText>
+        <EmojiText size={4} as="div" trim={true}>
+          {COMMENT_REACTION_EMOJIS[reactionName]}
+        </EmojiText>
       </Flex>
 
-      <Box className={stylex.props(styles.textBox).className}>
+      <Box xstyle={styles.textBox}>
         <Translate
           t={t}
           i18nKey="reactions.users-reacted-with-reaction"

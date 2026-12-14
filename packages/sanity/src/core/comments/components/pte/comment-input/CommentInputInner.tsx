@@ -1,11 +1,9 @@
+import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
-import {type AvatarSize, Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {css, styled} from 'styled-components'
-import {Box, Flex, VStack} from 'ui5'
 
+import {type AvatarSize, Card, Box, Flex, VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -18,89 +16,57 @@ import {type CommentInputRenderBlock} from './CommentInput'
 import {Editable} from './Editable'
 import {useCommentInput} from './useCommentInput'
 
-const EditableWrap = styled(Box)`
-  max-height: 20vh;
-  overflow-y: auto;
-`
+const INPUT_BORDER_WIDTH = primitives['--sanity-size-border-width']
 
-const ButtonDivider = styled(MenuDivider)({
-  height: 20,
-  width: 1,
-})
-
-function focusRingBorderStyle(border: {color: string; width: number}): string {
-  return `inset 0 0 0 ${border.width}px ${border.color}`
-}
-
-const RootCard = styled(Card)(({theme}) => {
-  const {color, input, radius} = getTheme_v2(theme)
-  const radii = radius[2]
-
-  return css`
-    border-radius: ${radii}px;
-    box-shadow: var(--input-box-shadow);
-
-    --input-box-shadow: ${focusRingBorderStyle({
-      color: color.input.default.enabled.border,
-      width: input.border.width,
-    })};
-
-    &:not([data-expand-on-focus='false'], :focus-within) {
-      background: transparent;
-      box-shadow: unset;
-    }
-
-    &[data-focused='true']:focus-within {
-      ${EditableWrap} {
-        min-height: 1em;
-      }
-
-      /* box-shadow: inset 0 0 0 1px var(--card-focus-ring-color); */
-      --input-box-shadow: ${focusRingBorderStyle({
-        color: 'var(--card-focus-ring-color)',
-        width: input.border.width,
-      })};
-    }
-
-    &:focus-within {
-      ${EditableWrap} {
-        min-height: 1em;
-      }
-    }
-
-    &[data-expand-on-focus='false'] {
-      ${EditableWrap} {
-        min-height: 1em;
-      }
-    }
-
-    &[data-expand-on-focus='true'] {
-      [data-ui='CommentInputActions']:not([hidden]) {
-        display: none;
-      }
-
-      &:focus-within {
-        [data-ui='CommentInputActions'] {
-          display: flex;
-        }
-      }
-    }
-    &:hover {
-      --input-box-shadow: ${focusRingBorderStyle({
-        color: color.input.default.hovered.border,
-        width: input.border.width,
-      })};
-    }
-  `
-})
-
-const AvatarContainer = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-  return `
-    min-height: ${theme.avatar.sizes[1]?.size}px;
-    display: flex;
-    align-items: center;
-  `
+const styles = stylex.create({
+  editableWrap: {
+    maxHeight: '20vh',
+    overflowY: 'auto',
+  },
+  // The wrap keeps a minimum height of one line once the input is in use
+  editableWrapExpanded: {
+    minHeight: {default: null, [stylex.when.ancestor(':focus-within')]: '1em'},
+  },
+  editableWrapFixed: {
+    minHeight: '1em',
+  },
+  divider: {
+    backgroundColor: 'var(--card-border-color)',
+    borderStyle: 'none',
+    flexShrink: 0,
+    height: 20,
+    marginBlock: 0,
+    marginInline: 0,
+    width: 1,
+  },
+  root: {
+    '--input-box-shadow': {
+      'default': `inset 0 0 0 ${INPUT_BORDER_WIDTH} ${semantic['--sanity-color-input-default-enabled-border']}`,
+      ':hover': `inset 0 0 0 ${INPUT_BORDER_WIDTH} ${semantic['--sanity-color-input-default-hovered-border']}`,
+    },
+    'borderRadius': primitives['--sanity-radius-2'],
+    'boxShadow': 'var(--input-box-shadow)',
+  },
+  rootFocused: {
+    '--input-box-shadow': {
+      'default': `inset 0 0 0 ${INPUT_BORDER_WIDTH} ${semantic['--sanity-color-input-default-enabled-border']}`,
+      ':hover': `inset 0 0 0 ${INPUT_BORDER_WIDTH} ${semantic['--sanity-color-input-default-hovered-border']}`,
+      ':focus-within': `inset 0 0 0 ${INPUT_BORDER_WIDTH} var(--card-focus-ring-color)`,
+    },
+  },
+  // The input is collapsed to a placeholder until it, or something in it, has focus
+  rootCollapsed: {
+    backgroundColor: {'default': 'transparent', ':focus-within': 'var(--card-bg-color)'},
+    boxShadow: {'default': 'none', ':focus-within': 'var(--input-box-shadow)'},
+  },
+  actionsCollapsed: {
+    display: {default: 'none', [stylex.when.ancestor(':focus-within')]: 'flex'},
+  },
+  avatarContainer: {
+    alignItems: 'center',
+    display: 'flex',
+    minHeight: primitives['--sanity-size-avatar-1'],
+  },
 })
 
 interface CommentInputInnerProps {
@@ -145,10 +111,11 @@ export function CommentInputInner(props: CommentInputInnerProps) {
   } = useCommentInput()
 
   const {t} = useTranslation(commentsLocaleNamespace)
+  const collapsible = Boolean(expandOnFocus && !canSubmit)
   const avatar = withAvatar ? (
-    <AvatarContainer>
+    <div {...stylex.props(styles.avatarContainer)}>
       <CommentsAvatar user={user} size={avatarSize} />
-    </AvatarContainer>
+    </div>
   ) : null
 
   const handleMentionButtonClicked = useCallback(
@@ -164,16 +131,30 @@ export function CommentInputInner(props: CommentInputInnerProps) {
     <Flex alignItems="flex-start" gap={2}>
       {avatar}
 
-      <RootCard
+      <Card
         id="comment-input-root"
-        data-expand-on-focus={expandOnFocus && !canSubmit ? 'true' : 'false'}
+        data-expand-on-focus={collapsible ? 'true' : 'false'}
         data-focused={focused ? 'true' : 'false'}
         flex={1}
         sizing="border"
         tone={readOnly ? 'transparent' : 'default'}
+        xstyle={[
+          stylex.defaultMarker(),
+          styles.root,
+          focused && styles.rootFocused,
+          collapsible && styles.rootCollapsed,
+        ]}
       >
         <VStack>
-          <EditableWrap data-ui="CommentInputEditableWrap" paddingX={1} paddingY={2}>
+          <Box
+            data-ui="CommentInputEditableWrap"
+            paddingX={1}
+            paddingY={2}
+            xstyle={[
+              styles.editableWrap,
+              collapsible ? styles.editableWrapExpanded : styles.editableWrapFixed,
+            ]}
+          >
             <Editable
               focusLock={focusLock}
               onBlur={onBlur}
@@ -183,7 +164,7 @@ export function CommentInputInner(props: CommentInputInnerProps) {
               placeholder={placeholder}
               renderBlock={renderBlock}
             />
-          </EditableWrap>
+          </Box>
 
           <Flex
             alignItems="center"
@@ -191,6 +172,7 @@ export function CommentInputInner(props: CommentInputInnerProps) {
             gap={1}
             justifyContent="flex-end"
             padding={1}
+            xstyle={collapsible && styles.actionsCollapsed}
           >
             <TooltipDelayGroupProvider>
               {!mentionOptions.disabled && (
@@ -207,7 +189,7 @@ export function CommentInputInner(props: CommentInputInnerProps) {
               )}
               {onSubmit && (
                 <>
-                  {!mentionOptions.disabled && <ButtonDivider />}
+                  {!mentionOptions.disabled && <hr {...stylex.props(styles.divider)} />}
 
                   <Button
                     aria-label={t('compose.send-comment-aria-label')}
@@ -224,7 +206,7 @@ export function CommentInputInner(props: CommentInputInnerProps) {
             </TooltipDelayGroupProvider>
           </Flex>
         </VStack>
-      </RootCard>
+      </Card>
     </Flex>
   )
 }

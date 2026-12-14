@@ -1,8 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
-import {BoundaryElementProvider} from '@sanity/ui'
 import {memo, useMemo, useState, type RefAttributes} from 'react'
-import {Flex} from 'ui5'
 
+import {BoundaryElementProvider, Flex} from '../../../../kit'
 import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {type CommentsSelectedPath} from '../../context/selected-path/types'
 import {applyCommentsGroupAttr} from '../../hooks/useCommentsScroll'

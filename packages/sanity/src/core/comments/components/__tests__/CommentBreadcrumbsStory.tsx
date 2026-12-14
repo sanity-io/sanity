@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
+import {Card, Text, VStack} from '../../../../kit'
 import {CommentBreadcrumbs} from '../CommentBreadcrumbs'
 
 interface CommentBreadcrumbsStoryProps {

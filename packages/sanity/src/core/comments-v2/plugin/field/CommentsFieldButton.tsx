@@ -1,15 +1,10 @@
 import {AddCommentIcon} from '@sanity/icons/AddComment'
 import {CommentIcon} from '@sanity/icons/Comment'
 import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button as SanityUIButton,
-  useClickOutsideEvent,
-} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
+import {Button as KitButton, useClickOutsideEvent, Text, Flex, Icon} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -141,12 +136,7 @@ export function CommentsFieldButton(props: CommentsFieldButtonProps) {
     )
 
     const content = (
-      <Flex
-        className={stylex.props(styles.contentStack).className}
-        padding={2}
-        gap={4}
-        flexDirection="column"
-      >
+      <Flex padding={2} gap={4} flexDirection="column" xstyle={styles.contentStack}>
         <CommentInput
           currentUser={currentUser}
           focusLock
@@ -197,7 +187,7 @@ export function CommentsFieldButton(props: CommentsFieldButtonProps) {
 
   return (
     <Tooltip portal placement="top" content={t('field-button.content', {count})}>
-      <SanityUIButton
+      <KitButton
         aria-label={t('field-button.aria-label-open')}
         mode="bleed"
         onClick={onClick}
@@ -210,7 +200,7 @@ export function CommentsFieldButton(props: CommentsFieldButtonProps) {
             {count > 9 ? '9+' : count}
           </Text>
         </Flex>
-      </SanityUIButton>
+      </KitButton>
     </Tooltip>
   )
 }
