@@ -315,7 +315,7 @@ export function BlockObject(props: BlockObjectProps) {
   )
 
   return (
-    <div ref={setRef} contentEditable={false}>
+    <div ref={setRef} contentEditable={false} {...stylex.props(styles.outer)}>
       <style href="sanity-pte-block-object" precedence="default">
         {BLOCK_OBJECT_CSS}
       </style>

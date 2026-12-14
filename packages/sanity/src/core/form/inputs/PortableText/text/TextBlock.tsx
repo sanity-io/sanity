@@ -346,6 +346,7 @@ export function TextBlock(props: TextBlockProps) {
       data-testid="text-block"
       data-fullscreen={isFullscreen}
       ref={setRef}
+      {...stylex.props(styles.outer)}
       style={{...paddingStyle(outerPaddingProps), ...debugRender()}}
     >
       <div data-testid="text-block__wrapper" {...stylex.props(styles.wrapper)}>

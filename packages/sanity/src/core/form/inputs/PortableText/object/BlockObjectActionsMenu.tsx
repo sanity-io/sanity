@@ -18,6 +18,8 @@ import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 
 const styles = stylex.create({
   grow: {
+    minHeight: 0,
+    minWidth: 0,
     flexBasis: '0%',
     flexGrow: 1,
   },

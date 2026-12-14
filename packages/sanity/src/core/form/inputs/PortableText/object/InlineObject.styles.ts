@@ -76,6 +76,8 @@ export const styles = stylex.create({
     position: 'relative',
   },
   tooltipBox: {
+    minHeight: 0,
+    minWidth: 0,
     maxWidth: '250px',
   },
 })

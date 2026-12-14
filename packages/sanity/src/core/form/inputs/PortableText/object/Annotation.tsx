@@ -331,9 +331,7 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
       {...stylex.props(
         styles.root,
         styles[toneKey],
-        isLink && toneKey === 'primary' && styles.linkPrimary,
-        isLink && toneKey === 'caution' && styles.linkCaution,
-        isLink && toneKey === 'critical' && styles.linkCritical,
+        isLink && styles.link,
         hasWarning && styles.warning,
         hasError && styles.error,
       )}

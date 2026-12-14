@@ -26,15 +26,25 @@ export const styles = stylex.create({
     '--card-border-color': semantic['--sanity-color-ghost-critical-enabled-border'],
     '--marker-bg-color': semantic['--sanity-color-ghost-critical-hovered-bg'],
   },
+  outer: {
+    minHeight: 0,
+    minWidth: 0,
+  },
   wrapper: {
+    minHeight: 0,
+    minWidth: 0,
     position: 'relative',
   },
   innerRow: {
+    minHeight: 0,
+    minWidth: 0,
     display: 'flex',
     flexBasis: '0%',
     flexGrow: 1,
   },
   grow: {
+    minHeight: 0,
+    minWidth: 0,
     flexBasis: '0%',
     flexGrow: 1,
   },
@@ -57,6 +67,8 @@ export const styles = stylex.create({
     top: '-0.1875em',
   },
   blockActionsOuter: {
+    minHeight: 0,
+    minWidth: 0,
     lineHeight: 0,
     width: '25px',
     position: 'relative',
@@ -72,9 +84,13 @@ export const styles = stylex.create({
     top: '-7px',
   },
   tooltipBox: {
+    minHeight: 0,
+    minWidth: 0,
     maxWidth: '250px',
   },
   textFlex: {
+    minHeight: 0,
+    minWidth: 0,
     display: 'flex',
     alignItems: 'flex-start',
     position: 'relative',
@@ -100,7 +116,9 @@ export const styles = stylex.create({
     userSelect: 'none',
   },
   changeIndicatorDebug: {
-    border: '1px solid red',
+    borderColor: 'red',
+    borderStyle: 'solid',
+    borderWidth: 1,
   },
   changeIndicatorHidden: {
     display: 'none',

@@ -10,11 +10,15 @@ import {type BlockPadding, paddingStyle} from './text/spacing'
 
 const styles = stylex.create({
   row: {
+    minHeight: 0,
+    minWidth: 0,
     display: 'flex',
     marginBlock: primitives['--sanity-space-3'],
     paddingBottom: primitives['--sanity-space-1'],
   },
   grow: {
+    minHeight: 0,
+    minWidth: 0,
     flexBasis: '0%',
     flexGrow: 1,
   },

@@ -36,12 +36,18 @@ interface ToolbarProps {
 
 const styles = stylex.create({
   root: {
+    minHeight: 0,
+    minWidth: 0,
     alignItems: 'center',
     display: 'flex',
     width: '100%',
   },
   styleSelectFlex: {
-    borderRight: '1px solid var(--card-border-color)',
+    minHeight: 0,
+    minWidth: 0,
+    borderRightColor: 'var(--card-border-color)',
+    borderRightStyle: 'solid',
+    borderRightWidth: 1,
     display: 'flex',
   },
   styleSelectFlexCollapsed: {
@@ -49,23 +55,37 @@ const styles = stylex.create({
     flexGrow: 1,
   },
   styleSelectBox: {
+    minHeight: 0,
+    minWidth: 0,
     width: '8em',
   },
   actions: {
+    minHeight: 0,
+    minWidth: 0,
     display: 'flex',
     flexBasis: '0%',
     flexGrow: 1,
   },
   grow: {
+    minHeight: 0,
+    minWidth: 0,
     flexBasis: '0%',
     flexGrow: 1,
   },
   actionMenuBox: {
+    minHeight: 0,
+    minWidth: 0,
     maxWidth: 'max-content',
-    borderRight: '1px solid var(--card-border-color)',
+    borderRightColor: 'var(--card-border-color)',
+    borderRightStyle: 'solid',
+    borderRightWidth: 1,
   },
   fullscreenButtonBox: {
-    borderLeft: '1px solid var(--card-border-color)',
+    minHeight: 0,
+    minWidth: 0,
+    borderLeftColor: 'var(--card-border-color)',
+    borderLeftStyle: 'solid',
+    borderLeftWidth: 1,
   },
   padding1: {
     padding: primitives['--sanity-space-1'],

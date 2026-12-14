@@ -28,8 +28,11 @@ export const styles = stylex.create({
     lineHeight: 0,
     zIndex: 10,
   },
+  // A flex item whose overflow is `clip` still has its content as its minimum height, which would
+  // grow it past the editor instead of letting the scroller inside it scroll
   editableCard: {
     flex: 1,
+    minHeight: 0,
     overflow: 'clip',
     position: 'relative',
   },

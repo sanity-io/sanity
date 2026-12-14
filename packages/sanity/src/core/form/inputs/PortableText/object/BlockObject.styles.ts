@@ -77,18 +77,28 @@ export const styles = stylex.create({
     '::after': {mixBlendMode: 'screen'},
   },
   container: {
+    minHeight: 0,
+    minWidth: 0,
     display: 'block',
     position: 'relative',
     width: '100%',
     userSelect: 'none',
     pointerEvents: 'all',
   },
+  outer: {
+    minHeight: 0,
+    minWidth: 0,
+  },
   row: {
+    minHeight: 0,
+    minWidth: 0,
     display: 'flex',
     paddingBottom: primitives['--sanity-space-1'],
     marginBlock: primitives['--sanity-space-3'],
   },
   grow: {
+    minHeight: 0,
+    minWidth: 0,
     flexBasis: '0%',
     flexGrow: 1,
   },
@@ -103,12 +113,16 @@ export const styles = stylex.create({
     userSelect: 'none',
   },
   changeIndicatorDebug: {
-    border: '1px solid red',
+    borderColor: 'red',
+    borderStyle: 'solid',
+    borderWidth: 1,
   },
   changeIndicatorHidden: {
     display: 'none',
   },
   blockActionsOuter: {
+    minHeight: 0,
+    minWidth: 0,
     width: '25px',
     position: 'relative',
     flexShrink: 0,
@@ -116,11 +130,15 @@ export const styles = stylex.create({
     marginRight: primitives['--sanity-space-3'],
   },
   blockActionsInner: {
+    minHeight: 0,
+    minWidth: 0,
     display: 'flex',
     position: 'absolute',
     right: 0,
   },
   tooltipBox: {
+    minHeight: 0,
+    minWidth: 0,
     maxWidth: '250px',
   },
 })

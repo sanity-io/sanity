@@ -14,7 +14,9 @@ import {warnOnce} from '../warnOnce'
 
 const styles = stylex.create({
   root: {
-    border: '1px dotted var(--card-muted-fg-color)',
+    borderColor: 'var(--card-muted-fg-color)',
+    borderStyle: 'dotted',
+    borderWidth: 1,
     borderRadius: '2px',
   },
 })

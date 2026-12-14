@@ -33,11 +33,14 @@ const styles = stylex.create({
     maxHeight: '60vh',
   },
   column: {
+    minHeight: 0,
+    minWidth: 0,
     display: 'flex',
     flexDirection: 'column',
     height: '100%',
   },
   header: {
+    minWidth: 0,
     boxShadow: '0 1px 0 var(--card-border-color)',
     flexBasis: 'auto',
     flexGrow: 0,
@@ -48,17 +51,23 @@ const styles = stylex.create({
     zIndex: 10,
   },
   title: {
+    minHeight: 0,
+    minWidth: 0,
     flexBasis: '0%',
     flexGrow: 1,
     padding: primitives['--sanity-space-2'],
   },
   scroller: {
+    minHeight: 0,
+    minWidth: 0,
     flexBasis: '0%',
     flexGrow: 1,
     // Prevent overflow caused by change indicator
     overflowX: 'hidden',
   },
   content: {
+    minHeight: 0,
+    minWidth: 0,
     padding: primitives['--sanity-space-3'],
   },
 })

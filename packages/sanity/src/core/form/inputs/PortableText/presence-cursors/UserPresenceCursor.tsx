@@ -45,7 +45,9 @@ const CONTENT_TEXT_TRANSITION: Transition = {
 
 const styles = stylex.create({
   cursorLine: {
-    borderLeft: '1px solid var(--presence-cursor-bg)',
+    borderLeftColor: 'var(--presence-cursor-bg)',
+    borderLeftStyle: 'solid',
+    borderLeftWidth: 1,
     marginLeft: '-1px',
     mixBlendMode: 'unset',
     pointerEvents: 'none',
