@@ -303,6 +303,17 @@ describe('Dialog ref', () => {
   })
 })
 
+describe('Dialog stacking', () => {
+  it('gives an inline dialog the z-index of its layer, from zOffset', () => {
+    render(
+      <Dialog header="Title" id="dialog" position="absolute" zOffset={40}>
+        <p>Body text</p>
+      </Dialog>,
+    )
+    expect(screen.getByRole('dialog', {hidden: true}).style.zIndex).toBe('41')
+  })
+})
+
 describe('ToastProvider', () => {
   function PushButton(props: {id?: string; title: string}) {
     const {push} = useToast()

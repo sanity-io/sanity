@@ -18,9 +18,10 @@ import {
   useState,
 } from 'react'
 import {createPortal} from 'react-dom'
-import {KitDialogContext} from 'sanity/_singletons'
+import {KitDialogContext, KitLayerContext} from 'sanity/_singletons'
 
 import {useTranslation} from '../../core/i18n/hooks/useTranslation'
+import {useMediaIndex} from '../hooks/useMedia'
 import {
   containerWidthStyles,
   paddingStyles,
@@ -273,8 +274,14 @@ export function Dialog(props: DialogProps) {
   const [portalHost] = useState(createPortalHost)
   const position = positionProp ?? context.position ?? 'fixed'
   const zOffset = zOffsetProp ?? context.zOffset
-  const positionValue = Array.isArray(position) ? position[0] : position
+  const mediaIndex = useMediaIndex()
+  const parentLayerZIndex = use(KitLayerContext)?.zIndex ?? 0
+  const positionValue = atMedia(position, mediaIndex)
   const inline = positionValue === 'absolute'
+  // An inline dialog stacks among its parent's content, so it takes its layer's z-index, as in v4
+  const zOffsetValue = zOffset === undefined ? undefined : atMedia(zOffset, mediaIndex)
+  const inlineZIndex =
+    inline && zOffsetValue !== undefined ? parentLayerZIndex + 1 + zOffsetValue : undefined
   const hidden = dialogHidden !== undefined
 
   const target = (portal ? parentPortal.elements?.[portal] : undefined) ?? parentPortal.element
@@ -289,7 +296,13 @@ export function Dialog(props: DialogProps) {
       }}
       open
     >
-      <DialogBackdrop {...sx([styles.backdrop, inline && styles.backdropInline])} />
+      <DialogBackdrop
+        {...sx(
+          [styles.backdrop, inline && styles.backdropInline],
+          undefined,
+          inlineZIndex === undefined ? undefined : {zIndex: inlineZIndex},
+        )}
+      />
       <DialogContent
         {...rest}
         data-dialog-hidden={dialogHidden}
@@ -304,7 +317,7 @@ export function Dialog(props: DialogProps) {
             xstyle,
           ],
           className,
-          style,
+          inlineZIndex === undefined ? style : {...style, zIndex: inlineZIndex},
         )}
         id={id}
         initialFocus={__unstable_autoFocus === false ? 'none' : 'auto'}
@@ -382,4 +395,10 @@ export function DialogProvider(props: DialogProviderProps) {
 /** @beta */
 export function useDialog(): DialogContextValue {
   return use(KitDialogContext)
+}
+
+/** The entry of a responsive value for the current media breakpoint, as v4 resolved it. */
+function atMedia<T>(value: T | readonly T[], mediaIndex: number): T {
+  if (!Array.isArray(value)) return value as T
+  return value[Math.min(mediaIndex, value.length - 1)] as T
 }

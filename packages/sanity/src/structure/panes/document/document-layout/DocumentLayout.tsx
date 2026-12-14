@@ -18,7 +18,7 @@ import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldAct
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
 import {useDocumentIdStack} from '../../../../core/hooks/useDocumentIdStack'
 import {useGlobalCopyPasteElementHandler} from '../../../../core/hooks/useGlobalCopyPasteElementHandler'
-import {DialogProvider, Flex, useElementSize} from '../../../../kit'
+import {DialogProvider, type DialogProviderProps, Flex, useElementSize} from '../../../../kit'
 import {Pane} from '../../../components/pane/Pane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'
@@ -41,7 +41,14 @@ import {useDocumentPane} from '../useDocumentPane'
 import {documentLayoutStyles} from './DocumentLayout.styles'
 import {DocumentLayoutError} from './DocumentLayoutError'
 import {DocumentLayoutFooter} from './DocumentLayoutFooter'
-import {useDialogPosition} from './useDialogPosition'
+
+const DIALOG_PROVIDER_POSITION: DialogProviderProps['position'] = [
+  // We use the `position: fixed` for dialogs on narrower screens (first two media breakpoints).
+  'fixed',
+  'fixed',
+  // And we use the `position: absolute` strategy (within panes) on wide screens.
+  'absolute',
+]
 
 const EMPTY_ARRAY: [] = []
 
@@ -86,7 +93,6 @@ export function DocumentLayout() {
   const {collapsed: layoutCollapsed} = usePaneLayout()
 
   const zOffsets = useZIndex()
-  const dialogPosition = useDialogPosition()
 
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const [footerElement, setFooterElement] = useState<HTMLDivElement | null>(null)
@@ -235,7 +241,7 @@ export function DocumentLayout() {
             rootRef={setRootElement}
           >
             <DocumentPanelHeader ref={setHeaderElement} menuItems={menuItems} />
-            <DialogProvider position={dialogPosition} zOffset={zOffsets.paneDialog}>
+            <DialogProvider position={DIALOG_PROVIDER_POSITION} zOffset={zOffsets.paneDialog}>
               <Flex
                 flexDirection="column"
                 flexBasis="0%"
