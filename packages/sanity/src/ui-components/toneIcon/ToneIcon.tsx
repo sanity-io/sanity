@@ -1,7 +1,8 @@
-import {type ThemeColorStateToneKey} from '@sanity/ui/theme'
 import {type CSSProperties} from 'react'
 
-type Tone = ThemeColorStateToneKey
+import {type BadgeTone} from '../tones/tones'
+
+type Tone = BadgeTone
 
 export const ToneIcon = ({
   tone,
