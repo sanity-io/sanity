@@ -497,13 +497,11 @@ export function PaneItemVersionsFlyout(props: {
           // take a top or bottom one if it were listed. With only sides to pick from it keeps
           // one, and `shift` slides the flyout up to stay on screen.
           fallbackPlacements={['right-end', 'left-start', 'left-end']}
-          floatingBoundary={document.body}
           open
           padding={0}
           placement="right-start"
           portal
           radius={3}
-          referenceBoundary={document.body}
           referenceElement={row}
           shadow={0}
         />

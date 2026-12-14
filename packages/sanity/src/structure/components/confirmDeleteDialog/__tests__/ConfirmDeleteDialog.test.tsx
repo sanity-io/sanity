@@ -142,7 +142,7 @@ describe('ConfirmDeleteDialog', () => {
     expect(mockUseReferringDocuments).toHaveBeenCalledWith('doc1', {enabled: false})
     expect(await screen.findByText('Unpublish now')).toBeInTheDocument()
     expect(screen.queryByText('Unpublish anyway')).not.toBeInTheDocument()
-    expect(screen.getByRole('dialog')).toHaveTextContent(
+    expect(screen.getByRole('dialog', {hidden: true})).toHaveTextContent(
       'Are you sure you want to unpublish “Doc title”?',
     )
   })

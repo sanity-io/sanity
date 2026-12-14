@@ -22,7 +22,7 @@ import {AddIncomingReference} from './AddIncomingReference'
 import {CreateNewIncomingReference} from './CreateNewIncomingReference'
 import {getIncomingReferences} from './getIncomingReferences'
 import {IncomingReferenceDocument} from './IncomingReferenceDocument'
-import {INCOMING_REFERENCES_ITEM_HEIGHT, incomingReferencesListContainerStyle} from './shared'
+import {INCOMING_REFERENCES_ITEM_HEIGHT, IncomingReferencesListContainer} from './shared'
 import {type IncomingReferencesOptions, type IncomingReferenceType} from './types'
 
 export function IncomingReferencesType({
@@ -222,7 +222,7 @@ function IncomingReferencesTypeList({
       )}
       <Card radius={2} padding={1} border tone="default">
         {documents.length > 0 ? (
-          <Box xstyle={incomingReferencesListContainerStyle(documents.length)}>
+          <IncomingReferencesListContainer $itemCount={documents.length}>
             <CommandList
               activeItemDataAttr="data-hovered"
               ariaLabel={t('incoming-references-input.list-label', {
@@ -238,7 +238,7 @@ function IncomingReferencesTypeList({
               renderItem={renderItem}
               wrapAround={false}
             />
-          </Box>
+          </IncomingReferencesListContainer>
         ) : (
           <>
             <Flex

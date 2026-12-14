@@ -102,18 +102,24 @@ export interface PopoverProps extends Omit<
  */
 export function Popover(props: PopoverProps) {
   const {
+    // Accepted for call sites written against v4, and ignored: the UI SDK positions the popup
+    __unstable_margins: _margins,
     animate,
     arrow,
     children,
     className,
+    constrainSize: _constrainSize,
     content,
     disabled,
+    fallbackPlacements: _fallbackPlacements,
     matchReferenceWidth,
     modal = false,
     onActivate,
     open = false,
     padding = 0,
     placement = 'bottom',
+    portal: _portal,
+    preventOverflow: _preventOverflow,
     radius = 3,
     referenceElement,
     ref,

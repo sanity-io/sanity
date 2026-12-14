@@ -1,10 +1,9 @@
 import {type ReactNode, useId} from 'react'
 
 import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
-import {MenuDivider} from '../../../kit'
+import {MenuDivider, type MenuButtonProps} from '../../../kit'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
-import {type PopoverProps} from '../../../ui-components/popover/Popover'
 import {PaneMenuButtonItem} from './PaneMenuButtonItem'
 import {type _PaneMenuItem, type _PaneMenuNode} from './types'
 
@@ -13,7 +12,7 @@ interface PaneContextMenuButtonProps {
   actionsNodes?: ReactNode
 }
 
-const CONTEXT_MENU_POPOVER_PROPS: PopoverProps = {
+const CONTEXT_MENU_POPOVER_PROPS: NonNullable<MenuButtonProps['popover']> = {
   constrainSize: true,
   placement: 'bottom',
   portal: true,

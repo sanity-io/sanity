@@ -12,7 +12,7 @@ import {useDocumentPreviewStore} from '../../../../core/store/datastores'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../core/studioClient'
 import {Card, Text, Flex, Box} from '../../../../kit'
 import {structureLocaleNamespace} from '../../../i18n'
-import {INCOMING_REFERENCES_ITEM_HEIGHT, incomingReferencesListContainerStyle} from '../shared'
+import {INCOMING_REFERENCES_ITEM_HEIGHT, IncomingReferencesListContainer} from '../shared'
 import {type CrossDatasetIncomingReference} from '../types'
 import {CrossDatasetIncomingReferenceDocumentPreview} from './CrossDatasetIncomingReferenceDocumentPreview'
 import {
@@ -99,7 +99,7 @@ function CrossDatasetIncomingReferenceTypeList({
       )}
       <Card radius={2} padding={1} border tone="default">
         {documents && documents.length > 0 ? (
-          <Box xstyle={incomingReferencesListContainerStyle(documents.length)}>
+          <IncomingReferencesListContainer $itemCount={documents.length}>
             <CommandList
               activeItemDataAttr="data-hovered"
               ariaLabel={t('incoming-references-input.list-label', {
@@ -115,7 +115,7 @@ function CrossDatasetIncomingReferenceTypeList({
               renderItem={renderItem}
               wrapAround={false}
             />
-          </Box>
+          </IncomingReferencesListContainer>
         ) : (
           <>
             <Flex alignItems="center" justifyContent="center" padding={2}>
