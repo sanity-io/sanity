@@ -124,33 +124,19 @@ export function StudioAvatar(props: StudioAvatarProps) {
         </svg>
       </div>
       {showImage ? (
-        <>
-          <Avatar
-            aria-hidden="true"
-            className={image}
-            color={color === 'blue' ? undefined : color}
-            data-ui="Avatar.Image"
-            name={initials || title || ''}
-            onErrorCapture={() => {
-              setImageFailed(true)
-              onImageLoadError?.(new Error('Avatar: the image failed to load'))
-            }}
-            size={SIZE_TO_UI5[size]}
-            src={src}
-          />
-          <svg
-            className={ring}
-            data-status={status}
-            viewBox="0 0 2 2"
-            fill="none"
-            aria-hidden="true"
-          >
-            {!__unstable_hideInnerStroke && (
-              <circle data-inner="" cx="1" cy="1" r="1" vectorEffect="non-scaling-stroke" />
-            )}
-            <circle data-ring="" cx="1" cy="1" r="1" vectorEffect="non-scaling-stroke" />
-          </svg>
-        </>
+        <Avatar
+          aria-hidden="true"
+          className={image}
+          color={color === 'blue' ? undefined : color}
+          data-ui="Avatar.Image"
+          name={initials || title || ''}
+          onErrorCapture={() => {
+            setImageFailed(true)
+            onImageLoadError?.(new Error('Avatar: the image failed to load'))
+          }}
+          size={SIZE_TO_UI5[size]}
+          src={src}
+        />
       ) : (
         initials && (
           <figure className={initialsClass}>
@@ -159,6 +145,14 @@ export function StudioAvatar(props: StudioAvatarProps) {
             </Text>
           </figure>
         )
+      )}
+      {(showImage || initials) && (
+        <svg className={ring} data-status={status} viewBox="0 0 2 2" fill="none" aria-hidden="true">
+          {!__unstable_hideInnerStroke && (
+            <circle data-inner="" cx="1" cy="1" r="1" vectorEffect="non-scaling-stroke" />
+          )}
+          <circle data-ring="" cx="1" cy="1" r="1" vectorEffect="non-scaling-stroke" />
+        </svg>
       )}
     </Component>
   )

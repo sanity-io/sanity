@@ -32,6 +32,9 @@ export default defineConfig({
   globalCss: {
     // The v4 `--card-*` variables and the `primary`/`transparent` tones, on the shared Sanity theme
     ...cardVarsGlobalCss,
+    // ui5's Toaster sits in the top layer, so it needs no z-index; this keeps v4's vertical inset
+    // (`paddingY={7}`), which holds toasts clear of the document footer. Doubled to beat `.sui-p4`.
+    '[data-ui="Toaster"][data-ui="Toaster"]': {paddingBlock: 'var(--sui-space-7)'},
     '#sanity': {'--static-css-file-loaded-studio': 'true'},
     // A color scheme change (`startColorSchemeTransition`) crossfades the whole page, with clicks
     // going through to the page underneath rather than the transition's overlay

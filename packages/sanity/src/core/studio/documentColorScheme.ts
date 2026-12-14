@@ -18,6 +18,8 @@ export const LIGHTNINGCSS_DARK_VARIABLE = '--lightningcss-dark'
 export function setDocumentColorScheme(scheme: 'light' | 'dark'): () => void {
   const rootStyle = document.documentElement.style
   const previousColorScheme = rootStyle.getPropertyValue('color-scheme')
+  const previousLight = rootStyle.getPropertyValue(LIGHTNINGCSS_LIGHT_VARIABLE)
+  const previousDark = rootStyle.getPropertyValue(LIGHTNINGCSS_DARK_VARIABLE)
   rootStyle.colorScheme = scheme
 
   const overridesToggles = !window.matchMedia(`(prefers-color-scheme: ${scheme})`).matches
@@ -36,8 +38,15 @@ export function setDocumentColorScheme(scheme: 'light' | 'dark'): () => void {
       rootStyle.setProperty('color-scheme', previousColorScheme)
     }
     if (overridesToggles) {
-      rootStyle.removeProperty(LIGHTNINGCSS_LIGHT_VARIABLE)
-      rootStyle.removeProperty(LIGHTNINGCSS_DARK_VARIABLE)
+      // A nested pin (a legacy workspace theme inside the scheme provider) hands back the
+      // outer pin's toggles rather than the media query
+      restoreProperty(LIGHTNINGCSS_LIGHT_VARIABLE, previousLight)
+      restoreProperty(LIGHTNINGCSS_DARK_VARIABLE, previousDark)
     }
+  }
+
+  function restoreProperty(name: string, value: string) {
+    if (value === '') rootStyle.removeProperty(name)
+    else rootStyle.setProperty(name, value)
   }
 }

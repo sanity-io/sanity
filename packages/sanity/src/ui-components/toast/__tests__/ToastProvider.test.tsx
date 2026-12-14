@@ -56,18 +56,21 @@ describe('ToastProvider', () => {
     expect(getToast(`A ${status} toast`)).toHaveClass(`sui-tone-${tone}`)
   })
 
-  it('renders nodes as the title and the description', async () => {
+  it('renders a node description and names the toast with the text of a node title', async () => {
     const {pushes} = renderToasts()
 
     await act(async () => {
       pushes[0].push({
-        title: <em data-testid="rich-title">Rich title</em>,
+        title: <em>Rich title</em>,
         description: <strong data-testid="rich-description">Rich description</strong>,
+        duration: Infinity,
       })
     })
 
-    expect(screen.getByTestId('rich-title')).toBeInTheDocument()
     expect(screen.getByTestId('rich-description')).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', {name: 'Dismiss: Rich title', hidden: true}),
+    ).toBeInTheDocument()
   })
 
   it('updates the toast that has the same id', async () => {
