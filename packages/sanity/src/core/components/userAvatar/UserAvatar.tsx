@@ -12,7 +12,7 @@ import {
   type AvatarSize,
   type AvatarStatus,
 } from '../../../kit/primitives/Avatar'
-import {Skeleton} from '../../../kit/primitives/Skeleton'
+import {Skeleton, type SkeletonProps} from '../../../kit/primitives/Skeleton'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useUserStore} from '../../store/datastores'
 import {useCurrentUser} from '../../store/user/hooks'
@@ -36,10 +36,8 @@ const SKELETON_SIZES = [
   skeletonStyles.s3,
 ] as const
 
-interface AvatarSkeletonProps {
+type AvatarSkeletonProps = SkeletonProps & {
   $size?: AvatarSize
-  animated?: boolean
-  delay?: number
 }
 
 /**
@@ -47,14 +45,8 @@ interface AvatarSkeletonProps {
  * @beta
  */
 export function AvatarSkeleton(props: AvatarSkeletonProps) {
-  const {$size = 1, animated, delay} = props
-  return (
-    <Skeleton
-      animated={animated}
-      delay={delay}
-      xstyle={[skeletonStyles.round, SKELETON_SIZES[$size]]}
-    />
-  )
+  const {$size = 1, xstyle, ...rest} = props
+  return <Skeleton {...rest} xstyle={[skeletonStyles.round, SKELETON_SIZES[$size], xstyle]} />
 }
 
 /**

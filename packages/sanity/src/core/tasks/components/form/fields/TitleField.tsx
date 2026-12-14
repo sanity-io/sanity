@@ -39,7 +39,7 @@ const styles = stylex.create({
     // Disables Chrome's autofill styles
     WebkitTextFillColor: {
       'default': null,
-      ':-webkit-autofill': semantic['--sanity-color-input-default-enabled-fg'],
+      ':-webkit-autofill': `${semantic['--sanity-color-input-default-enabled-fg']} !important`,
     },
     color: {
       'default': semantic['--sanity-color-input-default-enabled-fg'],

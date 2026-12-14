@@ -84,12 +84,15 @@ export function VirtualList<Item>(props: VirtualListProps<Item>) {
 
   useImperativeHandle(forwardedRef, () => ref.current as HTMLDivElement)
 
-  // The rows change height only when the renderer does, so that is when the first row is measured
+  const hasItems = items.length > 0
+
+  // The rows change height only when the renderer does, so the first row is measured then, and when
+  // the first row appears in a list that mounted empty
   useEffect(() => {
     const first = wrapperRef.current?.firstChild
     if (first instanceof HTMLElement) setItemHeight(first.offsetHeight)
-    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- measures again when the row renderer changes
-  }, [renderItem])
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- measures again when the row renderer changes or the first row appears
+  }, [renderItem, hasItems])
 
   useEffect(() => {
     if (!ref.current) return undefined

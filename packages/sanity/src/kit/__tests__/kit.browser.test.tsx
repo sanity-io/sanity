@@ -198,6 +198,25 @@ describe('Avatar', () => {
 })
 
 describe('VirtualList', () => {
+  test('measures the rows of a list that mounted empty once its rows arrive', async () => {
+    const renderRow = (item: string) => <div style={{height: 20}}>{item}</div>
+    function LateRows() {
+      const [rows, setRows] = useState<string[]>([])
+      return (
+        <div style={{height: 200, overflowY: 'scroll'}}>
+          <button type="button" onClick={() => setRows(['Late 0', 'Late 1', 'Late 2'])}>
+            Load
+          </button>
+          <VirtualList items={rows} renderItem={renderRow} />
+        </div>
+      )
+    }
+
+    void render(<LateRows />)
+    await userEvent.click(page.getByRole('button', {name: 'Load'}))
+    await expect.element(page.getByText('Late 2', {exact: true})).toBeVisible()
+  })
+
   const items = Array.from({length: 200}, (_, index) => `Row ${index}`)
 
   function Scroller() {

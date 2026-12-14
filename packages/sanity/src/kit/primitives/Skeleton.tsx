@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex'
 import {type StyleXStyles} from '@stylexjs/stylex'
-import {type HTMLProps} from 'react'
+import {type HTMLProps, type Ref} from 'react'
 
 import {sx} from '../sx'
 import {layoutStyles, splitLayoutProps, type LayoutProps} from './layout'
@@ -55,7 +55,7 @@ export interface SkeletonOwnProps extends KitOwnProps, Omit<LayoutProps, 'height
 }
 
 export type SkeletonProps = SkeletonOwnProps &
-  Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'>
+  Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'> & {ref?: Ref<HTMLDivElement>}
 
 /** A grey placeholder for something that is loading, which shimmers when `animated`. */
 export function Skeleton(props: SkeletonProps) {
