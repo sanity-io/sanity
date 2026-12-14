@@ -27,7 +27,9 @@ const styles = stylex.create({
   // The header is sticky so that it is always visible when scrolling
   header: {
     backgroundColor: 'var(--card-bg-color)',
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
     borderTopLeftRadius: primitives['--sanity-radius-3'],
     borderTopRightRadius: primitives['--sanity-radius-3'],
     position: 'sticky',

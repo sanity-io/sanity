@@ -21,7 +21,7 @@ const styles = stylex.create({
     textDecoration: 'line-through',
   },
   code: {
-    background: semantic['--sanity-color-surface-default-muted-bg'],
+    backgroundColor: semantic['--sanity-color-surface-default-muted-bg'],
     fontFamily: primitives['--sanity-font-family-mono'],
   },
 })

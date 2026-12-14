@@ -44,7 +44,8 @@ const styles = stylex.create({
   input: {
     alignItems: 'center',
     appearance: 'none',
-    background: 'none',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
     borderRadius: 0,
     borderWidth: 0,
     boxSizing: 'border-box',

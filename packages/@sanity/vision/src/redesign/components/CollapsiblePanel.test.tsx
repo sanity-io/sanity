@@ -72,7 +72,7 @@ describe('CollapsiblePanel', () => {
 
     fireEvent.click(toggle)
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
-    expect(toggle.hasAttribute('aria-controls')).toBe(false)
+    expect(toggle.getAttribute('aria-controls')).toBe('vision-response-response-panel')
     expect(toggle.getAttribute('aria-label')).toBe('vision.panel.expand')
     expect(screen.queryByTestId('response-content')).toBeNull()
   })
@@ -97,11 +97,31 @@ describe('CollapsiblePanel', () => {
     for (const name of ['Response', 'History']) {
       expect(tab(name).getAttribute('aria-selected')).toBe('false')
       expect(tab(name).hasAttribute('data-selected')).toBe(false)
-      // No panel to point at
-      expect(tab(name).hasAttribute('aria-controls')).toBe(false)
+      // The panel it controls is collapsed away, but still there
+      const panelId = tab(name).getAttribute('aria-controls')
+      expect(panelId).toBe(`vision-response-${name.toLowerCase()}-panel`)
+      expect(document.getElementById(panelId!)?.hasAttribute('hidden')).toBe(true)
     }
     expect(tab('Response').tabIndex).toBe(0)
     expect(tab('History').tabIndex).toBe(-1)
+  })
+
+  it('gives every tab a panel it names, and renders the content of the open tab only', () => {
+    render(<Harness />)
+    for (const name of ['Response', 'History']) {
+      const tab = screen.getByRole('tab', {name})
+      const panel = document.getElementById(tab.getAttribute('aria-controls')!)
+      expect(panel?.getAttribute('role')).toBe('tabpanel')
+      expect(panel?.getAttribute('aria-labelledby')).toBe(tab.id)
+    }
+    expect(screen.getByTestId('response-content')).toBeTruthy()
+    expect(screen.queryByTestId('history-content')).toBeNull()
+
+    fireEvent.click(screen.getByRole('tab', {name: 'History'}))
+    expect(screen.getByTestId('history-content')).toBeTruthy()
+    expect(screen.queryByTestId('response-content')).toBeNull()
+    const response = screen.getByRole('tab', {name: 'Response'})
+    expect(document.getElementById(response.getAttribute('aria-controls')!)?.hidden).toBe(true)
   })
 
   it('expands again on the picked tab when a tab is picked while collapsed', () => {

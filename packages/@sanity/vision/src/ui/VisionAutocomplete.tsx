@@ -26,8 +26,9 @@ const styles = stylex.create({
   openButton: {
     alignItems: 'center',
     appearance: 'none',
-    background: 'none',
-    border: 0,
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    borderWidth: 0,
     bottom: 0,
     color: 'var(--card-icon-color)',
     cursor: 'default',

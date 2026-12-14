@@ -20,7 +20,8 @@ const styles = stylex.create({
   },
   toggleButton: {
     'appearance': 'none',
-    'background': 'none',
+    'backgroundColor': 'transparent',
+    'backgroundImage': 'none',
     'borderRadius': primitives['--sanity-radius-2'],
     'borderWidth': 0,
     'boxShadow': {

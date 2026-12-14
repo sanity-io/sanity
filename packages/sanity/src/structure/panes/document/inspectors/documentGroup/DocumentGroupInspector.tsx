@@ -48,7 +48,9 @@ import {isAddToReleaseShown} from './isAddToReleaseShown'
 
 const layoutStyles = stylex.create({
   inventoryContainer: {
-    borderBlockStart: '1px solid var(--card-border-color)',
+    borderBlockStartWidth: 1,
+    borderBlockStartStyle: 'solid',
+    borderBlockStartColor: 'var(--card-border-color)',
     display: 'flex',
     flexDirection: 'column',
     flexGrow: 1,

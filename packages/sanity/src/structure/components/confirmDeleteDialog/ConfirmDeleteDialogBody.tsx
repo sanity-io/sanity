@@ -56,7 +56,9 @@ const styles = stylex.create({
     flex: 'none',
   },
   detailsBordered: {
-    borderTop: '1px solid var(--card-shadow-outline-color)',
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-shadow-outline-color)',
   },
   summary: {
     'listStyle': 'none',

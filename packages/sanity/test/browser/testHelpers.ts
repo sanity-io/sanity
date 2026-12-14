@@ -65,6 +65,18 @@ export function expectTextShown(text: string): Promise<void> {
 export const visibleTooltips = (): HTMLElement[] =>
   Array.from(window.document.querySelectorAll(TOOLTIP_SELECTOR)).filter(isShown)
 
+/**
+ * An Astryx tooltip opens when its trigger takes keyboard focus and stays open while the trigger
+ * keeps it, so focus returned to a trigger after Escape, or placed on one by a focus lock, shows
+ * its tooltip with no pointer anywhere near it. Parking the pointer cannot close that, only moving
+ * the focus away can. Called once the pointer is parked, when a tooltip that is still open can only
+ * be held by focus.
+ */
+function releaseFocusHeldTooltips(): void {
+  const active = window.document.activeElement
+  if (active instanceof HTMLElement && active !== window.document.body) active.blur()
+}
+
 /** React hover state of field headers: `data-actions-visible` flips after the pointer leaves. */
 const fieldActionsSig = (): string =>
   Array.from(window.document.querySelectorAll('[data-actions-visible]'))
@@ -1065,6 +1077,7 @@ export function testHelpers() {
       await expect
         .poll(() => {
           if (visibleTooltips().length > 0) {
+            releaseFocusHeldTooltips()
             tooltipFreeSince = performance.now()
             return false
           }

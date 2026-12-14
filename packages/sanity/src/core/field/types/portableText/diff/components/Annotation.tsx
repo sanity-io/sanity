@@ -43,8 +43,10 @@ interface AnnotationProps {
 const styles = stylex.create({
   wrapper: {
     alignItems: 'center',
-    border: 0,
-    borderBottom: '2px dotted currentColor',
+    borderWidth: 0,
+    borderBottomWidth: 2,
+    borderBottomStyle: 'dotted',
+    borderBottomColor: 'currentColor',
     boxShadow: 'inset 0 0 0 1px var(--card-border-color)',
     display: 'inline',
     padding: 0,

@@ -5,7 +5,9 @@ import {type HTMLProps, type RefAttributes} from 'react'
 const styles = stylex.create({
   divider: {
     borderWidth: 0,
-    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: semantic['--sanity-color-surface-default-border'],
     flexShrink: 0,
     height: 0,
     margin: 0,

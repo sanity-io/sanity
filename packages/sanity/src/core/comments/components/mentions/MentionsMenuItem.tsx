@@ -2,7 +2,7 @@ import {Badge} from '@astryxdesign/core/Badge'
 import {HStack} from '@astryxdesign/core/HStack'
 import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {Text} from '@astryxdesign/core/Text'
-import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 
@@ -15,6 +15,12 @@ import {CommentsAvatar} from '../avatars/CommentsAvatar'
 
 const styles = stylex.create({
   card: {
+    // The row the command list has made its active one looks as if the pointer were over it, for
+    // the keyboard user whose pointer is elsewhere
+    backgroundColor: {
+      'default': null,
+      ':is([data-hovered])': semantic['--sanity-color-selectable-default-hovered-bg'],
+    },
     display: 'block',
     width: '100%',
   },

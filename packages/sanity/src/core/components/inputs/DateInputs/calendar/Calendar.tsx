@@ -82,7 +82,9 @@ const PRESERVE_FOCUS_ELEMENT = (
 
 const styles = stylex.create({
   carouselHeader: {
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
     minHeight: 55,
     position: 'sticky',
     top: 0,
@@ -104,7 +106,9 @@ const styles = stylex.create({
     marginLeft: primitives['--sanity-space-2'],
   },
   timeSection: {
-    borderTop: '1px solid var(--card-border-color)',
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
     padding: primitives['--sanity-space-2'],
   },
   timePresets: {

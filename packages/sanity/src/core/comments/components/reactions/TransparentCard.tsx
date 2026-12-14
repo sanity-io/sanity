@@ -5,7 +5,8 @@ import {StudioCard, type StudioCardTone} from '../../../astryx'
 
 const styles = stylex.create({
   root: {
-    background: 'none',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
   },
 })
 

@@ -22,7 +22,8 @@ const styles = stylex.create({
     margin: 0,
     padding: 0,
     borderWidth: 0,
-    background: 'none',
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
     color: 'var(--card-muted-fg-color)',
     cursor: 'pointer',
   },
@@ -146,7 +147,9 @@ export function ConditionAutocompleteInput(
       event.preventDefault()
       select(activeOption)
     } else if (event.key === 'Escape' && expanded) {
-      // The dialog closes on Escape too, so the first one only closes the list
+      // The dialog closes on Escape too, so the first one only closes the list. A native dialog
+      // cancels on the default action of the key, which stopping propagation does not prevent
+      event.preventDefault()
       event.stopPropagation()
       close()
     }

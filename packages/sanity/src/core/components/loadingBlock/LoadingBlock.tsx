@@ -47,8 +47,10 @@ const styles = stylex.create({
     },
   },
   debug: {
-    background: 'linear-gradient(#5555ca, #daf9f9)',
-    border: '2px solid black',
+    backgroundImage: 'linear-gradient(#5555ca, #daf9f9)',
+    borderWidth: 2,
+    borderStyle: 'solid',
+    borderColor: 'black',
   },
   // The fade runs on a wrapper, so it does not replace the spinner's own rotation
   spinner: {

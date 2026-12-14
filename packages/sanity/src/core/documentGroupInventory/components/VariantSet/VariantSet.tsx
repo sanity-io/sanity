@@ -47,9 +47,11 @@ const styles = stylex.create({
     '--inventory-presence-width': `${PRESENCE_COLUMN_WIDTH}px`,
     'display': 'grid',
     'gridTemplateColumns': `[row-start] var(--inventory-row-padding) [check-start] ${CHECKBOX_COLUMN_WIDTH}px [check-end] var(--inventory-column-gap) [text-start] minmax(0, 1fr) [text-end] var(--inventory-column-gap) [presence-start] var(--inventory-presence-width) [presence-end mark-start] var(--inventory-mark-width) [mark-end] var(--inventory-row-padding) [row-end]`,
-    'borderBlockStart': {
+    'borderBlockStartWidth': {'default': null, ':not(:first-child)': 1},
+    'borderBlockStartStyle': {'default': null, ':not(:first-child)': 'solid'},
+    'borderBlockStartColor': {
       'default': null,
-      ':not(:first-child)': `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+      ':not(:first-child)': semantic['--sanity-color-surface-default-border'],
     },
   },
   unselectable: {

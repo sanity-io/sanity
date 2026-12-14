@@ -37,14 +37,18 @@ const styles = stylex.create({
   },
   search: {
     padding: primitives['--sanity-space-2'],
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
   },
   panes: {
     display: 'flex',
   },
   dimensions: {
     width: 240,
-    borderRight: '1px solid var(--card-border-color)',
+    borderRightWidth: 1,
+    borderRightStyle: 'solid',
+    borderRightColor: 'var(--card-border-color)',
   },
   list: {
     display: 'flex',
@@ -113,7 +117,7 @@ const styles = stylex.create({
     flex: 'none',
     width: 1,
     height: 20,
-    background: 'var(--card-border-color)',
+    backgroundColor: 'var(--card-border-color)',
   },
   filterIcon: {
     width: primitives['--sanity-font-text-1-icon-size'],

@@ -277,8 +277,10 @@ function ApiVersionOptionItem({
 
 const styles2 = stylex.create({
   divider: {
-    border: 0,
-    borderTop: '1px solid var(--card-border-color)',
+    borderWidth: 0,
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
     margin: 0,
   },
 })

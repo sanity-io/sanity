@@ -32,10 +32,14 @@ const styles = stylex.create({
     wordBreak: 'break-word',
   },
   referenced: {
-    borderLeft: '2px solid light-dark(#f7d455, #653a0b)',
+    borderLeftWidth: 2,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'light-dark(#f7d455, #653a0b)',
   },
   missing: {
-    borderLeft: '2px solid light-dark(#bbbdc9, #383d51)',
+    borderLeftWidth: 2,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'light-dark(#bbbdc9, #383d51)',
   },
   iconBox: {
     display: 'inline',

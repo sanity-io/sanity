@@ -22,8 +22,9 @@ const styles = stylex.create({
   },
   pressArea: {
     appearance: 'none',
-    background: 'none',
-    border: 0,
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    borderWidth: 0,
     borderRadius: primitives['--sanity-radius-2'],
     color: 'inherit',
     cursor: 'pointer',

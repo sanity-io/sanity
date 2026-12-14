@@ -141,7 +141,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
           >
             {tabs.map((tab) => (
               <Tab
-                aria-controls={collapsed ? undefined : elementId(`${tab.id}-panel`)}
+                aria-controls={elementId(`${tab.id}-panel`)}
                 className={styles.panelTab}
                 data-muted={tab.muted ? '' : undefined}
                 data-tone={tab.tone}
@@ -173,6 +173,7 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
       </HStack>
       {!collapsed && (
         <div
+          key="body"
           aria-labelledby={elementId(`${activeTab.id}-tab`)}
           className={cx(stylex.props(bodyStyles.root).className, motion.body, styles.panelBody)}
           id={elementId(`${activeTab.id}-panel`)}
@@ -207,6 +208,22 @@ export function CollapsiblePanel(props: CollapsiblePanelProps) {
           </div>
         </div>
       )}
+      {/*
+        Every tab points at a panel that exists. The open tab's is the body above; the others, and all of
+        them while the panel is collapsed, are empty shells, so a tab never names an id that is
+        not in the document and the content of a tab that is not shown is not rendered.
+      */}
+      {tabs
+        .filter((tab) => collapsed || tab.id !== activeTab.id)
+        .map((tab) => (
+          <div
+            aria-labelledby={elementId(`${tab.id}-tab`)}
+            hidden
+            id={elementId(`${tab.id}-panel`)}
+            key={tab.id}
+            role="tabpanel"
+          />
+        ))}
     </VStack>
   )
 }
@@ -234,7 +251,7 @@ function PanelToggle(props: PanelToggleProps) {
       variant="ghost"
       icon={<Icon icon={ToggleChevron} />}
       size="sm"
-      aria-controls={collapsed ? undefined : controls}
+      aria-controls={controls}
       aria-expanded={!collapsed}
       className={motion.toggle}
       data-testid={testId}

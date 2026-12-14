@@ -20,7 +20,7 @@ const styles = stylex.create({
     display: 'none',
   },
   iframe: {
-    border: 'none',
+    borderStyle: 'none',
     flexGrow: 1,
     height: '100%',
     margin: 0,

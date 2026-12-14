@@ -5,7 +5,7 @@ import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {FormFieldSetLegend} from '../FormFieldSetLegend'
 
 const styles = stylex.create({
-  fieldset: {border: 0, margin: 0, padding: 0, position: 'relative'},
+  fieldset: {borderWidth: 0, margin: 0, padding: 0, position: 'relative'},
 })
 
 /** Shows collapsed and expanded disclosure triangles at their intended size. */

@@ -114,8 +114,13 @@ export function Tooltip(
   const portal = usePortal()
   const anchorRef = useRef<HTMLElement | null>(null)
   const setWrapper = useCallback((wrapper: HTMLElement | null) => {
+    // An SVG icon is a trigger too: it is an `Element` with a `style`, but not an `HTMLElement`,
+    // which is all Astryx reads of its anchor
+    const trigger = wrapper?.firstElementChild
     anchorRef.current =
-      wrapper?.firstElementChild instanceof HTMLElement ? wrapper.firstElementChild : null
+      trigger instanceof HTMLElement || trigger instanceof SVGElement
+        ? (trigger as HTMLElement)
+        : null
   }, [])
   const [tooltipHost, setTooltipHost] = useState<HTMLDivElement | null>(null)
   useMeasuredTooltipPosition(tooltipHost, anchorRef, placementProp)

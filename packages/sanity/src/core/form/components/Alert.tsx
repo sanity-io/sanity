@@ -36,7 +36,9 @@ const styles = stylex.create({
     minWidth: 0,
   },
   suffixBox: {
-    borderTop: '1px solid var(--card-border-color)',
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
   },
 })
 

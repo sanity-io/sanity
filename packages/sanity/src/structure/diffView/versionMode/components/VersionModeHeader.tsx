@@ -48,7 +48,9 @@ const styles = stylex.create({
     display: 'grid',
     gridArea: 'header',
     gridTemplateColumns: '1fr min-content 1fr',
-    borderBlockEnd: '1px solid var(--card-border-color)',
+    borderBlockEndWidth: 1,
+    borderBlockEndStyle: 'solid',
+    borderBlockEndColor: 'var(--card-border-color)',
   },
   layoutSection: {
     display: 'flex',

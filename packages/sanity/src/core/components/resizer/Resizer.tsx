@@ -25,7 +25,9 @@ const styles = stylex.create({
     left: -4,
   },
   border: {
-    borderLeft: '1px solid var(--card-border-color)',
+    borderLeftWidth: 1,
+    borderLeftStyle: 'solid',
+    borderLeftColor: 'var(--card-border-color)',
     bottom: 0,
     display: 'block',
     position: 'absolute',

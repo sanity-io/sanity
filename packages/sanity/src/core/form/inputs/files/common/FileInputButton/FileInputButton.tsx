@@ -7,7 +7,7 @@ import {Button, type ButtonProps} from '../../../../../../ui-components/button/B
 // A `fieldset` is the one element a disabled state reaches the file input and its test id through
 const styles = stylex.create({
   root: {
-    border: 0,
+    borderWidth: 0,
     margin: 0,
     minWidth: 0,
     padding: 0,
@@ -22,7 +22,7 @@ const styles = stylex.create({
   // The input stays in the document and the focus order, and the label of the button opens it
   input: {
     appearance: 'none',
-    border: 0,
+    borderWidth: 0,
     height: 1,
     margin: 0,
     opacity: 0,

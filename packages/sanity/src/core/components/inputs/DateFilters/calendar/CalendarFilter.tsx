@@ -49,7 +49,9 @@ export type CalendarProps = Omit<ComponentProps<'div'>, 'onSelect'> & {
 // the calendar grid between re-renders
 const styles = stylex.create({
   header: {
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
     minHeight: 55,
     position: 'sticky',
     top: 0,
@@ -64,7 +66,9 @@ const styles = stylex.create({
     paddingInline: primitives['--sanity-space-1'],
   },
   today: {
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
     flexBasis: '0%',
     flexGrow: 1,
   },
