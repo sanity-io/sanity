@@ -1,13 +1,12 @@
-// oxlint-disable-next-line no-restricted-imports
-import {Button as UIButton} from '@sanity/ui'
+import {Grid} from '@astryxdesign/core/Grid'
 import {useCallback, useEffect, useState} from 'react'
-import {Grid} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentReactionOption} from '../../types'
-import {EmojiText} from './EmojiText.styled'
+import {EmojiText} from './EmojiText'
 
 interface CommentReactionsMenuProps {
   options: CommentReactionOption[]
@@ -61,32 +60,26 @@ export function CommentReactionsMenu(props: CommentReactionsMenuProps) {
   }, [focusedIndex, rootElement])
 
   return (
-    <Grid
-      gridTemplateColumns="repeat(6, minmax(0,1fr))"
-      gap={1}
-      onKeyDown={handleRootKeyDown}
-      ref={setRootElement}
-      role="menu"
-    >
+    <Grid columns={6} gap={1} onKeyDown={handleRootKeyDown} ref={setRootElement} role="menu">
       {options.map((o) => {
         const emoji = COMMENT_REACTION_EMOJIS[o.shortName]
 
         return (
-          <UIButton
+          <Button
             key={o.shortName}
             aria-label={t('reactions.react-with-aria-label', {
               reactionName: o.title || o.shortName,
             })}
             mode="bleed"
             onClick={handleOptionClick}
-            padding={2}
             role="menuitem"
             tabIndex={-1}
+            tooltipProps={null}
           >
-            <EmojiText align="center" size={2} forwardedAs="div" trim={true}>
+            <EmojiText justify="center" type="body">
               {emoji}
             </EmojiText>
-          </UIButton>
+          </Button>
         )
       })}
     </Grid>

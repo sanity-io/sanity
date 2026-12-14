@@ -1,10 +1,10 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type CurrentUser} from '@sanity/types'
-import {BoundaryElementProvider, useClickOutsideEvent, usePortal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useRef} from 'react'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
 
 import {Popover, type PopoverProps} from '../../../../../ui-components/popover/Popover'
+import {BoundaryElementProvider, useClickOutsideEvent, usePortal} from '../../../../astryx'
 import {
   CommentInput,
   type CommentInputHandle,
@@ -14,9 +14,11 @@ import {hasCommentMessageValue} from '../../../helpers'
 
 const POPOVER_FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['bottom', 'top']
 
-const RootStack = styled(Flex)`
-  width: 250px;
-`
+const styles = stylex.create({
+  root: {
+    width: '250px',
+  },
+})
 
 interface InlineCommentInputPopoverProps {
   currentUser: CurrentUser
@@ -77,7 +79,7 @@ export function InlineCommentInputPopover(props: InlineCommentInputPopoverProps)
 
   const content = (
     <BoundaryElementProvider element={boundaryElement}>
-      <RootStack padding={2} ref={contentElementRef} flexDirection="column">
+      <VStack padding={2} ref={contentElementRef} xstyle={styles.root}>
         <CommentInput
           currentUser={currentUser}
           focusLock
@@ -90,7 +92,7 @@ export function InlineCommentInputPopover(props: InlineCommentInputPopoverProps)
           ref={commentInputRef}
           value={value}
         />
-      </RootStack>
+      </VStack>
     </BoundaryElementProvider>
   )
 

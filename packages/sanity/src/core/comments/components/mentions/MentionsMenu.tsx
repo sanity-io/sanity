@@ -1,3 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import deburr from 'lodash-es/deburr.js'
 import {
   type Ref,
@@ -8,8 +12,6 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {CommandList} from '../../../components/commandList/CommandList'
 import {type CommandListHandle} from '../../../components/commandList/types'
@@ -17,20 +19,31 @@ import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {type UserWithPermission} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../i18n'
+import {textStyles} from '../textStyles'
 import {MentionsMenuItem} from './MentionsMenuItem'
 
 const EMPTY_ARRAY: UserWithPermission[] = []
-
-const Root = styled(VStack)({
-  maxWidth: '220px', // todo: improve
-})
 
 const ITEM_HEIGHT = 41
 const LIST_PADDING = 4
 const MAX_ITEMS = 7
 
-const FlexWrap = styled(Flex)({
-  maxHeight: ITEM_HEIGHT * MAX_ITEMS + LIST_PADDING * 2 + ITEM_HEIGHT / 2,
+const styles = stylex.create({
+  root: {
+    maxWidth: '220px', // todo: improve
+  },
+  container: {
+    height: '100%',
+  },
+  empty: {
+    padding: primitives['--sanity-space-5'],
+  },
+  listWrap: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    maxHeight: `${ITEM_HEIGHT * MAX_ITEMS + LIST_PADDING * 2 + ITEM_HEIGHT / 2}px`,
+    overflow: 'hidden',
+  },
 })
 
 export interface MentionsMenuHandle {
@@ -103,9 +116,9 @@ export function MentionsMenu(props: MentionsMenuProps & RefAttributes<MentionsMe
 
   if (loading) {
     return (
-      <Root>
+      <VStack xstyle={styles.root}>
         <LoadingBlock showText />
-      </Root>
+      </VStack>
     )
   }
 
@@ -114,17 +127,24 @@ export function MentionsMenu(props: MentionsMenuProps & RefAttributes<MentionsMe
   const _inputElement = inputElement ? (inputElement as HTMLInputElement) : undefined
 
   return (
-    <Flex flexDirection="column" height="100%" data-testid="comments-mentions-menu">
+    <VStack data-testid="comments-mentions-menu" xstyle={styles.container}>
       {filteredOptions.length === 0 && (
-        <Box padding={5}>
-          <Text align="center" size={1} muted as="div" trim={true}>
+        <div {...stylex.props(styles.empty)}>
+          <Text
+            as="div"
+            color="inherit"
+            hasCapsize
+            justify="center"
+            type="supporting"
+            xstyle={textStyles.muted}
+          >
             {t('mentions.no-users-found')}
           </Text>
-        </Box>
+        </div>
       )}
 
       {filteredOptions.length > 0 && (
-        <FlexWrap flexDirection="column" flexBasis="0%" flexGrow={1} overflow="hidden">
+        <VStack xstyle={styles.listWrap}>
           <CommandList
             activeItemDataAttr="data-hovered"
             ariaLabel={t('mentions.user-list-aria-label')}
@@ -137,8 +157,8 @@ export function MentionsMenu(props: MentionsMenuProps & RefAttributes<MentionsMe
             ref={commandListRef}
             renderItem={renderItem}
           />
-        </FlexWrap>
+        </VStack>
       )}
-    </Flex>
+    </VStack>
   )
 }

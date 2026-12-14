@@ -1,45 +1,51 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
 import {toPlainText} from '@portabletext/react'
-import {hues} from '@sanity/color'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {LinkRemovedIcon} from '@sanity/icons/LinkRemoved'
 import {isPortableTextTextBlock} from '@sanity/types'
-import {type Theme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
-import {COMMENTS_HIGHLIGHT_HUE_KEY} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentDocument} from '../../types'
+import {textStyles} from '../textStyles'
 
 function truncate(str: string, length = 250) {
   if (str.length <= length) return str
   return `${str.slice(0, length)}...`
 }
 
-interface BlockQuoteStackProps {
-  $hasReferencedValue: boolean
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  theme: Theme
-}
-
-const InlineBox = styled(Box).attrs({marginLeft: 1, marginRight: 2})`
-  &:not([data-hidden]) {
-    display: inline;
-  }
-`
-
-const BlockQuoteStack = styled(Flex)<BlockQuoteStackProps>(({theme, $hasReferencedValue}) => {
-  const isDark = theme.sanity.v2?.color._dark
-
-  const hue = $hasReferencedValue ? COMMENTS_HIGHLIGHT_HUE_KEY : 'gray'
-  const borderColor = isDark ? hues[hue][700].hex : hues[hue][300].hex
-
-  return css`
-    border-left: 2px solid ${borderColor};
-    word-break: break-word;
-  `
+// The border colours are the 300 / 700 steps of `@sanity/color`'s comments highlight hue (yellow)
+// and gray, for the light and dark scheme
+const styles = stylex.create({
+  quote: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    margin: 0,
+    paddingBlock: primitives['--sanity-space-1'],
+    paddingInlineEnd: primitives['--sanity-space-1'],
+    paddingInlineStart: primitives['--sanity-space-2'],
+    wordBreak: 'break-word',
+  },
+  referenced: {
+    borderLeft: '2px solid light-dark(#f7d455, #653a0b)',
+  },
+  missing: {
+    borderLeft: '2px solid light-dark(#bbbdc9, #383d51)',
+  },
+  iconBox: {
+    display: 'inline',
+    marginInlineEnd: primitives['--sanity-space-2'],
+    marginInlineStart: primitives['--sanity-space-1'],
+  },
+  icon: {
+    display: 'inline',
+    margin: '-0.375rem',
+  },
 })
 
 interface CommentsListItemReferencedValueProps {
@@ -67,33 +73,23 @@ export function CommentsListItemReferencedValue(props: CommentsListItemReference
   if (!resolvedValue) return null
 
   return (
-    <BlockQuoteStack
-      $hasReferencedValue={Boolean(hasReferencedValue)}
+    <blockquote
+      {...stylex.props(styles.quote, hasReferencedValue ? styles.referenced : styles.missing)}
       data-testid="comments-list-item-referenced-value"
-      flexBasis="0%"
-      flexGrow={1}
-      flexDirection="column"
-      forwardedAs="blockquote"
-      padding={1}
-      paddingLeft={2}
     >
-      <Flex alignItems="flex-start">
-        <Text size={1} muted as="div" trim={true}>
+      <HStack align="start">
+        <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={textStyles.muted}>
           {!hasReferencedValue && (
             <Tooltip content={tooltipText}>
-              <InlineBox>
-                <Icon
-                  size={1}
-                  icon={LinkRemovedIcon}
-                  style={{margin: '-0.375rem', display: 'inline'}}
-                />
-              </InlineBox>
+              <span {...stylex.props(styles.iconBox)}>
+                <Icon color="inherit" icon={LinkRemovedIcon} size="sm" xstyle={styles.icon} />
+              </span>
             </Tooltip>
           )}
 
           {resolvedValue}
         </Text>
-      </Flex>
-    </BlockQuoteStack>
+      </HStack>
+    </blockquote>
   )
 }

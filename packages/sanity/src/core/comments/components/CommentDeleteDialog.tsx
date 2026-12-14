@@ -1,5 +1,6 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useCallback} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {TextWithTone} from '../../components/textWithTone/TextWithTone'
@@ -69,8 +70,8 @@ export function CommentDeleteDialog(props: CommentDeleteDialogProps) {
       onClose={onClose}
       width={0}
     >
-      <VStack gap={4}>
-        <Text size={1} as="div" trim={true}>
+      <VStack gap={5}>
+        <Text as="div" color="inherit" hasCapsize type="supporting">
           {body}
         </Text>
 

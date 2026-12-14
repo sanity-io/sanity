@@ -1,17 +1,32 @@
-import {Badge, Card, TextSkeleton} from '@sanity/ui'
-import {type CSSProperties, useCallback} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex} from 'ui5'
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback} from 'react'
 
+import {StudioCard} from '../../../astryx'
 import {type UserWithPermission} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useUser} from '../../../store/user/hooks'
 import {commentsLocaleNamespace} from '../../i18n'
 import {CommentsAvatar} from '../avatars/CommentsAvatar'
 
-const InnerFlex = styled(Flex)``
-
-const SKELETON_INLINE_STYLE: CSSProperties = {width: '50%'}
+const styles = stylex.create({
+  card: {
+    display: 'block',
+    width: '100%',
+  },
+  inner: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  text: {
+    minWidth: 0,
+  },
+})
 
 interface MentionsItemProps {
   user: UserWithPermission
@@ -26,11 +41,19 @@ export function MentionsMenuItem(props: MentionsItemProps) {
   const avatar = <CommentsAvatar user={loadedUser} status={user.granted ? undefined : 'inactive'} />
 
   const text = loadedUser ? (
-    <Text size={1} truncate={1} title={loadedUser.displayName} as="div" trim={true}>
+    <Text
+      {...{title: loadedUser.displayName}}
+      as="div"
+      color="inherit"
+      hasCapsize
+      hasTruncateTooltip={false}
+      maxLines={1}
+      type="supporting"
+    >
       {loadedUser.displayName}
     </Text>
   ) : (
-    <TextSkeleton size={1} style={SKELETON_INLINE_STYLE} />
+    <Skeleton height={primitives['--sanity-font-text-1-line-height']} radius={1} width="50%" />
   )
 
   const handleSelect = useCallback(() => {
@@ -38,15 +61,22 @@ export function MentionsMenuItem(props: MentionsItemProps) {
   }, [onSelect, user.id])
 
   return (
-    <Card as="button" disabled={!user.granted} onClick={handleSelect} padding={2} radius={2}>
-      <Flex alignItems="center" gap={3}>
-        <InnerFlex alignItems="center" gap={2} flexBasis="0%" flexGrow={1}>
+    <StudioCard
+      as="button"
+      disabled={!user.granted}
+      onClick={handleSelect}
+      padding={2}
+      radius={2}
+      xstyle={styles.card}
+    >
+      <HStack align="center" gap={3}>
+        <HStack align="center" gap={2} xstyle={styles.inner}>
           {avatar}
-          <Box>{text}</Box>
-        </InnerFlex>
+          <div {...stylex.props(styles.text)}>{text}</div>
+        </HStack>
 
-        {!user.granted && <Badge fontSize={1}>{t('mentions.unauthorized-user')}</Badge>}
-      </Flex>
-    </Card>
+        {!user.granted && <Badge label={t('mentions.unauthorized-user')} />}
+      </HStack>
+    </StudioCard>
   )
 }

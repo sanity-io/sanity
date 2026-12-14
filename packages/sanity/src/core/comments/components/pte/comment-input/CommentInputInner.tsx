@@ -1,13 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
-import {type AvatarSize, Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {css, styled} from 'styled-components'
-import {Box, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {StudioCard} from '../../../../astryx'
+import {type AvatarSize} from '../../../../components/userAvatar/UserAvatar'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useUser} from '../../../../store/user/hooks'
 import {commentsLocaleNamespace} from '../../../i18n'
@@ -18,89 +20,71 @@ import {type CommentInputRenderBlock} from './CommentInput'
 import {Editable} from './Editable'
 import {useCommentInput} from './useCommentInput'
 
-const EditableWrap = styled(Box)`
-  max-height: 20vh;
-  overflow-y: auto;
-`
+const INPUT_RING = `inset 0 0 0 1px ${semantic['--sanity-color-input-default-enabled-border']}`
+const INPUT_RING_HOVERED = `inset 0 0 0 1px ${semantic['--sanity-color-input-default-hovered-border']}`
+const INPUT_RING_FOCUSED = 'inset 0 0 0 1px var(--card-focus-ring-color)'
 
-const ButtonDivider = styled(MenuDivider)({
-  height: 20,
-  width: 1,
-})
-
-function focusRingBorderStyle(border: {color: string; width: number}): string {
-  return `inset 0 0 0 ${border.width}px ${border.color}`
-}
-
-const RootCard = styled(Card)(({theme}) => {
-  const {color, input, radius} = getTheme_v2(theme)
-  const radii = radius[2]
-
-  return css`
-    border-radius: ${radii}px;
-    box-shadow: var(--input-box-shadow);
-
-    --input-box-shadow: ${focusRingBorderStyle({
-      color: color.input.default.enabled.border,
-      width: input.border.width,
-    })};
-
-    &:not([data-expand-on-focus='false'], :focus-within) {
-      background: transparent;
-      box-shadow: unset;
-    }
-
-    &[data-focused='true']:focus-within {
-      ${EditableWrap} {
-        min-height: 1em;
-      }
-
-      /* box-shadow: inset 0 0 0 1px var(--card-focus-ring-color); */
-      --input-box-shadow: ${focusRingBorderStyle({
-        color: 'var(--card-focus-ring-color)',
-        width: input.border.width,
-      })};
-    }
-
-    &:focus-within {
-      ${EditableWrap} {
-        min-height: 1em;
-      }
-    }
-
-    &[data-expand-on-focus='false'] {
-      ${EditableWrap} {
-        min-height: 1em;
-      }
-    }
-
-    &[data-expand-on-focus='true'] {
-      [data-ui='CommentInputActions']:not([hidden]) {
-        display: none;
-      }
-
-      &:focus-within {
-        [data-ui='CommentInputActions'] {
-          display: flex;
-        }
-      }
-    }
-    &:hover {
-      --input-box-shadow: ${focusRingBorderStyle({
-        color: color.input.default.hovered.border,
-        width: input.border.width,
-      })};
-    }
-  `
-})
-
-const AvatarContainer = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-  return `
-    min-height: ${theme.avatar.sizes[1]?.size}px;
-    display: flex;
-    align-items: center;
-  `
+const styles = stylex.create({
+  root: {
+    borderRadius: primitives['--sanity-radius-2'],
+    boxShadow: {
+      'default': INPUT_RING,
+      ':hover': INPUT_RING_HOVERED,
+    },
+    flex: 1,
+    minWidth: 0,
+  },
+  // The input shows the ring of the focus while the editor has the focus
+  focused: {
+    boxShadow: {
+      'default': INPUT_RING_FOCUSED,
+      ':hover': INPUT_RING_FOCUSED,
+    },
+  },
+  // Collapsed until it has the focus (`expandOnFocus`): no background or ring around it
+  collapsed: {
+    backgroundColor: {
+      'default': 'transparent',
+      ':focus-within': 'var(--card-bg-color)',
+    },
+    boxShadow: {
+      'default': 'none',
+      ':hover': 'none',
+      ':focus-within': INPUT_RING,
+    },
+  },
+  editableWrap: {
+    maxHeight: '20vh',
+    overflowY: 'auto',
+    paddingBlock: primitives['--sanity-space-2'],
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  editableWrapExpanded: {
+    minHeight: '1em',
+  },
+  editableWrapCollapsed: {
+    minHeight: {
+      default: null,
+      [stylex.when.ancestor(':focus-within')]: '1em',
+    },
+  },
+  actionsCollapsed: {
+    display: {
+      default: 'none',
+      [stylex.when.ancestor(':focus-within')]: 'flex',
+    },
+  },
+  divider: {
+    backgroundColor: semantic['--sanity-color-surface-default-border'],
+    borderTopWidth: 0,
+    height: '20px',
+    width: '1px',
+  },
+  avatarContainer: {
+    alignItems: 'center',
+    display: 'flex',
+    minHeight: '24px',
+  },
 })
 
 interface CommentInputInnerProps {
@@ -146,9 +130,9 @@ export function CommentInputInner(props: CommentInputInnerProps) {
 
   const {t} = useTranslation(commentsLocaleNamespace)
   const avatar = withAvatar ? (
-    <AvatarContainer>
+    <div {...stylex.props(styles.avatarContainer)}>
       <CommentsAvatar user={user} size={avatarSize} />
-    </AvatarContainer>
+    </div>
   ) : null
 
   const handleMentionButtonClicked = useCallback(
@@ -160,20 +144,32 @@ export function CommentInputInner(props: CommentInputInnerProps) {
     [insertAtChar, openMentions],
   )
 
+  const collapsed = expandOnFocus && !canSubmit
+
   return (
-    <Flex alignItems="flex-start" gap={2}>
+    <HStack align="start" gap={2}>
       {avatar}
 
-      <RootCard
+      <StudioCard
         id="comment-input-root"
-        data-expand-on-focus={expandOnFocus && !canSubmit ? 'true' : 'false'}
+        data-expand-on-focus={collapsed ? 'true' : 'false'}
         data-focused={focused ? 'true' : 'false'}
-        flex={1}
-        sizing="border"
         tone={readOnly ? 'transparent' : 'default'}
+        xstyle={[
+          stylex.defaultMarker(),
+          styles.root,
+          collapsed && styles.collapsed,
+          focused && styles.focused,
+        ]}
       >
         <VStack>
-          <EditableWrap data-ui="CommentInputEditableWrap" paddingX={1} paddingY={2}>
+          <div
+            {...stylex.props(
+              styles.editableWrap,
+              collapsed ? styles.editableWrapCollapsed : styles.editableWrapExpanded,
+            )}
+            data-ui="CommentInputEditableWrap"
+          >
             <Editable
               focusLock={focusLock}
               onBlur={onBlur}
@@ -183,14 +179,15 @@ export function CommentInputInner(props: CommentInputInnerProps) {
               placeholder={placeholder}
               renderBlock={renderBlock}
             />
-          </EditableWrap>
+          </div>
 
-          <Flex
-            alignItems="center"
+          <HStack
+            align="center"
             data-ui="CommentInputActions"
             gap={1}
-            justifyContent="flex-end"
+            justify="end"
             padding={1}
+            xstyle={collapsed && styles.actionsCollapsed}
           >
             <TooltipDelayGroupProvider>
               {!mentionOptions.disabled && (
@@ -207,7 +204,7 @@ export function CommentInputInner(props: CommentInputInnerProps) {
               )}
               {onSubmit && (
                 <>
-                  {!mentionOptions.disabled && <ButtonDivider />}
+                  {!mentionOptions.disabled && <MenuDivider {...stylex.props(styles.divider)} />}
 
                   <Button
                     aria-label={t('compose.send-comment-aria-label')}
@@ -222,9 +219,9 @@ export function CommentInputInner(props: CommentInputInnerProps) {
                 </>
               )}
             </TooltipDelayGroupProvider>
-          </Flex>
+          </HStack>
         </VStack>
-      </RootCard>
-    </Flex>
+      </StudioCard>
+    </HStack>
   )
 }

@@ -1,7 +1,9 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
+import {StudioCard} from '../../../astryx'
 import {CommentBreadcrumbs} from '../CommentBreadcrumbs'
+import {textStyles} from '../textStyles'
 
 interface CommentBreadcrumbsStoryProps {
   maxLength?: number
@@ -13,16 +15,16 @@ export function CommentBreadcrumbsStory({
   titlePath = ['Article', 'Body', 'Image'],
 }: CommentBreadcrumbsStoryProps) {
   return (
-    <Card padding={4}>
-      <VStack gap={5}>
+    <StudioCard padding={4}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={textStyles.muted}>
             short path
           </Text>
           <CommentBreadcrumbs maxLength={maxLength} titlePath={titlePath} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={textStyles.muted}>
             truncated
           </Text>
           <CommentBreadcrumbs
@@ -31,6 +33,6 @@ export function CommentBreadcrumbsStory({
           />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
