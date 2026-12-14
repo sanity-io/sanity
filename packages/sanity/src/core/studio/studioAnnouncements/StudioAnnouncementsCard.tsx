@@ -18,8 +18,6 @@ const shimmer = stylex.keyframes({
   '100%': {backgroundPosition: '-100%'},
 })
 
-const rootHovered = stylex.when.ancestor(':hover')
-
 const cardHoverBg = semantic['--sanity-color-selectable-default-hovered-bg']
 const cardNormalBg = semantic['--sanity-color-selectable-default-enabled-bg']
 
@@ -29,23 +27,23 @@ const styles = stylex.create({
     position: 'relative',
   },
   card: {
-    backgroundColor: {default: null, [rootHovered]: cardHoverBg},
-    boxShadow: {default: null, [rootHovered]: 'inset 0 0 2px 1px var(--card-border-color)'},
+    backgroundColor: {default: null, [stylex.when.ancestor(':hover')]: cardHoverBg},
+    boxShadow: {default: null, [stylex.when.ancestor(':hover')]: 'inset 0 0 2px 1px var(--card-border-color)'},
     backgroundImage: {
       default: null,
-      [rootHovered]: `linear-gradient(to right, ${cardHoverBg}, ${cardHoverBg}, ${cardNormalBg}, ${cardHoverBg}, ${cardHoverBg}, ${cardHoverBg})`,
+      [stylex.when.ancestor(':hover')]: `linear-gradient(to right, ${cardHoverBg}, ${cardHoverBg}, ${cardNormalBg}, ${cardHoverBg}, ${cardHoverBg}, ${cardHoverBg})`,
     },
-    backgroundPosition: {default: null, [rootHovered]: '100%'},
-    backgroundSize: {default: null, [rootHovered]: '200% 100%'},
-    backgroundAttachment: {default: null, [rootHovered]: 'fixed'},
-    animationName: {default: null, [rootHovered]: shimmer},
-    animationTimingFunction: {default: null, [rootHovered]: 'ease-in'},
-    animationIterationCount: {default: null, [rootHovered]: 'infinite'},
-    animationDuration: {default: null, [rootHovered]: '2000ms'},
+    backgroundPosition: {default: null, [stylex.when.ancestor(':hover')]: '100%'},
+    backgroundSize: {default: null, [stylex.when.ancestor(':hover')]: '200% 100%'},
+    backgroundAttachment: {default: null, [stylex.when.ancestor(':hover')]: 'fixed'},
+    animationName: {default: null, [stylex.when.ancestor(':hover')]: shimmer},
+    animationTimingFunction: {default: null, [stylex.when.ancestor(':hover')]: 'ease-in'},
+    animationIterationCount: {default: null, [stylex.when.ancestor(':hover')]: 'infinite'},
+    animationDuration: {default: null, [stylex.when.ancestor(':hover')]: '2000ms'},
   },
   buttonRoot: {
     borderRadius: primitives['--sanity-radius-2'],
-    opacity: {default: 0, [rootHovered]: 1},
+    opacity: {default: 0, [stylex.when.ancestor(':hover')]: 1},
     position: 'absolute',
     right: 6,
     top: 2,

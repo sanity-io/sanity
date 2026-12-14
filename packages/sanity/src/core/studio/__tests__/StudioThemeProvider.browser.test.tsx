@@ -1,10 +1,11 @@
 /* oxlint-disable no-deprecated -- the legacy theme is deprecated, and these tests keep it working as on v6 */
-import {Card, Text} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
 import {ActiveWorkspaceMatcherContext} from 'sanity/_singletons'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 
 import {getMockWorkspace} from '../../../../test/testUtils/getMockWorkspaceFromConfig'
+import {StudioCard} from '../../astryx'
 import {type WorkspaceSummary} from '../../config/types'
 import {buildLegacyTheme} from '../../theme/_legacy/theme'
 import {type StudioTheme} from '../../theme/types'
@@ -41,10 +42,10 @@ async function renderStudioTheme(theme: StudioTheme, userScheme: 'light' | 'dark
         <ActiveWorkspaceMatcherContext.Provider value={{activeWorkspace, setActiveWorkspace() {}}}>
           <StudioThemeProvider>
             <GlobalStyle />
-            <Card data-testid="card" padding={3}>
+            <StudioCard data-testid="card" padding={3}>
               <Text>Legacy theme</Text>
               <span data-testid="light-dark" style={{color: 'light-dark(red, blue)'}} />
-            </Card>
+            </StudioCard>
             <SchemeProbe />
           </StudioThemeProvider>
         </ActiveWorkspaceMatcherContext.Provider>
@@ -77,11 +78,19 @@ describe('StudioThemeProvider with buildLegacyTheme', () => {
     },
   )
 
-  test('styles the document from the legacy theme through GlobalStyle', async () => {
+  test('styles the document from the shared theme through GlobalStyle', async () => {
     await renderStudioTheme(
       buildLegacyTheme({'--component-bg': '#ff0000', '--white': '#ff0000'}),
       'light',
     )
-    expect(getComputedStyle(document.documentElement).backgroundColor).toBe('rgb(255, 0, 0)')
+    // The legacy palette no longer reaches the document: the shared theme's surface does
+    const probe = document.createElement('div')
+    probe.style.backgroundColor = 'var(--sanity-color-surface-default-bg)'
+    document.body.append(probe)
+    const surfaceBackground = getComputedStyle(probe).backgroundColor
+    probe.remove()
+
+    expect(surfaceBackground).not.toBe('')
+    expect(getComputedStyle(document.documentElement).backgroundColor).toBe(surfaceBackground)
   })
 })

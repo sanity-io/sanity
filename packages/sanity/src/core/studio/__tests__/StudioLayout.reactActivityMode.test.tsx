@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
@@ -136,13 +135,10 @@ function TestRouter({
   const handleNavigate = useCallback((opts: {path: string}) => setPath(opts.path), [])
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <RouterProvider router={router} state={state} onNavigate={handleNavigate}>
-        <span data-testid="location">{path}</span>
-        {children}
-      </RouterProvider>
-    </ThemeProvider>
+    <RouterProvider router={router} state={state} onNavigate={handleNavigate}>
+      <span data-testid="location">{path}</span>
+      {children}
+    </RouterProvider>
   )
 }
 
