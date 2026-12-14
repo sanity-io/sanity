@@ -189,6 +189,15 @@ the element from `usePortal()` (`PortalProvider`), falling back to `document.bod
 tooltip). So a menu in a dialog stacks above the dialog, a submenu above its menu, and Escape
 and outside presses only reach the layer that is on top (`isTopLayer`).
 
+**Transitional (until phase D removes the v4 providers from the studio root):** while a v4
+`ThemeProvider` is above, every kit `LayerProvider` (so every `Dialog`, `Popover`, `Menu`, `Tooltip`
+and `LegacyLayerProvider` of a pane, a dialog or a footer) also mounts a `@sanity/ui` v4
+`LayerProvider` with the same `zOffset` (`layer/LegacyLayerBridge.tsx`). A v4 `useLayer()` or
+`Popover` in a custom input of a plugin therefore stacks above the pane or dialog it is in, instead
+of at the z-index of the v4 root. The bridge carries the z-index and level only: a v4 layer opened
+in a kit layer is not counted by the kit to find its top layer, so Escape reaches the kit layer
+first. Delete the file with the last v4 provider.
+
 Closed overlays keep their content mounted, as `@sanity/ui` does, under a hidden `<Activity>`:
 a `Tooltip` renders it from the first render, a `Popover` and the popup of a `MenuButton` or
 `MenuGroup` from the first time they open or their reference gets focus or the pointer (`focusin`,

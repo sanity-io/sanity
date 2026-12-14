@@ -2,6 +2,7 @@ import {type ReactNode, use, useCallback, useEffect, useMemo, useReducer} from '
 import {KitLayerContext, type LayerContextValue} from 'sanity/_singletons'
 
 import {useMediaIndexWhen} from '../hooks/useMediaIndex'
+import {LegacyLayerBridge} from './LegacyLayerBridge'
 
 /** @internal */
 export type {LayerContextValue}
@@ -115,5 +116,9 @@ export function LayerProvider(props: LayerProviderProps): React.JSX.Element {
     [isTopLayer, level, registerChild, size, zIndex],
   )
 
-  return <KitLayerContext value={value}>{children}</KitLayerContext>
+  return (
+    <KitLayerContext value={value}>
+      <LegacyLayerBridge zOffset={zOffsetProp}>{children}</LegacyLayerBridge>
+    </KitLayerContext>
+  )
 }
