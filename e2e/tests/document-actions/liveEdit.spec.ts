@@ -34,5 +34,7 @@ test(`liveEdited document can be created, edited, and deleted`, async ({
   await expect(confirmDeleteButton).toBeVisible()
   await confirmDeleteButton.click()
 
-  await expect(page.getByText('The document was successfully deleted')).toBeVisible()
+  await expect(
+    page.getByText('The document was successfully deleted').filter({visible: true}),
+  ).toBeVisible()
 })
