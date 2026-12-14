@@ -9,6 +9,8 @@ import '@repo/pandacss/panda.css'
 // and would otherwise miss the ui5 reset and design tokens).
 import 'ui5/styles.css'
 import '@sanity/ui/styles.css'
+// The shared theme's fonts, which studios load themselves (the `sanity` library doesn't ship them)
+import '@repo/eval-sanity-theme/css/fonts.css'
 
 import {Card, LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme, type RootTheme} from '@sanity/ui/theme'

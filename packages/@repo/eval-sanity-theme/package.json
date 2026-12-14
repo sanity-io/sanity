@@ -8,6 +8,10 @@
     "./swatch": "./src/Swatch.tsx",
     "./token-paths": "./generated/token-paths.ts",
     "./resolved.json": "./generated/resolved.json",
+    "./css/fonts.css": {
+      "types": "./src/fonts.css.d.ts",
+      "default": "./generated/css/fonts.css"
+    },
     "./css/*": "./generated/css/*",
     "./astryx/*": "./generated/astryx/*",
     "./stylex/*": "./generated/stylex/*",

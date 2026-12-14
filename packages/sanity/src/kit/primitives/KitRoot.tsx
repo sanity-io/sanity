@@ -1,5 +1,3 @@
-import '@repo/eval-sanity-theme/css/fonts.css'
-
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {useEffect, useMemo, type CSSProperties, type ReactNode} from 'react'

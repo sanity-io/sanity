@@ -839,6 +839,9 @@ importers:
       '@chromatic-com/storybook':
         specifier: ^5.6.1
         version: 5.6.1(@chromatic-com/vitest@1.1.0)(storybook@11.0.3)
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@repo/pandacss':
         specifier: workspace:*
         version: link:../../packages/@repo/pandacss
@@ -1095,6 +1098,9 @@ importers:
       '@repo/css-modules-kit':
         specifier: workspace:*
         version: link:../../packages/@repo/css-modules-kit
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@repo/pandacss':
         specifier: workspace:*
         version: link:../../packages/@repo/pandacss
@@ -3014,6 +3020,9 @@ importers:
         specifier: ^2.9.1
         version: 2.9.1
     devDependencies:
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@repo/test-config':
         specifier: workspace:*
         version: link:../../packages/@repo/test-config
