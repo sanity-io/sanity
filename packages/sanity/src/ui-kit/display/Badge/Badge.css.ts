@@ -1,14 +1,11 @@
 import {css} from '#styled-system/css'
 
 export const badge = css({
-  'background': 'var(--card-bg-color)',
-  'boxSizing': 'border-box',
-  'color': 'var(--card-fg-color)',
-  'cursor': 'default',
-  '&:not([hidden])': {
-    display: 'inline-block',
-    verticalAlign: 'top',
-  },
+  background: 'var(--card-bg-color)',
+  boxSizing: 'border-box',
+  color: 'var(--card-fg-color)',
+  cursor: 'default',
+  verticalAlign: 'top',
 })
 
 /**

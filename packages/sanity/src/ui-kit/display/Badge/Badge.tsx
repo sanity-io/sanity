@@ -58,7 +58,10 @@ export function Badge<E extends ElementType = 'div'>({
   tone = 'default',
   ...props
 }: BadgeProps<E>) {
-  const {className, rest, style} = resolveProps({...props, padding, radius}, defs)
+  const {className, rest, style} = resolveProps(
+    {...props, display: 'inline-block', padding, radius},
+    defs,
+  )
   const Component: ElementType = as || 'div'
 
   return (
