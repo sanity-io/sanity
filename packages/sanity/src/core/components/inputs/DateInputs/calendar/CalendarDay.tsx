@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import {isPast} from 'date-fns/isPast'
 import {useCallback} from 'react'
 
@@ -13,6 +14,13 @@ interface CalendarDayProps {
   isPastDisabled?: boolean
 }
 
+const styles = stylex.create({
+  day: {
+    display: 'block',
+    width: '100%',
+  },
+})
+
 export function CalendarDay(props: CalendarDayProps) {
   const {date, focused, isCurrentMonth, isToday, onSelect, selected, isPastDisabled} = props
 
@@ -26,6 +34,7 @@ export function CalendarDay(props: CalendarDayProps) {
         aria-label={date.toDateString()}
         aria-pressed={selected}
         as="button"
+        xstyle={styles.day}
         __unstable_focusRing
         data-weekday
         data-focused={focused ? 'true' : ''}
