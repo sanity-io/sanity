@@ -3,6 +3,7 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
 
+import {Card} from '../../layout'
 import {KitSchemes} from '../../theme/__tests__/KitStory'
 import {
   Button,
@@ -67,6 +68,35 @@ export const Buttons: Story = {
             </Row>
           ))}
         </section>
+      ))}
+    </BothSchemes>
+  ),
+}
+
+const CARD_TONES = ['default', 'transparent', 'primary', 'positive', 'caution', 'critical'] as const
+
+/**
+ * A button with no tone of its own takes the tone of the card it is in: ghost, bleed and solid, enabled,
+ * disabled and selected, and a label that is longer than the button can be
+ */
+export const ButtonsOnSurfaces: Story = {
+  render: () => (
+    <BothSchemes>
+      {CARD_TONES.map((tone) => (
+        <Card key={tone} padding={3} radius={2} tone={tone}>
+          <Row label={tone}>
+            {MODES.map((mode) => (
+              <span key={mode} className={row}>
+                <Button mode={mode} text={mode} />
+                <Button mode={mode} text="Disabled" disabled />
+                <Button mode={mode} text="Selected" selected />
+              </span>
+            ))}
+            <span style={{width: 120}}>
+              <Button mode="bleed" style={{maxWidth: '100%'}} text="A label that is far too long" />
+            </span>
+          </Row>
+        </Card>
       ))}
     </BothSchemes>
   ),
