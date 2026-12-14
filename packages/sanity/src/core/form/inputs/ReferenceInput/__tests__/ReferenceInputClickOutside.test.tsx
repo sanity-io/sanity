@@ -243,12 +243,9 @@ async function getEditableCombobox() {
   return input
 }
 
-/**
- * The autocomplete popover doesn't render until it opens or its input shows
- * intent to open it, so hover the input to pre-render it.
- */
+/** The autocomplete popover doesn't render until a search opens it. */
 async function findAutocompletePopover(input: HTMLElement) {
-  await userEvent.hover(input)
+  await userEvent.type(input, 'actor')
   return screen.findByTestId('autocomplete-popover')
 }
 

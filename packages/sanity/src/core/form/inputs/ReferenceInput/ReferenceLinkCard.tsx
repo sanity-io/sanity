@@ -1,63 +1,45 @@
 import {type Path} from '@sanity/types'
-import {Card, type CardProps} from '@sanity/ui'
-import {type HTMLProps, type Ref, type RefAttributes} from 'react'
-import {styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type ElementType, type Ref, type RefAttributes} from 'react'
 
+import {
+  SelectableCard,
+  type SelectableCardProps,
+} from '../../../../ui-components/selectableCard/SelectableCard'
 import {type TemplateOption} from '../../studio/contexts/ReferenceInputOptions'
+import {referenceLinkCard} from './ReferenceLinkCard.css'
 
-const StyledCard = styled(Card)`
-  /* this is a hack to avoid layout jumps while previews are loading
-         there's probably better ways of solving this */
-  min-height: 33px;
-  position: relative;
-
-  /* TextWithTone uses its own logic to set color, and we therefore need */
-  /* to override this logic in order to set the correct color in different states */
-  &[data-selected],
-  &[data-pressed],
-  &:active {
-    [data-ui='TextWithTone'] {
-      color: inherit;
-    }
-  }
-`
-
-interface ReferenceLinkCardProps extends CardProps {
-  as: any
+interface ReferenceLinkCardProps extends Omit<SelectableCardProps, 'as' | 'ref'> {
+  as: ElementType
   documentId: string
   documentType: string | undefined
   parentRefPath: Path
   template?: TemplateOption
 }
 
-export function ReferenceLinkCard(
-  props: ReferenceLinkCardProps &
-    Omit<HTMLProps<HTMLElement>, 'as' | 'ref'> &
-    RefAttributes<HTMLElement>,
-) {
-  const {ref, as, documentId, documentType, parentRefPath, template, ...cardProps} = props
+export function ReferenceLinkCard(props: ReferenceLinkCardProps & RefAttributes<HTMLElement>) {
+  const {ref, as, className, documentId, documentType, parentRefPath, template, ...cardProps} =
+    props
 
   // If the child link is clicked without a document type, an error will be thrown.
   // This usually happens when the link is clicked before the document type has been resolved.
-  // In this case, we don't want to pass the `as`/`forwardedAs` props to the Card component, as it will throw an error.
+  // In this case, we don't render the link component, but a plain element.
   const linkProps = documentId &&
     documentType && {
-      // this will make @sanity/ui style it as a link
-      'data-as': 'a',
-      // this determines the actual tag inserted into the DOM (either a HTML element or a component)
-      'forwardedAs': as,
-      'documentId': documentId,
-      'documentType': documentType,
-      'parentRefPath': parentRefPath,
-      'template': template,
+      documentId,
+      documentType,
+      parentRefPath,
+      template,
     }
 
   return (
-    <StyledCard
+    <SelectableCard
       {...cardProps}
       {...linkProps}
+      as={linkProps ? as : 'div'}
+      className={clsx(referenceLinkCard, className)}
       data-ui="ReferenceLinkCard"
-      ref={ref as unknown as Ref<HTMLDivElement>}
+      ref={ref as Ref<HTMLButtonElement>}
     />
   )
 }

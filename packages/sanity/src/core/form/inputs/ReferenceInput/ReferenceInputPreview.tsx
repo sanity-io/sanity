@@ -2,8 +2,6 @@ import {LaunchIcon as OpenInNewTabIcon} from '@sanity/icons/Launch'
 import {SyncIcon as ReplaceIcon} from '@sanity/icons/Sync'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Reference} from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {
   type ComponentProps,
   type FocusEvent,
@@ -18,8 +16,10 @@ import {IntentLink} from 'sanity/router'
 import {Box, Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {type CardTone, toneProps} from '../../../../ui-components/tones/tones'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -36,7 +36,7 @@ import {type ReferenceInfo, type ReferenceInputProps} from './types'
 import {type Loadable, useReferenceInfo} from './useReferenceInfo'
 import {useReferenceInput} from './useReferenceInput'
 
-const WithFocusRingCard = withFocusRing(Card)
+const WithFocusRingBox = withFocusRing(Box)
 
 function getTone({
   readOnly,
@@ -223,7 +223,14 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
   }
 
   return (
-    <WithFocusRingCard border $radius={2} padding={1} tone={tone} ref={setCardRef} tabIndex={-1}>
+    <WithFocusRingBox
+      border
+      $radius={2}
+      padding={1}
+      {...toneProps(tone)}
+      ref={setCardRef}
+      tabIndex={-1}
+    >
       <VStack gap={1}>
         <Flex gap={1} alignItems="center" style={{lineHeight: 0}}>
           <TooltipDelayGroupProvider>
@@ -263,6 +270,6 @@ export function ReferenceInputPreview(props: ReferenceInputProps & {children: Re
         </Flex>
         {footer}
       </VStack>
-    </WithFocusRingCard>
+    </WithFocusRingBox>
   )
 }

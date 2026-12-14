@@ -1,6 +1,4 @@
 import {type Path} from '@sanity/types'
-import {type Placement} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
 import * as PathUtils from '@sanity/util/paths'
 import {
   type ComponentProps,
@@ -10,25 +8,15 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
+import {Box, Flex, type Placement, Text} from 'ui5'
 
+import {Autocomplete} from '../../../../ui-components/autocomplete/Autocomplete'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {useReferenceAutocompletePopoverBoundary} from '../../hooks/useReferenceAutocompletePopoverBoundary'
 import {useFormBuilder} from '../../useFormBuilder'
-
-const StyledPopover = styled(Popover)`
-  & > div {
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-`
-
-const StyledText = styled(Text)`
-  word-break: break-word;
-`
+import {autocompletePopover, noResultsText} from './ReferenceAutocomplete.css'
 
 const FALLBACK_PLACEMENTS: Placement[] = ['top-start', 'bottom-start']
 
@@ -74,7 +62,8 @@ export function ReferenceAutocomplete(
       },
       contentRef: Ref<HTMLDivElement>,
     ) => (
-      <StyledPopover
+      <Popover
+        className={autocompletePopover}
         data-testid="autocomplete-popover"
         placement="bottom-start"
         fallbackPlacements={FALLBACK_PLACEMENTS}
@@ -91,13 +80,13 @@ export function ReferenceAutocomplete(
             ) : (
               <Box padding={4}>
                 <Flex alignItems="center" height="100%" justifyContent="center">
-                  <StyledText align="center" muted forwardedAs="div" trim={true}>
+                  <Text align="center" as="div" className={noResultsText} muted trim={true}>
                     <Translate
                       t={t}
                       i18nKey="inputs.reference.no-results-for-query"
                       values={{searchTerm: searchString || ''}}
                     />
-                  </StyledText>
+                  </Text>
                 </Flex>
               </Box>
             )}

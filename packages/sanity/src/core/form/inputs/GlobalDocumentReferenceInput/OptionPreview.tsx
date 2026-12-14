@@ -1,9 +1,9 @@
 import {type GlobalDocumentReferenceSchemaType} from '@sanity/types'
-import {TextSkeleton} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {type Observable} from 'rxjs'
 import {Text, Flex} from 'ui5'
 
+import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Alert} from '../../components/Alert'
 import {GlobalDocumentReferencePreview} from './GlobalDocumentReferencePreview'
@@ -32,8 +32,8 @@ export function OptionPreview(props: {
   if (isLoading) {
     return (
       <Flex gap={2} padding={1} flexDirection="column">
-        <TextSkeleton style={{maxWidth: 320}} radius={1} animated />
-        <TextSkeleton style={{maxWidth: 200}} radius={1} size={1} animated />
+        <TextSkeleton maxWidth="320px" radius={1} animated />
+        <TextSkeleton maxWidth="200px" radius={1} size={1} animated />
       </Flex>
     )
   }

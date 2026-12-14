@@ -1,7 +1,6 @@
 import {type ObjectSchemaType} from '@sanity/types'
-import {Badge, Inline} from '@sanity/ui'
 import {useMemo} from 'react'
-import {Box} from 'ui5'
+import {Badge, Box, Flex} from 'ui5'
 
 import {DocumentVersionsMarks} from '../../../components/documentStatus/DocumentVersionsMarks'
 import {DocumentVersionsStatus} from '../../../components/documentStatus/DocumentVersionsStatus'
@@ -47,8 +46,8 @@ export function ReferencePreview(props: {
     () => ({
       children: (
         <Box paddingLeft={3}>
-          <Inline gap={3}>
-            {showTypeLabel && <Badge>{refType.title}</Badge>}
+          <Flex alignItems="center" flexWrap="wrap" gap={3}>
+            {showTypeLabel && <Badge text={refType.title} />}
 
             {documentPresence && documentPresence.length > 0 && (
               <DocumentPreviewPresence presence={documentPresence} />
@@ -63,7 +62,7 @@ export function ReferencePreview(props: {
             ) : (
               <DocumentVersionsStatusIndicator documentVersions={versions} />
             )}
-          </Inline>
+          </Flex>
         </Box>
       ),
       layout,

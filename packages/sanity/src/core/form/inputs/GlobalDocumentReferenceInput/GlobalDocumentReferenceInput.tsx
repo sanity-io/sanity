@@ -5,7 +5,6 @@ import {
   type GlobalDocumentReferenceValue,
   isGlobalDocumentReference,
 } from '@sanity/types'
-import {Card, Inline, useClickOutsideEvent} from '@sanity/ui'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -20,10 +19,12 @@ import {
 import {type Observable} from 'rxjs'
 import {Box, Flex, VStack} from 'ui5'
 
+import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {useToast} from '../../../../ui-components/toast/useToast'
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {DashboardLink} from '../../../components/DashboardLink'
@@ -314,18 +315,20 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
         </VStack>
       ) : (
         <ChangeIndicator path={path} isChanged={changed} hasFocus={!!focused}>
-          <Card
+          <Box
             padding={0}
             border
-            flex={1}
+            flexBasis="0%"
+            flexGrow={1}
+            flexShrink={1}
             radius={1}
-            tone={
+            {...toneProps(
               readOnly
                 ? 'transparent'
                 : loadableReferenceInfo.error || errors.length > 0
                   ? 'critical'
-                  : 'default'
-            }
+                  : 'default',
+            )}
           >
             <Flex alignItems="center" padding={1}>
               {studioUrl ? (
@@ -385,7 +388,7 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                 </PreviewCard>
               )}
 
-              <Inline paddingX={1}>
+              <Flex alignItems="center" paddingX={1}>
                 <MenuButton
                   button={<ContextMenuButton data-testid="menu-button" />}
                   id={`${inputId}-menuButton`}
@@ -413,7 +416,7 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                   }
                   popover={{placement: 'right', portal: true, tone: 'default'}}
                 />
-              </Inline>
+              </Flex>
             </Flex>
             {showWeakRefMismatch && (
               <ReferenceStrengthMismatchAlertStrip
@@ -428,7 +431,7 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                 onHandleRetry={loadableReferenceInfo.retry}
               />
             )}
-          </Card>
+          </Box>
         </ChangeIndicator>
       )}
     </VStack>

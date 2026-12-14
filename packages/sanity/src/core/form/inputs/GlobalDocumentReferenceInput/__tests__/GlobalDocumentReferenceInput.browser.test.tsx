@@ -5,17 +5,17 @@ import {
   type GlobalDocumentReferenceSchemaType,
   type ObjectSchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps, useCallback, useState} from 'react'
 import {of} from 'rxjs'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {useSchema} from '../../../../hooks/useSchema'
 import {GlobalDocumentReferenceInput} from '../GlobalDocumentReferenceInput'
 import {OptionPreview} from '../OptionPreview'
@@ -83,7 +83,7 @@ function GlobalDocumentReferenceFields() {
   const referenceType = documentType.fields[0].type as GlobalDocumentReferenceSchemaType
 
   return (
-    <Card padding={4} style={{maxWidth: 480}}>
+    <Box padding={4} maxWidth="480px" {...toneProps('default')}>
       <VStack gap={5}>
         <OptionPreview
           document={{_id: 'book-1', _type: 'book'}}
@@ -120,7 +120,7 @@ function GlobalDocumentReferenceFields() {
           } as unknown as ComponentProps<typeof GlobalDocumentReferenceInput>)}
         />
       </VStack>
-    </Card>
+    </Box>
   )
 }
 
@@ -140,7 +140,7 @@ function ReferenceAutocompleteNoResults() {
   const handleQueryChange = useCallback((query: string | null) => setSearchString(query ?? ''), [])
 
   return (
-    <Card padding={4} style={{maxWidth: 480}}>
+    <Box padding={4} maxWidth="480px" {...toneProps('default')}>
       <div ref={setReferenceElement}>
         <ReferenceAutocomplete
           data-testid="autocomplete"
@@ -153,7 +153,7 @@ function ReferenceAutocompleteNoResults() {
           searchString={searchString}
         />
       </div>
-    </Card>
+    </Box>
   )
 }
 
