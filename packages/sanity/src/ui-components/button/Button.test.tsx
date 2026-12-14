@@ -51,4 +51,32 @@ describe('Button', () => {
     render(<Button href="/desk" text="Desk" />)
     expect(screen.getByRole('link', {name: 'Desk'})).toHaveAttribute('href', '/desk')
   })
+
+  it('renders as the component it is given, which resolves its own destination', () => {
+    function Destination({children, ...props}: React.ComponentProps<'a'>) {
+      return (
+        <a {...props} href="/resolved">
+          {children}
+        </a>
+      )
+    }
+    render(<Button as={Destination} text="Go" />)
+
+    const link = screen.getByRole('link', {name: 'Go'})
+    expect(link).toHaveAttribute('href', '/resolved')
+    expect(link).not.toHaveAttribute('to')
+  })
+
+  it('keeps a disabled button that renders as an anchor an anchor, with no destination', async () => {
+    const onClick = vi.fn()
+    render(<Button as="a" disabled onClick={onClick} role="link" text="Go" />)
+
+    const link = screen.getByRole('link', {name: 'Go'})
+    expect(link.tagName).toBe('A')
+    expect(link).not.toHaveAttribute('href')
+    expect(link).toHaveAttribute('aria-disabled', 'true')
+
+    await userEvent.click(link)
+    expect(onClick).not.toHaveBeenCalled()
+  })
 })

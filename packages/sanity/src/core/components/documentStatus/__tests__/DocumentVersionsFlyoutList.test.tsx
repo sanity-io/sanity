@@ -473,7 +473,8 @@ describe('DocumentVersionsFlyoutList audiences', () => {
         column.querySelector('[data-ui="AvatarStack"]')?.children.length ?? 0
       expect(stackSize(defaultColumn!)).toBe(2)
       expect(stackSize(germanColumn!)).toBe(1)
-      expect(germanColumn!.textContent).toBe('MB')
+      // A tooltip keeps its text beside the avatars as a hidden description: read the avatars alone
+      expect(germanColumn!.querySelector('[data-ui="AvatarStack"]')!.textContent).toBe('MB')
       expect(swedishColumn).toBeNull()
       expect(
         within(screen.getByTestId('document-versions-flyout-inventory')).queryByTestId(

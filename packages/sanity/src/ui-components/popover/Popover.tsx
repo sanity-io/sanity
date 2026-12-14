@@ -113,6 +113,10 @@ export function Popover(
     __unstable_margins,
     ...rest
   } = props
+  // The content mounts when the popover first opens, and stays so it can animate out and open again
+  // as it was. A popover that never opens renders none of it, as the `@sanity/ui` popover did.
+  const [hasOpened, setHasOpened] = useState(Boolean(open))
+  if (open && !hasOpened) setHasOpened(true)
   const anchorRef = useRef<Element | null>(null)
   const [childElement, setChildElement] = useState<HTMLElement | null>(null)
   const {placement, alignment} = toAstryxPlacement(placementProp)
@@ -169,7 +173,7 @@ export function Popover(
         ...style,
       }}
     >
-      {content}
+      {hasOpened ? content : null}
     </div>
   )
 

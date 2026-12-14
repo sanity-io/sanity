@@ -479,13 +479,13 @@ describe('OAuth login component', () => {
     const button = screen.getByRole<HTMLButtonElement>('button', {name: 'Sign in with Sanity'})
     await userEvent.click(button)
     await waitFor(() => expect(navigate).toHaveBeenCalledTimes(1))
-    expect(button.disabled).toBe(true)
+    expect(button).toBeDisabled()
 
     act(() => {
       window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true}))
     })
 
-    await waitFor(() => expect(button.disabled).toBe(false))
+    await waitFor(() => expect(button).toBeEnabled())
     await userEvent.click(button)
     await waitFor(() => expect(navigate).toHaveBeenCalledTimes(2))
   })

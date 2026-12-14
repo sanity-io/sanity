@@ -1,4 +1,4 @@
-import {render, screen} from '@testing-library/react'
+import {fireEvent, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
@@ -30,7 +30,13 @@ describe('MenuGroup', () => {
     expect(group).toHaveAttribute('aria-expanded', 'true')
     expect(screen.getByRole('menuitem', {name: 'Export as JSON', hidden: true})).toBeInTheDocument()
 
-    await user.keyboard('{Escape}')
+    // The submenu takes the focus once its popover shows, which jsdom has no popovers to do, so
+    // press Escape in the submenu itself
+    const submenu = screen
+      .getByRole('menuitem', {name: 'Export as JSON', hidden: true})
+      .closest<HTMLElement>('[role="menu"]')!
+    // oxlint-disable-next-line testing-library/prefer-user-event -- the key must land in the submenu, which cannot hold the focus in jsdom
+    fireEvent.keyDown(submenu, {key: 'Escape'})
     expect(group).toHaveAttribute('aria-expanded', 'false')
     expect(group).toHaveFocus()
 

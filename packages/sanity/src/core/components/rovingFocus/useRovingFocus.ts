@@ -2,15 +2,33 @@ import {useCallback, useEffect, useState} from 'react'
 
 import {type RovingFocusProps} from './types'
 
-const MUTATION_ATTRIBUTE_FILTER = ['aria-hidden', 'disabled', 'href']
+const MUTATION_ATTRIBUTE_FILTER = ['aria-disabled', 'aria-hidden', 'disabled', 'href']
 
 const FOCUSABLE =
   'a[href], button, input, textarea, select, details, [tabindex]:not([tabindex="-1"])'
 
+function isAriaDisabled(el: Element) {
+  return el.getAttribute('aria-disabled') === 'true'
+}
+
 function getFocusableElements(element: HTMLElement) {
   return [...(element.querySelectorAll(FOCUSABLE) as any)].filter(
-    (el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true',
+    (el) =>
+      !el.hasAttribute('disabled') &&
+      // Astryx controls are disabled with `aria-disabled`
+      !isAriaDisabled(el) &&
+      el.getAttribute('aria-hidden') !== 'true',
   ) as HTMLElement[]
+}
+
+/**
+ * An Astryx control that is disabled keeps its tab stop, where a native one has none. Take it out
+ * of the tab order, so the keyboard skips it as it skips a native disabled control.
+ */
+function removeDisabledFromTabOrder(element: HTMLElement) {
+  for (const el of element.querySelectorAll(FOCUSABLE)) {
+    if (isAriaDisabled(el)) el.setAttribute('tabindex', '-1')
+  }
 }
 
 /**
@@ -130,6 +148,7 @@ export function useRovingFocus(props: RovingFocusProps): undefined {
   useEffect(() => {
     const handleSetElements = () => {
       if (rootElement) {
+        removeDisabledFromTabOrder(rootElement)
         const els = getFocusableElements(rootElement)
 
         setFocusableElements(els)
