@@ -1,10 +1,14 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Badge, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useState} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {StudioCard} from '../../astryx'
 import {isDev} from '../../environment'
 import {useConditionalToast} from '../../hooks/useConditionalToast'
 import {useDateTimeFormat} from '../../hooks/useDateTimeFormat'
@@ -20,6 +24,18 @@ import {useUnclaimedProjectContext} from './UnclaimedProjectProvider'
 import {ROBOT_PROVIDER, type UnclaimedProjectState} from './useUnclaimedProject'
 import {useUnclaimedProjectClock} from './useUnclaimedProjectClock'
 import {useUnclaimedProjectCopy} from './useUnclaimedProjectCopy'
+
+const styles = stylex.create({
+  clockIcon: {alignItems: 'center', display: 'flex', justifyContent: 'center', lineHeight: 0},
+  clock: {display: 'block'},
+  countdown: {
+    fontVariantNumeric: 'tabular-nums',
+    letterSpacing: '0.08em',
+    minWidth: '7.5ch',
+    textAlign: 'center',
+  },
+  snooze: {fontSize: '0.6875rem'},
+})
 
 /**
  * Persistent banner + snoozable toast nudging the user to claim a minted-but-unclaimed project
@@ -114,13 +130,13 @@ function UnclaimedProjectNudgeInner({
       ''
     ),
     description: claimable && copy && (
-      <Flex gap={4} paddingY={2} flexDirection="column">
-        <Text size={1} weight="regular" as="div" trim={true}>
+      <VStack gap={5} paddingBlock={2}>
+        <Text type="supporting" weight="normal" as="div" hasCapsize>
           {claimable.claimUrl || claimable.claimLinkSpent
             ? copy.toast.description
             : copy.noClaimUrl.text}
         </Text>
-        <Flex gap={3}>
+        <HStack gap={3}>
           {claimable.claimUrl && (
             <Button
               as="a"
@@ -150,8 +166,8 @@ function UnclaimedProjectNudgeInner({
             onClick={handleSnooze}
             style={{fontSize: '0.6875rem'}}
           />
-        </Flex>
-      </Flex>
+        </HStack>
+      </VStack>
     ),
   })
 
@@ -160,29 +176,24 @@ function UnclaimedProjectNudgeInner({
   if (!claimable) return null
 
   return (
-    <Card
+    <StudioCard
       data-testid="unclaimed-project-banner"
       tone={critical ? 'critical' : 'caution'}
       padding={3}
       borderBottom
     >
-      <Flex alignItems="center" gap={3} justifyContent="center" flexWrap="wrap">
-        <Flex alignItems="center" gap={2}>
-          <Flex
-            aria-hidden="true"
-            alignItems="center"
-            justifyContent="center"
-            style={{lineHeight: 0}}
-          >
-            <ClockIcon style={{display: 'block'}} />
-          </Flex>
-          <Text size={1} weight="medium" as="div" trim={true}>
+      <HStack align="center" gap={3} justify="center" wrap="wrap">
+        <HStack align="center" gap={2}>
+          <span aria-hidden="true" {...stylex.props(styles.clockIcon)}>
+            <ClockIcon {...stylex.props(styles.clock)} />
+          </span>
+          <Text type="supporting" weight="medium" as="div" hasCapsize>
             {interpolateTemplate(
               critical ? copy.banner.criticalText : copy.banner.text,
               templateValues,
             )}
           </Text>
-        </Flex>
+        </HStack>
         <UnclaimedProjectCountdown expiresAt={claimable.expiresAt} critical={critical} />
         {claimable.claimUrl ? (
           <Button
@@ -204,12 +215,12 @@ function UnclaimedProjectNudgeInner({
             onClick={onClaim}
           />
         ) : !claimable.claimLinkSpent ? (
-          <Text size={1} as="div" trim={true}>
+          <Text type="supporting" as="div" hasCapsize>
             {copy.noClaimUrl.text}
           </Text>
         ) : null}
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }
 
@@ -229,22 +240,13 @@ export function UnclaimedProjectCountdown({
   }, [])
 
   return (
-    <Badge
+    <span
       aria-hidden="true"
       data-testid="unclaimed-project-countdown"
-      fontSize={1}
-      padding={2}
-      radius={2}
-      tone={critical ? 'critical' : 'caution'}
-      style={{
-        fontVariantNumeric: 'tabular-nums',
-        letterSpacing: '0.08em',
-        minWidth: '7.5ch',
-        textAlign: 'center',
-      }}
+      {...stylex.props(styles.countdown)}
     >
-      {formatCountdown(expiresAt, now)}
-    </Badge>
+      <Badge variant={critical ? 'error' : 'warning'} label={formatCountdown(expiresAt, now)} />
+    </span>
   )
 }
 

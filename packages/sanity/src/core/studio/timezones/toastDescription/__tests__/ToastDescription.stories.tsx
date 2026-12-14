@@ -1,7 +1,8 @@
-import {Card, Text} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {VStack} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import ToastDescription from '../ToastDescription'
 
 /**
@@ -20,28 +21,28 @@ type Story = StoryObj<typeof meta>
 
 export const States: Story = {
   render: () => (
-    <Card padding={4} style={{maxWidth: 420}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 420}}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text color="secondary" type="supporting" weight="medium">
             title and body
           </Text>
-          <Card border padding={3} radius={3}>
+          <StudioCard border padding={3} radius={3}>
             <ToastDescription
               title="Time zone updated"
               body="Scheduled publishing times now display in Europe/Oslo (GMT+1)."
             />
-          </Card>
+          </StudioCard>
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium">
+          <Text color="secondary" type="supporting" weight="medium">
             title only
           </Text>
-          <Card border padding={3} radius={3}>
+          <StudioCard border padding={3} radius={3}>
             <ToastDescription title="Time zone updated" />
-          </Card>
+          </StudioCard>
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

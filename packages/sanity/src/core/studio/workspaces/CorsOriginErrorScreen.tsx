@@ -1,11 +1,16 @@
 /* eslint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
+import {Grid} from '@astryxdesign/core/Grid'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {media, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Heading, Text, Flex, VStack, Grid, Box} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {StudioCard} from '../../astryx'
 import {isProd} from '../../environment'
 
 const CORS_DOCS_URL = 'https://www.sanity.io/docs/cors'
@@ -41,27 +46,34 @@ interface CorsOriginErrorScreenProps {
   withCredentials?: boolean
 }
 
-const CenteredContainer = styled(Flex)`
-  min-height: 100vh;
-  box-sizing: border-box;
-`
-
-const ContentWrapper = styled(Box)`
-  width: 100%;
-  max-width: 640px;
-`
-
-const HelpLink = styled.a`
-  color: var(--card-link-fg-color);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-
-  &:hover {
-    text-decoration: underline;
-  }
-`
+const styles = stylex.create({
+  screen: {height: '100%'},
+  centered: {
+    boxSizing: 'border-box',
+    minHeight: '100vh',
+    padding: primitives['--sanity-space-4'],
+  },
+  content: {
+    maxWidth: 640,
+    paddingBottom: primitives['--sanity-space-5'],
+    width: '100%',
+  },
+  helpLink: {
+    alignItems: 'center',
+    color: 'var(--card-link-fg-color)',
+    display: 'inline-flex',
+    gap: '0.25em',
+    textDecoration: 'none',
+  },
+  singleColumn: {gridTemplateColumns: 'repeat(1, minmax(0, 1fr))'},
+  twoColumns: {
+    gridTemplateColumns: {
+      default: 'repeat(1, minmax(0, 1fr))',
+      [media.media1]: 'repeat(2, minmax(0, 1fr))',
+    },
+  },
+  optionBody: {flexBasis: '0%', flexGrow: 1},
+})
 
 // Mirror of the manage-side validation for registering a Studio host. If
 // the user's origin would be rejected by the registration form, we hide
@@ -79,16 +91,16 @@ interface DocsHelpLinkProps {
 function DocsHelpLink(props: DocsHelpLinkProps) {
   const {children, href, testId} = props
   return (
-    <Text size={1} as="div" trim={true}>
-      <HelpLink
+    <Text type="supporting" as="div" hasCapsize>
+      <a
         data-testid={testId}
         href={href}
         rel="noopener noreferrer"
-        style={{textDecoration: 'none'}}
         target="_blank"
+        {...stylex.props(styles.helpLink)}
       >
         {children}
-      </HelpLink>
+      </a>
     </Text>
   )
 }
@@ -150,22 +162,26 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
 
   if (allowed && !withCredentials) {
     return (
-      <Card data-testid="studio-error-screen" data-error="CORS credentials disabled" height="fill">
-        <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-          <ContentWrapper paddingBottom={5}>
-            <VStack gap={5}>
-              <Heading as="h1" size={2} trim>
+      <StudioCard
+        data-testid="studio-error-screen"
+        data-error="CORS credentials disabled"
+        xstyle={styles.screen}
+      >
+        <HStack align="center" justify="center" xstyle={styles.centered}>
+          <div {...stylex.props(styles.content)}>
+            <VStack gap={8}>
+              <Heading level={1} hasCapsize>
                 Enable credentials for this Studio
               </Heading>
 
-              <Text size={2} muted as="div" trim={true}>
+              <Text color="secondary" as="div" hasCapsize>
                 This origin is registered with your project, but the existing CORS entry
                 doesn&apos;t allow credentialed requests. The Studio needs them for login, drafts,
                 and mutations. CORS entries can&apos;t be edited, so remove the existing entry for
                 this origin, then re-add it with credentials.
               </Text>
 
-              <Flex>
+              <HStack>
                 <Button
                   as="a"
                   href={reAddCorsUrl}
@@ -175,64 +191,60 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
                   target="_blank"
                   text="Re-add CORS origin with credentials"
                 />
-              </Flex>
+              </HStack>
 
-              <Flex justifyContent="flex-end">
+              <HStack justify="end">
                 <DocsHelpLink href={CORS_DOCS_URL} testId="cors-docs-link">
                   Need help with CORS? &rarr;
                 </DocsHelpLink>
-              </Flex>
+              </HStack>
             </VStack>
-          </ContentWrapper>
-        </CenteredContainer>
-      </Card>
+          </div>
+        </HStack>
+      </StudioCard>
     )
   }
 
   return (
-    <Card data-testid="studio-error-screen" data-error="CORS origin error" height="fill">
-      <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-        <ContentWrapper paddingBottom={5}>
-          <VStack gap={5}>
-            <Heading as="h1" size={2} trim>
+    <StudioCard
+      data-testid="studio-error-screen"
+      data-error="CORS origin error"
+      xstyle={styles.screen}
+    >
+      <HStack align="center" justify="center" xstyle={styles.centered}>
+        <div {...stylex.props(styles.content)}>
+          <VStack gap={8}>
+            <Heading level={1} hasCapsize>
               Connect this Studio to your project
             </Heading>
-            <Text size={2} muted as="div" trim={true}>
+            <Text color="secondary" as="div" hasCapsize>
               This Studio isn&apos;t connected to your project yet. Pick an option below to connect
               it.
             </Text>
             <Grid
-              gridTemplateColumns={
-                showRegisterOption
-                  ? [
-                      'repeat(1, minmax(0, 1fr))',
-                      'repeat(1, minmax(0, 1fr))',
-                      'repeat(2, minmax(0, 1fr))',
-                    ]
-                  : 'repeat(1, minmax(0, 1fr))'
-              }
-              columnGap={4}
+              columnGap={5}
               rowGap={3}
+              xstyle={showRegisterOption ? styles.twoColumns : styles.singleColumn}
             >
               {/* Register Studio Option */}
               {showRegisterOption && (
-                <Card border padding={4} radius={4}>
-                  <Flex flexDirection="column" gap={4} height="100%">
-                    <Flex gap={4} flexBasis="0%" flexGrow={1} flexDirection="column">
-                      <Text size={2} weight="medium" as="div" trim={true}>
+                <StudioCard border padding={4} radius={4}>
+                  <VStack gap={5} height="100%">
+                    <VStack gap={5} xstyle={styles.optionBody}>
+                      <Text weight="medium" as="div" hasCapsize>
                         Register Studio
                       </Text>
                       {isProd && (
-                        <Text size={1} weight="medium" as="div" trim={true}>
+                        <Text type="supporting" weight="medium" as="div" hasCapsize>
                           Recommended for production and editor-facing deploys.
                         </Text>
                       )}
-                      <Text size={1} muted as="div" trim={true}>
+                      <Text type="supporting" color="secondary" as="div" hasCapsize>
                         Adds a CORS origin for this URL and registers the Studio so it can sync its
                         schema and manifest with the project. Required for schema-aware search,
                         Content Agent, and other features that read the deployed schema.
                       </Text>
-                    </Flex>
+                    </VStack>
                     <Button
                       as="a"
                       href={registerUrl}
@@ -242,23 +254,23 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
                       text="Register Studio"
                       width="fill"
                     />
-                  </Flex>
-                </Card>
+                  </VStack>
+                </StudioCard>
               )}
 
               {/* Add CORS origin */}
-              <Card border padding={4} radius={4}>
-                <Flex flexDirection="column" gap={4} height="100%">
-                  <Flex gap={4} flexBasis="0%" flexGrow={1} flexDirection="column">
-                    <Text size={2} weight="medium" as="div" trim={true}>
+              <StudioCard border padding={4} radius={4}>
+                <VStack gap={5} height="100%">
+                  <VStack gap={5} xstyle={styles.optionBody}>
+                    <Text weight="medium" as="div" hasCapsize>
                       Add CORS origin
                     </Text>
 
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div" hasCapsize>
                       For URLs that don&apos;t need schema syncing or other registered-Studio
                       features (localhost, preview deploys, and other one-off origins).
                     </Text>
-                  </Flex>
+                  </VStack>
 
                   <Button
                     as="a"
@@ -271,10 +283,10 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
                     size="large"
                     width="fill"
                   />
-                </Flex>
-              </Card>
+                </VStack>
+              </StudioCard>
             </Grid>
-            <Flex gap={4} justifyContent="flex-end" flexWrap="wrap">
+            <HStack gap={5} justify="end" wrap="wrap">
               <DocsHelpLink
                 href={STUDIO_REGISTRATION_DOCS_URL}
                 testId="studio-registration-docs-link"
@@ -284,10 +296,10 @@ export function CorsOriginErrorScreen(props: CorsOriginErrorScreenProps) {
               <DocsHelpLink href={CORS_DOCS_URL} testId="cors-docs-link">
                 Learn about CORS &rarr;
               </DocsHelpLink>
-            </Flex>
+            </HStack>
           </VStack>
-        </ContentWrapper>
-      </CenteredContainer>
-    </Card>
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }

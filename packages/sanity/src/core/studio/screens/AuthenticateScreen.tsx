@@ -1,23 +1,22 @@
-import {Card} from '@sanity/ui'
-import {Flex} from 'ui5'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../astryx'
 import {WorkspaceAuth} from '../components/navbar/workspace/WorkspaceAuth/WorkspaceAuth'
 import {LoggedOutToast} from './LoggedOutToast'
 
+const styles = stylex.create({
+  card: {height: '100%'},
+})
+
 export function AuthenticateScreen() {
   return (
-    <Card height="fill" overflow="auto" paddingX={4}>
+    <StudioCard overflow="auto" paddingX={4} xstyle={styles.card}>
       {/* Fires a toast if the studio logged the user out (e.g. expired session) */}
       <LoggedOutToast />
-      <Flex
-        height="100%"
-        flexDirection="column"
-        alignItems="center"
-        justifyContent="center"
-        paddingTop={4}
-      >
+      <VStack align="center" justify="center" height="100%" paddingBlockStart={5}>
         <WorkspaceAuth />
-      </Flex>
-    </Card>
+      </VStack>
+    </StudioCard>
   )
 }

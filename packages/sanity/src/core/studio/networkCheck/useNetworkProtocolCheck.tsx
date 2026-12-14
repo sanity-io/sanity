@@ -1,9 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {generateHelpUrl} from '@sanity/generate-help-url'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {of} from 'rxjs'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {useClient} from '../../hooks/useClient'
@@ -60,13 +62,13 @@ export function useNetworkProtocolCheck(): undefined {
     enabled: Boolean(isOnLegacyHttp && !isWarningSnoozed),
     title,
     description: (
-      <Flex gap={4} paddingY={1} flexDirection="column">
-        <Flex>
-          <Text size={1} as="div" trim={true} tone="caution">
+      <VStack gap={5} paddingBlock={1}>
+        <HStack>
+          <Text type="supporting" as="div" hasCapsize>
             {t('network-check.slow-protocol-warning.description')}{' '}
           </Text>
-        </Flex>
-        <Flex gap={3}>
+        </HStack>
+        <HStack gap={3}>
           <Button
             as="a"
             href={HTTP_HELP_URL}
@@ -88,8 +90,8 @@ export function useNetworkProtocolCheck(): undefined {
             text={t('network-check.slow-protocol-warning.snooze-button.text')}
             onClick={handleSnooze}
           />
-        </Flex>
-      </Flex>
+        </HStack>
+      </VStack>
     ),
   })
 }

@@ -1,6 +1,7 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Inline} from '@sanity/ui'
-import {Text, Flex} from 'ui5'
 
 interface Props {
   body?: string
@@ -10,21 +11,21 @@ interface Props {
 const ToastDescription = (props: Props) => {
   const {body, title} = props
   return (
-    <Flex paddingY={1} gap={3} flexDirection="column">
-      <Inline gap={2}>
+    <VStack gap={3} paddingBlock={1}>
+      <HStack gap={2} wrap="wrap" align="center">
         <CalendarIcon />
         {title && (
-          <Text size={2} weight="semibold" as="div" trim={true}>
+          <Text type="body" weight="semibold" as="div" hasCapsize>
             {title}
           </Text>
         )}
-      </Inline>
+      </HStack>
       {body && (
-        <Text size={1} as="div" trim={true}>
+        <Text type="supporting" as="div" hasCapsize>
           {body}
         </Text>
       )}
-    </Flex>
+    </VStack>
   )
 }
 

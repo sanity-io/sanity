@@ -1,9 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps} from 'react'
-import {Text, VStack} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {type UpsellData, type UpsellDataResult} from '../types'
 import {UpsellPanel} from '../UpsellPanel'
 
@@ -77,27 +78,27 @@ const UPSELL_WITH_IMAGE = settled({...UPSELL_DATA, image: FIXTURE_IMAGE})
  */
 export function UpsellPanelStory() {
   return (
-    <Card padding={4} style={{maxWidth: 560}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 560}}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text color="secondary" type="supporting" weight="medium" as="div" hasCapsize>
             vertical bordered
           </Text>
           <UpsellPanel upsell={UPSELL} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text color="secondary" type="supporting" weight="medium" as="div" hasCapsize>
             horizontal bordered (image left, copy right)
           </Text>
           <UpsellPanel layout="horizontal" upsell={UPSELL_WITH_IMAGE} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text color="secondary" type="supporting" weight="medium" as="div" hasCapsize>
             vertical flush centered
           </Text>
           <UpsellPanel align="center" border={false} upsell={UPSELL} />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }

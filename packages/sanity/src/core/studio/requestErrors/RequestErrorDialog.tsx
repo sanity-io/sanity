@@ -1,16 +1,26 @@
 /* eslint-disable i18next/no-literal-string */
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, startTransition, useCallback, useEffect, useState} from 'react'
-import {Text, VStack, Flex, Box, Icon, Link} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {StudioCard} from '../../astryx'
 import {classifyStall, type StallKind} from '../../network/classifyStall'
 import {getMeasuredApiProtocol} from '../../network/isUsingLegacyHttp'
 import {snapshot} from '../../network/listenerLedger'
 import {getTrackedStudioTabScope} from '../../network/studioTabs'
 import {reloadStudio} from '../reloadStudio'
 import {type RequestErrorClaim} from './types'
+
+const styles = stylex.create({
+  list: {listStyleType: 'disc', margin: 0, paddingLeft: '1.25em'},
+  icon: {margin: '-0.375rem'},
+})
 
 /**
  * Things a user can check themselves when the studio can't reach the
@@ -28,10 +38,11 @@ const NETWORK_TROUBLESHOOTING: {key: string; content: ReactNode}[] = [
       <>
         Check{' '}
         <Link
+          type="inherit"
           href="https://status.sanity.io"
           style={{color: 'var(--card-link-fg-color)'}}
-          openInNewTab
-          underlined={false}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           status.sanity.io
         </Link>{' '}
@@ -80,22 +91,22 @@ function NetworkTroubleshooting() {
   )
 
   return (
-    <Card border radius={2} padding={3} tone="transparent">
+    <StudioCard border radius={2} padding={3} tone="transparent">
       <VStack gap={3}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+        <Text type="supporting" weight="medium" as="div" hasCapsize>
           Troubleshooting
         </Text>
-        <VStack as="ul" gap={3} style={{margin: 0, paddingLeft: '1.25em'}}>
+        <VStack as="ul" gap={3} xstyle={styles.list}>
           {tips.map((tip) => (
-            <Box as="li" key={tip.key}>
-              <Text size={1} muted as="div" trim={true}>
+            <li key={tip.key}>
+              <Text type="supporting" color="secondary" as="div" hasCapsize>
                 {tip.content}
               </Text>
-            </Box>
+            </li>
           ))}
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -215,23 +226,24 @@ export function RequestErrorDialog(props: {
             }
       }
     >
-      <VStack gap={4}>
-        <Text as="div" trim={true}>
+      <VStack gap={5}>
+        <Text as="div" hasCapsize>
           {message}
         </Text>
         {claim.type === 'networkError' ? <NetworkTroubleshooting /> : null}
         {claim.type === 'serverError' || claim.type === 'listenerError' ? (
-          <Text size={1} as="div" trim={true}>
+          <Text type="supporting" as="div" hasCapsize>
             <Link
+              type="inherit"
               href="https://status.sanity.io"
               style={{color: 'var(--card-link-fg-color)'}}
-              openInNewTab
-              underlined={false}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              <Flex as="span" alignItems="center" gap={2}>
+              <HStack as="span" align="center" gap={2}>
                 <span>Check Sanity Status</span>
-                <Icon size={1} icon={LaunchIcon} style={{margin: '-0.375rem'}} />
-              </Flex>
+                <Icon size="md" icon={LaunchIcon} xstyle={styles.icon} />
+              </HStack>
             </Link>
           </Text>
         ) : null}
@@ -278,8 +290,8 @@ function RateLimitedDialog(props: {
           },
         }}
       >
-        <VStack gap={4}>
-          <Text as="div" trim={true}>
+        <VStack gap={5}>
+          <Text as="div" hasCapsize>
             Too many requests at once. Reload the Studio to try again.
           </Text>
         </VStack>
@@ -309,8 +321,8 @@ function RateLimitedDialog(props: {
         },
       }}
     >
-      <VStack gap={4}>
-        <Text as="div" trim={true}>
+      <VStack gap={5}>
+        <Text as="div" hasCapsize>
           Too many requests at once. You can try again shortly.
         </Text>
       </VStack>

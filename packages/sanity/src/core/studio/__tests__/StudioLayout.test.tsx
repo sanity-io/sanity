@@ -1,17 +1,8 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen, waitFor} from '@testing-library/react'
-import {type ReactNode} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {type StudioReadyMeasured as StudioReadyMeasuredType} from '../__telemetry__/bootstrap.telemetry'
 import {type StudioLayoutComponent as StudioLayoutComponentType} from '../StudioLayoutComponent'
-
-// StudioLayout renders `@sanity/ui` components that require a `ThemeProvider`
-// via context. Wrap every render in a minimal studio theme.
-const wrapper = ({children}: {children: ReactNode}) => (
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
-)
 
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(),
@@ -145,7 +136,7 @@ describe('StudioLayoutComponent telemetry', () => {
   it('fires Studio Ready Measured once when active tool resolves', async () => {
     await setupWorkspace([makeTool('structure'), makeTool('vision')], 'structure')
 
-    render(<StudioLayoutComponent />, {wrapper})
+    render(<StudioLayoutComponent />)
 
     await waitFor(() => {
       expect(studioReadyCalls()).toHaveLength(1)
@@ -169,7 +160,7 @@ describe('StudioLayoutComponent telemetry', () => {
   it('does not fire Studio Ready Measured when no active tool is resolved', async () => {
     await setupWorkspace([makeTool('structure')], undefined)
 
-    render(<StudioLayoutComponent />, {wrapper})
+    render(<StudioLayoutComponent />)
 
     // Give effects a chance to run.
     await new Promise((resolve) => setTimeout(resolve, 0))
@@ -180,7 +171,7 @@ describe('StudioLayoutComponent telemetry', () => {
   it('fires Studio Ready Measured only once across re-renders', async () => {
     await setupWorkspace([makeTool('structure'), makeTool('vision')], 'structure')
 
-    const {rerender} = render(<StudioLayoutComponent />, {wrapper})
+    const {rerender} = render(<StudioLayoutComponent />)
 
     await waitFor(() => {
       expect(studioReadyCalls()).toHaveLength(1)
@@ -196,7 +187,7 @@ describe('StudioLayoutComponent telemetry', () => {
   it('treats the legacy desk tool name as an unknown tool', async () => {
     await setupWorkspace([makeTool('structure')], 'desk')
 
-    render(<StudioLayoutComponent />, {wrapper})
+    render(<StudioLayoutComponent />)
 
     expect(screen.getByTestId('tool-not-found')).toBeInTheDocument()
     expect(screen.queryByTestId('active-tool-structure')).not.toBeInTheDocument()

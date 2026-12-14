@@ -1,8 +1,19 @@
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
 import {useEffect} from 'react'
-import {Code, Text, Flex, Box} from 'ui5'
+
+import {StudioCard} from '../../astryx'
+
+const styles = stylex.create({
+  message: {whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'},
+  stack: {marginTop: primitives['--sanity-space-4'], overflow: 'auto'},
+})
 
 /**
  * @internal
@@ -25,44 +36,56 @@ export function ErrorMessage({error, message, path, stack}: ErrorMessageProps) {
   const last = path[path.length - 1]
 
   return (
-    <Flex flexDirection="column" gap={4} padding={4}>
-      <Flex flexDirection="column" gap={2}>
-        <Text weight="medium" size={3} as="div" trim={true}>
+    <VStack gap={5} padding={5}>
+      <VStack gap={2}>
+        <Text weight="medium" type="large" as="div" hasCapsize>
           {startCase(last.type)} Error
         </Text>
-      </Flex>
+      </VStack>
 
-      <Card tone="critical" overflow="auto" padding={4}>
-        <Code trim>{message}</Code>
-      </Card>
+      <StudioCard tone="critical" overflow="auto" padding={4}>
+        <Text type="code" size="xsm" as="div" color="inherit" xstyle={styles.message} hasCapsize>
+          {message}
+        </Text>
+      </StudioCard>
 
-      <Flex as="ul" flexDirection="column" gap={2}>
+      <VStack as="ul" gap={2}>
         {path.map(({name, type}, index) => (
           // oxlint-disable-next-line no-array-index-key
-          <Flex key={index} as="li" gap={2} alignItems="center">
-            <Box>
-              <Code trim>{name}</Code>
-            </Box>
-            <Box>
-              <Text muted size={1} as="div" trim={true}>
+          <HStack key={index} as="li" gap={2} align="center">
+            <div>
+              <Text type="code" size="xsm" as="div" hasCapsize>
+                {name}
+              </Text>
+            </div>
+            <div>
+              <Text type="supporting" color="secondary" as="div" hasCapsize>
                 {type}
               </Text>
-            </Box>
-          </Flex>
+            </div>
+          </HStack>
         ))}
-      </Flex>
+      </VStack>
 
       {stack && (
         <details>
-          <Text as="summary" trim={true}>
-            Stack Trace
-          </Text>
+          <summary>
+            <Text as="span" hasCapsize>
+              Stack Trace
+            </Text>
+          </summary>
 
-          <Box overflow="auto" marginTop={4}>
-            <Code trim>{stack}</Code>
-          </Box>
+          <div {...stylex.props(styles.stack)}>
+            <CodeBlock
+              code={stack}
+              hasCopyButton={false}
+              hasLanguageLabel={false}
+              container="section"
+              width="100%"
+            />
+          </div>
         </details>
       )}
-    </Flex>
+    </VStack>
   )
 }

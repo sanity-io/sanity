@@ -1,7 +1,7 @@
-import {useToast} from '@sanity/ui/toast'
 import {type ReactNode, useCallback, useEffect, useState} from 'react'
 import {useHotModuleReload} from 'use-hot-module-reload'
 
+import {useStudioToast} from '../astryx'
 import {SchemaError} from '../config/SchemaError'
 import {errorReporter} from '../error/errorReporter'
 import {isImportError} from '../error/isImportError'
@@ -40,7 +40,7 @@ export function StudioRootErrorHandler(props: StudioRootErrorHandlerProps) {
   const [errorState, setErrorState] = useState<ErrorState>()
 
   const handleResetError = useCallback(() => setErrorState(undefined), [])
-  const toast = useToast()
+  const toast = useStudioToast()
 
   useHotModuleReload(handleResetError)
 

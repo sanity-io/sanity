@@ -1,7 +1,7 @@
 import {type SchemaValidationProblemGroup} from '@sanity/types'
-import {Card} from '@sanity/ui'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {SchemaProblemGroups} from '../SchemaProblemGroups'
 
 const PROBLEM_GROUPS: SchemaValidationProblemGroup[] = [
@@ -39,9 +39,9 @@ const PROBLEM_GROUPS: SchemaValidationProblemGroup[] = [
 export function SchemaProblemGroupsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 520}}>
+      <StudioCard padding={4} style={{maxWidth: 520}}>
         <SchemaProblemGroups problemGroups={PROBLEM_GROUPS} />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

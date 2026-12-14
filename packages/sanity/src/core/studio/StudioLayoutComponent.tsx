@@ -1,6 +1,7 @@
 /* oxlint-disable @sanity/i18n/no-attribute-template-literals */
+import {VStack} from '@astryxdesign/core/VStack'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import startCase from 'lodash-es/startCase.js'
 import {
   Activity,
@@ -17,9 +18,8 @@ import {
 } from 'react'
 import {MountedToolsContext, NavbarContext, RouterContext} from 'sanity/_singletons'
 import {RouteScope, useRouterState} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Box, Flex} from 'ui5'
 
+import {StudioCard} from '../astryx'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {isDefaultRouteTool} from '../config/isDefaultRouteTool'
 import {type ActiveToolLayoutProps} from '../config/studio/types'
@@ -44,16 +44,20 @@ const DetectViteDevServerStopped = lazy(() => import('./ViteDevServerStopped'))
 
 const detectViteDevServerStopped = import.meta.hot && process.env.NODE_ENV === 'development'
 
-const SearchFullscreenPortalCard = styled(Card)`
-  height: 100%;
-  left: 0;
-  overflow: hidden;
-  overflow: clip;
-  position: fixed;
-  top: 0;
-  width: 100%;
-  z-index: 200;
-`
+const styles = stylex.create({
+  searchFullscreenPortal: {
+    height: '100%',
+    left: 0,
+    overflow: 'clip',
+    position: 'fixed',
+    top: 0,
+    width: '100%',
+    zIndex: 200,
+  },
+  toolFrame: {height: '100%', overflow: 'auto'},
+  toolScreen: {height: '100%'},
+  toolArea: {flex: 1, minHeight: 0},
+})
 
 // Module-level one-shot guard so the event fires once per page load, not
 // per-mount (StrictMode double-mounts in dev; re-mounting Studio shouldn't
@@ -83,12 +87,12 @@ function RenderTool({tool, ActiveToolLayout, toolMountT0Ref}: RenderToolProps) {
           here, below the navbar, instead of leaving its overflow to the page, which an embedding
           page may clip. It sits outside the `activeToolLayout` chain, so a layout that scrolls the
           tool itself (the Tasks sidebar layout) stays the innermost scroller and can lock it. */}
-      <Box data-ui="ToolFrame" height="100%" overflow="auto">
+      <div data-ui="ToolFrame" {...stylex.props(styles.toolFrame)}>
         <Suspense fallback={<LoadingBlock showText />}>
           <ActiveToolLayout activeTool={tool} />
           <ToolMountTimer toolName={tool.name} t0Ref={toolMountT0Ref} />
         </Suspense>
-      </Box>
+      </div>
     </RouteScope>
   )
 }
@@ -221,7 +225,7 @@ export function StudioLayoutComponent() {
 
   return (
     <MountedToolsContext.Provider value={mountedToolsContextValue}>
-      <Flex data-ui="ToolScreen" flexDirection="column" height="100%" data-testid="studio-layout">
+      <VStack data-ui="ToolScreen" xstyle={styles.toolScreen} data-testid="studio-layout">
         <NavbarContext.Provider value={navbarContextValue}>
           {/* No boundary here on purpose: the navbar's height depends on what it renders (the
               perspective bar with variants enabled, for one), so a lazy navbar suspends up to
@@ -235,7 +239,7 @@ export function StudioLayoutComponent() {
           <ToolNotFoundScreen toolName={activeToolName} />
         )}
         {searchFullscreenOpen && (
-          <SearchFullscreenPortalCard ref={setSearchFullscreenPortalEl} overflow="auto" />
+          <StudioCard ref={setSearchFullscreenPortalEl} xstyle={styles.searchFullscreenPortal} />
         )}
         {reactActivityModeEnabled ? (
           <StudioErrorBoundary>
@@ -244,7 +248,7 @@ export function StudioLayoutComponent() {
                 <DetectViteDevServerStopped />
               </Suspense>
             )}
-            <Card flex={1} hidden={searchFullscreenOpen}>
+            <StudioCard hidden={searchFullscreenOpen} xstyle={styles.toolArea}>
               {mountedTools.map(({tool, router: toolRouter}) => (
                 // Each tool keeps the root router context it last rendered with while active, so
                 // a hidden tool holds on to its own URL state instead of picking up the active
@@ -267,7 +271,7 @@ export function StudioLayoutComponent() {
                   </RouterContext.Provider>
                 </Activity>
               ))}
-            </Card>
+            </StudioCard>
           </StudioErrorBoundary>
         ) : (
           // By using the tool name as the key on the error boundary, we force it to re-render
@@ -282,7 +286,7 @@ export function StudioLayoutComponent() {
                 <DetectViteDevServerStopped />
               </Suspense>
             )}
-            <Card flex={1} hidden={searchFullscreenOpen}>
+            <StudioCard hidden={searchFullscreenOpen} xstyle={styles.toolArea}>
               {activeTool && (
                 <RenderTool
                   tool={activeTool}
@@ -290,10 +294,10 @@ export function StudioLayoutComponent() {
                   toolMountT0Ref={toolMountT0Ref}
                 />
               )}
-            </Card>
+            </StudioCard>
           </StudioErrorBoundary>
         )}
-      </Flex>
+      </VStack>
     </MountedToolsContext.Provider>
   )
 }

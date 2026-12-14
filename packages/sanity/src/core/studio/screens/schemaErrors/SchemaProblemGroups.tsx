@@ -1,32 +1,37 @@
 /* oxlint-disable i18next/no-literal-string */
+import {Breadcrumbs, BreadcrumbItem} from '@astryxdesign/core/Breadcrumbs'
+import {Code} from '@astryxdesign/core/Code'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {generateHelpUrl} from '@sanity/generate-help-url'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {type SchemaValidationProblemGroup} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Breadcrumbs} from '@sanity/ui/breadcrumbs'
+import * as stylex from '@stylexjs/stylex'
 import capitalize from 'lodash-es/capitalize.js'
 import {useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, VStack, Flex, Box, type TextProps, Icon, Link} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {getTypeInfo} from './getTypeInfo'
 
-const TONES: Record<'error' | 'warning', TextProps['tone']> = {
+const TONES = {
   error: 'critical',
   warning: 'caution',
-}
+} as const
 
-const SegmentSpan = styled.code`
-  && {
-    background: none;
-    color: inherit;
-  }
-`
-
-const ErrorMessageText = styled(Text)`
-  white-space: pre-line;
-`
+const styles = stylex.create({
+  icon: {margin: '-0.375rem'},
+  iconWrapper: {marginRight: primitives['--sanity-space-3']},
+  grow: {flexBasis: '0%', flexGrow: 1},
+  section: {marginTop: primitives['--sanity-space-4']},
+  segment: {backgroundColor: 'transparent', padding: 0},
+  muted: {color: 'var(--card-muted-fg-color)'},
+  message: {whiteSpace: 'pre-line'},
+})
 
 export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProblemGroup[]}) {
   const {problemGroups} = props
@@ -44,39 +49,39 @@ export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProbl
   }, [problemGroups])
 
   return (
-    <VStack as="ul" gap={4}>
+    <VStack as="ul" gap={5}>
       {items.map(({group, problem}, i) => {
         const isError = problem.severity === 'error'
         const schemaType = getTypeInfo(group)
         return (
           // oxlint-disable-next-line no-array-index-key
-          <Card key={i} border padding={4} radius={2} tone={TONES[problem.severity]}>
-            <Flex>
-              <Flex marginRight={3}>
+          <StudioCard key={i} border padding={4} radius={2} tone={TONES[problem.severity]}>
+            <HStack>
+              <HStack xstyle={styles.iconWrapper}>
                 <Icon
-                  muted
-                  size={1}
                   icon={isError ? ErrorOutlineIcon : WarningOutlineIcon}
-                  tone={TONES[problem.severity]}
-                  style={{margin: '-0.375rem'}}
+                  size="md"
+                  color={isError ? 'error' : 'warning'}
+                  xstyle={styles.icon}
                 />
-              </Flex>
+              </HStack>
 
-              <Box flexBasis="0%" flexGrow={1}>
-                <Text size={1} weight="medium" as="div" trim={true} tone={TONES[problem.severity]}>
+              <VStack xstyle={styles.grow}>
+                <Text type="supporting" weight="medium" as="div" color="inherit" hasCapsize>
                   {schemaType ? (
                     <>
                       {capitalize(schemaType.type)} type "{schemaType.name}"
                     </>
                   ) : null}
                 </Text>
-              </Box>
-            </Flex>
-            <Box marginTop={4}>
-              <Card border overflow="auto" padding={2} tone="inherit">
+              </VStack>
+            </HStack>
+            <div {...stylex.props(styles.section)}>
+              <StudioCard border overflow="auto" padding={2} tone="inherit">
                 <Breadcrumbs
+                  variant="supporting"
                   separator={
-                    <Text muted size={1} as="div" trim={true} tone={TONES[problem.severity]}>
+                    <Text type="supporting" as="div" color="inherit" xstyle={styles.muted}>
                       &rarr;
                     </Text>
                   }
@@ -87,63 +92,56 @@ export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProbl
                         segment.name || `<anonymous ${segment.type}>`,
                       )}:${segment.type}`
                       return (
-                        <Text
-                          // oxlint-disable-next-line no-array-index-key
-                          key={j}
-                          title={text}
-                          size={1}
-                          truncate={1}
-                          as="div"
-                          trim={true}
-                          tone={TONES[problem.severity]}
-                        >
-                          <SegmentSpan>{text}</SegmentSpan>
-                        </Text>
+                        // oxlint-disable-next-line no-array-index-key
+                        <BreadcrumbItem key={j}>
+                          <span title={text}>
+                            <Code color="inherit" size="inherit" xstyle={styles.segment}>
+                              {text}
+                            </Code>
+                          </span>
+                        </BreadcrumbItem>
                       )
                     }
 
                     if (segment.kind === 'property') {
                       return (
-                        <Text
-                          // oxlint-disable-next-line no-array-index-key
-                          key={j}
-                          title={segment.name}
-                          size={1}
-                          truncate={1}
-                          as="div"
-                          trim={true}
-                          tone={TONES[problem.severity]}
-                        >
-                          <SegmentSpan>{segment.name}</SegmentSpan>
-                        </Text>
+                        // oxlint-disable-next-line no-array-index-key
+                        <BreadcrumbItem key={j}>
+                          <span title={segment.name}>
+                            <Code color="inherit" size="inherit" xstyle={styles.segment}>
+                              {segment.name}
+                            </Code>
+                          </span>
+                        </BreadcrumbItem>
                       )
                     }
 
                     return null
                   })}
                 </Breadcrumbs>
-              </Card>
-            </Box>
+              </StudioCard>
+            </div>
 
-            <Box as="ul" marginTop={4}>
-              <Box as="li">
+            <VStack as="ul" xstyle={styles.section}>
+              <VStack as="li">
                 <VStack gap={3}>
-                  <ErrorMessageText
-                    muted
-                    size={1}
-                    forwardedAs="div"
-                    trim={true}
-                    tone={TONES[problem.severity]}
+                  <Text
+                    type="supporting"
+                    as="div"
+                    color="inherit"
+                    xstyle={[styles.muted, styles.message]}
+                    hasCapsize
                   >
                     {problem.message}
-                  </ErrorMessageText>
+                  </Text>
 
                   {problem.helpId && (
-                    <Text size={1} as="div" trim={true}>
+                    <Text type="supporting" as="div" hasCapsize>
                       <Link
+                        type="inherit"
                         href={generateHelpUrl(problem.helpId)}
-                        openInNewTab
-                        underlined={false}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         style={{color: 'var(--card-link-color)'}}
                       >
                         View documentation &rarr;
@@ -151,9 +149,9 @@ export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProbl
                     </Text>
                   )}
                 </VStack>
-              </Box>
-            </Box>
-          </Card>
+              </VStack>
+            </VStack>
+          </StudioCard>
         )
       })}
     </VStack>
