@@ -15,6 +15,7 @@ import {
 import {type EventsStore} from '../../../../../../core/store/events/types'
 import {createUserColorManager} from '../../../../../../core/user-color/manager'
 import {type DocumentPaneContextValue} from '../../../DocumentPaneContext'
+import type * as EventsTimelineMenuModule from '../../../timeline/events/EventsTimelineMenu'
 import {EventsInspector} from '../EventsInspector'
 
 const mockPaneParams = vi.hoisted(() => ({
@@ -56,6 +57,19 @@ vi.mock('../../../../../components/paneRouter/usePaneRouter', () => ({
 vi.mock('../../../useDocumentPane', () => ({
   useDocumentPane: () => mockDocumentPane.current,
 }))
+
+const mockSinceMenuEvents = vi.hoisted(() => ({current: [] as {id: string}[][]}))
+
+vi.mock('../../../timeline/events/EventsTimelineMenu', async (importOriginal) => {
+  const actual = await importOriginal<typeof EventsTimelineMenuModule>()
+  return {
+    ...actual,
+    EventsTimelineMenu: (props: Parameters<typeof actual.EventsTimelineMenu>[0]) => {
+      if (props.mode === 'since') mockSinceMenuEvents.current.push(props.events)
+      return <actual.EventsTimelineMenu {...props} />
+    },
+  }
+})
 
 vi.mock('../../../../../../core/store/events/EventsProvider', () => ({
   useEvents: () => mockEventsStore.current,
@@ -291,6 +305,32 @@ describe('EventsInspector', () => {
     expect(screen.queryByText('Same revision selected')).not.toBeInTheDocument()
     // Did not fall back to publishedComparisonBase diff
     expect(screen.queryByText('Updated draft')).not.toBeInTheDocument()
+  })
+
+  it('does not offer the published fallback in From while an older revision is selected', () => {
+    const createEvent = createDocumentVersionEvent({
+      id: 'draft-rev-1',
+      versionRevisionId: 'draft-rev-1',
+      timestamp: minutesAfterBase(10),
+    })
+    const editEvent = editDocumentVersionEvent({
+      id: 'draft-rev-2',
+      revisionId: 'draft-rev-2',
+      timestamp: minutesAfterBase(20),
+    })
+
+    mockEventsStore.current = {
+      ...mockEventsStore.current,
+      events: [editEvent, createEvent],
+      revision: {revisionId: 'draft-rev-1', loading: false, document: draftDoc},
+      sinceRevision: null,
+    }
+    mockSinceMenuEvents.current = []
+
+    render(<EventsInspector showChanges />, {wrapper})
+
+    const lastSinceMenuEvents = mockSinceMenuEvents.current.at(-1) ?? []
+    expect(lastSinceMenuEvents.map((event) => event.id)).not.toContain('@lastPublished')
   })
 
   it('respects an explicit since revision instead of forcing the published fallback', () => {

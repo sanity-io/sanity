@@ -190,9 +190,7 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
     selectedPerspectiveName !== 'published' &&
     displayed?._rev,
   )
-  const currentVersionId = selectedReleaseId
-    ? editState?.version?._id || documentId
-    : editState?.draft?._id || documentId
+  const currentVersionId = displayed?._id || documentId
 
   const publishedFallbackEvent = useMemo<PublishDocumentVersionEvent | null>(() => {
     if (hasPublishedEventInHistory || !canCompareWithPublished || !publishedComparisonBase) {
@@ -283,8 +281,10 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
           }
           return event
         })
-    return publishedFallbackEvent ? [...olderEvents, publishedFallbackEvent] : olderEvents
-  }, [events, toEvent, publishedFallbackEvent])
+    return publishedFallbackEvent && isComparingCurrent
+      ? [...olderEvents, publishedFallbackEvent]
+      : olderEvents
+  }, [events, toEvent, publishedFallbackEvent, isComparingCurrent])
   if (!events.length) {
     return (
       <Box paddingX={2}>
