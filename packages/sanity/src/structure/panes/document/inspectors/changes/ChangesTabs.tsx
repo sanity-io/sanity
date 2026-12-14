@@ -1,13 +1,12 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Card, TabList, TabPanel} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useState} from 'react'
 import {type DocumentInspectorProps, type TargetPerspective, usePerspective} from 'sanity'
 import {Translate, useTranslation, type TFunction} from 'sanity/i18n'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
+import {Box, Card, Flex, Icon, TabList, TabPanel, Text} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Tab} from '../../../../../ui-components/tab/Tab'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
@@ -48,12 +47,12 @@ export function ChangesTabs(props: DocumentInspectorProps) {
 
   return (
     <Flex
-      className={stylex.props(styles.fadeInFlex).className}
       flexDirection="column"
       padding={0}
       height="100%"
       data-ready={isReady ? '' : undefined}
       ref={setParentRef}
+      xstyle={styles.fadeInFlex}
     >
       <Card paddingBottom={1}>
         <Flex alignItems="center" padding={3} gap={2}>

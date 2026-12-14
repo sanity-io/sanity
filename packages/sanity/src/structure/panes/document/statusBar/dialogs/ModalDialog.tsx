@@ -1,11 +1,10 @@
-import {
-  Dialog, // oxlint-disable-line no-restricted-imports
-} from '@sanity/ui'
 import {useId} from 'react'
 import {type DocumentActionModalDialogProps} from 'sanity'
-import {Box} from 'ui5'
+import {useTranslation} from 'sanity/i18n'
 
-import {LegacyLayerProvider} from '../../../../../core/components/transitional/LegacyLayerProvider'
+import {useZIndex} from '../../../../../core/components/zOffsets/useZIndex'
+import {Box, Dialog} from '../../../../../kit'
+import {structureLocaleNamespace} from '../../../../i18n'
 import {DIALOG_WIDTH_TO_UI_WIDTH} from './constants'
 
 /**
@@ -15,6 +14,8 @@ import {DIALOG_WIDTH_TO_UI_WIDTH} from './constants'
 export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
   const {dialog} = props
   const dialogId = useId()
+  const {t} = useTranslation(structureLocaleNamespace)
+  const zOffsets = useZIndex()
 
   const footer = dialog.footer && (
     <Box paddingX={4} paddingY={3}>
@@ -23,19 +24,19 @@ export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
   )
 
   return (
-    <LegacyLayerProvider zOffset="fullscreen">
-      <Dialog
-        animate
-        __unstable_hideCloseButton={dialog.showCloseButton === false}
-        footer={footer}
-        header={dialog.header}
-        id={dialogId}
-        onClose={dialog.onClose}
-        onClickOutside={dialog.onClose}
-        width={dialog.width === undefined ? 1 : DIALOG_WIDTH_TO_UI_WIDTH[dialog.width]}
-      >
-        <Box padding={4}>{dialog.content}</Box>
-      </Dialog>
-    </LegacyLayerProvider>
+    <Dialog
+      animate
+      __unstable_hideCloseButton={dialog.showCloseButton === false}
+      closeButtonLabel={t('document-action.dialog.close-button.aria-label')}
+      footer={footer}
+      header={dialog.header}
+      id={dialogId}
+      onClose={dialog.onClose}
+      onClickOutside={dialog.onClose}
+      width={dialog.width === undefined ? 1 : DIALOG_WIDTH_TO_UI_WIDTH[dialog.width]}
+      zOffset={zOffsets.fullscreen}
+    >
+      <Box padding={4}>{dialog.content}</Box>
+    </Dialog>
   )
 }

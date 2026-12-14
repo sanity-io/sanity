@@ -9,15 +9,14 @@ import {
   type SchemaType,
   type ValidationMarker,
 } from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
 import {type ErrorInfo, Fragment, type MouseEvent, useCallback, useMemo, useState} from 'react'
 import {type DocumentInspectorProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
 import {mergeParseErrors} from '../../../../../core/form/store/utils/mergeParseErrors'
 import {useParseErrors} from '../../../../../core/form/studio/contexts/ParseErrors'
 import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
+import {Box, Card, type CardTone, Flex, Icon, Text, VStack} from '../../../../../kit'
 import {ErrorBoundary} from '../../../../../ui-components/errorBoundary/ErrorBoundary'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
