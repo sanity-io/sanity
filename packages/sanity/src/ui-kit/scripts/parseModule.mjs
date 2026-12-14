@@ -3,8 +3,15 @@
 import {parseSync} from '@babel/core'
 
 /**
+ * A Babel AST node. Typed loosely on purpose: the package build type-checks this file, and the
+ * Babel types are not portable into its declarations.
+ * @typedef {{type: string, start: number, end: number, [key: string]: any}} AstNode
+ */
+
+/**
  * @param {string} text
  * @param {string} file - decides whether JSX is enabled (`.tsx`, `.jsx`, `.js`, `.mjs`)
+ * @returns {{program: AstNode & {body: AstNode[]}}}
  */
 export function parseModule(text, file = 'file.tsx') {
   const isTypeScript = /\.[cm]?tsx?$/.test(file)
@@ -23,7 +30,13 @@ export function parseModule(text, file = 'file.tsx') {
   return ast
 }
 
-/** Calls `visit(node, parent)` for every node of the tree, parents first. */
+/**
+ * Calls `visit(node, parent)` for every node of the tree, parents first.
+ * @param {any} node
+ * @param {(node: AstNode, parent: AstNode | null) => void} visit
+ * @param {AstNode | null} [parent]
+ * @returns {void}
+ */
 export function walk(node, visit, parent = null) {
   if (!node || typeof node.type !== 'string') return
   visit(node, parent)
@@ -45,7 +58,11 @@ export function walk(node, visit, parent = null) {
   }
 }
 
-/** The name a specifier imports or exports: an identifier or a string literal (`'a-b'`). */
+/**
+ * The name a specifier imports or exports: an identifier or a string literal (`'a-b'`).
+ * @param {AstNode} node
+ * @returns {string}
+ */
 export function specifierName(node) {
   return node.type === 'StringLiteral' ? node.value : node.name
 }

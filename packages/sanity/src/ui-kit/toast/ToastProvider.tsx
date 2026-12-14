@@ -4,7 +4,6 @@ import {clsx} from 'clsx'
 import {
   type CSSProperties,
   type ReactNode,
-  use,
   useEffect,
   useEffectEvent,
   useLayoutEffect,
@@ -283,18 +282,4 @@ export function ToastProvider(props: ToastProviderProps) {
       </Toast.Provider>
     </ToastContext>
   )
-}
-
-/**
- * Returns `push()`, which shows a toast.
- *
- * @public
- */
-export function useToast(): ToastContextValue {
-  const value = use(ToastContext)
-
-  if (!value) throw new Error('useToast(): missing context value')
-  if (value.version !== 0) throw new Error('useToast(): the context value is not compatible')
-
-  return value
 }
