@@ -183,7 +183,7 @@ export function StudioInfoDialog(props: StudioInfoDialogProps) {
         ? 'suggest'
         : 'neutral'
   return (
-    <Dialog width={0} onClickOutside={onClose} id={dialogId} padding={false}>
+    <Dialog width={0} onClickOutside={onClose} onClose={onClose} id={dialogId} padding={false}>
       {versionCheckStatus?.checking ? (
         <Flex className={checkingSpinner} margin={2} padding={2}>
           <Spinner size={0} />
