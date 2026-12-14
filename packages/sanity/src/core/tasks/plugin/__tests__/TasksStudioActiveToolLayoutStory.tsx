@@ -1,8 +1,8 @@
-import {Card} from '@sanity/ui'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../astryx'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {type Tool} from '../../../config/types'
 import {type TasksMode} from '../../context/enabled/types'
 import {type TasksNavigationContextValue} from '../../context/navigation/types'
@@ -32,11 +32,11 @@ const pending = new Promise<TasksMode>(() => {})
 
 function renderTool() {
   return (
-    <Card height="fill" padding={4} tone="transparent">
-      <Text muted size={1}>
+    <StudioCard padding={4} style={{height: '100%'}} tone="transparent">
+      <TextWithTone tone="neutral" muted size={1}>
         Active tool
-      </Text>
-    </Card>
+      </TextWithTone>
+    </StudioCard>
   )
 }
 

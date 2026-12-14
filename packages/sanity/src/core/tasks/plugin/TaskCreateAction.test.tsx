@@ -1,4 +1,3 @@
-import {type ToastContextValue, useToast} from '@sanity/ui/toast'
 import {renderHook} from '@testing-library/react'
 import {act, type ReactNode, Suspense} from 'react'
 import {
@@ -9,6 +8,7 @@ import {
 } from 'sanity/_singletons'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {useStudioToast} from '../../astryx/toast/useStudioToast'
 import {type DocumentActionDescription} from '../../config/document/actions'
 import {type TasksMode} from '../context/enabled/types'
 import {type TasksNavigationContextValue} from '../context/navigation/types'
@@ -20,18 +20,11 @@ vi.mock('react-i18next', async (importOriginal) => ({
   ...(await importOriginal()),
   useTranslation: () => ({t: (key: string) => key}),
 }))
-vi.mock('@sanity/ui/toast', async () => {
-  const actual = await vi.importActual('@sanity/ui/toast')
-  const useToastMock = vi.fn()
-  return new Proxy(actual, {
-    get: (target, property: keyof typeof actual) => {
-      if (property === 'useToast') return useToastMock
-      return target[property]
-    },
-  })
-})
+vi.mock('../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(),
+}))
 
-const mockUseToast = vi.mocked(useToast)
+const mockUseToast = vi.mocked(useStudioToast)
 
 const navigation = {
   state: {
@@ -64,7 +57,7 @@ const upsell = {
   },
 } satisfies TasksUpsellContextValue
 
-const toast = {push: vi.fn(() => 'toast-id'), version: 0.0} satisfies ToastContextValue
+const toast = {push: vi.fn(() => 'toast-id')}
 
 const tasks = {
   activeDocument: {documentId: 'doc-a', documentType: 'article'},

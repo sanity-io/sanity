@@ -1,3 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {VStack} from '@astryxdesign/core/VStack'
 import {createConnectionMachine, createController} from '@sanity/comlink'
 import {
   createCompatibilityActors,
@@ -11,8 +14,7 @@ import {
   urlSearchParamVercelSetBypassCookie,
   type VercelSetBypassCookieValue,
 } from '@sanity/preview-url-secret/constants'
-import {Card, usePrefersReducedMotion} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useSelector} from '@xstate/react'
 import {AnimatePresence, motion, MotionConfig} from 'motion/react'
 import {
@@ -30,12 +32,15 @@ import {
 } from 'react'
 import {useCurrentUser} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Spinner, Code, Text, Flex, VStack, Eyebrow} from 'ui5'
 
+import {StudioCard, useStudioToast} from '../../core/astryx'
+import {usePrefersReducedMotion} from '../../core/astryx/hooks/usePrefersReducedMotion'
+import {TextWithTone} from '../../core/components/textWithTone/TextWithTone'
 import {STUDIO_RESIZE_TRANSITION_TYPE} from '../../core/viewTransitions/transitionTypes'
 import {Button} from '../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ErrorCard} from '../components/ErrorCard'
+import {ErrorDetails} from '../components/ErrorDetails'
 import {presentationLocaleNamespace} from '../i18n'
 import {type OpenPreviewUrlRef} from '../machines/open-preview-url'
 import {type PresentationMachineRef} from '../machines/presentation-machine'
@@ -54,7 +59,20 @@ import {IFRAME_VIEWPORT_TRANSITION, IFrame} from './IFrame'
 import {MissingPreviewAccessCard} from './MissingPreviewAccessCard'
 import {PreviewHeader} from './PreviewHeader'
 
-const MotionFlex = motion.create(Flex)
+const styles = stylex.create({
+  card: {
+    flex: 1,
+  },
+  stage: {
+    height: '100%',
+    position: 'relative',
+  },
+  centered: {
+    alignItems: 'center',
+    display: 'flex',
+    justifyContent: 'center',
+  },
+})
 
 /** @public */
 export interface PreviewProps {
@@ -288,7 +306,7 @@ export const Preview = memo(function PreviewComponent(
     <PreviewHeader {...props} iframeRef={ref} options={header} viewport={currentViewport} />
   )
 
-  const toast = useToast()
+  const toast = useStudioToast()
   const allowOrigins = useAllowPatterns(previewUrlRef)
   const [checkOrigin, setCheckOrigin] = useState<false | string>(false)
   const [reportedMismatches] = useState(new Set<string>())
@@ -415,27 +433,23 @@ export const Preview = memo(function PreviewComponent(
     <MotionConfig transition={prefersReducedMotion ? {duration: 0} : undefined}>
       <TooltipDelayGroupProvider>
         {previewHeader}
-        <Card flex={1} tone="transparent">
-          <Flex
-            alignItems="center"
-            height="100%"
-            justifyContent="center"
+        <StudioCard tone="transparent" xstyle={styles.card}>
+          <HStack
+            align="center"
+            justify="center"
             padding={currentViewport === 'desktop' ? 0 : 2}
-            style={{
-              position: 'relative',
-              cursor: iframeIsBusy ? 'wait' : undefined,
-            }}
+            style={{cursor: iframeIsBusy ? 'wait' : undefined}}
+            xstyle={styles.stage}
           >
             <AnimatePresence>
               {showMissingPreviewSecretAccess ? (
-                <MotionFlex
+                <motion.div
                   key="missing-preview-secret-access"
+                  {...stylex.props(styles.centered)}
                   initial="initial"
                   animate="animate"
                   exit="exit"
                   variants={errorVariants}
-                  justifyContent="center"
-                  alignItems="center"
                   style={{
                     background: 'var(--card-bg-color)',
                     inset: '0',
@@ -448,15 +462,14 @@ export const Preview = memo(function PreviewComponent(
                     roles={currentUser?.roles}
                     onContinueAnyway={handleContinueWithoutPreviewSecret}
                   />
-                </MotionFlex>
+                </motion.div>
               ) : showOverlaysConnectionStatus ? (
-                <MotionFlex
+                <motion.div
+                  {...stylex.props(styles.centered)}
                   initial="initial"
                   animate="animate"
                   exit="exit"
                   variants={spinnerVariants}
-                  justifyContent="center"
-                  alignItems="center"
                   style={{
                     inset: '0',
                     position: 'absolute',
@@ -472,13 +485,7 @@ export const Preview = memo(function PreviewComponent(
                     zIndex: 1,
                   }}
                 >
-                  <Flex
-                    style={sizes[currentViewport]}
-                    justifyContent="center"
-                    alignItems="center"
-                    flexDirection="column"
-                    gap={4}
-                  >
+                  <VStack align="center" gap={5} justify="center" style={sizes[currentViewport]}>
                     {overlaysConnectionTimedOut && (
                       <Button
                         disabled
@@ -487,36 +494,25 @@ export const Preview = memo(function PreviewComponent(
                         style={{opacity: 0}}
                       />
                     )}
-                    <Card
+                    <StudioCard
                       radius={2}
                       tone={overlaysConnectionTimedOut ? 'caution' : 'inherit'}
                       padding={4}
                       shadow={1}
                     >
-                      <Flex
-                        justifyContent="center"
-                        alignItems="center"
-                        flexDirection="column"
-                        gap={4}
-                      >
-                        <Spinner
-                          style={{
-                            color: 'var(--sui-foreground-low)',
-                          }}
-                        />
-                        <Text
+                      <VStack align="center" gap={5} justify="center">
+                        <Spinner shade="subtle" />
+                        <TextWithTone
+                          tone={overlaysConnectionTimedOut ? 'caution' : 'neutral'}
                           muted
                           size={1}
-                          as="div"
-                          trim={true}
-                          tone={overlaysConnectionTimedOut ? 'caution' : undefined}
                         >
                           {overlaysConnectionTimedOut
                             ? t('preview-frame.status', {context: 'timeout'})
                             : t('preview-frame.status', {context: 'connecting'})}
-                        </Text>
-                      </Flex>
-                    </Card>
+                        </TextWithTone>
+                      </VStack>
+                    </StudioCard>
                     {overlaysConnectionTimedOut && (
                       <Button
                         // mode="ghost"
@@ -525,47 +521,35 @@ export const Preview = memo(function PreviewComponent(
                         text={t('preview-frame.continue-button.text')}
                       />
                     )}
-                  </Flex>
-                </MotionFlex>
+                  </VStack>
+                </motion.div>
               ) : showLoadingOverlay ? (
-                <MotionFlex
+                <motion.div
+                  {...stylex.props(styles.centered)}
                   initial="initial"
                   animate="animate"
                   exit="exit"
                   variants={spinnerVariants}
-                  justifyContent="center"
-                  alignItems="center"
                   style={{
                     inset: '0',
                     position: 'absolute',
                     // boxShadow: '0 0 0 1px var(--card-shadow-outline-color)',
                   }}
                 >
-                  <Flex
-                    style={sizes[currentViewport]}
-                    justifyContent="center"
-                    alignItems="center"
-                    flexDirection="column"
-                    gap={4}
-                  >
-                    <Spinner
-                      style={{
-                        color: 'var(--sui-foreground-low)',
-                      }}
-                    />
-                    <Text muted size={1} as="div" trim={true}>
+                  <VStack align="center" gap={5} justify="center" style={sizes[currentViewport]}>
+                    <Spinner shade="subtle" />
+                    <TextWithTone tone="neutral" muted size={1}>
                       {t('preview-frame.status', {context: 'loading'})}
-                    </Text>
-                  </Flex>
-                </MotionFlex>
+                    </TextWithTone>
+                  </VStack>
+                </motion.div>
               ) : showErrorCard ? (
-                <MotionFlex
+                <motion.div
+                  {...stylex.props(styles.centered)}
                   initial="initial"
                   animate="animate"
                   exit="exit"
                   variants={errorVariants}
-                  justifyContent="center"
-                  alignItems="center"
                   style={{
                     background: 'var(--card-bg-color)',
                     inset: '0',
@@ -584,34 +568,20 @@ export const Preview = memo(function PreviewComponent(
                     {devMode && (
                       <>
                         {overlaysConnection !== 'connected' && (
-                          <Card padding={3} radius={2} tone="critical">
-                            <VStack gap={3}>
-                              <Eyebrow muted size={0} tone="critical" as="div" trim>
-                                {t('preview-frame.overlay.connection-status.label')}
-                              </Eyebrow>
-                              <Code size={1} trim>
-                                {t('channel.status', {context: overlaysConnection})}
-                              </Code>
-                            </VStack>
-                          </Card>
+                          <ErrorDetails label={t('preview-frame.overlay.connection-status.label')}>
+                            {t('channel.status', {context: overlaysConnection})}
+                          </ErrorDetails>
                         )}
 
                         {loadersConnection !== 'connected' && (
-                          <Card padding={3} radius={2} tone="critical">
-                            <VStack gap={3}>
-                              <Eyebrow muted size={0} tone="critical" as="div" trim>
-                                {t('preview-frame.loader.connection-status.label')}
-                              </Eyebrow>
-                              <Code size={1} trim>
-                                {t('channel.status', {context: loadersConnection})}
-                              </Code>
-                            </VStack>
-                          </Card>
+                          <ErrorDetails label={t('preview-frame.loader.connection-status.label')}>
+                            {t('channel.status', {context: loadersConnection})}
+                          </ErrorDetails>
                         )}
                       </>
                     )}
                   </ErrorCard>
-                </MotionFlex>
+                </motion.div>
               ) : null}
             </AnimatePresence>
             <IFrame
@@ -624,8 +594,8 @@ export const Preview = memo(function PreviewComponent(
               style={iframeViewportStyles[currentViewport]}
               variants={iframeVariants}
             />
-          </Flex>
-        </Card>
+          </HStack>
+        </StudioCard>
       </TooltipDelayGroupProvider>
     </MotionConfig>
   )

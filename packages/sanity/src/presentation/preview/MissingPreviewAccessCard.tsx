@@ -1,16 +1,18 @@
 import {type Role} from '@sanity/types'
-import {type CardProps} from '@sanity/ui'
 import {useListFormat} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 
-import {ErrorCard} from '../components/ErrorCard'
+import {ErrorCard, type ErrorCardProps} from '../components/ErrorCard'
 import {presentationLocaleNamespace} from '../i18n'
 
 export function MissingPreviewAccessCard(
   props: {
     roles: Role[] | undefined
     onContinueAnyway: () => void
-  } & Omit<CardProps, 'children'>,
+  } & Omit<
+    ErrorCardProps,
+    'children' | 'title' | 'message' | 'continueAnywayText' | 'onRetry' | 'onContinueAnyway'
+  >,
 ): React.JSX.Element {
   const {roles, onContinueAnyway, ...restProps} = props
   const {t} = useTranslation(presentationLocaleNamespace)

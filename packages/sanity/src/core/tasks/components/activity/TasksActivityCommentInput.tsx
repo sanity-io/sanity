@@ -1,7 +1,7 @@
 import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {use, useCallback, useMemo, useRef, useState} from 'react'
 
+import {StudioCard} from '../../../astryx'
 import {
   CommentInput,
   type CommentInputHandle,
@@ -36,13 +36,13 @@ export function TasksActivityCommentInput(props: TasksCommentActivityInputProps)
 
   return (
     <ActivityItem userId={props.currentUser.id} avatarPaddingTop={3}>
-      <Card tone="transparent" radius={3} padding={2}>
+      <StudioCard tone="transparent" radius={3} padding={2}>
         {comments.legacy ? (
           <TasksActivityCommentInputV1 {...props} />
         ) : (
           <TasksActivityCommentInputV2 {...props} />
         )}
-      </Card>
+      </StudioCard>
     </ActivityItem>
   )
 }

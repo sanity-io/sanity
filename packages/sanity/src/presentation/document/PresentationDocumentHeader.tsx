@@ -1,27 +1,24 @@
-import {rem} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, use} from 'react'
 import {type ObjectSchemaType, type PublishedId} from 'sanity'
 import {PresentationDocumentContext} from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
 
 import {FormRow} from '../../core/form/components/layout/FormRow'
 import {type PresentationPluginOptions} from '../types'
 import {LocationsBanner} from './LocationsBanner'
 
-const LocationStack = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    display: flex;
-    flex-direction: column;
-    gap: ${rem(theme.space[2])};
-    min-height: ${rem(42)};
-    margin-bottom: ${rem(theme.space[5])};
-
-    &:empty {
-      display: none;
-    }
-  `
+const styles = stylex.create({
+  locationStack: {
+    display: {
+      'default': 'flex',
+      ':empty': 'none',
+    },
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-2'],
+    marginBottom: primitives['--sanity-space-5'],
+    minHeight: '2.625rem',
+  },
 })
 
 export function PresentationDocumentHeader(props: {
@@ -44,7 +41,7 @@ export function PresentationDocumentHeader(props: {
 
   return (
     <FormRow>
-      <LocationStack>
+      <div {...stylex.props(styles.locationStack)}>
         {contextOptions.map((_options, idx) => (
           <LocationsBanner
             // oxlint-disable-next-line no-array-index-key
@@ -57,7 +54,7 @@ export function PresentationDocumentHeader(props: {
             version={version}
           />
         ))}
-      </LocationStack>
+      </div>
     </FormRow>
   )
 }

@@ -1,19 +1,48 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {UserIcon} from '@sanity/icons/User'
-import {Badge, TextInput, VirtualList} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import deburr from 'lodash-es/deburr.js'
 import {type ChangeEvent, type KeyboardEvent, useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Container, Flex, Box} from 'ui5'
 
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../../ui-components/menuItem/MenuItem'
+import {StudioInput} from '../../../../../components/inputs/StudioInput'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
+import {TextWithTone} from '../../../../../components/textWithTone/TextWithTone'
 import {type UserWithPermission} from '../../../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useMentionUser} from '../../../../context/mentionUser/useMentionUser'
 import {tasksLocaleNamespace} from '../../../../i18n'
 import {TasksUserAvatar} from '../../../TasksUserAvatar'
-import {mentionUserMenuItemText, styledMenu} from './AssigneeSelectionMenu.css'
+
+const styles = stylex.create({
+  menu: {
+    borderRadius: 3,
+    width: 308,
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  name: {
+    minWidth: 0,
+  },
+  list: {
+    maxHeight: 320,
+    overflowY: 'scroll',
+    paddingTop: primitives['--sanity-space-2'],
+  },
+  loading: {
+    maxWidth: primitives['--sanity-container-0'],
+    width: '100%',
+  },
+})
 
 type SelectItemHandler = (id: string) => void
 
@@ -32,25 +61,25 @@ function MentionUserMenuItem(props: {
       disabled={!user.granted}
       pressed={pressed}
       renderMenuItem={() => (
-        <Flex alignItems="center" gap={3}>
-          <Flex alignItems="center" gap={2} flexBasis="0%" flexGrow={1}>
+        <HStack align="center" gap={3}>
+          <HStack align="center" gap={2} xstyle={styles.grow}>
             <TasksUserAvatar user={user.id ? user : undefined} size={1} />
-            <Text
-              className={mentionUserMenuItemText}
-              size={1}
-              truncate={1}
-              title={user.displayName}
-              as="div"
-              trim={true}
-            >
-              {user.displayName}
-            </Text>
-          </Flex>
+            <div {...stylex.props(styles.name)} title={user.displayName}>
+              <Text
+                as="div"
+                color="inherit"
+                hasCapsize
+                hasTruncateTooltip={false}
+                maxLines={1}
+                type="supporting"
+              >
+                {user.displayName}
+              </Text>
+            </div>
+          </HStack>
 
-          {!user.granted && (
-            <Badge fontSize={1}>{t('form.input.assignee.unauthorized.text')}</Badge>
-          )}
-        </Flex>
+          {!user.granted && <Badge label={t('form.input.assignee.unauthorized.text')} />}
+        </HStack>
       )}
     />
   )
@@ -141,36 +170,35 @@ function MentionsMenu({onSelect, value = ''}: {onSelect: SelectItemHandler; valu
 
   if (mentionOptions.loading) {
     return (
-      <Container size={0}>
+      <div {...stylex.props(styles.loading)}>
         <LoadingBlock showText />
-      </Container>
+      </div>
     )
   }
 
   return (
     <div onKeyDown={handleKeyDown}>
-      <TextInput
+      <StudioInput
         placeholder={t('form.input.assignee.search.placeholder')}
         autoFocus
-        border={false}
         onChange={handleSearchChange}
         value={searchTerm}
         fontSize={1}
-        icon={UserIcon}
+        prefix={<Icon color="secondary" icon={UserIcon} size="sm" />}
         ref={inputRef}
         name="assigneeSearch"
         autoComplete="off"
       />
 
-      <div style={{maxHeight: '320px', overflowY: 'scroll', paddingTop: '8px'}}>
+      <div {...stylex.props(styles.list)}>
         {filteredOptions.length === 0 ? (
-          <Box padding={3}>
-            <Text align="center" size={1} muted as="div" trim={true}>
+          <VStack padding={3}>
+            <TextWithTone tone="neutral" muted size={1} align="center">
               {t('form.input.assignee.search.no-users.text')}
-            </Text>
-          </Box>
+            </TextWithTone>
+          </VStack>
         ) : (
-          <VirtualList items={filteredOptions} renderItem={renderItem} />
+          filteredOptions.map(renderItem)
         )}
       </div>
     </div>
@@ -189,7 +217,7 @@ export function AssigneeSelectionMenu(props: {
       button={menuButton}
       id="assign-user-menu"
       menu={
-        <Menu className={styledMenu}>
+        <Menu {...stylex.props(styles.menu)}>
           <MentionsMenu onSelect={onSelect} value={value} />
         </Menu>
       }

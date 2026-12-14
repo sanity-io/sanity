@@ -1,3 +1,6 @@
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Switch} from '@astryxdesign/core/Switch'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ClientPerspective, type SyncTag} from '@sanity/client'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {ShareIcon} from '@sanity/icons/Share'
@@ -8,18 +11,18 @@ import {
   enablePreviewAccessSharing,
 } from '@sanity/preview-url-secret/toggle-preview-access-sharing'
 import {setSecretSearchParams} from '@sanity/preview-url-secret/without-secret-search-params'
-import {Card, Switch} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion} from 'motion/react'
 import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {useClient, useCurrentUser} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Spinner, Text, Grid, Box, VStack} from 'ui5'
 
+import {StudioCard, useStudioToast} from '../../core/astryx'
+import {TextWithTone} from '../../core/components/textWithTone/TextWithTone'
 import {pauseWhileDocumentHidden} from '../../core/store/listenerGate/listenerGate'
 import {Button} from '../../ui-components/button/Button'
 import {Menu} from '../../ui-components/menu/Menu'
+import {MenuDivider} from '../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
@@ -27,7 +30,6 @@ import {API_VERSION} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
 import {encodeStudioPerspective} from '../util/encodeStudioPerspective'
 import {type PreviewProps} from './Preview'
-import {styledSanityMonogram} from './SharePreviewMenu.css'
 
 const QRCodeSVG = lazy(() => import('./QRCodeSVG'))
 
@@ -40,14 +42,41 @@ export interface SharePreviewMenuProps {
   variant: string | undefined
 }
 
-// Keep in sync with the `height`/`width` in `SharePreviewMenu.css.ts`
+// Keep in sync with the `height`/`width` of `styles.monogram`
 const QrCodeLogoSize = 24
 const QrCodeLogoPadding = 16
 const QrSize = 224
 
-const MotionSpinner = motion.create(Spinner)
-const MotionText = motion.create(Text)
 const MotionMonogram = motion.create(SanityMonogram)
+
+const styles = stylex.create({
+  monogram: {
+    height: 24,
+    left: '50%',
+    position: 'absolute',
+    top: '50%',
+    transform: 'translate(-50%, -50%)',
+    width: 24,
+  },
+  qr: {
+    alignItems: 'center',
+    aspectRatio: '1 / 1',
+    display: 'flex',
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  placeholder: {
+    maxWidth: 100,
+    textAlign: 'center',
+    textWrap: 'pretty',
+  },
+  switchRow: {
+    paddingInline: 12,
+    paddingTop: 12,
+  },
+})
+
+function noop() {}
 
 export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Element {
   const {
@@ -59,7 +88,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
     variant,
   } = props
   const {t} = useTranslation(presentationLocaleNamespace)
-  const {push: pushToast} = useToast()
+  const {push: pushToast} = useStudioToast()
   const client = useClient({apiVersion: API_VERSION})
   const currentUser = useCurrentUser()
   const [loading, setLoading] = useState(true)
@@ -218,76 +247,52 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
         <Menu style={{maxWidth: 248}} padding={canUseSharedPreviewAccess ? undefined : 0}>
           {canUseSharedPreviewAccess ? (
             <>
-              <label style={{cursor: 'pointer'}}>
-                <Grid
-                  gridTemplateColumns="repeat(2, minmax(0, 1fr))"
-                  gridTemplateRows="repeat(2, minmax(0, 1fr))"
-                  columnGap={3}
-                  rowGap={1}
-                  style={{
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    gridTemplateColumns: 'min-content 1fr',
-                    gridTemplateRows: 'min-content',
-                  }}
-                  paddingTop={3}
-                  paddingX={3}
+              <div {...stylex.props(styles.switchRow)}>
+                <Tooltip
+                  animate
+                  content={t('share-preview-menu.toggle-button.tooltip', {
+                    context: url ? 'disable' : 'enable',
+                  })}
+                  fallbackPlacements={['bottom-start']}
+                  placement="bottom"
+                  portal
                 >
-                  <Tooltip
-                    animate
-                    content={
-                      <Text size={1} as="div" trim={true}>
-                        {t('share-preview-menu.toggle-button.tooltip', {
-                          context: url ? 'disable' : 'enable',
-                        })}
-                      </Text>
-                    }
-                    fallbackPlacements={['bottom-start']}
-                    placement="bottom"
-                    portal
-                  >
+                  <div>
                     <Switch
-                      checked={enabling || (url !== null && !disabling)}
-                      readOnly={enabling || disabling}
-                      indeterminate={loading}
+                      description={t('share-preview-menu.toggle-button.label', {
+                        context: 'second-line',
+                      })}
+                      isLoading={busy}
+                      label={t('share-preview-menu.toggle-button.label', {
+                        context: 'first-line',
+                      })}
                       onChange={
                         !canToggleSharePreviewAccess
                           ? handleUnableToToggle
-                          : url
-                            ? handleDisableSharing
-                            : handleEnableSharing
+                          : enabling || disabling
+                            ? noop
+                            : url
+                              ? handleDisableSharing
+                              : handleEnableSharing
                       }
+                      value={enabling || (url !== null && !disabling)}
                     />
-                  </Tooltip>
-                  <Text size={1} weight="medium" as="div" trim={true}>
-                    {t('share-preview-menu.toggle-button.label', {context: 'first-line'})}
-                  </Text>
-                  <span />
-                  <Text muted size={1} as="div" trim={true}>
-                    {t('share-preview-menu.toggle-button.label', {context: 'second-line'})}
-                  </Text>
-                </Grid>
-              </label>
-              <Box padding={3} paddingTop={2}>
+                  </div>
+                </Tooltip>
+              </div>
+              <VStack padding={3} paddingBlockStart={2}>
                 <VStack gap={3}>
-                  <Card
-                    tone={busy || !url ? 'transparent' : undefined}
-                    style={{
-                      position: 'relative',
-                      aspectRatio: '1 / 1',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
-                  >
+                  <StudioCard tone={busy || !url ? 'transparent' : undefined} xstyle={styles.qr}>
                     <AnimatePresence>
                       {busy ? (
-                        <MotionSpinner
-                          style={{color: 'var(--sui-foreground-low)'}}
+                        <motion.div
+                          key="busy"
                           initial={{opacity: 0}}
                           animate={{opacity: 1}}
                           exit={{opacity: 0}}
-                        />
+                        >
+                          <Spinner shade="subtle" />
+                        </motion.div>
                       ) : url ? (
                         <>
                           <Suspense fallback={<Spinner />}>
@@ -299,7 +304,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                               logoSize={QrCodeLogoSize + QrCodeLogoPadding}
                             />
                             <MotionMonogram
-                              className={styledSanityMonogram}
+                              {...stylex.props(styles.monogram)}
                               initial={{opacity: -0.5}}
                               animate={{opacity: 1.5}}
                               exit={{opacity: 0}}
@@ -307,26 +312,25 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                           </Suspense>
                         </>
                       ) : (
-                        <MotionText
-                          muted
-                          size={1}
-                          style={{maxWidth: '100px', textWrap: 'pretty', textAlign: 'center'}}
+                        <motion.div
+                          key="placeholder"
+                          {...stylex.props(styles.placeholder)}
                           initial={{opacity: 0}}
                           animate={{opacity: 1}}
                           exit={{opacity: 0}}
-                          trim
-                          as="div"
                         >
-                          {t('share-preview-menu.qr-code.placeholder')}
-                        </MotionText>
+                          <TextWithTone tone="neutral" muted size={1} align="center">
+                            {t('share-preview-menu.qr-code.placeholder')}
+                          </TextWithTone>
+                        </motion.div>
                       )}
                     </AnimatePresence>
-                  </Card>
-                  <Text muted size={1} as="div" trim={true}>
+                  </StudioCard>
+                  <TextWithTone tone="neutral" muted size={1}>
                     {t('share-preview-menu.qr-code.instructions')}
-                  </Text>
+                  </TextWithTone>
                 </VStack>
-              </Box>
+              </VStack>
               <MenuDivider />
               <MenuItem
                 disabled={!url || disabling}
@@ -336,11 +340,11 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
               />
             </>
           ) : (
-            <Card padding={2} tone="caution" radius={3}>
-              <Text style={{textWrap: 'pretty'}} as="div" trim={true} tone="caution">
+            <StudioCard padding={2} tone="caution" radius={3}>
+              <TextWithTone tone="caution" size={2} style={{textWrap: 'pretty'}}>
                 {t('share-preview-menu.error', {context: 'missing-grants'})}
-              </Text>
-            </Card>
+              </TextWithTone>
+            </StudioCard>
           )}
         </Menu>
       }

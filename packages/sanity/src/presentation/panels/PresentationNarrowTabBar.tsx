@@ -1,9 +1,9 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {TabList} from '@astryxdesign/core/TabList'
-import {Card} from '@sanity/ui'
 import {type FunctionComponent, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
+import {StudioCard} from '../../core/astryx'
 import {Tab} from '../../ui-components/tab/Tab'
 import {presentationLocaleNamespace} from '../i18n'
 import {getPresentationPanelHtmlId, type PresentationLayoutTab} from './presentationLayoutTab'
@@ -42,9 +42,9 @@ export const PresentationNarrowTabBar: FunctionComponent<PresentationNarrowTabBa
     }, [documentPanelOpen, navigatorEnabled, t])
 
     return (
-      <Card borderBottom paddingX={2} paddingY={1}>
+      <StudioCard borderBottom paddingX={2} paddingY={1}>
         {/* Center the tab group within the bar rather than letting it sit against the left edge. */}
-        <Flex justifyContent="center">
+        <HStack justify="center">
           <TabList role="tablist" value={`presentation-narrow-tab-${activeTab}`} onChange={NOOP}>
             {tabs.map((tab) => (
               <Tab
@@ -57,7 +57,7 @@ export const PresentationNarrowTabBar: FunctionComponent<PresentationNarrowTabBa
               />
             ))}
           </TabList>
-        </Flex>
-      </Card>
+        </HStack>
+      </StudioCard>
     )
   }

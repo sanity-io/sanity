@@ -1,10 +1,10 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {useToast} from '@sanity/ui/toast'
 import {uuid} from '@sanity/uuid'
 import {type ReactNode, useCallback, useEffect, useMemo, useReducer} from 'react'
 import {TasksNavigationContext} from 'sanity/_singletons'
 import {useRouter} from 'sanity/router'
 
+import {useStudioToast} from '../../../astryx'
 import {TaskLinkCopied, TaskLinkOpened} from '../../__telemetry__/tasks.telemetry'
 import {
   type Action,
@@ -82,7 +82,7 @@ function reducer(state: State, action: Action): State {
 export const TasksNavigationProvider = ({children}: {children: ReactNode}) => {
   const [state, dispatch] = useReducer(reducer, initialState)
   const router = useRouter()
-  const toast = useToast()
+  const toast = useStudioToast()
   const telemetry = useTelemetry()
 
   const setViewMode = useCallback((viewMode: ViewModeOptions) => {

@@ -1,5 +1,6 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../../../astryx'
 import {CommentsProvider} from '../../../../comments-v2/context/comments/CommentsProvider'
 import {CommentsProvider as CommentsProviderLegacy} from '../../../../comments/context/comments/CommentsProvider'
 import {type ObjectInputProps} from '../../../../form/types/inputProps'
@@ -8,6 +9,12 @@ import {getPublishedId} from '../../../../util/draftUtils'
 import {type useActivityLog} from '../../../hooks/useActivityLog'
 import {type TaskDocument} from '../../../types'
 import {TasksActivityLog} from '../../activity/TasksActivityLog'
+
+const styles = stylex.create({
+  root: {
+    marginTop: 20,
+  },
+})
 
 interface TasksCommentsActivityProps {
   value: TaskDocument
@@ -25,14 +32,14 @@ export function TasksCommentsActivity(props: TasksCommentsActivityProps) {
   const taskId = value._id
 
   const activityLog = (
-    <Card borderTop paddingTop={4} marginTop={4} paddingBottom={6}>
+    <StudioCard borderTop paddingTop={4} paddingBottom={6} xstyle={styles.root}>
       <TasksActivityLog
         value={value}
         onChange={onChange}
         path={['subscribers']}
         activityData={activityData}
       />
-    </Card>
+    </StudioCard>
   )
 
   if (comments.legacy) {

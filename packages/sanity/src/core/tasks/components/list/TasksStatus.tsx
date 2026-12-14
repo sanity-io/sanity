@@ -1,8 +1,9 @@
-import {Checkbox} from '@sanity/ui'
+import {CheckboxInput} from '@astryxdesign/core/CheckboxInput'
 import {useCallback, useState} from 'react'
-import {Spinner, Flex} from 'ui5'
 
+import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useTaskOperations} from '../../hooks/useTaskOperations'
+import {tasksLocaleNamespace} from '../../i18n'
 
 interface TasksStatusProps {
   documentId: string
@@ -12,13 +13,13 @@ interface TasksStatusProps {
 export function TasksStatus(props: TasksStatusProps) {
   const operations = useTaskOperations()
   const {documentId, status} = props
+  const {t} = useTranslation(tasksLocaleNamespace)
 
   const [checkboxValue, setCheckboxValue] = useState(status === 'closed')
   const [isLoading, setIsLoading] = useState(false)
 
   const handleCheckboxChange = useCallback(
-    async (event: React.ChangeEvent<HTMLInputElement>) => {
-      const isChecked = event.target.checked
+    async (isChecked: boolean) => {
       setCheckboxValue(isChecked)
       setIsLoading(true)
 
@@ -37,15 +38,13 @@ export function TasksStatus(props: TasksStatusProps) {
   )
 
   return (
-    <Flex>
-      {isLoading ? (
-        // Matches the 17px checkbox so the row doesn't shift while the status updates
-        <div style={{height: '17px', width: '17px'}}>
-          <Spinner style={{fontSize: '20px', margin: '-1.5px'}} />
-        </div>
-      ) : (
-        <Checkbox onChange={handleCheckboxChange} checked={checkboxValue} disabled={isLoading} />
-      )}
-    </Flex>
+    <CheckboxInput
+      isLabelHidden
+      size="sm"
+      isLoading={isLoading}
+      label={t('form.input.status.button.tooltip')}
+      onChange={handleCheckboxChange}
+      value={checkboxValue}
+    />
   )
 }

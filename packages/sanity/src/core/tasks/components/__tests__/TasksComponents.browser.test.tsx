@@ -1,5 +1,5 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type ObjectSchemaType, type StringSchemaType} from '@sanity/types'
-import {Text} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode, useMemo} from 'react'
@@ -60,7 +60,7 @@ vi.mock('../../hooks/useDocumentPreviewValues', () => ({
 function Section(props: {label: string; children: ReactNode; height?: number}) {
   return (
     <div style={{width: 360, height: props.height}}>
-      <Text muted size={0} weight="medium">
+      <Text color="secondary" size="xsm" type="supporting" weight="medium">
         {props.label}
       </Text>
       {props.children}
@@ -276,7 +276,7 @@ const FORM_PROPS = {
   onChange: noop,
   path: [],
   renderDefault: () => (
-    <Text size={2} weight="semibold">
+    <Text type="body" weight="semibold">
       {CREATE_TASK.title}
     </Text>
   ),

@@ -1,23 +1,59 @@
-import {Card, type CardProps, Inline} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Container, Flex, Box, VStack} from 'ui5'
 
+import {StudioCard, type StudioCardProps} from '../../core/astryx'
+import {TextWithTone} from '../../core/components/textWithTone/TextWithTone'
 import {Button} from '../../ui-components/button/Button'
 import {presentationLocaleNamespace} from '../i18n'
 
-export function ErrorCard(
-  props: {
-    children?: ReactNode
-    title?: string
-    message: string
-    continueAnywayText?: string
-    onRetry?: () => void
-    onContinueAnyway?: () => void
-  } & CardProps,
-): React.JSX.Element {
-  const {children, title, message, continueAnywayText, onRetry, onContinueAnyway, ...restProps} =
-    props
+const styles = stylex.create({
+  card: {
+    height: '100%',
+  },
+  flex: (flex: number) => ({
+    flex,
+  }),
+  content: {
+    alignItems: 'center',
+    display: 'flex',
+    height: '100%',
+    justifyContent: 'center',
+  },
+  container: {
+    boxSizing: 'border-box',
+    marginInline: 'auto',
+    maxWidth: primitives['--sanity-container-0'],
+    width: '100%',
+  },
+})
+
+export type ErrorCardProps = {
+  children?: ReactNode
+  title?: string
+  message: string
+  continueAnywayText?: string
+  onRetry?: () => void
+  onContinueAnyway?: () => void
+  /** The flex shorthand of the card, when it sits in a flex container. */
+  flex?: number
+} & Omit<StudioCardProps, 'children' | 'title'>
+
+export function ErrorCard(props: ErrorCardProps): React.JSX.Element {
+  const {
+    children,
+    title,
+    message,
+    continueAnywayText,
+    onRetry,
+    onContinueAnyway,
+    flex,
+    xstyle,
+    ...restProps
+  } = props
 
   const {t} = useTranslation(presentationLocaleNamespace)
 
@@ -34,34 +70,37 @@ export function ErrorCard(
   )
 
   return (
-    <Card height="fill" {...restProps}>
-      <Flex alignItems="center" height="100%" justifyContent="center">
-        <Container padding={4} size={0}>
-          <VStack gap={4}>
+    <StudioCard
+      {...restProps}
+      xstyle={[styles.card, flex !== undefined && styles.flex(flex), xstyle]}
+    >
+      <div {...stylex.props(styles.content)}>
+        <VStack padding={5} xstyle={styles.container}>
+          <VStack gap={5}>
             <VStack gap={3}>
-              <Text size={1} weight="semibold" as="div" trim={true}>
+              <TextWithTone tone="neutral" size={1} weight="semibold">
                 {title ?? t('error-card.title')}
-              </Text>
-              <Text muted size={1} as="div" trim={true}>
+              </TextWithTone>
+              <TextWithTone tone="neutral" muted size={1}>
                 {message}
-              </Text>
+              </TextWithTone>
             </VStack>
 
             {children}
 
             {onRetry && onContinueAnyway ? (
-              <Inline gap={2}>
+              <HStack gap={2} wrap="wrap">
                 {retryButton}
                 {continueAnywayButton}
-              </Inline>
+              </HStack>
             ) : onRetry ? (
-              <Box>{retryButton}</Box>
+              <div>{retryButton}</div>
             ) : onContinueAnyway ? (
-              <Box>{continueAnywayButton}</Box>
+              <div>{continueAnywayButton}</div>
             ) : null}
           </VStack>
-        </Container>
-      </Flex>
-    </Card>
+        </VStack>
+      </div>
+    </StudioCard>
   )
 }

@@ -1,5 +1,4 @@
 import {defineField, defineType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type ComponentProps} from 'react'
 import {type StateLink} from 'sanity/router'
 import {describe, expect, test, vi} from 'vitest'
@@ -8,6 +7,7 @@ import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../core/astryx'
 import type * as DocumentPreviewValuesExports from '../../../core/tasks/hooks/useDocumentPreviewValues'
 import {useDocumentPreviewValues} from '../../../core/tasks/hooks/useDocumentPreviewValues'
 import {RouterProvider} from '../../../router/RouterProvider'
@@ -52,13 +52,13 @@ function DocumentBreadcrumbHarness(props: {
   return (
     <TestWrapper schemaTypes={[pageType]} i18nBundles={[presentationUsEnglishLocaleBundle]}>
       <RouterProvider router={router} state={{}} onNavigate={() => {}}>
-        <Card padding={3} borderBottom>
+        <StudioCard padding={3} borderBottom>
           <DocumentBreadcrumb
             documentId={props.documentId ?? 'referenced-page'}
             documentType="page"
             mainDocument={props.mainDocument}
           />
-        </Card>
+        </StudioCard>
       </RouterProvider>
     </TestWrapper>
   )

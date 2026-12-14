@@ -1,24 +1,28 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {TextSkeleton} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {IntentLink} from 'sanity/router'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
 
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useSchema} from '../../../hooks/useSchema'
 import {getDefaultVariant} from '../../../perspective/getDefaultVariant'
 import {usePerspective} from '../../../perspective/usePerspective'
 import {useDocumentPreviewValues} from '../../hooks/useDocumentPreviewValues'
+import {TasksTextSkeleton} from '../TasksTextSkeleton'
 
-const StyledIntentLink = styled(IntentLink)((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return `
-  text-decoration: underline;
-  text-decoration-color: ${theme.color.input.default.enabled.border};
-  text-underline-offset: 2px;
-`
+const styles = stylex.create({
+  link: {
+    color: 'inherit',
+    display: 'block',
+    maxWidth: '20ch',
+    textDecorationColor: semantic['--sanity-color-input-default-enabled-border'],
+    textDecorationLine: 'underline',
+    textUnderlineOffset: '2px',
+  },
 })
+
 export function DocumentPreview({
   documentId,
   documentType,
@@ -42,24 +46,21 @@ export function DocumentPreview({
   }
 
   return (
-    <Flex alignItems="center" gap={2}>
-      <Icon icon={DocumentIcon} size={1} style={{margin: '-0.375rem'}} />
+    <HStack align="center" gap={2}>
+      <Icon icon={DocumentIcon} size="sm" />
       {isLoading ? (
-        <TextSkeleton size={1} muted />
+        <TasksTextSkeleton />
       ) : (
-        <Text
-          size={1}
-          as={StyledIntentLink}
+        <IntentLink
+          {...stylex.props(styles.link)}
           intent="edit"
           params={{id: documentId, type: documentType}}
-          weight="medium"
-          style={{maxWidth: '20ch'}}
-          truncate={1}
-          trim={true}
         >
-          {value?.title || 'Untitled'}
-        </Text>
+          <TextWithTone tone="neutral" size={1} weight="medium" truncate>
+            {value?.title || 'Untitled'}
+          </TextWithTone>
+        </IntentLink>
       )}
-    </Flex>
+    </HStack>
   )
 }

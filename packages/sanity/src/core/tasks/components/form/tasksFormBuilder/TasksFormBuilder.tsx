@@ -1,10 +1,6 @@
 import {type SanityDocument, type SanityDocumentLike} from '@sanity/types'
-import {rem} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {motion, type Variants} from 'motion/react'
 import {useEffect, useMemo, useState} from 'react'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {createPatchChannel} from '../../../../form/patch/PatchChannel'
@@ -29,16 +25,13 @@ const VARIANTS: Variants = {
   },
 }
 
-const FormBuilderRoot = styled(motion.div)((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return `
-    // Update spacing for the form builder
-    & > [data-ui='VStack'] {
-      grid-gap: ${rem(theme.space[4])};
-    }
+// Updates the spacing for the form builder: the root input sets its own gap, so a stylesheet scoped
+// to the root overrides it.
+const FORM_BUILDER_CSS = `
+[data-tasks-form-builder] > div {
+  gap: var(--sanity-space-4);
+}
 `
-})
 
 /**
  * A partial task document with the `_id` and `_type` fields.
@@ -98,11 +91,20 @@ const TasksFormBuilderInner = ({
   }, [targetId, targetType, setSelectedDocument])
 
   return (
-    <Box>
+    <div>
       {isLoading ? (
         <LoadingBlock showText />
       ) : (
-        <FormBuilderRoot id="wrapper" initial="hidden" animate="visible" variants={VARIANTS}>
+        <motion.div
+          data-tasks-form-builder=""
+          id="wrapper"
+          initial="hidden"
+          animate="visible"
+          variants={VARIANTS}
+        >
+          <style href="sanity-tasks-form-builder" precedence="default">
+            {FORM_BUILDER_CSS}
+          </style>
           <FormBuilder
             __internal_patchChannel={patchChannel}
             id="root"
@@ -127,9 +129,9 @@ const TasksFormBuilderInner = ({
             hasUpstreamVersion={false}
             hasBaseVariant={false}
           />
-        </FormBuilderRoot>
+        </motion.div>
       )}
-    </Box>
+    </div>
   )
 }
 

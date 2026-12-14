@@ -1,8 +1,8 @@
+import {AvatarGroup, AvatarGroupOverflow} from '@astryxdesign/core/AvatarGroup'
+import {HStack} from '@astryxdesign/core/HStack'
 import {type Path} from '@sanity/types'
-import {AvatarStack} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {useCallback, useMemo} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {set} from '../../../form/patch/patch'
@@ -42,16 +42,17 @@ export function TasksSubscribers(props: TasksSubscriberProps) {
   }, [value.subscribers, currentUserId, onChange, path])
 
   return (
-    <Flex gap={1} alignItems="center">
+    <HStack gap={1} align="center">
       <Button mode="bleed" text={buttonText} onClick={handleToggleSubscribe} />
       {value.subscribers && value.subscribers?.length > 0 && (
         <TasksSubscriberAvatars subscriberIds={value.subscribers} />
       )}
-    </Flex>
+    </HStack>
   )
 }
 
 const EMPTY_ARRAY: [] = []
+const MAX_AVATARS = 3
 
 interface TasksSubscriberAvatarsProps {
   subscriberIds?: string[]
@@ -67,8 +68,8 @@ function TasksSubscriberAvatars(props: TasksSubscriberAvatarsProps) {
 
   return (
     <AnimatePresence initial={false}>
-      <AvatarStack maxLength={3} size={0}>
-        {subscriberIds.map((subscriberId) => (
+      <AvatarGroup size={20}>
+        {subscriberIds.slice(0, MAX_AVATARS).map((subscriberId) => (
           <motion.div
             key={subscriberId}
             exit={{opacity: 0, x: '2px', scale: 0.9}}
@@ -83,7 +84,10 @@ function TasksSubscriberAvatars(props: TasksSubscriberAvatarsProps) {
             <TasksUserAvatar user={{id: subscriberId}} size={0} />
           </motion.div>
         ))}
-      </AvatarStack>
+        {subscriberIds.length > MAX_AVATARS ? (
+          <AvatarGroupOverflow count={subscriberIds.length - MAX_AVATARS} />
+        ) : null}
+      </AvatarGroup>
     </AnimatePresence>
   )
 }

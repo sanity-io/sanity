@@ -1,7 +1,16 @@
+import * as stylex from '@stylexjs/stylex'
 import {type FunctionComponent, type PropsWithChildren, use, useLayoutEffect} from 'react'
 import {PresentationPanelsContext} from 'sanity/_singletons'
 
-import {root} from './Panel.css'
+import {mergeStyleXProps} from '../../core/form/components/mergeStyleXProps'
+
+const styles = stylex.create({
+  root: {
+    flexBasis: 0,
+    flexShrink: 1,
+    overflow: 'hidden',
+  },
+})
 
 interface PanelProps extends PropsWithChildren {
   defaultSize?: number | null
@@ -53,7 +62,7 @@ export const Panel: FunctionComponent<PanelProps> = function ({
   }, [id, defaultSize, order, maxWidth, minWidth, registerElement, unregisterElement])
 
   return (
-    <div className={root} id={htmlId} style={style}>
+    <div {...mergeStyleXProps(stylex.props(styles.root), {style})} id={htmlId}>
       {children}
     </div>
   )

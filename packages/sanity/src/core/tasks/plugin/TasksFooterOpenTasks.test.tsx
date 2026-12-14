@@ -1,10 +1,11 @@
-import {LayerProvider, studioTheme, ThemeProvider, useMediaIndex} from '@sanity/ui'
 import {uuid} from '@sanity/uuid'
 import {render, screen} from '@testing-library/react'
 import {act, Suspense} from 'react'
 import {TasksModePromiseContext} from 'sanity/_singletons'
 import {beforeAll, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider} from '../../astryx'
+import {useMediaIndex} from '../../astryx/hooks/useMediaIndex'
 import {type TasksMode} from '../context/enabled/types'
 import {TasksNavigationProvider} from '../context/navigation/TasksNavigationProvider'
 import {TasksProvider} from '../context/tasks/TasksProvider'
@@ -25,26 +26,10 @@ vi.mock('../store/useTasksStore', () => ({useTasksStore: vi.fn()}))
 vi.mock('../context/isLastPane/useIsLastPane', () => ({
   useIsLastPane: vi.fn().mockReturnValue(true),
 }))
-vi.mock('@sanity/ui', async () => {
-  const actual = await vi.importActual('@sanity/ui')
-  const useMediaIndexMock = vi.fn()
-  return new Proxy(actual, {
-    get: (target, property: keyof typeof actual) => {
-      if (property === 'useMediaIndex') return useMediaIndexMock
-      return target[property]
-    },
-  })
-})
-vi.mock('@sanity/ui/toast', async () => {
-  const actual = await vi.importActual('@sanity/ui/toast')
-  const useToastMock = vi.fn()
-  return new Proxy(actual, {
-    get: (target, property: keyof typeof actual) => {
-      if (property === 'useToast') return useToastMock
-      return target[property]
-    },
-  })
-})
+vi.mock(import('../../astryx/hooks/useMediaIndex'), async (importOriginal) => ({
+  ...(await importOriginal()),
+  useMediaIndex: vi.fn(),
+}))
 vi.mock('sanity/router', async () => {
   const actual = await vi.importActual('sanity/router')
   const mock = vi.fn().mockReturnValue({asPath: '/', state: {}, stickyParams: {}})
@@ -100,18 +85,15 @@ const wrapperFor = (mode: TasksMode) => {
   const modePromise = Promise.resolve<TasksMode>(mode)
   return function Wrapper({children}: {children?: React.ReactNode}) {
     return (
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        <LayerProvider>
-          <TasksModePromiseContext value={modePromise}>
-            <TasksProvider>
-              <TasksNavigationProvider>
-                <Suspense fallback={null}>{children}</Suspense>
-              </TasksNavigationProvider>
-            </TasksProvider>
-          </TasksModePromiseContext>
-        </LayerProvider>
-      </ThemeProvider>
+      <LayerProvider>
+        <TasksModePromiseContext value={modePromise}>
+          <TasksProvider>
+            <TasksNavigationProvider>
+              <Suspense fallback={null}>{children}</Suspense>
+            </TasksNavigationProvider>
+          </TasksProvider>
+        </TasksModePromiseContext>
+      </LayerProvider>
     )
   }
 }

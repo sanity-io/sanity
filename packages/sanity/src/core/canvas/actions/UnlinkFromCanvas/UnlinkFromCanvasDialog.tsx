@@ -1,10 +1,11 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {useId} from 'react'
-import {Text, VStack, Box} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {StudioCard} from '../../../astryx'
+import {TextWithTone} from '../../../components/textWithTone/TextWithTone'
 import {useSchema} from '../../../hooks/useSchema'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
@@ -64,20 +65,20 @@ export const UnlinkFromCanvasDialog = ({
     >
       <VStack gap={3}>
         <VStack gap={3}>
-          <Box paddingBottom={2}>
-            <Text size={1} muted as="div" trim={true}>
+          <VStack paddingBlockEnd={2}>
+            <TextWithTone tone="neutral" size={1} muted>
               <Translate
                 t={t}
                 i18nKey="dialog.unlink-from-canvas.unlinking"
                 values={{documentTitle: title || coreT('preview.default.title-fallback')}}
               />
-            </Text>
-          </Box>
-          <Box>
-            <Text size={1} muted as="div" trim={true}>
+            </TextWithTone>
+          </VStack>
+          <VStack>
+            <TextWithTone tone="neutral" size={1} muted>
               {t('dialog.unlink-from-canvas.description')}
-            </Text>
-          </Box>
+            </TextWithTone>
+          </VStack>
         </VStack>
         <AnimatePresence>
           {status === 'error' && (
@@ -86,11 +87,11 @@ export const UnlinkFromCanvasDialog = ({
               initial={{opacity: 0, scale: 0.9}}
               animate={{opacity: 1, scale: 1}}
             >
-              <Card tone="critical" padding={2} radius={3}>
-                <Text size={1} weight="medium" as="div" trim={true} tone="critical">
+              <StudioCard tone="critical" padding={2} radius={3}>
+                <TextWithTone tone="critical" size={1} weight="medium">
                   {error || t('dialog.unlink-from-canvas.error')}
-                </Text>
-              </Card>
+                </TextWithTone>
+              </StudioCard>
             </motion.div>
           )}
         </AnimatePresence>
