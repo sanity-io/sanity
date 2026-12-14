@@ -1,18 +1,18 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {configure, takeSnapshot} from '@chromatic-com/vitest'
 import {diffInput, wrap} from '@sanity/diff'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {useMemo} from 'react'
 import {DocumentChangeContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {expectStable, testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {type WorkspaceSummary} from '../../../../config/types'
 import {useSchema} from '../../../../hooks/useSchema'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
@@ -95,8 +95,8 @@ function ChangeResolverHarness() {
 
   return (
     <DocumentChangeContext.Provider value={documentChange}>
-      <Card padding={4} style={{maxWidth: 480}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
+        <VStack gap={8}>
           {changes.map((change) => (
             <ChangeResolver
               key={change.key}
@@ -105,7 +105,7 @@ function ChangeResolverHarness() {
             />
           ))}
         </VStack>
-      </Card>
+      </StudioCard>
     </DocumentChangeContext.Provider>
   )
 }

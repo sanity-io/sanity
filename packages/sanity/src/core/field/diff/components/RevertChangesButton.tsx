@@ -1,50 +1,64 @@
 import {RevertIcon} from '@sanity/icons/Revert'
-import {type HTMLProps, type RefAttributes} from 'react'
-import {styled} from 'styled-components'
+import {type FocusEvent, type HTMLProps, type MouseEvent, type RefAttributes, useState} from 'react'
 
 import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 
-const Root = styled(Button)`
-  [data-ui='Text'] {
-    font-weight: normal;
-  }
-
-  div[data-ui='Box'] {
-    display: none;
-  }
-
-  &:not([data-disabled='true']):hover,
-  &:not([data-disabled='true']):focus {
-    --card-fg-color: ${({theme}) => theme.sanity.color.solid.critical.enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-    --card-bg-color: transparent;
-    --card-border-color: transparent;
-
-    div[data-ui='Box'] {
-      display: block;
-    }
-  }
-`
-
-/** @internal */
+/**
+ * The revert button is a bleed button that shows its icon, and turns critical, while it is hovered
+ * or focused.
+ *
+ * @internal
+ */
 export function RevertChangesButton(
   props: Omit<ButtonProps, 'tooltipProps'> &
     Omit<HTMLProps<HTMLButtonElement>, 'ref'> & {
       changeCount: number
     } & RefAttributes<HTMLButtonElement>,
 ) {
-  const {ref, selected, changeCount, ...restProps} = props
+  const {
+    ref,
+    selected,
+    changeCount,
+    disabled,
+    onBlur,
+    onFocus,
+    onMouseEnter,
+    onMouseLeave,
+    ...rest
+  } = props
   const {t} = useTranslation()
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const active = !disabled && (hovered || focused)
 
   return (
-    <Root
-      icon={RevertIcon}
+    <Button
+      icon={active ? RevertIcon : undefined}
       selected={selected}
       text={t('changes.action.revert-changes-confirm-change', {count: changeCount})}
       mode="bleed"
       ref={ref}
+      tone={active ? 'critical' : 'default'}
       tooltipProps={null}
-      {...restProps}
+      {...rest}
+      disabled={disabled}
+      onBlur={(event: FocusEvent<HTMLButtonElement>) => {
+        setFocused(false)
+        onBlur?.(event)
+      }}
+      onFocus={(event: FocusEvent<HTMLButtonElement>) => {
+        setFocused(true)
+        onFocus?.(event)
+      }}
+      onMouseEnter={(event: MouseEvent<HTMLButtonElement>) => {
+        setHovered(true)
+        onMouseEnter?.(event)
+      }}
+      onMouseLeave={(event: MouseEvent<HTMLButtonElement>) => {
+        setHovered(false)
+        onMouseLeave?.(event)
+      }}
     />
   )
 }

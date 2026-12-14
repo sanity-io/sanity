@@ -1,8 +1,11 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
 import {Component, type ReactNode} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {isDev} from '../../../environment'
 import {type TFunction} from '../../../i18n/types'
 
@@ -39,25 +42,23 @@ export class DiffErrorBoundary extends Component<DiffErrorBoundaryProps, DiffErr
     }
 
     return (
-      <Card padding={3} radius={2} tone="critical">
-        <Flex>
-          <Icon icon={ErrorOutlineIcon} size={1} tone="critical" />
+      <StudioCard padding={3} radius={2} tone="critical">
+        <HStack gap={3}>
+          <Icon color="inherit" icon={ErrorOutlineIcon} size="md" />
 
-          <Box paddingLeft={3}>
-            <Text as="h3" size={1} weight="medium" trim={true} tone="critical">
+          <VStack gap={2}>
+            <Text as="h3" color="inherit" hasCapsize type="label">
               {t('changes.error-boundary.title')}
             </Text>
 
             {isDev && (
-              <Box marginTop={2}>
-                <Text as="p" size={1} trim={true} tone="critical">
-                  {t('changes.error-boundary.developer-info')}
-                </Text>
-              </Box>
+              <Text as="p" color="inherit" hasCapsize type="supporting">
+                {t('changes.error-boundary.developer-info')}
+              </Text>
             )}
-          </Box>
-        </Flex>
-      </Card>
+          </VStack>
+        </HStack>
+      </StudioCard>
     )
   }
 }

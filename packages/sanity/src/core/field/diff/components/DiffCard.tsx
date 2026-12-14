@@ -1,8 +1,9 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Path} from '@sanity/types'
-import {Card, rem} from '@sanity/ui'
-import {type ElementType, type HTMLProps, type ReactNode, useMemo} from 'react'
-import {styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
+import {type CSSProperties, type ElementType, type HTMLProps, type ReactNode, useMemo} from 'react'
 
+import {StudioCard} from '../../../astryx'
 import {type Annotation, type Diff} from '../../types'
 import {getAnnotationAtPath} from '../annotations/helpers'
 import {useAnnotationColor} from '../annotations/hooks'
@@ -16,64 +17,71 @@ export interface DiffCardProps {
   disableHoverEffect?: boolean
   path?: Path | string
   tooltip?: {description?: ReactNode} | boolean
+  /** StyleX styles, applied after the styles of the card itself. */
+  xstyle?: stylex.StyleXStyles
 }
 
-interface StyledCardProps {
-  $annotationColor: {backgroundColor: string; color: string}
-}
+const RADIUS = primitives['--sanity-radius-2']
 
-const StyledCard = styled(Card)<StyledCardProps>`
-  --diff-card-radius: ${({theme}) => rem(theme.sanity.radius[2]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  --diff-card-bg-color: ${({theme}) => theme.sanity.color.card.enabled.bg /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-
-  max-width: 100%;
-  position: relative;
-  border-radius: var(--diff-card-radius);
-  background-color: ${({$annotationColor}) => $annotationColor.backgroundColor};
-  color: ${({$annotationColor}) => $annotationColor.color};
-  z-index: 1;
-
-  &:not(del) {
-    text-decoration: none;
-  }
-
-  &[data-hover] {
-    &::after {
-      content: '';
-      display: block;
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-    }
-
-    &:hover {
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-
-      &::after {
-        bottom: -3px;
-        border-top: 1px solid var(---diff-card-bg-color);
-        border-bottom: 2px solid currentColor;
-        border-bottom-left-radius: var(--diff-card-radius);
-        border-bottom-right-radius: var(--diff-card-radius);
-      }
-    }
-
-    [data-from-to-layout]:hover & {
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-
-      &::after {
-        bottom: -3px;
-        border-top: 1px solid var(---diff-card-bg-color);
-        border-bottom: 2px solid currentColor;
-        border-bottom-left-radius: var(--diff-card-radius);
-        border-bottom-right-radius: var(--diff-card-radius);
-      }
-    }
-  }
-`
+const styles = stylex.create({
+  root: {
+    borderRadius: RADIUS,
+    maxWidth: '100%',
+    position: 'relative',
+    zIndex: 1,
+  },
+  // `ins` and `del` carry the diff's own text decoration (`del` keeps its line-through)
+  notDel: {
+    textDecoration: 'none',
+  },
+  annotation: {
+    backgroundColor: 'var(--diff-card-bg-color)',
+    color: 'var(--diff-card-fg-color)',
+  },
+  // The underline that shows which annotation a change belongs to, on the hovered card, or on every
+  // card of a hovered `FromTo`. The conditions set custom properties, as a pseudo-element can not
+  // take a condition of its own.
+  hover: {
+    '--diff-card-underline-bottom': {
+      'default': '0px',
+      ':hover': '-3px',
+      [stylex.when.ancestor(':is([data-from-to-layout]:hover)')]: '-3px',
+    },
+    '--diff-card-underline-radius': {
+      'default': '0px',
+      ':hover': RADIUS,
+      [stylex.when.ancestor(':is([data-from-to-layout]:hover)')]: RADIUS,
+    },
+    '--diff-card-underline-width': {
+      'default': '0px',
+      ':hover': '2px',
+      [stylex.when.ancestor(':is([data-from-to-layout]:hover)')]: '2px',
+    },
+    '::after': {
+      borderBottomColor: 'currentColor',
+      borderBottomLeftRadius: 'var(--diff-card-underline-radius)',
+      borderBottomRightRadius: 'var(--diff-card-underline-radius)',
+      borderBottomStyle: 'solid',
+      borderBottomWidth: 'var(--diff-card-underline-width)',
+      bottom: 'var(--diff-card-underline-bottom)',
+      content: '""',
+      display: 'block',
+      left: 0,
+      position: 'absolute',
+      right: 0,
+    },
+    'borderBottomLeftRadius': {
+      'default': null,
+      ':hover': 0,
+      [stylex.when.ancestor(':is([data-from-to-layout]:hover)')]: 0,
+    },
+    'borderBottomRightRadius': {
+      'default': null,
+      ':hover': 0,
+      [stylex.when.ancestor(':is([data-from-to-layout]:hover)')]: 0,
+    },
+  },
+})
 
 const EMPTY_PATH: Path = []
 
@@ -90,6 +98,7 @@ export function DiffCard(props: DiffCardProps & Omit<HTMLProps<HTMLElement>, 'as
     path = EMPTY_PATH,
     style = {},
     tooltip,
+    xstyle,
     ...restProps
   } = props
 
@@ -99,22 +108,33 @@ export function DiffCard(props: DiffCardProps & Omit<HTMLProps<HTMLElement>, 'as
   )
 
   const color = useAnnotationColor(annotation)
+  const hasHover = !disableHoverEffect && Boolean(annotation)
 
   const element = (
-    <StyledCard
+    <StudioCard
       {...restProps}
       as={as}
       className={className}
-      data-hover={disableHoverEffect || !annotation ? undefined : ''}
+      data-hover={hasHover ? '' : undefined}
       data-ui="diff-card"
       ref={ref}
-      radius={1}
-      // Added annotation color to the card using css to make it possible to override by the ReleaseReview
-      $annotationColor={{backgroundColor: color.background, color: color.text}}
-      style={style}
+      xstyle={[
+        styles.root,
+        as !== 'del' && styles.notDel,
+        styles.annotation,
+        hasHover && styles.hover,
+        xstyle,
+      ]}
+      style={
+        {
+          '--diff-card-bg-color': color.background,
+          '--diff-card-fg-color': color.text,
+          ...style,
+        } as CSSProperties
+      }
     >
       {children}
-    </StyledCard>
+    </StudioCard>
   )
 
   if (tooltip && annotation) {

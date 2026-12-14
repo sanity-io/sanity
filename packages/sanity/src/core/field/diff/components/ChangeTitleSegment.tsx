@@ -1,22 +1,45 @@
-import {rem} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Text, Box} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactNode} from 'react'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type Annotation, type FieldChangeNode, type FromToIndex} from '../../types'
 import {getAnnotationAtPath} from '../annotations/helpers'
 import {DiffCard} from './DiffCard'
 
-const RoundedCard = styled.div`
-  border-radius: ${({theme}) => rem(theme.sanity.radius[2]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  padding: ${({theme}) => rem(theme.sanity.space[1]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-`
+const styles = stylex.create({
+  padded: {
+    padding: primitives['--sanity-space-1'],
+  },
+  // The `ins` and `del` elements carry the text decoration of the change, so they take the font of
+  // the text inside them
+  mark: {
+    font: 'inherit',
+  },
+  inserted: {
+    textDecoration: 'none',
+  },
+})
 
-const AnnotationText = styled(Text)`
-  &:not([hidden]) {
-    color: inherit;
+function SegmentText(props: {as?: 'ins' | 'del'; children: ReactNode}) {
+  const {as, children} = props
+  const text = (
+    <Text as="div" color="inherit" hasCapsize type="label">
+      {children}
+    </Text>
+  )
+
+  if (as === 'ins') {
+    return <ins {...stylex.props(styles.mark, styles.inserted)}>{text}</ins>
   }
-`
+
+  if (as === 'del') {
+    return <del {...stylex.props(styles.mark)}>{text}</del>
+  }
+
+  return text
+}
 
 /** @internal */
 export function ChangeTitleSegment(props: {
@@ -27,11 +50,11 @@ export function ChangeTitleSegment(props: {
 
   if (typeof segment === 'string') {
     return (
-      <Box>
-        <Text title={segment} size={1} weight="medium" truncate={1} as="div" trim={true}>
+      <div title={segment}>
+        <Text as="div" hasCapsize hasTruncateTooltip={false} maxLines={1} type="label">
           {segment}
         </Text>
-      </Box>
+      </div>
     )
   }
 
@@ -56,11 +79,11 @@ export function ChangeTitleSegment(props: {
   // Changed/unchanged
   const readableIndex = (toIndex || 0) + 1
   return (
-    <Box padding={1}>
-      <Text size={1} weight="medium" as="div" trim={true}>
+    <div {...stylex.props(styles.padded)}>
+      <Text as="div" hasCapsize type="label">
         #{readableIndex}
       </Text>
-    </Box>
+    </div>
   )
 }
 
@@ -79,22 +102,14 @@ function CreatedTitleSegment(props: {
 
   if (annotation) {
     return (
-      <DiffCard annotation={annotation} tooltip={{description}} as={RoundedCard}>
-        <AnnotationText
-          size={1}
-          weight="medium"
-          forwardedAs="ins"
-          style={{textDecoration: 'none'}}
-          trim={true}
-        >
-          {content}
-        </AnnotationText>
+      <DiffCard annotation={annotation} tooltip={{description}} xstyle={styles.padded}>
+        <SegmentText as="ins">{content}</SegmentText>
       </DiffCard>
     )
   }
 
   return (
-    <Text size={1} weight="medium" as="div" trim={true}>
+    <Text as="div" hasCapsize type="label">
       {content}
     </Text>
   )
@@ -106,10 +121,8 @@ function DeletedTitleSegment(props: {annotation: Annotation | undefined; fromInd
   const readableIndex = fromIndex + 1
   const description = t('changes.array.item-removed-from-position', {position: readableIndex})
   return (
-    <DiffCard annotation={annotation || null} as={RoundedCard} tooltip={{description}}>
-      <AnnotationText size={1} weight="medium" forwardedAs="del" trim={true}>
-        #{readableIndex}
-      </AnnotationText>
+    <DiffCard annotation={annotation || null} tooltip={{description}} xstyle={styles.padded}>
+      <SegmentText as="del">#{readableIndex}</SegmentText>
     </DiffCard>
   )
 }
@@ -132,16 +145,14 @@ function MovedTitleSegment(props: {
 
   return (
     <>
-      <Box padding={1}>
-        <AnnotationText size={1} weight="medium" forwardedAs="div" trim={true}>
-          #{toIndex + 1}
-        </AnnotationText>
-      </Box>
-      <DiffCard annotation={annotation} as={RoundedCard} tooltip={{description}}>
-        <AnnotationText size={1} weight="medium" forwardedAs="div" trim={true}>
+      <div {...stylex.props(styles.padded)}>
+        <SegmentText>#{toIndex + 1}</SegmentText>
+      </div>
+      <DiffCard annotation={annotation} tooltip={{description}} xstyle={styles.padded}>
+        <SegmentText>
           {indexSymbol}
           {Math.abs(indexDiff)}
-        </AnnotationText>
+        </SegmentText>
       </DiffCard>
     </>
   )

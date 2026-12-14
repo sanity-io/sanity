@@ -1,3 +1,5 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type ConditionalProperty, type SanityDocument} from '@sanity/types'
 import {
@@ -11,7 +13,6 @@ import {
   useState,
 } from 'react'
 import {DiffContext} from 'sanity/_singletons'
-import {Text, VStack, Box} from 'ui5'
 
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {
@@ -31,7 +32,7 @@ import {isFieldChange} from '../helpers'
 import {useDocumentChange} from '../hooks/useDocumentChange'
 import {ChangeBreadcrumb} from './ChangeBreadcrumb'
 import {FieldChange} from './FieldChange'
-import {ChangeListWrapper, GroupChangeContainer} from './GroupChange.styled'
+import {changeListStyles, changeRailStyles} from './GroupChange.styled'
 import {RevertChangesButton} from './RevertChangesButton'
 import {RevertChangesConfirmDialog} from './RevertChangesConfirmDialog'
 
@@ -92,7 +93,7 @@ export function ChangeResolver(props: ChangeResolverProps) {
   }
 
   return (
-    <Text as="div" trim={true}>
+    <Text as="div" hasCapsize>
       Unknown change type: <code>{(change as any).type || 'undefined'}</code>
     </Text>
   )
@@ -178,12 +179,12 @@ export function GroupChange(
         <>
           <VStack
             gap={1}
-            as={GroupChangeContainer}
+            xstyle={[changeRailStyles.group, isRevertButtonHovered && changeRailStyles.active]}
             data-ui="group-change-content"
             data-revert-group-hover={isRevertButtonHovered ? '' : undefined}
             data-portable-text={isPortableText ? '' : undefined}
           >
-            <VStack as={ChangeListWrapper} gap={5} data-ui="group-change-list">
+            <VStack gap={8} xstyle={changeListStyles.grid} data-ui="group-change-list">
               {changes.map((change) => (
                 <ChangeResolver
                   key={change.key}
@@ -197,7 +198,7 @@ export function GroupChange(
               ))}
             </VStack>
             {isComparingCurrent && !isPermissionsLoading && permissions?.granted && (
-              <Box>
+              <div>
                 <RevertChangesButton
                   changeCount={changes.length}
                   onClick={handleRevertChangesConfirm}
@@ -206,7 +207,7 @@ export function GroupChange(
                   disabled={readOnly || !isTargetReady}
                   data-testid={`group-change-revert-button-${group.key}`}
                 />
-              </Box>
+              </div>
             )}
           </VStack>
 

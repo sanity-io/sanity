@@ -1,6 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type ReactNode} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, Icon, type IconProps} from 'ui5'
+
+import {iconSizeStyles} from '../../../form/inputs/arrays/common/typography'
 
 /** @internal */
 export interface MetaInfoProps {
@@ -11,39 +17,56 @@ export interface MetaInfoProps {
   markRemoved?: boolean
 }
 
-const MetaText = styled(Text)`
-  color: inherit;
-`
+const styles = stylex.create({
+  iconBox: {
+    padding: primitives['--sanity-space-2'],
+  },
+  details: {
+    minWidth: 0,
+    paddingLeft: primitives['--sanity-space-2'],
+  },
+  // A removed item's `del` element takes the font of the text inside it
+  del: {
+    font: 'inherit',
+    minWidth: 0,
+  },
+})
 
 /** @internal */
 export function MetaInfo(props: MetaInfoProps) {
   const {title, action, icon: IconComponent, children, markRemoved} = props
+  const IconBox = markRemoved ? 'del' : 'div'
+
+  const titleText = (
+    <Text as="h3" color="inherit" hasCapsize hasTruncateTooltip={false} maxLines={1} type="label">
+      {title}
+    </Text>
+  )
 
   return (
-    <Flex padding={2} alignItems="center">
+    <HStack align="center" padding={2}>
       {IconComponent && (
-        <Box padding={2} as={markRemoved ? 'del' : 'div'}>
-          <Icon icon={IconComponent as IconProps['icon']} size={4} style={{color: 'inherit'}} />
-        </Box>
+        <IconBox {...stylex.props(styles.iconBox)}>
+          <Icon color="inherit" icon={IconComponent} size="lg" xstyle={iconSizeStyles.size4} />
+        </IconBox>
       )}
 
-      <Flex gap={2} paddingLeft={2} flexDirection="column">
-        <MetaText
-          size={1}
-          weight="medium"
-          forwardedAs={markRemoved ? 'del' : 'h3'}
-          truncate={1}
-          trim={true}
-        >
-          {title}
-        </MetaText>
+      <VStack gap={2} xstyle={styles.details}>
+        {markRemoved ? <del {...stylex.props(styles.del)}>{titleText}</del> : titleText}
 
         {action && <div>{action}</div>}
 
-        <MetaText size={0} truncate={1} forwardedAs="div" trim={true}>
+        <Text
+          as="div"
+          color="inherit"
+          hasCapsize
+          hasTruncateTooltip={false}
+          maxLines={1}
+          size="xsm"
+        >
           {children}
-        </MetaText>
-      </Flex>
-    </Flex>
+        </Text>
+      </VStack>
+    </HStack>
   )
 }

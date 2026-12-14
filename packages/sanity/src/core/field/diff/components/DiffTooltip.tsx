@@ -1,11 +1,16 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Path} from '@sanity/types'
-import {Card, Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Tooltip, type TooltipProps} from '../../../../ui-components/tooltip/Tooltip'
+import {StudioCard} from '../../../astryx'
 import {LegacyLayerProvider} from '../../../components/transitional/LegacyLayerProvider'
 import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
+import {mutedStyles} from '../../../form/inputs/arrays/common/typography'
 import {useRelativeTime} from '../../../hooks/useRelativeTime'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useUser} from '../../../store/user/hooks'
@@ -13,6 +18,24 @@ import {type AnnotationDetails, type Diff} from '../../types'
 import {getAnnotationAtPath} from '../annotations/helpers'
 import {useAnnotationColor} from '../annotations/hooks'
 import {Event} from '../components/Event'
+
+const styles = stylex.create({
+  content: {
+    flexShrink: 0,
+    minWidth: 240,
+  },
+  divider: {
+    marginBottom: primitives['--sanity-space-2'],
+  },
+  author: (backgroundColor: string, color: string) => ({
+    backgroundColor,
+    borderRadius: 'calc(23px / 2)',
+    color,
+  }),
+  authorName: {
+    paddingLeft: primitives['--sanity-space-2'],
+  },
+})
 
 /** @internal */
 export interface DiffTooltipProps extends TooltipProps {
@@ -50,8 +73,8 @@ function DiffTooltipWithAnnotation(props: DiffTooltipWithAnnotationsProps) {
   }
 
   const content = (
-    <Flex gap={2} style={{minWidth: '240px'}} paddingTop={1} flexDirection="column" flexShrink={0}>
-      <Text muted size={1} weight="medium" as="div" trim={true}>
+    <VStack gap={2} paddingBlockStart={1} xstyle={styles.content}>
+      <Text as="div" color="inherit" hasCapsize type="label" xstyle={mutedStyles.text}>
         {description || t('changes.changed-label')}
       </Text>
       <VStack gap={2}>
@@ -60,7 +83,7 @@ function DiffTooltipWithAnnotation(props: DiffTooltipWithAnnotationsProps) {
           <AnnotationItem key={idx} annotation={annotation} />
         ))}
       </VStack>
-    </Flex>
+    </VStack>
   )
 
   return (
@@ -83,35 +106,33 @@ function AnnotationItem({annotation}: {annotation: AnnotationDetails}) {
     <>
       {annotation.event ? (
         <>
-          <Card borderBottom marginBottom={2} />
+          <StudioCard borderBottom xstyle={styles.divider} />
           <Event event={annotation.event} showChangesBy="inline" />
         </>
       ) : (
-        <Inline gap={2}>
-          <Flex
-            alignItems="center"
-            paddingRight={3}
-            style={{
-              backgroundColor: color.background,
-              color: color.text,
-              borderRadius: 'calc(23px / 2)',
-            }}
+        <HStack align="center" gap={2} wrap="wrap">
+          <HStack
+            align="center"
+            paddingInlineEnd={3}
+            xstyle={styles.author(color.background, color.text)}
           >
             {author && (
               <>
                 <UserAvatar user={author} />
-                <Inline paddingLeft={2}>
-                  <Text muted size={1} style={{color: color.text}} as="div" trim={true}>
+                <div {...stylex.props(styles.authorName)}>
+                  <Text as="div" color="inherit" hasCapsize type="supporting">
                     {user ? user.displayName : t('changes.loading-author')}
                   </Text>
-                </Inline>
+                </div>
               </>
             )}
-          </Flex>
-          <Text as="time" muted size={1} dateTime={timestamp} trim={true}>
-            {timeAgo}
-          </Text>
-        </Inline>
+          </HStack>
+          <time dateTime={timestamp}>
+            <Text as="span" color="inherit" hasCapsize type="supporting" xstyle={mutedStyles.text}>
+              {timeAgo}
+            </Text>
+          </time>
+        </HStack>
       )}
     </>
   )

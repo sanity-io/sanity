@@ -1,7 +1,9 @@
-import {Card} from '@sanity/ui'
-import {HStack, Text, VStack} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {type Annotation} from '../../../types'
 import {ChangeBreadcrumb} from '../ChangeBreadcrumb'
 import {ChangeTitleSegment} from '../ChangeTitleSegment'
@@ -20,10 +22,10 @@ const ANNOTATION: Annotation = {author: 'doug', timestamp: '2020-06-15T12:00:00.
 export function ChangeTitleSegmentStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 480}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               unchanged index
             </Text>
             <ChangeBreadcrumb
@@ -31,25 +33,25 @@ export function ChangeTitleSegmentStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               item added
             </Text>
             <ChangeBreadcrumb titlePath={['Authors', {hasMoved: false, toIndex: 0}]} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               item removed
             </Text>
             <ChangeBreadcrumb titlePath={['Authors', {hasMoved: false, fromIndex: 3}]} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               item moved
             </Text>
             <ChangeBreadcrumb titlePath={['Authors', {hasMoved: true, fromIndex: 4, toIndex: 1}]} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               bare segments (string, annotated added / removed / moved)
             </Text>
             <HStack gap={3}>
@@ -64,7 +66,7 @@ export function ChangeTitleSegmentStory() {
             </HStack>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

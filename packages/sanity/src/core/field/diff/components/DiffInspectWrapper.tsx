@@ -1,36 +1,53 @@
-import {Card} from '@sanity/ui'
-import {type ReactNode, useCallback, useEffect, useRef, useState} from 'react'
-import {type ExecutionProps, styled} from 'styled-components'
-import {Code, Text, VStack, Box, type BoxProps} from 'ui5'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {
+  type ElementType,
+  type HTMLAttributes,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
 
+import {StudioCard} from '../../../astryx'
+import {mutedStyles} from '../../../form/inputs/arrays/common/typography'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {pathToString} from '../../paths/helpers'
 import {type FieldChangeNode} from '../../types'
 import {FromToArrow} from './FromToArrow'
 
+const styles = stylex.create({
+  code: {
+    overflowX: 'auto',
+    position: 'relative',
+  },
+  meta: {
+    display: 'inline-block',
+    padding: primitives['--sanity-space-3'],
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+})
+
 /** @internal */
 export interface DiffInspectWrapperProps {
   children: ReactNode
   change: FieldChangeNode
-  as?: ExecutionProps['as']
+  as?: ElementType
+  /** StyleX styles of the wrapper element. */
+  xstyle?: stylex.StyleXStyles
 }
-
-const CodeWrapper = styled.pre`
-  overflow-x: auto;
-  position: relative;
-`
-
-const Meta = styled.div`
-  position: absolute;
-  top: 0;
-  right: 0;
-`
 
 /** @internal */
 export function DiffInspectWrapper(
-  props: DiffInspectWrapperProps & Omit<BoxProps, 'as'>,
+  props: DiffInspectWrapperProps & Omit<HTMLAttributes<HTMLElement>, 'children'>,
 ): React.JSX.Element {
-  const {children, as, change, ...restProps} = props
+  const {children, as: Element = 'div', change, className, style, xstyle, ...restProps} = props
   const isHovering = useRef(false)
   const [isInspecting, setIsInspecting] = useState(false)
 
@@ -50,29 +67,51 @@ export function DiffInspectWrapper(
     return () => window.removeEventListener('keydown', onKeyDown, false)
   }, [toggleInspect])
 
+  const sx = stylex.props(xstyle)
+
   return (
-    <Box as={as} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} {...restProps}>
+    <Element
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      {...restProps}
+      className={[className, sx.className].filter(Boolean).join(' ') || undefined}
+      style={{...sx.style, ...style}}
+    >
       {isInspecting ? <DiffInspector change={change} /> : children}
-    </Box>
+    </Element>
   )
 }
 
 const MetaLabel = ({title}: {title: string}) => (
-  <Box padding={3} display="inline-block" as={Meta}>
-    <Text muted size={1} weight="medium" as="div" trim={true}>
+  <div {...stylex.props(styles.meta)}>
+    <Text as="div" color="inherit" hasCapsize type="label" xstyle={mutedStyles.text}>
       {title}
     </Text>
-  </Box>
+  </div>
 )
+
+function InspectorCode({code}: {code: string}) {
+  return (
+    <CodeBlock
+      code={code}
+      container="section"
+      hasCopyButton={false}
+      hasLanguageLabel={false}
+      language="json"
+      size="sm"
+      width="100%"
+    />
+  )
+}
 
 function DiffInspector({change}: {change: FieldChangeNode}): React.JSX.Element | null {
   const {t} = useTranslation()
   return (
     <VStack gap={3}>
-      <Card padding={3} tone="transparent" as={CodeWrapper} radius={1}>
+      <StudioCard padding={3} tone="transparent" radius={1} xstyle={styles.code}>
         <MetaLabel title={t('changes.inspector.meta-label')} />
-        <Code language="json" size={1} trim>
-          {printMeta({
+        <InspectorCode
+          code={printMeta({
             path: pathToString(change.path),
             fromIndex: change.itemDiff?.fromIndex,
             toIndex: change.itemDiff?.toIndex,
@@ -80,23 +119,19 @@ function DiffInspector({change}: {change: FieldChangeNode}): React.JSX.Element |
             action: change.diff.action,
             isChanged: change.diff.isChanged,
           })}
-        </Code>
-      </Card>
-      <Card as={CodeWrapper} tone="critical" padding={3} radius={1}>
+        />
+      </StudioCard>
+      <StudioCard tone="critical" padding={3} radius={1} xstyle={styles.code}>
         <MetaLabel title={t('changes.inspector.from-label')} />
-        <Code language="json" size={1} trim>
-          {jsonify(change.diff.fromValue)}
-        </Code>
-      </Card>
-      <Card>
+        <InspectorCode code={jsonify(change.diff.fromValue)} />
+      </StudioCard>
+      <StudioCard>
         <FromToArrow direction="down" align="center" />
-      </Card>
-      <Card as={CodeWrapper} tone="positive" padding={3} radius={1}>
+      </StudioCard>
+      <StudioCard tone="positive" padding={3} radius={1} xstyle={styles.code}>
         <MetaLabel title={t('changes.inspector.to-label')} />
-        <Code language="json" size={1} trim>
-          {jsonify(change.diff.toValue)}
-        </Code>
-      </Card>
+        <InspectorCode code={jsonify(change.diff.toValue)} />
+      </StudioCard>
     </VStack>
   )
 }

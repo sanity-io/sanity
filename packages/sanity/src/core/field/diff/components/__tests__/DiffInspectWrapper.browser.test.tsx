@@ -1,6 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {useSchema} from '../../../../hooks/useSchema'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {type AnnotationDetails, type ObjectDiff} from '../../../types'
@@ -46,11 +46,11 @@ function DiffInspectWrapperHarness() {
   const DiffComponent = change.diffComponent || FallbackDiff
 
   return (
-    <Card padding={4} style={{maxWidth: 480}}>
-      <DiffInspectWrapper change={change} data-testid="diff-inspect-wrapper" padding={2}>
+    <StudioCard padding={4} style={{maxWidth: 480}}>
+      <DiffInspectWrapper change={change} data-testid="diff-inspect-wrapper">
         <DiffComponent diff={change.diff} schemaType={change.schemaType as ObjectSchemaType} />
       </DiffInspectWrapper>
-    </Card>
+    </StudioCard>
   )
 }
 
