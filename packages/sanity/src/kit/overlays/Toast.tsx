@@ -20,11 +20,15 @@ import {VisuallyHidden} from '../primitives/Link'
 import {sx} from '../sx'
 
 const styles = stylex.create({
+  // As in v4, only the toasts take the pointer: the region over the page lets clicks through to
+  // what is under it, such as the document actions at the bottom right
   region: {
     boxSizing: 'border-box',
     padding: primitives['--sanity-space-3'],
+    pointerEvents: 'none',
   },
   toast: {
+    pointerEvents: 'auto',
     alignItems: 'flex-start',
     backgroundColor: semantic['--sanity-color-surface-default-bg'],
     borderRadius: primitives['--sanity-radius-3'],

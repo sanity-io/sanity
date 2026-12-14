@@ -40,7 +40,7 @@ export function ErrorDetailsDialog({error, eventId, onClose}: ErrorDetailsDialog
     // replacing the crash screen with a loading block. The kit Dialog only does when its close
     // button has no `closeButtonLabel`. The layout below copies the wrapper's padding and footer.
     <Dialog
-      closeButtonLabel={strings['error-details-dialog.close']}
+      closeButtonLabel={strings['error-details-dialog.close-button.aria-label']}
       id={`error-details-dialog-${id}`}
       data-testid="error-details-dialog"
       header={strings['error-details-dialog.header']}

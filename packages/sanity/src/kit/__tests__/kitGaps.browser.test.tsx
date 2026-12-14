@@ -464,4 +464,21 @@ describe('toasts', () => {
     expect(rect.left).toBeGreaterThan(window.innerWidth / 2)
     expect(rect.bottom).toBeGreaterThan(window.innerHeight / 2)
   })
+
+  test('let clicks through the region to the page, as in v4, while the toasts take them', async () => {
+    void render(
+      <KitRoot syncDocument={false}>
+        <ToastProvider>
+          <PushToast />
+        </ToastProvider>
+      </KitRoot>,
+    )
+    await userEvent.click(page.getByRole('button', {name: 'Push'}))
+    const region = () => document.querySelector<HTMLElement>('[data-slot="toast-region"]')
+    await expect.poll(() => region()?.querySelector('[data-slot="toast"]') ?? null).not.toBeNull()
+    expect(getComputedStyle(region()!).pointerEvents).toBe('none')
+    expect(getComputedStyle(region()!.querySelector('[data-slot="toast"]')!).pointerEvents).toBe(
+      'auto',
+    )
+  })
 })
