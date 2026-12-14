@@ -9,63 +9,67 @@ import {useAllVariants} from '../../../core/variants/store/useAllVariants'
 import {getVariantTitle} from '../../../core/variants/tool/util'
 import {structureLocaleNamespace} from '../../i18n'
 import {variantChipMark} from '../document/documentPanel/banners/VariantBannerChips.css'
-import {documentListSectionToggle} from './DocumentListSectionHeading.css'
+import {
+  documentListGroupedByChip,
+  documentListSectionToggle,
+} from './DocumentListSectionHeading.css'
 import {type DocumentListSectionItem} from './variantSplit'
 
 /**
- * A heading row of the variant split: "With" and the variant's chip over the documents that have a
- * version for the selected variant, "Without" and the chip over the ones that show Default. The
- * chip's diamond is filled over the first group and an outline over the second, as on the rows
- * below it: filled means a version exists, an outline that it doesn't. The second toggles its
- * section open and closed. The first sits close under the search field; the second leaves room
- * above it, after the last row of the first.
+ * A heading row of the variant split. The variant is named once, in a "Grouped by" line above the
+ * first heading; the headings are then short, "With variant" and "Without variant", each led by the
+ * mark its rows end with: filled means a version exists, an outline that it doesn't. Both toggle
+ * their section open and closed, with the count at the end. An empty section can't toggle: its
+ * heading says so in a muted note instead.
  *
  * @internal
  */
 export function DocumentListSectionHeading(props: {
   item: DocumentListSectionItem
-  collapsed: boolean
-  onToggle: () => void
-  /** The selected variant's document id, which names the variant in the chip. */
+  onToggle: (section: DocumentListSectionItem['section']) => void
+  /** The selected variant's document id, which names the variant in the "Grouped by" line. */
   variantDocumentId: string | undefined
 }) {
-  const {item, collapsed, onToggle, variantDocumentId} = props
+  const {item, onToggle, variantDocumentId} = props
   const {t} = useTranslation(structureLocaleNamespace)
   const {byId} = useAllVariants()
   const variant = variantDocumentId ? byId.get(variantDocumentId) : undefined
+  const variantTitle = variant ? getVariantTitle(variant) : undefined
   const isWith = item.section === 'with-variant'
+  const isEmpty = item.count === 0
   const label = t(
     isWith
-      ? 'panes.document-list-pane.variant-split.with'
-      : 'panes.document-list-pane.variant-split.without',
+      ? 'panes.document-list-pane.variant-split.with-variant-heading'
+      : 'panes.document-list-pane.variant-split.without-variant-heading',
   )
-  const content = (
+  const emptyNote = t(
+    isWith
+      ? 'panes.document-list-pane.variant-split.with-empty'
+      : 'panes.document-list-pane.variant-split.without-empty',
+  )
+  const markFill = isWith ? 'filled' : 'outline'
+  const chipTestId = 'document-list-grouped-by-variant'
+
+  const heading = (
     <Flex alignItems="center" gap={2}>
-      {isWith ? null : (
-        <Text muted size={1}>
-          {collapsed ? <ChevronRightIcon /> : <ChevronDownIcon />}
-        </Text>
-      )}
+      {/* The chevron's column stays when the section is empty, so both labels start at one x */}
+      <Text muted size={1} style={{visibility: isEmpty ? 'hidden' : undefined}}>
+        {item.collapsed ? <ChevronRightIcon /> : <ChevronDownIcon />}
+      </Text>
+      <Text size={1} as="span">
+        <VariantMark className={variantChipMark} fill={markFill} size="inline" />
+      </Text>
       <Text muted size={1} weight="medium">
         {label}
       </Text>
-      {variant && (
-        <Text size={1} as="span">
-          <VersionInlineBadge
-            $tone="suggest"
-            data-testid={`document-list-section-variant-${item.section}`}
-            icon={
-              <VariantMark
-                className={variantChipMark}
-                fill={isWith ? 'filled' : 'outline'}
-                size="inline"
-              />
-            }
-          >
-            {getVariantTitle(variant)}
-          </VersionInlineBadge>
-        </Text>
+      {isEmpty && (
+        <Box flexBasis="0%" flexGrow={1} minWidth="0">
+          <Text muted size={1} truncate={1}>
+            {emptyNote}
+          </Text>
+        </Box>
       )}
+      {!isEmpty && <Box flexGrow={1} />}
       <Text muted size={1}>
         {item.count}
       </Text>
@@ -73,24 +77,40 @@ export function DocumentListSectionHeading(props: {
   )
 
   return (
-    <Box
-      data-testid={`document-list-section-${item.section}`}
-      paddingBottom={2}
-      paddingTop={isWith ? 2 : 4}
-      paddingX={2}
-    >
-      {isWith ? (
-        content
-      ) : (
-        <button
-          aria-expanded={!collapsed}
-          className={documentListSectionToggle}
-          onClick={onToggle}
-          type="button"
-        >
-          {content}
-        </button>
+    <Box data-testid={`document-list-section-${item.section}`} paddingX={2}>
+      {isWith && variantTitle && (
+        // The variant, named once for both sections
+        <Flex alignItems="center" gap={2} paddingTop={2} paddingBottom={1} title={variantTitle}>
+          <Text muted size={1}>
+            {t('panes.document-list-pane.variant-split.grouped-by')}
+          </Text>
+          <Box className={documentListGroupedByChip} flexBasis="0%" flexGrow={1} minWidth="0">
+            <Text size={1} as="span">
+              <VersionInlineBadge
+                $tone="suggest"
+                data-testid={chipTestId}
+                icon={<VariantMark className={variantChipMark} size="inline" />}
+              >
+                {variantTitle}
+              </VersionInlineBadge>
+            </Text>
+          </Box>
+        </Flex>
       )}
+      <Box paddingBottom={2} paddingTop={isWith ? 2 : 4}>
+        {isEmpty ? (
+          heading
+        ) : (
+          <button
+            aria-expanded={!item.collapsed}
+            className={documentListSectionToggle}
+            onClick={() => onToggle(item.section)}
+            type="button"
+          >
+            {heading}
+          </button>
+        )}
+      </Box>
     </Box>
   )
 }

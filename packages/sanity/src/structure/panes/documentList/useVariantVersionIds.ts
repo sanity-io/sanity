@@ -4,15 +4,17 @@ import {map, of} from 'rxjs'
 
 import {useClient} from '../../../core/hooks/useClient'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
+import {getBaseId} from './variantSplit'
 
-const QUERY = `*[_id in $ids && ($variantRef in _system.variants[]._ref || _system.variant._ref == $variantRef)]._id`
+// Every published or draft version of the variant; releases' copies don't count, as on the rows
+const QUERY = `*[_id in path("versions.**") && ($variantRef in _system.variants[]._ref || _system.variant._ref == $variantRef) && (!defined(_system.bundleId) || _system.bundleId == "drafts")]._id`
 
 /**
- * Which of the documents a list resolved belong to a variant. Takes the resolved ids (each item's
- * `_originalId`: the variant's version when it has one, otherwise the base document) and asks
- * Content Lake once which of them are versions of `variantDocumentId`. Asks again only when the
- * set of ids or the variant changes, so a document that gains or loses a variant version (its
- * resolved id changes) moves section.
+ * Which of the documents a list resolved have a version for a variant: the base ids (published
+ * ids) of the listed documents that have a published or draft version of `variantDocumentId`,
+ * whichever version the list resolved them to. The row marks count the same versions. Asks again
+ * when the set of listed ids or the variant changes, so a document that gains or loses a variant
+ * version moves section.
  *
  * `null` until the answer arrives, or without a variant.
  *
@@ -30,10 +32,15 @@ export function useVariantVersionIds(
     return client.observable
       .fetch<string[]>(
         QUERY,
-        {ids: idsKey.split(','), variantRef: variantDocumentId},
+        {variantRef: variantDocumentId},
         {perspective: 'raw', tag: 'document-list.variant-split'},
       )
-      .pipe(map((ids) => new Set(ids)))
+      .pipe(
+        map((versionIds) => {
+          const listed = new Set(idsKey.split(',').map(getBaseId))
+          return new Set(versionIds.map(getBaseId).filter((id) => listed.has(id)))
+        }),
+      )
   }, [client, idsKey, variantDocumentId])
   return useObservable(ids$, null)
 }

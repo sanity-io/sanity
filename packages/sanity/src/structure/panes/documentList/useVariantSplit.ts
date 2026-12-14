@@ -2,13 +2,23 @@ import {useCallback, useMemo, useState} from 'react'
 
 import {type DocumentListPaneItem} from './types'
 import {useVariantVersionIds} from './useVariantVersionIds'
-import {getResolvedId, splitByVariant} from './variantSplit'
+import {
+  type DocumentListSectionKey,
+  type DocumentListSectionsCollapsed,
+  getResolvedId,
+  splitByVariant,
+} from './variantSplit'
+
+const NONE_COLLAPSED: DocumentListSectionsCollapsed = {
+  'with-variant': false,
+  'without-variant': false,
+}
 
 /**
  * The document list's rows, split by the selected variant: with `variantDocumentId`, the documents
- * that have a version for it under a "With this variant" heading, then the ones that show their
- * Default version under "Without this variant", which toggles open and closed. Without a variant,
- * or until it is known which documents have one, the rows as they are.
+ * that have a version for it under a "With variant" heading, then the others under "Without
+ * variant". Either section toggles open and closed. Without a variant, or until it is known which
+ * documents have one, the rows as they are.
  *
  * @internal
  */
@@ -17,19 +27,20 @@ export function useVariantSplit(
   variantDocumentId: string | undefined,
 ): {
   items: DocumentListPaneItem[]
-  withoutVariantCollapsed: boolean
-  onToggleSection: () => void
+  onToggleSection: (section: DocumentListSectionKey) => void
 } {
   const resolvedIds = useMemo(() => items.map(getResolvedId), [items])
   const withVariantIds = useVariantVersionIds(resolvedIds, variantDocumentId)
-  const [withoutVariantCollapsed, setWithoutVariantCollapsed] = useState(false)
-  const onToggleSection = useCallback(() => setWithoutVariantCollapsed((value) => !value), [])
+  const [collapsed, setCollapsed] = useState<DocumentListSectionsCollapsed>(NONE_COLLAPSED)
+  const onToggleSection = useCallback(
+    (section: DocumentListSectionKey) =>
+      setCollapsed((value) => ({...value, [section]: !value[section]})),
+    [],
+  )
   const splitItems = useMemo(
     () =>
-      withVariantIds && items.length > 0
-        ? splitByVariant(items, withVariantIds, withoutVariantCollapsed)
-        : items,
-    [items, withVariantIds, withoutVariantCollapsed],
+      withVariantIds && items.length > 0 ? splitByVariant(items, withVariantIds, collapsed) : items,
+    [items, withVariantIds, collapsed],
   )
-  return {items: splitItems, withoutVariantCollapsed, onToggleSection}
+  return {items: splitItems, onToggleSection}
 }

@@ -1,3 +1,4 @@
+import {getPublishedId, isDraftId} from '../../../core/util/draftUtils'
 import {type DocumentListPaneItem} from './types'
 
 /** The `_type` of the heading rows the variant split puts into the document list. */
@@ -11,7 +12,12 @@ export interface DocumentListSectionItem extends DocumentListPaneItem {
   _type: typeof DOCUMENT_LIST_SECTION_TYPE
   section: DocumentListSectionKey
   count: number
+  /** The section's rows are left out of the list. */
+  collapsed: boolean
 }
+
+/** @internal */
+export type DocumentListSectionsCollapsed = Readonly<Record<DocumentListSectionKey, boolean>>
 
 /** @internal */
 export function isDocumentListSectionItem(
@@ -20,13 +26,27 @@ export function isDocumentListSectionItem(
   return item._type === DOCUMENT_LIST_SECTION_TYPE
 }
 
+/**
+ * The id of the base document a document or version id belongs to: a variant version
+ * (`versions.<scope>.<id>`, also for a variant's draft) and a draft both name their base's
+ * published id.
+ */
+export function getBaseId(id: string): string {
+  const published = getPublishedId(id)
+  return isDraftId(published) ? getPublishedId(published) : published
+}
+
 /** The id of the document a list item was resolved from: its variant's version, or the base's. */
 export function getResolvedId(item: DocumentListPaneItem): string {
   const originalId = (item as {_originalId?: unknown})._originalId
   return typeof originalId === 'string' ? originalId : item._id
 }
 
-function sectionItem(section: DocumentListSectionKey, count: number): DocumentListSectionItem {
+function sectionItem(
+  section: DocumentListSectionKey,
+  count: number,
+  collapsed: boolean,
+): DocumentListSectionItem {
   return {
     _id: `__section-${section}`,
     _type: DOCUMENT_LIST_SECTION_TYPE,
@@ -34,28 +54,38 @@ function sectionItem(section: DocumentListSectionKey, count: number): DocumentLi
     hasDraft: false,
     section,
     count,
+    collapsed,
   }
 }
 
 /**
  * With a variant selected, the list in two sections: the documents that have a version for the
- * variant, then the ones that show their Default version instead. Each section starts with a
- * heading row; the second section's rows are left out while it is collapsed.
+ * variant (a published or draft variant version, whichever version the list resolved), then the
+ * ones that don't. Each section starts with a heading row; a collapsed section's rows are left
+ * out, and an empty section can't collapse.
+ *
+ * Membership is by base document, not by the id the list resolved: in the Published perspective a
+ * document whose variant version is only a draft resolves to its Default, yet it has a version for
+ * the variant, as its row's filled mark says.
  */
 export function splitByVariant(
   items: DocumentListPaneItem[],
-  withVariantIds: ReadonlySet<string>,
-  withoutCollapsed: boolean,
+  withVariantBaseIds: ReadonlySet<string>,
+  collapsed: DocumentListSectionsCollapsed,
 ): DocumentListPaneItem[] {
   const withVariant: DocumentListPaneItem[] = []
   const withoutVariant: DocumentListPaneItem[] = []
   for (const item of items) {
-    ;(withVariantIds.has(getResolvedId(item)) ? withVariant : withoutVariant).push(item)
+    ;(withVariantBaseIds.has(getBaseId(getResolvedId(item))) ? withVariant : withoutVariant).push(
+      item,
+    )
   }
+  const withCollapsed = collapsed['with-variant'] && withVariant.length > 0
+  const withoutCollapsed = collapsed['without-variant'] && withoutVariant.length > 0
   return [
-    sectionItem('with-variant', withVariant.length),
-    ...withVariant,
-    sectionItem('without-variant', withoutVariant.length),
+    sectionItem('with-variant', withVariant.length, withCollapsed),
+    ...(withCollapsed ? [] : withVariant),
+    sectionItem('without-variant', withoutVariant.length, withoutCollapsed),
     ...(withoutCollapsed ? [] : withoutVariant),
   ]
 }

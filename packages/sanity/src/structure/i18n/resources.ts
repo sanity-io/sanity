@@ -830,13 +830,25 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   /** The help text saying that we'll retry fetching the document list */
   'panes.document-list-pane.error.will-retry-automatically_one': 'Retrying…',
   'panes.document-list-pane.error.will-retry-automatically_other': 'Retrying… (#{{count}}).',
-  /** Heading over the documents in the list that have a version for the selected variant, before the variant's chip */
+  /** Line above the variant split's sections, before the selected variant's chip */
+  'panes.document-list-pane.variant-split.grouped-by': 'Grouped by',
+  /** @deprecated no longer in use */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'panes.document-list-pane.variant-split.with': 'With',
+  /** Muted note on the With variant heading when no listed document has a version for the selected variant */
+  'panes.document-list-pane.variant-split.with-empty': 'None have this variant yet',
+  /** Heading over the documents in the list that have a version for the selected variant, after the filled variant mark */
+  'panes.document-list-pane.variant-split.with-variant-heading': 'With variant',
   /** @deprecated no longer in use */
   // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'panes.document-list-pane.variant-split.with-variant': 'With this variant',
-  /** Heading over the documents in the list that have no version for the selected variant (they show their Default version), before the variant's chip */
+  /** @deprecated no longer in use */
+  // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'panes.document-list-pane.variant-split.without': 'Without',
+  /** Muted note on the Without variant heading when every listed document has a version for the selected variant */
+  'panes.document-list-pane.variant-split.without-empty': 'All have this variant',
+  /** Heading over the documents in the list that have no version for the selected variant (they show their Default version), after the outline variant mark */
+  'panes.document-list-pane.variant-split.without-variant-heading': 'Without variant',
   /** @deprecated no longer in use */
   // oxlint-disable-next-line no-deprecated -- the key stays defined for older studios and locale packages
   'panes.document-list-pane.variant-split.without-variant': 'Without this variant',

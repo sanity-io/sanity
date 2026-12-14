@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest'
 
 import {type DocumentListPaneItem} from '../types'
-import {getResolvedId, isDocumentListSectionItem, splitByVariant} from '../variantSplit'
+import {getBaseId, getResolvedId, isDocumentListSectionItem, splitByVariant} from '../variantSplit'
 
 function item(id: string, originalId?: string): DocumentListPaneItem {
   return {
@@ -17,9 +17,11 @@ const A = item('a', 'versions.v1.a')
 const B = item('b', 'drafts.b')
 const C = item('c', 'versions.v2.c')
 
+const OPEN = {'with-variant': false, 'without-variant': false} as const
+
 describe('splitByVariant', () => {
-  it('puts the documents resolved from the variant under the first heading, the rest under the second', () => {
-    const rows = splitByVariant([A, B, C], new Set(['versions.v1.a', 'versions.v2.c']), false)
+  it('puts the documents with a version for the variant under the first heading, the rest under the second', () => {
+    const rows = splitByVariant([A, B, C], new Set(['a', 'c']), OPEN)
 
     expect(rows.map((row) => row._id)).toEqual([
       '__section-with-variant',
@@ -32,16 +34,49 @@ describe('splitByVariant', () => {
     expect(isDocumentListSectionItem(withHeading) && withHeading.count).toBe(2)
   })
 
-  it('leaves out the rows of a collapsed second section but keeps its heading and count', () => {
-    const rows = splitByVariant([A, B, C], new Set(['versions.v1.a']), true)
+  it('counts a document whose variant version is only a draft, though the list resolved its Default', () => {
+    // In the Published perspective the list resolves D to its published Default; it still has a
+    // draft version for the variant, as its row's filled mark says
+    const D = item('d', 'd')
+    const rows = splitByVariant([D, B], new Set(['d']), OPEN)
 
     expect(rows.map((row) => row._id)).toEqual([
       '__section-with-variant',
-      'a',
+      'd',
+      '__section-without-variant',
+      'b',
+    ])
+  })
+
+  it('leaves out the rows of a collapsed section but keeps its heading and count', () => {
+    const rows = splitByVariant([A, B, C], new Set(['a']), {
+      'with-variant': true,
+      'without-variant': true,
+    })
+
+    expect(rows.map((row) => row._id)).toEqual([
+      '__section-with-variant',
       '__section-without-variant',
     ])
-    const heading = rows[2]
+    const heading = rows[1]
     expect(isDocumentListSectionItem(heading) && heading.count).toBe(2)
+    expect(isDocumentListSectionItem(heading) && heading.collapsed).toBe(true)
+  })
+
+  it('never collapses an empty section', () => {
+    const rows = splitByVariant([B], new Set(), {'with-variant': true, 'without-variant': false})
+    const [withHeading] = rows
+    expect(isDocumentListSectionItem(withHeading) && withHeading.count).toBe(0)
+    expect(isDocumentListSectionItem(withHeading) && withHeading.collapsed).toBe(false)
+  })
+})
+
+describe('getBaseId', () => {
+  it('names the base document of a variant version, a variant draft, a draft and a published id', () => {
+    expect(getBaseId('versions.v1.a')).toBe('a')
+    expect(getBaseId('versions.v1.drafts.a')).toBe('a')
+    expect(getBaseId('drafts.a')).toBe('a')
+    expect(getBaseId('a')).toBe('a')
   })
 })
 

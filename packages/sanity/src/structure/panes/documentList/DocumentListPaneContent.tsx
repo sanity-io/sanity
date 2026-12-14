@@ -96,10 +96,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     sortOrder,
     splitVariantDocumentId,
   } = props
-  const {items, withoutVariantCollapsed, onToggleSection} = useVariantSplit(
-    props.items,
-    splitVariantDocumentId,
-  )
+  const {items, onToggleSection} = useVariantSplit(props.items, splitVariantDocumentId)
 
   const schema = useSchema()
 
@@ -132,7 +129,6 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
       if (isDocumentListSectionItem(item as DocumentListPaneItem)) {
         return (
           <DocumentListSectionHeading
-            collapsed={withoutVariantCollapsed}
             item={item as DocumentListSectionItem}
             onToggle={onToggleSection}
             variantDocumentId={splitVariantDocumentId}
@@ -185,7 +181,6 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
       hasMaxItems,
       isLazyLoading,
       t,
-      withoutVariantCollapsed,
       onToggleSection,
     ],
   )
