@@ -412,7 +412,6 @@ export const getDocumentTableColumnDefs: (
               <HStack align="center" paddingInline={2} paddingBlock={3} {...headerProps}>
                 <Text
                   as="div"
-                  hasCapsize
                   type="supporting"
                   weight="medium"
                   color="secondary"

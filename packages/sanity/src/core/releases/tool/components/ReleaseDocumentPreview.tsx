@@ -1,4 +1,5 @@
 import {type ReleaseState} from '@sanity/client'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
 
@@ -26,6 +27,10 @@ interface ReleaseDocumentPreviewProps {
   isCardinalityOneRelease?: boolean
   variantId?: string
 }
+
+const styles = stylex.create({
+  noUnderline: {textDecoration: 'none'},
+})
 
 export function ReleaseDocumentPreview({
   documentId,
@@ -95,6 +100,7 @@ export function ReleaseDocumentPreview({
       searchParams={searchParams}
       radius={2}
       data-as="a"
+      xstyle={styles.noUnderline}
     >
       <SanityDefaultPreview
         {...(resolvedPreview || {})}

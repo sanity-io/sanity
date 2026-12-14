@@ -39,9 +39,14 @@ import {ReleasesMenuItemIndicator} from './ReleasesLayerIndicator'
 const ACTIVE_ROW = ':is(:hover, :focus, [data-hovered])'
 
 const styles = stylex.create({
-  // The release icon needs a background to visually sit on top of the line indicator
+  // The release icon needs a background to visually sit on top of the line indicator: the colour
+  // of the row it is in
   avatar: {
-    backgroundColor: 'var(--card-bg-color)',
+    backgroundColor: {
+      default: 'var(--card-bg-color)',
+      [stylex.when.ancestor(':is([data-selected], [data-pressed])')]: 'var(--_sel-bg)',
+      [stylex.when.ancestor(':is(:hover, :focus)')]: 'var(--_sel-hovered-bg)',
+    },
   },
   // In the variants beta's menu, on the selected fill (the selected release, or the row under the
   // pointer or keyboard focus) the release icon takes the row's text colour, like the row's other

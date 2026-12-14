@@ -29,6 +29,7 @@ import {type VisibleColumn} from '../../components/Table/types'
 import {type TableRelease} from '../ReleasesOverview'
 
 const layout = stylex.create({
+  noUnderline: {textDecoration: 'none'},
   boxLayout: {paddingBlock: 4, paddingLeft: 12, paddingRight: 8, flexBasis: '0%', flexGrow: 1},
   boxLayout2: {flexBasis: 'auto', flexGrow: 0, flexShrink: 0},
   flexBasis0FlexGrow1: {flexBasis: '0%', flexGrow: 1},
@@ -144,7 +145,7 @@ export const ReleaseNameCell: VisibleColumn<TableRelease>['cell'] = ({
               params={{id: releaseId}}
               radius={2}
               tone="inherit"
-              xstyle={layout.flex1}
+              xstyle={[layout.flex1, layout.noUnderline]}
             >
               {title}
             </StudioCard>

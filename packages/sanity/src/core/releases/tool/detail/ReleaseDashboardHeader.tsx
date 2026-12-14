@@ -87,7 +87,6 @@ export function ReleaseDashboardHeader(props: {
               <div style={{maxWidth: '300px'}} {...stylex.props(layout.padding8)}>
                 <Text
                   as="div"
-                  hasCapsize
                   type="supporting"
                   weight="semibold"
                   maxLines={1}

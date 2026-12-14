@@ -81,7 +81,6 @@ export function AudienceMenuItemContent(props: {
         <Text
           as="div"
           data-testid="audience-menu-item-title"
-          hasCapsize
           hasTruncateTooltip={false}
           maxLines={1}
           type="supporting"

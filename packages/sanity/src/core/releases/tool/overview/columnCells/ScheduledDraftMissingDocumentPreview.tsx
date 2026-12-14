@@ -14,6 +14,7 @@ import {usePublishedDocumentType} from '../hooks/usePublishedDocumentType'
 import {type ScheduledDraftMissingDocument} from '../hooks/useScheduledDraftRowDocument'
 
 const layout = stylex.create({
+  noUnderline: {textDecoration: 'none'},
   boxLayout: {padding: 4, paddingLeft: 8, paddingRight: 8, flexBasis: '0%', flexGrow: 1},
 })
 
@@ -54,6 +55,7 @@ function PublishedDocumentPreviewLink({
       radius={2}
       data-as="a"
       data-testid="scheduled-draft-published-document-link"
+      xstyle={layout.noUnderline}
     >
       <SanityDefaultPreview {...(value || {})} isPlaceholder={isLoading} layout="default" />
     </StudioCard>

@@ -47,10 +47,14 @@ const styles = stylex.create({
     paddingInline: 8,
   },
   borderBottom: {
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomColor: 'var(--card-border-color)',
+    borderBottomStyle: 'solid',
+    borderBottomWidth: 1,
   },
   borderTop: {
-    borderTop: '1px solid var(--card-border-color)',
+    borderTopColor: 'var(--card-border-color)',
+    borderTopStyle: 'solid',
+    borderTopWidth: 1,
   },
   bottomVariants: {
     paddingBlockEnd: 8,

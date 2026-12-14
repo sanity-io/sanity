@@ -45,8 +45,9 @@ const layout = stylex.create({
   // pill, and its text sits on the same left edge as every other value.
   scheduleTrigger: {
     appearance: 'none',
-    background: 'none',
-    border: 0,
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    borderWidth: 0,
     color: 'inherit',
     cursor: 'pointer',
     display: 'block',

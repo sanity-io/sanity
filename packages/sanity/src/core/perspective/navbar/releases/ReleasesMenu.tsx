@@ -1,5 +1,6 @@
 import {TextInput} from '@astryxdesign/core/TextInput'
 import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
 import * as stylex from '@stylexjs/stylex'
@@ -53,7 +54,9 @@ const styles = stylex.create({
     flexShrink: 0,
   },
   filterClassic: {
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomColor: semantic['--sanity-color-surface-default-border'],
+    borderBottomStyle: 'solid',
+    borderBottomWidth: 1,
     padding: 8,
   },
   filterVariants: {

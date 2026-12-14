@@ -15,8 +15,9 @@ const MAX_DESCRIPTION_HEIGHT = 200
 const styles = stylex.create({
   base: {
     'appearance': 'none',
-    'background': 'none',
-    'border': 0,
+    'backgroundColor': 'transparent',
+    'backgroundImage': 'none',
+    'borderWidth': 0,
     'borderRadius': 0,
     'boxSizing': 'border-box',
     'color': semantic['--sanity-color-input-default-enabled-fg'],

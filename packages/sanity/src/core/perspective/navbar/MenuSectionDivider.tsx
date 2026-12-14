@@ -1,3 +1,4 @@
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 
 /**
@@ -10,7 +11,7 @@ import * as stylex from '@stylexjs/stylex'
  */
 const styles = stylex.create({
   root: {
-    backgroundColor: 'var(--card-border-color)',
+    backgroundColor: semantic['--sanity-color-surface-default-border'],
     flexShrink: 0,
     height: 1,
   },

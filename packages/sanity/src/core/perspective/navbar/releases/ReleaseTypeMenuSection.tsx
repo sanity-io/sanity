@@ -16,7 +16,9 @@ import {type ScrollElement} from './useScrollIndicatorVisibility'
 
 const styles = stylex.create({
   classic: {
-    borderBottom: '1px solid var(--card-border-color)',
+    borderBottomColor: 'var(--card-border-color)',
+    borderBottomStyle: 'solid',
+    borderBottomWidth: 1,
     padding: 4,
   },
   variants: {
@@ -77,13 +79,7 @@ export function ReleaseTypeMenuSection({
       {showDivider && <MenuSectionDivider placement="start" />}
       <VStack gap={1}>
         <ReleasesMenuLabelIndicator withinRange={labelWithinStack}>
-          <Text
-            as="div"
-            color="inherit"
-            hasCapsize
-            type="label"
-            xstyle={[textStyles.muted, textStyles.eyebrow]}
-          >
+          <Text as="div" color="secondary" hasCapsize type="label" xstyle={textStyles.eyebrow}>
             {t(RELEASE_TYPE_LABELS[releaseType])}
           </Text>
         </ReleasesMenuLabelIndicator>

@@ -38,7 +38,6 @@ function VariantCell({variant}: {variant: SystemVariant}) {
             truncates with an ellipsis instead of overflowing the column. */}
         <Text
           as="div"
-          hasCapsize
           type="supporting"
           weight="medium"
           maxLines={1}

@@ -12,7 +12,6 @@ import {useRelativeTime} from '../../../hooks/useRelativeTime'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {releasesLocaleNamespace} from '../../i18n'
-import {textStyles} from '../../textStyles'
 import {ReleaseDocumentPreview} from '../components/ReleaseDocumentPreview'
 import {
   type AddDocumentToReleaseEvent,
@@ -148,7 +147,7 @@ export const ReleaseActivityListItem = memo(
           <UserAvatar user={event.author} />
           <VStack xstyle={layout.flexBasis0FlexGrow1}>
             <HStack align="center" gap={2}>
-              <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={textStyles.muted}>
+              <Text as="div" color="secondary" hasCapsize type="supporting">
                 <Translate
                   t={t}
                   components={ACTIVITY_COMPONENTS}
