@@ -1,6 +1,6 @@
+import {TextInput} from '@astryxdesign/core/TextInput'
 import {SearchIcon} from '@sanity/icons/Search'
-import {TextInput} from '@sanity/ui'
-import {type ChangeEvent, useCallback, useState} from 'react'
+import {useCallback, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
 import {structureLocaleNamespace} from '../../../i18n'
@@ -15,21 +15,22 @@ export function Search(props: SearchProps) {
   const [value, setValue] = useState(query || '')
 
   const handleChange = useCallback(
-    (event: ChangeEvent<HTMLInputElement>) => {
-      const nextQuery = event.currentTarget.value
+    (nextQuery: string) => {
       setValue(nextQuery)
       onChange(nextQuery)
     },
     [onChange],
   )
   const {t} = useTranslation(structureLocaleNamespace)
+  const placeholder = t('document-inspector.search.placeholder')
 
   return (
     <TextInput
-      icon={SearchIcon}
+      isLabelHidden
+      label={placeholder}
       onChange={handleChange}
-      placeholder={t('document-inspector.search.placeholder')}
-      radius={2}
+      placeholder={placeholder}
+      startIcon={SearchIcon}
       value={value}
     />
   )
