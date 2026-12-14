@@ -7,12 +7,12 @@ import {StarIcon} from '@sanity/icons/Star'
 import {ThListIcon} from '@sanity/icons/ThList'
 import {Schema} from '@sanity/schema'
 import {type SchemaType} from '@sanity/types'
-import {Card, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import noop from 'lodash-es/noop.js'
 import {type ComponentType} from 'react'
-import {Text, Flex} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
+import {toneProps} from '../../ui-components/tones/tones'
 import {InsertMenu, type InsertMenuProps} from '../InsertMenu'
 
 const BLOCKS: Array<[name: string, title: string, icon: ComponentType]> = [
@@ -53,13 +53,9 @@ const GROUPS: InsertMenuProps['groups'] = [
   {name: 'text', title: 'Text', of: ['quote', 'code']},
 ]
 
-const MENU_STYLE = {width: 280}
-
 /**
  * The menu the array input's "Add item" button and the Portable Text
- * toolbar's insert buttons open, rendered outside its popover. Vendored from
- * app-frontend, so it uses `@sanity/ui` primitives directly rather than the
- * studio `ui-components` wrappers.
+ * toolbar's insert buttons open, rendered outside its popover.
  */
 const meta = {
   title: 'Insert Menu/Insert Menu',
@@ -79,33 +75,33 @@ type Story = StoryObj<typeof meta>
 export const Views: Story = {
   args: {labels: LABELS, onSelect: noop, schemaTypes: SCHEMA_TYPES},
   render: (args) => (
-    <Card padding={4}>
+    <Box padding={4} {...toneProps('default')}>
       <Flex alignItems="flex-start" gap={5}>
-        <Stack gap={2}>
+        <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
             list
           </Text>
-          <Card radius={2} shadow={2} style={MENU_STYLE}>
+          <Box radius={2} shadow={2} width="280px" {...toneProps('default')}>
             <InsertMenu {...args} schemaTypes={SCHEMA_TYPES.slice(0, 4)} />
-          </Card>
-        </Stack>
-        <Stack gap={2}>
+          </Box>
+        </VStack>
+        <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
             list with search and groups
           </Text>
-          <Card radius={2} shadow={2} style={MENU_STYLE}>
+          <Box radius={2} shadow={2} width="280px" {...toneProps('default')}>
             <InsertMenu {...args} groups={GROUPS} views={[{name: 'list'}, {name: 'grid'}]} />
-          </Card>
-        </Stack>
-        <Stack gap={2}>
+          </Box>
+        </VStack>
+        <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
             grid with search and groups
           </Text>
-          <Card radius={2} shadow={2} style={MENU_STYLE}>
+          <Box radius={2} shadow={2} width="280px" {...toneProps('default')}>
             <InsertMenu {...args} groups={GROUPS} views={[{name: 'grid'}, {name: 'list'}]} />
-          </Card>
-        </Stack>
+          </Box>
+        </VStack>
       </Flex>
-    </Card>
+    </Box>
   ),
 }
