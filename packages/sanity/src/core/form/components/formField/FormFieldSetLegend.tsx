@@ -23,7 +23,7 @@ const styles = stylex.create({
     'boxSizing': 'border-box',
     'appearance': 'none',
     'borderWidth': 0,
-    'background': 'none',
+    'backgroundColor': 'transparent',
     'color': 'inherit',
     'WebkitFontSmoothing': 'inherit',
     'font': 'inherit',

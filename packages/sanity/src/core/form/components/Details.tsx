@@ -23,7 +23,7 @@ const styles = stylex.create({
     WebkitFontSmoothing: 'inherit',
     appearance: 'none',
     font: 'inherit',
-    background: 'none',
+    backgroundColor: 'transparent',
     width: '100%',
     textAlign: 'left',
     borderWidth: 0,
