@@ -1,6 +1,6 @@
 import {type ElementType} from 'react'
 
-import {type GapProps, type LayoutProps} from './layout'
+import {type LayoutProps} from './layout'
 import {layoutElement} from './layoutElement'
 import {type KitOwnProps, type KitProps} from './types'
 
@@ -15,5 +15,3 @@ export type BoxProps<E extends ElementType = 'div'> = KitProps<BoxOwnProps, E>
 export function Box<E extends ElementType = 'div'>(props: BoxProps<E>) {
   return layoutElement('Box', 'div', [], props)
 }
-
-export type {GapProps}

@@ -213,8 +213,6 @@ const LAYOUT_PROPS: ReadonlySet<string> = new Set(
   [...ENTRIES, ...BORDER_ENTRIES].map(([prop]) => prop),
 )
 
-export const layoutPropNames = LAYOUT_PROPS
-
 export interface FlexParentProps {
   /** `align-items`. v4 calls it `align` on `Flex` */
   alignItems?: Responsive<FlexAlign>

@@ -15,7 +15,6 @@ export interface ElementSize {
 type Listener = (size: ElementSize) => void
 
 const listeners = new Map<Element, Set<Listener>>()
-const lastSizes = new Map<Element, ElementSize>()
 let observer: ResizeObserver | undefined
 
 function toSize(entry: ResizeObserverEntry): ElementSize {
@@ -37,7 +36,6 @@ function observe(element: Element, listener: Listener): () => void {
   observer ??= new ResizeObserver((entries) => {
     for (const entry of entries) {
       const size = toSize(entry)
-      lastSizes.set(entry.target, size)
       for (const listen of listeners.get(entry.target) ?? []) listen(size)
     }
   })
@@ -52,7 +50,6 @@ function observe(element: Element, listener: Listener): () => void {
     set.delete(listener)
     if (set.size === 0) {
       listeners.delete(element)
-      lastSizes.delete(element)
       observer?.unobserve(element)
     }
   }
