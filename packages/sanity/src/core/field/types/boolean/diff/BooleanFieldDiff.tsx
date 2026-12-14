@@ -12,6 +12,8 @@ import {Checkbox, Switch} from '../preview/BooleanPreview'
 
 const styles = stylex.create({
   arrow: {
+    alignItems: 'center',
+    display: 'flex',
     marginInline: primitives['--sanity-space-2'],
   },
   title: {

@@ -7,6 +7,7 @@ const styles = stylex.create({
   // The dialog keeps 1.5rem from the edges of the viewport and takes the height that leaves
   appHeight: {
     height: 'calc(100dvh - 3rem)',
+    maxHeight: 'calc(100dvh - 3rem)',
   },
   // Fills the studio surface: the view mounts the whole Media Library app (folder nav, grid,
   // detail sidebar), so the dialog is as wide as the viewport allows, up to a sane maximum on

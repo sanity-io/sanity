@@ -1,6 +1,6 @@
 import {HStack} from '@astryxdesign/core/HStack'
 import {Text} from '@astryxdesign/core/Text'
-import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
 import {
   type AssetFromSource,
@@ -43,7 +43,7 @@ const styles = stylex.create({
     flexShrink: 0,
   },
   body: {
-    borderTop: '1px solid var(--card-border-color)',
+    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
     display: 'flex',
     flex: 1,
     minHeight: 0,

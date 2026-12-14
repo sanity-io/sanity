@@ -1,4 +1,5 @@
 import {HStack} from '@astryxdesign/core/HStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type PluginPayload} from '@sanity/media-library-types/plugin'
 import {type Asset} from '@sanity/types'
 import * as stylex from '@stylexjs/stylex'
@@ -22,7 +23,7 @@ const styles = stylex.create({
     position: 'relative',
   },
   frame: {
-    borderTop: '1px solid var(--card-border-color)',
+    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
     display: 'flex',
     inset: 0,
     overflow: 'hidden',

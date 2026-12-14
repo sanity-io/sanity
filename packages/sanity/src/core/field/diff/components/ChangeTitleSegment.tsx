@@ -51,7 +51,7 @@ export function ChangeTitleSegment(props: {
   if (typeof segment === 'string') {
     return (
       <div title={segment}>
-        <Text as="div" hasCapsize hasTruncateTooltip={false} maxLines={1} type="label">
+        <Text as="div" hasTruncateTooltip={false} maxLines={1} type="label">
           {segment}
         </Text>
       </div>

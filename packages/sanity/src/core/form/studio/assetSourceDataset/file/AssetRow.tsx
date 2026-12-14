@@ -109,7 +109,7 @@ const styles = stylex.create({
       zIndex: 0,
     },
     'appearance': 'none',
-    'background': 'none',
+    'backgroundColor': 'transparent',
     'border': 0,
     'borderRadius': primitives['--sanity-radius-3'],
     'color': 'inherit',
@@ -128,16 +128,22 @@ const styles = stylex.create({
   mobileRowButton: {
     paddingBlock: primitives['--sanity-space-1'],
   },
+  // Content paints above the row's background, which `::before` draws over the whole row
   cell: {
     alignItems: 'center',
     display: 'flex',
     minWidth: 0,
+    position: 'relative',
   },
   name: {
     flexBasis: '0%',
     flexGrow: 2,
     minWidth: 0,
     paddingRight: primitives['--sanity-space-1'],
+    position: 'relative',
+  },
+  mobileName: {
+    position: 'relative',
   },
   iconCard: {
     backgroundColor: 'transparent',
@@ -350,12 +356,11 @@ export const AssetRow = (props: RowProps): React.JSX.Element => {
       <StudioCard xstyle={[styles.row, styles.mobileCard]}>
         <div {...stylex.props(styles.mobileGrid, isDeleting && styles.deleting)}>
           <RowButton id={_id} isSelected={isSelected} mobile onClick={onClick}>
-            <HStack align="center" gap={2}>
+            <HStack align="center" gap={2} xstyle={styles.mobileName}>
               <FileIcon isSelected={isSelected} />
               <Text
                 as="div"
                 color="inherit"
-                hasCapsize
                 hasTruncateTooltip={false}
                 justify="start"
                 maxLines={1}
@@ -476,7 +481,6 @@ export const AssetRow = (props: RowProps): React.JSX.Element => {
                 <Text
                   as="div"
                   color="inherit"
-                  hasCapsize
                   hasTruncateTooltip={false}
                   justify="start"
                   maxLines={1}
@@ -490,7 +494,6 @@ export const AssetRow = (props: RowProps): React.JSX.Element => {
               <Text
                 as="div"
                 color="inherit"
-                hasCapsize
                 hasTruncateTooltip={false}
                 justify="start"
                 maxLines={1}
@@ -512,7 +515,6 @@ export const AssetRow = (props: RowProps): React.JSX.Element => {
             <Text
               as="div"
               color="inherit"
-              hasCapsize
               hasTruncateTooltip={false}
               maxLines={1}
               type="supporting"

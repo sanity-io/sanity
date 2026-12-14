@@ -85,7 +85,6 @@ export function FileActionsMenu(props: Props) {
               as="div"
               color="inherit"
               data-testid="file-name"
-              hasCapsize
               hasTruncateTooltip={false}
               maxLines={1}
               type="label"

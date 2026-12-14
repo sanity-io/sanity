@@ -56,7 +56,7 @@ export function UploadDestinationPicker(props: UploadDestinationPickerProps) {
       onClose={onClose}
       id="upload-destination-picker"
       header={
-        <Text as="div" hasCapsize hasTruncateTooltip={false} maxLines={1} type="label">
+        <Text as="div" hasTruncateTooltip={false} maxLines={1} type="label">
           {text}
         </Text>
       }

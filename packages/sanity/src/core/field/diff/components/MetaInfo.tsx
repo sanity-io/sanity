@@ -38,7 +38,7 @@ export function MetaInfo(props: MetaInfoProps) {
   const IconBox = markRemoved ? 'del' : 'div'
 
   const titleText = (
-    <Text as="h3" color="inherit" hasCapsize hasTruncateTooltip={false} maxLines={1} type="label">
+    <Text as="h3" color="inherit" hasTruncateTooltip={false} maxLines={1} type="label">
       {title}
     </Text>
   )
@@ -56,14 +56,7 @@ export function MetaInfo(props: MetaInfoProps) {
 
         {action && <div>{action}</div>}
 
-        <Text
-          as="div"
-          color="inherit"
-          hasCapsize
-          hasTruncateTooltip={false}
-          maxLines={1}
-          size="xsm"
-        >
+        <Text as="div" color="inherit" hasTruncateTooltip={false} maxLines={1} size="xsm">
           {children}
         </Text>
       </VStack>

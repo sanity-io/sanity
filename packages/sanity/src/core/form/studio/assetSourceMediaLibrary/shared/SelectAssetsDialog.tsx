@@ -1,4 +1,5 @@
 import {HStack} from '@astryxdesign/core/HStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {
   type PluginFilter,
   type PluginPayload,
@@ -41,7 +42,7 @@ const styles = stylex.create({
     position: 'relative',
   },
   frame: {
-    borderTop: '1px solid var(--card-border-color)',
+    borderTop: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
     display: 'flex',
     inset: 0,
     overflow: 'hidden',
