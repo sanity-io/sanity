@@ -1,7 +1,8 @@
-import {Card, Stack} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
+import {Surface} from '../../__tests__/storyLayout'
 import {ErrorBoundary} from '../ErrorBoundary'
 
 function ThrowingField(): never {
@@ -9,11 +10,10 @@ function ThrowingField(): never {
 }
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` ErrorBoundary.
- * It routes caught render errors to the workspace `onUncaughtError` config (via
- * the workspace context, when one is present) and forwards to the `onCatch` prop.
- * On a caught error the underlying boundary swaps its children for a raw
- * `<Code>` dump of the error message. There is no reset API — once caught,
+ * The studio's `ui-components` ErrorBoundary. It routes caught render errors to the workspace
+ * `onUncaughtError` config (via the workspace context, when one is present) and forwards to the
+ * `onCatch` prop. On a caught error the boundary swaps its children for a raw dump of the error
+ * message. There is no reset API — once caught,
  * recovery requires remounting the boundary (e.g. bumping a React `key`).
  */
 const meta = {
@@ -21,16 +21,16 @@ const meta = {
   component: ErrorBoundary,
   decorators: [
     (Story) => (
-      <Stack gap={3} padding={4} style={{maxWidth: 480}}>
-        <Card border padding={3} radius={2}>
-          <Text size={1} as="div" trim={true}>
+      <VStack gap={3} padding={5} style={{maxWidth: 480}}>
+        <Surface border padding={3}>
+          <Text color="inherit" display="block" type="supporting">
             A healthy sibling, unaffected by the crash below.
           </Text>
-        </Card>
-        <Card border padding={3} radius={2}>
+        </Surface>
+        <Surface border padding={3}>
           <Story />
-        </Card>
-      </Stack>
+        </Surface>
+      </VStack>
     ),
   ],
 } satisfies Meta<typeof ErrorBoundary>

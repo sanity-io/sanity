@@ -1,4 +1,4 @@
-import {type BadgeTone} from '@sanity/ui'
+import {type StateTone} from '../_shared/tones'
 
 /**
  * Every status mark: what a version is (Published, Draft, a release type, an agent bundle, a
@@ -41,7 +41,7 @@ export const STATUS_MARK_STROKE = 1.2
 
 interface MarkDrawing {
   shape: Shape
-  tone: BadgeTone
+  tone: StateTone
   /**
    * The longest side of the drawing's geometry, in its 25-unit box, without its stroke. Every
    * drawing is centred on (12.5, 12.5).

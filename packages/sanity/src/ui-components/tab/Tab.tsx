@@ -1,36 +1,67 @@
-/* oxlint-disable no-restricted-imports */
-import {Tab as UITab, type TabProps as UITabProps} from '@sanity/ui'
-import {type HTMLProps, type RefAttributes} from 'react'
+import {Tab as AstryxTab} from '@astryxdesign/core/TabList'
+import {type HTMLProps, type ReactNode, type RefAttributes} from 'react'
+
+import {renderIcon} from '../_shared/icon'
+import {type StateTone} from '../_shared/tones'
 
 /**
  * @internal
  *
  * Padding and font sizes are fixed in Studio UI <Tab> components.
  */
-export type TabProps = Pick<
-  UITabProps,
-  'aria-controls' | 'focused' | 'icon' | 'id' | 'label' | 'selected' | 'tone'
-> & {
+export type TabProps = {
+  'aria-controls'?: string
+  /** Not used: the `TabList` the tab sits in decides which tab is focused. */
+  'focused'?: boolean
+  'icon'?: React.ElementType | ReactNode
+  /** The value of the tab: the `value` of the `TabList` it sits in is compared to it. */
+  'id': string
+  'label'?: string
   /**
-   * Icon right does't exist as a prop yet in Sanity UI <Tab> component.
-   * But the Tab is at the end a button, and a button can have an icon right.
-   * So we can use this prop to add an icon right to the Tab.
-   * PR to update sanity ui https://github.com/sanity-io/ui/pull/2173
+   * Not used: a tab is selected when the `value` of the `TabList` it sits in is its `id`. Kept so
+   * the call sites that said which tab was selected still type-check.
    */
-  iconRight?: React.ReactNode
+  'selected'?: boolean
+  /** Not used: tabs are not toned. */
+  'tone'?: StateTone
+  /**
+   * Content after the label, such as a badge or a status dot.
+   */
+  'iconRight'?: React.ReactNode
 }
 
 /**
- * Customized Sanity UI <Tab> with limited layout options.
+ * Customized Astryx <Tab> with limited layout options. It must sit in an Astryx `TabList`, whose
+ * `value` and `onChange` decide and report the selected tab.
  *
  * @internal
  */
 export function Tab({
   ref,
-  tone = 'default',
+  'aria-controls': ariaControls,
+  icon,
+  iconRight,
+  id,
+  label = '',
+  onClick,
+  'focused': _focused,
+  'selected': _selected,
+  'tone': _tone,
   ...props
 }: TabProps &
-  Omit<HTMLProps<HTMLButtonElement>, 'as' | 'size'> &
+  Omit<HTMLProps<HTMLButtonElement>, 'as' | 'size' | 'label' | 'id'> &
   RefAttributes<HTMLButtonElement>) {
-  return <UITab {...props} muted padding={2} ref={ref} tone={tone} />
+  return (
+    <AstryxTab
+      {...(props as Record<string, unknown>)}
+      endContent={iconRight}
+      icon={renderIcon(icon)}
+      id={id}
+      label={label}
+      onClick={onClick as never}
+      panelId={ariaControls}
+      ref={ref}
+      value={id}
+    />
+  )
 }

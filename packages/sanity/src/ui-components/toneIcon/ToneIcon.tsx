@@ -1,7 +1,8 @@
-import {type ThemeColorStateToneKey} from '@sanity/ui/theme'
 import {type CSSProperties} from 'react'
 
-type Tone = ThemeColorStateToneKey
+import {type StateTone, themeTone} from '../_shared/tones'
+
+type Tone = StateTone
 
 export const ToneIcon = ({
   tone,
@@ -11,15 +12,7 @@ export const ToneIcon = ({
   tone: Tone
   icon: React.FC<React.SVGProps<SVGSVGElement>>
 }) => {
-  return (
-    <Icon
-      {...rest}
-      style={
-        {
-          '--card-icon-color': `var(--card-badge-${tone}-icon-color)`,
-          '--sui-icon-color': `var(--card-badge-${tone}-icon-color)`,
-        } as CSSProperties & {'--sui-icon-color': string}
-      }
-    />
-  )
+  const color = `var(--sanity-color-badge-${themeTone(tone)}-icon)`
+
+  return <Icon {...rest} style={{color} satisfies CSSProperties} />
 }

@@ -1,16 +1,14 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Flex} from 'ui5'
 
 import {Button} from '../../button/Button'
 import {Tooltip} from '../Tooltip'
 
 /**
- * The studio's `ui-components` wrapper around the `@sanity/ui` Tooltip. It
- * removes the `arrow`/`padding`/`shadow` options and applies shared defaults:
- * a 400ms open delay, `placement="bottom"` with corner fallbacks, animation
- * and a portal. A `string` `content` is wrapped in `Text size={1}` and padded;
- * strings are strongly preferred over ReactNode content to keep i18n simple.
+ * The studio's `ui-components` wrapper around the Astryx Tooltip. It applies shared defaults: a
+ * 400ms open delay and `placement="bottom"`, and takes `hotkeys` to show beside a string
+ * `content`; strings are strongly preferred over ReactNode content to keep i18n simple.
  * Each story hovers its trigger in `play` so the open tooltip is what gets
  * snapshotted.
  */
@@ -25,16 +23,16 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (
-    <Flex alignItems="center" justifyContent="center" style={{minHeight: 160}}>
+    <HStack align="center" justify="center" style={{minHeight: 160}}>
       <Tooltip content="Publish this document" portal>
         <Button mode="ghost" text="Hover me" />
       </Tooltip>
-    </Flex>
+    </HStack>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)
     await userEvent.hover(canvas.getByRole('button', {name: 'Hover me'}))
-    // The tooltip portals to document.body and opens after the shared 400ms delay
+    // The tooltip opens in the top layer after the shared 400ms delay
     const body = within(document.body)
     await waitFor(() => expect(body.getByText('Publish this document')).toBeVisible(), {
       timeout: 3000,
@@ -48,11 +46,11 @@ export const Default: Story = {
  */
 export const WithHotkeys: Story = {
   render: () => (
-    <Flex alignItems="center" justifyContent="center" style={{minHeight: 160}}>
+    <HStack align="center" justify="center" style={{minHeight: 160}}>
       <Tooltip content="Search" hotkeys={['Ctrl', 'K']} portal>
         <Button mode="ghost" text="Hover me" />
       </Tooltip>
-    </Flex>
+    </HStack>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)

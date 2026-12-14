@@ -1,26 +1,67 @@
-/* oxlint-disable no-restricted-imports */
+import {Button as AstryxButton} from '@astryxdesign/core/Button'
+import * as stylex from '@stylexjs/stylex'
+import {
+  type CSSProperties,
+  type ElementType,
+  type HTMLProps,
+  type ReactElement,
+  type ReactNode,
+  type RefAttributes,
+} from 'react'
 
-import {Button as UIButton, type ButtonProps as UIButtonProps} from '@sanity/ui'
-import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
-
+import {type IconLike, renderIcon} from '../_shared/icon'
+import {selectableStyle, selectableVars} from '../_shared/selectable'
+import {spacePx} from '../_shared/space'
+import {type StateTone} from '../_shared/tones'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
-import {tooltipButtonWrapper} from './Button.css'
 
-type BaseButtonProps = Pick<
-  UIButtonProps<ElementType>,
-  | 'as'
-  | 'icon'
-  | 'iconRight'
-  | 'justify'
-  | 'loading'
-  | 'mode'
-  | 'paddingY'
-  | 'paddingLeft'
-  | 'selected'
-  | 'tone'
-  | 'type'
-  | 'width'
-> & {
+const styles = stylex.create({
+  tooltipWrapper: {
+    display: 'inline-flex',
+  },
+  fill: {
+    width: '100%',
+  },
+  rounded: {
+    borderRadius: '9999px',
+  },
+  themed: {
+    borderStyle: 'solid',
+    borderWidth: '1px',
+  },
+  paddingY: (value: string) => ({
+    paddingBlock: value,
+  }),
+  paddingLeft: (value: string) => ({
+    paddingInlineStart: value,
+  }),
+  justify: (value: string) => ({
+    justifyContent: value,
+  }),
+})
+
+/** @internal */
+export type ButtonMode = 'default' | 'ghost' | 'bleed'
+
+type BaseButtonProps = {
+  /**
+   * With an `href`, the component the link renders as (a router link). An element name has no
+   * effect: a button with an `href` renders an anchor.
+   */
+  as?: ElementType
+  icon?: IconLike
+  iconRight?: IconLike
+  justify?: CSSProperties['justifyContent']
+  loading?: boolean
+  mode?: ButtonMode
+  /** `@sanity/ui` 4 spacing index of the vertical padding. */
+  paddingY?: number
+  /** `@sanity/ui` 4 spacing index of the leading padding. */
+  paddingLeft?: number
+  selected?: boolean
+  tone?: StateTone
+  type?: 'button' | 'reset' | 'submit'
+  width?: 'fill'
   size?: 'default' | 'large'
   radius?: 'full'
 }
@@ -28,12 +69,12 @@ type BaseButtonProps = Pick<
 type ButtonWithText = {
   text: string
   tooltipProps?: TooltipProps | null
-  icon?: UIButtonProps['icon']
+  icon?: IconLike
 }
 
 type IconButton = {
   text?: undefined
-  icon?: UIButtonProps['icon']
+  icon?: IconLike
   /**
    * When using a button with an icon, tooltipProps are required to enforce consistency in UI.
    */
@@ -43,17 +84,35 @@ type IconButton = {
 /** @internal */
 export type ButtonProps = BaseButtonProps & (ButtonWithText | IconButton)
 
-const LARGE_BUTTON_PROPS = {
-  gap: 3,
-  padding: 3,
-}
-const DEFAULT_BUTTON_PROPS = {
-  gap: 2,
-  padding: 2,
+/**
+ * The props of a button whose text, icon and tooltip are all optional, for a caller that fills
+ * them in itself, such as the buttons of a dialog footer.
+ *
+ * @internal
+ */
+export type LooseButtonProps = BaseButtonProps & {
+  text?: string
+  tooltipProps?: TooltipProps | null
+} & Omit<HTMLProps<HTMLButtonElement>, 'as' | 'size' | 'title' | 'width' | 'ref'>
+
+/**
+ * Astryx has a variant for the neutral, primary and critical solid button. The other tones, and
+ * the ghost and bleed modes, take their colours from the theme through `selectableStyle`.
+ */
+function resolveVariant(
+  mode: ButtonMode,
+  tone: StateTone,
+): {variant: 'primary' | 'secondary' | 'ghost' | 'destructive'; themed: boolean} {
+  if (mode !== 'default') return {variant: 'ghost', themed: true}
+  if (tone === 'primary') return {variant: 'primary', themed: false}
+  if (tone === 'critical') return {variant: 'destructive', themed: false}
+  if (tone === 'default' || tone === 'neutral') return {variant: 'secondary', themed: false}
+  return {variant: 'secondary', themed: true}
 }
 
 /**
- * Customized Sanity UI <Button> with pre-defined layout options.
+ * Customized Astryx <Button> with pre-defined layout options and the props of the `@sanity/ui`
+ * button the studio used before.
  *
  * @internal
  */
@@ -65,32 +124,78 @@ export function Button({
   paddingLeft,
   tone = 'default',
   tooltipProps,
+  as,
+  icon,
+  iconRight,
+  justify,
+  loading,
+  selected,
+  text,
+  width,
+  radius,
+  disabled,
+  style,
+  className,
+  children,
   ...rest
 }: ButtonProps &
-  Omit<HTMLProps<HTMLButtonElement>, 'as' | 'size' | 'title'> &
+  Omit<HTMLProps<HTMLButtonElement>, 'as' | 'size' | 'title' | 'width' | 'ref'> &
   RefAttributes<HTMLButtonElement>) {
-  const sizeProps = size === 'default' ? DEFAULT_BUTTON_PROPS : LARGE_BUTTON_PROPS
+  const {variant, themed} = resolveVariant(mode, tone)
+  const iconOnly = text === undefined && children === undefined
+  const ariaLabel = rest['aria-label']
+  const label =
+    text ??
+    ariaLabel ??
+    (typeof tooltipProps?.content === 'string' ? tooltipProps.content : undefined) ??
+    ''
 
-  const children = (
-    <UIButton
-      {...rest}
-      {...sizeProps}
-      paddingY={paddingY}
-      paddingLeft={paddingLeft}
+  const xstyle = [
+    themed && selectableStyle,
+    themed && styles.themed,
+    width === 'fill' && styles.fill,
+    radius === 'full' && styles.rounded,
+    paddingY !== undefined && styles.paddingY(spacePx(paddingY)),
+    paddingLeft !== undefined && styles.paddingLeft(spacePx(paddingLeft)),
+    justify !== undefined && styles.justify(justify),
+  ]
+
+  const href = (rest as {href?: string}).href
+  const button = (
+    <AstryxButton
+      {...(rest as Record<string, unknown>)}
+      as={href ? (as as never) : undefined}
+      className={className}
+      data-selected={selected ? '' : undefined}
+      endContent={renderIcon(iconRight) as ReactElement<never> | undefined}
+      icon={renderIcon(icon)}
+      isDisabled={disabled}
+      isIconOnly={iconOnly && Boolean(icon)}
+      isLoading={loading}
+      label={label}
       ref={ref}
-      mode={mode}
-      tone={tone}
-    />
+      size={size === 'large' ? 'lg' : 'md'}
+      style={{
+        ...(themed
+          ? selectableVars(mode === 'default' ? 'solid' : mode, tone, {selected, disabled})
+          : null),
+        ...style,
+      }}
+      variant={variant}
+      xstyle={xstyle as never}
+    >
+      {children as ReactNode}
+    </AstryxButton>
   )
 
   if (tooltipProps) {
     return (
       <Tooltip content={tooltipProps?.content} portal {...tooltipProps}>
         {/* This span is needed to make the tooltip work in disabled buttons */}
-        <span className={tooltipButtonWrapper}>{children}</span>
+        <span {...stylex.props(styles.tooltipWrapper)}>{button}</span>
       </Tooltip>
     )
   }
 
-  return children
+  return button
 }

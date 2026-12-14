@@ -6,6 +6,10 @@ const SCROLL_UP_ATTRIBUTE = 'data-scroll-up'
 /** Set on the scroller while rows are hidden below its bottom edge: `menuOverflowScroller` fades it. */
 const SCROLL_DOWN_ATTRIBUTE = 'data-scroll-down'
 
+/** The custom properties `menuOverflowScroller` reads for the opacity of each edge fade. */
+const FADE_UP_PROPERTY = '--menu-fade-up'
+const FADE_DOWN_PROPERTY = '--menu-fade-down'
+
 /** How many frames `onOpen` waits for the menu to be shown before giving up. */
 const MAX_WAIT_FRAMES = 10
 
@@ -25,6 +29,8 @@ function updateScrollEdges(scroller: HTMLElement) {
   const hiddenBelow = scroller.scrollTop + scroller.clientHeight < scroller.scrollHeight - 0.5
   scroller.toggleAttribute(SCROLL_UP_ATTRIBUTE, hiddenAbove)
   scroller.toggleAttribute(SCROLL_DOWN_ATTRIBUTE, hiddenBelow)
+  scroller.style.setProperty(FADE_UP_PROPERTY, hiddenAbove ? '1' : '0')
+  scroller.style.setProperty(FADE_DOWN_PROPERTY, hiddenBelow ? '1' : '0')
 }
 
 /**
@@ -64,6 +70,8 @@ export function useMenuOverflow<T extends HTMLElement = HTMLDivElement>(): {
       element.removeEventListener('scroll', update)
       element.removeAttribute(SCROLL_UP_ATTRIBUTE)
       element.removeAttribute(SCROLL_DOWN_ATTRIBUTE)
+      element.style.removeProperty(FADE_UP_PROPERTY)
+      element.style.removeProperty(FADE_DOWN_PROPERTY)
     }
   }, [])
 
