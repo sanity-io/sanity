@@ -1,3 +1,4 @@
+import {CASCADE_LAYER_ORDER} from '@repo/stylex/options'
 import {stylexTsdown} from '@repo/stylex/tsdown'
 import {defineConfig, deprecatedExports} from '@repo/tsdown.config'
 
@@ -87,8 +88,9 @@ export default {
     // fontsource stylesheet imports there too: neither package has a Node condition for its CSS
     stylexTsdown({
       hoistCssImports: /^(@astryxdesign\/core|@fontsource(-variable)?)\//,
-      // Astryx's layer order, declared before any of its stylesheets in whatever order they land
-      cssPrelude: '@layer reset, astryx-base, astryx-theme;',
+      // The studio's layer order (Astryx's, with ui5's reset under Astryx's components), declared
+      // before any stylesheet names a layer: `bundle.css` is the first stylesheet every entry loads
+      cssPrelude: CASCADE_LAYER_ORDER,
     }),
   ],
 }

@@ -1,9 +1,30 @@
 import {createRequire} from 'node:module'
 import path from 'node:path'
+import {fileURLToPath} from 'node:url'
 
-import {RE_NOT_COMPILED, RE_SOURCE, sharedStylexOptions} from '@repo/stylex/options'
+import {
+  CASCADE_LAYER_ORDER,
+  RE_NOT_COMPILED,
+  RE_SOURCE,
+  sharedStylexOptions,
+} from '@repo/stylex/options'
 import {unpluginFactory} from '@stylexjs/unplugin'
 import {createVitePlugin} from 'unplugin'
+import {type Plugin} from 'vite'
+
+/** The stylesheet that declares the studio's cascade layer order (`@repo/stylex/layers.css`). */
+const LAYERS_CSS = fileURLToPath(new URL('./layers.css', import.meta.url))
+/** The entry `sanity dev` and `sanity build` write for a studio. */
+const RE_STUDIO_RUNTIME_ENTRY = /[\\/]\.sanity[\\/]runtime[\\/]app\.js$/
+
+export interface SanityStylexOptions {
+  /**
+   * Module ids of the app entry to import the cascade layer order from (`layers.css`), for apps
+   * whose entry is not theirs to edit (a studio's `.sanity/runtime/app.js`, see `studioStylex()`).
+   * Apps that own their entry import `@repo/stylex/layers.css` first instead.
+   */
+  entry?: RegExp
+}
 
 /**
  * StyleX for the Vite apps that resolve `sanity` to its sources (the `monorepo` export condition):
@@ -14,7 +35,14 @@ import {createVitePlugin} from 'unplugin'
  */
 // No return type: `vite` resolves to one copy for an app and to another for the plugins (two
 // peer variants in the lockfile), whose `Plugin` types are not interchangeable
-export function sanityStylex() {
+export function sanityStylex({entry}: SanityStylexOptions = {}) {
+  const layersImport: Plugin | undefined = entry && {
+    name: 'repo:stylex-layers-import',
+    transform: {
+      filter: {id: entry},
+      handler: (code) => ({code: `import ${JSON.stringify(LAYERS_CSS)}\n${code}`, map: null}),
+    },
+  }
   const plugin = createVitePlugin((_options: undefined, meta) => {
     const raw = unpluginFactory(
       {...sharedStylexOptions, dev: true, runtimeInjection: true, devMode: 'off'},
@@ -42,7 +70,15 @@ export function sanityStylex() {
       },
     }
   })
-  return [plugin(undefined)].flat()
+  return [plugin(undefined), ...(layersImport ? [layersImport] : [])].flat()
+}
+
+/**
+ * `sanityStylex()` for a studio's `sanity.cli.ts`: also imports the cascade layer order from the
+ * runtime entry `sanity dev` writes, which a studio has no other way to add an import to.
+ */
+export function studioStylex() {
+  return sanityStylex({entry: RE_STUDIO_RUNTIME_ENTRY})
 }
 
 /**
@@ -73,7 +109,6 @@ export function sanityStylexBuild() {
             bundle: Record<string, {type: string; fileName: string; source?: string | Uint8Array}>,
           ) {
             const css = collectCss()
-            if (!css) return
             const asset = Object.values(bundle).find(
               (item) => item.type === 'asset' && item.fileName.endsWith('.css'),
             )
@@ -84,7 +119,8 @@ export function sanityStylexBuild() {
               typeof asset.source === 'string'
                 ? asset.source
                 : new TextDecoder().decode(asset.source)
-            asset.source = `${current}\n${css}`
+            // The layer order goes first, before any stylesheet in the asset names a layer
+            asset.source = [CASCADE_LAYER_ORDER, current, css].filter(Boolean).join('\n')
           },
         },
       },

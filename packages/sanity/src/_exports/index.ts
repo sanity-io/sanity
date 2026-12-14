@@ -1,9 +1,10 @@
 import 'ui5/styles.css'
 import '@sanity/ui/styles.css'
-// Studio UI stack eval (Astryx arm): Astryx's reset and prebuilt component styles (cascade layers
-// `reset` and `astryx-base`; the theme tokens go into `astryx-theme` at runtime, see
-// `StudioThemeProvider`), and the shared Sanity theme's self-hosted fonts
-import '@astryxdesign/core/reset.css'
+// Studio UI stack eval (Astryx arm): Astryx's prebuilt component styles (cascade layer
+// `astryx-base`; the theme tokens go into `astryx-theme` at runtime, see `StudioThemeProvider`) and
+// the shared Sanity theme's self-hosted fonts. Astryx's own global reset joins when `ui5`'s leaves:
+// alongside it, it re-lays out the parts of the studio that are not ported yet (root line height,
+// block-level `svg`).
 import '@astryxdesign/core/astryx.css'
 import '@fontsource-variable/inter/index.css'
 import '@fontsource/ibm-plex-mono/400.css'

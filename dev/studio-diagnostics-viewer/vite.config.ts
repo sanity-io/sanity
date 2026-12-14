@@ -21,7 +21,7 @@ export default defineConfig(({command}) => ({
     ...(command === 'serve'
       ? [
           ...sanityPandaCss({entry: new RegExp(`^${escapeRegExp(ENTRY_ID)}(?:\\?|$)`)}),
-          ...sanityStylex(),
+          ...sanityStylex({entry: new RegExp(`^${escapeRegExp(ENTRY_ID)}(?:\\?|$)`)}),
         ]
       : []),
   ],

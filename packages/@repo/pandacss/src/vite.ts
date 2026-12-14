@@ -44,9 +44,26 @@ export function sanityPandaCss({entry}: SanityPandaCssOptions = {}) {
   }
   return [
     pandacss({cwd: SANITY_PACKAGE_DIR, transform: true}),
-    removeCascadeLayers(['reset', 'base', 'tokens', 'recipes', 'utilities']),
+    onlyPandaCss(removeCascadeLayers(['reset', 'base', 'tokens', 'recipes', 'utilities'])),
     ...(pandaCssImport ? [pandaCssImport] : []),
   ]
+}
+
+/**
+ * Narrows `removeCascadeLayers()` to the stylesheet Panda generates. Unnarrowed it unwraps the
+ * named layers of every stylesheet, Astryx's own `@layer reset` included, which would leave
+ * Astryx's reset unlayered and winning over every component style (Studio UI stack eval, Astryx arm).
+ */
+function onlyPandaCss(plugin: Plugin): Plugin {
+  const transform = plugin.transform as Extract<Plugin['transform'], {handler: unknown}>
+  return {
+    ...plugin,
+    transform: {...transform, filter: {id: new RegExp(`^${escapeRegExp(PANDA_CSS)}(?:\\?|$)`)}},
+  }
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
 /**

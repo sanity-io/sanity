@@ -1,0 +1,8 @@
+/*
+ * Studio UI stack eval, Astryx arm: the cascade layer order, declared before any stylesheet that
+ * names one of these layers, so the order holds whatever loads first. `ui5`'s reset (`sui`) keeps
+ * beating Astryx's reset while `ui5` is still in the studio; Astryx's component styles
+ * (`astryx-base`) and theme beat both resets. Studio styles stay unlayered and beat every layer.
+ * The built package declares the same order at the top of `bundle.css` (`@repo/stylex/tsdown`).
+ */
+@layer reset, sui, astryx-base, astryx-theme;

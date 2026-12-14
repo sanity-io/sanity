@@ -107,7 +107,7 @@ export function createDefaultConfig({
             // the package's own `bundle.css` (`removeCascadeLayers()` is the pass behind
             // `cascadeLayers: false`)
             pandacss({transform: true}),
-            removeCascadeLayers(['reset', 'base', 'tokens', 'recipes', 'utilities']),
+            onlyPandaCss(removeCascadeLayers(['reset', 'base', 'tokens', 'recipes', 'utilities'])),
             pandaCssImportPlugin(),
             // Studio UI stack eval (Astryx arm): the studio-own StyleX styles, compiled into the
             // same CSS asset
@@ -169,6 +169,19 @@ export function libraryEntryIds(
   const list =
     typeof entry === 'string' ? [entry] : Array.isArray(entry) ? entry : Object.values(entry ?? {})
   return new Set(list.map((file) => normalizePath(path.resolve(root, file))))
+}
+
+/**
+ * Narrows `removeCascadeLayers()` to the stylesheet Panda generates. Unnarrowed it unwraps the
+ * named layers of every stylesheet, Astryx's own `@layer reset` included, which would leave
+ * Astryx's reset unlayered and winning over every component style (Studio UI stack eval, Astryx arm).
+ */
+function onlyPandaCss(plugin: Plugin): Plugin {
+  const transform = plugin.transform as Extract<Plugin['transform'], {handler: unknown}>
+  return {
+    ...plugin,
+    transform: {...transform, filter: {id: new RegExp(`^${escapeRegExp(PANDA_CSS)}(?:\\?|$)`)}},
+  }
 }
 
 /** Prepends the import of the stylesheet `@pandacss/vite` fills (`panda.css`) to an entry module. */

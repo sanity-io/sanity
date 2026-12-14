@@ -1,3 +1,5 @@
+// Studio UI stack eval (Astryx arm): the cascade layer order, before any stylesheet names a layer
+import '@repo/stylex/layers.css'
 // The static styles of the `sanity` sources the stories render:
 // `@repo/pandacss` (main.ts) fills this stylesheet with the CSS of its
 // `.css.ts` modules, like the `bundle.css` the built package imports.

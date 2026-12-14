@@ -3,6 +3,8 @@
 
 // oxlint-disable-next-line no-unassigned-import
 import './preferences'
+// Studio UI stack eval (Astryx arm): the cascade layer order, before any stylesheet names a layer
+import '@repo/stylex/layers.css'
 // The studio's own static styles: the `.css.ts` modules under test resolve to class names, and
 // `@repo/pandacss` (vitest.browser.config.mts) fills this stylesheet with their CSS — the
 // counterpart of the `sanity/bundle.css` import the built entry chunks carry, loaded first like it.

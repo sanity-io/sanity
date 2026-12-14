@@ -1,6 +1,6 @@
 import {viteCssModules} from '@repo/css-modules-kit'
 import {studioPandaCss} from '@repo/pandacss/vite'
-import {sanityStylex} from '@repo/stylex/vite'
+import {studioStylex} from '@repo/stylex/vite'
 import {defineCliConfig} from 'sanity/cli'
 import {defaultClientConditions, mergeConfig} from 'vite'
 
@@ -54,7 +54,7 @@ export default defineCliConfig({
       // below), so the Panda CSS `.css.ts` modules of `sanity` are built here, and the CSS modules
       // of `@sanity/vision` with the `css` options below; `sanity build` uses the built packages
       // and their `bundle.css`
-      plugins: command === 'serve' ? [...studioPandaCss(), ...sanityStylex()] : [],
+      plugins: command === 'serve' ? [...studioPandaCss(), ...studioStylex()] : [],
       // Needed due to the monorepo setup, optimizeDeps will cause duplication of context providers when it chunks lazy imports so we have to disable optimization
       optimizeDeps: {exclude: ['sanity']},
       build: {

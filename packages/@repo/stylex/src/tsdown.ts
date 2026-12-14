@@ -55,13 +55,16 @@ export function stylexTsdown({
       hoisted.clear()
     },
     renderChunk(code, chunk, _outputOptions, meta) {
-      if (!hoistCssImports || chunk.fileName.endsWith('.d.ts')) return null
+      if (!hoistCssImports) return null
+      // The declaration chunks carry the same side-effect imports; they are removed there too, as
+      // some of these packages ship no type declarations for their stylesheets
+      const isDeclaration = chunk.fileName.endsWith('.d.ts')
       const magicString = meta.magicString
       let changed = false
       for (const match of code.matchAll(RE_BARE_CSS_IMPORT)) {
         const specifier = match[2]
         if (!hoistCssImports.test(specifier)) continue
-        hoisted.add(specifier)
+        if (!isDeclaration) hoisted.add(specifier)
         magicString?.remove(match.index, match.index + match[0].length)
         changed = true
       }

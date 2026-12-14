@@ -257,7 +257,6 @@ export function VisionMenuItem(props: VisionMenuItemProps) {
         disabled && styles.visionMenuItemInert,
         className,
       )}
-      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- list density, not user-facing copy
       density="regular"
       end={iconRight && <Icon icon={iconRight} size={1} />}
       onClick={handleClick}
