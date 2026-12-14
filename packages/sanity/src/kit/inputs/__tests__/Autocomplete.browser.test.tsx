@@ -61,3 +61,57 @@ describe('Autocomplete popupBoundary', () => {
     await expect.poll(popupBottomGap).toBeLessThan(INSET_BOTTOM)
   })
 })
+
+const FRUIT = [{value: 'apple'}, {value: 'pear'}, {value: 'plum'}]
+
+function Dismissable(props: {queries: (string | null)[]; readOnly?: boolean}) {
+  return (
+    <KitRoot>
+      <Autocomplete
+        aria-label="Fruit"
+        id="fruit"
+        onQueryChange={(query) => props.queries.push(query)}
+        openButton
+        options={FRUIT}
+        readOnly={props.readOnly}
+        value="apple"
+      />
+      <button style={{bottom: 8, position: 'fixed', right: 8}} type="button">
+        Elsewhere
+      </button>
+    </KitRoot>
+  )
+}
+
+describe('Autocomplete dismissal', () => {
+  test('Escape drops the typed query and shows the selected value again, as in v4', async () => {
+    const queries: (string | null)[] = []
+    await render(<Dismissable queries={queries} />)
+    const input = page.getByRole('combobox', {name: 'Fruit'})
+    await userEvent.clear(input)
+    await userEvent.keyboard('pe')
+    await expect.element(input).toHaveValue('pe')
+
+    await userEvent.keyboard('{Escape}')
+    await expect.element(input).toHaveValue('apple')
+    expect(queries.at(-1)).toBeNull()
+  })
+
+  test('moving focus away drops the typed query, as in v4', async () => {
+    const queries: (string | null)[] = []
+    await render(<Dismissable queries={queries} />)
+    const input = page.getByRole('combobox', {name: 'Fruit'})
+    await userEvent.clear(input)
+    await userEvent.keyboard('pe')
+
+    await userEvent.click(page.getByRole('button', {name: 'Elsewhere'}))
+    await expect.element(input).toHaveValue('apple')
+    expect(queries.at(-1)).toBeNull()
+  })
+
+  test('a read-only field has no open button', async () => {
+    await render(<Dismissable queries={[]} readOnly />)
+    await expect.element(page.getByRole('combobox', {name: 'Fruit'})).toBeVisible()
+    expect(page.getByRole('button', {name: 'Open'}).elements()).toHaveLength(0)
+  })
+})

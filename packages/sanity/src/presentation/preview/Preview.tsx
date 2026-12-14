@@ -511,8 +511,9 @@ export const Preview = memo(function PreviewComponent(
                         alignItems="center"
                         flexDirection="column"
                         gap={4}
+                        role="status"
                       >
-                        <Spinner muted size={2} />
+                        <Spinner aria-hidden muted size={2} />
                         <Text
                           muted
                           size={1}
@@ -552,8 +553,9 @@ export const Preview = memo(function PreviewComponent(
                     alignItems="center"
                     flexDirection="column"
                     gap={4}
+                    role="status"
                   >
-                    <Spinner muted size={2} />
+                    <Spinner aria-hidden muted size={2} />
                     <Text muted size={1} as="div" trim={true}>
                       {t('preview-frame.status', {context: 'loading'})}
                     </Text>

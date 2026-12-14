@@ -14,11 +14,13 @@ import {
 import {
   type ElementType,
   type HTMLProps,
+  type KeyboardEvent,
   type ReactNode,
   type Ref,
   type SyntheticEvent,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react'
 
@@ -321,6 +323,35 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     onQueryChange?.(next)
   }
 
+  // As in v4, dismissing the popup with Escape or by moving focus away drops what was typed, so the
+  // field shows the selected value again and the caller is told the query is gone
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const popupElementRef = useRef<HTMLDivElement | null>(null)
+  const mergedPopupRef = useMemo(() => mergeRefs(popupRef, popupElementRef), [popupRef])
+  const queryRef = useRef(query)
+  useEffect(() => {
+    queryRef.current = query
+  }, [query])
+  const dismissQuery = () => {
+    if (queryRef.current !== null) updateQuery(null)
+  }
+  const handleDismissKey = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Escape') dismissQuery()
+  }
+  const handleRootBlur = () => {
+    // Focus moves after `blur`; check where it landed once it has
+    setTimeout(() => {
+      const active = document.activeElement
+      if (
+        active &&
+        (rootRef.current?.contains(active) || popupElementRef.current?.contains(active))
+      ) {
+        return
+      }
+      dismissQuery()
+    }, 0)
+  }
+
   const handleValueChange = (
     nextText: string,
     details: {reason: string; item?: {value: string; label: string}},
@@ -404,7 +435,13 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       status={loading ? 'loading' : 'idle'}
       value={text}
     >
-      <div {...sx([fieldStyles.root, xstyle], className, style)} data-ui="Autocomplete">
+      <div
+        {...sx([fieldStyles.root, xstyle], className, style)}
+        data-ui="Autocomplete"
+        onBlur={handleRootBlur}
+        onKeyDownCapture={handleDismissKey}
+        ref={rootRef}
+      >
         {prefix ? <span {...sx(fieldStyles.affix)}>{prefix}</span> : null}
         <div {...fieldClassName}>
           {icon ? (
@@ -426,7 +463,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
               radius={radius}
             />
           ) : null}
-          {openButton ? (
+          {openButton && !readOnly && !disabled ? (
             <AutocompleteTrigger aria-label="Open" {...openButtonProps} {...sx(styles.trigger)}>
               <ChevronDownIcon />
             </AutocompleteTrigger>
@@ -445,7 +482,8 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
           ])}
           anchor={popupAnchor}
           collisionPadding={popupBoundary ? collisionPadding : undefined}
-          ref={popupRef}
+          onKeyDownCapture={handleDismissKey}
+          ref={mergedPopupRef}
         >
           {/* A layer while open, so Escape in the list leaves a popover or dialog around it open */}
           {(state) => (
