@@ -77,7 +77,7 @@ function TasksSidebarFallback() {
   return (
     <StudioCard data-testid="tasks-sidebar-loading" xstyle={styles.fallback}>
       <HStack align="center" justify="center" xstyle={styles.fallbackContent}>
-        <Spinner />
+        <Spinner shade="subtle" />
       </HStack>
     </StudioCard>
   )

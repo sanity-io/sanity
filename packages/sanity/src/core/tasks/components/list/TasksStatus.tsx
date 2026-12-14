@@ -40,6 +40,7 @@ export function TasksStatus(props: TasksStatusProps) {
   return (
     <CheckboxInput
       isLabelHidden
+      size="sm"
       isLoading={isLoading}
       label={t('form.input.status.button.tooltip')}
       onChange={handleCheckboxChange}

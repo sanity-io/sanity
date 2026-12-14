@@ -14,7 +14,7 @@ const styles = stylex.create({
     lineHeight: 0,
     marginLeft: 4,
     marginRight: 16,
-    marginTop: 4,
+    marginTop: 1,
   },
 })
 

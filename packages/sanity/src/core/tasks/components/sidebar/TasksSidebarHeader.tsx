@@ -99,7 +99,7 @@ export function TasksSidebarHeader(props: TasksSidebarHeaderProps) {
           tooltipProps={{
             content: t('panel.close.tooltip'),
           }}
-          iconRight={CloseIcon}
+          icon={CloseIcon}
           mode="bleed"
           onClick={handleCloseTasks}
         />

@@ -143,7 +143,7 @@ export function LocationsBanner(props: {
               <HStack gap={3}>
                 <div {...stylex.props(styles.fixed)}>
                   {isResolving ? (
-                    <Spinner size="sm" />
+                    <Spinner shade="subtle" size="sm" />
                   ) : locationsCount === 0 ? (
                     <Icon
                       color={tone ? ICON_COLORS[tone] : 'inherit'}

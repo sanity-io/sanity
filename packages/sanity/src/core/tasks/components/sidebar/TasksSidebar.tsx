@@ -98,7 +98,7 @@ export function TasksStudioSidebar(props: {
     if (isLoading) {
       return (
         <HStack align="center" justify="center">
-          <Spinner />
+          <Spinner shade="subtle" />
         </HStack>
       )
     }
