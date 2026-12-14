@@ -1,21 +1,22 @@
 import {generateHelpUrl} from '@sanity/generate-help-url'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Card, Container} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Heading, Code, Text, Box, Flex, VStack, Link} from 'ui5'
 
+import {Card, Container, Heading, Code, Text, Box, Flex, VStack, Link} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../i18n'
 import {SerializeError} from '../../structureBuilder/SerializeError'
 import {PaneResolutionError} from '../../structureResolvers/PaneResolutionError'
 
-const PathSegment = styled.span`
-  &:not(:last-child)::after {
-    content: ' ➝ ';
-    opacity: 0.5;
-  }
-`
+const styles = stylex.create({
+  pathSegmentSeparator: {
+    '::after': {
+      content: '" ➝ "',
+      opacity: 0.5,
+    },
+  },
+})
 
 function formatStack(stack: string) {
   return (
@@ -69,8 +70,13 @@ export function StructureError({error, onReload}: StructureErrorProps) {
               <Code trim>
                 {/* TODO: it seems like the path is off by one and includes */}
                 {/* `root` twice  */}
-                {path.slice(1).map((segment, i) => (
-                  <PathSegment key={`${segment}-${i}`}>{segment}</PathSegment>
+                {path.slice(1).map((segment, i, segments) => (
+                  <span
+                    key={`${segment}-${i}`}
+                    {...stylex.props(i < segments.length - 1 && styles.pathSegmentSeparator)}
+                  >
+                    {segment}
+                  </span>
                 ))}
               </Code>
             </VStack>

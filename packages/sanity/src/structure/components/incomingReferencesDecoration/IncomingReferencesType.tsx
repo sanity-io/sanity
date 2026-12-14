@@ -1,12 +1,9 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {type SanityDocument, type SchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {Suspense, use, useCallback, useEffect, useMemo, useState} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'
@@ -17,6 +14,7 @@ import {useDocumentPreviewStore} from '../../../core/store/datastores'
 import {useWorkspace} from '../../../core/studio/workspace'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {getDraftId, getPublishedId, isPublishedId} from '../../../core/util/draftUtils'
+import {Card, useToast, Text, Flex, Box} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
@@ -24,7 +22,7 @@ import {AddIncomingReference} from './AddIncomingReference'
 import {CreateNewIncomingReference} from './CreateNewIncomingReference'
 import {getIncomingReferences} from './getIncomingReferences'
 import {IncomingReferenceDocument} from './IncomingReferenceDocument'
-import {INCOMING_REFERENCES_ITEM_HEIGHT, IncomingReferencesListContainer} from './shared'
+import {INCOMING_REFERENCES_ITEM_HEIGHT, incomingReferencesListContainerStyle} from './shared'
 import {type IncomingReferencesOptions, type IncomingReferenceType} from './types'
 
 export function IncomingReferencesType({
@@ -224,7 +222,7 @@ function IncomingReferencesTypeList({
       )}
       <Card radius={2} padding={1} border tone="default">
         {documents.length > 0 ? (
-          <IncomingReferencesListContainer $itemCount={documents.length}>
+          <Box xstyle={incomingReferencesListContainerStyle(documents.length)}>
             <CommandList
               activeItemDataAttr="data-hovered"
               ariaLabel={t('incoming-references-input.list-label', {
@@ -240,7 +238,7 @@ function IncomingReferencesTypeList({
               renderItem={renderItem}
               wrapAround={false}
             />
-          </IncomingReferencesListContainer>
+          </Box>
         ) : (
           <>
             <Flex

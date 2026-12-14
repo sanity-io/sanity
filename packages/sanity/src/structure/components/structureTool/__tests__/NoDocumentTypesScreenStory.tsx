@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
-
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../kit'
 import {NoDocumentTypesScreen} from '../NoDocumentTypesScreen'
 
 const FRAME_STYLE = {height: 320}

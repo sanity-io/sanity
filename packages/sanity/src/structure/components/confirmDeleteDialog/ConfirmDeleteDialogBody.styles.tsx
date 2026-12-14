@@ -1,56 +1,54 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Inline, rem} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {Box, Icon, Inline, Text} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {structureLocaleNamespace} from '../../i18n'
 
-export const ChevronWrapper = styled(Box)`
-  margin-left: auto;
-`
-
-export const CrossDatasetReferencesDetails = styled.details`
-  flex: none;
-
-  &[open] ${ChevronWrapper} {
-    transform: rotate(180deg);
-  }
-`
-
-export const CrossDatasetReferencesSummary = styled.summary`
-  list-style: none;
-
-  &::-webkit-details-marker {
-    display: none;
-  }
-`
-
-export const Table = styled.table`
-  width: 100%;
-  text-align: left;
-  padding: 0
-    ${({theme}) => rem(theme.sanity.space[2]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  border-collapse: collapse;
-
-  th {
-    padding: ${({theme}) => rem(theme.sanity.space[1]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  }
-
-  td {
-    padding: 0
-      ${({theme}) => rem(theme.sanity.space[1]) /* oxlint-disable-line no-deprecated -- will fix in follow up PR */};
-  }
-
-  tr > *:last-child {
-    text-align: right;
-  }
-`
-
-export const DocumentIdFlex = styled(Flex)`
-  min-height: 33px;
-`
+export const confirmDeleteDialogBodyStyles = stylex.create({
+  chevronWrapper: {
+    marginLeft: 'auto',
+    transform: {
+      default: null,
+      [stylex.when.ancestor(':is([open])')]: 'rotate(180deg)',
+    },
+  },
+  details: {
+    flex: 'none',
+  },
+  summary: {
+    'listStyle': 'none',
+    '::-webkit-details-marker': {
+      display: 'none',
+    },
+  },
+  table: {
+    width: '100%',
+    textAlign: 'left',
+    paddingTop: 0,
+    paddingBottom: 0,
+    paddingLeft: primitives['--sanity-space-2'],
+    paddingRight: primitives['--sanity-space-2'],
+    borderCollapse: 'collapse',
+  },
+  th: {
+    padding: primitives['--sanity-space-1'],
+  },
+  td: {
+    paddingTop: 0,
+    paddingBottom: 0,
+    paddingLeft: primitives['--sanity-space-1'],
+    paddingRight: primitives['--sanity-space-1'],
+  },
+  lastColumn: {
+    textAlign: 'right',
+  },
+  documentIdFlex: {
+    minHeight: 33,
+  },
+})
 
 export const OtherReferenceCount = (props: {totalCount: number; references: unknown[]}) => {
   const {t} = useTranslation(structureLocaleNamespace)

@@ -853,6 +853,8 @@ const structureLocaleStrings = defineLocalesResources('structure', {
   'panes.document-list-pane.reconnecting': 'Trying to connect…',
   /** The aria-label for the search input on the document list pane */
   'panes.document-list-pane.search-input.aria-label': 'Search list',
+  /** The aria-label for the button that clears the search input on the document list pane */
+  'panes.document-list-pane.search-input.clear-button.aria-label': 'Clear search',
   /** The search input for the search input on the document list pane */
   'panes.document-list-pane.search-input.placeholder': 'Search list',
   /** The aria-label for the sort-order control shown beneath the document list search input */

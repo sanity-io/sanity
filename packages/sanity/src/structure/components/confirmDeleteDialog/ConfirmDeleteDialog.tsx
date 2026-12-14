@@ -1,11 +1,11 @@
 import * as stylex from '@stylexjs/stylex'
 import {useCallback, useId, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {Box, Flex} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {structureLocaleNamespace} from '../../i18n'
 import {DocTitle} from '../DocTitle'
@@ -132,7 +132,7 @@ export function ConfirmDeleteDialog({
       onClose={onCancel}
       onClickOutside={onCancel}
     >
-      <Box className={stylex.props(styles.dialogBody).className}>
+      <Box xstyle={styles.dialogBody}>
         {crossDatasetReferences && internalReferences && !isLoading && !versionsLoading ? (
           <ConfirmDeleteDialogBody
             crossDatasetReferences={crossDatasetReferences}
@@ -154,7 +154,7 @@ export function ConfirmDeleteDialog({
             alignItems="center"
             flexDirection="column"
             justifyContent="center"
-            className={stylex.props(styles.loadingContainer).className}
+            xstyle={styles.loadingContainer}
             data-testid="loading-container"
           >
             <LoadingBlock showText title={t('confirm-delete-dialog.loading.text')} />

@@ -1,54 +1,50 @@
-import {Layer} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useState} from 'react'
-import {styled} from 'styled-components'
 
+import {Layer} from '../../../kit'
 import {usePaneLayout} from './usePaneLayout'
 
-const Root = styled(Layer)`
-  position: relative;
-  width: 1px;
-  min-width: 1px;
-
-  &:before {
-    content: '';
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 1px;
-    background-color: var(--card-border-color);
-  }
-
-  &:not([data-disabled]) {
-    cursor: ew-resize;
-    width: 9px;
-    min-width: 9px;
-    margin: 0 -4px;
-
-    &:before {
-      left: 4px;
-    }
-
-    &:after {
-      content: '';
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 9px;
-      bottom: 0;
-      background-color: var(--card-border-color);
-      opacity: 0;
-      transition: opacity 150ms;
-    }
-
-    &[data-dragging]:after,
-    &:hover:after {
-      opacity: 0.2;
-    }
-  }
-`
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+    width: 1,
+    minWidth: 1,
+  },
+  rule: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    width: 1,
+    backgroundColor: 'var(--card-border-color)',
+  },
+  resizable: {
+    cursor: 'ew-resize',
+    width: 9,
+    minWidth: 9,
+    marginTop: 0,
+    marginBottom: 0,
+    marginLeft: -4,
+    marginRight: -4,
+  },
+  resizableRule: {
+    left: 4,
+  },
+  highlight: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: 9,
+    bottom: 0,
+    backgroundColor: 'var(--card-border-color)',
+    opacity: {'default': 0, ':hover': 0.2},
+    transitionProperty: 'opacity',
+    transitionDuration: '150ms',
+  },
+  highlightDragging: {
+    opacity: 0.2,
+  },
+})
 
 /**
  *
@@ -103,10 +99,16 @@ export function PaneDivider({
   )
 
   return (
-    <Root
+    <Layer
       data-disabled={disabled ? '' : undefined}
       data-dragging={dragging ? '' : undefined}
       onMouseDown={handleMouseDown}
-    />
+      xstyle={[styles.root, !disabled && styles.resizable]}
+    >
+      <div {...stylex.props(styles.rule, !disabled && styles.resizableRule)} />
+      {!disabled && (
+        <div {...stylex.props(styles.highlight, dragging && styles.highlightDragging)} />
+      )}
+    </Layer>
   )
 }

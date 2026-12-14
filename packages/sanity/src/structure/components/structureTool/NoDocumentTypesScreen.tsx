@@ -1,8 +1,7 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card, Container} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, Icon, Link} from 'ui5'
 
+import {Card, Container, Text, Flex, Box, Icon, Link} from '../../../kit'
 import {structureLocaleNamespace} from '../../i18n'
 
 export function NoDocumentTypesScreen() {

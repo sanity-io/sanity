@@ -13,7 +13,6 @@ import {
   useWorkspace,
 } from 'sanity'
 import {PreviewCardContext} from 'sanity/_singletons'
-import {Flex} from 'ui5'
 
 import {DocumentVersionsFlyoutList} from '../../../core/components/documentStatus/DocumentVersionsFlyoutList'
 import {DocumentVersionsStatus} from '../../../core/components/documentStatus/DocumentVersionsStatus'
@@ -26,6 +25,7 @@ import {getPreviewValueWithFallback} from '../../../core/preview/utils/getPrevie
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
 import {type DocumentPresence} from '../../../core/store/presence/types'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {Flex} from '../../../kit'
 import {TooltipDelayGroupProvider} from '../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {getCreateVariantPaneParams} from './getCreateVariantPaneParams'
 import {PaneItemVersionsFlyout, type PaneItemVersionsFlyoutActions} from './PaneItemVersionsFlyout'

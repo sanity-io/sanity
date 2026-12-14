@@ -1,14 +1,13 @@
-import {_raf2, type CardTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useEffect, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {isObservable, type Observable, of} from 'rxjs'
 import {map} from 'rxjs/operators'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
 
 import {Delay} from '../../../core/components/Delay'
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
+import {type CardTone, Flex} from '../../../kit'
 import {Pane} from '../../components/pane/Pane'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {structureLocaleNamespace} from '../../i18n'
@@ -29,14 +28,28 @@ interface LoadingPaneProps {
 const DELAY = false
 const DEFAULT_MESSAGE_KEY = 'panes.resolving.default-message'
 
-const Content = styled(Flex)`
-  opacity: 0;
-  transition: opacity 200ms;
+const styles = stylex.create({
+  content: {
+    opacity: 0,
+    transitionProperty: 'opacity',
+    transitionDuration: '200ms',
+  },
+  contentMounted: {
+    opacity: 1,
+  },
+})
 
-  &[data-mounted] {
-    opacity: 1;
+function raf2(callback: () => void): () => void {
+  let secondFrame = 0
+  const firstFrame = requestAnimationFrame(() => {
+    secondFrame = requestAnimationFrame(callback)
+  })
+
+  return () => {
+    cancelAnimationFrame(firstFrame)
+    cancelAnimationFrame(secondFrame)
   }
-`
+}
 
 /**
  * @internal
@@ -89,20 +102,21 @@ export const LoadingPane = memo((props: LoadingPaneProps) => {
 
   useEffect(() => {
     if (!contentElement) return undefined
-    return _raf2(() => setMounted(true))
+    return raf2(() => setMounted(true))
   }, [contentElement])
 
   const content = (
-    <Content
+    <Flex
       alignItems="center"
       data-mounted={mounted ? '' : undefined}
       flexDirection="column"
       height="100%"
       justifyContent="center"
       ref={setContentElement}
+      xstyle={[styles.content, mounted && styles.contentMounted]}
     >
       <LoadingBlock showText title={title || currentMessage} />
-    </Content>
+    </Flex>
   )
 
   return (

@@ -1,15 +1,13 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, DialogProvider, TextInput} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import * as stylex from '@stylexjs/stylex'
 import {useId, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {catchError, map, type Observable, of, startWith} from 'rxjs'
 import {type Role, useClient, useProjectId} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {useZIndex} from '../../../core/components/zOffsets/useZIndex'
+import {Card, DialogProvider, TextInput, useToast, Text, Box, Flex, VStack} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {structureLocaleNamespace} from '../../i18n'
 import {AskToEditRequestSent} from './__telemetry__/RequestPermissionDialog.telemetry'
@@ -143,7 +141,7 @@ export function RequestPermissionDialog({
         onClose={onClose}
         onClickOutside={onClose}
       >
-        <Box className={stylex.props(styles.dialogBody).className}>
+        <Box xstyle={styles.dialogBody}>
           <VStack gap={4}>
             <Text as="div" trim={true}>
               {t('request-permission-dialog.description.text')}

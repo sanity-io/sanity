@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../kit'
 import {HELP_URL, SerializeError} from '../../../structureBuilder/SerializeError'
 import {PaneResolutionError} from '../../../structureResolvers/PaneResolutionError'
 import {StructureError} from '../StructureError'

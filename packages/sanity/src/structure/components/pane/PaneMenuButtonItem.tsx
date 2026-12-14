@@ -1,12 +1,11 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {MenuDivider} from '@sanity/ui/menu'
 import {type MouseEvent, useCallback} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Text, Box, Eyebrow} from 'ui5'
 
 import {TooltipOfDisabled} from '../../../core/components/TooltipOfDisabled'
 import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'
 import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
+import {MenuDivider, Text, Box, Eyebrow} from '../../../kit'
 import {MenuGroup} from '../../../ui-components/menuGroup/MenuGroup'
 import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
 import {type PopoverProps} from '../../../ui-components/popover/Popover'

@@ -1,10 +1,8 @@
 import {type SanityDocument} from '@sanity/types'
-import {Container} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Heading, Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'
@@ -15,6 +13,7 @@ import {isDev} from '../../../core/environment'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
 import {getPublishedId} from '../../../core/util/draftUtils'
+import {Container, Heading, Text, Flex, Box} from '../../../kit'
 import {paneCommandListClassName} from '../../components/pane/PaneCommandList.styles'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {usePane} from '../../components/pane/usePane'
@@ -288,12 +287,8 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     const key = `${index}-${collapsed}`
 
     return (
-      <Box
-        overflow="hidden"
-        height="100%"
-        className={stylex.props(styles.rootBox, muted && styles.rootBoxMuted).className}
-      >
-        <Box className={stylex.props(styles.commandListBox).className}>
+      <Box overflow="hidden" height="100%" xstyle={[styles.rootBox, muted && styles.rootBoxMuted]}>
+        <Box xstyle={styles.commandListBox}>
           <CommandList
             key={key}
             activeItemDataAttr="data-hovered"
