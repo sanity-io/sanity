@@ -41,7 +41,7 @@ export interface ConformanceOptions {
   sizeTolerance: number
 }
 
-export const DEFAULT_CONFORMANCE_OPTIONS: ConformanceOptions = {
+const DEFAULT_CONFORMANCE_OPTIONS: ConformanceOptions = {
   colorTolerance: 2,
   sizeTolerance: 0.5,
 }

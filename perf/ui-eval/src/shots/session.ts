@@ -5,7 +5,7 @@ import {redact, redactError, registerSecret} from '../redact'
 import {log} from '../util'
 import {determinismInit} from './inPage'
 
-export const CHROME_PATH = process.env.UI_EVAL_CHROME ?? '/usr/bin/google-chrome-stable'
+const CHROME_PATH = process.env.UI_EVAL_CHROME ?? '/usr/bin/google-chrome-stable'
 
 type StorageState = Awaited<ReturnType<BrowserContext['storageState']>>
 
@@ -18,7 +18,7 @@ export interface StudioSession {
   close(): Promise<void>
 }
 
-export function readToken(): string {
+function readToken(): string {
   const token = process.env.STUDIO_AUTH_TOKEN
   if (!token) {
     throw new Error(
@@ -29,7 +29,7 @@ export function readToken(): string {
   return token
 }
 
-export async function launchBrowser(): Promise<Browser> {
+async function launchBrowser(): Promise<Browser> {
   return chromium.launch({
     executablePath: CHROME_PATH,
     headless: true,

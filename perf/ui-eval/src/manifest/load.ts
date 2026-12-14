@@ -8,7 +8,7 @@ const VIEWPORTS: ViewportName[] = ['desktop', 'mobile']
 const ID = /^[a-z0-9][a-z0-9-]*$/
 const STEP_KEYS = ['click', 'hover', 'focus', 'press', 'fill', 'waitFor', 'scroll', 'waitMs']
 
-export function shotId(surface: string, state: string, scheme: Scheme, viewport: ViewportName) {
+function shotId(surface: string, state: string, scheme: Scheme, viewport: ViewportName) {
   return `${surface}.${state}--${scheme}-${viewport}`
 }
 

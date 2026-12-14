@@ -6,7 +6,7 @@ import {openStudioSession} from '../shots/session'
 import {writeJson} from '../util'
 import {type RunContext, type Step} from './types'
 
-export function shotIndex(records: ShotRecord[]) {
+function shotIndex(records: ShotRecord[]) {
   return records.map(({styleSamples: _styles, textRects: _rects, ...rest}) => rest)
 }
 

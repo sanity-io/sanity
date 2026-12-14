@@ -173,7 +173,7 @@ export function parseColor(input: string): Rgba | null {
 }
 
 /** Rounds and clamps to 8-bit channels, the precision the browser paints with. */
-export function quantize(color: Rgba): Rgba {
+function quantize(color: Rgba): Rgba {
   return {
     r: Math.round(clamp(color.r, 0, 255)),
     g: Math.round(clamp(color.g, 0, 255)),

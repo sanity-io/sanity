@@ -64,7 +64,7 @@ function treeRss(root: number): {total: number; max: number} {
   return {total, max}
 }
 
-export function shellQuote(args: string[]): string {
+function shellQuote(args: string[]): string {
   return args
     .map((arg) => (/^[\w@%+=:,./-]+$/.test(arg) ? arg : `'${arg.replace(/'/g, `'\\''`)}'`))
     .join(' ')

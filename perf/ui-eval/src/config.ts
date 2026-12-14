@@ -1,12 +1,11 @@
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 
-export const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const PACKAGE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const REPO_ROOT = path.resolve(PACKAGE_ROOT, '../..')
 
 /** The Project store folder every arm and checkpoint writes under, unless `UI_EVAL_OUT` is set. */
-export const DEFAULT_STORE_ROOT =
-  '/cursor/stores/bc-3d73d3f8-72e1-4be6-b96f-5f4ca72901dc/internal/ui-eval'
+const DEFAULT_STORE_ROOT = '/cursor/stores/bc-3d73d3f8-72e1-4be6-b96f-5f4ca72901dc/internal/ui-eval'
 
 export const DEFAULT_STUDIO_URL = 'http://localhost:3333'
 

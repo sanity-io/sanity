@@ -8,7 +8,7 @@ import {readJson, round, writeJson} from '../util'
 import {type RunContext, type Step} from './types'
 
 /** The bench runs plan section 7a asks for. `ab: false` modes only run absolute. */
-export const BENCH_RUNS = [
+const BENCH_RUNS = [
   {
     id: 'pageload',
     mode: 'pageload',

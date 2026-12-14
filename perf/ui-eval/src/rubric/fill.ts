@@ -71,7 +71,7 @@ function best(values: (number | null)[], pick: 'max' | 'min') {
 }
 
 /** Computable points per area, normalised across the scored arms (the baseline is not scored). */
-export function scoreArms(inputs: RubricInputs[], baseline: RubricInputs | null) {
+function scoreArms(inputs: RubricInputs[], baseline: RubricInputs | null) {
   const bestSsim = best(
     inputs.map((i) => i.maskedSsim),
     'max',

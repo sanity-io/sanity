@@ -132,7 +132,7 @@ export async function runKeyboardWalk(
 const share = (list: boolean[]) =>
   list.length === 0 ? null : Math.round((list.filter(Boolean).length / list.length) * 1000) / 1000
 
-export function summarizeWalk(stops: WalkStop[]): WalkResult['summary'] {
+function summarizeWalk(stops: WalkStop[]): WalkResult['summary'] {
   const focused = stops.filter((stop) => !stop.lost)
   let longestRepeat = 0
   let run = 0
