@@ -343,7 +343,12 @@ export const headerStyles = stylex.create({
   // and the row.
   pending: {
     backgroundColor: selection.checkedBackground,
-    outline: 'none',
+    // Replaces the entry's whole `outline`, so its keyboard focus ring is repeated here
+    outline: {
+      default: 'none',
+      [HAS_FOCUS_VISIBLE_ACTION]: '2px solid var(--card-focus-ring-color)',
+    },
+    outlineOffset: {default: null, [HAS_FOCUS_VISIBLE_ACTION]: -2},
   },
 
   // A header action is centred on the header itself, not on the name's trimmed text box, which sat

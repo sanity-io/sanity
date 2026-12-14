@@ -169,6 +169,35 @@ describe('PendingDraftEntry', () => {
     expect(row.element().querySelector('[data-testid="variant-mark"]')).toBeNull()
   })
 
+  it('shows the keyboard focus ring on the header of a set that holds only the ghost row', async () => {
+    await render(
+      <TestWrapper schemaTypes={SCHEMA_TYPES}>
+        <DocumentGroupSet
+          name="Draft"
+          bundle={{type: 'perspective', perspective: 'drafts'}}
+          selectionState="unchecked"
+          onCheckedChange={NOOP}
+          nothingToSelect
+          containsOpen
+        >
+          <PendingDraftEntry draft={DE_DE_DRAFT} selectable />
+        </DocumentGroupSet>
+      </TestWrapper>,
+    )
+    await expect.element(page.getByTestId('pending-draft-row')).toBeVisible()
+    const toggle = document.querySelector<HTMLElement>('header .group-toggle')
+    expect(toggle).not.toBeNull()
+    const header = toggle!.closest('header')!
+    expect(getComputedStyle(header).outlineStyle).not.toBe('solid')
+
+    await userEvent.tab()
+    while (document.activeElement !== toggle && document.activeElement !== document.body) {
+      await userEvent.tab()
+    }
+    expect(document.activeElement).toBe(toggle)
+    expect(getComputedStyle(header).outlineStyle).toBe('solid')
+  })
+
   it('keeps a Draft set that holds only the ghost row in line with the other sets', async () => {
     await render(
       <TestWrapper schemaTypes={SCHEMA_TYPES}>
