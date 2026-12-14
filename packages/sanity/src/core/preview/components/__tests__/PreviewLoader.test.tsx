@@ -2,7 +2,7 @@ import {DocumentIcon} from '@sanity/icons/Document'
 import {defineField, defineType, type SchemaType} from '@sanity/types'
 import {ThemeProvider} from '@sanity/ui'
 import {buildTheme} from '@sanity/ui/theme'
-import {act, render, screen} from '@testing-library/react'
+import {act, render, screen, within} from '@testing-library/react'
 import {type ComponentType, isValidElement, lazy, type ReactNode} from 'react'
 import {assert, beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -68,6 +68,18 @@ beforeEach(() => {
   vi.mocked(useVisibility).mockReturnValue(true)
   capturedMedia = undefined
 })
+
+const SKELETON = '.astryx-skeleton'
+
+/** The placeholder rows that stand in for text: the skeletons inside the placeholder's heading */
+const textRows = (placeholder: HTMLElement) =>
+  within(placeholder).getByTestId('default-preview__heading').querySelectorAll(SKELETON)
+
+/** The skeletons of the placeholder outside its heading: the slot reserved for the media */
+const mediaSlots = (placeholder: HTMLElement) =>
+  Array.from(placeholder.querySelectorAll(SKELETON)).filter(
+    (skeleton) => !skeleton.closest('[data-testid="default-preview__heading"]'),
+  )
 
 describe('PreviewLoader', () => {
   describe('media fallback behavior (issue #1200)', () => {
@@ -356,8 +368,8 @@ describe('PreviewLoader', () => {
       expect(screen.getByTestId('preview-status')).toBeInTheDocument()
       // The loaded preview shows the type icon on the left and one text row, so the placeholder
       // reserves the media slot and draws a single row.
-      expect(placeholder.querySelectorAll('[data-ui="Skeleton"]')).toHaveLength(1)
-      expect(placeholder.querySelectorAll('[data-ui="TextSkeleton"]')).toHaveLength(1)
+      expect(mediaSlots(placeholder)).toHaveLength(1)
+      expect(textRows(placeholder)).toHaveLength(1)
 
       await act(async () => {
         resolve((props) => (
@@ -383,7 +395,7 @@ describe('PreviewLoader', () => {
       await mounted
 
       const placeholder = screen.getByTestId('default-preview')
-      expect(placeholder.querySelectorAll('[data-ui="TextSkeleton"]')).toHaveLength(1)
+      expect(textRows(placeholder)).toHaveLength(1)
     })
 
     it('draws both rows while the value itself is still loading', async () => {
@@ -394,7 +406,7 @@ describe('PreviewLoader', () => {
       await mounted
 
       const placeholder = screen.getByTestId('default-preview')
-      expect(placeholder.querySelectorAll('[data-ui="TextSkeleton"]')).toHaveLength(2)
+      expect(textRows(placeholder)).toHaveLength(2)
     })
 
     it('reserves the media slot when the type has no icon, like the loaded fallback icon does', async () => {
@@ -408,9 +420,9 @@ describe('PreviewLoader', () => {
       await mounted
 
       const placeholder = screen.getByTestId('default-preview')
-      expect(placeholder.querySelectorAll('[data-ui="Skeleton"]')).toHaveLength(1)
+      expect(mediaSlots(placeholder)).toHaveLength(1)
       // A value with a subtitle gets both rows.
-      expect(placeholder.querySelectorAll('[data-ui="TextSkeleton"]')).toHaveLength(2)
+      expect(textRows(placeholder)).toHaveLength(2)
     })
   })
 })
