@@ -12,7 +12,8 @@
     "@repo/eval-sanity-theme": "workspace:*",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sanity": "workspace:*"
+    "sanity": "workspace:*",
+    "styled-components": "catalog:"
   },
   "devDependencies": {
     "@types/react": "catalog:",

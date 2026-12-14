@@ -495,12 +495,18 @@ importers:
 
   dev/design-studio:
     dependencies:
+      '@astryxdesign/core':
+        specifier: 'catalog:'
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@sanity/icons':
         specifier: ^5.4.1
         version: 5.4.1(react@19.3.1)
-      '@sanity/ui':
+      '@stylexjs/stylex':
         specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 0.19.2
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -513,9 +519,6 @@ importers:
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       vite:
         specifier: 'catalog:'
         version: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
@@ -547,9 +550,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
     devDependencies:
       '@playwright/test':
         specifier: 'catalog:'
@@ -569,9 +569,12 @@ importers:
 
   dev/embedded-studio:
     dependencies:
-      '@sanity/ui':
+      '@astryxdesign/core':
         specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -584,9 +587,6 @@ importers:
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@types/react':
         specifier: 'catalog:'
@@ -637,9 +637,15 @@ importers:
 
   dev/preview-iframe:
     dependencies:
+      '@astryxdesign/core':
+        specifier: 'catalog:'
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
       '@portabletext/react':
         specifier: ^8.0.2
         version: 8.0.2(react@19.3.1)
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@sanity/client':
         specifier: 'catalog:'
         version: 8.18.0(vitest@5.1.2)
@@ -652,31 +658,22 @@ importers:
       '@sanity/types':
         specifier: workspace:*
         version: link:../../packages/@sanity/types
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/visual-editing-csm':
         specifier: ^3.0.19
         version: 3.0.19(@sanity/client@8.18.0)(@sanity/types@packages+@sanity+types)(typescript@7.0.2)
+      '@stylexjs/stylex':
+        specifier: 'catalog:'
+        version: 0.19.2
       react:
         specifier: 'catalog:'
         version: 19.3.1
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
-      react-refractor:
-        specifier: ^4.0.0
-        version: 4.0.0(react@19.3.1)
-      refractor:
-        specifier: ^5.0.0
-        version: 5.0.0
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
+      '@repo/stylex':
+        specifier: workspace:*
+        version: link:../../packages/@repo/stylex
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -698,6 +695,12 @@ importers:
 
   dev/radar:
     dependencies:
+      '@astryxdesign/core':
+        specifier: 'catalog:'
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@repo/utils':
         specifier: workspace:*
         version: link:../../packages/@repo/utils
@@ -707,9 +710,9 @@ importers:
       '@sanity/icons':
         specifier: ^5.4.1
         version: 5.4.1(react@19.3.1)
-      '@sanity/ui':
+      '@stylexjs/stylex':
         specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 0.19.2
       '@visx/axis':
         specifier: ^4.0.0
         version: 4.0.0(@types/react@19.3.3)(react@19.3.1)
@@ -746,9 +749,6 @@ importers:
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       vite:
         specifier: 'catalog:'
         version: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.9.1)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
@@ -820,9 +820,12 @@ importers:
 
   dev/storybook:
     dependencies:
-      '@sanity/ui':
+      '@astryxdesign/core':
         specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -832,12 +835,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@chromatic-com/storybook':
         specifier: ^5.6.1
@@ -890,9 +887,15 @@ importers:
 
   dev/studio-diagnostics-viewer:
     dependencies:
-      '@sanity/ui':
+      '@astryxdesign/core':
         specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
+      '@stylexjs/stylex':
+        specifier: 'catalog:'
+        version: 0.19.2
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -902,12 +905,6 @@ importers:
       sanity:
         specifier: workspace:*
         version: link:../../packages/sanity
-      styled-components:
-        specifier: 'catalog:'
-        version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@repo/pandacss':
         specifier: workspace:*
@@ -936,6 +933,9 @@ importers:
 
   dev/studio-e2e-testing:
     dependencies:
+      '@astryxdesign/core':
+        specifier: 'catalog:'
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
       '@formatjs/intl-segmenter':
         specifier: ^12.3.5
         version: 12.3.5
@@ -966,13 +966,13 @@ importers:
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
       urlpattern-polyfill:
         specifier: ^10.1.0
         version: 10.1.0
     devDependencies:
+      '@repo/stylex':
+        specifier: workspace:*
+        version: link:../../packages/@repo/stylex
       '@types/react':
         specifier: 'catalog:'
         version: 19.3.3
@@ -1001,6 +1001,9 @@ importers:
 
   dev/test-studio:
     dependencies:
+      '@astryxdesign/core':
+        specifier: 'catalog:'
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
       '@portabletext/editor':
         specifier: ^8.3.0
         version: 8.3.0(@types/react@19.3.3)(react@19.3.1)
@@ -1013,6 +1016,9 @@ importers:
       '@portabletext/react':
         specifier: ^8.0.2
         version: 8.0.2(react@19.3.1)
+      '@repo/eval-sanity-theme':
+        specifier: workspace:*
+        version: link:../../packages/@repo/eval-sanity-theme
       '@repo/utils':
         specifier: workspace:*
         version: link:../../packages/@repo/utils
@@ -1046,9 +1052,6 @@ importers:
       '@sanity/types':
         specifier: workspace:*
         version: link:../../packages/@sanity/types
-      '@sanity/ui':
-        specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
       '@sanity/util':
         specifier: workspace:*
         version: link:../../packages/@sanity/util
@@ -1058,6 +1061,9 @@ importers:
       '@sanity/vision':
         specifier: workspace:*
         version: link:../../packages/@sanity/vision
+      '@stylexjs/stylex':
+        specifier: 'catalog:'
+        version: 0.19.2
       '@turf/helpers':
         specifier: ^7.5.1
         version: 7.5.1
@@ -1091,9 +1097,6 @@ importers:
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       '@repo/css-modules-kit':
         specifier: workspace:*
@@ -1258,9 +1261,9 @@ importers:
 
   examples/studios/ecommerce-studio:
     dependencies:
-      '@sanity/ui':
+      '@astryxdesign/core':
         specifier: 'catalog:'
-        version: 4.4.16(react-dom@19.3.1)(react@19.3.1)(styled-components@6.7.0)
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -1276,9 +1279,6 @@ importers:
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
     devDependencies:
       rimraf:
         specifier: 'catalog:'
@@ -1286,6 +1286,9 @@ importers:
 
   examples/studios/intents-and-routing:
     dependencies:
+      '@astryxdesign/core':
+        specifier: 'catalog:'
+        version: 0.7.22(@stylexjs/stylex@0.19.2)(react-dom@19.3.1)(react@19.3.1)
       '@sanity/vision':
         specifier: workspace:*
         version: link:../../../packages/@sanity/vision
@@ -1301,9 +1304,6 @@ importers:
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1)(react@19.3.1)
-      ui5:
-        specifier: 'catalog:'
-        version: '@sanity/ui@5.0.0-alpha.31(react-dom@19.3.1)(react@19.3.1)'
 
   examples/studios/movies-studio:
     dependencies:

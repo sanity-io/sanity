@@ -33,6 +33,7 @@
     "react-rx": "catalog:",
     "rxjs": "^7.8.2",
     "sanity": "workspace:*",
+    "styled-components": "catalog:",
     "vite": "catalog:"
   },
   "devDependencies": {

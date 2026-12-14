@@ -24,6 +24,7 @@
     "react-dom": "catalog:",
     "sanity": "workspace:*",
     "sanity-test-studio": "workspace:*",
+    "styled-components": "catalog:",
     "urlpattern-polyfill": "^10.1.0"
   },
   "devDependencies": {

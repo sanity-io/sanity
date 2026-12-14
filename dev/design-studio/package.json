@@ -37,6 +37,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "sanity": "workspace:*",
+    "styled-components": "catalog:",
     "vite": "catalog:"
   },
   "devDependencies": {

@@ -16,7 +16,8 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-icons": "^5.7.0",
-    "sanity": "workspace:*"
+    "sanity": "workspace:*",
+    "styled-components": "catalog:"
   },
   "devDependencies": {
     "rimraf": "catalog:"

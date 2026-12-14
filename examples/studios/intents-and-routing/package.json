@@ -15,6 +15,7 @@
     "@sanity/vision": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "workspace:*"
+    "sanity": "workspace:*",
+    "styled-components": "catalog:"
   }
 }
