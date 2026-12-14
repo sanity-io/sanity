@@ -111,6 +111,7 @@ export const fieldPresentation = css({
   '*:not(:invalid):disabled + &': {
     '--card-bg-color': '{colors.input.default.disabled.bg}',
     '--card-fg-color': '{colors.input.default.disabled.fg}',
+    '--card-icon-color': '{colors.input.default.disabled.fg}',
     '&[data-border]': {
       '--input-box-shadow':
         'inset 0 0 0 {sizes.size.border-width} {colors.input.default.disabled.border}',
@@ -119,6 +120,7 @@ export const fieldPresentation = css({
   '*:invalid:disabled + &': {
     '--card-bg-color': '{colors.input.invalid.disabled.bg}',
     '--card-fg-color': '{colors.input.invalid.disabled.fg}',
+    '--card-icon-color': '{colors.input.invalid.disabled.fg}',
     '&[data-border]': {
       '--input-box-shadow':
         'inset 0 0 0 {sizes.size.border-width} {colors.input.invalid.disabled.border}',
