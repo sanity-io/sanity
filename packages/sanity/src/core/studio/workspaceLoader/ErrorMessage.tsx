@@ -69,9 +69,11 @@ export function ErrorMessage({error, message, path, stack}: ErrorMessageProps) {
 
       {stack && (
         <details>
-          <Text as="div" hasCapsize>
-            <summary>Stack Trace</summary>
-          </Text>
+          <summary>
+            <Text as="span" hasCapsize>
+              Stack Trace
+            </Text>
+          </summary>
 
           <div {...stylex.props(styles.stack)}>
             <CodeBlock

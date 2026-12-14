@@ -3,6 +3,7 @@ import {VStack} from '@astryxdesign/core/VStack'
 import {type PortableTextBlock} from '@sanity/types'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps} from 'react'
+
 import {StudioCard} from '../../../astryx'
 import {type UpsellData, type UpsellDataResult} from '../types'
 import {UpsellPanel} from '../UpsellPanel'

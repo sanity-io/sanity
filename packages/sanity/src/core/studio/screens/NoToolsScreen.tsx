@@ -4,8 +4,8 @@ import {Icon} from '@astryxdesign/core/Icon'
 import {Link} from '@astryxdesign/core/Link'
 import {Text} from '@astryxdesign/core/Text'
 import {VStack} from '@astryxdesign/core/VStack'
-import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import * as stylex from '@stylexjs/stylex'
 
 import {StudioCard} from '../../astryx'
@@ -36,8 +36,10 @@ export function NoToolsScreen() {
                 </Text>
                 <Text as="p" type="supporting" color="inherit" hasCapsize>
                   <Link
+                    type="inherit"
                     href="https://www.sanity.io/docs/studio-tools"
-                    target="_blank" rel="noopener noreferrer"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     style={{color: 'var(--card-link-color)'}}
                   >
                     Learn how to add a tool &rarr;

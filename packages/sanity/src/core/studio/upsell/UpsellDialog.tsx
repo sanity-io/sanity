@@ -18,14 +18,14 @@ const styles = stylex.create({
   // Absolutely positioned close button, over the image
   closeButton: {
     '--card-fg-color': WHITE,
-    backgroundColor: 'transparent',
-    borderRadius: 9999,
-    boxShadow: 'none',
-    color: WHITE,
-    position: 'absolute',
-    right: primitives['--sanity-space-3'],
-    top: primitives['--sanity-space-3'],
-    zIndex: 20,
+    'backgroundColor': 'transparent',
+    'borderRadius': 9999,
+    'boxShadow': 'none',
+    'color': WHITE,
+    'position': 'absolute',
+    'right': primitives['--sanity-space-3'],
+    'top': primitives['--sanity-space-3'],
+    'zIndex': 20,
   },
   image: {
     height: 200,

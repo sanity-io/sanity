@@ -56,7 +56,7 @@ const styles = stylex.create({
   },
   toolFrame: {height: '100%', overflow: 'auto'},
   toolScreen: {height: '100%'},
-  toolArea: {flex: 1},
+  toolArea: {flex: 1, minHeight: 0},
 })
 
 // Module-level one-shot guard so the event fires once per page load, not

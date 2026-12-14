@@ -28,10 +28,14 @@ const styles = stylex.create({
   },
   card: {
     backgroundColor: {default: null, [stylex.when.ancestor(':hover')]: cardHoverBg},
-    boxShadow: {default: null, [stylex.when.ancestor(':hover')]: 'inset 0 0 2px 1px var(--card-border-color)'},
+    boxShadow: {
+      default: null,
+      [stylex.when.ancestor(':hover')]: 'inset 0 0 2px 1px var(--card-border-color)',
+    },
     backgroundImage: {
       default: null,
-      [stylex.when.ancestor(':hover')]: `linear-gradient(to right, ${cardHoverBg}, ${cardHoverBg}, ${cardNormalBg}, ${cardHoverBg}, ${cardHoverBg}, ${cardHoverBg})`,
+      [stylex.when.ancestor(':hover')]:
+        `linear-gradient(to right, ${cardHoverBg}, ${cardHoverBg}, ${cardNormalBg}, ${cardHoverBg}, ${cardHoverBg}, ${cardHoverBg})`,
     },
     backgroundPosition: {default: null, [stylex.when.ancestor(':hover')]: '100%'},
     backgroundSize: {default: null, [stylex.when.ancestor(':hover')]: '200% 100%'},
@@ -51,7 +55,7 @@ const styles = stylex.create({
     transitionProperty: 'opacity, box-shadow',
     zIndex: 1,
     boxShadow: {
-      default: null,
+      'default': null,
       ':hover': `0 0 0 1px ${semantic['--sanity-color-selectable-default-hovered-border']}`,
     },
   },

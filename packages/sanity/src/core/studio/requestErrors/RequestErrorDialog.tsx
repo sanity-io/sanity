@@ -38,6 +38,7 @@ const NETWORK_TROUBLESHOOTING: {key: string; content: ReactNode}[] = [
       <>
         Check{' '}
         <Link
+          type="inherit"
           href="https://status.sanity.io"
           style={{color: 'var(--card-link-fg-color)'}}
           target="_blank"
@@ -233,6 +234,7 @@ export function RequestErrorDialog(props: {
         {claim.type === 'serverError' || claim.type === 'listenerError' ? (
           <Text type="supporting" as="div" hasCapsize>
             <Link
+              type="inherit"
               href="https://status.sanity.io"
               style={{color: 'var(--card-link-fg-color)'}}
               target="_blank"

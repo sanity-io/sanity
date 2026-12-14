@@ -76,7 +76,15 @@ export function FallbackErrorScreen(props: {
                         {message}
                       </Text>
                     )}
-                    {stack && <CodeBlock code={stack} hasCopyButton={false} hasLanguageLabel={false} container="section" width="100%" />}
+                    {stack && (
+                      <CodeBlock
+                        code={stack}
+                        hasCopyButton={false}
+                        hasLanguageLabel={false}
+                        container="section"
+                        width="100%"
+                      />
+                    )}
                     {eventId && (
                       <Text as="div" type="code" size="xsm" hasCapsize>
                         Event ID: {eventId}
@@ -88,13 +96,7 @@ export function FallbackErrorScreen(props: {
               {showRequestErrorTip && (
                 <StudioCard border radius={2} padding={4} tone="caution">
                   <VStack gap={3}>
-                    <Text
-                      type="supporting"
-                      weight="medium"
-                      as="div"
-                      color="inherit"
-                      hasCapsize
-                    >
+                    <Text type="supporting" weight="medium" as="div" color="inherit" hasCapsize>
                       Developer tip
                     </Text>
                     <Text
@@ -109,7 +111,13 @@ export function FallbackErrorScreen(props: {
                       issue the request, or delegate it to the Studio&apos;s built-in error UI:
                     </Text>
                     <StudioCard border radius={1} overflow="auto" padding={3} tone="transparent">
-                      <CodeBlock code={TIP_SNIPPET} hasCopyButton={false} hasLanguageLabel={false} container="section" width="100%" />
+                      <CodeBlock
+                        code={TIP_SNIPPET}
+                        hasCopyButton={false}
+                        hasLanguageLabel={false}
+                        container="section"
+                        width="100%"
+                      />
                     </StudioCard>
                     <Text
                       type="supporting"

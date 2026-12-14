@@ -146,11 +146,7 @@ function UpsellCard(
           <VStack gap={5} align={align === 'center' ? 'center' : 'start'}>
             <UpsellDescriptionSerializer blocks={data.descriptionText} />
           </VStack>
-          <HStack
-            gap={2}
-            justify={align === 'center' ? 'center' : 'end'}
-            xstyle={styles.buttons}
-          >
+          <HStack gap={2} justify={align === 'center' ? 'center' : 'end'} xstyle={styles.buttons}>
             {data.secondaryButton.text && (
               <Button
                 mode="bleed"

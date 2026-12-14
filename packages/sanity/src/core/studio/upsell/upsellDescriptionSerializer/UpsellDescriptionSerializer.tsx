@@ -1,12 +1,12 @@
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {
   PortableText,
   type PortableTextComponents,
   type PortableTextMarkComponentProps,
   type PortableTextTypeComponentProps,
 } from '@portabletext/react'
-import {Heading} from '@astryxdesign/core/Heading'
-import {HStack} from '@astryxdesign/core/HStack'
-import {Text} from '@astryxdesign/core/Text'
 import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {Icon as IconWrapper, type IconSymbol} from '@sanity/icons'
 import {LinkIcon} from '@sanity/icons/Link'
@@ -72,9 +72,9 @@ const styles = stylex.create({
     ':first-child': {marginTop: 0},
     ':last-child': {marginBottom: 0},
     'marginTop': primitives['--sanity-space-2'],
-    paddingBottom: primitives['--sanity-space-2'],
-    paddingInline: primitives['--sanity-space-2'],
-    paddingTop: primitives['--sanity-space-1'],
+    'paddingBottom': primitives['--sanity-space-2'],
+    'paddingInline': primitives['--sanity-space-2'],
+    'paddingTop': primitives['--sanity-space-1'],
   },
   iconAndTextHead: {flexShrink: 0},
   suggest: {color: semantic['--sanity-color-surface-suggest-fg']},
@@ -82,8 +82,7 @@ const styles = stylex.create({
   sanityIcon: {margin: '-0.375rem'},
 })
 
-const DYNAMIC_ICON_SVG_STYLE =
-  'display:inline;font-size:1em;height:1em;margin:-0.375rem;width:1em'
+const DYNAMIC_ICON_SVG_STYLE = 'display:inline;font-size:1em;height:1em;margin:-0.375rem;width:1em'
 
 /**
  * The icons the content names are fetched SVG documents, so the rules for their root and their

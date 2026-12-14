@@ -245,10 +245,7 @@ export function UnclaimedProjectCountdown({
       data-testid="unclaimed-project-countdown"
       {...stylex.props(styles.countdown)}
     >
-      <Badge
-        variant={critical ? 'error' : 'warning'}
-        label={formatCountdown(expiresAt, now)}
-      />
+      <Badge variant={critical ? 'error' : 'warning'} label={formatCountdown(expiresAt, now)} />
     </span>
   )
 }

@@ -138,8 +138,10 @@ export function SchemaProblemGroups(props: {problemGroups: SchemaValidationProbl
                   {problem.helpId && (
                     <Text type="supporting" as="div" hasCapsize>
                       <Link
+                        type="inherit"
                         href={generateHelpUrl(problem.helpId)}
-                        target="_blank" rel="noopener noreferrer"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         style={{color: 'var(--card-link-color)'}}
                       >
                         View documentation &rarr;
