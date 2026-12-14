@@ -1749,6 +1749,8 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'navbar.variant.menu.view-all': 'View all variant definitions',
   /** Link at the foot of the navbar releases menu to the Variants tool, while the navbar has no variants menu */
   'navbar.variant.menu.view-variant-definitions': 'View variant definitions',
+  /** Heading of the Variant section in the navbar perspective menu: the variant the whole studio shows */
+  'navbar.variant.menu.section-variant': 'Variant',
   /** Item at the foot of the navbar releases menu that creates a variant definition, while the navbar has no variants menu */
   'navbar.variant.menu.new-variant-definition': 'New variant definition',
   /** Tooltip for the link that opens an audience's page from the variants selection menu. */

@@ -25,6 +25,7 @@ import {
   NewVariantDefinitionMenuItem,
   ViewVariantDefinitionsMenuItem,
 } from './VariantDefinitionMenuItems'
+import {VariantMenuSection} from './VariantMenuSection'
 import {ViewContentReleasesMenuItem} from './ViewContentReleasesMenuItem'
 
 const orderedReleaseTypes: ReleaseType[] = ['asap', 'scheduled', 'undecided']
@@ -230,6 +231,15 @@ export function ReleasesList({
           </VStack>
           {hasScrollingGroups && <MenuSectionDivider placement="end" />}
         </StickyTopCard>
+      )}
+      {variantsEnabled && (
+        // The variant the whole studio shows, between the versions above and the releases below.
+        // The top group's rule sits above it when groups scroll below; otherwise it draws its own.
+        <VariantMenuSection
+          filterQuery={filterQuery}
+          withDividerAbove={showTop && !hasScrollingGroups}
+          withDividerBelow={hasScrollingGroups}
+        />
       )}
       {showAgentBundle && agentBundles[0] && (
         <Card

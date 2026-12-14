@@ -36,6 +36,7 @@ import {
 } from './ReleasesMenu.css'
 import {useReleasesLabel} from './useReleasesLabel'
 import {useScrollIndicatorVisibility} from './useScrollIndicatorVisibility'
+import {useSelectedVariantTitle} from './VariantMenuSection'
 
 const OversizedButton = styled(Button)`
   ${oversizedButtonStyle}
@@ -70,23 +71,34 @@ function ReleasesMenuChip({
   const setPerspective = useSetPerspective()
   const defaultPerspective = useGetDefaultPerspective()
   const {displayTitle, fullTitle, selectedPerspective} = useReleasesLabel()
+  // The chip names the whole view: the version or release, then the variant when one is picked
+  const variantTitle = useSelectedVariantTitle()
+  const chipTitle = variantTitle ? `${displayTitle} · ${variantTitle}` : displayTitle
+  const chipFullTitle = variantTitle ? `${fullTitle ?? displayTitle} · ${variantTitle}` : fullTitle
   // Drafts disabled coerces the default name to `published`, so a truthy name
   // is not enough to tell a selection from the default perspective.
-  const canClearPerspective = selectedPerspective !== defaultPerspective
+  // Clearing resets the variant too, so the chip's × always returns to the default view
+  const canClearPerspective = selectedPerspective !== defaultPerspective || Boolean(variantTitle)
   // The tooltip names what kind of value the chip shows, as the variants chip names its type:
   // a release, or a version of the document (Drafts, Published)
   const pickerLabel = isReleaseDocument(selectedPerspective)
     ? t('release.navbar.chip-label.release')
     : t('release.navbar.chip-label.version')
 
+  const setVariant = useSetVariant()
   const handleClearPerspective = useCallback(() => {
-    setPerspective(undefined)
-  }, [setPerspective])
+    if (variantTitle) {
+      // One navigation for both, so the studio never shows the release without its variant
+      setVariant({variantId: undefined, perspective: defaultPerspective})
+    } else {
+      setPerspective(undefined)
+    }
+  }, [defaultPerspective, setPerspective, setVariant, variantTitle])
 
   return (
     <GlobalPerspectiveButton
       data-testid="global-perspective-menu-button"
-      fullText={fullTitle}
+      fullText={chipFullTitle}
       fullWidth={fullWidth}
       handleClearPerspective={canClearPerspective ? handleClearPerspective : undefined}
       icon={
@@ -96,7 +108,7 @@ function ReleasesMenuChip({
           className={releasesMenuItemIcon}
         />
       }
-      text={displayTitle}
+      text={chipTitle}
       pickerLabel={pickerLabel}
       {...rest}
     />
