@@ -8,6 +8,8 @@ import {
 } from 'react'
 import {createPortal} from 'react-dom'
 
+import {BridgePortalProvider} from '../legacyBridge'
+
 /** @public */
 export interface PortalContextValue {
   version: 0.0
@@ -40,7 +42,13 @@ export function PortalProvider(props: PortalProviderProps) {
     () => ({boundaryElement, element, elements: __unstable_elements, version: 0.0}),
     [__unstable_elements, boundaryElement, element],
   )
-  return <PortalContext value={value}>{children}</PortalContext>
+  return (
+    <PortalContext value={value}>
+      <BridgePortalProvider element={element} elements={__unstable_elements}>
+        {children}
+      </BridgePortalProvider>
+    </PortalContext>
+  )
 }
 
 /** @public */
