@@ -61,6 +61,11 @@ export interface DialogProps {
    */
   bodyHeight?: BoxProps['height']
   children?: ReactNode
+  /**
+   * Content for the footer row, in place of the confirm and cancel buttons. Use it for a footer
+   * that user code supplies, such as a custom document action's.
+   */
+  footerContent?: ReactNode
   footer?: {
     cancelButton?: FooterButtonProps
     confirmButton?: FooterButtonProps
@@ -112,6 +117,7 @@ export function Dialog({
   children,
   contentRef,
   footer,
+  footerContent,
   header,
   id,
   onClickOutside,
@@ -156,8 +162,10 @@ export function Dialog({
     dialogRef.current?.focus()
   }, [autoFocus])
 
-  const handleClose: ReactEventHandler<HTMLDialogElement> = () => {
-    if (mounted.current) onClose?.()
+  // A browser fires `close` in a task after `close()`. React's strict mode closes and reopens the
+  // dialog on mount, so by then the dialog is open again and the event is not a request to close.
+  const handleClose: ReactEventHandler<HTMLDialogElement> = (event) => {
+    if (mounted.current && !event.currentTarget.open) onClose?.()
   }
 
   const handleCancel: ReactEventHandler<HTMLDialogElement> = (event) => {
@@ -213,7 +221,10 @@ export function Dialog({
             {children}
           </Box>
         </UIDialog.Content>
-        {(footer?.confirmButton || footer?.cancelButton) && (
+        {footerContent && (
+          <UIDialog.Footer className={dialogFooter}>{footerContent}</UIDialog.Footer>
+        )}
+        {!footerContent && (footer?.confirmButton || footer?.cancelButton) && (
           <UIDialog.Footer className={dialogFooter}>
             <Flex gap={3} justifyContent="flex-end" padding={3} alignItems="center">
               {footer?.description && (

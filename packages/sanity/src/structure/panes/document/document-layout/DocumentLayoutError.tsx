@@ -1,10 +1,10 @@
-import {Card} from '@sanity/ui'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Code, Text, VStack} from 'ui5'
+import {Box, Code, Text, VStack} from 'ui5'
 
 import {isDev} from '../../../../core/environment'
 import {structureLocaleNamespace} from '../../../i18n'
 import {ErrorPane} from '../../error'
+import {inheritedSurface} from './DocumentLayoutError.css'
 
 interface DocumentLayoutErrorProps {
   currentMinWidth?: number
@@ -57,11 +57,11 @@ export function DocumentLayoutError(props: DocumentLayoutErrorProps) {
               Here is the JSON representation of the document:
             </Text>
 
-            <Card padding={3} overflow="auto" radius={2} shadow={1} tone="inherit">
+            <Box className={inheritedSurface} padding={3} overflow="auto" radius={2} shadow={1}>
               <Code language="json" size={[1, 1, 2]} trim>
                 {JSON.stringify(value, null, 2)}
               </Code>
-            </Card>
+            </Box>
           </>
           /* oxlint-enable i18next/no-literal-string */
         )}

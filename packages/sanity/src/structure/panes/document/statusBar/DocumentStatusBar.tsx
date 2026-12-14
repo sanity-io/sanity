@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type Ref, useCallback, useMemo, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {getCreatableVariantTarget} from '../../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../../core/perspective/getDefaultVariant'
@@ -105,13 +104,12 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
   }
 
   return (
-    <Card
+    <Box
       className={root}
       key={showingRevision ? 'revision' : 'published'}
-      tone={showingRevision ? 'caution' : undefined}
+      tone={showingRevision ? 'caution' : 'default'}
       radius={3}
       ref={setRootElement}
-      sizing="border"
       padding={2}
     >
       {shouldRender && (
@@ -175,6 +173,6 @@ export function DocumentStatusBar(props: DocumentStatusBarProps) {
           </Flex>
         </Flex>
       ) : null}
-    </Card>
+    </Box>
   )
 }

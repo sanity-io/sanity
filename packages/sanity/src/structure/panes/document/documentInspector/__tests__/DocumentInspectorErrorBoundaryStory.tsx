@@ -1,4 +1,4 @@
-import {Card} from '@sanity/ui'
+import {Box} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {DocumentInspectorErrorBoundary} from '../DocumentInspectorErrorBoundary'
@@ -22,11 +22,11 @@ function ThrowingInspector(): never {
 export function DocumentInspectorErrorBoundaryStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card border style={FRAME_STYLE}>
+      <Box border style={FRAME_STYLE} tone="default">
         <DocumentInspectorErrorBoundary onClose={NOOP}>
           <ThrowingInspector />
         </DocumentInspectorErrorBoundary>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

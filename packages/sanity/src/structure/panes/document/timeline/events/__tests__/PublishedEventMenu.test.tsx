@@ -67,7 +67,7 @@ describe('PublishedEventMenu', () => {
 
     await userEvent.click(await screen.findByRole('button', {name: 'Open action menu'}))
     // jsdom lays nothing out, so the open popover counts as inaccessible to role queries
-    const releaseLink = screen.getByRole('link', {name: 'Open Launch release', hidden: true})
+    const releaseLink = screen.getByRole('menuitem', {name: 'Open Launch release', hidden: true})
     expect(releaseLink).toHaveAttribute('href', '/intent/release/id=rLaunch/')
 
     await userEvent.click(releaseLink)

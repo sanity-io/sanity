@@ -1,7 +1,6 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, type CardProps} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type ElementType, type HTMLProps, type ReactNode} from 'react'
+import {type ComponentProps, type ElementType, type ReactNode} from 'react'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
@@ -16,11 +15,17 @@ export interface DocumentInspectorHeaderProps {
   actions?: ReactNode
   as?: ElementType
   closeButtonLabel: string
-  flex?: CardProps['flex']
+  flex?: 'none' | number
   /** Shown before the title. */
   icon?: IconProps['icon']
   onClose: () => void
   title: ReactNode
+}
+
+function flexProps(flex: DocumentInspectorHeaderProps['flex']) {
+  if (flex === undefined) return undefined
+  if (flex === 'none') return {flexBasis: 'auto', flexGrow: 0, flexShrink: 0} as const
+  return {flexBasis: '0%', flexGrow: flex, flexShrink: 1} as const
 }
 
 /**
@@ -28,7 +33,7 @@ export interface DocumentInspectorHeaderProps {
  * @internal
  */
 export function DocumentInspectorHeader(
-  props: DocumentInspectorHeaderProps & Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'>,
+  props: DocumentInspectorHeaderProps & Omit<ComponentProps<'div'>, 'as' | 'ref'>,
 ) {
   const {
     actions,
@@ -36,6 +41,7 @@ export function DocumentInspectorHeader(
     children,
     className,
     closeButtonLabel,
+    flex,
     icon,
     onClose,
     title,
@@ -44,7 +50,13 @@ export function DocumentInspectorHeader(
   const {t} = useTranslation(structureLocaleNamespace)
 
   return (
-    <Card {...restProps} as={forwardedAs} className={clsx(root, className)}>
+    <Box
+      {...restProps}
+      as={forwardedAs}
+      className={clsx(root, className)}
+      tone="default"
+      {...flexProps(flex)}
+    >
       <Flex padding={2}>
         <Box flexBasis="0%" flexGrow={1} padding={3}>
           <Flex alignItems="center" gap={2}>
@@ -71,6 +83,6 @@ export function DocumentInspectorHeader(
         </Box>
       </Flex>
       {children}
-    </Card>
+    </Box>
   )
 }

@@ -1,17 +1,13 @@
 import {css} from '#styled-system/css'
 
 /**
- * Caps the menu to the popover height and scrolls the list section. `Menu`'s own
- * `overflow: auto` would scroll the whole popover.
+ * Caps the menu to the popover height and scrolls the list section: the menu is a flex column that
+ * stops at the popover's height, so only the list in it scrolls, not the whole popover.
  *
- * `display` and `overflow` use three classes so they beat `Box`'s
- * `&:not([hidden]) { display: block }` and the menu's `overflow: auto` class. The inner `Stack`
- * rule uses the same three classes plus `[data-ui="Stack"]` so it beats `Stack`'s
- * `&&:not([hidden]) { display: grid }` and its `grid-gap`.
+ * Three classes beat the layout classes the `Menu` wrapper's `Flex` sets, and `min-width` too.
  *
  * `--perspective-menu-viewport-inset` is the space kept on each side, as in the navbar perspective
- * menus. Both widths subtract it twice so the menu fits a phone, and they sit in the same
- * three-class block because `Box` resets `min-width: 0` with one class.
+ * menus. Both widths subtract it twice so the menu fits a phone.
  *
  * The minimum is the maximum, 360px, so the Variants, Releases and Scheduled drafts pill menus all
  * open at one width, whatever their rows hold. Rows that are too long still end in an ellipsis.
@@ -27,14 +23,6 @@ export const documentNavigationMenu = css({
     'minHeight': 0,
     'maxHeight': '100%',
     'overflow': 'hidden',
-  },
-  '&&& > [data-ui="Stack"]': {
-    display: 'flex',
-    flexDirection: 'column',
-    flex: 1,
-    minHeight: 0,
-    gap: 0,
-    overflow: 'hidden',
   },
 })
 

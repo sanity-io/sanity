@@ -1,4 +1,3 @@
-import {type ButtonTone} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Flex} from 'ui5'
 
@@ -11,7 +10,7 @@ interface ReviewChangesButtonProps {
   status?: StatusType
 }
 
-const STATUS_DICTIONARY: Record<StatusType, {i18nKey: string; tone: ButtonTone}> = {
+const STATUS_DICTIONARY: Record<StatusType, {i18nKey: string; tone: 'positive' | 'default'}> = {
   saved: {
     i18nKey: 'status-bar.document-status-pulse.status.saved.text',
     tone: 'positive',

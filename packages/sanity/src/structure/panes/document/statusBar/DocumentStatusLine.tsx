@@ -1,8 +1,3 @@
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button,
-  Skeleton,
-} from '@sanity/ui'
 import {AnimatePresence, motion} from 'motion/react'
 import {useCallback, useEffect, useLayoutEffect, useState} from 'react'
 import {usePerspective} from 'sanity'
@@ -16,6 +11,8 @@ import {useSyncState} from '../../../../core/hooks/useSyncState'
 import {getTargetScopeId} from '../../../../core/hooks/useTargetDocumentState'
 import {isPublishedPerspective} from '../../../../core/releases/util/util'
 import {useEvents} from '../../../../core/store/events/EventsProvider'
+import {Button} from '../../../../ui-components/button/Button'
+import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
 import {HISTORY_INSPECTOR_NAME} from '../constants'
 import {useDocumentPane} from '../useDocumentPane'
 import {useDocumentPaneInfo} from '../useDocumentPaneInfo'
@@ -78,8 +75,7 @@ const DocumentStatusButton = ({
       exit={{opacity: 0}}
       mode="bleed"
       onClick={handleStatusClick}
-      padding={2}
-      muted
+      tooltipProps={null}
     >
       <Flex alignItems="center" flexBasis="auto" flexGrow={0} flexShrink={0} gap={3}>
         {author && (

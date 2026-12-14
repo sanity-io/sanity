@@ -1,10 +1,12 @@
-import {type ButtonMode, type ButtonTone, Card, type CardTone} from '@sanity/ui'
 import {type ComponentType, type ElementType, type ReactNode} from 'react'
 import {useWorkspace} from 'sanity'
-import {Box, Flex, Icon} from 'ui5'
+import {Box, Flex, Icon, type Space} from 'ui5'
 
-import {Button} from '../../../../../ui-components/button/Button'
-import {contentTruncatesChips} from './Banner.css'
+import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
+import {type ButtonTone, type CardTone, toneProps} from '../../../../../ui-components/tones/tones'
+import {contentTruncatesChips, neutralAction} from './Banner.css'
+
+type ButtonMode = NonNullable<ButtonProps['mode']>
 
 interface BannerProps {
   action?: {
@@ -26,7 +28,7 @@ interface BannerProps {
   truncateChips?: boolean
   icon?: ComponentType
   tone?: CardTone
-  paddingY?: number
+  paddingY?: Space
 }
 
 /** The narrowest the text gets before the actions move under it */
@@ -34,34 +36,20 @@ const TEXT_MIN_WIDTH = '280px'
 /** The widest the text gets, so lines stay readable in a wide pane */
 const TEXT_MAX_WIDTH = '720px'
 
-/**
- * The card that resets a banner's tint around a filled action: no fill, no shadow and no box of
- * its own. It is a flex box so the button is a flex item, not inline content on a text line.
- */
-const NEUTRAL_ACTION_STYLE = {
-  background: 'transparent',
-  boxShadow: 'none',
-  display: 'flex',
-  alignItems: 'center',
-  flex: 'none',
-} as const
-
 function getIconTone(tone: CardTone) {
-  return tone === 'default' || tone === 'inherit' || tone === 'primary' || tone === 'transparent'
-    ? undefined
-    : tone
+  return tone === 'default' || tone === 'primary' || tone === 'transparent' ? undefined : tone
 }
 
 function BannerIconView({icon, tone}: {icon: ComponentType; tone: CardTone}) {
   return (
     <Icon
-      muted={!(tone === 'inherit' || tone === 'primary')}
+      muted={tone !== 'primary'}
       size={0}
       icon={icon}
       tone={getIconTone(tone)}
       style={{
         margin: '-0.3125rem',
-        ...((tone === 'inherit' || tone === 'primary') && {
+        ...(tone === 'primary' && {
           color: 'var(--card-icon-color)',
         }),
       }}
@@ -91,7 +79,7 @@ export function Banner(props: BannerProps) {
 
   return (
     <Box padding={1}>
-      <Card radius={3} paddingX={2} paddingY={paddingY} tone={tone} {...rest}>
+      <Box radius={3} paddingX={2} paddingY={paddingY} {...toneProps(tone)} {...rest}>
         {/* Always wraps: the text asks for at least 280px, so the actions go under it only when
             the banner is too narrow for both. space-between puts the actions at the right edge
             when they share the line, and at the start of their own line when they wrap. */}
@@ -145,7 +133,7 @@ export function Banner(props: BannerProps) {
                   dark) whatever the banner's tint. A button takes its colours from the card around
                   it, so it sits on a neutral card; any tone but critical is the default tone.
                 */
-                <Card tone="default" style={NEUTRAL_ACTION_STYLE}>
+                <Flex alignItems="center" className={neutralAction} flexShrink={0} tone="default">
                   <Button
                     {...action}
                     // Which style the action has, filled or secondary, for tests to read: one filled button per view.
@@ -153,7 +141,7 @@ export function Banner(props: BannerProps) {
                     mode="default"
                     tone={action.tone === 'critical' ? 'critical' : 'default'}
                   />
-                </Card>
+                </Flex>
               ) : (
                 // A ghost or bleed (secondary) action keeps its tone and the banner's tint
                 <Button
@@ -166,7 +154,7 @@ export function Banner(props: BannerProps) {
             </Flex>
           )}
         </Flex>
-      </Card>
+      </Box>
     </Box>
   )
 }
@@ -187,7 +175,7 @@ function LegacyBanner(props: BannerProps) {
 
   return (
     <Box padding={1}>
-      <Card radius={3} paddingX={2} paddingY={paddingY} tone={tone} {...rest}>
+      <Box radius={3} paddingX={2} paddingY={paddingY} {...toneProps(tone)} {...rest}>
         <Flex alignItems="center" gap={3} paddingX={2}>
           {BannerIcon && <BannerIconView icon={BannerIcon} tone={tone} />}
 
@@ -201,7 +189,7 @@ function LegacyBanner(props: BannerProps) {
             <Button {...action} mode={action.mode || 'ghost'} tone={action.tone || 'default'} />
           )}
         </Flex>
-      </Card>
+      </Box>
     </Box>
   )
 }

@@ -1,19 +1,20 @@
 import {JsonInspector} from '@rexxars/react-json-inspector'
 import {type SanityDocument} from '@sanity/types'
-import {Card, TabList, TabPanel} from '@sanity/ui'
 import {useCallback} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Code, Flex} from 'ui5'
+import {Box, Code, Flex} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
 import {Tab} from '../../../../ui-components/tab/Tab'
+import {TabList} from '../../../../ui-components/tabList/TabList'
+import {TabPanel} from '../../../../ui-components/tabPanel/TabPanel'
 import {DocTitle} from '../../../components/DocTitle'
 import {structureLocaleNamespace} from '../../../i18n'
 import {useStructureToolSetting} from '../../../useStructureToolSetting'
 import {useDocumentPane} from '../useDocumentPane'
 import {VIEW_MODE_PARSED, VIEW_MODE_RAW, VIEW_MODES} from './constants'
 import {isDocumentLike, isExpanded, maybeSelectAll, select, toggleExpanded} from './helpers'
-import {JSONInspectorWrapper} from './InspectDialog.styles'
+import {jsonInspectorWrapper, tabPanel} from './InspectDialog.css'
 import {Search} from './Search'
 
 const JSON_INSPECTOR_SEARCH_OPTIONS = {debounceTime: 200}
@@ -80,11 +81,14 @@ export function InspectDialog(props: InspectDialogProps) {
       width={2}
     >
       <Flex flexDirection="column" height="100%">
-        <Card
+        <Box
+          bottom={0}
           padding={3}
           paddingTop={0}
+          position="sticky"
           shadow={1}
-          style={{position: 'sticky', bottom: 0, zIndex: 3}}
+          tone="default"
+          zIndex={3}
         >
           <TabList gap={1}>
             <Tab
@@ -102,18 +106,18 @@ export function InspectDialog(props: InspectDialogProps) {
               selected={viewMode === VIEW_MODE_RAW}
             />
           </TabList>
-        </Card>
+        </Box>
 
         <TabPanel
           aria-labelledby={`${dialogIdPrefix}tab-${viewMode.id}`}
           flex={1}
           id={`${dialogIdPrefix}tabpanel`}
+          className={tabPanel}
           overflow="auto"
           padding={4}
-          style={{outline: 'none'}}
         >
           {viewMode === VIEW_MODE_PARSED && (
-            <JSONInspectorWrapper>
+            <div className={jsonInspectorWrapper}>
               <JsonInspector
                 data={value}
                 isExpanded={isExpanded}
@@ -122,7 +126,7 @@ export function InspectDialog(props: InspectDialogProps) {
                 searchOptions={JSON_INSPECTOR_SEARCH_OPTIONS}
                 filterOptions={{ignoreCase: true}}
               />
-            </JSONInspectorWrapper>
+            </div>
           )}
 
           {viewMode === VIEW_MODE_RAW && (

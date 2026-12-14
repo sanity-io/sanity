@@ -1,16 +1,16 @@
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card, Container, useClickOutsideEvent} from '@sanity/ui'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Heading, Text, Flex, Box, Icon} from 'ui5'
+import {Container, Heading, Text, Flex, Box, Icon} from 'ui5'
 
 import {useCanvasCompanionDoc} from '../../../../../core/canvas/actions/useCanvasCompanionDoc'
 import {useCanvasNavigate} from '../../../../../core/canvas/useCanvasNavigate'
 import {useNavigateToCanvasDoc} from '../../../../../core/canvas/useNavigateToCanvasDoc'
 import {getDocumentVariantType} from '../../../../../core/util/getDocumentVariantType'
 import {Button} from '../../../../../ui-components/button/Button'
+import {useClickOutsideEvent} from '../../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {useDocumentPane} from '../../useDocumentPane'
@@ -42,8 +42,8 @@ const CanvasPopoverContent = ({
     : t('canvas.banner.editable.popover-description')
 
   return (
-    <Card radius={3} overflow={'hidden'} ref={ref}>
-      <Container width={0}>
+    <Box radius={3} overflow="hidden" ref={ref}>
+      <Container size={0}>
         <img className={image} src={CANVAS_IMAGE_URL} alt={'Canvas'} />
         <Flex paddingX={4} paddingBottom={4} paddingTop={3} flexDirection={'column'}>
           <Flex paddingY={1} gap={2}>
@@ -77,7 +77,7 @@ const CanvasPopoverContent = ({
           />
         </Flex>
       </Container>
-    </Card>
+    </Box>
   )
 }
 const CanvasLinkedBannerContent = ({documentId}: {documentId: string}) => {
@@ -111,9 +111,7 @@ const CanvasLinkedBannerContent = ({documentId}: {documentId: string}) => {
       </Text>
       <Popover
         open={open}
-        size={0}
         tone="default"
-        portal
         placement="bottom-start"
         content={<CanvasPopoverContent onClose={onClose} isLockedByCanvas={isLockedByCanvas} />}
       >

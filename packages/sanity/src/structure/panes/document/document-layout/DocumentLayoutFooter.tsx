@@ -1,6 +1,6 @@
-import {PortalProvider} from '@sanity/ui'
 import {type Dispatch, type SetStateAction, useMemo} from 'react'
 
+import {PortalProvider} from '../../../../ui-components/portal/PortalProvider'
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {PaneFooter} from '../../../components/pane/PaneFooter'
 import {DOCUMENT_PANEL_PORTAL_ELEMENT} from '../../../constants'

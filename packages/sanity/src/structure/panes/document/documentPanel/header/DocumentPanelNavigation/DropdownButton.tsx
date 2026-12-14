@@ -1,12 +1,13 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
-import {type ButtonTone, Card} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps, type MouseEvent, useCallback} from 'react'
 import {useTranslation} from 'sanity/i18n'
+import {Flex} from 'ui5'
 
 import {truncateString} from '../../../../../../core/util/unicodeString'
 import {Button, type ButtonProps} from '../../../../../../ui-components/button/Button'
+import {type ButtonTone} from '../../../../../../ui-components/tones/tones'
 import {
   dropdownButtonCard,
   dropdownButtonClear,
@@ -70,13 +71,15 @@ export function DropdownButton(props: DropdownButtonProps) {
   )
 
   return (
-    <Card
+    <Flex
       className={dropdownButtonCard}
       data-has-selection={hasSelection ? '' : undefined}
       data-ui="DropdownButton"
-      display="flex"
-      flex="none"
+      flexBasis="auto"
+      flexGrow={0}
+      flexShrink={0}
       radius="full"
+      tone="default"
     >
       <Button
         {...triggerProps}
@@ -111,6 +114,6 @@ export function DropdownButton(props: DropdownButtonProps) {
           />
         </>
       ) : null}
-    </Card>
+    </Flex>
   )
 }

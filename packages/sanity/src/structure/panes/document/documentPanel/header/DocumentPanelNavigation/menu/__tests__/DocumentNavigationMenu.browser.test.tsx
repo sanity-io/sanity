@@ -1,6 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
 import {AddIcon} from '@sanity/icons/Add'
-import {BoundaryElementProvider, Button} from '@sanity/ui'
 import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,8 @@ import {page, userEvent} from 'vitest/browser'
 
 import {expectStable} from '../../../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../../../test/browser/TestWrapper'
+import {BoundaryElementProvider} from '../../../../../../../../ui-components/boundaryElement/BoundaryElementProvider'
+import {Button} from '../../../../../../../../ui-components/button/Button'
 import {MenuItem} from '../../../../../../../../ui-components/menuItem/MenuItem'
 import {DocumentNavigationMenu} from '../DocumentNavigationMenu'
 
@@ -34,7 +35,7 @@ function MenuStory({
       {/* The page, not the short test pane, bounds the popover, so it opens at its full height */}
       <BoundaryElementProvider element={document.documentElement}>
         <DocumentNavigationMenu
-          button={<Button data-testid="open-menu" text="Open" />}
+          button={<Button data-testid="open-menu" text="Open" tooltipProps={null} />}
           filterPlaceholder="Search"
           filterQuery={filterQuery}
           // Every row of the pill menus has an icon, so every row reserves the icon slot
@@ -121,7 +122,7 @@ describe('DocumentNavigationMenu: inset around the rows', () => {
 
     const geometry = () => {
       const menuElement = menu.element()
-      const rows = [...menuElement.querySelectorAll('[data-ui="MenuItem"]')]
+      const rows = [...menuElement.querySelectorAll('[role="menuitem"]')]
       const first = rows[0].getBoundingClientRect()
       const last = rows[rows.length - 1]
       const box = menuElement.getBoundingClientRect()
@@ -196,7 +197,7 @@ describe('DocumentNavigationMenu: reopening a scrolled list', () => {
   function geometry() {
     const field = fieldOf(menu()).getBoundingClientRect()
     const box = list().getBoundingClientRect()
-    const rows = [...list().querySelectorAll('[data-ui="MenuItem"]')].map((row) =>
+    const rows = [...list().querySelectorAll('[role="menuitem"]')].map((row) =>
       row.getBoundingClientRect(),
     )
     const visible = rows.filter((row) => row.bottom > box.top + 0.5 && row.top < box.bottom - 0.5)
@@ -222,7 +223,7 @@ describe('DocumentNavigationMenu: reopening a scrolled list', () => {
 
   /** Leaves the list scrolled so a row is cut in half at its top. */
   function scrollToHalfRow() {
-    const row = list().querySelector('[data-ui="MenuItem"]')!.getBoundingClientRect()
+    const row = list().querySelector('[role="menuitem"]')!.getBoundingClientRect()
     list().scrollTop = row.height * 3 + row.height / 2
   }
 

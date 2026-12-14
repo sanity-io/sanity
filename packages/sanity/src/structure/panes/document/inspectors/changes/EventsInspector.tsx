@@ -1,6 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, Card} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {type ReactElement, type ReactNode, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
@@ -22,6 +21,7 @@ import {getTargetSiblings} from '../../../../../core/hooks/useTargetDocumentStat
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
 import {isNonSelectableTerminalEvent} from '../../../../../core/store/events/types'
+import {BoundaryElementProvider} from '../../../../../ui-components/boundaryElement/BoundaryElementProvider'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {EventsTimelineMenu} from '../../timeline/events/EventsTimelineMenu'
 import {useDocumentPane} from '../../useDocumentPane'
@@ -89,7 +89,7 @@ function CompareWithPublishedView() {
   }
   return (
     <Flex gap={2} marginBottom={3} flexDirection="column" data-testid="compare-with-published">
-      <Card borderBottom paddingBottom={3}>
+      <Box borderBottom paddingBottom={3} tone="default">
         <Flex gap={3} paddingTop={1} flexDirection="column">
           <Text size={1} weight="medium" as="div" trim={true}>
             {t('events.compare-with-published.title')}
@@ -106,7 +106,7 @@ function CompareWithPublishedView() {
             />
           </Text>
         </Flex>
-      </Card>
+      </Box>
       <DocumentChangeContext.Provider
         value={{
           documentId,
@@ -244,7 +244,7 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
         )}
       </Box>
 
-      <Card flex={1} paddingX={2} paddingY={2}>
+      <Box flexBasis="0%" flexGrow={1} paddingX={2} paddingY={2} tone="default">
         <BoundaryElementProvider element={scrollRef}>
           <ScrollContainer className={scroller} data-ui="Scroller" ref={setScrollRef}>
             <Box flexBasis="0%" flexGrow={1} paddingX={3} height="100%">
@@ -263,7 +263,7 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
             </Box>
           </ScrollContainer>
         </BoundaryElementProvider>
-      </Card>
+      </Box>
     </Flex>
   )
 }

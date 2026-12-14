@@ -1,5 +1,4 @@
 import {type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {Suspense, use, useCallback, useMemo} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {map} from 'rxjs'
@@ -58,7 +57,7 @@ function TypeSection<T>({
         </Box>
       </Flex>
       {documents.length > 0 ? (
-        <Card radius={2} padding={1} border tone="default">
+        <Box radius={2} padding={1} border tone="default">
           <IncomingReferencesListContainer $itemCount={documents.length}>
             <CommandList
               activeItemDataAttr="data-hovered"
@@ -74,16 +73,16 @@ function TypeSection<T>({
               wrapAround={false}
             />
           </IncomingReferencesListContainer>
-        </Card>
+        </Box>
       ) : (
         <Box padding={0}>
-          <Card border radius={3} padding={1} tone="default">
+          <Box border radius={3} padding={1} tone="default">
             <Box paddingY={3} paddingX={2}>
               <Text size={1} muted as="div" trim={true}>
                 {emptyMessage}
               </Text>
             </Box>
-          </Card>
+          </Box>
         </Box>
       )}
     </Flex>
@@ -177,13 +176,13 @@ function LoadedIncomingReferencesList({
   return (
     <>
       {showEmptyState && (
-        <Card border radius={3} padding={1} tone="default">
+        <Box border radius={3} padding={1} tone="default">
           <Box paddingY={3} paddingX={2}>
             <Text size={1} muted as="div" trim={true}>
               {t('incoming-references-pane.no-references')}
             </Text>
           </Box>
-        </Card>
+        </Box>
       )}
       {references.map(({type, documents}) => (
         <TypeSection

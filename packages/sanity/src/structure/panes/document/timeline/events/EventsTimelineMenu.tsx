@@ -1,9 +1,8 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {type Placement, PortalProvider, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
+import {type Placement, Flex} from 'ui5'
 
 import {TIMELINE_ITEM_I18N_KEY_MAPPING} from '../../../../../core/field/diff/components/constants'
 import {useEvents} from '../../../../../core/store/events/EventsProvider'
@@ -15,7 +14,10 @@ import {
   isUnscheduleDocumentVersionEvent,
 } from '../../../../../core/store/events/types'
 import {Button} from '../../../../../ui-components/button/Button'
+import {useClickOutsideEvent} from '../../../../../ui-components/hooks/useClickOutsideEvent'
+import {useGlobalKeyDown} from '../../../../../ui-components/hooks/useGlobalKeyDown'
 import {Popover} from '../../../../../ui-components/popover/Popover'
+import {PortalProvider} from '../../../../../ui-components/portal/PortalProvider'
 import {useToast} from '../../../../../ui-components/toast/useToast'
 import {TIMELINE_MENU_PORTAL} from '../../constants'
 import {useDocumentPane} from '../../useDocumentPane'
@@ -190,7 +192,6 @@ export function EventsTimelineMenu({event, events, mode, placement}: TimelineMen
         open={open}
         placement={placement}
         matchReferenceWidth
-        portal
         ref={setPopoverRef}
       >
         <Flex>

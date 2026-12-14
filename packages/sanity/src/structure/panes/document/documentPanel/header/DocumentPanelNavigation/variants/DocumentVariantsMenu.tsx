@@ -1,9 +1,8 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
-import {Text} from '@sanity/ui'
 import {useCallback, useMemo, useState} from 'react'
 import {type SystemVariant, useListFormat, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
+import {Flex, Text} from 'ui5'
 
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
@@ -89,7 +88,6 @@ function VariantMenuItem(props: {
       iconRight={hasVersions ? <VersionCount bundleTitles={bundleTitles} /> : undefined}
       onClick={handleClick}
       pressed={isSelected}
-      role="menuitemradio"
       selected={isSelected}
       text={getVariantTitle(variant)}
     />
@@ -296,7 +294,6 @@ export function DocumentVariantsMenu() {
               }
               onClick={handleSelectDefault}
               pressed={isDefaultSelected}
-              role="menuitemradio"
               selected={isDefaultSelected}
               text={defaultLabel}
             />

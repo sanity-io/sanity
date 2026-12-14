@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {type SanityDocument} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
@@ -23,22 +22,22 @@ export const IncomingReferenceDocument = (props: {
   const schemaType = schema.get(document._type)
   if (!schemaType)
     return (
-      <Card radius={2} tone="critical">
+      <Box radius={2} tone="critical">
         <Box paddingY={4} paddingX={3}>
           <Text size={1} as="div" trim={true} tone="critical">
             {t('incoming-references-pane.schema-type-not-found', {type: document._type})}
           </Text>
         </Box>
-      </Card>
+      </Box>
     )
 
   return (
-    <Card radius={2} tone="default">
+    <Box radius={2} tone="default">
       <FadeInFlex initial={{opacity: 0}} animate={{opacity: 1}} gap={1} alignItems="center">
         <Box flexBasis="0%" flexGrow={1}>
           <IncomingReferencePreview type={schemaType} value={document} path={referencePaths[0]} />
         </Box>
       </FadeInFlex>
-    </Card>
+    </Box>
   )
 }

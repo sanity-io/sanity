@@ -1,13 +1,13 @@
-import {Text, TextInput} from '@sanity/ui'
 import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Eyebrow} from 'ui5'
+import {Box, Flex, Eyebrow, Text} from 'ui5'
 
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow.css'
 import {useFocusSearchOnOpen} from '../../../../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../../../../ui-components/menuButton/useMenuOverflow'
+import {TextInput} from '../../../../../../../ui-components/textInput/TextInput'
 import {documentNavigationMenu, menuSectionLabel} from './DocumentNavigationMenu.css'
 
 /** @internal */
@@ -85,14 +85,12 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
       onClose={handleClose}
       onOpen={scrollListToSelection}
       menu={
-        <Menu className={documentNavigationMenu} data-testid={testId} padding={1}>
+        <Menu className={documentNavigationMenu} data-testid={testId} gap={0} padding={1}>
           <Box flexShrink={0} padding={1}>
             <TextInput
               aria-label={filterPlaceholder}
-              fontSize={1}
               onChange={handleFilterChange}
               placeholder={filterPlaceholder}
-              radius={2}
               ref={focusSearchField}
               value={filterQuery}
             />
@@ -139,12 +137,8 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
       }
       popover={{
         constrainSize: true,
-        fallbackPlacements: ['bottom-end'],
-        overflow: 'hidden',
         placement: 'bottom-start',
-        portal: true,
         tone: 'default',
-        zOffset: 3000,
       }}
     />
   )

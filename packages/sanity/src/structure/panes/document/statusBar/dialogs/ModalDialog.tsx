@@ -1,16 +1,14 @@
-import {
-  Dialog, // oxlint-disable-line no-restricted-imports
-} from '@sanity/ui'
 import {useId} from 'react'
 import {type DocumentActionModalDialogProps} from 'sanity'
 import {Box} from 'ui5'
 
 import {LegacyLayerProvider} from '../../../../../core/components/transitional/LegacyLayerProvider'
+import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {DIALOG_WIDTH_TO_UI_WIDTH} from './constants'
 
 /**
  * Dialog rendered by custom document actions of dialog type `dialog`.
- * As these are user configurable with public facing APIs, internal studio ui-components are not used.
+ * Its header, content and footer are user configurable through a public API.
  */
 export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
   const {dialog} = props
@@ -25,13 +23,13 @@ export function ModalDialog(props: {dialog: DocumentActionModalDialogProps}) {
   return (
     <LegacyLayerProvider zOffset="fullscreen">
       <Dialog
-        animate
         __unstable_hideCloseButton={dialog.showCloseButton === false}
-        footer={footer}
+        footerContent={footer}
         header={dialog.header}
         id={dialogId}
         onClose={dialog.onClose}
         onClickOutside={dialog.onClose}
+        padding={false}
         width={dialog.width === undefined ? 1 : DIALOG_WIDTH_TO_UI_WIDTH[dialog.width]}
       >
         <Box padding={4}>{dialog.content}</Box>

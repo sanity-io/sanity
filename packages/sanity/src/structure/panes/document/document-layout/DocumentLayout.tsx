@@ -1,4 +1,3 @@
-import {useElementSize} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
@@ -18,6 +17,7 @@ import {FieldActionsProvider} from '../../../../core/form/field/actions/FieldAct
 import {FieldActionsResolver} from '../../../../core/form/field/actions/FieldActionsResolver'
 import {useDocumentIdStack} from '../../../../core/hooks/useDocumentIdStack'
 import {useGlobalCopyPasteElementHandler} from '../../../../core/hooks/useGlobalCopyPasteElementHandler'
+import {useElementSize} from '../../../../ui-components/hooks/useElementSize'
 import {Pane} from '../../../components/pane/Pane'
 import {usePaneLayout} from '../../../components/pane/usePaneLayout'
 import {usePaneRouter} from '../../../components/paneRouter/usePaneRouter'

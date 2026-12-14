@@ -1,6 +1,5 @@
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {FormHeader} from '../FormHeader'
@@ -31,7 +30,7 @@ const authorTypeWithDescription: ObjectSchemaType = {
 export function FormHeaderStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
+      <Box padding={4} tone="default">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -99,7 +98,7 @@ export function FormHeaderStory() {
             </div>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

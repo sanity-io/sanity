@@ -1,4 +1,3 @@
-import {focusFirstDescendant} from '@sanity/ui'
 import {
   type FormEvent,
   useCallback,
@@ -30,6 +29,7 @@ import {getTargetScopeId} from '../../../../../core/hooks/useTargetDocumentState
 import {PresenceOverlay} from '../../../../../core/presence/overlay/PresenceOverlay'
 import {useDocumentStore} from '../../../../../core/store/datastores'
 import {useDocumentPresence} from '../../../../../core/store/presence/useDocumentPresence'
+import {focusFirstDescendant} from '../../../../../ui-components/hooks/focus'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
 import {CREATE_VARIANT_PARAM} from '../../constants'
