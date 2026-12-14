@@ -15,6 +15,7 @@ import {KitDialogContext} from 'sanity/_singletons'
 
 import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../core/i18n/localeNamespaces'
+import {Button} from '../../controls/button/Button'
 import {useBoundaryElement} from '../../layer/BoundaryElementProvider'
 import {LAYER_Z_OFFSET} from '../../layer/constants'
 import {type LayerProps} from '../../layer/Layer'
@@ -34,7 +35,6 @@ import {
   cardColumn,
   cardContainer,
   cardContainerAnimated,
-  closeButton,
   closeSlot,
   content as contentClass,
   footer as footerClass,
@@ -308,16 +308,15 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
                         </div>
                         {showCloseButton ? (
                           <div className={closeSlot}>
-                            <button
+                            <Button
                               aria-label={t('ui-kit.dialog.close-button.aria-label', {
                                 defaultValue: 'Close dialog',
                               })}
-                              className={closeButton}
+                              icon={CloseIcon}
+                              mode="bleed"
                               onClick={onClose}
-                              type="button"
-                            >
-                              <CloseIcon />
-                            </button>
+                              padding={2}
+                            />
                           </div>
                         ) : null}
                       </div>

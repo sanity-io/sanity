@@ -82,11 +82,14 @@ export const headerTitle = css({
   padding: '{spacing.2}',
 })
 
-// `Text` of size 1, semibold, with its line box trimmed to the cap height like `@sanity/ui` does:
-// the box is pulled up by the ascender and descender and shifted back down by the descender.
+// `Text` of size 1, semibold, in the cap-height trimmed box of `@sanity/ui` v4: one pixel of padding,
+// the line box pulled up by the ascender, the descender and the padding, and the whole box shifted
+// back down by the descender, so that the glyphs sit on the top edge of the box.
 export const headerText = css({
+  'position': 'relative',
   'display': 'block',
   'margin': 0,
+  'padding': '1px 0',
   'fontFamily': '{fonts.sans}',
   'fontSize': '{fontSizes.text.1}',
   'fontWeight': '{fontWeights.text.semibold}',
@@ -110,47 +113,6 @@ export const headerText = css({
 
 export const closeSlot = css({
   flex: 'none',
-})
-
-// An icon-only `Button` in `bleed` mode, padding 2
-export const closeButton = css({
-  'display': 'inline-flex',
-  'alignItems': 'center',
-  'justifyContent': 'center',
-  'boxSizing': 'border-box',
-  'margin': 0,
-  'padding': '{spacing.2}',
-  'border': 0,
-  'borderRadius': '{radii.2}',
-  'backgroundColor': '{colors.bleed.default.enabled.bg}',
-  'color': '{colors.bleed.default.enabled.fg}',
-  'fontSize': '{sizes.font.text.2.icon-size}',
-  'lineHeight': 0,
-  'cursor': 'pointer',
-  'appearance': 'none',
-  '& svg': {
-    display: 'block',
-    width: '1em',
-    height: '1em',
-    color: '{colors.bleed.default.enabled.icon}',
-  },
-  '&:hover': {
-    backgroundColor: '{colors.bleed.default.hovered.bg}',
-    color: '{colors.bleed.default.hovered.fg}',
-  },
-  '&:active': {
-    backgroundColor: '{colors.bleed.default.pressed.bg}',
-    color: '{colors.bleed.default.pressed.fg}',
-  },
-  '&:focus-visible': {
-    outline: '{sizes.focus-ring.width} solid {colors.focus-ring}',
-    outlineOffset: '{spacing.focus-ring.offset}',
-  },
-  '&:disabled': {
-    backgroundColor: '{colors.bleed.default.disabled.bg}',
-    color: '{colors.bleed.default.disabled.fg}',
-    cursor: 'default',
-  },
 })
 
 export const content = css({
