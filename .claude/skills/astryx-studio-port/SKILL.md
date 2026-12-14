@@ -23,12 +23,14 @@ StyleX, while the studio looks and behaves the same. Read `.agents/skills/astryx
 4. **Public API stays.** Exported names and prop types of `sanity`, `sanity/structure` etc. keep
    their signatures. If a public type re-exports a `@sanity/ui` type, replace it with a local type
    of the same shape and list it in your report as a changed public type.
-5. **Lint:** run `pnpm exec oxlint --disable-nested-config --quiet <your paths>` (type-aware). Fix
-   everything except `@sanity/i18n(no-attribute-string-literals)` on Astryx enum props
-   (`shade`, `variant`, `color`, `hAlign`, …): that rule's allow-list predates Astryx and is
-   pending a decision. Never suppress it and never route around it with constants. When it is the
-   only failure, commit with `LEFTHOOK=0 git commit …` and count the hits in your report.
-6. Never edit `.oxlintrc.json`, `AGENTS.md`, CODEOWNERS, versions or release config.
+5. **Lint:** run `pnpm exec oxlint --disable-nested-config --quiet <your paths>` (type-aware) and
+   fix everything; commit normally, never with `LEFTHOOK=0`. On this branch only, the user approved
+   listing Astryx's string-enum props (`shade`, `variant`, `color`, `hAlign`, …) in the
+   `ignores.attributes` of `@sanity/i18n/no-attribute-string-literals` in `.oxlintrc.json`. If that
+   rule flags another Astryx prop whose type is a union of string literals (check with
+   `astryx component <Name>`), don't change `.oxlintrc.json` yourself: name the prop in your report
+   and the lead adds it. Props that can carry text (`ReactNode`, free strings) stay checked.
+6. Never edit `.oxlintrc.json` (see above), `AGENTS.md`, CODEOWNERS, versions or release config.
 7. Tests: build first if the test needs built packages, then
    `pnpm vitest run --project=sanity <path>`. Update tests that asserted on `@sanity/ui` internals
    to assert on behaviour, roles and `data-testid`.
@@ -210,5 +212,5 @@ or the first toast mounts a fallback viewport and warns once in development.
 
 Ported files, files you could not port and why, remaining `@sanity/ui`/`ui5`/`styled-components`/
 Panda imports in your slice (`rg -n "from '(@sanity/ui[^']*|ui5[^']*|styled-components)'" <paths>`),
-changed public types, lint result (and the i18n-rule hit count), tests run, and every place the
+changed public types, lint result (and any Astryx enum prop the i18n rule still flags), tests run, and every place the
 Astryx CLI docs, skill or StyleX docs helped or misled you.

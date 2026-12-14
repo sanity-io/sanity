@@ -118,7 +118,7 @@ describe('resolveCardLayout', () => {
     expect(vars).toMatchObject({
       '--studio-card-radius-0': 'var(--sanity-radius-1)',
       '--studio-card-radius-1': 'var(--sanity-radius-3)',
-      '--studio-card-shadow-0': 'none',
+      '--studio-card-shadow-0': '0 0 #0000',
       '--studio-card-shadow-1': 'var(--sanity-elevation-2)',
     })
   })

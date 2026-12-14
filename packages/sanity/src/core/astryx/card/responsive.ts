@@ -39,9 +39,12 @@ export const RADIUS_VARS = [
   primitives['--sanity-radius-6'],
 ]
 
-/** `var(--sanity-elevation-N)` by v4 shadow index, with `none` for 0. */
+/**
+ * `var(--sanity-elevation-N)` by v4 shadow index. 0 is a transparent shadow rather than `none`:
+ * the focus ring appends this value to its own `box-shadow` list, where `none` is invalid.
+ */
 export const SHADOW_VARS = [
-  'none',
+  '0 0 #0000',
   semantic['--sanity-elevation-1'],
   semantic['--sanity-elevation-2'],
   semantic['--sanity-elevation-3'],
