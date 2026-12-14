@@ -178,6 +178,11 @@ const DEFAULT_FILTER_OPTION = (query: string, option: BaseAutocompleteOption) =>
 const OPEN_LABEL = 'Open'
 const CLEAR_LABEL = 'Clear'
 const TERTIARY = 'tertiary'
+
+/** An id for an option: a value may have spaces, which an id reference cannot. */
+function optionId(id: string, value: string): string {
+  return `${id}-option-${value.replaceAll(/\s+/g, '_')}`
+}
 const POPOVER_PLACEMENT = 'bottom-start'
 
 function firstOf(value: number | number[] | undefined, fallback: number): number {
@@ -254,6 +259,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       ComponentProps<'input'>,
       | 'aria-activedescendant'
       | 'aria-autocomplete'
+      | 'aria-controls'
       | 'aria-expanded'
       | 'aria-owns'
       | 'as'
@@ -348,10 +354,17 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     value === null ? undefined : options.find((option) => option.value === value)
   const filteredOptions = options.filter((option) => !query || filterOption(query, option))
   const filteredOptionsLen = filteredOptions.length
-  const activeItemId = activeValue ? `${id}-option-${activeValue}` : undefined
+  const hasListBox = filteredOptionsLen > 0
   const querying = !disabled && query !== null && (Boolean(loading) || focused)
   const deferredQuerying = useDeferredValue(querying)
   const expanded = querying && deferredQuerying
+  // A popover given by `renderPopover` shows whatever the caller draws, such as a message when
+  // there are no results; the built-in one only shows a list of options
+  const popupShown = expanded && (renderPopover !== undefined || hasListBox)
+  // The option the keys are on, while the list still has it: a filter or new options can remove it
+  const activeOption = hasListBox
+    ? filteredOptions.find((option) => option.value === activeValue)
+    : undefined
 
   const handleRootBlur = (event: FocusEvent<HTMLDivElement>) => {
     const blurEvent = event
@@ -453,13 +466,12 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
 
   useEffect(() => {
     const listElement = listBoxElementRef.current
-    if (!expanded || !listFocused || !listElement) return
-    const activeIndex = filteredOptions.findIndex((option) => option.value === activeValue)
-    const activeItemElement = listElement.children[activeIndex]
+    if (!popupShown || !listFocused || !listElement || !activeOption) return
+    const activeItemElement = listElement.children[filteredOptions.indexOf(activeOption)]
     if (!(activeItemElement instanceof HTMLElement)) return
     if (activeItemElement.contains(document.activeElement)) return
     focusFirstDescendant(activeItemElement)
-  }, [activeValue, expanded, filteredOptions, listFocused])
+  }, [activeOption, filteredOptions, listFocused, popupShown])
 
   const setResultsPopoverElement = useCallback((node: HTMLDivElement | null) => {
     resultsPopoverElementRef.current = node
@@ -502,7 +514,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
               activeValue === null ? currentOption === option : option.value === activeValue
             return (
               <AutocompleteOptionItem
-                id={`${id}-option-${option.value}`}
+                id={optionId(id, option.value)}
                 key={option.value}
                 onSelect={handleOptionSelect}
                 selected={active}
@@ -582,10 +594,12 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
         )}
         <TextInput
           {...restProps}
-          aria-activedescendant={expanded ? activeItemId : undefined}
+          aria-activedescendant={
+            popupShown && activeOption ? optionId(id, activeOption.value) : undefined
+          }
+          aria-controls={popupShown && hasListBox ? listBoxId : undefined}
           aria-autocomplete="list"
-          aria-expanded={expanded}
-          aria-owns={listBoxId}
+          aria-expanded={popupShown}
           autoCapitalize="off"
           autoComplete="off"
           autoCorrect="off"
