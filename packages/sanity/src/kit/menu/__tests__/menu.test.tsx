@@ -3,6 +3,7 @@ import {userEvent} from '@testing-library/user-event'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {Menu, MenuButton, MenuDivider, MenuGroup, MenuItem} from '..'
+import {Button} from '../../primitives/Button'
 
 beforeAll(() => {
   // jsdom has no layout, so it has no scrollIntoView, which the menu calls on the highlighted item
@@ -74,6 +75,28 @@ describe('MenuButton', () => {
 
     await userEvent.click(button)
     expect(screen.getByRole('menu', {hidden: true})).toHaveAccessibleName('Actions')
+  })
+
+  it('marks a button component selected while the menu is open', async () => {
+    render(
+      <MenuButton
+        button={<Button text="Actions" />}
+        id="actions"
+        menu={
+          <Menu>
+            <MenuItem text="Copy" />
+          </Menu>
+        }
+      />,
+    )
+    const button = screen.getByRole('button', {name: 'Actions'})
+    expect(button).not.toHaveAttribute('data-selected')
+
+    await userEvent.click(button)
+    expect(button).toHaveAttribute('data-selected')
+
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(button).not.toHaveAttribute('data-selected'))
   })
 
   it('forwards a ref to the button element', () => {

@@ -15,10 +15,7 @@ import {
   mockUseDocumentPairPermissions,
   useDocumentPairPermissionsMockReturn,
 } from '../../../../../../test/mocks/useDocumentPairPermissions.mock'
-import {
-  getByDataUi,
-  queryByDataUi,
-} from '../../../../../../test/setup/customQueries'
+import {getByDataUi, queryByDataUi} from '../../../../../../test/setup/customQueries'
 import {setupVirtualListEnv} from '../../../../../../test/testUtils/setupVirtualListEnv'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {type DocumentActionsResolver} from '../../../../config/types'
@@ -477,7 +474,9 @@ describe('ReleaseSummary', () => {
     it('enables unpublish for a variant row whose variant is published', async () => {
       setDocumentVersions([variantPublishedSibling])
 
-      expect(getUnpublishMenuItem(await openFirstRowMenu({documents: [variantRow]}))).not.toHaveAttribute('aria-disabled', 'true')
+      expect(
+        getUnpublishMenuItem(await openFirstRowMenu({documents: [variantRow]})),
+      ).not.toHaveAttribute('aria-disabled', 'true')
     })
 
     it('disables unpublish for a variant row with no published sibling', async () => {

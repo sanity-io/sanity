@@ -1,5 +1,5 @@
 import {Menu as UiMenu, MenuTrigger} from '@ui-sdk/react/menu'
-import {type ReactNode, type Ref, useMemo} from 'react'
+import {cloneElement, type ReactNode, type Ref, useMemo, useState} from 'react'
 
 import {MenuHostContext, type MenuHostValue, type MenuPopoverOptions} from './context'
 
@@ -23,7 +23,7 @@ export interface MenuButtonProps {
  * `data-ui="MenuButton"`, so code
  * that looks the button up or points `aria-labelledby` at it keeps working. The UI SDK handles the
  * keyboard, focus and dismissal, so the button's own `onClick` and `onKeyDown` only run alongside
- * it.
+ * it. A button that is a component (a `Button`) gets `selected` while the menu is open.
  */
 export function MenuButton(props: MenuButtonProps): ReactNode {
   const {
@@ -36,6 +36,7 @@ export function MenuButton(props: MenuButtonProps): ReactNode {
     popover,
     ref,
   } = props
+  const [open, setOpen] = useState(false)
   const host = useMemo<MenuHostValue>(
     () => ({disableRestoreFocus, popover}),
     [disableRestoreFocus, popover],
@@ -43,12 +44,22 @@ export function MenuButton(props: MenuButtonProps): ReactNode {
 
   return (
     <UiMenu
-      onOpenChange={(open) => {
-        if (open) onOpen?.()
+      onOpenChange={(nextOpen) => {
+        setOpen(nextOpen)
+        if (nextOpen) onOpen?.()
         else onClose?.()
       }}
     >
-      <MenuTrigger data-menu-id={id} data-ui="MenuButton" id={id} ref={ref} render={button} />
+      <MenuTrigger
+        data-menu-id={id}
+        data-ui="MenuButton"
+        id={id}
+        ref={ref}
+        render={
+          // As in v4, a component for a button shows `selected` while its menu is open
+          open && typeof button.type !== 'string' ? cloneElement(button, {selected: true}) : button
+        }
+      />
       <MenuHostContext value={host}>{menu}</MenuHostContext>
     </UiMenu>
   )
