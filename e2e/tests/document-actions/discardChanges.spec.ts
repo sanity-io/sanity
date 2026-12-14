@@ -23,9 +23,11 @@ test(`it is possible to discard changes if a changed document has no published v
   await discardChangesButton.click()
   await confirmButton.click()
   await expect(
-    page.getByText(
-      'All changes has now been discarded. The discarded draft can still be recovered from history',
-    ),
+    page
+      .getByText(
+        'All changes has now been discarded. The discarded draft can still be recovered from history',
+      )
+      .filter({visible: true}),
   ).toBeVisible()
 })
 
