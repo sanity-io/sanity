@@ -74,7 +74,6 @@ export function RowLayout(props: RowLayoutProps) {
   return (
     <Card
       ref={elementRef}
-      selected={selected}
       aria-selected={selected}
       radius={1}
       padding={1}

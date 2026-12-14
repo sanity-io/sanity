@@ -29,19 +29,25 @@ const CELL_MARKER = stylex.props(cellMarker).className
 
 const styles = stylex.create({
   root: {
-    display: 'flex',
-    flexDirection: 'column',
-    transitionProperty: 'border-color',
-    transitionDuration: '250ms',
-    boxSizing: 'border-box',
-    position: 'relative',
-    boxShadow: {
-      default: null,
+    'display': 'flex',
+    'flexDirection': 'column',
+    'transitionProperty': 'border-color',
+    'transitionDuration': '250ms',
+    'boxSizing': 'border-box',
+    'position': 'relative',
+    // The kit Card composes its border and elevation as box-shadow layers. A dragged cell lifts and
+    // loses its border, a selected one swaps it for the focus ring.
+    '--kit-bs-border': {
+      default: 'inset 0 0 0 1px var(--card-border-color)',
+      [stylex.when.ancestor(':is(*)', movingItemMarker)]: '0 0 #0000',
+    },
+    '--kit-elevation': {
+      default: '0 0 #0000',
       [stylex.when.ancestor(':is(*)', movingItemMarker)]: MOVING_SHADOW,
     },
   },
   selected: {
-    boxShadow: '0 0 0 2px var(--card-focus-ring-color)',
+    '--kit-bs-border': '0 0 0 2px var(--card-focus-ring-color)',
   },
   dragHandleCard: {
     position: 'absolute',
@@ -89,7 +95,6 @@ export function CellLayout(props: RowLayoutProps & Omit<CardProps, keyof RowLayo
   return (
     <Card
       border
-      selected={selected}
       aria-selected={selected}
       radius={1}
       tone={tone}
