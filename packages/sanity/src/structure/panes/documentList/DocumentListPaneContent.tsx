@@ -1,10 +1,12 @@
+import {Heading} from '@astryxdesign/core/Heading'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type SanityDocument} from '@sanity/types'
-import {Container} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Heading, Text, Flex, Box} from 'ui5'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'
@@ -22,8 +24,48 @@ import {usePaneLayout} from '../../components/pane/usePaneLayout'
 import {PaneItem} from '../../components/paneItem/PaneItem'
 import {structureLocaleNamespace} from '../../i18n'
 import {FULL_LIST_LIMIT} from './constants'
-import {commandListBox, rootBox, rootBoxMuted} from './DocumentListPaneContent.css'
 import {type DocumentListPaneItem, type LoadingVariant, type SortOrder} from './types'
+
+const styles = stylex.create({
+  loadingView: {
+    paddingInline: primitives['--sanity-space-3'],
+    paddingBottom: primitives['--sanity-space-2'],
+  },
+  rootBox: {
+    position: 'relative',
+    height: '100%',
+    overflow: 'hidden',
+    opacity: 1,
+    transitionProperty: 'opacity',
+    transitionDuration: '0.4s',
+  },
+  rootBoxMuted: {
+    opacity: 0.8,
+  },
+  commandListBox: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+  },
+  maxItems: {
+    marginBlock: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-3'],
+    paddingBlock: primitives['--sanity-space-4'],
+  },
+  centered: {
+    height: '100%',
+  },
+  container: {
+    width: '100%',
+    maxWidth: primitives['--sanity-container-1'],
+  },
+  message: {
+    paddingInline: primitives['--sanity-space-4'],
+    paddingBlock: primitives['--sanity-space-5'],
+  },
+})
 
 interface DocumentListPaneContentProps {
   childItemId?: string
@@ -57,11 +99,11 @@ function LoadingView(props: {layout?: GeneralPreviewLayoutKey}) {
   const {layout} = props
 
   return (
-    <Flex paddingX={3} paddingY={2} paddingTop={0} gap={1} flexDirection="column">
+    <VStack gap={1} xstyle={styles.loadingView}>
       {SKELETON_ITEMS.map((num) => (
         <SanityDefaultPreview key={num} isPlaceholder layout={layout} />
       ))}
-    </Flex>
+    </VStack>
   )
 }
 
@@ -145,11 +187,11 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
           {showSpinner && <LoadingBlock />}
 
           {showMaxItemsMessage && (
-            <Box marginY={1} paddingX={3} paddingY={4}>
-              <Text align="center" muted size={1} as="div" trim={true}>
+            <div {...stylex.props(styles.maxItems)}>
+              <Text as="div" color="secondary" hasCapsize justify="center" type="supporting">
                 {t('panes.document-list-pane.max-items.text', {limit: FULL_LIST_LIMIT})}
               </Text>
-            </Box>
+            </div>
           )}
         </>
       )
@@ -171,30 +213,30 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
   const noDocumentsContent = useMemo(() => {
     if (hasSearchQuery) {
       return (
-        <Flex alignItems="center" flexDirection="column" height="100%" justifyContent="center">
-          <Container width={1}>
-            <Box paddingX={4} paddingY={5}>
-              <Text align="center" muted as="div" trim={true}>
+        <VStack align="center" height="100%" justify="center">
+          <div {...stylex.props(styles.container)}>
+            <div {...stylex.props(styles.message)}>
+              <Text as="div" color="secondary" hasCapsize justify="center" type="body">
                 {t('panes.document-list-pane.no-documents.text')}
               </Text>
-            </Box>
-          </Container>
-        </Flex>
+            </div>
+          </div>
+        </VStack>
       )
     }
 
     return (
-      <Flex alignItems="center" flexDirection="column" height="100%" justifyContent="center">
-        <Container width={1}>
-          <Box paddingX={4} paddingY={5}>
-            <Text align="center" muted as="div" trim={true}>
+      <VStack align="center" height="100%" justify="center">
+        <div {...stylex.props(styles.container)}>
+          <div {...stylex.props(styles.message)}>
+            <Text as="div" color="secondary" hasCapsize justify="center" type="body">
               {filterIsSimpleTypeConstraint
                 ? t('panes.document-list-pane.no-documents-of-type.text')
                 : t('panes.document-list-pane.no-matching-documents.text')}
             </Text>
-          </Box>
-        </Container>
-      </Flex>
+          </div>
+        </div>
+      </VStack>
     )
   }, [filterIsSimpleTypeConstraint, hasSearchQuery, t])
 
@@ -206,13 +248,13 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     const isOnline = window.navigator.onLine
     if (error) {
       return (
-        <Flex alignItems="center" flexDirection="column" height="100%" justifyContent="center">
-          <Container width={1}>
-            <Flex paddingX={4} paddingY={5} gap={4} flexDirection="column">
-              <Heading as="h3" trim>
+        <VStack align="center" height="100%" justify="center">
+          <div {...stylex.props(styles.container)}>
+            <VStack gap={5} xstyle={styles.message}>
+              <Heading hasCapsize level={3}>
                 {t('panes.document-list-pane.error.title')}
               </Heading>
-              <Text as="p" trim={true}>
+              <Text as="p" hasCapsize type="body">
                 {isDev ? (
                   <Translate
                     t={t}
@@ -233,7 +275,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
                 isRetrying={isRetrying}
               />
               {canRetry ? (
-                <Text as="p" muted size={1} trim={true}>
+                <Text as="p" color="secondary" hasCapsize type="supporting">
                   {isRetrying
                     ? t('panes.document-list-pane.error.retrying', {count: retryCount})
                     : autoRetry
@@ -245,9 +287,9 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
                         })}
                 </Text>
               ) : null}
-            </Flex>
-          </Container>
-        </Flex>
+            </VStack>
+          </div>
+        </VStack>
       )
     }
 
@@ -271,8 +313,8 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     const key = `${index}-${collapsed}`
 
     return (
-      <Box overflow="hidden" height="100%" className={clsx(rootBox, muted && rootBoxMuted)}>
-        <Box className={commandListBox}>
+      <div {...stylex.props(styles.rootBox, muted && styles.rootBoxMuted)}>
+        <div {...stylex.props(styles.commandListBox)}>
           <CommandList
             key={key}
             activeItemDataAttr="data-hovered"
@@ -290,8 +332,8 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
             renderItem={renderItem}
             wrapAround={false}
           />
-        </Box>
-      </Box>
+        </div>
+      </div>
     )
   }, [
     autoRetry,

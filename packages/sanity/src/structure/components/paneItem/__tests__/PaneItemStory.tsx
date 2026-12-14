@@ -1,7 +1,8 @@
-import {Card, Stack} from '@sanity/ui'
-import {Text} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../core/astryx'
 import {LocaleProvider} from '../../../../core/i18n/components/LocaleProvider'
 import {type PaneRouterContextValue} from '../../paneRouter/types'
 import {PaneRouterContext} from '../../paneRouter/usePaneRouter'
@@ -57,18 +58,18 @@ export function PaneItemStory() {
     <TestWrapper schemaTypes={[]}>
       <LocaleProvider>
         <PaneRouterContext.Provider value={paneRouterContextValue}>
-          <Card padding={4} style={{maxWidth: 360}}>
-            <Stack gap={5}>
+          <StudioCard padding={4} style={{maxWidth: 360}}>
+            <VStack gap={8}>
               {CASES.map(({label, title, count}) => (
-                <Stack gap={2} key={label}>
-                  <Text muted size={1} weight="medium" as="div" trim={true}>
+                <VStack gap={2} key={label}>
+                  <Text as="div" color="secondary" hasCapsize type="label">
                     {label}
                   </Text>
                   <PaneItem id={label} title={title} count={count} />
-                </Stack>
+                </VStack>
               ))}
-            </Stack>
-          </Card>
+            </VStack>
+          </StudioCard>
         </PaneRouterContext.Provider>
       </LocaleProvider>
     </TestWrapper>

@@ -1,21 +1,50 @@
+import {Code} from '@astryxdesign/core/Code'
+import {Heading} from '@astryxdesign/core/Heading'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {generateHelpUrl} from '@sanity/generate-help-url'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Card, Container} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Heading, Code, Text, Box, Flex, VStack, Link} from 'ui5'
 
+import {StudioCard} from '../../../core/astryx'
 import {Button} from '../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../i18n'
 import {SerializeError} from '../../structureBuilder/SerializeError'
 import {PaneResolutionError} from '../../structureResolvers/PaneResolutionError'
 
-const PathSegment = styled.span`
-  &:not(:last-child)::after {
-    content: ' ➝ ';
-    opacity: 0.5;
-  }
-`
+const styles = stylex.create({
+  screen: {
+    height: '100%',
+  },
+  container: {
+    width: '100%',
+    maxWidth: primitives['--sanity-container-2'],
+  },
+  details: {
+    marginTop: primitives['--sanity-space-4'],
+  },
+  block: {
+    marginTop: primitives['--sanity-space-4'],
+  },
+  code: {
+    whiteSpace: 'pre-wrap',
+  },
+  segmentSeparator: {
+    '::after': {
+      content: '" ➝ "',
+      opacity: 0.5,
+    },
+  },
+  label: {
+    color: 'var(--card-fg-color)',
+  },
+  link: {
+    color: 'var(--card-link-fg-color)',
+  },
+})
 
 function formatStack(stack: string) {
   return (
@@ -54,60 +83,73 @@ export function StructureError({error, onReload}: StructureErrorProps) {
   const helpId = (cause instanceof SerializeError && cause.helpId) || error.helpId
 
   return (
-    <Card height="fill" overflow="auto" padding={4} sizing="border" tone="critical">
-      <Container>
-        <Heading as="h2" trim>
+    <StudioCard overflow="auto" padding={4} tone="critical" xstyle={styles.screen}>
+      <div {...stylex.props(styles.container)}>
+        <Heading hasCapsize level={2}>
           {t('structure-error.header.text')}
         </Heading>
 
-        <Card marginTop={4} padding={4} radius={2} overflow="auto" shadow={1} tone="inherit">
+        <StudioCard
+          overflow="auto"
+          padding={4}
+          radius={2}
+          shadow={1}
+          tone="inherit"
+          xstyle={styles.details}
+        >
           {path.length > 0 && (
             <VStack gap={2}>
-              <Text size={1} weight="medium" as="div" trim={true} tone="critical">
+              <Text as="div" color="inherit" hasCapsize type="label" xstyle={styles.label}>
                 {t('structure-error.structure-path.label')}
               </Text>
-              <Code trim>
+              <Code xstyle={styles.code}>
                 {/* TODO: it seems like the path is off by one and includes */}
                 {/* `root` twice  */}
-                {path.slice(1).map((segment, i) => (
-                  <PathSegment key={`${segment}-${i}`}>{segment}</PathSegment>
+                {path.slice(1).map((segment, i, segments) => (
+                  <span
+                    key={`${segment}-${i}`}
+                    {...stylex.props(i < segments.length - 1 && styles.segmentSeparator)}
+                  >
+                    {segment}
+                  </span>
                 ))}
               </Code>
             </VStack>
           )}
 
-          <Flex marginTop={4} gap={2} flexDirection="column">
-            <Text size={1} weight="medium" as="div" trim={true} tone="critical">
+          <VStack gap={2} xstyle={styles.block}>
+            <Text as="div" color="inherit" hasCapsize type="label" xstyle={styles.label}>
               {t('structure-error.error.label')}
             </Text>
-            <Code trim>{showStack ? formatStack(stack) : error.message}</Code>
-          </Flex>
+            <Code xstyle={styles.code}>{showStack ? formatStack(stack) : error.message}</Code>
+          </VStack>
 
           {helpId && (
-            <Box marginTop={4}>
-              <Text as="div" trim={true} tone="critical">
+            <div {...stylex.props(styles.block)}>
+              <Text as="div" color="inherit" hasCapsize type="body">
                 <Link
                   href={generateHelpUrl(helpId)}
-                  openInNewTab
-                  underlined={false}
-                  style={{color: 'var(--card-link-fg-color)'}}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  type="inherit"
+                  xstyle={styles.link}
                 >
                   {t('structure-error.docs-link.text')}
                 </Link>
               </Text>
-            </Box>
+            </div>
           )}
 
-          <Box marginTop={4}>
+          <div {...stylex.props(styles.block)}>
             <Button
               text={t('structure-error.reload-button.text')}
               icon={SyncIcon}
               tone="primary"
               onClick={onReload}
             />
-          </Box>
-        </Card>
-      </Container>
-    </Card>
+          </div>
+        </StudioCard>
+      </div>
+    </StudioCard>
   )
 }

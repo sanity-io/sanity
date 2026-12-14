@@ -1,3 +1,7 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {FolderIcon} from '@sanity/icons/Folder'
@@ -8,7 +12,7 @@ import {
   type SchemaType,
   type SortOrdering,
 } from '@sanity/types'
-import {Badge, type CardProps} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentType,
   type MouseEvent,
@@ -20,7 +24,6 @@ import {
   useState,
 } from 'react'
 import {type GeneralPreviewLayoutKey, useNumberFormat} from 'sanity'
-import {Text, Box, Flex, Icon} from 'ui5'
 
 import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
@@ -37,6 +40,26 @@ import {MissingSchemaType} from '../MissingSchemaType'
 import {usePaneRouter} from '../paneRouter/usePaneRouter'
 import {PaneItemPreview} from './PaneItemPreview'
 
+const styles = stylex.create({
+  chevron: {
+    width: primitives['--sanity-font-text-1-icon-size'],
+    height: primitives['--sanity-font-text-1-icon-size'],
+    margin: '-0.375rem',
+  },
+  chevronWrapper: {
+    opacity: 0.5,
+  },
+  // v4 space index of a margin, as a CSS value
+  margin: (value: string) => ({margin: value}),
+  marginTop: (value: string) => ({marginTop: value}),
+  marginBottom: (value: string) => ({marginBottom: value}),
+})
+
+/** The `--sanity-space-N` token of a v4 space index. */
+function space(index: number): string {
+  return `var(--sanity-space-${index})`
+}
+
 interface PaneItemProps {
   id: string
   count?: number
@@ -49,9 +72,12 @@ interface PaneItemProps {
   title?: string
   value?: PreviewValue | SanityDocument
   schemaType?: SchemaType
-  margin?: CardProps['margin']
-  marginBottom?: CardProps['marginBottom']
-  marginTop?: CardProps['marginTop']
+  /** v4 space index */
+  margin?: number
+  /** v4 space index */
+  marginBottom?: number
+  /** v4 space index */
+  marginTop?: number
 }
 
 /**
@@ -129,15 +155,15 @@ export function PaneItem(props: PaneItemProps) {
     return (
       <SanityDefaultPreview
         status={
-          <Flex alignItems="center" gap={2}>
+          <HStack align="center" gap={2}>
             {typeof count === 'number' && (
-              <Badge data-testid="pane-item-count">{numberFormat.format(count)}</Badge>
+              <Badge data-testid="pane-item-count" label={numberFormat.format(count)} />
             )}
             {singletonDocumentId && <SingletonStatusIndicator documentId={singletonDocumentId} />}
-            <Box style={{opacity: 0.5}}>
-              <Icon muted size={1} icon={ChevronRightIcon} style={{margin: '-0.375rem'}} />
-            </Box>
-          </Flex>
+            <div {...stylex.props(styles.chevronWrapper)}>
+              <Icon color="secondary" icon={ChevronRightIcon} xstyle={styles.chevron} />
+            </div>
+          </HStack>
         }
         icon={getIconWithFallback(icon, schemaType, FolderIcon)}
         layout="compact"
@@ -187,24 +213,25 @@ export function PaneItem(props: PaneItemProps) {
   return (
     <PreviewCard
       data-testid={`pane-item-${title}`}
-      __unstable_focusRing
       as={ChildLink as FIXME}
       childId={id}
       childParameters={childParameters}
       data-as="a"
       data-pane-item-row=""
-      margin={margin}
-      marginBottom={marginBottom}
-      marginTop={marginTop}
+      focusRing
       onClick={handleClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       pressed={pressed}
       radius={2}
       selected={selected || clicked}
-      sizing="border"
       tabIndex={-1}
       tone="inherit"
+      xstyle={[
+        margin !== undefined && styles.margin(space(margin)),
+        marginTop !== undefined && styles.marginTop(space(marginTop)),
+        marginBottom !== undefined && styles.marginBottom(space(marginBottom)),
+      ]}
     >
       {preview}
       {preloading &&

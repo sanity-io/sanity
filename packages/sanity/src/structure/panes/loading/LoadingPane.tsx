@@ -1,12 +1,12 @@
-import {_raf2, type CardTone} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useEffect, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {isObservable, type Observable, of} from 'rxjs'
 import {map} from 'rxjs/operators'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Flex} from 'ui5'
 
+import {type StudioCardTone} from '../../../core/astryx'
 import {Delay} from '../../../core/components/Delay'
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
 import {Pane} from '../../components/pane/Pane'
@@ -23,20 +23,35 @@ interface LoadingPaneProps {
   path?: string
   selected?: boolean
   title?: string
-  tone?: CardTone
+  tone?: StudioCardTone
 }
 
 const DELAY = false
 const DEFAULT_MESSAGE_KEY = 'panes.resolving.default-message'
 
-const Content = styled(Flex)`
-  opacity: 0;
-  transition: opacity 200ms;
+const styles = stylex.create({
+  content: {
+    opacity: 0,
+    transitionProperty: 'opacity',
+    transitionDuration: '200ms',
+  },
+  mounted: {
+    opacity: 1,
+  },
+})
 
-  &[data-mounted] {
-    opacity: 1;
+/** Runs `callback` after the browser has painted twice, and returns the cancel function. */
+function raf2(callback: () => void): () => void {
+  let second: number | undefined
+  const first = requestAnimationFrame(() => {
+    second = requestAnimationFrame(callback)
+  })
+
+  return () => {
+    cancelAnimationFrame(first)
+    if (second !== undefined) cancelAnimationFrame(second)
   }
-`
+}
 
 /**
  * @internal
@@ -84,25 +99,25 @@ export const LoadingPane = memo((props: LoadingPaneProps) => {
 
   const currentMessage = useObservable(message$, defaultMessage)
 
-  const [contentElement, setContentElement] = useState<HTMLDivElement | null>(null)
+  const [contentElement, setContentElement] = useState<HTMLElement | null>(null)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
     if (!contentElement) return undefined
-    return _raf2(() => setMounted(true))
+    return raf2(() => setMounted(true))
   }, [contentElement])
 
   const content = (
-    <Content
-      alignItems="center"
+    <VStack
+      align="center"
       data-mounted={mounted ? '' : undefined}
-      flexDirection="column"
       height="100%"
-      justifyContent="center"
+      justify="center"
       ref={setContentElement}
+      xstyle={[styles.content, mounted && styles.mounted]}
     >
       <LoadingBlock showText title={title || currentMessage} />
-    </Content>
+    </VStack>
   )
 
   return (

@@ -36,7 +36,7 @@ const styles = stylex.create({
   },
 })
 
-type PaneLayoutCardProps = Omit<StudioCardOwnProps, 'as' | 'xstyle'>
+type PaneLayoutCardProps = Omit<StudioCardOwnProps, 'as'>
 
 /**
  *
@@ -64,7 +64,7 @@ export function PaneLayout(
     PaneLayoutCardProps &
     Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref' | 'wrap' | keyof PaneLayoutCardProps>,
 ) {
-  const {children, flex, height, minWidth, onCollapse, onExpand, ...restProps} = props
+  const {children, flex, height, minWidth, onCollapse, onExpand, xstyle, ...restProps} = props
   const [controller] = useState(() => createPaneLayoutController())
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const rootSize = useElementSize(rootElement)
@@ -119,6 +119,7 @@ export function PaneLayout(
           state.resizing ? styles.resizing : null,
           flex === undefined ? null : styles.flex(flex),
           height === 'fill' ? styles.fill : null,
+          xstyle,
         ]}
         data-collapsed={collapsed ? '' : undefined}
         // The `data-resizing` attribute is used to improve cursor behavior

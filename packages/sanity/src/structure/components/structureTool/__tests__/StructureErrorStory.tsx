@@ -1,7 +1,8 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../core/astryx'
 import {HELP_URL, SerializeError} from '../../../structureBuilder/SerializeError'
 import {PaneResolutionError} from '../../../structureResolvers/PaneResolutionError'
 import {StructureError} from '../StructureError'
@@ -41,10 +42,10 @@ function serializeErrorMessageOnly(): PaneResolutionError {
 export function StructureErrorStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
-        <VStack gap={5}>
+      <StudioCard padding={4}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               serialize error with path
             </Text>
             <div style={FRAME_STYLE}>
@@ -52,7 +53,7 @@ export function StructureErrorStory() {
             </div>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="secondary" hasCapsize type="label">
               serialize error message only
             </Text>
             <div style={FRAME_STYLE}>
@@ -60,7 +61,7 @@ export function StructureErrorStory() {
             </div>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
