@@ -1,4 +1,3 @@
-import {Layer} from '@sanity/ui'
 import {getTheme_v2} from '@sanity/ui/theme'
 import {css, styled} from 'styled-components'
 
@@ -47,19 +46,6 @@ export const Root = styled.div((props) => {
     }
   `
 })
-
-// This element only wraps the input when in "fullscreen" mode
-export const ExpandedLayer = styled(Layer)`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-
-  & > div {
-    height: 100%;
-  }
-`
 
 export const StringDiffContainer = styled.div.attrs({className: stringDiffContainer})`
   height: 100%;
