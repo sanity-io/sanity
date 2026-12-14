@@ -9,6 +9,7 @@
     "./token-paths": "./generated/token-paths.ts",
     "./resolved.json": "./generated/resolved.json",
     "./css/*": {
+      "types": "./stubs/stylesheet.d.ts",
       "node": "./stubs/empty.js",
       "default": "./generated/css/*"
     },
@@ -16,6 +17,7 @@
     "./stylex/*": "./generated/stylex/*",
     "./panda/*": "./generated/panda/*",
     "./ui5/*": {
+      "types": "./stubs/stylesheet.d.ts",
       "node": "./stubs/empty.js",
       "default": "./generated/ui5/*"
     }
