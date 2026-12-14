@@ -242,6 +242,7 @@ function ClearButton(props: {
  * `value` is controlled or not. `renderPopover`, `listBox`, `popover` and `relatedElements` have no
  * equivalent: `renderPopup`, `popupAnchor` and `popupRef` shape the popup the UI SDK positions
  * itself in the top layer.
+ * @internal
  */
 export function Autocomplete<Option extends BaseAutocompleteOption>(
   props: AutocompleteProps<Option> & AutocompleteInputProps,

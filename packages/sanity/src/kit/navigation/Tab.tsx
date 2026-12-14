@@ -79,6 +79,7 @@ export interface TabProps extends Omit<
  * Same props as v4's `Tab`. `selected` is the caller's, so a press runs `onClick` and the caller
  * moves `selected`. The UI SDK adds the tab role and `aria-selected`, and the roving tab stop. A
  * `Tab` outside a `TabList` is a lone tab.
+ * @internal
  */
 export function Tab(props: TabProps) {
   const {

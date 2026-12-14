@@ -132,6 +132,7 @@ const DEFAULT_DURATION = 4000
 /**
  * Same `useToast().push()` as v4. The provider creates a UI SDK toaster and renders its region in
  * the top layer, bottom centre.
+ * @internal
  */
 export function ToastProvider(props: ToastProviderProps) {
   const {children, closeLabel, gap, padding, paddingX, paddingY} = props

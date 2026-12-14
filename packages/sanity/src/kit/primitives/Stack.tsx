@@ -10,7 +10,10 @@ export interface StackOwnProps extends LayoutProps, GapProps, KitOwnProps {}
 
 export type StackProps<E extends ElementType = 'div'> = KitProps<StackOwnProps, E>
 
-/** Children one under the other, `gap` apart. */
+/**
+ * Children one under the other, `gap` apart.
+ * @internal
+ */
 export function Stack<E extends ElementType = 'div'>(props: StackProps<E>) {
   return layoutElement('Stack', 'div', [flexStyles.flex, flexStyles.column], props)
 }
@@ -32,6 +35,7 @@ export type VStackProps<E extends ElementType = 'div'> = KitProps<
 /**
  * `ui5`'s `VStack`: a flex column. It takes the same props as `Flex`, and `flexDirection` is
  * always `column`.
+ * @internal
  */
 export function VStack<E extends ElementType = 'div'>(props: VStackProps<E>) {
   const {flexStyles: parent, rest} = splitFlexProps(props)

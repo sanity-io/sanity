@@ -29,7 +29,10 @@ export interface PortalProviderProps {
   outer?: PortalContextValue
 }
 
-/** Where `Portal` renders its children, for the code that portals outside of a popup. */
+/**
+ * Where `Portal` renders its children, for the code that portals outside of a popup.
+ * @internal
+ */
 export function PortalProvider(props: PortalProviderProps) {
   const {boundaryElement = null, children, element = null, __unstable_elements, outer} = props
   const value = useMemo<PortalContextValue>(
@@ -80,6 +83,7 @@ export function resolvePortalElement(
  * `document.body` when there is none. Popovers, menus, tooltips and dialogs don't need it to show
  * above the page: the UI SDK renders them in the browser's top layer. A popup's `portal` prop only
  * moves its DOM node, through `usePopupContainer`.
+ * @internal
  */
 export function Portal(props: PortalProps): ReactPortal | null {
   const {children, __unstable_name: name} = props

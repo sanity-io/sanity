@@ -275,6 +275,7 @@ function renderNativeOption(option: SelectOption) {
  * a read-only select disables that `<select>`: it has no validity and submits nothing, and only the
  * trigger keeps the read-only look. `ref` is the trigger button. `value` and `defaultValue` take
  * numbers, as `<option value={1}>` does.
+ * @internal
  */
 export function Select(props: SelectProps) {
   const {

@@ -102,6 +102,7 @@ const styles = stylex.create({
 })
 
 export type ButtonMode = 'default' | 'ghost' | 'bleed'
+/** @internal */
 export type ButtonTone = StateTone
 /** `ui5`'s name for a button's emphasis: `primary` is v4's `default`, `secondary` is `ghost` and `tertiary` is `bleed`. */
 export type ButtonLevel = 'primary' | 'secondary' | 'tertiary'
@@ -157,6 +158,7 @@ export interface ButtonOwnProps
   onClick?: MouseEventHandler<HTMLElement>
 }
 
+/** @internal */
 export type ButtonProps<E extends ElementType = 'button'> = KitProps<ButtonOwnProps, E>
 
 const LEVELS: Record<ButtonLevel, ButtonMode> = {
@@ -207,6 +209,7 @@ function firstSize(fontSize: Responsive<number>): number {
  * A button. `mode` (or `level`) sets how loud it is, and `tone` its colours, from the tone's
  * button colours in each state. Its behaviour (pressing, keyboard, disabled, links) comes from the
  * UI SDK button; `as` renders it as another element, such as a link.
+ * @internal
  */
 export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) {
   const {
@@ -366,7 +369,10 @@ export type IconButtonProps<E extends ElementType = 'button'> = Omit<
   'icon': IconLike
 }
 
-/** `ui5`'s `IconButton`: a button with only an icon, named by `aria-label`. */
+/**
+ * `ui5`'s `IconButton`: a button with only an icon, named by `aria-label`.
+ * @internal
+ */
 export function IconButton<E extends ElementType = 'button'>(props: IconButtonProps<E>) {
   const {
     icon,
@@ -413,7 +419,10 @@ const pressArea = stylex.create({
   disabled: {pointerEvents: 'none'},
 })
 
-/** `ui5`'s `PressArea`: a pressable region with no look of its own, which takes its text and colours from its content. */
+/**
+ * `ui5`'s `PressArea`: a pressable region with no look of its own, which takes its text and colours from its content.
+ * @internal
+ */
 export function PressArea<E extends ElementType = 'button'>(props: PressAreaProps<E>) {
   const {
     as,

@@ -26,6 +26,7 @@ export interface MenuButtonProps {
  * working. The UI SDK handles the keyboard, focus and dismissal, so the button's own `onClick` and
  * `onKeyDown` only run alongside it. A button that is a component (a `Button`) gets `selected`
  * while the menu is open.
+ * @internal
  */
 export function MenuButton(props: MenuButtonProps): ReactNode {
   const {

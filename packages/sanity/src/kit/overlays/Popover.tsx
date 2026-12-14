@@ -182,6 +182,7 @@ export interface PopoverProps extends Omit<
  * `open` is true. `children` is only the anchor, so it keeps its own element, role and `id`: it is
  * not made a trigger. The caller owns `open`: the UI SDK popover is controlled and never closes itself,
  * so Escape and outside presses still need the call site's own handlers, as with v4.
+ * @internal
  */
 export function Popover(props: PopoverProps) {
   const {

@@ -43,6 +43,7 @@ export interface LayerProviderProps {
  * Tracks how many layers are open above this one. Popups render in the browser's top layer, so
  * nothing here stacks anything with `z-index` beyond handing the numbers to the code that wants
  * them, like v4's `useLayer().zIndex`.
+ * @internal
  */
 export function LayerProvider(props: LayerProviderProps) {
   const {children, zOffset} = props

@@ -22,6 +22,7 @@ const styles = stylex.create({
   },
 })
 
+/** @internal */
 export type BadgeTone = StateTone
 
 export interface BadgeOwnProps extends KitOwnProps, Omit<LayoutProps, 'radius'> {
@@ -35,7 +36,10 @@ export type BadgeProps<E extends ElementType = 'div'> = KitProps<BadgeOwnProps, 
 
 const TONES = new Set(['default', 'primary', 'suggest', 'positive', 'caution', 'critical'])
 
-/** A short label that tags a resource, such as "Published", in the colours of a tone. */
+/**
+ * A short label that tags a resource, such as "Published", in the colours of a tone.
+ * @internal
+ */
 export function Badge<E extends ElementType = 'div'>(props: BadgeProps<E>) {
   const {
     tone = 'default',

@@ -61,6 +61,7 @@ type OwnKeys = keyof MenuItemOwnProps | 'as' | 'children' | 'onSelect' | 'value'
 /**
  * Same props as v4's `MenuItem`: its own props, then the props of the element `as` renders, so
  * `<MenuItem as="a" href="/" />` type checks and `ref` is that element.
+ * @internal
  */
 export type MenuItemProps<E extends ElementType = 'button'> = MenuItemOwnProps &
   Omit<ComponentPropsWithRef<E>, OwnKeys> & {
@@ -74,6 +75,7 @@ export type MenuItemProps<E extends ElementType = 'button'> = MenuItemOwnProps &
  * row, inside the same padding. The row has `data-selected` while `selected` and `data-pressed`
  * while `pressed` (v4's `as` other than a button), and the UI SDK's `data-highlighted` while the
  * keyboard or pointer is on it.
+ * @internal
  */
 export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<E>) {
   const {

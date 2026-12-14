@@ -135,6 +135,7 @@ function ClearButton(props: {
  * `className` and `style` go to the native input and `xstyle` to the kit surface around it, a
  * `clearButton` replaces `iconRight`, and its button (shown while there is text and the input is
  * editable) calls `onClear` and keeps focus in the input.
+ * @internal
  */
 export function TextInput(props: TextInputProps) {
   const {

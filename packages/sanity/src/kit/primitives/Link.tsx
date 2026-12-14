@@ -24,7 +24,10 @@ export interface LinkProps extends KitOwnProps, Omit<ComponentProps<'a'>, 'ref'>
   ref?: ComponentProps<'a'>['ref']
 }
 
-/** `ui5`'s `Link`: an anchor in the colour of the text around it, underlined unless `underlined={false}`. */
+/**
+ * `ui5`'s `Link`: an anchor in the colour of the text around it, underlined unless `underlined={false}`.
+ * @internal
+ */
 export function Link(props: LinkProps) {
   const {underlined = true, openInNewTab, xstyle, className, style, ...rest} = props
   return (
@@ -44,7 +47,10 @@ export type VisuallyHiddenProps<E extends ElementType = 'span'> = KitProps<
   E
 >
 
-/** Text for assistive technology only: out of the layout and off the screen, but still read. */
+/**
+ * Text for assistive technology only: out of the layout and off the screen, but still read.
+ * @internal
+ */
 export function VisuallyHidden<E extends ElementType = 'span'>(props: VisuallyHiddenProps<E>) {
   const {as, xstyle, className, style, ...rest} = props as VisuallyHiddenOwnProps & {
     as?: ElementType

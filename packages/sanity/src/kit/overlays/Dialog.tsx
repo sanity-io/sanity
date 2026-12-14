@@ -258,6 +258,7 @@ function attachPortalHost(host: HTMLElement | null) {
  * (or its parent) and holds the card, `data-ui="DialogCard"`. A press whose target is that
  * element, not the card, is the press outside: the UI SDK's own outside press never fires, since
  * the dialog's element covers the page.
+ * @internal
  */
 export function Dialog(props: DialogProps) {
   const {

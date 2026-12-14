@@ -98,6 +98,7 @@ export interface SwitchProps extends Omit<
  * Same props as v4's `Switch`, on the UI SDK `Switch`. `ref` is the button, and `onChange` gets a
  * `ChangeEvent` whose `currentTarget` is the hidden native input holding the new `checked`.
  * `indeterminate` parks the thumb in the middle of the track, and `checked` is still the prop.
+ * @internal
  */
 export function Switch(props: SwitchProps) {
   const {

@@ -61,6 +61,7 @@ const SIZE_CHANNEL = {
 /**
  * An icon sized from the text sizes: `size` 2 is as large as `Text` size 2's line. A `@sanity/icons`
  * component or any SVG element.
+ * @internal
  */
 export function Icon(props: IconProps) {
   const {icon, size = 2, muted, tone, trim, xstyle, className, style, ...others} = props
