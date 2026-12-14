@@ -8,7 +8,7 @@ export const circleSvg = css({
   'top': 0,
 
   '& circle': {
-    stroke: 'var(--card-border-color)',
+    stroke: '{colors.surface.default.border}',
     strokeWidth: 3,
     fill: 'none',
   },
