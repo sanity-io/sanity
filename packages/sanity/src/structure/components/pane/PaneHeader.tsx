@@ -1,9 +1,18 @@
-import {Card, LayerProvider, useElementSize} from '@sanity/ui'
 import {type ReactNode, type RefAttributes, useCallback, useMemo} from 'react'
-import {Flex, Box} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
-import {Layout, Root, TitleCard, TitleText, TitleTextSkeleton} from './PaneHeader.styles'
+import {useElementSize} from '../../../ui-components/hooks/useElementSize'
+import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
+import {TextSkeleton} from '../../../ui-components/skeleton/TextSkeleton'
+import {
+  paneHeaderCard,
+  paneHeaderLayout,
+  paneHeaderRoot,
+  paneHeaderTitleCard,
+  paneHeaderTitleText,
+} from './PaneHeader.css'
+import {StickyLayer} from './StickyLayer'
 import {usePane} from './usePane'
 
 /**
@@ -65,15 +74,17 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
 
   return (
     <LayerProvider zOffset={100}>
-      <Root
-        $border={border}
+      <StickyLayer
+        className={paneHeaderRoot}
+        data-border={border ? '' : undefined}
         data-collapsed={collapsed ? '' : undefined}
         data-testid="pane-header"
         ref={ref}
       >
         <LegacyLayerProvider zOffset="paneHeader">
-          <Card data-collapsed={collapsed ? '' : undefined} tone="inherit">
-            <Layout
+          <Box className={paneHeaderCard} data-collapsed={collapsed ? '' : undefined}>
+            <Flex
+              className={paneHeaderLayout}
               flexDirection="column"
               gap={3}
               onClick={handleLayoutClick}
@@ -87,34 +98,37 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
                   </Box>
                 )}
 
-                <TitleCard
-                  __unstable_focusRing
-                  flex={1}
+                <Box
+                  className={paneHeaderTitleCard}
+                  flexBasis="0%"
+                  flexGrow={1}
+                  flexShrink={1}
                   onClick={handleTitleClick}
-                  paddingLeft={backButton ? 1 : 2}
                   padding={2}
+                  paddingLeft={backButton ? 1 : 2}
                   tabIndex={tabIndex}
                 >
                   {loading && (
                     <Box>
-                      <TitleTextSkeleton animated radius={1} size={1} />
+                      <TextSkeleton animated maxWidth="175px" radius={1} size={1} width="66%" />
                     </Box>
                   )}
                   {!loading && (
                     <Flex alignItems="center" gap={1}>
-                      <TitleText
+                      <Text
+                        as="div"
+                        className={paneHeaderTitleText}
                         size={1}
+                        trim={true}
                         truncate={1}
                         weight="semibold"
-                        forwardedAs="div"
-                        trim={true}
                       >
                         {title}
-                      </TitleText>
+                      </Text>
                       {appendTitle}
                     </Flex>
                   )}
-                </TitleCard>
+                </Box>
 
                 {actions && (
                   <Box hidden={collapsed}>
@@ -132,12 +146,12 @@ export function PaneHeader(props: PaneHeaderProps & RefAttributes<HTMLDivElement
                   {subActions}
                 </Flex>
               )}
-            </Layout>
+            </Flex>
 
             {!collapsed && contentAfter}
-          </Card>
+          </Box>
         </LegacyLayerProvider>
-      </Root>
+      </StickyLayer>
     </LayerProvider>
   )
 }

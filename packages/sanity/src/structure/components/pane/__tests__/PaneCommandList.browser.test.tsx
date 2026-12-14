@@ -1,11 +1,12 @@
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
+import {Box} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {cleanup, render} from 'vitest-browser-react'
 import {page, server} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
 import {CommandList} from '../../../../core/components/commandList/CommandList'
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {Pane} from '../Pane'
 import {paneCommandList} from '../PaneCommandList.css'
 import {PaneContent} from '../PaneContent'
@@ -26,9 +27,9 @@ const SCROLLBAR_STYLE = `
 function Harness({items}: {items: number}) {
   const renderItem = useCallback(
     (item: number) => (
-      <Card data-testid="item" marginBottom={1} padding={3} radius={2} tone="transparent">
+      <Box {...toneProps('transparent')} data-testid="item" marginBottom={1} padding={3} radius={2}>
         Item {item}
-      </Card>
+      </Box>
     ),
     [],
   )

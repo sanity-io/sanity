@@ -1,6 +1,6 @@
-import {LayerProvider} from '@sanity/ui'
 import {type ReactNode} from 'react'
 
+import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
 import {type ZIndexContextValue} from '../zOffsets/types'
 import {useZIndex} from '../zOffsets/useZIndex'
 
@@ -19,7 +19,9 @@ export function LegacyLayerProvider({
   zOffset: ZIndexContextValueKey
 }) {
   const zIndex = useZIndex()
-  const zOffset = zIndex[zOffsetKey]
+  const value = zIndex[zOffsetKey]
+  // A list of offsets is a v4 responsive value. The layer takes the one for the smallest viewport.
+  const zOffset = Array.isArray(value) ? (value[0] ?? 0) : value
 
   return <LayerProvider zOffset={zOffset}>{children}</LayerProvider>
 }

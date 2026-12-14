@@ -1,4 +1,4 @@
-import {BoundaryElementProvider, Card, type CardProps} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {
   type HTMLProps,
   type ReactNode,
@@ -11,12 +11,14 @@ import {
   type RefAttributes,
 } from 'react'
 import {PaneContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Code, Flex} from 'ui5'
+import {Box, Code, Flex, type LayoutProps} from 'ui5'
 
 import {LegacyLayerProvider} from '../../../core/components/transitional/LegacyLayerProvider'
 import {IsLastPaneProvider} from '../../../core/tasks/context/isLastPane/IsLastPaneProvider'
+import {BoundaryElementProvider} from '../../../ui-components/boundaryElement/BoundaryElementProvider'
+import {type CardTone, toneClassName, toneProps} from '../../../ui-components/tones/tones'
 import {PANE_COLLAPSED_WIDTH, PANE_DEBUG, PANE_DEFAULT_MIN_WIDTH} from './constants'
+import {paneRoot} from './Pane.css'
 import {PaneDivider} from './PaneDivider'
 import {usePaneLayout} from './usePaneLayout'
 
@@ -29,15 +31,9 @@ interface PaneProps {
   minWidth?: number
   maxWidth?: number
   selected?: boolean
+  /** Paints the pane in a tone. Without it the pane takes the colours of its surroundings. */
+  tone?: CardTone | 'inherit'
 }
-
-const Root = styled(Card)`
-  outline: none;
-
-  // NOTE: This will render a border to the right side of each pane
-  // without taking up physical space.
-  box-shadow: 1px 0 0 var(--card-border-color);
-`
 
 /**
  * @hidden
@@ -45,8 +41,8 @@ const Root = styled(Card)`
  */
 export function Pane(
   props: PaneProps &
-    Omit<CardProps, 'as' | 'overflow'> &
-    Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'hidden' | 'id' | 'style'> &
+    Omit<LayoutProps, 'overflow' | 'tone' | 'minWidth' | 'maxWidth'> &
+    Omit<HTMLProps<HTMLDivElement>, keyof LayoutProps | 'as' | 'hidden' | 'id' | 'style'> &
     RefAttributes<HTMLDivElement>,
 ) {
   const {
@@ -59,6 +55,8 @@ export function Pane(
     minWidth: minWidthProp,
     maxWidth: maxWidthProp,
     selected = false,
+    tone = 'inherit',
+    className,
     ...restProps
   } = props
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
@@ -196,10 +194,10 @@ export function Pane(
       <LegacyLayerProvider zOffset="pane">
         <PaneContext.Provider value={contextValue}>
           <IsLastPaneProvider isLastPane={isLast}>
-            <Root
+            <Box
+              className={clsx(paneRoot, tone !== 'inherit' && toneClassName(tone), className)}
               data-testid="pane"
               data-ui="Pane"
-              tone="inherit"
               hidden={hidden}
               id={id}
               overflow={layoutCollapsed ? undefined : 'hidden'}
@@ -211,7 +209,7 @@ export function Pane(
               style={style}
             >
               {PANE_DEBUG && (
-                <Card padding={4} tone={expanded ? 'primary' : 'caution'}>
+                <Box padding={4} {...toneProps(expanded ? 'primary' : 'caution')}>
                   <Code size={1} trim>
                     {[
                       `#${paneIndex}`,
@@ -223,7 +221,7 @@ export function Pane(
                       `maxWidth=${maxWidth}`,
                     ].join('\n')}
                   </Code>
-                </Card>
+                </Box>
               )}
 
               <BoundaryElementProvider element={rootElement}>
@@ -233,7 +231,7 @@ export function Pane(
                   </Flex>
                 )}
               </BoundaryElementProvider>
-            </Root>
+            </Box>
           </IsLastPaneProvider>
         </PaneContext.Provider>
       </LegacyLayerProvider>
