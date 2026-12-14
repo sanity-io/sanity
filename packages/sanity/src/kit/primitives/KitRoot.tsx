@@ -10,14 +10,20 @@ import {type CardTone, type ColorScheme, type KitOwnProps} from './types'
 
 const styles = stylex.create({
   root: {
-    boxSizing: 'border-box',
-    backgroundColor: 'var(--card-bg-color)',
-    color: 'var(--card-fg-color)',
-    fontFamily: primitives['--sanity-font-family-sans'],
-    fontSize: primitives['--sanity-font-text-2-font-size'],
-    lineHeight: primitives['--sanity-font-text-2-line-height'],
-    WebkitFontSmoothing: 'antialiased',
-    MozOsxFontSmoothing: 'grayscale',
+    'boxSizing': 'border-box',
+    'backgroundColor': 'var(--card-bg-color)',
+    'color': 'var(--card-fg-color)',
+    'fontFamily': primitives['--sanity-font-family-sans'],
+    'fontSize': primitives['--sanity-font-text-2-font-size'],
+    'lineHeight': primitives['--sanity-font-text-2-line-height'],
+    'WebkitFontSmoothing': 'antialiased',
+    'MozOsxFontSmoothing': 'grayscale',
+    // The `stretch` height for values that go through a custom property, which has no fallback
+    // list: Firefox has no `stretch` yet, and WebKit takes the prefixed keyword as `100%`
+    '--kit-stretch': {
+      'default': 'stretch',
+      '@supports not (height: stretch)': '-webkit-fill-available',
+    },
   },
   light: {colorScheme: 'light'},
   dark: {colorScheme: 'dark'},

@@ -127,10 +127,10 @@ type CssValue = string | number | boolean
 const asString = (value: CssValue): string => String(value)
 const asSpace = (value: CssValue): string =>
   typeof value === 'number' ? spaceVar(value) : String(value)
-// A responsive value goes through a custom property, which has no fallback list: Firefox has no
-// `stretch` yet, and all three engines take the prefixed keyword the static style falls back to
+// A responsive value goes through a custom property, which has no fallback list, so `stretch` reads
+// the keyword `KitRoot` picks for the engine
 const asHeight = (value: CssValue): string =>
-  value === 'fill' ? '100%' : value === 'stretch' ? '-webkit-fill-available' : String(value)
+  value === 'fill' ? '100%' : value === 'stretch' ? 'var(--kit-stretch, stretch)' : String(value)
 const asRadius = (value: CssValue): string => radiusVar(value === 'full' ? 'full' : Number(value))
 const asElevation = (value: CssValue): string => elevationVar(Number(value))
 const asBoxSizing = (value: CssValue): string =>
