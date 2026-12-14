@@ -1,9 +1,8 @@
 import {type Asset as AssetType, type SanityDocument} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Flex} from 'ui5'
 
+import {Card, Flex, Text} from '../../../../../ui-kit'
 import {useSchema} from '../../../../hooks/useSchema'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'

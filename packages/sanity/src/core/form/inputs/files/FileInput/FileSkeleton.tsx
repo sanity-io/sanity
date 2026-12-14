@@ -1,5 +1,4 @@
-import {Skeleton, TextSkeleton} from '@sanity/ui'
-import {Flex} from 'ui5'
+import {Flex, Skeleton, TextSkeleton} from '../../../../../ui-kit'
 
 export function FileSkeleton() {
   return (

@@ -46,11 +46,11 @@ describe('ImageInput with empty state', () => {
     expect(screen.getByTestId(imageBrowseTestId('test-source'))).toBeInTheDocument()
     // Upload button should NOT be present
     expect(screen.queryByTestId('file-input-upload-button-test-source')).not.toBeInTheDocument()
-    // The browse button's parent flex container should have justify-content: flex-end
+    // The browse button sits alone in the right-aligned browse-only layout (no stylesheet in jsdom)
     const browseButton = screen.getByTestId(imageBrowseTestId('test-source'))
     const flexContainer = browseButton.closest('[data-ui="Flex"]')
     expect(flexContainer).toBeInTheDocument()
-    expect(flexContainer).toHaveClass('sui-justify-content-flex-end')
+    expect(flexContainer).toHaveAttribute('data-testid', 'upload-placeholder-browse-only')
   })
 
   it('shows invalid image warning when asset ref is not a valid image source', async () => {

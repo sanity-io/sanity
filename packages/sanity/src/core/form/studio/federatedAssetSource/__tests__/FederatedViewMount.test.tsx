@@ -1,11 +1,10 @@
 import {type AssetSource} from '@sanity/types'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render} from '@testing-library/react'
 import noop from 'lodash-es/noop.js'
 import {beforeEach, expect, test, vi} from 'vitest'
 
 import {stubMessageBusHost} from '../../../../../../test/testUtils/stubMessageBusHost'
+import {KitProvider} from '../../../../../ui-kit'
 import {FederatedViewMount} from '../FederatedViewMount'
 import {loadFederatedAssetSourceModule} from '../loadModule'
 import {type FederatedAssetSourceView, type FederatedAssetSourceViewProps} from '../types'
@@ -13,8 +12,6 @@ import {type FederatedAssetSourceView, type FederatedAssetSourceViewProps} from 
 vi.mock('../loadModule', () => ({
   loadFederatedAssetSourceModule: vi.fn(),
 }))
-
-const theme = buildTheme()
 
 const VIEW: FederatedAssetSourceView = {
   applicationId: 'stock-app',
@@ -80,9 +77,9 @@ test('renders the view with its module id and the studio connection as its paren
   const renderView = vi.fn(() => ({dispose: noop}))
   vi.mocked(loadFederatedAssetSourceModule).mockResolvedValue({version: 1, render: renderView})
   const mount = (viewProps: FederatedAssetSourceViewProps) => (
-    <ThemeProvider theme={theme}>
+    <KitProvider>
       <FederatedViewMount onUnavailable={noop} view={VIEW} viewProps={viewProps} />
-    </ThemeProvider>
+    </KitProvider>
   )
 
   const {rerender} = render(mount(VIEW_PROPS))

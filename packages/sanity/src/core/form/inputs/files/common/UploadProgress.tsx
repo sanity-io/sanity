@@ -1,9 +1,8 @@
 import {type UploadState} from '@sanity/types'
-import {Card, Inline} from '@sanity/ui'
 import {useEffect} from 'react'
-import {Code, Text, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Card, Code, Flex, Inline, Text} from '../../../../../ui-kit'
 import {LinearProgress} from '../../../../components/progress/LinearProgress'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'

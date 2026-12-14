@@ -1,11 +1,10 @@
 import {UploadIcon} from '@sanity/icons/Upload'
 import {type AssetSource, type SchemaType} from '@sanity/types'
-import {useElementSize} from '@sanity/ui'
 import get from 'lodash-es/get.js'
 import {memo, type ReactNode, useCallback, useMemo, useState} from 'react'
-import {Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Flex, useElementSize} from '../../../../../ui-kit'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../../studio/workspace'
@@ -160,7 +159,12 @@ function UploadPlaceholderComponent(props: UploadPlaceholderProps) {
 
   if (disableNew) {
     return browse ? (
-      <Flex alignItems="center" justifyContent="flex-end" ref={setRootElement}>
+      <Flex
+        alignItems="center"
+        data-testid="upload-placeholder-browse-only"
+        justifyContent="flex-end"
+        ref={setRootElement}
+      >
         {browse}
       </Flex>
     ) : null

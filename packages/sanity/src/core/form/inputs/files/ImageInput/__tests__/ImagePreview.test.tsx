@@ -1,19 +1,16 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {type CSSProperties, type ReactNode, useLayoutEffect} from 'react'
 import {describe, expect, test} from 'vitest'
 
+import {KitProvider} from '../../../../../../ui-kit'
 import {type AssetAccessPolicy} from '../../types'
 import {ImagePreview} from '../ImagePreview'
 
-const theme = buildTheme()
-
 function Wrapper({children}: {children: ReactNode}) {
   return (
-    <ThemeProvider theme={theme}>
+    <KitProvider>
       <div style={{'--image-width': 100, '--image-height': 100} as CSSProperties}>{children}</div>
-    </ThemeProvider>
+    </KitProvider>
   )
 }
 

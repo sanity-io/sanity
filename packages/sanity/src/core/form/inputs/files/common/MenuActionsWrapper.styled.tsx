@@ -1,7 +1,7 @@
-import {Inline} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
 
+import {Inline} from '../../../../../ui-kit'
 import {menuActionsWrapper} from './MenuActionsWrapper.css'
 
 export function MenuActionsWrapper(props: ComponentProps<typeof Inline>) {

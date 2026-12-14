@@ -1,8 +1,7 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Card} from '@sanity/ui'
-import {Text, Flex, Box, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {Box, Card, Flex, Icon, Text} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 
 export function AccessPolicyBadge(props: {hideBackground?: boolean}) {

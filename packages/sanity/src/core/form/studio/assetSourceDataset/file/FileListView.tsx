@@ -1,8 +1,7 @@
 import {type Asset} from '@sanity/types'
-import {Card, useMediaIndex} from '@sanity/ui'
 import {type KeyboardEvent, type MouseEvent} from 'react'
-import {Spinner, Text, VStack, Flex, Grid, Box} from 'ui5'
 
+import {Box, Card, Flex, Grid, Spinner, Text, useMediaIndex, VStack} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {AssetRow} from './AssetRow'
 
@@ -66,7 +65,7 @@ export function FileListView(props: Props) {
             <Flex justifyContent="center">
               <Spinner
                 style={{
-                  color: 'var(--sui-foreground-low)',
+                  color: 'var(--card-muted-fg-color)',
                 }}
               />
             </Flex>

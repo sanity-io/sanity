@@ -4,15 +4,23 @@ import {DocumentIcon} from '@sanity/icons/Document'
 import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {type Asset as AssetType} from '@sanity/types'
-// oxlint-disable-next-line no-restricted-imports
-import {Button, Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import {clsx} from 'clsx'
 import {type KeyboardEvent, type MouseEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Grid, Box, VStack, Icon} from 'ui5'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {
+  Box,
+  Button,
+  type ButtonProps,
+  Card,
+  Flex,
+  Grid,
+  Icon,
+  Text,
+  useToast,
+  VStack,
+} from '../../../../../ui-kit'
 import {getHumanFriendlyBytes} from '../../../../field/types/file/diff/helpers'
 import {useClient} from '../../../../hooks/useClient'
 import {useRelativeTime} from '../../../../hooks/useRelativeTime'
@@ -24,6 +32,7 @@ import {AssetMenu} from '../shared/AssetMenu'
 import {AssetUsageDialog} from '../shared/AssetUsageDialog'
 import {type AssetMenuAction} from '../types'
 import {formatMimeType} from '../utils/mimeType'
+import {cardIconWrapper, customCard, rowButton, typeText} from './AssetRow.css'
 
 interface RowProps {
   isMobile?: boolean
@@ -34,100 +43,16 @@ interface RowProps {
   onDeleteFinished?: (assetId: string) => void
 }
 
-const CardIconWrapper = styled.span`
-  background-color: transparent;
-  flex-shrink: 0;
-`
-
-// These are here because using vanilla UI components caused a type issue inside of styled-components
-const CustomFlex = styled(Flex)``
-
-interface SelectableStyleProps {
-  $isSelected?: boolean
+function RowButton(props: ButtonProps & {isSelected?: boolean}) {
+  const {className, isSelected, ...rest} = props
+  return (
+    <Button
+      {...rest}
+      className={clsx(rowButton, className)}
+      data-asset-selected={isSelected ? '' : undefined}
+    />
+  )
 }
-
-const CustomCard = styled(Card)<SelectableStyleProps>`
-  ${(props) =>
-    props.$isSelected &&
-    css`
-      --card-muted-fg-color: var(--card-bg-color);
-      --card-fg-color: var(--card-bg-color);
-
-      [data-ui='Text'] {
-        --sui-text-color: var(--card-bg-color);
-        --sui-text-color-muted: var(--card-bg-color);
-      }
-    `}
-`
-
-const RowButton = styled(Button)<SelectableStyleProps>`
-  box-shadow: none;
-  min-width: 0;
-  cursor: pointer;
-  position: initial;
-
-  &:before,
-  &:after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-  }
-
-  &:before {
-    z-index: 0;
-    pointer-events: none;
-    border-radius: inherit;
-  }
-
-  ${(props) =>
-    props.$isSelected &&
-    css`
-      --card-muted-fg-color: var(--card-bg-color);
-      --card-fg-color: var(--card-bg-color);
-
-      &:before {
-        background-color: var(--card-focus-ring-color);
-      }
-
-      [data-ui='Text'] {
-        --sui-text-color: var(--card-bg-color);
-        --sui-text-color-muted: var(--card-bg-color);
-      }
-
-      ${CardIconWrapper} {
-        --card-muted-fg-color: var(--card-bg-color);
-      }
-
-      ${CustomFlex} {
-        --card-muted-fg-color: var(--card-bg-color);
-        --card-fg-color: var(--card-bg-color);
-      }
-    `}
-
-  ${(props) =>
-    !props.$isSelected &&
-    css`
-      &:hover:before {
-        background-color: var(--card-bg-color);
-      }
-
-      &:focus:before {
-        background-color: var(--card-code-bg-color);
-      }
-
-      &:focus-within:before {
-        background-color: var(--card-bg-color);
-      }
-    `}
-`
-
-const TypeText = styled(Text)`
-  overflow-wrap: anywhere;
-`
 
 const STYLES_ROW_CARD = {
   position: 'relative',
@@ -275,10 +200,17 @@ export const AssetRow = (props: RowProps): React.JSX.Element => {
             onClick={onClick}
             paddingY={1}
             radius={2}
-            $isSelected={isSelected}
+            isSelected={isSelected}
           >
             <Flex gap={2} flexBasis="0%" flexGrow={2} alignItems="center">
-              <Card as={CardIconWrapper} padding={2} tone="transparent" radius={2}>
+              <Card
+                as="span"
+                className={cardIconWrapper}
+                data-asset-row-icon=""
+                padding={2}
+                tone="transparent"
+                radius={2}
+              >
                 <Icon
                   muted
                   size={2}
@@ -378,12 +310,12 @@ export const AssetRow = (props: RowProps): React.JSX.Element => {
   }
 
   return (
-    <CustomCard
+    <Card
+      className={customCard}
       paddingBottom={1}
       style={STYLES_ROW_CARD}
       radius={0}
       overflow={'hidden'}
-      $isSelected={isSelected}
       aria-selected={Boolean(isSelected)}
     >
       <Grid
@@ -402,25 +334,30 @@ export const AssetRow = (props: RowProps): React.JSX.Element => {
           data-id={_id}
           onClick={onClick}
           padding={0}
+          // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
           onKeyPress={onKeyPress}
           title={t('asset-source.file.asset-list.action.select-file.title', {
             filename: originalFilename,
           })}
-          $isSelected={isSelected}
+          isSelected={isSelected}
           radius={2}
         >
-          <CustomFlex
+          <Flex
             gap={2}
             flexBasis="0%"
             flexGrow={2}
             paddingRight={1}
             alignItems="center"
             onClick={onClick}
+            // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
             onKeyPress={onKeyPress}
             data-id={_id}
+            data-asset-row-content=""
           >
             <Card
-              as={CardIconWrapper}
+              as="span"
+              className={cardIconWrapper}
+              data-asset-row-icon=""
               padding={2}
               tone="transparent"
               radius={2}
@@ -460,26 +397,26 @@ export const AssetRow = (props: RowProps): React.JSX.Element => {
                 {originalFilename}
               </Text>
             )}
-          </CustomFlex>
+          </Flex>
         </RowButton>
-        <CustomFlex alignItems="center">
+        <Flex alignItems="center">
           <Text size={1} muted as="div" trim={true}>
             {formattedSize}
           </Text>
-        </CustomFlex>
-        <CustomFlex alignItems="center">
+        </Flex>
+        <Flex alignItems="center">
           <Box>
-            <TypeText size={1} muted truncate={1} forwardedAs="div" trim={true}>
+            <Text className={typeText} size={1} muted truncate={1} as="div" trim={true}>
               {formattedMimeType}
-            </TypeText>
+            </Text>
           </Box>
-        </CustomFlex>
-        <CustomFlex alignItems="center">
+        </Flex>
+        <Flex alignItems="center">
           <Text as="time" size={1} muted dateTime={_createdAt} trim={true}>
             {formattedTime}
           </Text>
-        </CustomFlex>
-        <CustomFlex
+        </Flex>
+        <Flex
           justifyContent="flex-end"
           alignItems="center"
           paddingX={1}
@@ -487,9 +424,9 @@ export const AssetRow = (props: RowProps): React.JSX.Element => {
           style={STYLES_ASSETMENU_WRAPPER}
         >
           <AssetMenu border={false} isSelected={false} onAction={handleMenuAction} />
-        </CustomFlex>
+        </Flex>
       </Grid>
       {usageDialog || deleteDialog}
-    </CustomCard>
+    </Card>
   )
 }

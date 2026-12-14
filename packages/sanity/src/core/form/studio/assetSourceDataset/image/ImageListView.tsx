@@ -1,7 +1,7 @@
 import {type Asset} from '@sanity/types'
 import {type KeyboardEvent, type MouseEvent} from 'react'
-import {Spinner, Text, Grid, Flex, Box} from 'ui5'
 
+import {Box, Flex, Grid, Spinner, Text} from '../../../../../ui-kit'
 import {AssetThumb} from './AssetThumb'
 import {thumbGrid} from './ImageListView.css'
 
@@ -34,7 +34,7 @@ export function ImageListView(props: ImageListViewProps) {
         <Flex justifyContent="center">
           <Spinner
             style={{
-              color: 'var(--sui-foreground-low)',
+              color: 'var(--card-muted-fg-color)',
             }}
           />
         </Flex>
