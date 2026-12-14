@@ -11,6 +11,7 @@ import {structureLocaleNamespace} from '../../i18n'
 import {variantChipMark} from '../document/documentPanel/banners/VariantBannerChips.css'
 import {
   documentListGroupedByChip,
+  documentListSectionChevron,
   documentListSectionToggle,
 } from './DocumentListSectionHeading.css'
 import {type DocumentListSectionItem} from './variantSplit'
@@ -52,13 +53,20 @@ export function DocumentListSectionHeading(props: {
 
   const heading = (
     <Flex alignItems="center" gap={2}>
-      {/* The chevron's column stays when the section is empty, so both labels start at one x */}
-      <Text muted size={1} style={{visibility: isEmpty ? 'hidden' : undefined}}>
-        {item.collapsed ? <ChevronRightIcon /> : <ChevronDownIcon />}
-      </Text>
-      <Text size={1} as="span">
-        <VariantMark className={variantChipMark} fill={markFill} size="inline" />
-      </Text>
+      {/* Chevron and mark as one lead group, 4px apart, the chevron starting on the same edge as
+          "Grouped by". Its column stays when the section is empty, so both labels start at one x. */}
+      <Flex alignItems="center" flexShrink={0} gap={1}>
+        <span
+          aria-hidden
+          className={documentListSectionChevron}
+          style={{visibility: isEmpty ? 'hidden' : undefined}}
+        >
+          {item.collapsed ? <ChevronRightIcon /> : <ChevronDownIcon />}
+        </span>
+        <Flex alignItems="center" justifyContent="center" style={{width: 13, height: 13}}>
+          <VariantMark className={variantChipMark} fill={markFill} size="inline" />
+        </Flex>
+      </Flex>
       <Text muted size={1} weight="medium">
         {label}
       </Text>

@@ -26,3 +26,23 @@ export const documentListGroupedByChip = css({
     whiteSpace: 'nowrap',
   },
 })
+
+/**
+ * The heading's collapse chevron, drawn as the menus draw icons: the 25px `@sanity/icons` glyph box
+ * centred in a 13px slot. The glyph's own side bearing then falls outside the slot, so the chevron
+ * starts on the list's content edge, where "Grouped by" starts.
+ */
+export const documentListSectionChevron = css({
+  'display': 'inline-flex',
+  'alignItems': 'center',
+  'justifyContent': 'center',
+  'width': '13px',
+  'height': '13px',
+  'color': 'var(--card-muted-fg-color)',
+  '& svg': {
+    display: 'block',
+    width: '25px',
+    height: '25px',
+    flexShrink: 0,
+  },
+})
