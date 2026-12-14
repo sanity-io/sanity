@@ -16,6 +16,7 @@ import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {fieldStyles} from '../interactive/fieldStyles'
 import {mergeRefs, renderIcon, useCustomValidity} from '../interactive/helpers'
 import {
+  fieldIconStyles,
   fontSizeStyles,
   gapStyles,
   fieldPaddingStyles,
@@ -156,7 +157,7 @@ export function TextInput(props: TextInputProps) {
     ref,
     style,
     suffix,
-    type,
+    type = 'text',
     value,
     weight = 'regular',
     xstyle,
@@ -170,6 +171,7 @@ export function TextInput(props: TextInputProps) {
   const showClear = Boolean(clearButton) && !disabled && !readOnly
   const clearProps = typeof clearButton === 'object' ? clearButton : undefined
 
+  const slotStyles = [styles.slot, fieldIconStyles(fontSize)]
   const fieldProps = sx([
     styles.field,
     !border && styles.fieldBorderless,
@@ -187,7 +189,7 @@ export function TextInput(props: TextInputProps) {
     <div {...sx([styles.root, xstyle])} data-ui="TextInput">
       {prefix ? <span {...sx(styles.affix)}>{prefix}</span> : null}
       <InputGroup {...fieldProps}>
-        {icon ? <span {...sx(styles.slot)}>{renderIcon(icon)}</span> : null}
+        {icon ? <span {...sx(slotStyles)}>{renderIcon(icon)}</span> : null}
         <Input
           data-ui="TextInput__input"
           {...inputProps}
@@ -204,7 +206,7 @@ export function TextInput(props: TextInputProps) {
           <ClearButton buttonProps={clearProps} input={inputRef} onClear={onClear} />
         ) : null}
         {iconRight && !clearButton ? (
-          <span {...sx(styles.slot)}>{renderIcon(iconRight)}</span>
+          <span {...sx(slotStyles)}>{renderIcon(iconRight)}</span>
         ) : null}
       </InputGroup>
       {suffix ? <span {...sx(styles.affix)}>{suffix}</span> : null}

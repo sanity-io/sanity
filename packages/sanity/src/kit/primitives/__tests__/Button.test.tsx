@@ -13,7 +13,7 @@ import {
   PressArea,
 } from '../..'
 import {buttonStyleKey} from '../Button'
-import {buttonDisabled, buttonRest, buttonSelected, badgeTone} from '../tones.styles'
+import {buttonDisabled, buttonRest, buttonSelected, badgeTone, textIcon} from '../tones.styles'
 import {classesOf} from './testUtils'
 
 const Star = (props: React.SVGProps<SVGSVGElement>) => <svg data-testid="star" {...props} />
@@ -191,6 +191,42 @@ describe('Badge and Avatar', () => {
     const all = container.querySelector('[data-ui="AvatarStack"]')
     expect(all?.children).toHaveLength(5)
     expect(all?.querySelector('[data-ui="AvatarCounter"]')).toBeNull()
+  })
+
+  test('an icon is as large as the icon size of the font size and trimmed on every side, as in v4', () => {
+    for (const fontSize of [0, 1, 2, 3]) {
+      const {unmount} = render(
+        <Button fontSize={fontSize} icon={Star} iconRight={Star} text="Go" />,
+      )
+      for (const icon of screen.getAllByTestId('star')) {
+        expect(Array.from(icon.classList)).toEqual(
+          expect.arrayContaining(classesOf(textIcon[`s${fontSize}` as keyof typeof textIcon])),
+        )
+      }
+      unmount()
+    }
+  })
+
+  test('AvatarStack gives its size to every avatar and counter in it, as v4 does', () => {
+    const {container} = render(
+      <AvatarStack size={0}>
+        <Avatar initials="a" />
+        <Avatar initials="b" size={3} />
+        <AvatarCounter count={7} />
+      </AvatarStack>,
+    )
+    const own = (element: React.ReactElement) => {
+      const {container: other, unmount} = render(element)
+      const classes = Array.from(other.firstElementChild?.classList ?? [])
+      unmount()
+      return classes
+    }
+    const [first, second] = Array.from(container.querySelectorAll('[data-ui="Avatar"]'))
+    const counter = container.querySelector('[data-ui="AvatarCounter"]')
+    expect(Array.from(first.classList)).toEqual(own(<Avatar initials="a" size={0} />))
+    expect(Array.from(second.classList)).toEqual(own(<Avatar initials="b" size={0} />))
+    expect(Array.from(counter?.classList ?? [])).toEqual(own(<AvatarCounter count={7} size={0} />))
+    expect(Array.from(counter?.classList ?? [])).not.toEqual(own(<AvatarCounter count={7} />))
   })
 
   test('AvatarStack leaves a counter the caller adds as it is', () => {

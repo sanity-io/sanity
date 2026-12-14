@@ -3,7 +3,7 @@ import {channels} from '../primitives/layout.styles'
 import {addChannel, type Responsive, type StyleXArg} from '../primitives/responsive'
 import {primitiveTokens} from '../primitives/tokens'
 import {sizeStyles} from '../primitives/typography'
-import {fieldFont, fieldSpace} from './fieldPadding.styles'
+import {fieldFont, fieldIconSlot, fieldIconVars, fieldSpace} from './fieldPadding.styles'
 
 export type {Radius, Responsive}
 
@@ -31,6 +31,42 @@ export function fieldPaddingStyles(
   const space = fieldSpace[`s${padding}` as keyof typeof fieldSpace] as StyleXArg | undefined
   if (!font || !space) return paddingStyles(padding)
   return [font, space]
+}
+
+const FIELD_ICON_VARS = {
+  size: {
+    styles: Object.fromEntries(
+      [0, 1, 2, 3, 4].map((size) => [
+        String(size),
+        fieldIconVars[`s${size}` as keyof typeof fieldIconVars],
+      ]),
+    ),
+    dyn: channels.fieldIconSize.dyn,
+  },
+  trim: {styles: {}, dyn: channels.fieldIconTrim.dyn},
+}
+
+const fieldIconSize = (size: number): string =>
+  primitiveTokens[`--sanity-font-text-${Math.min(4, Math.max(0, Math.round(size)))}-icon-size`] ??
+  '0px'
+const fieldIconTrim = (size: number): string =>
+  `calc(${primitiveTokens[`--sanity-font-text-${Math.min(4, Math.max(0, Math.round(size)))}-ascender`] ?? '0px'} * -1 - 1px)`
+
+/**
+ * The styles of a field's icon slot, as v4 sizes an icon in a field: at the icon size of the
+ * field's font size, with the icon trimmed on every side like `Text` trims it. A step of the text
+ * sizes is a static style, and only a responsive array writes inline custom properties.
+ */
+export function fieldIconStyles(fontSize: Responsive<number> | undefined): StyleXArg[] {
+  const styles: StyleXArg[] = [fieldIconSlot.slot]
+  if (fontSize === undefined) return styles
+  if (typeof fontSize === 'number') {
+    styles.push(FIELD_ICON_VARS.size.styles[String(Math.min(4, Math.max(0, Math.round(fontSize))))])
+    return styles
+  }
+  addChannel(styles, FIELD_ICON_VARS.size, fontSize, fieldIconSize)
+  addChannel(styles, FIELD_ICON_VARS.trim, fontSize, fieldIconTrim)
+  return styles
 }
 
 /** The `gap` style(s) of a v4 `gap` prop. */

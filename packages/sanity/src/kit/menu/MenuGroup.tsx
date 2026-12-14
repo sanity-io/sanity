@@ -16,9 +16,9 @@ import {
 } from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {
-  bleedDisabledStyle,
-  bleedHighlightedStyle,
-  bleedItemStyle,
+  selectableDisabledStyle,
+  selectableItemStyle,
+  selectableSelectedStyle,
   type SelectableTone,
 } from '../interactive/tone'
 import {Layer} from '../overlays/Layer'
@@ -78,9 +78,10 @@ export function MenuGroup(props: MenuGroupProps) {
     (state) => [
       menuStyles.item,
       shared.text,
-      bleedItemStyle(tone),
-      state.open && !state.disabled && bleedHighlightedStyle(tone),
-      state.disabled && [menuStyles.itemDisabled, bleedDisabledStyle(tone)],
+      menuStyles.itemSurface,
+      selectableItemStyle(tone),
+      state.open && !state.disabled && selectableSelectedStyle(tone),
+      state.disabled && [menuStyles.itemDisabled, selectableDisabledStyle(tone)],
       paddingStyles(padding),
       radiusStyles(radius),
       fontSizeStyles(fontSize),

@@ -400,3 +400,10 @@ describe('read-only toggles', () => {
     }
   })
 })
+
+describe('TextInput type', () => {
+  it('renders type="text" by default, as v4 does', () => {
+    render(<TextInput aria-label="Name" />)
+    expect(screen.getByRole('textbox', {name: 'Name'})).toHaveAttribute('type', 'text')
+  })
+})

@@ -3,6 +3,8 @@ import {describe, expect, test} from 'vitest'
 
 import {Card, KitRoot} from '../..'
 import {sx} from '../../sx'
+import {baseStyles} from '../layout'
+import {channels} from '../layout.styles'
 import {
   cardConstants,
   cardDisabled,
@@ -169,9 +171,38 @@ describe('Card', () => {
     expect(card(<Card disabled />).hasAttribute('data-disabled')).toBe(true)
   })
 
-  test('a border is a shadow layer, so it combines with a shadow', () => {
+  test('a border is a real border, so it takes room from the content and combines with a shadow', () => {
+    const plain = Array.from(card(<Card />).classList)
+    const bordered = Array.from(card(<Card border />).classList)
+    expect(bordered).toEqual(expect.arrayContaining(classesOf(channels.border.styles.true)))
+    expect(bordered.length).toBeGreaterThan(plain.length)
+
     const layered = Array.from(card(<Card border shadow={2} />).classList)
-    expect(layered.length).toBeGreaterThan(card(<Card />).classList.length)
+    expect(layered).toEqual(expect.arrayContaining(classesOf(channels.border.styles.true)))
+    expect(layered).toEqual(expect.arrayContaining(classesOf(channels.shadow.styles['2'])))
+  })
+
+  test('each side has a border of its own', () => {
+    const top = Array.from(card(<Card borderTop />).classList)
+    expect(top).toEqual(expect.arrayContaining(classesOf(channels.borderTop.styles.true)))
+    expect(top).not.toEqual(expect.arrayContaining(classesOf(channels.borderBottom.styles.true)))
+  })
+
+  test('may shrink below its content, as v4 cards do', () => {
+    const classes = Array.from(card(<Card />).classList)
+    expect(classes).toEqual(expect.arrayContaining(classesOf(baseStyles.minSize)))
+  })
+
+  test('a button card fills the width it has, and a link does not', () => {
+    const button = Array.from(card(<Card as="button" />).classList)
+    const link = Array.from(card(<Card as="a" href="/" />).classList)
+    expect(button.filter((name) => !link.includes(name))).toHaveLength(1)
+    expect(link.filter((name) => !button.includes(name))).toHaveLength(0)
+
+    // A width of the caller replaces it
+    const sized = Array.from(card(<Card as="button" width="auto" />).classList)
+    const sizedLink = Array.from(card(<Card as="a" href="/" width="auto" />).classList)
+    expect(sized.toSorted()).toEqual(sizedLink.toSorted())
   })
 
   test('takes the props of the element it renders as, and names itself', () => {

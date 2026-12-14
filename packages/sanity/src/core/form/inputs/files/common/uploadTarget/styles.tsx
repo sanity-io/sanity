@@ -1,8 +1,7 @@
-import {Layer} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 
-import {sx} from '../../../../../../kit/sx'
+import {Layer} from '../../../../../../kit'
 
 const styles = stylex.create({
   overlay: {
@@ -21,6 +20,6 @@ const styles = stylex.create({
 })
 
 export function Overlay(props: ComponentProps<typeof Layer>) {
-  const {className, style, ...rest} = props
-  return <Layer {...rest} {...sx(styles.overlay, className, style)} />
+  const {xstyle, ...rest} = props
+  return <Layer {...rest} xstyle={[styles.overlay, xstyle]} />
 }

@@ -350,7 +350,7 @@ describe.each(INPUT_CONFIGS)(
         render: (inputProps) => <BaseInput {...(inputProps as any)} directUploads={false} />,
       })
 
-      expect(screen.getByTestId(uploadTestId).getAttribute('data-disabled')).toBe('true')
+      expect(screen.getByTestId(uploadTestId)).toHaveAttribute('data-disabled')
     })
   },
 )

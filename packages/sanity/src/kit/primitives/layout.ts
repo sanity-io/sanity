@@ -140,10 +140,8 @@ const asColumns = (value: CssValue): string =>
   typeof value === 'number' ? `repeat(${value}, minmax(0, 1fr))` : String(value)
 const asTrack = (value: CssValue): string =>
   ({min: 'min-content', max: 'max-content', fr: 'minmax(0, 1fr)'})[String(value)] ?? String(value)
-const borderShadow =
-  (shadow: string) =>
-  (value: CssValue): string =>
-    value ? `${shadow} var(--card-border-color)` : '0 0 #0000'
+const asBorder = (value: CssValue): string =>
+  value ? token(primitiveTokens, '--sanity-size-border-width', '1px') : '0'
 
 type Entry = readonly [
   prop: keyof (LayoutProps & GapProps),
@@ -201,11 +199,11 @@ const ENTRIES: readonly Entry[] = [
 ]
 
 const BORDER_ENTRIES: readonly Entry[] = [
-  ['border', channels.border, borderShadow('inset 0 0 0 1px')],
-  ['borderTop', channels.borderTop, borderShadow('inset 0 1px 0 0')],
-  ['borderRight', channels.borderRight, borderShadow('inset -1px 0 0 0')],
-  ['borderBottom', channels.borderBottom, borderShadow('inset 0 -1px 0 0')],
-  ['borderLeft', channels.borderLeft, borderShadow('inset 1px 0 0 0')],
+  ['border', channels.border, asBorder],
+  ['borderTop', channels.borderTop, asBorder],
+  ['borderRight', channels.borderRight, asBorder],
+  ['borderBottom', channels.borderBottom, asBorder],
+  ['borderLeft', channels.borderLeft, asBorder],
 ]
 
 /** Every prop name `layoutStyles()` reads. */
@@ -241,17 +239,11 @@ export const baseStyles = stylex.create({
     minWidth: 0,
     minHeight: 0,
   },
-  // Every layer starts empty, so a border or a shadow set on an ancestor card is not inherited
+  // Every layer starts empty, so a shadow set on an ancestor card is not inherited
   shadowLayers: {
-    '--kit-bs-border': '0 0 #0000',
-    '--kit-bs-top': '0 0 #0000',
-    '--kit-bs-right': '0 0 #0000',
-    '--kit-bs-bottom': '0 0 #0000',
-    '--kit-bs-left': '0 0 #0000',
     '--kit-elevation': '0 0 #0000',
     '--kit-focus': '0 0 #0000',
-    'boxShadow':
-      'var(--kit-bs-border), var(--kit-bs-top), var(--kit-bs-right), var(--kit-bs-bottom), var(--kit-bs-left), var(--kit-elevation), var(--kit-focus)',
+    'boxShadow': 'var(--kit-elevation), var(--kit-focus)',
   },
   focusRing: {
     '--kit-focus': {'default': '0 0 #0000', ':focus': 'var(--card-focus-box-shadow)'},
@@ -260,7 +252,7 @@ export const baseStyles = stylex.create({
 })
 
 function isShadowProp(prop: string): boolean {
-  return prop === 'shadow' || prop.startsWith('border')
+  return prop === 'shadow'
 }
 
 /** Splits `props` into the layout props of the Studio kit and the rest, which are the DOM props. */

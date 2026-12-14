@@ -1,20 +1,29 @@
-import {styled} from 'styled-components'
-import {Flex, VStack} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentProps} from 'react'
 
+import {Flex, VStack} from '../../../../../kit'
 import {RatioBox} from '../ImageInput/ImagePreview.styled'
 
-export const CardWrapper = styled(RatioBox)`
-  box-sizing: border-box;
-`
+const styles = stylex.create({
+  flexWrapper: {
+    textOverflow: 'ellipsis',
+  },
+  leftSection: {
+    position: 'relative',
+    width: '60%',
+  },
+})
 
-export const FlexWrapper = styled(Flex)`
-  box-sizing: border-box;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  overflow: clip;
-`
+export function CardWrapper(props: ComponentProps<typeof RatioBox>) {
+  return <RatioBox sizing="border" {...props} />
+}
 
-export const LeftSection = styled(VStack)`
-  position: relative;
-  width: 60%;
-`
+export function FlexWrapper(props: ComponentProps<typeof Flex>) {
+  const {xstyle, ...rest} = props
+  return <Flex overflow="clip" sizing="border" {...rest} xstyle={[styles.flexWrapper, xstyle]} />
+}
+
+export function LeftSection(props: ComponentProps<typeof VStack>) {
+  const {xstyle, ...rest} = props
+  return <VStack {...rest} xstyle={[styles.leftSection, xstyle]} />
+}

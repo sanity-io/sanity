@@ -1,6 +1,4 @@
 import {type AssetSource, type SchemaType} from '@sanity/types'
-import {type CardTone} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import * as stylex from '@stylexjs/stylex'
 import uniqBy from 'lodash-es/uniqBy.js'
 import {
@@ -14,8 +12,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
 
+import {type CardTone, useToast, Text, Flex, Box} from '../../../../../../kit'
 import {type FIXME} from '../../../../../FIXME'
 import {useClient} from '../../../../../hooks/useClient'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'

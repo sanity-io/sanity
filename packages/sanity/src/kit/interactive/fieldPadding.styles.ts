@@ -28,6 +28,39 @@ export const fieldFont = stylex.create({
   },
 })
 
+// A field's icon as v4 sizes it: the icon size of the field's text size, trimmed on every side the
+// way `Text` trims an icon, so the box around it is narrower than the icon
+export const fieldIconVars = stylex.create({
+  s0: {
+    '--field-icon-size': primitives['--sanity-font-text-0-icon-size'],
+    '--field-icon-trim': `calc(${primitives['--sanity-font-text-0-ascender']} * -1 - 1px)`,
+  },
+  s1: {
+    '--field-icon-size': primitives['--sanity-font-text-1-icon-size'],
+    '--field-icon-trim': `calc(${primitives['--sanity-font-text-1-ascender']} * -1 - 1px)`,
+  },
+  s2: {
+    '--field-icon-size': primitives['--sanity-font-text-2-icon-size'],
+    '--field-icon-trim': `calc(${primitives['--sanity-font-text-2-ascender']} * -1 - 1px)`,
+  },
+  s3: {
+    '--field-icon-size': primitives['--sanity-font-text-3-icon-size'],
+    '--field-icon-trim': `calc(${primitives['--sanity-font-text-3-ascender']} * -1 - 1px)`,
+  },
+  s4: {
+    '--field-icon-size': primitives['--sanity-font-text-4-icon-size'],
+    '--field-icon-trim': `calc(${primitives['--sanity-font-text-4-ascender']} * -1 - 1px)`,
+  },
+})
+
+export const fieldIconSlot = stylex.create({
+  slot: {
+    fontSize: 'var(--field-icon-size)',
+    // The rule that trims the icon is on the icon, which the slot's own property list cannot reach
+    margin: {'default': null, ':is(*) > [data-sanity-icon]': 'var(--field-icon-trim)'},
+  },
+})
+
 export const fieldSpace = stylex.create({
   s0: {
     paddingBottom: `calc(${primitives['--sanity-space-0']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,

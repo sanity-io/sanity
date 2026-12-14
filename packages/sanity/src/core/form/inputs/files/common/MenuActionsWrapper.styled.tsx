@@ -1,8 +1,7 @@
-import {Inline} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 
-import {sx} from '../../../../../kit/sx'
+import {Inline} from '../../../../../kit'
 
 const styles = stylex.create({
   menuActionsWrapper: {
@@ -13,6 +12,6 @@ const styles = stylex.create({
 })
 
 export function MenuActionsWrapper(props: ComponentProps<typeof Inline>) {
-  const {className, style, ...rest} = props
-  return <Inline {...rest} {...sx(styles.menuActionsWrapper, className, style)} />
+  const {xstyle, ...rest} = props
+  return <Inline {...rest} xstyle={[styles.menuActionsWrapper, xstyle]} />
 }

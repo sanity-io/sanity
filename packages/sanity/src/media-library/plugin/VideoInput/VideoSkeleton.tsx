@@ -1,8 +1,7 @@
 import {ResetIcon} from '@sanity/icons/Reset'
-import {Skeleton} from '@sanity/ui'
-import {Text, Flex} from 'ui5'
 
 import {useTranslation} from '../../../core/i18n/hooks/useTranslation'
+import {Skeleton, Text, Flex} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {mediaLibraryLocaleNamespace} from '../i18n'
 import {RatioBox} from './styles'
