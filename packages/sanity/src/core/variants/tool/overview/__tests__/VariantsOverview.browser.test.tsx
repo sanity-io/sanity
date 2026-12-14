@@ -128,7 +128,8 @@ describe('VariantsOverview', () => {
 
     await userEvent.keyboard('{Escape}')
 
-    await expect.element(search).not.toBeVisible()
+    // A closed popover has no DOM
+    await expect.element(search).not.toBeInTheDocument()
     await expect.element(trigger).toHaveFocus()
     await expect.element(trigger).toHaveAttribute('aria-expanded', 'false')
 
@@ -157,8 +158,9 @@ describe('VariantsOverview open beta feedback', () => {
     await expectRowsSettled(2)
 
     const banner = page.getByTestId('variants-beta-banner')
+    // The banner's sentence, not its dismiss button's tooltip, which stays mounted beside it
     await expect
-      .element(banner)
+      .element(banner.getByText('Content Variants is in open beta.'))
       .toHaveTextContent('Content Variants is in open beta. Share feedback with Sanity')
     await expect.element(page.getByTestId('variants-feedback-button')).not.toBeInTheDocument()
 

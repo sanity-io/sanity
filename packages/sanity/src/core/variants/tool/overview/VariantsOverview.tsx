@@ -1,11 +1,9 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {use, useCallback, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Container, Flex, VStack} from 'ui5'
 
+import {Card, Container, Flex, Text, useToast, VStack} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {DocumentTable} from '../../../releases/tool/components/Table/DocumentTable'

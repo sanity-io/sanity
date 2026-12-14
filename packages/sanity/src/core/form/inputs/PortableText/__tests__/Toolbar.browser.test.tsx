@@ -377,8 +377,9 @@ describe('Portable Text Input', () => {
         await page.getByTestId('add-single-object-button').click()
 
         // nested PTE object item
-        const untitledButtons = page.getByRole('button', {name: 'Untitled'}).elements()
-        expect(untitledButtons.length).toBeGreaterThanOrEqual(2)
+        await expect
+          .poll(() => page.getByRole('button', {name: 'Untitled'}).elements().length)
+          .toBeGreaterThanOrEqual(2)
 
         // get the nested PTE
         const $overlay = page.getByTestId('activate-overlay')

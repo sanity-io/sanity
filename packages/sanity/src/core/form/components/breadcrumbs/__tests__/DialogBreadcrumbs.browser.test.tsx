@@ -92,9 +92,10 @@ function visibleDialogs(): HTMLElement[] {
   return Array.from(
     document.querySelectorAll<HTMLElement>('[data-testid="nested-object-dialog"]'),
   ).filter((dialog) =>
-    // Dialogs behind the open one stay mounted with a transparent card.
+    // Dialogs behind the open one stay mounted with a hidden card.
     (dialog.querySelector('[data-ui="DialogCard"]') ?? dialog).checkVisibility({
       opacityProperty: true,
+      visibilityProperty: true,
     }),
   )
 }

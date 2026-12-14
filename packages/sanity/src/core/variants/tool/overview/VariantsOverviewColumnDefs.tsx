@@ -1,8 +1,7 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Skeleton} from '@sanity/ui'
 import {StateLink} from 'sanity/router'
-import {Text, Flex, Box, VStack} from 'ui5'
 
+import {Box, Card, Flex, Skeleton, Text, VStack} from '../../../../kit'
 import {useTranslation, type UseTranslationResponse} from '../../../i18n/hooks/useTranslation'
 import {Headers} from '../../../releases/tool/components/Table/TableHeader'
 import {type Column, type VisibleColumn} from '../../../releases/tool/components/Table/types'

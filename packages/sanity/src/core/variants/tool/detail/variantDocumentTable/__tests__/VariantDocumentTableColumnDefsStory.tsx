@@ -1,9 +1,8 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode, useState} from 'react'
 import {of} from 'rxjs'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card, Flex} from '../../../../../../kit'
 import {useClient} from '../../../../../hooks/useClient'
 import {LocaleProvider} from '../../../../../i18n/components/LocaleProvider'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'

@@ -5,8 +5,8 @@ import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 // eslint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
 import {memo} from 'react'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {Box, Flex, Icon, Text} from '../../../../../kit'
 import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {EditedByCell} from '../../../../components/documentTable/EditedByCell'
