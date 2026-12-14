@@ -11,7 +11,14 @@ type UploadTargetBoxProps = Omit<ComponentProps<typeof Box>, 'tone'> & {tone?: C
 
 function UploadTargetBox({tone = 'default', className, ...props}: UploadTargetBoxProps) {
   const {tone: boxTone, className: toneClassName} = toneProps(tone)
-  return <Box {...props} tone={boxTone} className={clsx(card, toneClassName, className)} />
+  return (
+    <Box
+      {...props}
+      className={clsx(card, toneClassName, className)}
+      data-tone={tone}
+      tone={boxTone}
+    />
+  )
 }
 
 export const UploadTargetCard = withFocusRing(uploadTarget(UploadTargetBox))

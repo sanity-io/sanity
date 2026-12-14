@@ -8,6 +8,7 @@ import {describe, expect, test, vi} from 'vitest'
 import {createMockSanityClient} from '../../../../../../test/mocks/mockSanityClient'
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
 import {decodeJsonParams, encodeJsonParams} from '../../../../../router/utils/jsonParamsEncoding'
+import {ColorSchemeProvider} from '../../../../studio/colorScheme'
 import type * as FormValueMod from '../../../contexts/FormValue'
 
 // SelectAssetsDialog calls useFormValue for validation; stub so we need not wrap FormValueProvider
@@ -35,11 +36,13 @@ async function renderWithStudioTree(
   })
   return render(
     <TestProvider>
-      <MediaLibraryIdsContext.Provider
-        value={{organizationId: 'test-org-id', libraryId: 'test-library-id'}}
-      >
-        {children}
-      </MediaLibraryIdsContext.Provider>
+      <ColorSchemeProvider>
+        <MediaLibraryIdsContext.Provider
+          value={{organizationId: 'test-org-id', libraryId: 'test-library-id'}}
+        >
+          {children}
+        </MediaLibraryIdsContext.Provider>
+      </ColorSchemeProvider>
     </TestProvider>,
   )
 }
