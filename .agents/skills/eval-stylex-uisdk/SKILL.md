@@ -139,6 +139,7 @@ Contract every kit component keeps:
 - There's no StyleX lint here: `@stylexjs/eslint-plugin` needs `@typescript-eslint/parser`, which
   needs TypeScript's JS API, and the repo's TypeScript 7 has none. The compiler rejects invalid
   styles at build and test time, so build or test what you touch. Never edit `.oxlintrc.json`.
+- A later style replaces an earlier style's whole property, conditions included. `{color: {default: null, ':hover': x}}` after a muted colour clears the muted colour at rest: repeat the base value as `default`.
 
 ## The one approved lint exception
 

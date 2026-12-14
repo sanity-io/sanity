@@ -43,7 +43,8 @@ const styles = stylex.create({
    */
   lockIcon: {
     color: {
-      'default': null,
+      // A later style replaces the whole `color` of the muted one, so it repeats the muted colour
+      'default': 'var(--card-muted-fg-color)',
       ':is([data-ui="MenuItem"]:is([data-selected], [data-highlighted]) *)': 'var(--card-fg-color)',
     },
   },
