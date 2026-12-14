@@ -5,7 +5,7 @@ import {MenuHostContext, type MenuHostValue, type MenuPopoverOptions} from './co
 
 /** @public */
 export interface MenuButtonProps {
-  /** @beta The UI SDK returns focus to the trigger on close. */
+  /** @beta Leaves focus where it is when the menu closes, instead of returning it to the button. */
   __unstable_disableRestoreFocusOnClose?: boolean
   /** The element that opens the menu. It is the menu's trigger, so it gets its ARIA attributes. */
   button: React.JSX.Element
@@ -23,8 +23,20 @@ export interface MenuButtonProps {
  * and dismissal, so the button's own `onClick` and `onKeyDown` only run alongside it.
  */
 export function MenuButton(props: MenuButtonProps): ReactNode {
-  const {button, id, menu, onClose, onOpen, popover, ref} = props
-  const host = useMemo<MenuHostValue>(() => ({popover}), [popover])
+  const {
+    __unstable_disableRestoreFocusOnClose: disableRestoreFocus,
+    button,
+    id,
+    menu,
+    onClose,
+    onOpen,
+    popover,
+    ref,
+  } = props
+  const host = useMemo<MenuHostValue>(
+    () => ({disableRestoreFocus, popover}),
+    [disableRestoreFocus, popover],
+  )
 
   return (
     <UiMenu

@@ -20,6 +20,8 @@ export interface MenuPopoverOptions {
 
 /** Set by `MenuButton` (and `MenuGroup`) so the `Menu` inside renders the popup that belongs to it. */
 export interface MenuHostValue {
+  /** `MenuButton`'s `__unstable_disableRestoreFocusOnClose`: focus stays where it is on close. */
+  disableRestoreFocus?: boolean
   popover?: MenuPopoverOptions
 }
 

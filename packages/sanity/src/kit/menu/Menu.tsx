@@ -61,6 +61,7 @@ export function Menu(props: MenuProps) {
         )}
         align={align}
         data-ui="Menu"
+        finalFocus={host?.disableRestoreFocus ? 'none' : undefined}
         side={side}
         sideOffset={4}
       >

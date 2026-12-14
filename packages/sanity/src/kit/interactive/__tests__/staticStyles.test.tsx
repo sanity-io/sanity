@@ -22,7 +22,7 @@ describe('interactive components', () => {
         </Select>
         <Checkbox aria-label="checkbox" />
         <Switch aria-label="switch" />
-        <TabList space={2}>
+        <TabList gap={2}>
           <Tab aria-controls="p" fontSize={1} id="t" label="Tab" padding={3} selected />
         </TabList>
         <Menu padding={2}>

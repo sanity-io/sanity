@@ -17,12 +17,8 @@ describe('stateStyles', () => {
   })
 
   it('merges the caller className and style with the computed ones', () => {
-    const {className, style} = stateStyles<{open: boolean}>(
-      () => [],
-      (state) => (state.open ? 'open' : 'closed'),
-      {color: 'red'},
-    )
-    expect(className({open: true})).toBe('open')
+    const {className, style} = stateStyles<{open: boolean}>(() => [], 'caller', {color: 'red'})
+    expect(className({open: true})).toBe('caller')
     expect(style({open: true})).toEqual({color: 'red'})
   })
 })

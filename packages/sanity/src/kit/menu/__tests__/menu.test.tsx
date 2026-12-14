@@ -1,5 +1,6 @@
 import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
+import {createRef} from 'react'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {Menu, MenuButton, MenuDivider, MenuGroup, MenuItem} from '..'
@@ -117,6 +118,121 @@ describe('MenuItem', () => {
     const docs = screen.getByRole('menuitem', {hidden: true, name: 'Docs'})
     expect(docs.tagName).toBe('A')
     expect(docs).toHaveAttribute('href', '/docs')
+  })
+})
+
+describe('MenuItem contract', () => {
+  function open(menu: React.JSX.Element) {
+    render(<MenuButton button={<button type="button">Actions</button>} id="actions" menu={menu} />)
+    return userEvent.click(screen.getByRole('button', {name: 'Actions'}))
+  }
+
+  it('renders custom children as the row', async () => {
+    await open(
+      <Menu>
+        <MenuItem padding={1} paddingRight={3}>
+          <span data-testid="custom">Custom row</span>
+        </MenuItem>
+      </Menu>,
+    )
+    const item = screen.getByRole('menuitem', {hidden: true})
+    expect(within(item).getByTestId('custom')).toHaveTextContent('Custom row')
+    expect(item).toHaveAccessibleName('Custom row')
+  })
+
+  it('renders the text row and children together, children last', async () => {
+    await open(
+      <Menu>
+        <MenuItem icon={<svg data-testid="icon" />} text="Text">
+          <span>After</span>
+        </MenuItem>
+      </Menu>,
+    )
+    const item = screen.getByRole('menuitem', {hidden: true})
+    expect(item.textContent).toBe('TextAfter')
+    expect(within(item).getByTestId('icon')).toBeInTheDocument()
+  })
+
+  it('takes a padding prop per side as static styles', async () => {
+    await open(
+      <Menu>
+        <MenuItem padding={1} paddingRight={3} paddingY={2} text="Padded" />
+      </Menu>,
+    )
+    const item = screen.getByRole('menuitem', {hidden: true})
+    expect(item.getAttribute('style') ?? '').not.toContain('--')
+    expect(item.className).not.toBe('')
+  })
+
+  it('marks a selected row with data-selected, not data-highlighted', async () => {
+    await open(
+      <Menu>
+        <MenuItem selected text="Chosen" />
+        <MenuItem text="Other" />
+      </Menu>,
+    )
+    const chosen = screen.getByRole('menuitem', {hidden: true, name: 'Chosen'})
+    const other = screen.getByRole('menuitem', {hidden: true, name: 'Other'})
+    expect(chosen).toHaveAttribute('data-selected')
+    expect(chosen).toHaveAttribute('data-ui', 'MenuItem')
+    expect(other).not.toHaveAttribute('data-selected')
+    expect(chosen).not.toHaveAttribute('data-highlighted')
+
+    await userEvent.hover(other)
+    expect(other).toHaveAttribute('data-highlighted')
+    expect(other).not.toHaveAttribute('data-selected')
+  })
+
+  it('sets data-pressed for a pressed item that is not a button', async () => {
+    await open(
+      <Menu>
+        <MenuItem as="a" href="/a" pressed text="Link" />
+        <MenuItem pressed text="Button" />
+      </Menu>,
+    )
+    expect(screen.getByRole('menuitem', {hidden: true, name: 'Link'})).toHaveAttribute(
+      'data-pressed',
+    )
+    expect(screen.getByRole('menuitem', {hidden: true, name: 'Button'})).not.toHaveAttribute(
+      'data-pressed',
+    )
+  })
+
+  it('forwards the ref to the element it renders as', async () => {
+    const buttonRef = createRef<HTMLButtonElement>()
+    const linkRef = createRef<HTMLAnchorElement>()
+    await open(
+      <Menu>
+        <MenuItem ref={buttonRef} text="Button" />
+        <MenuItem as="a" href="/docs" ref={linkRef} text="Link" />
+      </Menu>,
+    )
+    expect(buttonRef.current).toBe(screen.getByRole('menuitem', {hidden: true, name: 'Button'}))
+    expect(linkRef.current).toBe(screen.getByRole('menuitem', {hidden: true, name: 'Link'}))
+    expect(linkRef.current?.tagName).toBe('A')
+  })
+
+  it('lets a caller replace data-ui', async () => {
+    await open(
+      <Menu>
+        <MenuItem data-ui="Custom" text="Item" />
+      </Menu>,
+    )
+    expect(screen.getByRole('menuitem', {hidden: true})).toHaveAttribute('data-ui', 'Custom')
+  })
+
+  it('renders hotkeys with the kit Hotkeys', async () => {
+    await open(
+      <Menu>
+        <MenuItem hotkeys={['Ctrl', 'K']} text="Search" />
+      </Menu>,
+    )
+    const item = screen.getByRole('menuitem', {hidden: true})
+    const hotkeys = item.querySelector('[data-ui="Hotkeys"]')
+    expect(hotkeys).not.toBeNull()
+    expect([...hotkeys!.querySelectorAll('[data-ui="KBD"]')].map((key) => key.textContent)).toEqual(
+      ['Ctrl', 'K'],
+    )
   })
 })
 
