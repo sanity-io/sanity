@@ -115,14 +115,13 @@ export function PerspectiveMenuSummaryRow(props: {
       as="button"
       data-testid={testId}
       onClick={onOpen}
-      paddingLeft={3}
-      paddingRight={3}
-      paddingY={3}
       radius={2}
-      style={{width: '100%', textAlign: 'left'}}
+      // A button brings the browser's own padding; zero it, so the row lays out like the
+      // headings and menu items, with its spacing on the content inside
+      style={{width: '100%', textAlign: 'left', padding: 0, border: 0, font: 'inherit'}}
       type="button"
     >
-      <Flex alignItems="center" gap={2}>
+      <Flex alignItems="center" gap={2} paddingLeft={3} paddingRight={3} paddingY={3}>
         <MenuMarkSlot>
           <MenuMark hidden={markHidden} mark={mark} />
         </MenuMarkSlot>
