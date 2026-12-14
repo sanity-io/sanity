@@ -37,9 +37,8 @@ vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(() => telemetryMock),
 }))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: vi.fn(() => toastMock),
+vi.mock('../../../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(() => toastMock),
 }))
 
 vi.mock('../../../store/useVariantOperations', () => ({
@@ -225,8 +224,7 @@ describe('CreateVariantDialog', () => {
       expect(screen.getByTestId('variant-form-condition-key')).toHaveValue('locale')
     })
 
-    const openButtons = screen.getAllByRole('button', {name: 'Open'})
-    await user.click(openButtons[1]!)
+    await user.click(screen.getByTestId('variant-form-condition-value-open'))
 
     expect(await screen.findByText('nb-NO')).toBeInTheDocument()
     expect(screen.queryByText('alpha')).not.toBeInTheDocument()

@@ -1,5 +1,5 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import {TabList} from '@astryxdesign/core/TabList'
-import {Flex} from 'ui5'
 
 import {Tab} from '../../../../ui-components/tab/Tab'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -38,7 +38,7 @@ export function VariantReleaseLane({
   const {t: tCore} = useTranslation()
 
   return (
-    <Flex alignItems="center" flexWrap="nowrap" data-testid="variant-release-lane">
+    <HStack align="center" data-testid="variant-release-lane" wrap="nowrap">
       {/* No leading icon/label: the tabs (All, Published, Drafts, release names) are self-evidently
           bundle filters. A filter icon here read as a clickable control that wasn't one. */}
       <TabList role="tablist" value={`variant-release-lane-segment-${activeLane}`} onChange={NOOP}>
@@ -83,6 +83,6 @@ export function VariantReleaseLane({
           }),
         ]}
       </TabList>
-    </Flex>
+    </HStack>
   )
 }

@@ -1,9 +1,9 @@
-import {Card} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
 import {type ReactNode, useState} from 'react'
 import {of} from 'rxjs'
-import {Flex} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {useClient} from '../../../../../hooks/useClient'
 import {LocaleProvider} from '../../../../../i18n/components/LocaleProvider'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
@@ -161,30 +161,33 @@ function ColumnDefsTable() {
   )
 
   return (
-    <Card border radius={2} style={{width: 920}}>
-      <Flex>
+    <StudioCard border radius={2} style={{width: 920}}>
+      <HStack>
         {columns.map((column) => (
-          <Flex key={String(column.id)} style={{width: column.width ?? undefined, ...column.style}}>
+          <HStack
+            key={String(column.id)}
+            style={{width: column.width ?? undefined, ...column.style}}
+          >
             {column.header({
               header: {id: column.id, sorting: column.sorting},
               headerProps: {id: `header-${String(column.id)}`, style: {}},
             })}
-          </Flex>
+          </HStack>
         ))}
-      </Flex>
+      </HStack>
       {ROWS.map((datum) => (
-        <Flex key={datum.groupId} style={{borderTop: '1px solid var(--card-border-color)'}}>
+        <HStack key={datum.groupId} style={{borderTop: '1px solid var(--card-border-color)'}}>
           {columns.map((column) => (
-            <Flex
+            <HStack
               key={String(column.id)}
               style={{width: column.width ?? undefined, ...column.style}}
             >
               {column.cell({datum, cellProps: CELL_PROPS, sorting: false})}
-            </Flex>
+            </HStack>
           ))}
-        </Flex>
+        </HStack>
       ))}
-    </Card>
+    </StudioCard>
   )
 }
 

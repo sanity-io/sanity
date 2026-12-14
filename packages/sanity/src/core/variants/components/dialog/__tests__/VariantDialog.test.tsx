@@ -21,9 +21,8 @@ const variantsMock = vi.hoisted(() => ({
   error: undefined as Error | undefined,
 }))
 
-vi.mock('@sanity/ui/toast', async (importOriginal) => ({
-  ...(await importOriginal()),
-  useToast: vi.fn(() => toastMock),
+vi.mock('../../../../astryx/toast/useStudioToast', () => ({
+  useStudioToast: vi.fn(() => toastMock),
 }))
 
 vi.mock('../../../store/useAllVariants', () => ({

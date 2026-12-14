@@ -1,11 +1,20 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {ToneIcon} from '../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {type TFunction} from '../../i18n/types'
 import {type ConditionMismatch} from '../util/getVariantConditionMismatches'
+
+const styles = stylex.create({
+  icon: {
+    display: 'inline-flex',
+    fontSize: primitives['--sanity-font-text-1-icon-size'],
+    lineHeight: 0,
+  },
+})
 
 /**
  * @internal
@@ -49,15 +58,17 @@ export function ConditionMismatchIndicator(props: {
 
   return (
     <Tooltip content={message} placement="top" portal>
-      <Icon
+      <span
+        {...stylex.props(styles.icon)}
         aria-label={message}
         data-testid={testId}
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role
         role="img"
-        size={1}
         // The icon is the only place this message appears, and the tooltip opens on focus.
         tabIndex={0}
-        icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
-      />
+      >
+        <ToneIcon icon={ErrorOutlineIcon} tone="critical" />
+      </span>
     </Tooltip>
   )
 }

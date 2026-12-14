@@ -1,15 +1,12 @@
 import {configure} from '@chromatic-com/vitest'
-import {Card, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 
+import {StudioCard} from '../../../astryx'
 import {VariantMark} from '../VariantMark'
 
 // Checked by computed colour, not archived
 configure({disableAutoSnapshot: true})
-
-const theme = buildTheme()
 
 /** Resolves a colour expression on an element to the colour the browser paints. */
 function resolve(element: Element, value: string): string {
@@ -23,8 +20,8 @@ function resolve(element: Element, value: string): string {
 
 function SelectedRow({inStatusSlot}: {inStatusSlot: boolean}) {
   return (
-    <ThemeProvider theme={theme}>
-      <Card as="button" selected data-testid="row" padding={2}>
+    <>
+      <StudioCard as="button" selected data-testid="row" padding={2}>
         {inStatusSlot ? (
           // The document list row's status slot, as `DocumentVersionsStatusIndicator` renders it
           <div data-status="variant">
@@ -33,8 +30,8 @@ function SelectedRow({inStatusSlot}: {inStatusSlot: boolean}) {
         ) : (
           <VariantMark size="inline" />
         )}
-      </Card>
-    </ThemeProvider>
+      </StudioCard>
+    </>
   )
 }
 
@@ -51,7 +48,7 @@ describe('VariantMark on a selected item', () => {
     const row = document.querySelector('[data-testid="row"]')!
     const slot = row.querySelector('[data-status="variant"]')!
     const mark = row.querySelector('[data-ui="VariantMark"]')!
-    const dot = resolve(slot, 'var(--card-badge-suggest-dot-color)')
+    const dot = resolve(slot, 'var(--sanity-color-badge-suggest-dot)')
     expect(dot).not.toBe(resolve(slot, 'var(--card-fg-color)'))
     expect(getComputedStyle(mark).color).toBe(dot)
   })

@@ -1,17 +1,94 @@
+import {Icon} from '@astryxdesign/core/Icon'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {
-  BoundaryElementProvider,
-  // oxlint-disable-next-line no-restricted-imports -- the trigger lays out icon + title + chevron as custom children, which the studio Button wrapper does not support (same as WorkspaceMenuButton)
-  Button as UIButton,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps, type ComponentType, useId} from 'react'
-import {Spinner, Text, Box, Flex, Icon} from 'ui5'
 
+import {selectableVars} from '../../../../ui-components/_shared/selectable'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
-import {menuButton} from './ConditionMenuButton.css.ts'
+import {BoundaryElementProvider} from '../../../astryx'
+
+const FOCUS_RING = semantic['--sanity-color-focus-ring']
+
+const styles = stylex.create({
+  trigger: {
+    appearance: 'none',
+    boxSizing: 'border-box',
+    display: 'block',
+    width: '100%',
+    minHeight: '2.0625rem',
+    margin: 0,
+    paddingBlock: 0,
+    paddingInline: primitives['--sanity-space-3'],
+    borderWidth: 0,
+    borderRadius: primitives['--sanity-radius-2'],
+    cursor: 'pointer',
+    font: 'inherit',
+    outline: 'none',
+    textAlign: 'start',
+    backgroundColor: {
+      'default': 'var(--_sel-bg)',
+      ':hover': 'var(--_sel-hovered-bg)',
+      ':active': 'var(--_sel-pressed-bg)',
+      ':is([data-selected])': 'var(--_sel-pressed-bg)',
+    },
+    color: {
+      'default': 'var(--_sel-fg)',
+      ':hover': 'var(--_sel-hovered-fg)',
+      ':active': 'var(--_sel-pressed-fg)',
+      ':is([data-selected])': 'var(--_sel-pressed-fg)',
+    },
+    boxShadow: {
+      'default': 'inset 0 0 0 1px var(--_sel-border)',
+      ':hover': 'inset 0 0 0 1px var(--_sel-hovered-border)',
+      ':focus-visible': `inset 0 0 0 2px ${FOCUS_RING}`,
+    },
+  },
+  triggerDisabled: {
+    cursor: 'default',
+  },
+  content: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: primitives['--sanity-space-3'],
+    minWidth: 0,
+  },
+  title: {
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  icon: {
+    width: primitives['--sanity-font-text-1-icon-size'],
+    height: primitives['--sanity-font-text-1-icon-size'],
+    margin: '-0.375rem',
+    flexShrink: 0,
+    color: 'var(--card-icon-color)',
+  },
+})
+/**
+ * The trigger. `MenuButton` hands a button component its `selected` state while the menu is open,
+ * which an element name would not receive, so the open state is drawn from it.
+ */
+function ConditionTrigger(
+  props: {selected?: boolean} & Omit<ComponentProps<'button'>, 'className' | 'ref'>,
+) {
+  const {selected, style, ...rest} = props
+
+  return (
+    <button
+      {...rest}
+      {...stylex.props(styles.trigger, rest.disabled && styles.triggerDisabled)}
+      data-selected={selected ? '' : undefined}
+      style={style}
+    />
+  )
+}
+
 /**
  * One entry in a condition dropdown: a configured condition key, or one of its values.
  *
@@ -125,57 +202,38 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
     <BoundaryElementProvider element={document.body}>
       <MenuButton
         button={
-          <UIButton
+          <ConditionTrigger
             aria-describedby={describedBy}
             aria-invalid={invalid ? 'true' : undefined}
             aria-label={accessibleName}
             data-testid={`${testId}-menu-button`}
             disabled={disabled || loading}
-            mode="ghost"
-            padding={3}
-            tone={invalid ? 'critical' : 'default'}
-            width="fill"
-            className={menuButton}
+            style={selectableVars('ghost', invalid ? 'critical' : 'default', {
+              disabled: disabled || loading,
+            })}
+            type="button"
           >
-            <Flex alignItems="center" gap={3}>
-              {SelectedIcon ? (
-                <Icon
-                  icon={SelectedIcon}
-                  size={1}
-                  style={{
-                    'margin': '-0.375rem',
-                    '--sui-icon-color': 'var(--card-icon-color)',
-                  }}
-                />
-              ) : null}
-              <Box flexGrow={1}>
+            <span {...stylex.props(styles.content)}>
+              {SelectedIcon ? <Icon icon={SelectedIcon} xstyle={styles.icon} /> : null}
+              <span {...stylex.props(styles.title)}>
                 <Text
-                  muted={!selected || invalid}
-                  size={1}
-                  truncate={1}
-                  weight="medium"
                   as="div"
-                  trim={true}
-                  tone={invalid ? 'critical' : undefined}
-                  style={disabled || loading ? {color: 'var(--sui-inert-foreground)'} : {}}
+                  color={!selected || invalid ? 'secondary' : 'inherit'}
+                  hasCapsize
+                  hasTruncateTooltip={false}
+                  maxLines={1}
+                  type="label"
                 >
                   {selected ? selected.title : placeholder}
                 </Text>
-              </Box>
+              </span>
               {loading ? (
-                <Spinner size={1} />
+                <Spinner size="sm" />
               ) : (
-                <Icon
-                  icon={ChevronDownIcon}
-                  size={1}
-                  style={{
-                    'margin': '-0.375rem',
-                    '--sui-icon-color': 'var(--card-icon-color)',
-                  }}
-                />
+                <Icon icon={ChevronDownIcon} xstyle={styles.icon} />
               )}
-            </Flex>
-          </UIButton>
+            </span>
+          </ConditionTrigger>
         }
         id={id}
         menu={

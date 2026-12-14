@@ -193,7 +193,7 @@ describe('DocumentGroupEntry presence', () => {
     // Four people: one avatar and the count of the rest, inside the column
     const nordics = rows[3]
     expect(avatarRects(nordics)).toHaveLength(1)
-    const counter = nordics.querySelector<HTMLElement>('[data-ui="AvatarCounter"]')!
+    const counter = nordics.querySelector<HTMLElement>('[data-testid="version-presence-count"]')!
     expect(counter.textContent).toBe('3')
     expect(counter.getBoundingClientRect().left).toBeGreaterThanOrEqual(columns[3].left - 0.5)
     // The last avatar of every stack shares the lone avatars' centre line

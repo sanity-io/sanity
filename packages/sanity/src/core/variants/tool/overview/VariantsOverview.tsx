@@ -1,12 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddIcon} from '@sanity/icons/Add'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {use, useCallback, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Container, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard, useStudioToast} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {DocumentTable} from '../../../releases/tool/components/Table/DocumentTable'
 import {VariantsToolFiltered} from '../../__telemetry__/variants.telemetry'
@@ -37,6 +40,55 @@ import {
 import {VariantsEmptyState} from './VariantsEmptyState'
 import {type TableVariant, variantsOverviewColumnDefs} from './VariantsOverviewColumnDefs'
 
+const styles = stylex.create({
+  page: {
+    display: 'flex',
+    flexDirection: 'column',
+    flexBasis: '0%',
+    flexGrow: 1,
+    height: '100%',
+  },
+  // Same container width as the releases document table (`container[3]`), so the page header
+  // aligns with the table's row content below
+  container: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+    marginInline: 'auto',
+    maxWidth: primitives['--sanity-container-3'],
+    width: '100%',
+  },
+  inset: {
+    display: 'flex',
+    flexDirection: 'column',
+    paddingInline: primitives['--sanity-space-3'],
+  },
+  header: {
+    flex: 'none',
+    paddingBottom: primitives['--sanity-space-4'],
+    paddingTop: primitives['--sanity-space-5'],
+  },
+  title: {
+    fontSize: primitives['--sanity-font-text-4-font-size'],
+    lineHeight: primitives['--sanity-font-text-4-line-height'],
+  },
+  noShrink: {
+    flexShrink: 0,
+  },
+  error: {
+    flex: 'none',
+    marginBottom: primitives['--sanity-space-4'],
+  },
+  centered: {
+    alignItems: 'center',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-3'],
+    justifyContent: 'center',
+    padding: primitives['--sanity-space-4'],
+  },
+})
+
 const VARIANT_TABLE_ROW_ID = '_id'
 const getRowKey = (variant: TableVariant): string => variant._id
 // DocumentTable filters internally per-row; reuse the list matcher on a single-element list so the
@@ -52,7 +104,7 @@ export function VariantsOverview(): React.JSX.Element {
   // the overview never renders the wrong empty state first
   const mode = use(useVariantsMode())
   const {handleOpenDialog: handleOpenUpsellDialog, upsellDialogOpen} = useVariantsUpsell()
-  const toast = useToast()
+  const toast = useStudioToast()
   const telemetry = useTelemetry()
   const {data: variants, error, loading} = useAllVariants()
   const [isCreateVariantDialogOpen, setIsCreateVariantDialogOpen] = useState(false)
@@ -160,33 +212,27 @@ export function VariantsOverview(): React.JSX.Element {
   const tableEmptyState = useCallback(() => {
     if (error && !hasVariants) {
       return (
-        <Flex
-          alignItems="center"
-          flexDirection="column"
-          gap={3}
-          justifyContent="center"
-          padding={4}
-        >
-          <Text muted size={1} as="div" trim={true}>
+        <div {...stylex.props(styles.centered)}>
+          <Text as="div" color="secondary" hasCapsize type="supporting">
             {t('overview.error')}
           </Text>
-        </Flex>
+        </div>
       )
     }
 
     if (hasVariants && hasActiveConditionFilters && rows.length === 0) {
       return (
-        <Flex
-          alignItems="center"
-          flexDirection="column"
-          gap={3}
-          justifyContent="center"
-          padding={4}
-        >
-          <Text data-testid="variants-filter-empty-state" muted size={1} as="div" trim={true}>
+        <div {...stylex.props(styles.centered)}>
+          <Text
+            as="div"
+            color="secondary"
+            data-testid="variants-filter-empty-state"
+            hasCapsize
+            type="supporting"
+          >
             {t('overview.filter.no-matching-definitions')}
           </Text>
-        </Flex>
+        </div>
       )
     }
 
@@ -198,11 +244,17 @@ export function VariantsOverview(): React.JSX.Element {
 
     if (!hasVariants && mode === null) {
       return (
-        <Flex alignItems="center" flexDirection="column" justifyContent="center" padding={4}>
-          <Text data-testid="variants-unavailable" muted size={1} as="div" trim={true}>
+        <div {...stylex.props(styles.centered)}>
+          <Text
+            as="div"
+            color="secondary"
+            data-testid="variants-unavailable"
+            hasCapsize
+            type="supporting"
+          >
             {t('unavailable.text')}
           </Text>
-        </Flex>
+        </div>
       )
     }
 
@@ -210,22 +262,22 @@ export function VariantsOverview(): React.JSX.Element {
   }, [createVariantButton, error, hasActiveConditionFilters, hasVariants, mode, rows.length, t])
 
   return (
-    <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
+    <div {...stylex.props(styles.page)}>
       {/* Same container width as the releases document table (`container[3]`), so the page header
           aligns with the table's row content below. */}
-      <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
-        <Flex flexDirection="column" paddingX={3}>
-          <Card flex="none" paddingBottom={4} paddingTop={5}>
-            <Flex alignItems="flex-start" gap={4} justifyContent="space-between">
+      <div {...stylex.props(styles.container)}>
+        <div {...stylex.props(styles.inset)}>
+          <StudioCard xstyle={styles.header}>
+            <HStack align="start" gap={5} justify="between">
               <VStack gap={2}>
-                <Text as="h1" size={4} weight="bold" trim={true}>
+                <Text as="h1" hasCapsize type="large" weight="bold" xstyle={styles.title}>
                   {t('overview.title')}
                 </Text>
-                <Text muted size={1} as="div" trim={true}>
+                <Text as="div" color="secondary" hasCapsize type="supporting">
                   {t('overview.description')}
                 </Text>
               </VStack>
-              <Flex alignItems="center" flexShrink={0} gap={2}>
+              <HStack align="center" gap={2} xstyle={styles.noShrink}>
                 {betaFeedback.bannerDismissed && (
                   <VariantsFeedbackButton onClick={betaFeedback.openDialog} />
                 )}
@@ -234,9 +286,9 @@ export function VariantsOverview(): React.JSX.Element {
                 ) : (
                   createVariantButton
                 )}
-              </Flex>
-            </Flex>
-          </Card>
+              </HStack>
+            </HStack>
+          </StudioCard>
 
           {!betaFeedback.bannerDismissed && (
             <VariantsBetaBanner
@@ -246,14 +298,14 @@ export function VariantsOverview(): React.JSX.Element {
           )}
 
           {error && (
-            <Card flex="none" marginBottom={4} padding={3} tone="critical">
-              <Text size={1} as="div" trim={true} tone="critical">
+            <StudioCard padding={3} tone="critical" xstyle={styles.error}>
+              <Text as="div" color="inherit" hasCapsize type="supporting">
                 {t('overview.error')}
               </Text>
-            </Card>
+            </StudioCard>
           )}
-        </Flex>
-      </Container>
+        </div>
+      </div>
 
       {/* Shared DocumentTable — the same table the release and variant detail surfaces use: search in
           the command lane and per-row actions. (Multi-select is supported by the component but not
@@ -297,6 +349,6 @@ export function VariantsOverview(): React.JSX.Element {
       )}
 
       {betaFeedback.dialogOpen && <VariantsFeedbackDialog onClose={betaFeedback.closeDialog} />}
-    </Flex>
+    </div>
   )
 }

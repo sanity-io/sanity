@@ -1,4 +1,4 @@
-import {Stack} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {type Tool} from '../../../../config/types'
@@ -40,10 +40,10 @@ const NO_CONDITIONS: VariantTargetingCondition[] = []
 export function VariantTargetingStory() {
   return (
     <TestWrapper i18nBundles={[variantsUsEnglishLocaleBundle]} schemaTypes={SCHEMA_TYPES}>
-      <Stack gap={4}>
+      <VStack gap={5}>
         <VariantTargeting conditions={CONDITIONS} priority={10} variantType="variant" />
         <VariantTargeting conditions={NO_CONDITIONS} priority={0} />
-      </Stack>
+      </VStack>
     </TestWrapper>
   )
 }

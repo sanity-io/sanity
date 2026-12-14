@@ -1,6 +1,5 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {defineField, defineType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {useSelector} from '@xstate/react'
 import {BehaviorSubject} from 'rxjs'
 import {PerspectiveContext} from 'sanity/_singletons'
@@ -11,6 +10,7 @@ import {type ActorRefFromLogic, createActor, fromObservable, fromPromise, setup}
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../astryx'
 import {type PerspectiveContextValue, type TargetPerspective} from '../../../perspective/types'
 import {
   activeASAPRelease,
@@ -156,7 +156,7 @@ function RequestHarness(props: {
   return (
     <TestWrapper schemaTypes={SCHEMA_TYPES}>
       <PerspectiveContext.Provider value={PERSPECTIVE}>
-        <Card border radius={3} style={{display: 'flex', width: 360, height: 480}}>
+        <StudioCard border radius={3} style={{display: 'flex', width: 360, height: 480}}>
           <Container>
             {isOpen ? (
               <CreateVariant
@@ -170,7 +170,7 @@ function RequestHarness(props: {
             )}
             <Body />
           </Container>
-        </Card>
+        </StudioCard>
       </PerspectiveContext.Provider>
     </TestWrapper>
   )

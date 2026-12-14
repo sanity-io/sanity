@@ -1,9 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {isValidationErrorMarker} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {type MouseEvent, useState} from 'react'
 
 import {Button} from '../../../ui-components/button/Button'
+import {useStudioToast} from '../../astryx'
 import {useValidationStatus} from '../../hooks/useValidationStatus'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
@@ -28,7 +28,7 @@ export function ScheduleDraftAction({
   versionId: string
 }) {
   const {t} = useTranslation(studioLocaleNamespace)
-  const toast = useToast()
+  const toast = useStudioToast()
   const {rescheduleScheduledDraft} = useScheduleDraftOperations()
   const [status, setStatus] = useState<'idle' | 'open' | 'scheduling'>('idle')
   const intendedPublishAt = release.metadata.intendedPublishAt

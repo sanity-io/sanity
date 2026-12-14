@@ -1,10 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
 import {type ReleaseDocument} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {type MouseEvent, useState} from 'react'
-import {Text} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {useStudioToast} from '../../astryx'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 import {useReleaseOperations} from '../../releases/store/useReleaseOperations'
@@ -38,7 +38,7 @@ const SCHEDULED_DRAFT_KEYS = {
  */
 export function UnscheduleReleaseAction({release}: {release: ReleaseDocument}) {
   const {t} = useTranslation(studioLocaleNamespace)
-  const toast = useToast()
+  const toast = useStudioToast()
   const {unschedule} = useReleaseOperations()
   const [status, setStatus] = useState<'idle' | 'confirm' | 'unscheduling'>('idle')
   const title = release.metadata.title || t('release.placeholder-untitled-release')
@@ -88,7 +88,7 @@ export function UnscheduleReleaseAction({release}: {release: ReleaseDocument}) {
             cancelButton: {disabled: status === 'unscheduling'},
           }}
         >
-          <Text muted size={1} as="div">
+          <Text as="div" color="secondary" type="supporting">
             {t(copy.description)}
           </Text>
         </Dialog>

@@ -1,5 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {configure} from '@chromatic-com/vitest'
-import {Flex, Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -54,10 +55,10 @@ describe('VariantMark', () => {
     async ({props, box, diamond}) => {
       void render(
         <TestWrapper schemaTypes={[]}>
-          <Flex data-testid="marks" alignItems="center" gap={2}>
+          <HStack data-testid="marks" align="center" gap={2}>
             <VariantMark data-testid="mark" {...props} />
-            <Text size={1}>Norwegian market</Text>
-          </Flex>
+            <Text type="supporting">Norwegian market</Text>
+          </HStack>
         </TestWrapper>,
       )
       await expect.element(page.getByTestId('mark')).toBeVisible()
@@ -95,7 +96,7 @@ describe('VariantMark', () => {
     const colour = (testId: string) =>
       getComputedStyle(page.getByTestId(testId).element().querySelector('svg')!).color
 
-    expect(colour('resting')).toBe(colourOf('--card-badge-suggest-icon-color'))
+    expect(colour('resting')).toBe(colourOf('--sanity-color-badge-suggest-icon'))
     expect(colour('selected')).toBe(colourOf('--card-fg-color'))
   })
 })
