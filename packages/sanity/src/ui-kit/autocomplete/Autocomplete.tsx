@@ -19,6 +19,7 @@ import {
   useState,
 } from 'react'
 
+import {LayerProvider, useLayer} from '../layer'
 import {menuItem, menuItemEllipsis, menuItemText} from '../menu/MenuItem.css'
 import {usePopoverParts} from '../menu/MenuPopover'
 import {selectableTone} from '../menu/selectableTone.css'
@@ -106,6 +107,21 @@ function DefaultOption(props: {
         <span className={menuItemEllipsis}>{children}</span>
       </span>
     </div>
+  )
+}
+
+function AutocompletePositioner(props: {
+  anchor: HTMLElement | null
+  children: ReactElement
+  positioner: ReturnType<typeof usePopoverParts>['positioner']
+}) {
+  const {anchor, children, positioner} = props
+  const {zIndex} = useLayer()
+
+  return (
+    <Combobox.Positioner anchor={anchor} {...positioner} style={{zIndex}}>
+      {children}
+    </Combobox.Positioner>
   )
 }
 
@@ -426,20 +442,22 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   } else if (content && !popoverParts.disabled) {
     results = (
       <Combobox.Portal container={popoverParts.portalContainer}>
-        <Combobox.Positioner
-          anchor={popoverParts.anchorElement ?? fieldElement}
-          {...popoverParts.positioner}
-        >
-          <Combobox.Popup
-            {...popoverParts.popup}
-            data-ui={popoverParts.popup['data-ui'] ?? 'AutoComplete__popover'}
-            onMouseEnter={handlePopoverMouseEnter}
-            onMouseLeave={handlePopoverMouseLeave}
-            ref={resultsPopoverElementRef}
+        <LayerProvider zOffset={popoverParts.zOffset}>
+          <AutocompletePositioner
+            anchor={popoverParts.anchorElement ?? fieldElement}
+            positioner={popoverParts.positioner}
           >
-            {content}
-          </Combobox.Popup>
-        </Combobox.Positioner>
+            <Combobox.Popup
+              {...popoverParts.popup}
+              data-ui={popoverParts.popup['data-ui'] ?? 'AutoComplete__popover'}
+              onMouseEnter={handlePopoverMouseEnter}
+              onMouseLeave={handlePopoverMouseLeave}
+              ref={resultsPopoverElementRef}
+            >
+              {content}
+            </Combobox.Popup>
+          </AutocompletePositioner>
+        </LayerProvider>
       </Combobox.Portal>
     )
   }

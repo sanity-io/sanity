@@ -2,7 +2,13 @@ import {Popover as BasePopover} from '@base-ui/react/popover'
 import {clsx} from 'clsx'
 import {type CSSProperties, type ReactNode} from 'react'
 
-import {useBoundaryElement, useLayer, usePortal} from './layerContract'
+import {
+  LAYER_Z_OFFSET,
+  LayerProvider,
+  useBoundaryElement,
+  useLayer,
+  usePortalContainer,
+} from '../layer'
 import {menuPopup, menuPositioner} from './MenuPopover.css'
 import {surfaceTone} from './surfaceTone.css'
 import {baseValue} from './utils'
@@ -25,8 +31,8 @@ export type MenuPopoverPlacement =
 /**
  * The popover props a `MenuButton` and a `MenuGroup` take, the ones the studio passes. They are
  * the `Popover` props of `@sanity/ui` v4 that matter to a menu, so a popover options object keeps
- * working. `animate`, `arrow`, `modal`, `scheme`'s inheritance and `zOffset` have no effect here:
- * the layer decides the stacking, and a menu popup has no arrow.
+ * working. `animate`, `arrow`, `modal` and `scheme`'s inheritance have no effect here: the layer
+ * decides the stacking, and a menu popup has no arrow.
  *
  * @public
  */
@@ -94,6 +100,7 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
     matchReferenceWidth,
     overflow = 'auto',
     placement = defaultPlacement,
+    portal,
     preventOverflow,
     radius,
     referenceElement,
@@ -102,18 +109,19 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
     style,
     tone = 'default',
     width,
+    zOffset = LAYER_Z_OFFSET.popover,
     'data-testid': dataTestId,
     'data-ui': dataUi,
   } = popover
-  const layer = useLayer()
-  const portal = usePortal()
+  const portalContainer = usePortalContainer(portal) ?? undefined
   const boundary = useBoundaryElement()
   const {side, align} = parsePlacement(placement)
 
   return {
     disabled,
     anchorElement: referenceElement,
-    portalContainer: portal.element ?? undefined,
+    portalContainer,
+    zOffset,
     positioner: {
       side,
       align,
@@ -128,7 +136,6 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
       },
       collisionBoundary: floatingBoundary ?? boundary.element ?? undefined,
       className: menuPositioner,
-      style: {zIndex: layer.zIndex},
     },
     popup: {
       'data-ui': dataUi,
@@ -144,6 +151,21 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
       'style': typeof width === 'number' ? {...style, width} : style,
     },
   }
+}
+
+function MenuPopoverPositioner(props: {
+  anchor: HTMLElement | null
+  children: ReactNode
+  positioner: ReturnType<typeof usePopoverParts>['positioner']
+}) {
+  const {anchor, children, positioner} = props
+  const {zIndex} = useLayer()
+
+  return (
+    <BasePopover.Positioner anchor={anchor} {...positioner} style={{zIndex}}>
+      {children}
+    </BasePopover.Positioner>
+  )
 }
 
 /**
@@ -168,16 +190,21 @@ export function MenuPopover(props: {
   return (
     <BasePopover.Root open={open} modal={false} onOpenChange={keepOpenState}>
       <BasePopover.Portal container={parts.portalContainer}>
-        <BasePopover.Positioner anchor={parts.anchorElement ?? anchorElement} {...parts.positioner}>
-          <BasePopover.Popup
-            initialFocus={false}
-            finalFocus={false}
-            role="presentation"
-            {...parts.popup}
+        <LayerProvider zOffset={parts.zOffset}>
+          <MenuPopoverPositioner
+            anchor={parts.anchorElement ?? anchorElement}
+            positioner={parts.positioner}
           >
-            {children}
-          </BasePopover.Popup>
-        </BasePopover.Positioner>
+            <BasePopover.Popup
+              initialFocus={false}
+              finalFocus={false}
+              role="presentation"
+              {...parts.popup}
+            >
+              {children}
+            </BasePopover.Popup>
+          </MenuPopoverPositioner>
+        </LayerProvider>
       </BasePopover.Portal>
     </BasePopover.Root>
   )

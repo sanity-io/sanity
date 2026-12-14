@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import {useState} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider, PortalProvider, useLayer} from '../../layer'
 import {Autocomplete} from '../Autocomplete'
 
 const OPTIONS = [{value: 'apple'}, {value: 'apricot'}, {value: 'banana'}, {value: 'cherry'}]
@@ -235,5 +236,39 @@ describe('Autocomplete', () => {
       await new Promise((resolve) => setTimeout(resolve, 5))
     })
     expect(onBlur).toHaveBeenCalledTimes(1)
+  })
+
+  it('stacks above its LayerProvider and renders into the PortalProvider element', async () => {
+    function TopLayerProbe() {
+      const {isTopLayer} = useLayer()
+      return <output data-testid="top-layer">{String(isTopLayer)}</output>
+    }
+
+    const portalTarget = document.createElement('div')
+    document.body.append(portalTarget)
+    const user = userEvent.setup()
+
+    try {
+      render(
+        <PortalProvider element={portalTarget}>
+          <LayerProvider zOffset={600}>
+            <TopLayerProbe />
+            <Controlled />
+          </LayerProvider>
+        </PortalProvider>,
+      )
+
+      expect(screen.getByTestId('top-layer')).toHaveTextContent('true')
+
+      await user.type(screen.getByRole('combobox'), 'ap')
+      const listbox = await screen.findByRole('listbox')
+      expect(portalTarget).toContainElement(listbox)
+      expect(screen.getByTestId('top-layer')).toHaveTextContent('false')
+
+      const popup = listbox.closest<HTMLElement>('[data-ui="AutoComplete__popover"]')
+      expect(popup?.parentElement?.style.zIndex).toBe('1000')
+    } finally {
+      portalTarget.remove()
+    }
   })
 })

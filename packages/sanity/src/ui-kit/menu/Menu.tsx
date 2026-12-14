@@ -1,6 +1,6 @@
 import {clsx} from 'clsx'
-import {type HTMLProps, useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {MenuContext, type MenuContextValue} from 'sanity/_singletons'
+import {type HTMLProps, use, useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import {KitLayerContext, MenuContext, type MenuContextValue} from 'sanity/_singletons'
 
 import {
   gapDefs,
@@ -10,7 +10,6 @@ import {
   type Responsive,
   type Space,
 } from '../props'
-import {useLayer} from './layerContract'
 import {menu as menuStyle, menuStack} from './Menu.css'
 import {isTopMenu, pushMenu} from './menuStack'
 import {useMenuController} from './useMenuController'
@@ -71,7 +70,7 @@ export function Menu(props: MenuProps) {
   } = props
 
   const rootElementRef = useRef<HTMLDivElement | null>(null)
-  const {isTopLayer} = useLayer()
+  const isTopLayer = use(KitLayerContext)?.isTopLayer ?? true
   const [menuId] = useState(() => Symbol('menu'))
 
   useEffect(() => pushMenu(menuId), [menuId])

@@ -2,6 +2,7 @@ import {act, render, screen, waitFor, within} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
+import {LayerProvider, PortalProvider, useLayer} from '../../layer'
 import {Menu} from '../Menu'
 import {MenuButton} from '../MenuButton'
 import {MenuDivider} from '../MenuDivider'
@@ -186,6 +187,29 @@ describe('Menu', () => {
     expect(onEscape).toHaveBeenCalledTimes(1)
   })
 
+  it('ignores Escape and outside clicks while another layer is stacked above it', async () => {
+    const user = userEvent.setup()
+    const onEscape = vi.fn()
+    const onClickOutside = vi.fn()
+    render(
+      <LayerProvider>
+        <Menu aria-label="underneath" onClickOutside={onClickOutside} onEscape={onEscape}>
+          <MenuItem text="Item" />
+        </Menu>
+        <LayerProvider zOffset={10}>
+          <div>Overlay</div>
+        </LayerProvider>
+      </LayerProvider>,
+    )
+
+    act(() => {
+      document.body.dispatchEvent(new MouseEvent('mousedown', {bubbles: true}))
+    })
+    await user.keyboard('{Escape}')
+    expect(onClickOutside).not.toHaveBeenCalled()
+    expect(onEscape).not.toHaveBeenCalled()
+  })
+
   it('throws for an item outside a menu', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {})
     expect(() => render(<MenuItem text="Lost" />)).toThrow(/rendered in a Menu/)
@@ -322,5 +346,39 @@ describe('MenuButton', () => {
     await user.click(screen.getByRole('button', {name: 'Actions'}))
     await screen.findByRole('menu')
     expect(rowNames()).toEqual(['Edit', 'Duplicate'])
+  })
+
+  it('stacks above its LayerProvider and renders into the PortalProvider element', async () => {
+    function TopLayerProbe() {
+      const {isTopLayer} = useLayer()
+      return <output data-testid="top-layer">{String(isTopLayer)}</output>
+    }
+
+    const portalTarget = document.createElement('div')
+    document.body.append(portalTarget)
+    const user = userEvent.setup()
+
+    try {
+      render(
+        <PortalProvider element={portalTarget}>
+          <LayerProvider zOffset={600}>
+            <TopLayerProbe />
+            <Example />
+          </LayerProvider>
+        </PortalProvider>,
+      )
+
+      expect(screen.getByTestId('top-layer')).toHaveTextContent('true')
+
+      await user.click(screen.getByRole('button', {name: 'Actions'}))
+      const menu = await screen.findByRole('menu')
+      expect(portalTarget).toContainElement(menu)
+      expect(screen.getByTestId('top-layer')).toHaveTextContent('false')
+
+      const popup = menu.closest<HTMLElement>('[data-ui="MenuButton__popover"]')
+      expect(popup?.parentElement?.style.zIndex).toBe('1000')
+    } finally {
+      portalTarget.remove()
+    }
   })
 })
