@@ -1,6 +1,6 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
-import {type CSSProperties, type ElementType, type HTMLProps} from 'react'
+import {type CSSProperties, type ElementType, type HTMLProps, type Ref} from 'react'
 
 import {sx} from '../sx'
 import {layoutStyles, type Radius} from './layout'
@@ -19,7 +19,7 @@ const styles = stylex.create({
     boxShadow: 'inset 0 0 0 1px var(--card-kbd-border-color)',
     boxSizing: 'border-box',
   },
-  hotkeys: {display: 'inline-flex', alignItems: 'center'},
+  hotkeys: {display: 'inline-flex', alignItems: 'center', fontFamily: 'inherit'},
 })
 
 export interface KBDOwnProps extends KitOwnProps {
@@ -59,24 +59,30 @@ export interface HotkeysOwnProps extends KitOwnProps {
   keys?: string[]
 }
 
-export type HotkeysProps = HotkeysOwnProps & Omit<HTMLProps<HTMLElement>, 'as' | 'size' | 'ref'>
+export type HotkeysProps = HotkeysOwnProps &
+  Omit<HTMLProps<HTMLElement>, 'as' | 'size' | 'ref'> & {
+    /** The root `kbd` element. */
+    ref?: Ref<HTMLElement>
+  }
 
 /**
- * The keys of a keyboard shortcut, each as a `KBD`.
+ * The keys of a keyboard shortcut, each as a `KBD`, in a `kbd` root as in v4. It renders nothing
+ * for no keys.
  * @internal
  */
 export function Hotkeys(props: HotkeysProps) {
   const {fontSize, gap = 1, padding, radius, keys, xstyle, className, style, ...rest} = props
+  if (!keys || keys.length === 0) return null
   const all: StyleXArg[] = [styles.hotkeys]
   layoutStyles({gap}, all)
   all.push(xstyle)
   return (
-    <span data-ui="Hotkeys" {...rest} {...sx(all, className, style)}>
-      {keys?.map((key, index) => (
+    <kbd data-ui="Hotkeys" {...rest} {...sx(all, className, style)}>
+      {keys.map((key, index) => (
         <KBD key={`${key}-${index}`} fontSize={fontSize} padding={padding} radius={radius}>
           {key}
         </KBD>
       ))}
-    </span>
+    </kbd>
   )
 }
