@@ -95,6 +95,72 @@ describe('Autocomplete', () => {
     expect(screen.getByRole('combobox')).toHaveValue('apricot')
   })
 
+  it('commits a choice made with the keyboard alone, as a click would', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    const onChange = vi.fn()
+    const onQueryChange = vi.fn()
+    render(<Controlled onChange={onChange} onQueryChange={onQueryChange} onSelect={onSelect} />)
+    const input = screen.getByRole('combobox')
+    await user.keyboard('{Tab}')
+    expect(input).toHaveFocus()
+    await user.keyboard('ban')
+    await screen.findByRole('listbox')
+    await user.keyboard('{ArrowDown}{Enter}')
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith('banana')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('banana')
+    expect(onQueryChange).toHaveBeenLastCalledWith(null)
+    expect(input).toHaveValue('banana')
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument())
+    expect(input).toHaveFocus()
+  })
+
+  it('commits a click once, through the same path as the keyboard', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    const onChange = vi.fn()
+    render(<Controlled onChange={onChange} onSelect={onSelect} />)
+    await user.type(screen.getByRole('combobox'), 'ch')
+    await user.click(await screen.findByRole('option', {name: 'cherry'}))
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith('cherry')
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('cherry')
+  })
+
+  it('chooses the value that is already shown again', async () => {
+    const user = userEvent.setup()
+    const onSelect = vi.fn()
+    render(<Controlled onSelect={onSelect} value="apple" />)
+    const input = screen.getByRole('combobox')
+    await user.clear(input)
+    await user.type(input, 'apple')
+    await screen.findByRole('listbox')
+    await user.keyboard('{ArrowDown}{Enter}')
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith('apple')
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument())
+  })
+
+  it('lets Escape through to the parent while the list is closed, and keeps it while open', async () => {
+    const user = userEvent.setup()
+    const onParentKeyDown = vi.fn()
+    render(
+      <div onKeyDown={(event) => onParentKeyDown(event.key)} role="presentation">
+        <Controlled />
+      </div>,
+    )
+    const input = screen.getByRole('combobox')
+    await user.click(input)
+    await user.keyboard('{Escape}')
+    expect(onParentKeyDown).toHaveBeenCalledWith('Escape')
+
+    onParentKeyDown.mockClear()
+    await user.keyboard('ap')
+    await screen.findByRole('listbox')
+    await user.keyboard('{Escape}')
+    expect(onParentKeyDown).not.toHaveBeenCalledWith('Escape')
+    await waitFor(() => expect(screen.queryByRole('listbox')).not.toBeInTheDocument())
+    expect(input).toHaveValue('')
+  })
+
   it('drops the query on Escape and keeps the focus in the input', async () => {
     const user = userEvent.setup()
     const onQueryChange = vi.fn()

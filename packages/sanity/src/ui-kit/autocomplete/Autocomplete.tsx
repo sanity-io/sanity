@@ -63,8 +63,6 @@ const DEFAULT_RENDER_VALUE = (value: string, option?: BaseAutocompleteOption) =>
 const DEFAULT_FILTER_OPTION = (query: string, option: BaseAutocompleteOption) =>
   option.value.toLowerCase().indexOf(query.toLowerCase()) > -1
 
-const noop = () => {}
-
 /** Takes no part in the open state: the autocomplete decides when the popup is open */
 function keepOpenState(
   _open: boolean,
@@ -268,6 +266,8 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   const querying = !disabled && query !== null && (loading || focused)
   const deferredQuerying = useDeferredValue(querying)
   const expanded = querying && deferredQuerying
+  const listOpen =
+    expanded && !popover?.disabled && (renderPopover !== undefined || filteredOptions.length > 0)
 
   useEffect(() => {
     inputElement?.setCustomValidity(customValidity ?? '')
@@ -293,6 +293,20 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     }, 0)
   }
 
+  const handleValueChange = (
+    nextOption: Option | null,
+    details: {reason: string; cancel: () => void; allowPropagation: () => void},
+  ) => {
+    // Base UI clears the value on Escape while the list is closed. The query is what Escape
+    // drops, and the key goes on to whatever is around the field.
+    if (details.reason === 'escape-key') {
+      details.cancel()
+      details.allowPropagation()
+      return
+    }
+    if (nextOption) handleOptionSelect(nextOption.value)
+  }
+
   const handleOptionSelect = (nextValue: string) => {
     if (disabledRef.current) return
     dispatch({type: 'value/change', value: nextValue})
@@ -305,6 +319,12 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
 
   const handleRootKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {
+      // With the list open Escape closes the list and stops here, so that a dialog or popover
+      // around the field stays open. With the list closed it goes on to them, as in v4.
+      if (listOpen) {
+        event.stopPropagation()
+        event.nativeEvent.stopPropagation()
+      }
       dispatch({type: 'root/escape'})
       popoverMouseWithinRef.current = false
       onQueryChange?.(null)
@@ -363,6 +383,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       ...popover,
     },
     'bottom-start',
+    {anchor: popover?.referenceElement ?? fieldElement, open: expanded},
   )
 
   const {
@@ -407,7 +428,6 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
                 className={autocompleteOption}
                 disabled={loading}
                 key={option.value}
-                onClick={() => handleOptionSelect(option.value)}
                 render={<li />}
                 value={option}
               >
@@ -456,8 +476,14 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
               <Combobox.Popup
                 {...popoverParts.popup}
                 data-ui={popoverParts.popup['data-ui'] ?? 'AutoComplete__popover'}
-                onMouseEnter={handlePopoverMouseEnter}
-                onMouseLeave={handlePopoverMouseLeave}
+                onMouseEnter={(event) => {
+                  handlePopoverMouseEnter()
+                  popover?.onMouseEnter?.(event)
+                }}
+                onMouseLeave={(event) => {
+                  handlePopoverMouseLeave()
+                  popover?.onMouseLeave?.(event)
+                }}
                 ref={resultsPopoverElementRef}
               >
                 {content}
@@ -500,7 +526,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
           dispatch({type: 'root/setActiveValue', value: option ? option.value : null})
         }
         onOpenChange={keepOpenState}
-        onValueChange={noop}
+        onValueChange={handleValueChange}
         open={expanded}
         readOnly={readOnly}
         value={currentOption ?? null}

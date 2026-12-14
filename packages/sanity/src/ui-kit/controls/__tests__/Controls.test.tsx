@@ -58,6 +58,16 @@ describe('Button', () => {
     expect(button.querySelector('[data-ui="ButtonLoading"] [data-ui="Spinner"]')).not.toBeNull()
   })
 
+  test('keeps the spinner of a loading button decorative: the button already says it is busy', () => {
+    render(<Button text="Save" loading />)
+    const spinner = screen.getByRole('button').querySelector('[data-ui="Spinner"]')!
+
+    expect(spinner).toHaveAttribute('aria-hidden', 'true')
+    expect(spinner).not.toHaveAttribute('role')
+    expect(spinner).not.toHaveAttribute('aria-label')
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
+  })
+
   test('renders as a link with `as`, keeping the href and no button type', () => {
     render(<Button as="a" href="/docs" text="Docs" target="_blank" rel="noreferrer" />)
     const link = screen.getByRole('link', {name: 'Docs'})

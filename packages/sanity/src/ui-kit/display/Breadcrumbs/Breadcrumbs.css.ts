@@ -25,4 +25,5 @@ export const hiddenItems = css({
   gridTemplateColumns: 'minmax(0, 1fr)',
   listStyle: 'none',
   margin: 0,
+  overflow: 'auto',
 })

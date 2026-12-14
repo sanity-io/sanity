@@ -21,7 +21,9 @@ export interface SpinnerProps extends Omit<ComponentProps<'svg'>, 'ref'> {
 const DEFAULT_LABEL = 'Loading...'
 
 /**
- * Indicates that something is loading for an indeterminate amount of time.
+ * Indicates that something is loading for an indeterminate amount of time. It is a `status` with an
+ * accessible name, unless it is `aria-hidden`: then it is decoration, for a parent that already
+ * announces the loading state (a loading `Button` has `aria-busy`).
  * @public
  */
 export function Spinner({className, size = 2, ...props}: SpinnerProps) {
@@ -35,10 +37,12 @@ export function Spinner({className, size = 2, ...props}: SpinnerProps) {
       })
     : DEFAULT_LABEL
 
+  const decorative = props['aria-hidden'] === true || props['aria-hidden'] === 'true'
+
   return (
     <Icon
-      aria-label={label}
-      role="status"
+      aria-label={decorative ? undefined : label}
+      role={decorative ? undefined : 'status'}
       {...props}
       className={clsx(spinner, className)}
       icon={SpinnerIcon}
