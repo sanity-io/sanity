@@ -1,3 +1,4 @@
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 
 export const layoutStyles = stylex.create({
@@ -25,5 +26,15 @@ export const layoutStyles = stylex.create({
     flexShrink: 0,
     minHeight: 0,
     minWidth: 0,
+  },
+  /** The size of a `@sanity/ui` 4 heading of size 1. */
+  heading1: {
+    fontSize: primitives['--sanity-font-heading-1-font-size'],
+    lineHeight: primitives['--sanity-font-heading-1-line-height'],
+  },
+  /** The size of a `@sanity/ui` 4 heading of size 2. */
+  heading2: {
+    fontSize: primitives['--sanity-font-heading-2-font-size'],
+    lineHeight: primitives['--sanity-font-heading-2-line-height'],
   },
 })

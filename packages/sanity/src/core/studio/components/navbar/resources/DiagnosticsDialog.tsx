@@ -1,7 +1,9 @@
 /* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {DownloadIcon} from '@sanity/icons/Download'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {
   useCallback,
   useEffect,
@@ -11,10 +13,10 @@ import {
   useState,
   version as reactVersion,
 } from 'react'
-import {Spinner, Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {StudioCard, useStudioToast} from '../../../../astryx'
 import {useClient} from '../../../../hooks/useClient'
 import {SANITY_VERSION} from '../../../../version'
 import {downloadSchema} from '../../../diagnostics/downloadSchema'
@@ -32,7 +34,21 @@ import {studioRequestPerformance} from '../../../diagnostics/requestPerformance'
 import {useCopyToClipboard} from '../../../hooks/useCopyToClipboard'
 import {useWorkspace} from '../../../workspace'
 import {useWorkspaces} from '../../../workspaces/useWorkspaces'
+import {layoutStyles} from '../layoutStyles'
 import {DiagnosticsReport} from './DiagnosticsReport'
+
+const styles = stylex.create({
+  body: {
+    height: '100%',
+  },
+  loading: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  report: {
+    flex: 1,
+  },
+})
 
 interface DiagnosticsDialogProps {
   onClose: () => void
@@ -40,7 +56,7 @@ interface DiagnosticsDialogProps {
 
 /** @internal */
 export function DiagnosticsDialog({onClose}: DiagnosticsDialogProps) {
-  const toast = useToast()
+  const toast = useStudioToast()
   const dialogId = useId()
   const workspace = useWorkspace()
   const workspaces = useWorkspaces()
@@ -162,46 +178,50 @@ export function DiagnosticsDialog({onClose}: DiagnosticsDialogProps) {
       onClose={onClose}
       width={2}
     >
-      <Flex gap={4} height="100%" flexDirection="column">
+      <VStack gap={5} xstyle={[layoutStyles.shrinkable, styles.body]}>
         {!diagnostics && !error ? (
-          <Flex
-            alignItems="center"
-            flexDirection="column"
-            flexBasis="0%"
-            flexGrow={1}
+          <VStack
+            align="center"
             gap={3}
-            justifyContent="center"
+            justify="center"
+            xstyle={[layoutStyles.shrinkable, styles.loading]}
           >
             <Spinner />
-            <Text muted size={1} as="div" trim={true}>
+            <Text as="div" hasCapsize type="supporting">
               Gathering diagnostics…
             </Text>
-          </Flex>
+          </VStack>
         ) : null}
 
         {error ? (
-          <Card padding={4} radius={2} tone="critical">
-            <VStack gap={4}>
-              <Text size={1} tone="critical" as="div" trim={true}>
+          <StudioCard padding={4} radius={2} tone="critical">
+            <VStack gap={5} xstyle={layoutStyles.shrinkable}>
+              <Text as="div" color="inherit" hasCapsize type="supporting">
                 Could not gather diagnostics: {error}
               </Text>
-              <Flex>
+              <VStack align="start" xstyle={layoutStyles.shrinkable}>
                 <Button mode="ghost" onClick={handleRunAgain} text="Run again" />
-              </Flex>
+              </VStack>
             </VStack>
-          </Card>
+          </StudioCard>
         ) : null}
 
         {diagnostics ? (
-          <Card flex={1} overflow="auto" padding={3} radius={2} tone="transparent">
+          <StudioCard
+            overflow="auto"
+            padding={3}
+            radius={2}
+            tone="transparent"
+            xstyle={styles.report}
+          >
             <DiagnosticsReport
               diagnostics={diagnostics}
               onDownloadSchema={handleOpenSchemaWarning}
               onRunAgain={handleRunAgain}
             />
-          </Card>
+          </StudioCard>
         ) : null}
-      </Flex>
+      </VStack>
 
       {schemaWarningOpen ? (
         <Dialog
@@ -219,12 +239,12 @@ export function DiagnosticsDialog({onClose}: DiagnosticsDialogProps) {
           onClose={handleCloseSchemaWarning}
           width={1}
         >
-          <Card padding={3} radius={2} tone="caution">
-            <Text size={1}>
+          <StudioCard padding={3} radius={2} tone="caution">
+            <Text as="div" color="inherit" type="supporting">
               The schema may contain sensitive information, such as field names, descriptions and
               initial values. Only share it with Sanity support.
             </Text>
-          </Card>
+          </StudioCard>
         </Dialog>
       ) : null}
     </Dialog>
