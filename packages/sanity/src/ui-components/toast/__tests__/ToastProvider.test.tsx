@@ -1,0 +1,118 @@
+import {act, render, screen} from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import {type ReactNode, useEffect} from 'react'
+import {describe, expect, it, vi} from 'vitest'
+
+import {ToastProvider} from '../ToastProvider'
+import {type ToastContextValue, useToast} from '../useToast'
+
+function Pusher({onToast}: {onToast: (toast: ToastContextValue) => void}) {
+  const toast = useToast()
+  useEffect(() => {
+    onToast(toast)
+  }, [onToast, toast])
+  return null
+}
+
+function renderToasts(children?: ReactNode) {
+  const pushes: ToastContextValue[] = []
+  const result = render(
+    <ToastProvider>
+      <Pusher onToast={(value) => pushes.push(value)} />
+      {children}
+    </ToastProvider>,
+  )
+  return {...result, pushes}
+}
+
+function getToast(title: string) {
+  return screen.getAllByText(title)[0].closest('[data-ui="Toast"]')
+}
+
+describe('ToastProvider', () => {
+  it('shows a pushed toast with its title and description', async () => {
+    const {pushes} = renderToasts()
+
+    await act(async () => {
+      pushes[0].push({title: 'Published', description: 'The document is live'})
+    })
+
+    expect(getToast('Published')).toBeInTheDocument()
+    expect(screen.getAllByText('The document is live').length).toBeGreaterThan(0)
+  })
+
+  it.each([
+    ['error', 'critical'],
+    ['warning', 'caution'],
+    ['success', 'positive'],
+    ['info', 'neutral'],
+  ] as const)('maps the %s status to the %s tone', async (status, tone) => {
+    const {pushes} = renderToasts()
+
+    await act(async () => {
+      pushes[0].push({status, title: `A ${status} toast`})
+    })
+
+    expect(getToast(`A ${status} toast`)).toHaveClass(`sui-tone-${tone}`)
+  })
+
+  it('renders nodes as the title and the description', async () => {
+    const {pushes} = renderToasts()
+
+    await act(async () => {
+      pushes[0].push({
+        title: <em data-testid="rich-title">Rich title</em>,
+        description: <strong data-testid="rich-description">Rich description</strong>,
+      })
+    })
+
+    expect(screen.getByTestId('rich-title')).toBeInTheDocument()
+    expect(screen.getByTestId('rich-description')).toBeInTheDocument()
+  })
+
+  it('updates the toast that has the same id', async () => {
+    const {pushes} = renderToasts()
+
+    await act(async () => {
+      pushes[0].push({id: 'upload', title: 'Uploading'})
+    })
+    await act(async () => {
+      pushes[0].push({id: 'upload', status: 'success', title: 'Uploaded'})
+    })
+
+    expect(screen.queryAllByText('Uploading')).toHaveLength(0)
+    expect(getToast('Uploaded')).toBeInTheDocument()
+  })
+
+  it('calls onClose when the toast is dismissed', async () => {
+    const onClose = vi.fn()
+    const {pushes} = renderToasts()
+
+    await act(async () => {
+      pushes[0].push({title: 'Dismiss me', duration: Infinity, onClose})
+    })
+    await userEvent.click(screen.getByRole('button', {name: 'Dismiss: Dismiss me', hidden: true}))
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps one push function while toasts come and go', async () => {
+    const {pushes} = renderToasts()
+
+    await act(async () => {
+      pushes[0].push({title: 'First'})
+    })
+    await act(async () => {
+      pushes[0].push({title: 'Second'})
+    })
+
+    expect(new Set(pushes).size).toBe(1)
+  })
+
+  it('throws outside of a ToastProvider', () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    expect(() => render(<Pusher onToast={() => undefined} />)).toThrow(
+      'useToast(): missing context value',
+    )
+  })
+})
