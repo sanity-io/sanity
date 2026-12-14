@@ -86,17 +86,11 @@ describe('HighlightedCode', () => {
     },
   )
 
-  it('sets Vision syntax custom properties for both light and dark themes', () => {
-    const {unmount} = renderHighlighted('const x = 1', 'typescript', 'light')
-    const lightPre = screen.getByTestId('highlighted-code')
-    const lightKeyword = lightPre.style.getPropertyValue('--vision-syntax-keyword')
-    expect(lightKeyword).toBeTruthy()
-    unmount()
-
-    renderHighlighted('const x = 1', 'typescript', 'dark')
-    const darkPre = screen.getByTestId('highlighted-code')
-    const darkKeyword = darkPre.style.getPropertyValue('--vision-syntax-keyword')
-    expect(darkKeyword).toBeTruthy()
-    expect(darkKeyword).not.toBe(lightKeyword)
+  it('sets Vision syntax custom properties to the theme syntax tokens, which follow the scheme', () => {
+    renderHighlighted('const x = 1', 'typescript', 'light')
+    const pre = screen.getByTestId('highlighted-code')
+    expect(pre.style.getPropertyValue('--vision-syntax-keyword')).toBe(
+      'var(--sanity-color-syntax-keyword)',
+    )
   })
 })

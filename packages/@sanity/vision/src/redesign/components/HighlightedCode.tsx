@@ -60,10 +60,7 @@ export function HighlightedCode({
   const theme = useTheme()
   const {font} = useThemeV2()
   const codeSize = font.code.sizes[size]
-  const syntaxProperties = useMemo(
-    () => visionSyntaxProperties(createHighlightSpecs(theme)),
-    [theme],
-  )
+  const syntaxProperties = useMemo(() => visionSyntaxProperties(createHighlightSpecs()), [])
 
   const syncTokens = useMemo(
     () => loadedHighlighter?.highlightSync(code, language) ?? null,

@@ -44,7 +44,7 @@ export interface ExportQueryDialogProps {
 function HighlightedCode(props: {file: ExportSnippetFile}) {
   const {file} = props
   const theme = useTheme()
-  const specs = useMemo(() => createHighlightSpecs(theme), [theme])
+  const specs = useMemo(() => createHighlightSpecs(), [])
   const spans = useMemo(() => highlightSnippet(file, specs), [file, specs])
   // oxlint-disable-next-line no-deprecated -- the editors' theme reads the same v1 fonts
   const {family, sizes} = theme.sanity.fonts.code
@@ -241,7 +241,6 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
                 data-copied={copied ? 'true' : undefined}
                 data-testid="vision-export-query-copy"
                 iconStart={copied ? CheckmarkIcon : CopyIcon}
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="secondary"
                 onClick={() => void copyAll()}
                 text={

@@ -48,7 +48,6 @@ export function ParamsActionsMenu({tab, params}: ParamsActionsMenuProps) {
             aria-label={t('vision.params.actions')}
             data-testid="vision-params-menu-button"
             icon={EllipsisHorizontalIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
           />
         }

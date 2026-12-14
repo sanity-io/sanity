@@ -185,7 +185,6 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
                   <Flex>
                     <Button
                       data-testid={`vision-${mode}-open-anyway`}
-                      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                       level="secondary"
                       onClick={openLastAttempt}
                       text={t('vision.generate.open-anyway')}

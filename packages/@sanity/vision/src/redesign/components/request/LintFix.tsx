@@ -152,7 +152,6 @@ export function LintFix({tab, params, findings, client, agent, onApplyFixes}: Li
                 <Flex>
                   <Ui5Button
                     data-testid="vision-lint-fix-open-anyway"
-                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                     level="secondary"
                     onClick={openLastAttempt}
                     text={t('vision.lint.fix.open-anyway')}

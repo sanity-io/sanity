@@ -594,7 +594,6 @@ function ListInput(props: {
             aria-label={t('vision.params-form.remove-item')}
             disabled={disabled}
             icon={TrashIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
             onClick={() => onChange(items.filter((_, i) => i !== index))}
           />
@@ -619,7 +618,6 @@ function ListInput(props: {
           data-testid={`vision-params-form-${param.name}-add`}
           disabled={disabled || truncated}
           iconStart={AddIcon}
-          // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
           level="secondary"
           onClick={() => onChange([...items, kind === 'number' || kind === 'integer' ? 0 : ''])}
           text={t('vision.params-form.add-item')}
@@ -749,7 +747,6 @@ function ParamField(props: {
             data-testid={`vision-params-form-${param.name}-clear`}
             disabled={disabled || value === null}
             icon={CloseIcon}
-            // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
             level="tertiary"
             onClick={() => onChange(null)}
           />
@@ -859,7 +856,6 @@ function ParamField(props: {
                 <Button
                   data-testid={`vision-params-form-${param.name}-lint-fix`}
                   disabled={disabled}
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"
                   onClick={() => {
                     props.onApplySuggestion?.()
@@ -1001,7 +997,6 @@ export function ParamsForm({
               <Box flexGrow={1} />
               <Button
                 data-testid="vision-params-form-remove-all"
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="tertiary"
                 onClick={removeUnused}
                 text={t('vision.params-form.remove-all')}
@@ -1018,7 +1013,6 @@ export function ParamsForm({
                   </Text>
                 </Box>
                 <Button
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="tertiary"
                   onClick={() => setValue(name, undefined)}
                   text={t('vision.params-form.remove')}
