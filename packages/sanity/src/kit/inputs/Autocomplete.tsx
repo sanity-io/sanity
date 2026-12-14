@@ -311,11 +311,13 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     inputElement?.setCustomValidity(customValidity ?? '')
   }, [customValidity, inputElement])
 
-  // As in v4, a new `value` from the caller replaces what was typed since the last selection
+  // As in v4, a new `value` from the caller replaces what was typed since the last selection, and
+  // the last value the caller gave is kept while it passes none, as a field does while focused
   const [seenValue, setSeenValue] = useState(valueProp)
   if (valueProp !== seenValue) {
     setSeenValue(valueProp)
     if (query !== null) setQuery(null)
+    if (valueProp !== undefined && valueProp !== selected) setSelected(valueProp)
   }
 
   const updateQuery = (next: string | null) => {

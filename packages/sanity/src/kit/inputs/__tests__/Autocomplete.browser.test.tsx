@@ -146,6 +146,41 @@ describe('Autocomplete dismissal', () => {
     expect(queries.at(-1)).toBeNull()
   })
 
+  test('keeps the last value its caller gave while the caller passes none, as v4 does', async () => {
+    function FreeText() {
+      const [text, setText] = useState('')
+      const [focused, setFocused] = useState(false)
+      return (
+        <KitRoot>
+          <Autocomplete
+            aria-label="Key"
+            id="key"
+            onBlur={() => setFocused(false)}
+            onFocus={() => setFocused(true)}
+            onQueryChange={(query) => {
+              if (query !== null) setText(query)
+            }}
+            options={FRUIT}
+            value={focused ? undefined : text}
+          />
+          <button style={{bottom: 8, position: 'fixed', right: 8}} type="button">
+            Elsewhere
+          </button>
+        </KitRoot>
+      )
+    }
+    await render(<FreeText />)
+    const input = page.getByRole('combobox', {name: 'Key'})
+    await userEvent.click(input)
+    await userEvent.keyboard('audience')
+    await userEvent.click(page.getByRole('button', {name: 'Elsewhere'}))
+    await expect.element(input).toHaveValue('audience')
+
+    await userEvent.click(input)
+    await userEvent.keyboard('2')
+    await expect.element(input).toHaveValue('audience2')
+  })
+
   test('a read-only field has no open button', async () => {
     await render(<Dismissable queries={[]} readOnly />)
     await expect.element(page.getByRole('combobox', {name: 'Fruit'})).toBeVisible()
