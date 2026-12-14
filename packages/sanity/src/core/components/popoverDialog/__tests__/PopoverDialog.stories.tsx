@@ -1,12 +1,11 @@
-import {type ResponsiveWidthProps, Flex, Stack, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {useState} from 'react'
-import {Text} from 'ui5'
 
+import {Flex, type Responsive, Stack, Text, TextInput} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {PopoverDialog} from '../PopoverDialog'
 
-function PopoverDialogStory(props: {width: ResponsiveWidthProps['width']}) {
+function PopoverDialogStory(props: {width: Responsive<number | 'auto'>}) {
   const [referenceElement, setReferenceElement] = useState<HTMLButtonElement | null>(null)
   const [open, setOpen] = useState(true)
   const [title, setTitle] = useState('Anna Karenina')

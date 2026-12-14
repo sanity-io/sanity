@@ -1,6 +1,6 @@
-import {styled} from 'styled-components'
-import {Text, Flex} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Flex, Text} from '../../../kit'
 import {useDocumentLastEditedBy} from '../../store/translog/useDocumentLastEditedBy'
 import {useUser} from '../../store/user/hooks'
 import {AvatarSkeleton, UserAvatar} from '../userAvatar/UserAvatar'
@@ -10,17 +10,18 @@ import {AvatarSkeleton, UserAvatar} from '../userAvatar/UserAvatar'
 // nothing is lost when the label is hidden. `width: 100%` is required: `container-type: inline-size`
 // imposes size containment, so without a definite width the element collapses to ~0 (a shrink-to-fit
 // flex item derives no intrinsic width once contained) and the query would report "narrow" always.
-const CellRoot = styled(Flex)`
-  container-type: inline-size;
-  width: 100%;
-  min-width: 0;
-`
-const NameText = styled(Text)`
-  min-width: 0;
-  @container (max-width: 108px) {
-    display: none;
-  }
-`
+const styles = stylex.create({
+  cellRoot: {
+    containerType: 'inline-size',
+    width: '100%',
+    minWidth: 0,
+  },
+  // `truncate` makes the name a block, so that is its `display` until the cell is too narrow
+  name: {
+    minWidth: 0,
+    display: {'default': 'block', '@container (max-width: 108px)': 'none'},
+  },
+})
 
 /**
  * Presentation for an "Edited by" cell: the avatar + display name of a resolved editor id. A
@@ -49,14 +50,14 @@ export function EditedByAvatar({
   }
 
   return (
-    <CellRoot alignItems="center" gap={2}>
+    <Flex alignItems="center" gap={2} xstyle={styles.cellRoot}>
       <UserAvatar size={0} user={userId} withTooltip />
       {user?.displayName && (
-        <NameText muted size={1} truncate={1} forwardedAs="div" trim={true}>
+        <Text muted size={1} truncate={1} as="div" trim={true} xstyle={styles.name}>
           {user.displayName}
-        </NameText>
+        </Text>
       )}
-    </CellRoot>
+    </Flex>
   )
 }
 

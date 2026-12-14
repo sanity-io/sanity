@@ -1,8 +1,7 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Box, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Icon, Text} from 'ui5'
 
+import {Box, Card, Flex, Stack, Icon, Text} from '../../../../kit'
 import {TextWithTone} from '../../textWithTone/TextWithTone'
 import {PreviewCard} from '../PreviewCard'
 

@@ -1,9 +1,8 @@
 import {CircleIcon} from '@sanity/icons/Circle'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
+import {type ButtonTone, Card, Flex, Stack, Text} from '../../../kit'
 import {StatusButton} from '../StatusButton'
 
 // The tones the status dot is tinted with, via `--card-badge-<tone>-dot-color`.

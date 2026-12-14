@@ -1,21 +1,18 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {type ReactNode, useState} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../test/browser/testHelpers'
+import {KitRoot} from '../../../kit'
 import {getOffsetsTo} from '../../changeIndicators/helpers/getOffsetsTo'
 import {PopoverDialog} from './PopoverDialog'
-
-const theme = buildTheme()
 
 function Harness(props: {children?: ReactNode}) {
   const [referenceElement, setReferenceElement] = useState<HTMLButtonElement | null>(null)
 
   return (
-    <ThemeProvider theme={theme}>
+    <KitRoot>
       <button ref={setReferenceElement} type="button">
         Open
       </button>
@@ -29,7 +26,7 @@ function Harness(props: {children?: ReactNode}) {
           {props.children ?? <div>popover body</div>}
         </PopoverDialog>
       )}
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 

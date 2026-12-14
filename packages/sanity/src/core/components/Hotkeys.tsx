@@ -1,12 +1,13 @@
-import {Hotkeys as UIHotkeys, type HotkeysProps as UIHotkeysProps} from '@sanity/ui'
 import {type HTMLProps, type RefAttributes} from 'react'
+
+import {Hotkeys as KitHotkeys, type HotkeysProps as KitHotkeysProps} from '../../kit'
 
 /**
  * Properties for the `Hotkeys` component.
  *
  * @public
  */
-export type HotkeysProps = UIHotkeysProps & {
+export type HotkeysProps = KitHotkeysProps & {
   /**
    * Whether to make the keys platform-aware (eg `alt` to `option` on Apple devices).
    *
@@ -19,7 +20,7 @@ export type HotkeysProps = UIHotkeysProps & {
 /**
  * Renders given `keys` as "keycaps" visually.
  *
- * This is a wrapper around `@sanity/ui`'s `Hotkeys` component, which allows for altering keys
+ * This is a wrapper around the studio kit's `Hotkeys` component, which allows for altering keys
  * (eg `alt` to `option`) on Apple devices unless `makePlatformAware` is set to `false`.
  *
  * @param props - Properties to render with
@@ -28,7 +29,7 @@ export type HotkeysProps = UIHotkeysProps & {
  */
 export function Hotkeys({makePlatformAware = true, keys: hotKeys = [], ...props}: HotkeysProps) {
   const keys = makePlatformAware ? hotKeys.map(platformifyKey) : hotKeys
-  return <UIHotkeys {...props} keys={keys} />
+  return <KitHotkeys {...props} keys={keys} />
 }
 
 /**

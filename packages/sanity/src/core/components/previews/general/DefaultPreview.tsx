@@ -1,9 +1,8 @@
-import {rem, Skeleton, TextSkeleton} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {Box, Flex, Skeleton, Text, TextSkeleton} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {LinearProgress} from '../../progress/LinearProgress'
 import {Media} from '../_common/Media'
@@ -37,33 +36,62 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const Root = styled(Flex)`
-  height: ${rem(PREVIEW_SIZES.default.media.height)};
-  box-sizing: content-box;
-`
+// `root.height` is `PREVIEW_SIZES.default.media.height`: StyleX only takes literals here
+const styles = stylex.create({
+  root: {
+    height: 33,
+    boxSizing: 'content-box',
+  },
+  titleSkeleton: {
+    maxWidth: 160,
+    width: '80%',
+  },
+  subtitleSkeleton: {
+    maxWidth: 120,
+    width: '60%',
+  },
+})
 
-const TitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(160)};
-  width: 80%;
-`
+function TitleSkeleton(props: {delay: number}) {
+  return (
+    <TextSkeleton animated delay={props.delay} radius={1} size={1} xstyle={styles.titleSkeleton} />
+  )
+}
 
-const SubtitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(120)};
-  width: 60%;
-`
+function SubtitleSkeleton(props: {delay: number}) {
+  return (
+    <TextSkeleton
+      animated
+      delay={props.delay}
+      radius={1}
+      size={1}
+      xstyle={styles.subtitleSkeleton}
+    />
+  )
+}
+
 const SKELETON_DELAY = 300
 /**
  * @hidden
  * @beta
  */
 export function DefaultPreview(props: DefaultPreviewProps) {
-  const {title, subtitle, media, status, isPlaceholder, children, styles, progress} = props
+  const {
+    title,
+    subtitle,
+    media,
+    status,
+    isPlaceholder,
+    children,
+    styles: classNames,
+    progress,
+  } = props
   const {t} = useTranslation()
-  const rootClassName = clsx(styles?.root, Boolean(subtitle) && styles?.hasSubtitle)
+  const rootClassName = clsx(classNames?.root, Boolean(subtitle) && classNames?.hasSubtitle)
   const isUploading = typeof progress === 'number' && progress > -1
 
   const statusNode = status && (
-    <Box className={styles?.status} data-testid="default-preview__status">
+    <Box className={classNames?.status} data-testid="default-preview__status">
       {renderPreviewNode(status, 'default')}
     </Box>
   )
@@ -75,9 +103,10 @@ export function DefaultPreview(props: DefaultPreviewProps) {
     const showSubtitleSkeleton = subtitle === undefined || Boolean(subtitle)
 
     return (
-      <Root
+      <Flex
+        xstyle={styles.root}
         alignItems="center"
-        className={styles?.placeholder}
+        className={classNames?.placeholder}
         data-testid="default-preview"
         padding={2}
         paddingLeft={media ? 2 : 3}
@@ -109,12 +138,13 @@ export function DefaultPreview(props: DefaultPreviewProps) {
             {statusNode}
           </Box>
         </Flex>
-      </Root>
+      </Flex>
     )
   }
 
   return (
-    <Root
+    <Flex
+      xstyle={styles.root}
       alignItems="center"
       className={rootClassName}
       data-testid="default-preview"
@@ -128,13 +158,13 @@ export function DefaultPreview(props: DefaultPreviewProps) {
               dimensions={DEFAULT_MEDIA_DIMENSIONS}
               layout="default"
               media={media as any}
-              styles={styles}
+              styles={classNames}
             />
           </Box>
         )}
 
         <Flex
-          className={styles?.heading}
+          className={classNames?.heading}
           data-testid="default-preview__header"
           flexBasis="0%"
           flexGrow={1}
@@ -145,7 +175,7 @@ export function DefaultPreview(props: DefaultPreviewProps) {
           {!isUploading && (
             <>
               <Text
-                className={styles?.title}
+                className={classNames?.title}
                 size={1}
                 style={{color: 'inherit'}}
                 truncate={1}
@@ -166,7 +196,7 @@ export function DefaultPreview(props: DefaultPreviewProps) {
                   muted
                   size={1}
                   truncate={1}
-                  className={styles?.subtitle}
+                  className={classNames?.subtitle}
                   as="div"
                   trim={true}
                   style={{color: 'var(--card-muted-fg-color)'}}
@@ -182,8 +212,8 @@ export function DefaultPreview(props: DefaultPreviewProps) {
           {statusNode}
         </Box>
 
-        {children && <div className={styles?.children}>{children}</div>}
+        {children && <div className={classNames?.children}>{children}</div>}
       </Flex>
-    </Root>
+    </Flex>
   )
 }

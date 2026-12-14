@@ -1,13 +1,29 @@
 import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
-import {Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
-import {Text, Box, Icon} from 'ui5'
 
+import {Box, Icon, Inline, Text} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import useDialogTimeZone from '../../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
+
+// The element query is the marker: the small button shows below 600px, the large one from there
+const styles = stylex.create({
+  small: {
+    display: {
+      default: 'block',
+      [stylex.when.ancestor(':is([data-eq-min~="2"])')]: 'none',
+    },
+  },
+  large: {
+    display: {
+      default: 'none',
+      [stylex.when.ancestor(':is([data-eq-min~="2"])')]: 'block',
+    },
+  },
+})
 
 /**
  * @internal
@@ -52,7 +68,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
         */}
           {useElementQueries ? (
             <>
-              <Box className="button-small">
+              <Box xstyle={styles.small}>
                 {allowTimeZoneSwitch ? (
                   <Button
                     data-testid="timezone-button"
@@ -74,7 +90,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                   </Inline>
                 )}
               </Box>
-              <Box className="button-large">
+              <Box xstyle={styles.large}>
                 {allowTimeZoneSwitch ? (
                   <Button
                     data-testid="timezone-button"

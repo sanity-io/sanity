@@ -1,8 +1,7 @@
 import {type CurrentUser} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../kit'
 import {InsufficientPermissionsMessage} from '../InsufficientPermissionsMessage'
 
 const EDITOR: CurrentUser = {

@@ -1,6 +1,6 @@
-import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {Box, Flex, Text} from '../../../../kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
@@ -130,7 +130,7 @@ export function DetailPreview(props: DetailPreviewProps) {
 
             {description && (
               <Box marginTop={1}>
-                <DescriptionText muted size={1} forwardedAs="div" trim={true} truncate={2}>
+                <DescriptionText muted size={1} as="div" trim={true} truncate={2}>
                   {renderPreviewNode(description, 'detail')}
                 </DescriptionText>
               </Box>

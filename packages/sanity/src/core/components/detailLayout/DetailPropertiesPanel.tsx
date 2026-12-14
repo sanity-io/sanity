@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {Fragment, type ReactNode} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, VStack} from 'ui5'
+
+import {Box, Card, Flex, Text, themeValues, VStack} from '../../../kit'
 
 // At or above this many rows, a `multiColumn` section splits into two side-by-side columns so a
 // long list (e.g. six targeting conditions) reads as a compact block instead of a tall stack.
@@ -13,53 +12,47 @@ const MULTI_COLUMN_THRESHOLD = 5
 // the title's top half-leading below.
 const TITLE_SIZE = 4
 
-// The panel sizes to its content (so a short two-row panel doesn't leave a wide empty gap) but never
-// grows past a sensible max, at which point long values truncate instead of stretching the pane.
-//
 // margin-top drops the panel by the title's top half-leading so its top border lines up with the
 // title's visible cap-height beside it (a text line-box is taller than its glyphs, so the title cap
 // sits a few px below its layout top). Compensating on the panel — moving it down — rather than
 // lifting the title up avoids clipping the title's caps under an overflow-hidden header. Derived from
 // theme font metrics so it tracks the type scale.
-const PropertiesCard = styled(Card)<{$maxWidth: number}>((props) => {
-  const {font} = getTheme_v2(props.theme)
-  const {fontSize, lineHeight} = font.text.sizes[TITLE_SIZE]
-  const titleTopLeading = Math.round((lineHeight - fontSize) / 2)
-  return css`
-    width: fit-content;
-    max-width: ${props.$maxWidth}px;
-    margin-top: ${titleTopLeading}px;
-  `
+const {fontSize: TITLE_FONT_SIZE, lineHeight: TITLE_LINE_HEIGHT} =
+  themeValues.fonts.text.sizes[TITLE_SIZE]
+const TITLE_TOP_LEADING = Math.round((TITLE_LINE_HEIGHT - TITLE_FONT_SIZE) / 2)
+
+const styles = stylex.create({
+  // The panel sizes to its content (so a short two-row panel doesn't leave a wide empty gap) but
+  // never grows past a sensible max, at which point long values truncate instead of stretching the
+  // pane.
+  propertiesCard: (maxWidth: number, marginTop: number) => ({
+    width: 'fit-content',
+    maxWidth,
+    marginTop,
+  }),
+  // One grid per section so every row shares column tracks and stays aligned:
+  //  - glyph  (auto) — only present when the section has glyphs
+  //  - label  (max-content) — sizes to the widest label, so labels never truncate and values start on
+  //                           one clean left edge
+  //  - value  (minmax(0, 1fr)) — takes the rest; min-width:0 lets a long value truncate in its column
+  // grid-auto-rows keeps every row on an even minimum height, matching the old rhythm.
+  sectionGrid: {
+    display: 'grid',
+    alignItems: 'center',
+    columnGap: 12,
+    rowGap: 6,
+    gridAutoRows: 'minmax(25px, auto)',
+  },
+  withGlyphs: {gridTemplateColumns: 'auto max-content minmax(0, 1fr)'},
+  withoutGlyphs: {gridTemplateColumns: 'max-content minmax(0, 1fr)'},
+  glyphCell: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: 20,
+  },
+  sectionTitle: {textTransform: 'uppercase'},
 })
-
-// One grid per section so every row shares column tracks and stays aligned:
-//  - glyph  (auto) — only present when the section has glyphs
-//  - label  (max-content) — sizes to the widest label, so labels never truncate and values start on
-//                           one clean left edge
-//  - value  (minmax(0, 1fr)) — takes the rest; min-width:0 lets a long value truncate in its column
-// grid-auto-rows keeps every row on an even minimum height, matching the old rhythm.
-const SectionGrid = styled.div<{$hasGlyphs: boolean}>`
-  display: grid;
-  align-items: center;
-  column-gap: 12px;
-  row-gap: 6px;
-  grid-auto-rows: minmax(25px, auto);
-  ${(props) =>
-    props.$hasGlyphs
-      ? css`
-          grid-template-columns: auto max-content minmax(0, 1fr);
-        `
-      : css`
-          grid-template-columns: max-content minmax(0, 1fr);
-        `}
-`
-
-const GlyphCell = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-`
 
 /**
  * A single row: an optional leading `icon` (a glyph accompanying the label), a `label`, and a
@@ -93,11 +86,13 @@ function PropertyRowsGrid({
   hasGlyphs: boolean
 }): React.JSX.Element {
   return (
-    <SectionGrid $hasGlyphs={hasGlyphs}>
+    <div
+      {...stylex.props(styles.sectionGrid, hasGlyphs ? styles.withGlyphs : styles.withoutGlyphs)}
+    >
       {rows.map((row, rowIndex) => (
         // oxlint-disable-next-line no-array-index-key
         <Fragment key={rowIndex}>
-          {hasGlyphs && <GlyphCell>{row.icon}</GlyphCell>}
+          {hasGlyphs && <div {...stylex.props(styles.glyphCell)}>{row.icon}</div>}
           <Text muted size={1} as="div" trim={true}>
             {row.label}
           </Text>
@@ -114,7 +109,7 @@ function PropertyRowsGrid({
           </Box>
         </Fragment>
       ))}
-    </SectionGrid>
+    </div>
   )
 }
 
@@ -137,14 +132,14 @@ export function DetailPropertiesPanel(props: {
   const {sections, testId, maxWidth = 300} = props
 
   return (
-    <PropertiesCard
+    <Card
       flex="none"
       border
       radius={3}
       padding={3}
       tone="transparent"
-      $maxWidth={maxWidth}
       data-testid={testId}
+      xstyle={styles.propertiesCard(maxWidth, TITLE_TOP_LEADING)}
     >
       <VStack gap={4}>
         {sections.map((section, sectionIndex) => {
@@ -167,7 +162,7 @@ export function DetailPropertiesPanel(props: {
                   muted
                   size={0}
                   weight="semibold"
-                  style={{textTransform: 'uppercase'}}
+                  xstyle={styles.sectionTitle}
                   as="div"
                   trim={true}
                 >
@@ -186,6 +181,6 @@ export function DetailPropertiesPanel(props: {
           )
         })}
       </VStack>
-    </PropertiesCard>
+    </Card>
   )
 }

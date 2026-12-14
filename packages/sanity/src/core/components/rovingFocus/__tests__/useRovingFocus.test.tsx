@@ -1,9 +1,9 @@
-import {Card, studioTheme, ThemeProvider} from '@sanity/ui'
 import {fireEvent, render} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {useState} from 'react'
 import {describe, expect, it} from 'vitest'
 
+import {Card, KitRoot} from '../../../../kit'
 import {Button} from '../../../../ui-components/button/Button'
 import {type RovingFocusProps} from '../types'
 import {useRovingFocus} from '../useRovingFocus'
@@ -24,15 +24,14 @@ function RenderTestComponent(props: TestProps) {
   })
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <KitRoot>
       <Card ref={setRootElement} id="rootElement">
         <Button text="Test" disabled={withDisabledButtons} />
         <Button text="Test" />
         <Button text="Test" disabled={withDisabledButtons} />
         <Button text="Test" />
       </Card>
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 

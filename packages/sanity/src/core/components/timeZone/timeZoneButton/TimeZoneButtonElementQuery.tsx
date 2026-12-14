@@ -1,22 +1,14 @@
-import {ElementQuery} from '@sanity/ui'
-import {styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
 
-const TimeZoneButtonElementQuery = styled(ElementQuery)`
-  .button-small {
-    display: block;
-  }
-  .button-large {
-    display: none;
-  }
+import {ElementQuery, type ElementQueryProps, sx} from '../../../../kit'
 
-  &[data-eq-min~='2'] {
-    .button-small {
-      display: none;
-    }
-    .button-large {
-      display: block;
-    }
-  }
-`
+/**
+ * Marks the element whose width `TimeZoneButton` reads (`useElementQueries`) to tell its small and
+ * large button apart.
+ */
+function TimeZoneButtonElementQuery(props: ElementQueryProps) {
+  const {className, style, ...rest} = props
+  return <ElementQuery {...rest} {...sx([stylex.defaultMarker()], className, style)} />
+}
 
 export default TimeZoneButtonElementQuery

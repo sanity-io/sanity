@@ -1,20 +1,52 @@
+import * as stylex from '@stylexjs/stylex'
 import {useMemo} from 'react'
-import {Text, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {Box, Flex, Skeleton, Text, VStack} from '../../../../kit'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {CircularProgress} from '../../progress/CircularProgress'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
-import {
-  MediaFlex,
-  MediaSkeleton,
-  ProgressFlex,
-  RootBox,
-  TooltipContentStack,
-} from './MediaPreview.styled'
+
+const styles = stylex.create({
+  root: {position: 'relative'},
+  media: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+  },
+  skeleton: {
+    width: '100%',
+    height: '100%',
+  },
+  progress: {
+    'position': {'default': 'absolute', ':is(*) > svg': 'relative'},
+    'top': 0,
+    'left': 0,
+    'right': 0,
+    'bottom': 0,
+    'zIndex': {'default': null, ':is(*) > svg': 2},
+    // The card colour, a little see-through, over the media
+    '::before': {
+      backgroundColor: 'var(--card-bg-color)',
+      opacity: 0.75,
+      content: '""',
+      display: 'block',
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      right: 0,
+      bottom: 0,
+    },
+  },
+  tooltipContent: {
+    maxWidth: 200,
+  },
+})
 
 /**
  * @hidden
@@ -56,7 +88,7 @@ export function MediaPreview(props: MediaPreviewProps) {
     }
 
     return (
-      <TooltipContentStack>
+      <VStack gap={2} xstyle={styles.tooltipContent}>
         {title && (
           <Text align="center" size={1} weight="medium" as="div" trim={true}>
             {renderPreviewNode(title, 'media')}
@@ -68,19 +100,25 @@ export function MediaPreview(props: MediaPreviewProps) {
             {renderPreviewNode(subtitle, 'media')}
           </Text>
         )}
-      </TooltipContentStack>
+      </VStack>
     )
   }, [subtitle, title])
 
   return (
     <Box padding={2}>
-      <RootBox data-testid="media-preview" flexBasis="0%" flexGrow={1} overflow="hidden">
+      <Box
+        data-testid="media-preview"
+        flexBasis="0%"
+        flexGrow={1}
+        overflow="hidden"
+        xstyle={styles.root}
+      >
         <div style={STYLES_PADDER} />
 
         <Tooltip content={tooltipContent} disabled={!tooltipContent} placement="top" portal>
-          <MediaFlex>
+          <Flex alignItems="center" justifyContent="center" xstyle={styles.media}>
             {isPlaceholder ? (
-              <MediaSkeleton />
+              <Skeleton animated radius={2} xstyle={styles.skeleton} />
             ) : (
               <Media
                 border={withBorder}
@@ -93,15 +131,15 @@ export function MediaPreview(props: MediaPreviewProps) {
             )}
 
             {typeof progress === 'number' && progress > -1 && (
-              <ProgressFlex>
+              <Flex alignItems="center" justifyContent="center" xstyle={styles.progress}>
                 <CircularProgress value={progress} />
-              </ProgressFlex>
+              </Flex>
             )}
-          </MediaFlex>
+          </Flex>
         </Tooltip>
 
         {children}
-      </RootBox>
+      </Box>
     </Box>
   )
 }

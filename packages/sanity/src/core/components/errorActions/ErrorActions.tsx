@@ -1,7 +1,7 @@
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Inline} from '@sanity/ui'
 import {type ComponentProps, type ComponentType, useCallback, useState} from 'react'
 
+import {Inline} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {ErrorDetailsDialog} from './ErrorDetailsDialog'
 import {strings} from './strings'
