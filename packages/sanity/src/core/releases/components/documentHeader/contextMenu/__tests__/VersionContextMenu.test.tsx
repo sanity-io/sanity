@@ -169,6 +169,16 @@ describe('VersionContextMenu', () => {
     })
   })
 
+  it('passes the popup props to the menu of a draft version', async () => {
+    mockUseReleasePermissions.mockReturnValue(useReleasesPermissionsMockReturnTrue)
+    const wrapper = await createTestProvider()
+
+    render(<VersionContextMenu {...draftChipProps} menuProps={{open: false}} />, {wrapper})
+    await flushMicrotasksThisIsACodeSmell()
+
+    expect(screen.queryByTestId('copy-version-to-release-button-group')).not.toBeInTheDocument()
+  })
+
   it('reports following "View release" with the location the menu was opened from', async () => {
     mockUseReleasePermissions.mockReturnValue(useReleasesPermissionsMockReturnTrue)
     const wrapper = await createTestProvider()
