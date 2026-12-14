@@ -110,7 +110,7 @@ function columnWidths() {
 
 // The interactive overflow button; the measurement row's clone carries no id.
 function overflowButton() {
-  return document.querySelector<HTMLElement>('[data-menu-id="menu-button"]')
+  return document.getElementById('menu-button')
 }
 
 /** Horizontal extent of a cluster's children, which may overflow the column. */

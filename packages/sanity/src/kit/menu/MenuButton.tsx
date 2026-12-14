@@ -9,6 +9,7 @@ export interface MenuButtonProps {
   __unstable_disableRestoreFocusOnClose?: boolean
   /** The element that opens the menu. It is the menu's trigger, so it gets its ARIA attributes. */
   button: React.JSX.Element
+  /** The button's DOM `id`, as v4 set it. */
   id: string
   /** The `Menu` to show. */
   menu?: React.JSX.Element
@@ -45,7 +46,7 @@ export function MenuButton(props: MenuButtonProps): ReactNode {
         else onClose?.()
       }}
     >
-      <MenuTrigger data-menu-id={id} ref={ref} render={button} />
+      <MenuTrigger id={id} ref={ref} render={button} />
       <MenuHostContext value={host}>{menu}</MenuHostContext>
     </UiMenu>
   )
