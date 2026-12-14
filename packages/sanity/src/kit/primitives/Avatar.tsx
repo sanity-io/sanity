@@ -267,6 +267,7 @@ export function Avatar<E extends ElementType = 'div'>(props: AvatarProps<E>) {
   return (
     <UiSdkAvatar
       data-ui="Avatar"
+      data-arrow-position={arrowPosition}
       data-status={status}
       role={title ? 'img' : undefined}
       aria-label={title}
