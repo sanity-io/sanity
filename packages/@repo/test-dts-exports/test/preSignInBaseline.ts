@@ -62,10 +62,6 @@ export const PRE_SIGN_IN_BASELINE: Readonly<Record<string, {readonly reason: str
     reason:
       'A custom input, which the test studio config reaches through static imports, reads the document pane from …/structure.',
   },
-  'dev/test-studio/schema/debug/components/SideBySideObjectInput.tsx': {
-    reason:
-      'A custom input, which the test studio config reaches through static imports, renders object members from …/lazy.',
-  },
   'dev/test-studio/schema/debug/formInputDebug.tsx': {
     reason:
       'A debug schema type, which the test studio config reaches through static imports, renders FormInput from …/lazy.',

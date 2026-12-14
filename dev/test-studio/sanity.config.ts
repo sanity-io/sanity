@@ -1,14 +1,9 @@
-import {assist} from '@sanity/assist'
 import {debugSecrets} from '@sanity/debug-preview-url-secret-plugin'
-import {documentInternationalization} from '@sanity/document-internationalization'
-import {googleMapsInput} from '@sanity/google-maps-input'
 import {BookIcon} from '@sanity/icons/Book'
 import {EnvelopeIcon} from '@sanity/icons/Envelope'
 import {MobileDeviceIcon} from '@sanity/icons/MobileDevice'
 import {PresentationIcon} from '@sanity/icons/Presentation'
 import {SanityMonogram} from '@sanity/logos'
-import {buildTheme} from '@sanity/themer'
-import {themerTool} from '@sanity/themer/tool'
 import {visionTool} from '@sanity/vision'
 import {
   defineConfig,
@@ -18,9 +13,6 @@ import {
   type AuthProvider,
   type WorkspaceOptions,
 } from 'sanity'
-import {unsplashAssetSource, UnsplashIcon} from 'sanity-plugin-asset-source-unsplash'
-import {internationalizedArray} from 'sanity-plugin-internationalized-array'
-import {media} from 'sanity-plugin-media'
 import {defineDocuments, defineLocations, presentationTool} from 'sanity/presentation'
 import {structureTool} from 'sanity/structure'
 
@@ -112,11 +104,6 @@ const sanitySandboxAuth = {
       : [...prev, sanitySandboxSsoProvider],
 }
 
-const warmTheme = buildTheme({
-  light: {accent: '#b4541a', text: '#6b4a32', background: '#fbf6ef'},
-  dark: {accent: '#e0894a', text: '#c9a88a', background: '#1e1510'},
-})
-
 const envConfig = {
   // use this for production workspaces
   production: isStaging
@@ -137,7 +124,7 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
     },
     form: {
       image: {
-        assetSources: [imageAssetSource, unsplashAssetSource],
+        assetSources: [imageAssetSource],
       },
       file: {
         assetSources: [imageAssetSource],
@@ -270,19 +257,10 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
         ],
         types: ['languageFilterDebug'],
       }),
-      googleMapsInput({
-        apiKey: 'AIzaSyDDO2FFi5wXaQdk88S1pQUa70bRtWuMhkI',
-        defaultZoom: 11,
-        defaultLocation: {
-          lat: 40.7058254,
-          lng: -74.1180863,
-        },
-      }),
       visionTool({
         // uncomment to test
         //defaultApiVersion: '2025-02-05',
       }),
-      themerTool(),
       routerDebugTool(),
       listenerFloodTool(),
       // Opt-in (Vercel test-studio). Must stay this exact member expression.
@@ -290,26 +268,8 @@ const sharedSettings = ({projectId}: {projectId: string}) => {
       formBuilderReproTool(),
       errorReportingTestPlugin(),
       presenceDebug(),
-      media(),
       wave(),
       autoCloseBrackets(),
-      internationalizedArray({
-        languages: [
-          {id: 'en', title: 'English'},
-          {id: 'fr', title: 'French'},
-        ],
-        defaultLanguages: ['en'],
-        fieldTypes: ['string'],
-      }),
-      documentInternationalization({
-        supportedLanguages: [
-          {id: 'en', title: 'English'},
-          {id: 'fr', title: 'French'},
-          {id: 'es', title: 'Spanish'},
-          {id: 'de', title: 'German'},
-        ],
-        schemaTypes: ['documentI18nTest'],
-      }),
     ],
   })()
 }
@@ -584,20 +544,6 @@ export default defineConfig([
     auth: undefined,
   },
   {
-    ...defaultWorkspace,
-    name: 'unsplash',
-    title: 'Only Unsplash Asset Source',
-    basePath: '/unsplash',
-    icon: UnsplashIcon,
-    // Testing the docs case that only allow Unsplash image uploads
-    form: {
-      image: {
-        assetSources: () => [unsplashAssetSource],
-        directUploads: false,
-      },
-    },
-  },
-  {
     name: 'partialIndexing',
     title: 'Partial Indexing',
     projectId: 'ppsg7ml5',
@@ -828,19 +774,6 @@ export default defineConfig([
     },
   },
   {
-    name: 'ai-assist',
-    title: 'Sanity AI Assist',
-    projectId: 'ppsg7ml5',
-    dataset: 'test',
-    ...envConfig.production,
-    plugins: [sharedSettings({projectId: 'ppsg7ml5'}), assist()],
-    basePath: '/ai-assist',
-    auth: sanitySandboxAuth,
-    mediaLibrary: {
-      enabled: true,
-    },
-  },
-  {
     name: 'stega',
     title: 'Debug Stega Studio',
     projectId: 'ppsg7ml5',
@@ -914,7 +847,6 @@ export default defineConfig([
     ...envConfig.production,
     schema: {types: presentationNextSanitySchemaTypes},
     plugins: [
-      assist(),
       structureTool(),
       presentationTool({
         allowOrigins: ['https://*.sanity.dev'],
@@ -942,37 +874,7 @@ export default defineConfig([
     basePath: '/pokemon',
     icon: PokeballIcon,
     schema: {types: pokemonSchemaTypes},
-    plugins: [
-      structureTool({icon: PokeballIcon, structure: pokemonStructure}),
-      visionTool(),
-      themerTool(),
-    ],
-    releases: {enabled: false},
-    scheduledDrafts: {enabled: false},
-    tasks: {enabled: false},
-    mediaLibrary: {enabled: false},
-    apps: {canvas: {enabled: false}},
-  },
-  {
-    name: 'custom-theme',
-    title: 'Custom theme',
-    subtitle: 'A warm custom theme, for checking that tools follow the studio theme',
-    projectId: 'ppsg7ml5',
-    dataset: 'test',
-    ...envConfig.production,
-    auth: sanitySandboxAuth,
-    basePath: '/custom-theme',
-    schema: {
-      types: [
-        defineType({
-          name: 'note',
-          type: 'document',
-          fields: [defineField({name: 'title', type: 'string'})],
-        }),
-      ],
-    },
-    theme: warmTheme,
-    plugins: [structureTool(), visionTool()],
+    plugins: [structureTool({icon: PokeballIcon, structure: pokemonStructure}), visionTool()],
     releases: {enabled: false},
     scheduledDrafts: {enabled: false},
     tasks: {enabled: false},

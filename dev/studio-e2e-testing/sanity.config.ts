@@ -1,10 +1,7 @@
-import {googleMapsInput} from '@sanity/google-maps-input'
 import {BookIcon} from '@sanity/icons/Book'
 import {PlayIcon} from '@sanity/icons/Play'
 import {visionTool} from '@sanity/vision'
 import {defineConfig, type ReleaseActionComponent} from 'sanity'
-import {internationalizedArray} from 'sanity-plugin-internationalized-array'
-import {media} from 'sanity-plugin-media'
 import {imageAssetSource} from 'sanity-test-studio/assetSources/imageAssetSource'
 import {resolveDocumentActions as documentActions} from 'sanity-test-studio/documentActions'
 import {assistFieldActionGroup} from 'sanity-test-studio/fieldActions/assistFieldActionGroup'
@@ -109,25 +106,8 @@ const defaultConfig = defineConfig({
       ],
       types: ['languageFilterDebug'],
     }),
-    googleMapsInput({
-      apiKey: 'AIzaSyDDO2FFi5wXaQdk88S1pQUa70bRtWuMhkI',
-      defaultZoom: 11,
-      defaultLocation: {
-        lat: 40.7058254,
-        lng: -74.1180863,
-      },
-    }),
     visionTool({
       defaultApiVersion: '2022-08-08',
-    }),
-    media(),
-    internationalizedArray({
-      languages: [
-        {id: 'en', title: 'English'},
-        {id: 'fr', title: 'French'},
-      ],
-      defaultLanguages: ['en'],
-      fieldTypes: ['string'],
     }),
   ],
   announcements: {

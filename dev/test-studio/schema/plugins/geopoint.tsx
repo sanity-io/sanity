@@ -1,6 +1,5 @@
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
 import {defineType} from 'sanity'
-// import config from 'config:@sanity/google-maps-input'
 
 export default defineType({
   name: 'geopointTest',
@@ -39,7 +38,6 @@ export default defineType({
     prepare({title, location}) {
       // @todo
       const apiKey = undefined
-      // const {apiKey} = config
       return {
         title: title,
         subtitle:

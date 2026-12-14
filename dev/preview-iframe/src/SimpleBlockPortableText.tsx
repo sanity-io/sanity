@@ -1,7 +1,7 @@
 import {PortableText, type PortableTextComponents} from '@portabletext/react'
 import {stegaClean} from '@sanity/client/stega'
 import {type PortableTextBlock} from '@sanity/types'
-import {createDataAttribute} from '@sanity/visual-editing/create-data-attribute'
+import {createDataAttribute} from '@sanity/visual-editing-csm'
 import {createContext, use, useMemo} from 'react'
 import {Flex, Spinner} from 'ui5'
 

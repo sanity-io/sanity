@@ -3,7 +3,6 @@ import {CalendarIcon} from '@sanity/icons/Calendar'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {CogIcon} from '@sanity/icons/Cog'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
 import {EditIcon} from '@sanity/icons/Edit'
 import {EmptyIcon} from '@sanity/icons/Empty'
 import {FilterIcon} from '@sanity/icons/Filter'
@@ -36,7 +35,6 @@ import {
   CI_INPUT_TYPES,
   DEBUG_FIELD_GROUP_TYPES,
   DEBUG_INPUT_TYPES,
-  EXTERNAL_PLUGIN_INPUT_TYPES,
   PLUGIN_INPUT_TYPES,
   STANDARD_INPUT_TYPES,
   STANDARD_PORTABLE_TEXT_INPUT_TYPES,
@@ -155,12 +153,6 @@ export const structure: StructureResolver = (
         id: 'input-plugin',
         title: 'Plugin inputs',
         types: PLUGIN_INPUT_TYPES,
-      }),
-      _buildTypeGroup(S, schema, {
-        icon: EarthGlobeIcon,
-        id: 'input-external-plugin',
-        title: 'External plugin inputs',
-        types: EXTERNAL_PLUGIN_INPUT_TYPES,
       }),
 
       S.divider(),
@@ -543,7 +535,6 @@ export const structure: StructureResolver = (
             !STANDARD_INPUT_TYPES.includes(id) &&
             !STANDARD_PORTABLE_TEXT_INPUT_TYPES.includes(id) &&
             !PLUGIN_INPUT_TYPES.includes(id) &&
-            !EXTERNAL_PLUGIN_INPUT_TYPES.includes(id) &&
             !DEBUG_FIELD_GROUP_TYPES.includes(id) &&
             !typesInOptionGroup(S, schema, 'v3').includes(id)
           )

@@ -1,25 +1,22 @@
 import 'ui5/styles.css'
 import './preview.css'
 
-import {type ClientPerspective} from '@sanity/client'
-import {Card, studioTheme, Tab, TabList, TabPanel, ThemeProvider} from '@sanity/ui'
-import {enableVisualEditing} from '@sanity/visual-editing'
-import {Suspense, useEffect, useState} from 'react'
+import {studioTheme, Tab, TabList, TabPanel, ThemeProvider} from '@sanity/ui'
+import {Suspense, useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Text, Flex, Box, VStack} from 'ui5'
+import {Flex, Box} from 'ui5'
 
 import {FieldGroups} from './FieldGroups'
 import {InitialValues} from './InitialValues'
-import {InternationalizedArrayTest} from './InternationalizedArrayTest'
 import {useLiveMode} from './loader'
 import {LongList} from './LongList'
 import {Markdown} from './Markdown'
 import {SimpleBlockPortableText} from './SimpleBlockPortableText'
 
 function Main() {
-  const [id, setId] = useState<
-    'simple' | 'nested' | 'markdown' | 'longlist' | 'initialvalues' | 'intl-array'
-  >('simple')
+  const [id, setId] = useState<'simple' | 'nested' | 'markdown' | 'longlist' | 'initialvalues'>(
+    'simple',
+  )
   return (
     // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
     <ThemeProvider theme={studioTheme}>
@@ -61,13 +58,6 @@ function Main() {
               onClick={() => setId('initialvalues')}
               selected={id === 'initialvalues'}
             />
-            <Tab
-              aria-controls="intl-array-panel"
-              id="intl-array-tab"
-              label="InternationalizedArrayTest"
-              onClick={() => setId('intl-array')}
-              selected={id === 'intl-array'}
-            />
           </TabList>
         </Box>
 
@@ -98,51 +88,17 @@ function Main() {
             <InitialValues />
           </TabPanel>
         )}
-        {id === 'intl-array' && (
-          <TabPanel aria-labelledby="intl-array-tab" id="intl-array-panel">
-            <InternationalizedArrayTest />
-          </TabPanel>
-        )}
       </Flex>
       <Suspense fallback={null}>
-        <VisualEditing />
+        <LiveMode />
       </Suspense>
     </ThemeProvider>
   )
 }
 
-function VisualEditing() {
-  const [perspective, setPerspective] = useState<ClientPerspective>('published')
-  const [variant, setVariant] = useState<string | undefined>(undefined)
-
-  useEffect(
-    () =>
-      enableVisualEditing({
-        onPerspectiveChange: setPerspective,
-        onVariantChange: setVariant,
-      }),
-    [],
-  )
+function LiveMode() {
   useLiveMode({})
-
-  return (
-    <Card
-      padding={3}
-      radius={2}
-      shadow={2}
-      style={{bottom: 16, maxWidth: 420, position: 'fixed', right: 16, zIndex: 1000}}
-      tone="transparent"
-    >
-      <VStack gap={2}>
-        <Text muted size={1} as="div" trim={true}>
-          perspective: {JSON.stringify(perspective)}
-        </Text>
-        <Text muted size={1} data-testid="preview-variant" as="div" trim={true}>
-          variant: {variant ? JSON.stringify(variant) : 'none'}
-        </Text>
-      </VStack>
-    </Card>
-  )
+  return null
 }
 
 const rootEl = document.getElementById('root')

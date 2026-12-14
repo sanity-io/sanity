@@ -123,8 +123,6 @@ import validation, {validationArraySuperType} from './debug/validation'
 import {virtualizationDebug} from './debug/virtualizationDebug'
 import {virtualizationInObject} from './debug/virtualizationInObject'
 import {v3docs} from './docs/v3'
-import {documentInternationalizationTest} from './externalPlugins/documentInternationalization'
-import internationalizedArray from './externalPlugins/internationalizedArray'
 import {groqLintPlaygroundTypes} from './groqLintPost'
 import house from './house'
 import playlist from './playlist'
@@ -364,9 +362,6 @@ export function createSchemaTypes(projectId: string) {
     codeInputType,
     geopoint,
 
-    // Test documents with 3rd party plugin inputs
-    internationalizedArray,
-    documentInternationalizationTest,
     // Other documents
     author,
     book,

@@ -6,7 +6,6 @@ import {
   type PortableTextInputProps,
 } from 'sanity'
 
-import {SideBySideObjectInput, SideBySideObjectItem} from './components/SideBySideObjectInput'
 import {CustomEnhancedObjectField} from './customEnhancedObjectField'
 import {CustomEnhancedObjectInput} from './customEnhancedObjectInput'
 import {PageBlockAnchor} from './PageBlockAnchor'
@@ -125,12 +124,6 @@ const animal = defineField({
                                         },
                                       ],
                                     },
-                                    {
-                                      type: 'internationalizedArrayString',
-                                      name: 'internationalizedArrayString',
-                                      title: 'Internationalized array string',
-                                    },
-
                                     {
                                       type: 'image',
                                       name: 'imageChild',
@@ -301,38 +294,6 @@ const animal = defineField({
               type: 'string',
               title: 'Name Child',
             },
-            {
-              type: 'internationalizedArrayString',
-              name: 'internationalizedArrayStringChild',
-              title: 'Internationalized array string',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      type: 'array',
-      name: 'childrenWithComponents',
-      title: 'Children with components',
-      of: [
-        {
-          type: 'object',
-          name: 'child',
-          components: {
-            item: SideBySideObjectItem,
-            input: SideBySideObjectInput,
-          },
-          fields: [
-            {
-              name: 'nameChild',
-              type: 'string',
-              title: 'Name Child',
-            },
-            {
-              type: 'internationalizedArrayString',
-              name: 'internationalizedArrayStringChild',
-              title: 'Internationalized array string',
-            },
           ],
         },
       ],
@@ -428,11 +389,6 @@ const animal = defineField({
                                       type: 'string',
                                       name: 'title',
                                       title: 'Title',
-                                    },
-                                    {
-                                      type: 'internationalizedArrayString',
-                                      name: 'internationalizedArrayString',
-                                      title: 'Internationalized array string',
                                     },
                                     {
                                       name: 'properties_d',
@@ -998,17 +954,6 @@ export const objectsDebug = defineType({
         },
       ],
     },
-    /** Internationalized array string */
-    defineField({
-      name: 'greeting',
-      type: 'internationalizedArrayString',
-    }),
-    /** Internationalized array string value */
-    defineField({
-      name: 'internationalizedArrayStringValue',
-      type: 'internationalizedArrayStringValue',
-      title: 'Internationalized array string value',
-    }),
     defineField({
       name: 'arrayofObjectsWithItem',
       type: 'array',

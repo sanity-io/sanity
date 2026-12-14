@@ -157,10 +157,6 @@ minimumReleaseAgeExclude:
   - 'rolldown'
   - '@rolldown/*'
   - 'rolldown-plugin-dts'
-  - 'sanity-plugin-internationalized-array'
-  - 'sanity-plugin-media'
-  - 'sanity-plugin-asset-source-unsplash'
-  - 'sanity-plugin-utils'
   - 'storybook@11.0.3'
   # Fresh patches; exclude so 3.14.32 can install before the age gate (react-virtual pins virtual-core exactly)
   - '@tanstack/react-virtual@3.14.32'

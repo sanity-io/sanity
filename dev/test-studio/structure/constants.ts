@@ -131,9 +131,3 @@ export const DEBUG_FIELD_GROUP_TYPES = [
   'fieldGroupsWithFieldsetsAndValidation',
   'fieldGroupsWithFieldsetsHidden',
 ]
-
-export const EXTERNAL_PLUGIN_INPUT_TYPES = [
-  'internationalizedArrayTest',
-  'documentI18nTest',
-  'translation.metadata',
-]

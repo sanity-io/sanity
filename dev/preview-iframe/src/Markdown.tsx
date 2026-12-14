@@ -1,6 +1,6 @@
 import {stegaClean} from '@sanity/client/stega'
 import {Card} from '@sanity/ui'
-import {createDataAttribute} from '@sanity/visual-editing/create-data-attribute'
+import {createDataAttribute} from '@sanity/visual-editing-csm'
 import {registerLanguage} from 'react-refractor'
 import markdown from 'refractor/markdown'
 import {Code, Text, Box, VStack} from 'ui5'

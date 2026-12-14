@@ -359,7 +359,6 @@ export const schemaTypes = [
           },
         },
       },
-      {name: 'code', type: 'code'},
       {
         name: 'protip',
         type: 'object',
