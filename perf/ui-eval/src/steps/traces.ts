@@ -38,7 +38,11 @@ function builtFilesMentioning(root: string, needle: string): string[] {
 /** The importers in pnpm-lock.yaml that still depend on a package, with the resolved versions. */
 function lockfileImporters(name: string): {importer: string; version: string}[] {
   const lock = fs.readFileSync(path.join(REPO_ROOT, 'pnpm-lock.yaml'), 'utf8')
-  const importers = lock.split(/^packages:$/m)[0]
+  // The lockfile holds several YAML documents (package-manager deps first), each with importers
+  const importers = lock
+    .split(/^---$/m)
+    .map((doc) => doc.split(/^importers:$/m)[1]?.split(/^packages:$/m)[0] ?? '')
+    .join('\n')
   const found: {importer: string; version: string}[] = []
   let importer = ''
   const lines = importers.split('\n')
@@ -47,7 +51,7 @@ function lockfileImporters(name: string): {importer: string; version: string}[] 
     if (header) importer = header[1]
     const quoted = name.startsWith('@') ? `'${name}'` : name
     if (lines[i].trim() === `${quoted}:`) {
-      const version = /version:\s*(\S+)/.exec(lines[i + 2] ?? '')?.[1] ?? '?'
+      const version = /version:\s*([^\s(]+)/.exec(lines[i + 2] ?? '')?.[1] ?? '?'
       found.push({importer, version})
     }
   }
