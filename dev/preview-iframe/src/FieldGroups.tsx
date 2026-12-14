@@ -1,5 +1,7 @@
-import {Card} from '@sanity/ui'
-import {Spinner, Text, Flex, Box, VStack} from 'ui5'
+import {Card} from '@astryxdesign/core/Card'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {useQuery} from './loader'
 
@@ -39,72 +41,50 @@ export function FieldGroups(): React.JSX.Element {
 
   if (loading) {
     return (
-      <Flex
-        alignItems="center"
-        flexDirection="column"
-        height="100%"
-        justifyContent="center"
-        style={{width: '100%'}}
-      >
+      <VStack align="center" justify="center" height="100%" width="100%">
         <Spinner />
-      </Flex>
+      </VStack>
     )
   }
 
   return (
-    <Box paddingX={4}>
+    <VStack paddingInline={5}>
       {data?.map((item) => {
         return (
-          <Card key={item._id} padding={4}>
-            <VStack gap={4}>
-              <Text weight={'bold'} as="div" trim={true}>
+          <Card key={item._id} padding={5}>
+            <VStack gap={5}>
+              <Text weight="bold" as="div">
                 {item.field1 || 'N/A'}
               </Text>
-              <Text weight={'bold'} as="div" trim={true}>
+              <Text weight="bold" as="div">
                 {item.field2 || 'N/A'}
               </Text>
               {item.nested && (
-                <Flex gap={4} paddingLeft={2} flexDirection="column">
-                  <Text as="div" trim={true}>
-                    {item.nested.field3 || 'N/A'}
-                  </Text>
-                  <Text as="div" trim={true}>
-                    {item.nested.field4 || 'N/A'}
-                  </Text>
-                  <Text as="div" trim={true}>
-                    {item.nested.field5 || 'N/A'}
-                  </Text>
+                <VStack gap={5} paddingInlineStart={2}>
+                  <Text as="div">{item.nested.field3 || 'N/A'}</Text>
+                  <Text as="div">{item.nested.field4 || 'N/A'}</Text>
+                  <Text as="div">{item.nested.field5 || 'N/A'}</Text>
                   {item.nested.nested && (
-                    <Flex gap={4} paddingLeft={2} flexDirection="column">
-                      <Text as="div" trim={true}>
-                        {item.nested.nested.field6 || 'N/A'}
-                      </Text>
-                      <Text as="div" trim={true}>
-                        {item.nested.nested.field7 || 'N/A'}
-                      </Text>
-                      <Text as="div" trim={true}>
-                        {item.nested.nested.field8 || 'N/A'}
-                      </Text>
-                    </Flex>
+                    <VStack gap={5} paddingInlineStart={2}>
+                      <Text as="div">{item.nested.nested.field6 || 'N/A'}</Text>
+                      <Text as="div">{item.nested.nested.field7 || 'N/A'}</Text>
+                      <Text as="div">{item.nested.nested.field8 || 'N/A'}</Text>
+                    </VStack>
                   )}
-                </Flex>
+                </VStack>
               )}
-              <Flex gap={4} paddingLeft={2} flexDirection="column">
+              <VStack gap={5} paddingInlineStart={2}>
                 {item.objectArray?.map((object) => (
-                  <Flex key={object._key} gap={4} paddingLeft={2} flexDirection="column">
-                    <Text as="div" trim={true}>
-                      {object.stringAlpha || 'N/A'}
-                    </Text>
-                    <Text as="div" trim={true}>
-                      {object.stringBeta || 'N/A'}
-                    </Text>
-                  </Flex>
+                  <VStack key={object._key} gap={5} paddingInlineStart={2}>
+                    <Text as="div">{object.stringAlpha || 'N/A'}</Text>
+                    <Text as="div">{object.stringBeta || 'N/A'}</Text>
+                  </VStack>
                 ))}
-              </Flex>
+              </VStack>
             </VStack>
           </Card>
         )
       })}
-    </Box>
+    </VStack>
   )
 }

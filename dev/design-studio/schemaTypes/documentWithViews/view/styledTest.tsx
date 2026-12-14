@@ -1,18 +1,20 @@
-import {styled} from 'styled-components'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
-const Thing = styled.div`
-  background: #fe0;
-  height: 100%;
-  padding: 20px;
-  box-sizing: border-box;
-`
+const styles = stylex.create({
+  thing: {
+    backgroundColor: semantic['--sanity-color-surface-caution-bg'],
+    boxSizing: 'border-box',
+    color: semantic['--sanity-color-surface-caution-fg'],
+    height: '100%',
+    padding: 20,
+  },
+})
 
 export function StyledTestView() {
-  // throw new Error('called?')
-
   return (
-    <Thing key="test">
-      Styled with <code>styled-components</code>
-    </Thing>
+    <div key="test" {...stylex.props(styles.thing)}>
+      Styled with <code>StyleX</code>
+    </div>
   )
 }

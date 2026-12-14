@@ -13,21 +13,20 @@
     "start": "pnpm preview"
   },
   "dependencies": {
+    "@astryxdesign/core": "catalog:",
     "@portabletext/react": "^8.0.2",
+    "@repo/eval-sanity-theme": "workspace:*",
     "@sanity/client": "catalog:",
     "@sanity/image-url": "^2.2.0",
     "@sanity/react-loader": "^2.3.0",
     "@sanity/types": "workspace:*",
-    "@sanity/ui": "catalog:",
     "@sanity/visual-editing-csm": "^3.0.19",
+    "@stylexjs/stylex": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:",
-    "react-refractor": "^4.0.0",
-    "refractor": "^5.0.0",
-    "styled-components": "catalog:",
-    "ui5": "catalog:"
+    "react-dom": "catalog:"
   },
   "devDependencies": {
+    "@repo/stylex": "workspace:*",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",

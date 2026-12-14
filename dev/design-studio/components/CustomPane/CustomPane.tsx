@@ -1,20 +1,16 @@
-import {Button, Card} from '@sanity/ui'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {VStack} from '@astryxdesign/core/VStack'
 import {usePaneRouter} from 'sanity/structure'
-import {Code, Flex} from 'ui5'
 
 export function CustomPane(props: any) {
   return (
-    <Card height="fill" tone="transparent">
-      <Flex padding={2} gap={1} flexDirection="column">
-        <Code language="json" trim>
-          {JSON.stringify(props, null, 2)}
-        </Code>
-        <Item id="foo" />
-        <Item id="bar" />
-        <Item id="baz" />
-        <Item id="qux" />
-      </Flex>
-    </Card>
+    <VStack height="100%" padding={2} gap={1}>
+      <CodeBlock code={JSON.stringify(props, null, 2)} language="json" />
+      <Item id="foo" />
+      <Item id="bar" />
+      <Item id="baz" />
+      <Item id="qux" />
+    </VStack>
   )
 }
 
@@ -22,14 +18,8 @@ function Item({id}: {id: string}) {
   const {ChildLink} = usePaneRouter()
 
   return (
-    <Button
-      as={ChildLink}
-      childId={id}
-      text={
-        <>
-          Open <code>{id}</code>
-        </>
-      }
-    />
+    <ChildLink childId={id}>
+      Open <code>{id}</code>
+    </ChildLink>
   )
 }

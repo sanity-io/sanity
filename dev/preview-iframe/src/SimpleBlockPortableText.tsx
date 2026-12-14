@@ -1,9 +1,10 @@
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {VStack} from '@astryxdesign/core/VStack'
 import {PortableText, type PortableTextComponents} from '@portabletext/react'
 import {stegaClean} from '@sanity/client/stega'
 import {type PortableTextBlock} from '@sanity/types'
 import {createDataAttribute} from '@sanity/visual-editing-csm'
 import {createContext, use, useMemo} from 'react'
-import {Flex, Spinner} from 'ui5'
 
 import {imageBuilder, useQuery} from './loader'
 
@@ -116,15 +117,9 @@ export function SimpleBlockPortableText(): React.JSX.Element {
 
   if (loading) {
     return (
-      <Flex
-        alignItems="center"
-        flexDirection="column"
-        height="100%"
-        justifyContent="center"
-        style={{width: '100%'}}
-      >
+      <VStack align="center" justify="center" height="100%" width="100%">
         <Spinner />
-      </Flex>
+      </VStack>
     )
   }
 

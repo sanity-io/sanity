@@ -1,5 +1,8 @@
-import {Card} from '@sanity/ui'
-import {Heading, Text, Flex, Box, VStack} from 'ui5'
+import {Card} from '@astryxdesign/core/Card'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {useQuery} from './loader'
 
@@ -32,32 +35,22 @@ export function LongList(): React.JSX.Element {
   }
 
   return (
-    <Flex padding={4} gap={4} flexDirection="column">
-      <Box>
-        <Heading as="h1" size={1} trim>
-          {data.title}
-        </Heading>
-      </Box>
+    <VStack padding={5} gap={5}>
+      <Heading level={3}>{data.title}</Heading>
       {data.objectArrayWithPrefinedStringField.map((item, i) => (
-        <Card key={item._key} padding={4} shadow={2} radius={2}>
-          <Flex alignItems="flex-start" justifyContent="space-between" gap={3}>
+        <Card key={item._key} padding={5} elevation="med">
+          <HStack align="start" justify="between" gap={3}>
             <VStack gap={2}>
-              <Text as="div" trim={true}>
-                {item.fieldA || 'N/A'}
-              </Text>
-              <Text as="div" trim={true}>
-                {item.fieldB || 'N/A'}
-              </Text>
-              <Text as="div" trim={true}>
-                {item.fieldC || 'N/A'}
-              </Text>
+              <Text as="div">{item.fieldA || 'N/A'}</Text>
+              <Text as="div">{item.fieldB || 'N/A'}</Text>
+              <Text as="div">{item.fieldC || 'N/A'}</Text>
             </VStack>
-            <Text size={1} as="div" trim={true}>
+            <Text type="supporting" as="div">
               {i + 1}
             </Text>
-          </Flex>
+          </HStack>
         </Card>
       ))}
-    </Flex>
+    </VStack>
   )
 }

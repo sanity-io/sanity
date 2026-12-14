@@ -1,7 +1,13 @@
-import {Box, Button, Card, TextArea} from '@sanity/ui'
-import {lazy, Suspense, type SyntheticEvent, useCallback, useId, useRef, useState} from 'react'
+import {Banner} from '@astryxdesign/core/Banner'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {TextArea} from '@astryxdesign/core/TextArea'
+import {VStack} from '@astryxdesign/core/VStack'
+import {lazy, Suspense, type SyntheticEvent, useCallback, useState} from 'react'
 import {type StudioDiagnostics} from 'sanity'
-import {Heading, Text, Flex, VStack} from 'ui5'
 
 // Loaded on demand so the initial paste screen doesn't carry the sanity
 // package; the report and the parser share the same lazy chunk. Module-scope
@@ -14,29 +20,32 @@ const DiagnosticsReport = lazy(() =>
 )
 
 export function App() {
-  const inputId = useId()
-  const inputRef = useRef<HTMLTextAreaElement>(null)
+  const [input, setInput] = useState('')
   const [diagnostics, setDiagnostics] = useState<StudioDiagnostics>()
   const [error, setError] = useState<string>()
   const [parsing, setParsing] = useState(false)
 
-  const handleSubmit = useCallback(async (event: SyntheticEvent<HTMLFormElement>) => {
-    event.preventDefault()
+  const handleSubmit = useCallback(
+    async (event: SyntheticEvent<HTMLFormElement>) => {
+      event.preventDefault()
 
-    setParsing(true)
-    try {
-      const {parseStudioDiagnostics} = await loadSanityModule()
-      const parsed = parseStudioDiagnostics(inputRef.current?.value ?? '')
-      setDiagnostics(parsed)
-      setError(undefined)
-      window.scrollTo({top: 0})
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : String(cause))
-    }
-    setParsing(false)
-  }, [])
+      setParsing(true)
+      try {
+        const {parseStudioDiagnostics} = await loadSanityModule()
+        const parsed = parseStudioDiagnostics(input)
+        setDiagnostics(parsed)
+        setError(undefined)
+        window.scrollTo({top: 0})
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : String(cause))
+      }
+      setParsing(false)
+    },
+    [input],
+  )
 
   const handleReset = useCallback(() => {
+    setInput('')
     setDiagnostics(undefined)
     setError(undefined)
     window.scrollTo({top: 0})
@@ -45,8 +54,8 @@ export function App() {
   if (diagnostics) {
     return (
       <main className="viewer-page viewer-page-report">
-        <Box padding={[3, 4, 5]}>
-          <VStack gap={5}>
+        <VStack padding={5}>
+          <VStack gap={8}>
             <ViewerHeader />
             <Suspense fallback={<ReportLoadingState />}>
               <DiagnosticsReport
@@ -56,75 +65,61 @@ export function App() {
               />
             </Suspense>
           </VStack>
-        </Box>
+        </VStack>
       </main>
     )
   }
 
   return (
     <main className="viewer-page">
-      <Box padding={[3, 4, 5]}>
-        <VStack gap={5}>
+      <VStack padding={5}>
+        <VStack gap={8}>
           <ViewerHeader />
 
-          <Card border padding={[4, 5]} radius={3} shadow={1}>
+          <Card padding={8} elevation="low">
             <form onSubmit={handleSubmit}>
-              <VStack gap={4}>
+              <VStack gap={5}>
                 <VStack gap={3}>
-                  <Heading as="h2" size={2} trim>
-                    Paste diagnostics output
-                  </Heading>
-                  <Text muted size={1} as="div" trim={true}>
+                  <Heading level={2}>Paste diagnostics output</Heading>
+                  <Text type="supporting" color="secondary" as="div">
                     Copy the JSON from Studio diagnostics and paste it below. The data stays in this
                     browser and is not uploaded anywhere.
                   </Text>
                 </VStack>
 
-                <VStack gap={3}>
-                  <Text as="label" htmlFor={inputId} size={1} weight="medium" trim={true}>
-                    Diagnostics JSON
-                  </Text>
-                  <TextArea
-                    autoFocus
-                    data-testid="diagnostics-input"
-                    fontSize={1}
-                    id={inputId}
-                    placeholder={'{\n  "diagnosticVersion": 1,\n  ...\n}'}
-                    ref={inputRef}
-                    rows={18}
-                  />
-                </VStack>
+                <TextArea
+                  hasAutoFocus
+                  data-testid="diagnostics-input"
+                  label="Diagnostics JSON"
+                  placeholder={'{\n  "diagnosticVersion": 1,\n  ...\n}'}
+                  rows={18}
+                  value={input}
+                  onChange={setInput}
+                />
 
-                {error ? (
-                  <Card padding={3} radius={2} tone="critical">
-                    <Text size={1} as="div" trim={true} tone="critical">
-                      {error}
-                    </Text>
-                  </Card>
-                ) : null}
+                {error ? <Banner status="error" title={error} /> : null}
 
-                <Flex justifyContent="flex-end">
+                <HStack justify="end">
                   <Button
-                    loading={parsing}
-                    mode="default"
-                    text="View diagnostics"
-                    tone="primary"
+                    isLoading={parsing}
+                    label="View diagnostics"
+                    variant="primary"
                     type="submit"
                   />
-                </Flex>
+                </HStack>
               </VStack>
             </form>
           </Card>
         </VStack>
-      </Box>
+      </VStack>
     </main>
   )
 }
 
 function ReportLoadingState() {
   return (
-    <Card padding={4} radius={2}>
-      <Text muted size={1} as="div" trim={true}>
+    <Card padding={5}>
+      <Text type="supporting" color="secondary" as="div">
         Loading report…
       </Text>
     </Card>
@@ -134,10 +129,8 @@ function ReportLoadingState() {
 function ViewerHeader() {
   return (
     <VStack gap={2}>
-      <Heading as="h1" size={3} trim>
-        Studio diagnostics viewer
-      </Heading>
-      <Text muted size={1} as="div" trim={true}>
+      <Heading level={1}>Studio diagnostics viewer</Heading>
+      <Text type="supporting" color="secondary" as="div">
         Inspect diagnostics gathered from a Sanity Studio session.
       </Text>
     </VStack>

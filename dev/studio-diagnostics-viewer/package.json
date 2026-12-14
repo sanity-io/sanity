@@ -14,12 +14,12 @@
     "start": "pnpm preview"
   },
   "dependencies": {
-    "@sanity/ui": "catalog:",
+    "@astryxdesign/core": "catalog:",
+    "@repo/eval-sanity-theme": "workspace:*",
+    "@stylexjs/stylex": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sanity": "workspace:*",
-    "styled-components": "catalog:",
-    "ui5": "catalog:"
+    "sanity": "workspace:*"
   },
   "devDependencies": {
     "@repo/pandacss": "workspace:*",

@@ -7,6 +7,8 @@
   "include": ["**/*.ts", "**/*.tsx"],
   "compilerOptions": {
     "rootDir": "..",
+    // The StyleX token files of the theme package are imported with their `.ts` extension
+    "allowImportingTsExtensions": true,
     "customConditions": ["monorepo"]
   }
 }

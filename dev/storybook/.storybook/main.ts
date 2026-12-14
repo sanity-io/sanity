@@ -27,7 +27,7 @@ const config: StorybookConfig = {
       plugins: [...sanityPandaCss(), ...sanityStylex(), viteReact({compiler: {target: '19'}})],
       resolve: {
         conditions: ['monorepo', ...defaultClientConditions],
-        dedupe: ['react', 'react-dom', 'sanity', 'styled-components', 'ui5'],
+        dedupe: ['react', 'react-dom', 'sanity'],
       },
     })
   },

@@ -1,13 +1,11 @@
+import {Card} from '@astryxdesign/core/Card'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {stegaClean} from '@sanity/client/stega'
-import {Card} from '@sanity/ui'
 import {createDataAttribute} from '@sanity/visual-editing-csm'
-import {registerLanguage} from 'react-refractor'
-import markdown from 'refractor/markdown'
-import {Code, Text, Box, VStack} from 'ui5'
 
 import {useQuery} from './loader'
-
-registerLanguage(markdown)
 
 export function Markdown(): React.JSX.Element {
   const {data, loading, error} = useQuery<
@@ -28,27 +26,22 @@ export function Markdown(): React.JSX.Element {
   }
 
   return (
-    <Box paddingX={4}>
+    <VStack paddingInline={5}>
       {data?.map((item) => {
         const dataAttribute = createDataAttribute({id: item._id, type: item._type})
         return (
-          <Card key={item._id} padding={4}>
-            <VStack gap={4}>
-              <Text weight={'bold'} as="div" trim={true}>
+          <Card key={item._id} padding={5}>
+            <VStack gap={5}>
+              <Text weight="bold" as="div">
                 {item.title}
               </Text>
-              <Code
-                data-sanity={dataAttribute('markdown')}
-                language="markdown"
-                style={{overflowX: 'auto', overflowY: 'clip', paddingBlock: '1rem'}}
-                trim
-              >
-                {stegaClean(item.markdown)}
-              </Code>
+              <div data-sanity={dataAttribute('markdown')} style={{overflowX: 'auto'}}>
+                <CodeBlock code={stegaClean(item.markdown) ?? ''} language="markdown" />
+              </div>
             </VStack>
           </Card>
         )
       })}
-    </Box>
+    </VStack>
   )
 }

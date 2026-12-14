@@ -1,12 +1,14 @@
-import {styled} from 'styled-components'
+import * as stylex from '@stylexjs/stylex'
 
-const IFrame = styled.iframe`
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-`
+const styles = stylex.create({
+  iframe: {
+    borderWidth: 0,
+    display: 'block',
+    height: '100%',
+    width: '100%',
+  },
+})
 
 export function IFrameView() {
-  return <IFrame src="https://www.sanity.io/" />
+  return <iframe {...stylex.props(styles.iframe)} src="https://www.sanity.io/" title="Sanity" />
 }
