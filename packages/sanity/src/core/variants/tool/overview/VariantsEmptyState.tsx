@@ -1,7 +1,5 @@
-import {rem} from '@sanity/ui'
-import {Text, Flex} from 'ui5'
-
 import {Button} from '../../../../ui-components/button/Button'
+import {Flex, rem, Text} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {VariantIllustration} from '../resources/VariantIllustration'

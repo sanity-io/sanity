@@ -1,10 +1,9 @@
 import {TranslateIcon} from '@sanity/icons/Translate'
 import {UsersIcon} from '@sanity/icons/Users'
-import {Card, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {Card, Flex, Stack, Text} from '../../../../../ui-kit'
 import {ConditionMenu, ConditionMenuButton, type ConditionMenuOption} from '../ConditionMenuButton'
 
 const KEY_OPTIONS: ConditionMenuOption[] = [

@@ -1,0 +1,64 @@
+import {css} from '#styled-system/css'
+
+import {CHECKBOX_COLUMN_WIDTH, MARK_COLUMN_WIDTH, PRESENCE_COLUMN_WIDTH} from './columns'
+import {SELECTION} from './selectionTokens'
+
+/**
+ * One grid for a set's header and its rows, which are subgrids of it: the row padding, the
+ * checkbox gutter, a gap, the text, a gap, the presence column, the mark column, then the row
+ * padding. The header's text also takes the presence column, since a header has no avatars. Every header and
+ * row text starts right after the checkbox gutter, at the same x, and every mark sits in the same
+ * trailing column. The checkbox gutter is always there, so rows never move when the checkboxes
+ * show. A set whose versions can never be selected, as in the picker, has no gutter.
+ *
+ * The padding and the gaps are tracks rather than the rows' own padding and a column gap: a subgrid's
+ * padding would eat into its edge tracks, and a column gap would also open between the padding and
+ * the checkbox.
+ */
+export const variantSet = css({
+  '--inventory-row-padding': '{spacing.3}',
+  '--inventory-column-gap': '{spacing.2}',
+
+  '&&': {display: 'grid'},
+
+  /*
+   * A Draft set that exists only for the ghost row of a draft not created yet: one dashed outline
+   * around its header and the ghost row together, drawn over them (the sticky header would paint
+   * over an outline on the set itself). The header and row drop their own outlines inside it.
+   */
+  '&[data-ghost-set]': {position: 'relative'},
+
+  '&[data-ghost-set]::after': {
+    content: '""',
+    position: 'absolute',
+    inset: 0,
+    zIndex: 3,
+    border: `1px dashed ${SELECTION.openBackground}`,
+    pointerEvents: 'none',
+  },
+
+  'gridTemplateColumns': `[row-start] var(--inventory-row-padding) [check-start] ${CHECKBOX_COLUMN_WIDTH}px [check-end] var(--inventory-column-gap) [text-start] minmax(0, 1fr) [text-end] var(--inventory-column-gap) [presence-start] ${PRESENCE_COLUMN_WIDTH}px [presence-end mark-start] ${MARK_COLUMN_WIDTH}px [mark-end] var(--inventory-row-padding) [row-end]`,
+
+  '&[data-selectable="false"]': {
+    gridTemplateColumns: `[row-start] var(--inventory-row-padding) [text-start] minmax(0, 1fr) [text-end] var(--inventory-column-gap) [presence-start] ${PRESENCE_COLUMN_WIDTH}px [presence-end mark-start] ${MARK_COLUMN_WIDTH}px [mark-end] var(--inventory-row-padding) [row-end]`,
+  },
+
+  /*
+   * Below this the row's own padding would leave the text column less than its 140px, so the row
+   * gives up some of its padding before the text gives up any width.
+   */
+  '@container sanity-document-group-inventory (width < 240px)': {
+    '--inventory-row-padding': '{spacing.2}',
+  },
+
+  '* + &': {borderBlockStart: '1px solid var(--card-border-color)'},
+})
+
+/**
+ * A group's rows, as one element so the header's toggle can point at them (aria-controls)
+ * and hide them. It takes no box of its own, so the rows stay subgrids of the set.
+ */
+export const variantSetRows = css({
+  'display': 'contents',
+  '&[hidden]': {display: 'none'},
+})

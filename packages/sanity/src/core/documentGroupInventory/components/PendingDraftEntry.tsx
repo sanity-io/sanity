@@ -1,7 +1,7 @@
 import {useId} from 'react'
-import {Text} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
+import {Text} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
 import {useWorkspace} from '../../studio/workspace'

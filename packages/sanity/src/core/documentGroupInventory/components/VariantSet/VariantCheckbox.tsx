@@ -1,9 +1,8 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Checkbox} from '@sanity/ui'
 import {type MouseEvent} from 'react'
-import {Icon} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {Checkbox, Icon} from '../../../../ui-kit'
 
 /**
  * The selection checkbox at the far left of every inventory row and group header. It is always

@@ -1,10 +1,10 @@
 import {configure} from '@chromatic-com/vitest'
-import {Flex, Text} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {Flex, Text} from '../../../../ui-kit'
 import {VariantMark, type VariantMarkProps} from '../VariantMark'
 
 // The marks are measured, not archived: the stories and the surfaces' own tests show them.

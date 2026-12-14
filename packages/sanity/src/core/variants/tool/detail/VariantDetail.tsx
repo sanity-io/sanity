@@ -1,9 +1,8 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import {useCallback, useEffect, useMemo} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Container, Flex, Box, VStack} from 'ui5'
 
+import {Box, Card, Container, Flex, Text, VStack} from '../../../../ui-kit'
 import {DetailBackButton, DetailIdentity} from '../../../components/detailLayout'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {RelativeTime} from '../../../components/RelativeTime'
