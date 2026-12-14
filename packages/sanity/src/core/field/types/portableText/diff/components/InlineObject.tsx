@@ -6,14 +6,20 @@ import {
   type PortableTextChild,
   type PortableTextObject,
 } from '@sanity/types'
-import {Card, useClickOutsideEvent} from '@sanity/ui'
 import {FOCUS_TERMINATOR, toString} from '@sanity/util/paths'
+import {clsx} from 'clsx'
 import {type MouseEvent, useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {styled} from 'styled-components'
-import {Text, Flex, Icon} from 'ui5'
 
 import {Popover} from '../../../../../../ui-components/popover/Popover'
+import {
+  Card,
+  type CardProps,
+  Flex,
+  Icon,
+  Text,
+  useClickOutsideEvent,
+} from '../../../../../../ui-kit'
 import {useChangeIndicatorsReportedValues} from '../../../../../changeIndicators/tracker'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {Preview} from '../../../../../preview/components/Preview'
@@ -22,6 +28,7 @@ import {ChangeList} from '../../../../diff/components/ChangeList'
 import {DiffTooltip} from '../../../../diff/components/DiffTooltip'
 import {type ObjectDiff} from '../../../../types'
 import {isEmptyObject} from '../helpers'
+import {inlineObjectWrapper} from './InlineObject.css'
 import {InlineBox, PopoverContainer, PreviewContainer} from './styledComponents'
 
 interface InlineObjectProps {
@@ -31,22 +38,9 @@ interface InlineObjectProps {
   schemaType?: ObjectSchemaType
 }
 
-const InlineObjectWrapper = styled(Card)`
-  &:not([hidden]) {
-    display: inline;
-    cursor: pointer;
-    white-space: nowrap;
-    align-items: center;
-
-    &[data-removed] {
-      text-decoration: line-through;
-    }
-
-    ${InlineBox} {
-      display: inline-flex;
-    }
-  }
-`
+function InlineObjectWrapper({className, ...props}: CardProps) {
+  return <Card {...props} className={clsx(inlineObjectWrapper, className)} />
+}
 
 export function InlineObject({diff, object, schemaType, ...restProps}: InlineObjectProps) {
   const {t} = useTranslation()

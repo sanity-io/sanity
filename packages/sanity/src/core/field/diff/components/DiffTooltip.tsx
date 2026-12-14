@@ -1,9 +1,8 @@
 import {type Path} from '@sanity/types'
-import {Card, Inline} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Tooltip, type TooltipProps} from '../../../../ui-components/tooltip/Tooltip'
+import {Card, Flex, Inline, Text, VStack} from '../../../../ui-kit'
 import {LegacyLayerProvider} from '../../../components/transitional/LegacyLayerProvider'
 import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
 import {useRelativeTime} from '../../../hooks/useRelativeTime'

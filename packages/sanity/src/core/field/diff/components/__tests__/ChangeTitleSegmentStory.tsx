@@ -1,7 +1,5 @@
-import {Card} from '@sanity/ui'
-import {HStack, Text, VStack} from 'ui5'
-
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, HStack, Text, VStack} from '../../../../../ui-kit'
 import {type Annotation} from '../../../types'
 import {ChangeBreadcrumb} from '../ChangeBreadcrumb'
 import {ChangeTitleSegment} from '../ChangeTitleSegment'

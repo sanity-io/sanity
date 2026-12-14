@@ -1,11 +1,10 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {isShown, settleOpenTooltip} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {
   type CreateDocumentVersionEvent,

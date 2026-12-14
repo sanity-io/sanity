@@ -47,7 +47,7 @@ export function ChangesTabs(props: DocumentInspectorProps) {
       data-ready={isReady ? '' : undefined}
       ref={setParentRef}
     >
-      <Card paddingBottom={1}>
+      <Card flexShrink={0} paddingBottom={1}>
         <Flex alignItems="center" padding={3} gap={2}>
           <TabList gap={1} flex={1}>
             <Tab
@@ -74,7 +74,15 @@ export function ChangesTabs(props: DocumentInspectorProps) {
           />
         </Flex>
       </Card>
-      <Card padding={2} marginBottom={3} marginX={3} tone="neutral" border radius={3}>
+      <Card
+        flexShrink={0}
+        padding={2}
+        marginBottom={3}
+        marginX={3}
+        tone="neutral"
+        border
+        radius={3}
+      >
         <Flex gap={2} alignItems="flex-start">
           <Tooltip
             portal

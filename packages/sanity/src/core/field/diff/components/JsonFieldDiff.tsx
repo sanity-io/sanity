@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type CSSProperties} from 'react'
-import {Code, Text, Flex, VStack} from 'ui5'
 
+import {Card, Code, Flex, Text, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type DiffComponent} from '../../types'
 import {useChangeVerb} from '../hooks/useChangeVerb'

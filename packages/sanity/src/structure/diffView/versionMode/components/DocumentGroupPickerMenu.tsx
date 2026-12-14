@@ -1,15 +1,7 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports -- we need more control over how the `Button` component is rendered
-  Button,
-  LayerProvider,
-  useClickOutsideEvent,
-} from '@sanity/ui'
 import {type ComponentType, type RefAttributes, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {DocumentVersionIcons} from '../../../../core/components/documentStatus/DocumentVersionIcons'
 import {DocumentGroupInventory} from '../../../../core/documentGroupInventory/components/DocumentGroupInventory'
@@ -23,6 +15,7 @@ import {isAgentBundleName} from '../../../../core/store/agent/createAgentBundles
 import {getPublishedId, getVersionFromId} from '../../../../core/util/draftUtils'
 import {useAllVariants} from '../../../../core/variants/store/useAllVariants'
 import {Popover} from '../../../../ui-components/popover/Popover'
+import {Badge, Button, Flex, LayerProvider, useClickOutsideEvent} from '../../../../ui-kit'
 import {structureLocaleNamespace} from '../../../i18n'
 import {documentGroupPickerMenuPopover} from './DocumentGroupPickerMenu.css'
 
