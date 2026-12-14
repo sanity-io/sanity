@@ -95,7 +95,8 @@ function versionStub(id: string): VersionInfoDocumentStub {
     : {}
   return {
     ...doc(id),
-    _system: {bundleId, group: {_ref: DOCUMENT_ID, _weak: true}, ...releaseRef},
+    // A closed popover keeps its content mounted, so every version's chip reads its `scopeId`
+    _system: {bundleId, scopeId: bundleId, group: {_ref: DOCUMENT_ID, _weak: true}, ...releaseRef},
   }
 }
 

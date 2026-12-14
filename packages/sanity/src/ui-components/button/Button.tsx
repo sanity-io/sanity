@@ -49,8 +49,9 @@ export type ButtonMode = 'default' | 'ghost' | 'bleed'
 
 type BaseButtonProps = {
   /**
-   * With an `href`, the component the link renders as (a router link). An element name has no
-   * effect: a button with an `href` renders an anchor.
+   * With an `href`, the component the link renders as (a router link). A component without an
+   * `href` is a link that works out its own, as a back link does, and renders as one. An element
+   * name has no effect: a button with an `href` renders an anchor.
    */
   as?: ElementType
   icon?: IconLike
@@ -170,7 +171,9 @@ export function Button({
     justify !== undefined && styles.justify(justify),
   ]
 
-  const href = (rest as {href?: string}).href
+  // Astryx renders the link component only for a button with an `href`, and the component sets
+  // its own over this one
+  const href = (rest as {href?: string}).href ?? (typeof as === 'string' || !as ? undefined : '#')
   const button = (
     <AstryxButton
       {...(rest as Record<string, unknown>)}
@@ -178,6 +181,7 @@ export function Button({
       className={className}
       data-selected={selected ? '' : undefined}
       endContent={renderIcon(iconRight) as ReactElement<never> | undefined}
+      href={href}
       icon={renderIcon(icon)}
       isDisabled={disabled}
       isIconOnly={iconOnly && Boolean(icon)}

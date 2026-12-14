@@ -59,10 +59,10 @@ const styles = stylex.create({
     borderTop: '1px solid var(--card-border-color)',
   },
   // A section's label starts where its rows' text does, past the icon slot every row of these menus
-  // reserves: 33px from the row's edge (the menu item's padding, icon slot and gap), so 41px from
+  // reserves: 45px from the row's edge (the menu item's padding, icon slot and gap), so 53px from
   // the menu's. The browser test checks that the label and the row text line up.
   sectionLabel: {
-    paddingLeft: 33,
+    paddingLeft: 45,
   },
   noMatches: {
     padding: primitives['--sanity-space-2'],

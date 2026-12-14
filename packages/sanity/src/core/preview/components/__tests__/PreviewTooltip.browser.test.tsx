@@ -179,11 +179,11 @@ describe('PreviewPopover', () => {
     void renderAnchoredRow('beside')
 
     const {popover, anchor, element} = await openVersionsPopover()
-    const container = page.getByTestId(LIST_TEST_ID).element()
 
     expect(popover.left).toBeGreaterThanOrEqual(anchor.right)
     expect(Math.abs(popover.top - anchor.top)).toBeLessThan(2)
-    expect(container.contains(element)).toBe(false)
+    // Not clipped by the scroll container: it renders in the top layer, wherever it sits in the DOM
+    expect(element.closest('[popover]')?.matches(':popover-open')).toBe(true)
     expect(getComputedStyle(element).pointerEvents).toBe('none')
   })
 

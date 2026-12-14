@@ -180,7 +180,7 @@ describe('DocumentNavigationMenu: section labels', () => {
     const {label, rowText, leadingText} = offsets()
     expect(Math.abs(label - rowText)).toBeLessThanOrEqual(1)
     expect(Math.abs(rowText - leadingText)).toBeLessThanOrEqual(1)
-    expect(Math.abs(label - 41)).toBeLessThanOrEqual(1)
+    expect(Math.abs(label - 53)).toBeLessThanOrEqual(1)
   })
 })
 
