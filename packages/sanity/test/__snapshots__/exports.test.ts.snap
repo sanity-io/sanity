@@ -324,7 +324,7 @@ exports[`exports snapshot 1`] = `
     "FieldPresenceWithOverlay": "function",
     "Filters": "function",
     "FormCallbacksProvider": "object",
-    "FormCell": "object",
+    "FormCell": "function",
     "FormContainer": "function",
     "FormField": "function",
     "FormFieldHeaderText": "object",
