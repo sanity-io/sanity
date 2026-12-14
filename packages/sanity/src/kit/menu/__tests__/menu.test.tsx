@@ -70,6 +70,7 @@ describe('MenuButton', () => {
     render(<Example />)
     const button = screen.getByRole('button', {name: 'Actions'})
     expect(button).toHaveAttribute('id', 'actions')
+    expect(button).toHaveAttribute('data-ui', 'MenuButton')
 
     await userEvent.click(button)
     expect(screen.getByRole('menu', {hidden: true})).toHaveAccessibleName('Actions')

@@ -19,7 +19,8 @@ export interface MenuButtonProps {
 }
 
 /**
- * Same props as v4's `MenuButton`: `button` opens `menu`, and gets `id` as its element id, so code
+ * Same props as v4's `MenuButton`: `button` opens `menu`, and gets `id` as its element id and
+ * `data-ui="MenuButton"`, so code
  * that looks the button up or points `aria-labelledby` at it keeps working. The UI SDK handles the
  * keyboard, focus and dismissal, so the button's own `onClick` and `onKeyDown` only run alongside
  * it.
@@ -47,7 +48,7 @@ export function MenuButton(props: MenuButtonProps): ReactNode {
         else onClose?.()
       }}
     >
-      <MenuTrigger data-menu-id={id} id={id} ref={ref} render={button} />
+      <MenuTrigger data-menu-id={id} data-ui="MenuButton" id={id} ref={ref} render={button} />
       <MenuHostContext value={host}>{menu}</MenuHostContext>
     </UiMenu>
   )

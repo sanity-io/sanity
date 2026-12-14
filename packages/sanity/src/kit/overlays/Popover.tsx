@@ -1,13 +1,9 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
-import {
-  Popover as UiPopover,
-  PopoverArrow,
-  PopoverContent,
-  PopoverTrigger,
-} from '@ui-sdk/react/popover'
-import {type HTMLProps, type ReactNode, type Ref} from 'react'
+import {Popover as UiPopover, PopoverArrow, PopoverContent} from '@ui-sdk/react/popover'
+import {cloneElement, type HTMLProps, type ReactNode, type Ref, useMemo, useState} from 'react'
 
+import {mergeRefs} from '../interactive/helpers'
 import {parsePlacement, type Placement} from '../interactive/placement'
 import {
   paddingStyles,
@@ -90,7 +86,8 @@ export interface PopoverProps extends Omit<
 
 /**
  * Same props as v4's `Popover`: `content` shows beside `children` (or `referenceElement`) while
- * `open` is true. The caller owns `open`: the UI SDK popover is controlled and never closes itself,
+ * `open` is true. `children` is only the anchor, so it keeps its own element, role and `id`: it is
+ * not made a trigger. The caller owns `open`: the UI SDK popover is controlled and never closes itself,
  * so Escape and outside presses still need the call site's own handlers, as with v4.
  */
 export function Popover(props: PopoverProps) {
@@ -145,27 +142,36 @@ export function Popover(props: PopoverProps) {
     xstyle,
   ]
 
-  const trigger = children && !referenceElement ? <PopoverTrigger render={children} /> : null
+  const childRef = children ? (children.props as {ref?: Ref<HTMLElement>}).ref : undefined
+  const [childElement, setChildElement] = useState<HTMLElement | null>(null)
+  const anchoredChildRef = useMemo(
+    () => mergeRefs<HTMLElement>(childRef, setChildElement),
+    [childRef],
+  )
+  const anchoredChild =
+    children && !referenceElement ? cloneElement(children, {ref: anchoredChildRef}) : null
 
   return (
-    <UiPopover dismissible={false} modal={modal} open={disabled ? false : open}>
-      {trigger}
-      <PopoverContent
-        {...rest}
-        {...sx(surface, className, style)}
-        align={align}
-        anchor={referenceElement}
-        data-ui="Popover"
-        initialFocus="none"
-        ref={ref}
-        side={side}
-        sideOffset={4}
-      >
-        <Layer {...sx(styles.contents)} onActivate={onActivate} zOffset={zOffset}>
-          {content}
-        </Layer>
-        {arrow ? <PopoverArrow {...sx(styles.arrow)} /> : null}
-      </PopoverContent>
-    </UiPopover>
+    <>
+      {anchoredChild}
+      <UiPopover dismissible={false} modal={modal} open={disabled ? false : open}>
+        <PopoverContent
+          {...rest}
+          {...sx(surface, className, style)}
+          align={align}
+          anchor={referenceElement ?? childElement}
+          data-ui="Popover"
+          initialFocus="none"
+          ref={ref}
+          side={side}
+          sideOffset={4}
+        >
+          <Layer {...sx(styles.contents)} onActivate={onActivate} zOffset={zOffset}>
+            {content}
+          </Layer>
+          {arrow ? <PopoverArrow {...sx(styles.arrow)} /> : null}
+        </PopoverContent>
+      </UiPopover>
+    </>
   )
 }
