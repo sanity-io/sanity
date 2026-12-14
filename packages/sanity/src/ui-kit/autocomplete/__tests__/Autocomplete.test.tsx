@@ -236,4 +236,66 @@ describe('Autocomplete', () => {
     })
     expect(onBlur).toHaveBeenCalledTimes(1)
   })
+
+  it('composes the handlers of the caller with the ones of the input', async () => {
+    const user = userEvent.setup()
+    const onKeyDown = vi.fn()
+    const onKeyUp = vi.fn()
+    const onInput = vi.fn()
+    const onFocus = vi.fn()
+    const onSelect = vi.fn()
+    render(
+      <Controlled
+        onFocus={onFocus}
+        onInput={onInput}
+        onKeyDown={onKeyDown}
+        onKeyUp={onKeyUp}
+        onSelect={onSelect}
+      />,
+    )
+    const input = screen.getByRole('combobox')
+    await user.type(input, 'ap')
+    await screen.findByRole('listbox')
+    await user.keyboard('{ArrowDown}{Enter}')
+
+    // The caller's handlers ran, and the input's own still moved the highlight and chose the option
+    expect(onKeyDown.mock.calls.map(([event]) => event.key)).toEqual([
+      'a',
+      'p',
+      'ArrowDown',
+      'Enter',
+    ])
+    expect(onKeyUp).toHaveBeenCalledTimes(4)
+    expect(onInput).toHaveBeenCalledTimes(2)
+    expect(onFocus).toHaveBeenCalledTimes(1)
+    expect(onSelect).toHaveBeenCalledWith('apple')
+    expect(input).toHaveValue('apple')
+
+    // Another focus is reported too, whatever the state of the field
+    await user.click(screen.getByRole('combobox'))
+    await user.tab()
+    await user.click(input)
+    expect(onFocus.mock.calls.length).toBeGreaterThan(1)
+  })
+
+  it('passes responsive padding and font sizes through', () => {
+    render(
+      <Controlled
+        fontSize={[1, null, 3]}
+        icon={<svg data-sanity-icon="x" />}
+        openButton
+        padding={[2, 3, 4]}
+        value="apple"
+      />,
+    )
+
+    const field = screen.getByRole('combobox').closest('[data-ui="TextInput"]')!
+    expect(field.getAttribute('data-size')).toBe('1,1,3')
+    // The field's padding and its gap are the padding of each breakpoint
+    const customProperties = (field as HTMLElement).style
+    expect(customProperties.getPropertyValue('--kit-padding')).not.toBe('')
+    expect(customProperties.getPropertyValue('--kit-padding-bp1')).not.toBe('')
+    expect(customProperties.getPropertyValue('--kit-padding-bp2')).not.toBe('')
+    expect(customProperties.getPropertyValue('--kit-gap-bp2')).not.toBe('')
+  })
 })

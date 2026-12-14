@@ -42,7 +42,7 @@ export interface AutocompleteProps<Option extends BaseAutocompleteOption = BaseA
   border?: boolean
   customValidity?: string
   filterOption?: (query: string, option: Option) => boolean
-  fontSize?: number | number[]
+  fontSize?: number | readonly (number | null | undefined)[]
   icon?: ElementType | ReactNode
   id: string
   /** @beta */
