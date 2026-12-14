@@ -52,7 +52,10 @@ export function MenuMark(props: {mark: IconProps['icon']; hidden?: boolean; colo
   const visibility = hidden ? 'hidden' : undefined
   if (isValidElement(mark)) {
     return (
-      <span aria-hidden style={{display: 'inline-flex', visibility, color}}>
+      // A flex box, not an inline one: an inline wrapper sits on a text line box, whose baseline
+      // lifts the glyph off the row's centre. A release icon trims 0.375rem off its 25px box, the
+      // menu's icons 0.5rem: the 0.125rem more keeps the row as tall as the others
+      <span aria-hidden style={{display: 'flex', marginBlock: '-0.125rem', visibility, color}}>
         {mark}
       </span>
     )
@@ -111,11 +114,10 @@ export function PerspectiveMenuSummaryRow(props: {
       type="button"
     >
       <Flex alignItems="center" gap={2} paddingLeft={3} paddingRight={3} paddingY={3}>
-        {/* The menu items' icon column, as a fixed 13px box that centres the mark: a ready
-            element (a release's type icon) brings its own margins and would sit off centre */}
-        <MenuMarkSlot>
+        {/* The menu items' icon column: 4px after a 25px glyph box pulled in by 0.375rem */}
+        <Box paddingRight={1}>
           <MenuMark color={markColor} hidden={markHidden} mark={mark} />
-        </MenuMarkSlot>
+        </Box>
         {label && (
           <Box flexShrink={0} style={{width: 64}}>
             <Text as="div" size={1} trim style={{color: 'var(--card-muted-fg-color)'}}>
