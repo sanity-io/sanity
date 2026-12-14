@@ -1,6 +1,6 @@
 import {useWorkspace} from 'sanity'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../../../../kit'
 import {AgentChangesBadge} from './badges/AgentChangesBadge'
 import {DraftBadge} from './badges/DraftBadge'
 import {PublishedBadge} from './badges/PublishedBadge'

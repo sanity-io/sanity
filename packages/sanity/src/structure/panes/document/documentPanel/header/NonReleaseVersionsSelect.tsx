@@ -1,16 +1,15 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
-import {Container, useClickOutsideEvent} from '@sanity/ui'
 import {useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {Chip} from '../../../../../core/releases/components/Chip'
 import {VersionChip} from '../../../../../core/releases/components/documentHeader/VersionChip'
 import {type VersionInfoDocumentStub} from '../../../../../core/releases/store/types'
 import {type AgentVersionDisplay} from '../../../../../core/store/agent/useAgentVersionDisplay'
 import {getPublishedId, getVersionFromId} from '../../../../../core/util/draftUtils'
+import {Container, useClickOutsideEvent, Flex} from '../../../../../kit'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 

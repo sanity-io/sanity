@@ -1,9 +1,8 @@
-import {Text, TextInput} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, type ReactElement, type ReactNode, useCallback, useId} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex, Eyebrow} from 'ui5'
 
+import {Text, TextInput, Box, Flex, Eyebrow} from '../../../../../../../kit'
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowStyles} from '../../../../../../../ui-components/menuButton/menuOverflow.styles'

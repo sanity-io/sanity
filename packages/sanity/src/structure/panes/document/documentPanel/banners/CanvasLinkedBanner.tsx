@@ -1,16 +1,24 @@
 import {ComposeSparklesIcon} from '@sanity/icons/ComposeSparkles'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card, Container, useClickOutsideEvent} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Heading, Text, Flex, Box, Icon} from 'ui5'
 
 import {useCanvasCompanionDoc} from '../../../../../core/canvas/actions/useCanvasCompanionDoc'
 import {useCanvasNavigate} from '../../../../../core/canvas/useCanvasNavigate'
 import {useNavigateToCanvasDoc} from '../../../../../core/canvas/useNavigateToCanvasDoc'
 import {getDocumentVariantType} from '../../../../../core/util/getDocumentVariantType'
+import {
+  Card,
+  Container,
+  useClickOutsideEvent,
+  Heading,
+  Text,
+  Flex,
+  Box,
+  Icon,
+} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Popover} from '../../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../../i18n'

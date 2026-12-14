@@ -1,4 +1,3 @@
-import {PortalProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type ReactElement} from 'react'
@@ -7,6 +6,7 @@ import {DocumentPaneInfoContext, PerspectiveContext} from 'sanity/_singletons'
 import {test as baseTest, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../../test/testUtils/TestProvider'
+import {PortalProvider} from '../../../../../kit'
 import {perspectiveContextValueMock} from '../../../../__mocks__/usePerspective.mock'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureUsEnglishLocaleBundle} from '../../../../i18n'

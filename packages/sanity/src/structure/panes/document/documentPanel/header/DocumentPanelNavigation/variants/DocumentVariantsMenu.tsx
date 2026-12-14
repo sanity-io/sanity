@@ -1,10 +1,8 @@
 import {DocumentsIcon} from '@sanity/icons/Documents'
-import {Text} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
 import {type SystemVariant, useListFormat, usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
 
 import {useDocumentVersions} from '../../../../../../../core/releases/hooks/useDocumentVersions'
 import {type VersionInfoDocumentStub} from '../../../../../../../core/releases/store/types'
@@ -29,6 +27,7 @@ import {
   DEFAULT_VARIANT_TYPE_KEY,
   getVariantType,
 } from '../../../../../../../core/variants/util/variantType'
+import {Text, Flex} from '../../../../../../../kit'
 import {MenuItem} from '../../../../../../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../../../../../../ui-components/tooltip/Tooltip'
 import {usePerspectiveNavigator} from '../../../../../../hooks/usePerspectiveNavigator'

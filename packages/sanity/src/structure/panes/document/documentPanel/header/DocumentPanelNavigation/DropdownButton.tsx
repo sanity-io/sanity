@@ -1,5 +1,4 @@
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {type ButtonTone, Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {type ComponentProps, type MouseEvent, useCallback} from 'react'
@@ -7,6 +6,7 @@ import {useTranslation} from 'sanity/i18n'
 
 import {ClearPerspectiveIcon} from '../../../../../../core/perspective/navbar/ClearPerspectiveIcon'
 import {truncateString} from '../../../../../../core/util/unicodeString'
+import {type ButtonTone, Card} from '../../../../../../kit'
 import {Button, type ButtonProps} from '../../../../../../ui-components/button/Button'
 
 /** Large enough that the controls become a pill whatever their height. */

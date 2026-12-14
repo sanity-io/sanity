@@ -1,4 +1,3 @@
-import {focusFirstDescendant} from '@sanity/ui'
 import {render, type RenderResult, screen} from '@testing-library/react'
 import {Subject} from 'rxjs'
 import {test as baseTest, describe, expect, type Mock, type MockedFunction, vi} from 'vitest'
@@ -10,6 +9,7 @@ import {type DocumentMutationEvent} from '../../../../../../core/store/document/
 import {type DocumentVersionEvent} from '../../../../../../core/store/document/document-pair/checkoutPair'
 import {type ListenerEvent} from '../../../../../../core/store/document/getPairListener'
 import {type DocumentVariantType} from '../../../../../../core/util/getDocumentVariantType'
+import {focusFirstDescendant} from '../../../../../../kit'
 import {useDocumentPane} from '../../../useDocumentPane'
 import {useDocumentTitle} from '../../../useDocumentTitle'
 import {FormView} from '../FormView'

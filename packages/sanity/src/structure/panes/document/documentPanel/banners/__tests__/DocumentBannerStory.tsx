@@ -1,9 +1,8 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type CardTone, Card} from '@sanity/ui'
-import {Text, type TextProps, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {type CardTone, Card, Text, type TextProps, VStack} from '../../../../../../kit'
 import {Banner} from '../Banner'
 
 const TONES: CardTone[] = ['transparent', 'primary', 'caution', 'critical', 'suggest']

@@ -1,9 +1,8 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Flex, Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../../test/browser/TestWrapper'
 import {VariantMark} from '../../../../../../../core/variants/components/VariantMark'
+import {Card, Flex, Text} from '../../../../../../../kit'
 import {DropdownButton} from '../DropdownButton'
 
 /** The selected chip only needs the control mounted; the story does not change selection. */
