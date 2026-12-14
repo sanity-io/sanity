@@ -4,6 +4,7 @@ import {cleanup, render} from 'vitest-browser-react'
 import {page, server} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {CommandList} from '../../../../core/components/commandList/CommandList'
 import {Card, KitRoot} from '../../../../kit'
 import {Pane} from '../Pane'
@@ -34,36 +35,38 @@ function Harness({items}: {items: number}) {
   )
 
   return (
-    <KitRoot>
-      <style>{SCROLLBAR_STYLE}</style>
-      <div style={{height: 400, width: 700}}>
-        <PaneLayout height="fill">
-          <Pane id="list" minWidth={320}>
-            <PaneHeader title="List" />
-            <PaneContent overflow="auto">
-              <CommandList
-                activeItemDataAttr="data-hovered"
-                ariaLabel="List"
-                canReceiveFocus
-                className={paneCommandListClassName}
-                itemHeight={51}
-                items={Array.from({length: items}, (_, index) => index)}
-                onlyShowSelectionWhenActive
-                paddingBottom={1}
-                paddingLeft={3}
-                renderItem={renderItem}
-                testId="list-scroller"
-                wrapAround={false}
-              />
-            </PaneContent>
-          </Pane>
-          <Pane id="other" minWidth={320}>
-            <PaneHeader title="Other" />
-            <PaneContent />
-          </Pane>
-        </PaneLayout>
-      </div>
-    </KitRoot>
+    <TestWrapper schemaTypes={[]}>
+      <KitRoot>
+        <style>{SCROLLBAR_STYLE}</style>
+        <div style={{height: 400, width: 700}}>
+          <PaneLayout height="fill">
+            <Pane id="list" minWidth={320}>
+              <PaneHeader title="List" />
+              <PaneContent overflow="auto">
+                <CommandList
+                  activeItemDataAttr="data-hovered"
+                  ariaLabel="List"
+                  canReceiveFocus
+                  className={paneCommandListClassName}
+                  itemHeight={51}
+                  items={Array.from({length: items}, (_, index) => index)}
+                  onlyShowSelectionWhenActive
+                  paddingBottom={1}
+                  paddingLeft={3}
+                  renderItem={renderItem}
+                  testId="list-scroller"
+                  wrapAround={false}
+                />
+              </PaneContent>
+            </Pane>
+            <Pane id="other" minWidth={320}>
+              <PaneHeader title="Other" />
+              <PaneContent />
+            </Pane>
+          </PaneLayout>
+        </div>
+      </KitRoot>
+    </TestWrapper>
   )
 }
 

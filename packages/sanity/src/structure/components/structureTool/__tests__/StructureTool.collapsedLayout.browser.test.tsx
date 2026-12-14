@@ -12,7 +12,7 @@ import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {useFormState} from '../../../../core/form/store/useFormState'
 import {StudioLayoutComponent} from '../../../../core/studio/StudioLayoutComponent'
 import {EMPTY_ARRAY} from '../../../../core/util/empty'
-import {Text} from '../../../../kit'
+import {Text, ToastProvider} from '../../../../kit'
 import {type DocumentPaneContextValue} from '../../../panes/document/DocumentPaneContext'
 import {DocumentPanel} from '../../../panes/document/documentPanel/DocumentPanel'
 import {structureTool} from '../../../structureTool'
@@ -184,13 +184,15 @@ describe('StructureTool in the collapsed layout', () => {
     await page.viewport(390, 664)
     await render(
       <TestWrapper schemaTypes={schemaTypes} plugins={plugins} workspaceOptions={workspaceOptions}>
-        <RouterProvider router={router} state={routerState} onNavigate={noop}>
-          <div style={{display: 'flex', height: 600}}>
-            <div style={{flex: 1, minWidth: 0}}>
-              <StudioLayoutComponent />
+        <ToastProvider>
+          <RouterProvider router={router} state={routerState} onNavigate={noop}>
+            <div style={{display: 'flex', height: 600}}>
+              <div style={{flex: 1, minWidth: 0}}>
+                <StudioLayoutComponent />
+              </div>
             </div>
-          </div>
-        </RouterProvider>
+          </RouterProvider>
+        </ToastProvider>
       </TestWrapper>,
     )
 
