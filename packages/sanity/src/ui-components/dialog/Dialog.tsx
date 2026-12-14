@@ -162,8 +162,10 @@ export function Dialog({
     dialogRef.current?.focus()
   }, [autoFocus])
 
-  const handleClose: ReactEventHandler<HTMLDialogElement> = () => {
-    if (mounted.current) onClose?.()
+  // A browser fires `close` in a task after `close()`. React's strict mode closes and reopens the
+  // dialog on mount, so by then the dialog is open again and the event is not a request to close.
+  const handleClose: ReactEventHandler<HTMLDialogElement> = (event) => {
+    if (mounted.current && !event.currentTarget.open) onClose?.()
   }
 
   const handleCancel: ReactEventHandler<HTMLDialogElement> = (event) => {
