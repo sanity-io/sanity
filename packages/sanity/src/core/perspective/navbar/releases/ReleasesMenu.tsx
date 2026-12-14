@@ -297,7 +297,8 @@ export function ReleasesMenu({
             data-testid="release-menu"
             ref={menuRef}
             padding={0}
-            style={menuStyle}
+            // Wide enough for a release title and its date on one line each
+            style={variantsEnabled ? {minWidth: 320, ...menuStyle} : menuStyle}
           >
             {/* With variants: 4px below the field, the rule, then the first section's 4px top
             padding, an 8px gap to the first row */}
@@ -321,6 +322,20 @@ export function ReleasesMenu({
               />
               {variantsEnabled && <MenuSectionDivider placement="end" />}
             </Box>
+            {/* Pinned under the search, so the way back stays in view while the list scrolls */}
+            {variantsEnabled && view !== 'root' && (
+              <Box flexShrink={0} paddingX={2} paddingBottom={1}>
+                <PerspectiveMenuBackRow
+                  label={
+                    view === 'variant'
+                      ? t('navbar.variant.menu.section-variant')
+                      : t('release.navbar.section-release')
+                  }
+                  onBack={() => openView('root')}
+                  testId={`perspective-menu-back-${view}`}
+                />
+              </Box>
+            )}
             <Flex
               className={
                 variantsEnabled ? clsx(menuOverflowScroller, releasesMenuScroller) : undefined
@@ -329,19 +344,6 @@ export function ReleasesMenu({
               overflowY="auto"
               ref={variantsEnabled ? menuScrollerRef : undefined}
             >
-              {variantsEnabled && view !== 'root' && (
-                <Box paddingX={2} paddingTop={1}>
-                  <PerspectiveMenuBackRow
-                    label={
-                      view === 'variant'
-                        ? t('navbar.variant.menu.section-variant')
-                        : t('release.navbar.section-release')
-                    }
-                    onBack={() => openView('root')}
-                    testId={`perspective-menu-back-${view}`}
-                  />
-                </Box>
-              )}
               {(!variantsEnabled || view !== 'variant') && (
                 <ReleasesList
                   areReleasesEnabled={areReleasesEnabled}
