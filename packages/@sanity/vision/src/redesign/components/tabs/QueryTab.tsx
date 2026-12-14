@@ -696,6 +696,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
             className={styles.paneFill}
             flexBasis="0%"
             flexGrow={1}
+            hidden={mobilePane !== 'request'}
             tabIndex={-1}
             value="request"
           >
@@ -705,6 +706,7 @@ export function QueryTab({animateFirstShow, tab, rootElement}: QueryTabProps) {
             className={styles.paneFill}
             flexBasis="0%"
             flexGrow={1}
+            hidden={mobilePane !== 'response'}
             tabIndex={-1}
             value="response"
           >

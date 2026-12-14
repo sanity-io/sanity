@@ -323,6 +323,7 @@ export function QueryListPanel() {
                       ) : (
                         <Button
                           className={cx(styles.listItemButton, sidebarStyles.rowButton)}
+                          data-selected={isOpen ? '' : undefined}
                           data-testid="vision-saved-query-open"
                           fullWidth
                           level="tertiary"
