@@ -12,6 +12,15 @@ export const previewCard = css({
   },
 })
 
+/**
+ * A non-interactive preview card that is selected or pressed paints that state like v4's `Card`
+ * did. It borrows `SelectableCard`'s state colours, which never hover in those states, and keeps
+ * the default cursor because the surface itself isn't a control.
+ */
+export const staticPreviewCardState = css({
+  '&&&&': {cursor: 'default'},
+})
+
 /** Avoids layout jumps while previews are loading. */
 export const referenceInputPreviewCard = css({
   minHeight: '36px',

@@ -7,8 +7,9 @@ import {
   SelectableCard,
   type SelectableCardProps,
 } from '../../../ui-components/selectableCard/SelectableCard'
+import {selectableCard} from '../../../ui-components/selectableCard/SelectableCard.css'
 import {toneClassName} from '../../../ui-components/tones/tones'
-import {previewCard, referenceInputPreviewCard} from './PreviewCard.css'
+import {previewCard, referenceInputPreviewCard, staticPreviewCardState} from './PreviewCard.css'
 
 /** @internal */
 export interface PreviewCardContextValue {
@@ -50,7 +51,7 @@ export function PreviewCard(props: PreviewCardProps) {
     const {
       tone = 'default',
       muted,
-      pressed: _pressed,
+      pressed,
       type: _type,
       __unstable_focusRing: _focusRing,
       display: _display,
@@ -63,7 +64,14 @@ export function PreviewCard(props: PreviewCardProps) {
         data-ui="PreviewCard"
         {...(flex === undefined ? undefined : {flexBasis: '0%', flexGrow: flex, flexShrink: 1})}
         {...(boxProps as object)}
-        className={clsx(tone !== 'inherit' && toneClassName(tone, {muted}), previewCard, className)}
+        className={clsx(
+          tone !== 'inherit' && toneClassName(tone, {muted}),
+          (selected || pressed) && [selectableCard, staticPreviewCardState],
+          previewCard,
+          className,
+        )}
+        data-tone={selected || pressed ? (tone === 'inherit' ? 'default' : tone) : undefined}
+        data-pressed={pressed ? '' : undefined}
         data-selected={selected ? '' : undefined}
         width={(Array.isArray(width) ? width[0] : width) ?? undefined}
       >
