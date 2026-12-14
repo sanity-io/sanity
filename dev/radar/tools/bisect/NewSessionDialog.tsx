@@ -1,7 +1,20 @@
-import {Badge, Box, Button, Card, Checkbox, Dialog, Select, TextArea, TextInput} from '@sanity/ui'
-import {type CSSProperties, useMemo, useState} from 'react'
-import {Text, Flex, VStack, Link} from 'ui5'
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {CheckboxInput} from '@astryxdesign/core/CheckboxInput'
+import {ClickableCard} from '@astryxdesign/core/ClickableCard'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Link} from '@astryxdesign/core/Link'
+import {Selector} from '@astryxdesign/core/Selector'
+import {Text} from '@astryxdesign/core/Text'
+import {TextArea} from '@astryxdesign/core/TextArea'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
+import {useMemo, useState} from 'react'
 
+import {CARD_VARIANT, BADGE_VARIANT} from '../../ui/tones'
 import {compareUrl} from '../trends/links'
 import {AuthorAvatar} from './AuthorAvatar'
 import {type BisectCommit, buildChain, chainErrorCopy} from './bisect'
@@ -17,11 +30,10 @@ interface Endpoint {
   label?: string
 }
 
-/**
- * @sanity/ui v5 removes styling for nested a tags. As a stop gap, apply the
- * current v4 color as an inline style.
- */
-const LINK_IN_TEXT: CSSProperties = {color: 'var(--card-link-color)'}
+const styles = stylex.create({
+  grow: {flex: '1 1 0%', minWidth: 0},
+  noShrink: {flexShrink: 0},
+})
 
 function shortLabel(endpoint: Endpoint): string {
   return endpoint.label ?? endpoint.sha.slice(0, 7)
@@ -68,24 +80,28 @@ export function NewSessionDialog(props: {
   const blocked = !good || !bad || !chainCheck?.ok
 
   return (
-    <Dialog id="bisect-new-session" header="Start bisect" width={1} onClose={onClose}>
-      <Box padding={4}>
-        <VStack gap={5}>
+    <Dialog
+      isOpen
+      id="bisect-new-session"
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onClose()
+      }}
+      width={320}
+      padding={0}
+      purpose="form"
+    >
+      <DialogHeader title="Start bisect" onOpenChange={onClose} />
+      <VStack padding={5}>
+        <VStack gap={8}>
           <VStack gap={3}>
-            <Text size={1} weight="medium" as="div" trim={true}>
-              Describe the issue
-            </Text>
             <TextArea
+              label="Describe the issue"
               rows={2}
-              fontSize={1}
               placeholder="What is broken, in a sentence or two"
               value={description}
-              onChange={(event) => setDescription(event.currentTarget.value)}
+              onChange={setDescription}
+              description="Shown on the session and on the regression it pins on a release; a follow-up bisect that narrows this one down inherits it."
             />
-            <Text size={0} muted as="div" trim={true}>
-              Shown on the session and on the regression it pins on a release; a follow-up bisect
-              that narrows this one down inherits it.
-            </Text>
           </VStack>
 
           <EndpointPicker
@@ -108,42 +124,36 @@ export function NewSessionDialog(props: {
           />
 
           {good && bad && isSwapped && (
-            <Card padding={3} radius={2} tone="caution">
-              <Flex alignItems="center" gap={3}>
-                <Box flex={1}>
-                  <Text size={1} as="div" trim={true} tone="caution">
+            <Card padding={3} variant={CARD_VARIANT.caution}>
+              <HStack align="center" gap={3}>
+                <div {...stylex.props(styles.grow)}>
+                  <Text type="supporting" as="div">
                     Good ({shortLabel(good)}) is newer than bad ({shortLabel(bad)}) — the endpoints
                     look swapped.
                   </Text>
-                </Box>
+                </div>
                 <Button
-                  mode="ghost"
-                  fontSize={1}
-                  text="Swap endpoints"
+                  variant="secondary"
+                  label="Swap endpoints"
                   onClick={() => {
                     setGood(bad)
                     setBad(good)
                   }}
                 />
-              </Flex>
+              </HStack>
             </Card>
           )}
           {good && bad && chainCheck && !chainCheck.ok && !isSwapped && (
-            <Card padding={3} radius={2} tone="caution">
-              <Text size={1} as="div" trim={true} tone="caution">
+            <Card padding={3} variant={CARD_VARIANT.caution}>
+              <Text type="supporting" as="div">
                 {chainErrorCopy(chainCheck.reason, shortLabel(good), shortLabel(bad))}
               </Text>
             </Card>
           )}
           {good && bad && chainCheck?.ok && (
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               {pluralize(chainCheck.chain.length - 2, 'commit')} between good and bad —{' '}
-              <Link
-                href={compareUrl(good.sha, bad.sha)}
-                openInNewTab
-                underlined={false}
-                style={LINK_IN_TEXT}
-              >
+              <Link href={compareUrl(good.sha, bad.sha)} isExternalLink type="inherit">
                 compare on GitHub
               </Link>
             </Text>
@@ -155,22 +165,18 @@ export function NewSessionDialog(props: {
             appliesTo="every preview build the bisect proposes"
           />
 
-          <Flex alignItems="center" gap={2} as="label">
-            <Checkbox
-              checked={releasesOnly}
-              onChange={(event) => setReleasesOnly(event.currentTarget.checked)}
-            />
-            <Text size={1} as="div" trim={true}>
-              Bisect released versions only
-            </Text>
-          </Flex>
+          <CheckboxInput
+            label="Bisect released versions only"
+            value={releasesOnly}
+            onChange={setReleasesOnly}
+          />
 
-          <Flex gap={2} justifyContent="flex-end">
-            <Button mode="ghost" text="Cancel" onClick={onClose} />
+          <HStack gap={2} justify="end">
+            <Button variant="secondary" label="Cancel" onClick={onClose} />
             <Button
-              tone="primary"
-              text={submitting ? 'Starting…' : 'Start bisecting'}
-              disabled={blocked || submitting}
+              variant="primary"
+              label={submitting ? 'Starting…' : 'Start bisecting'}
+              isDisabled={blocked || submitting}
               onClick={() => {
                 if (!good || !bad || submitting) return
                 setSubmitting(true)
@@ -186,9 +192,9 @@ export function NewSessionDialog(props: {
                 }).finally(() => setSubmitting(false))
               }}
             />
-          </Flex>
+          </HStack>
         </VStack>
-      </Box>
+      </VStack>
     </Dialog>
   )
 }
@@ -209,30 +215,28 @@ function EndpointPicker(props: {
 
   return (
     <VStack gap={3}>
-      <Flex alignItems="center" gap={2}>
-        <Badge tone={tone} fontSize={0}>
-          {badge}
-        </Badge>
-        <Text size={1} weight="medium" as="div" trim={true}>
+      <HStack align="center" gap={2}>
+        <Badge variant={BADGE_VARIANT[tone]} label={badge} />
+        <Text type="label" weight="medium" as="div">
           {title}
         </Text>
-      </Flex>
+      </HStack>
 
       {value ? (
-        <Card padding={3} radius={2} tone={tone} border>
-          <Flex alignItems="center" gap={3}>
-            <Box flex={1} style={{minWidth: 0}}>
+        <Card padding={3} variant={CARD_VARIANT[tone]}>
+          <HStack align="center" gap={3}>
+            <div {...stylex.props(styles.grow)}>
               <VStack gap={2}>
-                <Text size={1} as="div" trim={true} tone={tone}>
+                <Text type="supporting" as="div">
                   <code>{value.sha.slice(0, 10)}</code>
                   {value.label && value.label !== value.sha.slice(0, 7) ? ` (${value.label})` : ''}
                 </Text>
                 {selected ? (
                   <>
-                    <Text size={1} truncate={1} as="div" trim={true} tone={tone}>
+                    <Text type="supporting" maxLines={1} as="div">
                       {selected.subject}
                     </Text>
-                    <Flex alignItems="center" gap={2}>
+                    <HStack align="center" gap={2}>
                       <AuthorAvatar
                         name={selected.authorName ?? undefined}
                         email={selected.authorEmail ?? undefined}
@@ -244,86 +248,84 @@ function EndpointPicker(props: {
                         }
                       />
                       {selected.authorName && (
-                        <Text size={0} muted as="div" trim={true} tone={tone}>
+                        <Text size="xsm" color="secondary" as="div">
                           {selected.authorName} ·
                         </Text>
                       )}
                       <RelativeDate dateTime={selected.committedAt} size={0} muted />
-                    </Flex>
+                    </HStack>
                   </>
                 ) : (
                   // A tag can point off-mainline (release-branch cut) — the
                   // chain check below is what decides if it's usable
-                  <Text size={0} muted as="div" trim={true} tone={tone}>
+                  <Text size="xsm" color="secondary" as="div">
                     not on the synced mainline
                   </Text>
                 )}
               </VStack>
-            </Box>
-            <Button mode="bleed" fontSize={1} text="Change" onClick={() => onChange(null)} />
-          </Flex>
+            </div>
+            <Button variant="ghost" label="Change" onClick={() => onChange(null)} />
+          </HStack>
         </Card>
       ) : (
         <VStack gap={3}>
-          <Select
-            fontSize={1}
-            value=""
-            onChange={(event) => {
-              const tag = tags.find((candidate) => candidate.tag === event.currentTarget.value)
+          <Selector
+            label="Release tag"
+            isLabelHidden
+            placeholder="Pick a release tag…"
+            value={undefined}
+            options={tags.map((tag) => ({
+              value: tag.tag,
+              label: `${tag.tag} (${tag.taggedAt.slice(0, 10)})`,
+            }))}
+            onChange={(tagName) => {
+              const tag = tags.find((candidate) => candidate.tag === tagName)
               if (tag) onChange({sha: tag.sha, label: tag.tag})
             }}
-          >
-            <option value="">Pick a release tag…</option>
-            {tags.map((tag) => (
-              <option key={tag._id} value={tag.tag}>
-                {tag.tag} ({tag.taggedAt.slice(0, 10)})
-              </option>
-            ))}
-          </Select>
+          />
           <TextInput
-            fontSize={1}
+            label="Search commits"
+            isLabelHidden
             placeholder="…or search commits by sha or subject"
             value={query}
-            onChange={(event) => setQuery(event.currentTarget.value)}
+            onChange={setQuery}
           />
           <VStack gap={1}>
             {results.length === 0 && (
-              <Text size={1} muted as="div" trim={true}>
+              <Text type="supporting" color="secondary" as="div">
                 No commits match “{query.trim()}”.
               </Text>
             )}
             {results.map((commit) => (
-              <Card
+              <ClickableCard
                 key={commit._id}
-                as="button"
+                label={commit.subject}
                 padding={2}
-                radius={2}
                 onClick={() => onChange({sha: commit.sha})}
-                style={{textAlign: 'left'}}
               >
-                <Flex alignItems="center" gap={2}>
-                  <Box style={{flexShrink: 0}}>
-                    <Badge fontSize={0}>{commit.sha.slice(0, 7)}</Badge>
-                  </Box>
+                <HStack align="center" gap={2}>
+                  <div {...stylex.props(styles.noShrink)}>
+                    <Badge variant="neutral" label={commit.sha.slice(0, 7)} />
+                  </div>
                   {/* flex + minWidth 0 so the ellipsis truncates the subject
                       instead of letting it overlap its siblings */}
-                  <Box flex={1} style={{minWidth: 0}}>
-                    <Text size={1} truncate={1} as="div" trim={true}>
+                  <div {...stylex.props(styles.grow)}>
+                    <Text type="supporting" maxLines={1} as="div">
                       {commit.subject}
                     </Text>
-                  </Box>
+                  </div>
                   {!commit.testStudioUrl && (
-                    <Box style={{flexShrink: 0}}>
-                      <Text size={0} muted as="div" trim={true}>
+                    <div {...stylex.props(styles.noShrink)}>
+                      <Text size="xsm" color="secondary" as="div">
                         no preview build
                       </Text>
-                    </Box>
+                    </div>
                   )}
-                  <Box style={{flexShrink: 0}}>
+                  <div {...stylex.props(styles.noShrink)}>
                     <RelativeDate dateTime={commit.committedAt} size={0} muted />
-                  </Box>
-                </Flex>
-              </Card>
+                  </div>
+                </HStack>
+              </ClickableCard>
             ))}
           </VStack>
         </VStack>

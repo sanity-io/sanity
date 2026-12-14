@@ -1,13 +1,19 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Popover} from '@astryxdesign/core/Popover'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Badge, Button, Card, useClickOutsideEvent} from '@sanity/ui'
-import {Popover} from '@sanity/ui/popover'
+import * as stylex from '@stylexjs/stylex'
 import {AxisBottom, AxisLeft} from '@visx/axis'
 import {Group} from '@visx/group'
 import {ParentSize} from '@visx/responsive'
 import {scaleBand, scaleLinear} from '@visx/scale'
 import {Bar} from '@visx/shape'
 import {useRef, useState} from 'react'
-import {Text, Box, Flex, VStack} from 'ui5'
 
 import {
   formatTick,
@@ -44,6 +50,10 @@ import {
 export type WeeklyVariant =
   | {kind: 'share'; fill: {label: string; color: string}; remainder: {label: string; color: string}}
   | {kind: 'level'; color: string}
+
+const styles = stylex.create({
+  info: {maxWidth: 260},
+})
 
 // Same gutters as TrendChart, so the weekly cards line up with the trend
 // cards in a grid; bottom leaves room for the year-month ticks
@@ -322,39 +332,39 @@ export function WeeklyBars(props: {
             pointerEvents: 'none',
           }}
         >
-          <Card radius={2} shadow={2} padding={2}>
+          <Card padding={2} elevation="med">
             <VStack gap={2}>
-              <Text size={0} muted as="div" trim={true}>
+              <Text size="xsm" color="secondary" as="div">
                 week of {weekLabel(hovered.weekStart)}
               </Text>
               {hovered.value === null ? (
-                <Text size={0} muted as="div" trim={true}>
+                <Text size="xsm" color="secondary" as="div">
                   no run this week
                 </Text>
               ) : (
                 <>
-                  <Flex alignItems="center" gap={2}>
-                    <Text size={0} weight="semibold" as="div" trim={true}>
+                  <HStack align="center" gap={2}>
+                    <Text size="xsm" weight="semibold" as="div">
                       {variant.kind === 'share' ? `${variant.fill.label} ` : ''}
                       {formatValue(hovered.value, unit)}
                     </Text>
                     {variant.kind === 'share' && (
-                      <Text size={0} muted as="div" trim={true}>
+                      <Text size="xsm" color="secondary" as="div">
                         {variant.remainder.label} {formatValue(100 - hovered.value, unit)}
                       </Text>
                     )}
-                  </Flex>
+                  </HStack>
                   {(() => {
                     const previous = previousMeasured(hoverIndex!)
                     if (!previous || previous.value === null) return null
                     return (
-                      <Text size={0} muted as="div" trim={true}>
+                      <Text size="xsm" color="secondary" as="div">
                         {formatDelta(hovered.value - previous.value, unit)} vs week of{' '}
                         {weekLabel(previous.weekStart)}
                       </Text>
                     )
                   })()}
-                  <Text size={0} muted as="div" trim={true}>
+                  <Text size="xsm" color="secondary" as="div">
                     median of {hovered.runs} {hovered.runs === 1 ? 'run' : 'runs'}
                   </Text>
                 </>
@@ -427,77 +437,57 @@ export function WeeklyCard(props: {
   // A move in the metric's good direction is the positive badge — for a
   // share that should climb, up is good; for a count that should sink, down is
   const improved = wow ? (goal === 'higher' ? wow.delta > 0 : wow.delta < 0) : false
-  const [infoOpen, setInfoOpen] = useState(false)
-  const [infoEl, setInfoEl] = useState<HTMLDivElement | null>(null)
-  const infoButtonRef = useRef<HTMLButtonElement>(null)
-  useClickOutsideEvent(
-    () => setInfoOpen(false),
-    () => [infoEl, infoButtonRef.current],
-  )
 
   return (
-    <Card
-      id={domId}
-      border
-      padding={3}
-      radius={2}
-      className={focused ? 'chart-focus-pulse' : undefined}
-    >
+    <Card id={domId} padding={3} className={focused ? 'chart-focus-pulse' : undefined}>
       <VStack gap={3}>
-        <Flex alignItems="center" justifyContent="space-between" gap={3}>
-          <Box flexBasis="0%" flexGrow={1} style={{minWidth: 0}}>
-            <Text size={1} weight="medium" as="div" trim={true}>
+        <HStack align="center" justify="between" gap={3}>
+          <div style={{flexBasis: '0%', flexGrow: 1, minWidth: 0}}>
+            <Text type="label" as="div">
               {title}
             </Text>
-          </Box>
-          <Flex alignItems="center" gap={2} flexShrink={0}>
+          </div>
+          <HStack align="center" gap={2} style={{flexShrink: 0}}>
             <Popover
-              open={infoOpen}
-              portal
-              constrainSize
+              label={`About ${title}`}
+              padding={3}
               content={
-                <Box ref={setInfoEl} padding={3} style={{maxWidth: 260}}>
-                  <Text size={1} muted as="div" trim={true}>
+                <VStack xstyle={styles.info}>
+                  <Text type="supporting" color="secondary" as="div">
                     {description}
                   </Text>
-                </Box>
+                </VStack>
               }
             >
-              <Button
-                ref={infoButtonRef}
-                mode="bleed"
-                padding={2}
-                fontSize={1}
-                icon={InfoOutlineIcon}
-                tone="default"
-                aria-label={`About ${title}`}
-                selected={infoOpen}
-                onClick={() => setInfoOpen((value) => !value)}
+              <IconButton
+                variant="ghost"
+                size="sm"
+                icon={<Icon icon={InfoOutlineIcon} />}
+                label={`About ${title}`}
               />
             </Popover>
-          </Flex>
-        </Flex>
+          </HStack>
+        </HStack>
         {latest && latest.value !== null && (
-          <Flex alignItems="center" gap={2} flexWrap="wrap">
+          <HStack align="center" gap={2} wrap="wrap">
             <Text
-              size={1}
-              muted
+              type="supporting"
+              color="secondary"
               aria-label={`Latest week: ${formatValue(latest.value, series.unit)}`}
               as="div"
-              trim={true}
             >
               {formatValue(latest.value, series.unit)}
             </Text>
             {wow && wow.delta !== 0 && (
-              <Badge tone={improved ? 'positive' : 'caution'} fontSize={0} style={{flexShrink: 0}}>
-                {wow.delta > 0 ? '↑' : '↓'} {formatDelta(wow.delta, series.unit, {signed: false})}{' '}
-                vs previous week
-              </Badge>
+              <Badge
+                variant={improved ? 'success' : 'warning'}
+                label={`${wow.delta > 0 ? '↑' : '↓'} ${formatDelta(wow.delta, series.unit, {signed: false})} vs previous week`}
+              />
             )}
-          </Flex>
+          </HStack>
         )}
         {buckets.length === 0 ? (
-          <Text size={1} muted as="div" trim={true}>
+          <Text type="supporting" color="secondary" as="div">
             No measured weeks in this range.
           </Text>
         ) : (
@@ -515,19 +505,19 @@ export function WeeklyCard(props: {
             )}
           </ParentSize>
         )}
-        <Flex gap={3} flexWrap="wrap" alignItems="center">
+        <HStack gap={3} wrap="wrap" align="center">
           {variant.kind === 'share' ? (
             <>
-              <Flex gap={1} alignItems="center">
+              <HStack gap={1} align="center">
                 <span
                   aria-hidden="true"
                   style={{width: 10, height: 10, borderRadius: 2, background: variant.fill.color}}
                 />
-                <Text size={0} muted as="div" trim={true}>
+                <Text size="xsm" color="secondary" as="div">
                   {variant.fill.label}
                 </Text>
-              </Flex>
-              <Flex gap={1} alignItems="center">
+              </HStack>
+              <HStack gap={1} align="center">
                 <span
                   aria-hidden="true"
                   style={{
@@ -538,26 +528,26 @@ export function WeeklyCard(props: {
                     opacity: 0.35,
                   }}
                 />
-                <Text size={0} muted as="div" trim={true}>
+                <Text size="xsm" color="secondary" as="div">
                   {variant.remainder.label}
                 </Text>
-              </Flex>
+              </HStack>
             </>
           ) : (
-            <Flex gap={1} alignItems="center">
+            <HStack gap={1} align="center">
               <span
                 aria-hidden="true"
                 style={{width: 10, height: 10, borderRadius: 2, background: variant.color}}
               />
-              <Text size={0} muted as="div" trim={true}>
+              <Text size="xsm" color="secondary" as="div">
                 median per week
               </Text>
-            </Flex>
+            </HStack>
           )}
-          <Text size={0} muted as="div" trim={true}>
+          <Text size="xsm" color="secondary" as="div">
             {goal} is better
           </Text>
-        </Flex>
+        </HStack>
       </VStack>
     </Card>
   )

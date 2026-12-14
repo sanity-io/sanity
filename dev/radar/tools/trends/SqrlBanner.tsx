@@ -1,13 +1,24 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {media} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronUpIcon} from '@sanity/icons/ChevronUp'
-import {Badge, Button, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {ParentSize} from '@visx/responsive'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, combineLatest, map, type Observable, of} from 'rxjs'
 import {useDocumentStore} from 'sanity'
-import {Spinner, Text, Flex, Grid, VStack, Link} from 'ui5'
 
+import {ToneButton} from '../../ui/ToneButton'
+import {BADGE_VARIANT, CARD_VARIANT, toneText} from '../../ui/tones'
 import {CALIBRATION_EXPLAINER, type TrendTag} from './data'
 import {type DebugSource} from './debugData'
 import {commitUrl} from './links'
@@ -33,6 +44,33 @@ import {
 import {SqrlChart} from './SqrlChart'
 import {generateSqrlDebug, sqrlVariantForSource} from './sqrlDebugData'
 import {useUrlState} from './useUrlState'
+
+const styles = stylex.create({
+  pillars: {
+    display: 'grid',
+    gap: 8,
+    gridTemplateColumns: {
+      default: 'repeat(2, minmax(0, 1fr))',
+      [media.media1]: 'repeat(3, minmax(0, 1fr))',
+      [media.media2]: 'repeat(6, minmax(0, 1fr))',
+    },
+  },
+  summary: {
+    display: 'grid',
+    gap: 20,
+    gridTemplateColumns: {
+      default: 'minmax(0, 1fr)',
+      [media.media2]: '240px minmax(0, 1fr)',
+    },
+  },
+  score: {
+    fontSize: 44,
+    fontVariantNumeric: 'tabular-nums',
+    fontWeight: 700,
+    lineHeight: 1,
+  },
+  dim: {opacity: 0.7},
+})
 
 const LOADING: SqrlState = {status: 'loading'}
 const CHART_HEIGHT = 120
@@ -78,20 +116,21 @@ function ChangeRow(props: {change: SqrlChange | null; label: string}) {
   const {change, label} = props
   if (change === null) {
     return (
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         {label}: no earlier score
       </Text>
     )
   }
   return (
-    <Flex alignItems="center" gap={2}>
-      <Badge tone={changeTone(change.points)} fontSize={1}>
-        {formatSignedPoints(change.points)}
-      </Badge>
-      <Text size={1} muted as="div" trim={true}>
+    <HStack align="center" gap={2}>
+      <Badge
+        variant={BADGE_VARIANT[changeTone(change.points)]}
+        label={formatSignedPoints(change.points)}
+      />
+      <Text type="supporting" color="secondary" as="div">
         {label}
       </Text>
-    </Flex>
+    </HStack>
   )
 }
 
@@ -101,21 +140,13 @@ function Headline(props: {latest: SqrlLatest; series: SqrlPoint[]; asOfMs: numbe
   const committedMs = new Date(latest.git.committedAt).getTime()
   return (
     <VStack gap={3}>
-      <div
-        data-testid="sqrl-score"
-        style={{fontSize: 44, lineHeight: 1, fontWeight: 700, fontVariantNumeric: 'tabular-nums'}}
-      >
+      <div data-testid="sqrl-score" {...stylex.props(styles.score)}>
         {formatScore(latest.score)}
       </div>
       <ChangeRow change={changes.sinceThirtyDays} label="since 30 days ago" />
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         Commit{' '}
-        <Link
-          href={commitUrl(latest.git.sha)}
-          openInNewTab
-          underlined={false}
-          style={{color: 'var(--card-link-color)'}}
-        >
+        <Link href={commitUrl(latest.git.sha)} isExternalLink type="inherit">
           {latest.git.sha.slice(0, 7)}
         </Link>
         {Number.isFinite(committedMs) ? ` · ${formatCommitDate(committedMs)}` : ''}
@@ -127,37 +158,23 @@ function Headline(props: {latest: SqrlLatest; series: SqrlPoint[]; asOfMs: numbe
 function PillarBreakdown(props: {latest: SqrlLatest}) {
   const pillars = orderedPillars(props.latest.pillars)
   return (
-    <Grid
-      gridTemplateColumns={[
-        'repeat(2, minmax(0, 1fr))',
-        'repeat(3, minmax(0, 1fr))',
-        'repeat(6, minmax(0, 1fr))',
-        'repeat(6, minmax(0, 1fr))',
-      ]}
-      gap={2}
-    >
+    <div {...stylex.props(styles.pillars)}>
       {pillars.map((pillar) => (
-        <Card
-          key={pillar.key}
-          border
-          padding={3}
-          radius={2}
-          data-testid={`sqrl-pillar-${pillar.key}`}
-        >
+        <Card key={pillar.key} padding={3} data-testid={`sqrl-pillar-${pillar.key}`}>
           <VStack gap={2}>
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               {pillar.label}
             </Text>
-            <Text size={3} weight="semibold" as="div" trim={true}>
+            <Text type="large" weight="semibold" as="div">
               {formatScore(pillar.score)}
             </Text>
-            <Text size={0} muted as="div" trim={true}>
+            <Text size="xsm" color="secondary" as="div">
               {Math.round(pillar.weight * 100)}% of score
             </Text>
           </VStack>
         </Card>
       ))}
-    </Grid>
+    </div>
   )
 }
 
@@ -166,38 +183,31 @@ function RegressedInputs(props: {latest: SqrlLatest}) {
   const regressed = regressedInputs(latest.inputs)
   if (regressed.length === 0) {
     return (
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         No inputs are regressing.
       </Text>
     )
   }
   return (
-    <Card tone="critical" border padding={3} radius={2} data-testid="sqrl-regressed-inputs">
+    <Card variant={CARD_VARIANT.critical} padding={3} data-testid="sqrl-regressed-inputs">
       <VStack gap={3}>
-        <Text size={1} weight="semibold" as="div" trim={true} tone="critical">
+        <Text type="supporting" weight="semibold" xstyle={toneText.critical} as="div">
           Regressed inputs ({regressed.length})
         </Text>
         <VStack gap={2}>
           {regressed.map((input) => (
-            <Flex key={input.key} alignItems="center" justifyContent="space-between" gap={3}>
-              <Text size={1} as="div" trim={true} tone="critical">
+            <HStack key={input.key} align="center" justify="between" gap={3}>
+              <Text type="supporting" xstyle={toneText.critical} as="div">
                 {input.label}{' '}
-                <span style={{opacity: 0.7}}>· {pillarLabelFor(latest, input.pillar)}</span>
+                <span {...stylex.props(styles.dim)}>· {pillarLabelFor(latest, input.pillar)}</span>
               </Text>
-              <Text
-                size={1}
-                weight="semibold"
-                style={{fontVariantNumeric: 'tabular-nums'}}
-                as="div"
-                trim={true}
-                tone="critical"
-              >
+              <Text type="supporting" weight="semibold" xstyle={toneText.critical} as="div">
                 {formatSignedPoints(input.contributionPoints)} pts
               </Text>
-            </Flex>
+            </HStack>
           ))}
         </VStack>
-        <Text size={0} muted as="div" trim={true} tone="critical">
+        <Text size="xsm" color="secondary" xstyle={toneText.critical} as="div">
           Last 7 runs worse than the prior 21; points are the input&apos;s contribution against the
           reference.
         </Text>
@@ -209,14 +219,14 @@ function RegressedInputs(props: {latest: SqrlLatest}) {
 function Explainer(props: {latest: SqrlLatest | null}) {
   return (
     <VStack gap={2}>
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         Higher is better. 100 is the late-June 2026 reference.
       </Text>
-      <Text size={0} muted as="div" trim={true}>
+      <Text size="xsm" color="secondary" as="div">
         Chart: the line is the 7-commit median, faint dots are each commit alone, dashed is the 100
         reference.
       </Text>
-      <Text size={0} muted as="div" trim={true}>
+      <Text size="xsm" color="secondary" as="div">
         {hostNote(props.latest)} {CALIBRATION_EXPLAINER}
       </Text>
     </VStack>
@@ -231,43 +241,40 @@ function BannerHeader(props: {
 }) {
   const {regressedCount, expanded, onToggle, expandable} = props
   return (
-    <Flex alignItems="center" justifyContent="space-between" gap={3}>
-      <Flex alignItems="center" gap={2}>
-        <Text size={2} weight="bold" as="div" trim={true}>
+    <HStack align="center" justify="between" gap={3}>
+      <HStack align="center" gap={2}>
+        <Text weight="bold" as="div">
           SQRL
         </Text>
-        <Text size={1} muted as="div" trim={true}>
+        <Text type="supporting" color="secondary" as="div">
           Studio Quality: Reliability &amp; Latency
         </Text>
         {regressedCount > 0 && (
-          <Button
+          <ToneButton
             tone="critical"
-            mode="ghost"
-            radius="full"
-            fontSize={0}
-            padding={2}
-            text={`${regressedCount} regressed`}
+            pill
             aria-expanded={expanded}
             aria-controls={BREAKDOWN_ID}
             data-testid="sqrl-regressed-badge"
             onClick={expanded ? undefined : onToggle}
-          />
+          >
+            {`${regressedCount} regressed`}
+          </ToneButton>
         )}
-      </Flex>
+      </HStack>
       {expandable && (
         <Button
-          mode="bleed"
-          fontSize={1}
-          padding={2}
-          icon={expanded ? ChevronUpIcon : ChevronDownIcon}
-          text={expanded ? 'Hide breakdown' : 'Show breakdown'}
+          variant="ghost"
+          size="sm"
+          icon={<Icon icon={expanded ? ChevronUpIcon : ChevronDownIcon} />}
+          label={expanded ? 'Hide breakdown' : 'Show breakdown'}
           aria-expanded={expanded}
           aria-controls={BREAKDOWN_ID}
           data-testid="sqrl-breakdown-toggle"
           onClick={onToggle}
         />
       )}
-    </Flex>
+    </HStack>
   )
 }
 
@@ -281,18 +288,10 @@ function Summary(props: {
   const {series, latest, asOfMs, rangeDays, tags} = props
   const visibleSeries = filterSqrlByRange(series, rangeDays, asOfMs)
   return (
-    <Grid
-      gridTemplateColumns={[
-        'minmax(0, 1fr)',
-        'minmax(0, 1fr)',
-        '240px minmax(0, 1fr)',
-        '240px minmax(0, 1fr)',
-      ]}
-      gap={5}
-    >
+    <div {...stylex.props(styles.summary)}>
       <Headline latest={latest} series={series} asOfMs={asOfMs} />
       {visibleSeries.length === 0 ? (
-        <Text size={1} muted as="div" trim={true}>
+        <Text type="supporting" color="secondary" as="div">
           No SQRL scores in this range. Try a longer range.
         </Text>
       ) : (
@@ -302,7 +301,7 @@ function Summary(props: {
           )}
         </ParentSize>
       )}
-    </Grid>
+    </div>
   )
 }
 
@@ -326,7 +325,7 @@ export function SqrlBanner(props: {
   const regressedCount = regressedInputs(latest?.inputs).length
 
   return (
-    <Card border padding={3} radius={3} data-testid="sqrl-banner">
+    <Card padding={3} data-testid="sqrl-banner">
       <VStack gap={3}>
         <BannerHeader
           regressedCount={regressedCount}
@@ -335,25 +334,21 @@ export function SqrlBanner(props: {
           expandable={latest !== null}
         />
         {state.status === 'loading' && (
-          <Flex alignItems="center" justifyContent="center" padding={4}>
-            <Spinner
-              style={{
-                color: 'var(--sui-foreground-low)',
-              }}
-            />
-          </Flex>
+          <HStack align="center" justify="center" padding={5}>
+            <Spinner shade="subtle" />
+          </HStack>
         )}
         {state.status === 'error' && (
-          <Card tone="critical" border padding={3} radius={2}>
-            <Text size={1} as="div" trim={true} tone="critical">
+          <Card variant={CARD_VARIANT.critical} padding={3}>
+            <Text type="supporting" xstyle={toneText.critical} as="div">
               Couldn&apos;t load SQRL scores: {state.message}. Reload the page to try again.
             </Text>
           </Card>
         )}
         {state.status === 'ready' && latest === null && (
           <>
-            <Card tone="transparent" border padding={4} radius={2} data-testid="sqrl-empty">
-              <Text size={1} muted as="div" trim={true}>
+            <Card variant={CARD_VARIANT.transparent} padding={5} data-testid="sqrl-empty">
+              <Text type="supporting" color="secondary" as="div">
                 No SQRL scores yet. CI scores every main commit the nightly benchmark measures; the
                 first score appears here once that run lands.
               </Text>
@@ -371,7 +366,7 @@ export function SqrlBanner(props: {
               tags={tags}
             />
             <div id={BREAKDOWN_ID} hidden={collapsed}>
-              <VStack gap={4}>
+              <VStack gap={5}>
                 <PillarBreakdown latest={latest} />
                 <RegressedInputs latest={latest} />
                 <Explainer latest={latest} />

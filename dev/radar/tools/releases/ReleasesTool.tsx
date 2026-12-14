@@ -1,3 +1,14 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {Tooltip} from '@astryxdesign/core/Tooltip'
+import {VStack} from '@astryxdesign/core/VStack'
 import {AddIcon} from '@sanity/icons/Add'
 import {ArchiveIcon} from '@sanity/icons/Archive'
 import {BugIcon} from '@sanity/icons/Bug'
@@ -8,23 +19,16 @@ import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {PackageIcon} from '@sanity/icons/Package'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Badge, Box, Button, Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
-import {Tooltip} from '@sanity/ui/tooltip'
-import {
-  type ComponentType,
-  type CSSProperties,
-  type ReactNode,
-  type SVGProps,
-  useMemo,
-  useState,
-} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentType, type ReactNode, type SVGProps, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useClient, useCurrentUser, useDocumentStore} from 'sanity'
 import {useIntentLink} from 'sanity/router'
-import {Text, Container, Flex, VStack, Icon, Link} from 'ui5'
 
+import {ToneButton} from '../../ui/ToneButton'
+import {BADGE_VARIANT, CARD_VARIANT} from '../../ui/tones'
+import {useToast} from '../../ui/useToast'
 import {
   BISECT_COMMITS_QUERY,
   BISECT_SESSIONS_QUERY,
@@ -70,17 +74,14 @@ interface LiveState<T> {
   error: string | null
 }
 
-/**
- * @sanity/ui's Text pulls icons in with a negative margin on every side so
- * they fit the cap height inline. In a flex row that eats the gap between
- * icon and label; keep the vertical part, drop the horizontal.
- */
-const ICON_IN_FLEX: CSSProperties = {marginLeft: 0, marginRight: 0}
-/**
- * @sanity/ui v5 removes styling for nested a tags. As a stop gap, apply the
- * current v4 color as an inline style.
- */
-const LINK_IN_TEXT: CSSProperties = {color: 'var(--card-link-color)'}
+const styles = stylex.create({
+  page: {boxSizing: 'border-box', height: '100%', overflowY: 'auto'},
+  container: {maxWidth: 'var(--sanity-container-2)', width: '100%'},
+  grow: {flex: '1 1 0%', minWidth: 0},
+  noShrink: {flexShrink: 0},
+  lineTitle: {flexShrink: 0, width: 110},
+  anywhere: {overflowWrap: 'anywhere'},
+})
 
 /**
  * Every release, newest first: when it shipped (npm publish time when known),
@@ -365,155 +366,146 @@ export function ReleasesTool() {
   }
 
   return (
-    <Box padding={4} style={{overflowY: 'auto', height: '100%'}}>
-      <Container size={2}>
-        <VStack gap={4}>
-          <Flex alignItems="center" gap={3}>
-            <Box flex={1}>
-              <VStack gap={3}>
-                <Text size={3} weight="semibold" as="div" trim={true}>
-                  Studio releases
-                </Text>
-                <Text size={1} muted as="div" trim={true}>
-                  Every synced release tag with its npm state and the regressions bisect sessions
-                  have pinned on it: introduced (blamed on the release that first shipped the
-                  offending commit), inherited from an earlier release and not fixed yet, or fixed.
-                </Text>
-              </VStack>
-            </Box>
-            <Button
-              icon={AddIcon}
-              text="Add regression"
-              mode="ghost"
-              disabled={!tagsLive.data || !commitsLive.data}
-              onClick={() => setAddingRegression('')}
-            />
-          </Flex>
-
-          <Card padding={3} radius={2} tone="transparent" border>
+    <VStack padding={5} xstyle={styles.page}>
+      <VStack gap={5} xstyle={styles.container}>
+        <HStack align="center" gap={3}>
+          <div {...stylex.props(styles.grow)}>
             <VStack gap={3}>
-              <Flex alignItems="center" gap={3}>
-                <Box style={{flexShrink: 0}}>
-                  <Flex as={Text} size={1} weight="medium" alignItems="center" gap={2}>
-                    <Icon size={1} icon={SanityMonogram} style={{marginRight: '-0.375rem'}} />
-                    <span>Test Studio Path</span>
-                  </Flex>
-                </Box>
-                <Box flex={1}>
-                  <ReproPathInput
-                    value={previewPathInput}
-                    onChange={changePreviewPath}
-                    placeholder="/test/structure/author;abc — or paste a test-studio URL"
-                  />
-                </Box>
-                {previewPathInput && (
-                  <Button
-                    mode="ghost"
-                    fontSize={1}
-                    text="Clear"
-                    onClick={() => changePreviewPath('')}
-                  />
-                )}
-              </Flex>
-              <Text size={0} muted as="div" trim={true}>
-                Every release's Test Studio link opens its preview build at this path — paste a
-                test-studio URL and only its path is kept.
+              <Heading level={2}>Studio releases</Heading>
+              <Text type="supporting" color="secondary" as="div">
+                Every synced release tag with its npm state and the regressions bisect sessions have
+                pinned on it: introduced (blamed on the release that first shipped the offending
+                commit), inherited from an earlier release and not fixed yet, or fixed.
               </Text>
             </VStack>
-          </Card>
+          </div>
+          <Button
+            icon={<Icon icon={AddIcon} />}
+            label="Add regression"
+            variant="secondary"
+            isDisabled={!tagsLive.data || !commitsLive.data}
+            onClick={() => setAddingRegression('')}
+          />
+        </HStack>
 
-          {error && (
-            <Card padding={4} radius={3} tone="critical">
-              <Text size={1} as="div" trim={true} tone="critical">
-                Failed to load: {error}
-              </Text>
-            </Card>
-          )}
-          {!error && tagsLive.data === null && (
-            <Text size={1} muted as="div" trim={true}>
-              Loading…
-            </Text>
-          )}
-          {tagsLive.data?.length === 0 && (
-            <Card padding={4} radius={3} tone="transparent" border>
-              <Text size={1} muted as="div" trim={true}>
-                No releases synced yet — the sync-git-metrics workflow populates these.
-              </Text>
-            </Card>
-          )}
-
-          {lines.map((line) => {
-            const {major} = line
-            const eol = major === undefined ? undefined : eolByMajor.get(major)
-            const expanded = major !== undefined && expandedLines.has(major)
-            return (
-              <VStack key={major ?? 'unversioned'} gap={3}>
-                <ReleaseLineHeader
-                  major={major}
-                  releaseCount={line.tags.length}
-                  eol={eol}
-                  expanded={expanded}
-                  // Marking waits for the lines to load, or a mark could race
-                  // a reinstate this client has not seen yet
-                  canMark={linesLive.data !== null}
-                  isLatestLine={major !== undefined && major === latestMajor}
-                  onToggleExpanded={major === undefined ? undefined : () => toggleLine(major)}
-                  onMarkEol={major === undefined ? undefined : () => handleMarkEol(major)}
-                  onClearEol={major === undefined ? undefined : () => handleClearEol(major)}
+        <Card padding={3} variant={CARD_VARIANT.transparent}>
+          <VStack gap={3}>
+            <HStack align="center" gap={3}>
+              <div {...stylex.props(styles.noShrink)}>
+                <HStack align="center" gap={2}>
+                  <Icon size="sm" icon={SanityMonogram} />
+                  <Text type="label" weight="medium">
+                    Test Studio Path
+                  </Text>
+                </HStack>
+              </div>
+              <div {...stylex.props(styles.grow)}>
+                <ReproPathInput
+                  value={previewPathInput}
+                  onChange={changePreviewPath}
+                  placeholder="/test/structure/author;abc — or paste a test-studio URL"
                 />
-                {(!eol || expanded) &&
-                  groupDeprecatedRuns(line.tags).map((entry) => {
-                    // Inside an expanded run the releases are shown in full:
-                    // the run's line already said they are deprecated and
-                    // why, so a second fold and a second warning per release
-                    // would only be clicking for its own sake
-                    const row = (tag: TagSlice, inRun = false) => (
-                      <ReleaseRow
-                        key={tag._id}
-                        tag={tag}
-                        baseVersion={baseVersions.get(tag.tag)}
-                        regressions={regressions.get(tag.tag)}
-                        collapsed={
-                          !inRun && Boolean(tag.npm?.deprecated) && !expandedDeprecated.has(tag._id)
-                        }
-                        onToggleCollapsed={
-                          !inRun && tag.npm?.deprecated
-                            ? () => toggleDeprecated(tag._id)
-                            : undefined
-                        }
-                        showDeprecation={!inRun}
-                        onShowRegressions={() => setViewingRegressions(tag.tag)}
-                        previewUrl={commitsBySha.get(tag.sha)?.testStudioUrl}
-                        previewPath={previewPath || undefined}
-                        onAddRegression={
-                          tagsLive.data && commitsLive.data
-                            ? () => setAddingRegression(tag.tag)
-                            : undefined
-                        }
-                      />
-                    )
-                    if (entry.kind === 'tag') return row(entry.tag)
-                    // Neighbouring releases deprecated with one message fold
-                    // into one line — the fold state is keyed by the run's
-                    // newest tag, so it survives the run growing at the old end
-                    const runKey = `run:${entry.tags[0]._id}`
-                    return (
-                      <DeprecatedRunRow
-                        key={runKey}
-                        tags={entry.tags}
-                        message={entry.message}
-                        expanded={expandedDeprecated.has(runKey)}
-                        onToggle={() => toggleDeprecated(runKey)}
-                      >
-                        {entry.tags.map((tag) => row(tag, true))}
-                      </DeprecatedRunRow>
-                    )
-                  })}
-              </VStack>
-            )
-          })}
-        </VStack>
-      </Container>
+              </div>
+              {previewPathInput && (
+                <Button variant="secondary" label="Clear" onClick={() => changePreviewPath('')} />
+              )}
+            </HStack>
+            <Text size="xsm" color="secondary" as="div">
+              Every release's Test Studio link opens its preview build at this path — paste a
+              test-studio URL and only its path is kept.
+            </Text>
+          </VStack>
+        </Card>
+
+        {error && (
+          <Card padding={5} variant={CARD_VARIANT.critical}>
+            <Text type="supporting" as="div">
+              Failed to load: {error}
+            </Text>
+          </Card>
+        )}
+        {!error && tagsLive.data === null && (
+          <Text type="supporting" color="secondary" as="div">
+            Loading…
+          </Text>
+        )}
+        {tagsLive.data?.length === 0 && (
+          <Card padding={5} variant={CARD_VARIANT.transparent}>
+            <Text type="supporting" color="secondary" as="div">
+              No releases synced yet — the sync-git-metrics workflow populates these.
+            </Text>
+          </Card>
+        )}
+
+        {lines.map((line) => {
+          const {major} = line
+          const eol = major === undefined ? undefined : eolByMajor.get(major)
+          const expanded = major !== undefined && expandedLines.has(major)
+          return (
+            <VStack key={major ?? 'unversioned'} gap={3}>
+              <ReleaseLineHeader
+                major={major}
+                releaseCount={line.tags.length}
+                eol={eol}
+                expanded={expanded}
+                // Marking waits for the lines to load, or a mark could race
+                // a reinstate this client has not seen yet
+                canMark={linesLive.data !== null}
+                isLatestLine={major !== undefined && major === latestMajor}
+                onToggleExpanded={major === undefined ? undefined : () => toggleLine(major)}
+                onMarkEol={major === undefined ? undefined : () => handleMarkEol(major)}
+                onClearEol={major === undefined ? undefined : () => handleClearEol(major)}
+              />
+              {(!eol || expanded) &&
+                groupDeprecatedRuns(line.tags).map((entry) => {
+                  // Inside an expanded run the releases are shown in full:
+                  // the run's line already said they are deprecated and
+                  // why, so a second fold and a second warning per release
+                  // would only be clicking for its own sake
+                  const row = (tag: TagSlice, inRun = false) => (
+                    <ReleaseRow
+                      key={tag._id}
+                      tag={tag}
+                      baseVersion={baseVersions.get(tag.tag)}
+                      regressions={regressions.get(tag.tag)}
+                      collapsed={
+                        !inRun && Boolean(tag.npm?.deprecated) && !expandedDeprecated.has(tag._id)
+                      }
+                      onToggleCollapsed={
+                        !inRun && tag.npm?.deprecated ? () => toggleDeprecated(tag._id) : undefined
+                      }
+                      showDeprecation={!inRun}
+                      onShowRegressions={() => setViewingRegressions(tag.tag)}
+                      previewUrl={commitsBySha.get(tag.sha)?.testStudioUrl}
+                      previewPath={previewPath || undefined}
+                      onAddRegression={
+                        tagsLive.data && commitsLive.data
+                          ? () => setAddingRegression(tag.tag)
+                          : undefined
+                      }
+                    />
+                  )
+                  if (entry.kind === 'tag') return row(entry.tag)
+                  // Neighbouring releases deprecated with one message fold
+                  // into one line — the fold state is keyed by the run's
+                  // newest tag, so it survives the run growing at the old end
+                  const runKey = `run:${entry.tags[0]._id}`
+                  return (
+                    <DeprecatedRunRow
+                      key={runKey}
+                      tags={entry.tags}
+                      message={entry.message}
+                      expanded={expandedDeprecated.has(runKey)}
+                      onToggle={() => toggleDeprecated(runKey)}
+                    >
+                      {entry.tags.map((tag) => row(tag, true))}
+                    </DeprecatedRunRow>
+                  )
+                })}
+            </VStack>
+          )
+        })}
+      </VStack>
 
       {viewingRegressions !== null && (
         <RegressionsDialog
@@ -536,7 +528,7 @@ export function ReleasesTool() {
           onCreate={handleAddRegression}
         />
       )}
-    </Box>
+    </VStack>
   )
 }
 
@@ -577,84 +569,79 @@ function ReleaseLineHeader(props: {
 
   if (eol) {
     return (
-      <Card padding={3} radius={2} border tone="transparent">
-        <Flex alignItems="center" gap={3} flexWrap="wrap">
-          <Box style={{width: 110, flexShrink: 0}}>
-            <Text size={2} weight="medium" muted as="div" trim={true}>
+      <Card padding={3} variant={CARD_VARIANT.transparent}>
+        <HStack align="center" gap={3} wrap="wrap">
+          <div {...stylex.props(styles.lineTitle)}>
+            <Text weight="medium" color="secondary" as="div">
               {title}
             </Text>
-          </Box>
-          <Badge tone="default" fontSize={0}>
-            end of life
-          </Badge>
-          <Text size={1} muted as="div" trim={true}>
+          </div>
+          <Badge variant="neutral" label="end of life" />
+          <Text type="supporting" color="secondary" as="div">
             {summary}
           </Text>
           {eol.eolMarkedAt && (
-            <Flex as={Text} size={1} muted alignItems="center" gap={1}>
-              <span>· marked by {eol.eolMarkedBy ?? 'unknown'}</span>
+            <HStack align="center" gap={1}>
+              <Text type="supporting" color="secondary">
+                · marked by {eol.eolMarkedBy ?? 'unknown'}
+              </Text>
               <RelativeDate dateTime={eol.eolMarkedAt} size={1} muted />
-            </Flex>
+            </HStack>
           )}
-          <Box flex={1} />
+          <div {...stylex.props(styles.grow)} />
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={expanded ? ChevronDownIcon : ChevronRightIcon}
-            text={expanded ? 'Hide releases' : 'Show releases'}
+            variant="ghost"
+            size="sm"
+            icon={<Icon icon={expanded ? ChevronDownIcon : ChevronRightIcon} />}
+            label={expanded ? 'Hide releases' : 'Show releases'}
             aria-expanded={expanded}
             onClick={onToggleExpanded}
           />
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={RestoreIcon}
-            text="Reinstate"
-            aria-label={`Reinstate ${title}: remove its end-of-life mark`}
-            disabled={!canMark}
+            variant="ghost"
+            size="sm"
+            icon={<Icon icon={RestoreIcon} />}
+            label={`Reinstate ${title}: remove its end-of-life mark`}
+            isDisabled={!canMark}
             onClick={onClearEol}
-          />
-        </Flex>
+          >
+            Reinstate
+          </Button>
+        </HStack>
       </Card>
     )
   }
 
   return (
-    <Flex alignItems="center" gap={3} paddingTop={2} paddingX={1}>
-      <Text size={1} weight="semibold" as="div" trim={true}>
+    <HStack align="center" gap={3} paddingBlockStart={2} paddingInline={1}>
+      <Text type="supporting" weight="semibold" as="div">
         {title}
       </Text>
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         {summary}
       </Text>
-      <Box flex={1} />
+      <div {...stylex.props(styles.grow)} />
       {onMarkEol && (
         <Tooltip
           content={
-            <Box padding={2}>
-              <Text size={1} as="div" trim={true}>
-                {isLatestLine
-                  ? `${title} holds the latest dist-tag and cannot be end of life`
-                  : `Fold every ${title} release into this heading — reversible`}
-              </Text>
-            </Box>
+            isLatestLine
+              ? `${title} holds the latest dist-tag and cannot be end of life`
+              : `Fold every ${title} release into this heading — reversible`
           }
         >
           <Button
-            mode="bleed"
-            fontSize={0}
-            padding={2}
-            icon={ArchiveIcon}
-            text="Mark end of life"
-            aria-label={`Mark ${title} end of life`}
-            disabled={!canMark || isLatestLine}
+            variant="ghost"
+            size="sm"
+            icon={<Icon icon={ArchiveIcon} />}
+            label={`Mark ${title} end of life`}
+            isDisabled={!canMark || isLatestLine}
             onClick={onMarkEol}
-          />
+          >
+            Mark end of life
+          </Button>
         </Tooltip>
       )}
-    </Flex>
+    </HStack>
   )
 }
 
@@ -677,42 +664,32 @@ function DeprecatedRunRow(props: {
   const oldest = tags.at(-1)!.tag
   const range = `${oldest} – ${newest}`
   return (
-    <Card padding={2} radius={2} border tone="transparent">
+    <Card padding={2} variant={CARD_VARIANT.transparent}>
       <VStack gap={2}>
-        <Flex alignItems="center" gap={3} flexWrap="wrap">
-          <Flex alignItems="center" gap={2}>
-            <Text size={2} weight="medium" muted as="div" trim={true}>
+        <HStack align="center" gap={3} wrap="wrap">
+          <HStack align="center" gap={2}>
+            <Text weight="medium" color="secondary" as="div">
               {range}
             </Text>
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               {pluralize(tags.length, 'release')}
             </Text>
-            <Tooltip
-              content={
-                <Box padding={2}>
-                  <Text size={1} as="div" trim={true}>
-                    {message}
-                  </Text>
-                </Box>
-              }
-            >
-              <Badge tone="caution" fontSize={0}>
-                deprecated
-              </Badge>
+            <Tooltip content={message}>
+              <Badge variant="warning" label="deprecated" />
             </Tooltip>
-          </Flex>
-          <Box flex={1} />
+          </HStack>
+          <div {...stylex.props(styles.grow)} />
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={expanded ? ChevronDownIcon : ChevronRightIcon}
-            text={expanded ? 'Hide releases' : 'Show releases'}
+            variant="ghost"
+            size="sm"
+            icon={<Icon icon={expanded ? ChevronDownIcon : ChevronRightIcon} />}
+            label={`${expanded ? 'Hide' : 'Show'} the ${pluralize(tags.length, 'deprecated release')} ${range}`}
             aria-expanded={expanded}
-            aria-label={`${expanded ? 'Hide' : 'Show'} the ${pluralize(tags.length, 'deprecated release')} ${range}`}
             onClick={onToggle}
-          />
-        </Flex>
+          >
+            {expanded ? 'Hide releases' : 'Show releases'}
+          </Button>
+        </HStack>
         {expanded && <VStack gap={2}>{children}</VStack>}
       </VStack>
     </Card>
@@ -720,7 +697,7 @@ function DeprecatedRunRow(props: {
 }
 
 /**
- * External link with a leading icon. Flex rather than inline SVG-in-text:
+ * External link with a leading icon. A flex row rather than inline SVG-in-text:
  * the @sanity/icons glyphs and the brand logos have different boxes, so
  * baseline alignment leaves them jittering against the label.
  */
@@ -731,19 +708,13 @@ function IconLink(props: {
 }) {
   const {href, icon: IconComponent, children} = props
   return (
-    <Text size={1} as="div" trim={true}>
-      <Flex
-        as={Link}
-        href={href}
-        openInNewTab
-        underlined={false}
-        alignItems="center"
-        gap={1}
-        style={LINK_IN_TEXT}
-      >
-        <Icon size={1} icon={IconComponent} style={ICON_IN_FLEX} />
-        <span>{children}</span>
-      </Flex>
+    <Text type="supporting" as="div">
+      <Link href={href} isExternalLink type="inherit">
+        <HStack align="center" gap={1}>
+          <Icon size="sm" icon={IconComponent} />
+          <span>{children}</span>
+        </HStack>
+      </Link>
     </Text>
   )
 }
@@ -845,9 +816,7 @@ function ReleaseRow(props: {
   return (
     <Card
       padding={collapsed ? 2 : 3}
-      radius={2}
-      border
-      tone={collapsed ? 'transparent' : 'default'}
+      variant={collapsed ? CARD_VARIANT.transparent : CARD_VARIANT.default}
     >
       {/* Two deliberate lines rather than one that wraps wherever the width
           runs out: the first is identity (which release, what npm calls it,
@@ -856,39 +825,22 @@ function ReleaseRow(props: {
           span counts and the report action — together on the right. A
           deprecated release keeps only the first line until expanded. */}
       <VStack gap={3}>
-        <Flex alignItems="center" gap={3} flexWrap="wrap">
+        <HStack align="center" gap={3} wrap="wrap">
           {/* The version and what npm calls it read as one label */}
-          <Flex alignItems="center" gap={2}>
-            <Text size={2} weight="medium" as="div" trim={true}>
-              <Link
-                href={documentLink.href}
-                onClick={documentLink.onClick}
-                underlined={false}
-                style={LINK_IN_TEXT}
-              >
+          <HStack align="center" gap={2}>
+            <Text weight="medium" as="div">
+              <Link href={documentLink.href} onClick={documentLink.onClick} type="inherit">
                 {tag.tag}
               </Link>
             </Text>
             {tag.npm?.distTags?.map((distTag) => (
-              <Badge key={distTag} tone="primary" fontSize={0}>
-                {distTag}
-              </Badge>
+              <Badge key={distTag} variant="info" label={distTag} />
             ))}
             {tag.npm?.deprecated && (
               // npm state like the dist-tags, refreshed by every npm-collecting
               // sync; the message is what `npm install` prints
-              <Tooltip
-                content={
-                  <Box padding={2}>
-                    <Text size={1} as="div" trim={true}>
-                      {tag.npm.deprecated}
-                    </Text>
-                  </Box>
-                }
-              >
-                <Badge tone="caution" fontSize={0}>
-                  deprecated
-                </Badge>
+              <Tooltip content={tag.npm.deprecated}>
+                <Badge variant="warning" label="deprecated" />
               </Tooltip>
             )}
             {/* The bugs in the release, next to its name — introduced here
@@ -903,56 +855,51 @@ function ReleaseRow(props: {
                 return (
                   <Tooltip
                     key={label}
-                    content={
-                      <Box padding={2}>
-                        <Text size={1} as="div" trim={true}>
-                          {pluralize(count, `${label} regression`)} in {tag.tag} (introduced here or
-                          inherited)
-                        </Text>
-                      </Box>
-                    }
+                    content={`${pluralize(count, `${label} regression`)} in ${tag.tag} (introduced here or inherited)`}
                   >
-                    <Badge tone={severity ? SEVERITY_TONE[severity] : 'default'} fontSize={0}>
-                      {count} {label}
-                    </Badge>
+                    <Badge
+                      variant={BADGE_VARIANT[severity ? SEVERITY_TONE[severity] : 'default']}
+                      label={`${count} ${label}`}
+                    />
                   </Tooltip>
                 )
               })}
-          </Flex>
-          <Box flex={1} />
+          </HStack>
+          <div {...stylex.props(styles.grow)} />
           {typeof tag.npm?.weeklyDownloads === 'number' && (
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               {tag.npm.weeklyDownloads.toLocaleString('en-US')}/wk
             </Text>
           )}
           <RelativeDate dateTime={tag.npm?.publishedAt ?? tag.taggedAt} size={1} muted />
           {onToggleCollapsed && (
-            <Button
-              mode="bleed"
-              fontSize={1}
-              padding={2}
-              icon={collapsed ? ChevronRightIcon : ChevronDownIcon}
-              aria-label={collapsed ? `Show ${tag.tag}'s details` : `Fold ${tag.tag}`}
+            <IconButton
+              variant="ghost"
+              size="sm"
+              icon={<Icon icon={collapsed ? ChevronRightIcon : ChevronDownIcon} />}
+              label={collapsed ? `Show ${tag.tag}'s details` : `Fold ${tag.tag}`}
               aria-expanded={!collapsed}
               onClick={onToggleCollapsed}
             />
           )}
-        </Flex>
+        </HStack>
 
         {/* The deprecation, in full, once the row is open: the badge on the
             first line only says that it is, this says why — what npm prints */}
         {!collapsed && showDeprecation && tag.npm?.deprecated && (
-          <Card padding={3} radius={2} tone="caution">
-            <Flex as={Text} size={1} alignItems="flex-start" gap={2} tone="caution">
-              <Icon size={1} icon={WarningOutlineIcon} style={ICON_IN_FLEX} />
-              <span style={{overflowWrap: 'anywhere'}}>Deprecated: {tag.npm.deprecated}</span>
-            </Flex>
+          <Card padding={3} variant={CARD_VARIANT.caution}>
+            <HStack align="start" gap={2}>
+              <Icon size="sm" icon={WarningOutlineIcon} />
+              <Text type="supporting" xstyle={styles.anywhere}>
+                Deprecated: {tag.npm.deprecated}
+              </Text>
+            </HStack>
           </Card>
         )}
         {!collapsed && (
-          <Flex alignItems="center" gap={3} flexWrap="wrap">
+          <HStack align="center" gap={3} wrap="wrap">
             {/* One icon per destination so the line scans without reading the labels */}
-            <Flex gap={3} flexWrap="wrap">
+            <HStack gap={3} wrap="wrap">
               {previewUrl && (
                 <IconLink href={withReproPath(previewUrl, previewPath)} icon={SanityMonogram}>
                   Test Studio
@@ -969,8 +916,8 @@ function ReleaseRow(props: {
               <IconLink href={npmxUrl(version)} icon={PackageIcon}>
                 npmx
               </IconLink>
-            </Flex>
-            <Box flex={1} />
+            </HStack>
+            <div {...stylex.props(styles.grow)} />
             {/* One labelled group for everything about regressions, so the
               counts and the report action read as one thing: the label
               carries the noun, the counts say where a span starts
@@ -980,96 +927,68 @@ function ReleaseRow(props: {
               this release. Each count
               opens the list behind it, which is also where a regression is
               removed again */}
-            <Flex alignItems="center" gap={2} flexWrap="wrap">
-              <Text size={1} muted as="div" trim={true}>
+            <HStack align="center" gap={2} wrap="wrap">
+              <Text type="supporting" color="secondary" as="div">
                 {hasRegressions ? 'Regressions' : 'No known regressions'}
               </Text>
               {regressions && regressions.introduced.length > 0 && (
                 <Tooltip
-                  content={
-                    <Box padding={2}>
-                      <Text size={1} as="div" trim={true}>
-                        {pluralize(regressions.introduced.length, 'regression')} first shipped in{' '}
-                        {tag.tag}
-                        {worstIntroduced
-                          ? ` — worst rated ${SEVERITY_LABEL[worstIntroduced].toLowerCase()}`
-                          : ' — not rated yet'}
-                      </Text>
-                    </Box>
-                  }
+                  content={`${pluralize(regressions.introduced.length, 'regression')} first shipped in ${tag.tag}${
+                    worstIntroduced
+                      ? ` — worst rated ${SEVERITY_LABEL[worstIntroduced].toLowerCase()}`
+                      : ' — not rated yet'
+                  }`}
                 >
-                  <Button
-                    mode="bleed"
+                  <ToneButton
                     tone={worstIntroduced ? SEVERITY_TONE[worstIntroduced] : 'caution'}
-                    fontSize={0}
-                    padding={2}
                     icon={BugIcon}
-                    text={`${regressions.introduced.length} introduced`}
                     aria-label={`Show the ${pluralize(regressions.introduced.length, 'regression')} introduced in ${tag.tag}`}
                     onClick={onShowRegressions}
-                  />
+                  >
+                    {`${regressions.introduced.length} introduced`}
+                  </ToneButton>
                 </Tooltip>
               )}
               {regressions && regressions.inherited.length > 0 && (
                 <Tooltip
-                  content={
-                    <Box padding={2}>
-                      <Text size={1} as="div" trim={true}>
-                        {pluralize(regressions.inherited.length, 'regression')} introduced in an
-                        earlier release and not fixed yet when {tag.tag} shipped
-                        {worstInherited
-                          ? ` — worst rated ${SEVERITY_LABEL[worstInherited].toLowerCase()}`
-                          : ''}
-                      </Text>
-                    </Box>
-                  }
+                  content={`${pluralize(regressions.inherited.length, 'regression')} introduced in an earlier release and not fixed yet when ${tag.tag} shipped${
+                    worstInherited
+                      ? ` — worst rated ${SEVERITY_LABEL[worstInherited].toLowerCase()}`
+                      : ''
+                  }`}
                 >
-                  <Button
-                    mode="bleed"
+                  <ToneButton
                     tone={worstInherited === 'critical' ? 'critical' : 'caution'}
-                    fontSize={0}
-                    padding={2}
                     icon={WarningOutlineIcon}
-                    text={`${regressions.inherited.length} inherited`}
                     aria-label={`Show the ${pluralize(regressions.inherited.length, 'regression')} ${tag.tag} inherited from earlier releases`}
                     onClick={onShowRegressions}
-                  />
+                  >
+                    {`${regressions.inherited.length} inherited`}
+                  </ToneButton>
                 </Tooltip>
               )}
               {regressions && regressions.fixed.length > 0 && (
-                <Button
-                  mode="bleed"
+                <ToneButton
                   tone="positive"
-                  fontSize={0}
-                  padding={2}
                   icon={CheckmarkCircleIcon}
-                  text={`${regressions.fixed.length} fixed`}
                   aria-label={`Show the ${pluralize(regressions.fixed.length, 'regression')} fixed in ${tag.tag}`}
                   onClick={onShowRegressions}
-                />
+                >
+                  {`${regressions.fixed.length} fixed`}
+                </ToneButton>
               )}
-              <Tooltip
-                content={
-                  <Box padding={2}>
-                    <Text size={1} as="div" trim={true}>
-                      Report a regression introduced in {tag.tag}
-                    </Text>
-                  </Box>
-                }
-              >
-                <Button
-                  mode="bleed"
-                  fontSize={0}
-                  padding={2}
+              <Tooltip content={`Report a regression introduced in ${tag.tag}`}>
+                <ToneButton
                   icon={AddIcon}
-                  text="Add"
                   aria-label={`Report a regression introduced in ${tag.tag}`}
                   disabled={!onAddRegression}
                   onClick={onAddRegression}
-                />
+                >
+                  Add
+                </ToneButton>
               </Tooltip>
-            </Flex>
-          </Flex>
+            </HStack>
+          </HStack>
         )}
       </VStack>
     </Card>

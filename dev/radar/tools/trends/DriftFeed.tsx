@@ -1,16 +1,28 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {DropdownMenu} from '@astryxdesign/core/DropdownMenu'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Badge, Button, Card} from '@sanity/ui'
-import {MenuButton, Menu, MenuItem} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {useState} from 'react'
-import {Text, Flex, Box, VStack, type TextProps} from 'ui5'
 
+import {CARD_VARIANT} from '../../ui/tones'
 import {idSlug, SNOOZE_DAYS} from './acks'
 import {formatValue} from './data'
 import {baselineDetail, deltaLabel, type DriftResult, noiseLabel} from './drift'
 import {backlinksFor} from './links'
 import {type DriftState} from './useDriftState'
+
+const styles = stylex.create({
+  grow: {flexBasis: '0%', flexGrow: 1},
+  plainLink: {textDecoration: 'none'},
+})
 
 function DriftRow(props: {
   entry: DriftResult
@@ -19,29 +31,37 @@ function DriftRow(props: {
   onAck: (state: 'silenced' | 'snoozed' | 'fixed') => void
   onClear: () => void
   onFocus: () => void
-  tone?: TextProps['tone']
 }) {
-  const {entry, showBranch, acked, onAck, onClear, onFocus, tone} = props
+  const {entry, showBranch, acked, onAck, onClear, onFocus} = props
   const worst = entry.baseline
   return (
-    <Flex alignItems="center" gap={2} flexWrap="wrap">
-      <Badge tone={entry.direction === 'regression' ? 'critical' : 'positive'} fontSize={0}>
-        {/* Arrow = which way the value moved; word = what that means for
-            the metric (a UI v5 share that fell is a "↓ regression") */}
-        {entry.baseline.delta > 0 ? '↑' : '↓'} {entry.direction}
-      </Badge>
+    <HStack align="center" gap={2} wrap="wrap">
+      <Badge
+        variant={entry.direction === 'regression' ? 'error' : 'success'}
+        label={
+          // Arrow = which way the value moved; word = what that means for
+          // the metric (a UI v5 share that fell is a "↓ regression")
+          `${entry.baseline.delta > 0 ? '↑' : '↓'} ${entry.direction}`
+        }
+      />
       {/* The metric name navigates to its chart (one pushed history entry, so
           Back returns) — looks like a button, behaves like a link */}
-      <Button mode="bleed" padding={1} onClick={onFocus} title="Go to chart" text={entry.title} />
+      <Button
+        variant="ghost"
+        size="sm"
+        onClick={onFocus}
+        tooltip="Go to chart"
+        label={entry.title}
+      />
       {showBranch && (
-        <Text size={1} muted as="div" trim={true} tone={tone}>
+        <Text type="supporting" color="secondary" as="div">
           ({entry.branch})
         </Text>
       )}
-      <Text size={1} as="div" trim={true} tone={tone}>
+      <Text type="supporting" as="div">
         {deltaLabel(worst, entry.unit)}
       </Text>
-      <Text size={0} muted as="div" trim={true} tone={tone}>
+      <Text size="xsm" color="secondary" as="div">
         {formatValue(worst.baseline, entry.unit)} → {formatValue(worst.recent, entry.unit)}
         {' · '}
         {baselineDetail(worst)}
@@ -49,46 +69,38 @@ function DriftRow(props: {
         {noiseLabel(worst)}
       </Text>
       {backlinksFor(entry.latest).map((link) => (
-        <Box
+        <a
           key={link.href}
-          as="a"
+          {...stylex.props(styles.plainLink)}
           href={link.href}
           target="_blank"
           rel="noreferrer"
           aria-label={`${link.label} (opens in a new tab)`}
         >
-          <Badge fontSize={0} tone="primary">
-            <Flex alignItems="center" gap={1}>
-              <LaunchIcon />
-              {link.label}
-            </Flex>
-          </Badge>
-        </Box>
+          <Badge variant="info" icon={<Icon icon={LaunchIcon} />} label={link.label} />
+        </a>
       ))}
-      <Box flexBasis="0%" flexGrow={1} />
+      <div {...stylex.props(styles.grow)} />
       {acked ? (
-        <Button mode="bleed" fontSize={0} padding={2} text="Reopen" onClick={onClear} />
+        <Button variant="ghost" size="sm" label="Reopen" onClick={onClear} />
       ) : (
-        <MenuButton
+        <DropdownMenu
           // Slugged: series keys contain spaces/`·`, which are invalid in DOM
           // ids and split the aria-labelledby reference list
           id={`ack-${idSlug(`${entry.seriesKey}-${entry.branch}`)}`}
-          button={<Button mode="bleed" fontSize={0} padding={2} text="Acknowledge" />}
-          menu={
-            <Menu>
-              <MenuItem text="Silence" onClick={() => onAck('silenced')} />
-              <MenuItem text={`Snooze ${SNOOZE_DAYS} days`} onClick={() => onAck('snoozed')} />
-              {/* "Mark fixed" only for regressions — an improvement has nothing
-                  to fix */}
-              {entry.direction === 'regression' && (
-                <MenuItem text="Mark fixed" onClick={() => onAck('fixed')} />
-              )}
-            </Menu>
-          }
-          popover={{portal: true}}
+          button={{label: 'Acknowledge', variant: 'ghost', size: 'sm'}}
+          items={[
+            {label: 'Silence', onClick: () => onAck('silenced')},
+            {label: `Snooze ${SNOOZE_DAYS} days`, onClick: () => onAck('snoozed')},
+            // "Mark fixed" only for regressions — an improvement has nothing
+            // to fix
+            ...(entry.direction === 'regression'
+              ? [{label: 'Mark fixed', onClick: () => onAck('fixed')}]
+              : []),
+          ]}
         />
       )}
-    </Flex>
+    </HStack>
   )
 }
 
@@ -123,33 +135,26 @@ export function DriftFeed(props: {
 
   return (
     <Card
-      tone={active.length === 0 ? 'default' : regressionCount > 0 ? 'caution' : 'positive'}
-      border
+      variant={
+        active.length === 0
+          ? CARD_VARIANT.default
+          : regressionCount > 0
+            ? CARD_VARIANT.caution
+            : CARD_VARIANT.positive
+      }
       padding={3}
-      radius={2}
     >
       <VStack gap={expanded ? 3 : 0}>
         {/* The whole header row is the expander */}
         <Button
-          mode="bleed"
-          padding={0}
+          variant="ghost"
+          size="sm"
+          icon={<Icon icon={expanded ? ChevronDownIcon : ChevronRightIcon} />}
           onClick={() => setExpanded((v) => !v)}
           aria-expanded={expanded}
-          title={expanded ? 'Collapse' : 'Expand'}
-        >
-          <Flex alignItems="center" gap={2} paddingY={1}>
-            {expanded ? <ChevronDownIcon /> : <ChevronRightIcon />}
-            <Text
-              size={1}
-              weight="semibold"
-              as="div"
-              trim={true}
-              tone={active.length === 0 ? undefined : regressionCount > 0 ? 'caution' : 'positive'}
-            >
-              {summary}
-            </Text>
-          </Flex>
-        </Button>
+          tooltip={expanded ? 'Collapse' : 'Expand'}
+          label={summary}
+        />
 
         {expanded && active.length > 0 && (
           <VStack gap={2}>
@@ -162,9 +167,6 @@ export function DriftFeed(props: {
                 onAck={(state) => drift.ack(entry, state)}
                 onClear={() => drift.clear(entry)}
                 onFocus={() => onFocusMetric(entry.seriesKey)}
-                tone={
-                  active.length === 0 ? undefined : regressionCount > 0 ? 'caution' : 'positive'
-                }
               />
             ))}
           </VStack>
@@ -172,10 +174,8 @@ export function DriftFeed(props: {
         {expanded && silenced.length > 0 && (
           <VStack gap={2}>
             <Button
-              mode="bleed"
-              fontSize={1}
-              padding={2}
-              text={
+              variant="ghost"
+              label={
                 showAcked
                   ? `Hide ${silenced.length} acknowledged`
                   : `Show ${silenced.length} acknowledged`
@@ -192,9 +192,6 @@ export function DriftFeed(props: {
                   onAck={(state) => drift.ack(entry, state)}
                   onClear={() => drift.clear(entry)}
                   onFocus={() => onFocusMetric(entry.seriesKey)}
-                  tone={
-                    active.length === 0 ? undefined : regressionCount > 0 ? 'caution' : 'positive'
-                  }
                 />
               ))}
           </VStack>

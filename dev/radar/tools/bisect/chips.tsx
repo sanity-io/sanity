@@ -1,10 +1,13 @@
-import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {Card} from '@astryxdesign/core/Card'
+import {DropdownMenu} from '@astryxdesign/core/DropdownMenu'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Text} from '@astryxdesign/core/Text'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Button, Card} from '@sanity/ui'
-import {Menu, MenuButton, MenuItem} from '@sanity/ui/menu'
-import {useToast} from '@sanity/ui/toast'
-import {useId, useState} from 'react'
-import {Text, Flex} from 'ui5'
+import {useState} from 'react'
+
+import {useToast} from '../../ui/useToast'
 
 function useCopyToClipboard() {
   const toast = useToast()
@@ -34,20 +37,19 @@ export function CommandChip(props: {command: string}) {
   const {command} = props
   const copy = useCopyToClipboard()
   return (
-    <Card padding={1} paddingLeft={2} radius={2} tone="transparent" border>
-      <Flex alignItems="center" gap={1}>
-        <Text size={1} muted as="div" trim={true}>
+    <Card padding={1} variant="transparent">
+      <HStack align="center" gap={1}>
+        <Text type="supporting" color="secondary" as="div">
           <code>{command}</code>
         </Text>
-        <Button
-          mode="bleed"
-          fontSize={0}
-          padding={2}
-          icon={CopyIcon}
-          aria-label="Copy command to clipboard"
+        <IconButton
+          variant="ghost"
+          size="sm"
+          icon={<Icon icon={CopyIcon} />}
+          label="Copy command to clipboard"
           onClick={() => copy(command)}
         />
-      </Flex>
+      </HStack>
     </Card>
   )
 }
@@ -79,10 +81,14 @@ function PnpmLogo() {
  * compact logo dropdown to switch it (persisted per browser), and a copy
  * button that copies exactly what is shown.
  */
+/**
+ * Install command chip: the command for the selected package manager, a
+ * compact logo dropdown to switch it (persisted per browser), and a copy
+ * button that copies exactly what is shown.
+ */
 export function InstallChip(props: {version: string}) {
   const {version} = props
   const copy = useCopyToClipboard()
-  const menuId = useId()
   const [pm, setPm] = useState<'npm' | 'pnpm'>(() =>
     typeof localStorage !== 'undefined' && localStorage.getItem('metricsBisectPm') === 'npm'
       ? 'npm'
@@ -94,49 +100,34 @@ export function InstallChip(props: {version: string}) {
     if (typeof localStorage !== 'undefined') localStorage.setItem('metricsBisectPm', next)
   }
   return (
-    <Card padding={1} radius={2} tone="transparent" border>
-      <Flex alignItems="center" gap={1}>
-        <MenuButton
-          id={menuId}
-          button={
-            <Button
-              mode="bleed"
-              fontSize={0}
-              padding={2}
-              icon={pm === 'pnpm' ? PnpmLogo : NpmLogo}
-              iconRight={ChevronDownIcon}
-              aria-label="Package manager"
+    <Card padding={1} variant="transparent">
+      <HStack align="center" gap={1}>
+        <DropdownMenu
+          renderTrigger={(triggerProps) => (
+            <IconButton
+              {...triggerProps}
+              variant="ghost"
+              size="sm"
+              icon={pm === 'pnpm' ? <PnpmLogo /> : <NpmLogo />}
+              label="Package manager"
             />
-          }
-          menu={
-            <Menu>
-              <MenuItem
-                icon={PnpmLogo}
-                text="pnpm"
-                pressed={pm === 'pnpm'}
-                onClick={() => select('pnpm')}
-              />
-              <MenuItem
-                icon={NpmLogo}
-                text="npm"
-                pressed={pm === 'npm'}
-                onClick={() => select('npm')}
-              />
-            </Menu>
-          }
+          )}
+          items={[
+            {label: 'pnpm', icon: PnpmLogo, onClick: () => select('pnpm')},
+            {label: 'npm', icon: NpmLogo, onClick: () => select('npm')},
+          ]}
         />
-        <Text size={1} muted as="div" trim={true}>
+        <Text type="supporting" color="secondary" as="div">
           <code>{command}</code>
         </Text>
-        <Button
-          mode="bleed"
-          fontSize={0}
-          padding={2}
-          icon={CopyIcon}
-          aria-label="Copy install command to clipboard"
+        <IconButton
+          variant="ghost"
+          size="sm"
+          icon={<Icon icon={CopyIcon} />}
+          label="Copy install command to clipboard"
           onClick={() => copy(command)}
         />
-      </Flex>
+      </HStack>
     </Card>
   )
 }

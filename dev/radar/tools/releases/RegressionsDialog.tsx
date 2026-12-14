@@ -1,12 +1,23 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Link} from '@astryxdesign/core/Link'
+import {Selector} from '@astryxdesign/core/Selector'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CloseIcon} from '@sanity/icons/Close'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Badge, Box, Button, Card, Dialog, Select} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
-import {type CSSProperties, useMemo, useState} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {useMemo, useState} from 'react'
 import {type SanityClient} from 'sanity'
 import {useLink} from 'sanity/router'
-import {Text, Flex, VStack, Icon, Link} from 'ui5'
 
+import {BADGE_VARIANT, CARD_VARIANT, toneText} from '../../ui/tones'
+import {useToast} from '../../ui/useToast'
 import {type SessionSummary, type TagSlice} from '../bisect/data'
 import {RelativeDate} from '../bisect/RelativeDate'
 import {deleteSessions, updateResults} from '../bisect/sessions'
@@ -14,11 +25,10 @@ import {isSeverity, SEVERITIES, SEVERITY_LABEL, SEVERITY_TONE} from '../bisect/s
 import {pluralize} from '../bisect/text'
 import {bisectSessionPath, compareTagsSemverDesc, type ReleaseRegressions} from './releaseInfo'
 
-/**
- * @sanity/ui v5 removes styling for nested a tags. As a stop gap, apply the
- * current v4 color as an inline style.
- */
-const LINK_IN_TEXT: CSSProperties = {color: 'var(--card-link-color)'}
+const styles = stylex.create({
+  anywhere: {overflowWrap: 'anywhere'},
+  noShrink: {flexShrink: 0},
+})
 
 /** A confirmed regression with the release that gets the blame for it. */
 export interface ReleaseRegression {
@@ -63,10 +73,10 @@ export function RegressionsDialog(props: {
     entries.length > 0 && (
       <VStack gap={3}>
         <VStack gap={2}>
-          <Text size={1} weight="semibold" as="div" trim={true}>
+          <Text type="supporting" weight="semibold" as="div">
             {title}
           </Text>
-          <Text size={0} muted as="div" trim={true}>
+          <Text size="xsm" color="secondary" as="div">
             {hint}
           </Text>
         </VStack>
@@ -83,15 +93,19 @@ export function RegressionsDialog(props: {
     )
   return (
     <Dialog
+      isOpen
       id="releases-regressions"
-      header={`${pluralize(total, 'regression')} in ${tag}`}
-      width={1}
-      onClose={onClose}
+      width={320}
+      padding={0}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onClose()
+      }}
     >
-      <Box padding={4}>
+      <DialogHeader title={`${pluralize(total, 'regression')} in ${tag}`} onOpenChange={onClose} />
+      <VStack padding={5}>
         <VStack gap={5}>
           {total === 0 && (
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               No regressions touch {tag} any more.
             </Text>
           )}
@@ -107,7 +121,7 @@ export function RegressionsDialog(props: {
           )}
           {section(`Fixed in ${tag}`, 'Marked as fixed in this release.', fixed)}
         </VStack>
-      </Box>
+      </VStack>
     </Dialog>
   )
 }
@@ -184,189 +198,124 @@ function RegressionRow(props: {
     })
   }
 
+  const dim = confirming ? toneText.critical : undefined
   return (
-    <Card padding={3} radius={2} border tone={confirming ? 'critical' : 'default'}>
+    <Card padding={3} variant={confirming ? CARD_VARIANT.critical : CARD_VARIANT.default}>
       {/* What it is on top, full width (descriptions often carry a long
           Slack or Linear URL — let it break anywhere rather than run under
           the controls); the controls on a line of their own below */}
       <VStack gap={3}>
-        <Box>
-          <VStack gap={2}>
-            <Flex alignItems="center" gap={2} flexWrap="wrap">
-              <Text
-                size={1}
-                weight="medium"
-                style={{overflowWrap: 'anywhere'}}
-                as="div"
-                trim={true}
-                tone={confirming ? 'critical' : undefined}
-              >
-                {session.description || session.title || session._id}
-              </Text>
-              {isSeverity(session.result?.severity) && (
-                <Badge tone={SEVERITY_TONE[session.result.severity]} fontSize={0}>
-                  {SEVERITY_LABEL[session.result.severity]}
-                </Badge>
-              )}
-              {chainIds.length > 1 && (
-                <Badge tone="default" fontSize={0}>
-                  {pluralize(chainIds.length, 'linked session')}
-                </Badge>
-              )}
-              {!introducedHere && (
-                <Badge tone="critical" fontSize={0}>
-                  introduced in {introducedIn}
-                </Badge>
-              )}
-              {fixedIn && (
-                <Badge tone="positive" fontSize={0}>
-                  fixed in {fixedIn}
-                </Badge>
-              )}
-            </Flex>
-            {session.resultSubject && (
-              <Text
-                size={1}
-                muted
-                truncate={1}
-                as="div"
-                trim={true}
-                tone={confirming ? 'critical' : undefined}
-              >
-                {session.result?.firstBadSha?.slice(0, 7)} {session.resultSubject}
+        <VStack gap={2}>
+          <HStack align="center" gap={2} wrap="wrap">
+            <Text type="label" weight="medium" as="div" xstyle={[styles.anywhere, dim]}>
+              {session.description || session.title || session._id}
+            </Text>
+            {isSeverity(session.result?.severity) && (
+              <Badge
+                variant={BADGE_VARIANT[SEVERITY_TONE[session.result.severity]]}
+                label={SEVERITY_LABEL[session.result.severity]}
+              />
+            )}
+            {chainIds.length > 1 && (
+              <Badge variant="neutral" label={pluralize(chainIds.length, 'linked session')} />
+            )}
+            {!introducedHere && <Badge variant="error" label={`introduced in ${introducedIn}`} />}
+            {fixedIn && <Badge variant="success" label={`fixed in ${fixedIn}`} />}
+          </HStack>
+          {session.resultSubject && (
+            <Text type="supporting" color="secondary" maxLines={1} as="div" xstyle={dim}>
+              {session.result?.firstBadSha?.slice(0, 7)} {session.resultSubject}
+            </Text>
+          )}
+          {session.result?.note && (
+            <Text type="supporting" color="secondary" as="div" xstyle={[styles.anywhere, dim]}>
+              {session.result.note}
+            </Text>
+          )}
+          <HStack align="center" gap={2} wrap="wrap">
+            {session.result?.linearIssue && (
+              <Text size="xsm" color="secondary" as="div" xstyle={dim}>
+                {session.result.linearIssue} ·
               </Text>
             )}
-            {session.result?.note && (
-              <Text
-                size={1}
-                muted
-                style={{overflowWrap: 'anywhere'}}
-                as="div"
-                trim={true}
-                tone={confirming ? 'critical' : undefined}
-              >
-                {session.result.note}
+            {session.createdBy && (
+              <Text size="xsm" color="secondary" as="div" xstyle={dim}>
+                {session.createdBy} ·
               </Text>
             )}
-            <Flex alignItems="center" gap={2} flexWrap="wrap">
-              {session.result?.linearIssue && (
-                <Text
-                  size={0}
-                  muted
-                  as="div"
-                  trim={true}
-                  tone={confirming ? 'critical' : undefined}
-                >
-                  {session.result.linearIssue} ·
-                </Text>
-              )}
-              {session.createdBy && (
-                <Text
-                  size={0}
-                  muted
-                  as="div"
-                  trim={true}
-                  tone={confirming ? 'critical' : undefined}
-                >
-                  {session.createdBy} ·
-                </Text>
-              )}
-              {session.createdAt && <RelativeDate dateTime={session.createdAt} size={0} muted />}
-              <Text size={0} muted as="div" trim={true} tone={confirming ? 'critical' : undefined}>
-                ·
-              </Text>
-              <Text size={0} as="div" trim={true} tone={confirming ? 'critical' : undefined}>
-                <Link
-                  href={sessionHref}
-                  onClick={sessionLink.onClick}
-                  underlined={false}
-                  style={LINK_IN_TEXT}
-                >
-                  Open in Bisect{' '}
-                  <Icon
-                    size={0}
-                    muted
-                    icon={LaunchIcon}
-                    tone={confirming ? 'critical' : undefined}
-                    style={{margin: '-0.3125rem', display: 'inline'}}
-                  />
-                </Link>
-              </Text>
-            </Flex>
-          </VStack>
-        </Box>
-        <Flex alignItems="center" gap={2} justifyContent="flex-end" flexWrap="wrap">
-          <Box style={{flexShrink: 0}}>
-            <Select
-              fontSize={1}
-              padding={2}
-              value={severity}
-              aria-label="Severity"
-              onChange={(event) => setSeverity(event.currentTarget.value)}
-            >
-              <option value="">Not rated</option>
-              {SEVERITIES.map((step) => (
-                <option key={step} value={step}>
-                  {SEVERITY_LABEL[step]}
-                </option>
-              ))}
-            </Select>
-          </Box>
-          <Box style={{flexShrink: 0}}>
-            <Select
-              fontSize={1}
-              padding={2}
-              value={fixedIn}
-              aria-label="Fixed in release"
-              onChange={(event) => setFixedIn(event.currentTarget.value)}
-            >
-              <option value="">Not fixed yet</option>
-              {fixedIn && !fixedInIsKnown && <option value={fixedIn}>Fixed in {fixedIn}</option>}
-              {fixCandidates.map((candidate) => (
-                <option key={candidate._id} value={candidate.tag}>
-                  Fixed in {candidate.tag}
-                </option>
-              ))}
-            </Select>
-          </Box>
+            {session.createdAt && <RelativeDate dateTime={session.createdAt} size={0} muted />}
+            <Text size="xsm" color="secondary" as="div" xstyle={dim}>
+              ·
+            </Text>
+            <Text size="xsm" as="div" xstyle={dim}>
+              <Link href={sessionHref} onClick={sessionLink.onClick} type="inherit">
+                Open in Bisect <Icon size="xsm" color="secondary" icon={LaunchIcon} />
+              </Link>
+            </Text>
+          </HStack>
+        </VStack>
+        <HStack align="center" gap={2} justify="end" wrap="wrap">
+          <div {...stylex.props(styles.noShrink)}>
+            <Selector
+              size="sm"
+              label="Severity"
+              isLabelHidden
+              hasClear
+              placeholder="Not rated"
+              value={severity || null}
+              options={SEVERITIES.map((step) => ({value: step, label: SEVERITY_LABEL[step]}))}
+              onChange={(next) => setSeverity(next ?? '')}
+            />
+          </div>
+          <div {...stylex.props(styles.noShrink)}>
+            <Selector
+              size="sm"
+              label="Fixed in release"
+              isLabelHidden
+              hasClear
+              placeholder="Not fixed yet"
+              value={fixedIn || null}
+              options={[
+                ...(fixedIn && !fixedInIsKnown
+                  ? [{value: fixedIn, label: `Fixed in ${fixedIn}`}]
+                  : []),
+                ...fixCandidates.map((candidate) => ({
+                  value: candidate.tag,
+                  label: `Fixed in ${candidate.tag}`,
+                })),
+              ]}
+              onChange={(next) => setFixedIn(next ?? '')}
+            />
+          </div>
           {confirming ? (
-            <Flex gap={2} style={{flexShrink: 0}}>
+            <HStack gap={2} xstyle={styles.noShrink}>
               <Button
-                mode="ghost"
-                fontSize={1}
-                text="Cancel"
-                disabled={removing}
+                variant="secondary"
+                label="Cancel"
+                isDisabled={removing}
                 onClick={() => setConfirming(false)}
               />
               <Button
-                tone="critical"
-                fontSize={1}
-                text={removing ? 'Removing…' : 'Remove'}
-                disabled={removing}
+                variant="destructive"
+                label={removing ? 'Removing…' : 'Remove'}
+                isDisabled={removing}
                 onClick={remove}
               />
-            </Flex>
+            </HStack>
           ) : (
-            <Button
-              mode="bleed"
-              tone="critical"
-              fontSize={1}
-              padding={2}
-              icon={CloseIcon}
-              aria-label={
+            <IconButton
+              variant="ghost"
+              size="sm"
+              icon={<Icon icon={CloseIcon} />}
+              label={
                 chainIds.length > 1
                   ? `Remove this regression and its ${pluralize(chainIds.length, 'linked session')}`
-                  : 'Remove this regression'
-              }
-              title={
-                chainIds.length > 1
-                  ? `Remove this regression (deletes its ${pluralize(chainIds.length, 'linked session')})`
                   : 'Remove this regression'
               }
               onClick={() => setConfirming(true)}
             />
           )}
-        </Flex>
+        </HStack>
       </VStack>
     </Card>
   )

@@ -1,3 +1,11 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
@@ -5,10 +13,10 @@ import {CloseIcon} from '@sanity/icons/Close'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {PlayIcon} from '@sanity/icons/Play'
 import {UndoIcon} from '@sanity/icons/Undo'
-import {Badge, type BadgeTone, Box, Button, Card} from '@sanity/ui'
-import {type CSSProperties, type ReactNode, useMemo, useState} from 'react'
-import {Text, Flex, VStack, Link} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactNode, useMemo, useState} from 'react'
 
+import {BADGE_VARIANT, type Tone} from '../../ui/tones'
 import {commitUrl, compareUrl} from '../trends/links'
 import {AuthorAvatar} from './AuthorAvatar'
 import {
@@ -29,7 +37,7 @@ import {type ResultAnnotations} from './sessions'
 import {pluralize} from './text'
 
 interface RowBadge {
-  tone: BadgeTone
+  tone: Tone
   label: string
 }
 
@@ -46,11 +54,11 @@ const GAP_ZONE: Record<'bad' | 'unknown' | 'good', RowBadge> = {
   good: {tone: 'positive', label: 'good'},
 }
 
-/**
- * @sanity/ui v5 removes styling for nested a tags. As a stop gap, apply the
- * current v4 color as an inline style.
- */
-const LINK_IN_TEXT: CSSProperties = {color: 'var(--card-link-color)'}
+const styles = stylex.create({
+  badgeColumn: {flexShrink: 0, width: 96},
+  grow: {flex: '1 1 0%', minWidth: 0},
+  spacer: {flex: 1},
+})
 
 /**
  * The session map, newest commit first: endpoints, bounds, visited commits,
@@ -129,7 +137,7 @@ export function Timeline(props: {
 
   return (
     <VStack gap={2}>
-      <Text size={1} weight="semibold" as="div" trim={true}>
+      <Text type="supporting" weight="semibold" as="div">
         Bisect timeline
       </Text>
       <VStack gap={1}>
@@ -214,39 +222,34 @@ function GapGroup(props: {
   const {entry, expanded, onToggle, children} = props
   return (
     <VStack gap={1}>
-      <Card padding={2} radius={2} tone="neutral">
-        <Flex alignItems="center" gap={2}>
-          <Box style={{width: 96, flexShrink: 0}}>
-            <Badge tone={GAP_ZONE[entry.zone].tone} fontSize={0}>
-              {GAP_ZONE[entry.zone].label}
-            </Badge>
-          </Box>
+      <Card padding={2}>
+        <HStack align="center" gap={2}>
+          <div {...stylex.props(styles.badgeColumn)}>
+            <Badge
+              variant={BADGE_VARIANT[GAP_ZONE[entry.zone].tone]}
+              label={GAP_ZONE[entry.zone].label}
+            />
+          </div>
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={expanded ? ChevronDownIcon : ChevronRightIcon}
-            text={pluralize(entry.count, 'commit')}
+            variant="ghost"
+            size="sm"
+            icon={<Icon icon={expanded ? ChevronDownIcon : ChevronRightIcon} />}
+            label={pluralize(entry.count, 'commit')}
             aria-expanded={expanded}
             onClick={onToggle}
           />
-          <Box flex={1} />
-          <Text size={1} muted as="div" trim={true}>
-            <Link
-              href={compareUrl(entry.baseSha, entry.newestSha)}
-              openInNewTab
-              underlined={false}
-              style={LINK_IN_TEXT}
-            >
+          <div {...stylex.props(styles.spacer)} />
+          <Text type="supporting" color="secondary" as="div">
+            <Link href={compareUrl(entry.baseSha, entry.newestSha)} isExternalLink type="inherit">
               Compare on GitHub
             </Link>
           </Text>
-        </Flex>
+        </HStack>
       </Card>
       {expanded && (
-        <Box paddingLeft={4}>
+        <VStack paddingInlineStart={5}>
           <VStack gap={1}>{children}</VStack>
-        </Box>
+        </VStack>
       )}
     </VStack>
   )
@@ -282,83 +285,68 @@ function TestCard(props: {
       commit={commit}
       tone="primary"
       heading={
-        <Flex alignItems="center" gap={2}>
-          <Text
-            size={1}
-            weight="semibold"
-            as="div"
-            trim={true}
-            style={{color: 'var(--card-fg-color)'}}
-          >
+        <HStack align="center" gap={2}>
+          <Text type="supporting" weight="semibold" as="div">
             {headingText}
           </Text>
-          <Box flex={1} />
+          <div {...stylex.props(styles.spacer)} />
           {heading.kind === 'picked' ? (
-            <Button mode="bleed" fontSize={1} text="Cancel" onClick={heading.onCancel} />
+            <Button variant="ghost" size="sm" label="Cancel" onClick={heading.onCancel} />
           ) : (
             heading.onUndo && (
               <Button
-                mode="bleed"
-                fontSize={1}
-                icon={UndoIcon}
-                text="Undo previous mark"
+                variant="ghost"
+                size="sm"
+                icon={<Icon icon={UndoIcon} />}
+                label="Undo previous mark"
                 onClick={heading.onUndo}
               />
             )
           )}
-        </Flex>
+        </HStack>
       }
     >
       <IncludedIn releases={releases} />
       {!commit.testStudioUrl && (
-        <Text size={1} muted as="div" trim={true} style={{color: 'var(--card-muted-fg-color)'}}>
+        <Text type="supporting" color="secondary" as="div">
           No preview build for this commit — test it from a checkout instead.
         </Text>
       )}
-      <Flex alignItems="center" gap={3} flexWrap="wrap">
+      <HStack align="center" gap={3} wrap="wrap">
         {commit.testStudioUrl && (
           <Button
-            as="a"
             href={withReproPath(commit.testStudioUrl, reproPath)}
             target="_blank"
             rel="noreferrer"
-            aria-label="Open test studio (opens in a new tab)"
-            tone="primary"
-            icon={LaunchIcon}
-            text="Open test studio"
-          />
+            label="Open test studio (opens in a new tab)"
+            variant="primary"
+            icon={<Icon icon={LaunchIcon} />}
+          >
+            Open test studio
+          </Button>
         )}
         <CommandChip command={`git checkout ${commit.sha.slice(0, 10)}`} />
         {version && <InstallChip version={version} />}
-        <Box flex={1} />
-        <Flex alignItems="center" gap={2}>
-          <Text size={1} muted as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
+        <div {...stylex.props(styles.spacer)} />
+        <HStack align="center" gap={2}>
+          <Text type="supporting" as="div">
             Mark as
           </Text>
           <Button
-            mode="ghost"
-            tone="positive"
-            fontSize={1}
-            icon={CheckmarkIcon}
-            text="Good"
+            variant="secondary"
+            icon={<Icon icon={CheckmarkIcon} />}
+            label="Good"
             onClick={() => onMark(commit.sha, 'good')}
           />
           <Button
-            mode="ghost"
-            tone="critical"
-            fontSize={1}
-            icon={CloseIcon}
-            text="Bad"
+            variant="destructive"
+            icon={<Icon icon={CloseIcon} />}
+            label="Bad"
             onClick={() => onMark(commit.sha, 'bad')}
           />
-          <Button
-            mode="ghost"
-            fontSize={1}
-            text="Skip"
-            onClick={() => onMark(commit.sha, 'skip')}
-          />
-        </Flex>
-      </Flex>
+          <Button variant="secondary" label="Skip" onClick={() => onMark(commit.sha, 'skip')} />
+        </HStack>
+      </HStack>
     </CommitCard>
   )
 }
@@ -366,43 +354,41 @@ function TestCard(props: {
 function CommitRow(props: {commit: BisectCommit; badge: RowBadge; onPick?: () => void}) {
   const {commit, badge, onPick} = props
   return (
-    <Card padding={2} radius={2}>
-      <Flex alignItems="center" gap={2}>
-        <Box style={{width: 96, flexShrink: 0}}>
-          <Badge tone={badge.tone} fontSize={0}>
-            {badge.label}
-          </Badge>
-        </Box>
+    <Card padding={2}>
+      <HStack align="center" gap={2}>
+        <div {...stylex.props(styles.badgeColumn)}>
+          <Badge variant={BADGE_VARIANT[badge.tone]} label={badge.label} />
+        </div>
         <AuthorAvatar
           name={commit.authorName}
           email={commit.authorEmail}
           login={commit.authorLogin}
           avatarUrl={commit.authorAvatarUrl}
         />
-        <Text size={1} as="div" trim={true}>
-          <Link href={commitUrl(commit.sha)} openInNewTab underlined={false} style={LINK_IN_TEXT}>
+        <Text type="supporting" as="div">
+          <Link href={commitUrl(commit.sha)} isExternalLink type="inherit">
             <code>{commit.sha.slice(0, 7)}</code>
           </Link>
         </Text>
-        <Box flex={1} style={{minWidth: 0}}>
-          <Text size={1} muted truncate={1} as="div" trim={true}>
-            <Link href={commitUrl(commit.sha)} openInNewTab underlined={false} style={LINK_IN_TEXT}>
+        <div {...stylex.props(styles.grow)}>
+          <Text type="supporting" color="secondary" maxLines={1} as="div">
+            <Link href={commitUrl(commit.sha)} isExternalLink type="inherit">
               {commit.subject}
             </Link>
           </Text>
-        </Box>
+        </div>
         {onPick && (
           <Button
-            mode="bleed"
-            fontSize={1}
-            padding={2}
-            icon={PlayIcon}
-            text="Test"
-            aria-label={`Test ${commit.sha.slice(0, 7)}`}
+            variant="ghost"
+            size="sm"
+            icon={<Icon icon={PlayIcon} />}
+            label={`Test ${commit.sha.slice(0, 7)}`}
             onClick={onPick}
-          />
+          >
+            Test
+          </Button>
         )}
-      </Flex>
+      </HStack>
     </Card>
   )
 }

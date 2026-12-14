@@ -31,7 +31,7 @@ export function worstSeverity(values: readonly unknown[]): Severity | undefined 
   return worst
 }
 
-/** @sanity/ui tone per step — the same red as the regression itself only at the top. */
+/** Tone per step — the same red as the regression itself only at the top. */
 export const SEVERITY_TONE: Record<Severity, 'default' | 'caution' | 'critical'> = {
   minor: 'default',
   major: 'caution',

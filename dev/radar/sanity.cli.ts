@@ -26,7 +26,8 @@ export default defineCliConfig({
       // `sanity dev` resolves the workspace packages to their sources (the `monorepo` condition
       // below), so the `sanity` package's Panda CSS is built here; `sanity build` uses the built
       // package and its `bundle.css` (see packages/@repo/pandacss)
-      plugins: command === 'serve' ? [...studioPandaCss(), ...studioStylex()] : [],
+      // The studio's own StyleX is compiled in both commands: `bundle.css` only holds the package's
+      plugins: command === 'serve' ? [...studioPandaCss(), ...studioStylex()] : [...studioStylex()],
       // Needed due to the monorepo setup, optimizeDeps will cause duplication of context providers when it chunks lazy imports so we have to disable optimization
       optimizeDeps: {exclude: ['sanity']},
     } satisfies UserConfig)

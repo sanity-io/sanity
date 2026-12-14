@@ -1,13 +1,22 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {Badge, Box, Button, Card, Dialog} from '@sanity/ui'
-import {type ToastContextValue, useToast} from '@sanity/ui/toast'
-import {type CSSProperties, useCallback, useEffect, useMemo, useRef, useState} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {type SanityClient, useDocumentStore} from 'sanity'
-import {Text, Container, Flex, VStack, Link} from 'ui5'
 
+import {CARD_VARIANT} from '../../ui/tones'
+import {type RadarToast, useToast} from '../../ui/useToast'
 import {commitUrl, compareUrl} from '../trends/links'
 import {
   type BisectCommit,
@@ -38,14 +47,14 @@ interface LiveState {
   error: string | null
 }
 
-/**
- * @sanity/ui v5 removes styling for nested a tags. As a stop gap, apply the
- * current v4 color as an inline style.
- */
-const LINK_IN_TEXT: CSSProperties = {color: 'var(--card-link-color)'}
+const styles = stylex.create({
+  page: {boxSizing: 'border-box', height: '100%', overflowY: 'auto'},
+  container: {maxWidth: 'var(--sanity-container-2)', width: '100%'},
+  grow: {flex: '1 1 0%', minWidth: 0},
+})
 
 /** Error-toast curry, hoisted so the persist effect and the handlers share it. */
-function toastError(toast: ToastContextValue, title: string) {
+function toastError(toast: RadarToast, title: string) {
   return (err: unknown) =>
     toast.push({
       status: 'error',
@@ -267,213 +276,219 @@ export function SessionView(props: {
   }
 
   return (
-    <Box padding={4} style={{overflowY: 'auto', height: '100%'}}>
-      <Container size={2}>
-        <VStack gap={4}>
-          <Flex alignItems="center" gap={3}>
-            <Button mode="bleed" icon={ArrowLeftIcon} text="Sessions" onClick={onBack} />
-            <Box flex={1} style={{minWidth: 0}}>
-              <VStack gap={2}>
-                <Text size={2} weight="semibold" as="div" trim={true}>
-                  {session?.description || session?.title || 'Bisect session'}
+    <VStack padding={5} xstyle={styles.page}>
+      <VStack gap={5} xstyle={styles.container}>
+        <HStack align="center" gap={3}>
+          <Button
+            variant="ghost"
+            icon={<Icon icon={ArrowLeftIcon} />}
+            label="Sessions"
+            onClick={onBack}
+          />
+          <div {...stylex.props(styles.grow)}>
+            <VStack gap={2}>
+              <Text weight="semibold" as="div">
+                {session?.description || session?.title || 'Bisect session'}
+              </Text>
+              {session?.description && (
+                <Text type="supporting" color="secondary" as="div">
+                  {session.title ?? sessionId}
                 </Text>
-                {session?.description && (
-                  <Text size={1} muted as="div" trim={true}>
-                    {session.title ?? sessionId}
-                  </Text>
-                )}
-                {reproPath && (
-                  <Text size={0} muted truncate={1} as="div" trim={true}>
-                    Preview builds open at <code>{reproPath}</code>
-                  </Text>
-                )}
-                {/* A refinement and its parent are one regression; say so
-                    both ways so neither reads as a duplicate */}
-                {session?.refines && (
-                  <Text size={0} muted as="div" trim={true}>
-                    Narrows down{' '}
-                    <Link
-                      href={`?session=${encodeURIComponent(session.refines._id)}`}
-                      onClick={(event) => {
-                        event.preventDefault()
-                        onOpenSession(session.refines!._id)
-                      }}
-                      underlined={false}
-                      style={LINK_IN_TEXT}
-                    >
-                      {session.refines.title ?? session.refines._id}
-                    </Link>{' '}
-                    — counted as one regression
-                  </Text>
-                )}
-                {session && session.refinedBy.length > 0 && (
-                  <Text size={0} muted as="div" trim={true}>
-                    Narrowed down by{' '}
-                    {session.refinedBy.map((child, index) => (
-                      <span key={child._id}>
-                        {index > 0 && ', '}
-                        <Link
-                          href={`?session=${encodeURIComponent(child._id)}`}
-                          onClick={(event) => {
-                            event.preventDefault()
-                            onOpenSession(child._id)
-                          }}
-                          underlined={false}
-                          style={LINK_IN_TEXT}
-                        >
-                          {child.title ?? child._id}
-                        </Link>
-                      </span>
-                    ))}{' '}
-                    — counted as one regression
-                  </Text>
-                )}
-              </VStack>
-            </Box>
-            {session && (
-              <Button
-                mode="bleed"
-                tone="critical"
-                icon={TrashIcon}
-                text="Delete session"
-                onClick={() => setConfirmingDelete(true)}
-              />
-            )}
-          </Flex>
-
-          {dataError && (
-            <Card padding={4} radius={3} tone="critical">
-              <Text size={1} as="div" trim={true} tone="critical">
-                Failed to load: {dataError}
-              </Text>
-            </Card>
-          )}
-          {live.error && (
-            <Card padding={4} radius={3} tone="critical">
-              <Text size={1} as="div" trim={true} tone="critical">
-                Failed to load session: {live.error}
-              </Text>
-            </Card>
-          )}
-          {!live.error && session === undefined && (
-            <Text size={1} muted as="div" trim={true}>
-              Loading…
-            </Text>
-          )}
-          {session === null && (
-            <Card padding={4} radius={3} tone="caution">
-              <Text size={1} as="div" trim={true} tone="caution">
-                This session no longer exists.
-              </Text>
-            </Card>
-          )}
-          {session && !dataError && !chainResult && (
-            <Text size={1} muted as="div" trim={true}>
-              Loading commit history…
-            </Text>
-          )}
-          {session && !dataError && chainResult?.ok && !bisectOptions && (
-            <Text size={1} muted as="div" trim={true}>
-              Loading release tags…
-            </Text>
-          )}
-
-          {session && chainResult && !chainResult.ok && (
-            <Card padding={4} radius={3} tone="caution">
-              <Text size={1} as="div" trim={true} tone="caution">
-                {chainErrorCopy(
-                  chainResult.reason,
-                  session.good?.label ?? session.good?.sha?.slice(0, 7) ?? 'unknown',
-                  session.bad?.label ?? session.bad?.sha?.slice(0, 7) ?? 'unknown',
-                )}{' '}
-                The session is kept as a record.
-              </Text>
-            </Card>
-          )}
-
-          {state?.kind === 'inconsistent' && (
-            <Card padding={4} radius={3} tone="caution">
-              {/* The timeline (and its undo control) doesn't render for an
-                  inconsistent session, so the resolution the copy asks for has
-                  to be offered right here. Undo peels the newest mark; repeat
-                  until the conflicting one is gone. */}
-              <Flex alignItems="center" gap={3}>
-                <Box flex={1}>
-                  <Text size={1} as="div" trim={true} tone="caution">
-                    Conflicting marks: <code>{state.goodMarkSha.slice(0, 10)}</code> is marked good
-                    but is newer than bad-marked <code>{state.badMarkSha.slice(0, 10)}</code>. Undo
-                    a mark to resolve.
-                  </Text>
-                </Box>
-                {marks.length > 0 && (
-                  <Button mode="ghost" fontSize={1} text="Undo last mark" onClick={undo} />
-                )}
-              </Flex>
-            </Card>
-          )}
-
-          {state?.kind === 'active' && <RangeStatus state={state} releasesOnly={releasesOnly} />}
-          {timeline.length > 0 && (
-            <Timeline
-              entries={timeline}
-              onMark={mark}
-              onUndo={marks.length > 0 ? undo : undefined}
-              stepsLeft={state?.kind === 'active' ? state.stepsLeft : undefined}
-              releasesFor={releasesFor}
-              versionBySha={versionBySha}
-              reproPath={reproPath}
-              converged={
-                state?.kind === 'converged'
-                  ? {
-                      state,
-                      releases,
-                      releasesOnly,
-                      annotations: {
-                        regression: session?.result?.regression ?? undefined,
-                        description: session?.description ?? undefined,
-                        note: session?.result?.note ?? undefined,
-                        severity: isSeverity(session?.result?.severity)
-                          ? session.result.severity
-                          : undefined,
-                        linearIssue: session?.result?.linearIssue ?? undefined,
-                      },
-                      onAnnotate: annotate,
-                      onContinue: releasesOnly ? continueBisect : undefined,
-                    }
-                  : undefined
-              }
+              )}
+              {reproPath && (
+                <Text size="xsm" color="secondary" maxLines={1} as="div">
+                  Preview builds open at <code>{reproPath}</code>
+                </Text>
+              )}
+              {/* A refinement and its parent are one regression; say so
+                  both ways so neither reads as a duplicate */}
+              {session?.refines && (
+                <Text size="xsm" color="secondary" as="div">
+                  Narrows down{' '}
+                  <Link
+                    href={`?session=${encodeURIComponent(session.refines._id)}`}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      onOpenSession(session.refines!._id)
+                    }}
+                    type="inherit"
+                  >
+                    {session.refines.title ?? session.refines._id}
+                  </Link>{' '}
+                  — counted as one regression
+                </Text>
+              )}
+              {session && session.refinedBy.length > 0 && (
+                <Text size="xsm" color="secondary" as="div">
+                  Narrowed down by{' '}
+                  {session.refinedBy.map((child, index) => (
+                    <span key={child._id}>
+                      {index > 0 && ', '}
+                      <Link
+                        href={`?session=${encodeURIComponent(child._id)}`}
+                        onClick={(event) => {
+                          event.preventDefault()
+                          onOpenSession(child._id)
+                        }}
+                        type="inherit"
+                      >
+                        {child.title ?? child._id}
+                      </Link>
+                    </span>
+                  ))}{' '}
+                  — counted as one regression
+                </Text>
+              )}
+            </VStack>
+          </div>
+          {session && (
+            <Button
+              variant="destructive"
+              icon={<Icon icon={TrashIcon} />}
+              label="Delete session"
+              onClick={() => setConfirmingDelete(true)}
             />
           )}
-        </VStack>
-      </Container>
+        </HStack>
+
+        {dataError && (
+          <Card padding={5} variant={CARD_VARIANT.critical}>
+            <Text type="supporting" as="div">
+              Failed to load: {dataError}
+            </Text>
+          </Card>
+        )}
+        {live.error && (
+          <Card padding={5} variant={CARD_VARIANT.critical}>
+            <Text type="supporting" as="div">
+              Failed to load session: {live.error}
+            </Text>
+          </Card>
+        )}
+        {!live.error && session === undefined && (
+          <Text type="supporting" color="secondary" as="div">
+            Loading…
+          </Text>
+        )}
+        {session === null && (
+          <Card padding={5} variant={CARD_VARIANT.caution}>
+            <Text type="supporting" as="div">
+              This session no longer exists.
+            </Text>
+          </Card>
+        )}
+        {session && !dataError && !chainResult && (
+          <Text type="supporting" color="secondary" as="div">
+            Loading commit history…
+          </Text>
+        )}
+        {session && !dataError && chainResult?.ok && !bisectOptions && (
+          <Text type="supporting" color="secondary" as="div">
+            Loading release tags…
+          </Text>
+        )}
+
+        {session && chainResult && !chainResult.ok && (
+          <Card padding={5} variant={CARD_VARIANT.caution}>
+            <Text type="supporting" as="div">
+              {chainErrorCopy(
+                chainResult.reason,
+                session.good?.label ?? session.good?.sha?.slice(0, 7) ?? 'unknown',
+                session.bad?.label ?? session.bad?.sha?.slice(0, 7) ?? 'unknown',
+              )}{' '}
+              The session is kept as a record.
+            </Text>
+          </Card>
+        )}
+
+        {state?.kind === 'inconsistent' && (
+          <Card padding={5} variant={CARD_VARIANT.caution}>
+            {/* The timeline (and its undo control) doesn't render for an
+                inconsistent session, so the resolution the copy asks for has
+                to be offered right here. Undo peels the newest mark; repeat
+                until the conflicting one is gone. */}
+            <HStack align="center" gap={3}>
+              <div {...stylex.props(styles.grow)}>
+                <Text type="supporting" as="div">
+                  Conflicting marks: <code>{state.goodMarkSha.slice(0, 10)}</code> is marked good
+                  but is newer than bad-marked <code>{state.badMarkSha.slice(0, 10)}</code>. Undo a
+                  mark to resolve.
+                </Text>
+              </div>
+              {marks.length > 0 && (
+                <Button variant="secondary" label="Undo last mark" onClick={undo} />
+              )}
+            </HStack>
+          </Card>
+        )}
+
+        {state?.kind === 'active' && <RangeStatus state={state} releasesOnly={releasesOnly} />}
+        {timeline.length > 0 && (
+          <Timeline
+            entries={timeline}
+            onMark={mark}
+            onUndo={marks.length > 0 ? undo : undefined}
+            stepsLeft={state?.kind === 'active' ? state.stepsLeft : undefined}
+            releasesFor={releasesFor}
+            versionBySha={versionBySha}
+            reproPath={reproPath}
+            converged={
+              state?.kind === 'converged'
+                ? {
+                    state,
+                    releases,
+                    releasesOnly,
+                    annotations: {
+                      regression: session?.result?.regression ?? undefined,
+                      description: session?.description ?? undefined,
+                      note: session?.result?.note ?? undefined,
+                      severity: isSeverity(session?.result?.severity)
+                        ? session.result.severity
+                        : undefined,
+                      linearIssue: session?.result?.linearIssue ?? undefined,
+                    },
+                    onAnnotate: annotate,
+                    onContinue: releasesOnly ? continueBisect : undefined,
+                  }
+                : undefined
+            }
+          />
+        )}
+      </VStack>
 
       {confirmingDelete && (
         <Dialog
+          isOpen
           id="bisect-delete-session"
-          header="Delete session"
-          width={0}
-          onClose={() => setConfirmingDelete(false)}
+          width={280}
+          padding={0}
+          onOpenChange={(isOpen) => {
+            if (!isOpen) setConfirmingDelete(false)
+          }}
         >
-          <Box padding={4}>
-            <VStack gap={4}>
-              <Text size={1} as="div" trim={true}>
-                Delete “{session?.title ?? sessionId}”? The session, its marks log, and any verdict
-                (including a regression pinned on a release) are permanently removed.
-              </Text>
-              <Flex gap={2} justifyContent="flex-end">
-                <Button mode="ghost" text="Cancel" onClick={() => setConfirmingDelete(false)} />
-                <Button
-                  tone="critical"
-                  text={deleting ? 'Deleting…' : 'Delete'}
-                  disabled={deleting}
-                  onClick={removeSession}
-                />
-              </Flex>
-            </VStack>
-          </Box>
+          <DialogHeader title="Delete session" onOpenChange={() => setConfirmingDelete(false)} />
+          <VStack padding={5} gap={5}>
+            <Text type="supporting" as="div">
+              Delete “{session?.title ?? sessionId}”? The session, its marks log, and any verdict
+              (including a regression pinned on a release) are permanently removed.
+            </Text>
+            <HStack gap={2} justify="end">
+              <Button
+                variant="secondary"
+                label="Cancel"
+                onClick={() => setConfirmingDelete(false)}
+              />
+              <Button
+                variant="destructive"
+                label={deleting ? 'Deleting…' : 'Delete'}
+                isDisabled={deleting}
+                onClick={removeSession}
+              />
+            </HStack>
+          </VStack>
         </Dialog>
       )}
-    </Box>
+    </VStack>
   )
 }
 
@@ -485,44 +500,59 @@ function RangeStatus(props: {
   const {state, releasesOnly} = props
   return (
     <VStack gap={3}>
-      <Flex alignItems="center" gap={2} flexWrap="wrap">
-        <Text size={1} muted as="div" trim={true}>
+      <HStack align="center" gap={2} wrap="wrap">
+        <Text type="supporting" color="secondary" as="div">
           The bad commit is between
         </Text>
-        <Badge tone="positive" fontSize={0}>
-          <Link href={commitUrl(state.goodBound.sha)} openInNewTab underlined={false}>
-            good {state.goodBound.sha.slice(0, 7)}
-          </Link>
-        </Badge>
-        <Text size={1} muted as="div" trim={true}>
+        <Badge
+          variant="success"
+          label={
+            <Link
+              href={commitUrl(state.goodBound.sha)}
+              isExternalLink
+              type="inherit"
+              color="inherit"
+            >
+              good {state.goodBound.sha.slice(0, 7)}
+            </Link>
+          }
+        />
+        <Text type="supporting" color="secondary" as="div">
           and
         </Text>
-        <Badge tone="critical" fontSize={0}>
-          <Link href={commitUrl(state.badBound.sha)} openInNewTab underlined={false}>
-            bad {state.badBound.sha.slice(0, 7)}
-          </Link>
-        </Badge>
-        <Text size={1} muted as="div" trim={true}>
+        <Badge
+          variant="error"
+          label={
+            <Link
+              href={commitUrl(state.badBound.sha)}
+              isExternalLink
+              type="inherit"
+              color="inherit"
+            >
+              bad {state.badBound.sha.slice(0, 7)}
+            </Link>
+          }
+        />
+        <Text type="supporting" color="secondary" as="div">
           —{' '}
           <Link
             href={compareUrl(state.goodBound.sha, state.badBound.sha)}
-            openInNewTab
-            underlined={false}
-            style={LINK_IN_TEXT}
+            isExternalLink
+            type="inherit"
           >
             {pluralize(state.unknownCount, 'commit')} in range
           </Link>
           , about {pluralize(state.stepsLeft, 'commit')} left to test.
         </Text>
-      </Flex>
+      </HStack>
       {releasesOnly ? (
-        <Text size={1} muted as="div" trim={true}>
+        <Text type="supporting" color="secondary" as="div">
           Bisecting released versions only — {pluralize(state.testableCount, 'release')} left to
           test in the range; the commits between releases are reported as suspects at the end.
         </Text>
       ) : (
         state.unknownCount > state.testableCount && (
-          <Text size={1} muted as="div" trim={true}>
+          <Text type="supporting" color="secondary" as="div">
             {state.unknownCount - state.testableCount} of these have no preview build (or were
             skipped) and can't be tested directly — if the range narrows down to them, they're
             reported as suspects.

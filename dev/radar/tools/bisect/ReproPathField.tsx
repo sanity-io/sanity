@@ -1,6 +1,6 @@
-import {TextInput} from '@sanity/ui'
-import {type ComponentProps} from 'react'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 
 import {normalizeReproPath} from './reproPath'
 
@@ -9,22 +9,21 @@ import {normalizeReproPath} from './reproPath'
  * or pasted collapses to the normalized path on blur, so a pasted test-studio
  * URL visibly becomes just its path before it is saved.
  */
-export function ReproPathInput(
-  props: {value: string; onChange: (value: string) => void} & Omit<
-    ComponentProps<typeof TextInput>,
-    'value' | 'onChange' | 'onBlur'
-  >,
-) {
-  const {value, onChange, ...rest} = props
+export function ReproPathInput(props: {
+  value: string
+  onChange: (value: string) => void
+  placeholder?: string
+}) {
+  const {value, onChange, placeholder = '/test/structure/author;abc'} = props
   return (
     <TextInput
-      fontSize={1}
-      placeholder="/test/structure/author;abc"
+      size="sm"
+      placeholder={placeholder}
       // The visible label is a sibling in both call sites, not a <label>
-      aria-label="Test studio path"
-      {...rest}
+      label="Test studio path"
+      isLabelHidden
       value={value}
-      onChange={(event) => onChange(event.currentTarget.value)}
+      onChange={onChange}
       onBlur={() => {
         const normalized = normalizeReproPath(value) ?? ''
         if (normalized !== value) onChange(normalized)
@@ -43,14 +42,14 @@ export function ReproPathField(props: {
   const {value, onChange, appliesTo} = props
   return (
     <VStack gap={3}>
-      <Text size={1} weight="medium" as="div" trim={true}>
+      <Text type="label" weight="medium" as="div">
         Test studio path{' '}
-        <Text as="span" size={1} muted trim={true}>
+        <Text as="span" type="supporting" color="secondary">
           (optional)
         </Text>
       </Text>
       <ReproPathInput value={value} onChange={onChange} />
-      <Text size={0} muted as="div" trim={true}>
+      <Text size="xsm" color="secondary" as="div">
         Where the issue reproduces — {appliesTo} opens there. Paste a test-studio URL and only its
         path is kept.
       </Text>

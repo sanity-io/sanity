@@ -1,49 +1,42 @@
-import {Card} from '@sanity/ui'
-import {type CSSProperties, type ReactNode} from 'react'
-import {Text, Flex, VStack, Link} from 'ui5'
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {type ReactNode} from 'react'
 
+import {CARD_VARIANT, type Tone} from '../../ui/tones'
 import {commitUrl, prUrl} from '../trends/links'
 import {AuthorAvatar} from './AuthorAvatar'
 import {type BisectCommit} from './bisect'
 import {RelativeDate} from './RelativeDate'
 
-/**
- * @sanity/ui v5 removes styling for nested a tags. As a stop gap, apply the
- * current v4 color as an inline style.
- */
-const LINK_IN_TEXT: CSSProperties = {color: 'var(--card-link-color)'}
-
 /** One commit, fully identified: subject, sha, PR, author, age — plus slots. */
 export function CommitCard(props: {
   commit: BisectCommit
-  tone?: 'critical' | 'primary'
+  tone?: Extract<Tone, 'critical' | 'primary'>
   heading?: ReactNode
   children?: ReactNode
 }) {
   const {commit, tone, heading, children} = props
   return (
-    <Card padding={4} radius={3} border tone={tone}>
+    <Card padding={5} variant={CARD_VARIANT[tone ?? 'default']}>
       <VStack gap={3}>
         {heading}
-        <Text size={2} weight="medium" as="div" trim={true}>
-          <Link href={commitUrl(commit.sha)} openInNewTab underlined={false} style={LINK_IN_TEXT}>
+        <Text type="label" weight="medium" as="div">
+          <Link href={commitUrl(commit.sha)} isExternalLink type="inherit">
             {commit.subject}
           </Link>
         </Text>
-        <Flex alignItems="center" gap={3} flexWrap="wrap">
-          <Text size={1} as="div" trim={true}>
-            <Link href={commitUrl(commit.sha)} openInNewTab underlined={false} style={LINK_IN_TEXT}>
+        <HStack align="center" gap={3} wrap="wrap">
+          <Text type="supporting" as="div">
+            <Link href={commitUrl(commit.sha)} isExternalLink type="inherit">
               <code>{commit.sha.slice(0, 10)}</code>
             </Link>
           </Text>
           {typeof commit.prNumber === 'number' && (
-            <Text size={1} as="div" trim={true}>
-              <Link
-                href={prUrl(commit.prNumber)}
-                openInNewTab
-                underlined={false}
-                style={LINK_IN_TEXT}
-              >
+            <Text type="supporting" as="div">
+              <Link href={prUrl(commit.prNumber)} isExternalLink type="inherit">
                 #{commit.prNumber}
               </Link>
             </Text>
@@ -55,12 +48,12 @@ export function CommitCard(props: {
             avatarUrl={commit.authorAvatarUrl}
           />
           {commit.authorName && (
-            <Text size={1} muted as="div" trim={true} style={{color: 'var(--card-muted-fg-color)'}}>
+            <Text type="supporting" color="secondary" as="div">
               {commit.authorName} ·
             </Text>
           )}
           <RelativeDate dateTime={commit.committedAt} muted />
-        </Flex>
+        </HStack>
         {children}
       </VStack>
     </Card>

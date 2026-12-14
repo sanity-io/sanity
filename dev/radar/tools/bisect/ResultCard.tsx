@@ -1,9 +1,18 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {TextArea} from '@astryxdesign/core/TextArea'
+import {VStack} from '@astryxdesign/core/VStack'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {UndoIcon} from '@sanity/icons/Undo'
-import {Badge, Box, Button, Card, TextArea} from '@sanity/ui'
-import {type CSSProperties} from 'react'
-import {Text, Flex, VStack, Link} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {useState} from 'react'
 
+import {BADGE_VARIANT, CARD_VARIANT, toneText} from '../../ui/tones'
 import {commitUrl, compareUrl} from '../trends/links'
 import {type deriveBisectState} from './bisect'
 import {CommandChip, InstallChip} from './chips'
@@ -15,11 +24,11 @@ import {type ResultAnnotations} from './sessions'
 import {SEVERITIES, SEVERITY_LABEL, SEVERITY_TONE} from './severity'
 import {pluralize} from './text'
 
-/**
- * @sanity/ui v5 removes styling for nested a tags. As a stop gap, apply the
- * current v4 color as an inline style.
- */
-const LINK_IN_TEXT: CSSProperties = {color: 'var(--card-link-color)'}
+const styles = stylex.create({
+  notes: {flex: '1 1 0%', minWidth: 220},
+  spacer: {flex: 1},
+  stretch: {alignItems: 'stretch'},
+})
 
 /**
  * The verdict, rendered in place in the timeline: the first bad commit with
@@ -58,92 +67,80 @@ export function ResultCard(props: {
       commit={state.firstBad}
       tone="critical"
       heading={
-        <Flex alignItems="center" gap={2}>
-          <Badge tone="critical" fontSize={0}>
-            first bad commit
-          </Badge>
-          <Box flex={1} />
+        <HStack align="center" gap={2}>
+          <Badge variant="error" label="first bad commit" />
+          <div {...stylex.props(styles.spacer)} />
           {onUndo && (
             <Button
-              mode="bleed"
-              fontSize={1}
-              icon={UndoIcon}
-              text="Undo previous mark"
+              variant="ghost"
+              size="sm"
+              icon={<Icon icon={UndoIcon} />}
+              label="Undo previous mark"
               onClick={onUndo}
             />
           )}
-        </Flex>
+        </HStack>
       }
     >
       <IncludedIn releases={releases} />
-      <Flex alignItems="center" gap={3} flexWrap="wrap">
+      <HStack align="center" gap={3} wrap="wrap">
         {state.firstBad.testStudioUrl && (
           <Button
-            as="a"
             href={withReproPath(state.firstBad.testStudioUrl, reproPath)}
             target="_blank"
             rel="noreferrer"
-            aria-label="Open test studio (opens in a new tab)"
-            tone="primary"
-            icon={LaunchIcon}
-            text="Open test studio"
-          />
+            label="Open test studio (opens in a new tab)"
+            variant="primary"
+            icon={<Icon icon={LaunchIcon} />}
+          >
+            Open test studio
+          </Button>
         )}
         {/* A clean verdict spans a single commit — a compare link adds nothing */}
         {state.suspects.length > 0 && (
           <Button
-            as="a"
             href={compareUrl(state.lastGood.sha, state.firstBad.sha)}
             target="_blank"
             rel="noreferrer"
-            aria-label="Compare on GitHub (opens in a new tab)"
-            mode="ghost"
-            icon={LaunchIcon}
-            text={`Compare ${state.lastGood.sha.slice(0, 7)}…${state.firstBad.sha.slice(0, 7)}`}
-          />
+            label="Compare on GitHub (opens in a new tab)"
+            variant="secondary"
+            icon={<Icon icon={LaunchIcon} />}
+          >
+            {`Compare ${state.lastGood.sha.slice(0, 7)}…${state.firstBad.sha.slice(0, 7)}`}
+          </Button>
         )}
         <CommandChip command={`git checkout ${state.firstBad.sha.slice(0, 10)}`} />
         {version && <InstallChip version={version} />}
-      </Flex>
+      </HStack>
       {/* stretch: the toggle matches the textarea's height */}
-      <Flex gap={2} alignItems="stretch" flexWrap="wrap">
-        <Box flex={1} style={{minWidth: 220}}>
-          <TextArea
-            rows={2}
-            fontSize={1}
+      <HStack gap={2} wrap="wrap" xstyle={styles.stretch}>
+        <div {...stylex.props(styles.notes)}>
+          <AnnotationField
+            label="Describe the issue"
             placeholder="Describe the issue…"
-            defaultValue={annotations.description ?? ''}
-            onBlur={(event) => {
-              const value = event.currentTarget.value.trim()
-              if (value !== (annotations.description ?? '')) onAnnotate({description: value})
-            }}
+            saved={annotations.description ?? ''}
+            onSave={(description) => onAnnotate({description})}
           />
-        </Box>
+        </div>
         <Button
-          mode={annotations.regression ? 'default' : 'ghost'}
-          tone="critical"
-          fontSize={1}
-          text={annotations.regression ? 'Unmark as regression' : 'Mark as regression'}
+          variant={annotations.regression ? 'destructive' : 'secondary'}
+          label={annotations.regression ? 'Unmark as regression' : 'Mark as regression'}
           onClick={() => onAnnotate({regression: !annotations.regression})}
         />
-      </Flex>
+      </HStack>
       {/* About the verdict rather than the issue: why this commit, the fix,
           a workaround. Same save-on-blur as the description */}
-      <TextArea
-        rows={2}
-        fontSize={1}
+      <AnnotationField
+        label="Notes on the verdict"
         placeholder="Notes on the verdict — why this commit, the fix, a workaround…"
-        defaultValue={annotations.note ?? ''}
-        onBlur={(event) => {
-          const value = event.currentTarget.value.trim()
-          if (value !== (annotations.note ?? '')) onAnnotate({note: value})
-        }}
+        saved={annotations.note ?? ''}
+        onSave={(note) => onAnnotate({note})}
       />
       {/* How bad — only meaningful once it IS a regression. Clicking the
           selected step clears it, so an unrated regression stays possible */}
       {annotations.regression && (
-        <Flex alignItems="center" gap={2} flexWrap="wrap">
-          <Text size={1} muted as="div" trim={true} tone="critical">
+        <HStack align="center" gap={2} wrap="wrap">
+          <Text type="supporting" color="secondary" as="div" xstyle={toneText.critical}>
             Severity
           </Text>
           {SEVERITIES.map((severity) => {
@@ -151,22 +148,26 @@ export function ResultCard(props: {
             return (
               <Button
                 key={severity}
-                mode={selected ? 'default' : 'ghost'}
-                tone={SEVERITY_TONE[severity]}
-                fontSize={0}
-                padding={2}
-                text={SEVERITY_LABEL[severity]}
+                variant={
+                  selected && SEVERITY_TONE[severity] === 'critical'
+                    ? 'destructive'
+                    : selected
+                      ? 'primary'
+                      : 'secondary'
+                }
+                size="sm"
+                label={SEVERITY_LABEL[severity]}
                 aria-pressed={selected}
                 onClick={() => onAnnotate({severity: selected ? '' : severity})}
               />
             )
           })}
-        </Flex>
+        </HStack>
       )}
       {state.suspects.length > 0 && (
-        <Card padding={3} radius={2} tone="caution">
+        <Card padding={3} variant={CARD_VARIANT.caution}>
           <VStack gap={3}>
-            <Text size={1} weight="semibold" as="div" trim={true} tone="caution">
+            <Text type="supporting" weight="semibold" as="div">
               {/* Two different reasons the range stays untested: a releases-only
                   session never proposes non-release commits (most have builds —
                   the drill-down below tests them), while in a commit-granular
@@ -178,30 +179,52 @@ export function ResultCard(props: {
               — any of these could be the culprit:
             </Text>
             {state.suspects.map((suspect) => (
-              <Text key={suspect.sha} size={1} as="div" trim={true} tone="caution">
-                <Link
-                  href={commitUrl(suspect.sha)}
-                  openInNewTab
-                  underlined={false}
-                  style={LINK_IN_TEXT}
-                >
+              <Text key={suspect.sha} type="supporting" as="div">
+                <Link href={commitUrl(suspect.sha)} isExternalLink type="inherit">
                   <code>{suspect.sha.slice(0, 10)}</code> {suspect.subject}
                 </Link>
               </Text>
             ))}
             {onContinue && (
-              <Flex>
+              <HStack>
                 <Button
-                  tone="primary"
-                  fontSize={1}
-                  text="Bisect these commits in a new session"
+                  variant="primary"
+                  label="Bisect these commits in a new session"
                   onClick={onContinue}
                 />
-              </Flex>
+              </HStack>
             )}
           </VStack>
         </Card>
       )}
     </CommitCard>
+  )
+}
+
+/**
+ * A multi-line text field that keeps its own draft and saves it when it loses focus, if it changed,
+ * like the `defaultValue` + `onBlur` textareas it replaces.
+ */
+function AnnotationField(props: {
+  label: string
+  placeholder: string
+  saved: string
+  onSave: (value: string) => void
+}) {
+  const {label, placeholder, saved, onSave} = props
+  const [draft, setDraft] = useState(saved)
+  return (
+    <TextArea
+      label={label}
+      isLabelHidden
+      rows={2}
+      placeholder={placeholder}
+      value={draft}
+      onChange={setDraft}
+      onBlur={() => {
+        const value = draft.trim()
+        if (value !== saved) onSave(value)
+      }}
+    />
   )
 }

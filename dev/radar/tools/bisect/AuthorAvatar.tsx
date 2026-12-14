@@ -1,4 +1,4 @@
-import {Avatar} from '@sanity/ui'
+import {Avatar} from '@astryxdesign/core/Avatar'
 
 import {useAuthorAvatarUrl} from './useGravatar'
 
@@ -12,11 +12,5 @@ export function AuthorAvatar(props: {
 }) {
   const {name, email, login, avatarUrl, size = 0} = props
   const url = useAuthorAvatarUrl({avatarUrl, email, login})
-  const initials = (name ?? '?')
-    .split(/\s+/)
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
-  return <Avatar src={url} initials={initials} size={size} title={name} />
+  return <Avatar src={url} name={name ?? '?'} size={size === 0 ? 'xsm' : 'sm'} />
 }

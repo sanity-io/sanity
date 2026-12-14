@@ -1,4 +1,21 @@
 /// <reference types="vite/client" />
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {DropdownMenu} from '@astryxdesign/core/DropdownMenu'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Link} from '@astryxdesign/core/Link'
+import {Popover} from '@astryxdesign/core/Popover'
+import {Selector} from '@astryxdesign/core/Selector'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Tab, TabList} from '@astryxdesign/core/TabList'
+import {Text} from '@astryxdesign/core/Text'
+import {ToggleButton} from '@astryxdesign/core/ToggleButton'
+import {VStack} from '@astryxdesign/core/VStack'
+import {media} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {STYLE_SYSTEMS} from '@repo/utils/style-systems'
 import {ActivityIcon} from '@sanity/icons/Activity'
 import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
@@ -17,27 +34,14 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {PackageIcon} from '@sanity/icons/Package'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {
-  Badge,
-  Button,
-  Card,
-  Dialog,
-  PortalProvider,
-  Select,
-  Tab,
-  TabList,
-  TabPanel,
-  useClickOutsideEvent,
-} from '@sanity/ui'
-import {Menu, MenuButton, MenuItem} from '@sanity/ui/menu'
-import {Popover} from '@sanity/ui/popover'
+import * as stylex from '@stylexjs/stylex'
 import {ParentSize} from '@visx/responsive'
 import {type ComponentType, type ReactNode, useEffect, useMemo, useRef, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useDocumentStore} from 'sanity'
-import {Spinner, Text, Container, Box, Flex, Grid, VStack} from 'ui5'
 
+import {BADGE_VARIANT, CARD_VARIANT, toneText} from '../../ui/tones'
 import {idSlug} from './acks'
 import {ChartLegend} from './ChartLegend'
 import {
@@ -168,7 +172,7 @@ const WEEKLY_CHARTS: {
     variant: {
       kind: 'share',
       fill: {label: 'styled-components rules', color: systemColor('styled')},
-      remainder: {label: 'other CSS rules', color: 'var(--card-muted-fg-color, #727892)'},
+      remainder: {label: 'other CSS rules', color: 'var(--sanity-color-surface-default-icon)'},
     },
   },
   {
@@ -190,9 +194,9 @@ type DataSource = 'live' | DebugSource
  */
 const FOCUS_PULSE_CSS = `
 @keyframes chart-focus-pulse {
-  0%   { box-shadow: 0 0 0 0 var(--card-focus-ring-color, #556bfc); }
-  15%  { box-shadow: 0 0 0 3px var(--card-focus-ring-color, #556bfc); }
-  70%  { box-shadow: 0 0 0 3px var(--card-focus-ring-color, #556bfc); }
+  0%   { box-shadow: 0 0 0 0 var(--sanity-color-focus-ring); }
+  15%  { box-shadow: 0 0 0 3px var(--sanity-color-focus-ring); }
+  70%  { box-shadow: 0 0 0 3px var(--sanity-color-focus-ring); }
   100% { box-shadow: 0 0 0 0 rgba(0, 0, 0, 0); }
 }
 .chart-focus-pulse {
@@ -200,7 +204,7 @@ const FOCUS_PULSE_CSS = `
   border-radius: 6px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .chart-focus-pulse { animation: none; box-shadow: 0 0 0 2px var(--card-focus-ring-color, #556bfc); }
+  .chart-focus-pulse { animation: none; box-shadow: 0 0 0 2px var(--sanity-color-focus-ring); }
 }
 `
 
@@ -214,6 +218,51 @@ interface EngineLiveState {
   error: string | null
 }
 
+const styles = stylex.create({
+  grow: {flexBasis: '0%', flexGrow: 1, minWidth: 0},
+  noShrink: {flexShrink: 0},
+  infoContent: {maxWidth: 260},
+  pickerContent: {maxWidth: 280},
+  titleButton: {
+    background: 'none',
+    border: 0,
+    color: 'inherit',
+    cursor: 'pointer',
+    font: 'inherit',
+    margin: 0,
+    padding: 0,
+    textAlign: 'left',
+  },
+  plainLink: {color: 'inherit', textDecoration: 'none'},
+  page: {boxSizing: 'border-box', height: '100%', overflow: 'auto'},
+  container: {maxWidth: 'var(--sanity-container-3)', width: '100%'},
+  grid: {
+    display: 'grid',
+    gap: 16,
+    gridTemplateColumns: {
+      default: 'repeat(1, minmax(0, 1fr))',
+      [media.media2]: 'repeat(2, minmax(0, 1fr))',
+    },
+  },
+  weeklyGrid: {
+    display: 'grid',
+    gap: 12,
+    gridTemplateColumns: {
+      default: 'repeat(1, minmax(0, 1fr))',
+      [media.media1]: 'repeat(2, minmax(0, 1fr))',
+    },
+  },
+  chartGrid: {
+    display: 'grid',
+    gap: 12,
+    gridTemplateColumns: {
+      default: 'repeat(1, minmax(0, 1fr))',
+      [media.media2]: 'repeat(2, minmax(0, 1fr))',
+      [media.media3]: 'repeat(3, minmax(0, 1fr))',
+    },
+  },
+})
+
 function InfoButton(props: {
   text: string
   label: string
@@ -222,29 +271,18 @@ function InfoButton(props: {
   /** Shown as a second paragraph on charts that draw the calibration line. */
   calibrationNote?: string
 }) {
-  const [open, setOpen] = useState(false)
-  // Popover has no onClickOutside prop (passing it logs an "unknown event
-  // handler" error and never closes); useClickOutsideEvent is the @sanity/ui
-  // idiom, treating the popover content and its trigger button as "inside".
-  const [contentEl, setContentEl] = useState<HTMLDivElement | null>(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
-  useClickOutsideEvent(
-    () => setOpen(false),
-    () => [contentEl, buttonRef.current],
-  )
   return (
     <Popover
-      open={open}
-      portal
-      constrainSize
+      label={props.label}
+      padding={3}
       content={
-        <Box ref={setContentEl} padding={3} style={{maxWidth: 260}}>
+        <VStack xstyle={styles.infoContent}>
           <VStack gap={3}>
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               {props.text}
             </Text>
             {props.calibrationNote && (
-              <Text size={1} muted as="div" trim={true}>
+              <Text type="supporting" color="secondary" as="div">
                 {props.calibrationNote}
               </Text>
             )}
@@ -252,53 +290,44 @@ function InfoButton(props: {
               <VStack gap={2}>
                 {/* Reference doc for the Web Vital itself (web.dev) */}
                 {props.vitalDoc && (
-                  <Box
-                    as="a"
+                  <Link
                     href={props.vitalDoc}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Learn about this metric on web.dev (opens in a new tab)"
+                    isExternalLink
+                    label="Learn about this metric on web.dev (opens in a new tab)"
+                    type="supporting"
+                    color="primary"
                   >
-                    <Flex alignItems="center" gap={1}>
-                      <LaunchIcon />
-                      <Text size={1} as="div" trim={true}>
-                        About this metric (web.dev)
-                      </Text>
-                    </Flex>
-                  </Box>
+                    <HStack align="center" gap={1}>
+                      <Icon icon={LaunchIcon} size="sm" />
+                      About this metric (web.dev)
+                    </HStack>
+                  </Link>
                 )}
                 {props.sourceFile && (
-                  <Box
-                    as="a"
+                  <Link
                     href={sourceFileUrl(props.sourceFile)}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="View scenario source (opens in a new tab)"
+                    isExternalLink
+                    label="View scenario source (opens in a new tab)"
+                    type="supporting"
+                    color="primary"
                   >
-                    <Flex alignItems="center" gap={1}>
-                      <LaunchIcon />
-                      <Text size={1} as="div" trim={true}>
-                        View scenario source
-                      </Text>
-                    </Flex>
-                  </Box>
+                    <HStack align="center" gap={1}>
+                      <Icon icon={LaunchIcon} size="sm" />
+                      View scenario source
+                    </HStack>
+                  </Link>
                 )}
               </VStack>
             )}
           </VStack>
-        </Box>
+        </VStack>
       }
     >
-      <Button
-        ref={buttonRef}
-        mode="bleed"
-        padding={2}
-        fontSize={1}
-        icon={InfoOutlineIcon}
-        tone="default"
-        aria-label={props.label}
-        selected={open}
-        onClick={() => setOpen((v) => !v)}
+      <IconButton
+        variant="ghost"
+        size="sm"
+        icon={<Icon icon={InfoOutlineIcon} />}
+        label={props.label}
       />
     </Popover>
   )
@@ -310,15 +339,6 @@ function BranchPicker(props: {
   onToggle: (branch: string) => void
 }) {
   const {branches, selected, onToggle} = props
-  const [open, setOpen] = useState(false)
-  // See InfoButton: Popover has no onClickOutside; use the @sanity/ui hook.
-  // Hooks run before the early return below to satisfy rules-of-hooks.
-  const [contentEl, setContentEl] = useState<HTMLDivElement | null>(null)
-  const buttonRef = useRef<HTMLButtonElement>(null)
-  useClickOutsideEvent(
-    () => setOpen(false),
-    () => [contentEl, buttonRef.current],
-  )
   if (branches.length < 2) return null
 
   const label =
@@ -330,46 +350,43 @@ function BranchPicker(props: {
 
   return (
     <Popover
-      open={open}
-      portal
-      constrainSize
+      label="Filter by branch"
+      padding={2}
       content={
-        <Box ref={setContentEl} padding={2} style={{maxWidth: 280}}>
+        <VStack xstyle={styles.pickerContent}>
           <VStack gap={1}>
-            <Box paddingX={2} paddingY={1}>
-              <Text size={0} muted as="div" trim={true}>
+            <VStack paddingInline={2} paddingBlock={1}>
+              <Text size="xsm" color="secondary" as="div">
                 Compare up to {MAX_COMPARE_BRANCHES} branches
               </Text>
-            </Box>
+            </VStack>
             {branches.map((branch) => {
               const checked = selected.includes(branch)
               const atCap = !checked && selected.length >= MAX_COMPARE_BRANCHES
               return (
-                <Button
+                <ToggleButton
                   key={branch}
-                  mode="bleed"
-                  justify="flex-start"
-                  disabled={atCap}
-                  selected={checked}
-                  onClick={() => onToggle(branch)}
-                  text={branch}
-                  icon={checked ? CheckmarkIcon : undefined}
-                />
+                  label={branch}
+                  isDisabled={atCap}
+                  isPressed={checked}
+                  onPressedChange={() => onToggle(branch)}
+                  icon={checked ? <Icon icon={CheckmarkIcon} /> : undefined}
+                >
+                  {branch}
+                </ToggleButton>
               )
             })}
           </VStack>
-        </Box>
+        </VStack>
       }
     >
       <Button
-        ref={buttonRef}
-        mode="ghost"
-        text={label}
-        icon={ChevronDownIcon}
-        iconRight
-        onClick={() => setOpen((v) => !v)}
-        aria-label="Filter by branch"
-      />
+        variant="secondary"
+        label="Filter by branch"
+        endContent={<Icon icon={ChevronDownIcon} />}
+      >
+        {label}
+      </Button>
     </Popover>
   )
 }
@@ -388,37 +405,32 @@ function AckMenu(props: {
   onUnack: () => void
 }) {
   return (
-    <MenuButton
+    <DropdownMenu
       // Slugged: series keys contain spaces/`·`, which are invalid in DOM ids
       // and split the aria-labelledby reference list
       id={`ack-card-${idSlug(`${props.seriesKey}-${props.branch}`)}`}
-      button={
-        <Button
-          mode="bleed"
-          padding={2}
-          fontSize={1}
-          icon={EllipsisVerticalIcon}
-          aria-label={props.acked ? 'Acknowledged' : 'Acknowledge'}
+      renderTrigger={(triggerProps) => (
+        <IconButton
+          {...triggerProps}
+          variant="ghost"
+          size="sm"
+          icon={<Icon icon={EllipsisVerticalIcon} />}
+          label={props.acked ? 'Acknowledged' : 'Acknowledge'}
         />
+      )}
+      items={
+        props.acked
+          ? [{label: 'Reopen', onClick: props.onUnack}]
+          : [
+              {label: 'Silence', onClick: () => props.onAck('silenced')},
+              {label: 'Snooze 7 days', onClick: () => props.onAck('snoozed')},
+              // "Mark fixed" only makes sense for a regression — an improvement
+              // has nothing to fix
+              ...(props.direction === 'regression'
+                ? [{label: 'Mark fixed', onClick: () => props.onAck('fixed')}]
+                : []),
+            ]
       }
-      menu={
-        <Menu>
-          {props.acked ? (
-            <MenuItem text="Reopen" onClick={props.onUnack} />
-          ) : (
-            <>
-              <MenuItem text="Silence" onClick={() => props.onAck('silenced')} />
-              <MenuItem text="Snooze 7 days" onClick={() => props.onAck('snoozed')} />
-              {/* "Mark fixed" only makes sense for a regression — an improvement
-                  has nothing to fix */}
-              {props.direction === 'regression' && (
-                <MenuItem text="Mark fixed" onClick={() => props.onAck('fixed')} />
-              )}
-            </>
-          )}
-        </Menu>
-      }
-      popover={{portal: true}}
     />
   )
 }
@@ -494,10 +506,8 @@ function SeriesCard(props: {
     // deep-link / jump to this chart from the feed.
     <Card
       id={chartDomId(series.key)}
-      border
       padding={3}
-      radius={2}
-      tone={badge ? badge.tone : 'default'}
+      variant={badge ? CARD_VARIANT[badge.tone] : CARD_VARIANT.default}
       // A short pulsing ring when jumped-to / deep-linked (see FOCUS_PULSE_CSS)
       className={focused ? 'chart-focus-pulse' : undefined}
     >
@@ -507,53 +517,29 @@ function SeriesCard(props: {
             badge with the latest value — the number sits next to the
             percentage it contextualizes instead of floating top-right while
             the badge wraps under a long title. */}
-        <Flex alignItems="center" justifyContent="space-between" gap={3}>
-          {/* flexBasis/flexGrow rather than `flex`: this is ui5's Box, which
-              (unlike @sanity/ui's) has no `flex` prop — same pair
-              RunDetailPopover's header uses. */}
-          <Box flexBasis="0%" flexGrow={1} style={{minWidth: 0}}>
+        <HStack align="center" justify="between" gap={3}>
+          <div {...stylex.props(styles.grow)}>
             {/* In the dialog the title lives in the dialog header — repeating it
                 here would only push the plot down. Clicking the grid card's
                 title deep-links to that chart (shareable focus). */}
             {expanded ? null : onFocus ? (
-              <Box
-                as="button"
+              <button
+                type="button"
+                {...stylex.props(styles.titleButton)}
                 onClick={onFocus}
                 title="Go to chart"
-                style={{
-                  background: 'none',
-                  border: 0,
-                  padding: 0,
-                  margin: 0,
-                  cursor: 'pointer',
-                  font: 'inherit',
-                  color: 'inherit',
-                  textAlign: 'left',
-                }}
               >
-                <Text
-                  size={1}
-                  weight="medium"
-                  as="div"
-                  trim={true}
-                  tone={badge ? badge.tone : undefined}
-                >
+                <Text type="label" as="div">
                   {series.title}
                 </Text>
-              </Box>
+              </button>
             ) : (
-              <Text
-                size={1}
-                weight="medium"
-                as="div"
-                trim={true}
-                tone={badge ? badge.tone : undefined}
-              >
+              <Text type="label" as="div">
                 {series.title}
               </Text>
             )}
-          </Box>
-          <Flex alignItems="center" gap={2} flexShrink={0}>
+          </div>
+          <HStack align="center" gap={2} xstyle={styles.noShrink}>
             {(drift || silenced) && (onAck || onUnack) && (
               <AckMenu
                 seriesKey={(drift ?? silenced)!.seriesKey}
@@ -565,13 +551,11 @@ function SeriesCard(props: {
               />
             )}
             {onExpand && (
-              <Button
-                mode="bleed"
-                padding={2}
-                fontSize={1}
-                icon={ExpandIcon}
-                tone="default"
-                aria-label={`Expand ${series.title}`}
+              <IconButton
+                variant="ghost"
+                size="sm"
+                icon={<Icon icon={ExpandIcon} />}
+                label={`Expand ${series.title}`}
                 onClick={onExpand}
               />
             )}
@@ -589,13 +573,13 @@ function SeriesCard(props: {
                 calibrationNote={seriesHasCalibration(series) ? CALIBRATION_EXPLAINER : undefined}
               />
             )}
-          </Flex>
-        </Flex>
+          </HStack>
+        </HStack>
         {/* The dialog has room for the paragraph the grid cannot afford — the
             whole point of maximizing is more context per chart, not just a
             bigger plot. */}
         {expanded && (
-          <Text size={1} muted as="div" trim={true} tone={badge ? badge.tone : undefined}>
+          <Text type="supporting" color="secondary" as="div">
             {series.description}
             {seriesHasCalibration(series) ? ` ${CALIBRATION_EXPLAINER}` : ''}
           </Text>
@@ -603,30 +587,20 @@ function SeriesCard(props: {
         {(badge || silenced || latest) && (
           // Value first, badge after — "64ms ↓ -22%" reads as a statement
           // qualified by its move, where badge-first read as two stats
-          <Flex alignItems="center" gap={2} flexWrap="wrap">
+          <HStack align="center" gap={2} wrap="wrap">
             {latest && (
               <Text
-                size={1}
-                muted
+                type="supporting"
+                color="secondary"
                 aria-label={`Latest run: ${formatValue(latest.value, series.unit)}`}
                 as="div"
-                trim={true}
-                tone={badge ? badge.tone : undefined}
               >
                 {formatValue(latest.value, series.unit)}
               </Text>
             )}
-            {badge && (
-              <Badge tone={badge.tone} fontSize={0} style={{flexShrink: 0}}>
-                {badge.label}
-              </Badge>
-            )}
-            {!badge && silenced && (
-              <Badge tone="default" fontSize={0} style={{flexShrink: 0}}>
-                acknowledged
-              </Badge>
-            )}
-          </Flex>
+            {badge && <Badge variant={BADGE_VARIANT[badge.tone]} label={badge.label} />}
+            {!badge && silenced && <Badge variant="neutral" label="acknowledged" />}
+          </HStack>
         )}
         {/* Explicit height: ParentSize's default height:100% collapses to 0
             inside an auto-height Stack row, and a 0-sized parent means no
@@ -657,8 +631,8 @@ function SeriesCard(props: {
  */
 function EmptyGroup(props: {children: ReactNode}) {
   return (
-    <Card tone="transparent" border padding={4} radius={2}>
-      <Text size={1} muted as="div" trim={true}>
+    <Card variant={CARD_VARIANT.transparent} padding={5}>
+      <Text type="supporting" color="secondary" as="div">
         {props.children}
       </Text>
     </Card>
@@ -686,15 +660,7 @@ function ChartGrid(props: {
     return <EmptyGroup>{props.emptyMessage}</EmptyGroup>
   }
   return (
-    <Grid
-      gridTemplateColumns={[
-        'repeat(1, minmax(0, 1fr))',
-        'repeat(1, minmax(0, 1fr))',
-        'repeat(2, minmax(0, 1fr))',
-        'repeat(3, minmax(0, 1fr))',
-      ]}
-      gap={3}
-    >
+    <div {...stylex.props(styles.chartGrid)}>
       {props.series.map((entry) => {
         const entryDrift = props.driftBySeries?.get(entry.key)
         const entrySilenced = props.silencedBySeries?.get(entry.key)
@@ -721,7 +687,7 @@ function ChartGrid(props: {
           />
         )
       })}
-    </Grid>
+    </div>
   )
 }
 
@@ -774,21 +740,14 @@ function SoakPanel(props: {
 
   return (
     <VStack gap={3}>
-      <TabList gap={1}>
+      <TabList value={active.id} onChange={setView}>
         {views.map((v) => (
-          <Tab
-            key={v.id}
-            id={`soak-tab-${v.id}`}
-            aria-controls={`soak-panel-${v.id}`}
-            label={v.label}
-            selected={v.id === active.id}
-            onClick={() => setView(v.id)}
-          />
+          <Tab key={v.id} value={v.id} label={v.label} panelId={`soak-panel-${v.id}`} />
         ))}
       </TabList>
-      <TabPanel id={`soak-panel-${active.id}`} aria-labelledby={`soak-tab-${active.id}`}>
+      <div role="tabpanel" id={`soak-panel-${active.id}`} aria-label={active.label}>
         <VStack gap={3}>
-          <Text size={1} muted as="div" trim={true}>
+          <Text type="supporting" color="secondary" as="div">
             {active.hint}
           </Text>
           <ChartGrid
@@ -798,7 +757,7 @@ function SoakPanel(props: {
             onExpand={props.onExpand}
           />
         </VStack>
-      </TabPanel>
+      </div>
     </VStack>
   )
 }
@@ -851,28 +810,29 @@ function SettlePanel(props: {
 
   return (
     <VStack gap={3}>
-      <TabList gap={1}>
+      <TabList
+        value={active.id}
+        onChange={(id) => {
+          props.onViewChange(id)
+          // As with the group tabs: a focused chart in another sub-tab
+          // must not linger in the shareable URL once navigated away
+          const next = views.find((v) => v.id === id)
+          if (
+            props.chartKey &&
+            next &&
+            !next.series.some((entry) => entry.key === props.chartKey)
+          ) {
+            props.onLeaveChart()
+          }
+        }}
+      >
         {views.map((v) => (
-          <Tab
-            key={v.id}
-            id={`settle-tab-${v.id}`}
-            aria-controls={`settle-panel-${v.id}`}
-            label={v.label}
-            selected={v.id === active.id}
-            onClick={() => {
-              props.onViewChange(v.id)
-              // As with the group tabs: a focused chart in another sub-tab
-              // must not linger in the shareable URL once navigated away
-              if (props.chartKey && !v.series.some((entry) => entry.key === props.chartKey)) {
-                props.onLeaveChart()
-              }
-            }}
-          />
+          <Tab key={v.id} value={v.id} label={v.label} panelId={`settle-panel-${v.id}`} />
         ))}
       </TabList>
-      <TabPanel id={`settle-panel-${active.id}`} aria-labelledby={`settle-tab-${active.id}`}>
+      <div role="tabpanel" id={`settle-panel-${active.id}`} aria-label={active.label}>
         <VStack gap={3}>
-          <Text size={1} muted as="div" trim={true}>
+          <Text type="supporting" color="secondary" as="div">
             {active.hint}
           </Text>
           <ChartGrid
@@ -888,7 +848,7 @@ function SettlePanel(props: {
             onExpand={props.onExpand}
           />
         </VStack>
-      </TabPanel>
+      </div>
     </VStack>
   )
 }
@@ -1003,28 +963,28 @@ function StylesPanel(props: {
 
   return (
     <VStack gap={3}>
-      <TabList gap={1}>
+      <TabList
+        value={activeId}
+        onChange={(id) => {
+          props.onViewChange(id)
+          if (props.chartKey && !holdsChart(id, props.chartKey)) props.onLeaveChart()
+        }}
+      >
         {tabs.map((tab) => (
-          <Tab
-            key={tab.id}
-            id={`styles-tab-${tab.id}`}
-            aria-controls={`styles-panel-${tab.id}`}
-            label={tab.label}
-            selected={tab.id === activeId}
-            onClick={() => {
-              props.onViewChange(tab.id)
-              if (props.chartKey && !holdsChart(tab.id, props.chartKey)) props.onLeaveChart()
-            }}
-          />
+          <Tab key={tab.id} value={tab.id} label={tab.label} panelId={`styles-panel-${tab.id}`} />
         ))}
       </TabList>
-      <TabPanel id={`styles-panel-${activeId}`} aria-labelledby={`styles-tab-${activeId}`}>
+      <div
+        role="tabpanel"
+        id={`styles-panel-${activeId}`}
+        aria-label={tabs.find((tab) => tab.id === activeId)?.label}
+      >
         {activeView ? (
           <VStack gap={3}>
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               {activeView.hint}
             </Text>
-            <Flex gap={6} paddingTop={3} flexDirection="column">
+            <VStack gap={6} paddingBlockStart={3}>
               {/* The adoption overview score leads the UI view: every scenario's
                   v5 and v4 counts summed per commit, then divided — one number
                   for the whole migration, drawn full width because it is the
@@ -1032,15 +992,15 @@ function StylesPanel(props: {
                   SeriesCard as the grid, so it drifts, acks, maximizes and
                   opens runs like every other chart. */}
               {activeView.id === 'ui5' && overview && (
-                <VStack gap={4}>
-                  <Flex alignItems="baseline" gap={2}>
-                    <Text size={1} weight="semibold" as="div" trim={true}>
+                <VStack gap={5}>
+                  <HStack align="center" gap={2}>
+                    <Text type="supporting" weight="semibold" as="div">
                       Overall adoption
                     </Text>
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       every scenario summed per commit, Σ v5 ÷ Σ (v5 + v4) · higher is better
                     </Text>
-                  </Flex>
+                  </HStack>
                   <SeriesCard
                     series={overview}
                     height={200}
@@ -1068,17 +1028,17 @@ function StylesPanel(props: {
                   per metric, so the whole picture is readable before the
                   breakdown */}
               {activeView.id !== 'ui5' && viewTotals(activeView).length > 0 && (
-                <VStack gap={4}>
-                  <Flex alignItems="baseline" gap={2}>
-                    <Text size={1} weight="semibold" as="div" trim={true}>
+                <VStack gap={5}>
+                  <HStack align="center" gap={2}>
+                    <Text type="supporting" weight="semibold" as="div">
                       All scenarios
                     </Text>
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       {activeView.id === 'styled'
                         ? 'summed over every scenario page per commit; the rule share weighted by rules · lower is better'
                         : 'summed over every scenario page per commit · lower is better'}
                     </Text>
-                  </Flex>
+                  </HStack>
                   <ChartGrid
                     series={viewTotals(activeView)}
                     driftBySeries={props.driftBySeries}
@@ -1094,15 +1054,15 @@ function StylesPanel(props: {
                 </VStack>
               )}
               {activeView.sections.map((section) => (
-                <VStack key={section.id} gap={4}>
-                  <Flex alignItems="baseline" gap={2}>
-                    <Text size={1} weight="semibold" as="div" trim={true}>
+                <VStack key={section.id} gap={5}>
+                  <HStack align="center" gap={2}>
+                    <Text type="supporting" weight="semibold" as="div">
                       {section.label}
                     </Text>
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       {section.goal} is better
                     </Text>
-                  </Flex>
+                  </HStack>
                   <ChartGrid
                     series={section.series}
                     driftBySeries={props.driftBySeries}
@@ -1117,32 +1077,29 @@ function StylesPanel(props: {
                   />
                 </VStack>
               ))}
-            </Flex>
+            </VStack>
           </VStack>
         ) : (
           <VStack gap={3}>
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               The migration week by week: each bar is the median of that week&apos;s runs, an empty
               week had no run. Every scenario summed first, then each scenario on its own. Click a
               bar to open the week&apos;s newest run.
             </Text>
-            <Flex gap={6} paddingTop={3} flexDirection="column">
+            <VStack gap={6} paddingBlockStart={3}>
               {weeklySections.map((section) => (
-                <VStack key={section.id} gap={4}>
-                  <Flex alignItems="baseline" gap={2}>
-                    <Text size={1} weight="semibold" as="div" trim={true}>
+                <VStack key={section.id} gap={5}>
+                  <HStack align="center" gap={2}>
+                    <Text type="supporting" weight="semibold" as="div">
                       {section.title}
                     </Text>
                     {section.note && (
-                      <Text size={1} muted as="div" trim={true}>
+                      <Text type="supporting" color="secondary" as="div">
                         {section.note}
                       </Text>
                     )}
-                  </Flex>
-                  <Grid
-                    gridTemplateColumns={['repeat(1, minmax(0, 1fr))', 'repeat(2, minmax(0, 1fr))']}
-                    gap={3}
-                  >
+                  </HStack>
+                  <div {...stylex.props(styles.weeklyGrid)}>
                     {section.cards.map((chart) => (
                       <WeeklyCard
                         key={`${section.id}:${chart.label}`}
@@ -1154,13 +1111,13 @@ function StylesPanel(props: {
                         tags={props.tags}
                       />
                     ))}
-                  </Grid>
+                  </div>
                 </VStack>
               ))}
-            </Flex>
+            </VStack>
           </VStack>
         )}
-      </TabPanel>
+      </div>
     </VStack>
   )
 }
@@ -1193,13 +1150,16 @@ function MaximizedChartDialog(props: {
     // stretches ~90 days across 2500px, which reads as a flat line no matter
     // what the metric did. Dialog owns Escape and the focus trap.
     <Dialog
+      isOpen
       id="chart-maximize"
-      header={series.title}
-      width={4}
-      onClose={onClose}
-      onClickOutside={onClose}
+      width="var(--sanity-container-4)"
+      padding={0}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onClose()
+      }}
     >
-      <Box padding={3}>
+      <DialogHeader title={series.title} onOpenChange={onClose} />
+      <VStack padding={3}>
         {/* No border/padding duplication: the card renders inside the dialog's
             own content box.
 
@@ -1209,14 +1169,13 @@ function MaximizedChartDialog(props: {
             This keeps ~420px of plot, which is what the original 460 was chosen
             to give, while still fitting the legend without scrolling. */}
         <SeriesCard series={series} height={560} expanded {...rest} />
-      </Box>
+      </VStack>
     </Dialog>
   )
 }
 
 export function TrendsTool() {
   const documentStore = useDocumentStore()
-  const [portalElement, setPortalElement] = useState<HTMLDivElement | null>(null)
   const [showHelp, setShowHelp] = useState(false)
   // Source and range persist in the URL so a debug view survives reload and
   // is shareable; an unknown source falls back to live. Demo/debug data is
@@ -1590,106 +1549,85 @@ export function TrendsTool() {
   }, [drift.silenced, driftBySeries])
 
   return (
-    <PortalProvider element={portalElement}>
+    <>
       <style dangerouslySetInnerHTML={{__html: FOCUS_PULSE_CSS}} />
-      <Card ref={setPortalElement} height="fill" overflow="auto">
-        <Container size={3} padding={4}>
-          <VStack gap={4}>
-            <Flex alignItems="flex-start" justifyContent="space-between" gap={3}>
-              <Flex alignItems="center" gap={2}>
-                <Text size={2} weight="semibold" as="div" trim={true}>
+      <VStack padding={5} xstyle={styles.page}>
+        <VStack xstyle={styles.container}>
+          <VStack gap={5}>
+            <HStack align="start" justify="between" gap={3}>
+              <HStack align="center" gap={2}>
+                <Text weight="semibold" as="div">
                   Studio performance trends
                 </Text>
-                <Button
-                  mode="bleed"
-                  padding={2}
-                  fontSize={1}
-                  icon={HelpCircleIcon}
-                  tone="default"
-                  text="How to read this"
-                  selected={showHelp}
-                  onClick={() => setShowHelp((v) => !v)}
-                />
-              </Flex>
-              <Flex alignItems="center" gap={2} flexShrink={0}>
+                <ToggleButton
+                  size="sm"
+                  icon={<Icon icon={HelpCircleIcon} />}
+                  label="How to read this"
+                  isPressed={showHelp}
+                  onPressedChange={setShowHelp}
+                >
+                  How to read this
+                </ToggleButton>
+              </HStack>
+              <HStack align="center" gap={2} xstyle={styles.noShrink}>
                 {/* Data source is a debug affordance: always available in dev,
                     but in prod it only appears once a demo is active (via the
                     ?source= param) so it's a quiet way back to live, not chrome
                     normal users ever see. Kept small and subtle either way. */}
                 {(import.meta.env.DEV || source !== 'live') && (
-                  <Select
+                  <Selector
+                    size="sm"
+                    label="Data source"
+                    isLabelHidden
                     value={source}
-                    onChange={(event) => setSourceParam(event.currentTarget.value)}
-                    aria-label="Data source"
-                    fontSize={1}
-                    padding={2}
-                    radius={2}
-                  >
-                    <option value="live">Live data</option>
-                    {DEBUG_SOURCES.map((debugSource) => (
-                      <option key={debugSource} value={debugSource}>
-                        Debug: {debugSource}
-                      </option>
-                    ))}
-                  </Select>
+                    options={[
+                      {value: 'live', label: 'Live data'},
+                      ...DEBUG_SOURCES.map((debugSource) => ({
+                        value: debugSource,
+                        label: `Debug: ${debugSource}`,
+                      })),
+                    ]}
+                    onChange={(next) => setSourceParam(next ?? 'live')}
+                  />
                 )}
                 <BranchPicker
                   branches={branches}
                   selected={selectedBranches}
                   onToggle={toggleBranch}
                 />
-                <Select
+                <Selector
+                  label="Time range"
+                  isLabelHidden
                   value={rangeParam}
-                  onChange={(event) => setRangeParam(event.currentTarget.value)}
-                  aria-label="Time range"
-                >
-                  {RANGES.map((range) => (
-                    <option key={range.label} value={String(range.days ?? 'all')}>
-                      {range.label}
-                    </option>
-                  ))}
-                </Select>
-              </Flex>
-            </Flex>
+                  options={RANGES.map((range) => ({
+                    value: String(range.days ?? 'all'),
+                    label: range.label,
+                  }))}
+                  onChange={(next) => setRangeParam(next ?? '90')}
+                />
+              </HStack>
+            </HStack>
 
             <SqrlBanner source={source} rangeDays={rangeDays} tags={tags} />
 
             {/* How-to-read is opt-in — returning viewers don't need the wall
                 of text, first-timers are one click away */}
             {showHelp && (
-              <Card tone="primary" border padding={3} radius={2}>
+              <Card variant={CARD_VARIANT.primary} padding={3}>
                 <VStack gap={3}>
-                  <Text
-                    size={1}
-                    muted
-                    as="div"
-                    trim={true}
-                    style={{color: 'var(--card-muted-fg-color)'}}
-                  >
+                  <Text type="supporting" color="secondary" as="div">
                     One benchmark run per day of the studio built from <code>main</code>, measured
                     against a local API mock (no network, no real project); see{' '}
                     <code>perf/bench</code>. Each chart tracks one metric over time. Click anywhere
                     in a chart to open the nearest run, with links to the PR, commit, and CI run.
                   </Text>
-                  <Text
-                    size={1}
-                    muted
-                    as="div"
-                    trim={true}
-                    style={{color: 'var(--card-muted-fg-color)'}}
-                  >
+                  <Text type="supporting" color="secondary" as="div">
                     Because the CI machine varies day to day, absolute numbers depend on the host:
                     before trusting a spike, check the host calibration in the Calibration tab. If
                     it spikes on the same day, suspect the runner, not the studio. Flat lines are
                     the goal; the ⓘ on each chart explains what it measures.
                   </Text>
-                  <Text
-                    size={1}
-                    muted
-                    as="div"
-                    trim={true}
-                    style={{color: 'var(--card-muted-fg-color)'}}
-                  >
+                  <Text type="supporting" color="secondary" as="div">
                     The SQRL banner at the top is one score across the metrics below, where higher
                     is better and 100 is late June 2026. Each input counts as its late-June value
                     divided by today's, so any metric getting faster or lighter raises it. A
@@ -1701,24 +1639,20 @@ export function TrendsTool() {
             )}
 
             {error && (
-              <Card tone="critical" border padding={3} radius={2}>
-                <Text size={1} as="div" trim={true} tone="critical">
+              <Card variant={CARD_VARIANT.critical} padding={3}>
+                <Text type="supporting" as="div">
                   Couldn't load benchmark runs: {error}. Reload the page to try again.
                 </Text>
               </Card>
             )}
             {loading && (
-              <Flex alignItems="center" justifyContent="center" padding={6}>
-                <Spinner
-                  style={{
-                    color: 'var(--sui-foreground-low)',
-                  }}
-                />
-              </Flex>
+              <HStack align="center" justify="center" padding={6}>
+                <Spinner shade="subtle" />
+              </HStack>
             )}
             {!error && !loading && series.length === 0 && (
-              <Card tone="transparent" border padding={4} radius={2}>
-                <Text size={1} muted as="div" trim={true}>
+              <Card variant={CARD_VARIANT.transparent} padding={5}>
+                <Text type="supporting" color="secondary" as="div">
                   No benchmark runs in this range. Try a longer range, or wait for the daily
                   benchmark (one run per day from main).
                 </Text>
@@ -1734,46 +1668,49 @@ export function TrendsTool() {
                 state as the feed, so they always agree). */}
             {activeTab && (
               <VStack gap={3}>
-                <TabList gap={1}>
+                <TabList
+                  value={activeTab.id}
+                  onChange={(id) => {
+                    setTabParam(id)
+                    // Don't let a focused chart from another tab linger
+                    // in shareable URLs once the user navigates away
+                    if (chartParam && groupById.get(chartParam) !== id) setChartParam('')
+                  }}
+                >
                   {tabs.map((tab) => {
                     const count = regressionsByGroup.get(tab.id) ?? 0
                     return (
                       <Tab
                         key={tab.id}
-                        id={`group-tab-${tab.id}`}
-                        aria-controls={`group-panel-${tab.id}`}
-                        icon={GROUP_ICONS[tab.id]}
-                        label={
-                          <Flex alignItems="center" gap={2}>
-                            <span>{tab.title}</span>
-                            {count > 0 && (
-                              <Badge
-                                tone="caution"
-                                fontSize={0}
-                                aria-label={`${count} metric${count === 1 ? '' : 's'} to review`}
-                              >
-                                {count}
-                              </Badge>
-                            )}
-                          </Flex>
+                        value={tab.id}
+                        panelId={`group-panel-${tab.id}`}
+                        icon={<Icon icon={GROUP_ICONS[tab.id]} />}
+                        label={tab.title}
+                        endContent={
+                          count > 0 ? (
+                            <Badge
+                              variant="warning"
+                              label={
+                                <span
+                                  aria-label={`${count} metric${count === 1 ? '' : 's'} to review`}
+                                >
+                                  {count}
+                                </span>
+                              }
+                            />
+                          ) : undefined
                         }
-                        selected={tab.id === activeTab.id}
-                        onClick={() => {
-                          setTabParam(tab.id)
-                          // Don't let a focused chart from another tab linger
-                          // in shareable URLs once the user navigates away
-                          if (chartParam && groupById.get(chartParam) !== tab.id) setChartParam('')
-                        }}
                       />
                     )
                   })}
                 </TabList>
-                <TabPanel
+                <div
+                  role="tabpanel"
                   id={`group-panel-${activeTab.id}`}
-                  aria-labelledby={`group-tab-${activeTab.id}`}
+                  aria-label={activeTab.title}
                 >
                   <VStack gap={3}>
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       {activeTab.description}
                     </Text>
                     {activeTab.id === 'engine' ? (
@@ -1841,19 +1778,19 @@ export function TrendsTool() {
                       ) : (
                         // The extra top padding separates the first section
                         // header from the tab description it would otherwise hug.
-                        <Flex gap={6} paddingTop={3} flexDirection="column">
+                        <VStack gap={6} paddingBlockStart={3}>
                           {metricSections.map((section) => (
-                            <VStack key={section.vital} gap={4}>
-                              <Flex alignItems="baseline" gap={2}>
-                                <Text size={1} weight="semibold" as="div" trim={true}>
+                            <VStack key={section.vital} gap={5}>
+                              <HStack align="center" gap={2}>
+                                <Text type="supporting" weight="semibold" as="div">
                                   {section.vital}
                                 </Text>
                                 {section.name && (
-                                  <Text size={1} muted as="div" trim={true}>
+                                  <Text type="supporting" color="secondary" as="div">
                                     {section.name}
                                   </Text>
                                 )}
-                              </Flex>
+                              </HStack>
                               <ChartGrid
                                 layers={layers}
                                 series={section.series}
@@ -1868,7 +1805,7 @@ export function TrendsTool() {
                               />
                             </VStack>
                           ))}
-                        </Flex>
+                        </VStack>
                       )
                     ) : (
                       <ChartGrid
@@ -1892,12 +1829,12 @@ export function TrendsTool() {
                       />
                     )}
                   </VStack>
-                </TabPanel>
+                </div>
               </VStack>
             )}
           </VStack>
-        </Container>
-      </Card>
+        </VStack>
+      </VStack>
       {/* The maximized chart. Rendered last, outside the scroll container: it's
           a Dialog, and it gets the same per-series drift/baseline/ack props the
           grid card gets, so maximizing is always a superset of the card and
@@ -1921,6 +1858,6 @@ export function TrendsTool() {
           onClose={closeMaximized}
         />
       )}
-    </PortalProvider>
+    </>
   )
 }

@@ -1,4 +1,6 @@
-import {Text, Flex} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {Tooltip} from '@astryxdesign/core/Tooltip'
 
 import {CALIBRATION_EXPLAINER, formatValue, lineName, type TrendSeries, type TrendTag} from './data'
 import {baselineDetail, baselineLabel, type DriftResult} from './drift'
@@ -43,18 +45,12 @@ function LegendItem(props: {
   const {layer, layers, label, hint, swatch} = props
   const hidden = layer ? !layers.visible(layer) : false
   const content = (
-    <Flex gap={1} alignItems="center">
+    <HStack gap={1} align="center">
       <Swatch dimmed={hidden}>{swatch}</Swatch>
-      <Text
-        size={0}
-        muted
-        style={hidden ? {textDecoration: 'line-through'} : undefined}
-        as="div"
-        trim={true}
-      >
+      <Text size="xsm" color="secondary" hasStrikethrough={hidden} as="div">
         {label}
       </Text>
-    </Flex>
+    </HStack>
   )
   if (!layer) return content
   return (
@@ -110,11 +106,7 @@ export function ChartLegend(props: {
   // The web.dev "good" bar. Not a toggleable layer: it's the tab's whole
   // frame of reference, and hiding it would make the amber rule unexplained.
   const goodItem = series.goodThreshold !== undefined && (
-    <Flex
-      gap={1}
-      alignItems="center"
-      title="web.dev 'good' recommendation, measured on field data at the 75th percentile; the lab medians here are not directly comparable"
-    >
+    <HStack gap={1} align="center">
       <Swatch>
         <line
           x1={0}
@@ -127,10 +119,12 @@ export function ChartLegend(props: {
           opacity={0.7}
         />
       </Swatch>
-      <Text size={0} muted as="div" trim={true}>
-        good ≤ {formatValue(series.goodThreshold, series.unit)}
-      </Text>
-    </Flex>
+      <Tooltip content="web.dev 'good' recommendation, measured on field data at the 75th percentile; the lab medians here are not directly comparable">
+        <Text size="xsm" color="secondary" as="div">
+          good ≤ {formatValue(series.goodThreshold, series.unit)}
+        </Text>
+      </Tooltip>
+    </HStack>
   )
 
   // Releases are global context — identical for every line — so unlike the band
@@ -197,9 +191,9 @@ export function ChartLegend(props: {
     // (or both). Identity by color needs a key — every line is named, in its
     // own color and dash, and the headline of a pair keeps its baseline entry.
     return (
-      <Flex gap={3} flexWrap="wrap" alignItems="center">
+      <HStack gap={3} wrap="wrap" align="center">
         {series.lines.map((line, index) => (
-          <Flex key={`${line.branch}:${line.label ?? ''}`} gap={1} alignItems="center">
+          <HStack key={`${line.branch}:${line.label ?? ''}`} gap={1} align="center">
             <Swatch>
               <line
                 x1={0}
@@ -211,20 +205,20 @@ export function ChartLegend(props: {
                 strokeDasharray={lineDashFor(series, index)}
               />
             </Swatch>
-            <Text size={0} muted as="div" trim={true}>
+            <Text size="xsm" color="secondary" as="div">
               {lineName(series, line)}
             </Text>
-          </Flex>
+          </HStack>
         ))}
         {baselineItem}
         {releasesItem}
         {goodItem}
         {series.goal !== 'context' && (
-          <Text size={0} muted as="div" trim={true}>
+          <Text size="xsm" color="secondary" as="div">
             · {series.goal} is better
           </Text>
         )}
-      </Flex>
+      </HStack>
     )
   }
 
@@ -236,7 +230,7 @@ export function ChartLegend(props: {
   const hasLine = line && line.points.length > 1
 
   return (
-    <Flex gap={3} flexWrap="wrap" alignItems="center">
+    <HStack gap={3} wrap="wrap" align="center">
       {hasLine && (
         <LegendItem
           layer="median"
@@ -297,10 +291,10 @@ export function ChartLegend(props: {
       {releasesItem}
       {goodItem}
       {series.goal !== 'context' && (
-        <Text size={0} muted as="div" trim={true}>
+        <Text size="xsm" color="secondary" as="div">
           {series.goal} is better
         </Text>
       )}
-    </Flex>
+    </HStack>
   )
 }

@@ -1,6 +1,13 @@
-import {Box, Button, Card, Dialog, Select, TextArea, TextInput} from '@sanity/ui'
+import {Banner} from '@astryxdesign/core/Banner'
+import {Button} from '@astryxdesign/core/Button'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Selector} from '@astryxdesign/core/Selector'
+import {Text} from '@astryxdesign/core/Text'
+import {TextArea} from '@astryxdesign/core/TextArea'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useMemo, useState} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {type BisectCommit, buildChain} from '../bisect/bisect'
 import {type TagSlice} from '../bisect/data'
@@ -79,45 +86,44 @@ export function AddRegressionDialog(props: {
   const blocked = !selected || !encoded?.ok || description.trim() === ''
 
   return (
-    <Dialog id="releases-add-regression" header="Add regression" width={1} onClose={onClose}>
-      <Box padding={4}>
-        <VStack gap={4}>
-          <Text size={1} muted as="div" trim={true}>
+    <Dialog
+      isOpen
+      id="releases-add-regression"
+      width={320}
+      padding={0}
+      purpose="form"
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onClose()
+      }}
+    >
+      <DialogHeader title="Add regression" onOpenChange={onClose} />
+      <VStack padding={5}>
+        <VStack gap={5}>
+          <Text type="supporting" color="secondary" as="div">
             Pin a regression on the release that introduced it — for issues found outside a bisect
             (user reports, support tickets). It is recorded as a concluded bisect session, so it
             counts in the regression badge and can be drilled into later.
           </Text>
 
-          <VStack gap={2}>
-            <Text size={1} weight="medium" as="div" trim={true}>
-              Introduced in
-            </Text>
-            <Select
-              fontSize={1}
-              aria-label="Introduced in release"
-              value={selectedTagName}
-              onChange={(event) => setSelectedTagName(event.currentTarget.value)}
-            >
-              <option value="">Pick a release…</option>
-              {tags.map((tag) => (
-                <option key={tag._id} value={tag.tag}>
-                  {tag.tag} ({tag.taggedAt.slice(0, 10)})
-                </option>
-              ))}
-            </Select>
-          </VStack>
+          <Selector
+            label="Introduced in"
+            placeholder="Pick a release…"
+            value={selectedTagName || undefined}
+            options={tags.map((tag) => ({
+              value: tag.tag,
+              label: `${tag.tag} (${tag.taggedAt.slice(0, 10)})`,
+            }))}
+            onChange={(value) => setSelectedTagName(value ?? '')}
+          />
 
           {selected && encoded && !encoded.ok && (
-            <Card padding={3} radius={2} tone="caution">
-              <Text size={1} as="div" trim={true} tone="caution">
-                {selected.tag} has no resolvable previous release on the synced mainline
-                (off-mainline cut, or before the sync cutoff) — its regressions can't be recorded
-                here.
-              </Text>
-            </Card>
+            <Banner
+              status="warning"
+              title={`${selected.tag} has no resolvable previous release on the synced mainline (off-mainline cut, or before the sync cutoff) — its regressions can't be recorded here.`}
+            />
           )}
           {selected && encoded?.ok && (
-            <Text size={1} muted as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               Recorded as {encoded.baseTag.tag} → {selected.tag}
               {encoded.suspectShas.length > 0
                 ? `, with the ${pluralize(encoded.suspectShas.length, 'commit')} between them as suspects.`
@@ -125,76 +131,49 @@ export function AddRegressionDialog(props: {
             </Text>
           )}
 
-          <VStack gap={2}>
-            <Text size={1} weight="medium" as="div" trim={true}>
-              What broke
-            </Text>
-            <TextArea
-              rows={2}
-              fontSize={1}
-              placeholder="Describe the regression…"
-              value={description}
-              onChange={(event) => setDescription(event.currentTarget.value)}
-            />
-          </VStack>
+          <TextArea
+            label="What broke"
+            rows={2}
+            placeholder="Describe the regression…"
+            value={description}
+            onChange={setDescription}
+          />
 
-          <VStack gap={2}>
-            <Text size={1} weight="medium" as="div" trim={true}>
-              Severity (optional)
-            </Text>
-            <Select
-              fontSize={1}
-              aria-label="Severity"
-              value={severity}
-              onChange={(event) => setSeverity(event.currentTarget.value)}
-            >
-              <option value="">Not rated</option>
-              {SEVERITIES.map((step) => (
-                <option key={step} value={step}>
-                  {SEVERITY_LABEL[step]}
-                </option>
-              ))}
-            </Select>
-          </VStack>
+          <Selector
+            label="Severity (optional)"
+            placeholder="Not rated"
+            hasClear
+            value={severity || null}
+            options={SEVERITIES.map((step) => ({value: step, label: SEVERITY_LABEL[step]}))}
+            onChange={(value) => setSeverity(value ?? '')}
+          />
 
-          <VStack gap={2}>
-            <Text size={1} weight="medium" as="div" trim={true}>
-              Linear issue (optional)
-            </Text>
-            <TextInput
-              fontSize={1}
-              placeholder="e.g. SAPP-1234"
-              value={linearIssue}
-              onChange={(event) => setLinearIssue(event.currentTarget.value)}
-            />
-          </VStack>
+          <TextInput
+            label="Linear issue (optional)"
+            placeholder="e.g. SAPP-1234"
+            value={linearIssue}
+            onChange={setLinearIssue}
+          />
 
-          <VStack gap={2}>
-            <Text size={1} weight="medium" as="div" trim={true}>
-              Fixed in (optional)
-            </Text>
-            <Select
-              fontSize={1}
-              aria-label="Fixed in release"
-              value={fixedInValid ? fixedIn : ''}
-              disabled={!selected}
-              onChange={(event) => setFixedIn(event.currentTarget.value)}
-            >
-              <option value="">Not fixed yet</option>
-              {fixCandidates.map((candidate) => (
-                <option key={candidate._id} value={candidate.tag}>
-                  {candidate.tag}
-                </option>
-              ))}
-            </Select>
-          </VStack>
+          <Selector
+            label="Fixed in (optional)"
+            placeholder="Not fixed yet"
+            hasClear
+            value={fixedInValid ? fixedIn : null}
+            isDisabled={!selected}
+            options={fixCandidates.map((candidate) => ({
+              value: candidate.tag,
+              label: candidate.tag,
+            }))}
+            onChange={(value) => setFixedIn(value ?? '')}
+          />
 
-          <Flex gap={2} justifyContent="flex-end">
-            <Button mode="ghost" text="Cancel" onClick={onClose} />
+          <HStack gap={2} justify="end">
+            <Button variant="secondary" label="Cancel" onClick={onClose} />
             <Button
-              tone="critical"
-              text={submitting ? 'Adding…' : 'Add regression'}
-              disabled={blocked || submitting}
+              variant="destructive"
+              label={submitting ? 'Adding…' : 'Add regression'}
+              isDisabled={blocked || submitting}
               onClick={() => {
                 if (!selected || !encoded?.ok || submitting) return
                 setSubmitting(true)
@@ -212,9 +191,9 @@ export function AddRegressionDialog(props: {
                 }).finally(() => setSubmitting(false))
               }}
             />
-          </Flex>
+          </HStack>
         </VStack>
-      </Box>
+      </VStack>
     </Dialog>
   )
 }

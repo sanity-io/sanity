@@ -1,11 +1,14 @@
-import {Card} from '@sanity/ui'
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {AxisBottom, AxisLeft} from '@visx/axis'
 import {Group} from '@visx/group'
 import {scaleLinear, scaleTime} from '@visx/scale'
 import {Area, LinePath} from '@visx/shape'
 import {useRef, useState} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
+import {toneText} from '../../ui/tones'
 import {
   CALIBRATION_EXPLAINER,
   formatTick,
@@ -106,7 +109,7 @@ function hostVersions(host: TrendPoint['host']): string {
 
 /** Theme-aware colors via the studio's CSS custom properties. */
 export const COLOR = {
-  line: 'var(--card-accent-fg-color, #556bfc)',
+  line: 'var(--sanity-color-surface-primary-icon)',
   /**
    * The p75–p90 band: the series' own color at low alpha, applied via
    * `fill`/`stroke` + opacity rather than baked into the value. It ties the band
@@ -116,8 +119,8 @@ export const COLOR = {
    * `--card-badge-primary-bg-color`, which in dark mode resolves to a
    * desaturated navy barely separable from the card behind it.
    */
-  band: 'var(--card-accent-fg-color, #556bfc)',
-  axis: 'var(--card-muted-fg-color, #727892)',
+  band: 'var(--sanity-color-surface-primary-icon)',
+  axis: 'var(--sanity-color-surface-default-icon)',
   /**
    * Context lines (host calibration) recede — reference, not measurement — but
    * must still separate from the axes, which are also muted gray. Use the
@@ -127,7 +130,7 @@ export const COLOR = {
    * separates it from the baseline overlay's dashed rules — dots always mean
    * host calibration, dashes always mean a baseline level.
    */
-  context: 'var(--card-fg-color, #101112)',
+  context: 'var(--sanity-color-surface-default-fg)',
   /**
    * Baseline-overlay marks on a drifted chart. Tone-matched to the card tint
    * the drift badge already applies (critical for a regression, positive for an
@@ -136,14 +139,14 @@ export const COLOR = {
    * is taken by the p75–p90 spread, and two shaded things in one hue would
    * read as one thing.
    */
-  baselineRegression: 'var(--card-badge-critical-fg-color, #d13415)',
-  baselineImprovement: 'var(--card-badge-positive-fg-color, #3ab577)',
+  baselineRegression: 'var(--sanity-color-badge-critical-fg)',
+  baselineImprovement: 'var(--sanity-color-badge-positive-fg)',
   /**
    * A baseline that did not clear the thresholds. Drawn on every chart as a
    * reference, so it has to recede — a neutral grey says "here are the two
    * levels" without the tonal claim that something needs attention.
    */
-  baselineNeutral: 'var(--card-muted-fg-color, #727892)',
+  baselineNeutral: 'var(--sanity-color-surface-default-icon)',
   /**
    * The web.dev "good" threshold rule on vitals charts. Amber because crossing
    * it is a caution, and because the other overlay hues are claimed: critical
@@ -151,7 +154,7 @@ export const COLOR = {
    * baseline — a grey-dashed quality bar would be indistinguishable from a
    * neutral baseline's before-rule.
    */
-  goodThreshold: 'var(--card-badge-caution-fg-color, #a35200)',
+  goodThreshold: 'var(--sanity-color-badge-caution-fg)',
   /**
    * Release markers. The same neutral as the host-calibration context line —
    * both are reference, not measurement, and a hue here would compete with the
@@ -162,7 +165,7 @@ export const COLOR = {
    * reusing `context` because a future re-tone of one must not silently move
    * the other.
    */
-  release: 'var(--card-fg-color, #101112)',
+  release: 'var(--sanity-color-surface-default-fg)',
 }
 
 /**
@@ -1085,10 +1088,10 @@ export function TrendChart(props: {
             pointerEvents: 'none',
           }}
         >
-          <Card radius={2} shadow={2} padding={2}>
+          <Card padding={2} elevation="med">
             <VStack gap={2}>
               {hovered.map((entry) => (
-                <Flex key={entry.name} alignItems="center" gap={2}>
+                <HStack key={entry.name} align="center" gap={2}>
                   {lines.length > 1 && (
                     <span
                       aria-hidden="true"
@@ -1101,7 +1104,7 @@ export function TrendChart(props: {
                       }}
                     />
                   )}
-                  <Text size={0} weight="semibold" as="div" trim={true}>
+                  <Text size="xsm" weight="semibold" as="div">
                     {formatValue(entry.point.value, unit)}
                   </Text>
                   {/* INP confidence: the count qualifies the value, so it sits
@@ -1109,15 +1112,14 @@ export function TrendChart(props: {
                       percentile rule wants, since that INP is a weak estimate */}
                   {entry.point.interactions !== undefined && (
                     <Text
-                      size={0}
-                      muted={entry.point.interactions >= INP_MIN_INTERACTIONS}
-                      style={
+                      size="xsm"
+                      color="secondary"
+                      xstyle={
                         entry.point.interactions < INP_MIN_INTERACTIONS
-                          ? {color: 'var(--card-badge-caution-fg-color)'}
+                          ? toneText.caution
                           : undefined
                       }
                       as="div"
-                      trim={true}
                     >
                       n={entry.point.interactions}
                       {entry.point.interactions < INP_MIN_INTERACTIONS
@@ -1125,7 +1127,7 @@ export function TrendChart(props: {
                         : ''}
                     </Text>
                   )}
-                  <Text size={0} muted as="div" trim={true}>
+                  <Text size="xsm" color="secondary" as="div">
                     {lines.length > 1
                       ? entry.name
                       : series.xKind === 'minute'
@@ -1138,12 +1140,12 @@ export function TrendChart(props: {
                       ? ` · PR #${entry.point.prNumber}`
                       : ''}
                   </Text>
-                </Flex>
+                </HStack>
               ))}
               {/* With several lines the rows above are spent naming them, so
                   the run's date gets its own row — once, it is one run */}
               {lines.length > 1 && series.xKind !== 'minute' && (
-                <Text size={0} muted as="div" trim={true}>
+                <Text size="xsm" color="secondary" as="div">
                   {new Date(snappedMs!).toISOString().slice(0, 10)}
                   {!comparingBranches && hovered[0]?.point.prNumber
                     ? ` · PR #${hovered[0].point.prNumber}`
@@ -1156,7 +1158,7 @@ export function TrendChart(props: {
               {perBranch
                 .filter((entry) => entry.point.styledComponentsVersion)
                 .map((entry) => (
-                  <Text key={`styled-${entry.branch}`} size={0} muted as="div" trim={true}>
+                  <Text size="xsm" color="secondary" key={`styled-${entry.branch}`} as="div">
                     {comparingBranches ? `${entry.branch}: ` : ''}styled-components{' '}
                     {entry.point.styledComponentsVersion}
                   </Text>
@@ -1182,19 +1184,16 @@ export function TrendChart(props: {
                       // title spells out what the score is — the tooltip is the
                       // first place a viewer meets the number, and "calibration
                       // of what?" is a fair question there
-                      <Flex
-                        key={`calibration-${entry.branch}`}
-                        alignItems="center"
-                        gap={2}
-                        title={CALIBRATION_EXPLAINER}
-                      >
-                        <Text size={0} muted as="div" trim={true}>
-                          host calibration{comparingBranches ? ` · ${entry.branch}` : ''}
-                        </Text>
-                        <Text size={0} weight="semibold" as="div" trim={true}>
-                          {formatValue(entry.point.calibrationMs!, 'ms')}
-                        </Text>
-                      </Flex>
+                      <div key={`calibration-${entry.branch}`} title={CALIBRATION_EXPLAINER}>
+                        <HStack align="center" gap={2}>
+                          <Text size="xsm" color="secondary" as="div">
+                            host calibration{comparingBranches ? ` · ${entry.branch}` : ''}
+                          </Text>
+                          <Text size="xsm" weight="semibold" as="div">
+                            {formatValue(entry.point.calibrationMs!, 'ms')}
+                          </Text>
+                        </HStack>
+                      </div>
                     ))}
                   {/* Machine identity under the score: the CPU model is what
                       distinguishes runner hardware generations (os/arch stands
@@ -1205,7 +1204,7 @@ export function TrendChart(props: {
                   {perBranch
                     .filter((entry) => hostSummary(entry.point.host))
                     .map((entry) => (
-                      <Text key={`host-${entry.branch}`} size={0} muted as="div" trim={true}>
+                      <Text size="xsm" color="secondary" key={`host-${entry.branch}`} as="div">
                         {comparingBranches ? `${entry.branch}: ` : ''}
                         {hostSummary(entry.point.host)}
                       </Text>
@@ -1213,7 +1212,7 @@ export function TrendChart(props: {
                   {perBranch
                     .filter((entry) => hostVersions(entry.point.host))
                     .map((entry) => (
-                      <Text key={`versions-${entry.branch}`} size={0} muted as="div" trim={true}>
+                      <Text size="xsm" color="secondary" key={`versions-${entry.branch}`} as="div">
                         {comparingBranches ? `${entry.branch}: ` : ''}
                         {hostVersions(entry.point.host)}
                       </Text>
@@ -1224,23 +1223,21 @@ export function TrendChart(props: {
                   stronger claim than "near", and only earned when the run
                   built that exact commit. */}
               {measuredRelease && (
-                <Flex
-                  alignItems="center"
-                  gap={2}
-                  title="This run measured the release commit, so the value is that release."
-                >
-                  <Text size={0} muted as="div" trim={true}>
-                    measured release
-                  </Text>
-                  <Text size={0} weight="semibold" as="div" trim={true}>
-                    {measuredRelease}
-                  </Text>
-                  {measuredIsLatest && (
-                    <Text size={0} muted as="div" trim={true}>
-                      latest
+                <div title="This run measured the release commit, so the value is that release.">
+                  <HStack align="center" gap={2}>
+                    <Text size="xsm" color="secondary" as="div">
+                      measured release
                     </Text>
-                  )}
-                </Flex>
+                    <Text size="xsm" weight="semibold" as="div">
+                      {measuredRelease}
+                    </Text>
+                    {measuredIsLatest && (
+                      <Text size="xsm" color="secondary" as="div">
+                        latest
+                      </Text>
+                    )}
+                  </HStack>
+                </div>
               )}
               {/* The other release markers the crosshair is standing next to,
                   named. This is how a marker is identified at grid-card size,
@@ -1248,27 +1245,25 @@ export function TrendChart(props: {
                   about the join: these releases shipped near this run, they
                   were not necessarily what this run measured. */}
               {hoveredReleases.length > 0 && (
-                <Flex
-                  alignItems="center"
-                  gap={2}
-                  title="Release tags near this run. Unmeasured releases are placed by tag date, so a release near a run does not mean that run measured it."
-                >
-                  <Text size={0} muted as="div" trim={true}>
-                    {measuredRelease
-                      ? 'also near'
-                      : hoveredReleases.length > 1
-                        ? 'releases'
-                        : 'release'}
-                  </Text>
-                  <Text size={0} weight="semibold" as="div" trim={true}>
-                    {hoveredReleases.map((entry) => entry.tag).join(', ')}
-                  </Text>
-                  {hoveredReleases.some((entry) => entry.distTags?.includes('latest')) && (
-                    <Text size={0} muted as="div" trim={true}>
-                      latest
+                <div title="Release tags near this run. Unmeasured releases are placed by tag date, so a release near a run does not mean that run measured it.">
+                  <HStack align="center" gap={2}>
+                    <Text size="xsm" color="secondary" as="div">
+                      {measuredRelease
+                        ? 'also near'
+                        : hoveredReleases.length > 1
+                          ? 'releases'
+                          : 'release'}
                     </Text>
-                  )}
-                </Flex>
+                    <Text size="xsm" weight="semibold" as="div">
+                      {hoveredReleases.map((entry) => entry.tag).join(', ')}
+                    </Text>
+                    {hoveredReleases.some((entry) => entry.distTags?.includes('latest')) && (
+                      <Text size="xsm" color="secondary" as="div">
+                        latest
+                      </Text>
+                    )}
+                  </HStack>
+                </div>
               )}
               {/* No baseline medians here: the legend names the baseline and
                   its window, the overlay draws the levels, and repeating the

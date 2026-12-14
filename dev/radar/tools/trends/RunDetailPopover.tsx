@@ -1,13 +1,21 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Popover} from '@astryxdesign/core/Popover'
+import {Text} from '@astryxdesign/core/Text'
+import {Tooltip} from '@astryxdesign/core/Tooltip'
+import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CloseIcon} from '@sanity/icons/Close'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {LaunchIcon} from '@sanity/icons/Launch'
 import {RobotIcon} from '@sanity/icons/Robot'
-import {Badge, Button, useClickOutsideEvent, useGlobalKeyDown} from '@sanity/ui'
-import {Popover} from '@sanity/ui/popover'
-import {useEffect, useRef, useState} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {
   CALIBRATION_EXPLAINER,
@@ -20,6 +28,16 @@ import {
 } from './data'
 import {buildInvestigationPrompt} from './investigationPrompt'
 import {abDispatchCommand, backlinksFor, compareUrl, sourceFileUrl} from './links'
+
+const styles = stylex.create({
+  content: {maxWidth: '92vw', width: 320},
+  grow: {flexBasis: '0%', flexGrow: 1},
+  footer: {
+    borderTopColor: semantic['--sanity-color-surface-default-border'],
+    borderTopStyle: 'solid',
+    borderTopWidth: 1,
+  },
+})
 
 const FULL_SHA = /^[0-9a-f]{40}$/i
 
@@ -86,7 +104,7 @@ export function RunDetailPopover(props: {
       ? {}
       : releaseContextAt(tags, point.date.getTime())
   const measuredTag = series.xKind === 'minute' ? undefined : point.releaseTag
-  const [contentEl, setContentEl] = useState<HTMLDivElement | null>(null)
+  const anchorRef = useMemo(() => ({current: referenceElement as HTMLElement}), [referenceElement])
   // "What landed between this point and the previous one?" — the GitHub
   // compare view answers it directly. Guarded by the full-sha shape so a
   // 'unknown' or malformed sha never builds a dead link.
@@ -94,7 +112,6 @@ export function RunDetailPopover(props: {
     previousPoint && FULL_SHA.test(previousPoint.sha) && FULL_SHA.test(point.sha)
       ? compareUrl(previousPoint.sha, point.sha)
       : undefined
-  const closeButtonRef = useRef<HTMLButtonElement>(null)
   const documentType = point.documentType ?? 'benchRun'
   const documentLink = useIntentLink({
     intent: 'edit',
@@ -129,110 +146,92 @@ export function RunDetailPopover(props: {
       ? `minute ${Math.round(point.date.getTime() / 60_000)} of the run`
       : point.date.toISOString().slice(0, 10)
 
-  // Popover has no built-in dismissal, so wire up the three affordances a user
-  // expects: Escape, the close button (below), and a click outside. The @sanity/ui
-  // hooks are the idiomatic path — useClickOutsideEvent already ignores the click
-  // that opened the popover, and treats the reference (the clicked dot's anchor)
-  // as "inside" so re-clicking a dot doesn't fight the dismissal.
-  useGlobalKeyDown((event) => {
-    if (event.key === 'Escape') onClose()
-  })
-  useClickOutsideEvent(onClose, () => [contentEl, referenceElement])
-
-  // Move focus into the popover once it mounts so keyboard users land inside
-  // it (not stranded on the chart behind it); focus is restored to the chart
-  // by the caller on close. Waits for the content element so the button exists.
-  useEffect(() => {
-    if (contentEl) closeButtonRef.current?.focus()
-  }, [contentEl])
+  // The anchor is the clicked dot; without it there is nothing to point at
+  if (!referenceElement) return null
 
   return (
     <Popover
-      open
-      portal
-      placement="top"
-      fallbackPlacements={['bottom', 'right', 'left']}
-      referenceElement={referenceElement}
-      // A drifted chart tints its card caution/positive, and the popover would
-      // otherwise inherit that tone through the theme context — making run
-      // details look like a warning about themselves. The run detail is neutral
-      // information; the flag belongs to the card, not to this panel.
-      tone="default"
+      isOpen
+      label={series.title}
+      anchorRef={anchorRef}
+      placement="above"
+      padding={0}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onClose()
+      }}
       content={
-        <Box ref={setContentEl} padding={4} style={{width: 320, maxWidth: '92vw'}}>
-          <VStack gap={4}>
+        <VStack padding={5} xstyle={styles.content}>
+          <VStack gap={5}>
             {/* Header: series title as a quiet eyebrow, close button aligned */}
-            <Flex alignItems="flex-start" gap={3}>
-              <Box flexBasis="0%" flexGrow={1} paddingTop={1}>
-                <Text size={1} weight="medium" muted truncate={1} as="div" trim={true}>
+            <HStack align="start" gap={3}>
+              <VStack paddingBlockStart={1} xstyle={styles.grow}>
+                <Text type="label" color="secondary" maxLines={1} as="div">
                   {series.title}
                 </Text>
-              </Box>
-              <Button
-                ref={closeButtonRef}
-                mode="bleed"
-                padding={2}
-                fontSize={1}
-                icon={CloseIcon}
-                aria-label="Close"
+              </VStack>
+              <IconButton
+                variant="ghost"
+                size="sm"
+                icon={<Icon icon={CloseIcon} />}
+                label="Close"
                 onClick={onClose}
               />
-            </Flex>
+            </HStack>
 
             {/* The value is the headline; the when-line sits beneath it, and
                 the percentiles read as a labelled stat row rather than a run-on */}
             <VStack gap={3}>
               <VStack gap={2}>
-                <Text size={4} weight="semibold" as="div" trim={true}>
+                <Text size="3xl" weight="semibold" as="div">
                   {formatValue(point.value, series.unit)}
                 </Text>
-                <Text size={1} muted as="div" trim={true}>
+                <Text type="supporting" color="secondary" as="div">
                   {when}
                 </Text>
               </VStack>
               {(point.p75 !== undefined || point.p90 !== undefined) && (
-                <Flex gap={4}>
+                <HStack gap={5}>
                   <VStack gap={2}>
-                    <Text size={0} muted as="div" trim={true}>
+                    <Text size="xsm" color="secondary" as="div">
                       p75
                     </Text>
-                    <Text size={1} as="div" trim={true}>
+                    <Text type="supporting" as="div">
                       {formatValue(point.p75 ?? point.value, series.unit)}
                     </Text>
                   </VStack>
                   <VStack gap={2}>
-                    <Text size={0} muted as="div" trim={true}>
+                    <Text size="xsm" color="secondary" as="div">
                       p90
                     </Text>
-                    <Text size={1} as="div" trim={true}>
+                    <Text type="supporting" as="div">
                       {formatValue(point.p90 ?? point.value, series.unit)}
                     </Text>
                   </VStack>
                   {point.interactions !== undefined && (
                     <VStack gap={2}>
-                      <Text size={0} muted as="div" trim={true}>
+                      <Text size="xsm" color="secondary" as="div">
                         interactions
                       </Text>
-                      <Text size={1} as="div" trim={true}>
+                      <Text type="supporting" as="div">
                         {point.interactions}
                       </Text>
                     </VStack>
                   )}
-                </Flex>
+                </HStack>
               )}
               {/* An INP from too few interactions is a weak estimate — say so
                   where the number is read, not in a separate chart */}
               {point.interactions !== undefined && point.interactions < INP_MIN_INTERACTIONS && (
-                <Badge tone="caution" fontSize={0}>
-                  Low confidence: only {point.interactions} interactions (a reliable INP needs{' '}
-                  {INP_MIN_INTERACTIONS})
-                </Badge>
+                <Badge
+                  variant="warning"
+                  label={`Low confidence: only ${point.interactions} interactions (a reliable INP needs ${INP_MIN_INTERACTIONS})`}
+                />
               )}
               {/* Style-migration points name the styled-components runtime the
                   page ran: a step that coincides with a version bump is the
                   library's output changing, not a migration */}
               {point.styledComponentsVersion && (
-                <Text size={1} muted as="div" trim={true}>
+                <Text type="supporting" color="secondary" as="div">
                   styled-components {point.styledComponentsVersion} on this page
                 </Text>
               )}
@@ -252,18 +251,18 @@ export function RunDetailPopover(props: {
                 deliberately distinct from the after/before bracket below. */}
             {measuredTag && (
               <VStack gap={2}>
-                <Text size={0} muted weight="medium" as="div" trim={true}>
+                <Text size="xsm" weight="medium" color="secondary" as="div">
                   Release
                 </Text>
-                <Flex alignItems="center" gap={2}>
-                  <Text size={1} muted as="div" trim={true}>
+                <HStack align="center" gap={2}>
+                  <Text type="supporting" color="secondary" as="div">
                     released as
                   </Text>
-                  <Text size={1} weight="semibold" as="div" trim={true}>
+                  <Text type="supporting" weight="semibold" as="div">
                     {measuredTag}
                   </Text>
-                </Flex>
-                <Text size={0} muted as="div" trim={true}>
+                </HStack>
+                <Text size="xsm" color="secondary" as="div">
                   This run measured the release commit.
                 </Text>
               </VStack>
@@ -271,38 +270,36 @@ export function RunDetailPopover(props: {
 
             {(releaseContext.previous || releaseContext.next) && (
               <VStack gap={2}>
-                <Text size={0} muted weight="medium" as="div" trim={true}>
+                <Text size="xsm" weight="medium" color="secondary" as="div">
                   Release
                 </Text>
                 <VStack gap={2}>
                   {releaseContext.previous && (
-                    <Flex alignItems="center" gap={2}>
-                      <Text size={1} muted as="div" trim={true}>
+                    <HStack align="center" gap={2}>
+                      <Text type="supporting" color="secondary" as="div">
                         after
                       </Text>
-                      <Text size={1} as="div" trim={true}>
+                      <Text type="supporting" as="div">
                         {releaseContext.previous.tag}
                       </Text>
                       {releaseContext.previous.distTags?.includes('latest') && (
-                        <Badge tone="primary" fontSize={0}>
-                          latest
-                        </Badge>
+                        <Badge variant="info" label="latest" />
                       )}
-                    </Flex>
+                    </HStack>
                   )}
                   {releaseContext.next ? (
-                    <Flex alignItems="center" gap={2}>
-                      <Text size={1} muted as="div" trim={true}>
+                    <HStack align="center" gap={2}>
+                      <Text type="supporting" color="secondary" as="div">
                         before
                       </Text>
-                      <Text size={1} as="div" trim={true}>
+                      <Text type="supporting" as="div">
                         {releaseContext.next.tag}
                       </Text>
-                    </Flex>
+                    </HStack>
                   ) : (
                     // The common case for recent runs, and worth saying out
                     // loud: silence here would read as missing data
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       not yet released
                     </Text>
                   )}
@@ -315,17 +312,17 @@ export function RunDetailPopover(props: {
                 from Aug 2026 on; older runs show what they recorded. */}
             {(host || point.calibrationMs !== undefined) && (
               <VStack gap={2}>
-                <Text size={0} muted weight="medium" as="div" trim={true}>
+                <Text size="xsm" weight="medium" color="secondary" as="div">
                   Host
                 </Text>
                 <VStack gap={2}>
                   {host?.cpuModel && (
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       {host.cpuModel}
                     </Text>
                   )}
                   {host && (host.os || host.cpus !== undefined || host.memGb !== undefined) && (
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       {[
                         host.os && (host.arch ? `${host.os}/${host.arch}` : host.os),
                         host.cpus !== undefined ? `${host.cpus} cores` : undefined,
@@ -336,7 +333,7 @@ export function RunDetailPopover(props: {
                     </Text>
                   )}
                   {(host?.browserVersion || host?.nodeVersion) && (
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       {[
                         host.browserVersion ? `Chromium ${host.browserVersion}` : undefined,
                         host.nodeVersion ? `Node ${host.nodeVersion}` : undefined,
@@ -346,19 +343,21 @@ export function RunDetailPopover(props: {
                     </Text>
                   )}
                   {(host?.imageOs || host?.imageVersion) && (
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       image {[host.imageOs, host.imageVersion].filter(Boolean).join(' ')}
                     </Text>
                   )}
                   {point.calibrationMs !== undefined && (
-                    <Flex alignItems="center" gap={2} title={CALIBRATION_EXPLAINER}>
-                      <Text size={1} muted as="div" trim={true}>
-                        calibration
-                      </Text>
-                      <Text size={1} as="div" trim={true}>
-                        {formatValue(point.calibrationMs, 'ms')}
-                      </Text>
-                    </Flex>
+                    <Tooltip content={CALIBRATION_EXPLAINER}>
+                      <HStack align="center" gap={2}>
+                        <Text type="supporting" color="secondary" as="div">
+                          calibration
+                        </Text>
+                        <Text type="supporting" as="div">
+                          {formatValue(point.calibrationMs, 'ms')}
+                        </Text>
+                      </HStack>
+                    </Tooltip>
                   )}
                 </VStack>
               </VStack>
@@ -366,127 +365,114 @@ export function RunDetailPopover(props: {
 
             {(backlinks.length > 0 || scenarioHref) && (
               <VStack gap={2}>
-                <Text size={0} muted weight="medium" as="div" trim={true}>
+                <Text size="xsm" weight="medium" color="secondary" as="div">
                   Links
                 </Text>
-                <Flex gap={2} flexWrap="wrap">
+                <HStack gap={2} wrap="wrap">
                   {backlinks.map((link) => (
                     <Button
                       key={link.href}
-                      as="a"
                       href={link.href}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`${link.label} (opens in a new tab)`}
-                      mode="ghost"
-                      fontSize={1}
-                      icon={LaunchIcon}
-                      text={link.label}
-                    />
+                      label={`${link.label} (opens in a new tab)`}
+                      variant="secondary"
+                      icon={<Icon icon={LaunchIcon} />}
+                    >
+                      {link.label}
+                    </Button>
                   ))}
                   {scenarioHref && (
                     <Button
-                      as="a"
                       href={scenarioHref}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Scenario source at this commit (opens in a new tab)`}
-                      mode="ghost"
-                      fontSize={1}
-                      icon={LaunchIcon}
-                      text="Scenario"
-                    />
+                      label="Scenario source at this commit (opens in a new tab)"
+                      variant="secondary"
+                      icon={<Icon icon={LaunchIcon} />}
+                    >
+                      Scenario
+                    </Button>
                   )}
-                </Flex>
+                </HStack>
               </VStack>
             )}
 
             {compareHref && (
               <VStack gap={2}>
-                <Text size={0} muted weight="medium" as="div" trim={true}>
+                <Text size="xsm" weight="medium" color="secondary" as="div">
                   Suspect a regression?
                 </Text>
                 <Button
-                  as="a"
                   href={compareHref}
                   target="_blank"
                   rel="noreferrer"
-                  mode="ghost"
-                  fontSize={1}
-                  icon={LaunchIcon}
-                  text="Compare with previous run"
-                  aria-label="GitHub compare view of the commits between the previous run's commit and this one (opens in a new tab)"
-                />
+                  variant="secondary"
+                  icon={<Icon icon={LaunchIcon} />}
+                  label="GitHub compare view of the commits between the previous run's commit and this one (opens in a new tab)"
+                >
+                  Compare with previous run
+                </Button>
                 {/* The bare dispatch command — previous point as reference,
                     this point as experiment — for a human who knows what they
                     suspect and just wants the run going. The command doubles
                     as the tooltip so a denied clipboard is still recoverable. */}
                 {abCommand && (
-                  <Button
-                    mode="ghost"
-                    fontSize={1}
-                    icon={abCopy.state === 'copied' ? CheckmarkIcon : CopyIcon}
-                    tone={abCopy.state === 'copied' ? 'positive' : 'default'}
-                    text={
-                      abCopy.state === 'copied'
+                  <Tooltip content={abCommand}>
+                    <Button
+                      variant="secondary"
+                      icon={<Icon icon={abCopy.state === 'copied' ? CheckmarkIcon : CopyIcon} />}
+                      label="Copy the gh command dispatching an A/B bench comparison of this commit against the previous run's commit"
+                      onClick={() => abCopy.copy(abCommand)}
+                    >
+                      {abCopy.state === 'copied'
                         ? 'Copied — paste in a terminal'
                         : abCopy.state === 'failed'
                           ? 'Copy failed — command in tooltip'
-                          : 'Copy A/B vs previous run'
-                    }
-                    title={abCommand}
-                    aria-label="Copy the gh command dispatching an A/B bench comparison of this commit against the previous run's commit"
-                    onClick={() => abCopy.copy(abCommand)}
-                  />
+                          : 'Copy A/B vs previous run'}
+                    </Button>
+                  </Tooltip>
                 )}
                 {/* A paste-ready brief for a coding agent: the full signal
                     (metric, both commits, delta, backlinks) plus the A/B
                     dispatch / bisect recipe from perf/bench/README.md */}
                 {documentType === 'benchRun' && (
                   <Button
-                    mode="ghost"
-                    fontSize={1}
-                    icon={promptCopy.state === 'copied' ? CheckmarkIcon : RobotIcon}
-                    tone={promptCopy.state === 'copied' ? 'positive' : 'default'}
-                    text={
-                      promptCopy.state === 'copied'
-                        ? 'Copied'
-                        : promptCopy.state === 'failed'
-                          ? 'Copy failed'
-                          : 'Copy investigation prompt'
-                    }
-                    aria-label="Copy an investigation brief for a coding agent to the clipboard"
+                    variant="secondary"
+                    icon={<Icon icon={promptCopy.state === 'copied' ? CheckmarkIcon : RobotIcon} />}
+                    label="Copy an investigation brief for a coding agent to the clipboard"
                     onClick={() =>
                       previousPoint &&
                       promptCopy.copy(buildInvestigationPrompt(series, point, previousPoint))
                     }
-                  />
+                  >
+                    {promptCopy.state === 'copied'
+                      ? 'Copied'
+                      : promptCopy.state === 'failed'
+                        ? 'Copy failed'
+                        : 'Copy investigation prompt'}
+                  </Button>
                 )}
               </VStack>
             )}
 
             {/* Divider before the footer action so it reads as a distinct row */}
-            <Box style={{borderTop: '1px solid var(--card-border-color)'}} paddingTop={3}>
-              <Flex alignItems="center" justifyContent="space-between" gap={2}>
-                <Badge tone="default" fontSize={0}>
-                  {documentType}
-                </Badge>
+            <VStack paddingBlockStart={3} xstyle={styles.footer}>
+              <HStack align="center" justify="between" gap={2}>
+                <Badge variant="neutral" label={documentType} />
                 <Button
-                  as="a"
                   href={documentLink.href}
                   onClick={(event) => {
                     documentLink.onClick?.(event)
                     onClose()
                   }}
-                  mode="ghost"
-                  tone="primary"
-                  fontSize={1}
-                  text="Open document"
+                  variant="primary"
+                  label="Open document"
                 />
-              </Flex>
-            </Box>
+              </HStack>
+            </VStack>
           </VStack>
-        </Box>
+        </VStack>
       }
     />
   )

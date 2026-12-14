@@ -1,14 +1,23 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {AddIcon} from '@sanity/icons/Add'
 import {EnterRightIcon} from '@sanity/icons/EnterRight'
-import {Badge, Box, Button, Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
-import {type CSSProperties, type SVGProps, useMemo, useState} from 'react'
+import * as stylex from '@stylexjs/stylex'
+import {type SVGProps, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useClient, useCurrentUser, useDocumentStore} from 'sanity'
 import {InlineCode} from 'sanity/i18n'
-import {Text, Container, Flex, VStack, Icon, Link} from 'ui5'
 
+import {BADGE_VARIANT, CARD_VARIANT} from '../../ui/tones'
+import {useToast} from '../../ui/useToast'
 import {compareTagsSemverDesc, regressionsByTag, withoutEolLines} from '../releases/releaseInfo'
 import {RELEASE_LINES_QUERY, type ReleaseLineSlice} from '../releases/releaseLines'
 import {commitUrl, prUrl} from '../trends/links'
@@ -35,11 +44,15 @@ interface LiveState<T> {
   error: string | null
 }
 
-/**
- * @sanity/ui v5 removes styling for nested a tags. As a stop gap, apply the
- * current v4 color as an inline style.
- */
-const LINK_IN_TEXT: CSSProperties = {color: 'var(--card-link-color)'}
+const styles = stylex.create({
+  page: {boxSizing: 'border-box', height: '100%', overflowY: 'auto'},
+  container: {maxWidth: 'var(--sanity-container-2)', width: '100%'},
+  grow: {flex: '1 1 0%', minWidth: 0},
+  noShrink: {flexShrink: 0},
+  clickable: {cursor: 'pointer'},
+  identified: {maxWidth: '50%', minWidth: 0},
+  link: {color: 'inherit', textDecoration: 'none'},
+})
 
 /**
  * Guided bisect over mainline history: pick a good and a bad commit, and the
@@ -251,63 +264,59 @@ export function BisectTool() {
   }
 
   return (
-    <Box padding={4} style={{overflowY: 'auto', height: '100%'}}>
-      <Container size={2}>
-        <VStack gap={4}>
-          <Flex alignItems="center" gap={3}>
-            <Box flex={1}>
-              <VStack gap={3}>
-                <Text size={3} weight="semibold" as="div" trim={true}>
-                  Bisect
-                </Text>
-                <Text size={1} muted as="div" trim={true}>
-                  Hunt down the commit that broke something: pick a known-good and a known-bad
-                  commit, then test the preview build the tool proposes at each step. Every run is
-                  stored as a session, so a bisect can be shared or picked up later.
-                </Text>
-              </VStack>
-            </Box>
-            <Button
-              icon={AddIcon}
-              text="Start bisect"
-              tone="primary"
-              disabled={!commitsLive.data}
-              onClick={() => setCreating(true)}
-            />
-          </Flex>
-
-          {error && (
-            <Card padding={4} radius={3} tone="critical">
-              <Text size={1} as="div" trim={true} tone="critical">
-                Failed to load: {error}
+    <VStack padding={5} xstyle={styles.page}>
+      <VStack gap={5} xstyle={styles.container}>
+        <HStack align="center" gap={3}>
+          <div {...stylex.props(styles.grow)}>
+            <VStack gap={3}>
+              <Heading level={2}>Bisect</Heading>
+              <Text type="supporting" color="secondary" as="div">
+                Hunt down the commit that broke something: pick a known-good and a known-bad commit,
+                then test the preview build the tool proposes at each step. Every run is stored as a
+                session, so a bisect can be shared or picked up later.
               </Text>
-            </Card>
-          )}
-          {!error && sessions === null && (
-            <Text size={1} muted as="div" trim={true}>
-              Loading…
+            </VStack>
+          </div>
+          <Button
+            icon={<Icon icon={AddIcon} />}
+            label="Start bisect"
+            variant="primary"
+            isDisabled={!commitsLive.data}
+            onClick={() => setCreating(true)}
+          />
+        </HStack>
+
+        {error && (
+          <Card padding={5} variant={CARD_VARIANT.critical}>
+            <Text type="supporting" as="div">
+              Failed to load: {error}
             </Text>
-          )}
-          {sessions?.length === 0 && (
-            <Card padding={4} radius={3} tone="transparent" border>
-              <Text size={1} muted as="div" trim={true}>
-                No bisect sessions yet.
-              </Text>
-            </Card>
-          )}
+          </Card>
+        )}
+        {!error && sessions === null && (
+          <Text type="supporting" color="secondary" as="div">
+            Loading…
+          </Text>
+        )}
+        {sessions?.length === 0 && (
+          <Card padding={5} variant={CARD_VARIANT.transparent}>
+            <Text type="supporting" color="secondary" as="div">
+              No bisect sessions yet.
+            </Text>
+          </Card>
+        )}
 
-          {roots.map((session) => (
-            <SessionTree
-              key={session._id}
-              session={session}
-              childrenOf={childrenOf}
-              activeRangeBySession={chainRangeBySession}
-              chainBySession={chainBySession}
-              onOpen={(id) => setSessionId(id, 'push')}
-            />
-          ))}
-        </VStack>
-      </Container>
+        {roots.map((session) => (
+          <SessionTree
+            key={session._id}
+            session={session}
+            childrenOf={childrenOf}
+            activeRangeBySession={chainRangeBySession}
+            chainBySession={chainBySession}
+            onOpen={(id) => setSessionId(id, 'push')}
+          />
+        ))}
+      </VStack>
 
       {creating && (
         <NewSessionDialog
@@ -319,7 +328,7 @@ export function BisectTool() {
           createdBy={userName}
         />
       )}
-    </Box>
+    </VStack>
   )
 }
 
@@ -366,16 +375,16 @@ function SessionTree(props: {
         onOpen={() => onOpen(session._id)}
       />
       {children.length > 0 && (
-        <Box paddingLeft={3}>
+        <VStack paddingInlineStart={3}>
           <VStack gap={1}>
             {children.map((child) => (
               // A "down and right" arrow in the gutter, level with the child's
               // heading, says "narrows down the one above" without words
-              <Flex key={child._id} alignItems="flex-start" gap={1}>
-                <Box paddingTop={3} style={{flexShrink: 0}}>
-                  <Icon size={1} muted icon={EnterRightIcon} style={{margin: '-0.375rem'}} />
-                </Box>
-                <Box flex={1} style={{minWidth: 0}}>
+              <HStack key={child._id} align="start" gap={1}>
+                <VStack paddingBlockStart={3} xstyle={styles.noShrink}>
+                  <Icon size="sm" color="secondary" icon={EnterRightIcon} />
+                </VStack>
+                <div {...stylex.props(styles.grow)}>
                   <SessionTree
                     session={child}
                     childrenOf={childrenOf}
@@ -385,16 +394,16 @@ function SessionTree(props: {
                     visited={nextVisited}
                     depth={depth + 1}
                   />
-                </Box>
-              </Flex>
+                </div>
+              </HStack>
             ))}
           </VStack>
-        </Box>
+        </VStack>
       )}
     </VStack>
   )
   return depth === 0 ? (
-    <Card padding={1} radius={3} border>
+    <Card padding={1} variant={CARD_VARIANT.default}>
       {body}
     </Card>
   ) : (
@@ -452,148 +461,138 @@ function SessionRow(props: {
   // convenience around it
   const stop = (event: {stopPropagation: () => void}) => event.stopPropagation()
   return (
-    <Card padding={3} radius={2} onClick={onOpen} style={{cursor: 'pointer'}}>
-      <Flex alignItems="center" gap={3} flexWrap="wrap">
-        <Box flex={1} style={{minWidth: 0}}>
+    <Card padding={3} variant="transparent" onClick={onOpen} xstyle={styles.clickable}>
+      <HStack align="center" gap={3} wrap="wrap">
+        <div {...stylex.props(styles.grow)}>
           <VStack gap={2}>
             {/* The heading (see above), then the verdict note: what and why */}
-            <Flex alignItems="center" gap={2}>
-              <Box flex={1} style={{minWidth: 0}}>
-                <Text size={1} weight="medium" truncate={1} as="div" trim={true}>
+            <HStack align="center" gap={2}>
+              <div {...stylex.props(styles.grow)}>
+                <Text type="label" weight="medium" maxLines={1} as="div">
                   <a
+                    {...stylex.props(styles.link)}
                     href={`?session=${encodeURIComponent(session._id)}`}
                     onClick={(event) => {
                       event.preventDefault()
                       event.stopPropagation()
                       onOpen()
                     }}
-                    style={{color: 'inherit', textDecoration: 'none'}}
                   >
                     {heading}
                   </a>
                 </Text>
-              </Box>
-            </Flex>
+              </div>
+            </HStack>
             {description && note && (
-              <Text size={1} muted truncate={1} as="div" trim={true}>
+              <Text type="supporting" color="secondary" maxLines={1} as="div">
                 {note}
               </Text>
             )}
             {/* The status line: the releases it was live in, as version
                 badges like the Releases page uses, how it ended, how bad */}
             {(activeRange || severity) && (
-              <Flex alignItems="center" gap={2} flexWrap="wrap">
+              <HStack align="center" gap={2} wrap="wrap">
                 {activeRange && (
                   <>
-                    <Text size={1} muted as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       Affected
                     </Text>
-                    <Badge tone="primary" fontSize={0}>
-                      {activeRange.from}
-                    </Badge>
+                    <Badge variant="info" label={activeRange.from} />
                     {activeRange.to !== activeRange.from && (
                       <>
-                        <Text size={1} muted as="div" trim={true}>
+                        <Text type="supporting" color="secondary" as="div">
                           –
                         </Text>
-                        <Badge tone="primary" fontSize={0}>
-                          {activeRange.to}
-                        </Badge>
+                        <Badge variant="info" label={activeRange.to} />
                       </>
                     )}
                     {activeRange.fixedIn ? (
-                      <Badge tone="positive" fontSize={0}>
-                        fixed in {activeRange.fixedIn}
-                      </Badge>
+                      <Badge variant="success" label={`fixed in ${activeRange.fixedIn}`} />
                     ) : (
-                      <Badge tone="caution" fontSize={0}>
-                        not fixed yet
-                      </Badge>
+                      <Badge variant="warning" label="not fixed yet" />
                     )}
                   </>
                 )}
                 {severity && (
-                  <Badge tone={SEVERITY_TONE[severity]} fontSize={0}>
-                    {SEVERITY_LABEL[severity]}
-                  </Badge>
+                  <Badge
+                    variant={BADGE_VARIANT[SEVERITY_TONE[severity]]}
+                    label={SEVERITY_LABEL[severity]}
+                  />
                 )}
-              </Flex>
+              </HStack>
             )}
-            <Flex alignItems="center" gap={2} flexWrap="wrap">
+            <HStack align="center" gap={2} wrap="wrap">
               {session.createdAt && <RelativeDate dateTime={session.createdAt} size={0} muted />}
-              <Text size={0} muted as="div" trim={true}>
+              <Text size="xsm" color="secondary" as="div">
                 · {session.createdBy}
               </Text>
               {refinementCount > 0 && (
-                <Text size={0} muted as="div" trim={true}>
+                <Text size="xsm" color="secondary" as="div">
                   · narrowed down by the {pluralize(refinementCount, 'session')} below — counted as
                   one regression
                 </Text>
               )}
-            </Flex>
+            </HStack>
           </VStack>
-        </Box>
+        </div>
         {concluded && firstBadSha ? (
           // The verdict as a commit line: label above, then merge glyph,
           // sha, subject (both to the commit) and the PR — the same pieces
           // CommitCard shows, folded onto one line
-          <Box style={{maxWidth: '50%', minWidth: 0}}>
+          <div {...stylex.props(styles.identified)}>
             <VStack gap={2}>
-              <Text size={0} muted as="div" trim={true}>
+              <Text size="xsm" color="secondary" as="div">
                 Identified
               </Text>
-              <Card padding={2} radius={2} border tone="transparent">
-                <Flex alignItems="center" gap={2}>
-                  <Icon size={1} muted icon={GitMergeIcon} style={{margin: '-0.375rem'}} />
-                  <Text size={1} as="div" trim={true}>
+              <Card padding={2} variant={CARD_VARIANT.transparent}>
+                <HStack align="center" gap={2}>
+                  <Icon size="sm" color="secondary" icon={GitMergeIcon} />
+                  <Text type="supporting" as="div">
                     <Link
                       href={commitUrl(firstBadSha)}
-                      openInNewTab
-                      underlined={false}
-                      title="Open the commit on GitHub"
+                      isExternalLink
+                      type="inherit"
+                      tooltip="Open the commit on GitHub"
                       onClick={stop}
                     >
                       <InlineCode>{firstBadSha.slice(0, 10)}</InlineCode>
                     </Link>
                   </Text>
                   {subject && (
-                    <Box flex={1} style={{minWidth: 0}}>
-                      <Text size={1} truncate={1} as="div" trim={true}>
+                    <div {...stylex.props(styles.grow)}>
+                      <Text type="supporting" maxLines={1} as="div">
                         <Link
                           href={commitUrl(firstBadSha)}
-                          openInNewTab
-                          underlined={false}
+                          isExternalLink
+                          type="inherit"
                           onClick={stop}
                         >
                           {subject}
                         </Link>
                       </Text>
-                    </Box>
+                    </div>
                   )}
                   {prNumber !== undefined && (
-                    <Text size={1} as="div" trim={true}>
+                    <Text type="supporting" as="div">
                       <Link
                         href={prUrl(prNumber)}
-                        openInNewTab
-                        underlined={false}
-                        title="Open the pull request on GitHub"
+                        isExternalLink
+                        type="inherit"
+                        tooltip="Open the pull request on GitHub"
                         onClick={stop}
-                        style={LINK_IN_TEXT}
                       >
                         #{prNumber}
                       </Link>
                     </Text>
                   )}
-                </Flex>
+                </HStack>
               </Card>
             </VStack>
-          </Box>
+          </div>
         ) : (
-          <Badge tone="caution" fontSize={0}>
-            {pluralize(session.markCount ?? 0, 'mark')}
-          </Badge>
+          <Badge variant="warning" label={pluralize(session.markCount ?? 0, 'mark')} />
         )}
-      </Flex>
+      </HStack>
     </Card>
   )
 }

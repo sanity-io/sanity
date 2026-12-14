@@ -1,14 +1,24 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Badge, type BadgeTone, Button, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {useDocumentStore} from 'sanity'
 import {InlineCode} from 'sanity/i18n'
-import {Text, Container, Flex, Box, VStack, Link} from 'ui5'
 
+import {BADGE_VARIANT, CARD_VARIANT, type Tone} from '../../ui/tones'
 import {formatValue, scenarioDisplayName} from '../trends/data'
 import {ciRunUrl, commitUrl, dispatchRunsUrl} from '../trends/links'
 import {
@@ -22,7 +32,14 @@ import {
 // Display order: problems first
 const VERDICTS: ComparisonVerdict[] = ['regression', 'improvement', 'inconclusive', 'neutral']
 
-const VERDICT_TONE: Record<ComparisonVerdict, BadgeTone> = {
+const styles = stylex.create({
+  page: {boxSizing: 'border-box', height: '100%', overflowY: 'auto'},
+  container: {maxWidth: 'var(--sanity-container-2)', width: '100%'},
+  grow: {flexBasis: '0%', flexGrow: 1},
+  metricName: {width: 220},
+})
+
+const VERDICT_TONE: Record<ComparisonVerdict, Tone> = {
   regression: 'critical',
   improvement: 'positive',
   neutral: 'default',
@@ -71,74 +88,69 @@ export function ComparisonsTool() {
   const live = useObservable(live$, {runs: null, error: null})
 
   return (
-    <Box padding={4} style={{overflowY: 'auto', height: '100%'}}>
-      <Container size={2}>
-        <VStack gap={4}>
-          <VStack gap={3}>
-            <Text size={3} weight="semibold" as="div" trim={true}>
-              A/B comparisons
+    <VStack padding={5} xstyle={styles.page}>
+      <VStack gap={5} xstyle={styles.container}>
+        <VStack gap={3}>
+          <Heading level={2}>A/B comparisons</Heading>
+          <Text type="supporting" color="secondary" as="div">
+            Each entry is one dispatched comparison of two commits (reference → experiment), stored
+            when its run completes. Dispatch one from a trend point&apos;s &quot;Copy A/B vs
+            previous run&quot; button, or directly:
+          </Text>
+          <Card padding={3} variant={CARD_VARIANT.transparent}>
+            <Text type="supporting" as="div">
+              <InlineCode>
+                gh workflow run bench.yml -R sanity-io/sanity -f ab_from=&lt;sha&gt; -f
+                ab_to=&lt;sha&gt;
+              </InlineCode>
             </Text>
-            <Text size={1} muted as="div" trim={true}>
-              Each entry is one dispatched comparison of two commits (reference → experiment),
-              stored when its run completes. Dispatch one from a trend point&apos;s &quot;Copy A/B
-              vs previous run&quot; button, or directly:
-            </Text>
-            <Card padding={3} radius={2} tone="transparent" border>
-              <Text size={1} as="div" trim={true}>
-                <InlineCode>
-                  gh workflow run bench.yml -R sanity-io/sanity -f ab_from=&lt;sha&gt; -f
-                  ab_to=&lt;sha&gt;
-                </InlineCode>
-              </Text>
-            </Card>
-            {/* A dispatched run takes ~30 minutes to land here; the runs list
-                is where to watch it in the meantime */}
-            <Flex>
-              <Button
-                as="a"
-                href={dispatchRunsUrl()}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Dispatched bench runs on GitHub (opens in a new tab)"
-                mode="ghost"
-                fontSize={1}
-                icon={LaunchIcon}
-                text="Dispatched runs"
-              />
-            </Flex>
-          </VStack>
-
-          {live.error && (
-            <Card padding={4} radius={3} tone="critical">
-              <Text size={1} as="div" trim={true} tone="critical">
-                Failed to load comparisons: {live.error}
-              </Text>
-            </Card>
-          )}
-          {!live.error && live.runs === null && (
-            <Text size={1} muted as="div" trim={true}>
-              Loading…
-            </Text>
-          )}
-          {live.runs?.length === 0 && (
-            <Card padding={4} radius={3} tone="transparent" border>
-              <Text size={1} muted as="div" trim={true}>
-                No comparisons stored yet.
-              </Text>
-            </Card>
-          )}
-
-          {live.runs?.map((run) => (
-            <ComparisonCard
-              key={run._id}
-              run={run}
-              expanded={expandedId === run._id}
-              onToggle={() => setExpandedId((current) => (current === run._id ? null : run._id))}
-            />
-          ))}
+          </Card>
+          {/* A dispatched run takes ~30 minutes to land here; the runs list
+              is where to watch it in the meantime */}
+          <HStack>
+            <Button
+              href={dispatchRunsUrl()}
+              target="_blank"
+              rel="noreferrer"
+              label="Dispatched bench runs on GitHub (opens in a new tab)"
+              variant="secondary"
+              icon={<Icon icon={LaunchIcon} />}
+            >
+              Dispatched runs
+            </Button>
+          </HStack>
         </VStack>
-      </Container>
-    </Box>
+
+        {live.error && (
+          <Card padding={5} variant={CARD_VARIANT.critical}>
+            <Text type="supporting" as="div">
+              Failed to load comparisons: {live.error}
+            </Text>
+          </Card>
+        )}
+        {!live.error && live.runs === null && (
+          <Text type="supporting" color="secondary" as="div">
+            Loading…
+          </Text>
+        )}
+        {live.runs?.length === 0 && (
+          <Card padding={5} variant={CARD_VARIANT.transparent}>
+            <Text type="supporting" color="secondary" as="div">
+              No comparisons stored yet.
+            </Text>
+          </Card>
+        )}
+
+        {live.runs?.map((run) => (
+          <ComparisonCard
+            key={run._id}
+            run={run}
+            expanded={expandedId === run._id}
+            onToggle={() => setExpandedId((current) => (current === run._id ? null : run._id))}
+          />
+        ))}
+      </VStack>
+    </VStack>
   )
 }
 
@@ -149,54 +161,54 @@ function ComparisonCard(props: {run: ComparisonRun; expanded: boolean; onToggle:
   const toSha = run.git?.sha
 
   return (
-    <Card padding={4} radius={3} border>
-      <VStack gap={4}>
-        <Flex alignItems="center" gap={3} flexWrap="wrap">
-          <Button
-            mode="bleed"
-            padding={2}
-            fontSize={1}
-            icon={expanded ? ChevronDownIcon : ChevronRightIcon}
-            aria-label={expanded ? 'Collapse metric details' : 'Expand metric details'}
+    <Card padding={5}>
+      <VStack gap={5}>
+        <HStack align="center" gap={3} wrap="wrap">
+          <IconButton
+            variant="ghost"
+            size="sm"
+            icon={<Icon icon={expanded ? ChevronDownIcon : ChevronRightIcon} />}
+            label={expanded ? 'Collapse metric details' : 'Expand metric details'}
             aria-expanded={expanded}
             onClick={onToggle}
           />
-          <Box flexBasis="0%" flexGrow={1}>
-            <Flex alignItems="center" gap={2} flexWrap="wrap">
+          <div {...stylex.props(styles.grow)}>
+            <HStack align="center" gap={2} wrap="wrap">
               <ShaLink sha={fromSha} />
-              <Text size={1} muted as="div" trim={true}>
+              <Text type="supporting" color="secondary" as="div">
                 →
               </Text>
               <ShaLink sha={toSha} />
-            </Flex>
-          </Box>
+            </HStack>
+          </div>
           {VERDICTS.filter((verdict) => counts[verdict] > 0).map((verdict) => (
-            <Badge key={verdict} tone={VERDICT_TONE[verdict]} fontSize={0}>
-              {VERDICT_MARK[verdict]} {counts[verdict]} {verdict}
-            </Badge>
+            <Badge
+              key={verdict}
+              variant={BADGE_VARIANT[VERDICT_TONE[verdict]]}
+              label={`${VERDICT_MARK[verdict]} ${counts[verdict]} ${verdict}`}
+            />
           ))}
-          <Text size={0} muted as="div" trim={true}>
+          <Text size="xsm" color="secondary" as="div">
             {run.startedAt.slice(0, 10)}
           </Text>
           {run.runner?.runId && (
             <Button
-              as="a"
               href={ciRunUrl(run.runner.runId, run.runner.runAttempt)}
               target="_blank"
               rel="noreferrer"
-              aria-label="CI run (opens in a new tab)"
-              mode="ghost"
-              fontSize={1}
-              icon={LaunchIcon}
-              text="Run"
-            />
+              label="CI run (opens in a new tab)"
+              variant="secondary"
+              icon={<Icon icon={LaunchIcon} />}
+            >
+              Run
+            </Button>
           )}
-        </Flex>
+        </HStack>
 
         {expanded &&
           (run.scenarios ?? []).map((scenario) => (
             <VStack key={`${scenario.mode ?? scenario.kind}-${scenario.scenario}`} gap={3}>
-              <Text size={1} weight="medium" as="div" trim={true}>
+              <Text type="label" weight="medium" as="div">
                 {scenarioDisplayName(scenario.scenario)} · {scenario.mode ?? scenario.kind}
               </Text>
               <VStack gap={2}>
@@ -215,14 +227,14 @@ function ShaLink(props: {sha: string | undefined}) {
   const {sha} = props
   if (!sha) {
     return (
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         unknown
       </Text>
     )
   }
   return (
-    <Text size={1} as="div" trim={true}>
-      <Link href={commitUrl(sha)} openInNewTab underlined={false}>
+    <Text type="supporting" as="div">
+      <Link href={commitUrl(sha)} isExternalLink type="inherit">
         <InlineCode>{sha.slice(0, 10)}</InlineCode>
       </Link>
     </Text>
@@ -238,33 +250,34 @@ function MetricRow(props: {metric: ComparisonMetric}) {
   const sign = (value: number) => `${value >= 0 ? '+' : ''}${formatValue(value, metric.unit)}`
 
   return (
-    <Flex alignItems="center" gap={3} flexWrap="wrap">
-      <Box style={{width: 220}}>
-        <Text size={1} truncate={1} as="div" trim={true}>
+    <HStack align="center" gap={3} wrap="wrap">
+      <div {...stylex.props(styles.metricName)}>
+        <Text type="supporting" maxLines={1} as="div">
           {metric.label}
         </Text>
-      </Box>
-      <Text size={1} muted as="div" trim={true}>
+      </div>
+      <Text type="supporting" color="secondary" as="div">
         {reference === undefined || reference === null ? '—' : formatValue(reference, metric.unit)}
       </Text>
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         →
       </Text>
-      <Text size={1} as="div" trim={true}>
+      <Text type="supporting" as="div">
         {experiment === undefined || experiment === null
           ? '—'
           : formatValue(experiment, metric.unit)}
       </Text>
       {comparison && (
         <>
-          <Text size={1} muted as="div" trim={true}>
+          <Text type="supporting" color="secondary" as="div">
             Δ {sign(comparison.diff)} [{sign(comparison.lo)}, {sign(comparison.hi)}]
           </Text>
-          <Badge tone={VERDICT_TONE[comparison.verdict]} fontSize={0}>
-            {VERDICT_MARK[comparison.verdict]} {comparison.verdict}
-          </Badge>
+          <Badge
+            variant={BADGE_VARIANT[VERDICT_TONE[comparison.verdict]]}
+            label={`${VERDICT_MARK[comparison.verdict]} ${comparison.verdict}`}
+          />
         </>
       )}
-    </Flex>
+    </HStack>
   )
 }

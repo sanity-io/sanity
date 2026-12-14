@@ -1,8 +1,14 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {Card} from '@astryxdesign/core/Card'
+import {Grid} from '@astryxdesign/core/Grid'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CATALOGUE_SUITE_IDS, type CatalogueSuiteStatus} from '@repo/utils/engine-confidence'
-import {Badge, Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Spinner, Text, Flex, Grid, VStack} from 'ui5'
 
+import {BADGE_VARIANT, CARD_VARIANT, type Tone} from '../../ui/tones'
 import {type TrendSeries, type TrendTag} from './data'
 import {
   type CatalogueGridRow,
@@ -17,13 +23,13 @@ import {WeeklyCard, type WeeklyVariant} from './WeeklyBars'
 
 const SHARE_VARIANT: WeeklyVariant = {
   kind: 'share',
-  fill: {label: 'Caught', color: 'var(--card-badge-positive-dot-color, #1baf7a)'},
-  remainder: {label: 'Missed', color: 'var(--card-muted-fg-color, #727892)'},
+  fill: {label: 'Caught', color: 'var(--sanity-color-badge-positive-dot)'},
+  remainder: {label: 'Missed', color: 'var(--sanity-color-surface-default-icon)'},
 }
 
 const STATUS_PRESENTATION: Record<
   CatalogueSuiteStatus,
-  {label: string; tone: 'positive' | 'critical' | 'default'}
+  {label: string; tone: Extract<Tone, 'positive' | 'critical' | 'default'>}
 > = {
   'caught': {label: 'caught', tone: 'positive'},
   'missed': {label: 'missed', tone: 'critical'},
@@ -47,12 +53,12 @@ function hasPoints(series: TrendSeries | undefined): series is TrendSeries {
 
 function NotMeasuredCard(props: {title: string; reason: string}) {
   return (
-    <Card border padding={3} radius={2} tone="transparent" data-testid="engine-not-measured">
+    <Card padding={3} variant={CARD_VARIANT.transparent} data-testid="engine-not-measured">
       <VStack gap={3}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+        <Text type="label" as="div">
           {props.title}
         </Text>
-        <Text size={1} muted as="div" trim={true}>
+        <Text type="supporting" color="secondary" as="div">
           Not measured: {props.reason}
         </Text>
       </VStack>
@@ -65,34 +71,32 @@ function LatestWeekSummary(props: {run: EngineConfidenceRunSummary}) {
   const {score, studioScore, knownBugs} = run
   const targets = score.targets ?? []
   return (
-    <Card border padding={3} radius={2} data-testid="engine-latest-week">
+    <Card padding={3} data-testid="engine-latest-week">
       <VStack gap={3}>
-        <Flex alignItems="center" gap={2} flexWrap="wrap">
-          <Text size={1} weight="medium" as="div" trim={true}>
+        <HStack align="center" gap={2} wrap="wrap">
+          <Text type="label" as="div">
             Latest week {run.isoWeek}
           </Text>
-          <Badge fontSize={0} tone="primary">
-            config v{run.config.version}
-          </Badge>
-        </Flex>
-        <Text size={1} as="div" trim={true}>
+          <Badge variant="info" label={`config v${run.config.version}`} />
+        </HStack>
+        <Text type="supporting" as="div">
           Total engine {percentLabel(score.ratio)}
         </Text>
-        <Text size={1} as="div" trim={true}>
+        <Text type="supporting" as="div">
           Core Studio engine {percentLabel(studioScore?.ratio)}
         </Text>
         {score.status === 'not-measured' && (
-          <Text size={1} muted as="div" trim={true}>
+          <Text type="supporting" color="secondary" as="div">
             Not measured: {score.reason ?? 'no reason recorded'}
           </Text>
         )}
         {score.counts ? (
-          <Text size={1} muted data-testid="engine-mutant-exclusions" as="div" trim={true}>
+          <Text type="supporting" color="secondary" data-testid="engine-mutant-exclusions" as="div">
             Mutants left out of the score: {NUMBER_FORMAT.format(score.counts.ignored)} ignored by
             rule, {NUMBER_FORMAT.format(score.counts.excluded)} excluded after review
           </Text>
         ) : null}
-        <Text size={1} muted data-testid="engine-known-bugs" as="div" trim={true}>
+        <Text type="supporting" color="secondary" data-testid="engine-known-bugs" as="div">
           Known bugs caught:{' '}
           {knownBugs.status === 'measured'
             ? `${knownBugs.caughtEntries} of ${knownBugs.activeEntries}`
@@ -101,11 +105,11 @@ function LatestWeekSummary(props: {run: EngineConfidenceRunSummary}) {
         </Text>
         {targets.length > 0 && (
           <VStack gap={2}>
-            <Text size={0} muted weight="medium" as="div" trim={true}>
+            <Text size="xsm" weight="medium" color="secondary" as="div">
               Stryker
             </Text>
             {targets.map((target) => (
-              <Text key={target.target} size={1} muted as="div" trim={true}>
+              <Text type="supporting" color="secondary" key={target.target} as="div">
                 {target.target}: {target.mode}
                 {target.mode === 'incremental'
                   ? `, ${NUMBER_FORMAT.format(target.reusedMutants)} mutants reused`
@@ -130,7 +134,7 @@ function CellText(props: {align?: 'left' | 'right'; children: ReactNode}) {
 function HeaderText(props: {align?: 'left' | 'right'; children: ReactNode}) {
   return (
     <th style={{padding: '6px 8px', textAlign: props.align ?? 'left', fontWeight: 'normal'}}>
-      <Text size={0} muted as="div" trim={true}>
+      <Text size="xsm" color="secondary" as="div">
         {props.children}
       </Text>
     </th>
@@ -140,26 +144,26 @@ function HeaderText(props: {align?: 'left' | 'right'; children: ReactNode}) {
 function NumberCell(props: {children: ReactNode}) {
   return (
     <CellText align="right">
-      <Text size={1} as="div" trim={true}>
+      <Text type="supporting" as="div">
         {props.children}
       </Text>
     </CellText>
   )
 }
 
-const ROW_BORDER = {borderTop: '1px solid var(--card-border-color)'}
+const ROW_BORDER = {borderTop: '1px solid var(--sanity-color-surface-default-border)'}
 
 function WorstFilesTable(props: {detail: EngineConfidenceDetail}) {
   const files = worstFiles(props.detail)
   if (files.length === 0) {
     return (
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         The latest week recorded no per-file results.
       </Text>
     )
   }
   return (
-    <Card border radius={2} overflow="auto">
+    <Card padding={0} style={{overflow: 'auto'}}>
       <table style={{width: '100%', borderCollapse: 'collapse'}} data-testid="engine-worst-files">
         <thead>
           <tr>
@@ -176,12 +180,12 @@ function WorstFilesTable(props: {detail: EngineConfidenceDetail}) {
           {files.map((file) => (
             <tr key={file.path} style={ROW_BORDER}>
               <td style={{padding: '6px 8px'}}>
-                <Flex alignItems="center" gap={2}>
-                  <Badge fontSize={0}>{file.target}</Badge>
-                  <Text size={1} as="div" trim={true}>
+                <HStack align="center" gap={2}>
+                  <Badge variant="neutral" label={file.target} />
+                  <Text type="supporting" as="div">
                     {file.path.replace(/^packages\//, '')}
                   </Text>
-                </Flex>
+                </HStack>
               </td>
               <NumberCell>{file.counts.killed + file.counts.timeout}</NumberCell>
               <NumberCell>{file.counts.survived}</NumberCell>
@@ -200,11 +204,9 @@ function WorstFilesTable(props: {detail: EngineConfidenceDetail}) {
 function CatalogueRowTitle(props: {row: CatalogueGridRow}) {
   const {row} = props
   return (
-    <Flex alignItems="center" gap={2}>
-      <Badge fontSize={0} tone={row.severity === 'S1' ? 'critical' : 'caution'}>
-        {row.severity}
-      </Badge>
-      <Text size={1} weight="medium" as="div" trim={true}>
+    <HStack align="center" gap={2}>
+      <Badge variant={row.severity === 'S1' ? 'error' : 'warning'} label={row.severity} />
+      <Text type="label" as="div">
         {row.id}
       </Text>
       {row.sourceUrl ? (
@@ -214,16 +216,16 @@ function CatalogueRowTitle(props: {row: CatalogueGridRow}) {
           rel="noreferrer"
           aria-label={`${row.id} ${row.title} (opens in a new tab)`}
         >
-          <Text size={1} as="div" trim={true}>
+          <Text type="supporting" as="div">
             {row.title}
           </Text>
         </a>
       ) : (
-        <Text size={1} as="div" trim={true}>
+        <Text type="supporting" as="div">
           {row.title}
         </Text>
       )}
-    </Flex>
+    </HStack>
   )
 }
 
@@ -231,13 +233,13 @@ function CatalogueTable(props: {detail: EngineConfidenceDetail}) {
   const grid = catalogueGrid(props.detail)
   if (grid.rows.length === 0) {
     return (
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         The latest week recorded no catalogue results.
       </Text>
     )
   }
   return (
-    <Card border radius={2} overflow="auto">
+    <Card padding={0} style={{overflow: 'auto'}}>
       <table style={{width: '100%', borderCollapse: 'collapse'}} data-testid="engine-catalogue">
         <thead>
           <tr>
@@ -257,14 +259,15 @@ function CatalogueTable(props: {detail: EngineConfidenceDetail}) {
                 const presentation = STATUS_PRESENTATION[cell.status]
                 return (
                   <CellText key={cell.suite}>
-                    <Badge
-                      fontSize={0}
-                      tone={presentation.tone}
+                    <span
                       data-status={cell.status}
                       aria-label={`${row.id} ${cell.suite}: ${presentation.label}`}
                     >
-                      {presentation.label}
-                    </Badge>
+                      <Badge
+                        variant={BADGE_VARIANT[presentation.tone]}
+                        label={presentation.label}
+                      />
+                    </span>
                   </CellText>
                 )
               })}
@@ -278,14 +281,14 @@ function CatalogueTable(props: {detail: EngineConfidenceDetail}) {
 
 function SectionHeader(props: {title: string; note: string}) {
   return (
-    <Flex alignItems="baseline" gap={2}>
-      <Text size={1} weight="semibold" as="div" trim={true}>
+    <HStack align="center" gap={2}>
+      <Text type="supporting" weight="semibold" as="div">
         {props.title}
       </Text>
-      <Text size={1} muted as="div" trim={true}>
+      <Text type="supporting" color="secondary" as="div">
         {props.note}
       </Text>
-    </Flex>
+    </HStack>
   )
 }
 
@@ -305,8 +308,8 @@ export function EngineConfidencePanel(props: {
 
   if (error) {
     return (
-      <Card tone="critical" border padding={3} radius={2}>
-        <Text size={1} as="div" trim={true} tone="critical">
+      <Card variant={CARD_VARIANT.critical} padding={3}>
+        <Text type="supporting" as="div">
           Couldn&apos;t load engine confidence runs: {error}.
         </Text>
       </Card>
@@ -314,19 +317,15 @@ export function EngineConfidencePanel(props: {
   }
   if (loading) {
     return (
-      <Flex alignItems="center" justifyContent="center" padding={6}>
-        <Spinner
-          style={{
-            color: 'var(--sui-foreground-low)',
-          }}
-        />
-      </Flex>
+      <HStack align="center" justify="center" padding={6}>
+        <Spinner shade="subtle" />
+      </HStack>
     )
   }
   if (latest === undefined) {
     return (
-      <Card tone="transparent" border padding={4} radius={2}>
-        <Text size={1} muted as="div" trim={true}>
+      <Card variant={CARD_VARIANT.transparent} padding={5}>
+        <Text type="supporting" color="secondary" as="div">
           No engine confidence runs in this range. The score is computed once a week from main; try
           a longer range, or use <code>?source=demo</code> to see the tab with sample data.
         </Text>
@@ -337,12 +336,9 @@ export function EngineConfidencePanel(props: {
   const scoreSeries = seriesFor(series, ENGINE_SCORE_KEY)
   const studioSeries = seriesFor(series, ENGINE_STUDIO_SCORE_KEY)
   return (
-    <Flex gap={6} paddingTop={3} flexDirection="column">
-      <VStack gap={4}>
-        <Grid
-          gridTemplateColumns={['repeat(1, minmax(0, 1fr))', 'repeat(2, minmax(0, 1fr))']}
-          gap={3}
-        >
+    <VStack gap={6} paddingBlockStart={3}>
+      <VStack gap={5}>
+        <Grid columns={2} gap={3}>
           {hasPoints(scoreSeries) ? (
             <WeeklyCard
               title="Total engine confidence"
@@ -400,6 +396,6 @@ export function EngineConfidencePanel(props: {
           </VStack>
         </>
       )}
-    </Flex>
+    </VStack>
   )
 }

@@ -1,7 +1,6 @@
-import {Box} from '@sanity/ui'
-import {Tooltip} from '@sanity/ui/tooltip'
+import {Text} from '@astryxdesign/core/Text'
+import {Tooltip} from '@astryxdesign/core/Tooltip'
 import {useState} from 'react'
-import {Text} from 'ui5'
 
 import {relativeDate} from './dates'
 
@@ -15,16 +14,13 @@ export function RelativeDate(props: {dateTime: string; size?: 0 | 1; muted?: boo
   const {dateTime, size = 1, muted} = props
   const [now] = useState(() => Date.now())
   return (
-    <Tooltip
-      content={
-        <Box padding={2}>
-          <Text size={1} as="div" trim={true}>
-            {new Date(dateTime).toLocaleString()}
-          </Text>
-        </Box>
-      }
-    >
-      <Text size={size} muted={muted} as="div" trim={true}>
+    <Tooltip content={new Date(dateTime).toLocaleString()}>
+      <Text
+        size={size === 0 ? 'xsm' : undefined}
+        type={size === 0 ? undefined : 'supporting'}
+        color={muted ? 'secondary' : undefined}
+        as="div"
+      >
         {relativeDate(dateTime, now)}
       </Text>
     </Tooltip>
