@@ -158,6 +158,15 @@ lead adds it to the rule's `ignores.attributes` in `.oxlintrc.json`. That's the 
 - Revert environment churn: `pnpm install` drops `react-hook-form` from `minimumReleaseAgeExclude`
   in `pnpm-workspace.yaml` (restore it), and the build rewrites `inlinedDependencies`.
 
+## Shared datasets
+
+The dev studio's `test` dataset (project `ppsg7ml5`) is shared with the other arms. Seed only what
+you need, and give every seeded document an id prefix unique to you
+(`arm2-<your agent id>-<name>`, drafts as `drafts.arm2-<your agent id>-<name>`). Record each id
+in your report. Clean up by deleting exactly those ids. Never delete by type, query or time
+window. An e2e dataset you created yourself (`cursor_ci_<hex>` on staging) is yours to delete
+whole.
+
 ## Branches
 
 Workers push `cody/ui-eval-stylex-uisdk-<phase>-<area>-<suffix>` (their own required prefix and
