@@ -14,7 +14,7 @@ import {
 } from 'react'
 import {type IntentParameters, useIntentLink} from 'sanity/router'
 
-import {Box, Flex, IconButton, useTheme_v2, type FlexProps} from '../../../kit'
+import {Box, Flex, IconButton, type FlexProps} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 
 /**
@@ -24,6 +24,14 @@ import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
  */
 const ROW_ITEM_SELECTED =
   ':is([data-detail-link-row]:has([data-ui="MenuItem"]:is([data-selected], [data-highlighted])) *)'
+
+/** A row whose menu item the menu highlights, or keeps highlighted while the link is hovered. */
+const ROW_HIGHLIGHTED =
+  ':is([data-detail-link-row]:has([data-ui="MenuItem"]:is([data-highlighted], [data-hovered])) *)'
+
+/** A row whose menu item is the selected one. */
+const ROW_SELECTED =
+  ':is([data-detail-link-row]:has([data-ui="MenuItem"]:is([data-selected], [data-pressed])) *)'
 
 const styles = stylex.create({
   /**
@@ -52,41 +60,34 @@ const styles = stylex.create({
    *
    * The button draws its own box from its text colour: a 1px border and a faint fill, so it
    * reads as a separate button on the row rather than part of the row's own click target. Both
-   * mix `currentColor`, so the box follows the arrow onto every row state (hovered, selected) in
-   * light and dark mode, and the hover fill is a little stronger.
+   * mix `currentColor`, so the box follows the arrow onto every row state in light and dark mode,
+   * and the hover fill is a little stronger.
    *
-   * While the menu marks the row's item selected, the arrow takes the item's text colour,
-   * `--detail-link-selected-fg`, at rest and on hover. A menu marks its active item selected (the
-   * one under the pointer or keyboard focus), not only the selected perspective, so this follows
-   * the attribute. The focus ring takes it too: the default ring is the accent colour, the colour
-   * of the selected row's fill, so it would vanish there. The row's text colour stays at 3:1 or
-   * more against that fill.
+   * The link lies beside the menu item, not in it, so it does not inherit the colours the item
+   * takes when the menu highlights or selects it. It names the item's colours for each state
+   * itself, read off the row (`data-detail-link-row`) that holds both.
    */
   detailLink: {
     'pointerEvents': 'auto',
     '--card-fg-color': {
       'default': semantic['--sanity-color-bleed-default-enabled-fg'],
-      [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
-      ':hover': {
-        default: semantic['--sanity-color-bleed-default-hovered-fg'],
-        [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
+      ':hover': semantic['--sanity-color-bleed-default-hovered-fg'],
+      ':active': semantic['--sanity-color-bleed-default-pressed-fg'],
+      [ROW_SELECTED]: {
+        default: semantic['--sanity-color-bleed-default-selected-fg'],
+        [ROW_HIGHLIGHTED]: semantic['--sanity-color-bleed-default-hovered-fg'],
       },
-      ':active': {
-        default: semantic['--sanity-color-bleed-default-pressed-fg'],
-        [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
-      },
+      [ROW_HIGHLIGHTED]: semantic['--sanity-color-bleed-default-hovered-fg'],
     },
     '--card-icon-color': {
       'default': semantic['--sanity-color-bleed-default-enabled-icon'],
-      [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
-      ':hover': {
-        default: semantic['--sanity-color-bleed-default-hovered-icon'],
-        [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
+      ':hover': semantic['--sanity-color-bleed-default-hovered-icon'],
+      ':active': semantic['--sanity-color-bleed-default-pressed-icon'],
+      [ROW_SELECTED]: {
+        default: semantic['--sanity-color-bleed-default-selected-icon'],
+        [ROW_HIGHLIGHTED]: semantic['--sanity-color-bleed-default-hovered-icon'],
       },
-      ':active': {
-        default: semantic['--sanity-color-bleed-default-pressed-icon'],
-        [ROW_ITEM_SELECTED]: 'var(--detail-link-selected-fg)',
-      },
+      [ROW_HIGHLIGHTED]: semantic['--sanity-color-bleed-default-hovered-icon'],
     },
     'backgroundColor': {
       'default': 'color-mix(in srgb, currentColor 8%, transparent)',
@@ -95,12 +96,8 @@ const styles = stylex.create({
     },
     'boxShadow': {
       'default': 'inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent)',
-      ':focus-visible': {
-        default:
-          'inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent), 0 0 0 1px var(--card-bg-color), 0 0 0 3px var(--card-focus-ring-color)',
-        [ROW_ITEM_SELECTED]:
-          'inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent), 0 0 0 1px var(--card-bg-color), 0 0 0 3px var(--detail-link-selected-fg)',
-      },
+      ':focus-visible':
+        'inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent), 0 0 0 1px var(--card-bg-color), 0 0 0 3px var(--card-focus-ring-color)',
     },
   },
   /**
@@ -247,14 +244,6 @@ export function PerspectiveDetailLink(
     ...paddingProps
   } = props
   const {href, onClick} = useIntentLink({intent, params, onClick: onNavigate})
-  const {color} = useTheme_v2()
-  // The link sits beside the menu item, not in it, so it does not inherit the colour the item
-  // takes when the menu marks it selected (the active item, under the pointer or keyboard focus).
-  // The link's styles read the same theme value from this variable while the item is selected.
-  const linkStyle = {
-    '--detail-link-selected-fg': color.selectable.default.selected.fg,
-  } as CSSProperties
-
   return (
     // Centred on the row, like the menu item's own right icon
     <Flex alignItems="center" xstyle={styles.detailLinkContainer} style={style} {...paddingProps}>
@@ -273,7 +262,6 @@ export function PerspectiveDetailLink(
           // The link sits in a `role="menu"`, whose children must be menu items; the menu's own
           // arrow-key handling still skips it, since it is not one of the menu's registered items
           role="menuitem"
-          style={linkStyle}
           xstyle={styles.detailLink}
           // Menu items leave the tab order to the menu; the right arrow key reaches the link
           tabIndex={-1}

@@ -1,3 +1,4 @@
+import {semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {type ReleaseDocument} from '@sanity/client'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {EyeClosedIcon} from '@sanity/icons/EyeClosed'
@@ -31,6 +32,13 @@ import {
 } from '../PerspectiveDetailLink'
 import {ReleasesMenuItemIndicator} from './ReleasesLayerIndicator'
 
+/** A row the menu highlights (the pointer or keyboard), or keeps highlighted while its detail link is hovered. */
+const HIGHLIGHTED_ITEM =
+  ':is([data-ui="MenuItem"]:is([data-highlighted], [data-hovered], :hover) *)'
+
+/** The selected row. */
+const SELECTED_OR_PRESSED_ITEM = ':is([data-ui="MenuItem"]:is([data-selected], [data-pressed]) *)'
+
 /** A row under the pointer, or kept highlighted while its detail link is hovered. */
 const HOVERED_ITEM = ':is([data-ui="MenuItem"]:hover *, [data-ui="MenuItem"][data-hovered] *)'
 
@@ -59,9 +67,20 @@ const styles = stylex.create({
   iconWrapperExcluded: {
     opacity: 0,
   },
-  /** The avatar's svg needs the card background to visually sit on top of the line indicator. */
+  /**
+   * The avatar's svg takes the row's own background, so it visually sits on top of the line
+   * indicator. The kit menu item colours its row from the theme's bleed tokens and sets no
+   * `--card-bg-color`, so the svg names the same tokens for each state.
+   */
   avatarIcon: {
-    backgroundColor: 'var(--card-bg-color)',
+    backgroundColor: {
+      default: 'var(--card-bg-color)',
+      [SELECTED_OR_PRESSED_ITEM]: {
+        default: semantic['--sanity-color-bleed-default-selected-bg'],
+        [HIGHLIGHTED_ITEM]: semantic['--sanity-color-bleed-default-hovered-bg'],
+      },
+      [HIGHLIGHTED_ITEM]: semantic['--sanity-color-bleed-default-hovered-bg'],
+    },
   },
   /**
    * In the variants beta's menu, on the selected fill (the selected release, or the row under the

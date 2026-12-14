@@ -32,6 +32,12 @@ const styles = stylex.create({
    * that meet the pill.
    */
   card: {
+    // The kit card draws its border as an inset ring, so the 1px inset that v4's real border took
+    // is padding here: the chip is 33px tall, and the controls never cover the ring
+    paddingTop: 1,
+    paddingRight: 1,
+    paddingBottom: 1,
+    paddingLeft: 1,
     overflow: 'hidden',
     // A block-level card stretches to its parent. The chip should stay as wide
     // as the trigger, including when it is not a flex item.
