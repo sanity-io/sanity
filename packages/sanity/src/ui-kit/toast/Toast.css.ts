@@ -5,7 +5,9 @@ import {css, keyframes} from '#styled-system/css'
 // (the props engine), the z-index from the layer it sits in.
 export const viewport = css({
   position: 'fixed',
-  bottom: 0,
+  // `--kit-toast-offset` lifts the viewport above the one of `@sanity/ui` v4 while both are mounted
+  // (`useLegacyToastOffset`)
+  bottom: 'var(--kit-toast-offset, 0px)',
   right: 0,
   boxSizing: 'border-box',
   display: 'grid',
