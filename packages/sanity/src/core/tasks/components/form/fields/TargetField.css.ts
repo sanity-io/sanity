@@ -1,11 +1,14 @@
 import {css} from '#styled-system/css'
 
 export const emptyReferenceRoot = css({
-  '&:focus, &:focus-visible': {
+  '&&': {
+    borderColor: 'var(--card-border-color)',
+  },
+  '&&:focus, &&:focus-visible': {
     outline: 'none',
     borderColor: 'var(--card-focus-ring-color)',
   },
-  '&:hover': {
+  '&&:hover': {
     borderColor: 'var(--sanity-color-input-default-hovered-border)',
   },
 })
@@ -19,6 +22,9 @@ export const placeholder = css({
 
 /** Shows and hides the remove button on hover or focus. */
 export const targetRoot = css({
+  '&&': {
+    borderColor: 'var(--card-border-color)',
+  },
   'position': 'relative',
   '& [data-ui="show-on-hover"]': {
     opacity: 0,

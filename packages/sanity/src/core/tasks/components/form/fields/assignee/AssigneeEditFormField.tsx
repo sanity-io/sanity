@@ -75,7 +75,7 @@ export function AssigneeEditFormField(props: AssigneeEditFormFieldProps) {
             </Flex>
 
             {value && mentionedUser && !mentionedUser.granted && (
-              <Badge density="compact" text={t('form.input.assignee.unauthorized.text')} />
+              <Badge text={t('form.input.assignee.unauthorized.text')} />
             )}
           </Flex>
         </Button>

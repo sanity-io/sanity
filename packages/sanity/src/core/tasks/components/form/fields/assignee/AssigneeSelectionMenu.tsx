@@ -39,9 +39,7 @@ function MentionUserMenuItem(props: {
             </Text>
           </Flex>
 
-          {!user.granted && (
-            <Badge density="compact" text={t('form.input.assignee.unauthorized.text')} />
-          )}
+          {!user.granted && <Badge text={t('form.input.assignee.unauthorized.text')} />}
         </Flex>
       )}
     />

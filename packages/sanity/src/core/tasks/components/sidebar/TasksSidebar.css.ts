@@ -18,7 +18,7 @@ export const headerStack = css({
 
 export const contentFlex = css({
   // The ui5 Flex also gets `overflow="auto"` (`.sui-overflow-auto`, (0,1,0), in the static
-  // ui5 sheet); the styled() wrapper only won that tie by injection order, so add a second class.
+  // ui5 sheet), so repeat the class to win over it.
   '&&': {
     overflowY: 'scroll',
     overflowX: 'hidden',
