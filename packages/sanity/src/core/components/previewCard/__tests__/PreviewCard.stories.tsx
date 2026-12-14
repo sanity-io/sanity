@@ -1,8 +1,8 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Box, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Icon, Text} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {TextWithTone} from '../../textWithTone/TextWithTone'
 import {PreviewCard} from '../PreviewCard'
 
@@ -17,14 +17,14 @@ const AUTHORS = ['Leo Tolstoy', 'Jane Austen', 'Fyodor Dostoevsky', 'Virginia Wo
 
 function Row(props: {title: string; status?: string}) {
   return (
-    <Flex align="center" gap={3} padding={2}>
+    <Flex alignItems="center" gap={3} padding={2}>
       <Icon
         muted
         size={1}
         icon={DocumentIcon}
         style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
       />
-      <Box flex={1}>
+      <Box flexBasis="0%" flexGrow={1}>
         <Text size={1} truncate={1} as="div" trim={true} style={{color: 'inherit'}}>
           {props.title}
         </Text>
@@ -62,21 +62,21 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5} padding={4}>
-      <Stack gap={3} style={{maxWidth: 320}}>
+    <Flex flexDirection="column" gap={5} padding={4}>
+      <Flex flexDirection="column" gap={3} maxWidth="320px">
         {STATES.map(({label, props}) => (
-          <Stack gap={2} key={label}>
+          <VStack gap={2} key={label}>
             <Text muted size={0} weight="medium" as="div" trim={true}>
               {label}
             </Text>
             <PreviewCard padding={1} radius={2} {...props}>
               <Row status="Unpublished" title="Anna Karenina" />
             </PreviewCard>
-          </Stack>
+          </VStack>
         ))}
-      </Stack>
-      <Card border overflow="hidden" radius={2} style={{maxWidth: 320}}>
-        <Stack gap={0}>
+      </Flex>
+      <Box border className={toneClassName()} maxWidth="320px" overflow="hidden" radius={2}>
+        <VStack gap={0}>
           {AUTHORS.map((author, index) => (
             <PreviewCard
               as="button"
@@ -91,8 +91,8 @@ export const AllVariants: Story = {
               <Row status={index === 2 ? 'Draft' : undefined} title={author} />
             </PreviewCard>
           ))}
-        </Stack>
-      </Card>
-    </Stack>
+        </VStack>
+      </Box>
+    </Flex>
   ),
 }

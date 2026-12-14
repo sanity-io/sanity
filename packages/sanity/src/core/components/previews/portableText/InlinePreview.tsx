@@ -1,9 +1,10 @@
+import {Text} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewMedia, renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
-import {MediaSpan, RootSpan, TextSpan} from './InlinePreview.styled'
+import {mediaSpan, rootSpan, textSpan} from './InlinePreview.css'
 
 /**
  * @hidden
@@ -31,17 +32,24 @@ export function InlinePreview(props: InlinePreviewProps) {
   } = props
 
   return (
-    <RootSpan data-testid="inline-preview">
+    <span className={rootSpan} data-testid="inline-preview">
       {media && (
-        <MediaSpan data-testid="inline-preview-media">
+        <span className={mediaSpan} data-testid="inline-preview-media">
           {renderPreviewMedia(media, 'inline', mediaDimensions)}
           <span />
-        </MediaSpan>
+        </span>
       )}
 
-      <TextSpan data-testid="inline-preview-title" size={1} trim={true} truncate={1}>
+      <Text
+        as="span"
+        className={textSpan}
+        data-testid="inline-preview-title"
+        size={1}
+        trim={true}
+        truncate={1}
+      >
         {renderPreviewNode(title, 'inline', fallbackTitle)}
-      </TextSpan>
-    </RootSpan>
+      </Text>
+    </span>
   )
 }

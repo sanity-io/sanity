@@ -1,26 +1,27 @@
 import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {rem} from '../../../../ui-components/hooks/units'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
+import {descriptionText, statusBox} from './DetailPreview.css'
 import {
   DescriptionSkeleton,
-  DescriptionText,
   MediaSkeleton,
-  RootFlex,
-  StatusBox,
   SubtitleSkeleton,
   TitleSkeleton,
-} from './DetailPreview.styled'
+} from './DetailPreviewSkeletons'
 
 /**
  * @hidden
  * @beta
  */
 export type DetailPreviewProps = PreviewProps<'detail'>
+
+const ROOT_HEIGHT = rem(PREVIEW_SIZES.detail.media.height)
 
 const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   ...PREVIEW_SIZES.detail.media,
@@ -47,9 +48,9 @@ export function DetailPreview(props: DetailPreviewProps) {
   const {t} = useTranslation()
 
   const statusNode = status && (
-    <StatusBox marginLeft={3} paddingRight={1}>
+    <Box className={statusBox} marginLeft={3} paddingRight={1}>
       {renderPreviewNode(status, 'detail')}
-    </StatusBox>
+    </Box>
   )
 
   if (isPlaceholder) {
@@ -59,8 +60,10 @@ export function DetailPreview(props: DetailPreviewProps) {
     const showSubtitleSkeleton = subtitle === undefined || Boolean(subtitle)
 
     return (
-      <RootFlex
+      <Flex
+        alignItems="center"
         data-testid="detail-preview"
+        height={ROOT_HEIGHT}
         paddingLeft={media ? 2 : 3}
         paddingRight={2}
         paddingY={2}
@@ -87,13 +90,15 @@ export function DetailPreview(props: DetailPreviewProps) {
 
           {statusNode}
         </Flex>
-      </RootFlex>
+      </Flex>
     )
   }
 
   return (
-    <RootFlex
+    <Flex
+      alignItems="center"
       data-testid="detail-preview"
+      height={ROOT_HEIGHT}
       paddingLeft={media ? 2 : 3}
       paddingRight={2}
       paddingY={2}
@@ -130,9 +135,9 @@ export function DetailPreview(props: DetailPreviewProps) {
 
             {description && (
               <Box marginTop={1}>
-                <DescriptionText muted size={1} forwardedAs="div" trim={true} truncate={2}>
+                <Text as="div" className={descriptionText} muted size={1} trim={true} truncate={2}>
                   {renderPreviewNode(description, 'detail')}
-                </DescriptionText>
+                </Text>
               </Box>
             )}
           </Flex>
@@ -142,6 +147,6 @@ export function DetailPreview(props: DetailPreviewProps) {
 
         {children}
       </Flex>
-    </RootFlex>
+    </Flex>
   )
 }

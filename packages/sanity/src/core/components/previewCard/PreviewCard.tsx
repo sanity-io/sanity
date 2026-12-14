@@ -1,22 +1,14 @@
-import {Card, type CardProps} from '@sanity/ui'
-import {type ElementType, type HTMLProps, useMemo, type RefAttributes} from 'react'
+import {clsx} from 'clsx'
+import {type HTMLAttributes, type Ref, useMemo} from 'react'
 import {PreviewCardContext} from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
+import {Box, type LayoutProps} from 'ui5'
 
-/** @internal */
-const StyledCard = styled(Card)(() => {
-  return css`
-    /* TextWithTone uses its own logic to set color, and we therefore need */
-    /* to override this logic in order to set the correct color in different states */
-    &[data-selected],
-    &[data-pressed],
-    &:active {
-      [data-ui='TextWithTone'] {
-        color: inherit;
-      }
-    }
-  `
-})
+import {
+  SelectableCard,
+  type SelectableCardProps,
+} from '../../../ui-components/selectableCard/SelectableCard'
+import {toneClassName} from '../../../ui-components/tones/tones'
+import {previewCard, referenceInputPreviewCard} from './PreviewCard.css'
 
 /** @internal */
 export interface PreviewCardContextValue {
@@ -24,33 +16,81 @@ export interface PreviewCardContextValue {
 }
 
 /**
+ * The props of `PreviewCard`: those of an interactive surface, `SelectableCard`, with the
+ * handlers and the ref of any element, and the props of the link component `as` names.
+ *
+ * @hidden
+ * @internal
+ */
+export type PreviewCardProps = Omit<
+  SelectableCardProps,
+  keyof HTMLAttributes<HTMLElement> | 'ref' | 'disabled' | keyof LayoutProps | 'type'
+> &
+  Omit<LayoutProps, 'tone'> &
+  Omit<HTMLAttributes<HTMLElement>, keyof LayoutProps> & {
+    disabled?: boolean
+    ref?: Ref<HTMLElement>
+    tone?: SelectableCardProps['tone']
+    type?: SelectableCardProps['type']
+  } & {[prop: string]: unknown}
+
+/**
  * @hidden
  * @internal */
-export function PreviewCard(
-  props: CardProps<ElementType> &
-    Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'> &
-    RefAttributes<HTMLDivElement>,
-) {
-  const {ref, children, selected, as, ...restProps} = props
+export function PreviewCard(props: PreviewCardProps) {
+  const {children, className, selected, as, ...restProps} = props
 
   const value = useMemo(() => ({selected}), [selected])
 
+  const content = (
+    <PreviewCardContext.Provider value={value}>{children}</PreviewCardContext.Provider>
+  )
+
+  if (!as || as === 'div') {
+    const {
+      tone = 'default',
+      muted,
+      pressed: _pressed,
+      type: _type,
+      __unstable_focusRing: _focusRing,
+      display: _display,
+      flex,
+      width,
+      ...boxProps
+    } = restProps
+    return (
+      <Box
+        data-ui="PreviewCard"
+        {...(flex === undefined ? undefined : {flexBasis: '0%', flexGrow: flex, flexShrink: 1})}
+        {...(boxProps as object)}
+        className={clsx(tone !== 'inherit' && toneClassName(tone, {muted}), previewCard, className)}
+        data-selected={selected ? '' : undefined}
+        width={(Array.isArray(width) ? width[0] : width) ?? undefined}
+      >
+        {content}
+      </Box>
+    )
+  }
+
   return (
-    <StyledCard data-ui="PreviewCard" {...restProps} forwardedAs={as} ref={ref} selected={selected}>
-      <PreviewCardContext.Provider value={value}>{children}</PreviewCardContext.Provider>
-    </StyledCard>
+    <SelectableCard
+      data-ui="PreviewCard"
+      {...(restProps as object)}
+      as={as}
+      className={clsx(previewCard, className)}
+      selected={selected}
+    >
+      {content}
+    </SelectableCard>
   )
 }
 
 /**
- *  This is a workaround for a circular import issue.
- * Calling `styled(PreviewCard)` at program load time triggered a build error with the commonjs bundle because it tried
- * to access the PreviewCard variable/symbol before it was initialized.
- * The workaround is to colocate the styled component with the component itself.
+ * A `PreviewCard` that keeps its height while the preview inside is loading.
+ *
  * @internal
  */
-export const ReferenceInputPreviewCard = styled(PreviewCard)`
-  /* this is a hack to avoid layout jumps while previews are loading
-    there's probably better ways of solving this */
-  min-height: 36px;
-`
+export function ReferenceInputPreviewCard(props: PreviewCardProps) {
+  const {className, ...rest} = props
+  return <PreviewCard {...rest} className={clsx(referenceInputPreviewCard, className)} />
+}

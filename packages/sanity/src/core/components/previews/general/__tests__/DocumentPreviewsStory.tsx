@@ -1,9 +1,9 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {EditIcon} from '@sanity/icons/Edit'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {CompactPreview} from '../CompactPreview'
 import {DefaultPreview} from '../DefaultPreview'
 import {DetailPreview} from '../DetailPreview'
@@ -22,7 +22,7 @@ const STATUS = (
 export function DocumentPreviewsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box className={toneClassName()} maxWidth="420px" padding={4}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -73,7 +73,7 @@ export function DocumentPreviewsStory() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }
