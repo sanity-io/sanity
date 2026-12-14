@@ -79,6 +79,17 @@ export const styles = stylex.create({
   suffixPadding: (px: number) => ({
     paddingRight: px,
   }),
+  prefixPadding: (px: number) => ({
+    paddingLeft: px,
+  }),
+  prefix: {
+    alignItems: 'center',
+    bottom: 0,
+    display: 'flex',
+    left: 0,
+    position: 'absolute',
+    top: 0,
+  },
   suffix: {
     alignItems: 'center',
     bottom: 0,
@@ -99,6 +110,8 @@ export interface StudioInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
   padding?: number
   /** A theme radius index. */
   radius?: number
+  /** Content drawn inside the input, at its start. */
+  prefix?: ReactNode
   /** Content drawn inside the input, at its end. */
   suffix?: ReactNode
 }
@@ -118,6 +131,7 @@ export function StudioInput(props: StudioInputProps & RefAttributes<HTMLInputEle
     fontSize = 2,
     padding = 3,
     radius = 3,
+    prefix,
     readOnly,
     suffix,
     style,
@@ -126,6 +140,8 @@ export function StudioInput(props: StudioInputProps & RefAttributes<HTMLInputEle
   const inputRef = useRef<HTMLInputElement | null>(null)
   const [suffixElement, setSuffixElement] = useState<HTMLElement | null>(null)
   const suffixSize = useElementSize(suffixElement)
+  const [prefixElement, setPrefixElement] = useState<HTMLElement | null>(null)
+  const prefixSize = useElementSize(prefixElement)
 
   useImperativeHandle<HTMLInputElement | null, HTMLInputElement | null>(ref, () => inputRef.current)
 
@@ -143,10 +159,16 @@ export function StudioInput(props: StudioInputProps & RefAttributes<HTMLInputEle
     customValidity ? styles.invalid : null,
     disabled && styles.disabled,
     suffix ? styles.suffixPadding(suffixSize?.border.width ?? 0) : null,
+    prefix ? styles.prefixPadding(prefixSize?.border.width ?? 0) : null,
   )
 
   return (
     <span data-ui="TextInput" {...stylex.props(styles.root)}>
+      {prefix ? (
+        <span ref={setPrefixElement} {...stylex.props(styles.prefix)}>
+          {prefix}
+        </span>
+      ) : null}
       <input
         {...rest}
         aria-invalid={customValidity ? true : rest['aria-invalid']}

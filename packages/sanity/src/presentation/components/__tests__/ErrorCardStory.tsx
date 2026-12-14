@@ -1,10 +1,12 @@
-import {Card, Stack} from '@sanity/ui'
+import {VStack} from '@astryxdesign/core/VStack'
 import noop from 'lodash-es/noop.js'
-import {Code, Text, Eyebrow} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../core/astryx'
+import {TextWithTone} from '../../../core/components/textWithTone/TextWithTone'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
 import {ErrorCard} from '../ErrorCard'
+import {ErrorDetails} from '../ErrorDetails'
 
 const FRAME_STYLE = {height: 200}
 const MESSAGE = 'Preview iframe failed to load.'
@@ -12,16 +14,9 @@ const MESSAGE = 'Preview iframe failed to load.'
 // The editor DocumentPane / DocumentListPane fill the children slot with a
 // dev-mode critical card between the message and the action row.
 const DEV_DETAILS = (
-  <Card padding={3} radius={2} tone="critical">
-    <Stack gap={3}>
-      <Eyebrow muted size={0} tone="critical" as="div" trim>
-        Error details
-      </Eyebrow>
-      <Code size={1} trim>
-        Cannot read properties of undefined (reading &apos;_id&apos;)
-      </Code>
-    </Stack>
-  </Card>
+  <ErrorDetails label="Error details">
+    Cannot read properties of undefined (reading &apos;_id&apos;)
+  </ErrorDetails>
 )
 
 /**
@@ -34,52 +29,52 @@ const DEV_DETAILS = (
 export function ErrorCardStory() {
   return (
     <TestWrapper i18nBundles={[presentationUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card padding={4}>
-        <Stack gap={5}>
-          <Stack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+      <StudioCard padding={4}>
+        <VStack gap={8}>
+          <VStack gap={2}>
+            <TextWithTone tone="neutral" muted size={1} weight="medium">
               message only
-            </Text>
+            </TextWithTone>
             <div style={FRAME_STYLE}>
               <ErrorCard message={MESSAGE} />
             </div>
-          </Stack>
-          <Stack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+          </VStack>
+          <VStack gap={2}>
+            <TextWithTone tone="neutral" muted size={1} weight="medium">
               retry
-            </Text>
+            </TextWithTone>
             <div style={FRAME_STYLE}>
               <ErrorCard message={MESSAGE} onRetry={noop} />
             </div>
-          </Stack>
-          <Stack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+          </VStack>
+          <VStack gap={2}>
+            <TextWithTone tone="neutral" muted size={1} weight="medium">
               continue anyway
-            </Text>
+            </TextWithTone>
             <div style={FRAME_STYLE}>
               <ErrorCard message={MESSAGE} onContinueAnyway={noop} />
             </div>
-          </Stack>
-          <Stack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+          </VStack>
+          <VStack gap={2}>
+            <TextWithTone tone="neutral" muted size={1} weight="medium">
               retry and continue
-            </Text>
+            </TextWithTone>
             <div style={FRAME_STYLE}>
               <ErrorCard message={MESSAGE} onContinueAnyway={noop} onRetry={noop} />
             </div>
-          </Stack>
-          <Stack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+          </VStack>
+          <VStack gap={2}>
+            <TextWithTone tone="neutral" muted size={1} weight="medium">
               retry with dev-mode details (editor panes)
-            </Text>
+            </TextWithTone>
             <div style={{height: 280}}>
               <ErrorCard message={MESSAGE} onRetry={noop}>
                 {DEV_DETAILS}
               </ErrorCard>
             </div>
-          </Stack>
-        </Stack>
-      </Card>
+          </VStack>
+        </VStack>
+      </StudioCard>
     </TestWrapper>
   )
 }

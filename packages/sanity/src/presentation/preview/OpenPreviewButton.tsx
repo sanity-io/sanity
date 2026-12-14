@@ -2,7 +2,6 @@ import {LaunchIcon} from '@sanity/icons/Launch'
 import {useSelector} from '@xstate/react'
 import {useCallback, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text} from 'ui5'
 
 import {Button} from '../../ui-components/button/Button'
 import {Tooltip} from '../../ui-components/tooltip/Tooltip'
@@ -75,11 +74,7 @@ export function OpenPreviewButton(
   return (
     <Tooltip
       animate
-      content={
-        <Text size={1} as="div" trim={true}>
-          {t('share-url.menu-item.open.text')}
-        </Text>
-      }
+      content={t('share-url.menu-item.open.text')}
       fallbackPlacements={['bottom-start']}
       placement="bottom"
       portal

@@ -1,9 +1,9 @@
+import {HStack} from '@astryxdesign/core/HStack'
 import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {StateLink} from 'sanity/router'
-import {Box, Flex, PressArea} from 'ui5'
 
 import {
   BreadcrumbItemContent,
@@ -13,6 +13,13 @@ import {
 import {getDefaultVariant} from '../../core/perspective/getDefaultVariant'
 import {useDocumentPreviewValues} from '../../core/tasks/hooks/useDocumentPreviewValues'
 import {presentationLocaleNamespace} from '../i18n'
+
+const styles = stylex.create({
+  row: {
+    minWidth: 0,
+    width: '100%',
+  },
+})
 
 function useCrumbTitle(documentId: string, documentType: string): string | undefined {
   const {t} = useTranslation(presentationLocaleNamespace)
@@ -38,18 +45,17 @@ function MainDocumentCrumb(props: {
 
   return (
     <>
-      <Box {...stylex.props(breadcrumbItemStyles.item)} minWidth="0">
-        <PressArea
+      <div {...stylex.props(breadcrumbItemStyles.item)}>
+        <StateLink
           {...stylex.props(breadcrumbItemStyles.press)}
-          as={StateLink}
           state={linkState}
           data-testid="presentation-main-document-link"
           title={title}
           aria-label={title}
         >
           <BreadcrumbItemContent title={title} capitalize={false} />
-        </PressArea>
-      </Box>
+        </StateLink>
+      </div>
       <SeparatorItem>/</SeparatorItem>
     </>
   )
@@ -74,10 +80,11 @@ export function DocumentBreadcrumb(props: {
   const documentTitle = useCrumbTitle(documentId, documentType)
 
   return (
-    <Flex
-      alignItems="center"
+    <HStack
+      align="center"
       data-testid="presentation-document-breadcrumb"
-      style={{minWidth: 0, width: '100%', flexWrap: 'nowrap'}}
+      wrap="nowrap"
+      xstyle={styles.row}
     >
       {mainDocument && (
         <MainDocumentCrumb
@@ -86,14 +93,13 @@ export function DocumentBreadcrumb(props: {
           linkState={mainDocument.linkState}
         />
       )}
-      <Box
+      <div
         {...stylex.props(breadcrumbItemStyles.item)}
-        minWidth="0"
         aria-current="location"
         data-testid="presentation-document-breadcrumb-current"
       >
         <BreadcrumbItemContent title={documentTitle} isSelected capitalize={false} />
-      </Box>
-    </Flex>
+      </div>
+    </HStack>
   )
 }

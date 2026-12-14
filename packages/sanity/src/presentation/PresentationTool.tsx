@@ -1,3 +1,4 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {
   type Controller,
   createConnectionMachine,
@@ -14,7 +15,7 @@ import {
   urlSearchParamVercelProtectionBypass,
   urlSearchParamVercelSetBypassCookie,
 } from '@sanity/preview-url-secret/constants'
-import {BoundaryElementProvider, useMediaIndex} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useActorRef, useSelector} from '@xstate/react'
 import {
   lazy,
@@ -28,8 +29,8 @@ import {
 } from 'react'
 import {type SanityDocument, type Tool, useDataset, useProjectId, useWorkspace} from 'sanity'
 import {type RouterContextValue, useRouter} from 'sanity/router'
-import {Flex} from 'ui5'
 
+import {BoundaryElementProvider, useMediaIndex} from '../core/astryx'
 import {COMMENTS_INSPECTOR_NAME} from '../core/comments/constants'
 import {type CommentIntentGetter} from '../core/comments/types'
 import {useUnique} from '../core/util/useUnique'
@@ -50,7 +51,6 @@ import {PresentationNavigateProvider} from './PresentationNavigateProvider'
 import {PresentationNavigator, usePresentationNavigator} from './PresentationNavigator'
 import {PresentationParamsProvider} from './PresentationParamsProvider'
 import {PresentationProvider} from './PresentationProvider'
-import {container} from './PresentationTool.css'
 import {Preview} from './preview/Preview'
 import {
   type FrameState,
@@ -74,6 +74,22 @@ import {usePresentationVariant} from './usePresentationVariant'
 import {useStatus} from './useStatus'
 import {useTargetOrigin} from './useTargetOrigin'
 import {debounce} from './util/debounce'
+
+const styles = stylex.create({
+  root: {
+    height: '100%',
+    overflowX: 'auto',
+  },
+  content: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  preview: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    height: '100%',
+  },
+})
 
 const LiveQueries = lazy(() => import('./loader/LiveQueries'))
 const PostMessageDocuments = lazy(() => import('./overlays/PostMessageDocuments'))
@@ -477,7 +493,7 @@ export default function PresentationTool(props: {
     }
   }, [toggleOverlay])
 
-  const [boundaryElement, setBoundaryElement] = useState<HTMLDivElement | null>(null)
+  const [boundaryElement, setBoundaryElement] = useState<HTMLElement | null>(null)
 
   const {navigatorEnabled, toggleNavigator} = usePresentationNavigator({
     unstable_navigator,
@@ -557,12 +573,7 @@ export default function PresentationTool(props: {
         <PresentationNavigateProvider navigate={navigateToDocument}>
           <PresentationParamsProvider params={params}>
             <SharedStateProvider comlink={visualEditingComlink}>
-              <Flex
-                className={container}
-                data-testid="presentation-root"
-                flexDirection="column"
-                height="100%"
-              >
+              <VStack data-testid="presentation-root" xstyle={styles.root}>
                 {isNarrow && (
                   <PresentationNarrowTabBar
                     activeTab={resolvedTab}
@@ -571,7 +582,7 @@ export default function PresentationTool(props: {
                     onTabChange={setActiveTab}
                   />
                 )}
-                <Flex flexDirection="column" flexBasis="0%" flexGrow={1}>
+                <VStack xstyle={styles.content}>
                   <Panels>
                     <PresentationNavigator
                       hidden={isNarrow && resolvedTab !== 'navigator'}
@@ -587,13 +598,7 @@ export default function PresentationTool(props: {
                       order={3}
                       hidden={isNarrow && resolvedTab !== 'preview'}
                     >
-                      <Flex
-                        flexDirection="column"
-                        flexBasis="0%"
-                        flexGrow={1}
-                        height="100%"
-                        ref={setBoundaryElement}
-                      >
+                      <VStack ref={setBoundaryElement} xstyle={styles.preview}>
                         <BoundaryElementProvider element={boundaryElement}>
                           <Preview
                             // @TODO move closer to the <iframe> element itself to allow for more precise handling of when to reload the iframe and when to reconnect when the target origin changes
@@ -629,7 +634,7 @@ export default function PresentationTool(props: {
                             handlesVariantChange={handlesVariantChange}
                           />
                         </BoundaryElementProvider>
-                      </Flex>
+                      </VStack>
                     </Panel>
                     <PresentationContent
                       documentId={params.id}
@@ -648,8 +653,8 @@ export default function PresentationTool(props: {
                       structureParams={structureParams}
                     />
                   </Panels>
-                </Flex>
-              </Flex>
+                </VStack>
+              </VStack>
             </SharedStateProvider>
           </PresentationParamsProvider>
         </PresentationNavigateProvider>

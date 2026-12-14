@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import {motion, type VariantLabels, type Variants} from 'motion/react'
 import {
   type ReactEventHandler,
@@ -7,13 +8,26 @@ import {
   type RefAttributes,
   ViewTransition,
 } from 'react'
-import {styled} from 'styled-components'
-import {Box} from 'ui5'
 
+import {mergeStyleXProps} from '../../core/form/components/mergeStyleXProps'
 import {
   STUDIO_RESIZE_TRANSITION_TYPE,
   studioViewTransitionClass,
 } from '../../core/viewTransitions/transitionTypes'
+
+const styles = stylex.create({
+  iframe: {
+    borderWidth: 0,
+    boxShadow: '0 0 0 1px var(--card-border-color)',
+    maxHeight: '100%',
+    width: '100%',
+  },
+  overlay: {
+    background: 'transparent',
+    inset: 0,
+    position: 'absolute',
+  },
+})
 
 /** Switching the preview between the desktop and mobile viewports */
 export const IFRAME_VIEWPORT_TRANSITION = 'sanity-iframe-viewport'
@@ -72,8 +86,8 @@ export function IFrame(props: IFrameProps & RefAttributes<HTMLIFrameElement>) {
   return (
     <>
       <ViewTransition default={IFRAME_VIEWPORT}>
-        <IFrameElement
-          style={style}
+        <motion.iframe
+          {...mergeStyleXProps(stylex.props(styles.iframe), {style})}
           animate={animate}
           initial={initial}
           onLoad={onLoad}
@@ -82,20 +96,7 @@ export function IFrame(props: IFrameProps & RefAttributes<HTMLIFrameElement>) {
           variants={variants}
         />
       </ViewTransition>
-      {preventClick && <IFrameOverlay />}
+      {preventClick && <div {...stylex.props(styles.overlay)} />}
     </>
   )
 }
-
-const IFrameElement = motion.create(styled.iframe`
-  box-shadow: 0 0 0 1px var(--card-border-color);
-  border: 0;
-  max-height: 100%;
-  width: 100%;
-`)
-
-const IFrameOverlay = styled(Box)`
-  position: absolute;
-  inset: 0;
-  background: transparent;
-`

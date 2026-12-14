@@ -1,9 +1,10 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Role} from '@sanity/types'
-import {Card, Stack} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../core/astryx'
+import {TextWithTone} from '../../../core/components/textWithTone/TextWithTone'
 import {LocaleProvider} from '../../../core/i18n/components/LocaleProvider'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
 import {MissingPreviewAccessCard} from '../MissingPreviewAccessCard'
@@ -24,26 +25,26 @@ export function MissingPreviewAccessCardStory() {
   return (
     <TestWrapper i18nBundles={[presentationUsEnglishLocaleBundle]} schemaTypes={[]}>
       <LocaleProvider>
-        <Card padding={4}>
-          <Stack gap={5}>
-            <Stack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+        <StudioCard padding={4}>
+          <VStack gap={8}>
+            <VStack gap={2}>
+              <TextWithTone tone="neutral" muted size={1} weight="medium">
                 named roles
-              </Text>
+              </TextWithTone>
               <div style={FRAME_STYLE}>
                 <MissingPreviewAccessCard onContinueAnyway={noop} roles={[VIEWER, CUSTOM_ROLE]} />
               </div>
-            </Stack>
-            <Stack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+            </VStack>
+            <VStack gap={2}>
+              <TextWithTone tone="neutral" muted size={1} weight="medium">
                 no roles
-              </Text>
+              </TextWithTone>
               <div style={FRAME_STYLE}>
                 <MissingPreviewAccessCard onContinueAnyway={noop} roles={undefined} />
               </div>
-            </Stack>
-          </Stack>
-        </Card>
+            </VStack>
+          </VStack>
+        </StudioCard>
       </LocaleProvider>
     </TestWrapper>
   )

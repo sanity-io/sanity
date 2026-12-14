@@ -1,10 +1,11 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {EnvelopeIcon} from '@sanity/icons/Envelope'
 import {MobileDeviceIcon} from '@sanity/icons/MobileDevice'
 import {isObjectSchemaType} from '@sanity/types'
-import {Card, Stack} from '@sanity/ui'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../core/astryx'
+import {TextWithTone} from '../../../core/components/textWithTone/TextWithTone'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {presentationUsEnglishLocaleBundle} from '../../i18n'
 import {
@@ -53,12 +54,12 @@ function Banners() {
   if (!isObjectSchemaType(schemaType)) return null
 
   return (
-    <Stack gap={5}>
+    <VStack gap={8}>
       {STATES.map(({label, state, showPresentationTitle}) => (
-        <Stack key={label} gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+        <VStack key={label} gap={2}>
+          <TextWithTone tone="neutral" muted size={1} weight="medium">
             {label}
-          </Text>
+          </TextWithTone>
           <LocationsBanner
             documentId="page-spring-launch"
             options={OPTIONS}
@@ -67,9 +68,9 @@ function Banners() {
             showPresentationTitle={showPresentationTitle ?? false}
             version={undefined}
           />
-        </Stack>
+        </VStack>
       ))}
-    </Stack>
+    </VStack>
   )
 }
 
@@ -86,9 +87,9 @@ export function LocationsBannerStory() {
       i18nBundles={[presentationUsEnglishLocaleBundle]}
       schemaTypes={[{name: 'page', type: 'document', fields: [{name: 'title', type: 'string'}]}]}
     >
-      <Card padding={4} style={{maxWidth: 560}}>
+      <StudioCard padding={4} style={{maxWidth: 560}}>
         <Banners />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

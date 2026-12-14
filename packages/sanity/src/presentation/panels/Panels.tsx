@@ -1,6 +1,7 @@
 // Slightly modified version of react-resizable-panels
 // https://github.com/bvaughn/react-resizable-panels/tree/main/packages/react-resizable-panels
 
+import * as stylex from '@stylexjs/stylex'
 import {
   type CSSProperties,
   type FunctionComponent,
@@ -14,7 +15,6 @@ import {
 } from 'react'
 import {PresentationPanelsContext} from 'sanity/_singletons'
 
-import {panelsWrapper} from './Panels.css'
 import {
   type ElementMap,
   type InitialDragState,
@@ -34,6 +34,16 @@ import {
   isResizer,
   validateWidths,
 } from './util'
+
+const styles = stylex.create({
+  wrapper: {
+    display: 'flex',
+    flexDirection: 'row',
+    height: '100%',
+    overflow: 'hidden',
+    width: '100%',
+  },
+})
 
 export const Panels: FunctionComponent<PropsWithChildren> = function ({children}) {
   const panelsEl = useRef<HTMLDivElement | null>(null)
@@ -255,7 +265,7 @@ export const Panels: FunctionComponent<PropsWithChildren> = function ({children}
 
   return (
     <PresentationPanelsContext.Provider value={context}>
-      <div className={panelsWrapper} ref={panelsEl}>
+      <div {...stylex.props(styles.wrapper)} ref={panelsEl}>
         {children}
       </div>
     </PresentationPanelsContext.Provider>
