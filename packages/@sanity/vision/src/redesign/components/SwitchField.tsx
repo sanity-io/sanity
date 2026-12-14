@@ -38,6 +38,8 @@ export function SwitchField(props: SwitchFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null)
   const handleTextClick = (event: MouseEvent<HTMLElement>) => {
     if ((event.target as Element).closest('button, a')) return
+    // As a label would: the switch takes the focus, so the next key goes to it
+    inputRef.current?.focus()
     inputRef.current?.click()
   }
   return (
