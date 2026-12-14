@@ -92,6 +92,7 @@ export {
   type HoveredFieldContextValue,
 } from '../_singletons/context/HoveredFieldContext'
 export {IsLastPaneContext} from '../_singletons/context/IsLastPaneContext'
+export {KitThemeContext} from '../_singletons/context/KitThemeContext'
 export {
   LiveUserApplicationContext,
   type LiveUserApplicationContextValue,

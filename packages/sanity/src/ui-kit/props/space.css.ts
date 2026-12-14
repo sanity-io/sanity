@@ -1498,6 +1498,7 @@ export const gap = [
     7: css({gap: '{spacing.7}'}),
     8: css({gap: '{spacing.8}'}),
     9: css({gap: '{spacing.9}'}),
+    inherit: css({gap: 'inherit'}),
   },
   {
     0: css({'@media screen and (min-width: 360px)': {gap: '{spacing.0}'}}),
@@ -1510,6 +1511,7 @@ export const gap = [
     7: css({'@media screen and (min-width: 360px)': {gap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 360px)': {gap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 360px)': {gap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 360px)': {gap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 600px)': {gap: '{spacing.0}'}}),
@@ -1522,6 +1524,7 @@ export const gap = [
     7: css({'@media screen and (min-width: 600px)': {gap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 600px)': {gap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 600px)': {gap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 600px)': {gap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 900px)': {gap: '{spacing.0}'}}),
@@ -1534,6 +1537,7 @@ export const gap = [
     7: css({'@media screen and (min-width: 900px)': {gap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 900px)': {gap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 900px)': {gap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 900px)': {gap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 1200px)': {gap: '{spacing.0}'}}),
@@ -1546,6 +1550,7 @@ export const gap = [
     7: css({'@media screen and (min-width: 1200px)': {gap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 1200px)': {gap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 1200px)': {gap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 1200px)': {gap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 1800px)': {gap: '{spacing.0}'}}),
@@ -1558,6 +1563,7 @@ export const gap = [
     7: css({'@media screen and (min-width: 1800px)': {gap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 1800px)': {gap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 1800px)': {gap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 1800px)': {gap: 'inherit'}}),
   },
 ] as const
 
@@ -1574,6 +1580,7 @@ export const rowGap = [
     7: css({rowGap: '{spacing.7}'}),
     8: css({rowGap: '{spacing.8}'}),
     9: css({rowGap: '{spacing.9}'}),
+    inherit: css({rowGap: 'inherit'}),
   },
   {
     0: css({'@media screen and (min-width: 360px)': {rowGap: '{spacing.0}'}}),
@@ -1586,6 +1593,7 @@ export const rowGap = [
     7: css({'@media screen and (min-width: 360px)': {rowGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 360px)': {rowGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 360px)': {rowGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 360px)': {rowGap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 600px)': {rowGap: '{spacing.0}'}}),
@@ -1598,6 +1606,7 @@ export const rowGap = [
     7: css({'@media screen and (min-width: 600px)': {rowGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 600px)': {rowGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 600px)': {rowGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 600px)': {rowGap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 900px)': {rowGap: '{spacing.0}'}}),
@@ -1610,6 +1619,7 @@ export const rowGap = [
     7: css({'@media screen and (min-width: 900px)': {rowGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 900px)': {rowGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 900px)': {rowGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 900px)': {rowGap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 1200px)': {rowGap: '{spacing.0}'}}),
@@ -1622,6 +1632,7 @@ export const rowGap = [
     7: css({'@media screen and (min-width: 1200px)': {rowGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 1200px)': {rowGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 1200px)': {rowGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 1200px)': {rowGap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 1800px)': {rowGap: '{spacing.0}'}}),
@@ -1634,6 +1645,7 @@ export const rowGap = [
     7: css({'@media screen and (min-width: 1800px)': {rowGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 1800px)': {rowGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 1800px)': {rowGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 1800px)': {rowGap: 'inherit'}}),
   },
 ] as const
 
@@ -1650,6 +1662,7 @@ export const columnGap = [
     7: css({columnGap: '{spacing.7}'}),
     8: css({columnGap: '{spacing.8}'}),
     9: css({columnGap: '{spacing.9}'}),
+    inherit: css({columnGap: 'inherit'}),
   },
   {
     0: css({'@media screen and (min-width: 360px)': {columnGap: '{spacing.0}'}}),
@@ -1662,6 +1675,7 @@ export const columnGap = [
     7: css({'@media screen and (min-width: 360px)': {columnGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 360px)': {columnGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 360px)': {columnGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 360px)': {columnGap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 600px)': {columnGap: '{spacing.0}'}}),
@@ -1674,6 +1688,7 @@ export const columnGap = [
     7: css({'@media screen and (min-width: 600px)': {columnGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 600px)': {columnGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 600px)': {columnGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 600px)': {columnGap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 900px)': {columnGap: '{spacing.0}'}}),
@@ -1686,6 +1701,7 @@ export const columnGap = [
     7: css({'@media screen and (min-width: 900px)': {columnGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 900px)': {columnGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 900px)': {columnGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 900px)': {columnGap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 1200px)': {columnGap: '{spacing.0}'}}),
@@ -1698,6 +1714,7 @@ export const columnGap = [
     7: css({'@media screen and (min-width: 1200px)': {columnGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 1200px)': {columnGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 1200px)': {columnGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 1200px)': {columnGap: 'inherit'}}),
   },
   {
     0: css({'@media screen and (min-width: 1800px)': {columnGap: '{spacing.0}'}}),
@@ -1710,5 +1727,803 @@ export const columnGap = [
     7: css({'@media screen and (min-width: 1800px)': {columnGap: '{spacing.7}'}}),
     8: css({'@media screen and (min-width: 1800px)': {columnGap: '{spacing.8}'}}),
     9: css({'@media screen and (min-width: 1800px)': {columnGap: '{spacing.9}'}}),
+    inherit: css({'@media screen and (min-width: 1800px)': {columnGap: 'inherit'}}),
+  },
+] as const
+
+/** `inset`: one record of classes per breakpoint, keyed by value */
+export const inset = [
+  {
+    0: css({inset: '{spacing.0}'}),
+    1: css({inset: '{spacing.1}'}),
+    2: css({inset: '{spacing.2}'}),
+    3: css({inset: '{spacing.3}'}),
+    4: css({inset: '{spacing.4}'}),
+    5: css({inset: '{spacing.5}'}),
+    6: css({inset: '{spacing.6}'}),
+    7: css({inset: '{spacing.7}'}),
+    8: css({inset: '{spacing.8}'}),
+    9: css({inset: '{spacing.9}'}),
+    auto: css({inset: 'auto'}),
+  },
+  {
+    0: css({'@media screen and (min-width: 360px)': {inset: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 360px)': {inset: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 360px)': {inset: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 360px)': {inset: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 360px)': {inset: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 360px)': {inset: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 360px)': {inset: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 360px)': {inset: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 360px)': {inset: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 360px)': {inset: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 360px)': {inset: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 600px)': {inset: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 600px)': {inset: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 600px)': {inset: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 600px)': {inset: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 600px)': {inset: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 600px)': {inset: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 600px)': {inset: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 600px)': {inset: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 600px)': {inset: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 600px)': {inset: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 600px)': {inset: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 900px)': {inset: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 900px)': {inset: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 900px)': {inset: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 900px)': {inset: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 900px)': {inset: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 900px)': {inset: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 900px)': {inset: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 900px)': {inset: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 900px)': {inset: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 900px)': {inset: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 900px)': {inset: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1200px)': {inset: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1200px)': {inset: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1800px)': {inset: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1800px)': {inset: 'auto'}}),
+  },
+] as const
+
+/** `top`: one record of classes per breakpoint, keyed by value */
+export const top = [
+  {
+    0: css({top: '{spacing.0}'}),
+    1: css({top: '{spacing.1}'}),
+    2: css({top: '{spacing.2}'}),
+    3: css({top: '{spacing.3}'}),
+    4: css({top: '{spacing.4}'}),
+    5: css({top: '{spacing.5}'}),
+    6: css({top: '{spacing.6}'}),
+    7: css({top: '{spacing.7}'}),
+    8: css({top: '{spacing.8}'}),
+    9: css({top: '{spacing.9}'}),
+    auto: css({top: 'auto'}),
+  },
+  {
+    0: css({'@media screen and (min-width: 360px)': {top: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 360px)': {top: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 360px)': {top: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 360px)': {top: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 360px)': {top: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 360px)': {top: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 360px)': {top: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 360px)': {top: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 360px)': {top: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 360px)': {top: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 360px)': {top: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 600px)': {top: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 600px)': {top: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 600px)': {top: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 600px)': {top: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 600px)': {top: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 600px)': {top: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 600px)': {top: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 600px)': {top: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 600px)': {top: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 600px)': {top: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 600px)': {top: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 900px)': {top: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 900px)': {top: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 900px)': {top: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 900px)': {top: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 900px)': {top: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 900px)': {top: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 900px)': {top: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 900px)': {top: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 900px)': {top: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 900px)': {top: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 900px)': {top: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1200px)': {top: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1200px)': {top: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1200px)': {top: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1200px)': {top: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1200px)': {top: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1200px)': {top: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1200px)': {top: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1200px)': {top: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1200px)': {top: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1200px)': {top: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1200px)': {top: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1800px)': {top: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1800px)': {top: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1800px)': {top: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1800px)': {top: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1800px)': {top: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1800px)': {top: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1800px)': {top: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1800px)': {top: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1800px)': {top: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1800px)': {top: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1800px)': {top: 'auto'}}),
+  },
+] as const
+
+/** `right`: one record of classes per breakpoint, keyed by value */
+export const right = [
+  {
+    0: css({right: '{spacing.0}'}),
+    1: css({right: '{spacing.1}'}),
+    2: css({right: '{spacing.2}'}),
+    3: css({right: '{spacing.3}'}),
+    4: css({right: '{spacing.4}'}),
+    5: css({right: '{spacing.5}'}),
+    6: css({right: '{spacing.6}'}),
+    7: css({right: '{spacing.7}'}),
+    8: css({right: '{spacing.8}'}),
+    9: css({right: '{spacing.9}'}),
+    auto: css({right: 'auto'}),
+  },
+  {
+    0: css({'@media screen and (min-width: 360px)': {right: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 360px)': {right: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 360px)': {right: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 360px)': {right: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 360px)': {right: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 360px)': {right: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 360px)': {right: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 360px)': {right: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 360px)': {right: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 360px)': {right: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 360px)': {right: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 600px)': {right: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 600px)': {right: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 600px)': {right: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 600px)': {right: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 600px)': {right: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 600px)': {right: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 600px)': {right: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 600px)': {right: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 600px)': {right: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 600px)': {right: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 600px)': {right: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 900px)': {right: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 900px)': {right: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 900px)': {right: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 900px)': {right: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 900px)': {right: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 900px)': {right: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 900px)': {right: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 900px)': {right: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 900px)': {right: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 900px)': {right: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 900px)': {right: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1200px)': {right: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1200px)': {right: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1200px)': {right: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1200px)': {right: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1200px)': {right: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1200px)': {right: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1200px)': {right: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1200px)': {right: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1200px)': {right: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1200px)': {right: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1200px)': {right: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1800px)': {right: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1800px)': {right: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1800px)': {right: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1800px)': {right: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1800px)': {right: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1800px)': {right: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1800px)': {right: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1800px)': {right: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1800px)': {right: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1800px)': {right: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1800px)': {right: 'auto'}}),
+  },
+] as const
+
+/** `bottom`: one record of classes per breakpoint, keyed by value */
+export const bottom = [
+  {
+    0: css({bottom: '{spacing.0}'}),
+    1: css({bottom: '{spacing.1}'}),
+    2: css({bottom: '{spacing.2}'}),
+    3: css({bottom: '{spacing.3}'}),
+    4: css({bottom: '{spacing.4}'}),
+    5: css({bottom: '{spacing.5}'}),
+    6: css({bottom: '{spacing.6}'}),
+    7: css({bottom: '{spacing.7}'}),
+    8: css({bottom: '{spacing.8}'}),
+    9: css({bottom: '{spacing.9}'}),
+    auto: css({bottom: 'auto'}),
+  },
+  {
+    0: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 360px)': {bottom: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 360px)': {bottom: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 600px)': {bottom: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 600px)': {bottom: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 900px)': {bottom: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 900px)': {bottom: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1200px)': {bottom: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1200px)': {bottom: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1800px)': {bottom: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1800px)': {bottom: 'auto'}}),
+  },
+] as const
+
+/** `left`: one record of classes per breakpoint, keyed by value */
+export const left = [
+  {
+    0: css({left: '{spacing.0}'}),
+    1: css({left: '{spacing.1}'}),
+    2: css({left: '{spacing.2}'}),
+    3: css({left: '{spacing.3}'}),
+    4: css({left: '{spacing.4}'}),
+    5: css({left: '{spacing.5}'}),
+    6: css({left: '{spacing.6}'}),
+    7: css({left: '{spacing.7}'}),
+    8: css({left: '{spacing.8}'}),
+    9: css({left: '{spacing.9}'}),
+    auto: css({left: 'auto'}),
+  },
+  {
+    0: css({'@media screen and (min-width: 360px)': {left: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 360px)': {left: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 360px)': {left: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 360px)': {left: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 360px)': {left: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 360px)': {left: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 360px)': {left: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 360px)': {left: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 360px)': {left: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 360px)': {left: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 360px)': {left: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 600px)': {left: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 600px)': {left: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 600px)': {left: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 600px)': {left: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 600px)': {left: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 600px)': {left: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 600px)': {left: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 600px)': {left: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 600px)': {left: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 600px)': {left: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 600px)': {left: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 900px)': {left: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 900px)': {left: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 900px)': {left: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 900px)': {left: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 900px)': {left: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 900px)': {left: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 900px)': {left: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 900px)': {left: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 900px)': {left: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 900px)': {left: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 900px)': {left: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1200px)': {left: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1200px)': {left: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1200px)': {left: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1200px)': {left: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1200px)': {left: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1200px)': {left: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1200px)': {left: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1200px)': {left: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1200px)': {left: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1200px)': {left: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1200px)': {left: 'auto'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1800px)': {left: '{spacing.0}'}}),
+    1: css({'@media screen and (min-width: 1800px)': {left: '{spacing.1}'}}),
+    2: css({'@media screen and (min-width: 1800px)': {left: '{spacing.2}'}}),
+    3: css({'@media screen and (min-width: 1800px)': {left: '{spacing.3}'}}),
+    4: css({'@media screen and (min-width: 1800px)': {left: '{spacing.4}'}}),
+    5: css({'@media screen and (min-width: 1800px)': {left: '{spacing.5}'}}),
+    6: css({'@media screen and (min-width: 1800px)': {left: '{spacing.6}'}}),
+    7: css({'@media screen and (min-width: 1800px)': {left: '{spacing.7}'}}),
+    8: css({'@media screen and (min-width: 1800px)': {left: '{spacing.8}'}}),
+    9: css({'@media screen and (min-width: 1800px)': {left: '{spacing.9}'}}),
+    auto: css({'@media screen and (min-width: 1800px)': {left: 'auto'}}),
+  },
+] as const
+
+/** `inlineGap`: one record of classes per breakpoint, keyed by value */
+export const inlineGap = [
+  {
+    0.5: css({
+      'margin': 'calc({spacing.1} / -2) 0 0 calc({spacing.1} / -2)',
+      '& > div': {padding: 'calc({spacing.1} / 2) 0 0 calc({spacing.1} / 2)'},
+    }),
+    0: css({'margin': '0 0 0 0', '& > div': {padding: '0 0 0 0'}}),
+    1: css({
+      'margin': '{spacing.-1} 0 0 {spacing.-1}',
+      '& > div': {padding: '{spacing.1} 0 0 {spacing.1}'},
+    }),
+    2: css({
+      'margin': '{spacing.-2} 0 0 {spacing.-2}',
+      '& > div': {padding: '{spacing.2} 0 0 {spacing.2}'},
+    }),
+    3: css({
+      'margin': '{spacing.-3} 0 0 {spacing.-3}',
+      '& > div': {padding: '{spacing.3} 0 0 {spacing.3}'},
+    }),
+    4: css({
+      'margin': '{spacing.-4} 0 0 {spacing.-4}',
+      '& > div': {padding: '{spacing.4} 0 0 {spacing.4}'},
+    }),
+    5: css({
+      'margin': '{spacing.-5} 0 0 {spacing.-5}',
+      '& > div': {padding: '{spacing.5} 0 0 {spacing.5}'},
+    }),
+    6: css({
+      'margin': '{spacing.-6} 0 0 {spacing.-6}',
+      '& > div': {padding: '{spacing.6} 0 0 {spacing.6}'},
+    }),
+    7: css({
+      'margin': '{spacing.-7} 0 0 {spacing.-7}',
+      '& > div': {padding: '{spacing.7} 0 0 {spacing.7}'},
+    }),
+    8: css({
+      'margin': '{spacing.-8} 0 0 {spacing.-8}',
+      '& > div': {padding: '{spacing.8} 0 0 {spacing.8}'},
+    }),
+    9: css({
+      'margin': '{spacing.-9} 0 0 {spacing.-9}',
+      '& > div': {padding: '{spacing.9} 0 0 {spacing.9}'},
+    }),
+  },
+  {
+    0.5: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': 'calc({spacing.1} / -2) 0 0 calc({spacing.1} / -2)',
+        '& > div': {padding: 'calc({spacing.1} / 2) 0 0 calc({spacing.1} / 2)'},
+      },
+    }),
+    0: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '0 0 0 0',
+        '& > div': {padding: '0 0 0 0'},
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '{spacing.-1} 0 0 {spacing.-1}',
+        '& > div': {padding: '{spacing.1} 0 0 {spacing.1}'},
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '{spacing.-2} 0 0 {spacing.-2}',
+        '& > div': {padding: '{spacing.2} 0 0 {spacing.2}'},
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '{spacing.-3} 0 0 {spacing.-3}',
+        '& > div': {padding: '{spacing.3} 0 0 {spacing.3}'},
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '{spacing.-4} 0 0 {spacing.-4}',
+        '& > div': {padding: '{spacing.4} 0 0 {spacing.4}'},
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '{spacing.-5} 0 0 {spacing.-5}',
+        '& > div': {padding: '{spacing.5} 0 0 {spacing.5}'},
+      },
+    }),
+    6: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '{spacing.-6} 0 0 {spacing.-6}',
+        '& > div': {padding: '{spacing.6} 0 0 {spacing.6}'},
+      },
+    }),
+    7: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '{spacing.-7} 0 0 {spacing.-7}',
+        '& > div': {padding: '{spacing.7} 0 0 {spacing.7}'},
+      },
+    }),
+    8: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '{spacing.-8} 0 0 {spacing.-8}',
+        '& > div': {padding: '{spacing.8} 0 0 {spacing.8}'},
+      },
+    }),
+    9: css({
+      '@media screen and (min-width: 360px)': {
+        'margin': '{spacing.-9} 0 0 {spacing.-9}',
+        '& > div': {padding: '{spacing.9} 0 0 {spacing.9}'},
+      },
+    }),
+  },
+  {
+    0.5: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': 'calc({spacing.1} / -2) 0 0 calc({spacing.1} / -2)',
+        '& > div': {padding: 'calc({spacing.1} / 2) 0 0 calc({spacing.1} / 2)'},
+      },
+    }),
+    0: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '0 0 0 0',
+        '& > div': {padding: '0 0 0 0'},
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '{spacing.-1} 0 0 {spacing.-1}',
+        '& > div': {padding: '{spacing.1} 0 0 {spacing.1}'},
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '{spacing.-2} 0 0 {spacing.-2}',
+        '& > div': {padding: '{spacing.2} 0 0 {spacing.2}'},
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '{spacing.-3} 0 0 {spacing.-3}',
+        '& > div': {padding: '{spacing.3} 0 0 {spacing.3}'},
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '{spacing.-4} 0 0 {spacing.-4}',
+        '& > div': {padding: '{spacing.4} 0 0 {spacing.4}'},
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '{spacing.-5} 0 0 {spacing.-5}',
+        '& > div': {padding: '{spacing.5} 0 0 {spacing.5}'},
+      },
+    }),
+    6: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '{spacing.-6} 0 0 {spacing.-6}',
+        '& > div': {padding: '{spacing.6} 0 0 {spacing.6}'},
+      },
+    }),
+    7: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '{spacing.-7} 0 0 {spacing.-7}',
+        '& > div': {padding: '{spacing.7} 0 0 {spacing.7}'},
+      },
+    }),
+    8: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '{spacing.-8} 0 0 {spacing.-8}',
+        '& > div': {padding: '{spacing.8} 0 0 {spacing.8}'},
+      },
+    }),
+    9: css({
+      '@media screen and (min-width: 600px)': {
+        'margin': '{spacing.-9} 0 0 {spacing.-9}',
+        '& > div': {padding: '{spacing.9} 0 0 {spacing.9}'},
+      },
+    }),
+  },
+  {
+    0.5: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': 'calc({spacing.1} / -2) 0 0 calc({spacing.1} / -2)',
+        '& > div': {padding: 'calc({spacing.1} / 2) 0 0 calc({spacing.1} / 2)'},
+      },
+    }),
+    0: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '0 0 0 0',
+        '& > div': {padding: '0 0 0 0'},
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '{spacing.-1} 0 0 {spacing.-1}',
+        '& > div': {padding: '{spacing.1} 0 0 {spacing.1}'},
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '{spacing.-2} 0 0 {spacing.-2}',
+        '& > div': {padding: '{spacing.2} 0 0 {spacing.2}'},
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '{spacing.-3} 0 0 {spacing.-3}',
+        '& > div': {padding: '{spacing.3} 0 0 {spacing.3}'},
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '{spacing.-4} 0 0 {spacing.-4}',
+        '& > div': {padding: '{spacing.4} 0 0 {spacing.4}'},
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '{spacing.-5} 0 0 {spacing.-5}',
+        '& > div': {padding: '{spacing.5} 0 0 {spacing.5}'},
+      },
+    }),
+    6: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '{spacing.-6} 0 0 {spacing.-6}',
+        '& > div': {padding: '{spacing.6} 0 0 {spacing.6}'},
+      },
+    }),
+    7: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '{spacing.-7} 0 0 {spacing.-7}',
+        '& > div': {padding: '{spacing.7} 0 0 {spacing.7}'},
+      },
+    }),
+    8: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '{spacing.-8} 0 0 {spacing.-8}',
+        '& > div': {padding: '{spacing.8} 0 0 {spacing.8}'},
+      },
+    }),
+    9: css({
+      '@media screen and (min-width: 900px)': {
+        'margin': '{spacing.-9} 0 0 {spacing.-9}',
+        '& > div': {padding: '{spacing.9} 0 0 {spacing.9}'},
+      },
+    }),
+  },
+  {
+    0.5: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': 'calc({spacing.1} / -2) 0 0 calc({spacing.1} / -2)',
+        '& > div': {padding: 'calc({spacing.1} / 2) 0 0 calc({spacing.1} / 2)'},
+      },
+    }),
+    0: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '0 0 0 0',
+        '& > div': {padding: '0 0 0 0'},
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '{spacing.-1} 0 0 {spacing.-1}',
+        '& > div': {padding: '{spacing.1} 0 0 {spacing.1}'},
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '{spacing.-2} 0 0 {spacing.-2}',
+        '& > div': {padding: '{spacing.2} 0 0 {spacing.2}'},
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '{spacing.-3} 0 0 {spacing.-3}',
+        '& > div': {padding: '{spacing.3} 0 0 {spacing.3}'},
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '{spacing.-4} 0 0 {spacing.-4}',
+        '& > div': {padding: '{spacing.4} 0 0 {spacing.4}'},
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '{spacing.-5} 0 0 {spacing.-5}',
+        '& > div': {padding: '{spacing.5} 0 0 {spacing.5}'},
+      },
+    }),
+    6: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '{spacing.-6} 0 0 {spacing.-6}',
+        '& > div': {padding: '{spacing.6} 0 0 {spacing.6}'},
+      },
+    }),
+    7: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '{spacing.-7} 0 0 {spacing.-7}',
+        '& > div': {padding: '{spacing.7} 0 0 {spacing.7}'},
+      },
+    }),
+    8: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '{spacing.-8} 0 0 {spacing.-8}',
+        '& > div': {padding: '{spacing.8} 0 0 {spacing.8}'},
+      },
+    }),
+    9: css({
+      '@media screen and (min-width: 1200px)': {
+        'margin': '{spacing.-9} 0 0 {spacing.-9}',
+        '& > div': {padding: '{spacing.9} 0 0 {spacing.9}'},
+      },
+    }),
+  },
+  {
+    0.5: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': 'calc({spacing.1} / -2) 0 0 calc({spacing.1} / -2)',
+        '& > div': {padding: 'calc({spacing.1} / 2) 0 0 calc({spacing.1} / 2)'},
+      },
+    }),
+    0: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '0 0 0 0',
+        '& > div': {padding: '0 0 0 0'},
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '{spacing.-1} 0 0 {spacing.-1}',
+        '& > div': {padding: '{spacing.1} 0 0 {spacing.1}'},
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '{spacing.-2} 0 0 {spacing.-2}',
+        '& > div': {padding: '{spacing.2} 0 0 {spacing.2}'},
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '{spacing.-3} 0 0 {spacing.-3}',
+        '& > div': {padding: '{spacing.3} 0 0 {spacing.3}'},
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '{spacing.-4} 0 0 {spacing.-4}',
+        '& > div': {padding: '{spacing.4} 0 0 {spacing.4}'},
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '{spacing.-5} 0 0 {spacing.-5}',
+        '& > div': {padding: '{spacing.5} 0 0 {spacing.5}'},
+      },
+    }),
+    6: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '{spacing.-6} 0 0 {spacing.-6}',
+        '& > div': {padding: '{spacing.6} 0 0 {spacing.6}'},
+      },
+    }),
+    7: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '{spacing.-7} 0 0 {spacing.-7}',
+        '& > div': {padding: '{spacing.7} 0 0 {spacing.7}'},
+      },
+    }),
+    8: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '{spacing.-8} 0 0 {spacing.-8}',
+        '& > div': {padding: '{spacing.8} 0 0 {spacing.8}'},
+      },
+    }),
+    9: css({
+      '@media screen and (min-width: 1800px)': {
+        'margin': '{spacing.-9} 0 0 {spacing.-9}',
+        '& > div': {padding: '{spacing.9} 0 0 {spacing.9}'},
+      },
+    }),
   },
 ] as const

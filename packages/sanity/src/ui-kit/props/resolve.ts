@@ -20,10 +20,21 @@ export interface FreePropDef {
   toCss?: (value: string | number) => string
 }
 
-/** How each prop a component accepts maps to classes: a union map, or a free-valued def. */
-export type PropDefs = Record<string, UnionClassMap | FreePropDef>
+/** A prop that is another prop under a different name, e.g. v4's `Flex` `align` for `alignItems` */
+export interface AliasPropDef {
+  alias: string
+  /** Turns a value of this prop into a value of the aliased prop */
+  toValue?: (value: string | number | boolean) => string | number | boolean
+}
+
+/** How each prop a component accepts maps to classes: a union map, a free-valued def or an alias. */
+export type PropDefs = Record<string, UnionClassMap | FreePropDef | AliasPropDef>
 
 const BREAKPOINT_COUNT = 6
+
+function isAliasDef(def: UnionClassMap | FreePropDef | AliasPropDef): def is AliasPropDef {
+  return 'alias' in def
+}
 
 function isFreeDef(def: UnionClassMap | FreePropDef): def is FreePropDef {
   return 'vars' in def
@@ -34,10 +45,14 @@ function isFreeDef(def: UnionClassMap | FreePropDef): def is FreePropDef {
  * rest. `className` and `style` from `props` are merged in.
  * @internal
  */
-export function resolveProps<P extends {className?: string; style?: CSSProperties}>(
-  props: P,
+export function resolveProps(
+  props: object,
   defs: PropDefs,
 ): {className: string; style: CSSProperties | undefined; rest: Record<string, unknown>} {
+  const {className: ownClassName, style: ownStyle} = props as {
+    className?: string
+    style?: CSSProperties
+  }
   const classNames: string[] = []
   let style: Record<string, string> | undefined
   const rest: Record<string, unknown> = {}
@@ -45,20 +60,30 @@ export function resolveProps<P extends {className?: string; style?: CSSPropertie
   for (const key of Object.keys(props)) {
     if (key === 'className' || key === 'style') continue
     const value = (props as Record<string, unknown>)[key]
-    const def = defs[key]
+    let def = defs[key]
     if (!def) {
       rest[key] = value
       continue
     }
     if (value === undefined || value === null) continue
+    let toValue: AliasPropDef['toValue']
+    if (isAliasDef(def)) {
+      toValue = def.toValue
+      def = defs[def.alias]
+      if (!def || isAliasDef(def)) {
+        rest[key] = value
+        continue
+      }
+    }
     const values = Array.isArray(value) ? value.slice(0, BREAKPOINT_COUNT) : [value]
 
     for (let i = 0; i < values.length; i++) {
-      const v = values[i] as string | number | null | undefined
+      let v = values[i] as string | number | boolean | null | undefined
       if (v === null || v === undefined) continue
+      if (toValue) v = toValue(v)
       if (isFreeDef(def)) {
         style ??= {}
-        style[def.vars[i]] = def.toCss ? def.toCss(v) : String(v)
+        style[def.vars[i]] = def.toCss ? def.toCss(v as string | number) : String(v)
         classNames.push(def.classes[i])
       } else {
         const className = def[i]?.[String(v)]
@@ -68,13 +93,40 @@ export function resolveProps<P extends {className?: string; style?: CSSPropertie
   }
 
   return {
-    className: clsx(classNames, props.className),
-    style: style || props.style ? ({...style, ...props.style} as CSSProperties) : undefined,
+    className: clsx(classNames, ownClassName),
+    style: style || ownStyle ? ({...style, ...ownStyle} as CSSProperties) : undefined,
     rest,
   }
 }
 
-/** Numbers become `px`; strings pass through (`'100%'`, `'fill'` is handled by the component). */
+/** Numbers become `px`; strings pass through (`'100%'`). */
 export function toPx(value: string | number): string {
   return typeof value === 'number' ? `${value}px` : value
+}
+
+/** The v4 `height` values: `fill` is `100%`; `stretch` is a CSS keyword and passes through. */
+export function toHeight(value: string | number): string {
+  return value === 'fill' ? '100%' : toPx(value)
+}
+
+/** v4 grid templates: a number of columns or rows is that many equal tracks. */
+export function toGridTemplate(value: string | number): string {
+  return typeof value === 'number' ? `repeat(${value}, minmax(0, 1fr))` : value
+}
+
+const GRID_AUTO_TRACK: Record<string, string> = {
+  min: 'min-content',
+  max: 'max-content',
+  fr: 'minmax(0, 1fr)',
+}
+
+/** v4 `autoRows` and `autoCols`: `min`, `max` and `fr` name a track size. */
+export function toGridAutoTrack(value: string | number): string {
+  return GRID_AUTO_TRACK[value] ?? String(value)
+}
+
+/** v4 grid items: a number is a span, `full` goes from the first line to the last. */
+export function toGridLine(value: string | number): string {
+  if (typeof value === 'number') return `span ${value} / span ${value}`
+  return value === 'full' ? '1 / -1' : value
 }

@@ -4,70 +4,264 @@ import {css} from '#styled-system/css'
 /** `display`: one record of classes per breakpoint, keyed by value */
 export const display = [
   {
-    'none': css({display: 'none'}),
-    'block': css({display: 'block'}),
-    'inline-block': css({display: 'inline-block'}),
-    'inline': css({display: 'inline'}),
-    'flex': css({display: 'flex'}),
-    'inline-flex': css({display: 'inline-flex'}),
-    'grid': css({display: 'grid'}),
-    'inline-grid': css({display: 'inline-grid'}),
-    'contents': css({display: 'contents'}),
+    'none': css({'&:where(:not([hidden]))': {display: 'none'}}),
+    'block': css({'&:where(:not([hidden]))': {display: 'block'}}),
+    'inline-block': css({'&:where(:not([hidden]))': {display: 'inline-block'}}),
+    'inline': css({'&:where(:not([hidden]))': {display: 'inline'}}),
+    'flex': css({'&:where(:not([hidden]))': {display: 'flex'}}),
+    'inline-flex': css({'&:where(:not([hidden]))': {display: 'inline-flex'}}),
+    'grid': css({'&:where(:not([hidden]))': {display: 'grid'}}),
+    'inline-grid': css({'&:where(:not([hidden]))': {display: 'inline-grid'}}),
+    'contents': css({'&:where(:not([hidden]))': {display: 'contents'}}),
   },
   {
-    'none': css({'@media screen and (min-width: 360px)': {display: 'none'}}),
-    'block': css({'@media screen and (min-width: 360px)': {display: 'block'}}),
-    'inline-block': css({'@media screen and (min-width: 360px)': {display: 'inline-block'}}),
-    'inline': css({'@media screen and (min-width: 360px)': {display: 'inline'}}),
-    'flex': css({'@media screen and (min-width: 360px)': {display: 'flex'}}),
-    'inline-flex': css({'@media screen and (min-width: 360px)': {display: 'inline-flex'}}),
-    'grid': css({'@media screen and (min-width: 360px)': {display: 'grid'}}),
-    'inline-grid': css({'@media screen and (min-width: 360px)': {display: 'inline-grid'}}),
-    'contents': css({'@media screen and (min-width: 360px)': {display: 'contents'}}),
+    'none': css({
+      '@media screen and (min-width: 360px)': {'&:where(:not([hidden]))': {display: 'none'}},
+    }),
+    'block': css({
+      '@media screen and (min-width: 360px)': {'&:where(:not([hidden]))': {display: 'block'}},
+    }),
+    'inline-block': css({
+      '@media screen and (min-width: 360px)': {
+        '&:where(:not([hidden]))': {display: 'inline-block'},
+      },
+    }),
+    'inline': css({
+      '@media screen and (min-width: 360px)': {'&:where(:not([hidden]))': {display: 'inline'}},
+    }),
+    'flex': css({
+      '@media screen and (min-width: 360px)': {'&:where(:not([hidden]))': {display: 'flex'}},
+    }),
+    'inline-flex': css({
+      '@media screen and (min-width: 360px)': {'&:where(:not([hidden]))': {display: 'inline-flex'}},
+    }),
+    'grid': css({
+      '@media screen and (min-width: 360px)': {'&:where(:not([hidden]))': {display: 'grid'}},
+    }),
+    'inline-grid': css({
+      '@media screen and (min-width: 360px)': {'&:where(:not([hidden]))': {display: 'inline-grid'}},
+    }),
+    'contents': css({
+      '@media screen and (min-width: 360px)': {'&:where(:not([hidden]))': {display: 'contents'}},
+    }),
   },
   {
-    'none': css({'@media screen and (min-width: 600px)': {display: 'none'}}),
-    'block': css({'@media screen and (min-width: 600px)': {display: 'block'}}),
-    'inline-block': css({'@media screen and (min-width: 600px)': {display: 'inline-block'}}),
-    'inline': css({'@media screen and (min-width: 600px)': {display: 'inline'}}),
-    'flex': css({'@media screen and (min-width: 600px)': {display: 'flex'}}),
-    'inline-flex': css({'@media screen and (min-width: 600px)': {display: 'inline-flex'}}),
-    'grid': css({'@media screen and (min-width: 600px)': {display: 'grid'}}),
-    'inline-grid': css({'@media screen and (min-width: 600px)': {display: 'inline-grid'}}),
-    'contents': css({'@media screen and (min-width: 600px)': {display: 'contents'}}),
+    'none': css({
+      '@media screen and (min-width: 600px)': {'&:where(:not([hidden]))': {display: 'none'}},
+    }),
+    'block': css({
+      '@media screen and (min-width: 600px)': {'&:where(:not([hidden]))': {display: 'block'}},
+    }),
+    'inline-block': css({
+      '@media screen and (min-width: 600px)': {
+        '&:where(:not([hidden]))': {display: 'inline-block'},
+      },
+    }),
+    'inline': css({
+      '@media screen and (min-width: 600px)': {'&:where(:not([hidden]))': {display: 'inline'}},
+    }),
+    'flex': css({
+      '@media screen and (min-width: 600px)': {'&:where(:not([hidden]))': {display: 'flex'}},
+    }),
+    'inline-flex': css({
+      '@media screen and (min-width: 600px)': {'&:where(:not([hidden]))': {display: 'inline-flex'}},
+    }),
+    'grid': css({
+      '@media screen and (min-width: 600px)': {'&:where(:not([hidden]))': {display: 'grid'}},
+    }),
+    'inline-grid': css({
+      '@media screen and (min-width: 600px)': {'&:where(:not([hidden]))': {display: 'inline-grid'}},
+    }),
+    'contents': css({
+      '@media screen and (min-width: 600px)': {'&:where(:not([hidden]))': {display: 'contents'}},
+    }),
   },
   {
-    'none': css({'@media screen and (min-width: 900px)': {display: 'none'}}),
-    'block': css({'@media screen and (min-width: 900px)': {display: 'block'}}),
-    'inline-block': css({'@media screen and (min-width: 900px)': {display: 'inline-block'}}),
-    'inline': css({'@media screen and (min-width: 900px)': {display: 'inline'}}),
-    'flex': css({'@media screen and (min-width: 900px)': {display: 'flex'}}),
-    'inline-flex': css({'@media screen and (min-width: 900px)': {display: 'inline-flex'}}),
-    'grid': css({'@media screen and (min-width: 900px)': {display: 'grid'}}),
-    'inline-grid': css({'@media screen and (min-width: 900px)': {display: 'inline-grid'}}),
-    'contents': css({'@media screen and (min-width: 900px)': {display: 'contents'}}),
+    'none': css({
+      '@media screen and (min-width: 900px)': {'&:where(:not([hidden]))': {display: 'none'}},
+    }),
+    'block': css({
+      '@media screen and (min-width: 900px)': {'&:where(:not([hidden]))': {display: 'block'}},
+    }),
+    'inline-block': css({
+      '@media screen and (min-width: 900px)': {
+        '&:where(:not([hidden]))': {display: 'inline-block'},
+      },
+    }),
+    'inline': css({
+      '@media screen and (min-width: 900px)': {'&:where(:not([hidden]))': {display: 'inline'}},
+    }),
+    'flex': css({
+      '@media screen and (min-width: 900px)': {'&:where(:not([hidden]))': {display: 'flex'}},
+    }),
+    'inline-flex': css({
+      '@media screen and (min-width: 900px)': {'&:where(:not([hidden]))': {display: 'inline-flex'}},
+    }),
+    'grid': css({
+      '@media screen and (min-width: 900px)': {'&:where(:not([hidden]))': {display: 'grid'}},
+    }),
+    'inline-grid': css({
+      '@media screen and (min-width: 900px)': {'&:where(:not([hidden]))': {display: 'inline-grid'}},
+    }),
+    'contents': css({
+      '@media screen and (min-width: 900px)': {'&:where(:not([hidden]))': {display: 'contents'}},
+    }),
   },
   {
-    'none': css({'@media screen and (min-width: 1200px)': {display: 'none'}}),
-    'block': css({'@media screen and (min-width: 1200px)': {display: 'block'}}),
-    'inline-block': css({'@media screen and (min-width: 1200px)': {display: 'inline-block'}}),
-    'inline': css({'@media screen and (min-width: 1200px)': {display: 'inline'}}),
-    'flex': css({'@media screen and (min-width: 1200px)': {display: 'flex'}}),
-    'inline-flex': css({'@media screen and (min-width: 1200px)': {display: 'inline-flex'}}),
-    'grid': css({'@media screen and (min-width: 1200px)': {display: 'grid'}}),
-    'inline-grid': css({'@media screen and (min-width: 1200px)': {display: 'inline-grid'}}),
-    'contents': css({'@media screen and (min-width: 1200px)': {display: 'contents'}}),
+    'none': css({
+      '@media screen and (min-width: 1200px)': {'&:where(:not([hidden]))': {display: 'none'}},
+    }),
+    'block': css({
+      '@media screen and (min-width: 1200px)': {'&:where(:not([hidden]))': {display: 'block'}},
+    }),
+    'inline-block': css({
+      '@media screen and (min-width: 1200px)': {
+        '&:where(:not([hidden]))': {display: 'inline-block'},
+      },
+    }),
+    'inline': css({
+      '@media screen and (min-width: 1200px)': {'&:where(:not([hidden]))': {display: 'inline'}},
+    }),
+    'flex': css({
+      '@media screen and (min-width: 1200px)': {'&:where(:not([hidden]))': {display: 'flex'}},
+    }),
+    'inline-flex': css({
+      '@media screen and (min-width: 1200px)': {
+        '&:where(:not([hidden]))': {display: 'inline-flex'},
+      },
+    }),
+    'grid': css({
+      '@media screen and (min-width: 1200px)': {'&:where(:not([hidden]))': {display: 'grid'}},
+    }),
+    'inline-grid': css({
+      '@media screen and (min-width: 1200px)': {
+        '&:where(:not([hidden]))': {display: 'inline-grid'},
+      },
+    }),
+    'contents': css({
+      '@media screen and (min-width: 1200px)': {'&:where(:not([hidden]))': {display: 'contents'}},
+    }),
   },
   {
-    'none': css({'@media screen and (min-width: 1800px)': {display: 'none'}}),
-    'block': css({'@media screen and (min-width: 1800px)': {display: 'block'}}),
-    'inline-block': css({'@media screen and (min-width: 1800px)': {display: 'inline-block'}}),
-    'inline': css({'@media screen and (min-width: 1800px)': {display: 'inline'}}),
-    'flex': css({'@media screen and (min-width: 1800px)': {display: 'flex'}}),
-    'inline-flex': css({'@media screen and (min-width: 1800px)': {display: 'inline-flex'}}),
-    'grid': css({'@media screen and (min-width: 1800px)': {display: 'grid'}}),
-    'inline-grid': css({'@media screen and (min-width: 1800px)': {display: 'inline-grid'}}),
-    'contents': css({'@media screen and (min-width: 1800px)': {display: 'contents'}}),
+    'none': css({
+      '@media screen and (min-width: 1800px)': {'&:where(:not([hidden]))': {display: 'none'}},
+    }),
+    'block': css({
+      '@media screen and (min-width: 1800px)': {'&:where(:not([hidden]))': {display: 'block'}},
+    }),
+    'inline-block': css({
+      '@media screen and (min-width: 1800px)': {
+        '&:where(:not([hidden]))': {display: 'inline-block'},
+      },
+    }),
+    'inline': css({
+      '@media screen and (min-width: 1800px)': {'&:where(:not([hidden]))': {display: 'inline'}},
+    }),
+    'flex': css({
+      '@media screen and (min-width: 1800px)': {'&:where(:not([hidden]))': {display: 'flex'}},
+    }),
+    'inline-flex': css({
+      '@media screen and (min-width: 1800px)': {
+        '&:where(:not([hidden]))': {display: 'inline-flex'},
+      },
+    }),
+    'grid': css({
+      '@media screen and (min-width: 1800px)': {'&:where(:not([hidden]))': {display: 'grid'}},
+    }),
+    'inline-grid': css({
+      '@media screen and (min-width: 1800px)': {
+        '&:where(:not([hidden]))': {display: 'inline-grid'},
+      },
+    }),
+    'contents': css({
+      '@media screen and (min-width: 1800px)': {'&:where(:not([hidden]))': {display: 'contents'}},
+    }),
+  },
+] as const
+
+/** `sizing`: one record of classes per breakpoint, keyed by value */
+export const sizing = [
+  {
+    content: css({boxSizing: 'content-box'}),
+    border: css({boxSizing: 'border-box'}),
+  },
+  {
+    content: css({'@media screen and (min-width: 360px)': {boxSizing: 'content-box'}}),
+    border: css({'@media screen and (min-width: 360px)': {boxSizing: 'border-box'}}),
+  },
+  {
+    content: css({'@media screen and (min-width: 600px)': {boxSizing: 'content-box'}}),
+    border: css({'@media screen and (min-width: 600px)': {boxSizing: 'border-box'}}),
+  },
+  {
+    content: css({'@media screen and (min-width: 900px)': {boxSizing: 'content-box'}}),
+    border: css({'@media screen and (min-width: 900px)': {boxSizing: 'border-box'}}),
+  },
+  {
+    content: css({'@media screen and (min-width: 1200px)': {boxSizing: 'content-box'}}),
+    border: css({'@media screen and (min-width: 1200px)': {boxSizing: 'border-box'}}),
+  },
+  {
+    content: css({'@media screen and (min-width: 1800px)': {boxSizing: 'content-box'}}),
+    border: css({'@media screen and (min-width: 1800px)': {boxSizing: 'border-box'}}),
+  },
+] as const
+
+/** `container`: one record of classes per breakpoint, keyed by value */
+export const container = [
+  {
+    0: css({maxWidth: '{sizes.container.0}'}),
+    1: css({maxWidth: '{sizes.container.1}'}),
+    2: css({maxWidth: '{sizes.container.2}'}),
+    3: css({maxWidth: '{sizes.container.3}'}),
+    4: css({maxWidth: '{sizes.container.4}'}),
+    5: css({maxWidth: '{sizes.container.5}'}),
+    auto: css({maxWidth: 'none'}),
+  },
+  {
+    0: css({'@media screen and (min-width: 360px)': {maxWidth: '{sizes.container.0}'}}),
+    1: css({'@media screen and (min-width: 360px)': {maxWidth: '{sizes.container.1}'}}),
+    2: css({'@media screen and (min-width: 360px)': {maxWidth: '{sizes.container.2}'}}),
+    3: css({'@media screen and (min-width: 360px)': {maxWidth: '{sizes.container.3}'}}),
+    4: css({'@media screen and (min-width: 360px)': {maxWidth: '{sizes.container.4}'}}),
+    5: css({'@media screen and (min-width: 360px)': {maxWidth: '{sizes.container.5}'}}),
+    auto: css({'@media screen and (min-width: 360px)': {maxWidth: 'none'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 600px)': {maxWidth: '{sizes.container.0}'}}),
+    1: css({'@media screen and (min-width: 600px)': {maxWidth: '{sizes.container.1}'}}),
+    2: css({'@media screen and (min-width: 600px)': {maxWidth: '{sizes.container.2}'}}),
+    3: css({'@media screen and (min-width: 600px)': {maxWidth: '{sizes.container.3}'}}),
+    4: css({'@media screen and (min-width: 600px)': {maxWidth: '{sizes.container.4}'}}),
+    5: css({'@media screen and (min-width: 600px)': {maxWidth: '{sizes.container.5}'}}),
+    auto: css({'@media screen and (min-width: 600px)': {maxWidth: 'none'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 900px)': {maxWidth: '{sizes.container.0}'}}),
+    1: css({'@media screen and (min-width: 900px)': {maxWidth: '{sizes.container.1}'}}),
+    2: css({'@media screen and (min-width: 900px)': {maxWidth: '{sizes.container.2}'}}),
+    3: css({'@media screen and (min-width: 900px)': {maxWidth: '{sizes.container.3}'}}),
+    4: css({'@media screen and (min-width: 900px)': {maxWidth: '{sizes.container.4}'}}),
+    5: css({'@media screen and (min-width: 900px)': {maxWidth: '{sizes.container.5}'}}),
+    auto: css({'@media screen and (min-width: 900px)': {maxWidth: 'none'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1200px)': {maxWidth: '{sizes.container.0}'}}),
+    1: css({'@media screen and (min-width: 1200px)': {maxWidth: '{sizes.container.1}'}}),
+    2: css({'@media screen and (min-width: 1200px)': {maxWidth: '{sizes.container.2}'}}),
+    3: css({'@media screen and (min-width: 1200px)': {maxWidth: '{sizes.container.3}'}}),
+    4: css({'@media screen and (min-width: 1200px)': {maxWidth: '{sizes.container.4}'}}),
+    5: css({'@media screen and (min-width: 1200px)': {maxWidth: '{sizes.container.5}'}}),
+    auto: css({'@media screen and (min-width: 1200px)': {maxWidth: 'none'}}),
+  },
+  {
+    0: css({'@media screen and (min-width: 1800px)': {maxWidth: '{sizes.container.0}'}}),
+    1: css({'@media screen and (min-width: 1800px)': {maxWidth: '{sizes.container.1}'}}),
+    2: css({'@media screen and (min-width: 1800px)': {maxWidth: '{sizes.container.2}'}}),
+    3: css({'@media screen and (min-width: 1800px)': {maxWidth: '{sizes.container.3}'}}),
+    4: css({'@media screen and (min-width: 1800px)': {maxWidth: '{sizes.container.4}'}}),
+    5: css({'@media screen and (min-width: 1800px)': {maxWidth: '{sizes.container.5}'}}),
+    auto: css({'@media screen and (min-width: 1800px)': {maxWidth: 'none'}}),
   },
 ] as const
 

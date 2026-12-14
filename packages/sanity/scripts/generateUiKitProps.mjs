@@ -13,6 +13,8 @@ const BREAKPOINTS = [0, 360, 600, 900, 1200, 1800]
 
 const SPACE = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
 const NEGATIVE_SPACE = [-9, -8, -7, -6, -5, -4, -3, -2, -1]
+const SPACE_INHERIT = [...SPACE, 'inherit']
+const SPACE_AUTO = [...SPACE, 'auto']
 
 /**
  * Enumerated props: one class per value and breakpoint. `css` maps a value to the style object,
@@ -52,9 +54,23 @@ const unionProps = {
       values: [...NEGATIVE_SPACE, ...SPACE, 'auto'],
       css: (v) => ({marginLeft: spaceOrAuto(v)}),
     },
-    gap: {values: SPACE, css: (v) => ({gap: `{spacing.${v}}`})},
-    rowGap: {values: SPACE, css: (v) => ({rowGap: `{spacing.${v}}`})},
-    columnGap: {values: SPACE, css: (v) => ({columnGap: `{spacing.${v}}`})},
+    gap: {values: SPACE_INHERIT, css: (v) => ({gap: spaceOrKeyword(v)})},
+    rowGap: {values: SPACE_INHERIT, css: (v) => ({rowGap: spaceOrKeyword(v)})},
+    columnGap: {values: SPACE_INHERIT, css: (v) => ({columnGap: spaceOrKeyword(v)})},
+    inset: {values: SPACE_AUTO, css: (v) => ({inset: spaceOrKeyword(v)})},
+    top: {values: SPACE_AUTO, css: (v) => ({top: spaceOrKeyword(v)})},
+    right: {values: SPACE_AUTO, css: (v) => ({right: spaceOrKeyword(v)})},
+    bottom: {values: SPACE_AUTO, css: (v) => ({bottom: spaceOrKeyword(v)})},
+    left: {values: SPACE_AUTO, css: (v) => ({left: spaceOrKeyword(v)})},
+    // v4 `Inline`: the negative margin and the children's padding that make the gap, applied to the
+    // root; `0.5` is half of space 1
+    inlineGap: {
+      values: [0.5, ...SPACE],
+      css: (v) => ({
+        'margin': `${inlineOffset(v)} 0 0 ${inlineOffset(v)}`,
+        '& > div': {padding: `${inlineSpace(v)} 0 0 ${inlineSpace(v)}`},
+      }),
+    },
   },
   layout: {
     display: {
@@ -69,7 +85,17 @@ const unionProps = {
         'inline-grid',
         'contents',
       ],
-      css: (v) => ({display: v}),
+      // `hidden` keeps winning over the display a component sets, like v4's `&:not([hidden])`,
+      // without raising the specificity of the class
+      css: (v) => ({'&:where(:not([hidden]))': {display: v}}),
+    },
+    sizing: {
+      values: ['content', 'border'],
+      css: (v) => ({boxSizing: v === 'content' ? 'content-box' : 'border-box'}),
+    },
+    container: {
+      values: [0, 1, 2, 3, 4, 5, 'auto'],
+      css: (v) => ({maxWidth: v === 'auto' ? 'none' : `{sizes.container.${v}}`}),
     },
     flexDirection: {
       values: ['row', 'row-reverse', 'column', 'column-reverse'],
@@ -110,6 +136,12 @@ const unionProps = {
     },
   },
   shape: {
+    // Doubled so that a `button` Card's own `border: 0` reset never wins, like v4
+    border: {values: [true, false], css: (v) => ({'&&': {border: borderValue(v)}})},
+    borderTop: {values: [true, false], css: (v) => ({'&&': {borderTop: borderValue(v)}})},
+    borderRight: {values: [true, false], css: (v) => ({'&&': {borderRight: borderValue(v)}})},
+    borderBottom: {values: [true, false], css: (v) => ({'&&': {borderBottom: borderValue(v)}})},
+    borderLeft: {values: [true, false], css: (v) => ({'&&': {borderLeft: borderValue(v)}})},
     radius: {
       values: [0, 1, 2, 3, 4, 5, 6, 'full'],
       css: (v) => ({borderRadius: v === 'full' ? '9999px' : `{radii.${v}}`}),
@@ -147,10 +179,29 @@ const varProps = [
   'gridRow',
   'gridRowStart',
   'gridRowEnd',
+  'zIndex',
 ]
 
 function spaceOrAuto(v) {
   return v === 'auto' ? 'auto' : `{spacing.${v}}`
+}
+
+function spaceOrKeyword(v) {
+  return typeof v === 'string' ? v : `{spacing.${v}}`
+}
+
+function borderValue(v) {
+  return v ? '{sizes.size.border-width} solid var(--card-border-color)' : '0'
+}
+
+function inlineSpace(v) {
+  if (v === 0) return '0'
+  return v === 0.5 ? 'calc({spacing.1} / 2)' : `{spacing.${v}}`
+}
+
+function inlineOffset(v) {
+  if (v === 0) return '0'
+  return v === 0.5 ? 'calc({spacing.1} / -2)' : `{spacing.-${v}}`
 }
 
 function kebab(name) {

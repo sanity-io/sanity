@@ -477,3 +477,22 @@ export const gridRowEnd = [
   css({'@media screen and (min-width: 1200px)': {gridRowEnd: '[var(--kit-grid-row-end-bp4)]'}}),
   css({'@media screen and (min-width: 1800px)': {gridRowEnd: '[var(--kit-grid-row-end-bp5)]'}}),
 ] as const
+
+/** `zIndex`: the custom property each breakpoint reads, set inline */
+export const zIndexVars = [
+  '--kit-z-index',
+  '--kit-z-index-bp1',
+  '--kit-z-index-bp2',
+  '--kit-z-index-bp3',
+  '--kit-z-index-bp4',
+  '--kit-z-index-bp5',
+] as const
+/** `zIndex`: one class per breakpoint, reading `zIndexVars` */
+export const zIndex = [
+  css({zIndex: '[var(--kit-z-index)]'}),
+  css({'@media screen and (min-width: 360px)': {zIndex: '[var(--kit-z-index-bp1)]'}}),
+  css({'@media screen and (min-width: 600px)': {zIndex: '[var(--kit-z-index-bp2)]'}}),
+  css({'@media screen and (min-width: 900px)': {zIndex: '[var(--kit-z-index-bp3)]'}}),
+  css({'@media screen and (min-width: 1200px)': {zIndex: '[var(--kit-z-index-bp4)]'}}),
+  css({'@media screen and (min-width: 1800px)': {zIndex: '[var(--kit-z-index-bp5)]'}}),
+] as const
