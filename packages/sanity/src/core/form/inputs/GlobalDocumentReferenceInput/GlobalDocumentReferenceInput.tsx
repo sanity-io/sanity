@@ -58,6 +58,8 @@ export interface GlobalDocumentReferenceInputProps extends ObjectInputProps<
   onSearch: (query: string) => Observable<SearchHit[]>
 }
 
+const NO_FILTER = () => true
+
 const styles = stylex.create({
   grow: {
     flex: 1,
@@ -315,6 +317,7 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
                 onKeyDown={handleAutocompleteKeyDown}
                 readOnly={readOnly}
                 disabled={loadableReferenceInfo.isLoading}
+                filterOption={NO_FILTER}
                 onQueryChange={handleQueryChange}
                 searchString={searchState.searchString}
                 onChange={handleChange}

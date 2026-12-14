@@ -56,6 +56,8 @@ export interface CrossDatasetReferenceInputProps extends ObjectInputProps<
   onSearch: (query: string) => Observable<CrossDatasetSearchHit[]>
 }
 
+const NO_FILTER = () => true
+
 const styles = stylex.create({
   grow: {
     flex: 1,
@@ -298,6 +300,7 @@ export function CrossDatasetReferenceInput(props: CrossDatasetReferenceInputProp
                     onKeyDown={handleAutocompleteKeyDown}
                     readOnly={readOnly}
                     disabled={loadableReferenceInfo.isLoading}
+                    filterOption={NO_FILTER}
                     onQueryChange={handleQueryChange}
                     searchString={searchState.searchString}
                     onChange={handleChange}

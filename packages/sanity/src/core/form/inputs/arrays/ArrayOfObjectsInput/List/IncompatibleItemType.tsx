@@ -32,7 +32,10 @@ const styles = stylex.create({
     margin: '-0.375rem',
   },
   flex1: {
+    display: 'block',
     flex: 1,
+    minWidth: 0,
+    width: '100%',
   },
   fullHeight: {
     height: '100%',

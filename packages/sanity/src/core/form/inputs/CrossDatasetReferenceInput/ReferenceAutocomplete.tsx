@@ -2,9 +2,10 @@ import {HStack} from '@astryxdesign/core/HStack'
 import {Text} from '@astryxdesign/core/Text'
 import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
-import {type Ref, type RefObject, useCallback} from 'react'
+import {type Ref, type RefObject, useCallback, useMemo} from 'react'
 
 import {Popover, type PopoverProps} from '../../../../ui-components/popover/Popover'
+import {useElementSize} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {useReferenceAutocompletePopoverBoundary} from '../../hooks/useReferenceAutocompletePopoverBoundary'
@@ -30,8 +31,8 @@ const FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top-start', 'b
 /**
  * @internal
  */
-export function ReferenceAutocomplete<Option extends ReferenceComboboxOption>(
-  props: Omit<ReferenceComboboxProps<Option>, 'renderPopover'> & {
+export function ReferenceAutocomplete(
+  props: Omit<ReferenceComboboxProps<ReferenceComboboxOption>, 'renderPopover'> & {
     referenceElement: HTMLDivElement | null
     searchString?: string
     portalRef?: RefObject<HTMLDivElement | null>
@@ -42,6 +43,12 @@ export function ReferenceAutocomplete<Option extends ReferenceComboboxOption>(
   const {t} = useTranslation()
   const hasResults = props.options && props.options.length > 0
   const popoverBoundary = useReferenceAutocompletePopoverBoundary(referenceElement)
+  // The popover is as wide as the field it belongs to, not only no wider than it
+  const referenceWidth = useElementSize(referenceElement)?.border.width
+  const popoverStyle = useMemo(
+    () => (referenceWidth === undefined ? undefined : {width: referenceWidth}),
+    [referenceWidth],
+  )
   const renderPopover = useCallback(
     (
       {content, hidden, inputElement, onMouseEnter, onMouseLeave}: ReferenceComboboxPopoverProps,
@@ -88,9 +95,19 @@ export function ReferenceAutocomplete<Option extends ReferenceComboboxOption>(
         portal
         referenceElement={referenceElement || inputElement}
         matchReferenceWidth
+        style={popoverStyle}
       />
     ),
-    [hasResults, t, searchString, loading, portalRef, referenceElement, popoverBoundary],
+    [
+      hasResults,
+      t,
+      searchString,
+      loading,
+      portalRef,
+      referenceElement,
+      popoverBoundary,
+      popoverStyle,
+    ],
   )
   return <ReferenceCombobox {...restProps} ref={ref} renderPopover={renderPopover} />
 }

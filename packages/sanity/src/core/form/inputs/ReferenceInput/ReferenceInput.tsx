@@ -39,6 +39,8 @@ import {useReferenceInfo} from './useReferenceInfo'
 import {useReferenceInput} from './useReferenceInput'
 import {useReferenceItemRef} from './useReferenceItemRef'
 
+const NO_FILTER = () => true
+
 function isNodeInside(
   node: EventTarget | Node | null,
   containers: Array<Node | null | undefined>,
@@ -417,10 +419,11 @@ export function ReferenceInput(props: ReferenceInputProps) {
                 placeholder={t('inputs.reference.search-placeholder')}
                 onKeyDown={handleAutocompleteKeyDown}
                 readOnly={loadableReferenceInfo.isLoading || readOnly}
+                filterOption={NO_FILTER}
                 onQueryChange={handleQueryChange}
                 searchString={searchState.searchString}
                 onChange={handleChange}
-                renderOption={renderOption}
+                renderOption={renderOption as any}
                 renderValue={renderValue}
                 openButton={{onClick: handleAutocompleteOpenButtonClick}}
                 portalRef={autoCompletePortalRef}

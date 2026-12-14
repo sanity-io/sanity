@@ -49,8 +49,10 @@ export interface ReferenceComboboxPopoverProps {
 /** @internal */
 export type ReferenceComboboxProps<Option extends ReferenceComboboxOption> = {
   id: string
-  /** The options to list. They are listed as they are: filtering is the search's job. */
+  /** The options to list, narrowed down to those that `filterOption` lets through. */
   options?: Option[]
+  /** Whether an option matches the query. By default an option matches when its value contains it. */
+  filterOption?: (query: string, option: Option) => boolean
   /** Renders one option. It must render an element that takes `selected`, `disabled` and `tabIndex`. */
   renderOption?: (option: Option) => React.JSX.Element
   /** The text shown in the input for the selected value while the user is not typing. */
@@ -208,6 +210,7 @@ export function ReferenceCombobox<Option extends ReferenceComboboxOption>(
   const {
     id,
     options: optionsProp,
+    filterOption = defaultFilterOption,
     renderOption = defaultRenderOption,
     renderValue = defaultRenderValue,
     renderPopover,
@@ -230,9 +233,10 @@ export function ReferenceCombobox<Option extends ReferenceComboboxOption>(
   } = props
 
   const {t} = useTranslation()
-  const options = optionsProp ?? EMPTY_OPTIONS
+  const allOptions = optionsProp ?? EMPTY_OPTIONS
   const [value, setValue] = useState<string | null>(valueProp || null)
   const [query, setQuery] = useState<string | null>(null)
+  const options = !query ? allOptions : allOptions.filter((option) => filterOption(query, option))
   const [focused, setFocused] = useState(false)
   const [prevValueProp, setPrevValueProp] = useState(valueProp)
 
@@ -263,7 +267,7 @@ export function ReferenceCombobox<Option extends ReferenceComboboxOption>(
   useImperativeHandle(ref, () => inputElement as HTMLInputElement, [inputElement])
 
   const listboxId = `${useId()}-listbox`
-  const currentOption = value === null ? undefined : options.find((o) => o.value === value)
+  const currentOption = value === null ? undefined : allOptions.find((o) => o.value === value)
   const querying = !disabled && query !== null && Boolean(loading || focused)
   const expanded = querying
 
@@ -491,6 +495,10 @@ function defaultRenderOption(option: ReferenceComboboxOption): React.JSX.Element
       <Text maxLines={1}>{option.value}</Text>
     </StudioCard>
   )
+}
+
+function defaultFilterOption(query: string, option: ReferenceComboboxOption): boolean {
+  return option.value.toLowerCase().includes(query.toLowerCase())
 }
 
 function defaultRenderValue(value: string, option?: ReferenceComboboxOption): string {

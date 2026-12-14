@@ -28,6 +28,8 @@ const styles = stylex.create({
   },
   link: {
     color: 'var(--card-link-color)',
+    fontSize: 'inherit',
+    lineHeight: 'inherit',
     textDecoration: 'none',
   },
 })

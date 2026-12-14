@@ -35,7 +35,10 @@ const styles = stylex.create({
     flex: 1,
   },
   fullHeight: {
+    display: 'block',
     height: '100%',
+    minWidth: 0,
+    width: '100%',
   },
   listIcon: {
     margin: '-0.4375rem',
