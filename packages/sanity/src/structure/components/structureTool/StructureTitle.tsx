@@ -1,10 +1,10 @@
-import {type SanityDocument, type ObjectSchemaType} from '@sanity/types'
 import {useEffect} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
 import {useValuePreview} from '../../../core/preview/useValuePreview'
 import {LOADING_PANE} from '../../constants'
 import {structureLocaleNamespace} from '../../i18n'
+import {useDocumentPane} from '../../panes/document/useDocumentPane'
 import {type Panes} from '../../structureResolvers/useResolvedPanes'
 import {type DocumentPaneNode} from '../../types'
 import {useStructureTool} from '../../useStructureTool'
@@ -13,17 +13,11 @@ interface StructureTitleProps {
   resolvedPanes: Panes['resolvedPanes']
 }
 
-export const DocumentTitle = ({
-  isDeleted,
-  displayed,
-  ready,
-  schemaType,
-}: {
-  isDeleted: boolean
-  displayed: Partial<SanityDocument>
-  ready: boolean
-  schemaType: ObjectSchemaType | undefined
-}) => {
+/**
+ * Sets the browser title from the displayed document of the surrounding document pane.
+ */
+export function DocumentTitle() {
+  const {displayed, isDeleted, ready, schemaType} = useDocumentPane()
   const {t} = useTranslation(structureLocaleNamespace)
   const isNewDocument = !displayed?._createdAt
   const {value, isLoading: previewValueIsLoading} = useValuePreview({

@@ -6,27 +6,41 @@ import {useSchema} from '../../../core/hooks/useSchema'
 import {useTargetDocumentState} from '../../../core/hooks/useTargetDocumentState'
 import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
-import {EventsProvider} from '../../../core/store/events/EventsProvider'
+import {type EventsStore} from '../../../core/store/events/types'
 import {useEventsStore} from '../../../core/store/events/useEventsStore'
 import {getDraftId, getPublishedId, getVersionId} from '../../../core/util/draftUtils'
 import {getTargetDocument} from '../../../core/util/getTargetDocument'
-import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
-import {EMPTY_PARAMS} from './constants'
-import {DocumentPaneProvider} from './DocumentPaneProvider'
-import {type DocumentPaneProviderProps} from './types'
-import {usePaneOptions} from './usePaneOptions'
+import {type PaneRouterContextValue} from '../../components/paneRouter/types'
+import {type HistoryStoreProps} from './types'
 
-export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {
-  const {params = EMPTY_PARAMS} = usePaneRouter()
-  const options = usePaneOptions(props.pane.options, params)
+interface DocumentHistory {
+  eventsStore: EventsStore
+  historyStore: HistoryStoreProps
+}
+
+/**
+ * Loads the events of the document the pane shows and maps them to the history store props.
+ *
+ * Call it inside `DocumentPerspectiveProvider`: the perspective it opens for the `scheduledDraft`
+ * and `historyVersion` params decides which document the events are loaded for.
+ */
+export function useDocumentHistory({
+  documentId,
+  documentType,
+  params,
+}: {
+  documentId: string
+  documentType: string
+  params: NonNullable<PaneRouterContextValue['params']>
+}): DocumentHistory {
   const schema = useSchema()
-  const schemaType = schema.get(options.type) as ObjectSchemaType | undefined
+  const schemaType = schema.get(documentType) as ObjectSchemaType | undefined
   const liveEdit = Boolean(schemaType?.liveEdit)
 
   const {selectedPerspectiveName, selectedPerspective, selectedVariants} = usePerspective()
   const selectedVariant = getDefaultVariant(selectedVariants)
-  const {versions} = useDocumentVersions({documentId: getPublishedId(options.id)})
-  const targetDocumentState = useTargetDocumentState(getPublishedId(options.id))
+  const {versions} = useDocumentVersions({documentId: getPublishedId(documentId)})
+  const targetDocumentState = useTargetDocumentState(getPublishedId(documentId))
   const draftVersion = getTargetDocument({
     bundle: 'drafts',
     variant: selectedVariant?._id,
@@ -35,9 +49,9 @@ export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {
 
   const showingPublishedOnDraft = liveEdit && selectedPerspective === 'drafts' && !draftVersion
   const {rev, since} = params
-  const documentId = useMemo(() => {
+  const eventsDocumentId = useMemo(() => {
     if (showingPublishedOnDraft) {
-      return getPublishedId(options.id)
+      return getPublishedId(documentId)
     }
     // Variant targets: events must be fetched for the variant document itself. Its id cannot be
     // derived from the perspective name — the bundle segment is an opaque scope hash — so it
@@ -59,20 +73,20 @@ export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {
       return targetDocumentState.creatableTarget?.id
     }
     if (typeof selectedPerspectiveName === 'undefined') {
-      return getDraftId(options.id)
+      return getDraftId(documentId)
     }
     if (selectedPerspectiveName === 'published') {
-      return getPublishedId(options.id)
+      return getPublishedId(documentId)
     }
     if (selectedPerspectiveName.length !== 0) {
-      return getVersionId(options.id, selectedPerspectiveName)
+      return getVersionId(documentId, selectedPerspectiveName)
     }
-    return options.id
-  }, [selectedPerspectiveName, options.id, showingPublishedOnDraft, targetDocumentState])
+    return documentId
+  }, [selectedPerspectiveName, documentId, showingPublishedOnDraft, targetDocumentState])
 
-  const eventsStore = useEventsStore({documentId, documentType: options.type, rev, since})
+  const eventsStore = useEventsStore({documentId: eventsDocumentId, documentType, rev, since})
 
-  const historyStoreProps = useMemo(
+  const historyStore = useMemo(
     () => ({
       error: eventsStore.error,
       revisionId: eventsStore.revision?.revisionId || null,
@@ -86,11 +100,5 @@ export const DocumentEventsPane = (props: DocumentPaneProviderProps) => {
     [eventsStore, rev],
   )
 
-  const value = useMemo(() => eventsStore, [eventsStore])
-
-  return (
-    <EventsProvider value={value}>
-      <DocumentPaneProvider {...props} historyStore={historyStoreProps} />
-    </EventsProvider>
-  )
+  return {eventsStore, historyStore}
 }
