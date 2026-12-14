@@ -497,11 +497,17 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   'changes.versions.draft': 'Draft',
 
   /** --- Common components --- */
+  /** Accessible name of the clear button of a text input, when its caller gives none */
+  'common.clear-button.aria-label': 'Clear',
+
   /** Tooltip text for context menu buttons */
   'common.context-menu-button.tooltip': 'Show more',
 
   /** Default text for dialog cancel button */
   'common.dialog.cancel-button.text': 'Cancel',
+
+  /** Accessible name of the close button of a dialog, when its caller gives none */
+  'common.dialog.close-button.aria-label': 'Close dialog',
 
   /** Default text for dialog confirm button */
   'common.dialog.confirm-button.text': 'Confirm',

@@ -19,6 +19,7 @@ import {
   useState,
 } from 'react'
 
+import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {
   containerWidthStyles,
   paddingStyles,
@@ -156,6 +157,19 @@ export interface DialogProps extends Omit<
   zOffset?: number | number[]
 }
 
+/** The close button, named by the caller's label or else the studio's translation of v4's "Close dialog". */
+function CloseButton(props: {label?: string}) {
+  const {t} = useTranslation()
+  return (
+    <DialogClose
+      {...sx(styles.close)}
+      aria-label={props.label ?? t('common.dialog.close-button.aria-label')}
+    >
+      <CloseIcon />
+    </DialogClose>
+  )
+}
+
 /** The element portals inside the dialog render into: a modal dialog makes the rest of the page inert. */
 function createPortalHost(): HTMLElement | null {
   if (typeof document === 'undefined') return null
@@ -257,11 +271,7 @@ export function Dialog(props: DialogProps) {
               {header || !__unstable_hideCloseButton ? (
                 <div {...sx(styles.header)}>
                   <DialogTitle {...sx(styles.title)}>{header}</DialogTitle>
-                  {__unstable_hideCloseButton ? null : (
-                    <DialogClose {...sx(styles.close)} aria-label={closeButtonLabel}>
-                      <CloseIcon />
-                    </DialogClose>
-                  )}
+                  {__unstable_hideCloseButton ? null : <CloseButton label={closeButtonLabel} />}
                 </div>
               ) : null}
               <div {...sx([styles.body, paddingStyles(padding)])} ref={contentRef}>

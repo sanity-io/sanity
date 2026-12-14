@@ -10,6 +10,7 @@ import {
   useRef,
 } from 'react'
 
+import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {fieldStyles} from '../interactive/fieldStyles'
 import {mergeRefs, renderIcon, useCustomValidity} from '../interactive/helpers'
 import {
@@ -82,6 +83,20 @@ const WEIGHT_STYLES = {
   bold: styles.inputBold,
 } as const
 
+/** The clear button, named by the caller's label or else the studio's translation of v4's "Clear". */
+function ClearButton(props: {label?: string; onClick?: () => void}) {
+  const {t} = useTranslation()
+  return (
+    <InputClear
+      {...sx(styles.clear)}
+      aria-label={props.label ?? t('common.clear-button.aria-label')}
+      onClick={props.onClick}
+    >
+      <CloseIcon />
+    </InputClear>
+  )
+}
+
 /** Single line text input. Same props as v4's `TextInput`, on the UI SDK `Input`. */
 export function TextInput(props: TextInputProps) {
   const {
@@ -147,15 +162,7 @@ export function TextInput(props: TextInputProps) {
           type={type}
           value={value === undefined ? undefined : String(value)}
         />
-        {hasClear ? (
-          <InputClear
-            {...sx(styles.clear)}
-            aria-label={clearProps?.['aria-label']}
-            onClick={onClear}
-          >
-            <CloseIcon />
-          </InputClear>
-        ) : null}
+        {hasClear ? <ClearButton label={clearProps?.['aria-label']} onClick={onClear} /> : null}
         {iconRight ? <span {...sx(styles.slot)}>{renderIcon(iconRight)}</span> : null}
       </InputGroup>
       {suffix ? <span {...sx(styles.affix)}>{suffix}</span> : null}
