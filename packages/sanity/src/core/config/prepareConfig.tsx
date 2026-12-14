@@ -50,7 +50,49 @@ function normalizeIcon(
   return createDefaultIcon(title, subtitle)
 }
 
-const preparedWorkspaces = new WeakMap<SingleWorkspace | WorkspaceOptions, WorkspaceSummary>()
+type CreateStudioRequestHandler = (
+  getClient: () => SanityClient,
+  getAuthStore?: () => AuthStore | undefined,
+) => RequestHandler
+
+// Scoped per `createStudioRequestHandler` so a remount (new handler / error channel) does not
+// reuse a workspace summary or wrapped pre-built auth store bound to an unmounted provider, while
+// re-renders of the same mount keep stable wrapper identities even for non-array configs.
+const preparedWorkspacesWithoutHandler = new WeakMap<
+  SingleWorkspace | WorkspaceOptions,
+  WorkspaceSummary
+>()
+const preparedWorkspacesByHandler = new WeakMap<
+  CreateStudioRequestHandler,
+  WeakMap<SingleWorkspace | WorkspaceOptions, WorkspaceSummary>
+>()
+const wrappedPrebuiltAuthStoresByHandler = new WeakMap<
+  CreateStudioRequestHandler,
+  WeakMap<AuthStore, AuthStore>
+>()
+
+function getPreparedWorkspaces(
+  createStudioRequestHandler?: CreateStudioRequestHandler,
+): WeakMap<SingleWorkspace | WorkspaceOptions, WorkspaceSummary> {
+  if (!createStudioRequestHandler) return preparedWorkspacesWithoutHandler
+  let map = preparedWorkspacesByHandler.get(createStudioRequestHandler)
+  if (!map) {
+    map = new WeakMap()
+    preparedWorkspacesByHandler.set(createStudioRequestHandler, map)
+  }
+  return map
+}
+
+function getWrappedPrebuiltAuthStores(
+  createStudioRequestHandler: CreateStudioRequestHandler,
+): WeakMap<AuthStore, AuthStore> {
+  let map = wrappedPrebuiltAuthStoresByHandler.get(createStudioRequestHandler)
+  if (!map) {
+    map = new WeakMap()
+    wrappedPrebuiltAuthStoresByHandler.set(createStudioRequestHandler, map)
+  }
+  return map
+}
 
 const warnedProjectAuthDivergence = new Set<string>()
 
@@ -220,10 +262,7 @@ export function prepareConfig(
   config: Config | MissingConfigFile,
   options?: {
     basePath?: string
-    createStudioRequestHandler?: (
-      getClient: () => SanityClient,
-      getAuthStore?: () => AuthStore | undefined,
-    ) => RequestHandler
+    createStudioRequestHandler?: CreateStudioRequestHandler
     requestErrorChannel?: StudioErrorHandler
     requestFailureDiagnostics?: RequestFailureDiagnostics
   },
@@ -253,9 +292,7 @@ export function prepareConfig(
 
   warnOnDivergentProjectAuth(workspaceOptions)
 
-  // Workspaces that share a pre-built auth store must share its wrapper too, so they keep one
-  // store identity (sign-out dedupes logouts by reference).
-  const wrappedPrebuiltAuthStores = new Map<AuthStore, AuthStore>()
+  const preparedWorkspaces = getPreparedWorkspaces(options?.createStudioRequestHandler)
   const workspaces = workspaceOptions.map((rawWorkspace): WorkspaceSummary => {
     if (preparedWorkspaces.has(rawWorkspace)) {
       return preparedWorkspaces.get(rawWorkspace)!
@@ -272,7 +309,6 @@ export function prepareConfig(
       createStudioRequestHandler: options?.createStudioRequestHandler,
       requestErrorChannel: options?.requestErrorChannel,
       requestFailureDiagnostics: options?.requestFailureDiagnostics,
-      wrappedPrebuiltAuthStores,
     })
     // Deferred until the active workspace's login screen renders or the authenticated workspace
     // loads. The default plugins are only loaded with the workspace, so their locale bundles are
@@ -355,10 +391,7 @@ function createMemoizedGetter<T>(factory: () => T): () => T {
  */
 function wrapPrebuiltAuthStore(
   authStore: AuthStore,
-  createStudioRequestHandler: (
-    getClient: () => SanityClient,
-    getAuthStore?: () => AuthStore | undefined,
-  ) => RequestHandler,
+  createStudioRequestHandler: CreateStudioRequestHandler,
 ): AuthStore {
   const wrappedClients = new WeakMap<SanityClient, SanityClient>()
   let wrappedAuthStore: AuthStore
@@ -395,21 +428,20 @@ function getAuthStore(
     createStudioRequestHandler,
     requestErrorChannel,
     requestFailureDiagnostics,
-    wrappedPrebuiltAuthStores,
   }: {
     /** The workspace base path, joined with the root path. */
     basePath: string
-    createStudioRequestHandler?: (
-      getClient: () => SanityClient,
-      getAuthStore?: () => AuthStore | undefined,
-    ) => RequestHandler
+    createStudioRequestHandler?: CreateStudioRequestHandler
     requestErrorChannel?: StudioErrorHandler
     requestFailureDiagnostics?: RequestFailureDiagnostics
-    wrappedPrebuiltAuthStores: Map<AuthStore, AuthStore>
   },
 ): AuthStore {
   if (isAuthStore(config.auth)) {
     if (!createStudioRequestHandler) return config.auth
+    // Keyed by handler factory so workspaces sharing a pre-built auth store keep one wrapper
+    // identity across sibling workspaces and re-renders, while a remount gets a fresh wrapper
+    // bound to its own error channel.
+    const wrappedPrebuiltAuthStores = getWrappedPrebuiltAuthStores(createStudioRequestHandler)
     const existing = wrappedPrebuiltAuthStores.get(config.auth)
     if (existing) return existing
     const wrapped = wrapPrebuiltAuthStore(config.auth, createStudioRequestHandler)

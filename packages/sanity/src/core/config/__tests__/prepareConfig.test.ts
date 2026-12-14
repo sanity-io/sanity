@@ -395,6 +395,86 @@ describe('prepareConfig — studio request handler', () => {
 
     expect(workspaces[0].auth).toBe(workspaces[1].auth)
   })
+
+  it('keeps the same wrapped pre-built AuthStore identity when a single-workspace config is reprepared with the same handler factory', () => {
+    const customAuthStore: AuthStore = {
+      state: of({
+        authenticated: true,
+        client: createClient({
+          projectId: 'single-prebuilt',
+          dataset: 'test',
+          apiVersion: '2024-08-27',
+          useCdn: false,
+        }),
+        currentUser: null,
+      }),
+      logout: async () => {},
+      token: of(null),
+      LoginComponent: () => null,
+    }
+    const singleConfig = createWorkspace({projectId: 'single-prebuilt', auth: customAuthStore})
+    const createStudioRequestHandler = (): RequestHandler => (request, next) => next(request)
+
+    const first = prepareConfig(singleConfig, {createStudioRequestHandler})
+    const second = prepareConfig(singleConfig, {createStudioRequestHandler})
+
+    expect(second.workspaces[0].auth).toBe(first.workspaces[0].auth)
+  })
+
+  it('rebinds a multi-workspace pre-built AuthStore when reprepared with a new handler factory', async () => {
+    const customAuthStore: AuthStore = {
+      state: of({
+        authenticated: true,
+        client: createClient({
+          projectId: 'remount-prebuilt',
+          dataset: 'test',
+          apiVersion: '2024-08-27',
+          useCdn: false,
+        }),
+        currentUser: null,
+      }),
+      logout: async () => {},
+      token: of(null),
+      LoginComponent: () => null,
+    }
+    const workspacesConfig = [
+      createWorkspace({
+        name: 'first',
+        basePath: '/first',
+        projectId: 'remount-prebuilt',
+        dataset: 'first',
+        auth: customAuthStore,
+      }),
+    ]
+
+    const calls: string[] = []
+    const firstHandler: RequestHandler = (request, next) => {
+      calls.push('first')
+      return next(request)
+    }
+    const secondHandler: RequestHandler = (request, next) => {
+      calls.push('second')
+      return next(request)
+    }
+
+    const first = prepareConfig(workspacesConfig, {
+      createStudioRequestHandler: () => firstHandler,
+    })
+    const second = prepareConfig(workspacesConfig, {
+      createStudioRequestHandler: () => secondHandler,
+    })
+
+    expect(second.workspaces[0].auth).not.toBe(first.workspaces[0].auth)
+
+    const state = await firstValueFrom(second.workspaces[0].auth.state)
+    const handler = state.client.config().requestHandler
+    expect(handler).toBeDefined()
+    await handler!(
+      {url: 'https://remount-prebuilt.api.sanity.io/v2024-08-27/users/me'},
+      async () => 'ok',
+    )
+    expect(calls).toEqual(['second'])
+  })
 })
 
 describe('prepareConfig — schema error context', () => {
