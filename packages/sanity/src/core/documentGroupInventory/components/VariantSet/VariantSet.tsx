@@ -20,7 +20,7 @@ const CHECKBOX_COLUMN_WIDTH = 17
  *
  * @internal
  */
-export const MARK_COLUMN_WIDTH = 21
+const MARK_COLUMN_WIDTH = 21
 
 /**
  * The presence column, just before the mark column, for the avatars of the people who have a
