@@ -180,6 +180,8 @@ export const autocompleteButton = css({
   'font': 'inherit',
   'outline': 'none',
   'cursor': 'default',
+  'backgroundColor': 'var(--card-bg-color)',
+  'color': 'var(--card-fg-color)',
   '&:focus-visible': {
     boxShadow:
       'inset 0 0 0 {sizes.focus-ring.width} var(--card-focus-ring-color), inset 0 0 0 calc({sizes.focus-ring.width} * 2) var(--card-bg-color)',

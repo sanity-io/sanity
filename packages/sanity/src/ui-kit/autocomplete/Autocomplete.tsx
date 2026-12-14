@@ -19,7 +19,7 @@ import {
   useState,
 } from 'react'
 
-import {menuItem, menuItemEllipsis} from '../menu/MenuItem.css'
+import {menuItem, menuItemEllipsis, menuItemText} from '../menu/MenuItem.css'
 import {usePopoverParts} from '../menu/MenuPopover'
 import {selectableTone} from '../menu/selectableTone.css'
 import {text as textStyle} from '../menu/text.css'
@@ -102,7 +102,7 @@ function DefaultOption(props: {
       data-tone="default"
       data-ui="Card"
     >
-      <span className={textStyle} data-size={fontSize}>
+      <span className={clsx(textStyle, menuItemText)} data-size={fontSize}>
         <span className={menuItemEllipsis}>{children}</span>
       </span>
     </div>
