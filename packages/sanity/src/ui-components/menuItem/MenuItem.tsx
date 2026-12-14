@@ -35,12 +35,12 @@ const styles = stylex.create({
   icon: {
     marginInline: '-0.375rem',
     marginBlock: '-0.5rem',
-    color: 'var(--card-icon-color)',
+    color: 'var(--item-icon-color, currentcolor)',
   },
 
   iconRight: {
     margin: '-0.375rem',
-    color: 'var(--card-icon-color)',
+    color: 'var(--item-icon-color, currentcolor)',
   },
 
   hotkeys: {
@@ -53,12 +53,14 @@ const styles = stylex.create({
     marginBottom: -4,
   },
 
+  // The item sets its text colour for its tone and state, and `--item-muted-fg-color` for the
+  // muted text on it
   title: {
-    color: 'var(--card-fg-color)',
+    color: 'inherit',
   },
 
   subtitle: {
-    color: 'var(--card-muted-fg-color)',
+    color: 'var(--item-muted-fg-color)',
   },
 
   withPreview: {

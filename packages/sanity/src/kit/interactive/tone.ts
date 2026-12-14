@@ -129,6 +129,7 @@ const bleedStyles = stylex.create({
     enabledBg: string,
     enabledFg: string,
     enabledIcon: string,
+    enabledMutedFg: string,
     hoveredBg: string,
     hoveredFg: string,
     pressedBg: string,
@@ -136,6 +137,7 @@ const bleedStyles = stylex.create({
     disabledFg: string,
   ) => ({
     '--item-icon-color': enabledIcon,
+    '--item-muted-fg-color': enabledMutedFg,
     'backgroundColor': {'default': enabledBg, ':hover': hoveredBg, ':active': pressedBg},
     'color': {
       'default': enabledFg,
@@ -144,20 +146,23 @@ const bleedStyles = stylex.create({
       ':disabled': disabledFg,
     },
   }),
-  selected: (bg: string, fg: string, icon: string) => ({
+  selected: (bg: string, fg: string, icon: string, mutedFg: string) => ({
     '--item-icon-color': icon,
+    '--item-muted-fg-color': mutedFg,
     'backgroundColor': bg,
     'color': fg,
   }),
   muted: (fg: string, hoveredFg: string, pressedFg: string) => ({
     color: {'default': fg, ':hover': hoveredFg, ':active': pressedFg},
   }),
-  highlighted: (bg: string, fg: string) => ({
-    backgroundColor: bg,
-    color: fg,
+  highlighted: (bg: string, fg: string, mutedFg: string) => ({
+    '--item-muted-fg-color': mutedFg,
+    'backgroundColor': bg,
+    'color': fg,
   }),
-  disabled: (fg: string, icon: string) => ({
+  disabled: (fg: string, icon: string, mutedFg: string) => ({
     '--item-icon-color': icon,
+    '--item-muted-fg-color': mutedFg,
     'backgroundColor': 'transparent',
     'color': fg,
   }),
@@ -176,6 +181,7 @@ export function bleedItemStyle(tone: SelectableTone = 'default') {
     enabled.bg,
     enabled.fg,
     enabled.icon,
+    enabled.mutedFg,
     hovered.bg,
     hovered.fg,
     pressed.bg,
@@ -195,18 +201,18 @@ export function bleedMutedStyle(tone: SelectableTone = 'default') {
 
 /** The colours of a list item that is selected or pressed, in its tone. */
 export function bleedSelectedStyle(tone: SelectableTone = 'default') {
-  const {bg, fg, icon} = bleed(tone, 'selected')
-  return bleedStyles.selected(bg, fg, icon)
+  const {bg, fg, icon, mutedFg} = bleed(tone, 'selected')
+  return bleedStyles.selected(bg, fg, icon, mutedFg)
 }
 
 /** The colours of a list item the keyboard or pointer is on, in its tone. */
 export function bleedHighlightedStyle(tone: SelectableTone = 'default') {
-  const {bg, fg} = bleed(tone, 'hovered')
-  return bleedStyles.highlighted(bg, fg)
+  const {bg, fg, mutedFg} = bleed(tone, 'hovered')
+  return bleedStyles.highlighted(bg, fg, mutedFg)
 }
 
 /** The colours of a disabled list item, in its tone. */
 export function bleedDisabledStyle(tone: SelectableTone = 'default') {
-  const {fg, icon} = bleed(tone, 'disabled')
-  return bleedStyles.disabled(fg, icon)
+  const {fg, icon, mutedFg} = bleed(tone, 'disabled')
+  return bleedStyles.disabled(fg, icon, mutedFg)
 }

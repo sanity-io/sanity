@@ -53,6 +53,25 @@ describe('Popover', () => {
     expect(screen.getByText('Popover content')).toBeInTheDocument()
   })
 
+  it('keeps the v4 props it has no use for off the DOM', () => {
+    render(
+      <Popover
+        constrainSize
+        content={<p>Popover content</p>}
+        fallbackPlacements={['left', 'bottom']}
+        open
+        portal
+        preventOverflow
+      >
+        <button type="button">Anchor</button>
+      </Popover>,
+    )
+    const popup = screen.getByText('Popover content').closest('[popover]')!
+    for (const name of ['constrainsize', 'fallbackplacements', 'portal', 'preventoverflow']) {
+      expect(popup).not.toHaveAttribute(name)
+    }
+  })
+
   it('renders nothing while disabled', () => {
     render(
       <Popover content={<p>Popover content</p>} disabled open>

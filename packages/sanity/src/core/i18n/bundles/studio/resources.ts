@@ -518,6 +518,9 @@ export const studioLocaleStrings = defineLocalesResources('studio', {
   /** The title of the reconnecting toast */
   'common.reconnecting.toast.title': 'Trying to connect…',
 
+  /** Accessible label for the button that closes a toast notification */
+  'common.toast.close-label': 'Close notification',
+
   /** Tooltip when a variant has more than one condition that is not in the configured list. */
   'conditions.mismatch.multiple':
     'This variant uses conditions that are no longer configured. Edit the variant to fix it.',
