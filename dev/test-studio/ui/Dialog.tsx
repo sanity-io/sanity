@@ -46,6 +46,12 @@ export function Dialog(props: DialogProps) {
       onClose={(event) => {
         if (mounted.current && !event.currentTarget.open) onClose()
       }}
+      // Escape is for an open popover, menu or picker inside the dialog first: the studio's own
+      // popovers are `manual`, so the browser would otherwise close the dialog under them
+      onCancel={(event) => {
+        rest.onCancel?.(event)
+        if (event.currentTarget.querySelector(':popover-open')) event.preventDefault()
+      }}
       open
       size={width}
     >
