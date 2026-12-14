@@ -1,5 +1,14 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
-import {Flex} from 'ui5'
+
+const styles = stylex.create({
+  root: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+})
 
 /**
  * The top-right action rail of an entity detail page: optional secondary action(s), one prominent
@@ -19,17 +28,10 @@ export function DetailActionRail(props: {
 }): React.JSX.Element {
   const {secondary, primary, menu} = props
   return (
-    <Flex
-      flexBasis="auto"
-      flexGrow={0}
-      flexShrink={0}
-      gap={2}
-      alignItems="center"
-      data-ui="detail-action-rail"
-    >
+    <HStack align="center" data-ui="detail-action-rail" gap={2} xstyle={styles.root}>
       {secondary}
       {primary}
       {menu}
-    </Flex>
+    </HStack>
   )
 }

@@ -1,5 +1,9 @@
-import {Box, Flex, Text} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
+import {StudioCard} from '../../astryx'
 import {useCompactTimeAgo} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
@@ -7,9 +11,37 @@ import {readVersionType} from '../../util/versionsUtils'
 import {DocumentStatusIcon} from '../documentStatusIndicator/DocumentVersionsStatusIndicator'
 import {getAudienceName} from './getAudienceName'
 import {getGroupedDocumentVersionStatusTimestampKey} from './getDocumentVersionStatusTimestampKey'
-import {lineIcons, lineName, root} from './GroupedDocumentVersionsStatus.css'
 import {type DocumentVersionStatusGroup} from './sortDocumentVersionsForStatus'
 import {latestEdit, useDocumentVersionStatusGroups} from './useDocumentVersionStatusGroups'
+
+const styles = stylex.create({
+  root: {
+    maxWidth: '440px',
+    minWidth: '400px',
+    width: 'max-content',
+  },
+  loading: {
+    padding: primitives['--sanity-space-2'],
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+  more: {
+    paddingBlock: primitives['--sanity-space-1'],
+  },
+  lineName: {
+    flex: '1 1 auto',
+    minWidth: '96px',
+  },
+  lineTimestamp: {
+    flexShrink: 0,
+  },
+  lineIcons: {
+    display: 'flex',
+    flex: 'none',
+    gap: 2,
+  },
+})
 
 const MAX_LINES = 7
 
@@ -33,11 +65,11 @@ export function GroupedDocumentVersionsStatus({documentGroupId}: {documentGroupI
 
   if (loading) {
     return (
-      <Box padding={2}>
-        <Text muted size={1} as="div" trim={true}>
+      <div {...stylex.props(styles.loading)}>
+        <Text as="div" color="secondary" hasCapsize type="supporting">
           {t('common.loading')}
         </Text>
-      </Box>
+      </div>
     )
   }
 
@@ -46,25 +78,25 @@ export function GroupedDocumentVersionsStatus({documentGroupId}: {documentGroupI
     .reduce((count, group) => count + group.items.length, 0)
 
   return (
-    <div className={root} data-testid="document-versions-status">
+    <div data-testid="document-versions-status" {...stylex.props(styles.root)}>
       {groups.slice(0, MAX_LINES).map((group, index) => (
         <AudienceLine group={group} key={group.variantId ?? 'default'} index={index} />
       ))}
       {hiddenVersionCount > 0 && (
-        <Flex
-          alignItems="center"
+        <StudioCard
+          borderTop
           data-testid="document-versions-status-more"
-          paddingY={2}
           paddingLeft={3}
           paddingRight={2}
-          borderTop
+          paddingY={2}
+          tone="inherit"
         >
-          <Box paddingY={1}>
-            <Text muted size={1} trim>
+          <div {...stylex.props(styles.more)}>
+            <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={styles.muted}>
               {t('document-group.status.more', {count: hiddenVersionCount})}
             </Text>
-          </Box>
-        </Flex>
+          </div>
+        </StudioCard>
       )}
     </div>
   )
@@ -80,31 +112,36 @@ function AudienceLine({group, index}: {group: DocumentVersionStatusGroup; index:
   const name = getAudienceName({group, latest, t, variantsEnabled: true})
 
   return (
-    <Flex
-      alignItems="center"
+    <StudioCard
+      borderTop={index > 0}
       data-testid="document-versions-status-line"
-      gap={2}
-      paddingY={1}
       paddingLeft={3}
       paddingRight={2}
-      borderTop={index > 0}
+      paddingY={1}
+      tone="inherit"
     >
-      <Box className={lineName}>
-        <Text size={1} truncate={1}>
-          {name}
-        </Text>
-      </Box>
-      <Box flexShrink={0}>
-        <Text muted size={1}>
-          {t(getGroupedDocumentVersionStatusTimestampKey(version, liveEdit), {date: timeAgo})}
-        </Text>
-      </Box>
-      <div className={lineIcons}>
-        {ICON_KINDS.map((kind) => {
-          const item = group.items.find((candidate) => readVersionType(candidate.version) === kind)
-          return item ? <DocumentStatusIcon key={kind} kind={kind} release={item.release} /> : null
-        })}
-      </div>
-    </Flex>
+      <HStack align="center" gap={2}>
+        <div {...stylex.props(styles.lineName)}>
+          <Text as="div" color="inherit" hasTruncateTooltip={false} maxLines={1} type="supporting">
+            {name}
+          </Text>
+        </div>
+        <div {...stylex.props(styles.lineTimestamp)}>
+          <Text color="inherit" type="supporting" xstyle={styles.muted}>
+            {t(getGroupedDocumentVersionStatusTimestampKey(version, liveEdit), {date: timeAgo})}
+          </Text>
+        </div>
+        <div {...stylex.props(styles.lineIcons)}>
+          {ICON_KINDS.map((kind) => {
+            const item = group.items.find(
+              (candidate) => readVersionType(candidate.version) === kind,
+            )
+            return item ? (
+              <DocumentStatusIcon key={kind} kind={kind} release={item.release} />
+            ) : null
+          })}
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }

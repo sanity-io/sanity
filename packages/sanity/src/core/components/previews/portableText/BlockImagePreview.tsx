@@ -1,11 +1,15 @@
-import {Text, Flex, Box, VStack} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {StudioCard} from '../../../astryx'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
-import {HeaderFlex, MediaCard, RootBox} from './BlockImagePreview.styled'
 
 /**
  * @hidden
@@ -29,6 +33,55 @@ const getRatio = (dimensions: PreviewMediaDimensions) => {
   return (height / width) * 100
 }
 
+const styles = stylex.create({
+  root: {
+    borderRadius: primitives['--sanity-radius-1'],
+    overflow: 'hidden',
+  },
+  // `PREVIEW_SIZES.block.media.height` (33px) in rem: StyleX needs a value it can read at build time
+  header: {
+    boxSizing: 'border-box',
+    height: '2.0625rem',
+    position: 'relative',
+    whiteSpace: 'nowrap',
+    zIndex: 1,
+  },
+  title: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  statusBox: {
+    paddingBlock: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  mediaCard: {
+    boxSizing: 'border-box',
+    display: 'flex',
+    overflow: 'hidden',
+    position: 'relative',
+    // The checkered backdrop of a transparent image
+    backgroundImage:
+      'repeating-conic-gradient(var(--card-bg-color) 0% 25%, var(--card-muted-bg-color) 0% 50%)',
+    backgroundSize: '16px 16px',
+  },
+  ratio: (percent: number) => ({paddingBottom: `${percent}%`}),
+  mediaFill: {
+    bottom: 0,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  description: {
+    paddingBlock: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-2'],
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
+
 /**
  * @hidden
  * @beta
@@ -47,18 +100,25 @@ export function BlockImagePreview(props: BlockImagePreviewProps) {
   } = props
 
   return (
-    <RootBox>
+    <div {...stylex.props(styles.root)}>
       <VStack>
-        <HeaderFlex paddingBottom={3} paddingLeft={2} paddingRight={1} paddingTop={1}>
-          <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
+        <HStack
+          align="center"
+          paddingBlockEnd={3}
+          paddingBlockStart={1}
+          paddingInlineEnd={1}
+          paddingInlineStart={2}
+          xstyle={styles.header}
+        >
+          <VStack gap={2} xstyle={styles.title}>
             {(title || fallbackTitle) && (
               <Text
-                size={1}
-                truncate={1}
-                weight="medium"
                 as="div"
-                trim={true}
-                style={{color: 'var(--card-fg-color)'}}
+                color="inherit"
+                hasCapsize
+                hasTruncateTooltip={false}
+                maxLines={1}
+                type="label"
               >
                 {title ? renderPreviewNode(title as any, 'block') : fallbackTitle}
               </Text>
@@ -66,57 +126,57 @@ export function BlockImagePreview(props: BlockImagePreviewProps) {
 
             {subtitle && (
               <Text
-                muted
-                size={1}
-                truncate={1}
                 as="div"
-                trim={true}
-                style={{color: 'var(--card-muted-fg-color)'}}
+                color="inherit"
+                hasCapsize
+                hasTruncateTooltip={false}
+                maxLines={1}
+                type="supporting"
+                xstyle={styles.muted}
               >
                 {renderPreviewNode(subtitle as any, 'block')}
               </Text>
             )}
-          </Flex>
+          </VStack>
 
-          <Flex gap={1} paddingLeft={1}>
+          <HStack gap={1} paddingInlineStart={1}>
             {status && (
-              <Box paddingX={2} paddingY={3}>
+              <div {...stylex.props(styles.statusBox)}>
                 {renderPreviewNode(status as any, 'block')}
-              </Box>
+              </div>
             )}
 
             {actions as any}
-          </Flex>
-        </HeaderFlex>
+          </HStack>
+        </HStack>
 
-        <MediaCard
-          $ratio={getRatio(mediaDimensions)}
-          __unstable_checkered
-          display="flex"
-          sizing="border"
+        <StudioCard
           radius={2}
           tone="inherit"
+          xstyle={[styles.mediaCard, styles.ratio(getRatio(mediaDimensions))]}
         >
-          <Media
-            border={false}
-            dimensions={mediaDimensions}
-            layout="blockImage"
-            media={media as any}
-            radius={0}
-            responsive
-          />
-        </MediaCard>
+          <span {...stylex.props(styles.mediaFill)}>
+            <Media
+              border={false}
+              dimensions={mediaDimensions}
+              layout="blockImage"
+              media={media as any}
+              radius={0}
+              responsive
+            />
+          </span>
+        </StudioCard>
       </VStack>
 
       {description && (
-        <Box paddingX={2} paddingY={3}>
-          <Text muted size={1} as="div" trim={true} style={{color: 'var(--card-muted-fg-color)'}}>
+        <div {...stylex.props(styles.description)}>
+          <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={styles.muted}>
             {renderPreviewNode(description as any, 'block')}
           </Text>
-        </Box>
+        </div>
       )}
 
       {children && <div>{children}</div>}
-    </RootBox>
+    </div>
   )
 }

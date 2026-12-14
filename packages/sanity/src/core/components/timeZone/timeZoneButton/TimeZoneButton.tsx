@@ -1,13 +1,59 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {EarthAmericasIcon} from '@sanity/icons/EarthAmericas'
-import {Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {type ReactNode} from 'react'
-import {Text, Box, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import useDialogTimeZone from '../../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
+
+const styles = stylex.create({
+  tooltipContent: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    padding: primitives['--sanity-space-1'],
+  },
+  // The small button shows until the element is 900px wide (the third breakpoint of the theme),
+  // the large one from there
+  small: {
+    display: {
+      'default': 'block',
+      '@container (min-width: 900px)': 'none',
+    },
+  },
+  large: {
+    display: {
+      'default': 'none',
+      '@container (min-width: 900px)': 'block',
+    },
+  },
+  readOnly: {
+    padding: primitives['--sanity-space-2'],
+  },
+  icon: {
+    color: 'var(--card-muted-fg-color)',
+    margin: '-0.375rem',
+  },
+})
+
+/**
+ * The time zone of a scope, read only: its icon and a name.
+ */
+function TimeZoneLabel(props: {text: string}) {
+  return (
+    <HStack align="center" gap={2} xstyle={styles.readOnly}>
+      <Icon icon={EarthAmericasIcon} size="sm" xstyle={styles.icon} />
+      <Text as="div" color="inherit" hasCapsize type="label">
+        {props.text}
+      </Text>
+    </HStack>
+  )
+}
 
 /**
  * @internal
@@ -37,11 +83,11 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
 
       <Tooltip
         content={
-          <Box flexBasis="0%" flexGrow={1} padding={1}>
-            <Text size={1} as="div" trim={true}>
+          <div {...stylex.props(styles.tooltipContent)}>
+            <Text as="div" color="inherit" hasCapsize type="supporting">
               {tooltipContent}
             </Text>
-          </Box>
+          </div>
         }
         portal
       >
@@ -52,7 +98,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
         */}
           {useElementQueries ? (
             <>
-              <Box className="button-small">
+              <div {...stylex.props(styles.small)}>
                 {allowTimeZoneSwitch ? (
                   <Button
                     data-testid="timezone-button"
@@ -63,18 +109,10 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                     text={`${timeZone.city}`}
                   />
                 ) : (
-                  <Inline gap={2} padding={2}>
-                    <Icon size={1} muted icon={EarthAmericasIcon} style={{margin: '-0.375rem'}} />
-                    <Text
-                      weight={'medium'}
-                      size={1}
-                      as="div"
-                      trim={true}
-                    >{`${timeZone.city}`}</Text>
-                  </Inline>
+                  <TimeZoneLabel text={`${timeZone.city}`} />
                 )}
-              </Box>
-              <Box className="button-large">
+              </div>
+              <div {...stylex.props(styles.large)}>
                 {allowTimeZoneSwitch ? (
                   <Button
                     data-testid="timezone-button"
@@ -85,17 +123,9 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                     text={`${timeZone.alternativeName} (${timeZone.namePretty})`}
                   />
                 ) : (
-                  <Inline gap={2} padding={2}>
-                    <Icon size={1} muted icon={EarthAmericasIcon} style={{margin: '-0.375rem'}} />
-                    <Text
-                      weight={'medium'}
-                      size={1}
-                      as="div"
-                      trim={true}
-                    >{`${timeZone.alternativeName} (${timeZone.namePretty})`}</Text>
-                  </Inline>
+                  <TimeZoneLabel text={`${timeZone.alternativeName} (${timeZone.namePretty})`} />
                 )}
-              </Box>
+              </div>
             </>
           ) : (
             <>
@@ -108,15 +138,7 @@ export const TimeZoneButton = (props: TimeZoneButtonZoneProps) => {
                   text={`${timeZone.alternativeName} (${timeZone.namePretty})`}
                 />
               ) : (
-                <Inline gap={2} padding={2}>
-                  <Icon size={1} muted icon={EarthAmericasIcon} style={{margin: '-0.375rem'}} />
-                  <Text
-                    weight={'medium'}
-                    size={1}
-                    as="div"
-                    trim={true}
-                  >{`${timeZone.alternativeName} (${timeZone.namePretty})`}</Text>
-                </Inline>
+                <TimeZoneLabel text={`${timeZone.alternativeName} (${timeZone.namePretty})`} />
               )}
             </>
           )}

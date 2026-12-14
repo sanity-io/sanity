@@ -1,5 +1,9 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
+import * as stylex from '@stylexjs/stylex'
 import {addDays} from 'date-fns/addDays'
 import {addMonths} from 'date-fns/addMonths'
 import {setHours} from 'date-fns/setHours'
@@ -14,7 +18,6 @@ import {
   useState,
   type RefAttributes,
 } from 'react'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
@@ -44,6 +47,29 @@ export type CalendarProps = Omit<ComponentProps<'div'>, 'onSelect'> & {
 // When moving from the last day of a month that displays 6 weeks in the grid to a month that displays 5 weeks, current
 // focus gets lost on render, so this provides us with a stable element to help us preserve focus on a child element of
 // the calendar grid between re-renders
+const styles = stylex.create({
+  header: {
+    borderBottom: '1px solid var(--card-border-color)',
+    minHeight: 55,
+    position: 'sticky',
+    top: 0,
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+  grid: {
+    overflow: 'hidden',
+    paddingBottom: primitives['--sanity-space-1'],
+    paddingInline: primitives['--sanity-space-1'],
+  },
+  today: {
+    borderBottom: '1px solid var(--card-border-color)',
+    flexBasis: '0%',
+    flexGrow: 1,
+  },
+})
+
 const PRESERVE_FOCUS_ELEMENT = (
   <span
     data-preserve-focus
@@ -177,23 +203,14 @@ export function CalendarFilter(props: CalendarProps & RefAttributes<HTMLDivEleme
   const handleNextMonthClick = useCallback(() => moveFocusedDate(1), [moveFocusedDate])
 
   return (
-    <Box data-ui="Calendar" {...restProps} ref={ref}>
+    <div data-ui="Calendar" {...restProps} ref={ref}>
       {/* Month + Year header */}
-      <Flex
-        alignItems="center"
-        paddingLeft={4}
-        style={{
-          borderBottom: '1px solid var(--card-border-color)',
-          minHeight: `55px`,
-          position: 'sticky',
-          top: 0,
-        }}
-      >
-        <Flex alignItems="center" flexBasis="0%" flexGrow={1} justifyContent="space-between">
-          <Text weight="medium" size={1} as="div" trim={true}>
+      <HStack align="center" paddingInlineStart={5} xstyle={styles.header}>
+        <HStack align="center" justify="between" xstyle={styles.grow}>
+          <Text as="div" color="inherit" hasCapsize type="label">
             {DEFAULT_MONTH_NAMES[focusedDate?.getMonth()]} {focusedDate?.getFullYear()}
           </Text>
-          <Flex paddingRight={3} gap={2}>
+          <HStack gap={2} paddingInlineEnd={3}>
             <TooltipDelayGroupProvider>
               <Button
                 icon={ChevronLeftIcon}
@@ -210,19 +227,17 @@ export function CalendarFilter(props: CalendarProps & RefAttributes<HTMLDivEleme
                 disabled={restProps.disabled}
               />
             </TooltipDelayGroupProvider>
-          </Flex>
-        </Flex>
-      </Flex>
+          </HStack>
+        </HStack>
+      </HStack>
 
       {/* Select date */}
-      <Box>
+      <div>
         {/* Selected month (grid of days) */}
-        <Box
+        <div
+          {...stylex.props(styles.grid)}
           data-calendar-grid
           onKeyDown={handleKeyDown}
-          overflow="hidden"
-          paddingBottom={1}
-          paddingX={1}
           tabIndex={0}
         >
           <CalendarMonth
@@ -235,11 +250,11 @@ export function CalendarFilter(props: CalendarProps & RefAttributes<HTMLDivEleme
             timeZoneScope={timeZoneScope}
           />
           {PRESERVE_FOCUS_ELEMENT}
-        </Box>
-      </Box>
+        </div>
+      </div>
 
       {/* Today button */}
-      <Box flexBasis="0%" flexGrow={1} style={{borderBottom: '1px solid var(--card-border-color)'}}>
+      <div {...stylex.props(styles.today)}>
         <Button
           disabled={restProps.disabled}
           mode="bleed"
@@ -248,7 +263,7 @@ export function CalendarFilter(props: CalendarProps & RefAttributes<HTMLDivEleme
           aria-label={tCore('calendar.action.go-to-today-aria-label')}
           text={tCore('calendar.action.go-to-today')}
         />
-      </Box>
-    </Box>
+      </div>
+    </div>
   )
 }

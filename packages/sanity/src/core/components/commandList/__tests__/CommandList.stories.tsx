@@ -1,12 +1,17 @@
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Badge, Box, Card, Flex, Stack, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode, useMemo, useState} from 'react'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Icon, Text} from 'ui5'
 
+import {StudioCard} from '../../../astryx'
 import {CommandList} from '../CommandList'
 import {type CommandListItemContext} from '../types'
 
@@ -39,9 +44,9 @@ const ITEM_HEIGHT = 45
 /** A fixed-height, bordered viewport that the list fills. */
 function ListFrame(props: {children: ReactNode; height?: number}) {
   return (
-    <Card border overflow="hidden" radius={2} style={{height: props.height ?? 320}}>
+    <StudioCard border overflow="hidden" radius={2} style={{height: props.height ?? 320}}>
       {props.children}
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -53,20 +58,27 @@ function ListFrame(props: {children: ReactNode; height?: number}) {
  */
 function renderRow(item: Row, context: CommandListItemContext, showSelection = false) {
   return (
-    <Card as="button" padding={3} radius={2}>
-      <Flex align="center" gap={3}>
-        <Icon muted size={2} icon={DocumentIcon} style={{margin: '-0.4375rem'}} />
-        <Box flex={1}>
-          <Text size={1} truncate={1} as="div" trim={true}>
+    <StudioCard as="button" padding={3} radius={2}>
+      <HStack align="center" gap={3}>
+        <Icon color="secondary" size="md" icon={DocumentIcon} style={{margin: '-0.4375rem'}} />
+        <div style={{flex: 1}}>
+          <Text
+            as="div"
+            type="supporting"
+            color="inherit"
+            hasCapsize
+            maxLines={1}
+            hasTruncateTooltip={false}
+          >
             {item.title}
           </Text>
-        </Box>
-        <Badge fontSize={0}>{item.type}</Badge>
+        </div>
+        <Badge label={item.type} />
         {showSelection && context.selected && (
-          <Icon size={1} icon={CheckmarkIcon} style={{margin: '-0.375rem'}} />
+          <Icon size="sm" icon={CheckmarkIcon} style={{margin: '-0.375rem'}} />
         )}
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }
 
@@ -88,13 +100,14 @@ function ComboboxStory() {
   )
 
   return (
-    <Stack gap={3} style={{maxWidth: 480}}>
+    <VStack gap={3} style={{maxWidth: 480}}>
       <TextInput
-        aria-label="Filter documents"
-        icon={SearchIcon}
-        onChange={(event) => setQuery(event.currentTarget.value)}
+        isLabelHidden
+        label="Filter documents"
+        onChange={setQuery}
         placeholder="Type to filter, then ↑/↓ and Enter"
         ref={setInputElement}
+        startIcon={SearchIcon}
         value={query}
       />
       <ListFrame height={280}>
@@ -110,14 +123,14 @@ function ComboboxStory() {
             renderItem={renderPlainRow}
           />
         ) : (
-          <Flex align="center" height="fill" justify="center" padding={4}>
-            <Text muted size={1} as="div" trim={true}>
+          <HStack align="center" justify="center" padding={5} style={{height: 'fill'}}>
+            <Text as="div" type="supporting" color="secondary" hasCapsize>
               No results for “{query}”
             </Text>
-          </Flex>
+          </HStack>
         )}
       </ListFrame>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -157,7 +170,7 @@ type Story = StoryObj<typeof meta>
  */
 export const Basic: Story = {
   render: () => (
-    <Box style={{maxWidth: 480}}>
+    <div style={{maxWidth: 480}}>
       <ListFrame>
         <CommandList
           activeItemDataAttr="data-hovered"
@@ -170,7 +183,7 @@ export const Basic: Story = {
           renderItem={renderPlainRow}
         />
       </ListFrame>
-    </Box>
+    </div>
   ),
 }
 
@@ -181,7 +194,7 @@ export const Basic: Story = {
  */
 export const Virtualized: Story = {
   render: () => (
-    <Box style={{maxWidth: 480}}>
+    <div style={{maxWidth: 480}}>
       <ListFrame height={400}>
         <CommandList
           activeItemDataAttr="data-hovered"
@@ -195,7 +208,7 @@ export const Virtualized: Story = {
           renderItem={renderPlainRow}
         />
       </ListFrame>
-    </Box>
+    </div>
   ),
 }
 
@@ -230,7 +243,7 @@ export const Combobox: Story = {
  */
 export const MultiSelect: Story = {
   render: () => (
-    <Box style={{maxWidth: 480}}>
+    <div style={{maxWidth: 480}}>
       <ListFrame>
         <CommandList
           activeItemDataAttr="data-hovered"
@@ -244,6 +257,6 @@ export const MultiSelect: Story = {
           renderItem={renderSelectableRow}
         />
       </ListFrame>
-    </Box>
+    </div>
   ),
 }

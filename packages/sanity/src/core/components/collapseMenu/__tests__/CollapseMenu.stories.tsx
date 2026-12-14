@@ -1,3 +1,6 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {EditIcon} from '@sanity/icons/Edit'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
@@ -5,13 +8,12 @@ import {PublishIcon} from '@sanity/icons/Publish'
 import {StarIcon} from '@sanity/icons/Star'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
 import {Button} from '../../../../ui-components/button/Button'
+import {StudioCard} from '../../../astryx'
 import {CollapseMenu} from '../CollapseMenu'
 import {CollapseMenuButton} from '../CollapseMenuButton'
 
@@ -106,20 +108,20 @@ type Story = StoryObj<typeof meta>
  */
 export const Widths: Story = {
   render: () => (
-    <Stack gap={4}>
+    <VStack gap={5}>
       {WIDTHS.map((width) => (
-        <Stack gap={2} key={width}>
-          <Text muted size={0} as="div" trim={true}>
+        <VStack gap={2} key={width}>
+          <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
             {width}px
           </Text>
-          <Card border padding={1} radius={2} style={{width}}>
+          <StudioCard border padding={1} radius={2} style={{width}}>
             <CollapseMenu gap={1} menuButtonProps={{button: overflowButton}}>
               {ACTIONS}
             </CollapseMenu>
-          </Card>
-        </Stack>
+          </StudioCard>
+        </VStack>
       ))}
-    </Stack>
+    </VStack>
   ),
 }
 
@@ -132,13 +134,13 @@ export const Widths: Story = {
 export const OverflowMenuOpen: Story = {
   args: {collapsed: true},
   render: () => (
-    <Flex align="flex-start" style={{minHeight: 360}}>
-      <Card border padding={1} radius={2}>
+    <HStack align="start" style={{minHeight: 360}}>
+      <StudioCard border padding={1} radius={2}>
         <CollapseMenu collapsed gap={1} menuButtonProps={{button: overflowButton}}>
           {ACTIONS}
         </CollapseMenu>
-      </Card>
-    </Flex>
+      </StudioCard>
+    </HStack>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)

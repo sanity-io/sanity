@@ -1,14 +1,14 @@
-import {TextInput, type TextInputProps} from '@sanity/ui'
 import {
   type ChangeEvent,
   type FocusEvent,
-  type HTMLProps,
   type KeyboardEvent,
   type SyntheticEvent,
   useCallback,
   useState,
   type RefAttributes,
 } from 'react'
+
+import {StudioInput, type StudioInputProps} from '../StudioInput'
 
 /**
  * A TextInput that only emit onChange when it has to
@@ -23,7 +23,7 @@ export function LazyTextInput({
   onKeyPress,
   value,
   ...rest
-}: TextInputProps & HTMLProps<HTMLInputElement> & RefAttributes<HTMLInputElement>) {
+}: StudioInputProps & RefAttributes<HTMLInputElement>) {
   const [inputValue, setInputValue] = useState<string>()
 
   const handleChange = useCallback((event: ChangeEvent<HTMLInputElement>) => {
@@ -66,7 +66,7 @@ export function LazyTextInput({
   )
 
   return (
-    <TextInput
+    <StudioInput
       {...rest}
       ref={forwardedRef}
       value={inputValue === undefined ? value : inputValue}

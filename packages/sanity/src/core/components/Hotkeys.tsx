@@ -1,34 +1,57 @@
-import {Hotkeys as UIHotkeys, type HotkeysProps as UIHotkeysProps} from '@sanity/ui'
-import {type HTMLProps, type RefAttributes} from 'react'
+import {Kbd} from '@astryxdesign/core/Kbd'
+import {type ComponentProps, type HTMLProps, type RefAttributes} from 'react'
 
 /**
  * Properties for the `Hotkeys` component.
  *
  * @public
  */
-export type HotkeysProps = UIHotkeysProps & {
+export type HotkeysProps = {
+  /** The names of the keys to render, in order. */
+  keys?: string[]
+  /** Not used: the keycaps have their own size. Kept so callers that set it still compile. */
+  fontSize?: number
+  /** Not used: the keycaps have their own padding. */
+  padding?: number
+  /** Not used: the keycaps have their own radius. */
+  radius?: number
+  /** Not used: the keycaps have their own spacing. */
+  space?: number
   /**
    * Whether to make the keys platform-aware (eg `alt` to `option` on Apple devices).
    *
    * @defaultValue true
    */
   makePlatformAware?: boolean
-} & Omit<HTMLProps<HTMLElement>, 'ref' | 'size' | 'as'> &
+} & Omit<HTMLProps<HTMLElement>, 'ref' | 'size' | 'as' | 'keys'> &
   RefAttributes<HTMLElement>
 
 /**
  * Renders given `keys` as "keycaps" visually.
  *
- * This is a wrapper around `@sanity/ui`'s `Hotkeys` component, which allows for altering keys
+ * This is a wrapper around Astryx's `Kbd` component, which allows for altering keys
  * (eg `alt` to `option`) on Apple devices unless `makePlatformAware` is set to `false`.
  *
  * @param props - Properties to render with
  * @returns React element
  * @public
  */
-export function Hotkeys({makePlatformAware = true, keys: hotKeys = [], ...props}: HotkeysProps) {
-  const keys = makePlatformAware ? hotKeys.map(platformifyKey) : hotKeys
-  return <UIHotkeys {...props} keys={keys} />
+export function Hotkeys({
+  makePlatformAware = true,
+  keys: hotKeys = [],
+  fontSize: _fontSize,
+  padding: _padding,
+  radius: _radius,
+  space: _space,
+  ...props
+}: HotkeysProps) {
+  const keys = (makePlatformAware ? hotKeys.map(platformifyKey) : hotKeys).map(toKbdKey)
+  return <Kbd {...(props as Omit<ComponentProps<typeof Kbd>, 'keys'>)} keys={keys.join('+')} />
+}
+
+/** `Kbd` reads `+` as the separator between keys, and takes a lone plus sign as `plus`. */
+function toKbdKey(key: string): string {
+  return key === '+' ? 'plus' : key
 }
 
 /**

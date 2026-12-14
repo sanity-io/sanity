@@ -2,14 +2,18 @@ import {useCallback, useEffect, useState} from 'react'
 
 import {type RovingFocusProps} from './types'
 
-const MUTATION_ATTRIBUTE_FILTER = ['aria-hidden', 'disabled', 'href']
+const MUTATION_ATTRIBUTE_FILTER = ['aria-hidden', 'aria-disabled', 'disabled', 'href']
 
 const FOCUSABLE =
   'a[href], button, input, textarea, select, details, [tabindex]:not([tabindex="-1"])'
 
 function getFocusableElements(element: HTMLElement) {
   return [...(element.querySelectorAll(FOCUSABLE) as any)].filter(
-    (el) => !el.hasAttribute('disabled') && el.getAttribute('aria-hidden') !== 'true',
+    // An Astryx button is disabled with `aria-disabled`, and stays focusable
+    (el) =>
+      !el.hasAttribute('disabled') &&
+      el.getAttribute('aria-disabled') !== 'true' &&
+      el.getAttribute('aria-hidden') !== 'true',
   ) as HTMLElement[]
 }
 

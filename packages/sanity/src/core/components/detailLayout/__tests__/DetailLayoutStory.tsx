@@ -1,10 +1,12 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, Flex, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../astryx'
 import {DetailBackButton} from '../DetailBackButton'
 import {DetailIdentity} from '../DetailIdentity'
 import {DetailPropertiesPanel} from '../DetailPropertiesPanel'
@@ -29,13 +31,13 @@ const CLAMPED_DESCRIPTION =
 export function DetailLayoutStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 720}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 720}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               titled with description
             </Text>
-            <Flex alignItems="flex-start" gap={4} justifyContent="space-between">
+            <HStack align="start" gap={5} justify="between">
               <DetailIdentity
                 description={CLAMPED_DESCRIPTION}
                 title="Summer editorial"
@@ -57,23 +59,23 @@ export function DetailLayoutStory() {
                   },
                 ]}
               />
-            </Flex>
+            </HStack>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               placeholder title
             </Text>
             <DetailIdentity title={undefined} titlePlaceholder="Untitled release" />
           </VStack>
-          <Flex alignItems="flex-start" flexDirection="column" gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+          <VStack align="start" gap={2}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               back button
             </Text>
             <DetailBackButton onClick={noop} text="Back to all releases" />
             <DetailBackButton onClick={noop} text="Back to all variants" />
-          </Flex>
+          </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

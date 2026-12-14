@@ -1,4 +1,7 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
+import '@astryxdesign/core/reset.css'
+import '@astryxdesign/core/astryx.css'
+import '@repo/eval-sanity-theme/css/sanity-theme.css'
+
 import {useCallback} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -33,8 +36,7 @@ function TestComponent(props: TestComponentProps) {
   }, [])
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <>
       <div hidden={hidden} style={{height: '400px', position: 'relative'}}>
         <CommandList
           ariaLabel=""
@@ -47,7 +49,7 @@ function TestComponent(props: TestComponentProps) {
           testId={COMMAND_LIST_TEST_ID}
         />
       </div>
-    </ThemeProvider>
+    </>
   )
 }
 

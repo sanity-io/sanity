@@ -1,8 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type CurrentUser} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../astryx'
 import {InsufficientPermissionsMessage} from '../InsufficientPermissionsMessage'
 
 const EDITOR: CurrentUser = {
@@ -30,34 +31,34 @@ const MULTI_ROLE: CurrentUser = {
 export function InsufficientPermissionsMessageStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 420}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               no roles
             </Text>
             <InsufficientPermissionsMessage context="create-any-document" />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               single role
             </Text>
             <InsufficientPermissionsMessage context="publish-document" currentUser={EDITOR} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               multiple roles
             </Text>
             <InsufficientPermissionsMessage context="delete-document" currentUser={MULTI_ROLE} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               create reference
             </Text>
             <InsufficientPermissionsMessage context="create-new-reference" currentUser={EDITOR} />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

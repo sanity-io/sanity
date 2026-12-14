@@ -1,5 +1,7 @@
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CalendarIcon} from '@sanity/icons/Calendar'
-import {Card, LayerProvider, useClickOutsideEvent, useLayer} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {isPast} from 'date-fns/isPast'
 import {
   type FocusEvent,
@@ -14,10 +16,10 @@ import {
   type RefAttributes,
 } from 'react'
 import FocusLock from 'react-focus-lock'
-import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
+import {LayerProvider, StudioCard, useClickOutsideEvent, useLayer} from '../../../astryx'
 import useDialogTimeZone from '../../../hooks/useDialogTimeZone'
 import {type TimeZoneScope, useTimeZone} from '../../../hooks/useTimeZone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -46,6 +48,19 @@ export interface DateTimeInputProps {
   showTimeZone?: boolean
   timeZoneScope: TimeZoneScope
 }
+
+const styles = stylex.create({
+  suffix: {
+    display: 'flex',
+    padding: 5,
+  },
+  scroller: {
+    overflow: 'auto',
+  },
+  warning: {
+    margin: primitives['--sanity-space-1'],
+  },
+})
 
 function DatePickerPopoverContent({
   popoverRef,
@@ -145,7 +160,7 @@ export function DateTimeInput(props: DateTimeInputProps & RefAttributes<HTMLInpu
   )
 
   const suffix = readOnly ? null : (
-    <Flex style={{padding: '5px'}}>
+    <div {...stylex.props(styles.suffix)}>
       <Button
         disabled={readOnly}
         aria-label={calendarLabels.ariaLabel}
@@ -157,7 +172,7 @@ export function DateTimeInput(props: DateTimeInputProps & RefAttributes<HTMLInpu
         data-testid="select-date-button"
         tooltipProps={{content: calendarLabels.tooltipText}}
       />
-    </Flex>
+    </div>
   )
 
   return (
@@ -183,14 +198,20 @@ export function DateTimeInput(props: DateTimeInputProps & RefAttributes<HTMLInpu
                 portal
                 content={
                   <DatePickerPopoverContent popoverRef={popoverRef} onClose={handleClose}>
-                    <Box overflow="auto">
+                    <div {...stylex.props(styles.scroller)}>
                       <FocusLock onDeactivation={handleDeactivation}>
                         {isDateInPastWarningShown && (
-                          <Card margin={1} padding={2} radius={2} shadow={1} tone="critical">
-                            <Text size={1} as="div" trim={true} tone="critical">
+                          <StudioCard
+                            padding={2}
+                            radius={2}
+                            shadow={1}
+                            tone="critical"
+                            xstyle={styles.warning}
+                          >
+                            <Text as="div" color="inherit" hasCapsize type="supporting">
                               {t('inputs.dateTime.past-date-warning')}
                             </Text>
-                          </Card>
+                          </StudioCard>
                         )}
                         <DatePicker
                           monthPickerVariant={monthPickerVariant}
@@ -207,7 +228,7 @@ export function DateTimeInput(props: DateTimeInputProps & RefAttributes<HTMLInpu
                           onTimeZoneOpen={handleTimeZoneOpen}
                         />
                       </FocusLock>
-                    </Box>
+                    </div>
                   </DatePickerPopoverContent>
                 }
                 open

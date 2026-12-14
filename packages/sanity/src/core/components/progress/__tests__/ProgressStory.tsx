@@ -1,6 +1,8 @@
-import {Card} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
+import {StudioCard} from '../../../astryx'
 import {CircularProgress} from '../CircularProgress'
 import {LinearProgress} from '../LinearProgress'
 
@@ -15,15 +17,15 @@ const PERCENTS = [0, 25, 50, 75, 100]
  */
 export function ProgressStory() {
   return (
-    <Card padding={4} style={{maxWidth: 360}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 360}}>
+      <VStack gap={8}>
         <VStack gap={3}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" type="label" color="secondary" hasCapsize>
             linear
           </Text>
           {PERCENTS.map((value) => (
             <VStack gap={2} key={`linear-${value}`}>
-              <Text muted size={0} as="div" trim={true}>
+              <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
                 {value}%
               </Text>
               <LinearProgress value={value} />
@@ -31,21 +33,21 @@ export function ProgressStory() {
           ))}
         </VStack>
         <VStack gap={3}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" type="label" color="secondary" hasCapsize>
             circular
           </Text>
-          <Flex alignItems="flex-end" gap={4}>
+          <HStack align="end" gap={5}>
             {PERCENTS.map((value) => (
               <VStack gap={2} key={`circular-${value}`} style={{alignItems: 'center'}}>
                 <CircularProgress value={value} />
-                <Text muted size={0} as="div" trim={true}>
+                <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
                   {value}%
                 </Text>
               </VStack>
             ))}
-          </Flex>
+          </HStack>
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }

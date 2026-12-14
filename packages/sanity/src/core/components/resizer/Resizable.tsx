@@ -1,34 +1,49 @@
-import {type ElementType, type HTMLProps, useCallback, useMemo, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Box, type BoxProps} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {
+  type CSSProperties,
+  type ElementType,
+  type HTMLProps,
+  useCallback,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
 
 import {Resizer} from './Resizer'
 
 interface ResizableProps {
+  as?: ElementType
+  flexBasis?: CSSProperties['flexBasis']
+  flexGrow?: CSSProperties['flexGrow']
+  flexShrink?: CSSProperties['flexShrink']
   minWidth: number
   maxWidth: number
   initialWidth?: number
   resizerPosition?: 'left' | 'right'
 }
 
-const Root = styled(Box)`
-  position: relative;
-  flex: 1;
-  padding-left: 1px;
-`
+const styles = stylex.create({
+  root: {
+    flex: 1,
+    paddingLeft: 1,
+    position: 'relative',
+  },
+})
 
 /**
  * @internal
  * Provides a resizable container with a resizer handle.
  */
-export function Resizable(
-  props: ResizableProps &
-    Omit<BoxProps<ElementType>, 'maxWidth' | 'minWidth'> &
-    Omit<HTMLProps<HTMLDivElement>, 'as'>,
-) {
+export function Resizable(props: ResizableProps & Omit<HTMLProps<HTMLDivElement>, 'as' | 'ref'>) {
   const {
-    as: forwardedAs,
+    as: Component = 'div',
     children,
+    className,
+    flexBasis,
+    flexGrow,
+    flexShrink,
+    // Dropped, as it always was: the root sets its own style
+    style: _style,
     minWidth,
     maxWidth,
     initialWidth,
@@ -56,15 +71,25 @@ export function Resizable(
     [minWidth, maxWidth, resizerPosition],
   )
 
+  const {className: rootClassName, style: rootStyle} = stylex.props(styles.root)
   const style = useMemo(
-    () => (targetWidth ? {flex: 'none', width: targetWidth} : {minWidth, maxWidth}),
-    [minWidth, maxWidth, targetWidth],
+    () => ({
+      ...rootStyle,
+      flexBasis,
+      flexGrow,
+      flexShrink,
+      ...(targetWidth ? {flex: 'none', width: targetWidth} : {minWidth, maxWidth}),
+    }),
+    [rootStyle, flexBasis, flexGrow, flexShrink, minWidth, maxWidth, targetWidth],
   )
 
-  // Use forwardedAs so styled-components keeps rendering Box (which filters layout
-  // props via getProps) instead of replacing it with the raw DOM element via `as`.
   return (
-    <Root forwardedAs={forwardedAs} {...restProps} ref={setElement} style={style}>
+    <Component
+      {...restProps}
+      className={[rootClassName, className].filter(Boolean).join(' ')}
+      ref={setElement}
+      style={style}
+    >
       {resizerPosition === 'left' && (
         <Resizer onResize={handleResize} onResizeStart={handleResizeStart} position="left" />
       )}
@@ -72,6 +97,6 @@ export function Resizable(
       {resizerPosition === 'right' && (
         <Resizer onResize={handleResize} onResizeStart={handleResizeStart} position="right" />
       )}
-    </Root>
+    </Component>
   )
 }

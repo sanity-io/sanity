@@ -1,22 +1,43 @@
 import {type HTMLProps} from 'react'
-import {IntentLink, type IntentLinkProps} from 'sanity/router'
+import {type IntentLinkProps, useIntentLink} from 'sanity/router'
 
 import {Button, type ButtonProps} from '../../ui-components/button/Button'
+
+type IntentButtonProps = IntentLinkProps &
+  ButtonProps &
+  Omit<HTMLProps<HTMLButtonElement>, 'ref' | 'size' | 'as'>
 
 /**
  * @hidden
  * @beta
  */
-export function IntentButton(
-  props: IntentLinkProps & ButtonProps & Omit<HTMLProps<HTMLButtonElement>, 'ref' | 'size' | 'as'>,
-) {
+export function IntentButton(props: IntentButtonProps) {
   // The disabled state renders a plain anchor, so the IntentLink-only props must not reach the DOM.
   const {intent, params, replace, searchParams, ...buttonProps} = props
-  const intentProps: IntentLinkProps = {intent, params, replace, searchParams}
 
   return buttonProps.disabled ? (
-    <Button {...buttonProps} as="a" role="link" aria-disabled="true" />
+    <Button {...buttonProps} href="#" role="link" aria-disabled="true" />
   ) : (
-    <Button {...buttonProps} {...intentProps} as={IntentLink} />
+    <EnabledIntentButton
+      {...buttonProps}
+      intent={intent}
+      params={params}
+      replace={replace}
+      searchParams={searchParams}
+    />
   )
+}
+
+function EnabledIntentButton(props: IntentButtonProps) {
+  const {intent, params, replace, searchParams, onClick, target, ...buttonProps} = props
+  const link = useIntentLink({
+    intent,
+    onClick: onClick as React.MouseEventHandler<HTMLElement> | undefined,
+    params,
+    replace,
+    searchParams,
+    target,
+  })
+
+  return <Button {...buttonProps} href={link.href} onClick={link.onClick} target={target} />
 }

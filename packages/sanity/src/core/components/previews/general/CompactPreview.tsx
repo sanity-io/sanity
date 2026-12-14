@@ -1,10 +1,14 @@
-import {rem, Skeleton, TextSkeleton} from '@sanity/ui'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Media} from '../_common/Media'
+import {TextLineSkeleton} from '../_common/TextLineSkeleton'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
@@ -22,15 +26,35 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const Root = styled(Flex)`
-  height: ${rem(PREVIEW_SIZES.compact.media.height)};
-  box-sizing: content-box;
-`
+// `PREVIEW_SIZES.compact.media.height` (25px) in rem: StyleX needs a value it can read at build time
+const MEDIA_SIZE = '1.5625rem'
 
-const TitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(160)};
-  width: 80%;
-`
+const styles = stylex.create({
+  root: {
+    boxSizing: 'content-box',
+    height: MEDIA_SIZE,
+  },
+  row: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  heading: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  status: {
+    paddingInlineStart: primitives['--sanity-space-4'],
+    paddingInlineEnd: primitives['--sanity-space-1'],
+  },
+  children: {
+    marginInlineStart: primitives['--sanity-space-1'],
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 /**
  * @hidden
@@ -42,48 +66,50 @@ export function CompactPreview(props: CompactPreviewProps) {
   const {t} = useTranslation()
 
   const statusNode = status && (
-    <Box data-testid="compact-preview__status" paddingLeft={4} paddingRight={1}>
+    <div data-testid="compact-preview__status" {...stylex.props(styles.status)}>
       {renderPreviewNode(status, 'compact')}
-    </Box>
+    </div>
   )
 
   if (isPlaceholder) {
     return (
-      <Root
-        alignItems="center"
+      <HStack
+        align="center"
         data-testid="default-preview"
-        paddingLeft={media ? 1 : 2}
-        paddingRight={2}
-        paddingY={1}
+        paddingBlock={1}
+        paddingInlineEnd={2}
+        paddingInlineStart={media ? 1 : 2}
+        xstyle={styles.root}
       >
-        <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2}>
-          {media && <Skeleton animated radius={2} style={PREVIEW_SIZES.compact.media} />}
+        <HStack align="center" gap={2} xstyle={styles.row}>
+          {media && (
+            <Skeleton
+              height={PREVIEW_SIZES.compact.media.height}
+              radius={2}
+              width={PREVIEW_SIZES.compact.media.width}
+            />
+          )}
 
-          <Flex
-            data-testid="compact-preview__heading"
-            flexBasis="0%"
-            flexGrow={1}
-            gap={2}
-            flexDirection="column"
-          >
-            <TitleSkeleton />
-          </Flex>
+          <VStack data-testid="compact-preview__heading" gap={2} xstyle={styles.heading}>
+            <TextLineSkeleton maxWidth={160} width="80%" />
+          </VStack>
 
           {statusNode}
-        </Flex>
-      </Root>
+        </HStack>
+      </HStack>
     )
   }
 
   return (
-    <Root
-      alignItems="center"
+    <HStack
+      align="center"
       data-testid="compact-preview"
-      paddingLeft={media ? 1 : 2}
-      paddingRight={2}
-      paddingY={1}
+      paddingBlock={1}
+      paddingInlineEnd={2}
+      paddingInlineStart={media ? 1 : 2}
+      xstyle={styles.root}
     >
-      <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2}>
+      <HStack align="center" gap={2} xstyle={styles.row}>
         {media && (
           <Media
             border={false}
@@ -92,34 +118,26 @@ export function CompactPreview(props: CompactPreviewProps) {
             media={media as any}
           />
         )}
-        <Flex
-          data-testid="compact-preview__header"
-          flexBasis="0%"
-          flexGrow={1}
-          gap={2}
-          flexDirection="column"
-        >
+        <VStack data-testid="compact-preview__header" gap={2} xstyle={styles.heading}>
           <Text
-            size={1}
-            style={{color: 'inherit'}}
-            truncate={1}
-            weight="medium"
             as="div"
-            trim={true}
+            color="inherit"
+            hasCapsize
+            hasTruncateTooltip={false}
+            maxLines={1}
+            type="label"
           >
             {title && renderPreviewNode(title, 'compact')}
             {!title && (
-              <span style={{color: 'var(--card-muted-fg-color)'}}>
-                {t('preview.default.title-fallback')}
-              </span>
+              <span {...stylex.props(styles.muted)}>{t('preview.default.title-fallback')}</span>
             )}
           </Text>
-        </Flex>
+        </VStack>
 
         {statusNode}
-      </Flex>
+      </HStack>
 
-      {children && <Box marginLeft={1}>{children}</Box>}
-    </Root>
+      {children && <div {...stylex.props(styles.children)}>{children}</div>}
+    </HStack>
   )
 }

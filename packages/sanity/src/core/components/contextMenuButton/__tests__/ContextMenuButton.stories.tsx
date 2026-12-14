@@ -1,20 +1,23 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CopyIcon} from '@sanity/icons/Copy'
 import {EditIcon} from '@sanity/icons/Edit'
 import {PublishIcon} from '@sanity/icons/Publish'
 import {TrashIcon} from '@sanity/icons/Trash'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
-import {Text} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {type StateTone} from '../../../../ui-components/_shared/tones'
 import {Menu} from '../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {StudioCard} from '../../../astryx'
 import {ContextMenuButton} from '../ContextMenuButton'
 
-const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES: StateTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
 const MODES = ['bleed', 'ghost', 'default'] as const
 const SIZES = ['default', 'large'] as const
 
@@ -65,47 +68,75 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5}>
-      <Flex align="center" gap={3}>
+    <VStack gap={8}>
+      <HStack align="center" gap={3}>
         {TONES.map((tone) => (
-          <Stack gap={3} key={tone}>
+          <VStack gap={3} key={tone}>
             <ContextMenuButton tone={tone} />
-            <Text align="center" muted size={0} as="div" trim={true}>
+            <Text
+              as="div"
+              type="supporting"
+              size="xsm"
+              color="secondary"
+              hasCapsize
+              justify="center"
+            >
               {tone}
             </Text>
-          </Stack>
+          </VStack>
         ))}
-      </Flex>
-      <Stack gap={4}>
+      </HStack>
+      <VStack gap={5}>
         {SIZES.map((size) => (
-          <Flex align="center" gap={3} key={size}>
-            <Text muted size={0} style={{width: 48}} as="div" trim={true}>
+          <HStack align="center" gap={3} key={size}>
+            <Text
+              as="div"
+              type="supporting"
+              size="xsm"
+              color="secondary"
+              hasCapsize
+              style={{width: 48}}
+            >
               {size}
             </Text>
             {MODES.map((mode) => (
-              <Stack gap={3} key={mode}>
+              <VStack gap={3} key={mode}>
                 <ContextMenuButton mode={mode} size={size} />
-                <Text align="center" muted size={0} as="div" trim={true}>
+                <Text
+                  as="div"
+                  type="supporting"
+                  size="xsm"
+                  color="secondary"
+                  hasCapsize
+                  justify="center"
+                >
                   {mode}
                 </Text>
-              </Stack>
+              </VStack>
             ))}
-          </Flex>
+          </HStack>
         ))}
-      </Stack>
-      <Flex align="center" gap={4}>
+      </VStack>
+      <HStack align="center" gap={5}>
         {STATES.map(({label, props}) => (
-          <Stack gap={3} key={label}>
-            <Card border padding={1} radius={2}>
+          <VStack gap={3} key={label}>
+            <StudioCard border padding={1} radius={2}>
               <ContextMenuButton {...props} />
-            </Card>
-            <Text align="center" muted size={0} as="div" trim={true}>
+            </StudioCard>
+            <Text
+              as="div"
+              type="supporting"
+              size="xsm"
+              color="secondary"
+              hasCapsize
+              justify="center"
+            >
               {label}
             </Text>
-          </Stack>
+          </VStack>
         ))}
-      </Flex>
-    </Stack>
+      </HStack>
+    </VStack>
   ),
 }
 
@@ -116,26 +147,33 @@ export const AllVariants: Story = {
  */
 export const Open: Story = {
   render: () => (
-    <Flex align="flex-start" style={{minHeight: 320}}>
-      <Card padding={2} radius={2} shadow={1} style={{width: 360}}>
-        <Flex align="center" gap={3} paddingLeft={2}>
-          <Stack flex={1} gap={2}>
-            <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+    <HStack align="start" style={{minHeight: 320}}>
+      <StudioCard padding={2} radius={2} shadow={1} style={{width: 360}}>
+        <HStack align="center" gap={3} paddingInlineStart={2}>
+          <VStack gap={2} style={{flex: 1}}>
+            <Text
+              as="div"
+              type="label"
+              color="inherit"
+              hasCapsize
+              maxLines={1}
+              hasTruncateTooltip={false}
+            >
               Leo Tolstoy
             </Text>
-            <Text muted size={0} as="div" trim={true}>
+            <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
               Author
             </Text>
-          </Stack>
+          </VStack>
           <MenuButton
             button={<ContextMenuButton />}
             id="context-menu-open"
             menu={documentMenu}
             popover={{portal: true}}
           />
-        </Flex>
-      </Card>
-    </Flex>
+        </HStack>
+      </StudioCard>
+    </HStack>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)

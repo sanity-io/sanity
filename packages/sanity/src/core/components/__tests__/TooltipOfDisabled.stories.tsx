@@ -1,4 +1,4 @@
-import {Flex} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
 
@@ -26,11 +26,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (
-    <Flex align="center" justify="center" style={{minHeight: 160}}>
+    <HStack align="center" justify="center" style={{minHeight: 160}}>
       <TooltipOfDisabled content="You do not have permission to publish" placement="top">
         <Button disabled text="Publish" tone="primary" />
       </TooltipOfDisabled>
-    </Flex>
+    </HStack>
   ),
   play: async ({canvasElement}) => {
     const canvas = within(canvasElement)

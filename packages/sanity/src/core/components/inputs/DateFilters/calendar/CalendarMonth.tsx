@@ -1,13 +1,27 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {isSameDay} from 'date-fns/isSameDay'
 import {isSameMonth} from 'date-fns/isSameMonth'
-import {Grid, Box, Eyebrow} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
 import {type TimeZoneScope, useTimeZone} from '../../../../hooks/useTimeZone'
 import {useCurrentLocale} from '../../../../i18n/hooks/useLocale'
 import {getWeekDayNames, useWeeksOfMonth} from '../../DateInputs/calendar/utils'
 import {CalendarDay as DefaultCalendarDay} from './CalendarDay'
 import {type CalendarProps} from './CalendarFilter'
+
+const styles = stylex.create({
+  grid: {
+    display: 'grid',
+    gap: 1,
+    gridTemplateColumns: 'repeat(7, 1fr)',
+  },
+  eyebrow: {
+    letterSpacing: primitives['--sanity-font-label-1-letter-spacing'],
+    textTransform: 'uppercase',
+  },
+})
 
 interface CalendarMonthProps {
   date: Date
@@ -31,20 +45,23 @@ export function CalendarMonth(props: CalendarMonthProps) {
   const weekDayNames = getWeekDayNames(firstDay)
 
   return (
-    <Box aria-hidden={hidden || false} data-ui="CalendarMonth">
-      <Grid
-        style={{
-          gap: '1px',
-          gridTemplateColumns: 'repeat(7, 1fr)',
-        }}
-      >
+    <div aria-hidden={hidden || false} data-ui="CalendarMonth">
+      <div {...stylex.props(styles.grid)}>
         {/* Header */}
         {weekDayNames.map((weekday) => (
-          <Card key={weekday} paddingY={3}>
-            <Eyebrow align="center" size={1} as="div" trim>
+          <StudioCard key={weekday} paddingY={3}>
+            <Text
+              as="div"
+              color="inherit"
+              data-testid="calendar-weekday"
+              hasCapsize
+              justify="center"
+              type="label"
+              xstyle={styles.eyebrow}
+            >
               {weekday.slice(0, 1)}
-            </Eyebrow>
-          </Card>
+            </Text>
+          </StudioCard>
         ))}
 
         {weeksOfMonth.map((week, weekIdx) =>
@@ -68,7 +85,7 @@ export function CalendarMonth(props: CalendarMonthProps) {
             )
           }),
         )}
-      </Grid>
-    </Box>
+      </div>
+    </div>
   )
 }

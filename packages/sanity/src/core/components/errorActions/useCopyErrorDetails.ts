@@ -1,8 +1,8 @@
-import {useToast} from '@sanity/ui/toast'
 import pick from 'lodash-es/pick.js'
 import {useCallback} from 'react'
 import {catchError, EMPTY, from, map, mergeMap, of, type OperatorFunction, tap} from 'rxjs'
 
+import {useStudioToast} from '../../astryx/toast/useStudioToast'
 import {isRecord} from '../../util/isRecord'
 import {strings} from './strings'
 import {type ErrorWithId} from './types'
@@ -20,7 +20,7 @@ export function useCopyErrorDetails(
   eventId?: string | null,
   onCopied?: () => void,
 ): () => void {
-  const toast = useToast()
+  const toast = useStudioToast()
 
   return useCallback(() => {
     of<ErrorWithId>({error, eventId})

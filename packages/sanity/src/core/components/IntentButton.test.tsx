@@ -32,7 +32,7 @@ describe('IntentButton', () => {
 
     const button = screen.getByTestId('action-intent-button')
 
-    expect(button.tagName).toBe('A')
+    expect(button).not.toHaveAttribute('href')
     expect(button).toHaveAttribute('role', 'link')
     expect(button).toHaveAttribute('aria-disabled', 'true')
     for (const attribute of INTENT_ONLY_ATTRIBUTES) {

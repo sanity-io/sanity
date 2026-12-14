@@ -1,34 +1,54 @@
-import {getTheme_v2} from '@sanity/ui/theme'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ElementType} from 'react'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, VStack} from 'ui5'
 
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 
 const DESCRIPTION_TOOLTIP_MAX_WIDTH = 360
 
-// Bounded, four-line description: title + up to four lines makes the identity block sit at (and
-// never exceed) the height of the properties panel beside it, so the top band is one even zone.
-// Full text lives in the hover tooltip; maxWidth keeps the line length fixed rather than stretching
-// across the whole pane.
-//
-// This is a plain styled.div rather than @sanity/ui <Text> on purpose: <Text> forces its own
-// `display` (flow-root), which defeats `-webkit-line-clamp` (that needs display:-webkit-box) and
-// collapses the box, clipping the first line. Owning the element lets the clamp work correctly.
-const ClampedDescription = styled.div((props) => {
-  const {font} = getTheme_v2(props.theme)
-  return css`
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    overflow: hidden;
-    max-width: 560px;
-    margin: 0;
-    font-family: ${font.text.family};
-    font-size: ${font.text.sizes[2].fontSize}px;
-    line-height: ${font.text.sizes[2].lineHeight}px;
-    color: var(--card-muted-fg-color);
-  `
+const styles = stylex.create({
+  // Bounded, four-line description: title + up to four lines makes the identity block sit at (and
+  // never exceed) the height of the properties panel beside it, so the top band is one even zone.
+  // Full text lives in the hover tooltip; maxWidth keeps the line length fixed rather than
+  // stretching across the whole pane.
+  //
+  // This is a plain element rather than a `Text` on purpose: `Text` forces its own `display`,
+  // which defeats `-webkit-line-clamp` (that needs display:-webkit-box) and collapses the box,
+  // clipping the first line. Owning the element lets the clamp work correctly.
+  clampedDescription: {
+    color: 'var(--card-muted-fg-color)',
+    display: '-webkit-box',
+    fontFamily: primitives['--sanity-font-family-sans'],
+    fontSize: primitives['--sanity-font-text-2-font-size'],
+    lineHeight: primitives['--sanity-font-text-2-line-height'],
+    margin: 0,
+    maxWidth: 560,
+    overflow: 'hidden',
+    WebkitBoxOrient: 'vertical',
+    WebkitLineClamp: 4,
+  },
+  grow: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+  title: {
+    fontSize: primitives['--sanity-font-text-4-font-size'],
+    lineHeight: primitives['--sanity-font-text-4-line-height'],
+  },
+  placeholder: {
+    opacity: 0.5,
+  },
+  tooltipContent: {
+    maxWidth: DESCRIPTION_TOOLTIP_MAX_WIDTH,
+    padding: primitives['--sanity-space-2'],
+  },
+  preWrap: {
+    whiteSpace: 'pre-wrap',
+  },
 })
 
 /**
@@ -51,37 +71,40 @@ export function DetailIdentity(props: {
 
   return (
     <VStack gap={3}>
-      <Flex alignItems="center" gap={2}>
-        {/* Box flex={1} lets the title shrink and truncate instead of overflowing its
-            zone; the full title is available on hover. */}
-        <Box flexBasis="0%" flexGrow={1}>
+      <HStack align="center" gap={2}>
+        {/* The title can shrink and truncate instead of overflowing its zone; the full title is
+            available on hover. */}
+        <div title={title || undefined} {...stylex.props(styles.grow)}>
           <Text
-            as={titleAs}
-            size={4}
-            weight="bold"
-            truncate={1}
-            title={title || undefined}
-            style={title ? undefined : {opacity: 0.5}}
+            as={titleAs as 'h1' | undefined}
+            color="inherit"
             data-testid={titleTestId}
-            trim={true}
+            hasCapsize
+            hasTruncateTooltip={false}
+            maxLines={1}
+            type="body"
+            weight="bold"
+            xstyle={[styles.title, !title && styles.placeholder]}
           >
             {title || titlePlaceholder}
           </Text>
-        </Box>
-      </Flex>
+        </div>
+      </HStack>
 
       {description && (
         <Tooltip
           placement="bottom-start"
           content={
-            <Box padding={2} style={{maxWidth: DESCRIPTION_TOOLTIP_MAX_WIDTH}}>
-              <Text muted size={1} style={{whiteSpace: 'pre-wrap'}} as="div" trim={true}>
+            <div {...stylex.props(styles.tooltipContent)}>
+              <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={styles.preWrap}>
                 {description}
               </Text>
-            </Box>
+            </div>
           }
         >
-          <ClampedDescription data-testid={descriptionTestId}>{description}</ClampedDescription>
+          <div data-testid={descriptionTestId} {...stylex.props(styles.clampedDescription)}>
+            {description}
+          </div>
         </Tooltip>
       )}
     </VStack>

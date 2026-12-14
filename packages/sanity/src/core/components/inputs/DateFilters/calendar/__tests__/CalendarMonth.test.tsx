@@ -1,9 +1,6 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
-import {getAllByDataUi} from '../../../../../../../test/setup/customQueries'
 import {useCurrentLocale} from '../../../../../i18n/hooks/useLocale'
 import {type CalendarDayProps} from '../CalendarDay'
 import {CalendarMonth} from '../CalendarMonth'
@@ -17,7 +14,6 @@ vi.mock('../../../../../i18n/hooks/useLocale', () => ({
 }))
 
 const useCurrentLocaleMock = vi.mocked(useCurrentLocale)
-const theme = buildTheme()
 
 const renderCalendarDay = ({date}: CalendarDayProps) => (
   <span data-testid="calendar-day">{date.getDay()}</span>
@@ -33,26 +29,18 @@ describe('CalendarMonth', () => {
   })
 
   it('aligns weekday headers and dates with the locale week start', () => {
-    const {container} = render(
-      <ThemeProvider theme={theme}>
-        <CalendarMonth
-          date={new Date('2026-08-01T12:00:00Z')}
-          onSelect={vi.fn()}
-          renderCalendarDay={renderCalendarDay}
-          timeZoneScope={{type: 'contentReleases'}}
-        />
-      </ThemeProvider>,
+    render(
+      <CalendarMonth
+        date={new Date('2026-08-01T12:00:00Z')}
+        onSelect={vi.fn()}
+        renderCalendarDay={renderCalendarDay}
+        timeZoneScope={{type: 'contentReleases'}}
+      />,
     )
 
-    expect(getAllByDataUi(container, 'Eyebrow').map((eyebrow) => eyebrow.textContent)).toEqual([
-      'M',
-      'T',
-      'W',
-      'T',
-      'F',
-      'S',
-      'S',
-    ])
+    expect(screen.getAllByTestId('calendar-weekday').map((weekday) => weekday.textContent)).toEqual(
+      ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
+    )
     expect(screen.getAllByTestId('calendar-day')[0]).toHaveTextContent('1')
   })
 })

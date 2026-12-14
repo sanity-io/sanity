@@ -1,15 +1,16 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {EditIcon} from '@sanity/icons/Edit'
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {CompactPreview} from '../CompactPreview'
 import {DefaultPreview} from '../DefaultPreview'
 import {DetailPreview} from '../DetailPreview'
 
 const STATUS = (
-  <Text size={0} as="div" trim={true}>
+  <Text as="div" type="supporting" size="xsm" color="inherit" hasCapsize>
     Draft
   </Text>
 )
@@ -22,16 +23,16 @@ const STATUS = (
 export function DocumentPreviewsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} style={{maxWidth: 420}}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               default / title only
             </Text>
             <DefaultPreview title="Summer launch" />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               default / media subtitle status
             </Text>
             <DefaultPreview
@@ -42,25 +43,25 @@ export function DocumentPreviewsStory() {
             />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               default / fallback title
             </Text>
             <DefaultPreview media={<DocumentIcon />} />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               compact / media
             </Text>
             <CompactPreview media={<DocumentIcon />} status={<EditIcon />} title="Summer launch" />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               compact / no media
             </Text>
             <CompactPreview title="Summer launch" />
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" type="label" color="secondary" hasCapsize>
               detail
             </Text>
             <DetailPreview
@@ -73,7 +74,7 @@ export function DocumentPreviewsStory() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

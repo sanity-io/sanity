@@ -1,13 +1,16 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {CircleIcon} from '@sanity/icons/Circle'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
 
+import {type StateTone} from '../../../ui-components/_shared/tones'
+import {StudioCard} from '../../astryx'
 import {StatusButton} from '../StatusButton'
 
 // The tones the status dot is tinted with, via `--card-badge-<tone>-dot-color`.
-const TONES: ButtonTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
+const TONES: StateTone[] = ['default', 'primary', 'positive', 'caution', 'critical']
 
 const STATES = [
   {label: 'resting', props: {}},
@@ -39,26 +42,33 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5} padding={4}>
-      <Flex align="center" gap={4}>
+    <VStack gap={8} padding={5}>
+      <HStack align="center" gap={5}>
         {TONES.map((tone) => (
-          <Stack gap={3} key={tone}>
+          <VStack gap={3} key={tone}>
             <StatusButton
               aria-label={`Status: ${tone}`}
               icon={CircleIcon}
               tone={tone}
               tooltipProps={null}
             />
-            <Text align="center" muted size={0} as="div" trim={true}>
+            <Text
+              as="div"
+              type="supporting"
+              size="xsm"
+              color="secondary"
+              hasCapsize
+              justify="center"
+            >
               {tone}
             </Text>
-          </Stack>
+          </VStack>
         ))}
-      </Flex>
-      <Flex align="center" gap={4}>
+      </HStack>
+      <HStack align="center" gap={5}>
         {STATES.map(({label, props}) => (
-          <Stack gap={3} key={label}>
-            <Card border padding={1} radius={2}>
+          <VStack gap={3} key={label}>
+            <StudioCard border padding={1} radius={2}>
               <StatusButton
                 aria-label={`Publish, ${label}`}
                 icon={CircleIcon}
@@ -66,31 +76,45 @@ export const AllVariants: Story = {
                 tooltipProps={null}
                 {...props}
               />
-            </Card>
-            <Text align="center" muted size={0} as="div" trim={true}>
+            </StudioCard>
+            <Text
+              as="div"
+              type="supporting"
+              size="xsm"
+              color="secondary"
+              hasCapsize
+              justify="center"
+            >
               {label}
             </Text>
-          </Stack>
+          </VStack>
         ))}
-      </Flex>
-      <Card padding={2} radius={2} shadow={1} style={{maxWidth: 420}}>
-        <Flex align="center" gap={3} paddingLeft={2}>
-          <Stack flex={1} gap={2}>
-            <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+      </HStack>
+      <StudioCard padding={2} radius={2} shadow={1} style={{maxWidth: 420}}>
+        <HStack align="center" gap={3} paddingInlineStart={2}>
+          <VStack gap={2} style={{flex: 1}}>
+            <Text
+              as="div"
+              type="label"
+              color="inherit"
+              hasCapsize
+              maxLines={1}
+              hasTruncateTooltip={false}
+            >
               Anna Karenina
             </Text>
-            <Text muted size={0} as="div" trim={true}>
+            <Text as="div" type="supporting" size="xsm" color="secondary" hasCapsize>
               Draft · edited just now
             </Text>
-          </Stack>
+          </VStack>
           <StatusButton
             aria-label="Anna Karenina, 2 validation warnings"
             icon={WarningOutlineIcon}
             text="Publish"
             tone="caution"
           />
-        </Flex>
-      </Card>
-    </Stack>
+        </HStack>
+      </StudioCard>
+    </VStack>
   ),
 }

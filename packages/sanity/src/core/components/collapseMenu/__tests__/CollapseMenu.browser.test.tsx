@@ -1,7 +1,9 @@
+import '@astryxdesign/core/reset.css'
+import '@astryxdesign/core/astryx.css'
+import '@repo/eval-sanity-theme/css/sanity-theme.css'
+
 import {BoldIcon} from '@sanity/icons/Bold'
 import {EllipsisHorizontalIcon} from '@sanity/icons/EllipsisHorizontal'
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cloneElement, type ReactElement, type ReactNode, type Ref} from 'react'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -12,8 +14,6 @@ import {Button} from '../../../../ui-components/button/Button'
 import {CollapseMenu} from '../CollapseMenu'
 import {CollapseMenuButton} from '../CollapseMenuButton'
 
-const theme = buildTheme()
-
 const overflowButton = (
   <Button
     aria-label="More actions"
@@ -23,14 +23,14 @@ const overflowButton = (
   />
 )
 
-// Four buttons at their natural widths: roughly 100px each with their text (the labels below
-// are long enough for that in any fallback font), about 25px each collapsed to their icon, 4px
-// gaps. 800px fits them expanded, 300px only collapsed (about 112px). 95px fits two collapsed
-// next to the overflow button (25px plus a gap), which is part of the row that is measured:
-// that leaves about 66px, room for 54px of buttons but not 83px.
+// Four buttons at their natural widths: roughly 120px each with their text (the labels below
+// are long enough for that in any fallback font), about 36px each collapsed to their icon, 4px
+// gaps. 800px fits them expanded, 300px only collapsed (about 156px). 130px fits two collapsed
+// next to the overflow button (36px plus a gap), which is part of the row that is measured:
+// that leaves about 90px, room for 76px of buttons but not 116px.
 const WIDE = 800
 const MEDIUM = 300
-const NARROW = 95
+const NARROW = 130
 // Wider than any icon-only button, narrower than any button with its label
 const ICON_ONLY_MAX_WIDTH = 60
 const NAMES = ['Alpha action', 'Beta action', 'Gamma action', 'Delta action']
@@ -57,7 +57,7 @@ function TestMenu(props: {
 }) {
   const {children, collapseText, menuButton = overflowButton, ref, width} = props
   return (
-    <ThemeProvider theme={theme}>
+    <>
       <div style={{width}}>
         <CollapseMenu
           collapseText={collapseText}
@@ -69,7 +69,7 @@ function TestMenu(props: {
           {children}
         </CollapseMenu>
       </div>
-    </ThemeProvider>
+    </>
   )
 }
 
@@ -84,11 +84,11 @@ function paintedWidth(name: string) {
 /** The width the buttons take in a row with the menu's 4px gap, measured and unmounted again */
 async function naturalRowWidth(children: ReactNode) {
   const probe = await render(
-    <ThemeProvider theme={theme}>
+    <>
       <div data-testid="probe" style={{display: 'flex', gap: 4, width: 'max-content'}}>
         {children}
       </div>
-    </ThemeProvider>,
+    </>,
   )
   const width = document.querySelector('[data-testid="probe"]')!.getBoundingClientRect().width
   await probe.unmount()
