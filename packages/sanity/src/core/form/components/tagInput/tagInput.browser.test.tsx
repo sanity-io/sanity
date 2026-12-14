@@ -39,6 +39,8 @@ describe('TagInput tag padding (regression: #13429)', () => {
       </TestWrapper>,
     )
 
+    // The tag mounts once the studio's i18n has loaded, which can be after the render settles
+    await expect.element(page.getByText('Robert De Niro')).toBeVisible()
     const style = window.getComputedStyle(getTagBox('Robert De Niro'))
     const left = style.paddingLeft
     const right = style.paddingRight
@@ -64,6 +66,7 @@ describe('TagInput tag padding (regression: #13429)', () => {
       </TestWrapper>,
     )
 
+    await expect.element(page.getByText('Robert De Niro')).toBeVisible()
     const style = window.getComputedStyle(getTagBox('Robert De Niro'))
     expect(style.paddingRight).toBe(style.paddingLeft)
   })
