@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import {useVirtualizer} from '@tanstack/react-virtual'
 import {AnimatePresence} from 'motion/react'
 import {useEffect, useMemo, useRef} from 'react'
@@ -11,8 +12,14 @@ import {
   isTranslogEvent,
   type ReleaseEvent,
 } from './events/types'
-import {virtualContainer} from './ReleaseActivityList.css'
 import {ReleaseActivityListItem} from './ReleaseActivityListItem'
+
+const styles = stylex.create({
+  virtualContainer: {
+    height: '100%',
+    overflow: 'scroll',
+  },
+})
 
 const estimateSize = (event: ReleaseEvent | undefined) => {
   if (!event) {
@@ -95,7 +102,7 @@ export const ReleaseActivityList = ({
 
   return (
     <Box
-      className={virtualContainer}
+      className={stylex.props(styles.virtualContainer).className}
       id="virtualizer-container"
       ref={virtualizerContainerRef}
       paddingX={3}

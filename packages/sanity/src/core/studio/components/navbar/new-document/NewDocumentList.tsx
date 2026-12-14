@@ -1,4 +1,5 @@
 import {type CurrentUser} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {Text, Flex} from 'ui5'
 
@@ -7,9 +8,14 @@ import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../../i18n/Translate'
 import {supportsTouch} from '../../../../util/supportsTouch'
-import {contentFlex} from './NewDocumentList.css'
 import {INLINE_PREVIEW_HEIGHT, NewDocumentListOption} from './NewDocumentListOption'
 import {type NewDocumentOption, type PreviewLayout} from './types'
+
+const styles = stylex.create({
+  contentFlex: {
+    minHeight: 100,
+  },
+})
 
 export interface NewDocumentListProps {
   currentUser: CurrentUser | null
@@ -61,7 +67,7 @@ export function NewDocumentList(props: NewDocumentListProps) {
     return (
       <Flex
         alignItems="center"
-        className={contentFlex}
+        className={stylex.props(styles.contentFlex).className}
         flexBasis="0%"
         flexGrow={1}
         height="100%"
@@ -80,7 +86,7 @@ export function NewDocumentList(props: NewDocumentListProps) {
     return (
       <Flex
         alignItems="center"
-        className={contentFlex}
+        className={stylex.props(styles.contentFlex).className}
         flexBasis="0%"
         flexGrow={1}
         height="100%"

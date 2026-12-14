@@ -1,4 +1,5 @@
 import {Card, Text} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {use, useCallback, useMemo} from 'react'
 import {Spinner, Flex} from 'ui5'
 
@@ -13,8 +14,38 @@ import {getTargetDocumentId} from '../form/utils'
 import {TasksList} from '../list/TasksList'
 import {TasksUpsellPanel} from '../upsell/TasksUpsellPanel'
 import {TasksListTabs} from './TasksListTabs'
-import {contentFlex, headerStack, rootCard} from './TasksSidebar.css'
 import {TasksSidebarHeader} from './TasksSidebarHeader'
+
+const fadeIn = stylex.keyframes({
+  from: {opacity: 0},
+  to: {opacity: 1},
+})
+
+const styles = stylex.create({
+  // Card also receives `flex={1}`; both rules set the same value, and Card never sets
+  // `flex-direction`, so a plain class is enough.
+  rootCard: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '0%',
+    flexDirection: 'column',
+    // Set by `TasksStudioActiveToolLayout` unless the sidebar was already open when it mounted
+    animationName: {'default': null, ':is([data-tasks-sidebar-fade-in] *)': fadeIn},
+    animationDuration: '0.2s',
+    animationTimingFunction: 'ease-out',
+  },
+  headerStack: {
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--card-border-color)',
+  },
+  contentFlex: {
+    // The ui5 Flex also gets `overflow="auto"` (`.sui-overflow-auto`, in the static ui5 sheet), so
+    // these win over it.
+    overflowY: 'scroll',
+    overflowX: 'hidden',
+  },
+})
 
 /**
  * @internal
@@ -77,8 +108,19 @@ export function TasksStudioSidebar() {
   }, [filteredList, isLoading, onTaskSelect, selectedTask, viewMode, mode, t])
 
   return (
-    <Card className={rootCard} display="flex" height="fill" flex={1} overflow="hidden">
-      <Flex className={headerStack} gap={3} padding={3} flexDirection="column">
+    <Card
+      className={stylex.props(styles.rootCard).className}
+      display="flex"
+      height="fill"
+      flex={1}
+      overflow="hidden"
+    >
+      <Flex
+        className={stylex.props(styles.headerStack).className}
+        gap={3}
+        padding={3}
+        flexDirection="column"
+      >
         <TasksSidebarHeader items={filteredList} />
         {mode !== null && viewMode === 'list' && !isLoading && (
           <TasksListTabs activeTabId={activeTabId} onChange={setActiveTab} />
@@ -86,7 +128,7 @@ export function TasksStudioSidebar() {
       </Flex>
 
       <Flex
-        className={contentFlex}
+        className={stylex.props(styles.contentFlex).className}
         flexDirection="column"
         flexBasis="0%"
         flexGrow={1}

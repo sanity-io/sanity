@@ -1,6 +1,7 @@
 import {SparkleIcon} from '@sanity/icons/Sparkle'
 // oxlint-disable-next-line no-restricted-imports -- MenuItem with custom children not supported by ui-components
 import {MenuItem} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useCallback} from 'react'
 import {Text, Box, Flex, Icon} from 'ui5'
 
@@ -9,7 +10,22 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type AgentBundle} from '../../../store/agent/createAgentBundlesStore'
 import {usePerspective} from '../../usePerspective'
 import {useSetPerspective} from '../../useSetPerspective'
-import {agentBundleIcon} from './AgentBundleMenuItem.css'
+
+const styles = stylex.create({
+  /**
+   * The sparkle keeps the suggestion accent while the row is idle. A highlighted row (hovered,
+   * keyboard active or selected) swaps the card tone, so the icon follows `--card-icon-color`
+   * like the release rows' icons do instead of staying accent-on-accent.
+   */
+  agentBundleIcon: {
+    '--sui-icon-color': {
+      'default': 'var(--card-badge-suggest-icon-color)',
+      ':is([data-ui="MenuItem"]:hover *, [data-ui="MenuItem"][data-hovered] *, [data-ui="MenuItem"][data-selected] *, [data-ui="MenuItem"][data-pressed] *)':
+        'var(--card-icon-color)',
+    },
+    'margin': -6,
+  },
+})
 
 /**
  * Renders a menu item for an active agent bundle in the global perspective
@@ -41,12 +57,20 @@ export const AgentBundleMenuItem = memo(function AgentBundleMenuItem({
         {variantsEnabled ? (
           <Box flexBasis="auto" flexGrow={0} flexShrink={0} style={{padding: '2px 2px 0'}}>
             <MenuLeadingColumn>
-              <Icon size={1} className={agentBundleIcon} icon={SparkleIcon} />
+              <Icon
+                size={1}
+                className={stylex.props(styles.agentBundleIcon).className}
+                icon={SparkleIcon}
+              />
             </MenuLeadingColumn>
           </Box>
         ) : (
           <Box flexBasis="auto" flexGrow={0} flexShrink={0} paddingX={3} paddingY={2}>
-            <Icon size={1} className={agentBundleIcon} icon={SparkleIcon} />
+            <Icon
+              size={1}
+              className={stylex.props(styles.agentBundleIcon).className}
+              icon={SparkleIcon}
+            />
           </Box>
         )}
         <Flex

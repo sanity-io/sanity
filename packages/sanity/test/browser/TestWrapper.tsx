@@ -3,6 +3,7 @@ import {ResourceProvider} from '@sanity/sdk-react'
 import {Card, LayerProvider, ThemeProvider} from '@sanity/ui'
 import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 import {ToastProvider} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import memoize from 'lodash-es/memoize.js'
 import noop from 'lodash-es/noop.js'
@@ -31,7 +32,7 @@ import {Pane} from '../../src/structure/components/pane/Pane'
 import {PaneContent} from '../../src/structure/components/pane/PaneContent'
 import {PaneLayout} from '../../src/structure/components/pane/PaneLayout'
 import {structureUsEnglishLocaleBundle} from '../../src/structure/i18n'
-import {changeConnectorRoot} from '../../src/structure/panes/document/document-layout/DocumentLayout.css'
+import {documentLayoutStyles} from '../../src/structure/panes/document/document-layout/DocumentLayout.styles'
 import {createMockSanityClient} from '../../test/mocks/mockSanityClient'
 import {getMockWorkspace} from '../../test/testUtils/getMockWorkspaceFromConfig'
 
@@ -58,7 +59,12 @@ const studioThemeConfig: RootTheme = buildTheme()
 function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorRoot>) {
   const {className, ...restProps} = props
 
-  return <ChangeConnectorRoot {...restProps} className={clsx(changeConnectorRoot, className)} />
+  return (
+    <ChangeConnectorRoot
+      {...restProps}
+      className={clsx(stylex.props(documentLayoutStyles.changeConnectorRoot).className, className)}
+    />
+  )
 }
 
 // Include intent routes so always-mounted Menu content (e.g. reference

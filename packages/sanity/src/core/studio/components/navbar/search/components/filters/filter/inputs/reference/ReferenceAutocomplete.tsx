@@ -1,5 +1,6 @@
 import {type ReferenceValue, type SchemaType} from '@sanity/types'
 import {Autocomplete} from '@sanity/ui/autocomplete'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useId, useMemo, useRef, useState, type Ref, type RefAttributes} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
@@ -14,7 +15,12 @@ import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {useSearch} from '../../../../../hooks/useSearch'
 import {getDocumentTypesTruncated} from '../../../../../utils/documentTypesTruncated'
 import {SearchResultItem} from '../../../../searchResults/item/SearchResultItem'
-import {styledText} from './ReferenceAutocomplete.css'
+
+const styles = stylex.create({
+  styledText: {
+    wordBreak: 'break-word',
+  },
+})
 
 type AutocompleteSearchHit = {value: string} & SearchHit
 
@@ -157,7 +163,13 @@ export function ReferenceAutocomplete({
                 : searchState.terms.query && (
                     <Box padding={4}>
                       <Flex alignItems="center" height="100%" justifyContent="center">
-                        <Text align="center" className={styledText} muted as="div" trim={true}>
+                        <Text
+                          align="center"
+                          className={stylex.props(styles.styledText).className}
+                          muted
+                          as="div"
+                          trim={true}
+                        >
                           <Translate
                             t={t}
                             i18nKey="new-document.no-results"

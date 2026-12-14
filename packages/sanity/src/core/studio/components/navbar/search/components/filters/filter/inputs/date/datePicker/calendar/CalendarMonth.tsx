@@ -1,11 +1,17 @@
+import * as stylex from '@stylexjs/stylex'
 import {Text, Grid, Box} from 'ui5'
 
 import {useTranslation} from '../../../../../../../../../../../i18n/hooks/useTranslation'
 import {CalendarDay} from './CalendarDay'
-import {customGrid} from './CalendarMonth.css'
 import {SHORT_WEEK_DAY_KEYS} from './constants'
 import {useCalendar} from './contexts/useDatePicker'
 import {useWeeksOfMonth} from './utils'
+
+const styles = stylex.create({
+  customGrid: {
+    gridTemplateColumns: 'repeat(7, minmax(44px, auto))',
+  },
+})
 
 const WEEK_DAY_NAME_KEYS = {
   // Monday is start of the week
@@ -29,7 +35,7 @@ export function CalendarMonth({hidden, onSelect}: CalendarMonthProps) {
 
   return (
     <Box aria-hidden={hidden || false} data-ui="CalendarMonth">
-      <Grid className={customGrid} rowGap={1}>
+      <Grid className={stylex.props(styles.customGrid).className} rowGap={1}>
         {WEEK_DAY_NAME_KEYS[firstWeekDay].map((weekdayDay) => (
           <Box key={weekdayDay} paddingBottom={3} paddingTop={2}>
             <Text align="center" size={1} weight="medium" as="div" trim={true}>

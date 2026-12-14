@@ -8,7 +8,7 @@ import {page, server} from 'vitest/browser'
 import {testHelpers} from '../../../../../test/browser/testHelpers'
 import {CommandList} from '../../../../core/components/commandList/CommandList'
 import {Pane} from '../Pane'
-import {paneCommandList} from '../PaneCommandList.css'
+import {paneCommandListClassName} from '../PaneCommandList.styles'
 import {PaneContent} from '../PaneContent'
 import {PaneHeader} from '../PaneHeader'
 import {PaneLayout} from '../PaneLayout'
@@ -47,7 +47,7 @@ function Harness({items}: {items: number}) {
                 activeItemDataAttr="data-hovered"
                 ariaLabel="List"
                 canReceiveFocus
-                className={paneCommandList}
+                className={paneCommandListClassName}
                 itemHeight={51}
                 items={Array.from({length: items}, (_, index) => index)}
                 onlyShowSelectionWhenActive

@@ -4,8 +4,9 @@ import {ClockIcon} from '@sanity/icons/Clock'
 import {DotIcon} from '@sanity/icons/Dot'
 import SparkleIcon from '@sanity/icons/Sparkle'
 import {type BadgeTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
-import {type CSSProperties, use} from 'react'
+import {use} from 'react'
 import {WorkspaceContext} from 'sanity/_singletons'
 import {Flex, Icon, type IconProps as UIIconProps, type Space} from 'ui5'
 
@@ -22,7 +23,21 @@ import {isReleaseDocument} from '../store/types'
 import {RELEASE_TYPES_TONES} from '../util/const'
 import {getReleaseTone} from '../util/getReleaseTone'
 import {isDraftPerspective} from '../util/util'
-import {releaseAvatarIcon} from './ReleaseAvatar.css'
+
+const styles = stylex.create({
+  // Marker on ui5 `Icon` svgs. Block layout comes from ui5 (`sui-display-block`); negative margins
+  // trim standalone glyphs to cap height. v4 `Button`/`Chip` wrap icons in trimmed `Text`, which
+  // expects inline svgs: override ui5 block only in that subtree. A `MenuButton` trigger is the
+  // same v4 button renamed `data-ui="MenuButton"`, so it is matched too: without it the icon sat
+  // 1px low in the document header's release pills.
+  icon: {
+    display: {
+      'default': null,
+      ':is([data-ui="Button"] [data-ui="Text"] *, [data-ui="MenuButton"] [data-ui="Text"] *)':
+        'inline',
+    },
+  },
+})
 
 interface IconProps {
   'data-testid': string
@@ -124,7 +139,7 @@ export const ReleaseAvatarIcon = ({
 
   const iconProps: IconProps = {
     'data-testid': `release-avatar-${resolvedTone}`,
-    'className': clsx(releaseAvatarIcon, className),
+    'className': clsx(stylex.props(styles.icon).className, className),
     'style': {
       '--card-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
       '--sui-icon-color': `var(--card-badge-${resolvedTone}-icon-color)`,
@@ -173,7 +188,7 @@ export function ReleaseAvatar({
   padding?: Space
 }): React.JSX.Element {
   // A flex container blockifies the glyph even when a v4 `Text` ancestor makes it inline (see
-  // `ReleaseAvatar.css.ts`), so the padded box keeps the same size in both contexts.
+  // `styles.icon`), so the padded box keeps the same size in both contexts.
   return (
     <Flex flexBasis="auto" flexGrow={0} flexShrink={0} padding={padding} style={{borderRadius: 3}}>
       <ReleaseAvatarIcon {...iconProps} />

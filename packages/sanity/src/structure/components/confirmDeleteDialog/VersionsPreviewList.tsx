@@ -1,4 +1,5 @@
 import {type BadgeTone, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type SchemaType, type TargetPerspective} from 'sanity'
@@ -29,7 +30,16 @@ import {getDocumentVariantType} from '../../../core/util/getDocumentVariantType'
 import {getDocumentVersionVariantId} from '../../../core/util/getDocumentVersionVariant'
 import {getVariantId} from '../../../core/variants/tool/util'
 import {type VariantId} from '../../../core/variants/types'
-import {ellipsisText, variantEllipsisText} from './VersionsPreviewList.css'
+
+const styles = stylex.create({
+  ellipsisText: {
+    maxWidth: 120,
+  },
+  /** A variant version's badge names the variant and the bundle, so it gets more room. */
+  variantEllipsisText: {
+    maxWidth: 220,
+  },
+})
 
 const INITIAL_PREVIEW_STATE: PreviewState = {snapshot: null, isLoading: true, original: null}
 
@@ -54,9 +64,11 @@ function VersionBadge({
   )
 }
 
+const ELLIPSIS_TEXT_CLASS_NAME = stylex.props(styles.ellipsisText).className
+
 function VersionBadgeText({
   tone,
-  className = ellipsisText,
+  className = ELLIPSIS_TEXT_CLASS_NAME,
   children,
 }: {
   tone: BadgeTone
@@ -224,7 +236,10 @@ const VariantVersionItemPreview = ({
       layout={'default'}
       status={
         <VersionBadge avatar={perspective} tone={tone}>
-          <VersionBadgeText tone={tone} className={variantEllipsisText}>
+          <VersionBadgeText
+            tone={tone}
+            className={stylex.props(styles.variantEllipsisText).className}
+          >
             {title}
           </VersionBadgeText>
         </VersionBadge>

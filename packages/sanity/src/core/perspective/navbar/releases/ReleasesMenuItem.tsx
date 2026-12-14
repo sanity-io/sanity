@@ -7,6 +7,7 @@ import {LockIcon} from '@sanity/icons/Lock'
 import {Button} from '@sanity/ui'
 // oxlint-disable-next-line no-restricted-imports -- custom use for MenuItem not supported by ui-components
 import {MenuItem} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
 import {css, styled} from 'styled-components'
 import {Text, Box, Flex, Icon} from 'ui5'
@@ -34,7 +35,24 @@ import {
   usePerspectiveDetailLink,
 } from '../PerspectiveDetailLink'
 import {ReleasesMenuItemIndicator} from './ReleasesLayerIndicator'
-import {releasesMenuLockIcon} from './ReleasesMenu.css'
+
+const styles = stylex.create({
+  /**
+   * The lock of a scheduled release in the variants beta's menu. At rest it is muted; on the
+   * selected fill the muted grey almost vanishes into the accent colour, so it takes the row's
+   * text colour.
+   */
+  lockIcon: {
+    '--icon-color': {
+      'default': null,
+      ':is([data-ui="MenuItem"][data-selected] *)': 'var(--card-fg-color)',
+    },
+    'color': {
+      'default': null,
+      ':is([data-ui="MenuItem"][data-selected] *)': 'var(--card-fg-color)',
+    },
+  },
+})
 
 export interface LayerRange {
   lastIndex: number
@@ -283,10 +301,11 @@ export function ReleasesMenuItem(
           </Tooltip>
         )}
         {isReleaseDocument(release) && isReleaseScheduledOrScheduling(release) && (
-          <Box className={variantsEnabled ? releasesMenuLockIcon : undefined} padding={2}>
+          <Box padding={2}>
             <Icon
               size={1}
               muted
+              className={variantsEnabled ? stylex.props(styles.lockIcon).className : undefined}
               data-testid="release-lock-icon"
               icon={LockIcon}
               style={{margin: '-0.375rem'}}

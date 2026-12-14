@@ -1,6 +1,7 @@
 import {useTelemetry} from '@sanity/telemetry/react'
 import {Card, DialogProvider, TextInput} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useId, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {catchError, map, type Observable, of, startWith} from 'rxjs'
@@ -12,8 +13,13 @@ import {useZIndex} from '../../../core/components/zOffsets/useZIndex'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {structureLocaleNamespace} from '../../i18n'
 import {AskToEditRequestSent} from './__telemetry__/RequestPermissionDialog.telemetry'
-import {dialogBody} from './RequestPermissionDialog.css'
 import {type AccessRequest} from './useRoleRequestsStatus'
+
+const styles = stylex.create({
+  dialogBody: {
+    boxSizing: 'border-box',
+  },
+})
 
 const MAX_NOTE_LENGTH = 150
 // Requested until the project's roles say an editor role exists.
@@ -137,7 +143,7 @@ export function RequestPermissionDialog({
         onClose={onClose}
         onClickOutside={onClose}
       >
-        <Box className={dialogBody}>
+        <Box className={stylex.props(styles.dialogBody).className}>
           <VStack gap={4}>
             <Text as="div" trim={true}>
               {t('request-permission-dialog.description.text')}

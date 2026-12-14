@@ -1,4 +1,5 @@
 import {type CurrentUser} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {type ComponentPropsWithRef} from 'react'
 import {type TextProps, Text, Box, Flex} from 'ui5'
@@ -11,8 +12,25 @@ import {useUser} from '../../../store/user/hooks'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentReactionShortNames} from '../../types'
-import {contentStack, inlineText, textBox, textGroup} from './CommentReactionsUsersTooltip.css'
 import {EmojiText} from './EmojiText.styled'
+
+const styles = stylex.create({
+  contentStack: {
+    maxWidth: 180,
+  },
+  textGroup: {
+    display: 'inline-block',
+  },
+  inlineText: {
+    // `!important` is carried over from the original rule.
+    display: 'inline-block !important',
+    whiteSpace: 'break-spaces',
+  },
+  textBox: {
+    lineHeight: 1,
+    textAlign: 'center',
+  },
+})
 
 const TEXT_SIZE: TextProps['size'] = 1
 
@@ -22,7 +40,13 @@ function InlineText(props: InlineTextProps) {
   const {className, ...rest} = props
 
   return (
-    <Text {...rest} size={TEXT_SIZE} className={clsx(inlineText, className)} as="div" trim={true} />
+    <Text
+      {...rest}
+      size={TEXT_SIZE}
+      className={clsx(stylex.props(styles.inlineText).className, className)}
+      as="div"
+      trim={true}
+    />
   )
 }
 
@@ -106,7 +130,7 @@ function FormattedUserList({
 
       elements.push(
         // Key (value) is user ID, thus unique
-        <div className={textGroup} key={item.value}>
+        <div {...stylex.props(styles.textGroup)} key={item.value}>
           <InlineText weight="medium">
             <UserDisplayName currentUserId={currentUserId} isFirst={i === 0} userId={item.value} />
           </InlineText>
@@ -162,12 +186,16 @@ function CommentReactionsUsersTooltipContent(
   const {t} = useTranslation(commentsLocaleNamespace)
 
   return (
-    <Flex className={contentStack} padding={1} flexDirection="column">
+    <Flex
+      className={stylex.props(styles.contentStack).className}
+      padding={1}
+      flexDirection="column"
+    >
       <Flex justifyContent="center" paddingBottom={2} paddingTop={1}>
         <EmojiText size={4}>{COMMENT_REACTION_EMOJIS[reactionName]}</EmojiText>
       </Flex>
 
-      <Box className={textBox}>
+      <Box className={stylex.props(styles.textBox).className}>
         <Translate
           t={t}
           i18nKey="reactions.users-reacted-with-reaction"

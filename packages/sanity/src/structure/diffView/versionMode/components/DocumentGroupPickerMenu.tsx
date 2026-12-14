@@ -1,3 +1,4 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {LockIcon} from '@sanity/icons/Lock'
 import {
   Badge,
@@ -6,6 +7,7 @@ import {
   LayerProvider,
   useClickOutsideEvent,
 } from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type RefAttributes, useMemo, useRef, useState} from 'react'
 import {type ReleaseDocument, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
@@ -24,7 +26,15 @@ import {getPublishedId, getVersionFromId} from '../../../../core/util/draftUtils
 import {useAllVariants} from '../../../../core/variants/store/useAllVariants'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {structureLocaleNamespace} from '../../../i18n'
-import {documentGroupPickerMenuPopover} from './DocumentGroupPickerMenu.css'
+
+const styles = stylex.create({
+  documentGroupPickerMenuPopover: {
+    display: 'flex',
+    flexDirection: 'column',
+    inlineSize: `min(calc(${primitives['--sanity-container-0']} * 1.5), calc(100vw - (${primitives['--sanity-space-3']} * 2)))`,
+    maxBlockSize: '75vh',
+  },
+})
 
 /**
  * A document selector driven by the document group inventory's sets: lists every version of the
@@ -87,7 +97,7 @@ export const DocumentGroupPickerMenu: ComponentType<{
       <Popover
         ref={popoverRef}
         content={
-          <div className={documentGroupPickerMenuPopover}>
+          <div {...stylex.props(styles.documentGroupPickerMenuPopover)}>
             <DocumentGroupInventory
               mode="readOnly"
               location="compare_versions_menu"

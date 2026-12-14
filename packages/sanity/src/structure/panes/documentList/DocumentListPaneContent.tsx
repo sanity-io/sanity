@@ -1,6 +1,6 @@
 import {type SanityDocument} from '@sanity/types'
 import {Container} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
@@ -15,15 +15,32 @@ import {isDev} from '../../../core/environment'
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
 import {getPublishedId} from '../../../core/util/draftUtils'
-import {paneCommandList} from '../../components/pane/PaneCommandList.css'
+import {paneCommandListClassName} from '../../components/pane/PaneCommandList.styles'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {usePane} from '../../components/pane/usePane'
 import {usePaneLayout} from '../../components/pane/usePaneLayout'
 import {PaneItem} from '../../components/paneItem/PaneItem'
 import {structureLocaleNamespace} from '../../i18n'
 import {FULL_LIST_LIMIT} from './constants'
-import {commandListBox, rootBox, rootBoxMuted} from './DocumentListPaneContent.css'
 import {type DocumentListPaneItem, type LoadingVariant, type SortOrder} from './types'
+
+const styles = stylex.create({
+  rootBox: {
+    position: 'relative',
+    opacity: 1,
+    transition: 'opacity 0.4s',
+  },
+  rootBoxMuted: {
+    opacity: 0.8,
+  },
+  commandListBox: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    bottom: 0,
+  },
+})
 
 interface DocumentListPaneContentProps {
   childItemId?: string
@@ -271,14 +288,18 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     const key = `${index}-${collapsed}`
 
     return (
-      <Box overflow="hidden" height="100%" className={clsx(rootBox, muted && rootBoxMuted)}>
-        <Box className={commandListBox}>
+      <Box
+        overflow="hidden"
+        height="100%"
+        className={stylex.props(styles.rootBox, muted && styles.rootBoxMuted).className}
+      >
+        <Box className={stylex.props(styles.commandListBox).className}>
           <CommandList
             key={key}
             activeItemDataAttr="data-hovered"
             ariaLabel={paneTitle}
             canReceiveFocus
-            className={paneCommandList}
+            className={paneCommandListClassName}
             inputElement={searchInputElement}
             itemHeight={51}
             items={items}

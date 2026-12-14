@@ -7,6 +7,7 @@ import {
   PortalProvider,
   useMediaIndex,
 } from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, use, useEffect, useMemo, useRef, useState} from 'react'
 import {NavbarContext} from 'sanity/_singletons'
 import {type RouterState, useRouterState} from 'sanity/router'
@@ -38,7 +39,7 @@ import {SearchPopover} from './search/components/SearchPopover'
 import {SearchProvider} from './search/contexts/search/SearchProvider'
 import {SearchButton} from './search/SearchButton'
 import {SearchDialog} from './search/SearchDialog'
-import {navbar, navGrid, navTools} from './StudioNavbar.css'
+import {navbarStyles} from './StudioNavbar.styles'
 import {UserMenu} from './userMenu/UserMenu'
 import {WorkspaceMenuButton} from './workspace/WorkspaceMenuButton'
 
@@ -188,7 +189,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
     <FreeTrialProvider>
       <RootLayer zOffset={100} data-search-open={searchFullscreenOpen}>
         <RootCard
-          className={navbar}
+          className={stylex.props(navbarStyles.navbar).className}
           tone={variantsEnabled ? 'default' : getReleaseTone(selectedPerspective)}
           data-testid="studio-navbar"
           data-ui="Navbar"
@@ -196,7 +197,7 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
           shadow={1}
           sizing="border"
         >
-          <Grid className={navGrid} gap={1}>
+          <Grid className={stylex.props(navbarStyles.navGrid).className} gap={1}>
             {/** Left flex */}
             <TooltipDelayGroupProvider>
               <Flex alignItems="center" gap={2} justifyContent="flex-start">
@@ -231,7 +232,11 @@ export function StudioNavbar(props: Omit<NavbarProps, 'renderDefault'>) {
             </TooltipDelayGroupProvider>
 
             {/** Center flex */}
-            <Flex alignItems="center" className={navTools} justifyContent="center">
+            <Flex
+              alignItems="center"
+              className={stylex.props(navbarStyles.navTools).className}
+              justifyContent="center"
+            >
               {shouldRender.tools && (
                 // oxlint-disable-next-line react/static-components -- this is intentional and how the middleware components has to work
                 <ToolMenu

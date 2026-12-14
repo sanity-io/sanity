@@ -1,9 +1,32 @@
 import {type BadgeTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
 
 import {VersionInlineBadge} from '../../../../../core/releases/components/VersionInlineBadge'
 import {VariantMark} from '../../../../../core/variants/components/VariantMark'
-import {leadWithChip, variantChipMark} from './VariantBannerChips.css'
+
+const styles = stylex.create({
+  /**
+   * The space between a variant chip's diamond and its name. The inline chip sets no gap, since a
+   * release's glyph carries its own space; the 8px diamond is drawn tip to tip and needs one.
+   */
+  variantChipMark: {
+    marginInlineEnd: 4,
+  },
+  /**
+   * The lead word ("variant", "release") and its chip as one unit that never breaks and is no
+   * wider than the sentence. The chip may shrink below its name (`minWidth: 0`), so a long name
+   * truncates next to the word instead of the unit running past the banner's edge (the chip's own
+   * style reads `data-lead-with-chip`).
+   */
+  leadWithChip: {
+    display: 'inline-flex',
+    alignItems: 'baseline',
+    maxWidth: '100%',
+    whiteSpace: 'nowrap',
+    verticalAlign: 'baseline',
+  },
+})
 
 /**
  * The props `<Translate>` forwards to every chip in a variant banner's sentence (it passes the
@@ -24,7 +47,7 @@ function Lead({lead, children}: {lead?: string; children: ReactNode}) {
   // The lead and its chip are one unit (see `leadWithChip`): a no-break space alone would not hold
   // them together, since browsers break a line next to an inline block even after one.
   return (
-    <span className={leadWithChip}>
+    <span {...stylex.props(styles.leadWithChip)} data-lead-with-chip="">
       {lead}&nbsp;{children}
     </span>
   )
@@ -37,7 +60,9 @@ export function VariantBadge({children, variantLead}: VariantBannerChipProps) {
       <VersionInlineBadge
         $tone="suggest"
         data-testid="variant-banner-variant-chip"
-        icon={<VariantMark className={variantChipMark} size="inline" />}
+        icon={
+          <VariantMark className={stylex.props(styles.variantChipMark).className} size="inline" />
+        }
       >
         {children}
       </VersionInlineBadge>

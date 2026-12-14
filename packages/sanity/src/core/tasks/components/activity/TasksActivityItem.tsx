@@ -1,7 +1,16 @@
+import * as stylex from '@stylexjs/stylex'
 import {Flex, Box, type Space} from 'ui5'
 
 import {TasksUserAvatar} from '../TasksUserAvatar'
-import {activityChildrenRoot, activityItemChildrenContainer} from './TasksActivityItem.css'
+
+const styles = stylex.create({
+  activityChildrenRoot: {
+    height: '100%',
+  },
+  activityItemChildrenContainer: {
+    width: '100%',
+  },
+})
 
 interface ActivityItemProps {
   userId: string
@@ -14,8 +23,13 @@ export function ActivityItem({avatarPaddingTop = 1, userId, children}: ActivityI
       <Box marginRight={3} paddingTop={avatarPaddingTop}>
         <TasksUserAvatar user={{id: userId}} size={0} />
       </Box>
-      <Flex alignItems="center" flexBasis="0%" flexGrow={1} className={activityChildrenRoot}>
-        <div className={activityItemChildrenContainer}>{children}</div>
+      <Flex
+        alignItems="center"
+        flexBasis="0%"
+        flexGrow={1}
+        className={stylex.props(styles.activityChildrenRoot).className}
+      >
+        <div {...stylex.props(styles.activityItemChildrenContainer)}>{children}</div>
       </Flex>
     </Flex>
   )

@@ -47,7 +47,38 @@ import {
 } from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {AudienceMenuItemContent} from './AudienceMenuItemContent'
-import {variantMenuItemRow, variantsMenu} from './VariantsMenu.css'
+
+const styles = stylex.create({
+  /**
+   * Caps the menu to the popover height. The list section scrolls on its own; when the popover
+   * is too short for both, the menu scrolls with `stickyFilter` keeping the filter in view (the
+   * menu's inner `Stack` is not reachable to turn it into a flex column).
+   *
+   * `--perspective-menu-viewport-inset` is the space kept on each side. Both widths subtract it
+   * twice so the menu fits a phone.
+   */
+  variantsMenu: {
+    '--perspective-menu-viewport-inset': '12px',
+    'minWidth': 'min(280px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'maxWidth': 'min(360px, calc(100vw - (var(--perspective-menu-viewport-inset) * 2)))',
+    'flexGrow': 1,
+    'flexShrink': 1,
+    'flexBasis': '0%',
+    'minHeight': 0,
+    'maxHeight': '100%',
+  },
+  /** Keeps the filter field in view while the menu scrolls. */
+  stickyFilter: {
+    position: 'sticky',
+    top: 0,
+    zIndex: 1,
+    backgroundColor: 'var(--card-bg-color)',
+  },
+  /** Positions a variant's detail link over its menu item. */
+  variantMenuItemRow: {
+    position: 'relative',
+  },
+})
 
 function VariantMenuItem(props: {
   isSelected: boolean
@@ -95,7 +126,7 @@ function VariantMenuItem(props: {
   )
 
   return (
-    <div className={variantMenuItemRow} data-detail-link-row="">
+    <div {...stylex.props(styles.variantMenuItemRow)} data-detail-link-row="">
       {mismatchMessage ? (
         <Tooltip
           content={
@@ -257,18 +288,25 @@ export function VariantsMenu({
         ref={triggerRef}
         menu={
           <Menu
-            className={variantsMenu}
+            className={stylex.props(styles.variantsMenu).className}
             data-testid={
               typeKey === DEFAULT_VARIANT_TYPE_KEY
                 ? 'variants-nav-menu'
                 : `variants-nav-menu-${typeKey}`
             }
+            gap={0}
             padding={0}
             ref={menuRef}
             style={menuStyle}
           >
             {/* 4px below the field plus the list's 4px top padding: an 8px gap to the first row */}
-            <Box flexShrink={0} paddingX={2} paddingTop={2} paddingBottom={1}>
+            <Box
+              className={stylex.props(styles.stickyFilter).className}
+              flexShrink={0}
+              paddingX={2}
+              paddingTop={2}
+              paddingBottom={1}
+            >
               <TextInput
                 aria-label={t('navbar.variant.filter-placeholder')}
                 fontSize={1}

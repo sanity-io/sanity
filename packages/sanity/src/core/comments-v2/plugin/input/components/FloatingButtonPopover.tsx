@@ -1,5 +1,6 @@
 import {AddCommentIcon} from '@sanity/icons/AddComment'
 import {useClickOutsideEvent} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {motion, type Variants} from 'motion/react'
 import {useRef} from 'react'
 
@@ -8,7 +9,12 @@ import {Popover, type PopoverProps} from '../../../../../ui-components/popover/P
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {CommentDisabledIcon} from '../../../components/icons/CommentDisabledIcon'
 import {commentsLocaleNamespace} from '../../../i18n'
-import {motionPopover} from './FloatingButtonPopover.css'
+
+const styles = stylex.create({
+  motionPopover: {
+    userSelect: 'none',
+  },
+})
 
 const MotionPopover = motion.create(Popover)
 
@@ -52,7 +58,7 @@ export function FloatingButtonPopover(props: FloatingButtonPopoverProps) {
   return (
     <MotionPopover
       animate="visible"
-      className={motionPopover}
+      className={stylex.props(styles.motionPopover).className}
       content={content}
       contentEditable={false}
       fallbackPlacements={POPOVER_FALLBACK_PLACEMENTS}

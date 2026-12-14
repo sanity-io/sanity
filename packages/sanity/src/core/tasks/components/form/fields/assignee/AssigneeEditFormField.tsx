@@ -5,6 +5,7 @@ import {
   Button,
   TextSkeleton,
 } from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo} from 'react'
 import {Text, Flex, Box} from 'ui5'
 
@@ -17,8 +18,17 @@ import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useMentionUser} from '../../../../context/mentionUser/useMentionUser'
 import {tasksLocaleNamespace} from '../../../../i18n'
 import {TasksUserAvatar} from '../../../TasksUserAvatar'
-import {styledButton} from './AssigneeEditFormField.css'
 import {AssigneeSelectionMenu} from './AssigneeSelectionMenu'
+
+const styles = stylex.create({
+  // Button sets `padding: 0` on its root; these win over it regardless of sheet order.
+  styledButton: {
+    paddingTop: 3,
+    paddingBottom: 3,
+    paddingLeft: 6,
+    paddingRight: 6,
+  },
+})
 
 interface AssigneeEditFormFieldProps {
   value: string | undefined
@@ -60,7 +70,7 @@ export function AssigneeEditFormField(props: AssigneeEditFormFieldProps) {
       onSelect={onSelect}
       value={value}
       menuButton={
-        <Button className={styledButton} mode="ghost" padding={0}>
+        <Button className={stylex.props(styles.styledButton).className} mode="ghost" padding={0}>
           <Tooltip
             content={
               value

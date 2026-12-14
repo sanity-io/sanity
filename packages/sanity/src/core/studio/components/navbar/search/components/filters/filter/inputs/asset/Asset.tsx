@@ -4,6 +4,7 @@ import {SearchIcon} from '@sanity/icons/Search'
 import {UndoIcon} from '@sanity/icons/Undo'
 import {type AssetFromSource, type AssetSource, type ReferenceValue} from '@sanity/types'
 import {Portal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import get from 'lodash-es/get.js'
 import {useCallback, useEffect, useId, useMemo, useState} from 'react'
 import {Box, Flex, VStack} from 'ui5'
@@ -21,9 +22,14 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../../../../../../studioCl
 import {useWorkspace} from '../../../../../../../../workspace'
 import {useSearchState} from '../../../../../contexts/search/useSearchState'
 import {type OperatorInputComponentProps} from '../../../../../definitions/operators/operatorTypes'
-import {containerBox} from './Asset.css'
 import {AssetSourceError} from './AssetSourceError'
 import {AssetPreview} from './preview/AssetPreview'
+
+const styles = stylex.create({
+  containerBox: {
+    width: 'min(calc(100vw - 40px), 320px)',
+  },
+})
 
 type AssetType = keyof Pick<Workspace['form'], 'file' | 'image'>
 
@@ -115,7 +121,7 @@ export function SearchFilterAssetInput(type?: AssetType) {
     const accept = get(type, 'options.accept', type === 'image' ? 'image/*' : '')
 
     return (
-      <Box className={containerBox}>
+      <Box className={stylex.props(styles.containerBox).className}>
         <VStack gap={3}>
           {/* Asset source component */}
           {selectedAssetSource && AssetSourceComponent && (

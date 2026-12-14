@@ -1,4 +1,5 @@
 import {AddIcon} from '@sanity/icons/Add'
+import * as stylex from '@stylexjs/stylex'
 import {use, useCallback} from 'react'
 import {Text, Flex, Box, VStack} from 'ui5'
 
@@ -10,7 +11,26 @@ import {useTasksNavigation} from '../../context/navigation/useTasksNavigation'
 import {useTasks} from '../../context/tasks/useTasks'
 import {tasksLocaleNamespace} from '../../i18n'
 import {type TaskStatus} from '../../types'
-import {animatedText, root} from './EmptyStates.css'
+
+const fadeIn = stylex.keyframes({
+  from: {opacity: 0},
+  to: {opacity: 1},
+})
+
+const styles = stylex.create({
+  root: {
+    maxWidth: 268,
+    marginLeft: 'auto',
+    marginRight: 'auto',
+    height: '100%',
+    marginTop: '40%',
+  },
+  animatedText: {
+    animationName: fadeIn,
+    animationDuration: '0.2s',
+    animationTimingFunction: 'ease-in-out',
+  },
+})
 
 const HEADING_BY_STATUS: Record<
   TaskStatus,
@@ -106,7 +126,7 @@ export function EmptyTasksListState() {
     setViewMode({type: 'create'})
   }, [setViewMode])
   return (
-    <div className={root}>
+    <div {...stylex.props(styles.root)}>
       <Flex
         flexDirection={'column'}
         gap={3}
@@ -115,11 +135,25 @@ export function EmptyTasksListState() {
         flexGrow={1}
         justifyContent={'center'}
       >
-        <Text className={animatedText} key={key} size={1} weight="semibold" as="div" trim={true}>
+        <Text
+          className={stylex.props(styles.animatedText).className}
+          key={key}
+          size={1}
+          weight="semibold"
+          as="div"
+          trim={true}
+        >
           {t(heading)}
         </Text>
         <Box paddingBottom={6} paddingTop={1}>
-          <Text className={animatedText} key={key} size={1} align="center" as="div" trim={true}>
+          <Text
+            className={stylex.props(styles.animatedText).className}
+            key={key}
+            size={1}
+            align="center"
+            as="div"
+            trim={true}
+          >
             {t(text)}
           </Text>
         </Box>

@@ -1,4 +1,5 @@
 import {DialogProvider, type DialogProviderProps, useElementSize} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {isHotkey} from 'is-hotkey-esm'
 import {type ComponentProps, useCallback, useMemo, useState} from 'react'
@@ -38,7 +39,7 @@ import {DocumentActionShortcuts} from '../keyboardShortcuts/DocumentActionShortc
 import {getMenuItems} from '../menuItems'
 import {useCompareVersionsDocuments} from '../useCompareVersionsDocuments'
 import {useDocumentPane} from '../useDocumentPane'
-import {changeConnectorRoot} from './DocumentLayout.css'
+import {documentLayoutStyles} from './DocumentLayout.styles'
 import {DocumentLayoutError} from './DocumentLayoutError'
 import {DocumentLayoutFooter} from './DocumentLayoutFooter'
 
@@ -55,7 +56,12 @@ const DIALOG_PROVIDER_POSITION: DialogProviderProps['position'] = [
 function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorRoot>) {
   const {className, ...restProps} = props
 
-  return <ChangeConnectorRoot {...restProps} className={clsx(changeConnectorRoot, className)} />
+  return (
+    <ChangeConnectorRoot
+      {...restProps}
+      className={clsx(stylex.props(documentLayoutStyles.changeConnectorRoot).className, className)}
+    />
+  )
 }
 
 export function DocumentLayout() {

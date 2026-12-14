@@ -1,11 +1,18 @@
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
+import * as stylex from '@stylexjs/stylex'
 import {type MouseEvent, useCallback} from 'react'
 import {useTranslation} from 'sanity/i18n'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {structureLocaleNamespace} from '../../../i18n'
 import {TIMELINE_LIST_WRAPPER_ID} from '../constants'
-import {flipIcon} from './expandableTimelineItemButton.css'
+
+const styles = stylex.create({
+  flipIcon: {
+    transition: 'transform 200ms',
+    transform: {'default': null, ":is([data-expanded='true'])": 'rotate(-90deg)'},
+  },
+})
 
 /**
  * This is a hack to force the scrollbar to not appear when the list is expanding,
@@ -55,7 +62,12 @@ export function ExpandableTimelineItemButton({
   return (
     <Button
       mode="bleed"
-      icon={<ChevronLeftIcon className={flipIcon} data-expanded={isExpanded} />}
+      icon={
+        <ChevronLeftIcon
+          className={stylex.props(styles.flipIcon).className}
+          data-expanded={isExpanded}
+        />
+      }
       tooltipProps={{
         content: isExpanded
           ? t('timeline-item.menu.action-collapse')

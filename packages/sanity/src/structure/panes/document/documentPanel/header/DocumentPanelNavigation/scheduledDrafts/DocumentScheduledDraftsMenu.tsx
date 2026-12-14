@@ -1,5 +1,6 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {UnlockIcon} from '@sanity/icons/Unlock'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
 import {usePerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
@@ -27,8 +28,18 @@ import {ClockSmallIcon} from '../ClockSmallIcon'
 import {DropdownButton} from '../DropdownButton'
 import {DocumentNavigationMenu} from '../menu/DocumentNavigationMenu'
 import {useSelectedVariant} from '../variants/useSelectedVariant'
-import {pausedIcon} from './DocumentScheduledDraftsMenu.css'
 import {getPublishDate, useFormatPublishDateTime} from './useFormatPublishDateTime'
+
+const styles = stylex.create({
+  /**
+   * The lock of a paused scheduled draft, drawn at the size and place of the clock it replaces.
+   * The lock glyph is wider than the clock and sits left of its box's centre, which put it
+   * against the pill's left edge.
+   */
+  pausedIcon: {
+    transform: 'translateX(1px) scale(0.8)',
+  },
+})
 
 /** When a scheduled draft goes out. Undated ones sort last. */
 function getScheduledTime(release: ReleaseDocument): number {
@@ -132,7 +143,7 @@ export function DocumentScheduledDraftsMenu() {
           data-testid="document-scheduled-drafts-menu-button"
           icon={
             isPausedCardinalityOneRelease(selectedScheduledDraft) ? (
-              <UnlockIcon className={pausedIcon} />
+              <UnlockIcon className={stylex.props(styles.pausedIcon).className} />
             ) : (
               ClockSmallIcon
             )
