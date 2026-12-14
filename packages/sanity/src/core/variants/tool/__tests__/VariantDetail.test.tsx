@@ -377,7 +377,7 @@ describe('VariantDetail', () => {
 
     await user.click(screen.getByRole('button', {name: 'Edit definition'}))
     await user.type(await screen.findByTestId('variant-form-title'), ' updated')
-    await user.click(screen.getByRole('button', {name: 'Close'}))
+    await user.click(screen.getByRole('button', {name: 'Close dialog'}))
 
     await waitFor(() => {
       expect(

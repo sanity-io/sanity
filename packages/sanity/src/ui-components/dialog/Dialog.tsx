@@ -17,6 +17,8 @@ import {
 } from 'react'
 import {useTranslation} from 'react-i18next'
 
+import {PortalBoundaryProvider} from '../../core/components/portalBoundary/PortalBoundaryProvider'
+import {usePortalBoundary} from '../../core/components/portalBoundary/usePortalBoundary'
 import {useIsTopLayer} from '../_shared/overlayEvents'
 import {Button, type LooseButtonProps} from '../button/Button'
 
@@ -26,6 +28,13 @@ const styles = stylex.create({
       animationName: 'none',
     },
     'animationName': 'none',
+  },
+  // The dialog's content column. `data-ui="DialogCard"` names it, as on v4, for the shared e2e specs
+  card: {
+    display: 'flex',
+    flex: '1 1 auto',
+    flexDirection: 'column',
+    minHeight: 0,
   },
   body: {
     boxSizing: 'border-box',
@@ -145,6 +154,9 @@ export function Dialog({
   } & RefAttributes<HTMLDivElement>) {
   const {t} = useTranslation()
   const isTopLayer = useIsTopLayer()
+  // The dialog sits in the top layer and positions against the viewport, so the boundary the
+  // surrounding surface declared still holds for what it portals: declare it for its own portal
+  const portalBoundary = usePortalBoundary()
   const [dialogElement, setDialogElement] = useState<HTMLDialogElement | null>(null)
   const handleRef = useCallback(
     (element: HTMLDialogElement | null) => {
@@ -189,62 +201,66 @@ export function Dialog({
       {/* A modal dialog sits in the top layer, above anything the `@sanity/ui` 4 portals put in
           `document.body` (an autocomplete's list, say): they render inside the dialog instead */}
       <PortalProvider element={dialogElement ?? undefined}>
-        {header ? (
-          <div {...stylex.props(styles.header)}>
-            <DialogHeader
-              hasDivider={false}
-              onOpenChange={
-                __unstable_hideCloseButton || !onClose
-                  ? undefined
-                  : (isOpen: boolean) => {
-                      if (!isOpen) onClose()
-                    }
-              }
-              title={header}
-            />
-          </div>
-        ) : null}
-        <div
-          {...stylex.props(styles.body, padding ? styles.padded : null)}
-          data-ui="DialogContent"
-          ref={contentRef}
-          style={{
-            height: bodyHeight,
-            minHeight: bodyHeight === undefined ? 'min-content' : undefined,
-          }}
-        >
-          {children}
-        </div>
-        {hasFooterButtons ? (
-          <div {...stylex.props(styles.footer)}>
-            {footer?.description ? (
-              <div {...stylex.props(styles.description)}>
-                <Text type="supporting" color="secondary" display="block">
-                  {footer.description}
-                </Text>
+        <PortalBoundaryProvider element={portalBoundary} portalElement={dialogElement}>
+          <div {...stylex.props(styles.card)} data-ui="DialogCard">
+            {header ? (
+              <div {...stylex.props(styles.header)}>
+                <DialogHeader
+                  hasDivider={false}
+                  onOpenChange={
+                    __unstable_hideCloseButton || !onClose
+                      ? undefined
+                      : (isOpen: boolean) => {
+                          if (!isOpen) onClose()
+                        }
+                  }
+                  title={header}
+                />
               </div>
             ) : null}
-            {onClose ? (
-              <Button
-                data-testid="cancel-button"
-                mode="bleed"
-                onClick={onClose}
-                text={t('common.dialog.cancel-button.text')}
-                tone="default"
-                {...footer.cancelButton}
-              />
-            ) : null}
-            {footer.confirmButton ? (
-              <Button
-                data-testid="confirm-button"
-                mode="default"
-                text={t('common.dialog.confirm-button.text')}
-                tone="critical"
-                {...footer.confirmButton}
-              />
+            <div
+              {...stylex.props(styles.body, padding ? styles.padded : null)}
+              data-ui="DialogContent"
+              ref={contentRef}
+              style={{
+                height: bodyHeight,
+                minHeight: bodyHeight === undefined ? 'min-content' : undefined,
+              }}
+            >
+              {children}
+            </div>
+            {hasFooterButtons ? (
+              <div {...stylex.props(styles.footer)}>
+                {footer?.description ? (
+                  <div {...stylex.props(styles.description)}>
+                    <Text type="supporting" color="secondary" display="block">
+                      {footer.description}
+                    </Text>
+                  </div>
+                ) : null}
+                {onClose ? (
+                  <Button
+                    data-testid="cancel-button"
+                    mode="bleed"
+                    onClick={onClose}
+                    text={t('common.dialog.cancel-button.text')}
+                    tone="default"
+                    {...footer.cancelButton}
+                  />
+                ) : null}
+                {footer.confirmButton ? (
+                  <Button
+                    data-testid="confirm-button"
+                    mode="default"
+                    text={t('common.dialog.confirm-button.text')}
+                    tone="critical"
+                    {...footer.confirmButton}
+                  />
+                ) : null}
+              </div>
             ) : null}
           </div>
-        ) : null}
+        </PortalBoundaryProvider>
       </PortalProvider>
     </AstryxDialog>
   )

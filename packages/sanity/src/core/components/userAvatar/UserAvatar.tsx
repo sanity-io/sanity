@@ -156,6 +156,8 @@ function StaticUserAvatar(
         {...{title: hideTitle ? undefined : user.displayName}}
         data-arrow-position={position}
         data-legacy-tone={tone}
+        // Names the avatar as on v4, for the shared e2e specs
+        data-ui="Avatar"
         name={user?.displayName}
         ref={ref}
         size={ASTRYX_SIZES[size] ?? ASTRYX_SIZES[1]}
