@@ -43,7 +43,7 @@ function keepTextFieldKeys(event: KeyboardEvent<HTMLElement>) {
   if (editsText) event.stopPropagation()
 }
 
-/** @public */
+/** @internal */
 export interface MenuProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'height' | 'list' | 'popover' | 'role' | 'tabIndex' | 'ref'

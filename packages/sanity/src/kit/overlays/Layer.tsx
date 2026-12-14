@@ -73,7 +73,7 @@ export function LayerProvider(props: LayerProviderProps) {
   return <KitLayerContext value={value}>{children}</KitLayerContext>
 }
 
-/** @public */
+/** @internal */
 export function useLayer(): LayerContextValue {
   const value = use(KitLayerContext)
   if (!value) throw new Error('useLayer(): missing context value')

@@ -58,7 +58,7 @@ const styles = stylex.create({
 /** @public */
 export type Delay = number | {open: number; close?: number}
 
-/** @public */
+/** @internal */
 export interface TooltipProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'children' | 'content' | 'ref'

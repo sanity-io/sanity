@@ -1,4 +1,4 @@
-/** @public */
+/** @internal */
 export type Placement =
   | 'top'
   | 'top-start'

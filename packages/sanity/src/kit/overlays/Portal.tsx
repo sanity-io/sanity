@@ -45,7 +45,7 @@ export function PortalProvider(props: PortalProviderProps) {
   )
 }
 
-/** @public */
+/** @internal */
 export function usePortal(): PortalContextValue {
   return use(KitPortalContext)
 }

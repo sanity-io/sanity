@@ -129,7 +129,7 @@ export function useBoundaryPadding(
 /** @public */
 export type PopoverWidth = number | 'auto'
 
-/** @public */
+/** @internal */
 export interface PopoverProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'children' | 'content' | 'width' | 'ref'

@@ -4,7 +4,7 @@ import {KitMenuHostContext} from 'sanity/_singletons'
 
 import {type MenuHostValue, type MenuPopoverOptions} from './context'
 
-/** @public */
+/** @internal */
 export interface MenuButtonProps {
   /** @beta Leaves focus where it is when the menu closes, instead of returning it to the button. */
   __unstable_disableRestoreFocusOnClose?: boolean

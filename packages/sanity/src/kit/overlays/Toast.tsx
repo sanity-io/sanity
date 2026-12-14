@@ -107,7 +107,7 @@ export interface ToastContextValue {
   push: (params: ToastParams) => string
 }
 
-/** @public */
+/** @internal */
 export function useToast(): ToastContextValue {
   const value = use(KitToastContext)
   if (!value) throw new Error('useToast(): missing context value')

@@ -164,7 +164,7 @@ const styles = stylex.create({
 /** @public */
 export type DialogPosition = 'absolute' | 'fixed'
 
-/** @public */
+/** @internal */
 export interface DialogProps extends Omit<
   HTMLProps<HTMLDivElement>,
   'as' | 'id' | 'width' | 'ref' | 'content' | 'height'
