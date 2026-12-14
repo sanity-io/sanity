@@ -212,6 +212,23 @@ describe('Tab children', () => {
   })
 })
 
+describe('Tab outside a TabList', () => {
+  it('renders as a lone tab and runs its onClick', async () => {
+    const onClick = vi.fn()
+    render(
+      <>
+        <Tab aria-controls="a" id="a" label="Lone" onClick={onClick} selected />
+        <Tab aria-controls="b" id="b" label="Other" />
+      </>,
+    )
+    expect(screen.getByRole('tab', {name: 'Lone'})).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tab', {name: 'Other'})).toHaveAttribute('aria-selected', 'false')
+
+    await userEvent.click(screen.getByRole('tab', {name: 'Lone'}))
+    expect(onClick).toHaveBeenCalledTimes(1)
+  })
+})
+
 describe('TabPanel', () => {
   it('is a tabpanel paired to its tab by id, hidden with the hidden prop', () => {
     render(<Example />)

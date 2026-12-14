@@ -1,6 +1,6 @@
 import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
-import {TabsTab} from '@ui-sdk/react/tabs'
+import {Tabs, TabsTab} from '@ui-sdk/react/tabs'
 import {
   type ElementType,
   type HTMLProps,
@@ -24,6 +24,7 @@ import {TabSelectionContext} from '../primitives/context'
 import {sx} from '../sx'
 
 const styles = stylex.create({
+  root: {display: 'contents'},
   tab: {
     alignItems: 'center',
     appearance: 'none',
@@ -76,7 +77,8 @@ export interface TabProps extends Omit<
 
 /**
  * Same props as v4's `Tab`. `selected` is the caller's, so a press runs `onClick` and the caller
- * moves `selected`. The UI SDK adds the tab role and `aria-selected`, and the roving tab stop.
+ * moves `selected`. The UI SDK adds the tab role and `aria-selected`, and the roving tab stop. A
+ * `Tab` outside a `TabList` is a lone tab.
  */
 export function Tab(props: TabProps) {
   const {
@@ -119,7 +121,7 @@ export function Tab(props: TabProps) {
     style,
   )
 
-  return (
+  const tab = (
     <TabsTab
       {...rest}
       {...tabStyles}
@@ -136,5 +138,19 @@ export function Tab(props: TabProps) {
       {children}
       {iconRight ? <span {...sx(styles.icon)}>{renderIcon(iconRight)}</span> : null}
     </TabsTab>
+  )
+
+  if (list) return tab
+
+  // v4 renders a `Tab` outside a `TabList` as a lone tab, and so does this
+  return (
+    <Tabs
+      {...sx(styles.root)}
+      activation="manual"
+      onValueChange={(_value, details) => details.cancel()}
+      value={selected ? id : null}
+    >
+      {tab}
+    </Tabs>
   )
 }
