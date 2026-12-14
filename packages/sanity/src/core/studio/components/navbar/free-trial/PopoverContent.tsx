@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
-import {Heading, Container, Flex, Box} from 'ui5'
 
+import {Box, Card, Container, Flex, Heading} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {UpsellDescriptionSerializer} from '../../../upsell/upsellDescriptionSerializer/UpsellDescriptionSerializer'
 import {type TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'

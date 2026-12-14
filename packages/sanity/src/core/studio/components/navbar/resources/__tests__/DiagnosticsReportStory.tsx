@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
-
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../../../kit'
 import {DiagnosticsReport} from '../DiagnosticsReport'
 import {DIAGNOSTICS_FIXTURE} from './diagnosticsFixture'
 

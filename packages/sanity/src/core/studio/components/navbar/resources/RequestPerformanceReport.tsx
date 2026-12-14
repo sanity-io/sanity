@@ -1,9 +1,8 @@
-/* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals, @sanity/i18n/no-attribute-template-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo, type PointerEvent as ReactPointerEvent, useCallback, useMemo, useState} from 'react'
-import {styled} from 'styled-components'
-import {Heading, Text, Flex, VStack} from 'ui5'
 
+/* oxlint-disable i18next/no-literal-string, @sanity/i18n/no-attribute-string-literals, @sanity/i18n/no-attribute-template-literals -- Diagnostics uses fixed English terminology so support and users see the same technical labels. */
+import {Card, Flex, Heading, Text, VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {
   type RequestPerformanceEntry,
@@ -40,85 +39,86 @@ const FALLBACK_STYLES: SeriesStyle[] = [
   {color: 'var(--card-badge-primary-dot-color)', marker: 'diamond'},
 ]
 
-const ChartContainer = styled.div`
-  position: relative;
-`
+const styles = stylex.create({
+  chartContainer: {
+    position: 'relative',
+  },
+  tooltipPositioner: {
+    pointerEvents: 'none',
+    position: 'absolute',
+    width: 220,
+    zIndex: 1,
+  },
+  tooltipPosition: (left: string, top: string, transform: string) => ({
+    left,
+    top,
+    transform,
+  }),
+  table: {
+    borderCollapse: 'collapse',
+    tableLayout: 'fixed',
+    width: '100%',
+  },
+  cell: {
+    paddingBlock: 4,
+    paddingInline: 8,
+  },
+  firstCell: {
+    paddingLeft: 0,
+    textAlign: 'left',
+    width: '36%',
+  },
+  numericCell: {
+    fontVariantNumeric: 'tabular-nums',
+    textAlign: 'right',
+  },
+  lastCell: {
+    paddingRight: 0,
+  },
+  row: {
+    opacity: 1,
+    transitionDuration: '120ms',
+    transitionProperty: 'opacity',
+    transitionTimingFunction: 'ease-out',
+  },
+  rowMuted: {
+    opacity: 0.4,
+  },
+  seriesButton: {
+    alignItems: 'center',
+    appearance: 'none',
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    color: 'inherit',
+    cursor: 'pointer',
+    display: 'flex',
+    font: 'inherit',
+    gap: 8,
+    margin: -4,
+    outlineColor: {'default': null, ':focus-visible': 'var(--card-focus-ring-color)'},
+    outlineOffset: {'default': null, ':focus-visible': 1},
+    outlineStyle: {'default': null, ':focus-visible': 'solid'},
+    outlineWidth: {'default': null, ':focus-visible': 2},
+    padding: 4,
+    borderRadius: {'default': null, ':focus-visible': 3},
+  },
+  seriesMarker: {
+    flexShrink: 0,
+    height: 12,
+    width: 12,
+  },
+})
 
-const PointTooltipPositioner = styled.div<{$x: number; $y: number}>`
-  left: ${({$x}) => `${($x / CHART_WIDTH) * 100}%`};
-  pointer-events: none;
-  position: absolute;
-  top: ${({$y}) => `${($y / CHART_HEIGHT) * 100}%`};
-  transform: ${({$x, $y}) => {
-    const translateX = $x < 170 ? '0' : $x > CHART_WIDTH - 170 ? '-100%' : '-50%'
-    const translateY = $y < 92 ? '12px' : 'calc(-100% - 10px)'
-    return `translate(${translateX}, ${translateY})`
-  }};
-  width: 220px;
-  z-index: 1;
-`
+/** The classes of a cell of the summary table, by its column. */
+function cellStyles(column: number, columns: number) {
+  return [
+    styles.cell,
+    column === 0 ? styles.firstCell : styles.numericCell,
+    column === columns - 1 && styles.lastCell,
+  ]
+}
 
-const SummaryTable = styled.table`
-  border-collapse: collapse;
-  table-layout: fixed;
-  width: 100%;
-
-  th,
-  td {
-    padding: 4px 8px;
-  }
-
-  th:first-child,
-  td:first-child {
-    padding-left: 0;
-    text-align: left;
-    width: 36%;
-  }
-
-  th:not(:first-child),
-  td:not(:first-child) {
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-  }
-
-  th:last-child,
-  td:last-child {
-    padding-right: 0;
-  }
-
-  tbody tr {
-    transition: opacity 120ms ease-out;
-  }
-
-  tbody tr[data-muted='true'] {
-    opacity: 0.4;
-  }
-`
-
-const SeriesButton = styled.button`
-  align-items: center;
-  background: none;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
-  display: flex;
-  font: inherit;
-  gap: 8px;
-  margin: -4px;
-  padding: 4px;
-
-  &:focus-visible {
-    border-radius: 3px;
-    outline: 2px solid var(--card-focus-ring-color);
-    outline-offset: 1px;
-  }
-`
-
-const SeriesMarker = styled.svg`
-  flex: none;
-  height: 12px;
-  width: 12px;
-`
+const SUMMARY_COLUMNS = 5
 
 interface BucketSummary {
   bucket: string
@@ -283,30 +283,30 @@ export function RequestPerformanceReport({
                   ? 'Selected range summary'
                   : 'Full session summary (estimated percentiles)'}
               </Text>
-              <SummaryTable>
+              <table {...stylex.props(styles.table)}>
                 <thead>
                   <tr>
-                    <th scope="col">
+                    <th scope="col" {...stylex.props(cellStyles(0, SUMMARY_COLUMNS))}>
                       <Text muted size={1} weight="semibold" as="div" trim={true}>
                         Series
                       </Text>
                     </th>
-                    <th scope="col">
+                    <th scope="col" {...stylex.props(cellStyles(1, SUMMARY_COLUMNS))}>
                       <Text muted size={1} weight="semibold" as="div" trim={true}>
                         n
                       </Text>
                     </th>
-                    <th scope="col">
+                    <th scope="col" {...stylex.props(cellStyles(2, SUMMARY_COLUMNS))}>
                       <Text muted size={1} weight="semibold" as="div" trim={true}>
                         Median
                       </Text>
                     </th>
-                    <th scope="col">
+                    <th scope="col" {...stylex.props(cellStyles(3, SUMMARY_COLUMNS))}>
                       <Text muted size={1} weight="semibold" as="div" trim={true}>
                         p95
                       </Text>
                     </th>
-                    <th scope="col">
+                    <th scope="col" {...stylex.props(cellStyles(4, SUMMARY_COLUMNS))}>
                       <Text muted size={1} weight="semibold" as="div" trim={true}>
                         Max
                       </Text>
@@ -317,39 +317,48 @@ export function RequestPerformanceReport({
                   {summaries.map((summary) => {
                     const muted = Boolean(selectedBucket && selectedBucket !== summary.bucket)
                     return (
-                      <tr data-muted={muted} key={summary.bucket}>
-                        <td>
-                          <SeriesButton
+                      <tr
+                        {...stylex.props(styles.row, muted && styles.rowMuted)}
+                        data-muted={muted}
+                        key={summary.bucket}
+                      >
+                        <td {...stylex.props(cellStyles(0, SUMMARY_COLUMNS))}>
+                          <button
+                            {...stylex.props(styles.seriesButton)}
                             aria-pressed={selectedBucket === summary.bucket}
                             onClick={() => handleBucketClick(summary.bucket)}
                             type="button"
                           >
-                            <SeriesMarker aria-hidden="true" viewBox="-6 -6 12 12">
+                            <svg
+                              {...stylex.props(styles.seriesMarker)}
+                              aria-hidden="true"
+                              viewBox="-6 -6 12 12"
+                            >
                               <g fill={summary.style.color} stroke="none">
                                 <PointMarker shape={summary.style.marker} />
                               </g>
-                            </SeriesMarker>
+                            </svg>
                             <Text as="span" size={1} weight="semibold" trim={true}>
                               {summary.bucket}
                             </Text>
-                          </SeriesButton>
+                          </button>
                         </td>
-                        <td>
+                        <td {...stylex.props(cellStyles(1, SUMMARY_COLUMNS))}>
                           <Text size={1} as="div" trim={true}>
                             {summary.count.toLocaleString()}
                           </Text>
                         </td>
-                        <td>
+                        <td {...stylex.props(cellStyles(2, SUMMARY_COLUMNS))}>
                           <Text size={1} as="div" trim={true}>
                             {formatMilliseconds(summary.medianMs)}
                           </Text>
                         </td>
-                        <td>
+                        <td {...stylex.props(cellStyles(3, SUMMARY_COLUMNS))}>
                           <Text size={1} as="div" trim={true}>
                             {formatMilliseconds(summary.p95Ms)}
                           </Text>
                         </td>
-                        <td>
+                        <td {...stylex.props(cellStyles(4, SUMMARY_COLUMNS))}>
                           <Text size={1} as="div" trim={true}>
                             {formatMilliseconds(summary.maxMs)}
                           </Text>
@@ -358,7 +367,7 @@ export function RequestPerformanceReport({
                     )
                   })}
                 </tbody>
-              </SummaryTable>
+              </table>
             </VStack>
 
             {abortedCount > 0 ? (
@@ -487,7 +496,7 @@ function InteractiveChart({
   const handlePointerCancel = useCallback(() => setDragSelection(undefined), [])
 
   return (
-    <ChartContainer>
+    <div {...stylex.props(styles.chartContainer)}>
       <svg
         aria-label={ariaLabel}
         data-duration-scale="linear"
@@ -535,7 +544,7 @@ function InteractiveChart({
       </svg>
 
       {visibleHoveredPoint ? <PointTooltip point={visibleHoveredPoint} useUtc={useUtc} /> : null}
-    </ChartContainer>
+    </div>
   )
 }
 
@@ -543,17 +552,30 @@ function PointTooltip({point, useUtc}: {point: ChartPoint; useUtc: boolean}) {
   const {entry, style, x, y} = point
   const status =
     entry.status === 'success' ? 'Success' : entry.status === 'error' ? 'Error' : 'Aborted'
+  const translateX = x < 170 ? '0' : x > CHART_WIDTH - 170 ? '-100%' : '-50%'
+  const translateY = y < 92 ? '12px' : 'calc(-100% - 10px)'
+  const transform = `translate(${translateX}, ${translateY})`
 
   return (
-    <PointTooltipPositioner $x={x} $y={y} role="tooltip">
+    <div
+      {...stylex.props(
+        styles.tooltipPositioner,
+        styles.tooltipPosition(
+          `${(x / CHART_WIDTH) * 100}%`,
+          `${(y / CHART_HEIGHT) * 100}%`,
+          transform,
+        ),
+      )}
+      role="tooltip"
+    >
       <Card border padding={3} radius={2} shadow={2}>
         <VStack gap={3}>
           <Flex alignItems="center" gap={2}>
-            <SeriesMarker aria-hidden="true" viewBox="-6 -6 12 12">
+            <svg {...stylex.props(styles.seriesMarker)} aria-hidden="true" viewBox="-6 -6 12 12">
               <g fill={style.color} stroke="none">
                 <PointMarker shape={style.marker} />
               </g>
-            </SeriesMarker>
+            </svg>
             <Text size={1} weight="semibold" as="div" trim={true}>
               {entry.bucket}
             </Text>
@@ -564,7 +586,7 @@ function PointTooltip({point, useUtc}: {point: ChartPoint; useUtc: boolean}) {
           <TooltipDetail label="Status" value={status} />
         </VStack>
       </Card>
-    </PointTooltipPositioner>
+    </div>
   )
 }
 

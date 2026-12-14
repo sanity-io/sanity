@@ -1,7 +1,7 @@
 import startCase from 'lodash-es/startCase.js'
 import {useMemo} from 'react'
-import {VStack} from 'ui5'
 
+import {VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {type Tool} from '../../../../config/types'
 import {ToolLink} from './ToolLink'

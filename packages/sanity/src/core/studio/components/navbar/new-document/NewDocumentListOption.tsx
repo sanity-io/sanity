@@ -1,9 +1,8 @@
 import {type CurrentUser} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type MouseEvent, useCallback, useMemo} from 'react'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
+import {Box, Card, Flex, Icon, Text, type IconProps} from '../../../../../kit'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {InsufficientPermissionsMessage} from '../../../../components/InsufficientPermissionsMessage'
 import {useI18nText} from '../../../../i18n/hooks/useI18nText'

@@ -14,9 +14,21 @@ import * as stylex from '@stylexjs/stylex'
  * The overlays the navbar opens (search, menus, popovers) are portaled anyway.
  */
 export const navbarStyles = stylex.create({
+  layer: {
+    minHeight: 'auto',
+    position: 'relative',
+  },
+  /** While the fullscreen search is open the navbar sticks to the top of the viewport. */
+  layerSearchOpen: {
+    position: 'sticky',
+    top: 0,
+  },
   navbar: {
     containerName: 'sanity-studio-navbar',
     containerType: 'inline-size',
+  },
+  card: {
+    lineHeight: 0,
   },
   /**
    * The navbar's three columns: the left cluster (home, workspace, new document, search), the tool

@@ -6,7 +6,7 @@ import {describe, expect, test} from 'vitest'
 import {Box, Container, Flex, Grid, HStack, Inline, Stack, VStack} from '../..'
 import {themeValues} from '../../hooks/theme.values'
 import {sx} from '../../sx'
-import {layoutStyles, splitLayoutProps} from '../layout'
+import {baseStyles, layoutStyles, splitLayoutProps} from '../layout'
 import {classesOf, inlineValues} from './testUtils'
 
 const x = stylex.create({
@@ -130,6 +130,17 @@ describe('Box', () => {
 })
 
 describe('Flex, Stack, Grid, Inline, VStack, HStack and Container', () => {
+  test('Box, Flex, Grid, VStack and HStack may shrink below their content, as in ui5', () => {
+    const minSize = classesOf(baseStyles.minSize)
+    expect(minSize).toHaveLength(2)
+    expect(Array.from(firstElement(<Box />).classList)).toEqual(expect.arrayContaining(minSize))
+    expect(Array.from(firstElement(<Flex />).classList)).toEqual(expect.arrayContaining(minSize))
+    expect(Array.from(firstElement(<Grid />).classList)).toEqual(expect.arrayContaining(minSize))
+    expect(Array.from(firstElement(<VStack />).classList)).toEqual(expect.arrayContaining(minSize))
+    expect(Array.from(firstElement(<HStack />).classList)).toEqual(expect.arrayContaining(minSize))
+    expect(Array.from(firstElement(<Stack />).classList)).not.toContain(minSize[0])
+  })
+
   test('Flex takes the v4 and the ui5 names of the container props, and ui5 wins', () => {
     const v4 = firstElement(
       <Flex align="center" justify="space-between" direction="column" wrap="wrap" />,

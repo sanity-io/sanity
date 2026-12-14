@@ -1,7 +1,6 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
 
+import {Card, VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {type StudioThemeColorSchemeKey} from '../../../../theme'

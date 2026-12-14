@@ -1,7 +1,8 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {CloseIcon} from '@sanity/icons/Close'
-import {styled} from 'styled-components'
-import {Heading, Flex, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
+import {Box, Flex, Heading} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
 import {useColorSchemeValue} from '../../../colorScheme'
@@ -9,36 +10,32 @@ import {UpsellDescriptionSerializer} from '../../../upsell/upsellDescriptionSeri
 import {type TrialDialogDismissedInfo} from './__telemetry__/trialDialogEvents.telemetry'
 import {type FreeTrialDialog} from './types'
 
-/**
- * Absolute positioned button to close the dialog.
- */
-const StyledButton = styled(Button)`
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 20;
-  background: transparent;
-  border-radius: 9999px;
-  box-shadow: none;
-  color: white;
-  --card-fg-color: white;
-  :hover {
-    --card-fg-color: white;
-  }
-`
+const styles = stylex.create({
+  // The close button sits over the image, so it takes a light colour whatever the scheme.
+  closeButton: {
+    '--card-fg-color': {
+      'default': primitives['--sanity-palette-white'],
+      ':hover': primitives['--sanity-palette-white'],
+    },
+    'backgroundColor': 'transparent',
+    'borderRadius': 9999,
+    'boxShadow': 'none',
+    'color': primitives['--sanity-palette-white'],
+    'position': 'absolute',
+    'right': 12,
+    'top': 12,
+    'zIndex': 20,
+  },
+  image: {
+    height: 196,
+    objectFit: 'cover',
+    width: '100%',
+  },
+  dialog: {
+    maxWidth: '22.5rem',
+  },
+})
 
-const Image = styled.img`
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  height: 196px;
-`
-
-const StyledDialog = styled(Dialog)`
-  > [data-ui='DialogCard'] {
-    max-width: 22.5rem;
-  }
-`
 interface ModalContentProps {
   content: FreeTrialDialog
   onClose: (action?: TrialDialogDismissedInfo['dialogDismissAction']) => void
@@ -66,7 +63,8 @@ export function DialogContent({
   const schemeValue = useColorSchemeValue()
   if (!open) return null
   return (
-    <StyledDialog
+    <Dialog
+      className={stylex.props(styles.dialog).className}
       id="free-trial-modal"
       onClose={onClose}
       onClickOutside={handleClickOutside}
@@ -100,7 +98,8 @@ export function DialogContent({
         },
       }}
     >
-      <StyledButton
+      <Button
+        className={stylex.props(styles.closeButton).className}
         icon={CloseIcon}
         mode="bleed"
         tone="default"
@@ -109,7 +108,11 @@ export function DialogContent({
         tooltipProps={null}
       />
       {content.image && (
-        <Image src={content.image.asset.url} alt={content.image.asset.altText ?? ''} />
+        <img
+          {...stylex.props(styles.image)}
+          src={content.image.asset.url}
+          alt={content.image.asset.altText ?? ''}
+        />
       )}
       <Flex padding={3} flexDirection={'column'}>
         <Box paddingX={2} marginTop={3}>
@@ -121,6 +124,6 @@ export function DialogContent({
           <UpsellDescriptionSerializer blocks={content.descriptionText} />
         </Box>
       </Flex>
-    </StyledDialog>
+    </Dialog>
   )
 }

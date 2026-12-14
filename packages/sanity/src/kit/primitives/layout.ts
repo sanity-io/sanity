@@ -235,6 +235,12 @@ export const baseStyles = stylex.create({
     boxSizing: 'border-box',
     display: {'default': 'block', ':where([hidden])': 'none'},
   },
+  // ui5's `Box`, `Flex`, `Grid` and the stacks built on them may shrink below their content, which
+  // is what lets truncated text and nested scroll areas fit
+  minSize: {
+    minWidth: 0,
+    minHeight: 0,
+  },
   // Every layer starts empty, so a border or a shadow set on an ancestor card is not inherited
   shadowLayers: {
     '--kit-bs-border': '0 0 #0000',

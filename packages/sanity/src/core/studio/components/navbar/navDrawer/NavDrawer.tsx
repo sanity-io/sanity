@@ -1,11 +1,10 @@
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, Layer, usePortal} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion, type Transition, type Variants} from 'motion/react'
 import {type KeyboardEvent, memo, useCallback, useMemo} from 'react'
 import TrapFocus, {type ReactFocusLockProps} from 'react-focus-lock'
-import {styled} from 'styled-components'
-import {Text, Box, Flex, VStack} from 'ui5'
 
+import {Box, Card, Flex, Layer, Text, usePortal, VStack} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {CapabilityGate} from '../../../../components/CapabilityGate'
 import {UserAvatar} from '../../../../components/userAvatar/UserAvatar'
@@ -50,32 +49,34 @@ const INNER_CARD_VARIANTS: Variants = {
   },
 }
 
-const Root = styled(Layer)`
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-`
+const styles = stylex.create({
+  root: {
+    height: '100%',
+    left: 0,
+    position: 'fixed',
+    top: 0,
+    width: '100%',
+  },
+  backdrop: {
+    backgroundColor: 'var(--card-shadow-penumbra-color)',
+    bottom: 0,
+    left: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  innerCard: {
+    flexDirection: 'column',
+    height: '100%',
+    maxWidth: 280,
+    minWidth: 200,
+    overflow: 'auto',
+    pointerEvents: 'all',
+    position: 'relative',
+  },
+})
 
-const BackdropMotion = styled(motion.create(Card))`
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--card-shadow-penumbra-color);
-`
-
-const InnerCardMotion = styled(motion.create(Card))`
-  position: relative;
-  pointer-events: all;
-  flex-direction: column;
-  height: 100%;
-  min-width: 200px;
-  max-width: 280px;
-  overflow: auto;
-`
+const MotionCard = motion.create(Card)
 
 interface NavDrawerProps {
   __internal_actions?: NavbarAction[]
@@ -156,8 +157,9 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
     <AnimatePresence>
       {isOpen && (
         <TrapFocus returnFocus whiteList={trapDrawerFocus}>
-          <Root onKeyDown={handleKeyDown}>
-            <BackdropMotion
+          <Layer onKeyDown={handleKeyDown} xstyle={styles.root}>
+            <MotionCard
+              xstyle={styles.backdrop}
               animate="open"
               data-open={isOpen}
               exit="closed"
@@ -166,7 +168,8 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
               transition={ANIMATION_TRANSITION}
               variants={BACKDROP_VARIANTS}
             />
-            <InnerCardMotion
+            <MotionCard
+              xstyle={styles.innerCard}
               animate="open"
               data-open={isOpen}
               display="flex"
@@ -261,8 +264,8 @@ export const NavDrawer = memo(function NavDrawer(props: NavDrawerProps) {
               <CapabilityGate capability="globalUserMenu">
                 <UserMenuAuthAction layout="drawer" />
               </CapabilityGate>
-            </InnerCardMotion>
-          </Root>
+            </MotionCard>
+          </Layer>
         </TrapFocus>
       )}
     </AnimatePresence>

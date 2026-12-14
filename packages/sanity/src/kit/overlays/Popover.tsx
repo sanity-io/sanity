@@ -155,6 +155,7 @@ export function Popover(props: PopoverProps) {
         {...sx(surface, className, style)}
         align={align}
         anchor={referenceElement}
+        data-ui="Popover"
         initialFocus="none"
         ref={ref}
         side={side}

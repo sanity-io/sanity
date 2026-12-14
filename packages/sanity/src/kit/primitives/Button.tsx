@@ -85,8 +85,11 @@ const styles = stylex.create({
   alignLeft: {textAlign: 'left'},
   alignCenter: {textAlign: 'center'},
   alignRight: {textAlign: 'right'},
+  // A flex column keeps the icon's own margin from collapsing into the trim of `::before` and
+  // `::after`, so the icon box is as high as the trimmed text beside it
   iconBox: {
-    display: 'block',
+    display: 'flex',
+    flexDirection: 'column',
     flexShrink: 0,
     color: 'var(--card-icon-color)',
   },
@@ -206,7 +209,7 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
     iconEnd,
     text,
     children,
-    fontSize = 2,
+    fontSize = 1,
     justify = 'center',
     gap,
     space,

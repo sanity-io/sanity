@@ -1,8 +1,18 @@
 import {SanityLogo} from '@sanity/logos'
-import {Card, usePrefersDark} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {Fragment, type ReactNode} from 'react'
-import {Heading, Text, Box, Flex, VStack, Icon, Link} from 'ui5'
+
+import {
+  Box,
+  Card,
+  Flex,
+  Heading,
+  Icon,
+  Link,
+  Text,
+  usePrefersDark,
+  VStack,
+} from '../../../../../../kit'
 
 const styles = stylex.create({
   footerLink: {
@@ -79,12 +89,7 @@ export function Layout(props: LayoutProps) {
           {LINKS.map((link, index) => (
             <Fragment key={link.title}>
               <Text muted size={1} as="div" trim={true}>
-                <Link
-                  className={stylex.props(styles.footerLink).className}
-                  href={link.url}
-                  openInNewTab
-                  underlined={false}
-                >
+                <Link href={link.url} openInNewTab underlined={false} xstyle={styles.footerLink}>
                   {link.title}
                 </Link>
               </Text>

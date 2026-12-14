@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode} from 'react'
@@ -8,6 +6,7 @@ import {WorkspacesContext} from 'sanity/_singletons'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createMockSanityClientAsClient} from '../../../../../../../test/mocks/mockSanityClient'
+import {LayerProvider, KitRoot} from '../../../../../../kit'
 import {Menu} from '../../../../../../ui-components/menu/Menu'
 import {prepareConfig} from '../../../../../config/prepareConfig'
 import {type WorkspaceOptions, type WorkspaceSummary} from '../../../../../config/types'
@@ -37,7 +36,6 @@ vi.mock('../../../../unclaimedProject/useUnclaimedProject', async (importOrigina
 }))
 vi.mock('../../../../workspace', () => ({useWorkspace: mockUseWorkspace}))
 
-const theme = buildTheme()
 const CLAIM_URL = 'https://www.sanity.io/manage/claim/claim-token'
 const PROJECT_ID = 'test-project'
 const SECOND_PROJECT_ID = 'second-project'
@@ -93,13 +91,13 @@ function setActiveWorkspace(projectId: string) {
 }
 
 const wrapper = ({children}: {children: ReactNode}) => (
-  <ThemeProvider theme={theme}>
+  <KitRoot>
     <LayerProvider>
       <WorkspacesContext.Provider value={workspaces}>
         <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
       </WorkspacesContext.Provider>
     </LayerProvider>
-  </ThemeProvider>
+  </KitRoot>
 )
 
 function renderAction(layout: 'drawer' | 'menu') {
@@ -141,6 +139,7 @@ describe('UserMenuAuthAction', () => {
       renderAction(layout)
 
       const claimAction = screen.getByRole(layout === 'menu' ? 'menuitem' : 'link', {
+        hidden: layout === 'menu',
         name: 'Claim this project',
       })
       expect(claimAction).toHaveAttribute('href', CLAIM_URL)
@@ -152,7 +151,7 @@ describe('UserMenuAuthAction', () => {
 
   it('keeps sign out for robot sessions without minted-project provenance', async () => {
     renderAction('menu')
-    await userEvent.click(screen.getByRole('menuitem', {name: 'Sign out'}))
+    await userEvent.click(screen.getByRole('menuitem', {hidden: true, name: 'Sign out'}))
 
     expect(mockLogout).toHaveBeenCalledTimes(1)
   })
@@ -176,13 +175,15 @@ describe('UserMenuAuthAction', () => {
       expiresAt: new Date(Date.now() + 60_000),
     })
     const {unmount} = renderAction('menu')
-    expect(screen.getByRole('menuitem', {name: 'Claim this project'})).toBeInTheDocument()
+    expect(
+      screen.getByRole('menuitem', {hidden: true, name: 'Claim this project'}),
+    ).toBeInTheDocument()
 
     unmount()
     mockUseUnclaimedProject.mockReturnValue({status: 'claimed'})
     renderAction('menu')
 
-    expect(screen.getByRole('menuitem', {name: 'Sign out'})).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', {hidden: true, name: 'Sign out'})).toBeInTheDocument()
     expect(screen.queryByText('Claim this project')).not.toBeInTheDocument()
   })
 
@@ -212,7 +213,7 @@ describe('UserMenuAuthAction', () => {
     })
     renderAction('menu')
 
-    await userEvent.click(screen.getByRole('menuitem', {name: 'Claim this project'}))
+    await userEvent.click(screen.getByRole('menuitem', {hidden: true, name: 'Claim this project'}))
 
     expect(mockUseUnclaimedProject).toHaveBeenLastCalledWith({
       claimAttemptedAt: expect.any(Number),
@@ -248,7 +249,7 @@ describe('UserMenuAuthAction', () => {
 
     renderAction('menu')
 
-    expect(screen.getByRole('menuitem', {name: 'Sign out'})).toBeInTheDocument()
+    expect(screen.getByRole('menuitem', {hidden: true, name: 'Sign out'})).toBeInTheDocument()
     expect(screen.queryByText('Claim this project')).not.toBeInTheDocument()
     expect(mockUseUnclaimedProject).not.toHaveBeenCalled()
   })
@@ -258,13 +259,13 @@ describe('UserMenuAuthAction', () => {
 
     const {container} = render(<UserMenuAuthAction layout="drawer" />, {wrapper})
 
-    expect(container).toBeEmptyDOMElement()
+    expect(container.querySelector('[data-ui="KitRoot"]')).toBeEmptyDOMElement()
   })
 
   describe('sign out', () => {
     async function clickSignOut() {
       renderAction('menu')
-      await userEvent.click(screen.getByRole('menuitem', {name: 'Sign out'}))
+      await userEvent.click(screen.getByRole('menuitem', {hidden: true, name: 'Sign out'}))
     }
 
     function resolved() {
@@ -386,7 +387,7 @@ describe('UserMenuAuthAction', () => {
 
         const {container} = render(<UserMenuAuthAction layout="drawer" />, {wrapper})
 
-        expect(container).toBeEmptyDOMElement()
+        expect(container.querySelector('[data-ui="KitRoot"]')).toBeEmptyDOMElement()
       },
     )
   })

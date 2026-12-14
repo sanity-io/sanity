@@ -1,8 +1,8 @@
 import {type CurrentUser} from '@sanity/types'
 import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Text, Flex} from 'ui5'
 
+import {Flex, Text} from '../../../../../kit'
 import {CommandList} from '../../../../components/commandList/CommandList'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
