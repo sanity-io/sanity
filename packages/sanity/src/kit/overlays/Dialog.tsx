@@ -13,15 +13,18 @@ import {
   type HTMLProps,
   type ReactNode,
   type Ref,
+  type RefObject,
   use,
+  useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react'
 import {createPortal} from 'react-dom'
 import {KitDialogContext, KitLayerContext} from 'sanity/_singletons'
 
 import {useTranslation} from '../../core/i18n/hooks/useTranslation'
-import {useMediaIndex} from '../hooks/useMedia'
+import {atMedia, useMediaIndex} from '../hooks/useMedia'
 import {
   containerWidthStyles,
   paddingStyles,
@@ -32,9 +35,9 @@ import {
 import {shared} from '../interactive/styles'
 import {layoutStyles} from '../primitives/layout'
 import {sx} from '../sx'
-import {Layer} from './Layer'
+import {Layer, useLayer} from './Layer'
 import {LegacyPortalBridge} from './legacyPortal'
-import {PortalProvider, usePortal} from './Portal'
+import {PortalProvider, resolvePortalElement, usePortal} from './Portal'
 
 const styles = stylex.create({
   backdrop: {
@@ -190,9 +193,10 @@ export interface DialogProps extends Omit<
   'onClose'?: () => void
   'padding'?: Responsive<number>
   /**
-   * The name of the portal element the dialog renders into, as in v4. Without one it renders into
-   * the portal provider's element, or in place when there is none. A dialog inside another dialog
-   * lands in that dialog's portal element.
+   * The name of the portal element the dialog renders into, as in v4. It resolves like `Portal`'s
+   * target: the named element, else the provider's `default` element. Without a name it renders
+   * into the provider's element, and without a provider element where it is rendered, which the UI
+   * SDK puts in the body. A dialog inside another dialog lands in that dialog's portal element.
    */
   'portal'?: string
   'position'?: DialogPosition | DialogPosition[]
@@ -216,6 +220,19 @@ function CloseButton(props: {label?: string}) {
   )
 }
 
+/**
+ * Keeps `isTopLayer` of the dialog's own layer in a ref the dialog's pointer handler, which sits
+ * outside that layer, can read: a popup or menu opened from the dialog registers a layer in it.
+ */
+function TopLayerTracker(props: {topLayerRef: RefObject<boolean>}) {
+  const {topLayerRef} = props
+  const {isTopLayer} = useLayer()
+  useEffect(() => {
+    topLayerRef.current = isTopLayer
+  }, [isTopLayer, topLayerRef])
+  return null
+}
+
 /** The element portals inside the dialog render into: a modal dialog makes the rest of the page inert. */
 function createPortalHost(): HTMLElement | null {
   if (typeof document === 'undefined') return null
@@ -233,8 +250,9 @@ function attachPortalHost(host: HTMLElement | null) {
 
 /**
  * Same props as v4's `Dialog`. It is open while it is mounted: `onClose` runs on Escape and the
- * close button, and `onClickOutside` on a press outside the card (which never closes it on its
- * own), so the caller unmounts it, as with v4. `position="absolute"` renders it inside its parent.
+ * close button (shown only when there is an `onClose` and no `__unstable_hideCloseButton`), and
+ * `onClickOutside` on a press outside the card while no popup opened from the dialog is showing
+ * (which never closes it on its own), so the caller unmounts it, as with v4. `position="absolute"` renders it inside its parent.
  *
  * The DOM is v4's: the element with the `id`, `data-testid` and `role="dialog"` fills the viewport
  * (or its parent) and holds the card, `data-ui="DialogCard"`. A press whose target is that
@@ -283,12 +301,15 @@ export function Dialog(props: DialogProps) {
   const inlineZIndex =
     inline && zOffsetValue !== undefined ? parentLayerZIndex + 1 + zOffsetValue : undefined
   const hidden = dialogHidden !== undefined
+  const topLayerRef = useRef(true)
+  const showCloseButton = Boolean(onClose) && !__unstable_hideCloseButton
 
-  const target = (portal ? parentPortal.elements?.[portal] : undefined) ?? parentPortal.element
+  const target = resolvePortalElement(parentPortal, portal)
 
   const dialog = (
     <UiDialog
       closeOnOutsidePress={false}
+      container={inline ? undefined : (target ?? undefined)}
       onOpenChange={(open, details) => {
         if (open) return
         details.cancel()
@@ -324,10 +345,12 @@ export function Dialog(props: DialogProps) {
         inline={inline}
         onPointerDown={(event) => {
           rest.onPointerDown?.(event)
-          if (event.target === event.currentTarget) onClickOutside?.()
+          // As in v4, only the top layer of the dialog's own stack is dismissed by a press outside
+          if (event.target === event.currentTarget && topLayerRef.current) onClickOutside?.()
         }}
       >
         <Layer xstyle={styles.contents} onActivate={onActivate} zOffset={zOffset}>
+          <TopLayerTracker topLayerRef={topLayerRef} />
           <PortalProvider
             boundaryElement={parentPortal.boundaryElement}
             element={portalHost}
@@ -346,10 +369,10 @@ export function Dialog(props: DialogProps) {
                 ])}
                 data-ui="DialogCard"
               >
-                {header || !__unstable_hideCloseButton ? (
+                {header || showCloseButton ? (
                   <div {...sx(styles.header)}>
                     <DialogTitle {...sx(styles.title)}>{header}</DialogTitle>
-                    {__unstable_hideCloseButton ? null : <CloseButton label={closeButtonLabel} />}
+                    {showCloseButton ? <CloseButton label={closeButtonLabel} /> : null}
                   </div>
                 ) : null}
                 <div {...sx([styles.body, paddingStyles(padding)])} ref={contentRef}>
@@ -395,10 +418,4 @@ export function DialogProvider(props: DialogProviderProps) {
 /** @beta */
 export function useDialog(): DialogContextValue {
   return use(KitDialogContext)
-}
-
-/** The entry of a responsive value for the current media breakpoint, as v4 resolved it. */
-function atMedia<T>(value: T | readonly T[], mediaIndex: number): T {
-  if (!Array.isArray(value)) return value as T
-  return value[Math.min(mediaIndex, value.length - 1)] as T
 }
