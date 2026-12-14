@@ -3,16 +3,14 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {MenuDivider} from '@sanity/ui/menu'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {use, useCallback, useMemo} from 'react'
-import {css, styled} from 'styled-components'
-import {Flex, Box} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {ContextMenuButton} from '../../../../components/contextMenuButton/ContextMenuButton'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
@@ -38,14 +36,6 @@ import {Title} from '../fields/TitleField'
 import {RemoveTaskDialog} from '../RemoveTaskDialog'
 import {getMentionedUsers} from '../utils'
 import {TasksCommentsActivity} from './TasksCommentsActivity'
-
-const FirstRow = styled(Flex)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return css`
-    column-gap: ${theme.space[2]}px;
-    row-gap: ${theme.space[3]}px;
-  `
-})
 
 function FormActionsMenu({id, value}: {id: string; value: TaskDocument}) {
   const {setViewMode, handleCopyLinkToTask} = useTasksNavigation()
@@ -145,8 +135,10 @@ function FormEditInner(props: ObjectInputProps) {
         <FormActionsMenu id={props.value?._id} value={value} />
       </Flex>
 
-      <Card borderTop marginTop={3}>
-        <FirstRow
+      <Box {...toneProps('default')} borderTop marginTop={3}>
+        <Flex
+          columnGap={2}
+          rowGap={3}
           paddingBottom={3}
           paddingTop={4}
           alignItems="flex-start"
@@ -171,8 +163,8 @@ function FormEditInner(props: ObjectInputProps) {
               path={['dueBy']}
             />
           </TooltipDelayGroupProvider>
-        </FirstRow>
-      </Card>
+        </Flex>
+      </Box>
 
       {props.renderDefault(props)}
       <CurrentWorkspaceProvider>

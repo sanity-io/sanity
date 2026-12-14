@@ -1,17 +1,12 @@
-import {TabList} from '@sanity/ui'
-import {useCallback, useMemo, type CSSProperties} from 'react'
+import {useCallback, useMemo} from 'react'
 import {Text} from 'ui5'
 
 import {Tab} from '../../../../ui-components/tab/Tab'
+import {TabList} from '../../../../ui-components/tabList/TabList'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type SidebarTabsIds} from '../../context/navigation/types'
 import {tasksLocaleNamespace} from '../../i18n'
-
-const LIST_STYLES: CSSProperties = {
-  marginLeft: '-0.5em',
-  justifyContent: 'space-between',
-  display: 'flex',
-}
+import {tabList} from './TasksListTabs.css'
 
 interface TasksListTabsProps {
   activeTabId: string
@@ -55,7 +50,7 @@ export function TasksListTabs({activeTabId, onChange}: TasksListTabsProps) {
   )
 
   return (
-    <TabList gap={2} style={LIST_STYLES}>
+    <TabList className={tabList} gap={2}>
       {tabs.map((tab) => (
         <Tab
           key={`${tab.id}-tab`}

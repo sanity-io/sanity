@@ -1,25 +1,15 @@
-import {getTheme_v2} from '@sanity/ui/theme'
-import {css, styled} from 'styled-components'
+import {type ReactNode} from 'react'
 
 import {type StringFieldProps} from '../../../../form/types/fieldProps'
+import {fieldWrapperRoot} from './FieldWrapper.css'
 
 /**
  * @internal
  * Updates the padding and font weight of the field header content box.
  */
-export const FieldWrapperRoot = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    // Reset the padding of the field header content box
-    [data-ui='fieldHeaderContentBox'] {
-      padding: 0;
-      label {
-        font-weight: ${theme.font.text.weights.regular};
-      }
-    }
-  `
-})
+export function FieldWrapperRoot({children}: {children?: ReactNode}) {
+  return <div className={fieldWrapperRoot}>{children}</div>
+}
 
 export function FieldWrapper(props: StringFieldProps) {
   return <FieldWrapperRoot>{props.renderDefault(props)}</FieldWrapperRoot>

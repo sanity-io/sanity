@@ -1,13 +1,13 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card, LayerProvider} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {useCallback, useState} from 'react'
 import {IntentLink} from 'sanity/router'
-import {css, styled} from 'styled-components'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {LayerProvider} from '../../../../../ui-components/layer/LayerProvider'
+import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {FormFieldHeaderText} from '../../../../form/components/formField/FormFieldHeaderText'
 import {set, unset} from '../../../../form/patch/patch'
 import {type ObjectFieldProps} from '../../../../form/types/fieldProps'
@@ -24,70 +24,7 @@ import {type FormMode, type TaskTarget} from '../../../types'
 import {CurrentWorkspaceProvider} from '../CurrentWorkspaceProvider'
 import {getTargetValue} from '../utils'
 import {FieldWrapperRoot} from './FieldWrapper'
-
-const EmptyReferenceRoot = styled(Card)((props) => {
-  const theme = getTheme_v2(props.theme)
-
-  return css`
-    &:focus {
-      border: 1px solid var(--card-focus-ring-color);
-    }
-    &:focus-visible {
-      outline: none;
-      border: 1px solid var(--card-focus-ring-color);
-    }
-    &:hover {
-      border-color: ${theme.color.input.default.hovered.border};
-    }
-  `
-})
-
-const Placeholder = styled(Text)((props) => {
-  const theme = getTheme_v2(props.theme)
-  return `
-      color: ${theme.color.input.default.enabled.placeholder};
-      margin-left: 3px;
-  `
-})
-
-// This allows to hide and show the remove button on hover or focus.
-const TargetRoot = styled(Card)`
-  position: relative;
-  [data-ui='show-on-hover'] {
-    opacity: 0;
-    position: absolute;
-    right: 6px;
-    top: 4px;
-    display: flex;
-  }
-  &:focus-within,
-  &:hover {
-    padding-right: 36px;
-    /* Hides the preview status dot, the button will take it's position. */
-    [data-testid='compact-preview__status'] {
-      opacity: 0;
-    }
-    [data-ui='show-on-hover'] {
-      transition: opacity 200ms;
-      opacity: 1;
-    }
-  }
-`
-const StyledIntentLink = styled(IntentLink)(() => {
-  return css`
-    text-decoration: none;
-    width: 100%;
-    overflow: hidden;
-    cursor: pointer;
-    &:focus {
-      box-shadow: 0 0 0 1px var(--card-focus-ring-color);
-    }
-    &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 1px var(--card-focus-ring-color);
-    }
-  `
-})
+import {emptyReferenceRoot, placeholder, targetLink, targetRoot} from './TargetField.css'
 
 function Preview(props: {value: TaskTarget; handleRemove: () => void}) {
   const {value, handleRemove} = props
@@ -107,17 +44,27 @@ function Preview(props: {value: TaskTarget; handleRemove: () => void}) {
   }
 
   const versionId = getVersionFromId(documentId)
+  const linkProps = {
+    intent: 'edit',
+    params: {id: getPublishedId(documentId), type: documentType},
+    searchParams: versionId ? [['perspective', versionId]] : undefined,
+  }
 
   return (
-    <TargetRoot border radius={2} data-testid="task-target-field-preview">
+    <Box
+      {...toneProps('default')}
+      border
+      className={targetRoot}
+      data-testid="task-target-field-preview"
+      radius={2}
+    >
       <Flex gap={1} alignItems={'center'} justifyContent={'space-between'}>
-        <Card
-          as={StyledIntentLink}
+        <SelectableCard
+          {...linkProps}
+          as={IntentLink}
+          className={targetLink}
           radius={2}
           data-as="button"
-          intent="edit"
-          params={{id: getPublishedId(documentId), type: documentType}}
-          searchParams={versionId ? [['perspective', versionId]] : undefined}
         >
           <SearchResultItemPreview
             documentType={documentType}
@@ -127,7 +74,7 @@ function Preview(props: {value: TaskTarget; handleRemove: () => void}) {
             schemaType={schemaType}
             showBadge={false}
           />
-        </Card>
+        </SelectableCard>
 
         <div data-ui="show-on-hover">
           <Button
@@ -138,7 +85,7 @@ function Preview(props: {value: TaskTarget; handleRemove: () => void}) {
           />
         </div>
       </Flex>
-    </TargetRoot>
+    </Box>
   )
 }
 
@@ -192,7 +139,11 @@ export function TargetField(
   const {t} = useTranslation(tasksLocaleNamespace)
 
   return (
-    <Card borderBottom={mode === 'edit'} paddingBottom={mode === 'edit' ? 4 : 0}>
+    <Box
+      {...toneProps('default')}
+      borderBottom={mode === 'edit'}
+      paddingBottom={mode === 'edit' ? 4 : 0}
+    >
       <FieldWrapperRoot>
         <LayerProvider zOffset={100}>
           <CurrentWorkspaceProvider>
@@ -213,8 +164,10 @@ export function TargetField(
                 {value ? (
                   <Preview value={value} handleRemove={handleRemove} />
                 ) : (
-                  <EmptyReferenceRoot
+                  <Box
+                    {...toneProps('default')}
                     border
+                    className={emptyReferenceRoot}
                     radius={2}
                     paddingX={2}
                     paddingY={3}
@@ -226,11 +179,11 @@ export function TargetField(
                       <Box paddingX={1}>
                         <Icon icon={DocumentIcon} size={1} style={{margin: '-0.375rem'}} />
                       </Box>
-                      <Placeholder size={1} forwardedAs="div" trim={true}>
+                      <Text className={placeholder} size={1} as="div" trim={true}>
                         {t('form.input.target.search.placeholder')}
-                      </Placeholder>
+                      </Text>
                     </Flex>
-                  </EmptyReferenceRoot>
+                  </Box>
                 )}
               </VStack>
               <SearchPopover
@@ -243,6 +196,6 @@ export function TargetField(
           </CurrentWorkspaceProvider>
         </LayerProvider>
       </FieldWrapperRoot>
-    </Card>
+    </Box>
   )
 }

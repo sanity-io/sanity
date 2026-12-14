@@ -1,5 +1,6 @@
-import {Card} from '@sanity/ui'
+import {Box} from 'ui5'
 
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {CommentsProvider} from '../../../../comments-v2/context/comments/CommentsProvider'
 import {CommentsProvider as CommentsProviderLegacy} from '../../../../comments/context/comments/CommentsProvider'
 import {type ObjectInputProps} from '../../../../form/types/inputProps'
@@ -25,14 +26,14 @@ export function TasksCommentsActivity(props: TasksCommentsActivityProps) {
   const taskId = value._id
 
   const activityLog = (
-    <Card borderTop paddingTop={4} marginTop={4} paddingBottom={6}>
+    <Box {...toneProps('default')} borderTop paddingTop={4} marginTop={4} paddingBottom={6}>
       <TasksActivityLog
         value={value}
         onChange={onChange}
         path={['subscribers']}
         activityData={activityData}
       />
-    </Card>
+    </Box>
   )
 
   if (comments.legacy) {

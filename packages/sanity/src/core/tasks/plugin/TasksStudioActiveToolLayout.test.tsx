@@ -2,20 +2,19 @@ import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {dirname, join} from 'node:path'
 
-import {useMediaIndex} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {act} from 'react'
 import {TasksModePromiseContext, TasksNavigationContext} from 'sanity/_singletons'
 import {afterAll, afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
 
+import {useMediaIndex} from '../../../ui-components/hooks/useMediaQuery'
 import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
 import {type Tool} from '../../config/types'
-import {V4ThemeBridge} from '../../studio/transitional/V4ThemeBridge'
 import {type TasksMode} from '../context/enabled/types'
 import {type TasksNavigationContextValue} from '../context/navigation/types'
 import TasksStudioActiveToolLayout from './TasksStudioActiveToolLayout'
 
-vi.mock(import('@sanity/ui'), async (importOriginal) => {
+vi.mock(import('../../../ui-components/hooks/useMediaQuery'), async (importOriginal) => {
   const actual = await importOriginal()
   return {...actual, useMediaIndex: vi.fn(() => 2)}
 })
@@ -63,18 +62,16 @@ describe('TasksStudioActiveToolLayout', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the sidebar suspends on the mode promise
     await act(async () => {
       render(
-        <V4ThemeBridge scheme="light">
-          <LayerProvider>
-            <TasksModePromiseContext value={pending}>
-              <TasksNavigationContext value={openSidebar}>
-                <TasksStudioActiveToolLayout
-                  activeTool={tool}
-                  renderDefault={() => <div data-testid="tool" />}
-                />
-              </TasksNavigationContext>
-            </TasksModePromiseContext>
-          </LayerProvider>
-        </V4ThemeBridge>,
+        <LayerProvider>
+          <TasksModePromiseContext value={pending}>
+            <TasksNavigationContext value={openSidebar}>
+              <TasksStudioActiveToolLayout
+                activeTool={tool}
+                renderDefault={() => <div data-testid="tool" />}
+              />
+            </TasksNavigationContext>
+          </TasksModePromiseContext>
+        </LayerProvider>,
       )
     })
 
@@ -89,18 +86,16 @@ describe('TasksStudioActiveToolLayout', () => {
     // oxlint-disable-next-line testing-library/no-unnecessary-act -- the sidebar suspends on the mode promise
     await act(async () => {
       render(
-        <V4ThemeBridge scheme="light">
-          <LayerProvider>
-            <TasksModePromiseContext value={pending}>
-              <TasksNavigationContext value={openSidebar}>
-                <TasksStudioActiveToolLayout
-                  activeTool={tool}
-                  renderDefault={() => <div data-testid="pane-layout" data-ui="PaneLayout" />}
-                />
-              </TasksNavigationContext>
-            </TasksModePromiseContext>
-          </LayerProvider>
-        </V4ThemeBridge>,
+        <LayerProvider>
+          <TasksModePromiseContext value={pending}>
+            <TasksNavigationContext value={openSidebar}>
+              <TasksStudioActiveToolLayout
+                activeTool={tool}
+                renderDefault={() => <div data-testid="pane-layout" data-ui="PaneLayout" />}
+              />
+            </TasksNavigationContext>
+          </TasksModePromiseContext>
+        </LayerProvider>,
       )
     })
 

@@ -1,61 +1,11 @@
 import {type Path} from '@sanity/types'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {type ChangeEvent, useCallback, useEffect, useRef} from 'react'
-import {css, styled} from 'styled-components'
 
 import {set, unset} from '../../../../form/patch/patch'
 import {type PatchEvent} from '../../../../form/patch/PatchEvent'
 import {type FormPatch} from '../../../../form/patch/types'
 import {type StringFieldProps} from '../../../../form/types/fieldProps'
-
-const Root = styled.div((props) => {
-  const theme = getTheme_v2(props.theme)
-  return `
-      display: grid;
-      grid-template-columns: 1fr;
-      padding-top: ${theme.space[3]}px;
-    `
-})
-const TitleInput = styled.textarea((props) => {
-  const {color, font} = getTheme_v2(props.theme)
-
-  return css`
-    resize: none;
-    overflow: hidden;
-    appearance: none;
-    background: none;
-    border: 0;
-    padding: 0;
-    border-radius: 0;
-    outline: none;
-    width: 100%;
-    box-sizing: border-box;
-    font-family: ${font.text.family};
-    font-weight: ${font.text.weights.semibold};
-    font-size: ${font.text.sizes[3].fontSize}px;
-    line-height: ${font.text.sizes[3].lineHeight}px;
-    margin: 0;
-    position: relative;
-    z-index: 1;
-    display: block;
-    transition: height 500ms;
-    /* NOTE: This is a hack to disable Chrome’s autofill styles */
-    &:-webkit-autofill,
-    &:-webkit-autofill:hover,
-    &:-webkit-autofill:focus,
-    &:-webkit-autofill:active {
-      -webkit-text-fill-color: var(--input-fg-color) !important;
-      transition: background-color 5000s;
-      transition-delay: 86400s /* 24h */;
-    }
-
-    color: ${color.input.default.enabled.fg};
-
-    &::placeholder {
-      color: ${color.input.default.enabled.placeholder};
-    }
-  `
-})
+import {root, titleInput} from './TitleField.css'
 
 export function Title(props: {
   value: string | undefined
@@ -84,8 +34,9 @@ export function Title(props: {
   )
 
   return (
-    <Root>
-      <TitleInput
+    <div className={root}>
+      <textarea
+        className={titleInput}
         ref={ref}
         autoFocus={!value}
         value={value}
@@ -93,7 +44,7 @@ export function Title(props: {
         onChange={handleChange}
         rows={1}
       />
-    </Root>
+    </div>
   )
 }
 

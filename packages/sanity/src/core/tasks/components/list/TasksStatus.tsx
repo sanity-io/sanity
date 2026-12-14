@@ -1,6 +1,5 @@
-import {Checkbox} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {Spinner, Flex} from 'ui5'
+import {Checkbox, Flex, Spinner} from 'ui5'
 
 import {useTaskOperations} from '../../hooks/useTaskOperations'
 

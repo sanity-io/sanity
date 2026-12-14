@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
+import {toneProps} from '../../../../../../../../ui-components/tones/tones'
 import {DescriptionInputBlock} from '../DescriptionInputBlock'
 
 /**
@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {children: 'Review the hero image crop.'},
   render: () => (
-    <Card padding={4} style={{maxWidth: 360}}>
+    <Box {...toneProps('default')} padding={4} style={{maxWidth: 360}}>
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -37,6 +37,6 @@ export const States: Story = {
           </DescriptionInputBlock>
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

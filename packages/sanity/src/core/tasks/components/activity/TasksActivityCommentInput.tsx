@@ -1,7 +1,8 @@
 import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {use, useCallback, useMemo, useRef, useState} from 'react'
+import {Box} from 'ui5'
 
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {
   CommentInput,
   type CommentInputHandle,
@@ -36,13 +37,13 @@ export function TasksActivityCommentInput(props: TasksCommentActivityInputProps)
 
   return (
     <ActivityItem userId={props.currentUser.id} avatarPaddingTop={3}>
-      <Card tone="transparent" radius={3} padding={2}>
+      <Box {...toneProps('transparent')} radius={3} padding={2}>
         {comments.legacy ? (
           <TasksActivityCommentInputV1 {...props} />
         ) : (
           <TasksActivityCommentInputV2 {...props} />
         )}
-      </Card>
+      </Box>
     </ActivityItem>
   )
 }
