@@ -16,12 +16,22 @@ import {
   type ReactNode,
   use,
   useMemo,
+  useState,
 } from 'react'
 
-import {paddingStyles, type Radius, radiusStyles, type Responsive} from '../interactive/responsive'
+import {
+  containerWidthStyles,
+  paddingStyles,
+  type Radius,
+  radiusStyles,
+  type Responsive,
+} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
+import {layoutStyles} from '../primitives/layout'
 import {sx} from '../sx'
 import {Layer} from './Layer'
+import {LegacyPortalBridge} from './legacyPortal'
+import {PortalProvider, usePortal} from './Portal'
 
 const styles = stylex.create({
   backdrop: {
@@ -33,7 +43,6 @@ const styles = stylex.create({
     backgroundColor: semantic['--sanity-color-surface-default-bg'],
     borderRadius: primitives['--sanity-radius-3'],
     borderWidth: 0,
-    boxShadow: semantic['--sanity-elevation-4'],
     boxSizing: 'border-box',
     color: semantic['--sanity-color-surface-default-fg'],
     display: 'flex',
@@ -51,8 +60,6 @@ const styles = stylex.create({
   contents: {
     display: 'contents',
   },
-  width: (width: string) => ({width}),
-  autoWidth: {width: 'auto'},
   motion: {
     opacity: {'default': 1, ':is([data-starting-style], [data-ending-style])': 0},
     transitionDuration: primitives['--sanity-motion-duration-base'],
@@ -60,7 +67,6 @@ const styles = stylex.create({
   },
   dark: {colorScheme: 'dark'},
   light: {colorScheme: 'light'},
-  noShadow: {boxShadow: 'none'},
   header: {
     alignItems: 'center',
     borderBlockEndColor: semantic['--sanity-color-surface-default-border'],
@@ -116,28 +122,6 @@ const styles = stylex.create({
   },
 })
 
-const CONTAINERS = [
-  primitives['--sanity-container-0'],
-  primitives['--sanity-container-1'],
-  primitives['--sanity-container-2'],
-  primitives['--sanity-container-3'],
-  primitives['--sanity-container-4'],
-  primitives['--sanity-container-5'],
-] as const
-
-const SHADOWS = [
-  undefined,
-  semantic['--sanity-elevation-1'],
-  semantic['--sanity-elevation-2'],
-  semantic['--sanity-elevation-3'],
-  semantic['--sanity-elevation-4'],
-  semantic['--sanity-elevation-5'],
-] as const
-
-const shadowStyles = stylex.create({
-  elevation: (boxShadow: string) => ({boxShadow}),
-})
-
 /** @public */
 export type DialogPosition = 'absolute' | 'fixed'
 
@@ -170,6 +154,21 @@ export interface DialogProps extends Omit<
   scheme?: 'light' | 'dark'
   width?: number | 'auto' | Array<number | 'auto'>
   zOffset?: number | number[]
+}
+
+/** The element portals inside the dialog render into: a modal dialog makes the rest of the page inert. */
+function createPortalHost(): HTMLElement | null {
+  if (typeof document === 'undefined') return null
+  const host = document.createElement('div')
+  host.dataset['ui'] = 'DialogPortal'
+  host.style.display = 'contents'
+  return host
+}
+
+function attachPortalHost(host: HTMLElement | null) {
+  return (node: HTMLElement | null) => {
+    if (node && host && host.parentNode !== node) node.append(host)
+  }
 }
 
 /**
@@ -205,10 +204,11 @@ export function Dialog(props: DialogProps) {
     ...rest
   } = props
   const context = use(DialogContext)
+  const parentPortal = usePortal()
+  const [portalHost] = useState(createPortalHost)
   const position = positionProp ?? context.position ?? 'fixed'
   const zOffset = zOffsetProp ?? context.zOffset
   const positionValue = Array.isArray(position) ? position[0] : position
-  const widthValue = Array.isArray(width) ? width[0] : width
 
   return (
     <UiDialog
@@ -235,10 +235,8 @@ export function Dialog(props: DialogProps) {
             animate && styles.motion,
             scheme === 'dark' && styles.dark,
             scheme === 'light' && styles.light,
-            SHADOWS[cardShadow] ? shadowStyles.elevation(SHADOWS[cardShadow]) : styles.noShadow,
-            widthValue === 'auto'
-              ? styles.autoWidth
-              : styles.width(CONTAINERS[Math.min(widthValue, CONTAINERS.length - 1)]!),
+            layoutStyles({shadow: cardShadow}),
+            containerWidthStyles(width),
             radiusStyles(cardRadius),
             xstyle,
           ],
@@ -250,20 +248,29 @@ export function Dialog(props: DialogProps) {
         inline={positionValue === 'absolute'}
       >
         <Layer {...sx(styles.contents)} onActivate={onActivate} zOffset={zOffset}>
-          {header || !__unstable_hideCloseButton ? (
-            <div {...sx(styles.header)}>
-              <DialogTitle {...sx(styles.title)}>{header}</DialogTitle>
-              {__unstable_hideCloseButton ? null : (
-                <DialogClose {...sx(styles.close)} aria-label={closeButtonLabel}>
-                  <CloseIcon />
-                </DialogClose>
-              )}
-            </div>
-          ) : null}
-          <div {...sx([styles.body, paddingStyles(padding)])} ref={contentRef}>
-            {children}
-          </div>
-          {footer ? <div {...sx(styles.footer)}>{footer}</div> : null}
+          <PortalProvider
+            boundaryElement={parentPortal.boundaryElement}
+            element={portalHost}
+            __unstable_elements={parentPortal.elements}
+          >
+            <LegacyPortalBridge element={portalHost}>
+              {header || !__unstable_hideCloseButton ? (
+                <div {...sx(styles.header)}>
+                  <DialogTitle {...sx(styles.title)}>{header}</DialogTitle>
+                  {__unstable_hideCloseButton ? null : (
+                    <DialogClose {...sx(styles.close)} aria-label={closeButtonLabel}>
+                      <CloseIcon />
+                    </DialogClose>
+                  )}
+                </div>
+              ) : null}
+              <div {...sx([styles.body, paddingStyles(padding)])} ref={contentRef}>
+                {children}
+              </div>
+              {footer ? <div {...sx(styles.footer)}>{footer}</div> : null}
+              <div {...sx(styles.contents)} ref={attachPortalHost(portalHost)} />
+            </LegacyPortalBridge>
+          </PortalProvider>
         </Layer>
       </DialogContent>
     </UiDialog>

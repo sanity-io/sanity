@@ -138,6 +138,23 @@ channel({
   keys: ['100%', '50%', 'auto', 'fit-content', 'min-content', 'max-content'],
   value: literal(),
 })
+const containerToken = (k) => `primitives['--sanity-container-${k}']`
+const VIEWPORT_CAP = 'calc(100vw - 16px)'
+// A popup is as wide as its content up to the container width of its `width` step, and never wider
+// than the viewport
+channel({
+  name: 'popupMaxWidth',
+  css: 'maxWidth',
+  keys: [...range(0, 5), 'auto'],
+  value: (k) =>
+    k === 'auto' ? q(VIEWPORT_CAP) : `\`min(\${${containerToken(k)}}, ${VIEWPORT_CAP})\``,
+})
+channel({
+  name: 'containerWidth',
+  css: 'width',
+  keys: [...range(0, 5), 'auto'],
+  value: (k) => (k === 'auto' ? q('auto') : containerToken(k)),
+})
 channel({name: 'minWidth', css: 'minWidth', keys: ['0', '100%'], value: literal()})
 channel({name: 'maxWidth', css: 'maxWidth', keys: ['100%', 'none'], value: literal()})
 channel({

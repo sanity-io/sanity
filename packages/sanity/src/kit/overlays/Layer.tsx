@@ -85,6 +85,12 @@ export interface LayerProps extends Omit<HTMLProps<HTMLDivElement>, 'as'> {
   /** StyleX styles from the caller, applied last. */
   xstyle?: StyleXStyles
   as?: ElementType
+  /**
+   * Whether the layer counts as open. A closed layer is not registered with its parent, so it does
+   * not stop the parent from being the top layer. Popups that stay mounted while hidden, like a
+   * tooltip's content, pass their open state.
+   */
+  open?: boolean
   /** Fires when the layer becomes the top layer after it wasn't. */
   onActivate?: (props: {activeElement: HTMLElement | null}) => void
   zOffset?: number | number[]
@@ -115,6 +121,7 @@ export function Layer(props: LayerProps) {
     children,
     className,
     onActivate,
+    open = true,
     style,
     xstyle,
     zOffset,
@@ -124,7 +131,7 @@ export function Layer(props: LayerProps) {
   const registerWithParent = parent?.registerChild
   const zIndex = (parent?.zIndex ?? 0) + 1 + firstOffset(zOffset)
 
-  useEffect(() => registerWithParent?.(), [registerWithParent])
+  useEffect(() => (open ? registerWithParent?.() : undefined), [open, registerWithParent])
 
   return (
     <Element {...rest} {...sx([xstyle], className, {...style, zIndex})} data-ui="Layer">

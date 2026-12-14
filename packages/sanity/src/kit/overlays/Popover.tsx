@@ -9,28 +9,29 @@ import {
 import {type HTMLProps, type ReactNode, type Ref} from 'react'
 
 import {parsePlacement, type Placement} from '../interactive/placement'
-import {paddingStyles, type Radius, radiusStyles, type Responsive} from '../interactive/responsive'
+import {
+  paddingStyles,
+  popupWidthStyles,
+  type Radius,
+  radiusStyles,
+  type Responsive,
+} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {type CardTone, surfaceToneStyle} from '../interactive/tone'
 import {type StyleXArg} from '../interactive/types'
+import {layoutStyles} from '../primitives/layout'
 import {sx} from '../sx'
 import {Layer} from './Layer'
 
 const styles = stylex.create({
   content: {
     boxSizing: 'border-box',
-    // The UI SDK positions the popup against its trigger and sizes it to the room it has left.
-    maxWidth: 'calc(100vw - 16px)',
   },
   contents: {
     display: 'contents',
   },
   matchWidth: {
     width: 'var(--anchor-width)',
-  },
-  width: (width: string) => ({width}),
-  noShadow: {
-    boxShadow: 'none',
   },
   dark: {colorScheme: 'dark'},
   light: {colorScheme: 'light'},
@@ -40,19 +41,6 @@ const styles = stylex.create({
     transform: 'rotate(45deg)',
     width: primitives['--sanity-space-2'],
   },
-})
-
-const SHADOWS = [
-  undefined,
-  semantic['--sanity-elevation-1'],
-  semantic['--sanity-elevation-2'],
-  semantic['--sanity-elevation-3'],
-  semantic['--sanity-elevation-4'],
-  semantic['--sanity-elevation-5'],
-] as const
-
-const shadowStyles = stylex.create({
-  elevation: (boxShadow: string) => ({boxShadow}),
 })
 
 /** @public */
@@ -127,18 +115,17 @@ export function Popover(props: PopoverProps) {
     ...rest
   } = props
   const {align, side} = parsePlacement(placement)
-  const widthValue = Array.isArray(width) ? width[0] : width
   const surface: StyleXArg[] = [
     shared.popupSurface,
     shared.surfaceVars,
     surfaceToneStyle(tone),
-    SHADOWS[shadow] ? shadowStyles.elevation(SHADOWS[shadow]) : styles.noShadow,
+    layoutStyles({shadow}),
     animate && shared.popupMotion,
     styles.content,
     scheme === 'dark' && styles.dark,
     scheme === 'light' && styles.light,
     matchReferenceWidth && styles.matchWidth,
-    typeof widthValue === 'number' && styles.width(`${widthValue}px`),
+    popupWidthStyles(width ?? 'auto'),
     radiusStyles(radius),
     paddingStyles(padding),
     xstyle,

@@ -136,10 +136,19 @@ export function Tooltip(props: TooltipProps) {
         side={side}
         sideOffset={4}
       >
-        <Layer {...sx(styles.contents)} onActivate={onActivate} zOffset={zOffset}>
-          {content}
-        </Layer>
-        {arrow ? <TooltipArrow {...sx(styles.arrow)} /> : null}
+        {(state) => (
+          <>
+            <Layer
+              {...sx(styles.contents)}
+              onActivate={onActivate}
+              open={state.open}
+              zOffset={zOffset}
+            >
+              {content}
+            </Layer>
+            {arrow ? <TooltipArrow {...sx(styles.arrow)} /> : null}
+          </>
+        )}
       </TooltipContent>
     </UiTooltip>
   )

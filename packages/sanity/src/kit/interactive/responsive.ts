@@ -1,5 +1,7 @@
 import {layoutStyles, type Radius} from '../primitives/layout'
-import {type Responsive, type StyleXArg} from '../primitives/responsive'
+import {channels} from '../primitives/layout.styles'
+import {addChannel, type Responsive, type StyleXArg} from '../primitives/responsive'
+import {primitiveTokens} from '../primitives/tokens'
 import {sizeStyles} from '../primitives/typography'
 
 export type {Radius, Responsive}
@@ -26,5 +28,37 @@ export function radiusStyles(value: Responsive<Radius> | undefined): StyleXArg[]
 export function fontSizeStyles(value: Responsive<number> | undefined): StyleXArg[] {
   const styles: StyleXArg[] = []
   if (value !== undefined) sizeStyles(styles, 'text', value, false)
+  return styles
+}
+
+/** A v4 popup `width`: an index into the container widths (0 to 5), or `'auto'`. */
+export type PopupWidth = number | 'auto'
+
+const VIEWPORT_CAP = 'calc(100vw - 16px)'
+
+function popupCap(width: PopupWidth): string {
+  const container = primitiveTokens[`--sanity-container-${width}`]
+  return width === 'auto' || !container ? VIEWPORT_CAP : `min(${container}, ${VIEWPORT_CAP})`
+}
+
+function containerWidth(width: PopupWidth): string {
+  return (width === 'auto' ? undefined : primitiveTokens[`--sanity-container-${width}`]) ?? 'auto'
+}
+
+/**
+ * The `max-width` of a v4 popup `width` (`Popover`, `MenuButton`'s `popover`): the container width
+ * of that step at each breakpoint, as v4 caps its popovers, and never past the viewport. It is
+ * the cap, not a width in pixels: the popup is as wide as its content up to it.
+ */
+export function popupWidthStyles(value: Responsive<PopupWidth> | undefined): StyleXArg[] {
+  const styles: StyleXArg[] = []
+  addChannel(styles, channels.popupMaxWidth, value, popupCap, VIEWPORT_CAP)
+  return styles
+}
+
+/** The `width` of a v4 dialog `width` step: the container width at each breakpoint. */
+export function containerWidthStyles(value: Responsive<PopupWidth> | undefined): StyleXArg[] {
+  const styles: StyleXArg[] = []
+  addChannel(styles, channels.containerWidth, value, containerWidth, 'auto')
   return styles
 }
