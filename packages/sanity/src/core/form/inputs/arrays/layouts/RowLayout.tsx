@@ -21,20 +21,21 @@ interface RowLayoutProps {
 
 const styles = stylex.create({
   root: {
-    position: 'relative',
-    borderWidth: 1,
-    borderStyle: 'solid',
-    borderColor: {
+    'position': 'relative',
+    'borderWidth': 1,
+    'borderStyle': 'solid',
+    'borderColor': {
       'default': 'transparent',
       ':hover': 'var(--card-shadow-umbra-color)',
       [stylex.when.ancestor(':is(*)', movingItemMarker)]: 'var(--card-shadow-umbra-color)',
     },
-    transitionProperty: 'border-color',
-    transitionDuration: '250ms',
-    boxShadow: {
-      default: null,
+    'transitionProperty': 'border-color',
+    'transitionDuration': '250ms',
+    // The kit Card composes its box-shadow from layers, so the lift goes in the elevation layer
+    // and the focus layer keeps working
+    '--kit-elevation': {
+      default: '0 0 #0000',
       [stylex.when.ancestor(':is(*)', movingItemMarker)]: [
-        '0 0 0 0',
         '0 8px 17px 2px var(--card-shadow-umbra-color)',
         '0 3px 14px 2px var(--card-shadow-penumbra-color)',
         '0 5px 5px -3px var(--card-shadow-ambient-color)',

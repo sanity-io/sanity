@@ -35,11 +35,12 @@ const styles = stylex.create({
     'transitionDuration': '250ms',
     'boxSizing': 'border-box',
     'position': 'relative',
-    // The kit Card composes its border and elevation as box-shadow layers. A dragged cell lifts and
-    // loses its border, a selected one swaps it for the focus ring.
-    '--kit-bs-border': {
-      default: 'inset 0 0 0 1px var(--card-border-color)',
-      [stylex.when.ancestor(':is(*)', movingItemMarker)]: '0 0 #0000',
+    // The kit Card's `border` is a real border in `--card-border-color`, and its elevation is a
+    // box-shadow layer. A dragged cell lifts and loses its border, a selected one swaps it for the
+    // focus ring.
+    'borderColor': {
+      default: 'var(--card-border-color)',
+      [stylex.when.ancestor(':is(*)', movingItemMarker)]: 'transparent',
     },
     '--kit-elevation': {
       default: '0 0 #0000',
@@ -47,7 +48,8 @@ const styles = stylex.create({
     },
   },
   selected: {
-    '--kit-bs-border': '0 0 0 2px var(--card-focus-ring-color)',
+    'borderColor': 'var(--card-focus-ring-color)',
+    '--kit-focus': '0 0 0 1px var(--card-focus-ring-color)',
   },
   dragHandleCard: {
     position: 'absolute',
