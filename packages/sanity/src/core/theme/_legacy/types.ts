@@ -10,7 +10,7 @@ export type LegacyThemeTints = {[key in ColorTintKey]: string}
  * Properties that can be used to override the default theme.
  *
  * @public
- * @deprecated Use `buildTheme` from `@sanity/ui/theme` (or from `@sanity/themer`) instead of `buildLegacyTheme`. Studio v8 removes this.
+ * @deprecated Studio v8 removes this, together with `buildLegacyTheme`.
  */
 export interface LegacyThemeProps {
   '--font-family-monospace': string

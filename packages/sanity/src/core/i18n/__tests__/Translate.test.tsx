@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {type ComponentProps, memo, type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
@@ -33,23 +32,20 @@ async function getWrapper(bundles: LocaleResourceBundle[]) {
 
   return function wrapper({children}: {children: ReactNode}) {
     return (
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        <LocaleProviderBase
-          locales={[
-            {
-              id: 'en-US',
-              title: 'English',
-              weekInfo: {firstDay: 1, weekend: [6, 7]},
-            },
-          ]}
-          i18next={i18next}
-          projectId="test"
-          workspaceName="test"
-        >
-          {children}
-        </LocaleProviderBase>
-      </ThemeProvider>
+      <LocaleProviderBase
+        locales={[
+          {
+            id: 'en-US',
+            title: 'English',
+            weekInfo: {firstDay: 1, weekend: [6, 7]},
+          },
+        ]}
+        i18next={i18next}
+        projectId="test"
+        workspaceName="test"
+      >
+        {children}
+      </LocaleProviderBase>
     )
   }
 }

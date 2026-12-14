@@ -1,11 +1,10 @@
 import {takeDomPropWarnings} from '@repo/test-config/vitest/failOnReactDomPropWarnings'
 import {render} from '@testing-library/react'
-import {styled} from 'styled-components'
-import {describe, expect, it, vi} from 'vitest'
+import {describe, expect, it} from 'vitest'
 
 // `environment.ts` installs the guard for every test in this project, so these check it against the
-// react-dom and styled-components builds the suite renders with. Both warn once per prop name in a
-// test file, so each test leaks a name of its own.
+// react-dom build the suite renders with. It warns once per prop name in a test file, so each test
+// leaks a name of its own.
 describe('failOnReactDomPropWarnings', () => {
   it('captures what react-dom reports about a prop it does not recognize', () => {
     render(
@@ -135,21 +134,6 @@ describe('failOnReactDomPropWarnings', () => {
       expect.stringMatching(
         /^Attribute `leakeddate` on <div> was set to "[^"]+" \(Date\): an object-valued prop/,
       ),
-    ])
-  })
-
-  it('captures what styled-components reports about a prop it passes to the DOM', () => {
-    const Box = styled.div<{leakedtone: string}>``
-    // styled-components only warns in development.
-    vi.stubEnv('NODE_ENV', 'development')
-    try {
-      render(<Box leakedtone="primary" />)
-    } finally {
-      vi.unstubAllEnvs()
-    }
-
-    expect(takeDomPropWarnings()).toEqual([
-      expect.stringMatching(/^styled-components: it looks like an unknown prop "leakedtone"/),
     ])
   })
 

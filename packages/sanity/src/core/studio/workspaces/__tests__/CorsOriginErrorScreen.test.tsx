@@ -1,11 +1,8 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {render, screen, within} from '@testing-library/react'
 import {describe, expect, it} from 'vitest'
 
 import {CorsOriginErrorScreen} from '../CorsOriginErrorScreen'
 
-const theme = buildTheme()
 const CORS_DOCS_URL = 'https://www.sanity.io/docs/cors'
 const STUDIO_REGISTRATION_DOCS_URL = 'https://www.sanity.io/docs/dashboard/dashboard-configure'
 
@@ -14,14 +11,12 @@ function renderScreen(
     Pick<Parameters<typeof CorsOriginErrorScreen>[0], 'origin'>,
 ) {
   return render(
-    <ThemeProvider theme={theme}>
-      <CorsOriginErrorScreen
-        isStaging={false}
-        primaryProjectId="abc123"
-        projectId="abc123"
-        {...props}
-      />
-    </ThemeProvider>,
+    <CorsOriginErrorScreen
+      isStaging={false}
+      primaryProjectId="abc123"
+      projectId="abc123"
+      {...props}
+    />,
   )
 }
 

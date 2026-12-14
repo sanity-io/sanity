@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {renderHook} from '@testing-library/react'
 import {beforeAll, beforeEach, describe, expect, it} from 'vitest'
 
@@ -20,24 +19,21 @@ describe('useUnitFormatter', () => {
   })
 
   const wrapper = ({children}: {children: React.ReactNode}) => (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <LocaleProviderBase
-        locales={[
-          usEnglishLocale,
-          {
-            id: 'fr-FR',
-            title: 'Français',
-            weekInfo: {firstDay: 1, weekend: [6, 7]},
-          },
-        ]}
-        i18next={i18next}
-        projectId="test"
-        workspaceName="test"
-      >
-        {children}
-      </LocaleProviderBase>
-    </ThemeProvider>
+    <LocaleProviderBase
+      locales={[
+        usEnglishLocale,
+        {
+          id: 'fr-FR',
+          title: 'Français',
+          weekInfo: {firstDay: 1, weekend: [6, 7]},
+        },
+      ]}
+      i18next={i18next}
+      projectId="test"
+      workspaceName="test"
+    >
+      {children}
+    </LocaleProviderBase>
   )
 
   beforeAll(async () => {

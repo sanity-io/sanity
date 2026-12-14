@@ -1,6 +1,5 @@
 import {DndContext} from '@dnd-kit/core'
 import {SortableContext} from '@dnd-kit/sortable'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {type ReactNode, type RefObject, useEffect} from 'react'
 import {describe, expect, it, vi} from 'vitest'
@@ -19,8 +18,7 @@ function Probe({onRootRef}: {onRootRef: (ref: ObservedRef) => void}) {
 }
 
 function renderWithTheme(children: ReactNode) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  return render(<ThemeProvider theme={studioTheme}>{children}</ThemeProvider>)
+  return render(<>{children}</>)
 }
 
 describe('List', () => {

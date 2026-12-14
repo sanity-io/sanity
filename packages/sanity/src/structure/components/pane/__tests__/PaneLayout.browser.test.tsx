@@ -1,5 +1,3 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {beforeEach, describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -9,33 +7,24 @@ import {Pane} from '../Pane'
 import {PaneHeader} from '../PaneHeader'
 import {PaneLayout} from '../PaneLayout'
 
-const theme = buildTheme()
 const {settleChromaticEndState} = testHelpers()
 
 // Width props of the built-in list panes (ListPane) and document panes (DocumentLayout)
 function Harness({documents}: {documents: number}) {
   return (
-    <ThemeProvider theme={theme}>
-      <PaneLayout data-testid="pane-layout">
-        <Pane id="content" currentMaxWidth={350} maxWidth={640} minWidth={320}>
-          <PaneHeader title="Content" />
+    <PaneLayout data-testid="pane-layout">
+      <Pane id="content" currentMaxWidth={350} maxWidth={640} minWidth={320}>
+        <PaneHeader title="Content" />
+      </Pane>
+      <Pane id="articles" currentMaxWidth={350} maxWidth={640} minWidth={320}>
+        <PaneHeader title="Articles" />
+      </Pane>
+      {Array.from({length: documents}, (_, index) => (
+        <Pane key={index} id={`document-${index}`} currentMinWidth={600} flex={2.5} minWidth={320}>
+          <PaneHeader title="Document" />
         </Pane>
-        <Pane id="articles" currentMaxWidth={350} maxWidth={640} minWidth={320}>
-          <PaneHeader title="Articles" />
-        </Pane>
-        {Array.from({length: documents}, (_, index) => (
-          <Pane
-            key={index}
-            id={`document-${index}`}
-            currentMinWidth={600}
-            flex={2.5}
-            minWidth={320}
-          >
-            <PaneHeader title="Document" />
-          </Pane>
-        ))}
-      </PaneLayout>
-    </ThemeProvider>
+      ))}
+    </PaneLayout>
   )
 }
 
@@ -151,19 +140,17 @@ describe('PaneLayout', () => {
   it('scrolls its content when collapsed inside a clipped container', async () => {
     await page.viewport(390, 664)
     await render(
-      <ThemeProvider theme={theme}>
-        <div style={{display: 'flex', height: 400, overflow: 'hidden'}}>
-          {/* Stands in for the studio's tool frame, which scrolls the active tool */}
-          <div data-testid="tool-frame" style={{flex: 1, overflow: 'auto'}}>
-            <PaneLayout data-testid="pane-layout" flex={1} minWidth={600}>
-              <Pane id="document" minWidth={320}>
-                <PaneHeader title="Document" />
-                <div style={{flexShrink: 0, height: 2000}} />
-              </Pane>
-            </PaneLayout>
-          </div>
+      <div style={{display: 'flex', height: 400, overflow: 'hidden'}}>
+        {/* Stands in for the studio's tool frame, which scrolls the active tool */}
+        <div data-testid="tool-frame" style={{flex: 1, overflow: 'auto'}}>
+          <PaneLayout data-testid="pane-layout" flex={1} minWidth={600}>
+            <Pane id="document" minWidth={320}>
+              <PaneHeader title="Document" />
+              <div style={{flexShrink: 0, height: 2000}} />
+            </Pane>
+          </PaneLayout>
         </div>
-      </ThemeProvider>,
+      </div>,
     )
 
     const frame = window.document.querySelector<HTMLElement>('[data-testid="tool-frame"]')!

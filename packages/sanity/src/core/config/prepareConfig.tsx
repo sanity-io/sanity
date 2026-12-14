@@ -4,7 +4,6 @@ import {
   type RequestHandler,
   type SanityClient,
 } from '@sanity/client'
-import {studioTheme} from '@sanity/ui'
 import startCase from 'lodash-es/startCase.js'
 import {type ComponentType, type ElementType, isValidElement} from 'react'
 import {isValidElementType} from 'react-is'
@@ -20,6 +19,7 @@ import {isAuthStore} from '../store/auth/utils/asserters'
 import {type RequestFailureDiagnostics} from '../studio/requestErrors/diagnoseRequestFailure'
 import {type StudioErrorHandler} from '../studio/requestErrors/types'
 import {validateWorkspaces} from '../studio/workspaces/validateWorkspaces'
+import {defaultTheme} from '../theme'
 import {canonicalHash} from '../util/canonicalHash'
 import {type AuthConfig} from './auth/types'
 import {composeRequestHandlers} from './composeRequestHandlers'
@@ -311,7 +311,7 @@ export function prepareConfig(
       name: config.name || 'default',
       projectId: config.projectId,
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      theme: config.theme || studioTheme,
+      theme: config.theme || defaultTheme,
       title,
       subtitle: config.subtitle,
       hidden: config.hidden,

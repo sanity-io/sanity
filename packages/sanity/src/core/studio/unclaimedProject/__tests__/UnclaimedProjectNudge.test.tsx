@@ -1,5 +1,3 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, render, screen, waitFor} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode, useState} from 'react'
@@ -53,7 +51,6 @@ vi.mock('../useUnclaimedProjectCopy', async (importOriginal) => ({
   useUnclaimedProjectCopy: mockUseUnclaimedProjectCopy,
 }))
 
-const theme = buildTheme()
 const PROJECT_ID = 'test-project'
 const COPY = {
   criticalThresholdHours: 12,
@@ -74,9 +71,7 @@ const COPY = {
 }
 
 const wrapper = ({children}: {children: ReactNode}) => (
-  <ThemeProvider theme={theme}>
-    <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
-  </ThemeProvider>
+  <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
 )
 
 function renderNudge(

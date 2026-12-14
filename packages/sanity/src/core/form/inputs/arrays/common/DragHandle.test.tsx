@@ -1,6 +1,5 @@
 import {DndContext} from '@dnd-kit/core'
 import {SortableContext} from '@dnd-kit/sortable'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {SortableItemIdContext} from 'sanity/_singletons'
 import {describe, expect, it, vi} from 'vitest'
@@ -14,16 +13,13 @@ vi.mock('../../../../i18n/hooks/useTranslation', () => ({
 function renderDragHandle(props: Partial<React.ComponentProps<typeof DragHandle>> = {}) {
   const id = 'item-1'
   return render(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <DndContext>
-        <SortableContext items={[id]}>
-          <SortableItemIdContext.Provider value={id}>
-            <DragHandle readOnly={false} {...props} />
-          </SortableItemIdContext.Provider>
-        </SortableContext>
-      </DndContext>
-    </ThemeProvider>,
+    <DndContext>
+      <SortableContext items={[id]}>
+        <SortableItemIdContext.Provider value={id}>
+          <DragHandle readOnly={false} {...props} />
+        </SortableItemIdContext.Provider>
+      </SortableContext>
+    </DndContext>,
   )
 }
 

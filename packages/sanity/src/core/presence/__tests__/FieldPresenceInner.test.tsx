@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
@@ -41,8 +40,7 @@ function presence(
 const users = (count: number) => Array.from({length: count}, (_, i) => presence(`u${i + 1}`))
 
 function Wrapper({children}: {children: ReactNode}) {
-  // oxlint-disable-next-line no-deprecated -- studioTheme is what the studio renders with
-  return <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
+  return <>{children}</>
 }
 
 const renderInner = (ui: ReactNode) => render(ui, {wrapper: Wrapper})

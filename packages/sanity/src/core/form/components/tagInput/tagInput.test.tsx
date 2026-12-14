@@ -2,7 +2,6 @@ import {readFileSync} from 'node:fs'
 import {createRequire} from 'node:module'
 import {dirname, join} from 'node:path'
 
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {afterAll, beforeAll, describe, expect, it, vi} from 'vitest'
 
@@ -39,12 +38,7 @@ afterAll(() => {
 // When `readOnly` is true the button disappears but the Box keeps its
 // left-only padding, so the text sits flush against the left edge.
 function renderTag({readOnly}: {readOnly: boolean}) {
-  return render(
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
-      <TagInput readOnly={readOnly} value={[{value: 'Robert De Niro'}]} />
-    </ThemeProvider>,
-  )
+  return render(<TagInput readOnly={readOnly} value={[{value: 'Robert De Niro'}]} />)
 }
 
 function getTagBox(tagValue: string): HTMLElement {
@@ -82,12 +76,7 @@ describe('TagInput tag padding (regression: #13429)', () => {
     // `enabled = !disabled && !readOnly` — the disabled branch has the same
     // structural issue as readOnly (remove button hidden, so the Box needs
     // its own right-side padding to keep the text centered).
-    render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      <ThemeProvider theme={studioTheme}>
-        <TagInput disabled value={[{value: 'Robert De Niro'}]} />
-      </ThemeProvider>,
-    )
+    render(<TagInput disabled value={[{value: 'Robert De Niro'}]} />)
 
     const box = getTagBox('Robert De Niro')
     const style = window.getComputedStyle(box)

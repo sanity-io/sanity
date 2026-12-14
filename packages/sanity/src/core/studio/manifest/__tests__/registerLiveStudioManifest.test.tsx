@@ -1,4 +1,3 @@
-import {buildTheme, type RootTheme} from '@sanity/ui/theme'
 import {of} from 'rxjs'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -18,8 +17,6 @@ vi.mock('../icon', () => ({
 vi.mock('../canDeployStudio', () => ({
   fetchCanDeployStudio: vi.fn(() => Promise.resolve(true)),
 }))
-
-const mockTheme: RootTheme = buildTheme()
 
 describe('registerStudioManifest', () => {
   const mockRequest = vi.fn()
@@ -107,7 +104,7 @@ describe('registerStudioManifest', () => {
     it('should configure client with DEFAULT_STUDIO_CLIENT_OPTIONS', async () => {
       const workspace = createMockWorkspace()
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       expect(mockWithConfig).toHaveBeenCalledWith({
         apiVersion: '2025-02-19',
@@ -119,7 +116,7 @@ describe('registerStudioManifest', () => {
     it('should post manifest to the correct endpoint', async () => {
       const workspace = createMockWorkspace()
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       expect(mockRequest).toHaveBeenCalledWith({
         method: 'POST',
@@ -144,7 +141,7 @@ describe('registerStudioManifest', () => {
         schemaDescriptorId: 'schema-abc',
       })
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       expect(mockRequest).toHaveBeenCalledWith(
         expect.objectContaining({
@@ -183,7 +180,7 @@ describe('registerStudioManifest', () => {
         schemaDescriptorId: 'schema-2',
       })
 
-      await registerStudioManifest(mockUserApplication, [workspace1, workspace2], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace1, workspace2])
 
       const callArgs = mockRequest.mock.calls[0][0]
       expect(callArgs.body.value.workspaces).toHaveLength(2)
@@ -196,7 +193,7 @@ describe('registerStudioManifest', () => {
         mediaLibrary: {enabled: true, libraryId: 'lib-123'},
       })
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       const callArgs = mockRequest.mock.calls[0][0]
       expect(callArgs.body.value.workspaces[0].mediaLibraryId).toBe('lib-123')
@@ -207,7 +204,7 @@ describe('registerStudioManifest', () => {
         mediaLibrary: {enabled: false, libraryId: 'lib-123'},
       })
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       const callArgs = mockRequest.mock.calls[0][0]
       expect(callArgs.body.value.workspaces[0].mediaLibraryId).toBeUndefined()
@@ -220,23 +217,21 @@ describe('registerStudioManifest', () => {
         schemaDescriptorId: undefined,
       })
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       expect(mockRequest).not.toHaveBeenCalled()
     })
 
     it('should skip registration when workspaces array is empty', async () => {
-      await registerStudioManifest(mockUserApplication, [], mockTheme)
+      await registerStudioManifest(mockUserApplication, [])
 
       expect(mockRequest).not.toHaveBeenCalled()
     })
 
     it('should skip registration for a studio that is not legacy', async () => {
-      await registerStudioManifest(
-        {...mockUserApplication, isLegacy: false},
-        [createMockWorkspace()],
-        mockTheme,
-      )
+      await registerStudioManifest({...mockUserApplication, isLegacy: false}, [
+        createMockWorkspace(),
+      ])
 
       expect(mockRequest).not.toHaveBeenCalled()
     })
@@ -245,7 +240,7 @@ describe('registerStudioManifest', () => {
       vi.mocked(fetchCanDeployStudio).mockResolvedValueOnce(false)
       const workspace = createMockWorkspace()
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       expect(mockRequest).not.toHaveBeenCalled()
     })
@@ -260,11 +255,7 @@ describe('registerStudioManifest', () => {
         schemaDescriptorId: undefined,
       })
 
-      await registerStudioManifest(
-        mockUserApplication,
-        [validWorkspace, invalidWorkspace],
-        mockTheme,
-      )
+      await registerStudioManifest(mockUserApplication, [validWorkspace, invalidWorkspace])
 
       const callArgs = mockRequest.mock.calls[0][0]
       expect(callArgs.body.value.workspaces).toHaveLength(1)
@@ -278,7 +269,7 @@ describe('registerStudioManifest', () => {
         basePath: '',
       })
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       const callArgs = mockRequest.mock.calls[0][0]
       expect(callArgs.body.value.workspaces[0].basePath).toBeUndefined()
@@ -289,7 +280,7 @@ describe('registerStudioManifest', () => {
         title: '',
       })
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       const callArgs = mockRequest.mock.calls[0][0]
       expect(callArgs.body.value.workspaces[0].title).toBeUndefined()
@@ -300,7 +291,7 @@ describe('registerStudioManifest', () => {
         subtitle: undefined,
       })
 
-      await registerStudioManifest(mockUserApplication, [workspace], mockTheme)
+      await registerStudioManifest(mockUserApplication, [workspace])
 
       const callArgs = mockRequest.mock.calls[0][0]
       expect(callArgs.body.value.workspaces[0].subtitle).toBeUndefined()
@@ -311,12 +302,7 @@ describe('registerStudioManifest', () => {
     it('should forward the abort signal to the request', async () => {
       const controller = new AbortController()
 
-      await registerStudioManifest(
-        mockUserApplication,
-        [createMockWorkspace()],
-        mockTheme,
-        controller.signal,
-      )
+      await registerStudioManifest(mockUserApplication, [createMockWorkspace()], controller.signal)
 
       expect(mockRequest).toHaveBeenCalledWith(expect.objectContaining({signal: controller.signal}))
     })
@@ -325,12 +311,7 @@ describe('registerStudioManifest', () => {
       const controller = new AbortController()
       controller.abort()
 
-      await registerStudioManifest(
-        mockUserApplication,
-        [createMockWorkspace()],
-        mockTheme,
-        controller.signal,
-      )
+      await registerStudioManifest(mockUserApplication, [createMockWorkspace()], controller.signal)
 
       expect(mockRequest).not.toHaveBeenCalled()
     })

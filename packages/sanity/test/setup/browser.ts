@@ -7,14 +7,14 @@ import './preferences'
 // `@repo/pandacss` (vitest.browser.config.mts) fills this stylesheet with their CSS — the
 // counterpart of the `sanity/bundle.css` import the built entry chunks carry, loaded first like it.
 import '@repo/pandacss/panda.css'
-// Both @sanity/ui generations ship their static styles as stylesheets consumers import
-// themselves; load both for test files that do not import the `sanity` entry point, which
-// would otherwise render `ui5` components without the v5 stylesheet. Same order as the studio
-// entry point (`src/_exports/index.ts`) and the Storybook preview — `ui5` first, then
-// `@sanity/ui` — so the cascade Chromatic archives is the one production renders where the
-// two stylesheets overlap (resets, tokens, `prefers-reduced-motion` rules).
+// `ui5` ships its static styles as a stylesheet consumers import themselves; load it, and the
+// shared Sanity theme that overrides its tokens, for test files that do not import the `sanity`
+// entry point, which would otherwise render `ui5` components unstyled. Same order as the studio
+// entry point (`src/_exports/index.ts`) and the Storybook preview, so the cascade Chromatic
+// archives is the one production renders.
 import 'ui5/styles.css'
-import '@sanity/ui/styles.css'
+import '@repo/eval-sanity-theme/css/fonts.css'
+import '@repo/eval-sanity-theme/ui5/sanity-theme.css'
 // Fail any test during which react-dom reports a prop leaking onto a DOM element (see the module
 // for the matched diagnostics). Installed before the console overrides below so those wrap it.
 // oxlint-disable-next-line no-unassigned-import
