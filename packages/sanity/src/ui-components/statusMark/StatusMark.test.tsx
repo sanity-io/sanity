@@ -27,16 +27,16 @@ describe('StatusMark', () => {
   it('takes its tone, or the one it is given', () => {
     const {container, rerender} = render(<StatusMark mark="scheduled" />)
     const svg = () => container.querySelector('svg')!
-    expect(svg().style.color).toBe('var(--card-badge-suggest-icon-color)')
+    expect(svg().style.color).toBe('var(--sanity-color-badge-suggest-icon)')
 
     rerender(<StatusMark mark="scheduled" tone="default" />)
-    expect(svg().style.color).toBe('var(--card-badge-default-icon-color)')
+    expect(svg().style.color).toBe('var(--sanity-color-badge-default-icon)')
   })
 
-  it("takes its tone's UI 5 emphasized foreground on a selected background", () => {
+  it("takes its tone's emphasized foreground on a selected background", () => {
     const {container} = render(<StatusMark mark="published" selected />)
     const svg = container.querySelector('svg')!
-    expect(svg.style.color).toBe('light-dark(var(--sui-green-100), var(--sui-green-900))')
+    expect(svg.style.color).toBe('light-dark(var(--sanity-palette-green-100), var(--sanity-palette-green-900))')
     expect(svg).toHaveAttribute('data-selected', 'true')
   })
 

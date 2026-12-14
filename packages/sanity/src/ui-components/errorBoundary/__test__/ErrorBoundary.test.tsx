@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render} from '@testing-library/react'
 import {type SanityClient} from 'sanity'
 import {beforeAll, describe, expect, it, vi} from 'vitest'
@@ -62,17 +61,14 @@ describe('ErrorBoundary', () => {
       })
 
       return (
-        // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-        <ThemeProvider theme={studioTheme}>
-          <LocaleProviderBase
-            projectId={'test'}
-            workspaceName={'test'}
-            locales={locales}
-            i18next={i18next}
-          >
-            {children}
-          </LocaleProviderBase>
-        </ThemeProvider>
+        <LocaleProviderBase
+          projectId={'test'}
+          workspaceName={'test'}
+          locales={locales}
+          i18next={i18next}
+        >
+          {children}
+        </LocaleProviderBase>
       )
     }
 
