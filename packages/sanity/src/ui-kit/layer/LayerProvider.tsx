@@ -118,7 +118,9 @@ export function LayerProvider(props: LayerProviderProps): React.JSX.Element {
 
   return (
     <KitLayerContext value={value}>
-      <LegacyLayerBridge zOffset={zOffsetProp}>{children}</LegacyLayerBridge>
+      <LegacyLayerBridge active={active} level={level} zIndex={zIndex}>
+        {children}
+      </LegacyLayerBridge>
     </KitLayerContext>
   )
 }
