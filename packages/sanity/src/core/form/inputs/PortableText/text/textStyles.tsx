@@ -1,6 +1,6 @@
 import {Heading} from '@astryxdesign/core/Heading'
 import {Text} from '@astryxdesign/core/Text'
-import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {type ComponentType, type HTMLProps} from 'react'
 
@@ -56,7 +56,8 @@ const styles = stylex.create({
       top: '-4px',
       bottom: '-4px',
       width: '3px',
-      background: 'var(--card-border-color)',
+      // The style select lists the quote in a menu item, which sets no card border colour
+      background: `var(--card-border-color, ${semantic['--sanity-color-selectable-default-enabled-border']})`,
     },
   },
 })
