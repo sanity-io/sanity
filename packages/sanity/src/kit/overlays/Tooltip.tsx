@@ -1,6 +1,7 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
 import {
+  createTooltipController,
   Tooltip as UiTooltip,
   TooltipArrow,
   TooltipContent,
@@ -9,10 +10,13 @@ import {
 import {
   // oxlint-disable-next-line eslint/no-restricted-imports -- the kit is imported relatively into the one `sanity` bundle, so its contexts cannot be duplicated
   createContext,
+  cloneElement,
+  type FocusEvent,
   type HTMLProps,
   type ReactNode,
   type Ref,
   use,
+  useState,
 } from 'react'
 
 import {parsePlacement, type Placement} from '../interactive/placement'
@@ -20,6 +24,7 @@ import {paddingStyles, type Responsive} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {sx} from '../sx'
 import {Layer} from './Layer'
+import {usePopupContainer} from './Portal'
 
 const styles = stylex.create({
   content: {
@@ -70,13 +75,26 @@ export interface TooltipProps extends Omit<
   onActivate?: (props: {activeElement: HTMLElement | null}) => void
   padding?: Responsive<number>
   placement?: Placement
-  /** Popups render in place, in the top layer, so there is nothing to portal. */
+  /**
+   * Moves the tooltip's DOM node into the portal element (`true`) or a named one (a string), as in
+   * v4. It is shown in the top layer wherever it sits. The content stays mounted while closed, to
+   * name its trigger, so a node in place would also match queries scoped to the trigger's parent.
+   */
   portal?: boolean | string
   radius?: number | number[]
   ref?: Ref<HTMLDivElement>
   scheme?: 'light' | 'dark'
   shadow?: number | number[]
   zOffset?: number | number[]
+}
+
+/**
+ * A trigger that is a plain `span` or `div` wrapper (as around a disabled button) has no role to be
+ * named, so the UI SDK would name it and the label would match the wrapper next to the control
+ * inside it. It describes it instead.
+ */
+function isWrapperElement(element: React.JSX.Element): boolean {
+  return element.type === 'span' || element.type === 'div'
 }
 
 /**
@@ -97,7 +115,7 @@ export function Tooltip(props: TooltipProps) {
     onActivate,
     padding = 2,
     placement = 'bottom',
-    portal: _portal,
+    portal,
     radius: _radius,
     scheme,
     shadow: _shadow,
@@ -107,6 +125,11 @@ export function Tooltip(props: TooltipProps) {
     ...rest
   } = props
   const {align, side} = parsePlacement(placement)
+  const container = usePopupContainer(portal)
+  // The trigger is often a wrapper (a layout component around a button) with the focus on the
+  // control inside it, not on the element the UI SDK listens on: it opens for the keyboard focus
+  // of anything the trigger holds.
+  const [controller] = useState(() => createTooltipController())
   const openDelay = typeof delay === 'number' ? delay : delay?.open
   const closeDelay = typeof delay === 'number' ? delay : delay?.close
 
@@ -115,10 +138,26 @@ export function Tooltip(props: TooltipProps) {
   return (
     <UiTooltip
       closeDelay={closeDelay}
+      container={container}
+      controller={controller}
       delay={openDelay}
       disabled={disabled || content === undefined || content === null || content === false}
+      type={isWrapperElement(children) ? 'description' : undefined}
     >
-      <TooltipTrigger render={children} />
+      <TooltipTrigger
+        render={cloneElement(children, {
+          onBlur: (event: FocusEvent<HTMLElement>) => {
+            children.props.onBlur?.(event)
+            if (!event.currentTarget.contains(event.relatedTarget)) controller.close()
+          },
+          onFocus: (event: FocusEvent<HTMLElement>) => {
+            children.props.onFocus?.(event)
+            if (event.target.matches(':focus-visible')) {
+              controller.setOpen(true, {event: event.nativeEvent, reason: 'trigger-focus'})
+            }
+          },
+        })}
+      />
       <TooltipContent
         {...rest}
         {...sx(

@@ -22,6 +22,7 @@ const TOOLTIP_SHARED_PROPS: KitTooltipProps = {
   arrow: false,
   delay: TOOLTIP_DELAY_PROPS,
   placement: 'bottom',
+  portal: true,
 }
 
 /**
