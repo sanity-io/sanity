@@ -23,6 +23,7 @@ import {resolvePortalElement, usePortal} from '../../layer/Portal'
 import {useLayer} from '../../layer/useLayer'
 import {useLayerActivation} from '../../layer/useLayerActivation'
 import {paddingDefs, positionDefs, shapeDefs, sizeDefs, resolveProps} from '../../props'
+import {focusFirstDescendant, focusLastDescendant} from '../../utils/focus'
 import {mergeRefs} from '../../utils/mergeRefs'
 import {containerWidthToPx} from '../containerSizes'
 import {surface} from '../popup.css'
@@ -193,6 +194,28 @@ function DialogLayer(props: DialogProps & Omit<HTMLProps<HTMLDivElement>, 'as' |
     const handler = (event: MouseEvent) => handleOutsideMouseDown(event)
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
+  }, [])
+
+  // Base UI wraps the dialog in two focus guards and moves the focus off one on the next animation
+  // frame. Firefox and WebKit have the focus rest on the guard until then (and a second Tab leaves
+  // the page), so the focus is wrapped synchronously, first.
+  useEffect(() => {
+    const handler = (event: FocusEvent) => {
+      const guard = event.target
+      const root = rootRef.current
+      if (
+        !(guard instanceof HTMLElement) ||
+        !root ||
+        !guard.hasAttribute('data-base-ui-focus-guard')
+      ) {
+        return
+      }
+      if (guard.parentElement !== root.parentElement) return
+      if (guard.nextElementSibling === root) focusLastDescendant(root)
+      else if (guard.previousElementSibling === root) focusFirstDescendant(root)
+    }
+    document.addEventListener('focusin', handler)
+    return () => document.removeEventListener('focusin', handler)
   }, [])
 
   const rootProps = resolveProps(
