@@ -233,25 +233,33 @@ export const TextFields: Story = {
           <TextArea aria-label="Area disabled" rows={2} disabled defaultValue="Disabled" />
         </Row>
         <Row label="Select">
-          <Select aria-label="Select" defaultValue="b">
-            <option value="a">Option A</option>
-            <option value="b">Option B</option>
-          </Select>
+          <div className={field}>
+            <Select aria-label="Select" defaultValue="b">
+              <option value="a">Option A</option>
+              <option value="b">Option B</option>
+            </Select>
+          </div>
         </Row>
         <Row label="read-only">
-          <Select aria-label="Select read-only" readOnly defaultValue="b">
-            <option value="b">Option B</option>
-          </Select>
+          <div className={field}>
+            <Select aria-label="Select read-only" readOnly defaultValue="b">
+              <option value="b">Option B</option>
+            </Select>
+          </div>
         </Row>
         <Row label="disabled">
-          <Select aria-label="Select disabled" disabled defaultValue="b">
-            <option value="b">Option B</option>
-          </Select>
+          <div className={field}>
+            <Select aria-label="Select disabled" disabled defaultValue="b">
+              <option value="b">Option B</option>
+            </Select>
+          </div>
         </Row>
         <Row label="fontSize 1">
-          <Select aria-label="Select small" fontSize={1} padding={2} defaultValue="b">
-            <option value="b">Option B</option>
-          </Select>
+          <div className={field}>
+            <Select aria-label="Select small" fontSize={1} padding={2} defaultValue="b">
+              <option value="b">Option B</option>
+            </Select>
+          </div>
         </Row>
       </section>
     </BothSchemes>
@@ -308,22 +316,22 @@ export const Toggles: Story = {
       <section className={section}>
         <h3 className={heading}>Radio</h3>
         <Row label="unchecked">
-          <Radio aria-label="Unchecked" name="a" />
+          <Radio aria-label="Unchecked" />
         </Row>
         <Row label="checked">
-          <Radio aria-label="Checked" name="b" defaultChecked />
+          <Radio aria-label="Checked" defaultChecked />
         </Row>
         <Row label="invalid">
-          <Radio aria-label="Invalid" name="c" customValidity="No" />
-          <Radio aria-label="Invalid checked" name="d" customValidity="No" defaultChecked />
+          <Radio aria-label="Invalid" customValidity="No" />
+          <Radio aria-label="Invalid checked" customValidity="No" defaultChecked />
         </Row>
         <Row label="read-only">
-          <Radio aria-label="Read-only" name="e" readOnly />
-          <Radio aria-label="Read-only checked" name="f" readOnly defaultChecked />
+          <Radio aria-label="Read-only" readOnly />
+          <Radio aria-label="Read-only checked" readOnly defaultChecked />
         </Row>
         <Row label="disabled">
-          <Radio aria-label="Disabled" name="g" disabled />
-          <Radio aria-label="Disabled checked" name="h" disabled defaultChecked />
+          <Radio aria-label="Disabled" disabled />
+          <Radio aria-label="Disabled checked" disabled defaultChecked />
         </Row>
       </section>
       <section className={section}>
@@ -335,7 +343,7 @@ export const Toggles: Story = {
           <Switch aria-label="On" defaultChecked />
         </Row>
         <Row label="indeterminate">
-          <Switch aria-label="Indeterminate" indeterminate />
+          <Switch aria-label="Indeterminate" indeterminate onChange={() => {}} />
         </Row>
         <Row label="read-only">
           <Switch aria-label="Read-only" readOnly />

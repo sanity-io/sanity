@@ -3,8 +3,7 @@
 // literal `css()` call so the build extracts it into `bundle.css` and rewrites the call to its
 // class name, leaving no Panda runtime behind. Values come from the shared Sanity theme tokens.
 // Run: `node packages/sanity/src/ui-kit/controls/internal/generate.mjs`, then
-// `pnpm exec oxfmt packages/sanity/src/ui-kit/controls`.
-/* eslint-disable no-console */
+// `oxfmt packages/sanity/src/ui-kit/controls`.
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -160,4 +159,4 @@ fs.writeFileSync(
     `/**\n * The colors of a button per \`mode\` and \`tone\`: its \`--card-*\` variables for the enabled, hovered,\n * pressed, selected and disabled state, from \`colors.solid|ghost|bleed.<tone>.<state>.*\`.\n */\nexport const buttonColors = {\n${buttonColors}\n} as const\n`,
 )
 
-console.log('Generated the controls classes in', controlsDir)
+process.stdout.write(`Generated the controls classes in ${controlsDir}\n`)
