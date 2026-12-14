@@ -82,7 +82,7 @@ function DialogHarness(props: {onClose?: () => void}) {
 /** A view that renders a single button. */
 function mockView() {
   vi.mocked(loadFederatedAssetSourceModule).mockResolvedValue({
-    version: 1,
+    version: 2,
     render: (rootElement) => {
       const button = document.createElement('button')
       button.textContent = 'View button'
@@ -114,7 +114,7 @@ describe('FederatedAssetSourceDialog', () => {
   test('mounts the brokered view inside the full-surface dialog', async () => {
     const {settleChromaticEndState} = testHelpers()
     vi.mocked(loadFederatedAssetSourceModule).mockResolvedValue({
-      version: 1,
+      version: 2,
       render: (rootElement) => {
         rootElement.textContent = 'Brokered view content'
         return {dispose: noop}
