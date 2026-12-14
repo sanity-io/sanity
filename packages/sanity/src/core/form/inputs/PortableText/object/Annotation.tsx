@@ -6,6 +6,7 @@ import {type ComponentType, useCallback, useEffect, useMemo, useState} from 'rea
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {createRenderCallback} from '../../../../util/createRenderCallback'
 import {EMPTY_ARRAY} from '../../../../util/empty'
 import {isEmptyItem} from '../../../store/utils/isEmptyItem'
 import {useChildPresence} from '../../../studio/contexts/Presence'
@@ -187,7 +188,7 @@ export function Annotation(props: AnnotationProps): React.JSX.Element {
       renderInput,
       renderPreview,
       renderItem,
-      renderDefault: DefaultAnnotationComponent,
+      renderDefault: renderDefaultAnnotation,
       schemaType,
       selected,
       textElement: markersToolTip || text,
@@ -339,3 +340,5 @@ export const DefaultAnnotationComponent = (props: BlockAnnotationProps): React.J
     </Root>
   )
 }
+
+const renderDefaultAnnotation = createRenderCallback(DefaultAnnotationComponent)
