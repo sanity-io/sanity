@@ -1,4 +1,4 @@
-import {rem, Skeleton} from '@sanity/ui'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {memo} from 'react'
 
 import {type FIXME} from '../../../FIXME'
@@ -42,7 +42,9 @@ const FIELD_COMPONENTS: readonly FormNodeComponentKey[] = ['field', 'input']
 function FieldBestEffortFallback() {
   return (
     <FormRow>
-      <Skeleton data-testid="custom-field-fallback" radius={1} animated style={{height: rem(35)}} />
+      <div data-testid="custom-field-fallback">
+        <Skeleton radius={1} height="2.1875rem" />
+      </div>
     </FormRow>
   )
 }

@@ -1,7 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Path} from '@sanity/types'
 import {randomKey} from '@sanity/util/content'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {isDev} from '../../../../environment'
@@ -13,6 +16,17 @@ import {FormField} from '../../../components/formField/FormField'
 import {PatchEvent} from '../../../patch/PatchEvent'
 import {type MissingKeysError} from '../../../store/types/memberErrors'
 import {getMissingKeyPatches} from './missingKeyPatches'
+
+const styles = stylex.create({
+  suffix: {
+    display: 'flex',
+    flexDirection: 'column',
+    padding: primitives['--sanity-space-2'],
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 interface Props {
   error: MissingKeysError
@@ -37,17 +51,17 @@ export function MissingKeysAlert(props: Props) {
       <Alert
         status="warning"
         suffix={
-          <Flex padding={2} flexDirection="column">
+          <div {...stylex.props(styles.suffix)}>
             <Button
               onClick={handleFixMissingKeys}
               text={t('form.error.missing-keys-alert.add-button.text')}
               tone="caution"
             />
-          </Flex>
+          </div>
         }
         title={t('form.error.missing-keys-alert.title')}
       >
-        <Text as="p" muted size={1} trim={true} tone="caution">
+        <Text type="supporting" color="inherit" display="block" hasCapsize xstyle={styles.muted}>
           {t('form.error.missing-keys-alert.summary')}
         </Text>
 
@@ -58,11 +72,23 @@ export function MissingKeysAlert(props: Props) {
           tone="caution"
         >
           <VStack gap={3}>
-            <Text as="p" muted size={1} trim={true} tone="caution">
+            <Text
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.muted}
+            >
               <Translate t={t} i18nKey="form.error.missing-keys-alert.details.description" />
             </Text>
 
-            <Text as="p" muted size={1} trim={true} tone="caution">
+            <Text
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.muted}
+            >
               <Translate
                 t={t}
                 i18nKey="form.error.missing-keys-alert.details.additional-description"

@@ -1,18 +1,47 @@
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {BulbOutlineIcon} from '@sanity/icons/BulbOutline'
 import {UnknownIcon} from '@sanity/icons/Unknown'
-import {Card, type Theme, useClickOutsideEvent} from '@sanity/ui'
 import {resolveTypeName} from '@sanity/util/content'
+import * as stylex from '@stylexjs/stylex'
 import {type FocusEvent, useCallback, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Code, Text, VStack, Flex, Box, Icon} from 'ui5'
 
 import {Popover} from '../../../../ui-components/popover/Popover'
+import {StudioCard, useClickOutsideEvent} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 
-const PopoverCard = styled(Card)`
-  max-width: ${({theme}: {theme: Theme}) => theme.sanity.container[1] /* oxlint-disable-line no-deprecated -- will fix in follow up PR */}px;
-`
+const styles = stylex.create({
+  popoverCard: {
+    margin: primitives['--sanity-space-1'],
+    maxWidth: primitives['--sanity-container-1'],
+  },
+  hint: {
+    display: 'block',
+  },
+  hintIcon: {
+    display: 'inline',
+    margin: '-0.375rem',
+  },
+  button: {
+    flex: 1,
+  },
+  buttonIcon: {
+    margin: '-0.4375rem',
+  },
+  buttonIconBox: {
+    marginRight: primitives['--sanity-space-3'],
+  },
+  buttonText: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    minWidth: 0,
+  },
+})
 
 interface Props {
   value: unknown
@@ -52,79 +81,93 @@ export function IncompatibleItemType(props: Props) {
       constrainSize
       tone="default"
       content={
-        <PopoverCard margin={1} padding={3} onKeyDown={handleKeyDown} tabIndex={0} overflow="auto">
-          <VStack gap={4}>
-            <Text weight="medium" as="div" trim={true}>
+        <StudioCard
+          padding={3}
+          onKeyDown={handleKeyDown}
+          tabIndex={0}
+          overflow="auto"
+          xstyle={styles.popoverCard}
+        >
+          <VStack gap={5}>
+            <Text type="body" weight="medium" display="block" hasCapsize>
               <Translate
                 t={t}
                 i18nKey="inputs.array.error.type-is-incompatible-prompt"
                 values={{typeName}}
               />
             </Text>
-            <Text size={1} weight="medium" as="div" trim={true}>
+            <Text type="label" display="block" hasCapsize>
               {t('inputs.array.error.type-is-incompatible-title')}
             </Text>
-            <Text size={1} as="div" trim={true}>
+            <Text type="supporting" color="primary" display="block" hasCapsize>
               <Translate
                 t={t}
                 i18nKey="inputs.array.error.current-schema-not-declare-description"
                 values={{typeName}}
               />
             </Text>
-            <Box>
-              <Text size={1} as="div" trim={true}>
-                <Icon
-                  size={1}
-                  icon={<BulbOutlineIcon />}
-                  style={{margin: '-0.375rem', display: 'inline'}}
-                />{' '}
+            <div>
+              <Text type="supporting" color="primary" display="block" hasCapsize>
+                <Icon icon={BulbOutlineIcon} size="md" xstyle={styles.hintIcon} />{' '}
                 {t('inputs.array.error.can-delete-but-no-edit-description')}
               </Text>
-            </Box>
+            </div>
             <VStack gap={2}>
-              <Text size={1} weight="medium" as="div" trim={true}>
+              <Text type="label" display="block" hasCapsize>
                 {t('inputs.array.error.json-representation-description')}
               </Text>
-              <Card padding={2} overflow="auto" border>
-                <Code size={1} language="json" trim>
-                  {JSON.stringify(value, null, 2)}
-                </Code>
-              </Card>
+              <StudioCard padding={2} overflow="auto" border>
+                <CodeBlock
+                  code={JSON.stringify(value, null, 2)}
+                  language="json"
+                  size="sm"
+                  container="section"
+                  hasCopyButton={false}
+                  hasLanguageLabel={false}
+                  width="100%"
+                />
+              </StudioCard>
             </VStack>
           </VStack>
-        </PopoverCard>
+        </StudioCard>
       }
     >
-      <Card
+      <StudioCard
         as="button"
         type="button"
         radius={2}
         tone="inherit"
         paddingX={2}
         paddingY={3}
-        flex={1}
         onFocus={onFocus}
         onClick={handleShowDetails}
         onKeyDown={handleKeyDown}
-        __unstable_focusRing
+        focusRing
+        xstyle={styles.button}
         {...rest}
       >
-        <Flex alignItems="center">
-          <Box marginRight={3}>
-            <Icon icon={<UnknownIcon />} style={{margin: '-0.4375rem'}} />
-          </Box>
+        <HStack align="center">
+          <div {...stylex.props(styles.buttonIconBox)}>
+            <Icon icon={UnknownIcon} size="lg" xstyle={styles.buttonIcon} />
+          </div>
 
-          <Box flexBasis="0%" flexGrow={1}>
-            <Text size={1} truncate={1} as="div" trim={true}>
+          <div {...stylex.props(styles.buttonText)}>
+            <Text
+              type="supporting"
+              color="primary"
+              maxLines={1}
+              hasTruncateTooltip={false}
+              hasCapsize
+            >
               <Translate
                 t={t}
                 i18nKey="inputs.array.error.type-is-incompatible-prompt"
                 values={{typeName: typeName}}
               />
             </Text>
-          </Box>
-        </Flex>
-      </Card>
+          </div>
+        </HStack>
+      </StudioCard>
     </Popover>
   )
 }

@@ -1,10 +1,10 @@
+import {Skeleton} from '@astryxdesign/core/Skeleton'
 import {useTelemetry} from '@sanity/telemetry/react'
 import {type Path} from '@sanity/types'
-import {rem, Skeleton} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useMemo, useRef} from 'react'
 import {tap} from 'rxjs/operators'
 
+import {useStudioToast} from '../../../../astryx'
 import {pathToString} from '../../../../field/paths/helpers'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useResolveInitialValueForType} from '../../../../store/document/useResolveInitialValueForType'
@@ -126,7 +126,7 @@ export function ArrayOfObjectsItem(props: MemberItemProps) {
     },
     [onPathOpen, onSetPathCollapsed],
   )
-  const toast = useToast()
+  const toast = useStudioToast()
 
   const telemetryInsertSiblingsTelemetry = useCallback(
     (event: Omit<ArrayInputInsertEvent<ObjectItem>, 'referenceItem'>) => {
@@ -485,7 +485,9 @@ const OBJECT_ITEM_COMPONENTS: readonly FormNodeComponentKey[] = ['item']
 // The height of a default preview row
 function ObjectItemBestEffortFallback() {
   return (
-    <Skeleton data-testid="custom-item-fallback" radius={1} animated style={{height: rem(59)}} />
+    <div data-testid="custom-item-fallback">
+      <Skeleton radius={1} height="3.6875rem" />
+    </div>
   )
 }
 

@@ -1,6 +1,9 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type Path} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
-import {Text, Flex, VStack} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {isDev} from '../../../../environment'
@@ -12,6 +15,17 @@ import {FormField} from '../../../components/formField/FormField'
 import {set} from '../../../patch/patch'
 import {PatchEvent} from '../../../patch/PatchEvent'
 import {type DuplicateKeysError} from '../../../store/types/memberErrors'
+
+const styles = stylex.create({
+  suffix: {
+    display: 'flex',
+    flexDirection: 'column',
+    padding: primitives['--sanity-space-2'],
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 interface Props {
   path: Path
@@ -43,17 +57,17 @@ export function DuplicateKeysAlert(props: Props) {
       <Alert
         status="warning"
         suffix={
-          <Flex padding={2} flexDirection="column">
+          <div {...stylex.props(styles.suffix)}>
             <Button
               onClick={handleFixDuplicateKeys}
               text={t('form.error.duplicate-keys-alert.generate-button.text')}
               tone="caution"
             />
-          </Flex>
+          </div>
         }
         title={t('form.error.duplicate-keys-alert.title')}
       >
-        <Text as="p" muted size={1} trim={true} tone="caution">
+        <Text type="supporting" color="inherit" display="block" hasCapsize xstyle={styles.muted}>
           {t('form.error.duplicate-keys-alert.summary')}
         </Text>
 
@@ -64,11 +78,23 @@ export function DuplicateKeysAlert(props: Props) {
           tone="caution"
         >
           <VStack gap={3}>
-            <Text as="p" muted size={1} trim={true} tone="caution">
+            <Text
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.muted}
+            >
               <Translate t={t} i18nKey="form.error.duplicate-keys-alert.details.description" />
             </Text>
 
-            <Text as="p" muted size={1} trim={true} tone="caution">
+            <Text
+              type="supporting"
+              color="inherit"
+              display="block"
+              hasCapsize
+              xstyle={styles.muted}
+            >
               <Translate
                 t={t}
                 i18nKey="form.error.duplicate-keys-alert.details.additional-description"

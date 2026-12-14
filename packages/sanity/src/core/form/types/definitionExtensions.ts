@@ -363,7 +363,7 @@ declare module '@sanity/types' {
      * See also {@link BlockDecoratorProps | BlockDecoratorProps}
      *
      * @public
-     * @remarks - Try not to hard code CSS properties that could be derived from `@sanity/ui`.
+     * @remarks - Try not to hard code CSS properties that could be derived from the studio theme.
      * This will make sure your rendering looks good independent of the theme context it appears in.
      * - Don't render arbitrary text nodes as this will confuse the editor with
      * what is editable text and not. If you need arbitrary text, make sure to wrap them in in a
@@ -386,19 +386,19 @@ declare module '@sanity/types' {
      * See also {@link BlockStyleProps | BlockStyleProps}
      *
      * @public
-     * @remarks - Try not to hard code CSS properties that could be derived from `@sanity/ui`.
+     * @remarks - Try not to hard code CSS properties that could be derived from the studio theme.
      * This will make sure your rendering looks good independent of the theme context it appears in.
      * - Don't render arbitrary text nodes as this will confuse the editor with
      * what is editable text and not. If you need arbitrary text, make sure to wrap them in in a
      * container with `contentEditable={false}`.
      * @example Example of rendering a custom style for article leads which is bigger,
-     * and bolder, but will adapt to what the current `@sanity/ui` theme has defined
-     * as actual values for weight "bold" and `size={3}`.
+     * and bolder, but will adapt to what the current studio theme has defined
+     * as actual values for the large text type and weight "bold".
      * ```ts
-     * import {Text} from '@sanity/ui'
+     * import {Text} from '@astryxdesign/core/Text'
      *
      * const LeadStyle = (props: BlockStyleProps) => (
-     *   <Text weight="bold" size={3}>
+     *   <Text type="large" weight="bold">
      *     {props.children}
      *   </Text>
      * )
@@ -413,7 +413,7 @@ declare module '@sanity/types' {
      * See also {@link BlockListItemProps | BlockListItemProps}
      *
      * @public
-     * @remarks - Try not to hard code CSS properties that could be derived from `@sanity/ui`.
+     * @remarks - Try not to hard code CSS properties that could be derived from the studio theme.
      * This will make sure your rendering looks good independent of the theme context it appears in.
      * - Don't render arbitrary text nodes as this will confuse the editor with
      * what is editable text and not. If you need arbitrary text, make sure to wrap them in in a
