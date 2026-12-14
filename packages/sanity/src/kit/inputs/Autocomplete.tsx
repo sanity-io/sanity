@@ -338,9 +338,12 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   const handleDismissKey = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'Escape') dismissQuery()
   }
+  const blurTimeoutRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(blurTimeoutRef.current), [])
   const handleRootBlur = () => {
-    // Focus moves after `blur`; check where it landed once it has
-    setTimeout(() => {
+    // Focus moves after `blur`; check where it landed once it has, unless the field unmounts first
+    clearTimeout(blurTimeoutRef.current)
+    blurTimeoutRef.current = setTimeout(() => {
       const active = document.activeElement
       if (
         active &&
