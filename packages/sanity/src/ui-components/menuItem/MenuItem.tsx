@@ -1,29 +1,35 @@
-/* oxlint-disable no-restricted-imports */
-import {Badge} from '@sanity/ui'
-import {MenuItem as UIMenuItem, type MenuItemProps as UIMenuItemProps} from '@sanity/ui/menu'
-import {type ElementType, type ReactNode, useMemo} from 'react'
-import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
+import {
+  type ComponentPropsWithoutRef,
+  type ElementType,
+  type ReactNode,
+  type Ref,
+  useMemo,
+} from 'react'
+import {Badge, Box, Flex, Icon, type IconProps, Menu as UIMenu} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
+import {type CardTone} from '../tones/tones'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
-import {previewWrapper, subtitleText} from './MenuItem.css'
+import {previewWrapper} from './MenuItem.css'
 
 const FONT_SIZE = 1
-const SUBTITLE_FONT_SIZE = 0
 
 /** @internal */
 export type MenuItemProps<E extends ElementType = 'button'> = Omit<
-  UIMenuItemProps<E>,
-  'children' | 'icon' | 'iconRight' | 'text'
+  ComponentPropsWithoutRef<E>,
+  'children' | 'ref'
 > & {
+  /** The element or component to render. Defaults to a `button`. */
+  as?: E
   badgeText?: string
   /**
-   * Usage of `children` is not supported, import `MenuItem` from `@sanity/ui` instead.
+   * Usage of `children` is not supported, import `Menu.Button` from `ui5` instead.
    */
   children?: undefined
   disabled?: boolean
-  icon?: UIMenuItemProps['icon']
-  iconRight?: UIMenuItemProps['iconRight']
+  hotkeys?: string[]
+  icon?: ElementType | ReactNode
+  iconRight?: ElementType | ReactNode
   /**
    * Previews should be 25x25.
    */
@@ -32,7 +38,16 @@ export type MenuItemProps<E extends ElementType = 'button'> = Omit<
    * Optional render callback which receives menu item content.
    */
   renderMenuItem?: (menuItemContent: React.JSX.Element) => ReactNode
+  ref?: Ref<HTMLElement>
+  /** Marks the row as the current choice. */
+  selected?: boolean
+  /** Marks the row as a toggle that is on. */
+  pressed?: boolean
   text?: string
+  /**
+   * Colours the row's text. `primary` has no `@sanity/ui` 5 tone, so it draws like the default.
+   */
+  tone?: CardTone
   tooltipProps?: TooltipProps | null
   /**
    * Optional subtitle prop for the menu item.
@@ -44,6 +59,11 @@ export type MenuItemProps<E extends ElementType = 'button'> = Omit<
    * Not recommended, but is applied to the workspace menu button..
    */
   __unstable_space?: number
+}
+
+function toneClassName(tone: CardTone | undefined): string | undefined {
+  if (!tone || tone === 'default' || tone === 'primary' || tone === 'transparent') return undefined
+  return `sui-tone-${tone}`
 }
 
 /**
@@ -61,19 +81,24 @@ export function MenuItem<E extends ElementType = 'button'>({
   ref,
   badgeText,
   children: childrenProp,
+  className,
   disabled,
   hotkeys,
   icon: IconComponent,
   iconRight: IconRightComponent,
+  pressed,
   preview = null,
   renderMenuItem,
+  selected,
   text,
+  tone,
   tooltipProps,
   __unstable_subtitle,
   __unstable_space,
   ...rest
 }: MenuItemProps<E>) {
-  const menuItemContent = useMemo(() => {
+  const start = useMemo(() => {
+    if (!preview && !IconComponent) return undefined
     return (
       <Flex alignItems="center" gap={2}>
         {preview && (
@@ -88,103 +113,58 @@ export function MenuItem<E extends ElementType = 'button'>({
           </Box>
         )}
         {IconComponent && (
-          <Box paddingRight={1}>
-            <Icon
-              size={FONT_SIZE}
-              icon={IconComponent as IconProps['icon']}
-              style={{
-                marginInline: '-0.375rem',
-                marginBlock: '-0.5rem',
-                color: 'var(--card-icon-color)',
-              }}
-            />
-          </Box>
-        )}
-        {text && (
-          <Flex
-            flexBasis="0%"
-            flexGrow={1}
-            gap={__unstable_subtitle ? 1 : 2}
-            flexDirection="column"
-          >
-            <Text
-              size={FONT_SIZE}
-              truncate={1}
-              weight="medium"
-              as="div"
-              trim={true}
-              style={{color: 'var(--card-fg-color)'}}
-            >
-              {text}
-            </Text>
-            {__unstable_subtitle && (
-              <Text
-                className={subtitleText}
-                size={SUBTITLE_FONT_SIZE}
-                truncate={1}
-                weight="medium"
-                muted
-                as="div"
-                trim={true}
-                style={{color: 'var(--card-muted-fg-color)'}}
-              >
-                {__unstable_subtitle}
-              </Text>
-            )}
-          </Flex>
-        )}
-        {(badgeText || hotkeys || IconRightComponent) && (
-          <Flex alignItems="center" gap={3} marginLeft={3}>
-            {hotkeys && <Hotkeys keys={hotkeys} style={{marginTop: -4, marginBottom: -4}} />}
-
-            {badgeText && (
-              <Badge fontSize={0} style={{marginTop: -4, marginBottom: -4}}>
-                {badgeText}
-              </Badge>
-            )}
-
-            {IconRightComponent && (
-              <Icon
-                size={FONT_SIZE}
-                icon={IconRightComponent as IconProps['icon']}
-                style={{margin: '-0.375rem', color: 'var(--card-icon-color)'}}
-              />
-            )}
-          </Flex>
+          <Icon size={FONT_SIZE} icon={IconComponent as IconProps['icon']} trim={true} />
         )}
       </Flex>
     )
-  }, [
-    preview,
-    disabled,
-    __unstable_space,
-    IconComponent,
-    text,
-    __unstable_subtitle,
-    badgeText,
-    hotkeys,
-    IconRightComponent,
-  ])
+  }, [IconComponent, __unstable_space, disabled, preview])
+
+  const end = useMemo(() => {
+    if (!hotkeys && !badgeText && !IconRightComponent) return undefined
+    return (
+      <Flex alignItems="center" gap={3}>
+        {hotkeys && <Hotkeys keys={hotkeys} />}
+        {badgeText && <Badge density="compact" text={badgeText} />}
+        {IconRightComponent && (
+          <Icon size={FONT_SIZE} icon={IconRightComponent as IconProps['icon']} trim={true} />
+        )}
+      </Flex>
+    )
+  }, [IconRightComponent, badgeText, hotkeys])
+
+  const customContent =
+    typeof childrenProp === 'undefined' && typeof renderMenuItem === 'function'
+      ? renderMenuItem(
+          <Flex alignItems="center" gap={2}>
+            {start}
+            {text}
+            {end}
+          </Flex>,
+        )
+      : undefined
 
   const children = (
-    <UIMenuItem
+    <UIMenu.Button
+      {...(rest as object)}
+      aria-disabled={disabled || undefined}
+      className={[toneClassName(tone), className].filter(Boolean).join(' ') || undefined}
+      current={selected || pressed}
+      data-disabled={disabled || undefined}
+      data-selected={selected || undefined}
       disabled={disabled}
-      paddingLeft={preview ? 1 : 3}
-      paddingRight={3}
-      paddingY={preview ? 1 : 3}
-      ref={ref}
-      // UIMenuItem is not invoked with E, so forwarded `as` props need a wide cast.
-      {...(rest as UIMenuItemProps)}
+      end={customContent === undefined ? end : undefined}
+      ref={ref as Ref<HTMLButtonElement>}
+      start={customContent === undefined ? start : undefined}
+      subtext={__unstable_subtitle}
+      text={customContent === undefined ? text : undefined}
     >
-      {typeof childrenProp === 'undefined' && typeof renderMenuItem === 'function'
-        ? renderMenuItem(menuItemContent)
-        : menuItemContent}
-    </UIMenuItem>
+      {customContent}
+    </UIMenu.Button>
   )
 
   if (tooltipProps) {
     return (
-      <Tooltip content={tooltipProps?.content} portal {...tooltipProps}>
+      <Tooltip content={tooltipProps?.content} {...tooltipProps}>
         {/* This div is needed to make the tooltip work in disabled menu items */}
         <div>{children}</div>
       </Tooltip>

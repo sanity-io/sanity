@@ -107,6 +107,7 @@ export {
   LoggedOutReasonContext,
 } from '../_singletons/context/LoggedOutReasonContext'
 export {MediaLibraryIdsContext} from '../_singletons/context/MediaLibraryIdsContext'
+export {MenuContentContext} from '../_singletons/context/MenuContentContext'
 export {MentionUserContext} from '../_singletons/context/MentionUserContext'
 export {MountedToolsContext} from '../_singletons/context/MountedToolsContext'
 export {NavbarContext} from '../_singletons/context/NavbarContext'
