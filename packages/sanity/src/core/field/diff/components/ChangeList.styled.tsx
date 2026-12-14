@@ -1,10 +1,17 @@
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 
-import {changeListWrapper} from './ChangeList.css'
+import {sx} from '../../../../kit/sx'
+
+const styles = stylex.create({
+  changeListWrapper: {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+  },
+})
 
 export function ChangeListWrapper(props: ComponentProps<'div'>) {
-  const {className, ...rest} = props
+  const {className, style, ...rest} = props
 
-  return <div {...rest} className={clsx(changeListWrapper, className)} />
+  return <div {...rest} {...sx(styles.changeListWrapper, className, style)} />
 }

@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import {Box, Flex, Text} from 'ui5'
 
 import {useCompactTimeAgo} from '../../hooks/useRelativeTime'
@@ -7,9 +8,29 @@ import {readVersionType} from '../../util/versionsUtils'
 import {DocumentStatusIcon} from '../documentStatusIndicator/DocumentVersionsStatusIndicator'
 import {getAudienceName} from './getAudienceName'
 import {getGroupedDocumentVersionStatusTimestampKey} from './getDocumentVersionStatusTimestampKey'
-import {lineIcons, lineName, root} from './GroupedDocumentVersionsStatus.css'
 import {type DocumentVersionStatusGroup} from './sortDocumentVersionsForStatus'
 import {latestEdit, useDocumentVersionStatusGroups} from './useDocumentVersionStatusGroups'
+
+const styles = stylex.create({
+  root: {
+    maxWidth: 440,
+    minWidth: 400,
+    width: 'max-content',
+  },
+
+  lineName: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 'auto',
+    minWidth: 96,
+  },
+
+  lineIcons: {
+    display: 'flex',
+    flex: 'none',
+    gap: 2,
+  },
+})
 
 const MAX_LINES = 7
 
@@ -46,7 +67,7 @@ export function GroupedDocumentVersionsStatus({documentGroupId}: {documentGroupI
     .reduce((count, group) => count + group.items.length, 0)
 
   return (
-    <div className={root} data-testid="document-versions-status">
+    <div {...stylex.props(styles.root)} data-testid="document-versions-status">
       {groups.slice(0, MAX_LINES).map((group, index) => (
         <AudienceLine group={group} key={group.variantId ?? 'default'} index={index} />
       ))}
@@ -89,7 +110,7 @@ function AudienceLine({group, index}: {group: DocumentVersionStatusGroup; index:
       paddingRight={2}
       borderTop={index > 0}
     >
-      <Box className={lineName}>
+      <Box className={stylex.props(styles.lineName).className}>
         <Text size={1} truncate={1}>
           {name}
         </Text>
@@ -99,7 +120,7 @@ function AudienceLine({group, index}: {group: DocumentVersionStatusGroup; index:
           {t(getGroupedDocumentVersionStatusTimestampKey(version, liveEdit), {date: timeAgo})}
         </Text>
       </Box>
-      <div className={lineIcons}>
+      <div {...stylex.props(styles.lineIcons)}>
         {ICON_KINDS.map((kind) => {
           const item = group.items.find((candidate) => readVersionType(candidate.version) === kind)
           return item ? <DocumentStatusIcon key={kind} kind={kind} release={item.release} /> : null

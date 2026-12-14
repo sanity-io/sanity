@@ -1,5 +1,6 @@
 import {studioPath} from '@sanity/client/csm'
 import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ErrorInfo, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {type Path} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
@@ -21,7 +22,12 @@ import {
   type StructureDocumentPaneParams,
 } from '../types'
 import {usePresentationTool} from '../usePresentationTool'
-import {wrappedCode} from './DocumentPane.css'
+
+const styles = stylex.create({
+  wrappedCode: {
+    whiteSpace: 'pre-wrap',
+  },
+})
 
 export function DocumentPane(props: {
   documentId: string
@@ -96,7 +102,7 @@ export function DocumentPane(props: {
               <Eyebrow muted size={0} tone="critical" as="div" trim>
                 {t('presentation-error.label')}
               </Eyebrow>
-              <Code className={wrappedCode} size={1} trim>
+              <Code className={stylex.props(styles.wrappedCode).className} size={1} trim>
                 {errorParams.error.message}
               </Code>
             </VStack>

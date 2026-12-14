@@ -3,6 +3,7 @@ import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type Asset, type AssetFromSource, type AssetSourceComponentProps} from '@sanity/types'
 import {Card} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import uniqueId from 'lodash-es/uniqueId.js'
 import {
   type KeyboardEvent,
@@ -26,7 +27,17 @@ import {Translate} from '../../../../i18n/Translate'
 import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../../studioClient'
 import {FileListView} from '../file/FileListView'
 import {ImageListView} from '../image/ImageListView'
-import {cardLoadMore} from './SelectAssetsDialog.css'
+
+const styles = stylex.create({
+  cardLoadMore: {
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--card-border-color)',
+    position: 'sticky',
+    bottom: 0,
+    zIndex: 200,
+  },
+})
 
 const PER_PAGE = 200
 const ASSET_TYPE_IMAGE = 'sanity.imageAsset'
@@ -293,7 +304,7 @@ function SelectAssetsComponent(props: AssetSourceComponentProps & RefAttributes<
           />
         )}
         {assets.length > 0 && !isLastPage && (
-          <Card className={cardLoadMore} tone="default" padding={4}>
+          <Card className={stylex.props(styles.cardLoadMore).className} tone="default" padding={4}>
             <Flex flexDirection="column">
               <Button
                 type="button"

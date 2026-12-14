@@ -1,8 +1,10 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 // oxlint-disable-next-line no-restricted-imports -- the select is a ghost Button holding its own layout (glyph, value, chevron); Studio's Button only takes text and icons
 import {Button as UIButton, Label, TextInput} from '@sanity/ui'
 import {MenuDivider} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentProps,
   type ComponentType,
@@ -19,9 +21,10 @@ import {
 import {CreateVariantInfoTooltipContext} from 'sanity/_singletons'
 import {Box, Flex, Text} from 'ui5'
 
+import {sx} from '../../../../kit/sx'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
-import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {menuOverflowStyles} from '../../../../ui-components/menuButton/menuOverflow.styles'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
@@ -29,17 +32,118 @@ import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../../i18n/localeNamespaces'
-import {
-  createVariantPickerDescription,
-  createVariantPickerField,
-  createVariantPickerGlyph,
-  createVariantPickerInfo,
-  createVariantPickerInfoButton,
-  createVariantPickerMenu,
-  createVariantPickerMutedGlyph,
-  createVariantPickerSelect,
-  createVariantPickerTitleRow,
-} from './CreateVariantPicker.css'
+
+const styles = stylex.create({
+  // A title over its select, sharing one left edge.
+  field: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: primitives['--sanity-space-2'],
+  },
+
+  // The title and its info button, on the title's text line.
+  titleRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: primitives['--sanity-space-1'],
+  },
+
+  // The info button's box: zero high with visible overflow, so the button is centred on the title
+  // line without making the line taller.
+  info: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    height: 0,
+    overflow: 'visible',
+  },
+
+  // The info glyph takes the muted foreground, the chevron's colour (about 4.5:1 light, 5.3:1
+  // dark), rather than the bleed button's icon colour.
+  infoButton: {
+    '--card-icon-color': {
+      'default': null,
+      ':not(:hover):not(:hover):not(:hover)': 'var(--card-muted-fg-color)',
+    },
+  },
+
+  // The quieter line under a select.
+  description: {
+    minWidth: 0,
+  },
+
+  // The select, the size of the "Create variant definition" dialog's condition inputs. The height
+  // is in rem, so it grows with the reader's font size.
+  select: {
+    'width': '100%',
+    'minWidth': 0,
+    'height': '2.0625rem',
+    'paddingBlock': 0,
+    // The select's 1px edge is the button's `--card-border-color`, about 1.25:1 against the card
+    // in both schemes, and its fill is barely darker than the card, so nothing marked the field
+    // (WCAG 1.4.11 asks 3:1 for a component's boundary). The edge takes the muted foreground
+    // instead, the chevron's colour (about 4.5:1 light, 5.3:1 dark). The repeated condition beats
+    // the button's own hover and pressed rules, which set the border colour again; the focus ring
+    // replaces the edge as before, and a disabled select keeps its disabled border.
+    '--card-border-color': {
+      'default': null,
+      ':not(:disabled):not(:disabled):not(:disabled)': 'var(--card-muted-fg-color)',
+    },
+  },
+
+  // A glyph in the select keeps its natural size and is centred on the text line. The zero-high
+  // box with visible overflow keeps it from changing the select's height.
+  glyph: {
+    display: 'inline-flex',
+    flexShrink: 0,
+    alignItems: 'center',
+    height: 0,
+    overflow: 'visible',
+    fontSize: '0.9375rem',
+    lineHeight: 0,
+  },
+
+  // The glyph of an empty select, and the chevron, are muted, whatever colour the glyph owns. A
+  // variant mark paints itself in the variant colour, so it reads `data-muted-glyph` to follow.
+  mutedGlyph: {
+    '--icon-color': 'var(--card-muted-fg-color)',
+    '--card-icon-color': 'var(--card-muted-fg-color)',
+    'color': 'var(--card-muted-fg-color)',
+  },
+
+  // The menu: as wide as its select, never narrower than `MIN_MENU_WIDTH` (set inline). The search
+  // field stays pinned above the list, which scrolls as in every other studio menu. Long names end
+  // in an ellipsis instead of widening the menu.
+  menu: {
+    maxWidth: `calc(100vw - 2 * ${primitives['--sanity-space-3']})`,
+    display: 'flex',
+    flexDirection: 'column',
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '0%',
+    minHeight: 0,
+    overflow: 'hidden',
+  },
+
+  // The `display` of the `@sanity/ui` Stack is set with two classes, so this beats it with more
+  menuStack: {
+    display: {
+      'default': null,
+      ':not([hidden]):not([hidden]):not([hidden])': 'flex',
+    },
+    flexDirection: 'column',
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '0%',
+    minHeight: 0,
+    gap: 0,
+    overflow: 'hidden',
+  },
+
+  menuItem: {
+    minWidth: 0,
+    maxWidth: '100%',
+  },
+})
 
 /**
  * The narrowest a select's menu opens, whatever the select's width: wide enough for a long variant
@@ -71,9 +175,31 @@ const NO_OPTIONS: CreateVariantPickerOption[] = []
  * The menu does not move the focus to an item when it opens (not even for a keyboard open): the
  * search field takes it, see `useFocusSearchOnOpen`.
  */
-const FilterMenu: ComponentType<ComponentProps<typeof Menu>> = (props) => (
-  <Menu {...props} shouldFocus={null} />
-)
+const FilterMenu: ComponentType<ComponentProps<typeof Menu>> = ({ref, ...props}) => {
+  // The `Stack` inside the menu is rendered by `@sanity/ui` and takes no props, so it gets its
+  // StyleX class here: the search field stays pinned above the list, which scrolls
+  const handleRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      const stack = element?.querySelector(':scope > [data-ui="Stack"]')
+      const classNames = stylex.props(styles.menuStack).className?.split(' ') ?? []
+      stack?.classList.add(...classNames)
+
+      if (typeof ref === 'function') return ref(element)
+      if (ref) ref.current = element
+      return undefined
+    },
+    [ref],
+  )
+
+  return (
+    <Menu
+      {...props}
+      {...sx(styles.menu, props.className, props.style)}
+      ref={handleRef}
+      shouldFocus={null}
+    />
+  )
+}
 
 /**
  * A Sanity icon in a box as wide as the ink it paints, so its left edge is the ink's left edge.
@@ -212,6 +338,7 @@ export const CreateVariantPicker: ComponentType<{
       key={option.key}
       __unstable_subtitle={option.subtitle}
       aria-checked={option.key === value?.key}
+      className={stylex.props(styles.menuItem).className}
       icon={option.icon}
       role="menuitemradio"
       text={option.text}
@@ -225,10 +352,10 @@ export const CreateVariantPicker: ComponentType<{
   const glyph = empty ? emptyIcon : (value.selectIcon ?? (value.icon as ReactNode))
 
   return (
-    <div className={createVariantPickerField} data-testid={`${testId}-field`}>
+    <div {...stylex.props(styles.field)} data-testid={`${testId}-field`}>
       {/* A plain title, not a <label>: clicking a label for a button clicks the button, which
           would open the menu from the title. The select takes its name from the title instead. */}
-      <div className={createVariantPickerTitleRow} data-testid={`${testId}-title-row`}>
+      <div {...stylex.props(styles.titleRow)} data-testid={`${testId}-title-row`}>
         <Text size={1} weight="medium" id={titleId} data-testid={`${testId}-title`}>
           {label}
         </Text>
@@ -248,7 +375,7 @@ export const CreateVariantPicker: ComponentType<{
           <UIButton
             aria-labelledby={`${titleId} ${id}`}
             aria-describedby={description ? descriptionId : undefined}
-            className={createVariantPickerSelect}
+            className={stylex.props(styles.select).className}
             data-testid={`${testId}-button`}
             disabled={
               disabled ||
@@ -259,14 +386,16 @@ export const CreateVariantPicker: ComponentType<{
               )
             }
             mode="ghost"
-            padding={3}
+            paddingX={3}
+            paddingY={0}
             radius={2}
             title={value?.text}
           >
             <Flex alignItems="center" gap={2} minWidth="0">
               {glyph && (
                 <span
-                  className={empty ? createVariantPickerMutedGlyph : createVariantPickerGlyph}
+                  {...stylex.props(styles.glyph, empty && styles.mutedGlyph)}
+                  data-muted-glyph={empty ? '' : undefined}
                   data-testid={`${testId}-glyph`}
                 >
                   {glyph}
@@ -283,7 +412,7 @@ export const CreateVariantPicker: ComponentType<{
                   {value?.text ?? placeholder}
                 </Text>
               </Box>
-              <span className={createVariantPickerMutedGlyph}>
+              <span {...stylex.props(styles.glyph, styles.mutedGlyph)} data-muted-glyph="">
                 <ChevronDownIcon />
               </span>
             </Flex>
@@ -291,7 +420,6 @@ export const CreateVariantPicker: ComponentType<{
         }
         menu={
           <FilterMenu
-            className={createVariantPickerMenu}
             data-testid={testId}
             padding={1}
             style={{
@@ -327,7 +455,7 @@ export const CreateVariantPicker: ComponentType<{
               </Box>
             ) : (
               <Flex
-                className={menuOverflowScroller}
+                className={stylex.props(menuOverflowStyles.scroller).className}
                 flexDirection="column"
                 flexGrow={1}
                 flexShrink={1}
@@ -376,7 +504,7 @@ export const CreateVariantPicker: ComponentType<{
       />
       {description && (
         <Text
-          className={createVariantPickerDescription}
+          className={stylex.props(styles.description).className}
           data-testid={`${testId}-description`}
           id={descriptionId}
           muted
@@ -419,7 +547,7 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
   }, [id, reportShown])
 
   return (
-    <span className={createVariantPickerInfo}>
+    <span {...stylex.props(styles.info)}>
       <Tooltip
         // Plain text, so it takes the standard tooltip's text size like every other tooltip
         content={info.text}
@@ -428,7 +556,7 @@ function InfoButton({info, testId}: {info: {text: string; label: string}; testId
       >
         <UIButton
           aria-label={info.label}
-          className={createVariantPickerInfoButton}
+          className={stylex.props(styles.infoButton).className}
           data-testid={testId}
           fontSize={1}
           icon={InfoOutlineIcon}

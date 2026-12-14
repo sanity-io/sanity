@@ -1,11 +1,17 @@
 import {TextInput} from '@sanity/ui'
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 
-import {timeInput} from './TimeInput.css'
+import {sx} from '../../../../kit/sx'
+
+const styles = stylex.create({
+  timeInput: {
+    lineHeight: 1,
+  },
+})
 
 export function TimeInput(props: ComponentProps<typeof TextInput>) {
-  const {className, ...rest} = props
+  const {className, style, ...rest} = props
 
-  return <TextInput {...rest} type="time" className={clsx(timeInput, className)} />
+  return <TextInput {...rest} type="time" {...sx(styles.timeInput, className, style)} />
 }

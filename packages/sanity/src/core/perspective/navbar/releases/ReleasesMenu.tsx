@@ -2,6 +2,7 @@ import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {clsx} from 'clsx'
 import {type ChangeEvent, lazy, Suspense, useCallback, useState} from 'react'
 import {styled} from 'styled-components'
@@ -9,7 +10,7 @@ import {Box, Flex} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
-import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
+import {menuOverflowStyles} from '../../../../ui-components/menuButton/menuOverflow.styles'
 import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -249,7 +250,9 @@ export function ReleasesMenu({
               {variantsEnabled && <MenuSectionDivider placement="end" />}
             </Box>
             <Flex
-              className={variantsEnabled ? menuOverflowScroller : undefined}
+              className={
+                variantsEnabled ? stylex.props(menuOverflowStyles.scroller).className : undefined
+              }
               flexDirection="column"
               overflowY="auto"
               ref={variantsEnabled ? menuScrollerRef : undefined}

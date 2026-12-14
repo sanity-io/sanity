@@ -5,6 +5,7 @@ import {Badge, Button, Inline, useElementSize} from '@sanity/ui'
 // oxlint-disable-next-line no-restricted-imports
 import {MenuItem} from '@sanity/ui/menu'
 import {isEqual} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {
   type PropsWithChildren,
   useCallback,
@@ -25,7 +26,8 @@ import {useFormCallbacks} from '../../studio/contexts/FormCallbacks'
 import {NestedObjectOpened} from '../../studio/tree-editing/__telemetry__/nestedObjects.telemetry'
 import {shouldBeInBreadcrumb} from '../../studio/tree-editing/utils/build-tree-editing-state/utils'
 import {useFormBuilder} from '../../useFormBuilder'
-import {breadcrumbItem, breadcrumbSurface} from './DialogBreadcrumbs.css'
+import {breadcrumbStyles} from './DialogBreadcrumbs.styles'
+import {pressAreaMarker} from './DialogBreadcrumbs.stylex'
 
 const MAX_LENGTH = 5
 const SEPARATOR = '/'
@@ -93,7 +95,7 @@ export function BreadcrumbItemContent({
   capitalize?: boolean
 }) {
   return (
-    <Box className={breadcrumbSurface} padding={1} radius={2}>
+    <Box className={stylex.props(breadcrumbStyles.surface).className} padding={1} radius={2}>
       <Flex alignItems="center" style={{minWidth: 0}}>
         {index !== undefined && (
           <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
@@ -155,8 +157,9 @@ function BreadcrumbButton({
   }, [onPathSelect, itemPath, telemetry])
 
   return (
-    <Box className={breadcrumbItem} width="fit-content" minWidth="0">
+    <Box className={stylex.props(breadcrumbStyles.item).className} width="fit-content" minWidth="0">
       <PressArea
+        className={stylex.props(pressAreaMarker).className}
         type="button"
         onClick={handleClick}
         title={title}

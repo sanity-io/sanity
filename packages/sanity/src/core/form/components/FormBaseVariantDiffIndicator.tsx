@@ -1,3 +1,4 @@
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion} from 'motion/react'
 import {type ComponentType, type ReactNode, use} from 'react'
 import {BaseVariantComparisonContext} from 'sanity/_singletons'
@@ -15,7 +16,79 @@ import {getReleaseDocumentIdFromReleaseId} from '../../releases/util/getReleaseD
 import {getReleaseTone} from '../../releases/util/getReleaseTone'
 import {VariantMark} from '../../variants/components/VariantMark'
 import {type BaseFieldProps} from '../types/fieldProps'
-import {chip, chipGlyph, markButton} from './FormBaseVariantDiffIndicator.css'
+import {gutterStyles} from './FormFieldGutter.styles'
+
+const styles = stylex.create({
+  /**
+   * The chips of the mark's tooltip. They keep the inline badge's colours and its square 3px
+   * corners (a pill would look clickable), but sit on the text line as a flex row, so the glyph and
+   * the name share a vertical centre, with a little more room inside than the inline badge has.
+   *
+   * An inline flex box takes its baseline from its first item. In the Draft, Published and release
+   * chips that item is the glyph, which has no text, so the chip lined up by the glyph's bottom
+   * edge and sat about 2px higher than the plain Default chip, on a taller line. Aligning every
+   * chip by its middle instead puts them all on one centre line, whatever comes first inside them.
+   */
+  chip: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    verticalAlign: 'middle',
+    gap: 4,
+    paddingBlock: 2,
+    paddingInline: 6,
+  },
+
+  /**
+   * A glyph before a chip's name. The release avatar draws a block svg and trims it with an inline
+   * negative margin, which leaves a margin box about as small as the glyph. This box centres that
+   * margin box on the chip's text line. The chip used to fake the line position with a scale and a
+   * vertical-align offset, and the dot rendered raised, like a superscript asterisk.
+   */
+  chipGlyph: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 'none',
+    width: '1em',
+    height: '1em',
+  },
+
+  /**
+   * The mark's button, drawn as the bare icon it was before: no chrome, and a focus ring that
+   * follows the icon so a keyboard user can see where focus is.
+   */
+  markButton: {
+    'position': 'relative',
+    'display': 'inline-flex',
+    'alignItems': 'center',
+    'justifyContent': 'center',
+    // A 24x24 box in the layout whatever the glyph's size (WCAG 2.5.8), so the field title row
+    // keeps its height. The drawn rhombus is smaller.
+    'minWidth': 24,
+    'minHeight': 24,
+    // The pointer target reaches 32x32 past that box, so the tooltip is easy to reach with a mouse
+    // without moving anything around the mark.
+    '::before': {
+      content: '""',
+      position: 'absolute',
+      inset: -4,
+      borderRadius: '50%',
+    },
+    'padding': 0,
+    'borderWidth': 0,
+    'backgroundColor': 'transparent',
+    'color': 'inherit',
+    'cursor': 'default',
+    'borderRadius': '50%',
+    'outlineStyle': {'default': null, ':focus-visible': 'solid'},
+    'outlineWidth': {'default': null, ':focus-visible': 2},
+    'outlineColor': {
+      'default': null,
+      ':focus-visible': 'var(--card-focus-ring-color, currentColor)',
+    },
+    'outlineOffset': {'default': null, ':focus-visible': 1},
+  },
+})
 
 type Props = Pick<BaseFieldProps, 'changedFromBaseVariant'>
 
@@ -27,6 +100,7 @@ export const FormBaseVariantDiffIndicator: ComponentType<Props> = ({changedFromB
           // Lines the gutter up with the title row while this mark is the child it shows
           // (`formFieldAnchor`), fade-out included.
           data-gutter-label-anchored=""
+          {...stylex.props(stylex.defaultMarker(), gutterStyles.child)}
           data-testid="base-variant-diff-indicator"
           initial={{opacity: 0}}
           exit={{opacity: 0}}
@@ -54,7 +128,7 @@ function DiffersFromMark() {
     <Tooltip content={<DiffersFrom />} placement="left">
       <button
         type="button"
-        className={markButton}
+        {...stylex.props(styles.markButton)}
         aria-label={
           isReferenceSlot
             ? `${t('changes.from-base-variant.differs-from')} ${slotName}`
@@ -109,7 +183,7 @@ function useComparedSlotName(): string {
 /** A glyph inside a chip, centred on the chip's text line. */
 function ChipGlyph({children}: {children: ReactNode}) {
   return (
-    <span aria-hidden className={chipGlyph}>
+    <span aria-hidden {...stylex.props(styles.chipGlyph)}>
       {children}
     </span>
   )
@@ -137,7 +211,7 @@ function DiffersFrom() {
           {t('changes.from-base-variant.differs-from')}
         </Text>
         <Text size={1}>
-          <VersionInlineBadge $tone="default" className={chip}>
+          <VersionInlineBadge $tone="default" className={stylex.props(styles.chip).className}>
             {t('changes.from-reference.reference')}
           </VersionInlineBadge>
         </Text>
@@ -145,25 +219,28 @@ function DiffersFrom() {
     )
   }
   const slot = release ? (
-    <VersionInlineBadge $tone={getReleaseTone(release)} className={chip}>
+    <VersionInlineBadge
+      $tone={getReleaseTone(release)}
+      className={stylex.props(styles.chip).className}
+    >
       <ChipGlyph>
         <ReleaseAvatarIcon release={release} size="small" />
       </ChipGlyph>
       {release.metadata.title || t('release.placeholder-untitled-release')}
     </VersionInlineBadge>
   ) : isReleaseSlot ? (
-    <VersionInlineBadge $tone="default" className={chip}>
+    <VersionInlineBadge $tone="default" className={stylex.props(styles.chip).className}>
       {compared}
     </VersionInlineBadge>
   ) : compared === 'published' ? (
-    <VersionInlineBadge $tone="positive" className={chip}>
+    <VersionInlineBadge $tone="positive" className={stylex.props(styles.chip).className}>
       <ChipGlyph>
         <ReleaseAvatarIcon release={PUBLISHED} size="small" />
       </ChipGlyph>
       {t('release.chip.published')}
     </VersionInlineBadge>
   ) : (
-    <VersionInlineBadge $tone="caution" className={chip}>
+    <VersionInlineBadge $tone="caution" className={stylex.props(styles.chip).className}>
       <ChipGlyph>
         <ReleaseAvatarIcon release={LATEST} size="small" />
       </ChipGlyph>
@@ -182,7 +259,7 @@ function DiffersFrom() {
         {t('changes.from-base-variant.differs-from')}
       </Text>
       <Text size={1}>
-        <VersionInlineBadge $tone="default" className={chip}>
+        <VersionInlineBadge $tone="default" className={stylex.props(styles.chip).className}>
           {t('document-group.base-variant')}
         </VersionInlineBadge>
       </Text>

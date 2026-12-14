@@ -3,6 +3,7 @@ import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {LockIcon} from '@sanity/icons/Lock'
 import {AvatarCounter, AvatarStack, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useMemo, useState} from 'react'
 import {Flex, Icon, Text} from 'ui5'
 
@@ -26,13 +27,6 @@ import {getVariantId} from '../../variants/tool/util'
 import {PreviewCard} from '../previewCard/PreviewCard'
 import {UserAvatar} from '../userAvatar/UserAvatar'
 import {
-  audienceDetail,
-  audienceLead,
-  audienceLine,
-  audienceSeparator,
-  root,
-} from './DocumentVersionsFlyoutList.css'
-import {
   type AudienceLine,
   type AudienceLineDetail,
   type AudienceLineLead,
@@ -53,6 +47,51 @@ import {
   type DocumentVersionStatusItem,
 } from './sortDocumentVersionsForStatus'
 import {latestEdit, useDocumentVersionStatusGroups} from './useDocumentVersionStatusGroups'
+
+const styles = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 8,
+    // 8px on every side, between the panel's edge and the rows
+    padding: 8,
+    width: 400,
+    maxWidth: '100vw',
+    boxSizing: 'border-box',
+  },
+
+  // An audience row's subtitle: the lead, then the detail, on one line.
+  audienceLine: {
+    display: 'flex',
+    minWidth: 0,
+    whiteSpace: 'nowrap',
+  },
+
+  // The lead and its date always show: it never shrinks below its text, only to the row's width.
+  audienceLead: {
+    flexGrow: 0,
+    flexShrink: 0,
+    flexBasis: 'auto',
+    maxWidth: '100%',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  },
+
+  // The detail is cut short first when the line is too long.
+  audienceDetail: {
+    flexGrow: 0,
+    flexShrink: 1,
+    flexBasis: 'auto',
+    minWidth: 0,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+  },
+
+  // Keeps the spaces around the dot between the lead and the detail.
+  audienceSeparator: {
+    whiteSpace: 'pre',
+  },
+})
 
 type RowPresence = Omit<DocumentPresence, 'path'>
 
@@ -358,13 +397,16 @@ function AudienceLineText({line, fallbackTime}: {line: AudienceLine; fallbackTim
   }
 
   return (
-    <span className={audienceLine} data-testid="document-versions-flyout-row-line">
-      <span className={audienceLead} data-testid="document-versions-flyout-row-lead">
+    <span {...stylex.props(styles.audienceLine)} data-testid="document-versions-flyout-row-line">
+      <span {...stylex.props(styles.audienceLead)} data-testid="document-versions-flyout-row-lead">
         {leadText(line.lead)}
       </span>
       {line.detail ? (
-        <span className={audienceDetail} data-testid="document-versions-flyout-row-detail">
-          <span aria-hidden className={audienceSeparator}>
+        <span
+          {...stylex.props(styles.audienceDetail)}
+          data-testid="document-versions-flyout-row-detail"
+        >
+          <span aria-hidden {...stylex.props(styles.audienceSeparator)}>
             {' · '}
           </span>
           {detailText(line.detail)}
@@ -650,7 +692,7 @@ export function DocumentVersionsFlyoutList(props: {
       radius={3}
       role="menu"
     >
-      <div className={root}>
+      <div {...stylex.props(styles.root)}>
         {variantsEnabled
           ? null
           : shownItems.map((item) => {

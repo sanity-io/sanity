@@ -1,11 +1,19 @@
-import {clsx} from 'clsx'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps} from 'react'
 import {Flex} from 'ui5'
 
-import {previewFlex} from './GlobalDocumentReferencePreview.css'
+import {sx} from '../../../../kit/sx'
+
+const styles = stylex.create({
+  // this is a hack to avoid layout jumps while previews are loading or the message is not tall
+  // enough to fill the card, there's probably better ways of solving this
+  previewFlex: {
+    minHeight: 36,
+  },
+})
 
 export function StyledPreviewFlex(props: ComponentProps<typeof Flex>) {
-  const {className, ...rest} = props
+  const {className, style, ...rest} = props
 
-  return <Flex {...rest} className={clsx(previewFlex, className)} />
+  return <Flex {...rest} {...sx(styles.previewFlex, className, style)} />
 }

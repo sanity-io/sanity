@@ -1,9 +1,15 @@
 import {type Asset} from '@sanity/types'
+import * as stylex from '@stylexjs/stylex'
 import {type KeyboardEvent, type MouseEvent} from 'react'
 import {Spinner, Text, Grid, Flex, Box} from 'ui5'
 
 import {AssetThumb} from './AssetThumb'
-import {thumbGrid} from './ImageListView.css'
+
+const styles = stylex.create({
+  thumbGrid: {
+    gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
+  },
+})
 
 interface ImageListViewProps {
   isLoading?: boolean
@@ -18,7 +24,7 @@ export function ImageListView(props: ImageListViewProps) {
   const {isLoading, assets, selectedAssets, onItemClick, onItemKeyPress, onDeleteFinished} = props
   return (
     <Box padding={4}>
-      <Grid className={thumbGrid} gap={2}>
+      <Grid className={stylex.props(styles.thumbGrid).className} gap={2}>
         {assets.map((asset) => (
           <AssetThumb
             key={asset._id}

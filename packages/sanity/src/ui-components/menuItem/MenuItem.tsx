@@ -1,12 +1,25 @@
 /* oxlint-disable no-restricted-imports */
 import {Badge} from '@sanity/ui'
 import {MenuItem as UIMenuItem, type MenuItemProps as UIMenuItemProps} from '@sanity/ui/menu'
+import * as stylex from '@stylexjs/stylex'
 import {type ElementType, type ReactNode, useMemo} from 'react'
 import {Text, Flex, Box, Icon, type IconProps} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
-import {previewWrapper, subtitleText} from './MenuItem.css'
+
+const styles = stylex.create({
+  // Using px value here to make title/subtitles align with icon
+  subtitleText: {
+    marginTop: 2,
+  },
+
+  previewWrapper: {
+    height: 25,
+    width: 25,
+    overflow: 'hidden',
+  },
+})
 
 const FONT_SIZE = 1
 const SUBTITLE_FONT_SIZE = 0
@@ -78,7 +91,7 @@ export function MenuItem<E extends ElementType = 'button'>({
       <Flex alignItems="center" gap={2}>
         {preview && (
           <Box
-            className={previewWrapper}
+            className={stylex.props(styles.previewWrapper).className}
             style={{opacity: disabled ? 0.25 : undefined}}
             paddingRight={__unstable_space ? 1 : 0}
           >
@@ -119,7 +132,7 @@ export function MenuItem<E extends ElementType = 'button'>({
             </Text>
             {__unstable_subtitle && (
               <Text
-                className={subtitleText}
+                className={stylex.props(styles.subtitleText).className}
                 size={SUBTITLE_FONT_SIZE}
                 truncate={1}
                 weight="medium"

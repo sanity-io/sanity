@@ -1,6 +1,7 @@
 import {type AssetSource, type SchemaType} from '@sanity/types'
 import {type CardTone} from '@sanity/ui'
 import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import uniqBy from 'lodash-es/uniqBy.js'
 import {
   type ComponentType,
@@ -38,7 +39,12 @@ import {DropMessage} from '../DropMessage'
 import {type FileInfo, fileTarget} from '../fileTarget/fileTarget'
 import {UploadDestinationPicker} from '../UploadDestinationPicker'
 import {Overlay} from './styles'
-import {root} from './uploadTarget.css'
+
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+  },
+})
 
 type FileEntry = {
   file: File
@@ -367,7 +373,7 @@ export function uploadTarget<Props>(
     )
 
     return (
-      <div className={root}>
+      <div {...stylex.props(styles.root)}>
         {showAssetSourceDestinationPicker && (
           <UploadDestinationPicker
             assetSources={assetSourcesWithUploadByName}

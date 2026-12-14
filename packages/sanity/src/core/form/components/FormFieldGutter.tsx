@@ -1,11 +1,15 @@
 import {type ComponentType, type CSSProperties} from 'react'
 
+import {sx} from '../../../kit/sx'
 import {type BaseFieldProps} from '../types/fieldProps'
 import {pathToAnchorIdent} from '../utils/pathToAnchorIdent'
 import {FormBaseVariantDiffIndicator} from './FormBaseVariantDiffIndicator'
 import {FormDivergenceIndicator} from './FormDivergenceIndicator'
-import {formFieldAnchor, formFieldAnchorPath, formFieldLabelAnchorPath} from './FormFieldAnchor.css'
-import {formFieldGutter} from './FormFieldGutter.css'
+import {
+  FORM_FIELD_ANCHOR_PATH,
+  FORM_FIELD_LABEL_ANCHOR_PATH,
+  gutterStyles,
+} from './FormFieldGutter.styles'
 
 /**
  * @internal
@@ -38,27 +42,28 @@ export const FormFieldGutter: ComponentType<FormFieldGutterProps> = ({
   return (
     <div
       data-testid="form-field-gutter"
-      className={hasPath ? `${formFieldAnchor} ${formFieldGutter}` : formFieldGutter}
-      style={
+      {...sx(
+        hasPath && gutterStyles.anchor,
+        undefined,
         hasPath
           ? ({
-              [formFieldAnchorPath]: pathToAnchorIdent('input', path),
+              [FORM_FIELD_ANCHOR_PATH]: pathToAnchorIdent('input', path),
               // A base variant mark lines up with the field's title row whatever the kind of field
               // (the input of a Portable Text field or an object has no single place to follow).
               // Which of the two the gutter follows is decided in CSS by the child it shows
-              // (`formFieldAnchor`), never by `changedFromBaseVariant`: the mark keeps its place
+              // (`gutterStyles.anchor`), never by `changedFromBaseVariant`: the mark keeps its place
               // while it fades out, and a divergence indicator shown first stays on the input.
               ...(labelAnchored === undefined
                 ? {}
                 : {
-                    [formFieldLabelAnchorPath]: pathToAnchorIdent(
+                    [FORM_FIELD_LABEL_ANCHOR_PATH]: pathToAnchorIdent(
                       labelAnchored ? 'label' : 'input',
                       path,
                     ),
                   }),
             } as CSSProperties)
-          : undefined
-      }
+          : undefined,
+      )}
     >
       {hasPath && <FormDivergenceIndicator path={path} />}
       <FormBaseVariantDiffIndicator changedFromBaseVariant={changedFromBaseVariant} />

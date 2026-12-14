@@ -5,17 +5,23 @@ import {
   format,
   parse,
 } from '@sanity/util/legacyDateFormat'
+import * as stylex from '@stylexjs/stylex'
 import {Box} from 'ui5'
 
 import {type FieldPreviewComponent} from '../../../preview/types'
-import {datetimeWrapper} from './DatetimePreview.css'
+
+const styles = stylex.create({
+  datetimeWrapper: {
+    overflowWrap: 'break-word',
+  },
+})
 
 export const DatetimePreview: FieldPreviewComponent<string> = function DatetimePreview({
   value,
   schemaType,
 }) {
   return (
-    <Box className={datetimeWrapper} paddingX={2} paddingY={1}>
+    <Box className={stylex.props(styles.datetimeWrapper).className} paddingX={2} paddingY={1}>
       {formatDateTime(value, schemaType)}
     </Box>
   )

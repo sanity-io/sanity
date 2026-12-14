@@ -15,6 +15,7 @@ import {
   urlSearchParamVercelSetBypassCookie,
 } from '@sanity/preview-url-secret/constants'
 import {BoundaryElementProvider, useMediaIndex} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useActorRef, useSelector} from '@xstate/react'
 import {
   lazy,
@@ -50,7 +51,6 @@ import {PresentationNavigateProvider} from './PresentationNavigateProvider'
 import {PresentationNavigator, usePresentationNavigator} from './PresentationNavigator'
 import {PresentationParamsProvider} from './PresentationParamsProvider'
 import {PresentationProvider} from './PresentationProvider'
-import {container} from './PresentationTool.css'
 import {Preview} from './preview/Preview'
 import {
   type FrameState,
@@ -74,6 +74,12 @@ import {usePresentationVariant} from './usePresentationVariant'
 import {useStatus} from './useStatus'
 import {useTargetOrigin} from './useTargetOrigin'
 import {debounce} from './util/debounce'
+
+const styles = stylex.create({
+  container: {
+    overflowX: 'auto',
+  },
+})
 
 const LiveQueries = lazy(() => import('./loader/LiveQueries'))
 const PostMessageDocuments = lazy(() => import('./overlays/PostMessageDocuments'))
@@ -558,7 +564,7 @@ export default function PresentationTool(props: {
           <PresentationParamsProvider params={params}>
             <SharedStateProvider comlink={visualEditingComlink}>
               <Flex
-                className={container}
+                className={stylex.props(styles.container).className}
                 data-testid="presentation-root"
                 flexDirection="column"
                 height="100%"

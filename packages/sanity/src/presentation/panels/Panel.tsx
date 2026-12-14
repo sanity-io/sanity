@@ -1,7 +1,16 @@
+import * as stylex from '@stylexjs/stylex'
 import {type FunctionComponent, type PropsWithChildren, use, useLayoutEffect} from 'react'
 import {PresentationPanelsContext} from 'sanity/_singletons'
 
-import {root} from './Panel.css'
+import {sx} from '../../kit/sx'
+
+const styles = stylex.create({
+  root: {
+    overflow: 'hidden',
+    flexBasis: 0,
+    flexShrink: 1,
+  },
+})
 
 interface PanelProps extends PropsWithChildren {
   defaultSize?: number | null
@@ -53,7 +62,7 @@ export const Panel: FunctionComponent<PanelProps> = function ({
   }, [id, defaultSize, order, maxWidth, minWidth, registerElement, unregisterElement])
 
   return (
-    <div className={root} id={htmlId} style={style}>
+    <div {...sx(styles.root, undefined, style)} id={htmlId}>
       {children}
     </div>
   )

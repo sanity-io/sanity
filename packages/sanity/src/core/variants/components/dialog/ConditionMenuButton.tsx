@@ -5,13 +5,19 @@ import {
   // oxlint-disable-next-line no-restricted-imports -- the trigger lays out icon + title + chevron as custom children, which the studio Button wrapper does not support (same as WorkspaceMenuButton)
   Button as UIButton,
 } from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ComponentProps, type ComponentType, useId} from 'react'
 import {Spinner, Text, Box, Flex, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
-import {menuButton} from './ConditionMenuButton.css.ts'
+
+const styles = stylex.create({
+  menuButton: {
+    backgroundColor: 'transparent',
+  },
+})
 /**
  * One entry in a condition dropdown: a configured condition key, or one of its values.
  *
@@ -135,7 +141,7 @@ export function ConditionMenuButton(props: ConditionMenuButtonProps): React.JSX.
             padding={3}
             tone={invalid ? 'critical' : 'default'}
             width="fill"
-            className={menuButton}
+            className={stylex.props(styles.menuButton).className}
           >
             <Flex alignItems="center" gap={3}>
               {SelectedIcon ? (

@@ -11,6 +11,7 @@ import {setSecretSearchParams} from '@sanity/preview-url-secret/without-secret-s
 import {Card, Switch} from '@sanity/ui'
 import {MenuDivider} from '@sanity/ui/menu'
 import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {AnimatePresence, motion} from 'motion/react'
 import {lazy, Suspense, useCallback, useEffect, useMemo, useState} from 'react'
 import {useClient, useCurrentUser} from 'sanity'
@@ -27,7 +28,17 @@ import {API_VERSION} from '../constants'
 import {presentationLocaleNamespace} from '../i18n'
 import {encodeStudioPerspective} from '../util/encodeStudioPerspective'
 import {type PreviewProps} from './Preview'
-import {styledSanityMonogram} from './SharePreviewMenu.css'
+
+const styles = stylex.create({
+  styledSanityMonogram: {
+    position: 'absolute',
+    top: '50%',
+    left: '50%',
+    transform: 'translate(-50%, -50%)',
+    height: 24, // QrCodeLogoSize
+    width: 24, // QrCodeLogoSize
+  },
+})
 
 const QRCodeSVG = lazy(() => import('./QRCodeSVG'))
 
@@ -299,7 +310,7 @@ export function SharePreviewMenu(props: SharePreviewMenuProps): React.JSX.Elemen
                               logoSize={QrCodeLogoSize + QrCodeLogoPadding}
                             />
                             <MotionMonogram
-                              className={styledSanityMonogram}
+                              className={stylex.props(styles.styledSanityMonogram).className}
                               initial={{opacity: -0.5}}
                               animate={{opacity: 1.5}}
                               exit={{opacity: 0}}

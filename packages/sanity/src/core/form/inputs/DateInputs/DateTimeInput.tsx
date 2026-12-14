@@ -9,6 +9,7 @@ import {
   type ParseResult,
 } from '@sanity/util/legacyDateFormat'
 import {fromString as pathFromString} from '@sanity/util/paths'
+import * as stylex from '@stylexjs/stylex'
 import {getMinutes} from 'date-fns/getMinutes'
 import {parseISO} from 'date-fns/parseISO'
 import {setMinutes} from 'date-fns/setMinutes'
@@ -33,8 +34,13 @@ import {set, unset} from '../../patch/patch'
 import {useReportParseError} from '../../studio/contexts/ParseErrors'
 import {type StringInputProps} from '../../types/inputProps'
 import {CommonDateTimeInput} from './CommonDateTimeInput'
-import {root} from './DateTimeInput.css'
 import {getCalendarLabels, isValidDate} from './utils'
+
+const styles = stylex.create({
+  root: {
+    lineHeight: 1,
+  },
+})
 
 /**
  * Sanitizes an input ID for use in timezone storage keys.
@@ -217,7 +223,7 @@ export function DateTimeInput(props: DateTimeInputProps) {
   const calendarLabels: CalendarLabels = useMemo(() => getCalendarLabels(t), [t])
   return (
     <Card
-      className={root}
+      className={stylex.props(styles.root).className}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       data-testid={`field-${id}`}
