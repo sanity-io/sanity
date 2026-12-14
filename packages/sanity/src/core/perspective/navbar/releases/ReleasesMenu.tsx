@@ -1,7 +1,6 @@
 import {ArrowTopRightIcon} from '@sanity/icons/ArrowTopRight'
 import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
-import {CircleIcon} from '@sanity/icons/Circle'
 import {SearchIcon} from '@sanity/icons/Search'
 // oxlint-disable-next-line no-restricted-imports -- the chevron trigger needs the hit-area style only @sanity/ui Button accepts
 import {Button, TextInput} from '@sanity/ui'
@@ -37,6 +36,7 @@ import {usePerspectiveDetailLinkTrigger} from '../PerspectiveDetailLink'
 import {useStableMenuWidth} from '../useStableMenuWidth'
 import {
   BlankMenuIcon,
+  NoReleaseMark,
   PerspectiveMenuGroupHeading,
   PerspectiveMenuSummaryRow,
   PerspectiveMenuViewHeader,
@@ -284,7 +284,7 @@ export function ReleasesMenu({
   const releaseMark = isReleaseDocument(selectedPerspective) ? (
     <ReleaseAvatarIcon release={selectedPerspective} size="small" />
   ) : (
-    CircleIcon
+    <NoReleaseMark />
   )
   // With variants, the first view shows Published and Drafts and puts the releases behind their
   // row; a search lists every match

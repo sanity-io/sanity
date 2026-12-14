@@ -1,7 +1,8 @@
+import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Card} from '@sanity/ui'
-import {type JSX, type ReactNode} from 'react'
+import {type ComponentProps, type JSX, type ReactNode} from 'react'
 import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
@@ -32,15 +33,29 @@ export function MenuMarkSlot(props: {children: ReactNode}): JSX.Element {
  *
  * @internal
  */
-export function BlankMenuIcon(): JSX.Element {
+export function BlankMenuIcon(props: ComponentProps<typeof CalendarIcon>): JSX.Element {
+  // A real icon, hidden, so the slot is exactly as wide and tall as the other items' icons
+  return <CalendarIcon {...props} aria-hidden style={{...props.style, visibility: 'hidden'}} />
+}
+
+/**
+ * “No release”: an empty ring the size of the variant rhombus, in the muted colour, for the
+ * absence of a release (Default, a real version, has the grey rhombus).
+ *
+ * @internal
+ */
+export function NoReleaseMark(): JSX.Element {
   return (
-    <svg
+    <span
       aria-hidden
-      data-sanity-icon="blank"
-      fill="none"
-      height="1em"
-      viewBox="0 0 25 25"
-      width="1em"
+      style={{
+        display: 'inline-block',
+        width: 9,
+        height: 9,
+        borderRadius: '50%',
+        border: '1.3px solid var(--card-muted-fg-color)',
+        boxSizing: 'border-box',
+      }}
     />
   )
 }
