@@ -1,6 +1,5 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card, Layer, useLayer} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {AnimatePresence, motion} from 'motion/react'
 import {type ComponentProps, useEffect} from 'react'
@@ -8,6 +7,8 @@ import TrapFocus from 'react-focus-lock'
 import {Text, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Layer} from '../../../../ui-components/layer/Layer'
+import {useLayer} from '../../../../ui-components/layer/useLayer'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {Resizable} from '../../../components/resizer/Resizable'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -29,7 +30,7 @@ interface ReleaseDashboardActivityPanelProps {
   onClose?: () => void
 }
 const MotionFlex = motion.create(Flex)
-const MotionCard = motion.create(Card)
+const MotionBox = motion.create(Box)
 
 function FillHeight(props: ComponentProps<'div'>) {
   const {className, ...rest} = props
@@ -78,13 +79,13 @@ export function ReleaseDashboardActivityPanel({
         )}
       </Flex>
       {events.error && !events.events.length && (
-        <Card padding={3} tone="caution">
+        <Box padding={3} tone="caution">
           <Box padding={2}>
             <Text size={0} as="div" trim={true} tone="caution">
               {t('activity.panel.error')}
             </Text>
           </Box>
-        </Card>
+        </Box>
       )}
       {events.loading && !events.events.length && (
         <LoadingBlock title={t('activity.panel.loading')} />
@@ -136,7 +137,8 @@ export function ReleaseDashboardActivityPanel({
             />
           )}
           {show && (
-            <MotionCard
+            <MotionBox
+              tone="default"
               key="activity-overlay-drawer"
               // Modal drawer: announce it as a modal dialog to assistive tech (aria-modal), and trap
               // focus inside it (TrapFocus below) so keyboard users can't Tab to the covered rail/
@@ -184,7 +186,7 @@ export function ReleaseDashboardActivityPanel({
                   {content}
                 </Resizable>
               </TrapFocus>
-            </MotionCard>
+            </MotionBox>
           )}
         </AnimatePresence>
       </>

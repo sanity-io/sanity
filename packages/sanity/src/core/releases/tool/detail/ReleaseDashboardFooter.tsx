@@ -1,6 +1,5 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {ReleaseMenuButton} from '../components/ReleaseMenuButton/ReleaseMenuButton'
 import {type ReleaseEvent} from './events/types'
@@ -16,8 +15,8 @@ export function ReleaseDashboardFooter(props: {
   const {documents, release, events} = props
 
   return (
-    <Card flex="none">
-      <Card borderTop marginX={2} style={{opacity: 0.6}} />
+    <Box tone="default" flexBasis="auto" flexGrow={0} flexShrink={0}>
+      <Box borderTop marginX={2} style={{opacity: 0.6}} />
 
       <Flex padding={3}>
         <Flex flexBasis="0%" flexGrow={1} gap={1}>
@@ -40,6 +39,6 @@ export function ReleaseDashboardFooter(props: {
           />
         </Flex>
       </Flex>
-    </Card>
+    </Box>
   )
 }

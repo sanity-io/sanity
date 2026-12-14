@@ -1,5 +1,4 @@
 import {SearchIcon} from '@sanity/icons/Search'
-import {Badge, Card, Checkbox, TextInput, useMediaIndex} from '@sanity/ui'
 import {
   type CSSProperties,
   type MouseEvent,
@@ -10,9 +9,12 @@ import {
   useState,
 } from 'react'
 import {DocumentTableSelectionContext} from 'sanity/_singletons'
-import {Container, Box, Flex} from 'ui5'
+import {Badge, Box, Checkbox, Container, Flex} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {useMediaIndex} from '../../../../../ui-components/hooks/useMediaQuery'
+import {TextInput} from '../../../../../ui-components/textInput/TextInput'
+import {badgeToneProps} from '../../../../../ui-components/tones/tones'
 import {Table} from './Table'
 import {type TableSort} from './TableProvider'
 import {
@@ -305,15 +307,17 @@ export function DocumentTable<Row extends object>({
           selection: selected count + Clear on the left, caller's bulk actions on the right.
           container[3] + paddingX={2} aligns the lane with the table's row content below. */}
       {showCommandLane && (
-        <Card flex="none" borderBottom paddingY={2}>
+        <Box tone="default" flexBasis="auto" flexGrow={0} flexShrink={0} borderBottom paddingY={2}>
           <Container flexBasis="auto" flexGrow={0} flexShrink={0} size={3}>
             <Box paddingX={2}>
               <Flex alignItems="center" gap={3} style={{minHeight: commandLaneMinHeight}}>
                 {showBulkToolbar && selection ? (
                   <>
-                    <Badge data-testid="document-table-selected-count" fontSize={1} tone="primary">
-                      {selection.labels.selectedCount(selectedVisibleCount)}
-                    </Badge>
+                    <Badge
+                      {...badgeToneProps('primary')}
+                      data-testid="document-table-selected-count"
+                      text={selection.labels.selectedCount(selectedVisibleCount)}
+                    />
                     <Button
                       data-testid="document-table-clear-selection"
                       mode="bleed"
@@ -351,7 +355,6 @@ export function DocumentTable<Row extends object>({
                         aria-label={searchPlaceholder}
                         clearButton={Boolean(searchTerm)}
                         data-testid={searchTestId}
-                        fontSize={1}
                         icon={SearchIcon}
                         onChange={(event) => setSearchTerm(event.currentTarget.value)}
                         onClear={() => setSearchTerm('')}
@@ -369,9 +372,18 @@ export function DocumentTable<Row extends object>({
               </Flex>
             </Box>
           </Container>
-        </Card>
+        </Box>
       )}
-      <Card data-testid={id} flex={1} id={id} ref={setScrollContainerRef} style={TABLE_CARD_STYLE}>
+      <Box
+        tone="default"
+        data-testid={id}
+        flexBasis="0%"
+        flexGrow={1}
+        flexShrink={1}
+        id={id}
+        ref={setScrollContainerRef}
+        style={TABLE_CARD_STYLE}
+      >
         <DocumentTableSelectionContext.Provider value={selectionContext}>
           <Table<Row>
             columnDefs={amalgamatedColumnDefs}
@@ -384,7 +396,7 @@ export function DocumentTable<Row extends object>({
             scrollContainerRef={scrollContainerRef}
           />
         </DocumentTableSelectionContext.Provider>
-      </Card>
+      </Box>
     </Flex>
   )
 }

@@ -1,17 +1,18 @@
 import {type ReleaseType} from '@sanity/client'
 import {PublishIcon} from '@sanity/icons/Publish'
-import {Card, TabList, useClickOutsideEvent} from '@sanity/ui'
 import {isBefore} from 'date-fns/isBefore'
 import {startOfMinute} from 'date-fns/startOfMinute'
 import {dequal as isEqual} from 'dequal/lite'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {styled} from 'styled-components'
-import {Spinner, Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Spinner, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tab} from '../../../../ui-components/tab/Tab'
+import {TabList} from '../../../../ui-components/tabList/TabList'
 import {useToast} from '../../../../ui-components/toast/useToast'
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {MONTH_PICKER_VARIANT} from '../../../components/inputs/DateInputs/calendar/Calendar'
 import {type CalendarLabels} from '../../../components/inputs/DateInputs/calendar/types'
@@ -33,27 +34,7 @@ import {
 } from '../../util/util'
 import {ReleaseTime} from '../components/ReleaseTime'
 import {ReleaseDateInput} from './ReleaseDateInput'
-
-// The Schedule value reads as plain text (matching the other property values), but stays clickable
-// to open the picker: a flush, chrome-free button that only underlines on hover — no pill, and its
-// text sits on the same left edge as every other value.
-const ScheduleTrigger = styled.button`
-  appearance: none;
-  background: none;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  display: block;
-  width: 100%;
-  min-width: 0;
-  text-align: left;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  &:hover {
-    text-decoration: underline;
-  }
-`
+import {scheduleTrigger} from './ReleaseTypePicker.css'
 
 export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.JSX.Element {
   const {release} = props
@@ -219,7 +200,7 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
 
   const popoverContent = (
     <VStack gap={1}>
-      <TabList gap={0.5}>
+      <TabList gap={1}>
         <Tab
           aria-controls="release-timing-asap"
           id="release-timing-asap-tab"
@@ -245,11 +226,11 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
       {releaseType === 'scheduled' && (
         <>
           {isIntendedScheduleDateInPast && (
-            <Card margin={1} padding={2} radius={2} shadow={1} tone="critical">
+            <Box margin={1} padding={2} radius={2} shadow={1} tone="critical">
               <Text size={1} as="div" trim={true} tone="critical">
                 {t('release.schedule-dialog.publish-date-in-past-warning')}
               </Text>
-            </Card>
+            </Box>
           )}
           <ReleaseDateInput
             setIsIntendedScheduleDateInPast={setIsIntendedScheduleDateInPast}
@@ -283,14 +264,14 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
         ref={popoverRef}
       >
         {release.state === 'published' ? (
-          <Card
+          <Box
             tone="default"
             data-testid="published-release-type-label"
             padding={2}
             style={{borderRadius: '999px'}}
           >
             {productionLabelContent}
-          </Card>
+          </Box>
         ) : (
           <Button
             disabled={isReleaseScheduled}
@@ -337,15 +318,15 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
       placement="bottom-start"
       ref={popoverRef}
     >
-      {/* The tone-scoped Card (transparent bg) colours the value text; no filled pill. When the
+      {/* The tone-scoped Box (transparent bg) colours the value text; no filled pill. When the
           schedule is editable it's a flush, chrome-free clickable trigger; when locked/published
           it's static text. Either way it reads as plain text aligned with the other values. */}
       {release.state === 'published' || isReleaseScheduled ? (
         // When the schedule is locked because the release is scheduled, keep the same explanation the
         // production disabled control shows. Disabled for published releases (no scheduled tooltip).
         <Tooltip content={tRelease('type-picker.tooltip.scheduled')} disabled={!isReleaseScheduled}>
-          <Card
-            tone={tone}
+          <Box
+            {...toneProps(tone)}
             padding={0}
             style={{background: 'transparent'}}
             data-testid={
@@ -353,18 +334,20 @@ export function ReleaseTypePicker(props: {release: NotArchivedRelease}): React.J
             }
           >
             {valueText}
-          </Card>
+          </Box>
         </Tooltip>
       ) : (
-        <Card tone={tone} padding={0} style={{background: 'transparent'}}>
-          <ScheduleTrigger
+        <Box {...toneProps(tone)} padding={0} style={{background: 'transparent'}}>
+          <button
+            type="button"
+            className={scheduleTrigger}
             ref={buttonRef}
             onClick={handleOnPickerClick}
             data-testid="release-type-picker"
           >
             {valueText}
-          </ScheduleTrigger>
-        </Card>
+          </button>
+        </Box>
       )}
     </Popover>
   )

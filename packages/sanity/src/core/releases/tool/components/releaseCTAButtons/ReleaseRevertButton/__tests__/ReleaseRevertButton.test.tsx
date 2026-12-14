@@ -173,7 +173,7 @@ describe('ReleaseRevertButton', () => {
     await openConfirmRevertDialog()
     await userEvent.click(screen.getByTestId('confirm-button'))
 
-    await userEvent.click(await screen.findByTestId('revert-stage-success-link'))
+    await userEvent.click((await screen.findAllByTestId('revert-stage-success-link'))[0])
 
     expect(telemetryMock.log).toHaveBeenCalledWith(
       expect.objectContaining({name: 'Release Detail Link Clicked'}),

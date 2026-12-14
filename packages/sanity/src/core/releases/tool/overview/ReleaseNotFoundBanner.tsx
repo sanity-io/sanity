@@ -1,6 +1,5 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {Text, Box, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
@@ -16,7 +15,7 @@ export function ReleaseNotFoundBanner({onDismiss}: ReleaseNotFoundBannerProps) {
 
   return (
     <Box flexBasis="auto" flexGrow={0} flexShrink={0} padding={1} marginBottom={4}>
-      <Card radius={3} paddingX={2} paddingY={2} tone="caution">
+      <Box radius={3} paddingX={2} paddingY={2} tone="caution">
         <Flex alignItems="center" gap={3} paddingX={2}>
           <Icon size={0} style={{margin: '-0.3125rem'}} icon={WarningOutlineIcon} tone="caution" />
           <Box flexBasis="0%" flexGrow={1} paddingY={2}>
@@ -31,7 +30,7 @@ export function ReleaseNotFoundBanner({onDismiss}: ReleaseNotFoundBannerProps) {
             tooltipProps={{content: t('banner.release-not-found.dismiss')}}
           />
         </Flex>
-      </Card>
+      </Box>
     </Box>
   )
 }

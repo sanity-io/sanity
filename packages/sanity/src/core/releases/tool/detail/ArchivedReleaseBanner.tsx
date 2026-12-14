@@ -1,11 +1,11 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Card} from '@sanity/ui'
 import {addDays} from 'date-fns/addDays'
 import {format} from 'date-fns/format'
 import {useMemo} from 'react'
-import {Text, Flex, VStack, Icon, Link} from 'ui5'
+import {Box, Text, Flex, VStack, Icon, Link} from 'ui5'
 
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {useProjectSubscriptions} from '../../../hooks/useProjectSubscriptions'
 import {useTimeZone} from '../../../hooks/useTimeZone'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -45,7 +45,7 @@ export function ArchivedReleaseBanner({release}: {release: ReleaseDocument}) {
   }, [retentionDays, release, utcToCurrentZoneDate])
 
   return (
-    <Card padding={4} radius={4} tone="primary" data-testid="retention-policy-card">
+    <Box {...toneProps('primary')} padding={4} radius={4} data-testid="retention-policy-card">
       <Flex gap={3}>
         <Icon
           size={1}
@@ -74,6 +74,6 @@ export function ArchivedReleaseBanner({release}: {release: ReleaseDocument}) {
           )}
         </VStack>
       </Flex>
-    </Card>
+    </Box>
   )
 }

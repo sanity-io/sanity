@@ -1,9 +1,8 @@
 import {type ReleaseDocument, type SanityDocument} from '@sanity/client'
 import {AddIcon} from '@sanity/icons/Add'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import {type CSSProperties, useCallback, useEffect, useMemo, useState} from 'react'
-import {Text, Container, Flex, VStack} from 'ui5'
+import {Box, Container, Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {useToast} from '../../../../ui-components/toast/useToast'
@@ -244,7 +243,7 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
   // Old (non-variant) path: Add-document lives at the end of the list.
   const addDocumentFooter = release.state === 'active' && (
     <Container size={3}>
-      <Card padding={3}>
+      <Box tone="default" padding={3}>
         <Button
           icon={AddIcon}
           disabled={isLoading}
@@ -252,7 +251,7 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
           onClick={handleAddDocumentClick}
           text={t('action.add-document')}
         />
-      </Card>
+      </Box>
     </Container>
   )
 
@@ -323,10 +322,13 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
           />
-          <Card
+          <Box
+            tone="default"
             ref={setScrollContainerRef}
             data-testid="document-table-card"
-            flex={1}
+            flexBasis="0%"
+            flexGrow={1}
+            flexShrink={1}
             borderTop
             style={SCROLL_CONTAINER_STYLE}
           >
@@ -344,7 +346,7 @@ export function ReleaseSummary(props: ReleaseSummaryProps) {
                 defaultSort={{column: 'search', direction: 'asc'}}
               />
             </div>
-          </Card>
+          </Box>
           {addDocumentFooter}
         </>
       )}

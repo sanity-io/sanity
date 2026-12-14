@@ -1,14 +1,11 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {RestoreIcon} from '@sanity/icons/Restore'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button, // Custom button with a different textWeight, consider adding textWeight to the shared
-} from '@sanity/ui'
 import {type Dispatch, type SetStateAction, useCallback} from 'react'
 import {useRouter} from 'sanity/router'
 import {Box, Container, Flex, Icon, Text} from 'ui5'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {DetailBackButton} from '../../../components/detailLayout'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useWorkspace} from '../../../studio/workspace'
@@ -16,6 +13,7 @@ import {releasesLocaleNamespace} from '../../i18n'
 import {GROUP_SEARCH_PARAM_KEY} from '../overview/queryParamUtils'
 import {CopyReleaseActions} from './CopyReleaseActions'
 import {ReleaseActionRail} from './ReleaseActionRail'
+import {regularWeightButton} from './ReleaseDashboardHeader.css'
 import {type ReleaseInspector} from './ReleaseDetail'
 import {type DocumentInRelease} from './types'
 
@@ -64,11 +62,10 @@ export function ReleaseDashboardHeader(props: {
             <>
               <Flex flexBasis="auto" flexGrow={0} flexShrink={0}>
                 <Button
+                  className={regularWeightButton}
                   mode="bleed"
                   onClick={handleNavigateToReleasesList}
                   text={t('overview.title')}
-                  textWeight="regular"
-                  padding={2}
                   data-testid="back-to-releases-button"
                 />
               </Flex>
@@ -105,9 +102,7 @@ export function ReleaseDashboardHeader(props: {
               icon={RestoreIcon}
               mode="bleed"
               onClick={handleActivityClick}
-              padding={2}
               selected={inspector === 'activity'}
-              gap={2}
               text={t('dashboard.details.activity')}
             />
             <ReleaseActionRail release={release} documents={documents} />
@@ -119,9 +114,7 @@ export function ReleaseDashboardHeader(props: {
               icon={RestoreIcon}
               mode="bleed"
               onClick={handleActivityClick}
-              padding={2}
               selected={inspector === 'activity'}
-              gap={2}
               text={t('dashboard.details.activity')}
             />
           </Flex>

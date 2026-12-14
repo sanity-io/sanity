@@ -1,5 +1,4 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -84,9 +83,9 @@ function OverviewColumnsHarness() {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[]}
     >
-      <Card padding={4}>
+      <Box tone="default" padding={4}>
         <OverviewColumns />
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

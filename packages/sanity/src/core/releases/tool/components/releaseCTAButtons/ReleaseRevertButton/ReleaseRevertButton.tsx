@@ -1,10 +1,9 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {RestoreIcon} from '@sanity/icons/Restore'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Checkbox} from '@sanity/ui'
 import {useCallback, useState} from 'react'
 import {useRouter} from 'sanity/router'
-import {Text, Box, Flex} from 'ui5'
+import {Box, Checkbox, Flex, Text} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../../ui-components/dialog/Dialog'
@@ -268,7 +267,7 @@ const ConfirmReleaseDialog = ({
         </Box>
       )}
       {historyUnavailableCount > 0 && (
-        <Card
+        <Box
           marginTop={4}
           padding={3}
           radius={2}
@@ -281,10 +280,10 @@ const ConfirmReleaseDialog = ({
               count: historyUnavailableCount,
             })}
           </Text>
-        </Card>
+        </Box>
       )}
       {requestFailedCount > 0 && (
-        <Card
+        <Box
           marginTop={4}
           padding={3}
           radius={2}
@@ -295,7 +294,7 @@ const ConfirmReleaseDialog = ({
           <Text muted size={1} as="div" trim={true} tone="critical">
             {t('revert-dialog.confirm-revert.unresolved-card', {count: requestFailedCount})}
           </Text>
-        </Card>
+        </Box>
       )}
       <Flex alignItems="center" paddingTop={4}>
         <Checkbox
@@ -313,11 +312,11 @@ const ConfirmReleaseDialog = ({
         </Box>
       </Flex>
       {hasPostPublishTransactions && !stageNewRevertRelease && (
-        <Card marginTop={4} padding={3} radius={2} shadow={1} tone="critical">
+        <Box marginTop={4} padding={3} radius={2} shadow={1} tone="critical">
           <Text muted size={1} as="div" trim={true} tone="critical">
             {t('revert-dialog.confirm-revert.warning-card')}
           </Text>
-        </Card>
+        </Box>
       )}
     </Dialog>
   )

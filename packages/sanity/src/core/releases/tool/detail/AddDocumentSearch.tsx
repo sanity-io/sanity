@@ -1,6 +1,7 @@
 import {type SanityDocument} from '@sanity/client'
-import {LayerProvider, PortalProvider} from '@sanity/ui'
 
+import {LayerProvider} from '../../../../ui-components/layer/LayerProvider'
+import {PortalProvider} from '../../../../ui-components/portal/PortalProvider'
 import {SearchPopover} from '../../../studio/components/navbar/search/components/SearchPopover'
 import {SearchProvider} from '../../../studio/components/navbar/search/contexts/search/SearchProvider'
 

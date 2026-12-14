@@ -1,5 +1,4 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {useEffect, useMemo, useState} from 'react'
 import {useRouter} from 'sanity/router'
@@ -24,7 +23,7 @@ import {ReleaseSummary} from './ReleaseSummary'
 import {useReleaseDocuments} from './useReleaseDocuments'
 
 export type ReleaseInspector = 'activity'
-const MotionCard = motion.create(Card)
+const MotionBox = motion.create(Box)
 
 export function ReleaseDetail() {
   const router = useRouter()
@@ -73,7 +72,7 @@ export function ReleaseDetail() {
     if (bundleDocumentsError) {
       return (
         <Box padding={3}>
-          <MotionCard
+          <MotionBox
             initial={{opacity: 0}}
             animate={{opacity: 1}}
             tone="critical"
@@ -96,7 +95,7 @@ export function ReleaseDetail() {
                 </Text>
               </VStack>
             </Flex>
-          </MotionCard>
+          </MotionBox>
         </Box>
       )
     }
@@ -130,18 +129,18 @@ export function ReleaseDetail() {
         overflow="hidden"
         style={{position: 'relative'}}
       >
-        <Card flex="none">
+        <Box tone="default" flexBasis="auto" flexGrow={0} flexShrink={0}>
           <ReleaseDashboardHeader
             documents={results}
             release={releaseInDetail}
             inspector={inspector}
             setInspector={setInspector}
           />
-        </Card>
+        </Box>
 
         <Flex flexBasis="0%" flexGrow={1}>
           <Flex flexDirection="column" flexBasis="0%" flexGrow={1} height="100%">
-            <Card flex={1} overflow="auto">
+            <Box tone="default" flexBasis="0%" flexGrow={1} flexShrink={1} overflow="auto">
               <ReleaseDashboardDetails
                 release={releaseInDetail}
                 documents={results}
@@ -149,7 +148,7 @@ export function ReleaseDetail() {
                 loading={documentsLoading}
               />
               {detailContent}
-            </Card>
+            </Box>
 
             {/* In beta the footer's action cluster moved to the top rail and its Created status
                 moved into the properties panel, so the footer is dropped entirely. */}

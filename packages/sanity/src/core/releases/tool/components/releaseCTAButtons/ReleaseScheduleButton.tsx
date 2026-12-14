@@ -2,7 +2,6 @@ import {type ReleaseDocument} from '@sanity/client'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card} from '@sanity/ui'
 import {format} from 'date-fns/format'
 import {isBefore} from 'date-fns/isBefore'
 import {isValid} from 'date-fns/isValid'
@@ -241,11 +240,11 @@ export const ReleaseScheduleButton = ({
       >
         <VStack gap={3}>
           {_isScheduledDateInPast && (
-            <Card marginBottom={1} padding={2} radius={2} shadow={1} tone="critical">
+            <Box marginBottom={1} padding={2} radius={2} shadow={1} tone="critical">
               <Text size={1} as="div" trim={true} tone="critical">
                 {tCore('release.schedule-dialog.publish-date-in-past-warning')}
               </Text>
-            </Card>
+            </Box>
           )}
           <VStack gap={3}>
             <Flex alignItems="center" justifyContent="space-between" gap={2}>

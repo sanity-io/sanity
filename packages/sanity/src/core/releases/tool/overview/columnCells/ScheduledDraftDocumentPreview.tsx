@@ -1,7 +1,7 @@
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
-import {Card, Skeleton} from '@sanity/ui'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {ToneIcon} from '../../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -52,7 +52,7 @@ export const ScheduledDraftDocumentPreview: VisibleColumn<TableRelease>['cell'] 
 
   return (
     <Box {...cellProps} flexBasis="0%" flexGrow={1} padding={1} paddingLeft={2} paddingRight={2}>
-      <Card tone={validationErrorCount ? 'critical' : 'inherit'} radius={2}>
+      <Box tone={validationErrorCount ? 'critical' : undefined} radius={2}>
         <Flex alignItems="center" gap={2}>
           <Box flexBasis="0%" flexGrow={1}>
             <ReleaseDocumentPreview
@@ -99,7 +99,7 @@ export const ScheduledDraftDocumentPreview: VisibleColumn<TableRelease>['cell'] 
             </Box>
           )}
         </Flex>
-      </Card>
+      </Box>
     </Box>
   )
 }

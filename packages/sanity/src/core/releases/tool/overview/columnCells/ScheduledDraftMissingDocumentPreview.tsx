@@ -1,8 +1,8 @@
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {IntentLink} from 'sanity/router'
 import {Box} from 'ui5'
 
+import {PreviewCard} from '../../../../components/previewCard/PreviewCard'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {SanityDefaultPreview} from '../../../../preview/components/SanityDefaultPreview'
 import {useDocumentPreviewValues} from '../../../../tasks/hooks/useDocumentPreviewValues'
@@ -40,7 +40,7 @@ function PublishedDocumentPreviewLink({
   const params = useMemo(() => ({id: documentId, type: documentType}), [documentId, documentType])
 
   return (
-    <Card
+    <PreviewCard
       tone="inherit"
       as={IntentLink}
       intent="edit"
@@ -51,7 +51,7 @@ function PublishedDocumentPreviewLink({
       data-testid="scheduled-draft-published-document-link"
     >
       <SanityDefaultPreview {...(value || {})} isPlaceholder={isLoading} layout="default" />
-    </Card>
+    </PreviewCard>
   )
 }
 

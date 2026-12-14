@@ -1,26 +1,17 @@
 import {ArrowUpIcon} from '@sanity/icons/ArrowUp'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, TextInput} from '@sanity/ui'
 import {motion} from 'motion/react'
-import {type CSSProperties, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex} from 'ui5'
+import {useMemo} from 'react'
+import {Box, Flex, Text} from 'ui5'
 
 import {Button, type ButtonProps} from '../../../../../ui-components/button/Button'
+import {TextInput} from '../../../../../ui-components/textInput/TextInput'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
+import {sortHeaderButton, stickyHeader} from './TableHeader.css'
 import {useTableContext} from './TableProvider'
 import {type HeaderProps, type TableHeaderProps} from './types'
 
 const MotionIcon = motion.create(ArrowUpIcon)
-
-// Column headers are semibold so the header row reads clearly as a header, distinct from the row
-// content below — especially on sparse, single-column tables. For sortable headers (rendered as a
-// button, whose label weight isn't a prop) the same weight is forced onto the inner Text.
-const HeaderSortButton = styled(Button)`
-  & [data-ui='Text'] {
-    font-weight: 600;
-  }
-`
 
 const BasicHeader = ({text}: {text: string}) => (
   <Box padding={2}>
@@ -51,7 +42,8 @@ const SortHeaderButton = ({
   )
 
   return (
-    <HeaderSortButton
+    <Button
+      className={sortHeaderButton}
       iconRight={header.sorting && sort?.column === header.id ? sortIcon : undefined}
       onClick={() => setSortColumn(String(header.id))}
       mode="bleed"
@@ -83,10 +75,8 @@ const TableHeaderSearch = ({
     >
       <TextInput
         border={false}
-        fontSize={1}
         icon={SearchIcon}
         placeholder={placeholder || t('search.placeholder')}
-        radius={3}
         value={searchTerm || ''}
         disabled={searchDisabled}
         onChange={(event) => setSearchTerm(event.currentTarget.value)}
@@ -97,15 +87,13 @@ const TableHeaderSearch = ({
   )
 }
 
-const STICKY_HEADER_STYLE: CSSProperties = {position: 'sticky', top: 0, zIndex: 1}
-
 /**
  *
  * @internal
  */
 export const TableHeader = ({headers, searchDisabled}: TableHeaderProps) => {
   return (
-    <Card as="thead" borderBottom style={STICKY_HEADER_STYLE}>
+    <Box tone="default" as="thead" borderBottom className={stickyHeader}>
       <Flex
         as="tr"
         style={{
@@ -128,7 +116,7 @@ export const TableHeader = ({headers, searchDisabled}: TableHeaderProps) => {
             ),
         )}
       </Flex>
-    </Card>
+    </Box>
   )
 }
 

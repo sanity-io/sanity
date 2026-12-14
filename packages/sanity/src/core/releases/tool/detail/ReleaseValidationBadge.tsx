@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text} from 'ui5'
+import {Box, Text} from 'ui5'
 
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
@@ -46,10 +45,10 @@ export function ReleaseValidationBadge({
       ? t('dashboard.details.metadata.status-validating')
       : t('dashboard.details.metadata.status-valid')
 
-  // A tone-scoped Card sets the foreground colour var; with a transparent background the Text simply
+  // A tone-scoped Box sets the foreground colour var; with a transparent background the Text simply
   // renders in the tone colour (green/red), no filled chip.
   return (
-    <Card tone={tone} style={TRANSPARENT_BG}>
+    <Box tone={tone} style={TRANSPARENT_BG}>
       <Text
         size={1}
         weight="medium"
@@ -59,6 +58,6 @@ export function ReleaseValidationBadge({
       >
         {label}
       </Text>
-    </Card>
+    </Box>
   )
 }

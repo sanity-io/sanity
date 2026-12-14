@@ -1,4 +1,3 @@
-import {Inline} from '@sanity/ui'
 import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
@@ -35,7 +34,7 @@ export const ReleasesEmptyState = ({createReleaseButton}: ReleasesEmptyStateProp
         <Text size={1} muted align="center" as="div" trim={true}>
           {t('overview.description')}
         </Text>
-        <Inline gap={2}>
+        <Flex gap={2} flexWrap="wrap" alignItems="center">
           {createReleaseButton}
           <Button
             as="a"
@@ -44,7 +43,7 @@ export const ReleasesEmptyState = ({createReleaseButton}: ReleasesEmptyStateProp
             mode="ghost"
             text={t('overview.action.documentation')}
           />
-        </Inline>
+        </Flex>
       </Flex>
     </Flex>
   )

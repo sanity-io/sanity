@@ -1,6 +1,5 @@
 import {defineField, defineType} from '@sanity/types'
-import {Card} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -79,9 +78,9 @@ function DocumentColumnsHarness() {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[article]}
     >
-      <Card padding={4}>
+      <Box tone="default" padding={4}>
         <DocumentColumns />
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

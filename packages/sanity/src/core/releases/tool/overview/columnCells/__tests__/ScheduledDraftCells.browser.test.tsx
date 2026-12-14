@@ -1,6 +1,6 @@
 import {configure} from '@chromatic-com/vitest'
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
+import {Box} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -21,9 +21,9 @@ function CellsHarness({children}: {children: ReactNode}) {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[]}
     >
-      <Card padding={4} style={{width: 360}}>
+      <Box tone="default" padding={4} style={{width: 360}}>
         {children}
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

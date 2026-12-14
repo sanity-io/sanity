@@ -1,6 +1,5 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Text, Flex, VStack} from 'ui5'
 
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {ReleaseAvatar} from '../../../components/ReleaseAvatar'
@@ -11,7 +10,7 @@ export function ReleasePreviewCard({release}: {release: ReleaseDocument}) {
   const {t} = useTranslation()
 
   return (
-    <Card border padding={1} radius={2}>
+    <Box tone="default" border padding={1} radius={2}>
       <Flex gap={3} padding={3}>
         <ReleaseAvatar release={release} padding={0} />
         <VStack gap={2}>
@@ -25,6 +24,6 @@ export function ReleasePreviewCard({release}: {release: ReleaseDocument}) {
           </Text>
         </VStack>
       </Flex>
-    </Card>
+    </Box>
   )
 }

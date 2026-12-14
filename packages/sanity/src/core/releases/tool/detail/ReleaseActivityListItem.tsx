@@ -1,8 +1,6 @@
-import {Card} from '@sanity/ui'
 import {motion} from 'motion/react'
 import {memo, type ReactNode, useMemo} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
 import {useDateTimeFormat} from '../../../hooks/useDateTimeFormat'
@@ -21,16 +19,8 @@ import {
   isScheduleReleaseEvent,
   type ReleaseEvent,
 } from './events/types'
+import {statusText} from './ReleaseActivityListItem.css'
 
-const StatusText = styled(Text)`
-  strong {
-    font-weight: 500;
-    color: var(--card-fg-color);
-  }
-  time {
-    white-space: nowrap;
-  }
-`
 const ACTIVITY_TEXT_118N: Record<ReleaseEvent['type'], string> = {
   addDocumentToRelease: 'activity.event.add-document',
   archiveRelease: 'activity.event.archive',
@@ -93,7 +83,7 @@ const ScheduleTarget = ({children, event}: {children?: ReactNode; event: Release
   )
 }
 
-const FadeInCard = motion.create(Card)
+const FadeInBox = motion.create(Box)
 
 function ActivityTimestamp({timestamp}: {timestamp: string}) {
   const dateTimeFormat = useDateTimeFormat({
@@ -124,7 +114,8 @@ export const ReleaseActivityListItem = memo(
     const {t} = useTranslation(releasesLocaleNamespace)
 
     return (
-      <FadeInCard
+      <FadeInBox
+        tone="default"
         paddingX={1}
         paddingTop={1}
         paddingBottom={2}
@@ -139,7 +130,7 @@ export const ReleaseActivityListItem = memo(
           <UserAvatar user={event.author} />
           <Flex flexBasis="0%" flexGrow={1} flexDirection="column">
             <Flex gap={2} alignItems="center">
-              <StatusText muted size={1} trim={true} forwardedAs="div">
+              <Text className={statusText} muted size={1} trim={true} as="div">
                 <Translate
                   t={t}
                   components={{ScheduleTarget}}
@@ -148,14 +139,14 @@ export const ReleaseActivityListItem = memo(
                   i18nKey={ACTIVITY_TEXT_118N[event.type]}
                 />{' '}
                 &middot; <ActivityTimestamp timestamp={event.timestamp} />
-              </StatusText>
+              </Text>
             </Flex>
             {isAddDocumentToReleaseEvent(event) || isDiscardDocumentFromReleaseEvent(event) ? (
               <ReleaseEventDocumentPreview event={event} releaseId={releaseId} />
             ) : null}
           </Flex>
         </Flex>
-      </FadeInCard>
+      </FadeInBox>
     )
   },
   (prevProps, nextProps) => {

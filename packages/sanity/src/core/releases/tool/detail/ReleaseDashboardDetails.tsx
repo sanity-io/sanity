@@ -7,11 +7,11 @@ import {PinIcon} from '@sanity/icons/Pin'
 import {PinFilledIcon} from '@sanity/icons/PinFilled'
 import {UserIcon} from '@sanity/icons/User'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card, Skeleton} from '@sanity/ui'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {Text, Container, Box, Flex, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {DetailPropertiesPanel, type DetailPropertiesSection} from '../../../components/detailLayout'
 import {RelativeTime} from '../../../components/RelativeTime'
@@ -133,7 +133,7 @@ function ReleaseDashboardDetailsProduction({
           <ReleaseDetailsEditor release={release} />
         </Box>
         {shouldDisplayError && (
-          <Card padding={4} radius={4} tone="critical">
+          <Box padding={4} radius={4} tone="critical">
             <Flex gap={3}>
               <Icon
                 size={1}
@@ -154,11 +154,11 @@ function ReleaseDashboardDetailsProduction({
                 </Details>
               </VStack>
             </Flex>
-          </Card>
+          </Box>
         )}
 
         {shouldDisplayWarnings && (
-          <Card padding={4} radius={4} tone="caution">
+          <Box padding={4} radius={4} tone="caution">
             <Flex gap={3}>
               <Icon
                 size={1}
@@ -175,7 +175,7 @@ function ReleaseDashboardDetailsProduction({
                 </Text>
               </VStack>
             </Flex>
-          </Card>
+          </Box>
         )}
 
         {!isReleaseOpen && <ArchivedReleaseBanner release={release} />}
@@ -218,7 +218,7 @@ export function ReleaseDashboardDetails({
   )
   const statusGlyph =
     documents.length === 0 ? undefined : (
-      <Card tone={statusTone} style={{background: 'transparent'}}>
+      <Box tone={statusTone} style={{background: 'transparent'}}>
         <Icon
           muted
           size={1}
@@ -226,7 +226,7 @@ export function ReleaseDashboardDetails({
           icon={statusGlyphIcon}
           tone={statusTone === 'default' ? undefined : statusTone}
         />
-      </Card>
+      </Box>
     )
 
   const isAtTimeRelease = release?.metadata?.releaseType === 'scheduled'
@@ -344,7 +344,7 @@ export function ReleaseDashboardDetails({
           />
         </Flex>
         {shouldDisplayError && (
-          <Card data-testid="release-error-details" padding={4} radius={4} tone="critical">
+          <Box data-testid="release-error-details" padding={4} radius={4} tone="critical">
             <Flex gap={3}>
               <Icon
                 size={1}
@@ -365,16 +365,11 @@ export function ReleaseDashboardDetails({
                 </Details>
               </VStack>
             </Flex>
-          </Card>
+          </Box>
         )}
 
         {shouldDisplayWarnings && (
-          <Card
-            data-testid="release-permission-error-details"
-            padding={4}
-            radius={4}
-            tone="caution"
-          >
+          <Box data-testid="release-permission-error-details" padding={4} radius={4} tone="caution">
             <Flex gap={3}>
               <Icon
                 size={1}
@@ -391,7 +386,7 @@ export function ReleaseDashboardDetails({
                 </Text>
               </VStack>
             </Flex>
-          </Card>
+          </Box>
         )}
 
         {!isReleaseOpen && <ArchivedReleaseBanner release={release} />}

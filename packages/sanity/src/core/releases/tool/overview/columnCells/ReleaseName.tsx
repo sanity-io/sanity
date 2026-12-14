@@ -1,13 +1,15 @@
 import {PinIcon} from '@sanity/icons/Pin'
 import {PinFilledIcon} from '@sanity/icons/PinFilled'
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, Skeleton} from '@sanity/ui'
 import {useCallback} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Text, Box, Flex} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
+import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
+import {toneProps} from '../../../../../ui-components/tones/tones'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
+import {PreviewCard} from '../../../../components/previewCard/PreviewCard'
 import {PREVIEW_SIZES} from '../../../../components/previews/constants'
 import {TitleSkeleton} from '../../../../components/previews/general/DetailPreviewSkeletons'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -113,11 +115,18 @@ export const ReleaseNameCell: VisibleColumn<TableRelease>['cell'] = ({
             aria-live="assertive"
           />
           {release.isDeleted ? (
-            <Card flex={1} padding={2} radius={2} tone="transparent">
+            <Box
+              {...toneProps('transparent')}
+              flexBasis="0%"
+              flexGrow={1}
+              flexShrink={1}
+              padding={2}
+              radius={2}
+            >
               {title}
-            </Card>
+            </Box>
           ) : (
-            <Card
+            <PreviewCard
               as={IntentLink}
               data-as="a"
               flex={1}
@@ -131,7 +140,7 @@ export const ReleaseNameCell: VisibleColumn<TableRelease>['cell'] = ({
               tone="inherit"
             >
               {title}
-            </Card>
+            </PreviewCard>
           )}
         </Flex>
       </Tooltip>

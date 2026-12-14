@@ -1,5 +1,4 @@
-import {Card, Text} from '@sanity/ui'
-import {VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -28,7 +27,7 @@ function ReleaseTimeHarness() {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[]}
     >
-      <Card padding={4}>
+      <Box tone="default" padding={4}>
         <VStack gap={4}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium">
@@ -56,7 +55,7 @@ function ReleaseTimeHarness() {
           </VStack>
           <ReleasePreviewCard release={activeASAPRelease} />
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

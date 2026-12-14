@@ -1,8 +1,7 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {UnpublishIcon} from '@sanity/icons/Unpublish'
-import {Card} from '@sanity/ui'
 import {memo, useMemo, useState} from 'react'
-import {Box, Eyebrow} from 'ui5'
+import {Box, Eyebrow, Flex} from 'ui5'
 
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuDivider} from '../../../../../ui-components/menu/MenuDivider'
@@ -192,7 +191,7 @@ const DocumentActionsInner = memo(
 
     return (
       <>
-        <Card tone="default" display="flex">
+        <Flex tone="default">
           <MenuButton
             id="document-actions"
             button={<ContextMenuButton />}
@@ -236,7 +235,7 @@ const DocumentActionsInner = memo(
               </Menu>
             }
           />
-        </Card>
+        </Flex>
         {showDiscardDialog && (
           <DiscardVersionDialog
             isGoingToUnpublish={isGoingToUnpublish(document.document)}

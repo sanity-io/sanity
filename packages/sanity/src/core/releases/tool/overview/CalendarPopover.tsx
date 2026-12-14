@@ -1,9 +1,9 @@
 import {FilterIcon} from '@sanity/icons/Filter'
-// oxlint-disable-next-line no-restricted-imports
-import {Button, useClickOutsideEvent} from '@sanity/ui'
 import {type ReactNode, useRef, useState} from 'react'
 
+import {Button} from '../../../../ui-components/button/Button'
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {useClickOutsideEvent} from '../../../../ui-components/hooks/useClickOutsideEvent'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
@@ -29,12 +29,11 @@ export function CalendarPopover({content, asDialog}: {content: ReactNode; asDial
         data-as="a"
         icon={FilterIcon}
         mode="bleed"
-        padding={2}
         radius="full"
         selected={isCalendarOpen}
         onClick={() => setIsCalendarOpen((prev) => !prev)}
         ref={buttonRef}
-        gap={2}
+        tooltipProps={null}
       />
     </Tooltip>
   )

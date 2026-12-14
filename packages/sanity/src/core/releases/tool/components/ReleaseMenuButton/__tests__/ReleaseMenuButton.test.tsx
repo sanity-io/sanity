@@ -580,7 +580,7 @@ describe('ReleaseMenuButton', () => {
         await userEvent.click(duplicateMenuItem)
         await userEvent.click(screen.getByTestId('confirm-button'))
 
-        await userEvent.click(await screen.findByTestId('duplicate-release-success-link'))
+        await userEvent.click((await screen.findAllByTestId('duplicate-release-success-link'))[0])
 
         expect(telemetryMock.log).toHaveBeenCalledWith(
           expect.objectContaining({name: 'Release Detail Link Clicked'}),

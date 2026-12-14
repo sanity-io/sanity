@@ -1,9 +1,10 @@
 import {type ReleaseState} from '@sanity/client'
-import {Skeleton, TabList} from '@sanity/ui'
 import {useMemo} from 'react'
 import {Container, Box, Flex} from 'ui5'
 
+import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {Tab} from '../../../../../ui-components/tab/Tab'
+import {TabList} from '../../../../../ui-components/tabList/TabList'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../../i18n'
 import {

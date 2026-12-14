@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
 import {createMockDocument} from '../../../../__fixtures__/documentInRelease.fixture'
@@ -26,7 +25,7 @@ const DOCUMENTS: DocumentInRelease[] = [
 export function ReleaseDocumentFilterTabsStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
+      <Box tone="default" padding={4}>
         <VStack gap={5}>
           {FILTER_TAB_CONFIGS.map(({key}) => (
             <VStack gap={2} key={key}>
@@ -42,7 +41,7 @@ export function ReleaseDocumentFilterTabsStory() {
             </VStack>
           ))}
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

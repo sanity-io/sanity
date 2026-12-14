@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {activeCardinalityOneRelease} from '../../../__fixtures__/release.fixture'
@@ -30,7 +29,7 @@ type Story = StoryObj<typeof meta>
 export const CautionBanners: Story = {
   args: {onDismiss: () => null},
   render: () => (
-    <Card padding={4}>
+    <Box tone="default" padding={4}>
       <VStack gap={5}>
         <VStack gap={2}>
           <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -70,6 +69,6 @@ export const CautionBanners: Story = {
           />
         </VStack>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

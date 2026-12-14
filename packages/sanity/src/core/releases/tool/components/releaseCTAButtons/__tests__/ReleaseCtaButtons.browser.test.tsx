@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -24,7 +23,9 @@ function CtaHarness({children}: {children: ReactNode}) {
       i18nBundles={[studioDefaultLocaleResources, releasesUsEnglishLocaleBundle]}
       schemaTypes={[]}
     >
-      <Card padding={4}>{children}</Card>
+      <Box tone="default" padding={4}>
+        {children}
+      </Box>
     </TestWrapper>
   )
 }

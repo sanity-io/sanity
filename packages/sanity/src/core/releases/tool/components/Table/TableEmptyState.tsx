@@ -1,6 +1,5 @@
-import {Card} from '@sanity/ui'
 import {type ComponentType} from 'react'
-import {Text} from 'ui5'
+import {Flex, Text} from 'ui5'
 
 interface TableEmptyStateProps {
   emptyState: string | ComponentType
@@ -15,34 +14,44 @@ const emptyCellStyle = {
   justifyContent: 'center',
 }
 
-const emptyRowStyle = {
-  justifyContent: 'center',
-  alignItems: 'center',
-  height: '100%',
-}
-
 /**
  * @internal
  */
 export const TableEmptyState = ({emptyState, colSpan}: TableEmptyStateProps) => {
   if (typeof emptyState === 'string') {
     return (
-      <Card borderBottom display="flex" padding={4} as="tr" style={emptyRowStyle}>
+      <Flex
+        tone="default"
+        borderBottom
+        padding={4}
+        as="tr"
+        alignItems="center"
+        justifyContent="center"
+        height="100%"
+      >
         <td colSpan={colSpan} style={emptyCellStyle}>
           <Text muted size={1} as="div" trim={true}>
             {emptyState}
           </Text>
         </td>
-      </Card>
+      </Flex>
     )
   }
 
   const EmptyStateComponent = emptyState
   return (
-    <Card borderBottom display="flex" padding={4} as="tr" style={emptyRowStyle}>
+    <Flex
+      tone="default"
+      borderBottom
+      padding={4}
+      as="tr"
+      alignItems="center"
+      justifyContent="center"
+      height="100%"
+    >
       <td colSpan={colSpan} style={emptyCellStyle}>
         <EmptyStateComponent />
       </td>
-    </Card>
+    </Flex>
   )
 }

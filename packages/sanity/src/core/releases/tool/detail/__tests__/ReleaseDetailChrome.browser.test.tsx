@@ -1,9 +1,8 @@
-import {Card} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import {type ReactNode, useMemo, useState} from 'react'
 import {type Observable, of} from 'rxjs'
 import {route, RouterProvider} from 'sanity/router'
-import {VStack} from 'ui5'
+import {Box, VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
@@ -117,7 +116,9 @@ function ChromeHarness({children}: {children: ReactNode}) {
       schemaTypes={[]}
     >
       <DetailProviders>
-        <Card padding={4}>{children}</Card>
+        <Box tone="default" padding={4}>
+          {children}
+        </Box>
       </DetailProviders>
     </TestWrapper>
   )

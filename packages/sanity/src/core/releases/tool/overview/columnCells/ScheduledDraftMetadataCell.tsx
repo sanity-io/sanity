@@ -1,7 +1,7 @@
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Skeleton, useTheme_v2} from '@sanity/ui'
 import {Flex, Icon, VStack} from 'ui5'
 
+import {Skeleton} from '../../../../../ui-components/skeleton/Skeleton'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {AvatarSkeleton, UserAvatar} from '../../../../components/userAvatar/UserAvatar'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -14,10 +14,12 @@ import {useReleaseCreator} from '../hooks/useReleaseCreator'
 import {useScheduledDraftRowDocument} from '../hooks/useScheduledDraftRowDocument'
 import {type TableRelease} from '../ReleasesOverview'
 
+/** The width and height of a size 1 avatar. */
+const AVATAR_SIZE = '25px'
+
 /** Takes the place of the creator's avatar, which is unknown once history has been removed. */
 function HistoryRemovedIcon({documentId}: {documentId: string}) {
   const {t} = useTranslation(releasesLocaleNamespace)
-  const avatarSize = useTheme_v2().avatar.sizes[1]?.size
   const {documentType: publishedDocumentType} = usePublishedDocumentType(getPublishedId(documentId))
 
   return (
@@ -25,7 +27,8 @@ function HistoryRemovedIcon({documentId}: {documentId: string}) {
       alignItems="center"
       justifyContent="center"
       flexShrink={0}
-      style={{width: avatarSize, height: avatarSize}}
+      width={AVATAR_SIZE}
+      height={AVATAR_SIZE}
     >
       <Tooltip
         portal

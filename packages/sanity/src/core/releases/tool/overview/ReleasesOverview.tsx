@@ -2,7 +2,6 @@ import {type ReleaseDocument} from '@sanity/client'
 import {AddIcon} from '@sanity/icons/Add'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
-import {type ButtonMode, Card, Inline, useMediaIndex} from '@sanity/ui'
 import {isSameDay} from 'date-fns/isSameDay'
 import {AnimatePresence, motion} from 'motion/react'
 import {
@@ -18,6 +17,7 @@ import {useRouter} from 'sanity/router'
 import {Box, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {useMediaIndex} from '../../../../ui-components/hooks/useMediaQuery'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {CalendarFilter} from '../../../components/inputs/DateFilters/calendar/CalendarFilter'
 import useDialogTimeZone from '../../../hooks/useDialogTimeZone'
@@ -293,8 +293,7 @@ export function ReleasesOverview() {
   const currentArchivedPicker = useMemo(() => {
     const groupModeButtonBaseProps = {
       disabled: loading || !hasReleases,
-      mode: 'bleed' as ButtonMode,
-      padding: 2,
+      mode: 'bleed' as const,
       ...(hasMounted
         ? {
             initial: {opacity: 0},
@@ -477,9 +476,9 @@ export function ReleasesOverview() {
   const renderCalendarFilter = useMemo(
     () => (
       <Flex flexBasis="auto" flexGrow={0} flexShrink={0}>
-        <Card borderRight flex="none" disabled>
+        <Box tone="default" borderRight flexBasis="auto" flexGrow={0} flexShrink={0}>
           {calendarFilterContent}
-        </Card>
+        </Box>
       </Flex>
     ),
     [calendarFilterContent],
@@ -537,9 +536,9 @@ export function ReleasesOverview() {
         {showCalendar && renderCalendarFilter}
 
         <Flex flexDirection="column" flexBasis="0%" flexGrow={1} style={{position: 'relative'}}>
-          <Card flex="none" padding={3}>
+          <Box tone="default" flexBasis="auto" flexGrow={0} flexShrink={0} padding={3}>
             <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={3} flexWrap="wrap">
-              <Inline>
+              <Flex alignItems="center" flexWrap="wrap">
                 {!showCalendar && (
                   <CalendarPopover content={calendarFilterContent} asDialog={isNarrowViewport} />
                 )}
@@ -552,7 +551,7 @@ export function ReleasesOverview() {
                   isReleasesEnabled={isReleasesEnabled}
                   isDraftModelEnabled={isDraftModelEnabled}
                 />
-              </Inline>
+              </Flex>
 
               <Flex flexBasis="0%" flexGrow={1} gap={1} style={narrowFilterStyle}>
                 {loadingOrHasReleases &&
@@ -579,7 +578,7 @@ export function ReleasesOverview() {
                 {loadingOrHasReleases && createReleaseButton}
               </Flex>
             </Flex>
-          </Card>
+          </Box>
           {showReleaseNotFound && (
             <ReleaseNotFoundBanner onDismiss={handleDismissReleaseNotFound} />
           )}

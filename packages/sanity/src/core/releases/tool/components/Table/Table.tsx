@@ -1,10 +1,11 @@
-import {Card, type CardProps, rem, useTheme} from '@sanity/ui'
 import {useVirtualizer, type VirtualItem} from '@tanstack/react-virtual'
+import {clsx} from 'clsx'
 import {isValid} from 'date-fns/isValid'
 import get from 'lodash-es/get.js'
-import {type CSSProperties, type ElementType, Fragment, useMemo} from 'react'
-import {Text, Box, Flex} from 'ui5'
+import {type CSSProperties, Fragment, useMemo} from 'react'
+import {Box, Flex, type FlexProps, Text} from 'ui5'
 
+import {type CardTone, toneProps} from '../../../../../ui-components/tones/tones'
 import {TooltipDelayGroupProvider} from '../../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {TableEmptyState} from './TableEmptyState'
 import {TableHeader} from './TableHeader'
@@ -22,7 +23,7 @@ type RowDatum<TableData, AdditionalRowTableData> = (AdditionalRowTableData exten
   ? TableData
   : TableData & AdditionalRowTableData) & {isLoading?: boolean}
 
-export type TableRowProps = CardProps<ElementType>
+export type TableRowProps = Omit<FlexProps<'tr'>, 'as' | 'ref' | 'tone'> & {tone?: CardTone}
 
 type VirtualDatum = {
   virtualRow: VirtualItem
@@ -168,15 +169,16 @@ const TableInner = <TableData, AdditionalRowTableData>({
     datum: VirtualDatum &
       (TableData | (TableData & AdditionalRowTableData) | {_id: string; isLoading: boolean}),
   ) => {
-    const {style: rowPropsStyle, ...cardRowProps} = rowProps(datum as TableData)
+    const {style: rowPropsStyle, tone, className, ...cardRowProps} = rowProps(datum as TableData)
+    const rowTone = toneProps(tone)
     const cardKey = loading ? `skeleton-${datum.index}` : String(get(datum, rowId))
 
     return (
-      <Card
+      <Flex
+        {...rowTone}
         key={cardKey}
         data-testid={loading ? 'table-row-skeleton' : 'table-row'}
         borderBottom
-        display="flex"
         data-index={datum.index}
         as="tr"
         style={{
@@ -192,6 +194,7 @@ const TableInner = <TableData, AdditionalRowTableData>({
           ...rowPropsStyle,
         }}
         {...cardRowProps}
+        className={clsx(rowTone.className, className)}
       >
         {amalgamatedColumnDefs.map(({cell: Cell, style, width, id, sorting = false}) => (
           <Fragment key={String(id)}>
@@ -206,7 +209,7 @@ const TableInner = <TableData, AdditionalRowTableData>({
             />
           </Fragment>
         ))}
-      </Card>
+      </Flex>
     )
   }
 
@@ -224,12 +227,10 @@ const TableInner = <TableData, AdditionalRowTableData>({
     [amalgamatedColumnDefs],
   )
 
-  const theme = useTheme()
-  const maxInlineSize = (!hideTableInlinePadding && theme.sanity.v2?.container[3]) || 0
-  const paddingInline = rem(theme.sanity.v2?.space[3] ?? 0)
+  const maxInlineSize = hideTableInlinePadding ? '0px' : 'var(--sui-container-3)'
   const tableInlinePadding = hideTableInlinePadding
     ? '0px'
-    : `max(${paddingInline}, calc((100% - var(--maxInlineSize)) / 2))`
+    : 'max(var(--sui-space-3), calc((100% - var(--maxInlineSize)) / 2))'
 
   const renderLoadingRows = (
     rowRenderer: (
@@ -289,7 +290,7 @@ const TableInner = <TableData, AdditionalRowTableData>({
             'minWidth': `${tableMinWidth}px`,
             'height': '100%',
             'position': 'relative',
-            '--maxInlineSize': rem(maxInlineSize),
+            '--maxInlineSize': maxInlineSize,
             '--tableInlinePadding': tableInlinePadding,
           } as CSSProperties
         }
