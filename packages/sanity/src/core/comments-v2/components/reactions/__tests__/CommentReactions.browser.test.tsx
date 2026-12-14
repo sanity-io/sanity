@@ -1,7 +1,7 @@
 import {configure} from '@chromatic-com/vitest'
 import {type CurrentUser} from '@sanity/types'
-import {Card, Text} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
+import {Box, Text} from 'ui5'
 import {describe, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -45,7 +45,7 @@ function ReactionsBarHarness({
 }) {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={SCHEMA_TYPES}>
-      <Card padding={4} style={{maxWidth: 320}}>
+      <Box tone="default" padding={4} style={{maxWidth: 320}}>
         <CommentReactionsBar
           currentUser={currentUser}
           mode="default"
@@ -53,7 +53,7 @@ function ReactionsBarHarness({
           reactions={REACTIONS}
           readOnly={readOnly}
         />
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }
@@ -62,16 +62,16 @@ function ReactionsBarHarness({
 function ReactionsPartsHarness() {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={SCHEMA_TYPES}>
-      <Card padding={4} style={{maxWidth: 320}}>
-        <Text muted size={1} weight="medium">
+      <Box tone="default" padding={4} style={{maxWidth: 320}}>
+        <Text muted size={1} weight="medium" as="div" trim={true}>
           emoji menu
         </Text>
-        <Card padding={1} radius={3} border style={{maxWidth: 240}}>
+        <Box tone="default" padding={1} radius={3} border style={{maxWidth: 240}}>
           <CommentReactionsMenu onSelect={noop} options={COMMENT_REACTION_OPTIONS} />
-        </Card>
-      </Card>
-      <Card padding={4} style={{maxWidth: 320}}>
-        <Text muted size={1} weight="medium">
+        </Box>
+      </Box>
+      <Box tone="default" padding={4} style={{maxWidth: 320}}>
+        <Text muted size={1} weight="medium" as="div" trim={true}>
           users tooltip
         </Text>
         <CommentReactionsUsersTooltip
@@ -83,7 +83,7 @@ function ReactionsPartsHarness() {
             who reacted
           </button>
         </CommentReactionsUsersTooltip>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

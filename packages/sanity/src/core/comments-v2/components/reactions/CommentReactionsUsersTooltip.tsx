@@ -1,6 +1,5 @@
 import {type CurrentUser} from '@sanity/types'
 import {clsx} from 'clsx'
-import {type ComponentPropsWithRef} from 'react'
 import {type TextProps, Text, Box, Flex} from 'ui5'
 
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -11,19 +10,12 @@ import {useUser} from '../../../store/user/hooks'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentReactionShortNames} from '../../types'
-import {contentStack, inlineText, textBox, textGroup} from './CommentReactionsUsersTooltip.css'
-import {EmojiText} from './EmojiText.styled'
+import {emojiText, inlineText, tooltipContent, tooltipGroup, tooltipTextBox} from './Reactions.css'
 
 const TEXT_SIZE: TextProps['size'] = 1
 
-type InlineTextProps = TextProps<'div'> & Omit<ComponentPropsWithRef<'div'>, keyof TextProps<'div'>>
-
-function InlineText(props: InlineTextProps) {
-  const {className, ...rest} = props
-
-  return (
-    <Text {...rest} size={TEXT_SIZE} className={clsx(inlineText, className)} as="div" trim={true} />
-  )
+function InlineText({className, ...props}: TextProps<'div'>) {
+  return <Text {...props} as="div" className={clsx(inlineText, className)} size={TEXT_SIZE} trim />
 }
 
 const LEADING_NON_WHITESPACE_RE = /^\S+/
@@ -106,7 +98,7 @@ function FormattedUserList({
 
       elements.push(
         // Key (value) is user ID, thus unique
-        <div className={textGroup} key={item.value}>
+        <div className={tooltipGroup} key={item.value}>
           <InlineText weight="medium">
             <UserDisplayName currentUserId={currentUserId} isFirst={i === 0} userId={item.value} />
           </InlineText>
@@ -162,12 +154,14 @@ function CommentReactionsUsersTooltipContent(
   const {t} = useTranslation(commentsLocaleNamespace)
 
   return (
-    <Flex className={contentStack} padding={1} flexDirection="column">
+    <Flex className={tooltipContent} padding={1} flexDirection="column">
       <Flex justifyContent="center" paddingBottom={2} paddingTop={1}>
-        <EmojiText size={4}>{COMMENT_REACTION_EMOJIS[reactionName]}</EmojiText>
+        <Text className={emojiText} size={4} as="div" trim={true}>
+          {COMMENT_REACTION_EMOJIS[reactionName]}
+        </Text>
       </Flex>
 
-      <Box className={textBox}>
+      <Box className={tooltipTextBox}>
         <Translate
           t={t}
           i18nKey="reactions.users-reacted-with-reaction"

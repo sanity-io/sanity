@@ -1,18 +1,19 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {useCallback, type RefAttributes} from 'react'
-import {Text, Flex} from 'ui5'
+import {Text, Box, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentStatus, type CommentsUIMode} from '../../types'
-import {root} from './CommentsInspectorHeader.css'
+import {headerRoot} from './CommentsInspector.css'
 
 interface CommentsInspectorHeaderProps {
   onClose: () => void
@@ -31,7 +32,7 @@ export function CommentsInspectorHeader(
   const handleSetResolvedView = useCallback(() => onViewChange('resolved'), [onViewChange])
 
   return (
-    <Card className={root} ref={ref}>
+    <Box className={clsx(toneClassName('default'), headerRoot)} ref={ref}>
       <Flex padding={2}>
         <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2} paddingY={2} padding={3}>
           <Text as="h1" size={1} weight="medium" trim={true}>
@@ -85,6 +86,6 @@ export function CommentsInspectorHeader(
           />
         </Flex>
       </Flex>
-    </Card>
+    </Box>
   )
 }

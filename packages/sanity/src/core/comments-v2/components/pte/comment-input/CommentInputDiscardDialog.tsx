@@ -1,4 +1,3 @@
-import {ThemeColorProvider} from '@sanity/ui'
 import {type MouseEvent, useCallback} from 'react'
 import {Text} from 'ui5'
 
@@ -39,31 +38,27 @@ export function CommentInputDiscardDialog(props: CommentInputDiscardDialogProps)
     [onConfirm],
   )
 
-  // The ThemeColorProvider is needed to make sure that the backdrop of the dialog not
-  // inherits the tone of parent color providers.
   return (
-    <ThemeColorProvider tone="default">
-      <Dialog
-        header={t('discard.header')}
-        id="discard-comment-dialog"
-        onClose={onClose}
-        width={0}
-        onClickOutside={onClose}
-        footer={{
-          cancelButton: {
-            onClick: handleCancelClick,
-          },
-          confirmButton: {
-            onClick: handleConfirmClick,
-            text: t('discard.button-confirm'),
-            tone: 'critical',
-          },
-        }}
-      >
-        <Text size={1} as="div" trim={true}>
-          {t('discard.text')}
-        </Text>
-      </Dialog>
-    </ThemeColorProvider>
+    <Dialog
+      header={t('discard.header')}
+      id="discard-comment-dialog"
+      onClose={onClose}
+      width={0}
+      onClickOutside={onClose}
+      footer={{
+        cancelButton: {
+          onClick: handleCancelClick,
+        },
+        confirmButton: {
+          onClick: handleConfirmClick,
+          text: t('discard.button-confirm'),
+          tone: 'critical',
+        },
+      }}
+    >
+      <Text size={1} as="div" trim={true}>
+        {t('discard.text')}
+      </Text>
+    </Dialog>
   )
 }
