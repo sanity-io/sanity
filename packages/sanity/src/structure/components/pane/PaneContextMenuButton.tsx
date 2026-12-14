@@ -1,7 +1,7 @@
 import {type ReactNode, useId} from 'react'
 
 import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
-import {MenuDivider, type MenuButtonProps} from '../../../kit'
+import {MenuDivider} from '../../../kit'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {PaneMenuButtonItem} from './PaneMenuButtonItem'
@@ -12,11 +12,11 @@ interface PaneContextMenuButtonProps {
   actionsNodes?: ReactNode
 }
 
-const CONTEXT_MENU_POPOVER_PROPS: NonNullable<MenuButtonProps['popover']> = {
+const CONTEXT_MENU_POPOVER_PROPS = {
   constrainSize: true,
   placement: 'bottom',
   portal: true,
-}
+} as const
 
 function nodesHasTone(nodes: _PaneMenuNode[], tone: NonNullable<_PaneMenuItem['tone']>): boolean {
   return nodes.some((node) => {

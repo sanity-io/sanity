@@ -11,7 +11,6 @@ import {
   type TemplatePermissionsResult,
   useTemplatePermissions,
 } from '../../../core/store/grants/templatePermissions'
-import {type MenuButtonProps} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {Menu} from '../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
@@ -19,11 +18,11 @@ import {MenuItem} from '../../../ui-components/menuItem/MenuItem'
 import {structureLocaleNamespace} from '../../i18n'
 import {InsufficientPermissionsMessageTooltip} from './InsufficientPermissionsMessageTooltip'
 
-const POPOVER_PROPS: NonNullable<MenuButtonProps['popover']> = {
+const POPOVER_PROPS = {
   constrainSize: true,
   placement: 'bottom',
   portal: true,
-}
+} as const
 
 const getIntentProps = (
   templates: Template[],
