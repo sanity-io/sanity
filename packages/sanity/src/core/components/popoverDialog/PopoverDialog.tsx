@@ -16,7 +16,7 @@ const StyledPopover = styled(Popover)(() => {
      * (e.g. when switching tabs) doesn't cause a horizontal layout shift.
      * position:relative makes the wrapper an offsetParent so change-connector
      * geometry subtracts its scrollTop. */
-    [data-ui='Popover__wrapper'] {
+    &&[data-ui-popover-frame] {
       overflow: auto;
       position: relative;
       scrollbar-gutter: stable;

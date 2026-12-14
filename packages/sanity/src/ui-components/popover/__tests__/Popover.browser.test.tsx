@@ -31,6 +31,8 @@ describe('Popover', () => {
 
     const popover = document.querySelector<HTMLElement>('[data-ui="Popover"]')!
     expect(popover.matches(':popover-open')).toBe(true)
+    // The frame is the one element that has the surface, the overflow and the padding
+    expect(popover).toHaveAttribute('data-ui-popover-frame')
     const anchorRect = document.querySelector('button')!.getBoundingClientRect()
     const popoverRect = popover.getBoundingClientRect()
     expect(popoverRect.top).toBeGreaterThanOrEqual(anchorRect.bottom)

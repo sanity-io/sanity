@@ -2,6 +2,7 @@ import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
+import {Button} from '../../button/Button'
 import {TooltipDelayGroupProvider} from '../../tooltipDelayGroupProvider/TooltipDelayGroupProvider'
 import {Tooltip} from '../Tooltip'
 
@@ -58,5 +59,48 @@ describe('Tooltip', () => {
     const started = performance.now()
     await expect.element(page.getByText('Second'), {timeout: 3000}).toBeVisible()
     expect(performance.now() - started).toBeLessThan(350)
+  })
+
+  it('opens on keyboard focus of a Button with a tooltip, and describes the button itself', async () => {
+    await render(
+      <div style={{padding: 80}}>
+        <button type="button">Before</button>
+        <Button
+          aria-describedby="existing-hint"
+          text="Save"
+          tooltipProps={{content: 'Saves the document'}}
+        />
+        <span id="existing-hint">Hint</span>
+      </div>,
+    )
+    page.getByRole('button', {name: 'Before'}).element().focus()
+    await userEvent.tab()
+    const save = page.getByRole('button', {name: 'Save'})
+    await expect.element(save).toHaveFocus()
+    await expect.element(page.getByRole('tooltip'), {timeout: 3000}).toBeVisible()
+
+    const tooltipId = document.querySelector('[role="tooltip"]')!.id
+    const describedBy = save.element().getAttribute('aria-describedby')?.split(' ')
+    expect(describedBy).toEqual(['existing-hint', tooltipId])
+
+    await userEvent.tab()
+    await expect.poll(() => document.querySelector('[role="tooltip"]')).toBeNull()
+    expect(save.element().getAttribute('aria-describedby')).toBe('existing-hint')
+  })
+
+  it('keeps the tooltip of a disabled control when it is pressed', async () => {
+    await render(
+      <div style={{padding: 80}}>
+        <Tooltip content="Why it is disabled">
+          <div>
+            <button aria-disabled="true" type="button">
+              Delete
+            </button>
+          </div>
+        </Tooltip>
+      </div>,
+    )
+    await userEvent.click(page.getByRole('button', {name: 'Delete'}), {force: true})
+    await expect.element(page.getByRole('tooltip'), {timeout: 3000}).toBeVisible()
   })
 })

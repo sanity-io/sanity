@@ -141,7 +141,7 @@ describe('SelectVariantDefinition', () => {
     await waitFor(() =>
       expect(screen.getByPlaceholderText('Search variant definitions…')).not.toHaveFocus(),
     )
-    expect(document.activeElement).toHaveAttribute('data-ui', 'MenuItem')
+    expect(document.activeElement).toHaveAttribute('data-ui-menu-item')
   })
 
   it('leaves the search field alone on a touch device, where focus opens the on-screen keyboard', async () => {

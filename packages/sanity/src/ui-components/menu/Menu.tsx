@@ -1,16 +1,9 @@
-import {
-  type ComponentProps,
-  type KeyboardEvent,
-  type RefAttributes,
-  use,
-  useEffect,
-  useMemo,
-  useRef,
-} from 'react'
+import {type ComponentProps, type RefAttributes, use, useEffect, useMemo, useRef} from 'react'
 import {MenuContentContext} from 'sanity/_singletons'
 import {Flex, type Space} from 'ui5'
 
 import {composeRefs} from '../hooks/composeRefs'
+import {eligibleMenuRows, handleMenuNavigationKeys} from './menuNavigation'
 
 /** @internal */
 export type MenuProps = Omit<ComponentProps<'div'>, 'role' | 'ref'> & {
@@ -21,27 +14,6 @@ export type MenuProps = Omit<ComponentProps<'div'>, 'role' | 'ref'> & {
   /** Moves focus to the first or the last row when a standalone menu mounts. */
   shouldFocus?: 'first' | 'last' | null
 } & RefAttributes<HTMLDivElement>
-
-const ITEM_SELECTOR = '[role="menuitem"]:not([disabled]):not([aria-disabled="true"])'
-
-function handleArrowKeys(event: KeyboardEvent<HTMLElement>) {
-  if (event.altKey || event.ctrlKey || event.metaKey) return
-  const items = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(ITEM_SELECTOR))
-  const index = items.indexOf(document.activeElement as HTMLElement)
-  if (event.key === 'ArrowUp') {
-    event.preventDefault()
-    items[index === -1 ? items.length - 1 : (index - 1 + items.length) % items.length]?.focus()
-  } else if (event.key === 'ArrowDown') {
-    event.preventDefault()
-    items[index === -1 ? 0 : (index + 1) % items.length]?.focus()
-  } else if (event.key === 'Home') {
-    event.preventDefault()
-    items[0]?.focus()
-  } else if (event.key === 'End') {
-    event.preventDefault()
-    items[items.length - 1]?.focus()
-  }
-}
 
 /**
  * Customized Sanity UI <Menu>. Studio menus import it instead of the `@sanity/ui` one, so a change
@@ -62,7 +34,7 @@ export function Menu(props: MenuProps) {
 
   useEffect(() => {
     if (insideMenuContent || !shouldFocus || !listRef.current) return
-    const items = listRef.current.querySelectorAll<HTMLElement>(ITEM_SELECTOR)
+    const items = eligibleMenuRows(listRef.current)
     const item = shouldFocus === 'first' ? items[0] : items[items.length - 1]
     item?.focus()
   }, [insideMenuContent, shouldFocus])
@@ -90,7 +62,7 @@ export function Menu(props: MenuProps) {
       gap={gap}
       onKeyDown={(event) => {
         onKeyDown?.(event)
-        if (!event.defaultPrevented) handleArrowKeys(event)
+        if (!event.defaultPrevented) handleMenuNavigationKeys(event)
       }}
       padding={padding}
       ref={mergedRef}

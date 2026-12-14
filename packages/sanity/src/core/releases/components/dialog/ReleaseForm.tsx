@@ -6,10 +6,6 @@ import {
   Button,
   TabPanel,
 } from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- fine-grained control needed
-  MenuItem,
-} from '@sanity/ui/menu'
 import {addHours} from 'date-fns/addHours'
 import {startOfHour} from 'date-fns/startOfHour'
 import {
@@ -25,6 +21,7 @@ import {Text, Flex, VStack, Icon} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {CONTENT_RELEASES_TIME_ZONE_SCOPE} from '../../../studio/constants'
@@ -213,9 +210,15 @@ export function ReleaseForm(props: {
               <Menu>
                 {/* oxlint-disable-next-line typescript/no-unsafe-type-assertion */}
                 {(Object.keys(RELEASE_TYPES_TONES) as ReleaseType[]).map((type) => (
-                  <MenuItem key={type} data-value={type} onClick={handleReleaseTypeChange}>
-                    <ReleaseTypeOption text={t(`release.type.${type}`)} releaseType={type} />
-                  </MenuItem>
+                  <MenuItem
+                    key={type}
+                    data-value={type}
+                    onClick={handleReleaseTypeChange}
+                    renderMenuItem={() => (
+                      <ReleaseTypeOption text={t(`release.type.${type}`)} releaseType={type} />
+                    )}
+                    selected={type === releaseType}
+                  />
                 ))}
               </Menu>
             }

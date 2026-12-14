@@ -109,7 +109,7 @@ export const createVariantPickerMenu = css({
     minHeight: 0,
     overflow: 'hidden',
   },
-  '&&& [data-ui="MenuItem"]': {
+  '&&& [data-ui-menu-item]': {
     minWidth: 0,
     maxWidth: '100%',
   },

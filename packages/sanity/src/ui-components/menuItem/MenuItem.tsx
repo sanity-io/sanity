@@ -4,11 +4,14 @@ import {
   type MouseEvent,
   type ReactNode,
   type Ref,
+  useLayoutEffect,
   useMemo,
+  useRef,
 } from 'react'
 import {Badge, Box, Flex, Icon, type IconProps, Menu as UIMenu} from 'ui5'
 
 import {Hotkeys} from '../../core/components/Hotkeys'
+import {composeRefs} from '../hooks/composeRefs'
 import {type CardTone, type StateTone} from '../tones/tones'
 import {Tooltip, type TooltipProps} from '../tooltip/Tooltip'
 import {disabledItem, previewWrapper} from './MenuItem.css'
@@ -42,6 +45,11 @@ export type MenuItemProps<E extends ElementType = 'button'> = Omit<
   ref?: Ref<HTMLElement>
   /** Marks the row as the current choice. */
   selected?: boolean
+  /**
+   * The role of the row. `@sanity/ui` 5 draws every row as `menuitem`; a row that is one of a
+   * choice (`menuitemradio`) or a toggle (`menuitemcheckbox`) takes its role from here.
+   */
+  role?: 'menuitem' | 'menuitemradio' | 'menuitemcheckbox'
   /** Marks the row as a toggle that is on. */
   pressed?: boolean
   text?: string
@@ -90,6 +98,7 @@ export function MenuItem<E extends ElementType = 'button'>({
   pressed,
   preview = null,
   renderMenuItem,
+  role,
   selected,
   text,
   tone,
@@ -148,6 +157,17 @@ export function MenuItem<E extends ElementType = 'button'>({
   // instead of stopping at it. `onClick` is not called for it.
   const {onClick} = rest as {onClick?: (event: MouseEvent<HTMLElement>) => void}
 
+  const rowRef = useRef<HTMLElement | null>(null)
+  const rowRefs = useMemo(() => composeRefs<HTMLElement>(rowRef, ref), [ref])
+
+  // `@sanity/ui` sets the role after the props, so it can only be changed on the element
+  useLayoutEffect(() => {
+    const row = rowRef.current
+    if (!row || !role || role === 'menuitem') return undefined
+    row.setAttribute('role', role)
+    return () => row.setAttribute('role', 'menuitem')
+  }, [role])
+
   const children = (
     <UIMenu.Button
       {...(rest as object)}
@@ -158,7 +178,9 @@ export function MenuItem<E extends ElementType = 'button'>({
       }
       current={selected || pressed}
       data-disabled={disabled || undefined}
+      data-pressed={pressed || undefined}
       data-selected={selected || undefined}
+      data-ui-menu-item=""
       onClick={
         disabled
           ? (event: MouseEvent<HTMLElement>) => {
@@ -167,7 +189,7 @@ export function MenuItem<E extends ElementType = 'button'>({
           : onClick
       }
       end={customContent === undefined ? end : undefined}
-      ref={ref as Ref<HTMLButtonElement>}
+      ref={rowRefs as Ref<HTMLButtonElement>}
       start={customContent === undefined ? start : undefined}
       subtext={__unstable_subtitle}
       text={customContent === undefined ? text : undefined}

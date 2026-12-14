@@ -2,8 +2,6 @@ import {AddIcon} from '@sanity/icons/Add'
 import {ErrorOutlineIcon} from '@sanity/icons/ErrorOutline'
 import {SearchIcon} from '@sanity/icons/Search'
 import {TextInput} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports -- audience rows lay out their own content, which the ui-components MenuItem does not take
-import {MenuItem as UIMenuItem} from '@sanity/ui/menu'
 import {type ReactNode, Suspense, use, useCallback, useMemo, useState, type JSX} from 'react'
 import {VariantsModePromiseContext} from 'sanity/_singletons'
 import {useIntentLink} from 'sanity/router'
@@ -65,32 +63,32 @@ function VariantMenuItem(props: {
   const title = getVariantTitle(variant)
 
   const menuItem = (
-    <UIMenuItem
+    <MenuItem
       {...detailLinkMenuItemProps}
       aria-checked={isSelected}
       data-testid={`variant-${variantId}`}
       onClick={() => onSelect(variant)}
-      padding={1}
       pressed={isSelected}
+      renderMenuItem={() =>
+        renderWithDetailLinkSpace(
+          <AudienceMenuItemContent
+            mark={<VariantMark size="row" style={{marginInline: '-0.375rem'}} />}
+            title={title}
+            trailing={
+              mismatches.length > 0 ? (
+                <Icon
+                  data-testid="variant-condition-mismatch"
+                  icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
+                  size={1}
+                />
+              ) : undefined
+            }
+          />,
+        )
+      }
       role="menuitemradio"
       selected={isSelected}
-    >
-      {renderWithDetailLinkSpace(
-        <AudienceMenuItemContent
-          mark={<VariantMark size="row" style={{marginInline: '-0.375rem'}} />}
-          title={title}
-          trailing={
-            mismatches.length > 0 ? (
-              <Icon
-                data-testid="variant-condition-mismatch"
-                icon={<ToneIcon icon={ErrorOutlineIcon} tone="critical" />}
-                size={1}
-              />
-            ) : undefined
-          }
-        />,
-      )}
-    </UIMenuItem>
+    />
   )
 
   return (
@@ -305,22 +303,22 @@ export function VariantsMenu({
                 >
                   {filteredVariants.map((variant) =>
                     isDefaultVariant(variant) ? (
-                      <UIMenuItem
+                      <MenuItem
                         aria-checked={isDefaultSelected}
                         data-testid="variant-default"
                         key={variant._id}
                         onClick={handleSelectDefault}
-                        padding={1}
                         pressed={isDefaultSelected}
+                        renderMenuItem={() => (
+                          <AudienceMenuItemContent
+                            // The same diamond as every other variant row and the navbar chip
+                            mark={<VariantMark size="row" style={{marginInline: '-0.375rem'}} />}
+                            title={variant.title}
+                          />
+                        )}
                         role="menuitemradio"
                         selected={isDefaultSelected}
-                      >
-                        <AudienceMenuItemContent
-                          // The same diamond as every other variant row and the navbar chip
-                          mark={<VariantMark size="row" style={{marginInline: '-0.375rem'}} />}
-                          title={variant.title}
-                        />
-                      </UIMenuItem>
+                      />
                     ) : (
                       <VariantMenuItem
                         key={variant._id}

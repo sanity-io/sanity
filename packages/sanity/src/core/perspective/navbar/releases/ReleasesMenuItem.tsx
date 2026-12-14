@@ -5,12 +5,11 @@ import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {LockIcon} from '@sanity/icons/Lock'
 // oxlint-disable-next-line no-restricted-imports -- custom use for Button not supported by ui-components
 import {Button} from '@sanity/ui'
-// oxlint-disable-next-line no-restricted-imports -- custom use for MenuItem not supported by ui-components
-import {MenuItem} from '@sanity/ui/menu'
 import {type MouseEvent, useCallback, useMemo, type RefAttributes} from 'react'
 import {css, styled} from 'styled-components'
 import {Text, Box, Flex, Icon} from 'ui5'
 
+import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {MenuLeadingColumn} from '../../../../ui-components/menuLeadingColumn/MenuLeadingColumn'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
@@ -60,8 +59,7 @@ const ToggleLayerButton = styled(Button)<{$visible: boolean}>(
       }
     }
 
-    [data-ui='MenuItem']:hover &,
-    [data-ui='MenuItem'][data-hovered] & {
+    [data-ui-menu-item]:is(:hover, :focus-visible, [data-hovered]) & {
       opacity: 1;
     }
   `,
@@ -85,7 +83,7 @@ const IconWrapperBox = styled(Box)<{$isExcluded: boolean; $variantsLayout: boole
     ${
       $variantsLayout &&
       css`
-        [data-ui='MenuItem'][data-selected] & svg {
+        [data-ui-menu-item]:is([data-selected], :hover, :focus-visible) & svg {
           --card-icon-color: var(--card-fg-color) !important;
           --icon-color: var(--card-fg-color) !important;
         }
@@ -310,18 +308,14 @@ export function ReleasesMenuItem(
       <MenuItem
         {...detailLinkMenuItemProps}
         onClick={handleOnReleaseClick}
-        padding={1}
-        // With a link at the row's end, the item ends its content 8px from the row's edge, where
-        // the link's box ends: the link sits 8px from the row's edge, as the row sits from the
-        // menu's edge, and the space the item reserves stays under the link
-        paddingRight={hasDetailLink ? 2 : 1}
         pressed={active}
+        renderMenuItem={() =>
+          hasDetailLink ? renderWithDetailLinkSpace(menuItemContent) : menuItemContent
+        }
         selected={active}
         data-testid={`release-${releaseId}`}
         {...props.menuItemProps?.({perspective: release})}
-      >
-        {hasDetailLink ? renderWithDetailLinkSpace(menuItemContent) : menuItemContent}
-      </MenuItem>
+      />
       {hasDetailLink && (
         <PerspectiveDetailLink
           {...detailLinkProps}

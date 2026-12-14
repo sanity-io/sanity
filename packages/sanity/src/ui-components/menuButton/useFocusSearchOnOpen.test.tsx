@@ -72,4 +72,33 @@ describe('useFocusSearchOnOpen', () => {
     if (typeof cleanup === 'function') cleanup()
     input.remove()
   })
+
+  it('takes the focus each time the popover that holds the field opens, not on other visibility changes', () => {
+    const {result} = renderHook(() => useFocusSearchOnOpen())
+    const popover = document.createElement('div')
+    popover.setAttribute('popover', 'auto')
+    const input = document.createElement('input')
+    popover.appendChild(input)
+    document.body.appendChild(popover)
+    popover.showPopover()
+
+    const cleanup = result.current(input)
+    expect(document.activeElement).toBe(input)
+
+    input.blur()
+    // A change of what is visible inside an open menu is not an open
+    intersect?.([{isIntersecting: false}])
+    intersect?.([{isIntersecting: true}])
+    expect(document.activeElement).not.toBe(input)
+
+    popover.dispatchEvent(Object.assign(new Event('toggle'), {newState: 'open'}))
+    expect(document.activeElement).toBe(input)
+
+    input.blur()
+    popover.dispatchEvent(Object.assign(new Event('toggle'), {newState: 'closed'}))
+    expect(document.activeElement).not.toBe(input)
+
+    if (typeof cleanup === 'function') cleanup()
+    popover.remove()
+  })
 })

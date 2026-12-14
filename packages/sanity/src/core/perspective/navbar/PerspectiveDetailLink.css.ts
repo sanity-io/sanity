@@ -17,7 +17,9 @@ export const detailLinkContainer = css({
   'bottom': 0,
   'pointerEvents': 'none',
   'opacity': 0,
-  '[data-detail-link-row]:has([data-ui="MenuItem"][data-selected]) &': {opacity: 1},
+  '[data-detail-link-row]:has([data-ui-menu-item]:is([data-selected], :hover, :focus-visible)) &': {
+    opacity: 1,
+  },
   '&:has(:hover), &:has(:focus-visible)': {opacity: 1},
   '@media (hover: none)': {opacity: 1},
 })
@@ -44,13 +46,14 @@ export const detailLink = css({
     '--border-color': 'color-mix(in srgb, currentColor 30%, transparent)',
     'pointerEvents': 'auto',
   },
-  '[data-detail-link-row]:has([data-ui="MenuItem"][data-selected]) &&': {
-    '--foreground-color': 'var(--detail-link-selected-fg)',
-    '&:hover': {color: 'var(--detail-link-selected-fg)'},
-    // The default focus ring is the accent colour, the colour of the selected row's fill, so it
-    // vanishes there. The row's text colour stays at 3:1 or more against that fill.
-    '&:focus-visible': {outlineColor: 'var(--detail-link-selected-fg)'},
-  },
+  '[data-detail-link-row]:has([data-ui-menu-item]:is([data-selected], :hover, :focus-visible)) &&':
+    {
+      '--foreground-color': 'var(--detail-link-selected-fg)',
+      '&:hover': {color: 'var(--detail-link-selected-fg)'},
+      // The default focus ring is the accent colour, the colour of the selected row's fill, so it
+      // vanishes there. The row's text colour stays at 3:1 or more against that fill.
+      '&:focus-visible': {outlineColor: 'var(--detail-link-selected-fg)'},
+    },
 })
 
 /**

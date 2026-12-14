@@ -36,7 +36,7 @@ async function openReleasesMenu(): Promise<HTMLElement> {
   let popover: HTMLElement | undefined
   await expect
     .poll(() => {
-      popover = [...document.querySelectorAll<HTMLElement>('[data-ui="MenuButton__popover"]')].find(
+      popover = [...document.querySelectorAll<HTMLElement>('[data-ui-menu-popover]')].find(
         (element) => element.checkVisibility(),
       )
       return popover

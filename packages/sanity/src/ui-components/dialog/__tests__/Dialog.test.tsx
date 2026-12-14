@@ -18,17 +18,49 @@ describe('Dialog', () => {
     expect(dialog).toHaveAttribute('open')
     expect(screen.getByText('Body')).toBeInTheDocument()
 
-    await userEvent.click(screen.getByRole('button', {name: 'Close'}))
+    await userEvent.click(screen.getByRole('button', {name: /close-button/}))
     expect(onClose).toHaveBeenCalledTimes(1)
+    // Only the owner closes it
+    expect(dialog).toHaveAttribute('open')
   })
 
-  it('draws a header that is not a string above the body', () => {
+  it('has no close button without onClose', () => {
+    render(
+      <Dialog header="Edit title" id="edit">
+        Body
+      </Dialog>,
+    )
+    expect(screen.queryByRole('button', {name: /close-button/})).toBeNull()
+  })
+
+  it('names a dialog with a header that is not a string by that header', () => {
     render(
       <Dialog header={<span>Rich header</span>} id="rich" onClose={() => undefined}>
         Body
       </Dialog>,
     )
-    expect(screen.getByText('Rich header')).toBeInTheDocument()
+    expect(screen.getByRole('dialog', {name: 'Rich header'})).toBeInTheDocument()
+  })
+
+  it('reports Escape to onClose and keeps the dialog open', async () => {
+    const onClose = vi.fn()
+    render(
+      <Dialog header="Edit title" id="edit" onClose={onClose}>
+        Body
+      </Dialog>,
+    )
+    await userEvent.keyboard('{Escape}')
+    expect(onClose).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('dialog')).toHaveAttribute('open')
+  })
+
+  it('forwards the props it does not own to the dialog element', () => {
+    render(
+      <Dialog data-testid="forwarded" header="Edit title" id="edit" onClose={() => undefined}>
+        Body
+      </Dialog>,
+    )
+    expect(screen.getByTestId('forwarded').tagName).toBe('DIALOG')
   })
 
   it('stays open when strict mode closes and reopens it on mount', async () => {

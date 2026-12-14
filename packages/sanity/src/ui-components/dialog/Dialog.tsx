@@ -1,25 +1,42 @@
+import {CloseIcon} from '@sanity/icons/Close'
 import {clsx} from 'clsx'
 import {
   type ComponentProps,
+  type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
   type ReactEventHandler,
   type ReactNode,
   type RefAttributes,
   useEffect,
+  useEffectEvent,
+  useId,
   useMemo,
   useRef,
+  useState,
 } from 'react'
 import {createPortal} from 'react-dom'
 import {useTranslation} from 'react-i18next'
-import {Box, type BoxProps, Dialog as UIDialog, Flex, Text} from 'ui5'
+import {Box, type BoxProps, Dialog as UIDialog, Flex, IconButton, Text} from 'ui5'
 
+import {V4PortalBridge} from '../../core/studio/transitional/V4PortalBridge'
 import {Button} from '../button/Button'
 import {composeRefs} from '../hooks/composeRefs'
 import {focusFirstDescendant} from '../hooks/focus'
 import {LayerProvider} from '../layer/LayerProvider'
+import {PortalProvider} from '../portal/PortalProvider'
 import {usePortal} from '../portal/usePortal'
 import {type ContainerWidth, toDialogSize} from './containerWidth'
-import {dialog, dialogContent, dialogFooter, hideCloseButton} from './Dialog.css'
+import {
+  closeButton,
+  dialog,
+  dialogContent,
+  dialogFooter,
+  hideCloseButton,
+  portalTarget,
+} from './Dialog.css'
+
+const TERTIARY = 'tertiary'
 
 type FooterButtonProps = Omit<
   Extract<ComponentProps<typeof Button>, {text: string}>,
@@ -32,7 +49,7 @@ type FooterButtonProps = Omit<
 export interface DialogProps {
   /** Focus the first control in the body when the dialog opens. Defaults to `true`. */
   __unstable_autoFocus?: boolean
-  /** Hides the close button in the header. */
+  /** Hides the close button in the header. The dialog has one only when it has an `onClose`. */
   __unstable_hideCloseButton?: boolean
   /** Ref of the element that holds the body. */
   contentRef?: RefAttributes<HTMLDivElement>['ref']
@@ -47,7 +64,11 @@ export interface DialogProps {
    * Without a handler a click on the backdrop does nothing.
    */
   onClickOutside?: () => void
-  /** Called when the dialog should close: Escape, or the close button. */
+  /**
+   * Called when the dialog should close: Escape, the close button, or anything that closed the
+   * native dialog. The dialog never closes by itself: the owner unmounts it, and a dialog that is
+   * still mounted stays open. Without it the dialog has no close button and Escape does nothing.
+   */
   onClose?: () => void
   /**
    * The width of the dialog, as a container size: 0 is 320px, 1 is 640px (the default), 2 is
@@ -137,14 +158,18 @@ export function Dialog({
   zOffset,
   ...rest
 }: DialogProps &
-  Pick<ComponentProps<'dialog'>, 'className' | 'onDragEnter' | 'onDrop'> &
+  Omit<ComponentProps<'dialog'>, 'open' | 'onClose' | 'children' | 'ref' | keyof DialogProps> &
   RefAttributes<HTMLDialogElement>) {
   const {t} = useTranslation()
-  const {element: portalElement} = usePortal()
+  const {element: portalElement, elements: portalElements} = usePortal()
+  const headerId = useId()
   const dialogRef = useRef<HTMLDialogElement | null>(null)
   const bodyRef = useRef<HTMLDivElement | null>(null)
   const mounted = useRef(true)
   const pressedBackdrop = useRef(false)
+  const handledEscape = useRef(false)
+  /** The element the popovers, menus and pickers below the dialog render into. */
+  const [dialogPortalElement, setDialogPortalElement] = useState<HTMLDivElement | null>(null)
   const stringHeader = typeof header === 'string' ? header : undefined
   const bodyHeaderNode = header && typeof header !== 'string' ? header : null
 
@@ -155,32 +180,90 @@ export function Dialog({
     }
   }, [])
 
+  // `@sanity/ui` draws its own close button, which closes the native dialog before the owner has a
+  // say. It is hidden for good: with CSS, and for assistive technology and tests that load none.
+  useEffect(() => {
+    const own = dialogRef.current?.querySelector(':scope > :first-child > button')
+    own?.setAttribute('hidden', '')
+    own?.setAttribute('tabindex', '-1')
+    own?.removeAttribute('aria-label')
+  }, [])
+
+  // `@sanity/ui` only labels the dialog with a string header
+  useEffect(() => {
+    const element = dialogRef.current
+    if (!element || !bodyHeaderNode) return undefined
+    element.setAttribute('aria-labelledby', headerId)
+    return () => element.removeAttribute('aria-labelledby')
+  }, [bodyHeaderNode, headerId])
+
   // After `@sanity/ui`'s own effect has opened the dialog. The first control it would focus is the
   // close button, which is not where a task starts.
-  useEffect(() => {
+  // Only on open: a later change of `__unstable_autoFocus` (e.g. once content has loaded) must not
+  // pull focus away from where the user is.
+  const focusOnOpen = useEffectEvent(() => {
     if (autoFocus && bodyRef.current && focusFirstDescendant(bodyRef.current)) return
     dialogRef.current?.focus()
-  }, [autoFocus])
+  })
+  useEffect(() => {
+    focusOnOpen()
+  }, [])
 
-  // A browser fires `close` in a task after `close()`. React's strict mode closes and reopens the
-  // dialog on mount, so by then the dialog is open again and the event is not a request to close.
+  // The native dialog closed, which nothing here asks for. A browser fires `close` in a task after
+  // `close()`, and React's strict mode closes and reopens the dialog on mount, so a dialog that is
+  // open again by then wasn't asked to close. Otherwise the owner decides whether it goes: a
+  // dialog that is still mounted a frame later is opened again.
   const handleClose: ReactEventHandler<HTMLDialogElement> = (event) => {
-    if (mounted.current && !event.currentTarget.open) onClose?.()
+    const element = event.currentTarget
+    if (!mounted.current || element.open) return
+    onClose?.()
+    requestAnimationFrame(() => {
+      if (mounted.current && element.isConnected && !element.open) element.showModal()
+    })
   }
 
+  // The browser asks to close the dialog (Escape, a click on the backdrop). It never does that
+  // before the owner has decided.
   const handleCancel: ReactEventHandler<HTMLDialogElement> = (event) => {
+    event.preventDefault()
     if (pressedBackdrop.current) {
       pressedBackdrop.current = false
-      event.preventDefault()
       onClickOutside?.()
       return
     }
-    // A dialog that cannot report that it closed must not close
-    if (!onClose) event.preventDefault()
+    if (handledEscape.current) return
+    onClose?.()
+  }
+
+  // Escape closes the topmost overlay only: an open menu or popover inside the dialog takes it
+  // first, and so does a dialog nested in this one (it stops the event).
+  const handleKeyDown = (event: KeyboardEvent<HTMLDialogElement>) => {
+    rest.onKeyDown?.(event)
+    if (event.key !== 'Escape' || event.defaultPrevented) return
+    if (event.target instanceof Element) {
+      const popover = event.target.closest('[popover]')
+      if (popover?.matches(':popover-open')) return
+    }
+    event.preventDefault()
+    event.stopPropagation()
+    handledEscape.current = true
+    requestAnimationFrame(() => {
+      handledEscape.current = false
+    })
+    onClose?.()
   }
 
   const handlePointerDown = (event: PointerEvent<HTMLDialogElement>) => {
     pressedBackdrop.current = isOutsideDialog(event)
+  }
+
+  // A backdrop press that didn't end in a light-dismiss `cancel` must not turn the next Escape into
+  // an outside click: the browser fires that `cancel` while it handles the click, so clear after it
+  const handleClick = (event: MouseEvent<HTMLDialogElement>) => {
+    rest.onClick?.(event)
+    setTimeout(() => {
+      pressedBackdrop.current = false
+    }, 0)
   }
 
   const bodyRefs = useMemo(() => composeRefs<HTMLDivElement>(bodyRef, contentRef), [contentRef])
@@ -193,22 +276,33 @@ export function Dialog({
     <LayerProvider zOffset={zOffset}>
       <UIDialog
         {...rest}
-        className={clsx(dialog, hideClose && hideCloseButton, className)}
+        className={clsx(dialog, hideCloseButton, className)}
         header={stringHeader}
         id={id}
         onCancel={handleCancel}
         onClose={handleClose}
         onDragEnter={onDragEnter}
         onDrop={onDrop}
+        onKeyDown={handleKeyDown}
+        onClick={handleClick}
         onPointerDown={handlePointerDown}
         open
         ref={dialogRefs}
         size={toDialogSize(width) as ComponentProps<typeof UIDialog>['size']}
         tabIndex={-1}
       >
+        {onClose && !hideClose && (
+          <IconButton
+            aria-label={t('common.dialog.close-button.aria-label')}
+            className={closeButton}
+            icon={CloseIcon}
+            level={TERTIARY}
+            onClick={onClose}
+          />
+        )}
         <UIDialog.Content className={dialogContent} ref={bodyRefs}>
           {bodyHeaderNode && (
-            <Box paddingX={4} paddingBottom={2}>
+            <Box id={headerId} paddingX={4} paddingBottom={2}>
               {bodyHeaderNode}
             </Box>
           )}
@@ -217,7 +311,12 @@ export function Dialog({
             minHeight={bodyHeight === undefined ? 'min-content' : undefined}
             padding={padding ? 4 : 0}
           >
-            {children}
+            <PortalProvider
+              __unstable_elements={portalElements}
+              element={dialogPortalElement ?? portalElement}
+            >
+              <V4PortalBridge element={dialogPortalElement}>{children}</V4PortalBridge>
+            </PortalProvider>
           </Box>
         </UIDialog.Content>
         {footerContent && (
@@ -255,6 +354,7 @@ export function Dialog({
             </Flex>
           </UIDialog.Footer>
         )}
+        <div className={portalTarget} data-ui="DialogPortal" ref={setDialogPortalElement} />
       </UIDialog>
     </LayerProvider>,
     portalElement,

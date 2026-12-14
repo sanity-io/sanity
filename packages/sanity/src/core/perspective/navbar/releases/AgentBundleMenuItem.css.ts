@@ -10,8 +10,6 @@ export const agentBundleIcon = css({
     '--sui-icon-color': 'var(--card-badge-suggest-icon-color)',
     'margin': '-0.375rem',
   },
-  '[data-ui="MenuItem"]:hover &&': {'--sui-icon-color': 'var(--card-icon-color)'},
-  '[data-ui="MenuItem"][data-hovered] &&': {'--sui-icon-color': 'var(--card-icon-color)'},
-  '[data-ui="MenuItem"][data-selected] &&': {'--sui-icon-color': 'var(--card-icon-color)'},
-  '[data-ui="MenuItem"][data-pressed] &&': {'--sui-icon-color': 'var(--card-icon-color)'},
+  '[data-ui-menu-item]:is(:hover, :focus-visible, [data-hovered], [data-selected], [data-pressed]) &&':
+    {'--sui-icon-color': 'var(--card-icon-color)'},
 })

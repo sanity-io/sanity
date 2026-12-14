@@ -49,7 +49,7 @@ export const ReleasesMenuItemIndicator = styled.div<{
     ${
       $inRange &&
       css`
-        > [data-ui='MenuItem'] {
+        > [data-ui-menu-item] {
           position: relative;
 
           &:before,
@@ -78,12 +78,12 @@ export const ReleasesMenuItemIndicator = styled.div<{
     ${
       $first &&
       css`
-        > [data-ui='MenuItem']:after {
+        > [data-ui-menu-item]:after {
           margin-top: -3px;
           border-top-left-radius: ${INDICATOR_WIDTH}px;
           border-top-right-radius: ${INDICATOR_WIDTH}px;
         }
-        > [data-ui='MenuItem']:before {
+        > [data-ui-menu-item]:before {
           display: none;
         }
       `
@@ -92,13 +92,13 @@ export const ReleasesMenuItemIndicator = styled.div<{
     ${
       $last &&
       css`
-        > [data-ui='MenuItem']:before {
+        > [data-ui-menu-item]:before {
           // dot diameter (5px) - 1.6px stroke divided by 2
           padding-bottom: 1.7px;
           border-bottom-left-radius: ${INDICATOR_WIDTH}px;
           border-bottom-right-radius: ${INDICATOR_WIDTH}px;
         }
-        > [data-ui='MenuItem']:after {
+        > [data-ui-menu-item]:after {
           display: none;
         }
       `
