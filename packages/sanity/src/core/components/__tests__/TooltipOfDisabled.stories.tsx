@@ -1,6 +1,6 @@
-import {Flex} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {expect, userEvent, waitFor, within} from 'storybook/test'
+import {Flex} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
 import {TooltipOfDisabled} from '../TooltipOfDisabled'
@@ -26,7 +26,7 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (
-    <Flex align="center" justify="center" style={{minHeight: 160}}>
+    <Flex alignItems="center" justifyContent="center" minHeight="160px">
       <TooltipOfDisabled content="You do not have permission to publish" placement="top">
         <Button disabled text="Publish" tone="primary" />
       </TooltipOfDisabled>

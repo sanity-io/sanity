@@ -1,9 +1,9 @@
 import {CircleIcon} from '@sanity/icons/Circle'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {type ButtonTone, Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
+import {type ButtonTone} from '../../../ui-components/tones/tones'
 import {StatusButton} from '../StatusButton'
 
 // The tones the status dot is tinted with, via `--card-badge-<tone>-dot-color`.
@@ -39,10 +39,10 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5} padding={4}>
-      <Flex align="center" gap={4}>
+    <Flex flexDirection="column" gap={5} padding={4}>
+      <Flex alignItems="center" gap={4}>
         {TONES.map((tone) => (
-          <Stack gap={3} key={tone}>
+          <VStack gap={3} key={tone}>
             <StatusButton
               aria-label={`Status: ${tone}`}
               icon={CircleIcon}
@@ -52,13 +52,13 @@ export const AllVariants: Story = {
             <Text align="center" muted size={0} as="div" trim={true}>
               {tone}
             </Text>
-          </Stack>
+          </VStack>
         ))}
       </Flex>
-      <Flex align="center" gap={4}>
+      <Flex alignItems="center" gap={4}>
         {STATES.map(({label, props}) => (
-          <Stack gap={3} key={label}>
-            <Card border padding={1} radius={2}>
+          <VStack gap={3} key={label}>
+            <Box tone="default" border padding={1} radius={2}>
               <StatusButton
                 aria-label={`Publish, ${label}`}
                 icon={CircleIcon}
@@ -66,23 +66,25 @@ export const AllVariants: Story = {
                 tooltipProps={null}
                 {...props}
               />
-            </Card>
+            </Box>
             <Text align="center" muted size={0} as="div" trim={true}>
               {label}
             </Text>
-          </Stack>
+          </VStack>
         ))}
       </Flex>
-      <Card padding={2} radius={2} shadow={1} style={{maxWidth: 420}}>
-        <Flex align="center" gap={3} paddingLeft={2}>
-          <Stack flex={1} gap={2}>
-            <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
-              Anna Karenina
-            </Text>
-            <Text muted size={0} as="div" trim={true}>
-              Draft · edited just now
-            </Text>
-          </Stack>
+      <Box tone="default" padding={2} radius={2} shadow={1} maxWidth="420px">
+        <Flex alignItems="center" gap={3} paddingLeft={2}>
+          <Box flexBasis="0%" flexGrow={1}>
+            <VStack gap={2}>
+              <Text size={1} truncate={1} weight="medium" as="div" trim={true}>
+                Anna Karenina
+              </Text>
+              <Text muted size={0} as="div" trim={true}>
+                Draft · edited just now
+              </Text>
+            </VStack>
+          </Box>
           <StatusButton
             aria-label="Anna Karenina, 2 validation warnings"
             icon={WarningOutlineIcon}
@@ -90,7 +92,7 @@ export const AllVariants: Story = {
             tone="caution"
           />
         </Flex>
-      </Card>
-    </Stack>
+      </Box>
+    </Flex>
   ),
 }

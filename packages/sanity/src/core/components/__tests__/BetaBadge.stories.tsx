@@ -1,6 +1,5 @@
-import {Card, Flex, Inline, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {BetaBadge} from '../BetaBadge'
 
@@ -29,30 +28,30 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={5} padding={4}>
-      <Flex align="center" gap={3}>
+    <Flex flexDirection="column" gap={5} padding={4}>
+      <Flex alignItems="center" gap={3}>
         {LABELS.map((label) => (
           <BetaBadge key={label}>{label}</BetaBadge>
         ))}
       </Flex>
-      <Flex align="center" gap={3}>
+      <Flex alignItems="center" gap={3}>
         {FONT_SIZES.map((fontSize) => (
-          <Stack gap={3} key={fontSize} style={{textAlign: 'center'}}>
+          <VStack gap={3} key={fontSize} style={{textAlign: 'center'}}>
             <BetaBadge fontSize={fontSize} />
             <Text muted size={0} as="div" trim={true}>
               fontSize {fontSize}
             </Text>
-          </Stack>
+          </VStack>
         ))}
       </Flex>
-      <Card padding={3} radius={2} shadow={1} style={{maxWidth: 320}}>
-        <Inline gap={2}>
+      <Box tone="default" padding={3} radius={2} shadow={1} maxWidth="320px">
+        <Flex flexWrap="wrap" alignItems="center" gap={2}>
           <Text size={1} weight="medium" as="div" trim={true}>
             Content Releases
           </Text>
           <BetaBadge />
-        </Inline>
-      </Card>
-    </Stack>
+        </Flex>
+      </Box>
+    </Flex>
   ),
 }

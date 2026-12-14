@@ -1,6 +1,5 @@
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../i18n/components/LocaleProvider'
@@ -65,8 +64,8 @@ type Story = StoryObj<typeof meta>
  */
 export const Thresholds: Story = {
   render: () => (
-    <Card padding={3} radius={2} shadow={1} style={{maxWidth: 520}}>
-      <Stack gap={3}>
+    <Box tone="default" padding={3} radius={2} shadow={1} maxWidth="520px">
+      <VStack gap={3}>
         <Flex gap={4}>
           <Text muted size={0} style={{minWidth: 140}} weight="medium" as="div" trim={true}>
             distance
@@ -91,7 +90,7 @@ export const Thresholds: Story = {
             </Text>
           </Flex>
         ))}
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   ),
 }

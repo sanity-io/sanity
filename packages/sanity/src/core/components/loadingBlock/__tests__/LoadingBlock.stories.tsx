@@ -1,17 +1,17 @@
-import {Card, Flex, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
-import {Text} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {toneProps} from '../../../../ui-components/tones/tones'
 import {LoadingBlock} from '../LoadingBlock'
 
 /** A fixed-size bordered frame so the block's centring is visible. */
 function Region(props: {children: ReactNode}) {
   return (
-    <Card border radius={2} style={{height: 140, width: 280}} tone="transparent">
+    <Box {...toneProps('transparent')} border height="140px" radius={2} width="280px">
       {props.children}
-    </Card>
+    </Box>
   )
 }
 
@@ -49,58 +49,58 @@ type Story = StoryObj<typeof meta>
  */
 export const AllVariants: Story = {
   render: () => (
-    <Stack gap={4}>
-      <Flex gap={4} wrap="wrap">
-        <Stack gap={2}>
+    <VStack gap={4}>
+      <Flex gap={4} flexWrap="wrap">
+        <VStack gap={2}>
           <Text muted size={0} as="div" trim={true}>
             spinner only
           </Text>
           <Region>
             <LoadingBlock />
           </Region>
-        </Stack>
-        <Stack gap={2}>
+        </VStack>
+        <VStack gap={2}>
           <Text muted size={0} as="div" trim={true}>
             showText
           </Text>
           <Region>
             <LoadingBlock showText />
           </Region>
-        </Stack>
-        <Stack gap={2}>
+        </VStack>
+        <VStack gap={2}>
           <Text muted size={0} as="div" trim={true}>
             custom title
           </Text>
           <Region>
             <LoadingBlock showText title="Fetching documents" />
           </Region>
-        </Stack>
+        </VStack>
       </Flex>
-      <Stack gap={2}>
+      <VStack gap={2}>
         <Text muted size={0} as="div" trim={true}>
           fill
         </Text>
-        <Card border overflow="hidden" radius={2} style={{width: 320}}>
+        <Box tone="default" border overflow="hidden" radius={2} width="320px">
           <Flex
-            align="center"
-            justify="space-between"
+            alignItems="center"
+            justifyContent="space-between"
             padding={3}
             style={{borderBottom: '1px solid var(--card-border-color)'}}
           >
-            <Stack gap={2}>
+            <VStack gap={2}>
               <Text size={1} weight="semibold" as="div" trim={true}>
                 Anna Karenina
               </Text>
               <Text muted size={0} as="div" trim={true}>
                 Book · Draft
               </Text>
-            </Stack>
+            </VStack>
           </Flex>
           <div style={{position: 'relative', height: 200}}>
             <LoadingBlock fill showText title="Loading document" />
           </div>
-        </Card>
-      </Stack>
-    </Stack>
+        </Box>
+      </VStack>
+    </VStack>
   ),
 }

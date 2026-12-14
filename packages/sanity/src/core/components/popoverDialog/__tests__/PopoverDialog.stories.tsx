@@ -1,18 +1,19 @@
-import {type ResponsiveWidthProps, Flex, Stack, TextInput} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {useState} from 'react'
-import {Text} from 'ui5'
+import {Flex, Text, VStack} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {type ContainerWidth} from '../../../../ui-components/dialog/containerWidth'
+import {TextInput} from '../../../../ui-components/textInput/TextInput'
 import {PopoverDialog} from '../PopoverDialog'
 
-function PopoverDialogStory(props: {width: ResponsiveWidthProps['width']}) {
+function PopoverDialogStory(props: {width: ContainerWidth}) {
   const [referenceElement, setReferenceElement] = useState<HTMLButtonElement | null>(null)
   const [open, setOpen] = useState(true)
   const [title, setTitle] = useState('Anna Karenina')
 
   return (
-    <Flex align="flex-start" justify="center" paddingTop={4} style={{minHeight: 360}}>
+    <Flex alignItems="flex-start" justifyContent="center" paddingTop={4} minHeight="360px">
       <Button
         mode="ghost"
         onClick={() => setOpen(true)}
@@ -26,18 +27,18 @@ function PopoverDialogStory(props: {width: ResponsiveWidthProps['width']}) {
           referenceElement={referenceElement}
           width={props.width}
         >
-          <Stack gap={4}>
-            <Stack gap={2}>
+          <VStack gap={4}>
+            <VStack gap={2}>
               <Text muted size={1} weight="medium" as="div" trim={true}>
                 Title
               </Text>
               <TextInput onChange={(event) => setTitle(event.currentTarget.value)} value={title} />
-            </Stack>
-            <Flex gap={2} justify="flex-end">
+            </VStack>
+            <Flex gap={2} justifyContent="flex-end">
               <Button mode="bleed" onClick={() => setOpen(false)} text="Cancel" />
               <Button onClick={() => setOpen(false)} text="Save" tone="primary" />
             </Flex>
-          </Stack>
+          </VStack>
         </PopoverDialog>
       )}
     </Flex>
