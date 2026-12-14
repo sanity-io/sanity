@@ -4,15 +4,14 @@ import {EyeOpenIcon} from '@sanity/icons/EyeOpen'
 import {LinkIcon} from '@sanity/icons/Link'
 import {TrashIcon} from '@sanity/icons/Trash'
 import {isReference, type PortableTextBlock} from '@sanity/types'
-import {useGlobalKeyDown} from '@sanity/ui'
 import {type MouseEvent, type PropsWithChildren, useCallback, useEffect, useId, useRef} from 'react'
 import {IntentLink} from 'sanity/router'
-import {Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Menu} from '../../../../../ui-components/menu/Menu'
 import {MenuButton, type MenuButtonProps} from '../../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../../ui-components/menuItem/MenuItem'
+import {Box, Flex, useGlobalKeyDown} from '../../../../../ui-kit'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 
 interface BlockObjectActionsMenuProps extends PropsWithChildren {

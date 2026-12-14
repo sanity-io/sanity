@@ -43,3 +43,16 @@ export const readOnlyPane = css({
     opacity: 1,
   },
 })
+
+export const diffViewPaneLayout = css({
+  '&&': {
+    position: 'relative',
+    gridArea: 'var(--grid-area)',
+  },
+})
+
+export const diffViewContainer = css({
+  '&&': {
+    width: 'auto',
+  },
+})

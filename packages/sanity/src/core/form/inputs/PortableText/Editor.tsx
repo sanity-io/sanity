@@ -5,17 +5,21 @@ import {
   type RangeDecoration,
 } from '@portabletext/editor'
 import {type Path} from '@sanity/types'
-import {BoundaryElementProvider, useBoundaryElement, useGlobalKeyDown, useLayer} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
-import {css, styled} from 'styled-components'
 
 import {TooltipDelayGroupProvider} from '../../../../ui-components/tooltipDelayGroupProvider/TooltipDelayGroupProvider'
+import {
+  BoundaryElementProvider,
+  useBoundaryElement,
+  useGlobalKeyDown,
+  useLayer,
+} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {PresenceOverlay} from '../../../presence/overlay/PresenceOverlay'
 import {type OnPasteFn, type PortableTextInputProps} from '../../types/inputProps'
 import {useFormBuilder} from '../../useFormBuilder'
 import {usePortableTextMemberSchemaTypes} from './contexts/PortableTextMemberSchemaTypes'
+import {placeholder} from './Editor.css'
 import {
   EditableCard,
   EditableContent,
@@ -35,13 +39,6 @@ const noOutlineStyle = {outline: 'none'} as const
 // The <FormBuilder> id that represents the default (document pane) form layout.
 // This is used to determine whether this editor should apply document pane specific styling.
 const FORM_BUILDER_DEFAULT_ID = 'root'
-
-const PlaceholderWrapper = styled.span((props) => {
-  const {color} = getTheme_v2(props.theme)
-  return css`
-    color: ${color.input.default.enabled.placeholder};
-  `
-})
 
 interface EditorProps {
   elementRef: React.RefObject<HTMLDivElement | null>
@@ -112,9 +109,9 @@ export function Editor(props: EditorProps): ReactNode {
 
   const renderPlaceholder = useCallback(
     () => (
-      <PlaceholderWrapper data-testid="pt-input-placeholder">
+      <span className={placeholder} data-testid="pt-input-placeholder">
         {t('inputs.portable-text.empty-placeholder')}
-      </PlaceholderWrapper>
+      </span>
     ),
     [t],
   )

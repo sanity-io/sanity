@@ -1,8 +1,7 @@
-import {BoundaryElementProvider} from '@sanity/ui'
 import {type ReactNode, Suspense, useId, useRef, useState} from 'react'
-import {Box} from 'ui5'
 
 import {Dialog} from '../../../../../../ui-components/dialog/Dialog'
+import {BoundaryElementProvider, Box} from '../../../../../../ui-kit'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
 import {PresenceOverlay} from '../../../../../presence/overlay/PresenceOverlay'
 import {VirtualizerScrollInstanceProvider} from '../../../arrays/ArrayOfObjectsInput/List/VirtualizerScrollInstanceProvider'

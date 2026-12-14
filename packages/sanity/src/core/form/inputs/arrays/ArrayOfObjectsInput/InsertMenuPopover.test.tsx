@@ -9,12 +9,12 @@
  * in dialogs. Without a declared portal boundary, or when the menu renders into a different
  * portal than the one the boundary was declared for, it keeps using the ambient boundary.
  */
-import {BoundaryElementProvider, PortalProvider} from '@sanity/ui'
 import {render, waitFor} from '@testing-library/react'
 import {type ReactNode, type RefAttributes, useLayoutEffect, useState} from 'react'
 import {beforeEach, describe, expect, test, vi} from 'vitest'
 
 import {type PopoverProps as UIPopoverProps} from '../../../../../ui-components/popover/Popover'
+import {BoundaryElementProvider, PortalProvider} from '../../../../../ui-kit'
 import {PortalBoundaryProvider} from '../../../../components/portalBoundary/PortalBoundaryProvider'
 import {useInsertMenuPopover} from './InsertMenuPopover'
 
