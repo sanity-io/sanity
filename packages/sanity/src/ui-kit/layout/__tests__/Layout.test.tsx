@@ -1,5 +1,5 @@
 import {render, screen} from '@testing-library/react'
-import {type ComponentProps} from 'react'
+import {type ComponentProps, useState} from 'react'
 import {describe, expect, test} from 'vitest'
 
 import * as free from '../../props/free.css'
@@ -389,6 +389,58 @@ describe('Card', () => {
       shape.border[0].true,
     )
     expectNoClasses(classesOf('card'), button)
+  })
+
+  test('keeps its DOM node and the state below it when the tone flips between inherited and explicit', () => {
+    function Child() {
+      const [state] = useState(() => Math.random())
+      return <span data-testid="child" data-state={state} />
+    }
+    function Tree({tone}: {tone: ComponentProps<typeof Card>['tone']}) {
+      return (
+        <KitProvider scheme="light">
+          <Card data-testid="card" tone={tone}>
+            <Child />
+          </Card>
+        </KitProvider>
+      )
+    }
+
+    const {rerender} = render(<Tree tone="inherit" />)
+    const node = screen.getByTestId('card')
+    const child = screen.getByTestId('child')
+    const state = child.getAttribute('data-state')
+
+    for (const tone of [
+      'primary',
+      'inherit',
+      'caution',
+      'default',
+      'critical',
+      'inherit',
+    ] as const) {
+      rerender(<Tree tone={tone} />)
+      expect(screen.getByTestId('card')).toBe(node)
+      expect(screen.getByTestId('child')).toBe(child)
+      expect(child.getAttribute('data-state')).toBe(state)
+    }
+  })
+
+  test('keeps its DOM node when the scheme flips', () => {
+    const {rerender} = render(
+      <KitProvider scheme="light">
+        <Card data-testid="card" tone="inherit" />
+      </KitProvider>,
+    )
+    const node = screen.getByTestId('card')
+
+    rerender(
+      <KitProvider scheme="light">
+        <Card data-testid="card" tone="inherit" scheme="dark" />
+      </KitProvider>,
+    )
+    expect(screen.getByTestId('card')).toBe(node)
+    expect(node.getAttribute('data-scheme')).toBe('dark')
   })
 
   test('a radius of 0 is the default', () => {

@@ -120,8 +120,9 @@ export function Card<T extends ElementType = 'div'>(props: CardProps<T>) {
     </Component>
   )
 
-  if (!redeclares && !isInteractive) return element
-
+  // The Provider is always rendered, so the tree keeps one shape whatever the tone does: a Card whose
+  // tone flips between inherited and explicit would otherwise swap its element for the Provider's
+  // child and remount everything below it (and the node a drag handler or a pending focus lives on)
   return (
     <KitThemeContext.Provider value={getKitTheme(scheme, tone, isInteractive)}>
       {element}
