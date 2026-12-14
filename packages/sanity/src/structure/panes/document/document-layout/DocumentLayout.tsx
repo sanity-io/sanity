@@ -38,19 +38,13 @@ import {DocumentActionShortcuts} from '../keyboardShortcuts/DocumentActionShortc
 import {getMenuItems} from '../menuItems'
 import {useCompareVersionsDocuments} from '../useCompareVersionsDocuments'
 import {useDocumentPane} from '../useDocumentPane'
+import {changeConnectorRoot} from './DocumentLayout.css'
 import {DocumentLayoutError} from './DocumentLayoutError'
 import {DocumentLayoutFooter} from './DocumentLayoutFooter'
 
 const EMPTY_ARRAY: [] = []
 
 const styles = stylex.create({
-  changeConnectorRoot: {
-    display: 'flex',
-    flex: 1,
-    flexDirection: 'column',
-    minHeight: 0,
-    minWidth: 0,
-  },
   content: {
     flexBasis: '0%',
     flexGrow: 1,
@@ -60,12 +54,7 @@ const styles = stylex.create({
 function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorRoot>) {
   const {className, ...restProps} = props
 
-  return (
-    <ChangeConnectorRoot
-      {...restProps}
-      className={clsx(stylex.props(styles.changeConnectorRoot).className, className)}
-    />
-  )
+  return <ChangeConnectorRoot {...restProps} className={clsx(changeConnectorRoot, className)} />
 }
 
 export function DocumentLayout() {
