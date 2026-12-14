@@ -26,6 +26,11 @@ import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {route} from '../../src/router/route'
 import {RouterProvider} from '../../src/router/RouterProvider'
 import {type Panes} from '../../src/structure/structureResolvers/useResolvedPanes'
+import {
+  KitProvider,
+  LayerProvider as KitLayerProvider,
+  ToastProvider as KitToastProvider,
+} from '../../src/ui-kit'
 import {getMockWorkspace} from './getMockWorkspaceFromConfig'
 
 // Mock the useUpsellData hook to prevent API calls in tests. With no fallback the observable
@@ -144,7 +149,13 @@ export async function createTestProvider({
                           <AddonDatasetContext.Provider value={addonDatasetContextValue}>
                             <PerspectiveContext.Provider value={perspectiveContextValueMock}>
                               <DocumentLimitUpsellProvider>
-                                <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
+                                <AssetLimitUpsellProvider>
+                                  <KitProvider>
+                                    <KitToastProvider>
+                                      <KitLayerProvider>{children}</KitLayerProvider>
+                                    </KitToastProvider>
+                                  </KitProvider>
+                                </AssetLimitUpsellProvider>
                               </DocumentLimitUpsellProvider>
                             </PerspectiveContext.Provider>
                           </AddonDatasetContext.Provider>
