@@ -1,6 +1,7 @@
 import {clsx} from 'clsx'
 import {type HTMLProps} from 'react'
 
+import {box} from '../layout/Box/Box.css'
 import {
   flexChildDefs,
   marginDefs,
@@ -34,7 +35,9 @@ export type TabPanelProps = TabPanelOwnProps &
 const panelDefs = {...flexChildDefs, ...marginDefs, ...overflowDefs, ...paddingDefs, ...sizeDefs}
 
 /**
- * The panel a `Tab` shows. Hide it with `hidden` while another tab is selected.
+ * The panel a `Tab` shows. Hide it with `hidden` while another tab is selected. Like `@sanity/ui`'s,
+ * where it is a `Box`, it may shrink below its content in a flex column: a panel of `height="fill"`
+ * next to a header gives way before the header does.
  *
  * @public
  */
@@ -50,7 +53,7 @@ export function TabPanel(props: TabPanelProps) {
     <div
       data-ui="TabPanel"
       {...domProps}
-      className={clsx(tabPanel, panelClassName)}
+      className={clsx(box, tabPanel, panelClassName)}
       role="tabpanel"
       style={panelStyle}
       tabIndex={tabIndex}
