@@ -302,15 +302,37 @@ export function ReleasesMenuItem(
 
   // The getter is public API typed for `@sanity/ui`'s menu item, whose props the studio menu item
   // does not all take, and whose spacing may be a list for each breakpoint: the row takes the last
-  // entry
+  // entry. Its other v4 layout props have no counterpart here and would reach the DOM, so they drop.
   const {
     padding: getterPadding,
     paddingRight: getterPaddingRight,
+    paddingLeft: _paddingLeft,
+    paddingTop: _paddingTop,
+    paddingBottom: _paddingBottom,
+    paddingX: _paddingX,
+    paddingY: _paddingY,
+    space: _space,
+    gap: _gap,
+    fontSize: _fontSize,
+    radius: _radius,
     ...getterProps
-  } = (props.menuItemProps?.({perspective: release}) ?? {}) as Partial<MenuItemProps> & {
-    padding?: number | number[]
-    paddingRight?: number | number[]
-  }
+  } = (props.menuItemProps?.({perspective: release}) ?? {}) as Partial<MenuItemProps> &
+    Partial<
+      Record<
+        | 'padding'
+        | 'paddingRight'
+        | 'paddingLeft'
+        | 'paddingTop'
+        | 'paddingBottom'
+        | 'paddingX'
+        | 'paddingY'
+        | 'space'
+        | 'gap'
+        | 'fontSize'
+        | 'radius',
+        number | number[]
+      >
+    >
 
   return (
     <ReleasesMenuItemIndicator
