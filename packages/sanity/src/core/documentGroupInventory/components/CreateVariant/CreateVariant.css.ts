@@ -14,12 +14,12 @@ export const createVariantCard = css({
 export const createVariantStack = css({
   display: 'flex',
   flexDirection: 'column',
-  gap: 'var(--sui-space-4)',
+  gap: '{spacing.4}',
 })
 
 /** Cancel and Create variant, at the right. */
 export const createVariantActions = css({
   display: 'flex',
   justifyContent: 'flex-end',
-  gap: 'var(--sui-space-2)',
+  gap: '{spacing.2}',
 })

@@ -1,11 +1,10 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {FeedbackIcon} from '@sanity/icons/Feedback'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Card} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {Flex, Icon, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
+import {Card, Flex, Icon, Text} from '../../../../ui-kit'
 import {STUDIO_DSN} from '../../../error/sentry/sentryErrorReporter'
 import {StudioFeedbackDialog} from '../../../feedback/components/StudioFeedbackDialog'
 import {useFeedbackTelemetry} from '../../../feedback/hooks/useFeedbackTelemetry'

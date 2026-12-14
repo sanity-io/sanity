@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {Fragment, type ReactNode} from 'react'
-import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
+import {Box, Card, Flex, Icon, Text, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {variantsLocaleNamespace} from '../../i18n'

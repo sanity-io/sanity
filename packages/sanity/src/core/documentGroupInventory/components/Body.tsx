@@ -1,59 +1,25 @@
-import {css, styled} from 'styled-components'
+import {clsx} from 'clsx'
+import {type ComponentProps} from 'react'
 
-export const Body = styled.div(() => {
-  return css`
-    flex: 1 1 auto;
-    min-block-size: 0;
-    overflow-x: clip;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+import {body} from './Body.css'
 
-    @property --end-mask-color {
-      syntax: '<color>';
-      inherits: false;
-      initial-value: #000;
-    }
+// The end of the mask fades in over the last 2% of the scroll, which needs the colour registered
+// to animate. A registration can't be written in a `css()` call, and the page can only register a
+// name once.
+if (typeof CSS !== 'undefined' && 'registerProperty' in CSS) {
+  try {
+    CSS.registerProperty({
+      name: '--end-mask-color',
+      syntax: '<color>',
+      inherits: false,
+      initialValue: '#000',
+    })
+  } catch {
+    // Already registered, as when two copies of the studio share a page
+  }
+}
 
-    @keyframes fade-mask {
-      0% {
-        --end-mask-color: transparent;
-      }
-      2%,
-      98% {
-        --end-mask-color: transparent;
-      }
-      100% {
-        --end-mask-color: #000;
-      }
-    }
-
-    --mask-size: 3rem;
-
-    mask-image: linear-gradient(
-      #000 var(--mask-size),
-      #000 calc(100% - var(--mask-size)),
-      var(--end-mask-color)
-    );
-
-    mask-position: 0% 0%;
-    mask-repeat: no-repeat;
-    mask-size: 100% 100%;
-    animation: fade-mask;
-    animation-timeline: scroll(self y);
-
-    /*
-     * Select mode: once any version is checked, every selection checkbox shows, so the selection
-     * can grow without hunting for hidden boxes. Unchecking the last one, or Clear, hides them.
-     */
-    &:has(.selection-checkbox input:is(:checked, :indeterminate)) .selection-checkbox {
-      visibility: visible;
-    }
-
-    [data-document-group-inventory-scroll='ancestor'] & {
-      overflow-y: visible;
-      overscroll-behavior: auto;
-      mask-image: none;
-      animation: none;
-    }
-  `
-})
+export function Body(props: ComponentProps<'div'>) {
+  const {className, ...rest} = props
+  return <div {...rest} className={clsx(body, className)} />
+}

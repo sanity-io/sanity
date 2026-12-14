@@ -1,5 +1,4 @@
-import {AvatarStack} from '@sanity/ui'
-
+import {AvatarStack} from '../../../../ui-kit'
 import {UserAvatar} from '../../../components/userAvatar/UserAvatar'
 import {useListFormat} from '../../../hooks/useListFormat'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'

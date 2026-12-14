@@ -3,7 +3,6 @@ import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CloseIcon} from '@sanity/icons/Close'
 import {FilterIcon} from '@sanity/icons/Filter'
 import {SearchIcon} from '@sanity/icons/Search'
-import {Card, TextInput, useClickOutsideEvent} from '@sanity/ui'
 import {
   type ComponentType,
   type KeyboardEvent,
@@ -14,11 +13,20 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {
+  Box,
+  Card,
+  Flex,
+  Icon,
+  Text,
+  TextInput,
+  useClickOutsideEvent,
+  VStack,
+} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {variantsLocaleNamespace} from '../../i18n'
 import {getVariantConditionIcon} from '../detail/variantConditionIcons'
@@ -246,15 +254,7 @@ function FilterChip({
     <Card border padding={1} radius={2} style={{flex: 'none'}} tone="primary">
       <Flex alignItems="center" gap={2}>
         <Box paddingLeft={1}>
-          <Icon
-            icon={ChipIcon}
-            size={1}
-            style={{
-              '--sui-icon-color': 'var(--card-icon-color)',
-              'margin': '-0.375rem',
-              'display': 'block',
-            }}
-          />
+          <Icon icon={ChipIcon} size={1} style={{margin: '-0.375rem', display: 'block'}} />
         </Box>
         {!iconOnly && (
           <Text

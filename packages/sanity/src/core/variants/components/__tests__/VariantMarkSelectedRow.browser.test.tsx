@@ -1,15 +1,12 @@
 import {configure} from '@chromatic-com/vitest'
-import {Card, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
 
+import {Card, KitProvider} from '../../../../ui-kit'
 import {VariantMark} from '../VariantMark'
 
 // Checked by computed colour, not archived
 configure({disableAutoSnapshot: true})
-
-const theme = buildTheme()
 
 /** Resolves a colour expression on an element to the colour the browser paints. */
 function resolve(element: Element, value: string): string {
@@ -23,7 +20,7 @@ function resolve(element: Element, value: string): string {
 
 function SelectedRow({inStatusSlot}: {inStatusSlot: boolean}) {
   return (
-    <ThemeProvider theme={theme}>
+    <KitProvider>
       <Card as="button" selected data-testid="row" padding={2}>
         {inStatusSlot ? (
           // The document list row's status slot, as `DocumentVersionsStatusIndicator` renders it
@@ -34,7 +31,7 @@ function SelectedRow({inStatusSlot}: {inStatusSlot: boolean}) {
           <VariantMark size="inline" />
         )}
       </Card>
-    </ThemeProvider>
+    </KitProvider>
   )
 }
 

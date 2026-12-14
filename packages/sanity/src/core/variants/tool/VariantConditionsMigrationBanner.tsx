@@ -1,9 +1,8 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {useCallback, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {Card, Flex, Icon, Text} from '../../../ui-kit'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {MigrateVariantConditionsDialog} from '../components/dialog/MigrateVariantConditionsDialog'
 import {useMigrateVariantConditions} from '../hooks/useMigrateVariantConditions'
