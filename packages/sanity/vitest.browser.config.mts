@@ -213,7 +213,8 @@ export default defineConfig({
           // to import `configure()`/`takeSnapshot()` cannot trigger a mid-run
           // dependency re-optimization, which reloads the browser page and
           // fails the file with "Vitest failed to find the current suite".
-          include: ['@chromatic-com/vitest'],
+          // The StyleX runtime injector that `runtimeInjection` imports is discovered the same way.
+          include: ['@chromatic-com/vitest', '@stylexjs/stylex/lib/stylex-inject'],
         },
       },
     },
