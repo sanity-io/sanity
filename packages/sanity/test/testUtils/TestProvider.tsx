@@ -8,6 +8,7 @@ import {AddonDatasetContext, PerspectiveContext} from 'sanity/_singletons'
 import {vi} from 'vitest'
 
 import {ResolvedPanesProvider} from '../../src/_singletons/context/ResolvedPanesContext'
+import {LayerProvider as StudioLayerProvider} from '../../src/core/astryx/layer/LayerProvider'
 import {type SingleWorkspace, type WorkspaceSummary} from '../../src/core/config/types'
 import type * as UpsellDataModule from '../../src/core/hooks/useUpsellData'
 import {studioDefaultLocaleResources} from '../../src/core/i18n/bundles/studio'
@@ -132,27 +133,29 @@ export async function createTestProvider({
           <ResourceCacheProvider>
             <ToastProvider>
               <LayerProvider>
-                <WorkspaceProvider workspace={workspace}>
-                  <ActiveWorkspaceMatcherProvider
-                    activeWorkspace={activeWorkspace}
-                    setActiveWorkspace={noop}
-                    history={history}
-                  >
-                    <ResolvedPanesProvider value={resolvedPanes}>
-                      <CopyPasteProvider>
-                        <ResourceCacheProvider>
-                          <AddonDatasetContext.Provider value={addonDatasetContextValue}>
-                            <PerspectiveContext.Provider value={perspectiveContextValueMock}>
-                              <DocumentLimitUpsellProvider>
-                                <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
-                              </DocumentLimitUpsellProvider>
-                            </PerspectiveContext.Provider>
-                          </AddonDatasetContext.Provider>
-                        </ResourceCacheProvider>
-                      </CopyPasteProvider>
-                    </ResolvedPanesProvider>
-                  </ActiveWorkspaceMatcherProvider>
-                </WorkspaceProvider>
+                <StudioLayerProvider>
+                  <WorkspaceProvider workspace={workspace}>
+                    <ActiveWorkspaceMatcherProvider
+                      activeWorkspace={activeWorkspace}
+                      setActiveWorkspace={noop}
+                      history={history}
+                    >
+                      <ResolvedPanesProvider value={resolvedPanes}>
+                        <CopyPasteProvider>
+                          <ResourceCacheProvider>
+                            <AddonDatasetContext.Provider value={addonDatasetContextValue}>
+                              <PerspectiveContext.Provider value={perspectiveContextValueMock}>
+                                <DocumentLimitUpsellProvider>
+                                  <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
+                                </DocumentLimitUpsellProvider>
+                              </PerspectiveContext.Provider>
+                            </AddonDatasetContext.Provider>
+                          </ResourceCacheProvider>
+                        </CopyPasteProvider>
+                      </ResolvedPanesProvider>
+                    </ActiveWorkspaceMatcherProvider>
+                  </WorkspaceProvider>
+                </StudioLayerProvider>
               </LayerProvider>
             </ToastProvider>
           </ResourceCacheProvider>
