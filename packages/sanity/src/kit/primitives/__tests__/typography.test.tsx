@@ -18,6 +18,8 @@ import {
   TextSkeleton,
   VisuallyHidden,
 } from '../..'
+import {textTone, textToneMuted} from '../tones.styles'
+import {classesOf} from './testUtils'
 
 function firstElement(ui: React.ReactElement): HTMLElement {
   const {container} = render(ui)
@@ -95,6 +97,33 @@ describe('Text, Heading, Label and Eyebrow', () => {
     expect(firstElement(<Text tone="default" />).className).toBe(base)
   })
 
+  test('a toned text is the foreground of the tone, and muted the muted foreground of the tone', () => {
+    const toned = Array.from(firstElement(<Text tone="critical" />).classList)
+    expect(toned).toEqual(expect.arrayContaining(classesOf(textTone.critical)))
+    expect(toned).not.toEqual(expect.arrayContaining(classesOf(textToneMuted.critical)))
+
+    // The muted colour replaces the foreground, and the tone still sets what an icon below inherits
+    const muted = Array.from(firstElement(<Text muted tone="critical" />).classList)
+    expect(muted).toEqual(expect.arrayContaining(classesOf(textToneMuted.critical)))
+    expect(muted).not.toEqual(expect.arrayContaining(classesOf(textTone.critical)))
+    expect(muted).toHaveLength(toned.length)
+    for (const tone of [
+      'neutral',
+      'positive',
+      'suggest',
+      'caution',
+      'critical',
+      'primary',
+    ] as const) {
+      expect(Array.from(firstElement(<Heading tone={tone} />).classList)).toEqual(
+        expect.arrayContaining(classesOf(textTone[tone])),
+      )
+      expect(Array.from(firstElement(<Label muted tone={tone} />).classList)).toEqual(
+        expect.arrayContaining(classesOf(textToneMuted[tone])),
+      )
+    }
+  })
+
   test('truncates to one line with an ellipsis or to several lines', () => {
     const one = firstElement(<Text textOverflow="ellipsis">long text</Text>)
     expect(one.firstElementChild?.tagName).toBe('SPAN')
@@ -158,6 +187,19 @@ describe('Code with a language', () => {
 })
 
 describe('the rest of the text primitives', () => {
+  test('a toned Icon takes the foreground of the tone, and muted the muted foreground of the tone', () => {
+    const svg = (props: object) => <svg {...props} />
+    const toned = Array.from(firstSvg(<Icon icon={svg} tone="caution" />).classList)
+    expect(toned).toEqual(expect.arrayContaining(classesOf(textTone.caution)))
+    expect(toned).not.toEqual(expect.arrayContaining(classesOf(textToneMuted.caution)))
+    expect(Array.from(firstSvg(<Icon icon={svg} muted tone="caution" />).classList)).toEqual(
+      expect.arrayContaining(classesOf(textToneMuted.caution)),
+    )
+    expect(firstSvg(<Icon icon={svg} tone="default" />).getAttribute('class')).toBe(
+      firstSvg(<Icon icon={svg} />).getAttribute('class'),
+    )
+  })
+
   test('Icon renders the icon component, hidden from assistive technology unless it has a label', () => {
     const svg = (props: React.SVGProps<SVGSVGElement>) => <svg {...props} />
     const icon = firstSvg(<Icon icon={svg} size={1} muted />)

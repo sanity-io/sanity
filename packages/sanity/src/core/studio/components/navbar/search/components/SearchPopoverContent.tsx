@@ -9,7 +9,6 @@ import {supportsTouch} from '../../../../../util/supportsTouch'
 import {POPOVER_RADIUS} from '../constants'
 import {useSearchState} from '../contexts/search/useSearchState'
 import {hasSearchableTerms} from '../utils/hasSearchableTerms'
-import {PortalRoot} from './common/PortalRoot'
 import {Filters} from './filters/Filters'
 import {RecentSearches} from './recentSearches/RecentSearches'
 import {SearchHeader} from './SearchHeader'
@@ -91,51 +90,49 @@ export default function SearchPopoverContent({
 
   return (
     <Portal>
-      <PortalRoot>
-        <FocusLock autoFocus={!supportsTouch} disabled={disableFocusLock} returnFocus>
-          <MotionCard
-            animate="open"
-            exit="closed"
-            initial="closed"
-            style={{zIndex}}
-            transition={ANIMATION_TRANSITION}
-            variants={OVERLAY_VARIANTS}
-            xstyle={styles.overlay}
-          />
+      <FocusLock autoFocus={!supportsTouch} disabled={disableFocusLock} returnFocus>
+        <MotionCard
+          animate="open"
+          exit="closed"
+          initial="closed"
+          style={{zIndex}}
+          transition={ANIMATION_TRANSITION}
+          variants={OVERLAY_VARIANTS}
+          xstyle={styles.overlay}
+        />
 
-          <MotionCard
-            animate="open"
-            exit="closed"
-            initial="closed"
-            overflow="hidden"
-            radius={POPOVER_RADIUS}
-            ref={popoverRef}
-            shadow={2}
-            style={{zIndex}}
-            transition={ANIMATION_TRANSITION}
-            variants={CARD_VARIANTS}
-            xstyle={styles.card}
-          >
-            <SearchHeader onClose={onClose} ref={setInputElement} />
-            {filtersVisible && (
-              <Card borderTop flex="none">
-                <Filters />
-              </Card>
-            )}
-            {hasValidTerms ? (
-              <SearchResults
-                inputElement={inputElement}
-                onItemSelect={onItemSelect}
-                disableIntentLink={disableIntentLink}
-                previewPerspective={previewPerspective}
-                previewVariant={previewVariant}
-              />
-            ) : (
-              <RecentSearches inputElement={inputElement} />
-            )}
-          </MotionCard>
-        </FocusLock>
-      </PortalRoot>
+        <MotionCard
+          animate="open"
+          exit="closed"
+          initial="closed"
+          overflow="hidden"
+          radius={POPOVER_RADIUS}
+          ref={popoverRef}
+          shadow={2}
+          style={{zIndex}}
+          transition={ANIMATION_TRANSITION}
+          variants={CARD_VARIANTS}
+          xstyle={styles.card}
+        >
+          <SearchHeader onClose={onClose} ref={setInputElement} />
+          {filtersVisible && (
+            <Card borderTop flex="none">
+              <Filters />
+            </Card>
+          )}
+          {hasValidTerms ? (
+            <SearchResults
+              inputElement={inputElement}
+              onItemSelect={onItemSelect}
+              disableIntentLink={disableIntentLink}
+              previewPerspective={previewPerspective}
+              previewVariant={previewVariant}
+            />
+          ) : (
+            <RecentSearches inputElement={inputElement} />
+          )}
+        </MotionCard>
+      </FocusLock>
     </Portal>
   )
 }

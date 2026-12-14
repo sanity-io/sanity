@@ -5,7 +5,6 @@ import {memo, useCallback} from 'react'
 import {Box} from '../../../../../../../../../kit'
 import {Button} from '../../../../../../../../../ui-components/button/Button'
 import {useSearchState} from '../../../../contexts/search/useSearchState'
-import {hoveredBleedStyle} from '../../../common/hoveredStyles'
 import {type MarginProps, type PaddingProps} from '../../../common/spacingProps'
 
 interface DocumentTypeFilterItemProps extends MarginProps, PaddingProps {
@@ -49,7 +48,6 @@ export const DocumentTypeFilterItem = memo(function TypeFilterItem({
         tabIndex={-1}
         text={type.title ?? type.name}
         tone={selected ? 'primary' : 'default'}
-        xstyle={hoveredBleedStyle(selected ? 'primary' : 'default')}
       />
     </Box>
   )

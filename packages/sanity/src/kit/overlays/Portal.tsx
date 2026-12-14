@@ -1,8 +1,15 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type ReactPortal, use, useMemo} from 'react'
 import {createPortal} from 'react-dom'
-import {KitPortalContext} from 'sanity/_singletons'
+import {KitPortalContext, KitRootContext} from 'sanity/_singletons'
 
 import {BridgePortalProvider} from '../legacyBridge'
+import {KitRoot} from '../primitives/KitRoot'
+
+const styles = stylex.create({
+  // The root only sets custom properties and the colour scheme, so it takes no part in layout
+  contents: {display: 'contents'},
+})
 
 /** @public */
 export interface PortalContextValue {
@@ -77,15 +84,25 @@ export function resolvePortalElement(
 
 /**
  * Renders its children into the element the portal provider resolves for `__unstable_name`, or
- * `document.body` when there is none. Popovers, menus, tooltips and dialogs don't need it to show
+ * `document.body` when there is none. The body is outside the studio's `KitRoot`, so what lands
+ * there is wrapped in a `display: contents` root of the same scheme and tone, which sets the card
+ * variables, the focus ring and the badge colours again. Popovers, menus, tooltips and dialogs don't need it to show
  * above the page: the UI SDK renders them in the browser's top layer. A popup's `portal` prop only
  * moves its DOM node, through `usePopupContainer`.
  */
 export function Portal(props: PortalProps): ReactPortal | null {
   const {children, __unstable_name: name} = props
   const portal = usePortal()
+  const root = use(KitRootContext)
   if (typeof document === 'undefined') return null
-  return createPortal(children, resolvePortalElement(portal, name) ?? document.body)
+  const element = resolvePortalElement(portal, name)
+  if (element) return createPortal(children, element)
+  return createPortal(
+    <KitRoot scheme={root.scheme} tone={root.tone} syncDocument={false} xstyle={styles.contents}>
+      {children}
+    </KitRoot>,
+    document.body,
+  )
 }
 
 /**

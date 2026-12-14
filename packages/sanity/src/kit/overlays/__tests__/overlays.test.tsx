@@ -17,6 +17,7 @@ import {
   usePortal,
   useToast,
 } from '..'
+import {TextInput} from '../../inputs'
 import {Menu, MenuButton, MenuItem} from '../../menu'
 
 describe('Popover', () => {
@@ -184,6 +185,66 @@ describe('Tooltip', () => {
     const tooltip = screen.getByText('Delayed').closest('[data-slot="tooltip-content"]')!
     await userEvent.hover(screen.getByRole('button', {name: /Delayed anchor/}))
     await waitFor(() => expect(tooltip).not.toHaveAttribute('hidden'))
+  })
+
+  it('makes the trigger a button only when it is one', () => {
+    function Field(props: React.ComponentProps<'input'>) {
+      return <input aria-label="Field" type="text" {...props} />
+    }
+    render(
+      <>
+        <Tooltip content="Tip">
+          <button data-testid="button">Button</button>
+        </Tooltip>
+        <Tooltip content="Tip">
+          <button data-testid="submit" type="submit">
+            Submit
+          </button>
+        </Tooltip>
+        <Tooltip content="Tip">
+          <input aria-label="Plain input" data-testid="plain" />
+        </Tooltip>
+        <Tooltip content="Tip">
+          <input aria-label="Email" data-testid="email" type="email" />
+        </Tooltip>
+        <Tooltip content="Tip">
+          <Field data-testid="component" />
+        </Tooltip>
+        <Tooltip content="Tip">
+          <a data-testid="link" href="/docs">
+            Docs
+          </a>
+        </Tooltip>
+        <Tooltip content="Tip">
+          <div data-testid="wrapper">Wrapper</div>
+        </Tooltip>
+      </>,
+    )
+    const type = (id: string) => screen.getByTestId(id).getAttribute('type')
+    expect(type('button')).toBe('button')
+    expect(type('submit')).toBe('submit')
+    expect(type('plain')).toBe('text')
+    expect(type('email')).toBe('email')
+    // A component that forwards its props to an input is still a text field
+    expect(type('component')).toBe('text')
+    expect(type('link')).toBeNull()
+    expect(type('wrapper')).toBeNull()
+  })
+
+  it('still opens on the focus and hover of a text field trigger', async () => {
+    render(
+      <Tooltip content="Format: Jan 1, 2000" delay={0}>
+        <TextInput aria-label="Date" />
+      </Tooltip>,
+    )
+    const input = screen.getByRole('textbox', {name: 'Date'})
+    expect(input).toHaveAttribute('type', 'text')
+    const tooltip = screen
+      .getByText('Format: Jan 1, 2000')
+      .closest('[data-slot="tooltip-content"]')!
+    await userEvent.hover(input)
+    await waitFor(() => expect(tooltip).not.toHaveAttribute('hidden'))
+    expect(input).toHaveAttribute('type', 'text')
   })
 
   it('stays closed while disabled or without content', async () => {

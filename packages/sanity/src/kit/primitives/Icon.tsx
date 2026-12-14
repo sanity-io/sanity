@@ -14,7 +14,7 @@ import {layoutStyles, splitLayoutProps, type LayoutProps} from './layout'
 import {channels} from './layout.styles'
 import {addChannel, isResponsiveArray, type Responsive, type StyleXArg} from './responsive'
 import {primitiveTokens} from './tokens'
-import {iconSize, iconTrim, textTone} from './tones.styles'
+import {iconSize, iconTrim, textTone, textToneMuted} from './tones.styles'
 import {type KitOwnProps} from './types'
 import {type TextTone} from './typography'
 
@@ -76,7 +76,10 @@ export function Icon(props: IconProps) {
     if (trim) all.push(iconTrim[`s${index}` as keyof typeof iconTrim])
   }
   if (muted) all.push(styles.muted)
-  if (tone && tone !== 'default') all.push(textTone[tone])
+  if (tone && tone !== 'default') {
+    all.push(textTone[tone])
+    if (muted) all.push(textToneMuted[tone])
+  }
   layoutStyles(layout, all)
   all.push(xstyle)
 

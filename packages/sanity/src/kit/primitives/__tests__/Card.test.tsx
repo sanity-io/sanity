@@ -171,6 +171,34 @@ describe('Card', () => {
     expect(card(<Card disabled />).hasAttribute('data-disabled')).toBe(true)
   })
 
+  test('selected and pressed colours apply to a button or link that is not disabled, as in v4', () => {
+    const hasState = (ui: React.ReactElement, style: Parameters<typeof classesOf>[0]) =>
+      classesOf(style).every((name) => card(ui).classList.contains(name))
+    const selected = cardSelected.primary
+    const pressed = cardPressed.primary
+
+    expect(hasState(<Card as="button" selected tone="primary" />, selected)).toBe(true)
+    expect(hasState(<Card as="a" href="/" selected tone="primary" />, selected)).toBe(true)
+    expect(hasState(<Card as="button" pressed tone="primary" />, pressed)).toBe(true)
+
+    expect(hasState(<Card selected tone="primary" />, selected)).toBe(false)
+    expect(hasState(<Card as="li" selected tone="primary" />, selected)).toBe(false)
+    expect(hasState(<Card pressed tone="primary" />, pressed)).toBe(false)
+    expect(hasState(<Card as="button" disabled selected tone="primary" />, selected)).toBe(false)
+    // The state is still on the element, for CSS that reads it
+    expect(card(<Card selected />).hasAttribute('data-selected')).toBe(true)
+  })
+
+  test('a component that says it is a link or a button by `data-as` gets the state, as in v4', () => {
+    function Link(props: React.ComponentProps<'a'>) {
+      return <a {...props} />
+    }
+    const hasState = (ui: React.ReactElement) =>
+      classesOf(cardSelected.primary).every((name) => card(ui).classList.contains(name))
+    expect(hasState(<Card as={Link} data-as="a" href="/" selected tone="primary" />)).toBe(true)
+    expect(hasState(<Card as={Link} href="/" selected tone="primary" />)).toBe(false)
+  })
+
   test('a border is a real border, so it takes room from the content and combines with a shadow', () => {
     const plain = Array.from(card(<Card />).classList)
     const bordered = Array.from(card(<Card border />).classList)

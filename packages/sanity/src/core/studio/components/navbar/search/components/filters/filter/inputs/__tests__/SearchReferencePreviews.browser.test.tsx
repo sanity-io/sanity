@@ -106,7 +106,10 @@ describe('search reference previews', () => {
     await expectStable(() => filename.element().getBoundingClientRect().width)
     await takeSnapshot('file reference and empty results')
 
-    // The kit autocomplete closes its popup on blur, so the input keeps focus for the snapshot
+    const inputElement = input.element()
+    if (inputElement instanceof HTMLElement) inputElement.blur()
+    // v4 and the kit both close the popup on blur; the kit's closes with a short exit animation
+    await expect.element(page.getByText('No results for', {exact: false})).not.toBeInTheDocument()
     await settleChromaticEndState()
   })
 })

@@ -25,6 +25,7 @@ import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {fieldStyles} from '../interactive/fieldStyles'
 import {mergeRefs, renderIcon, stateStyles} from '../interactive/helpers'
 import {
+  fieldClearStyles,
   fieldIconStyles,
   fontSizeStyles,
   gapStyles,
@@ -212,9 +213,12 @@ function containPress(event: SyntheticEvent) {
 /** The clear button, as `TextInput`'s: the press never blurs the input or reaches a parent. */
 function ClearButton(props: {
   buttonProps?: TextInputClearButtonProps
+  fontSize: Responsive<number>
   input: HTMLInputElement | null
+  padding: Responsive<number>
+  radius: Responsive<Radius>
 }) {
-  const {buttonProps, input} = props
+  const {buttonProps, fontSize, input, padding, radius} = props
   const {t} = useTranslation()
   const {className, icon, style, ...rest} = buttonProps ?? {}
   return (
@@ -222,7 +226,7 @@ function ClearButton(props: {
       aria-label={t('common.clear-button.aria-label')}
       data-qa="clear-button"
       {...(rest as object)}
-      {...sx(fieldStyles.clear, className, style)}
+      {...sx([fieldStyles.clear, fieldClearStyles(padding, fontSize, radius)], className, style)}
       onClick={(event) => {
         event.stopPropagation()
         input?.focus()
@@ -399,7 +403,15 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
             id={id}
             ref={inputRef}
           />
-          {showClear ? <ClearButton buttonProps={clearProps} input={inputElement} /> : null}
+          {showClear ? (
+            <ClearButton
+              buttonProps={clearProps}
+              fontSize={fontSize}
+              input={inputElement}
+              padding={padding}
+              radius={radius}
+            />
+          ) : null}
           {openButton ? (
             <AutocompleteTrigger aria-label="Open" {...openButtonProps} {...sx(styles.trigger)}>
               <ChevronDownIcon />

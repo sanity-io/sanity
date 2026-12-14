@@ -10,7 +10,6 @@ import {useSearchState} from '../../../contexts/search/useSearchState'
 import {type RecentSearch, useRecentSearchesStore} from '../../../datastores/recentSearches'
 import {DocumentTypesPill} from '../../common/DocumentTypesPill'
 import {FilterPill} from '../../common/FilterPill'
-import {hoveredBleedStyle} from '../../common/hoveredStyles'
 import {type MarginProps, type PaddingProps} from '../../common/spacingProps'
 
 export interface RecentSearchesProps extends MarginProps, PaddingProps {
@@ -109,7 +108,7 @@ export function RecentSearchItem({
         paddingY={1}
         justify="flex-start"
         tabIndex={-1}
-        xstyle={[styles.button, hoveredBleedStyle(), stylex.defaultMarker()]}
+        xstyle={[styles.button, stylex.defaultMarker()]}
       >
         <Flex alignItems="stretch" xstyle={styles.content}>
           {/* Combination of <Flex> and a zero-width character to ensure icon is optically aligned with adjacent text */}

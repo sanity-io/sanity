@@ -1,5 +1,6 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import * as stylex from '@stylexjs/stylex'
+import {mergeProps} from '@ui-sdk/react/primitive'
 import {
   createTooltipController,
   Tooltip as UiTooltip,
@@ -101,6 +102,23 @@ function isWrapperElement(element: React.JSX.Element): boolean {
 }
 
 /**
+ * The UI SDK trigger is a button, so it gives the element it renders as `type="button"`. That is
+ * right for a button, and turns an input, or a component that passes the prop on to one, into a
+ * button. The type stays only when the trigger is a `button` element; a component sets its own
+ * (the kit's `Button` defaults to `button`), and a plain input keeps being a text field.
+ */
+function triggerType(
+  element: React.JSX.Element,
+  props: Record<string, unknown>,
+): Record<string, unknown> {
+  if (element.type === 'button' || element.props.as === 'button') return props
+  const {type: _type, ...others} = props
+  return element.type === 'input' && element.props.type === undefined
+    ? {...others, type: 'text'}
+    : others
+}
+
+/**
  * Same props as v4's `Tooltip`: `content` shows on hover and focus of `children`. The UI SDK opens
  * the next tooltip at once while another is open, for every tooltip. Inside a
  * `TooltipDelayGroupProvider`, as in v4, the group's delay replaces the tooltip's own `delay`, and
@@ -158,18 +176,24 @@ export function Tooltip(props: TooltipProps) {
       type={isWrapperElement(children) ? 'description' : undefined}
     >
       <TooltipTrigger
-        render={cloneElement(children, {
-          onBlur: (event: FocusEvent<HTMLElement>) => {
-            children.props.onBlur?.(event)
-            if (!event.currentTarget.contains(event.relatedTarget)) controller.close()
-          },
-          onFocus: (event: FocusEvent<HTMLElement>) => {
-            children.props.onFocus?.(event)
-            if (event.target.matches(':focus-visible')) {
-              controller.setOpen(true, {event: event.nativeEvent, reason: 'trigger-focus'})
-            }
-          },
-        })}
+        render={(triggerProps) =>
+          cloneElement(
+            children,
+            mergeProps(triggerType(children, triggerProps), {
+              ...children.props,
+              onBlur: (event: FocusEvent<HTMLElement>) => {
+                children.props.onBlur?.(event)
+                if (!event.currentTarget.contains(event.relatedTarget)) controller.close()
+              },
+              onFocus: (event: FocusEvent<HTMLElement>) => {
+                children.props.onFocus?.(event)
+                if (event.target.matches(':focus-visible')) {
+                  controller.setOpen(true, {event: event.nativeEvent, reason: 'trigger-focus'})
+                }
+              },
+            }),
+          )
+        }
       />
       {isDisabled ? null : (
         <TooltipContent

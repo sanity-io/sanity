@@ -19,6 +19,7 @@ import {
   fieldIconStyles,
   fontSizeStyles,
   gapStyles,
+  fieldClearStyles,
   fieldPaddingStyles,
   type Radius,
   radiusStyles,
@@ -105,10 +106,13 @@ function containPress(event: SyntheticEvent) {
  */
 function ClearButton(props: {
   buttonProps?: TextInputClearButtonProps
+  fontSize: Responsive<number>
   input: RefObject<HTMLInputElement | null>
   onClear?: () => void
+  padding: Responsive<number>
+  radius: Responsive<Radius>
 }) {
-  const {buttonProps, input, onClear} = props
+  const {buttonProps, fontSize, input, onClear, padding, radius} = props
   const {t} = useTranslation()
   const {className, icon, style, ...rest} = buttonProps ?? {}
   return (
@@ -116,7 +120,7 @@ function ClearButton(props: {
       aria-label={t('common.clear-button.aria-label')}
       data-qa="clear-button"
       {...(rest as object)}
-      {...sx(styles.clear, className, style)}
+      {...sx([styles.clear, fieldClearStyles(padding, fontSize, radius)], className, style)}
       onClick={(event) => {
         // Not `preventDefault()`: the UI SDK clears the input unless the click was prevented
         event.stopPropagation()
@@ -210,7 +214,14 @@ export function TextInput(props: TextInputProps) {
           value={value === undefined ? undefined : String(value)}
         />
         {showClear ? (
-          <ClearButton buttonProps={clearProps} input={inputRef} onClear={onClear} />
+          <ClearButton
+            buttonProps={clearProps}
+            fontSize={fontSize}
+            input={inputRef}
+            onClear={onClear}
+            padding={padding}
+            radius={radius}
+          />
         ) : null}
         {iconRight && !clearButton ? (
           <span {...sx(slotStyles)}>{renderIcon(iconRight)}</span>

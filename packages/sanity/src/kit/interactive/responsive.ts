@@ -1,9 +1,21 @@
 import {layoutStyles, type Radius} from '../primitives/layout'
 import {channels} from '../primitives/layout.styles'
-import {addChannel, type Responsive, type StyleXArg} from '../primitives/responsive'
+import {
+  addChannel,
+  BREAKPOINT_COUNT,
+  isResponsiveArray,
+  type Responsive,
+  type StyleXArg,
+} from '../primitives/responsive'
 import {primitiveTokens} from '../primitives/tokens'
 import {sizeStyles} from '../primitives/typography'
-import {fieldFont, fieldIconSlot, fieldIconVars, fieldSpace} from './fieldPadding.styles'
+import {
+  fieldClear,
+  fieldFont,
+  fieldIconSlot,
+  fieldIconVars,
+  fieldSpace,
+} from './fieldPadding.styles'
 
 export type {Radius, Responsive}
 
@@ -15,18 +27,71 @@ export function paddingStyles(value: Responsive<number> | undefined): StyleXArg[
   return layoutStyles({padding: value})
 }
 
+/** The value of each breakpoint of a responsive prop: a breakpoint without a value takes the one before. */
+function perBreakpoint(value: Responsive<number>): number[] {
+  const values = isResponsiveArray(value) ? value : [value]
+  const filled: number[] = []
+  let previous = 0
+  for (let i = 0; i < BREAKPOINT_COUNT; i++) {
+    const current = values[i]
+    if (current !== null && current !== undefined) previous = current
+    filled.push(previous)
+  }
+  return filled
+}
+
+const asIs = (value: string): string => value
+
+const textStepToken = (fontSize: number, part: string): string | undefined =>
+  primitiveTokens[`--sanity-font-text-${Math.min(4, Math.max(0, Math.round(fontSize)))}-${part}`]
+
+/**
+ * The padding of each side of a field at each breakpoint, for a responsive `padding` or `fontSize`:
+ * the same `calc()` the static styles have, written to the inline custom properties of the
+ * `padding*` channels.
+ */
+function responsiveFieldPadding(
+  padding: Responsive<number>,
+  fontSize: Responsive<number>,
+): StyleXArg[] | undefined {
+  const border = primitiveTokens['--sanity-size-border-width']
+  const steps = perBreakpoint(padding)
+  const fonts = perBreakpoint(fontSize)
+  const top: string[] = []
+  const bottom: string[] = []
+  const inline: string[] = []
+  for (let i = 0; i < BREAKPOINT_COUNT; i++) {
+    const space = primitiveTokens[`--sanity-space-${steps[i]}`]
+    const ascender = textStepToken(fonts[i] as number, 'ascender')
+    const descender = textStepToken(fonts[i] as number, 'descender')
+    if (!border || !space || !ascender || !descender) return undefined
+    top.push(`calc(${space} - ${ascender} - ${border})`)
+    bottom.push(`calc(${space} - ${descender} - ${border})`)
+    inline.push(`calc(${space} - ${border})`)
+  }
+  const styles: StyleXArg[] = []
+  addChannel(styles, channels.paddingTop, top, asIs)
+  addChannel(styles, channels.paddingBottom, bottom, asIs)
+  addChannel(styles, channels.paddingLeft, inline, asIs)
+  addChannel(styles, channels.paddingRight, inline, asIs)
+  return styles
+}
+
 /**
  * The padding of a text field, as v4 has it: the text's ascender and descender come off the top
  * and bottom padding, and the field's own border comes off all four, because v4 draws its border
  * inset, so a field is as high as v4's (`padding={3}` and `fontSize={2}` make 35px, not 49px). A
- * responsive `padding` or `fontSize`, and a step the theme has no tokens for, take the plain
- * `padding`.
+ * step the theme has no tokens for takes the plain `padding`. A responsive `padding` or `fontSize`
+ * takes the same trim at every breakpoint, from inline custom properties.
  */
 export function fieldPaddingStyles(
   padding: Responsive<number> | undefined,
   fontSize: Responsive<number> | undefined,
 ): StyleXArg[] {
-  if (typeof padding !== 'number' || typeof fontSize !== 'number') return paddingStyles(padding)
+  if (padding === undefined || fontSize === undefined) return paddingStyles(padding)
+  if (isResponsiveArray(padding) || isResponsiveArray(fontSize)) {
+    return responsiveFieldPadding(padding, fontSize) ?? paddingStyles(padding)
+  }
   const font = fieldFont[`s${fontSize}` as keyof typeof fieldFont] as StyleXArg | undefined
   const space = fieldSpace[`s${padding}` as keyof typeof fieldSpace] as StyleXArg | undefined
   if (!font || !space) return paddingStyles(padding)
@@ -66,6 +131,44 @@ export function fieldIconStyles(fontSize: Responsive<number> | undefined): Style
   }
   addChannel(styles, FIELD_ICON_VARS.size, fontSize, fieldIconSize)
   addChannel(styles, FIELD_ICON_VARS.trim, fontSize, fieldIconTrim)
+  return styles
+}
+
+const clearInset = (step: number): number => (step === 0 ? 0 : step <= 2 ? 1 : step - 2)
+const clearPadding = (step: number): number => (step <= 1 ? 0 : step === 2 ? 1 : step - 1)
+
+/**
+ * The styles of a text field's clear button as v4 sizes it: an icon at the icon size of the field's
+ * font size, in a button padded by a step that follows the field's `padding`, that far from the
+ * field's edge. A step of the space scale is a static style, and only a responsive `padding` writes
+ * inline custom properties.
+ */
+export function fieldClearStyles(
+  padding: Responsive<number> | undefined,
+  fontSize: Responsive<number> | undefined,
+  radius: Responsive<Radius> | undefined,
+): StyleXArg[] {
+  const styles = fieldIconStyles(fontSize)
+  if (padding !== undefined && !isResponsiveArray(padding)) {
+    const step = fieldClear[`s${padding}` as keyof typeof fieldClear] as StyleXArg | undefined
+    if (step) styles.push(step)
+  } else if (isResponsiveArray(padding)) {
+    const steps = perBreakpoint(padding)
+    const space = (step: number) => primitiveTokens[`--sanity-space-${step}`] ?? '0px'
+    addChannel(
+      styles,
+      channels.marginRight,
+      steps.map((step) => `calc(${space(clearInset(step))} - ${space(step)})`),
+      asIs,
+    )
+    addChannel(
+      styles,
+      channels.padding,
+      steps.map((step) => space(clearPadding(step))),
+      asIs,
+    )
+  }
+  styles.push(...radiusStyles(radius))
   return styles
 }
 

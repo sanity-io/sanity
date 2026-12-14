@@ -9,7 +9,13 @@ import {
 import {KitMenuItemsContext} from 'sanity/_singletons'
 
 import {renderIcon, stateStyles} from '../interactive/helpers'
-import {fontSizeStyles, gapStyles, radiusStyles, type Radius} from '../interactive/responsive'
+import {
+  fieldIconStyles,
+  fontSizeStyles,
+  gapStyles,
+  radiusStyles,
+  type Radius,
+} from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {
   selectableDisabledStyle,
@@ -21,6 +27,7 @@ import {
 import {Hotkeys} from '../primitives/Kbd'
 import {layoutStyles, type LayoutProps} from '../primitives/layout'
 import {type Responsive} from '../primitives/responsive'
+import {Text} from '../primitives/Text'
 import {type KitOwnProps} from '../primitives/types'
 import {sx} from '../sx'
 import {menuStyles} from './menuStyles'
@@ -155,12 +162,20 @@ export function MenuItem<E extends ElementType = 'button'>(props: MenuItemProps<
       }}
       render={role ? renderWithRole(As, role) : As ? <As /> : undefined}
     >
-      {icon ? <span {...sx(menuStyles.icon)}>{renderIcon(icon)}</span> : null}
-      {text === undefined ? null : <span {...sx(menuStyles.text)}>{text}</span>}
+      {icon ? (
+        <span {...sx([menuStyles.icon, fieldIconStyles(fontSize)])}>{renderIcon(icon)}</span>
+      ) : null}
+      {text === undefined ? null : (
+        <Text size={fontSize} textOverflow="ellipsis" xstyle={menuStyles.text}>
+          {text}
+        </Text>
+      )}
       {hotkeys?.length ? (
         <Hotkeys fontSize={fontSizeBelow(fontSize)} keys={hotkeys} xstyle={menuStyles.hotkeys} />
       ) : null}
-      {iconRight ? <span {...sx(menuStyles.icon)}>{renderIcon(iconRight)}</span> : null}
+      {iconRight ? (
+        <span {...sx([menuStyles.icon, fieldIconStyles(fontSize)])}>{renderIcon(iconRight)}</span>
+      ) : null}
       {children}
     </UiMenuItem>
   )

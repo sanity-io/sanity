@@ -25,6 +25,7 @@ import {
   labelWeight,
   textSize,
   textTone,
+  textToneMuted,
   textTrim,
   textWeight,
 } from './tones.styles'
@@ -257,7 +258,10 @@ export function typographyElement({
   all.push((WEIGHT_STYLES[family] as Record<string, StyleXArg>)[weight])
   if (muted) all.push(styles.muted)
   if (accent) all.push(styles.accent)
-  if (tone && tone !== 'default') all.push(textTone[tone])
+  if (tone && tone !== 'default') {
+    all.push(textTone[tone])
+    if (muted) all.push(textToneMuted[tone])
+  }
   addChannel(all, channels.textAlign, align, asTextAlign)
   layoutStyles(layout, all)
 

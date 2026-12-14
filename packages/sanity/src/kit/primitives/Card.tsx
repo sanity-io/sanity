@@ -95,6 +95,10 @@ export function Card<E extends ElementType = 'div'>(props: CardProps<E>) {
   const stateTone = toInteractiveTone(toStateTone(tone, inherited))
   const interactive = isInteractive(as)
   const nativeDisabled = typeof as === 'string' && FORM_TAGS.has(as)
+  // As in v4, the selected and pressed colours apply to a button or link that isn't disabled,
+  // whether it says so by its tag or by an explicit `data-as`
+  const dataAs = rest['data-as'] ?? (typeof as === 'string' ? as : undefined)
+  const selectable = (dataAs === 'button' || dataAs === 'a') && !disabled
 
   const card: StyleXArg[] = [baseStyles.minSize, styles.card]
   if (as === 'button') card.push(styles.buttonFill)
@@ -106,8 +110,8 @@ export function Card<E extends ElementType = 'div'>(props: CardProps<E>) {
     card.push(styles.interactive)
     if (!disabled) card.push(cardInteractive[stateTone])
   }
-  if (selected) card.push(cardSelected[stateTone])
-  if (pressed) card.push(cardPressed[stateTone])
+  if (selected && selectable) card.push(cardSelected[stateTone])
+  if (pressed && selectable) card.push(cardPressed[stateTone])
   if (disabled) card.push(styles.disabled, cardDisabled[stateTone])
   if (focusRing) card.push(baseStyles.shadowLayers, baseStyles.focusRing)
 
