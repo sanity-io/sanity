@@ -15,9 +15,11 @@ export const ToneIcon = ({
       {...rest}
       style={
         {
+          // The kit `Icon` paints with `color`, and the icon of a `Text` or a `Button` with
+          // `--card-icon-color`
+          'color': `var(--card-badge-${tone}-icon-color)`,
           '--card-icon-color': `var(--card-badge-${tone}-icon-color)`,
-          '--sui-icon-color': `var(--card-badge-${tone}-icon-color)`,
-        } as CSSProperties & {'--sui-icon-color': string}
+        } as CSSProperties
       }
     />
   )
