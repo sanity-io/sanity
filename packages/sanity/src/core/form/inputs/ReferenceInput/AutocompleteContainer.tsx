@@ -1,7 +1,6 @@
-import {useElementSize} from '@sanity/ui'
 import {type ReactNode, type Ref, useCallback, useState} from 'react'
-import {Grid} from 'ui5'
 
+import {Grid, useElementSize} from '../../../../ui-kit'
 import {root} from './AutocompleteContainer.css'
 
 export function AutocompleteContainer(props: {children: ReactNode; ref?: Ref<HTMLDivElement>}) {

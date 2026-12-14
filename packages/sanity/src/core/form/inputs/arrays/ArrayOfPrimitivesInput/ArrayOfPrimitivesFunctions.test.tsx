@@ -1,10 +1,10 @@
 import {type ArraySchemaType} from '@sanity/types'
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import {type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {KitProvider} from '../../../../../ui-kit'
 import {ArrayValidationProvider} from '../common/ArrayValidationContext'
 import {ArrayOfPrimitivesFunctions} from './ArrayOfPrimitivesFunctions'
 
@@ -44,8 +44,7 @@ function createDefaultProps(schemaType: ArraySchemaType) {
 }
 
 function Wrapper({children}: {children: ReactNode}) {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  return <ThemeProvider theme={studioTheme}>{children}</ThemeProvider>
+  return <KitProvider>{children}</KitProvider>
 }
 
 describe('ArrayOfPrimitivesFunctions', () => {

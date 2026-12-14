@@ -1,6 +1,6 @@
 import {type ReferenceSchemaType} from '@sanity/types'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type RenderPreviewCallback} from '../../types/renderCallback'
 import {ReferencePreview} from './ReferencePreview'

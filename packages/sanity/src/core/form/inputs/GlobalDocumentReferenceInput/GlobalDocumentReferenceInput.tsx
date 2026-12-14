@@ -5,8 +5,6 @@ import {
   type GlobalDocumentReferenceValue,
   isGlobalDocumentReference,
 } from '@sanity/types'
-import {Card, Inline, useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -19,11 +17,11 @@ import {
   useState,
 } from 'react'
 import {type Observable} from 'rxjs'
-import {Box, Flex, VStack} from 'ui5'
 
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {Box, Card, Flex, Inline, useClickOutsideEvent, useToast, VStack} from '../../../../ui-kit'
 import {ChangeIndicator} from '../../../changeIndicators/ChangeIndicator'
 import {ContextMenuButton} from '../../../components/contextMenuButton/ContextMenuButton'
 import {DashboardLink} from '../../../components/DashboardLink'

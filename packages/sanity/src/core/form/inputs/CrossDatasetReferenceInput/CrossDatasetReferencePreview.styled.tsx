@@ -1,7 +1,7 @@
 import {clsx} from 'clsx'
 import {type ComponentProps} from 'react'
-import {Flex} from 'ui5'
 
+import {Flex} from '../../../../ui-kit'
 import {previewFlex} from './CrossDatasetReferencePreview.css'
 
 export function StyledPreviewFlex(props: ComponentProps<typeof Flex>) {

@@ -1,9 +1,9 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {useState} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitProvider} from '../../../../../ui-kit'
 import {DragHandle} from './DragHandle'
 import {Item, List} from './list'
 
@@ -20,6 +20,11 @@ function mockRowRects() {
   return vi
     .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
     .mockImplementation(function getBoundingClientRect(this: HTMLElement) {
+      // The tooltip of a drag handle renders in a portal, outside the list: it keeps the layout
+      // jsdom gives it, as a mock that places it over the list would send its positioning in loops
+      if (!this.closest('[data-testid="sortable-root"]')) {
+        return new DOMRect()
+      }
       const row = this.closest<HTMLElement>('[data-index]')
       // Anything outside a row (the list itself) spans all rows, so drags can stay inside it
       const top = row ? Number(row.dataset.index) * (ROW_HEIGHT + ROW_GAP) : 0
@@ -48,21 +53,22 @@ function SortableRows(props: {
   const [handleGeneration, setHandleGeneration] = useState(0)
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <KitProvider>
       <button type="button" onClick={() => setHandleGeneration((current) => current + 1)}>
         remount handles
       </button>
-      <List axis="y" items={ITEMS} sortable onItemMove={onItemMove}>
-        {ITEMS.map((id, index) => (
-          <Item key={id} id={id} sortable data-index={index}>
-            <div data-testid={`handle-${id}`}>
-              <DragHandle key={handleGeneration} readOnly={readOnly} />
-            </div>
-          </Item>
-        ))}
-      </List>
-    </ThemeProvider>
+      <div data-testid="sortable-root">
+        <List axis="y" items={ITEMS} sortable onItemMove={onItemMove}>
+          {ITEMS.map((id, index) => (
+            <Item key={id} id={id} sortable data-index={index}>
+              <div data-testid={`handle-${id}`}>
+                <DragHandle key={handleGeneration} readOnly={readOnly} />
+              </div>
+            </Item>
+          ))}
+        </List>
+      </div>
+    </KitProvider>
   )
 }
 
