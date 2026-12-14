@@ -124,6 +124,14 @@ Contract every kit component keeps:
   needs TypeScript's JS API, and the repo's TypeScript 7 has none. The compiler rejects invalid
   styles at build and test time, so build or test what you touch. Never edit `.oxlintrc.json`.
 
+## The one approved lint exception
+
+`@sanity/i18n/no-attribute-string-literals` already accepts `@sanity/ui` enum props such as `tone`
+and `mode`. When a kit or UI SDK enum prop trips it (UI SDK `variant` and the like), don't add a
+per-line disable or move the value into a constant. List the prop name in your report, and the arm
+lead adds it to the rule's `ignores.attributes` in `.oxlintrc.json`. That's the only
+`.oxlintrc.json` change this arm may make, and only the lead makes it.
+
 ## Checks before you push
 
 - `pnpm exec oxlint --disable-nested-config --quiet <changed paths>` (type-aware; it includes the
