@@ -120,7 +120,7 @@ that package; never import `sanity` source paths from another package.
 - v5 `Box` accepts `hidden` but doesn't honour it: use `display="none"`.
 - A v4 `Card` with `onClick`/`role="button"` is interactive: use `SelectableCard`, not `Box`.
 - The studio `Popover`/`Tooltip` wrappers unmount their content while closed: tests open them first.
-- The v5 Toaster's live region repeats toast text: use `getAllByText(...)[0]` or scope the query.
+- The v5 Toaster's live region repeats toast text: in unit tests use `getAllByText(...)[0]` or scope the query; in e2e (Playwright) toast assertions use `.filter({visible: true})`, never `.first()` (the shared base's convention).
 - ui5 `Menu.Button` always renders `role="menuitem"` (no `menuitemradio`); selection is `aria-checked`. Don't override the role: the wrappers' arrow-key navigation depends on it.
 - v5 `Box` has no `tone="inherit"`: omit `tone`.
 - v5 `Box tone` paints ui5's surface; where the studio's own CSS relies on v4's painted surface (`--card-bg-color` on the element itself, muted surfaces), use `className={toneClassName(tone)}` instead.
