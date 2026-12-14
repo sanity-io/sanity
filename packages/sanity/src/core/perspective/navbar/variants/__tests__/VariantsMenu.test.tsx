@@ -126,7 +126,7 @@ describe('VariantsMenu', () => {
    * that frame loses the first characters to the row, so wait for it, then type in the field.
    */
   async function typeInFilter(text: string) {
-    await waitFor(() => expect(document.activeElement).toHaveAttribute('data-ui', 'MenuItem'))
+    await waitFor(() => expect(document.activeElement).toHaveAttribute('data-ui-menu-item'))
     await userEvent.type(screen.getByPlaceholderText('Search variant definitions…'), text)
   }
 

@@ -450,7 +450,7 @@ describe('VariantDetail', () => {
     const deleteItem = await screen.findByTestId('delete-variant-menu-item')
 
     await waitFor(() => {
-      expect(deleteItem).toBeDisabled()
+      expect(deleteItem).toHaveAttribute('aria-disabled', 'true')
     })
     await user.click(deleteItem)
 

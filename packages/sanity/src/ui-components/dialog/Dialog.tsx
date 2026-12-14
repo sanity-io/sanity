@@ -172,6 +172,15 @@ export function Dialog({
     }
   }, [])
 
+  // `@sanity/ui` draws its own close button, which closes the native dialog before the owner has a
+  // say. It is hidden for good: with CSS, and for assistive technology and tests that load none.
+  useEffect(() => {
+    const own = dialogRef.current?.querySelector(':scope > :first-child > button')
+    own?.setAttribute('hidden', '')
+    own?.setAttribute('tabindex', '-1')
+    own?.removeAttribute('aria-label')
+  }, [])
+
   // `@sanity/ui` only labels the dialog with a string header
   useEffect(() => {
     const element = dialogRef.current

@@ -57,6 +57,7 @@ export type TooltipProps = {
 } & Omit<ComponentProps<'div'>, 'children' | 'content' | 'ref'>
 
 const POPOVER_HINT = 'hint'
+const DISABLED_CONTROL = '[aria-disabled="true"], :disabled'
 
 /** Runs `own` after the handler the trigger element already had, if any. */
 function chain<E extends SyntheticEvent<HTMLElement>>(
@@ -169,7 +170,11 @@ export function Tooltip(props: TooltipProps & RefAttributes<HTMLDivElement>) {
       if (event.pointerType !== 'touch') setEngaged(event.currentTarget)
     }, childProps.onPointerEnter),
     'onPointerLeave': chain(disengage, childProps.onPointerLeave),
-    'onPointerDown': chain(disengage, childProps.onPointerDown),
+    // A control that is disabled keeps its tooltip, which says why
+    'onPointerDown': chain((event: PointerEvent<HTMLElement>) => {
+      if (event.target instanceof Element && event.target.closest(DISABLED_CONTROL)) return
+      disengage()
+    }, childProps.onPointerDown),
     'onFocus': chain((event: FocusEvent<HTMLElement>) => {
       if (event.currentTarget.matches(':focus-visible')) setEngaged(event.currentTarget)
     }, childProps.onFocus),

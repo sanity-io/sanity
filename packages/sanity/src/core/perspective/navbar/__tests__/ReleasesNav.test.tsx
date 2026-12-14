@@ -293,8 +293,8 @@ describe('ReleasesNav', () => {
       // The navbar chip cuts its label at 32 characters
       const truncated = `${'A'.repeat(32)}\u2026`
       screen.getByText(truncated)
-      screen.getByRole('button', {name: longTitle})
-      screen.getByText(longTitle)
+      await userEvent.hover(screen.getByRole('button', {name: longTitle}))
+      expect(await screen.findByRole('tooltip')).toHaveTextContent(longTitle)
     })
   })
 

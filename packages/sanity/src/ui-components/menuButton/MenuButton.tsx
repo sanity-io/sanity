@@ -128,7 +128,13 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
     const items = menuItems(element)
     if (focus === 'first') items[0]?.focus()
     else if (focus === 'last') items[items.length - 1]?.focus()
-    else element.querySelector<HTMLElement>('[role="menu"]')?.focus({focusVisible: false})
+    else {
+      // Opened with the pointer: the focus goes to the chosen row, or else to the list, so the
+      // keys work without showing a focus ring on a row nobody picked
+      const chosen = items.find((row) => row.matches('[data-selected], [aria-checked="true"]'))
+      const target = chosen ?? element.querySelector<HTMLElement>('[role="menu"]')
+      target?.focus({focusVisible: false})
+    }
   }
 
   const hide = () => {
@@ -196,8 +202,11 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
   }
 
   const triggerProps = {
-    'aria-expanded': expanded || undefined,
+    'aria-expanded': expanded,
     'aria-haspopup': 'menu',
+    'data-selected': expanded ? '' : undefined,
+    // A button component (not a DOM element) draws its pressed state from `selected`
+    ...(typeof button.type === 'string' ? {} : {selected: expanded}),
     'id': id,
     'onClick': handleClick,
     'onKeyDown': handleKeyDown,
