@@ -162,7 +162,8 @@ export const color = {
   fg: css({color: 'var(--card-fg-color)'}),
   muted: css({color: 'var(--card-muted-fg-color)'}),
   accent: css({color: 'var(--card-accent-fg-color)'}),
-  codeFg: css({color: 'var(--card-code-fg-color)'}),
+  // `Code` stays neutral inside a tinted card, as `ui5`'s does: the default surface's code color
+  codeFg: css({color: '{colors.surface.default.code-fg}'}),
 }
 
 /** `Text` weights */

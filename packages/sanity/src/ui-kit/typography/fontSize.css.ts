@@ -6,7 +6,7 @@ export const textSize = [
   {
     0: css({
       'fontSize': '{fontSizes.text.0}',
-      'lineHeight': '{lineHeights.text.0}',
+      'lineHeight': 'calc({fontSizes.text.0} * 1.5)',
       'letterSpacing': '{letterSpacings.text.0}',
       '--kit-font-size': '{fontSizes.text.0}',
       '--kit-font-line-height': '{lineHeights.text.0}',
@@ -16,7 +16,7 @@ export const textSize = [
     }),
     1: css({
       'fontSize': '{fontSizes.text.1}',
-      'lineHeight': '{lineHeights.text.1}',
+      'lineHeight': 'calc({fontSizes.text.1} * 1.5)',
       'letterSpacing': '{letterSpacings.text.1}',
       '--kit-font-size': '{fontSizes.text.1}',
       '--kit-font-line-height': '{lineHeights.text.1}',
@@ -26,7 +26,7 @@ export const textSize = [
     }),
     2: css({
       'fontSize': '{fontSizes.text.2}',
-      'lineHeight': '{lineHeights.text.2}',
+      'lineHeight': 'calc({fontSizes.text.2} * 1.5)',
       'letterSpacing': '{letterSpacings.text.2}',
       '--kit-font-size': '{fontSizes.text.2}',
       '--kit-font-line-height': '{lineHeights.text.2}',
@@ -36,7 +36,7 @@ export const textSize = [
     }),
     3: css({
       'fontSize': '{fontSizes.text.3}',
-      'lineHeight': '{lineHeights.text.3}',
+      'lineHeight': 'calc({fontSizes.text.3} * 1.5)',
       'letterSpacing': '{letterSpacings.text.3}',
       '--kit-font-size': '{fontSizes.text.3}',
       '--kit-font-line-height': '{lineHeights.text.3}',
@@ -46,7 +46,7 @@ export const textSize = [
     }),
     4: css({
       'fontSize': '{fontSizes.text.4}',
-      'lineHeight': '{lineHeights.text.4}',
+      'lineHeight': 'calc({fontSizes.text.4} * 1.5)',
       'letterSpacing': '{letterSpacings.text.4}',
       '--kit-font-size': '{fontSizes.text.4}',
       '--kit-font-line-height': '{lineHeights.text.4}',
@@ -59,7 +59,7 @@ export const textSize = [
     0: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.text.0}',
-        'lineHeight': '{lineHeights.text.0}',
+        'lineHeight': 'calc({fontSizes.text.0} * 1.5)',
         'letterSpacing': '{letterSpacings.text.0}',
         '--kit-font-size': '{fontSizes.text.0}',
         '--kit-font-line-height': '{lineHeights.text.0}',
@@ -71,7 +71,7 @@ export const textSize = [
     1: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.text.1}',
-        'lineHeight': '{lineHeights.text.1}',
+        'lineHeight': 'calc({fontSizes.text.1} * 1.5)',
         'letterSpacing': '{letterSpacings.text.1}',
         '--kit-font-size': '{fontSizes.text.1}',
         '--kit-font-line-height': '{lineHeights.text.1}',
@@ -83,7 +83,7 @@ export const textSize = [
     2: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.text.2}',
-        'lineHeight': '{lineHeights.text.2}',
+        'lineHeight': 'calc({fontSizes.text.2} * 1.5)',
         'letterSpacing': '{letterSpacings.text.2}',
         '--kit-font-size': '{fontSizes.text.2}',
         '--kit-font-line-height': '{lineHeights.text.2}',
@@ -95,7 +95,7 @@ export const textSize = [
     3: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.text.3}',
-        'lineHeight': '{lineHeights.text.3}',
+        'lineHeight': 'calc({fontSizes.text.3} * 1.5)',
         'letterSpacing': '{letterSpacings.text.3}',
         '--kit-font-size': '{fontSizes.text.3}',
         '--kit-font-line-height': '{lineHeights.text.3}',
@@ -107,7 +107,7 @@ export const textSize = [
     4: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.text.4}',
-        'lineHeight': '{lineHeights.text.4}',
+        'lineHeight': 'calc({fontSizes.text.4} * 1.5)',
         'letterSpacing': '{letterSpacings.text.4}',
         '--kit-font-size': '{fontSizes.text.4}',
         '--kit-font-line-height': '{lineHeights.text.4}',
@@ -121,7 +121,7 @@ export const textSize = [
     0: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.text.0}',
-        'lineHeight': '{lineHeights.text.0}',
+        'lineHeight': 'calc({fontSizes.text.0} * 1.5)',
         'letterSpacing': '{letterSpacings.text.0}',
         '--kit-font-size': '{fontSizes.text.0}',
         '--kit-font-line-height': '{lineHeights.text.0}',
@@ -133,7 +133,7 @@ export const textSize = [
     1: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.text.1}',
-        'lineHeight': '{lineHeights.text.1}',
+        'lineHeight': 'calc({fontSizes.text.1} * 1.5)',
         'letterSpacing': '{letterSpacings.text.1}',
         '--kit-font-size': '{fontSizes.text.1}',
         '--kit-font-line-height': '{lineHeights.text.1}',
@@ -145,7 +145,7 @@ export const textSize = [
     2: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.text.2}',
-        'lineHeight': '{lineHeights.text.2}',
+        'lineHeight': 'calc({fontSizes.text.2} * 1.5)',
         'letterSpacing': '{letterSpacings.text.2}',
         '--kit-font-size': '{fontSizes.text.2}',
         '--kit-font-line-height': '{lineHeights.text.2}',
@@ -157,7 +157,7 @@ export const textSize = [
     3: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.text.3}',
-        'lineHeight': '{lineHeights.text.3}',
+        'lineHeight': 'calc({fontSizes.text.3} * 1.5)',
         'letterSpacing': '{letterSpacings.text.3}',
         '--kit-font-size': '{fontSizes.text.3}',
         '--kit-font-line-height': '{lineHeights.text.3}',
@@ -169,7 +169,7 @@ export const textSize = [
     4: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.text.4}',
-        'lineHeight': '{lineHeights.text.4}',
+        'lineHeight': 'calc({fontSizes.text.4} * 1.5)',
         'letterSpacing': '{letterSpacings.text.4}',
         '--kit-font-size': '{fontSizes.text.4}',
         '--kit-font-line-height': '{lineHeights.text.4}',
@@ -183,7 +183,7 @@ export const textSize = [
     0: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.text.0}',
-        'lineHeight': '{lineHeights.text.0}',
+        'lineHeight': 'calc({fontSizes.text.0} * 1.5)',
         'letterSpacing': '{letterSpacings.text.0}',
         '--kit-font-size': '{fontSizes.text.0}',
         '--kit-font-line-height': '{lineHeights.text.0}',
@@ -195,7 +195,7 @@ export const textSize = [
     1: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.text.1}',
-        'lineHeight': '{lineHeights.text.1}',
+        'lineHeight': 'calc({fontSizes.text.1} * 1.5)',
         'letterSpacing': '{letterSpacings.text.1}',
         '--kit-font-size': '{fontSizes.text.1}',
         '--kit-font-line-height': '{lineHeights.text.1}',
@@ -207,7 +207,7 @@ export const textSize = [
     2: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.text.2}',
-        'lineHeight': '{lineHeights.text.2}',
+        'lineHeight': 'calc({fontSizes.text.2} * 1.5)',
         'letterSpacing': '{letterSpacings.text.2}',
         '--kit-font-size': '{fontSizes.text.2}',
         '--kit-font-line-height': '{lineHeights.text.2}',
@@ -219,7 +219,7 @@ export const textSize = [
     3: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.text.3}',
-        'lineHeight': '{lineHeights.text.3}',
+        'lineHeight': 'calc({fontSizes.text.3} * 1.5)',
         'letterSpacing': '{letterSpacings.text.3}',
         '--kit-font-size': '{fontSizes.text.3}',
         '--kit-font-line-height': '{lineHeights.text.3}',
@@ -231,7 +231,7 @@ export const textSize = [
     4: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.text.4}',
-        'lineHeight': '{lineHeights.text.4}',
+        'lineHeight': 'calc({fontSizes.text.4} * 1.5)',
         'letterSpacing': '{letterSpacings.text.4}',
         '--kit-font-size': '{fontSizes.text.4}',
         '--kit-font-line-height': '{lineHeights.text.4}',
@@ -245,7 +245,7 @@ export const textSize = [
     0: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.text.0}',
-        'lineHeight': '{lineHeights.text.0}',
+        'lineHeight': 'calc({fontSizes.text.0} * 1.5)',
         'letterSpacing': '{letterSpacings.text.0}',
         '--kit-font-size': '{fontSizes.text.0}',
         '--kit-font-line-height': '{lineHeights.text.0}',
@@ -257,7 +257,7 @@ export const textSize = [
     1: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.text.1}',
-        'lineHeight': '{lineHeights.text.1}',
+        'lineHeight': 'calc({fontSizes.text.1} * 1.5)',
         'letterSpacing': '{letterSpacings.text.1}',
         '--kit-font-size': '{fontSizes.text.1}',
         '--kit-font-line-height': '{lineHeights.text.1}',
@@ -269,7 +269,7 @@ export const textSize = [
     2: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.text.2}',
-        'lineHeight': '{lineHeights.text.2}',
+        'lineHeight': 'calc({fontSizes.text.2} * 1.5)',
         'letterSpacing': '{letterSpacings.text.2}',
         '--kit-font-size': '{fontSizes.text.2}',
         '--kit-font-line-height': '{lineHeights.text.2}',
@@ -281,7 +281,7 @@ export const textSize = [
     3: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.text.3}',
-        'lineHeight': '{lineHeights.text.3}',
+        'lineHeight': 'calc({fontSizes.text.3} * 1.5)',
         'letterSpacing': '{letterSpacings.text.3}',
         '--kit-font-size': '{fontSizes.text.3}',
         '--kit-font-line-height': '{lineHeights.text.3}',
@@ -293,7 +293,7 @@ export const textSize = [
     4: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.text.4}',
-        'lineHeight': '{lineHeights.text.4}',
+        'lineHeight': 'calc({fontSizes.text.4} * 1.5)',
         'letterSpacing': '{letterSpacings.text.4}',
         '--kit-font-size': '{fontSizes.text.4}',
         '--kit-font-line-height': '{lineHeights.text.4}',
@@ -307,7 +307,7 @@ export const textSize = [
     0: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.text.0}',
-        'lineHeight': '{lineHeights.text.0}',
+        'lineHeight': 'calc({fontSizes.text.0} * 1.5)',
         'letterSpacing': '{letterSpacings.text.0}',
         '--kit-font-size': '{fontSizes.text.0}',
         '--kit-font-line-height': '{lineHeights.text.0}',
@@ -319,7 +319,7 @@ export const textSize = [
     1: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.text.1}',
-        'lineHeight': '{lineHeights.text.1}',
+        'lineHeight': 'calc({fontSizes.text.1} * 1.5)',
         'letterSpacing': '{letterSpacings.text.1}',
         '--kit-font-size': '{fontSizes.text.1}',
         '--kit-font-line-height': '{lineHeights.text.1}',
@@ -331,7 +331,7 @@ export const textSize = [
     2: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.text.2}',
-        'lineHeight': '{lineHeights.text.2}',
+        'lineHeight': 'calc({fontSizes.text.2} * 1.5)',
         'letterSpacing': '{letterSpacings.text.2}',
         '--kit-font-size': '{fontSizes.text.2}',
         '--kit-font-line-height': '{lineHeights.text.2}',
@@ -343,7 +343,7 @@ export const textSize = [
     3: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.text.3}',
-        'lineHeight': '{lineHeights.text.3}',
+        'lineHeight': 'calc({fontSizes.text.3} * 1.5)',
         'letterSpacing': '{letterSpacings.text.3}',
         '--kit-font-size': '{fontSizes.text.3}',
         '--kit-font-line-height': '{lineHeights.text.3}',
@@ -355,7 +355,7 @@ export const textSize = [
     4: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.text.4}',
-        'lineHeight': '{lineHeights.text.4}',
+        'lineHeight': 'calc({fontSizes.text.4} * 1.5)',
         'letterSpacing': '{letterSpacings.text.4}',
         '--kit-font-size': '{fontSizes.text.4}',
         '--kit-font-line-height': '{lineHeights.text.4}',
@@ -369,7 +369,7 @@ export const textSize = [
     0: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.text.0}',
-        'lineHeight': '{lineHeights.text.0}',
+        'lineHeight': 'calc({fontSizes.text.0} * 1.5)',
         'letterSpacing': '{letterSpacings.text.0}',
         '--kit-font-size': '{fontSizes.text.0}',
         '--kit-font-line-height': '{lineHeights.text.0}',
@@ -381,7 +381,7 @@ export const textSize = [
     1: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.text.1}',
-        'lineHeight': '{lineHeights.text.1}',
+        'lineHeight': 'calc({fontSizes.text.1} * 1.5)',
         'letterSpacing': '{letterSpacings.text.1}',
         '--kit-font-size': '{fontSizes.text.1}',
         '--kit-font-line-height': '{lineHeights.text.1}',
@@ -393,7 +393,7 @@ export const textSize = [
     2: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.text.2}',
-        'lineHeight': '{lineHeights.text.2}',
+        'lineHeight': 'calc({fontSizes.text.2} * 1.5)',
         'letterSpacing': '{letterSpacings.text.2}',
         '--kit-font-size': '{fontSizes.text.2}',
         '--kit-font-line-height': '{lineHeights.text.2}',
@@ -405,7 +405,7 @@ export const textSize = [
     3: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.text.3}',
-        'lineHeight': '{lineHeights.text.3}',
+        'lineHeight': 'calc({fontSizes.text.3} * 1.5)',
         'letterSpacing': '{letterSpacings.text.3}',
         '--kit-font-size': '{fontSizes.text.3}',
         '--kit-font-line-height': '{lineHeights.text.3}',
@@ -417,7 +417,7 @@ export const textSize = [
     4: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.text.4}',
-        'lineHeight': '{lineHeights.text.4}',
+        'lineHeight': 'calc({fontSizes.text.4} * 1.5)',
         'letterSpacing': '{letterSpacings.text.4}',
         '--kit-font-size': '{fontSizes.text.4}',
         '--kit-font-line-height': '{lineHeights.text.4}',
@@ -434,62 +434,62 @@ export const headingSize = [
   {
     0: css({
       'fontSize': '{fontSizes.heading.0}',
-      'lineHeight': '{lineHeights.heading.0}',
+      'lineHeight': 'calc({fontSizes.heading.0} * 1.25)',
       'letterSpacing': '{letterSpacings.heading.0}',
       '--kit-font-size': '{fontSizes.heading.0}',
       '--kit-font-line-height': '{lineHeights.heading.0}',
-      '--kit-font-ascender': '{sizes.font.heading.0.ascender}',
-      '--kit-font-descender': '{sizes.font.heading.0.descender}',
+      '--kit-font-ascender': '4px',
+      '--kit-font-descender': '4px',
       '--kit-icon-size': '{sizes.font.heading.0.icon-size}',
     }),
     1: css({
       'fontSize': '{fontSizes.heading.1}',
-      'lineHeight': '{lineHeights.heading.1}',
+      'lineHeight': 'calc({fontSizes.heading.1} * 1.25)',
       'letterSpacing': '{letterSpacings.heading.1}',
       '--kit-font-size': '{fontSizes.heading.1}',
       '--kit-font-line-height': '{lineHeights.heading.1}',
-      '--kit-font-ascender': '{sizes.font.heading.1.ascender}',
-      '--kit-font-descender': '{sizes.font.heading.1.descender}',
+      '--kit-font-ascender': '5px',
+      '--kit-font-descender': '5px',
       '--kit-icon-size': '{sizes.font.heading.1.icon-size}',
     }),
     2: css({
       'fontSize': '{fontSizes.heading.2}',
-      'lineHeight': '{lineHeights.heading.2}',
+      'lineHeight': 'calc({fontSizes.heading.2} * 1.25)',
       'letterSpacing': '{letterSpacings.heading.2}',
       '--kit-font-size': '{fontSizes.heading.2}',
       '--kit-font-line-height': '{lineHeights.heading.2}',
-      '--kit-font-ascender': '{sizes.font.heading.2.ascender}',
-      '--kit-font-descender': '{sizes.font.heading.2.descender}',
+      '--kit-font-ascender': '6px',
+      '--kit-font-descender': '6px',
       '--kit-icon-size': '{sizes.font.heading.2.icon-size}',
     }),
     3: css({
       'fontSize': '{fontSizes.heading.3}',
-      'lineHeight': '{lineHeights.heading.3}',
+      'lineHeight': 'calc({fontSizes.heading.3} * 1.25)',
       'letterSpacing': '{letterSpacings.heading.3}',
       '--kit-font-size': '{fontSizes.heading.3}',
       '--kit-font-line-height': '{lineHeights.heading.3}',
-      '--kit-font-ascender': '{sizes.font.heading.3.ascender}',
-      '--kit-font-descender': '{sizes.font.heading.3.descender}',
+      '--kit-font-ascender': '7px',
+      '--kit-font-descender': '7px',
       '--kit-icon-size': '{sizes.font.heading.3.icon-size}',
     }),
     4: css({
       'fontSize': '{fontSizes.heading.4}',
-      'lineHeight': '{lineHeights.heading.4}',
+      'lineHeight': 'calc({fontSizes.heading.4} * 1.25)',
       'letterSpacing': '{letterSpacings.heading.4}',
       '--kit-font-size': '{fontSizes.heading.4}',
       '--kit-font-line-height': '{lineHeights.heading.4}',
-      '--kit-font-ascender': '{sizes.font.heading.4.ascender}',
-      '--kit-font-descender': '{sizes.font.heading.4.descender}',
+      '--kit-font-ascender': '8px',
+      '--kit-font-descender': '8px',
       '--kit-icon-size': '{sizes.font.heading.4.icon-size}',
     }),
     5: css({
       'fontSize': '{fontSizes.heading.5}',
-      'lineHeight': '{lineHeights.heading.5}',
+      'lineHeight': 'calc({fontSizes.heading.5} * 1.25)',
       'letterSpacing': '{letterSpacings.heading.5}',
       '--kit-font-size': '{fontSizes.heading.5}',
       '--kit-font-line-height': '{lineHeights.heading.5}',
-      '--kit-font-ascender': '{sizes.font.heading.5.ascender}',
-      '--kit-font-descender': '{sizes.font.heading.5.descender}',
+      '--kit-font-ascender': '10px',
+      '--kit-font-descender': '10px',
       '--kit-icon-size': '{sizes.font.heading.5.icon-size}',
     }),
   },
@@ -497,72 +497,72 @@ export const headingSize = [
     0: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.heading.0}',
-        'lineHeight': '{lineHeights.heading.0}',
+        'lineHeight': 'calc({fontSizes.heading.0} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.0}',
         '--kit-font-size': '{fontSizes.heading.0}',
         '--kit-font-line-height': '{lineHeights.heading.0}',
-        '--kit-font-ascender': '{sizes.font.heading.0.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.0.descender}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
         '--kit-icon-size': '{sizes.font.heading.0.icon-size}',
       },
     }),
     1: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.heading.1}',
-        'lineHeight': '{lineHeights.heading.1}',
+        'lineHeight': 'calc({fontSizes.heading.1} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.1}',
         '--kit-font-size': '{fontSizes.heading.1}',
         '--kit-font-line-height': '{lineHeights.heading.1}',
-        '--kit-font-ascender': '{sizes.font.heading.1.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.1.descender}',
+        '--kit-font-ascender': '5px',
+        '--kit-font-descender': '5px',
         '--kit-icon-size': '{sizes.font.heading.1.icon-size}',
       },
     }),
     2: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.heading.2}',
-        'lineHeight': '{lineHeights.heading.2}',
+        'lineHeight': 'calc({fontSizes.heading.2} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.2}',
         '--kit-font-size': '{fontSizes.heading.2}',
         '--kit-font-line-height': '{lineHeights.heading.2}',
-        '--kit-font-ascender': '{sizes.font.heading.2.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.2.descender}',
+        '--kit-font-ascender': '6px',
+        '--kit-font-descender': '6px',
         '--kit-icon-size': '{sizes.font.heading.2.icon-size}',
       },
     }),
     3: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.heading.3}',
-        'lineHeight': '{lineHeights.heading.3}',
+        'lineHeight': 'calc({fontSizes.heading.3} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.3}',
         '--kit-font-size': '{fontSizes.heading.3}',
         '--kit-font-line-height': '{lineHeights.heading.3}',
-        '--kit-font-ascender': '{sizes.font.heading.3.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.3.descender}',
+        '--kit-font-ascender': '7px',
+        '--kit-font-descender': '7px',
         '--kit-icon-size': '{sizes.font.heading.3.icon-size}',
       },
     }),
     4: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.heading.4}',
-        'lineHeight': '{lineHeights.heading.4}',
+        'lineHeight': 'calc({fontSizes.heading.4} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.4}',
         '--kit-font-size': '{fontSizes.heading.4}',
         '--kit-font-line-height': '{lineHeights.heading.4}',
-        '--kit-font-ascender': '{sizes.font.heading.4.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.4.descender}',
+        '--kit-font-ascender': '8px',
+        '--kit-font-descender': '8px',
         '--kit-icon-size': '{sizes.font.heading.4.icon-size}',
       },
     }),
     5: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.heading.5}',
-        'lineHeight': '{lineHeights.heading.5}',
+        'lineHeight': 'calc({fontSizes.heading.5} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.5}',
         '--kit-font-size': '{fontSizes.heading.5}',
         '--kit-font-line-height': '{lineHeights.heading.5}',
-        '--kit-font-ascender': '{sizes.font.heading.5.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.5.descender}',
+        '--kit-font-ascender': '10px',
+        '--kit-font-descender': '10px',
         '--kit-icon-size': '{sizes.font.heading.5.icon-size}',
       },
     }),
@@ -571,72 +571,72 @@ export const headingSize = [
     0: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.heading.0}',
-        'lineHeight': '{lineHeights.heading.0}',
+        'lineHeight': 'calc({fontSizes.heading.0} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.0}',
         '--kit-font-size': '{fontSizes.heading.0}',
         '--kit-font-line-height': '{lineHeights.heading.0}',
-        '--kit-font-ascender': '{sizes.font.heading.0.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.0.descender}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
         '--kit-icon-size': '{sizes.font.heading.0.icon-size}',
       },
     }),
     1: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.heading.1}',
-        'lineHeight': '{lineHeights.heading.1}',
+        'lineHeight': 'calc({fontSizes.heading.1} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.1}',
         '--kit-font-size': '{fontSizes.heading.1}',
         '--kit-font-line-height': '{lineHeights.heading.1}',
-        '--kit-font-ascender': '{sizes.font.heading.1.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.1.descender}',
+        '--kit-font-ascender': '5px',
+        '--kit-font-descender': '5px',
         '--kit-icon-size': '{sizes.font.heading.1.icon-size}',
       },
     }),
     2: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.heading.2}',
-        'lineHeight': '{lineHeights.heading.2}',
+        'lineHeight': 'calc({fontSizes.heading.2} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.2}',
         '--kit-font-size': '{fontSizes.heading.2}',
         '--kit-font-line-height': '{lineHeights.heading.2}',
-        '--kit-font-ascender': '{sizes.font.heading.2.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.2.descender}',
+        '--kit-font-ascender': '6px',
+        '--kit-font-descender': '6px',
         '--kit-icon-size': '{sizes.font.heading.2.icon-size}',
       },
     }),
     3: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.heading.3}',
-        'lineHeight': '{lineHeights.heading.3}',
+        'lineHeight': 'calc({fontSizes.heading.3} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.3}',
         '--kit-font-size': '{fontSizes.heading.3}',
         '--kit-font-line-height': '{lineHeights.heading.3}',
-        '--kit-font-ascender': '{sizes.font.heading.3.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.3.descender}',
+        '--kit-font-ascender': '7px',
+        '--kit-font-descender': '7px',
         '--kit-icon-size': '{sizes.font.heading.3.icon-size}',
       },
     }),
     4: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.heading.4}',
-        'lineHeight': '{lineHeights.heading.4}',
+        'lineHeight': 'calc({fontSizes.heading.4} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.4}',
         '--kit-font-size': '{fontSizes.heading.4}',
         '--kit-font-line-height': '{lineHeights.heading.4}',
-        '--kit-font-ascender': '{sizes.font.heading.4.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.4.descender}',
+        '--kit-font-ascender': '8px',
+        '--kit-font-descender': '8px',
         '--kit-icon-size': '{sizes.font.heading.4.icon-size}',
       },
     }),
     5: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.heading.5}',
-        'lineHeight': '{lineHeights.heading.5}',
+        'lineHeight': 'calc({fontSizes.heading.5} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.5}',
         '--kit-font-size': '{fontSizes.heading.5}',
         '--kit-font-line-height': '{lineHeights.heading.5}',
-        '--kit-font-ascender': '{sizes.font.heading.5.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.5.descender}',
+        '--kit-font-ascender': '10px',
+        '--kit-font-descender': '10px',
         '--kit-icon-size': '{sizes.font.heading.5.icon-size}',
       },
     }),
@@ -645,72 +645,72 @@ export const headingSize = [
     0: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.heading.0}',
-        'lineHeight': '{lineHeights.heading.0}',
+        'lineHeight': 'calc({fontSizes.heading.0} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.0}',
         '--kit-font-size': '{fontSizes.heading.0}',
         '--kit-font-line-height': '{lineHeights.heading.0}',
-        '--kit-font-ascender': '{sizes.font.heading.0.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.0.descender}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
         '--kit-icon-size': '{sizes.font.heading.0.icon-size}',
       },
     }),
     1: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.heading.1}',
-        'lineHeight': '{lineHeights.heading.1}',
+        'lineHeight': 'calc({fontSizes.heading.1} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.1}',
         '--kit-font-size': '{fontSizes.heading.1}',
         '--kit-font-line-height': '{lineHeights.heading.1}',
-        '--kit-font-ascender': '{sizes.font.heading.1.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.1.descender}',
+        '--kit-font-ascender': '5px',
+        '--kit-font-descender': '5px',
         '--kit-icon-size': '{sizes.font.heading.1.icon-size}',
       },
     }),
     2: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.heading.2}',
-        'lineHeight': '{lineHeights.heading.2}',
+        'lineHeight': 'calc({fontSizes.heading.2} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.2}',
         '--kit-font-size': '{fontSizes.heading.2}',
         '--kit-font-line-height': '{lineHeights.heading.2}',
-        '--kit-font-ascender': '{sizes.font.heading.2.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.2.descender}',
+        '--kit-font-ascender': '6px',
+        '--kit-font-descender': '6px',
         '--kit-icon-size': '{sizes.font.heading.2.icon-size}',
       },
     }),
     3: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.heading.3}',
-        'lineHeight': '{lineHeights.heading.3}',
+        'lineHeight': 'calc({fontSizes.heading.3} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.3}',
         '--kit-font-size': '{fontSizes.heading.3}',
         '--kit-font-line-height': '{lineHeights.heading.3}',
-        '--kit-font-ascender': '{sizes.font.heading.3.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.3.descender}',
+        '--kit-font-ascender': '7px',
+        '--kit-font-descender': '7px',
         '--kit-icon-size': '{sizes.font.heading.3.icon-size}',
       },
     }),
     4: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.heading.4}',
-        'lineHeight': '{lineHeights.heading.4}',
+        'lineHeight': 'calc({fontSizes.heading.4} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.4}',
         '--kit-font-size': '{fontSizes.heading.4}',
         '--kit-font-line-height': '{lineHeights.heading.4}',
-        '--kit-font-ascender': '{sizes.font.heading.4.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.4.descender}',
+        '--kit-font-ascender': '8px',
+        '--kit-font-descender': '8px',
         '--kit-icon-size': '{sizes.font.heading.4.icon-size}',
       },
     }),
     5: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.heading.5}',
-        'lineHeight': '{lineHeights.heading.5}',
+        'lineHeight': 'calc({fontSizes.heading.5} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.5}',
         '--kit-font-size': '{fontSizes.heading.5}',
         '--kit-font-line-height': '{lineHeights.heading.5}',
-        '--kit-font-ascender': '{sizes.font.heading.5.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.5.descender}',
+        '--kit-font-ascender': '10px',
+        '--kit-font-descender': '10px',
         '--kit-icon-size': '{sizes.font.heading.5.icon-size}',
       },
     }),
@@ -719,72 +719,72 @@ export const headingSize = [
     0: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.heading.0}',
-        'lineHeight': '{lineHeights.heading.0}',
+        'lineHeight': 'calc({fontSizes.heading.0} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.0}',
         '--kit-font-size': '{fontSizes.heading.0}',
         '--kit-font-line-height': '{lineHeights.heading.0}',
-        '--kit-font-ascender': '{sizes.font.heading.0.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.0.descender}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
         '--kit-icon-size': '{sizes.font.heading.0.icon-size}',
       },
     }),
     1: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.heading.1}',
-        'lineHeight': '{lineHeights.heading.1}',
+        'lineHeight': 'calc({fontSizes.heading.1} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.1}',
         '--kit-font-size': '{fontSizes.heading.1}',
         '--kit-font-line-height': '{lineHeights.heading.1}',
-        '--kit-font-ascender': '{sizes.font.heading.1.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.1.descender}',
+        '--kit-font-ascender': '5px',
+        '--kit-font-descender': '5px',
         '--kit-icon-size': '{sizes.font.heading.1.icon-size}',
       },
     }),
     2: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.heading.2}',
-        'lineHeight': '{lineHeights.heading.2}',
+        'lineHeight': 'calc({fontSizes.heading.2} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.2}',
         '--kit-font-size': '{fontSizes.heading.2}',
         '--kit-font-line-height': '{lineHeights.heading.2}',
-        '--kit-font-ascender': '{sizes.font.heading.2.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.2.descender}',
+        '--kit-font-ascender': '6px',
+        '--kit-font-descender': '6px',
         '--kit-icon-size': '{sizes.font.heading.2.icon-size}',
       },
     }),
     3: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.heading.3}',
-        'lineHeight': '{lineHeights.heading.3}',
+        'lineHeight': 'calc({fontSizes.heading.3} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.3}',
         '--kit-font-size': '{fontSizes.heading.3}',
         '--kit-font-line-height': '{lineHeights.heading.3}',
-        '--kit-font-ascender': '{sizes.font.heading.3.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.3.descender}',
+        '--kit-font-ascender': '7px',
+        '--kit-font-descender': '7px',
         '--kit-icon-size': '{sizes.font.heading.3.icon-size}',
       },
     }),
     4: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.heading.4}',
-        'lineHeight': '{lineHeights.heading.4}',
+        'lineHeight': 'calc({fontSizes.heading.4} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.4}',
         '--kit-font-size': '{fontSizes.heading.4}',
         '--kit-font-line-height': '{lineHeights.heading.4}',
-        '--kit-font-ascender': '{sizes.font.heading.4.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.4.descender}',
+        '--kit-font-ascender': '8px',
+        '--kit-font-descender': '8px',
         '--kit-icon-size': '{sizes.font.heading.4.icon-size}',
       },
     }),
     5: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.heading.5}',
-        'lineHeight': '{lineHeights.heading.5}',
+        'lineHeight': 'calc({fontSizes.heading.5} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.5}',
         '--kit-font-size': '{fontSizes.heading.5}',
         '--kit-font-line-height': '{lineHeights.heading.5}',
-        '--kit-font-ascender': '{sizes.font.heading.5.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.5.descender}',
+        '--kit-font-ascender': '10px',
+        '--kit-font-descender': '10px',
         '--kit-icon-size': '{sizes.font.heading.5.icon-size}',
       },
     }),
@@ -793,72 +793,72 @@ export const headingSize = [
     0: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.heading.0}',
-        'lineHeight': '{lineHeights.heading.0}',
+        'lineHeight': 'calc({fontSizes.heading.0} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.0}',
         '--kit-font-size': '{fontSizes.heading.0}',
         '--kit-font-line-height': '{lineHeights.heading.0}',
-        '--kit-font-ascender': '{sizes.font.heading.0.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.0.descender}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
         '--kit-icon-size': '{sizes.font.heading.0.icon-size}',
       },
     }),
     1: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.heading.1}',
-        'lineHeight': '{lineHeights.heading.1}',
+        'lineHeight': 'calc({fontSizes.heading.1} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.1}',
         '--kit-font-size': '{fontSizes.heading.1}',
         '--kit-font-line-height': '{lineHeights.heading.1}',
-        '--kit-font-ascender': '{sizes.font.heading.1.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.1.descender}',
+        '--kit-font-ascender': '5px',
+        '--kit-font-descender': '5px',
         '--kit-icon-size': '{sizes.font.heading.1.icon-size}',
       },
     }),
     2: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.heading.2}',
-        'lineHeight': '{lineHeights.heading.2}',
+        'lineHeight': 'calc({fontSizes.heading.2} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.2}',
         '--kit-font-size': '{fontSizes.heading.2}',
         '--kit-font-line-height': '{lineHeights.heading.2}',
-        '--kit-font-ascender': '{sizes.font.heading.2.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.2.descender}',
+        '--kit-font-ascender': '6px',
+        '--kit-font-descender': '6px',
         '--kit-icon-size': '{sizes.font.heading.2.icon-size}',
       },
     }),
     3: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.heading.3}',
-        'lineHeight': '{lineHeights.heading.3}',
+        'lineHeight': 'calc({fontSizes.heading.3} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.3}',
         '--kit-font-size': '{fontSizes.heading.3}',
         '--kit-font-line-height': '{lineHeights.heading.3}',
-        '--kit-font-ascender': '{sizes.font.heading.3.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.3.descender}',
+        '--kit-font-ascender': '7px',
+        '--kit-font-descender': '7px',
         '--kit-icon-size': '{sizes.font.heading.3.icon-size}',
       },
     }),
     4: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.heading.4}',
-        'lineHeight': '{lineHeights.heading.4}',
+        'lineHeight': 'calc({fontSizes.heading.4} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.4}',
         '--kit-font-size': '{fontSizes.heading.4}',
         '--kit-font-line-height': '{lineHeights.heading.4}',
-        '--kit-font-ascender': '{sizes.font.heading.4.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.4.descender}',
+        '--kit-font-ascender': '8px',
+        '--kit-font-descender': '8px',
         '--kit-icon-size': '{sizes.font.heading.4.icon-size}',
       },
     }),
     5: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.heading.5}',
-        'lineHeight': '{lineHeights.heading.5}',
+        'lineHeight': 'calc({fontSizes.heading.5} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.5}',
         '--kit-font-size': '{fontSizes.heading.5}',
         '--kit-font-line-height': '{lineHeights.heading.5}',
-        '--kit-font-ascender': '{sizes.font.heading.5.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.5.descender}',
+        '--kit-font-ascender': '10px',
+        '--kit-font-descender': '10px',
         '--kit-icon-size': '{sizes.font.heading.5.icon-size}',
       },
     }),
@@ -867,72 +867,72 @@ export const headingSize = [
     0: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.heading.0}',
-        'lineHeight': '{lineHeights.heading.0}',
+        'lineHeight': 'calc({fontSizes.heading.0} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.0}',
         '--kit-font-size': '{fontSizes.heading.0}',
         '--kit-font-line-height': '{lineHeights.heading.0}',
-        '--kit-font-ascender': '{sizes.font.heading.0.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.0.descender}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
         '--kit-icon-size': '{sizes.font.heading.0.icon-size}',
       },
     }),
     1: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.heading.1}',
-        'lineHeight': '{lineHeights.heading.1}',
+        'lineHeight': 'calc({fontSizes.heading.1} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.1}',
         '--kit-font-size': '{fontSizes.heading.1}',
         '--kit-font-line-height': '{lineHeights.heading.1}',
-        '--kit-font-ascender': '{sizes.font.heading.1.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.1.descender}',
+        '--kit-font-ascender': '5px',
+        '--kit-font-descender': '5px',
         '--kit-icon-size': '{sizes.font.heading.1.icon-size}',
       },
     }),
     2: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.heading.2}',
-        'lineHeight': '{lineHeights.heading.2}',
+        'lineHeight': 'calc({fontSizes.heading.2} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.2}',
         '--kit-font-size': '{fontSizes.heading.2}',
         '--kit-font-line-height': '{lineHeights.heading.2}',
-        '--kit-font-ascender': '{sizes.font.heading.2.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.2.descender}',
+        '--kit-font-ascender': '6px',
+        '--kit-font-descender': '6px',
         '--kit-icon-size': '{sizes.font.heading.2.icon-size}',
       },
     }),
     3: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.heading.3}',
-        'lineHeight': '{lineHeights.heading.3}',
+        'lineHeight': 'calc({fontSizes.heading.3} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.3}',
         '--kit-font-size': '{fontSizes.heading.3}',
         '--kit-font-line-height': '{lineHeights.heading.3}',
-        '--kit-font-ascender': '{sizes.font.heading.3.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.3.descender}',
+        '--kit-font-ascender': '7px',
+        '--kit-font-descender': '7px',
         '--kit-icon-size': '{sizes.font.heading.3.icon-size}',
       },
     }),
     4: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.heading.4}',
-        'lineHeight': '{lineHeights.heading.4}',
+        'lineHeight': 'calc({fontSizes.heading.4} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.4}',
         '--kit-font-size': '{fontSizes.heading.4}',
         '--kit-font-line-height': '{lineHeights.heading.4}',
-        '--kit-font-ascender': '{sizes.font.heading.4.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.4.descender}',
+        '--kit-font-ascender': '8px',
+        '--kit-font-descender': '8px',
         '--kit-icon-size': '{sizes.font.heading.4.icon-size}',
       },
     }),
     5: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.heading.5}',
-        'lineHeight': '{lineHeights.heading.5}',
+        'lineHeight': 'calc({fontSizes.heading.5} * 1.25)',
         'letterSpacing': '{letterSpacings.heading.5}',
         '--kit-font-size': '{fontSizes.heading.5}',
         '--kit-font-line-height': '{lineHeights.heading.5}',
-        '--kit-font-ascender': '{sizes.font.heading.5.ascender}',
-        '--kit-font-descender': '{sizes.font.heading.5.descender}',
+        '--kit-font-ascender': '10px',
+        '--kit-font-descender': '10px',
         '--kit-icon-size': '{sizes.font.heading.5.icon-size}',
       },
     }),
@@ -1454,7 +1454,7 @@ export const codeSize = [
   {
     0: css({
       'fontSize': '{fontSizes.code.0}',
-      'lineHeight': '{lineHeights.code.0}',
+      'lineHeight': 'calc({fontSizes.code.0} * 1.5)',
       'letterSpacing': '{letterSpacings.code.0}',
       '--kit-font-size': '{fontSizes.code.0}',
       '--kit-font-line-height': '{lineHeights.code.0}',
@@ -1464,7 +1464,7 @@ export const codeSize = [
     }),
     1: css({
       'fontSize': '{fontSizes.code.1}',
-      'lineHeight': '{lineHeights.code.1}',
+      'lineHeight': 'calc({fontSizes.code.1} * 1.5)',
       'letterSpacing': '{letterSpacings.code.1}',
       '--kit-font-size': '{fontSizes.code.1}',
       '--kit-font-line-height': '{lineHeights.code.1}',
@@ -1474,7 +1474,7 @@ export const codeSize = [
     }),
     2: css({
       'fontSize': '{fontSizes.code.2}',
-      'lineHeight': '{lineHeights.code.2}',
+      'lineHeight': 'calc({fontSizes.code.2} * 1.5)',
       'letterSpacing': '{letterSpacings.code.2}',
       '--kit-font-size': '{fontSizes.code.2}',
       '--kit-font-line-height': '{lineHeights.code.2}',
@@ -1484,7 +1484,7 @@ export const codeSize = [
     }),
     3: css({
       'fontSize': '{fontSizes.code.3}',
-      'lineHeight': '{lineHeights.code.3}',
+      'lineHeight': 'calc({fontSizes.code.3} * 1.5)',
       'letterSpacing': '{letterSpacings.code.3}',
       '--kit-font-size': '{fontSizes.code.3}',
       '--kit-font-line-height': '{lineHeights.code.3}',
@@ -1494,7 +1494,7 @@ export const codeSize = [
     }),
     4: css({
       'fontSize': '{fontSizes.code.4}',
-      'lineHeight': '{lineHeights.code.4}',
+      'lineHeight': 'calc({fontSizes.code.4} * 1.5)',
       'letterSpacing': '{letterSpacings.code.4}',
       '--kit-font-size': '{fontSizes.code.4}',
       '--kit-font-line-height': '{lineHeights.code.4}',
@@ -1507,7 +1507,7 @@ export const codeSize = [
     0: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.code.0}',
-        'lineHeight': '{lineHeights.code.0}',
+        'lineHeight': 'calc({fontSizes.code.0} * 1.5)',
         'letterSpacing': '{letterSpacings.code.0}',
         '--kit-font-size': '{fontSizes.code.0}',
         '--kit-font-line-height': '{lineHeights.code.0}',
@@ -1519,7 +1519,7 @@ export const codeSize = [
     1: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.code.1}',
-        'lineHeight': '{lineHeights.code.1}',
+        'lineHeight': 'calc({fontSizes.code.1} * 1.5)',
         'letterSpacing': '{letterSpacings.code.1}',
         '--kit-font-size': '{fontSizes.code.1}',
         '--kit-font-line-height': '{lineHeights.code.1}',
@@ -1531,7 +1531,7 @@ export const codeSize = [
     2: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.code.2}',
-        'lineHeight': '{lineHeights.code.2}',
+        'lineHeight': 'calc({fontSizes.code.2} * 1.5)',
         'letterSpacing': '{letterSpacings.code.2}',
         '--kit-font-size': '{fontSizes.code.2}',
         '--kit-font-line-height': '{lineHeights.code.2}',
@@ -1543,7 +1543,7 @@ export const codeSize = [
     3: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.code.3}',
-        'lineHeight': '{lineHeights.code.3}',
+        'lineHeight': 'calc({fontSizes.code.3} * 1.5)',
         'letterSpacing': '{letterSpacings.code.3}',
         '--kit-font-size': '{fontSizes.code.3}',
         '--kit-font-line-height': '{lineHeights.code.3}',
@@ -1555,7 +1555,7 @@ export const codeSize = [
     4: css({
       '@media screen and (min-width: 360px)': {
         'fontSize': '{fontSizes.code.4}',
-        'lineHeight': '{lineHeights.code.4}',
+        'lineHeight': 'calc({fontSizes.code.4} * 1.5)',
         'letterSpacing': '{letterSpacings.code.4}',
         '--kit-font-size': '{fontSizes.code.4}',
         '--kit-font-line-height': '{lineHeights.code.4}',
@@ -1569,7 +1569,7 @@ export const codeSize = [
     0: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.code.0}',
-        'lineHeight': '{lineHeights.code.0}',
+        'lineHeight': 'calc({fontSizes.code.0} * 1.5)',
         'letterSpacing': '{letterSpacings.code.0}',
         '--kit-font-size': '{fontSizes.code.0}',
         '--kit-font-line-height': '{lineHeights.code.0}',
@@ -1581,7 +1581,7 @@ export const codeSize = [
     1: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.code.1}',
-        'lineHeight': '{lineHeights.code.1}',
+        'lineHeight': 'calc({fontSizes.code.1} * 1.5)',
         'letterSpacing': '{letterSpacings.code.1}',
         '--kit-font-size': '{fontSizes.code.1}',
         '--kit-font-line-height': '{lineHeights.code.1}',
@@ -1593,7 +1593,7 @@ export const codeSize = [
     2: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.code.2}',
-        'lineHeight': '{lineHeights.code.2}',
+        'lineHeight': 'calc({fontSizes.code.2} * 1.5)',
         'letterSpacing': '{letterSpacings.code.2}',
         '--kit-font-size': '{fontSizes.code.2}',
         '--kit-font-line-height': '{lineHeights.code.2}',
@@ -1605,7 +1605,7 @@ export const codeSize = [
     3: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.code.3}',
-        'lineHeight': '{lineHeights.code.3}',
+        'lineHeight': 'calc({fontSizes.code.3} * 1.5)',
         'letterSpacing': '{letterSpacings.code.3}',
         '--kit-font-size': '{fontSizes.code.3}',
         '--kit-font-line-height': '{lineHeights.code.3}',
@@ -1617,7 +1617,7 @@ export const codeSize = [
     4: css({
       '@media screen and (min-width: 600px)': {
         'fontSize': '{fontSizes.code.4}',
-        'lineHeight': '{lineHeights.code.4}',
+        'lineHeight': 'calc({fontSizes.code.4} * 1.5)',
         'letterSpacing': '{letterSpacings.code.4}',
         '--kit-font-size': '{fontSizes.code.4}',
         '--kit-font-line-height': '{lineHeights.code.4}',
@@ -1631,7 +1631,7 @@ export const codeSize = [
     0: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.code.0}',
-        'lineHeight': '{lineHeights.code.0}',
+        'lineHeight': 'calc({fontSizes.code.0} * 1.5)',
         'letterSpacing': '{letterSpacings.code.0}',
         '--kit-font-size': '{fontSizes.code.0}',
         '--kit-font-line-height': '{lineHeights.code.0}',
@@ -1643,7 +1643,7 @@ export const codeSize = [
     1: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.code.1}',
-        'lineHeight': '{lineHeights.code.1}',
+        'lineHeight': 'calc({fontSizes.code.1} * 1.5)',
         'letterSpacing': '{letterSpacings.code.1}',
         '--kit-font-size': '{fontSizes.code.1}',
         '--kit-font-line-height': '{lineHeights.code.1}',
@@ -1655,7 +1655,7 @@ export const codeSize = [
     2: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.code.2}',
-        'lineHeight': '{lineHeights.code.2}',
+        'lineHeight': 'calc({fontSizes.code.2} * 1.5)',
         'letterSpacing': '{letterSpacings.code.2}',
         '--kit-font-size': '{fontSizes.code.2}',
         '--kit-font-line-height': '{lineHeights.code.2}',
@@ -1667,7 +1667,7 @@ export const codeSize = [
     3: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.code.3}',
-        'lineHeight': '{lineHeights.code.3}',
+        'lineHeight': 'calc({fontSizes.code.3} * 1.5)',
         'letterSpacing': '{letterSpacings.code.3}',
         '--kit-font-size': '{fontSizes.code.3}',
         '--kit-font-line-height': '{lineHeights.code.3}',
@@ -1679,7 +1679,7 @@ export const codeSize = [
     4: css({
       '@media screen and (min-width: 900px)': {
         'fontSize': '{fontSizes.code.4}',
-        'lineHeight': '{lineHeights.code.4}',
+        'lineHeight': 'calc({fontSizes.code.4} * 1.5)',
         'letterSpacing': '{letterSpacings.code.4}',
         '--kit-font-size': '{fontSizes.code.4}',
         '--kit-font-line-height': '{lineHeights.code.4}',
@@ -1693,7 +1693,7 @@ export const codeSize = [
     0: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.code.0}',
-        'lineHeight': '{lineHeights.code.0}',
+        'lineHeight': 'calc({fontSizes.code.0} * 1.5)',
         'letterSpacing': '{letterSpacings.code.0}',
         '--kit-font-size': '{fontSizes.code.0}',
         '--kit-font-line-height': '{lineHeights.code.0}',
@@ -1705,7 +1705,7 @@ export const codeSize = [
     1: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.code.1}',
-        'lineHeight': '{lineHeights.code.1}',
+        'lineHeight': 'calc({fontSizes.code.1} * 1.5)',
         'letterSpacing': '{letterSpacings.code.1}',
         '--kit-font-size': '{fontSizes.code.1}',
         '--kit-font-line-height': '{lineHeights.code.1}',
@@ -1717,7 +1717,7 @@ export const codeSize = [
     2: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.code.2}',
-        'lineHeight': '{lineHeights.code.2}',
+        'lineHeight': 'calc({fontSizes.code.2} * 1.5)',
         'letterSpacing': '{letterSpacings.code.2}',
         '--kit-font-size': '{fontSizes.code.2}',
         '--kit-font-line-height': '{lineHeights.code.2}',
@@ -1729,7 +1729,7 @@ export const codeSize = [
     3: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.code.3}',
-        'lineHeight': '{lineHeights.code.3}',
+        'lineHeight': 'calc({fontSizes.code.3} * 1.5)',
         'letterSpacing': '{letterSpacings.code.3}',
         '--kit-font-size': '{fontSizes.code.3}',
         '--kit-font-line-height': '{lineHeights.code.3}',
@@ -1741,7 +1741,7 @@ export const codeSize = [
     4: css({
       '@media screen and (min-width: 1200px)': {
         'fontSize': '{fontSizes.code.4}',
-        'lineHeight': '{lineHeights.code.4}',
+        'lineHeight': 'calc({fontSizes.code.4} * 1.5)',
         'letterSpacing': '{letterSpacings.code.4}',
         '--kit-font-size': '{fontSizes.code.4}',
         '--kit-font-line-height': '{lineHeights.code.4}',
@@ -1755,7 +1755,7 @@ export const codeSize = [
     0: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.code.0}',
-        'lineHeight': '{lineHeights.code.0}',
+        'lineHeight': 'calc({fontSizes.code.0} * 1.5)',
         'letterSpacing': '{letterSpacings.code.0}',
         '--kit-font-size': '{fontSizes.code.0}',
         '--kit-font-line-height': '{lineHeights.code.0}',
@@ -1767,7 +1767,7 @@ export const codeSize = [
     1: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.code.1}',
-        'lineHeight': '{lineHeights.code.1}',
+        'lineHeight': 'calc({fontSizes.code.1} * 1.5)',
         'letterSpacing': '{letterSpacings.code.1}',
         '--kit-font-size': '{fontSizes.code.1}',
         '--kit-font-line-height': '{lineHeights.code.1}',
@@ -1779,7 +1779,7 @@ export const codeSize = [
     2: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.code.2}',
-        'lineHeight': '{lineHeights.code.2}',
+        'lineHeight': 'calc({fontSizes.code.2} * 1.5)',
         'letterSpacing': '{letterSpacings.code.2}',
         '--kit-font-size': '{fontSizes.code.2}',
         '--kit-font-line-height': '{lineHeights.code.2}',
@@ -1791,7 +1791,7 @@ export const codeSize = [
     3: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.code.3}',
-        'lineHeight': '{lineHeights.code.3}',
+        'lineHeight': 'calc({fontSizes.code.3} * 1.5)',
         'letterSpacing': '{letterSpacings.code.3}',
         '--kit-font-size': '{fontSizes.code.3}',
         '--kit-font-line-height': '{lineHeights.code.3}',
@@ -1803,7 +1803,7 @@ export const codeSize = [
     4: css({
       '@media screen and (min-width: 1800px)': {
         'fontSize': '{fontSizes.code.4}',
-        'lineHeight': '{lineHeights.code.4}',
+        'lineHeight': 'calc({fontSizes.code.4} * 1.5)',
         'letterSpacing': '{letterSpacings.code.4}',
         '--kit-font-size': '{fontSizes.code.4}',
         '--kit-font-line-height': '{lineHeights.code.4}',
@@ -1817,7 +1817,7 @@ export const codeSize = [
     0: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.code.0}',
-        'lineHeight': '{lineHeights.code.0}',
+        'lineHeight': 'calc({fontSizes.code.0} * 1.5)',
         'letterSpacing': '{letterSpacings.code.0}',
         '--kit-font-size': '{fontSizes.code.0}',
         '--kit-font-line-height': '{lineHeights.code.0}',
@@ -1829,7 +1829,7 @@ export const codeSize = [
     1: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.code.1}',
-        'lineHeight': '{lineHeights.code.1}',
+        'lineHeight': 'calc({fontSizes.code.1} * 1.5)',
         'letterSpacing': '{letterSpacings.code.1}',
         '--kit-font-size': '{fontSizes.code.1}',
         '--kit-font-line-height': '{lineHeights.code.1}',
@@ -1841,7 +1841,7 @@ export const codeSize = [
     2: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.code.2}',
-        'lineHeight': '{lineHeights.code.2}',
+        'lineHeight': 'calc({fontSizes.code.2} * 1.5)',
         'letterSpacing': '{letterSpacings.code.2}',
         '--kit-font-size': '{fontSizes.code.2}',
         '--kit-font-line-height': '{lineHeights.code.2}',
@@ -1853,7 +1853,7 @@ export const codeSize = [
     3: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.code.3}',
-        'lineHeight': '{lineHeights.code.3}',
+        'lineHeight': 'calc({fontSizes.code.3} * 1.5)',
         'letterSpacing': '{letterSpacings.code.3}',
         '--kit-font-size': '{fontSizes.code.3}',
         '--kit-font-line-height': '{lineHeights.code.3}',
@@ -1865,13 +1865,523 @@ export const codeSize = [
     4: css({
       '@media screen and (min-width: 2400px)': {
         'fontSize': '{fontSizes.code.4}',
-        'lineHeight': '{lineHeights.code.4}',
+        'lineHeight': 'calc({fontSizes.code.4} * 1.5)',
         'letterSpacing': '{letterSpacings.code.4}',
         '--kit-font-size': '{fontSizes.code.4}',
         '--kit-font-line-height': '{lineHeights.code.4}',
         '--kit-font-ascender': '{sizes.font.code.4.ascender}',
         '--kit-font-descender': '{sizes.font.code.4.descender}',
         '--kit-icon-size': '{sizes.font.code.4.icon-size}',
+      },
+    }),
+  },
+]
+
+/** `eyebrow` font size: one record of classes per breakpoint, keyed by size */
+export const eyebrowSize = [
+  {
+    0: css({
+      'fontSize': '{fontSizes.label.0}',
+      'lineHeight': 'calc({fontSizes.label.0} * 1.15)',
+      'letterSpacing': '{letterSpacings.label.0}',
+      '--kit-font-size': '{fontSizes.label.0}',
+      '--kit-font-line-height': '{lineHeights.label.0}',
+      '--kit-font-ascender': '2px',
+      '--kit-font-descender': '2px',
+      '--kit-icon-size': '{sizes.font.label.0.icon-size}',
+    }),
+    1: css({
+      'fontSize': '{fontSizes.label.1}',
+      'lineHeight': 'calc({fontSizes.label.1} * 1.15)',
+      'letterSpacing': '{letterSpacings.label.1}',
+      '--kit-font-size': '{fontSizes.label.1}',
+      '--kit-font-line-height': '{lineHeights.label.1}',
+      '--kit-font-ascender': '2.5px',
+      '--kit-font-descender': '2.5px',
+      '--kit-icon-size': '{sizes.font.label.1.icon-size}',
+    }),
+    2: css({
+      'fontSize': '{fontSizes.label.2}',
+      'lineHeight': 'calc({fontSizes.label.2} * 1.15)',
+      'letterSpacing': '{letterSpacings.label.2}',
+      '--kit-font-size': '{fontSizes.label.2}',
+      '--kit-font-line-height': '{lineHeights.label.2}',
+      '--kit-font-ascender': '3px',
+      '--kit-font-descender': '3px',
+      '--kit-icon-size': '{sizes.font.label.2.icon-size}',
+    }),
+    3: css({
+      'fontSize': '{fontSizes.label.3}',
+      'lineHeight': 'calc({fontSizes.label.3} * 1.15)',
+      'letterSpacing': '{letterSpacings.label.3}',
+      '--kit-font-size': '{fontSizes.label.3}',
+      '--kit-font-line-height': '{lineHeights.label.3}',
+      '--kit-font-ascender': '3.5px',
+      '--kit-font-descender': '3.5px',
+      '--kit-icon-size': '{sizes.font.label.3.icon-size}',
+    }),
+    4: css({
+      'fontSize': '{fontSizes.label.4}',
+      'lineHeight': 'calc({fontSizes.label.4} * 1.15)',
+      'letterSpacing': '{letterSpacings.label.4}',
+      '--kit-font-size': '{fontSizes.label.4}',
+      '--kit-font-line-height': '{lineHeights.label.4}',
+      '--kit-font-ascender': '4px',
+      '--kit-font-descender': '4px',
+      '--kit-icon-size': '{sizes.font.label.4.icon-size}',
+    }),
+    5: css({
+      'fontSize': '{fontSizes.label.5}',
+      'lineHeight': 'calc({fontSizes.label.5} * 1.15)',
+      'letterSpacing': '{letterSpacings.label.5}',
+      '--kit-font-size': '{fontSizes.label.5}',
+      '--kit-font-line-height': '{lineHeights.label.5}',
+      '--kit-font-ascender': '4.5px',
+      '--kit-font-descender': '4.5px',
+      '--kit-icon-size': '{sizes.font.label.5.icon-size}',
+    }),
+  },
+  {
+    0: css({
+      '@media screen and (min-width: 360px)': {
+        'fontSize': '{fontSizes.label.0}',
+        'lineHeight': 'calc({fontSizes.label.0} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.0}',
+        '--kit-font-size': '{fontSizes.label.0}',
+        '--kit-font-line-height': '{lineHeights.label.0}',
+        '--kit-font-ascender': '2px',
+        '--kit-font-descender': '2px',
+        '--kit-icon-size': '{sizes.font.label.0.icon-size}',
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 360px)': {
+        'fontSize': '{fontSizes.label.1}',
+        'lineHeight': 'calc({fontSizes.label.1} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.1}',
+        '--kit-font-size': '{fontSizes.label.1}',
+        '--kit-font-line-height': '{lineHeights.label.1}',
+        '--kit-font-ascender': '2.5px',
+        '--kit-font-descender': '2.5px',
+        '--kit-icon-size': '{sizes.font.label.1.icon-size}',
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 360px)': {
+        'fontSize': '{fontSizes.label.2}',
+        'lineHeight': 'calc({fontSizes.label.2} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.2}',
+        '--kit-font-size': '{fontSizes.label.2}',
+        '--kit-font-line-height': '{lineHeights.label.2}',
+        '--kit-font-ascender': '3px',
+        '--kit-font-descender': '3px',
+        '--kit-icon-size': '{sizes.font.label.2.icon-size}',
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 360px)': {
+        'fontSize': '{fontSizes.label.3}',
+        'lineHeight': 'calc({fontSizes.label.3} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.3}',
+        '--kit-font-size': '{fontSizes.label.3}',
+        '--kit-font-line-height': '{lineHeights.label.3}',
+        '--kit-font-ascender': '3.5px',
+        '--kit-font-descender': '3.5px',
+        '--kit-icon-size': '{sizes.font.label.3.icon-size}',
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 360px)': {
+        'fontSize': '{fontSizes.label.4}',
+        'lineHeight': 'calc({fontSizes.label.4} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.4}',
+        '--kit-font-size': '{fontSizes.label.4}',
+        '--kit-font-line-height': '{lineHeights.label.4}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
+        '--kit-icon-size': '{sizes.font.label.4.icon-size}',
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 360px)': {
+        'fontSize': '{fontSizes.label.5}',
+        'lineHeight': 'calc({fontSizes.label.5} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.5}',
+        '--kit-font-size': '{fontSizes.label.5}',
+        '--kit-font-line-height': '{lineHeights.label.5}',
+        '--kit-font-ascender': '4.5px',
+        '--kit-font-descender': '4.5px',
+        '--kit-icon-size': '{sizes.font.label.5.icon-size}',
+      },
+    }),
+  },
+  {
+    0: css({
+      '@media screen and (min-width: 600px)': {
+        'fontSize': '{fontSizes.label.0}',
+        'lineHeight': 'calc({fontSizes.label.0} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.0}',
+        '--kit-font-size': '{fontSizes.label.0}',
+        '--kit-font-line-height': '{lineHeights.label.0}',
+        '--kit-font-ascender': '2px',
+        '--kit-font-descender': '2px',
+        '--kit-icon-size': '{sizes.font.label.0.icon-size}',
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 600px)': {
+        'fontSize': '{fontSizes.label.1}',
+        'lineHeight': 'calc({fontSizes.label.1} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.1}',
+        '--kit-font-size': '{fontSizes.label.1}',
+        '--kit-font-line-height': '{lineHeights.label.1}',
+        '--kit-font-ascender': '2.5px',
+        '--kit-font-descender': '2.5px',
+        '--kit-icon-size': '{sizes.font.label.1.icon-size}',
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 600px)': {
+        'fontSize': '{fontSizes.label.2}',
+        'lineHeight': 'calc({fontSizes.label.2} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.2}',
+        '--kit-font-size': '{fontSizes.label.2}',
+        '--kit-font-line-height': '{lineHeights.label.2}',
+        '--kit-font-ascender': '3px',
+        '--kit-font-descender': '3px',
+        '--kit-icon-size': '{sizes.font.label.2.icon-size}',
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 600px)': {
+        'fontSize': '{fontSizes.label.3}',
+        'lineHeight': 'calc({fontSizes.label.3} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.3}',
+        '--kit-font-size': '{fontSizes.label.3}',
+        '--kit-font-line-height': '{lineHeights.label.3}',
+        '--kit-font-ascender': '3.5px',
+        '--kit-font-descender': '3.5px',
+        '--kit-icon-size': '{sizes.font.label.3.icon-size}',
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 600px)': {
+        'fontSize': '{fontSizes.label.4}',
+        'lineHeight': 'calc({fontSizes.label.4} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.4}',
+        '--kit-font-size': '{fontSizes.label.4}',
+        '--kit-font-line-height': '{lineHeights.label.4}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
+        '--kit-icon-size': '{sizes.font.label.4.icon-size}',
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 600px)': {
+        'fontSize': '{fontSizes.label.5}',
+        'lineHeight': 'calc({fontSizes.label.5} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.5}',
+        '--kit-font-size': '{fontSizes.label.5}',
+        '--kit-font-line-height': '{lineHeights.label.5}',
+        '--kit-font-ascender': '4.5px',
+        '--kit-font-descender': '4.5px',
+        '--kit-icon-size': '{sizes.font.label.5.icon-size}',
+      },
+    }),
+  },
+  {
+    0: css({
+      '@media screen and (min-width: 900px)': {
+        'fontSize': '{fontSizes.label.0}',
+        'lineHeight': 'calc({fontSizes.label.0} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.0}',
+        '--kit-font-size': '{fontSizes.label.0}',
+        '--kit-font-line-height': '{lineHeights.label.0}',
+        '--kit-font-ascender': '2px',
+        '--kit-font-descender': '2px',
+        '--kit-icon-size': '{sizes.font.label.0.icon-size}',
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 900px)': {
+        'fontSize': '{fontSizes.label.1}',
+        'lineHeight': 'calc({fontSizes.label.1} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.1}',
+        '--kit-font-size': '{fontSizes.label.1}',
+        '--kit-font-line-height': '{lineHeights.label.1}',
+        '--kit-font-ascender': '2.5px',
+        '--kit-font-descender': '2.5px',
+        '--kit-icon-size': '{sizes.font.label.1.icon-size}',
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 900px)': {
+        'fontSize': '{fontSizes.label.2}',
+        'lineHeight': 'calc({fontSizes.label.2} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.2}',
+        '--kit-font-size': '{fontSizes.label.2}',
+        '--kit-font-line-height': '{lineHeights.label.2}',
+        '--kit-font-ascender': '3px',
+        '--kit-font-descender': '3px',
+        '--kit-icon-size': '{sizes.font.label.2.icon-size}',
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 900px)': {
+        'fontSize': '{fontSizes.label.3}',
+        'lineHeight': 'calc({fontSizes.label.3} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.3}',
+        '--kit-font-size': '{fontSizes.label.3}',
+        '--kit-font-line-height': '{lineHeights.label.3}',
+        '--kit-font-ascender': '3.5px',
+        '--kit-font-descender': '3.5px',
+        '--kit-icon-size': '{sizes.font.label.3.icon-size}',
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 900px)': {
+        'fontSize': '{fontSizes.label.4}',
+        'lineHeight': 'calc({fontSizes.label.4} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.4}',
+        '--kit-font-size': '{fontSizes.label.4}',
+        '--kit-font-line-height': '{lineHeights.label.4}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
+        '--kit-icon-size': '{sizes.font.label.4.icon-size}',
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 900px)': {
+        'fontSize': '{fontSizes.label.5}',
+        'lineHeight': 'calc({fontSizes.label.5} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.5}',
+        '--kit-font-size': '{fontSizes.label.5}',
+        '--kit-font-line-height': '{lineHeights.label.5}',
+        '--kit-font-ascender': '4.5px',
+        '--kit-font-descender': '4.5px',
+        '--kit-icon-size': '{sizes.font.label.5.icon-size}',
+      },
+    }),
+  },
+  {
+    0: css({
+      '@media screen and (min-width: 1200px)': {
+        'fontSize': '{fontSizes.label.0}',
+        'lineHeight': 'calc({fontSizes.label.0} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.0}',
+        '--kit-font-size': '{fontSizes.label.0}',
+        '--kit-font-line-height': '{lineHeights.label.0}',
+        '--kit-font-ascender': '2px',
+        '--kit-font-descender': '2px',
+        '--kit-icon-size': '{sizes.font.label.0.icon-size}',
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 1200px)': {
+        'fontSize': '{fontSizes.label.1}',
+        'lineHeight': 'calc({fontSizes.label.1} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.1}',
+        '--kit-font-size': '{fontSizes.label.1}',
+        '--kit-font-line-height': '{lineHeights.label.1}',
+        '--kit-font-ascender': '2.5px',
+        '--kit-font-descender': '2.5px',
+        '--kit-icon-size': '{sizes.font.label.1.icon-size}',
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 1200px)': {
+        'fontSize': '{fontSizes.label.2}',
+        'lineHeight': 'calc({fontSizes.label.2} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.2}',
+        '--kit-font-size': '{fontSizes.label.2}',
+        '--kit-font-line-height': '{lineHeights.label.2}',
+        '--kit-font-ascender': '3px',
+        '--kit-font-descender': '3px',
+        '--kit-icon-size': '{sizes.font.label.2.icon-size}',
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 1200px)': {
+        'fontSize': '{fontSizes.label.3}',
+        'lineHeight': 'calc({fontSizes.label.3} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.3}',
+        '--kit-font-size': '{fontSizes.label.3}',
+        '--kit-font-line-height': '{lineHeights.label.3}',
+        '--kit-font-ascender': '3.5px',
+        '--kit-font-descender': '3.5px',
+        '--kit-icon-size': '{sizes.font.label.3.icon-size}',
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 1200px)': {
+        'fontSize': '{fontSizes.label.4}',
+        'lineHeight': 'calc({fontSizes.label.4} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.4}',
+        '--kit-font-size': '{fontSizes.label.4}',
+        '--kit-font-line-height': '{lineHeights.label.4}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
+        '--kit-icon-size': '{sizes.font.label.4.icon-size}',
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 1200px)': {
+        'fontSize': '{fontSizes.label.5}',
+        'lineHeight': 'calc({fontSizes.label.5} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.5}',
+        '--kit-font-size': '{fontSizes.label.5}',
+        '--kit-font-line-height': '{lineHeights.label.5}',
+        '--kit-font-ascender': '4.5px',
+        '--kit-font-descender': '4.5px',
+        '--kit-icon-size': '{sizes.font.label.5.icon-size}',
+      },
+    }),
+  },
+  {
+    0: css({
+      '@media screen and (min-width: 1800px)': {
+        'fontSize': '{fontSizes.label.0}',
+        'lineHeight': 'calc({fontSizes.label.0} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.0}',
+        '--kit-font-size': '{fontSizes.label.0}',
+        '--kit-font-line-height': '{lineHeights.label.0}',
+        '--kit-font-ascender': '2px',
+        '--kit-font-descender': '2px',
+        '--kit-icon-size': '{sizes.font.label.0.icon-size}',
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 1800px)': {
+        'fontSize': '{fontSizes.label.1}',
+        'lineHeight': 'calc({fontSizes.label.1} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.1}',
+        '--kit-font-size': '{fontSizes.label.1}',
+        '--kit-font-line-height': '{lineHeights.label.1}',
+        '--kit-font-ascender': '2.5px',
+        '--kit-font-descender': '2.5px',
+        '--kit-icon-size': '{sizes.font.label.1.icon-size}',
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 1800px)': {
+        'fontSize': '{fontSizes.label.2}',
+        'lineHeight': 'calc({fontSizes.label.2} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.2}',
+        '--kit-font-size': '{fontSizes.label.2}',
+        '--kit-font-line-height': '{lineHeights.label.2}',
+        '--kit-font-ascender': '3px',
+        '--kit-font-descender': '3px',
+        '--kit-icon-size': '{sizes.font.label.2.icon-size}',
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 1800px)': {
+        'fontSize': '{fontSizes.label.3}',
+        'lineHeight': 'calc({fontSizes.label.3} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.3}',
+        '--kit-font-size': '{fontSizes.label.3}',
+        '--kit-font-line-height': '{lineHeights.label.3}',
+        '--kit-font-ascender': '3.5px',
+        '--kit-font-descender': '3.5px',
+        '--kit-icon-size': '{sizes.font.label.3.icon-size}',
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 1800px)': {
+        'fontSize': '{fontSizes.label.4}',
+        'lineHeight': 'calc({fontSizes.label.4} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.4}',
+        '--kit-font-size': '{fontSizes.label.4}',
+        '--kit-font-line-height': '{lineHeights.label.4}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
+        '--kit-icon-size': '{sizes.font.label.4.icon-size}',
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 1800px)': {
+        'fontSize': '{fontSizes.label.5}',
+        'lineHeight': 'calc({fontSizes.label.5} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.5}',
+        '--kit-font-size': '{fontSizes.label.5}',
+        '--kit-font-line-height': '{lineHeights.label.5}',
+        '--kit-font-ascender': '4.5px',
+        '--kit-font-descender': '4.5px',
+        '--kit-icon-size': '{sizes.font.label.5.icon-size}',
+      },
+    }),
+  },
+  {
+    0: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.label.0}',
+        'lineHeight': 'calc({fontSizes.label.0} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.0}',
+        '--kit-font-size': '{fontSizes.label.0}',
+        '--kit-font-line-height': '{lineHeights.label.0}',
+        '--kit-font-ascender': '2px',
+        '--kit-font-descender': '2px',
+        '--kit-icon-size': '{sizes.font.label.0.icon-size}',
+      },
+    }),
+    1: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.label.1}',
+        'lineHeight': 'calc({fontSizes.label.1} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.1}',
+        '--kit-font-size': '{fontSizes.label.1}',
+        '--kit-font-line-height': '{lineHeights.label.1}',
+        '--kit-font-ascender': '2.5px',
+        '--kit-font-descender': '2.5px',
+        '--kit-icon-size': '{sizes.font.label.1.icon-size}',
+      },
+    }),
+    2: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.label.2}',
+        'lineHeight': 'calc({fontSizes.label.2} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.2}',
+        '--kit-font-size': '{fontSizes.label.2}',
+        '--kit-font-line-height': '{lineHeights.label.2}',
+        '--kit-font-ascender': '3px',
+        '--kit-font-descender': '3px',
+        '--kit-icon-size': '{sizes.font.label.2.icon-size}',
+      },
+    }),
+    3: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.label.3}',
+        'lineHeight': 'calc({fontSizes.label.3} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.3}',
+        '--kit-font-size': '{fontSizes.label.3}',
+        '--kit-font-line-height': '{lineHeights.label.3}',
+        '--kit-font-ascender': '3.5px',
+        '--kit-font-descender': '3.5px',
+        '--kit-icon-size': '{sizes.font.label.3.icon-size}',
+      },
+    }),
+    4: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.label.4}',
+        'lineHeight': 'calc({fontSizes.label.4} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.4}',
+        '--kit-font-size': '{fontSizes.label.4}',
+        '--kit-font-line-height': '{lineHeights.label.4}',
+        '--kit-font-ascender': '4px',
+        '--kit-font-descender': '4px',
+        '--kit-icon-size': '{sizes.font.label.4.icon-size}',
+      },
+    }),
+    5: css({
+      '@media screen and (min-width: 2400px)': {
+        'fontSize': '{fontSizes.label.5}',
+        'lineHeight': 'calc({fontSizes.label.5} * 1.15)',
+        'letterSpacing': '{letterSpacings.label.5}',
+        '--kit-font-size': '{fontSizes.label.5}',
+        '--kit-font-line-height': '{lineHeights.label.5}',
+        '--kit-font-ascender': '4.5px',
+        '--kit-font-descender': '4.5px',
+        '--kit-icon-size': '{sizes.font.label.5.icon-size}',
       },
     }),
   },

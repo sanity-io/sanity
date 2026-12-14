@@ -1,16 +1,16 @@
 import {type ElementType} from 'react'
 
 import {type Responsive} from '../../props'
-import {labelSize} from '../fontSize.css'
+import {eyebrowSize} from '../fontSize.css'
 import {type EyebrowSize, type Polymorphic, type TypographyProps} from '../types'
 import {labelBase, labelWeight} from '../typography.css'
 import {defineDefs, resolveTypography} from '../typographyClassNames'
 
-const defs = defineDefs(labelSize)
+const defs = defineDefs(eyebrowSize)
 
 /** @public */
 export interface EyebrowOwnProps extends TypographyProps {
-  /** Uses the same scale as `Label` */
+  /** The scale of `ui5`'s `Eyebrow`: the sizes of `Label`, with ui5's line height and trim */
   size?: Responsive<EyebrowSize>
 }
 
@@ -29,7 +29,7 @@ export function Eyebrow<E extends ElementType = 'span'>({
 }: EyebrowProps<E>) {
   const {className, data, inner, rest, style} = resolveTypography(
     {...props, size},
-    {base: labelBase, sizes: labelSize, weights: labelWeight, weight: 'regular'},
+    {base: labelBase, sizes: eyebrowSize, weights: labelWeight, weight: 'regular'},
     defs,
   )
   const Component: ElementType = as || 'span'
