@@ -1,6 +1,5 @@
 import {CloseIcon} from '@sanity/icons/Close'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Card, TabList, TabPanel} from '@sanity/ui'
 import {useState} from 'react'
 import {type DocumentInspectorProps, type TargetPerspective, usePerspective} from 'sanity'
 import {Translate, useTranslation, type TFunction} from 'sanity/i18n'
@@ -9,6 +8,8 @@ import {Text, Flex, Box, Icon} from 'ui5'
 import {isReleaseDocument} from '../../../../../core/releases/store/types'
 import {Button} from '../../../../../ui-components/button/Button'
 import {Tab} from '../../../../../ui-components/tab/Tab'
+import {TabList} from '../../../../../ui-components/tabList/TabList'
+import {TabPanel} from '../../../../../ui-components/tabPanel/TabPanel'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {usePaneRouter} from '../../../../components/paneRouter/usePaneRouter'
 import {structureLocaleNamespace} from '../../../../i18n'
@@ -17,7 +18,7 @@ import {
   HISTORY_INSPECTOR_NAME,
   resolveChangesInspectorTab,
 } from '../../constants'
-import {fadeInFlex} from './ChangesTabs.css'
+import {fadeInFlex, tabList} from './ChangesTabs.css'
 import {EventsInspector} from './EventsInspector'
 import {EventsSelector} from './EventsSelector'
 
@@ -48,9 +49,9 @@ export function ChangesTabs(props: DocumentInspectorProps) {
       data-ready={isReady ? '' : undefined}
       ref={setParentRef}
     >
-      <Card paddingBottom={1}>
+      <Box paddingBottom={1} tone="default">
         <Flex alignItems="center" padding={3} gap={2}>
-          <TabList gap={1} flex={1}>
+          <TabList className={tabList} gap={1}>
             <Tab
               aria-controls="history-panel"
               id="history-tab"
@@ -74,8 +75,8 @@ export function ChangesTabs(props: DocumentInspectorProps) {
             tooltipProps={{content: t('document-inspector.close-button.tooltip')}}
           />
         </Flex>
-      </Card>
-      <Card padding={2} marginBottom={3} marginX={3} tone="neutral" border radius={3}>
+      </Box>
+      <Box padding={2} marginBottom={3} marginX={3} tone="neutral" border radius={3}>
         <Flex gap={2} alignItems="flex-start">
           <Tooltip
             portal
@@ -101,11 +102,11 @@ export function ChangesTabs(props: DocumentInspectorProps) {
             />
           </Text>
         </Flex>
-      </Card>
+      </Box>
 
       <TabPanel
         aria-labelledby="history-tab"
-        height="fill"
+        height="100%"
         hidden={paneRouterTab !== 'history'}
         id="history-panel"
       >
@@ -116,7 +117,7 @@ export function ChangesTabs(props: DocumentInspectorProps) {
         aria-labelledby="review-tab"
         hidden={paneRouterTab !== 'review'}
         id="review-panel"
-        height="fill"
+        height="100%"
       >
         {paneRouterTab === 'review' ? (
           <EventsInspector showChanges={paneRouterTab === 'review'} />

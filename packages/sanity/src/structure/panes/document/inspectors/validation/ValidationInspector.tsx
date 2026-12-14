@@ -9,7 +9,6 @@ import {
   type SchemaType,
   type ValidationMarker,
 } from '@sanity/types'
-import {Card, type CardTone} from '@sanity/ui'
 import {type ErrorInfo, Fragment, type MouseEvent, useCallback, useMemo, useState} from 'react'
 import {type DocumentInspectorProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
@@ -19,9 +18,12 @@ import {mergeParseErrors} from '../../../../../core/form/store/utils/mergeParseE
 import {useParseErrors} from '../../../../../core/form/studio/contexts/ParseErrors'
 import {isGoingToUnpublish} from '../../../../../core/releases/util/isGoingToUnpublish'
 import {ErrorBoundary} from '../../../../../ui-components/errorBoundary/ErrorBoundary'
+import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
+import {type CardTone} from '../../../../../ui-components/tones/tones'
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {useDocumentPane} from '../../useDocumentPane'
 import {getPathTitles} from './getPathTitles'
+import {validationCard} from './ValidationInspector.css'
 
 const MARKER_ICON: Record<'error' | 'warning' | 'info', IconComponent> = {
   error: ErrorOutlineIcon,
@@ -66,7 +68,7 @@ export function ValidationInspector(props: DocumentInspectorProps) {
         title={t('panel.title')}
       />
 
-      <Card flex={1} overflow="auto" padding={3}>
+      <Box flexBasis="0%" flexGrow={1} overflow="auto" padding={3} tone="default">
         {isVersionGoingToUnpublish ? (
           <Box padding={2}>
             <Text muted size={1} as="div" trim={true}>
@@ -98,7 +100,7 @@ export function ValidationInspector(props: DocumentInspectorProps) {
             )}
           </>
         )}
-      </Card>
+      </Box>
     </Flex>
   )
 }
@@ -132,21 +134,20 @@ function ValidationCard(props: {
   return (
     <ErrorBoundary onCatch={setErrorInfo}>
       {errorInfo && (
-        <Card padding={3} radius={2} tone="critical">
+        <Box padding={3} radius={2} tone="critical">
           <Text size={1} as="div" trim={true} tone="critical">
             {errorInfo.error.message}
           </Text>
-        </Card>
+        </Box>
       )}
 
       {!errorInfo && (
-        <Card
+        <SelectableCard
           __unstable_focusRing
-          as="button"
+          className={validationCard}
           onClick={handleClick}
           padding={3}
           radius={2}
-          style={{userSelect: 'text'}}
           tone={MARKER_TONE[marker.level]}
         >
           <Flex alignItems="flex-start" gap={3}>
@@ -176,7 +177,7 @@ function ValidationCard(props: {
               </Text>
             </Flex>
           </Flex>
-        </Card>
+        </SelectableCard>
       )}
     </ErrorBoundary>
   )

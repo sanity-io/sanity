@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import {type MouseEvent, useCallback} from 'react'
 import {type DocumentGroupEvent} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {Event} from '../../../../../core/field/diff/components/Event'
 import {
@@ -12,6 +11,7 @@ import {
   isUnpublishDocumentEvent,
   isUnscheduleDocumentVersionEvent,
 } from '../../../../../core/store/events/types'
+import {SelectableCard} from '../../../../../ui-components/selectableCard/SelectableCard'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 
 export interface TimelineItemProps {
@@ -35,7 +35,7 @@ export function EventTimelineItem({event, isSelected, onSelect, optionsMenu}: Ti
   const {t} = useTranslation('studio')
   const isSelectable = getIsSelectable(event)
   const handleClick = useCallback(
-    (evt: MouseEvent<HTMLDivElement>) => {
+    (evt: MouseEvent<HTMLElement>) => {
       evt.preventDefault()
       evt.stopPropagation()
 
@@ -45,25 +45,28 @@ export function EventTimelineItem({event, isSelected, onSelect, optionsMenu}: Ti
     },
     [onSelect, event, isSelectable],
   )
+  const itemProps = {
+    'onClick': handleClick,
+    'padding': 2,
+    'radius': 2,
+    'width': '100%',
+    'data-ui': 'timelineItem',
+    'data-testid': 'timeline-item-button',
+    'data-chunk-timestamp': event.timestamp,
+  } as const
+
   return (
     <Flex gap={1}>
       <Tooltip content={isSelectable ? '' : t('changes.not-selectable')} disabled={isSelectable}>
-        <Card
-          as={isSelectable ? 'button' : 'div'}
-          onClick={handleClick}
-          padding={2}
-          pressed={isSelected}
-          radius={2}
-          data-ui="timelineItem"
-          data-testid="timeline-item-button"
-          data-chunk-timestamp={event.timestamp}
-          style={{
-            cursor: isSelectable ? 'pointer' : 'default',
-            width: '100%',
-          }}
-        >
-          <Event event={event} showChangesBy="tooltip" />
-        </Card>
+        {isSelectable ? (
+          <SelectableCard {...itemProps} pressed={isSelected}>
+            <Event event={event} showChangesBy="tooltip" />
+          </SelectableCard>
+        ) : (
+          <Box {...itemProps} tone="default">
+            <Event event={event} showChangesBy="tooltip" />
+          </Box>
+        )}
       </Tooltip>
       {optionsMenu}
     </Flex>

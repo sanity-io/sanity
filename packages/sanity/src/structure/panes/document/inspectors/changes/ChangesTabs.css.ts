@@ -8,3 +8,7 @@ export const fadeInFlex = css({
     opacity: 1,
   },
 })
+
+export const tabList = css({
+  flex: 1,
+})

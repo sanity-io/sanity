@@ -1,5 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {TimelineError} from '../TimelineError'
@@ -13,7 +12,7 @@ import {TimelineError} from '../TimelineError'
 export function TimelineErrorStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box padding={4} style={{maxWidth: 420}} tone="default">
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -28,7 +27,7 @@ export function TimelineErrorStory() {
             <TimelineError versionError />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

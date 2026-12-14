@@ -1,7 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type DocumentInspectorComponent, type DocumentInspectorProps} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Flex} from 'ui5'
+import {Box, Flex} from 'ui5'
 
 import {DocumentInspectorHeader} from '../../documentInspector/DocumentInspectorHeader'
 import {IncomingReferencesList} from './IncomingReferencesList'
@@ -20,9 +19,9 @@ export const IncomingReferencesInspector: DocumentInspectorComponent = (
         onClose={props.onClose}
         title={t('incoming-references.title')}
       />
-      <Card flex={1} overflow="auto" padding={3}>
+      <Box flexBasis="0%" flexGrow={1} overflow="auto" padding={3} tone="default">
         <IncomingReferencesList />
-      </Card>
+      </Box>
     </Flex>
   )
 }
