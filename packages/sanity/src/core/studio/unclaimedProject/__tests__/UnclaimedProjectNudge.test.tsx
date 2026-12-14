@@ -4,6 +4,7 @@ import {type ReactNode, useState} from 'react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {writeUnclaimedProjectSnoozedAt} from '../../../store/auth/legacy/unclaimedProjectStorage'
+import {V4ThemeBridge} from '../../transitional/V4ThemeBridge'
 import {
   formatCountdown,
   UnclaimedProjectCountdown,
@@ -71,7 +72,9 @@ const COPY = {
 }
 
 const wrapper = ({children}: {children: ReactNode}) => (
-  <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
+  <V4ThemeBridge scheme="light">
+    <UnclaimedProjectProvider>{children}</UnclaimedProjectProvider>
+  </V4ThemeBridge>
 )
 
 function renderNudge(

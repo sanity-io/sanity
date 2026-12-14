@@ -1,5 +1,5 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, DialogProvider, TextInput} from '@sanity/ui'
+import {Card, TextInput} from '@sanity/ui'
 import {useId, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {catchError, map, type Observable, of, startWith} from 'rxjs'
@@ -7,7 +7,6 @@ import {type Role, useClient, useProjectId} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex, VStack} from 'ui5'
 
-import {useZIndex} from '../../../core/components/zOffsets/useZIndex'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {useToast} from '../../../ui-components/toast/useToast'
 import {structureLocaleNamespace} from '../../i18n'
@@ -42,7 +41,6 @@ export function RequestPermissionDialog({
   const projectId = useProjectId()
   const client = useClient({apiVersion: '2024-09-26'})
   const toast = useToast()
-  const zOffset = useZIndex()
 
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -115,71 +113,69 @@ export function RequestPermissionDialog({
   }
 
   return (
-    <DialogProvider position={'fixed'} zOffset={zOffset.fullscreen}>
-      <Dialog
-        width={1}
-        id={dialogId}
-        header={t('request-permission-dialog.header.text')}
-        footer={{
-          cancelButton: {
-            onClick: onClose,
-            text: t('confirm-dialog.cancel-button.fallback-text'),
-          },
-          confirmButton: {
-            onClick: onSubmit,
-            loading: isSubmitting,
-            disabled: hasTooManyRequests || hasBeenDenied,
-            text: t('request-permission-dialog.confirm-button.text'),
-            tone: 'primary',
-            type: 'submit',
-          },
-        }}
-        onClose={onClose}
-        onClickOutside={onClose}
-      >
-        <Box className={dialogBody}>
-          <VStack gap={4}>
-            <Text as="div" trim={true}>
-              {t('request-permission-dialog.description.text')}
-            </Text>
-            {hasTooManyRequests || hasBeenDenied ? (
-              <Card tone={'caution'} padding={3} radius={2} shadow={1}>
-                <Text size={1} as="div" trim={true} tone="caution">
-                  {hasTooManyRequests && (
-                    <>{msgError ?? t('request-permission-dialog.warning.limit-reached.text')}</>
-                  )}
-                  {hasBeenDenied && (
-                    <>{msgError ?? t('request-permission-dialog.warning.denied.text')}</>
-                  )}
-                </Text>
-              </Card>
-            ) : (
-              <Flex gap={3} paddingBottom={0} flexDirection="column">
-                <TextInput
-                  placeholder={t('request-permission-dialog.note-input.placeholder.text')}
-                  disabled={isSubmitting}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') onSubmit()
-                  }}
-                  maxLength={MAX_NOTE_LENGTH}
-                  value={note}
-                  onChange={(e) => {
-                    setNote(e.currentTarget.value)
-                  }}
-                />
+    <Dialog
+      width={1}
+      id={dialogId}
+      header={t('request-permission-dialog.header.text')}
+      footer={{
+        cancelButton: {
+          onClick: onClose,
+          text: t('confirm-dialog.cancel-button.fallback-text'),
+        },
+        confirmButton: {
+          onClick: onSubmit,
+          loading: isSubmitting,
+          disabled: hasTooManyRequests || hasBeenDenied,
+          text: t('request-permission-dialog.confirm-button.text'),
+          tone: 'primary',
+          type: 'submit',
+        },
+      }}
+      onClose={onClose}
+      onClickOutside={onClose}
+    >
+      <Box className={dialogBody}>
+        <VStack gap={4}>
+          <Text as="div" trim={true}>
+            {t('request-permission-dialog.description.text')}
+          </Text>
+          {hasTooManyRequests || hasBeenDenied ? (
+            <Card tone={'caution'} padding={3} radius={2} shadow={1}>
+              <Text size={1} as="div" trim={true} tone="caution">
+                {hasTooManyRequests && (
+                  <>{msgError ?? t('request-permission-dialog.warning.limit-reached.text')}</>
+                )}
+                {hasBeenDenied && (
+                  <>{msgError ?? t('request-permission-dialog.warning.denied.text')}</>
+                )}
+              </Text>
+            </Card>
+          ) : (
+            <Flex gap={3} paddingBottom={0} flexDirection="column">
+              <TextInput
+                placeholder={t('request-permission-dialog.note-input.placeholder.text')}
+                disabled={isSubmitting}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') onSubmit()
+                }}
+                maxLength={MAX_NOTE_LENGTH}
+                value={note}
+                onChange={(e) => {
+                  setNote(e.currentTarget.value)
+                }}
+              />
 
-                <Text
-                  align="right"
-                  muted
-                  size={1}
-                  as="div"
-                  trim={true}
-                >{`${note.length}/${MAX_NOTE_LENGTH}`}</Text>
-              </Flex>
-            )}
-          </VStack>
-        </Box>
-      </Dialog>
-    </DialogProvider>
+              <Text
+                align="right"
+                muted
+                size={1}
+                as="div"
+                trim={true}
+              >{`${note.length}/${MAX_NOTE_LENGTH}`}</Text>
+            </Flex>
+          )}
+        </VStack>
+      </Box>
+    </Dialog>
   )
 }

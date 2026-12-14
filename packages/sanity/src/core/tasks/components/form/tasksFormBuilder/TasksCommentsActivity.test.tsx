@@ -2,12 +2,13 @@ import {render} from '@testing-library/react'
 import {type ReactNode} from 'react'
 import {type Mock, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {V4ThemeBridge} from '../../../../studio/transitional/V4ThemeBridge'
 import {useWorkspace} from '../../../../studio/workspace'
 import {type TaskDocument} from '../../../types'
 import {TasksCommentsActivity} from './TasksCommentsActivity'
 
 function renderWithTheme(ui: ReactNode) {
-  return render(<>{ui}</>)
+  return render(<V4ThemeBridge scheme="light">{ui}</V4ThemeBridge>)
 }
 
 let capturedCommentsProviderProps: Record<string, unknown> | undefined

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import {describe, expect, it, vi} from 'vitest'
 
 import {type StudioDiagnostics} from '../../../diagnostics/gatherStudioDiagnostics'
+import {V4ThemeBridge} from '../../../transitional/V4ThemeBridge'
 import {DiagnosticsReport} from './DiagnosticsReport'
 
 const diagnostics: StudioDiagnostics = {
@@ -173,7 +174,11 @@ const diagnostics: StudioDiagnostics = {
 }
 
 function renderNetworkSection(report: StudioDiagnostics) {
-  render(<DiagnosticsReport diagnostics={report} onRunAgain={vi.fn()} />)
+  render(
+    <V4ThemeBridge scheme="light">
+      <DiagnosticsReport diagnostics={report} onRunAgain={vi.fn()} />
+    </V4ThemeBridge>,
+  )
 }
 
 function getRowText(label: string): string | null {
@@ -221,7 +226,11 @@ describe('DiagnosticsReport', () => {
     const onRunAgain = vi.fn()
     const userInteraction = userEvent.setup()
 
-    render(<DiagnosticsReport diagnostics={diagnostics} onRunAgain={onRunAgain} />)
+    render(
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport diagnostics={diagnostics} onRunAgain={onRunAgain} />
+      </V4ThemeBridge>,
+    )
 
     expect(screen.getByText('Studio')).toBeInTheDocument()
     expect(screen.getByText('Workspace')).toBeInTheDocument()
@@ -330,18 +339,20 @@ describe('DiagnosticsReport', () => {
 
   it('flags multiple styled-components runtimes and lists each style node', () => {
     render(
-      <DiagnosticsReport
-        diagnostics={{
-          ...diagnostics,
-          styles: {
-            styledComponents: [
-              {ruleCount: 900, sizeBytes: 12_000, version: '6.5.3'},
-              {ruleCount: 120, sizeBytes: 450},
-            ],
-          },
-        }}
-        onRunAgain={vi.fn()}
-      />,
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport
+          diagnostics={{
+            ...diagnostics,
+            styles: {
+              styledComponents: [
+                {ruleCount: 900, sizeBytes: 12_000, version: '6.5.3'},
+                {ruleCount: 120, sizeBytes: 450},
+              ],
+            },
+          }}
+          onRunAgain={vi.fn()}
+        />
+      </V4ThemeBridge>,
     )
 
     const styledComponents = within(screen.getByTestId('diagnostics-styled-components'))
@@ -358,13 +369,15 @@ describe('DiagnosticsReport', () => {
 
   it('omits invalid styled-components CSS sizes', () => {
     render(
-      <DiagnosticsReport
-        diagnostics={{
-          ...diagnostics,
-          styles: {styledComponents: [{ruleCount: 12, sizeBytes: Number.NaN, version: '6.5.3'}]},
-        }}
-        onRunAgain={vi.fn()}
-      />,
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport
+          diagnostics={{
+            ...diagnostics,
+            styles: {styledComponents: [{ruleCount: 12, sizeBytes: Number.NaN, version: '6.5.3'}]},
+          }}
+          onRunAgain={vi.fn()}
+        />
+      </V4ThemeBridge>,
     )
 
     const styledComponents = within(screen.getByTestId('diagnostics-styled-components'))
@@ -375,10 +388,12 @@ describe('DiagnosticsReport', () => {
 
   it('omits the styled-components card when no sheet is on the page', () => {
     render(
-      <DiagnosticsReport
-        diagnostics={{...diagnostics, styles: {styledComponents: []}}}
-        onRunAgain={vi.fn()}
-      />,
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport
+          diagnostics={{...diagnostics, styles: {styledComponents: []}}}
+          onRunAgain={vi.fn()}
+        />
+      </V4ThemeBridge>,
     )
 
     expect(screen.queryByTestId('diagnostics-styled-components')).not.toBeInTheDocument()
@@ -387,14 +402,16 @@ describe('DiagnosticsReport', () => {
 
   it('omits the styled-components card and shows unknown flags for reports from older studios', () => {
     render(
-      <DiagnosticsReport
-        diagnostics={{
-          ...diagnostics,
-          studio: {...diagnostics.studio, autoUpdates: undefined},
-          styles: undefined,
-        }}
-        onRunAgain={vi.fn()}
-      />,
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport
+          diagnostics={{
+            ...diagnostics,
+            studio: {...diagnostics.studio, autoUpdates: undefined},
+            styles: undefined,
+          }}
+          onRunAgain={vi.fn()}
+        />
+      </V4ThemeBridge>,
     )
 
     const studio = within(screen.getByTestId('diagnostics-studio'))
@@ -404,24 +421,26 @@ describe('DiagnosticsReport', () => {
 
   it('hides connection setup timings when the browser reports zero', () => {
     render(
-      <DiagnosticsReport
-        diagnostics={{
-          ...diagnostics,
-          network: {
-            ...diagnostics.network,
-            protocol: {
-              ...diagnostics.network.protocol,
-              resourceTiming: {
-                ...diagnostics.network.protocol.resourceTiming!,
-                connectionMs: 0,
-                dnsMs: 0,
-                secureConnectionMs: 0,
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport
+          diagnostics={{
+            ...diagnostics,
+            network: {
+              ...diagnostics.network,
+              protocol: {
+                ...diagnostics.network.protocol,
+                resourceTiming: {
+                  ...diagnostics.network.protocol.resourceTiming!,
+                  connectionMs: 0,
+                  dnsMs: 0,
+                  secureConnectionMs: 0,
+                },
               },
             },
-          },
-        }}
-        onRunAgain={vi.fn()}
-      />,
+          }}
+          onRunAgain={vi.fn()}
+        />
+      </V4ThemeBridge>,
     )
 
     const network = within(screen.getByTestId('diagnostics-network'))
@@ -436,13 +455,15 @@ describe('DiagnosticsReport', () => {
 
   it('hides the connection estimate when it is unknown', () => {
     render(
-      <DiagnosticsReport
-        diagnostics={{
-          ...diagnostics,
-          browser: {...diagnostics.browser, connection: undefined},
-        }}
-        onRunAgain={vi.fn()}
-      />,
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport
+          diagnostics={{
+            ...diagnostics,
+            browser: {...diagnostics.browser, connection: undefined},
+          }}
+          onRunAgain={vi.fn()}
+        />
+      </V4ThemeBridge>,
     )
 
     const browser = within(screen.getByTestId('diagnostics-browser'))
@@ -451,13 +472,15 @@ describe('DiagnosticsReport', () => {
 
   it('shows an unknown GeoIP country when it could not be resolved', () => {
     render(
-      <DiagnosticsReport
-        diagnostics={{
-          ...diagnostics,
-          network: {...diagnostics.network, geoIpCountry: null},
-        }}
-        onRunAgain={vi.fn()}
-      />,
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport
+          diagnostics={{
+            ...diagnostics,
+            network: {...diagnostics.network, geoIpCountry: null},
+          }}
+          onRunAgain={vi.fn()}
+        />
+      </V4ThemeBridge>,
     )
 
     const network = within(screen.getByTestId('diagnostics-network'))
@@ -466,7 +489,11 @@ describe('DiagnosticsReport', () => {
   })
 
   it('omits the schema download action without a handler', () => {
-    render(<DiagnosticsReport diagnostics={diagnostics} onRunAgain={vi.fn()} />)
+    render(
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport diagnostics={diagnostics} onRunAgain={vi.fn()} />
+      </V4ThemeBridge>,
+    )
 
     expect(screen.queryByRole('button', {name: 'Download schema'})).not.toBeInTheDocument()
   })
@@ -476,11 +503,13 @@ describe('DiagnosticsReport', () => {
     const userInteraction = userEvent.setup()
 
     render(
-      <DiagnosticsReport
-        diagnostics={diagnostics}
-        onDownloadSchema={onDownloadSchema}
-        onRunAgain={vi.fn()}
-      />,
+      <V4ThemeBridge scheme="light">
+        <DiagnosticsReport
+          diagnostics={diagnostics}
+          onDownloadSchema={onDownloadSchema}
+          onRunAgain={vi.fn()}
+        />
+      </V4ThemeBridge>,
     )
 
     const schema = within(screen.getByTestId('diagnostics-schema'))

@@ -27,11 +27,11 @@ export interface PopoverProps extends SharedProps {
   onClose: () => void
 }
 
-function onDragEnter(event: DragEvent<HTMLDivElement>) {
+function onDragEnter(event: DragEvent<HTMLElement>) {
   return event.stopPropagation()
 }
 
-function onDrop(event: DragEvent<HTMLDivElement>) {
+function onDrop(event: DragEvent<HTMLElement>) {
   return event.stopPropagation()
 }
 

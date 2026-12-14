@@ -18,6 +18,7 @@ import {composeRefs} from '../hooks/composeRefs'
 import {focusFirstDescendant} from '../hooks/focus'
 import {LayerProvider} from '../layer/LayerProvider'
 import {usePortal} from '../portal/usePortal'
+import {type ContainerWidth, toDialogSize} from './containerWidth'
 import {dialog, dialogContent, dialogFooter, hideCloseButton} from './Dialog.css'
 
 type FooterButtonProps = Omit<
@@ -49,10 +50,10 @@ export interface DialogProps {
   /** Called when the dialog should close: Escape, or the close button. */
   onClose?: () => void
   /**
-   * The width of the dialog, as a `@sanity/ui` container size: 0 is 320px, 1 is 640px (the
-   * default), 2 is 960px.
+   * The width of the dialog, as a container size: 0 is 320px, 1 is 640px (the default), 2 is
+   * 960px, up to 5. `'auto'` is the widest size. An array gives a width per breakpoint.
    */
-  width?: ComponentProps<typeof UIDialog>['size']
+  width?: ContainerWidth
   /**
    * Dialog body height.
    * Set this to '100%' if you want overflow body content to be contained
@@ -128,6 +129,7 @@ export function Dialog({
   position: _position,
   scheme: _scheme,
   zOffset,
+  ...rest
 }: DialogProps &
   Pick<ComponentProps<'dialog'>, 'className' | 'onDragEnter' | 'onDrop'> &
   RefAttributes<HTMLDialogElement>) {
@@ -182,6 +184,7 @@ export function Dialog({
   return createPortal(
     <LayerProvider zOffset={zOffset}>
       <UIDialog
+        {...rest}
         className={clsx(dialog, hideClose && hideCloseButton, className)}
         header={stringHeader}
         id={id}
@@ -192,7 +195,7 @@ export function Dialog({
         onPointerDown={handlePointerDown}
         open
         ref={dialogRefs}
-        size={width}
+        size={toDialogSize(width) as ComponentProps<typeof UIDialog>['size']}
         tabIndex={-1}
       >
         <UIDialog.Content className={dialogContent} ref={bodyRefs}>

@@ -4,8 +4,13 @@ import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {type StudioReadyMeasured as StudioReadyMeasuredType} from '../__telemetry__/bootstrap.telemetry'
 import {type StudioLayoutComponent as StudioLayoutComponentType} from '../StudioLayoutComponent'
+import {V4ThemeBridge} from '../transitional/V4ThemeBridge'
 
-const wrapper = ({children}: {children: ReactNode}) => <>{children}</>
+// StudioLayout still renders `@sanity/ui` 4 components that need its theme, layer and toast
+// contexts, which V4ThemeBridge provides until they are ported.
+const wrapper = ({children}: {children: ReactNode}) => (
+  <V4ThemeBridge scheme="light">{children}</V4ThemeBridge>
+)
 
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: vi.fn(),

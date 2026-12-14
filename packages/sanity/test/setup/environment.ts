@@ -5,6 +5,8 @@ import './clipboardItemPolyfill'
 // oxlint-disable-next-line no-unassigned-import
 import './dialogPolyfill'
 // oxlint-disable-next-line no-unassigned-import
+import './popoverPolyfill'
+// oxlint-disable-next-line no-unassigned-import
 import './preferences'
 // oxlint-disable-next-line no-unassigned-import
 import '@testing-library/jest-dom/vitest'
@@ -44,33 +46,6 @@ if (typeof document !== 'undefined') {
   const floatingCardStyles = document.createElement('style')
   floatingCardStyles.textContent = '[data-placement][hidden] { display: flex; }'
   document.head.append(floatingCardStyles)
-}
-
-// jsdom has no Popover API, which the `@sanity/ui` 5 components (the Toaster, and the overlays
-// built on it) call. Track which elements are open so `:popover-open`, which jsdom's selector
-// engine rejects, still answers.
-if (typeof HTMLElement !== 'undefined' && !('showPopover' in HTMLElement.prototype)) {
-  const openPopovers = new WeakSet<Element>()
-  Object.assign(HTMLElement.prototype, {
-    showPopover(this: HTMLElement) {
-      openPopovers.add(this)
-    },
-    hidePopover(this: HTMLElement) {
-      openPopovers.delete(this)
-    },
-    togglePopover(this: HTMLElement, force?: boolean) {
-      const open = force ?? !openPopovers.has(this)
-      if (open) openPopovers.add(this)
-      else openPopovers.delete(this)
-      return open
-    },
-  })
-  const matches = Element.prototype.matches
-  Object.assign(Element.prototype, {
-    matches(this: Element, selectors: string) {
-      return selectors === ':popover-open' ? openPopovers.has(this) : matches.call(this, selectors)
-    },
-  })
 }
 
 // get rid of context warning

@@ -7,6 +7,7 @@ import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {LayerProvider} from '../../../../../../ui-components/layer/LayerProvider'
 import {type WorkspaceSummary} from '../../../../../config/types'
+import {V4ThemeBridge} from '../../../../transitional/V4ThemeBridge'
 import {WorkspaceMenuButton} from '../WorkspaceMenuButton'
 
 const {probeSubscriptions, projectName$, projectNameSubscriptions, setActiveWorkspace} = vi.hoisted(
@@ -97,7 +98,11 @@ vi.mock('../../../../activeWorkspaceMatcher/useActiveWorkspace', () => ({
   useActiveWorkspace: () => ({activeWorkspace: workspaceA, setActiveWorkspace}),
 }))
 
-const wrapper = ({children}: {children: ReactNode}) => <LayerProvider>{children}</LayerProvider>
+const wrapper = ({children}: {children: ReactNode}) => (
+  <V4ThemeBridge scheme="light">
+    <LayerProvider>{children}</LayerProvider>
+  </V4ThemeBridge>
+)
 
 describe('WorkspaceMenuButton', () => {
   beforeEach(() => {

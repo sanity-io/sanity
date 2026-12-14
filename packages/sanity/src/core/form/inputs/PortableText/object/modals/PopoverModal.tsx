@@ -14,6 +14,7 @@ import {type PortableTextEditorElement} from 'sanity/_singletons'
 import {Text, Flex, Box} from 'ui5'
 
 import {Button} from '../../../../../../ui-components/button/Button'
+import {toContainerPixels} from '../../../../../../ui-components/dialog/containerWidth'
 import {type PopoverProps} from '../../../../../../ui-components/popover/Popover'
 import {LoadingBlock} from '../../../../../components/loadingBlock/LoadingBlock'
 import {PresenceOverlay} from '../../../../../presence/overlay/PresenceOverlay'
@@ -66,7 +67,7 @@ export function PopoverEditDialog(props: PopoverEditDialogProps): ReactNode {
       preventOverflow
       referenceBoundary={referenceBoundary}
       referenceElement={referenceElement}
-      width={width}
+      width={toContainerPixels(width)}
       autoFocus
     />
   )

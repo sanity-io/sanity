@@ -4,6 +4,7 @@ import {userEvent} from '@testing-library/user-event'
 import {type ReactNode} from 'react'
 import {describe, expect, it, vi} from 'vitest'
 
+import {V4ThemeBridge} from '../../../../../studio/transitional/V4ThemeBridge'
 import {type ArrayOfObjectsInputProps} from '../../../../types/inputProps'
 import {type ObjectItem} from '../../../../types/itemProps'
 import {useArrayValidation} from '../../common/ArrayValidationContext'
@@ -73,7 +74,9 @@ function renderGridArrayInput(options: {
   } as unknown as ArrayOfObjectsInputProps<ObjectItem>
 
   return render(<GridArrayInput {...props} />, {
-    wrapper: ({children}: {children: ReactNode}) => <>{children}</>,
+    wrapper: ({children}: {children: ReactNode}) => (
+      <V4ThemeBridge scheme="light">{children}</V4ThemeBridge>
+    ),
   })
 }
 

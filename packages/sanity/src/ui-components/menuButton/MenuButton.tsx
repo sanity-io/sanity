@@ -37,7 +37,7 @@ export type MenuButtonPopoverProps = Omit<
 /** @internal */
 export interface MenuButtonProps {
   /** The element that opens the menu. It takes the menu's `id`, and handlers for click and keys. */
-  button: ReactElement<Record<string, unknown>>
+  button: ReactElement
   /** The menu to show: a `Menu`, or its rows. */
   menu: ReactNode
   /** Names the button, and prefixes the id of the menu. */
@@ -47,6 +47,8 @@ export interface MenuButtonProps {
   /** Called after the menu opened. */
   onOpen?: () => void
   popover?: MenuButtonPopoverProps
+  /** No effect. */
+  __unstable_disableRestoreFocusOnClose?: boolean
 }
 
 /** One ref for the trigger: the one it came with, and the one `MenuButton` was given. */
@@ -66,7 +68,7 @@ function CloneTrigger(props: {
 }
 
 function isPopoverOpen(element: HTMLElement): boolean {
-  return typeof element.showPopover === 'function' && element.matches(':popover-open')
+  return element.matches(':popover-open')
 }
 
 /** The rows of the menu a trigger opens, in the order the arrow keys move through them. */
@@ -85,17 +87,15 @@ const DISABLED_ITEM = ':disabled, [aria-disabled="true"]'
  * @internal
  */
 export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElement>) {
-  const {button, menu, id: idProp, onClose, onOpen, popover, ref} = props
+  const {menu, id: idProp, onClose, onOpen, popover, ref} = props
+  const button = props.button as ReactElement<Record<string, unknown>>
   const reactId = useId()
   const id = (idProp ?? reactId).replaceAll(/[^\w-]/g, '')
   const menuId = `${id}-menu`
   const menuRef = useRef<HTMLDivElement | null>(null)
   /** Whether a pointer press on the button found the menu open: the press itself closes it. */
   const openAtPointerDown = useRef(false)
-  // Without the Popover API (a test DOM) the menu is open while this is true
-  const [fallbackOpen, setFallbackOpen] = useState(false)
-  const supportsPopover =
-    typeof HTMLElement !== 'undefined' && 'showPopover' in HTMLElement.prototype
+  const [expanded, setExpanded] = useState(false)
 
   const buttonProps = button.props as {
     onClick?: (event: MouseEvent<HTMLElement>) => void
@@ -108,11 +108,6 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
 
   const show = (source: HTMLElement, focus: 'menu' | 'first' | 'last') => {
     const element = menuRef.current
-    if (!supportsPopover) {
-      setFallbackOpen(true)
-      onOpen?.()
-      return
-    }
     if (!element) return
     if (!isPopoverOpen(element)) element.showPopover({source})
     const items = menuItems(element)
@@ -123,27 +118,20 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
 
   const hide = () => {
     const element = menuRef.current
-    if (!supportsPopover) {
-      if (fallbackOpen) {
-        setFallbackOpen(false)
-        onClose?.()
-      }
-      return
-    }
     if (element && isPopoverOpen(element)) element.hidePopover()
   }
 
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
     buttonProps.onPointerDown?.(event)
     const element = menuRef.current
-    openAtPointerDown.current = element ? isPopoverOpen(element) : fallbackOpen
+    openAtPointerDown.current = element ? isPopoverOpen(element) : false
   }
 
   const handleClick = (event: MouseEvent<HTMLElement>) => {
     buttonProps.onClick?.(event)
     if (event.defaultPrevented) return
     const element = menuRef.current
-    if (openAtPointerDown.current || (element ? isPopoverOpen(element) : fallbackOpen)) {
+    if (openAtPointerDown.current || (element && isPopoverOpen(element))) {
       openAtPointerDown.current = false
       hide()
       return
@@ -155,7 +143,7 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
     buttonProps.onKeyDown?.(event)
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return
     const element = menuRef.current
-    if (element ? isPopoverOpen(element) : fallbackOpen) return
+    if (element && isPopoverOpen(element)) return
     if (event.key === 'Enter' || event.key === ' ' || event.key === 'ArrowDown') {
       event.preventDefault()
       show(event.currentTarget, 'first')
@@ -166,6 +154,7 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
   }
 
   const handleToggle = (event: SyntheticEvent<HTMLElement> & {newState?: string}) => {
+    setExpanded(event.newState === 'open')
     if (event.newState === 'open') onOpen?.()
     else onClose?.()
   }
@@ -178,7 +167,7 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
   }
 
   const triggerProps = {
-    'aria-expanded': fallbackOpen || undefined,
+    'aria-expanded': expanded || undefined,
     'aria-haspopup': 'menu',
     'id': id,
     'onClick': handleClick,
@@ -191,29 +180,21 @@ export function MenuButton(props: MenuButtonProps & RefAttributes<HTMLButtonElem
   return (
     <UIMenu id={menuId}>
       <CloneTrigger element={button} triggerProps={triggerProps} />
-      {supportsPopover ? (
-        <UIMenu.Content
-          aria-labelledby={id}
-          className={clsx(
-            popover?.tone ? toneClassName(popover.tone) : toneClassName('default'),
-            popover?.constrainSize && constrainedSize,
-            popover?.matchReferenceWidth && matchesReferenceWidth,
-            popover?.className,
-          )}
-          onClick={handleMenuClick}
-          onToggle={handleToggle}
-          placement={popover?.placement}
-          ref={menuRef}
-        >
-          <MenuContentContext.Provider value>{menu}</MenuContentContext.Provider>
-        </UIMenu.Content>
-      ) : (
-        fallbackOpen && (
-          <div aria-labelledby={id} id={menuId} onClick={handleMenuClick} ref={menuRef} role="menu">
-            <MenuContentContext.Provider value>{menu}</MenuContentContext.Provider>
-          </div>
-        )
-      )}
+      <UIMenu.Content
+        aria-labelledby={id}
+        className={clsx(
+          popover?.tone ? toneClassName(popover.tone) : toneClassName('default'),
+          popover?.constrainSize && constrainedSize,
+          popover?.matchReferenceWidth && matchesReferenceWidth,
+          popover?.className,
+        )}
+        onClick={handleMenuClick}
+        onToggle={handleToggle}
+        placement={popover?.placement}
+        ref={menuRef}
+      >
+        <MenuContentContext.Provider value>{menu}</MenuContentContext.Provider>
+      </UIMenu.Content>
     </UIMenu>
   )
 }
