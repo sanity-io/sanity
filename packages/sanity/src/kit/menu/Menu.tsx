@@ -1,6 +1,6 @@
 import {type StyleXStyles} from '@stylexjs/stylex'
 import {Menu as UiMenu, MenuContent} from '@ui-sdk/react/menu'
-import {type HTMLProps, type ReactNode, use, useMemo} from 'react'
+import {type HTMLProps, type KeyboardEvent, type ReactNode, use, useMemo} from 'react'
 
 import {parsePlacement} from '../interactive/placement'
 import {
@@ -15,6 +15,22 @@ import {Layer} from '../overlays/Layer'
 import {sx} from '../sx'
 import {MenuHostContext, MenuItemsContext, type MenuItemsValue} from './context'
 import {menuStyles} from './menuStyles'
+
+const TEXT_FIELD_SELECTOR = 'input, textarea, [contenteditable]:not([contenteditable="false"])'
+const CARET_KEYS = new Set(['ArrowLeft', 'ArrowRight', 'Backspace', 'Delete', 'End', 'Home'])
+
+/**
+ * The UI SDK menu looks for an item by name as the user types, and swallows the keys. A text field
+ * in the menu, like the search of a long list, has to keep the keys that edit its text, so they
+ * stop here and never reach the menu. The arrow keys up and down, Enter, Tab and Escape still do.
+ */
+function keepTextFieldKeys(event: KeyboardEvent<HTMLElement>) {
+  const target = event.target
+  if (!(target instanceof Element) || !target.matches(TEXT_FIELD_SELECTOR)) return
+  const editsText =
+    (event.key.length === 1 && !event.ctrlKey && !event.metaKey) || CARET_KEYS.has(event.key)
+  if (editsText) event.stopPropagation()
+}
 
 /** @public */
 export interface MenuProps extends Omit<
@@ -84,7 +100,7 @@ export function Menu(props: MenuProps) {
         sideOffset={4}
       >
         {(state) => (
-          <Layer {...sx(menuStyles.contents)} open={state.open}>
+          <Layer {...sx(menuStyles.contents)} onKeyDown={keepTextFieldKeys} open={state.open}>
             {children}
           </Layer>
         )}

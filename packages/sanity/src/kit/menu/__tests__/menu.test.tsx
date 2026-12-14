@@ -66,6 +66,15 @@ describe('MenuButton', () => {
     expect(onOpen).toHaveBeenCalledTimes(1)
   })
 
+  it('gives the button its id, and labels the menu with it', async () => {
+    render(<Example />)
+    const button = screen.getByRole('button', {name: 'Actions'})
+    expect(button).toHaveAttribute('id', 'actions')
+
+    await userEvent.click(button)
+    expect(screen.getByRole('menu', {hidden: true})).toHaveAccessibleName('Actions')
+  })
+
   it('forwards a ref to the button element', () => {
     const ref = {current: null as HTMLButtonElement | null}
     render(<MenuButton button={<button type="button">Actions</button>} id="actions" ref={ref} />)
@@ -270,6 +279,42 @@ describe('MenuItem children', () => {
     expect(item).toHaveTextContent('Custom content')
     expect(screen.getByTestId('own-icon')).toBeInTheDocument()
     expect(item.textContent).toBe('Own textCustom content')
+  })
+})
+
+describe('a text field in a Menu', () => {
+  it('takes typed text instead of the menu looking for an item by name', async () => {
+    const onKeyDown = vi.fn()
+    render(
+      <Menu>
+        <input aria-label="Search" onKeyDown={onKeyDown} />
+        <MenuItem text="Danish" />
+        <MenuItem text="German" />
+      </Menu>,
+    )
+    const search = screen.getByRole('textbox', {hidden: true, name: 'Search'})
+
+    await userEvent.type(search, 'ger')
+
+    expect(search).toHaveValue('ger')
+    expect(search).toHaveFocus()
+    expect(onKeyDown).toHaveBeenCalledTimes(3)
+  })
+
+  it('leaves the arrow keys to the menu', async () => {
+    render(
+      <Menu>
+        <input aria-label="Search" />
+        <MenuItem text="Danish" />
+      </Menu>,
+    )
+    const search = screen.getByRole('textbox', {hidden: true, name: 'Search'})
+    await userEvent.click(search)
+    await userEvent.keyboard('{ArrowDown}')
+
+    expect(screen.getByRole('menuitem', {hidden: true, name: 'Danish'})).toHaveAttribute(
+      'data-highlighted',
+    )
   })
 })
 
