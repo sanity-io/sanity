@@ -1,17 +1,17 @@
 import {useCallback} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
-import {styled} from 'styled-components'
-import {Text, Box} from 'ui5'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListItemContext} from '../../../core/components/commandList/types'
 import {useGetI18nText} from '../../../core/i18n/hooks/useGetI18nText'
 import {useI18nText} from '../../../core/i18n/hooks/useI18nText'
+import {Box, Text} from '../../../ui-kit'
 import {paneCommandList} from '../../components/pane/PaneCommandList.css'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {usePaneLayout} from '../../components/pane/usePaneLayout'
 import {PaneItem} from '../../components/paneItem/PaneItem'
 import {type PaneListItem, type PaneListItemDivider} from '../../types'
+import {divider, dividerContainer, dividerTitle as dividerTitleClass} from './ListPaneContent.css'
 import {getCountKey, useListPaneCounts} from './useListPaneCounts'
 
 interface ListPaneContentProps {
@@ -23,27 +23,6 @@ interface ListPaneContentProps {
   title: string
 }
 
-const DividerContainer = styled(Box)`
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin: 0.75rem 0 0.25rem 0;
-`
-
-const Divider = styled.hr`
-  flex: 1;
-  background-color: var(--card-border-color);
-  height: 1px;
-  margin: 0;
-  border: none;
-`
-
-const DividerTitle = styled(Text)`
-  padding-bottom: 0.75rem;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-`
-
 interface DividerItemProps {
   item: PaneListItemDivider
 }
@@ -51,13 +30,13 @@ interface DividerItemProps {
 function DividerItem({item}: DividerItemProps) {
   const {title: dividerTitle} = useI18nText(item)
   return (
-    <DividerContainer>
-      <DividerTitle weight="semibold" muted size={1} forwardedAs="div" trim={true}>
+    <Box className={dividerContainer}>
+      <Text as="div" className={dividerTitleClass} muted size={1} trim={true} weight="semibold">
         {dividerTitle}
-      </DividerTitle>
+      </Text>
 
-      <Divider />
-    </DividerContainer>
+      <hr className={divider} />
+    </Box>
   )
 }
 
@@ -99,7 +78,7 @@ export function ListPaneContent(props: ListPaneContentProps) {
       if (item.type === 'divider') {
         return (
           <Box key={`divider-${itemIndex}`} marginBottom={1}>
-            {item.title ? <DividerItem item={item} /> : <Divider />}
+            {item.title ? <DividerItem item={item} /> : <hr className={divider} />}
           </Box>
         )
       }

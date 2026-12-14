@@ -1,8 +1,7 @@
-import {Flex, Box} from 'ui5'
-
 import {DashboardLink} from '../../../../core/components/DashboardLink'
 import {PreviewCard} from '../../../../core/components/previewCard/PreviewCard'
 import {CrossDatasetReferencePreview} from '../../../../core/form/inputs/CrossDatasetReferenceInput/CrossDatasetReferencePreview'
+import {Box, Flex} from '../../../../ui-kit'
 import {type CrossDatasetIncomingReference} from '../types'
 import {type CrossDatasetIncomingReferenceDocument} from './getCrossDatasetIncomingReferences'
 

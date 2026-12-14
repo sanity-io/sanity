@@ -1,11 +1,11 @@
 import {useCallback, useId, useMemo} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Box, Flex} from 'ui5'
 
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
 import {useDocumentVersions} from '../../../core/releases/hooks/useDocumentVersions'
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {Box, Flex} from '../../../ui-kit'
 import {structureLocaleNamespace} from '../../i18n'
 import {DocTitle} from '../DocTitle'
 import {dialogBody, loadingContainer} from './ConfirmDeleteDialog.css'
