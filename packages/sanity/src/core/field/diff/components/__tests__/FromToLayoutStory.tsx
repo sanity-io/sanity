@@ -1,10 +1,11 @@
 import {Box, Text, VStack} from 'ui5'
 
+import {cardBorderColor} from '../CardBorder.css'
 import {FromTo} from '../FromTo'
 
 function DiffSide({label, detail}: {label: string; detail?: string}) {
   return (
-    <Box tone="default" border padding={3} radius={2}>
+    <Box tone="default" border className={cardBorderColor} padding={3} radius={2}>
       <VStack gap={2}>
         <Text size={1} weight="medium" as="div" trim={true}>
           {label}

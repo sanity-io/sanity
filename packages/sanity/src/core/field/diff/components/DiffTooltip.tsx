@@ -12,6 +12,7 @@ import {type AnnotationDetails, type Diff} from '../../types'
 import {getAnnotationAtPath} from '../annotations/helpers'
 import {useAnnotationColor} from '../annotations/hooks'
 import {Event} from '../components/Event'
+import {cardBorderColor} from './CardBorder.css'
 import {annotationAuthor, annotationAuthorName, tooltipContent} from './DiffTooltip.css'
 
 /** @internal */
@@ -83,7 +84,7 @@ function AnnotationItem({annotation}: {annotation: AnnotationDetails}) {
     <>
       {annotation.event ? (
         <>
-          <Box borderBottom marginBottom={2} />
+          <Box borderBottom className={cardBorderColor} marginBottom={2} />
           <Event event={annotation.event} showChangesBy="inline" />
         </>
       ) : (

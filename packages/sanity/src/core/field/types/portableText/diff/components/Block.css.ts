@@ -2,6 +2,7 @@ import {css} from '#styled-system/css'
 
 export const restyledBlock = css({
   '&&': {
+    borderColor: 'var(--card-border-color)',
     borderStyle: 'dotted',
   },
 })

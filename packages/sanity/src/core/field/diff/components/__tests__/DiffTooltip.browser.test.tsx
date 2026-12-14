@@ -8,6 +8,7 @@ import {settleOpenTooltip} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {LocaleProvider} from '../../../../i18n/components/LocaleProvider'
 import {type AnnotationDetails, type StringDiff} from '../../../types'
+import {cardBorderColor} from '../CardBorder.css'
 import {DiffTooltip} from '../DiffTooltip'
 
 // A fixed past timestamp: `useRelativeTime` renders dates in another year as
@@ -27,7 +28,14 @@ function DiffTooltipHarness() {
       <LocaleProvider>
         <Box tone="default" padding={4} maxWidth="480px">
           <DiffTooltip diff={STRING_DIFF}>
-            <Box tone="default" border data-testid="diff-tooltip-trigger" padding={3} radius={2}>
+            <Box
+              tone="default"
+              border
+              className={cardBorderColor}
+              data-testid="diff-tooltip-trigger"
+              padding={3}
+              radius={2}
+            >
               <Text size={1}>Hover me</Text>
             </Box>
           </DiffTooltip>

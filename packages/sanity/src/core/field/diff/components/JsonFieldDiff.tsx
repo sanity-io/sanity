@@ -3,6 +3,7 @@ import {Box, Code, Flex, Text, VStack} from 'ui5'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type DiffComponent} from '../../types'
 import {useChangeVerb} from '../hooks/useChangeVerb'
+import {cardBorderColor} from './CardBorder.css'
 import {DiffCard} from './DiffCard'
 import {fromToCard} from './DiffFromTo.css'
 import {DiffTooltip} from './DiffTooltip'
@@ -62,7 +63,7 @@ export const JsonFieldDiff: DiffComponent = ({diff}) => {
 
   return (
     <Flex gap={4} paddingY={1} flexDirection="column" flexShrink={0}>
-      <Box border padding={3} radius={2} tone="caution">
+      <Box border className={cardBorderColor} padding={3} radius={2} tone="caution">
         <Text size={1} as="div" trim={true} tone="caution">
           {t('changes.unknown-schema-field.description')}
         </Text>
