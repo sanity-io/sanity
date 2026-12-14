@@ -34,7 +34,7 @@ function CommentButton(props: {set: (block: PortableTextBlock) => void; value: P
   return (
     <Popover>
       <Popover.Trigger>
-        <IconButton aria-label="Add comment" icon={CommentIcon} level="tertiary" />
+        <IconButton aria-label="Comment on block" icon={CommentIcon} level="tertiary" />
       </Popover.Trigger>
       <Popover.Content portal ref={popoverRef}>
         <VStack gap={2}>
