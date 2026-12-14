@@ -1,9 +1,9 @@
 import {type Bridge} from '@sanity/message-protocol'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useMemo, useRef} from 'react'
 import {useObservable} from 'react-rx'
 import {map, of} from 'rxjs'
 
+import {useToast} from '../../ui-components/toast/useToast'
 import {useClient} from '../hooks/useClient'
 import {useTranslation} from '../i18n/hooks/useTranslation'
 import {useComlinkStore, useRenderingContextStore} from '../store/datastores'

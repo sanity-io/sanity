@@ -1,9 +1,9 @@
 import {getVersionNameFromId, type VersionId} from '@sanity/id-utils'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {Text, Box, Flex} from 'ui5'
 
 import {Dialog} from '../../../../ui-components/dialog/Dialog'
+import {useToast} from '../../../../ui-components/toast/useToast'
 import {LoadingBlock} from '../../../components/loadingBlock/LoadingBlock'
 import {useDocumentOperation} from '../../../hooks/useDocumentOperation'
 import {useDocumentOperationEvent} from '../../../hooks/useDocumentOperationEvent'

@@ -1,6 +1,4 @@
 import {type SanityClient} from '@sanity/client'
-import {LayerProvider, studioTheme, ThemeProvider} from '@sanity/ui'
-import {ToastProvider} from '@sanity/ui/toast'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {type ComponentType, type PropsWithChildren} from 'react'
@@ -26,6 +24,8 @@ import {WorkspaceProvider} from '../../src/core/studio/workspace'
 import {route} from '../../src/router/route'
 import {RouterProvider} from '../../src/router/RouterProvider'
 import {type Panes} from '../../src/structure/structureResolvers/useResolvedPanes'
+import {LayerProvider} from '../../src/ui-components/layer/LayerProvider'
+import {ToastProvider} from '../../src/ui-components/toast/ToastProvider'
 import {getMockWorkspace} from './getMockWorkspaceFromConfig'
 
 // Mock the useUpsellData hook to prevent API calls in tests. With no fallback the observable
@@ -121,43 +121,35 @@ export async function createTestProvider({
 
   const TestProvider: ComponentType<PropsWithChildren> = ({children}) => (
     <RouterProvider router={router} state={routerState} onNavigate={noop}>
-      {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
-      <ThemeProvider theme={studioTheme}>
-        <LocaleProviderBase
-          locales={locales}
-          i18next={i18next}
-          projectId="test"
-          workspaceName="test"
-        >
-          <ResourceCacheProvider>
-            <ToastProvider>
-              <LayerProvider>
-                <WorkspaceProvider workspace={workspace}>
-                  <ActiveWorkspaceMatcherProvider
-                    activeWorkspace={activeWorkspace}
-                    setActiveWorkspace={noop}
-                    history={history}
-                  >
-                    <ResolvedPanesProvider value={resolvedPanes}>
-                      <CopyPasteProvider>
-                        <ResourceCacheProvider>
-                          <AddonDatasetContext.Provider value={addonDatasetContextValue}>
-                            <PerspectiveContext.Provider value={perspectiveContextValueMock}>
-                              <DocumentLimitUpsellProvider>
-                                <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
-                              </DocumentLimitUpsellProvider>
-                            </PerspectiveContext.Provider>
-                          </AddonDatasetContext.Provider>
-                        </ResourceCacheProvider>
-                      </CopyPasteProvider>
-                    </ResolvedPanesProvider>
-                  </ActiveWorkspaceMatcherProvider>
-                </WorkspaceProvider>
-              </LayerProvider>
-            </ToastProvider>
-          </ResourceCacheProvider>
-        </LocaleProviderBase>
-      </ThemeProvider>
+      <LocaleProviderBase locales={locales} i18next={i18next} projectId="test" workspaceName="test">
+        <ResourceCacheProvider>
+          <ToastProvider>
+            <LayerProvider>
+              <WorkspaceProvider workspace={workspace}>
+                <ActiveWorkspaceMatcherProvider
+                  activeWorkspace={activeWorkspace}
+                  setActiveWorkspace={noop}
+                  history={history}
+                >
+                  <ResolvedPanesProvider value={resolvedPanes}>
+                    <CopyPasteProvider>
+                      <ResourceCacheProvider>
+                        <AddonDatasetContext.Provider value={addonDatasetContextValue}>
+                          <PerspectiveContext.Provider value={perspectiveContextValueMock}>
+                            <DocumentLimitUpsellProvider>
+                              <AssetLimitUpsellProvider>{children}</AssetLimitUpsellProvider>
+                            </DocumentLimitUpsellProvider>
+                          </PerspectiveContext.Provider>
+                        </AddonDatasetContext.Provider>
+                      </ResourceCacheProvider>
+                    </CopyPasteProvider>
+                  </ResolvedPanesProvider>
+                </ActiveWorkspaceMatcherProvider>
+              </WorkspaceProvider>
+            </LayerProvider>
+          </ToastProvider>
+        </ResourceCacheProvider>
+      </LocaleProviderBase>
     </RouterProvider>
   )
 

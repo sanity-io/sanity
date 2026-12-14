@@ -2,7 +2,6 @@ import {DownloadIcon} from '@sanity/icons/Download'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
 import {type Asset, type AssetFromSource, type AssetSourceComponentProps} from '@sanity/types'
 import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import uniqueId from 'lodash-es/uniqueId.js'
 import {
   type KeyboardEvent,
@@ -19,6 +18,7 @@ import {Text, Flex, VStack, Icon} from 'ui5'
 
 import {Button} from '../../../../../ui-components/button/Button'
 import {Dialog} from '../../../../../ui-components/dialog/Dialog'
+import {useToast} from '../../../../../ui-components/toast/useToast'
 import {useClient} from '../../../../hooks/useClient'
 import {useListFormat} from '../../../../hooks/useListFormat'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

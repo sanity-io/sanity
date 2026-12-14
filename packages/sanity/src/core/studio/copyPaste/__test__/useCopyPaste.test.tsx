@@ -1,10 +1,10 @@
 import {type SanityClient} from '@sanity/client'
 import {type ObjectSchemaType} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {act, renderHook} from '@testing-library/react'
 import {beforeEach, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
+import {useToast} from '../../../../ui-components/toast/useToast'
 import {type FIXME} from '../../../FIXME'
 import {PatchEvent} from '../../../form/patch/PatchEvent'
 import {useCopyPaste} from '../CopyPasteProvider'
@@ -14,9 +14,11 @@ import {createMockClient} from './mockClient'
 import {mockTypes, schema} from './schema'
 import {setupClipboard, writeItemsToClipboard} from './viClipboard'
 
-vi.mock('@sanity/ui/toast', async () => {
+vi.mock('../../../../ui-components/toast/useToast', async () => {
   // oxlint-disable-next-line @typescript-eslint/consistent-type-imports
-  const actual = await vi.importActual<typeof import('@sanity/ui/toast')>('@sanity/ui/toast')
+  const actual = await vi.importActual<typeof import('../../../../ui-components/toast/useToast')>(
+    '../../../../ui-components/toast/useToast',
+  )
   return {
     ...actual,
     useToast: vi.fn(),

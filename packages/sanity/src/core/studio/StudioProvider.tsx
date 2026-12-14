@@ -1,7 +1,7 @@
 import {DeferredTelemetryProvider} from '@sanity/telemetry/react'
-import {ToastProvider} from '@sanity/ui/toast'
 import {lazy, type ReactNode, Suspense, useEffect, useMemo} from 'react'
 
+import {ToastProvider} from '../../ui-components/toast/ToastProvider'
 import {LoadingBlock} from '../components/loadingBlock/LoadingBlock'
 import {preloadWorkspaceResolver} from '../config/prepareConfig'
 import {errorReporter} from '../error/errorReporter'
@@ -13,7 +13,6 @@ import {UserColorManagerProvider} from '../user-color/provider'
 import {ActiveWorkspaceMatcher} from './activeWorkspaceMatcher/ActiveWorkspaceMatcher'
 import {AuthBoundary} from './AuthBoundary'
 import {ColorSchemeProvider} from './colorScheme'
-import {Z_OFFSET} from './constants'
 import {PreloadNavbarData} from './preloadNavbarData'
 import {AuthenticateScreen} from './screens/AuthenticateScreen'
 import {NotAuthenticatedScreen} from './screens/NotAuthenticatedScreen'
@@ -84,7 +83,7 @@ export function StudioProvider({
     <DeferredTelemetryProvider>
       <ListenerStallTelemetry />
       <ColorSchemeProvider onSchemeChange={onSchemeChange} scheme={scheme}>
-        <ToastProvider paddingY={7} zOffset={Z_OFFSET.toast}>
+        <ToastProvider>
           <FallbackLocaleProvider>
             <StudioErrorBoundary>
               <StudioRootErrorHandler>

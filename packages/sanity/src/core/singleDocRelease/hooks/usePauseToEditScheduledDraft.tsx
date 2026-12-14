@@ -1,7 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
-import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
 
+import {useToast} from '../../../ui-components/toast/useToast'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {Translate} from '../../i18n/Translate'
 import {getErrorMessage} from '../../util/getErrorMessage'

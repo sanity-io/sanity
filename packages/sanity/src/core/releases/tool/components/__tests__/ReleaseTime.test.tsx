@@ -95,6 +95,6 @@ describe('ReleaseTime', () => {
       } as TableRelease,
     })
 
-    expect(getByDataUi(document.body, 'ToastProvider')).toBeEmptyDOMElement()
+    expect(getByDataUi(document.body, 'Toaster').querySelectorAll('li')).toHaveLength(0)
   })
 })

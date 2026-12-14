@@ -1,8 +1,8 @@
-import {useToast} from '@sanity/ui/toast'
 import pick from 'lodash-es/pick.js'
 import {useCallback} from 'react'
 import {catchError, EMPTY, from, map, mergeMap, of, type OperatorFunction, tap} from 'rxjs'
 
+import {useToast} from '../../../ui-components/toast/useToast'
 import {isRecord} from '../../util/isRecord'
 import {strings} from './strings'
 import {type ErrorWithId} from './types'

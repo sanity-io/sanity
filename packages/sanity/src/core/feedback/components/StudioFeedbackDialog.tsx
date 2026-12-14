@@ -1,6 +1,6 @@
-import {useToast} from '@sanity/ui/toast'
 import {useCallback} from 'react'
 
+import {useToast} from '../../../ui-components/toast/useToast'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {feedbackLocaleNamespace} from '../../i18n/localeNamespaces'
 import {StudioFeedbackProvider} from '../../studio/feedback/StudioFeedbackProvider'

@@ -1,5 +1,6 @@
-import {type ToastParams, useToast} from '@sanity/ui/toast'
 import {startTransition, useEffect, useState} from 'react'
+
+import {type ToastParams, useToast} from '../../ui-components/toast/useToast'
 /**
  * Workaround to support conditional toast (e.g. a toast that is visible as long as a condition holds true)
  * @hidden

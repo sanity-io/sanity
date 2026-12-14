@@ -6,12 +6,12 @@ import {TrashIcon} from '@sanity/icons/Trash'
 import {type Asset as AssetType} from '@sanity/types'
 // oxlint-disable-next-line no-restricted-imports
 import {Button, Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {type KeyboardEvent, type MouseEvent, useCallback, useMemo, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
 import {css, styled} from 'styled-components'
 import {Text, Flex, Grid, Box, VStack, Icon} from 'ui5'
 
+import {useToast} from '../../../../../ui-components/toast/useToast'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {getHumanFriendlyBytes} from '../../../../field/types/file/diff/helpers'
 import {useClient} from '../../../../hooks/useClient'

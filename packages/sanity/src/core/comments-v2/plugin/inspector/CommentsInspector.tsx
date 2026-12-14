@@ -1,10 +1,10 @@
 import {Layer, useClickOutsideEvent, useLayer} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import * as PathUtils from '@sanity/util/paths'
 import {Fragment, use, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {styled} from 'styled-components'
 import {Flex} from 'ui5'
 
+import {useToast} from '../../../../ui-components/toast/useToast'
 import {type DocumentInspectorProps} from '../../../config/document/inspector'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {useCurrentUser} from '../../../store/user/hooks'

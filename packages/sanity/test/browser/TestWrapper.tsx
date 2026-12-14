@@ -1,8 +1,5 @@
 import {type SanityClient} from '@sanity/client'
 import {ResourceProvider} from '@sanity/sdk-react'
-import {Card, LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme, type RootTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
 import {clsx} from 'clsx'
 import memoize from 'lodash-es/memoize.js'
 import noop from 'lodash-es/noop.js'
@@ -17,6 +14,7 @@ import {
 } from 'sanity'
 import {ColorSchemeProvider} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {type LocaleResourceBundle} from 'sanity/i18n'
+import {Box} from 'ui5'
 
 import {ChangeConnectorRoot} from '../../src/core/changeIndicators/overlay/ChangeConnectorRoot'
 import {AssetLimitUpsellProvider} from '../../src/core/limits/context/assets/AssetLimitUpsellProvider'
@@ -32,6 +30,8 @@ import {PaneContent} from '../../src/structure/components/pane/PaneContent'
 import {PaneLayout} from '../../src/structure/components/pane/PaneLayout'
 import {structureUsEnglishLocaleBundle} from '../../src/structure/i18n'
 import {changeConnectorRoot} from '../../src/structure/panes/document/document-layout/DocumentLayout.css'
+import {LayerProvider} from '../../src/ui-components/layer/LayerProvider'
+import {ToastProvider} from '../../src/ui-components/toast/ToastProvider'
 import {createMockSanityClient} from '../../test/mocks/mockSanityClient'
 import {getMockWorkspace} from '../../test/testUtils/getMockWorkspaceFromConfig'
 
@@ -53,8 +53,6 @@ interface TestWrapperProps {
   /** Root options for the mock workspace, e.g. `tools` or a root-only flag such as `tasks` */
   workspaceOptions?: Partial<WorkspaceOptions>
 }
-const studioThemeConfig: RootTheme = buildTheme()
-
 function StyledChangeConnectorRoot(props: ComponentProps<typeof ChangeConnectorRoot>) {
   const {className, ...restProps} = props
 
@@ -141,50 +139,50 @@ const TestWrapperContents = (
 
   return (
     <RouterProvider router={router} state={{}} onNavigate={noop}>
-      <ThemeProvider theme={studioThemeConfig}>
-        <ToastProvider>
-          <LayerProvider>
-            <WorkspaceProvider workspace={mockWorkspace}>
-              {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
-              <ResourceProvider
-                projectId={mockWorkspace.projectId}
-                dataset={mockWorkspace.dataset}
-                requestTagPrefix="studio"
-                fallback={null}
-              >
-                <ResourceCacheProvider>
-                  <AssetLimitUpsellProvider>
-                    <CopyPasteProvider>
-                      <ColorSchemeProvider>
-                        <UserColorManagerProvider>
-                          <StyledChangeConnectorRoot
-                            isReviewChangesOpen={false}
-                            onOpenReviewChanges={noop}
-                            onSetFocus={noop}
+      <ToastProvider>
+        <LayerProvider>
+          <WorkspaceProvider workspace={mockWorkspace}>
+            {/* The App SDK instance WorkspaceLoader mounts for the Studio's primary workspace */}
+            <ResourceProvider
+              projectId={mockWorkspace.projectId}
+              dataset={mockWorkspace.dataset}
+              requestTagPrefix="studio"
+              fallback={null}
+            >
+              <ResourceCacheProvider>
+                <AssetLimitUpsellProvider>
+                  <CopyPasteProvider>
+                    <ColorSchemeProvider>
+                      <UserColorManagerProvider>
+                        <StyledChangeConnectorRoot
+                          isReviewChangesOpen={false}
+                          onOpenReviewChanges={noop}
+                          onSetFocus={noop}
+                        >
+                          <PerspectiveProvider
+                            selectedPerspectiveName={undefined}
+                            excludedPerspectives={EMPTY_ARRAY}
                           >
-                            <PerspectiveProvider
-                              selectedPerspectiveName={undefined}
-                              excludedPerspectives={EMPTY_ARRAY}
-                            >
-                              <PaneLayout height="fill">
-                                <Pane id="test-pane">
-                                  <PaneContent>
-                                    <Card padding={3}>{children}</Card>
-                                  </PaneContent>
-                                </Pane>
-                              </PaneLayout>
-                            </PerspectiveProvider>
-                          </StyledChangeConnectorRoot>
-                        </UserColorManagerProvider>
-                      </ColorSchemeProvider>
-                    </CopyPasteProvider>
-                  </AssetLimitUpsellProvider>
-                </ResourceCacheProvider>
-              </ResourceProvider>
-            </WorkspaceProvider>
-          </LayerProvider>
-        </ToastProvider>
-      </ThemeProvider>
+                            <PaneLayout height="fill">
+                              <Pane id="test-pane">
+                                <PaneContent>
+                                  <Box tone="default" padding={3}>
+                                    {children}
+                                  </Box>
+                                </PaneContent>
+                              </Pane>
+                            </PaneLayout>
+                          </PerspectiveProvider>
+                        </StyledChangeConnectorRoot>
+                      </UserColorManagerProvider>
+                    </ColorSchemeProvider>
+                  </CopyPasteProvider>
+                </AssetLimitUpsellProvider>
+              </ResourceCacheProvider>
+            </ResourceProvider>
+          </WorkspaceProvider>
+        </LayerProvider>
+      </ToastProvider>
     </RouterProvider>
   )
 }

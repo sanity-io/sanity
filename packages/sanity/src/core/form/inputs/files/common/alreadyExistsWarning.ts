@@ -1,6 +1,6 @@
 import {type AssetSourceUploadFile} from '@sanity/types'
-import {type useToast} from '@sanity/ui/toast'
 
+import {type useToast} from '../../../../../ui-components/toast/useToast'
 import {type TFunction} from '../../../../i18n/types'
 
 /**
