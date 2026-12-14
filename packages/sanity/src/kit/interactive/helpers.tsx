@@ -154,9 +154,9 @@ export function emitChange<T extends NativeControl>(
   nativeEvent: Event | undefined,
   onChange: ((event: ChangeEvent<T>) => void) | undefined,
 ): void {
-  const previous: Record<string, unknown> = {}
-  const target = control as Record<string, unknown>
-  for (const key of Object.keys(next)) previous[key] = target[key]
+  const previous = Object.fromEntries(
+    Object.keys(next).map((key) => [key, Reflect.get(control, key)]),
+  )
   Object.assign(control, next)
   try {
     onChange?.(createChangeEvent(control, nativeEvent))
