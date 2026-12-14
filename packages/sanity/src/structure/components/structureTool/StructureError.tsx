@@ -1,21 +1,14 @@
 import {generateHelpUrl} from '@sanity/generate-help-url'
 import {SyncIcon} from '@sanity/icons/Sync'
-import {Card, Container} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
-import {Heading, Code, Text, Box, Flex, VStack, Link} from 'ui5'
+import {Box, Code, Container, Flex, Heading, Link, Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {toneClassName} from '../../../ui-components/tones/tones'
 import {structureLocaleNamespace} from '../../i18n'
 import {SerializeError} from '../../structureBuilder/SerializeError'
 import {PaneResolutionError} from '../../structureResolvers/PaneResolutionError'
-
-const PathSegment = styled.span`
-  &:not(:last-child)::after {
-    content: ' ➝ ';
-    opacity: 0.5;
-  }
-`
+import {pathSegment} from './StructureError.css'
 
 function formatStack(stack: string) {
   return (
@@ -54,13 +47,13 @@ export function StructureError({error, onReload}: StructureErrorProps) {
   const helpId = (cause instanceof SerializeError && cause.helpId) || error.helpId
 
   return (
-    <Card height="fill" overflow="auto" padding={4} sizing="border" tone="critical">
-      <Container>
+    <Box className={toneClassName('critical')} height="100%" overflow="auto" padding={4}>
+      <Container size={2}>
         <Heading as="h2" trim>
           {t('structure-error.header.text')}
         </Heading>
 
-        <Card marginTop={4} padding={4} radius={2} overflow="auto" shadow={1} tone="inherit">
+        <Box marginTop={4} overflow="auto" padding={4} radius={2} shadow={1}>
           {path.length > 0 && (
             <VStack gap={2}>
               <Text size={1} weight="medium" as="div" trim={true} tone="critical">
@@ -70,7 +63,9 @@ export function StructureError({error, onReload}: StructureErrorProps) {
                 {/* TODO: it seems like the path is off by one and includes */}
                 {/* `root` twice  */}
                 {path.slice(1).map((segment, i) => (
-                  <PathSegment key={`${segment}-${i}`}>{segment}</PathSegment>
+                  <span className={pathSegment} key={`${segment}-${i}`}>
+                    {segment}
+                  </span>
                 ))}
               </Code>
             </VStack>
@@ -106,8 +101,8 @@ export function StructureError({error, onReload}: StructureErrorProps) {
               onClick={onReload}
             />
           </Box>
-        </Card>
+        </Box>
       </Container>
-    </Card>
+    </Box>
   )
 }

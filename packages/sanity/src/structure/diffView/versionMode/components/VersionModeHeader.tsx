@@ -2,24 +2,12 @@ import {ArrowRightIcon} from '@sanity/icons/ArrowRight'
 import {CloseIcon} from '@sanity/icons/Close'
 import {LockIcon} from '@sanity/icons/Lock'
 import {TransferIcon} from '@sanity/icons/Transfer'
-import {
-  Badge,
-  // oxlint-disable-next-line no-restricted-imports -- we need more control over how the `Button` component is rendered
-  Button,
-  // oxlint-disable-next-line no-restricted-imports -- the resolved menu button props are spread onto the `@sanity/ui` Button above
-  type ButtonProps,
-  type ButtonTone,
-} from '@sanity/ui'
-import {
-  // oxlint-disable-next-line no-restricted-imports -- the `VersionModeHeader` component needs more control over how the `MenuItem` component is rendered
-  MenuItem,
-} from '@sanity/ui/menu'
 // oxlint-disable-next-line @sanity/i18n/no-i18next-import -- figure out how to have the linter be fine with importing types-only
 import {type TFunction} from 'i18next'
 import {type ComponentType, useMemo} from 'react'
 import {type ReleaseDocument, type TargetPerspective, useWorkspace} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Icon} from 'ui5'
+import {Badge, Box, Flex, Icon, Text} from 'ui5'
 
 import {type DocumentLayoutProps} from '../../../../core/config/types'
 import {useEditState} from '../../../../core/hooks/useEditState'
@@ -40,14 +28,21 @@ import {
   getVersionId,
   isSystemBundleName,
 } from '../../../../core/util/draftUtils'
+import {Button, type ButtonProps} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
+import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {type ButtonTone} from '../../../../ui-components/tones/tones'
 import {structureLocaleNamespace} from '../../../i18n'
 import {useDiffViewRouter} from '../../hooks/useDiffViewRouter'
 import {useDiffViewState} from '../../hooks/useDiffViewState'
 import {findRelease} from '../../utils/findRelease'
 import {DocumentGroupPickerMenu} from './DocumentGroupPickerMenu'
-import {versionModeHeaderLayout, versionModeHeaderLayoutSection} from './VersionModeHeader.css'
+import {
+  versionModeHeaderClose,
+  versionModeHeaderLayout,
+  versionModeHeaderLayoutSection,
+} from './VersionModeHeader.css'
 
 /**
  * The header component that is rendered when diff view is being used to compare versions of a
@@ -141,13 +136,14 @@ export const VersionModeHeader: ComponentType<
   )
 
   const closeButton = (
-    <Box
-      padding={3}
-      style={{
-        justifySelf: 'end',
-      }}
-    >
-      <Button icon={CloseIcon} mode="bleed" onClick={exitDiffView} padding={2} />
+    <Box className={versionModeHeaderClose} padding={3}>
+      <Button
+        aria-label={t('document-inspector.close-button.tooltip')}
+        icon={CloseIcon}
+        mode="bleed"
+        onClick={exitDiffView}
+        tooltipProps={null}
+      />
     </Box>
   )
 
@@ -266,11 +262,7 @@ const VersionMenu: ComponentType<VersionMenuProps> = ({
   } = useWorkspace()
 
   if (releasesState === 'error') {
-    return (
-      <Badge tone="critical" radius={3}>
-        {tStructure('compare-version.error.loadReleases.title')}
-      </Badge>
-    )
+    return <Badge tone="critical" text={tStructure('compare-version.error.loadReleases.title')} />
   }
 
   return (
@@ -280,10 +272,9 @@ const VersionMenu: ComponentType<VersionMenuProps> = ({
         <Button
           type="button"
           mode="bleed"
-          padding={2}
-          paddingRight={3}
           radius="full"
           selected
+          tooltipProps={null}
           {...getMenuButtonProps({selected, tCore, tStructure, releasesState})}
         />
       }
@@ -366,62 +357,70 @@ const VersionMenuItem: ComponentType<VersionMenuItemProps> = ({
     const releasePerspective = type === 'published' ? PUBLISHED : LATEST
 
     return (
-      <MenuItem padding={1} paddingRight={3} onClick={onClick} pressed={isSelected}>
-        <Flex gap={1}>
-          <ReleaseAvatar padding={2} release={releasePerspective} />
-          <Box paddingY={2}>
-            <Text
-              size={1}
-              weight="medium"
-              style={{color: 'var(--card-fg-color)'}}
-              as="div"
-              trim={true}
-            >
-              {tStructure(['compare-versions.status', type].join('.'))}
-            </Text>
-          </Box>
-        </Flex>
-      </MenuItem>
+      <MenuItem
+        onClick={onClick}
+        pressed={isSelected}
+        renderMenuItem={() => (
+          <Flex gap={1}>
+            <ReleaseAvatar padding={2} release={releasePerspective} />
+            <Box paddingY={2}>
+              <Text
+                size={1}
+                weight="medium"
+                style={{color: 'var(--card-fg-color)'}}
+                as="div"
+                trim={true}
+              >
+                {tStructure(['compare-versions.status', type].join('.'))}
+              </Text>
+            </Box>
+          </Flex>
+        )}
+      />
     )
   }
 
   return (
-    <MenuItem padding={1} paddingRight={3} onClick={onClick} pressed={isSelected}>
-      <Flex gap={1}>
-        <ReleaseAvatar padding={2} release={release} />
-        <Flex
-          flexBasis="0%"
-          flexGrow={1}
-          paddingY={2}
-          paddingRight={2}
-          gap={2}
-          flexDirection="column"
-        >
-          <ReleaseTitle
-            title={release.metadata.title}
-            fallback={tCore('release.placeholder-untitled-release')}
-            textProps={{size: 1, weight: 'medium'}}
-          />
-          {['asap', 'undecided'].includes(release.metadata.releaseType) && (
-            <Text size={1} style={{color: 'var(--card-muted-fg-color)'}} as="div" trim={true}>
-              {tCore(`release.type.${release.metadata.releaseType}`)}
-            </Text>
-          )}
-          {release.metadata.releaseType === 'scheduled' && (
-            <Text size={1} style={{color: 'var(--card-muted-fg-color)'}} as="div" trim={true}>
-              {formatPublishDate(release)}
-            </Text>
-          )}
+    <MenuItem
+      onClick={onClick}
+      pressed={isSelected}
+      renderMenuItem={() => (
+        <Flex gap={1}>
+          <ReleaseAvatar padding={2} release={release} />
+          <Flex
+            flexBasis="0%"
+            flexGrow={1}
+            paddingY={2}
+            paddingRight={2}
+            gap={2}
+            flexDirection="column"
+          >
+            <ReleaseTitle
+              title={release.metadata.title}
+              fallback={tCore('release.placeholder-untitled-release')}
+              textProps={{size: 1, weight: 'medium'}}
+            />
+            {['asap', 'undecided'].includes(release.metadata.releaseType) && (
+              <Text size={1} style={{color: 'var(--card-muted-fg-color)'}} as="div" trim={true}>
+                {tCore(`release.type.${release.metadata.releaseType}`)}
+              </Text>
+            )}
+            {release.metadata.releaseType === 'scheduled' && (
+              <Text size={1} style={{color: 'var(--card-muted-fg-color)'}} as="div" trim={true}>
+                {formatPublishDate(release)}
+              </Text>
+            )}
+          </Flex>
+          <Flex flexBasis="auto" flexGrow={0} flexShrink={0}>
+            {isReleaseScheduledOrScheduling(release) && (
+              <Box padding={2}>
+                <Icon size={1} icon={LockIcon} style={{margin: '-0.375rem'}} />
+              </Box>
+            )}
+          </Flex>
         </Flex>
-        <Flex flexBasis="auto" flexGrow={0} flexShrink={0}>
-          {isReleaseScheduledOrScheduling(release) && (
-            <Box padding={2}>
-              <Icon size={1} icon={LockIcon} style={{margin: '-0.375rem'}} />
-            </Box>
-          )}
-        </Flex>
-      </Flex>
-    </MenuItem>
+      )}
+    />
   )
 }
 
@@ -435,7 +434,13 @@ function getMenuButtonProps({
   selected?: TargetPerspective
   tCore: TFunction
   tStructure: TFunction
-}): Pick<ButtonProps, 'text' | 'tone' | 'icon' | 'iconRight' | 'disabled'> {
+}): {
+  text: string
+  tone: ButtonTone
+  icon?: ButtonProps['icon']
+  iconRight?: ButtonProps['iconRight']
+  disabled?: boolean
+} {
   if (releasesState === 'pending') {
     return {
       text: tCore('common.loading'),
@@ -467,7 +472,7 @@ function getMenuButtonProps({
   }
 
   return {
-    text: selected,
+    text: selected ?? '',
     // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals
     icon: <ReleaseAvatar padding={1} releaseType="undecided" />,
     tone: 'neutral',

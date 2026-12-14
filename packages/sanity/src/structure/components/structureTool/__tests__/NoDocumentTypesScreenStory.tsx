@@ -1,6 +1,7 @@
-import {Card} from '@sanity/ui'
+import {Box} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {NoDocumentTypesScreen} from '../NoDocumentTypesScreen'
 
 const FRAME_STYLE = {height: 320}
@@ -14,11 +15,11 @@ const FRAME_STYLE = {height: 320}
 export function NoDocumentTypesScreenStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
+      <Box className={toneClassName()} padding={4}>
         <div style={FRAME_STYLE}>
           <NoDocumentTypesScreen />
         </div>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

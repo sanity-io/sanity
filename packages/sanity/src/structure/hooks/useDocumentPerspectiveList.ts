@@ -1,4 +1,3 @@
-import {type BadgeTone} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
 import {type TargetPerspective, usePerspective, useWorkspace} from 'sanity'
 
@@ -15,6 +14,7 @@ import {getVersionFromId, isDraftId, isPublishedId, isVersionId} from '../../cor
 import {getDocumentVersionVariantId} from '../../core/util/getDocumentVersionVariant'
 import {useAllVariants} from '../../core/variants/store/useAllVariants'
 import {getVariantTitle} from '../../core/variants/tool/util'
+import {type BadgeTone} from '../../ui-components/tones/tones'
 import {isLiveEditEnabled} from '../components/paneItem/helpers'
 import {usePaneRouter} from '../components/paneRouter/usePaneRouter'
 import {useDocumentPane} from '../panes/document/useDocumentPane'

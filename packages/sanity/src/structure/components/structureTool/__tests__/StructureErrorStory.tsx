@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {HELP_URL, SerializeError} from '../../../structureBuilder/SerializeError'
 import {PaneResolutionError} from '../../../structureResolvers/PaneResolutionError'
 import {StructureError} from '../StructureError'
@@ -41,7 +41,7 @@ function serializeErrorMessageOnly(): PaneResolutionError {
 export function StructureErrorStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4}>
+      <Box className={toneClassName()} padding={4}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -60,7 +60,7 @@ export function StructureErrorStory() {
             </div>
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

@@ -1,9 +1,9 @@
-import {type BadgeTone, Card} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {type ReactNode, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type SchemaType, type TargetPerspective} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, VStack, type TextProps} from 'ui5'
+import {Box, Flex, Text, type TextProps, VStack} from 'ui5'
 
 import {getReleasePerspective} from '../../../core/components/documentStatus/getReleasePerspective'
 import {useDocumentVersionTitle} from '../../../core/hooks/useDocumentVersionTitle'
@@ -29,7 +29,8 @@ import {getDocumentVariantType} from '../../../core/util/getDocumentVariantType'
 import {getDocumentVersionVariantId} from '../../../core/util/getDocumentVersionVariant'
 import {getVariantId} from '../../../core/variants/tool/util'
 import {type VariantId} from '../../../core/variants/types'
-import {ellipsisText, variantEllipsisText} from './VersionsPreviewList.css'
+import {type BadgeTone, toneClassName} from '../../../ui-components/tones/tones'
+import {badgeSurface, ellipsisText, variantEllipsisText} from './VersionsPreviewList.css'
 
 const INITIAL_PREVIEW_STATE: PreviewState = {snapshot: null, isLoading: true, original: null}
 
@@ -43,14 +44,14 @@ function VersionBadge({
   children: ReactNode
 }) {
   return (
-    <Card border radius="full">
-      <Card radius={'full'} tone={tone} style={{backgroundColor: 'transparent'}}>
+    <Box border radius="full">
+      <Box className={clsx(toneClassName(tone), badgeSurface)} radius="full">
         <Flex alignItems="center" gap={2} paddingY={2} paddingRight={3} paddingLeft={2}>
           <ReleaseAvatarIcon release={avatar} />
           {children}
         </Flex>
-      </Card>
-    </Card>
+      </Box>
+    </Box>
   )
 }
 
@@ -277,12 +278,12 @@ export const VersionsPreviewList = ({
   }
 
   return (
-    <Card border padding={1} radius={2}>
+    <Box border className={toneClassName()} padding={1} radius={2}>
       <VStack>
         {documentVersions?.map((version) => (
           <VersionItemPreview key={version} versionId={version} schemaType={schemaType} />
         ))}
       </VStack>
-    </Card>
+    </Box>
   )
 }

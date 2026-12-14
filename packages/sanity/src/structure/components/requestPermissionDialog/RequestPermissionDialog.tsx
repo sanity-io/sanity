@@ -1,5 +1,4 @@
 import {useTelemetry} from '@sanity/telemetry/react'
-import {Card, TextInput} from '@sanity/ui'
 import {useId, useMemo, useState} from 'react'
 import {useSyncObservable} from 'react-rx'
 import {catchError, map, type Observable, of, startWith} from 'rxjs'
@@ -8,7 +7,9 @@ import {useTranslation} from 'sanity/i18n'
 import {Text, Box, Flex, VStack} from 'ui5'
 
 import {Dialog} from '../../../ui-components/dialog/Dialog'
+import {TextInput} from '../../../ui-components/textInput/TextInput'
 import {useToast} from '../../../ui-components/toast/useToast'
+import {toneClassName} from '../../../ui-components/tones/tones'
 import {structureLocaleNamespace} from '../../i18n'
 import {AskToEditRequestSent} from './__telemetry__/RequestPermissionDialog.telemetry'
 import {dialogBody} from './RequestPermissionDialog.css'
@@ -140,7 +141,7 @@ export function RequestPermissionDialog({
             {t('request-permission-dialog.description.text')}
           </Text>
           {hasTooManyRequests || hasBeenDenied ? (
-            <Card tone={'caution'} padding={3} radius={2} shadow={1}>
+            <Box className={toneClassName('caution')} padding={3} radius={2} shadow={1}>
               <Text size={1} as="div" trim={true} tone="caution">
                 {hasTooManyRequests && (
                   <>{msgError ?? t('request-permission-dialog.warning.limit-reached.text')}</>
@@ -149,7 +150,7 @@ export function RequestPermissionDialog({
                   <>{msgError ?? t('request-permission-dialog.warning.denied.text')}</>
                 )}
               </Text>
-            </Card>
+            </Box>
           ) : (
             <Flex gap={3} paddingBottom={0} flexDirection="column">
               <TextInput
