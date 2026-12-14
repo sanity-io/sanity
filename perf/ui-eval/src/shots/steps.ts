@@ -7,7 +7,12 @@ const STEP_TIMEOUT = 30_000
 
 export async function waitVisible(page: Page, selectors: Selector[], timeout = 120_000) {
   for (const selector of selectors) {
-    await page.locator(selector).first().waitFor({state: 'visible', timeout})
+    // Closed overlays and collapsed fields keep hidden copies in the DOM, so match any visible one
+    await page
+      .locator(selector)
+      .filter({visible: true})
+      .first()
+      .waitFor({state: 'visible', timeout})
   }
 }
 

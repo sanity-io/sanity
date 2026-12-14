@@ -106,12 +106,20 @@ export interface PageSnapshot {
   textRects: Rect[]
   /** Visible text in document order, used to tell content drift from rendering changes. */
   text: string
+  /** Boxes of the manifest's volatile elements (live data such as presence), masked like text. */
+  volatileRects: Rect[]
   styleSamples: StyleSample[]
   counts: {elements: number; textRects: number; candidates: number}
 }
 
 /** Text boxes for masking, visible text, and computed-style samples for theme conformance. */
-export function collectSnapshot({maxSamples}: {maxSamples: number}): PageSnapshot {
+export function collectSnapshot({
+  maxSamples,
+  volatile,
+}: {
+  maxSamples: number
+  volatile: string[]
+}): PageSnapshot {
   const vw = window.innerWidth
   const vh = window.innerHeight
   const visible = (el: Element) =>
@@ -218,9 +226,18 @@ export function collectSnapshot({maxSamples}: {maxSamples: number}): PageSnapsho
     }
   })
 
+  const volatileRects: [number, number, number, number][] = []
+  for (const selector of volatile) {
+    for (const el of document.querySelectorAll(selector)) {
+      const clipped = visible(el) ? clip(el.getBoundingClientRect()) : null
+      if (clipped) volatileRects.push(clipped)
+    }
+  }
+
   return {
     textRects,
     text: textParts.join('\n'),
+    volatileRects,
     styleSamples,
     counts: {
       elements: document.body.getElementsByTagName('*').length,

@@ -31,6 +31,7 @@ export interface ShotRecord {
   durationMs: number
   blockedRequests: string[]
   textRects: Rect[]
+  volatileRects: Rect[]
   textHash: string
   textLength: number
   styleSamples: StyleSample[]
@@ -109,6 +110,7 @@ async function captureJob(
     path: expandPath(session.manifest, job.state.path),
     blockedRequests: [],
     textRects: [],
+    volatileRects: [],
     textHash: '',
     textLength: 0,
     styleSamples: [],
@@ -125,7 +127,10 @@ async function captureJob(
     await settle(page)
     await page.evaluate(snapFloatingUi)
     const shot = await stableScreenshot(page)
-    const snapshot = await page.evaluate(collectSnapshot, {maxSamples: options.maxStyleSamples})
+    const snapshot = await page.evaluate(collectSnapshot, {
+      maxSamples: options.maxStyleSamples,
+      volatile: session.manifest.volatile ?? [],
+    })
     const axe = options.axeDir && job.state.axe !== false ? await runAxe(page) : null
     return {
       png: shot.buffer,
@@ -140,6 +145,7 @@ async function captureJob(
         durationMs: Math.round(performance.now() - started),
         blockedRequests: [...blocked],
         textRects: snapshot.textRects,
+        volatileRects: snapshot.volatileRects,
         textHash: sha1(snapshot.text),
         textLength: snapshot.text.length,
         styleSamples: snapshot.styleSamples,

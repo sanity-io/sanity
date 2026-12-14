@@ -72,6 +72,8 @@ export interface StateManifest {
   seed: number
   viewports: Record<ViewportName, {width: number; height: number}>
   documents: Record<string, {type: string; id: string; notes?: string}>
+  /** CSS selectors for live, shared-project UI (presence) that the masked diff ignores. */
+  volatile?: string[]
   surfaces: SurfaceDefinition[]
   keyboardWalks: KeyboardWalkDefinition[]
 }

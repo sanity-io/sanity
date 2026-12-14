@@ -103,6 +103,7 @@
       "id": "1e94255f-4917-442b-af99-6ba90c8109ad"
     }
   },
+  "volatile": ["button[aria-label=\"Global presence\"]"],
   "surfaces": [
     {
       "id": "login",
@@ -454,7 +455,9 @@
           "id": "errors",
           "title": "Document with validation errors",
           "path": "/intent/edit/id={validation};type=validationTest",
-          "ready": ["[data-testid=\"input-validation-icon-error\"]"]
+          "ready": [
+            "[data-testid=\"form-view\"] [data-testid^=\"field-\"] [data-testid=\"input-validation-icon-error\"]"
+          ]
         },
         {
           "id": "group-tab",

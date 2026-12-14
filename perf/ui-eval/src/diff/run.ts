@@ -118,7 +118,11 @@ export async function runDiff({
       const second = decodePng(fs.readFileSync(path.join(reference, `${id}.png`)))
       const width = Math.max(first.width, second.width)
       const height = Math.max(first.height, second.height)
-      const mask = rectsToMask([...a.textRects, ...b.textRects], width, height)
+      const mask = rectsToMask(
+        [...a.textRects, ...b.textRects, ...a.volatileRects, ...b.volatileRects],
+        width,
+        height,
+      )
       const result = compareImages(first, second, mask)
       fs.writeFileSync(path.join(imagesDir, `${id}.diff.png`), encodePng(result.diff))
       diffs.push({
