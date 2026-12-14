@@ -1,6 +1,4 @@
-import {Card} from '@sanity/ui'
-import {Text, Box, VStack} from 'ui5'
-
+import {Box, Card, Text, VStack} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../i18n'
 

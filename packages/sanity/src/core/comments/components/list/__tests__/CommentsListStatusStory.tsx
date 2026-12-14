@@ -1,8 +1,7 @@
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card, Text, VStack} from '../../../../../ui-kit'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
 import {CommentsListStatus} from '../CommentsListStatus'
 

@@ -1,8 +1,6 @@
-// oxlint-disable-next-line no-restricted-imports
-import {Button as UIButton} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
-import {Grid} from 'ui5'
 
+import {Button as UIButton, Grid} from '../../../../ui-kit'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {COMMENT_REACTION_EMOJIS} from '../../constants'
 import {commentsLocaleNamespace} from '../../i18n'
