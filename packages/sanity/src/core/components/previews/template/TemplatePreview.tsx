@@ -1,13 +1,14 @@
-import {rem, TextSkeleton} from '@sanity/ui'
 import {type ElementType, isValidElement, type ReactNode} from 'react'
 import {isValidElementType} from 'react-is'
-import {styled} from 'styled-components'
 import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {rem} from '../../../../ui-components/hooks/units'
+import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'
 import {Media, type MediaProps} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {type PreviewMediaDimensions} from '../types'
+import {templateRoot} from './TemplatePreview.css'
 
 /**
  * @hidden
@@ -28,32 +29,7 @@ const DEFAULT_MEDIA_DIMENSION: PreviewMediaDimensions = {
   dpr: getDevicePixelRatio(),
 }
 
-const Root = styled(Box)`
-  height: 100%;
-
-  a {
-    color: currentColor;
-    text-decoration: none;
-  }
-
-  svg[data-sanity-icon] {
-    margin: 0;
-  }
-`
-
-const HeaderFlex = styled(Flex).attrs({alignItems: 'center'})`
-  height: ${rem(PREVIEW_SIZES.default.media.height)};
-`
-
-const TitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1})`
-  max-width: ${rem(160)};
-  width: 80%;
-`
-
-const SubtitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(120)};
-  width: 60%;
-`
+const HEADER_HEIGHT = rem(PREVIEW_SIZES.default.media.height)
 
 /**
  * @hidden
@@ -71,20 +47,20 @@ export function TemplatePreview(props: TemplatePreviewProps) {
 
   if (isPlaceholder) {
     return (
-      <Root>
-        <HeaderFlex>
+      <Box className={templateRoot}>
+        <Flex alignItems="center" height={HEADER_HEIGHT}>
           <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
-            <TitleSkeleton />
-            <SubtitleSkeleton />
+            <TextSkeleton animated maxWidth={rem(160)} radius={1} width="80%" />
+            <TextSkeleton animated maxWidth={rem(120)} radius={1} size={1} width="60%" />
           </Flex>
-        </HeaderFlex>
-      </Root>
+        </Flex>
+      </Box>
     )
   }
 
   return (
-    <Root>
-      <HeaderFlex>
+    <Box className={templateRoot}>
+      <Flex alignItems="center" height={HEADER_HEIGHT}>
         <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
           {isValidElementType(Title) && (
             <Text truncate={1} as="div" trim={true}>
@@ -114,7 +90,7 @@ export function TemplatePreview(props: TemplatePreviewProps) {
             <Media dimensions={mediaDimensions} layout="default" media={media} />
           </Flex>
         )}
-      </HeaderFlex>
+      </Flex>
 
       {description && (
         <Box marginTop={3}>
@@ -123,6 +99,6 @@ export function TemplatePreview(props: TemplatePreviewProps) {
           </Text>
         </Box>
       )}
-    </Root>
+    </Box>
   )
 }

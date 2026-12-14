@@ -2,10 +2,10 @@ import {type ReleaseDocument} from '@sanity/client'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {LockIcon} from '@sanity/icons/Lock'
-import {AvatarCounter, AvatarStack, Card} from '@sanity/ui'
 import {type ReactNode, useMemo, useState} from 'react'
-import {Flex, Icon, Text} from 'ui5'
+import {AvatarCounter, AvatarStack, Box, Flex, Icon, Text} from 'ui5'
 
+import {toneClassName} from '../../../ui-components/tones/tones'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useCompactTimeAgo} from '../../hooks/useRelativeTime'
 import {useSchema} from '../../hooks/useSchema'
@@ -205,7 +205,6 @@ function FlyoutRow(props: {
       onMouseLeave={() => setHovered(false)}
       radius={2}
       role="menuitem"
-      sizing="border"
       style={{
         display: 'block',
         width: '100%',
@@ -628,9 +627,10 @@ export function DocumentVersionsFlyoutList(props: {
 
   if (loading) {
     return (
-      <Card
+      <Box
         aria-label={t('document-group.flyout.title')}
         border
+        className={toneClassName('default')}
         data-testid="document-versions-flyout-loading"
         padding={3}
         radius={3}
@@ -638,14 +638,15 @@ export function DocumentVersionsFlyoutList(props: {
         <Text muted size={1}>
           {t('common.loading')}
         </Text>
-      </Card>
+      </Box>
     )
   }
 
   return (
-    <Card
+    <Box
       aria-label={t('document-group.flyout.title')}
       border
+      className={toneClassName('default')}
       data-testid="document-versions-flyout"
       radius={3}
       role="menu"
@@ -715,6 +716,6 @@ export function DocumentVersionsFlyoutList(props: {
           renderTrailing={() => <Icon icon={ChevronRightIcon} size={1} />}
         />
       </div>
-    </Card>
+    </Box>
   )
 }

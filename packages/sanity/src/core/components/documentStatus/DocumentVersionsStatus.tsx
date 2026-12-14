@@ -1,4 +1,3 @@
-import {Card} from '@sanity/ui'
 import {useMemo} from 'react'
 import {Text, Flex, Box, VStack} from 'ui5'
 
@@ -67,7 +66,7 @@ function VersionStatusList({documentGroupId}: {documentGroupId: string}) {
   return (
     <VStack gap={1}>
       {versionGroups.map((group, groupIndex, allGroups) => (
-        <Card
+        <Box
           borderBottom={groupIndex < allGroups.length - 1}
           key={group.variantId ?? 'default'}
           paddingBottom={groupIndex < allGroups.length - 1 ? 1 : 0}
@@ -75,7 +74,7 @@ function VersionStatusList({documentGroupId}: {documentGroupId: string}) {
           {group.items.map((item) => (
             <VersionStatus key={item.version._id} {...item} />
           ))}
-        </Card>
+        </Box>
       ))}
     </VStack>
   )

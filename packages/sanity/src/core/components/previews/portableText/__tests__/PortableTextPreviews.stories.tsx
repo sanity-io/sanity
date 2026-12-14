@@ -1,8 +1,8 @@
 import {ImageIcon} from '@sanity/icons/Image'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, Box, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
+import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {BlockImagePreview} from '../BlockImagePreview'
 import {BlockPreview} from '../BlockPreview'
 
@@ -59,16 +59,16 @@ function Labelled({label, children}: {label: string; children: React.ReactNode})
       >
         {label}
       </Text>
-      <Card border radius={2} tone="inherit">
+      <Box border radius={2}>
         {children}
-      </Card>
+      </Box>
     </VStack>
   )
 }
 
 export const States: Story = {
   render: () => (
-    <Card padding={4}>
+    <Box className={toneClassName()} padding={4}>
       <Flex gap={5} alignItems="flex-start">
         <Box style={{width: 360}}>
           <VStack gap={5}>
@@ -106,6 +106,6 @@ export const States: Story = {
           </VStack>
         </Box>
       </Flex>
-    </Card>
+    </Box>
   ),
 }

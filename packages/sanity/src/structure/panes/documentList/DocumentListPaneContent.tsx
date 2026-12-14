@@ -1,10 +1,9 @@
 import {type SanityDocument} from '@sanity/types'
-import {Container} from '@sanity/ui'
 import {clsx} from 'clsx'
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {type GeneralPreviewLayoutKey} from 'sanity'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Heading, Text, Flex, Box} from 'ui5'
+import {Box, Container, Flex, Heading, Text} from 'ui5'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'
@@ -172,7 +171,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     if (hasSearchQuery) {
       return (
         <Flex alignItems="center" flexDirection="column" height="100%" justifyContent="center">
-          <Container width={1}>
+          <Container size={1}>
             <Box paddingX={4} paddingY={5}>
               <Text align="center" muted as="div" trim={true}>
                 {t('panes.document-list-pane.no-documents.text')}
@@ -185,7 +184,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
 
     return (
       <Flex alignItems="center" flexDirection="column" height="100%" justifyContent="center">
-        <Container width={1}>
+        <Container size={1}>
           <Box paddingX={4} paddingY={5}>
             <Text align="center" muted as="div" trim={true}>
               {filterIsSimpleTypeConstraint
@@ -207,7 +206,7 @@ export function DocumentListPaneContent(props: DocumentListPaneContentProps) {
     if (error) {
       return (
         <Flex alignItems="center" flexDirection="column" height="100%" justifyContent="center">
-          <Container width={1}>
+          <Container size={1}>
             <Flex paddingX={4} paddingY={5} gap={4} flexDirection="column">
               <Heading as="h3" trim>
                 {t('panes.document-list-pane.error.title')}

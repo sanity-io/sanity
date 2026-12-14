@@ -1,14 +1,15 @@
-import {type BoxOverflow} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {type ElementType, type HTMLProps, type RefAttributes} from 'react'
+import {Box, type Overflow, type PaddingProps} from 'ui5'
 
-import {Root} from './PaneContent.styles'
+import {paneContentRoot} from './PaneContent.css'
 import {usePane} from './usePane'
 import {usePaneLayout} from './usePaneLayout'
 
 interface PaneContentProps {
   as?: ElementType | keyof React.JSX.IntrinsicElements
-  overflow?: BoxOverflow
-  padding?: number | number[]
+  overflow?: Overflow
+  padding?: PaddingProps['padding']
 }
 
 /**
@@ -20,23 +21,25 @@ export function PaneContent(
     Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref'> &
     RefAttributes<HTMLDivElement>,
 ) {
-  const {ref, as, children, overflow, padding, ...restProps} = props
+  const {ref, as, children, className, overflow, padding, ...restProps} = props
   const {collapsed} = usePane()
   const {collapsed: layoutCollapsed} = usePaneLayout()
 
   return (
-    <Root
+    <Box
+      as={as}
+      className={clsx(paneContentRoot, className)}
       data-testid="pane-content"
-      forwardedAs={as}
-      {...restProps}
-      flex={1}
+      {...(restProps as object)}
+      flexBasis="0%"
+      flexGrow={1}
+      flexShrink={1}
       hidden={collapsed}
       overflow={layoutCollapsed ? undefined : overflow}
       padding={padding}
       ref={ref}
-      tone="inherit"
     >
       {children}
-    </Root>
+    </Box>
   )
 }

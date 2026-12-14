@@ -1,18 +1,19 @@
-import {_raf2, type CardTone} from '@sanity/ui'
 import {memo, useEffect, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {isObservable, type Observable, of} from 'rxjs'
 import {map} from 'rxjs/operators'
 import {useTranslation} from 'sanity/i18n'
-import {styled} from 'styled-components'
 import {Flex} from 'ui5'
 
 import {Delay} from '../../../core/components/Delay'
 import {LoadingBlock} from '../../../core/components/loadingBlock/LoadingBlock'
+import {raf2} from '../../../ui-components/hooks/units'
+import {type CardTone} from '../../../ui-components/tones/tones'
 import {Pane} from '../../components/pane/Pane'
 import {PaneContent} from '../../components/pane/PaneContent'
 import {structureLocaleNamespace} from '../../i18n'
 import {getWaitMessages, type WaitMessage} from './getWaitMessages'
+import {loadingPaneContent} from './LoadingPane.css'
 
 interface LoadingPaneProps {
   delay?: number
@@ -28,15 +29,6 @@ interface LoadingPaneProps {
 
 const DELAY = false
 const DEFAULT_MESSAGE_KEY = 'panes.resolving.default-message'
-
-const Content = styled(Flex)`
-  opacity: 0;
-  transition: opacity 200ms;
-
-  &[data-mounted] {
-    opacity: 1;
-  }
-`
 
 /**
  * @internal
@@ -89,12 +81,13 @@ export const LoadingPane = memo((props: LoadingPaneProps) => {
 
   useEffect(() => {
     if (!contentElement) return undefined
-    return _raf2(() => setMounted(true))
+    return raf2(() => setMounted(true))
   }, [contentElement])
 
   const content = (
-    <Content
+    <Flex
       alignItems="center"
+      className={loadingPaneContent}
       data-mounted={mounted ? '' : undefined}
       flexDirection="column"
       height="100%"
@@ -102,7 +95,7 @@ export const LoadingPane = memo((props: LoadingPaneProps) => {
       ref={setContentElement}
     >
       <LoadingBlock showText title={title || currentMessage} />
-    </Content>
+    </Flex>
   )
 
   return (

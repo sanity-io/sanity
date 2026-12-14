@@ -1,9 +1,12 @@
-import {type ComponentType, isValidElement, type ReactNode} from 'react'
+import {clsx} from 'clsx'
+import {type ComponentType, type CSSProperties, isValidElement, type ReactNode} from 'react'
 import {isValidElementType} from 'react-is'
 import {Text} from 'ui5'
 
+import {rem} from '../../../../ui-components/hooks/units'
+import {PREVIEW_SIZES} from '../constants'
 import {type PreviewLayoutKey, type PreviewMediaDimensions, type PreviewProps} from '../types'
-import {MediaWrapper} from './Media.styled'
+import {mediaWrapper} from './Media.css'
 
 export interface MediaProps {
   border?: boolean
@@ -21,18 +24,21 @@ export interface MediaProps {
 export function Media(props: MediaProps) {
   const {border = true, dimensions, layout, media, radius = 1, responsive = false, styles} = props
 
+  const width = dimensions.width || 0
+  // The frame is square: its height follows the width, as it always has
+  const style: CSSProperties = {
+    '--media-width': responsive ? '100%' : rem(width),
+    '--media-height': responsive ? '100%' : rem(width),
+    '--media-min-width': responsive ? undefined : rem(width),
+    '--media-radius': `var(--sui-radius-${radius})`,
+    '--media-icon-size': PREVIEW_SIZES[layout].icon,
+  }
+
   return (
-    <MediaWrapper
-      $dimensions={dimensions}
-      $layout={layout}
-      $radius={radius}
-      $responsive={responsive}
-      className={styles?.media}
-      data-testid="Media"
-    >
+    <span className={clsx(mediaWrapper, styles?.media)} data-testid="Media" style={style}>
       {renderMedia({dimensions, layout, media})}
       {border && <span data-border />}
-    </MediaWrapper>
+    </span>
   )
 }
 

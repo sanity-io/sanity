@@ -1,18 +1,18 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card, Container} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, Icon, Link} from 'ui5'
+import {Box, Container, Flex, Icon, Link, Text} from 'ui5'
 
+import {toneClassName} from '../../../ui-components/tones/tones'
 import {structureLocaleNamespace} from '../../i18n'
 
 export function NoDocumentTypesScreen() {
   const {t} = useTranslation(structureLocaleNamespace)
 
   return (
-    <Card height="fill">
+    <Box className={toneClassName()} height="100%">
       <Flex alignItems="center" height="100%" justifyContent="center" padding={4}>
-        <Container width={0}>
-          <Card padding={4} radius={2} shadow={1} tone="caution">
+        <Container size={0}>
+          <Box className={toneClassName('caution')} padding={4} radius={2} shadow={1}>
             <Flex>
               <Box>
                 <Icon
@@ -42,9 +42,9 @@ export function NoDocumentTypesScreen() {
                 </Text>
               </Flex>
             </Flex>
-          </Card>
+          </Box>
         </Container>
       </Flex>
-    </Card>
+    </Box>
   )
 }

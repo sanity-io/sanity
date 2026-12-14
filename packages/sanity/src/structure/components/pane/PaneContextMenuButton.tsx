@@ -1,8 +1,8 @@
-import {MenuDivider} from '@sanity/ui/menu'
 import {type ReactNode, useId} from 'react'
 
 import {ContextMenuButton} from '../../../core/components/contextMenuButton/ContextMenuButton'
 import {Menu} from '../../../ui-components/menu/Menu'
+import {MenuDivider} from '../../../ui-components/menu/MenuDivider'
 import {MenuButton} from '../../../ui-components/menuButton/MenuButton'
 import {type PopoverProps} from '../../../ui-components/popover/Popover'
 import {PaneMenuButtonItem} from './PaneMenuButtonItem'

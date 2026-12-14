@@ -1,5 +1,4 @@
 import {type SchemaType} from '@sanity/types'
-import {type BadgeTone} from '@sanity/ui'
 import {useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type DocumentPreviewStore} from 'sanity'
@@ -21,6 +20,7 @@ import {
   isPublishedId,
   isVersionId,
 } from '../../../core/util/draftUtils'
+import {type BadgeTone} from '../../../ui-components/tones/tones'
 
 export interface LinkToExistingPreviewProps {
   documentPreviewStore: DocumentPreviewStore

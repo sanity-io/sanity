@@ -3,24 +3,24 @@ import {CopyIcon} from '@sanity/icons/Copy'
 import {DocumentsIcon} from '@sanity/icons/Documents'
 import {UnknownIcon} from '@sanity/icons/Unknown'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
 import {Translate, useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box, VStack, Icon} from 'ui5'
+import {Box, Flex, Icon, Text, VStack} from 'ui5'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
 import {Button} from '../../../ui-components/button/Button'
 import {useToast} from '../../../ui-components/toast/useToast'
+import {toneClassName} from '../../../ui-components/tones/tones'
 import {structureLocaleNamespace} from '../../i18n'
 import {
-  ChevronWrapper,
-  CrossDatasetReferencesDetails,
-  CrossDatasetReferencesSummary,
-  DocumentIdFlex,
-  OtherReferenceCount,
-  Table,
-} from './ConfirmDeleteDialogBody.styles'
+  chevronWrapper,
+  crossDatasetReferencesDetails,
+  crossDatasetReferencesSummary,
+  documentIdFlex,
+  referencesTable,
+} from './ConfirmDeleteDialogBody.css'
+import {OtherReferenceCount} from './OtherReferenceCount'
 import {ReferencePreviewLink} from './ReferencePreviewLink'
 import {type ReferringDocuments} from './useReferringDocuments'
 import {VersionsPreviewList} from './VersionsPreviewList'
@@ -140,8 +140,15 @@ export function ConfirmDeleteDialogBody({
     <Flex flexDirection="column" gap={4}>
       {confirmationMessage()}
       <div>
-        <Card borderTop padding={1} />
-        <Card padding={3} radius={2} tone="caution" flex="none">
+        <Box borderTop padding={1} />
+        <Box
+          className={toneClassName('caution')}
+          flexBasis="auto"
+          flexGrow={0}
+          flexShrink={0}
+          padding={3}
+          radius={2}
+        >
           <Flex>
             <Icon
               aria-hidden="true"
@@ -163,7 +170,7 @@ export function ConfirmDeleteDialogBody({
               </Text>
             </Box>
           </Flex>
-        </Card>
+        </Box>
       </div>
 
       <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
@@ -177,7 +184,15 @@ export function ConfirmDeleteDialogBody({
           />
         </Text>
       </Box>
-      <Card radius={2} shadow={1} flex="auto" padding={1}>
+      <Box
+        className={toneClassName()}
+        flexBasis="auto"
+        flexGrow={1}
+        flexShrink={1}
+        padding={1}
+        radius={2}
+        shadow={1}
+      >
         <Flex flexDirection="column">
           {internalReferences.totalCount > 0 && (
             <VStack as="ul" gap={2} data-testid="internal-references">
@@ -196,7 +211,8 @@ export function ConfirmDeleteDialogBody({
           )}
 
           {crossDatasetReferences.totalCount > 0 && (
-            <CrossDatasetReferencesDetails
+            <details
+              className={crossDatasetReferencesDetails}
               data-testid="cross-dataset-references"
               style={{
                 // only add the border if needed
@@ -206,13 +222,13 @@ export function ConfirmDeleteDialogBody({
                     : undefined,
               }}
             >
-              <CrossDatasetReferencesSummary>
-                <Card
-                  as="a"
+              <summary className={crossDatasetReferencesSummary}>
+                <Box
+                  className={toneClassName()}
                   marginTop={internalReferences.totalCount > 0 ? 2 : 0}
+                  paddingY={1}
                   radius={2}
                   shadow={1}
-                  paddingY={1}
                 >
                   <Flex alignItems="center" gap={3} paddingX={3} paddingY={1}>
                     <Icon size={1} muted icon={DocumentsIcon} style={{margin: '-0.375rem'}} />
@@ -236,15 +252,15 @@ export function ConfirmDeleteDialogBody({
                         {datasetSubtitle}
                       </Text>
                     </VStack>
-                    <ChevronWrapper>
+                    <div className={chevronWrapper} data-chevron-wrapper="">
                       <Icon muted size={1} icon={ChevronDownIcon} style={{margin: '-0.375rem'}} />
-                    </ChevronWrapper>
+                    </div>
                   </Flex>
-                </Card>
-              </CrossDatasetReferencesSummary>
+                </Box>
+              </summary>
 
               <Box overflow="auto" paddingTop={2}>
-                <Table>
+                <table className={referencesTable}>
                   <thead>
                     <tr>
                       <th>
@@ -289,7 +305,12 @@ export function ConfirmDeleteDialogBody({
                             </Text>
                           </td>
                           <td>
-                            <DocumentIdFlex alignItems="center" gap={2} justifyContent="flex-end">
+                            <Flex
+                              alignItems="center"
+                              className={documentIdFlex}
+                              gap={2}
+                              justifyContent="flex-end"
+                            >
                               <Text truncate={1} size={1} as="div" trim={true}>
                                 {referenceId || 'unavailable'}
                               </Text>
@@ -314,19 +335,19 @@ export function ConfirmDeleteDialogBody({
                                   }}
                                 />
                               )}
-                            </DocumentIdFlex>
+                            </Flex>
                           </td>
                         </tr>
                       ))}
                   </tbody>
-                </Table>
+                </table>
 
                 <OtherReferenceCount {...crossDatasetReferences} />
               </Box>
-            </CrossDatasetReferencesDetails>
+            </details>
           )}
         </Flex>
-      </Card>
+      </Box>
       <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
         <Text size={1} as="div" trim={true}>
           <Translate

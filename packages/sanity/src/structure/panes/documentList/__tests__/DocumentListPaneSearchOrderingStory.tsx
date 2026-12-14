@@ -1,8 +1,8 @@
-import {Card} from '@sanity/ui'
 import noop from 'lodash-es/noop.js'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {
   DocumentListPaneSearchOrdering,
   RELEVANCE_ORDERING_ID,
@@ -17,7 +17,7 @@ import {ORDERINGS} from './DocumentListPaneSearchOrdering.fixture'
 export function DocumentListPaneSearchOrderingStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 360}}>
+      <Box className={toneClassName()} maxWidth="360px" padding={4}>
         <VStack gap={5}>
           <VStack gap={2}>
             <Text muted size={1} weight="medium" as="div" trim={true}>
@@ -50,7 +50,7 @@ export function DocumentListPaneSearchOrderingStory() {
             />
           </VStack>
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

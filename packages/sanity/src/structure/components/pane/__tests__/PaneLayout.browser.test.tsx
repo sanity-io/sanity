@@ -143,7 +143,13 @@ describe('PaneLayout', () => {
       <div style={{display: 'flex', height: 400, overflow: 'hidden'}}>
         {/* Stands in for the studio's tool frame, which scrolls the active tool */}
         <div data-testid="tool-frame" style={{flex: 1, overflow: 'auto'}}>
-          <PaneLayout data-testid="pane-layout" flex={1} minWidth={600}>
+          <PaneLayout
+            data-testid="pane-layout"
+            flexBasis="0%"
+            flexGrow={1}
+            flexShrink={1}
+            minWidth={600}
+          >
             <Pane id="document" minWidth={320}>
               <PaneHeader title="Document" />
               <div style={{flexShrink: 0, height: 2000}} />

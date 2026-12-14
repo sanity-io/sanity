@@ -1,11 +1,11 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {DocumentIcon} from '@sanity/icons/Document'
 import {type DocumentSystem} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {PerspectiveContext} from 'sanity/_singletons'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../test/browser/TestWrapper'
+import {toneClassName} from '../../../../ui-components/tones/tones'
 import {DefaultPreview} from '../../../components/previews/general/DefaultPreview'
 import {type PerspectiveContextValue} from '../../../perspective/types'
 import {
@@ -247,7 +247,7 @@ function DocumentList({
 export function DocumentVersionsStatusIndicatorStory() {
   return (
     <TestWrapper schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
+      <Box className={toneClassName()} maxWidth="420px" padding={4}>
         <VStack gap={5}>
           <DocumentList documents={DRAFT_DOCUMENTS} heading="Drafts" perspective={DRAFTS} />
           <DocumentList
@@ -286,7 +286,7 @@ export function DocumentVersionsStatusIndicatorStory() {
             perspective={UNDECIDED_VARIANT}
           />
         </VStack>
-      </Card>
+      </Box>
     </TestWrapper>
   )
 }

@@ -1,13 +1,13 @@
-import {Card} from '@sanity/ui'
 import {motion, type Variants} from 'motion/react'
 import {useState} from 'react'
 import {type SanityDocument} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 
 import {useSchema} from '../../../core/hooks/useSchema'
 import {SanityDefaultPreview} from '../../../core/preview/components/SanityDefaultPreview'
 import {getReferencePaths} from '../../../core/util/getReferencePaths'
+import {toneClassName} from '../../../ui-components/tones/tones'
 import {structureLocaleNamespace} from '../../i18n'
 import {IncomingReferenceDocumentActions} from './IncomingReferenceDocumentActions'
 import {IncomingReferencePreview} from './IncomingReferencePreview'
@@ -28,13 +28,13 @@ const variants: Variants = {
   },
 }
 const ErrorCard = ({message}: {message: string}) => (
-  <Card border radius={2} padding={1} tone="critical">
+  <Box border className={toneClassName('critical')} padding={1} radius={2}>
     <Box paddingY={4} paddingX={3}>
       <Text size={1} as="div" trim={true} tone="critical">
         {message}
       </Text>
     </Box>
-  </Card>
+  </Box>
 )
 
 export const IncomingReferenceDocument = (props: {

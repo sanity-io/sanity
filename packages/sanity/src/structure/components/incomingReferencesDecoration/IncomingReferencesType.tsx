@@ -1,11 +1,10 @@
 import {AddIcon} from '@sanity/icons/Add'
 import {type SanityDocument, type SchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {Suspense, use, useCallback, useEffect, useMemo, useState} from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {useClient} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Box} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 
 import {CommandList} from '../../../core/components/commandList/CommandList'
 import {type CommandListRenderItemCallback} from '../../../core/components/commandList/types'
@@ -18,6 +17,7 @@ import {DEFAULT_STUDIO_CLIENT_OPTIONS} from '../../../core/studioClient'
 import {getDraftId, getPublishedId, isPublishedId} from '../../../core/util/draftUtils'
 import {Button} from '../../../ui-components/button/Button'
 import {useToast} from '../../../ui-components/toast/useToast'
+import {toneClassName} from '../../../ui-components/tones/tones'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
 import {AddIncomingReference} from './AddIncomingReference'
@@ -222,7 +222,7 @@ function IncomingReferencesTypeList({
           </Text>
         </Box>
       )}
-      <Card radius={2} padding={1} border tone="default">
+      <Box border className={toneClassName()} padding={1} radius={2}>
         {documents.length > 0 ? (
           <IncomingReferencesListContainer $itemCount={documents.length}>
             <CommandList
@@ -269,7 +269,7 @@ function IncomingReferencesTypeList({
             fieldName={fieldName}
           />
         )}
-      </Card>
+      </Box>
       {onLinkDocument ? (
         <Button
           size="large"

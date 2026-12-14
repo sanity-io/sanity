@@ -1,20 +1,15 @@
 import {useMemo} from 'react'
-import {Text, Box} from 'ui5'
+import {Box, Flex, Text} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
 import {CircularProgress} from '../../progress/CircularProgress'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
-import {
-  MediaFlex,
-  MediaSkeleton,
-  ProgressFlex,
-  RootBox,
-  TooltipContentStack,
-} from './MediaPreview.styled'
+import {progressFlex, tooltipContentStack} from './MediaPreview.css'
 
 /**
  * @hidden
@@ -56,7 +51,7 @@ export function MediaPreview(props: MediaPreviewProps) {
     }
 
     return (
-      <TooltipContentStack>
+      <Flex className={tooltipContentStack} flexDirection="column" gap={2}>
         {title && (
           <Text align="center" size={1} weight="medium" as="div" trim={true}>
             {renderPreviewNode(title, 'media')}
@@ -68,19 +63,25 @@ export function MediaPreview(props: MediaPreviewProps) {
             {renderPreviewNode(subtitle, 'media')}
           </Text>
         )}
-      </TooltipContentStack>
+      </Flex>
     )
   }, [subtitle, title])
 
   return (
     <Box padding={2}>
-      <RootBox data-testid="media-preview" flexBasis="0%" flexGrow={1} overflow="hidden">
+      <Box
+        data-testid="media-preview"
+        flexBasis="0%"
+        flexGrow={1}
+        overflow="hidden"
+        position="relative"
+      >
         <div style={STYLES_PADDER} />
 
         <Tooltip content={tooltipContent} disabled={!tooltipContent} placement="top" portal>
-          <MediaFlex>
+          <Flex alignItems="center" inset={0} justifyContent="center" position="absolute">
             {isPlaceholder ? (
-              <MediaSkeleton />
+              <Skeleton animated height="100%" radius={2} width="100%" />
             ) : (
               <Media
                 border={withBorder}
@@ -93,15 +94,21 @@ export function MediaPreview(props: MediaPreviewProps) {
             )}
 
             {typeof progress === 'number' && progress > -1 && (
-              <ProgressFlex>
+              <Flex
+                alignItems="center"
+                className={progressFlex}
+                inset={0}
+                justifyContent="center"
+                position="absolute"
+              >
                 <CircularProgress value={progress} />
-              </ProgressFlex>
+              </Flex>
             )}
-          </MediaFlex>
+          </Flex>
         </Tooltip>
 
         {children}
-      </RootBox>
+      </Box>
     </Box>
   )
 }

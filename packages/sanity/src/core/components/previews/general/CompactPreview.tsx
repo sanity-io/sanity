@@ -1,13 +1,15 @@
-import {rem, Skeleton, TextSkeleton} from '@sanity/ui'
-import {styled} from 'styled-components'
 import {Text, Flex, Box} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {rem} from '../../../../ui-components/hooks/units'
+import {Skeleton} from '../../../../ui-components/skeleton/Skeleton'
+import {TextSkeleton} from '../../../../ui-components/skeleton/TextSkeleton'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
+import {compactRoot} from './CompactPreview.css'
 
 /**
  * @hidden
@@ -21,16 +23,6 @@ const DEFAULT_MEDIA_DIMENSIONS: PreviewMediaDimensions = {
   fit: 'crop',
   dpr: getDevicePixelRatio(),
 }
-
-const Root = styled(Flex)`
-  height: ${rem(PREVIEW_SIZES.compact.media.height)};
-  box-sizing: content-box;
-`
-
-const TitleSkeleton = styled(TextSkeleton).attrs({animated: true, radius: 1, size: 1})`
-  max-width: ${rem(160)};
-  width: 80%;
-`
 
 /**
  * @hidden
@@ -49,15 +41,23 @@ export function CompactPreview(props: CompactPreviewProps) {
 
   if (isPlaceholder) {
     return (
-      <Root
+      <Flex
         alignItems="center"
+        className={compactRoot}
         data-testid="default-preview"
         paddingLeft={media ? 1 : 2}
         paddingRight={2}
         paddingY={1}
       >
         <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2}>
-          {media && <Skeleton animated radius={2} style={PREVIEW_SIZES.compact.media} />}
+          {media && (
+            <Skeleton
+              animated
+              height={rem(PREVIEW_SIZES.compact.media.height)}
+              radius={2}
+              width={rem(PREVIEW_SIZES.compact.media.width)}
+            />
+          )}
 
           <Flex
             data-testid="compact-preview__heading"
@@ -66,18 +66,19 @@ export function CompactPreview(props: CompactPreviewProps) {
             gap={2}
             flexDirection="column"
           >
-            <TitleSkeleton />
+            <TextSkeleton animated maxWidth={rem(160)} radius={1} size={1} width="80%" />
           </Flex>
 
           {statusNode}
         </Flex>
-      </Root>
+      </Flex>
     )
   }
 
   return (
-    <Root
+    <Flex
       alignItems="center"
+      className={compactRoot}
       data-testid="compact-preview"
       paddingLeft={media ? 1 : 2}
       paddingRight={2}
@@ -120,6 +121,6 @@ export function CompactPreview(props: CompactPreviewProps) {
       </Flex>
 
       {children && <Box marginLeft={1}>{children}</Box>}
-    </Root>
+    </Flex>
   )
 }

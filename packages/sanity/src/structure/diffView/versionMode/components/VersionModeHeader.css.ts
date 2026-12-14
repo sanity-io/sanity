@@ -13,3 +13,7 @@ export const versionModeHeaderLayoutSection = css({
   alignItems: 'center',
   overflow: 'hidden',
 })
+
+export const versionModeHeaderClose = css({
+  justifySelf: 'end',
+})

@@ -1,8 +1,8 @@
 import {DocumentIcon} from '@sanity/icons/Document'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
+import {Box, Text, VStack} from 'ui5'
 
+import {toneClassName} from '../../../../../ui-components/tones/tones'
 import {TemplatePreview} from '../TemplatePreview'
 
 /**
@@ -28,9 +28,9 @@ function Labelled({label, children}: {label: string; children: React.ReactNode})
       <Text muted size={1} weight="medium" as="div" trim={true}>
         {label}
       </Text>
-      <Card border padding={2} radius={2} tone="inherit">
+      <Box border padding={2} radius={2}>
         {children}
-      </Card>
+      </Box>
     </VStack>
   )
 }
@@ -45,7 +45,7 @@ function ComponentSubtitle() {
 
 export const States: Story = {
   render: () => (
-    <Card padding={4} style={{maxWidth: 420}}>
+    <Box className={toneClassName()} maxWidth="420px" padding={4}>
       <VStack gap={5}>
         <Labelled label="title only">
           <TemplatePreview title={<>Article</>} />
@@ -78,6 +78,6 @@ export const States: Story = {
           />
         </Labelled>
       </VStack>
-    </Card>
+    </Box>
   ),
 }

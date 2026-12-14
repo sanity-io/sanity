@@ -1,11 +1,12 @@
-import {Text, Flex, Box, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 import {getDevicePixelRatio} from 'use-device-pixel-ratio'
 
+import {rem} from '../../../../ui-components/hooks/units'
 import {Media} from '../_common/Media'
 import {PREVIEW_SIZES} from '../constants'
 import {renderPreviewNode} from '../helpers'
 import {type PreviewMediaDimensions, type PreviewProps} from '../types'
-import {HeaderFlex, MediaCard, RootBox} from './BlockImagePreview.styled'
+import {headerFlex, mediaCard} from './BlockImagePreview.css'
 
 /**
  * @hidden
@@ -47,9 +48,19 @@ export function BlockImagePreview(props: BlockImagePreviewProps) {
   } = props
 
   return (
-    <RootBox>
+    <Box overflow="hidden" radius={1}>
       <VStack>
-        <HeaderFlex paddingBottom={3} paddingLeft={2} paddingRight={1} paddingTop={1}>
+        <Flex
+          alignItems="center"
+          className={headerFlex}
+          height={rem(PREVIEW_SIZES.block.media.height)}
+          paddingBottom={3}
+          paddingLeft={2}
+          paddingRight={1}
+          paddingTop={1}
+          position="relative"
+          zIndex={1}
+        >
           <Flex flexBasis="0%" flexGrow={1} gap={2} flexDirection="column">
             {(title || fallbackTitle) && (
               <Text
@@ -87,15 +98,14 @@ export function BlockImagePreview(props: BlockImagePreviewProps) {
 
             {actions as any}
           </Flex>
-        </HeaderFlex>
+        </Flex>
 
-        <MediaCard
-          $ratio={getRatio(mediaDimensions)}
-          __unstable_checkered
-          display="flex"
-          sizing="border"
+        <Flex
+          className={mediaCard}
+          overflow="hidden"
+          position="relative"
           radius={2}
-          tone="inherit"
+          style={{'--media-card-ratio': getRatio(mediaDimensions)}}
         >
           <Media
             border={false}
@@ -105,7 +115,7 @@ export function BlockImagePreview(props: BlockImagePreviewProps) {
             radius={0}
             responsive
           />
-        </MediaCard>
+        </Flex>
       </VStack>
 
       {description && (
@@ -117,6 +127,6 @@ export function BlockImagePreview(props: BlockImagePreviewProps) {
       )}
 
       {children && <div>{children}</div>}
-    </RootBox>
+    </Box>
   )
 }

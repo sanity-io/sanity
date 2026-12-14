@@ -8,7 +8,6 @@ import {
   type SchemaType,
   type SortOrdering,
 } from '@sanity/types'
-import {Badge, type CardProps} from '@sanity/ui'
 import {
   type ComponentType,
   type MouseEvent,
@@ -20,7 +19,7 @@ import {
   useState,
 } from 'react'
 import {type GeneralPreviewLayoutKey, useNumberFormat} from 'sanity'
-import {Text, Box, Flex, Icon} from 'ui5'
+import {Badge, Box, Flex, Icon, type MarginProps} from 'ui5'
 
 import {DocumentVersionsStatusIndicator} from '../../../core/components/documentStatusIndicator/DocumentVersionsStatusIndicator'
 import {PreviewCard} from '../../../core/components/previewCard/PreviewCard'
@@ -49,9 +48,9 @@ interface PaneItemProps {
   title?: string
   value?: PreviewValue | SanityDocument
   schemaType?: SchemaType
-  margin?: CardProps['margin']
-  marginBottom?: CardProps['marginBottom']
-  marginTop?: CardProps['marginTop']
+  margin?: MarginProps['margin']
+  marginBottom?: MarginProps['marginBottom']
+  marginTop?: MarginProps['marginTop']
 }
 
 /**
@@ -202,7 +201,6 @@ export function PaneItem(props: PaneItemProps) {
       pressed={pressed}
       radius={2}
       selected={selected || clicked}
-      sizing="border"
       tabIndex={-1}
       tone="inherit"
     >

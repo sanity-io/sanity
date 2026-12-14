@@ -1,5 +1,6 @@
 import {type ReactNode} from 'react'
 
+import {useMediaIndex} from '../../../ui-components/hooks/useMediaQuery'
 import {LayerProvider} from '../../../ui-components/layer/LayerProvider'
 import {type ZIndexContextValue} from '../zOffsets/types'
 import {useZIndex} from '../zOffsets/useZIndex'
@@ -19,9 +20,12 @@ export function LegacyLayerProvider({
   zOffset: ZIndexContextValueKey
 }) {
   const zIndex = useZIndex()
-  const zOffsetValue = zIndex[zOffsetKey]
-  // `@sanity/ui` 5 layers do not take a responsive offset: the widest breakpoint's applies
-  const zOffset = Array.isArray(zOffsetValue) ? zOffsetValue.at(-1) : zOffsetValue
+  const mediaIndex = useMediaIndex()
+  const value = zIndex[zOffsetKey]
+  // A list of offsets is a v4 responsive value: entry N applies from breakpoint N up
+  const zOffset = Array.isArray(value)
+    ? (value[Math.min(mediaIndex, value.length - 1)] ?? 0)
+    : value
 
   return <LayerProvider zOffset={zOffset}>{children}</LayerProvider>
 }

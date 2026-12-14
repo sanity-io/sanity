@@ -1,8 +1,7 @@
 import {BookIcon} from '@sanity/icons/Book'
-import {Card, Grid, Stack} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 import {type ReactNode} from 'react'
-import {Text} from 'ui5'
+import {Box, Flex, Grid, Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
 import {BlockImagePreview} from '../../portableText/BlockImagePreview'
@@ -69,9 +68,9 @@ function PreviewByLayout(props: {layout: GeneralPreviewLayoutKey} & SampleProps)
 // thumbnail size so the grid reads as a list of rows.
 function LayoutCard(props: {layout: GeneralPreviewLayoutKey; children: ReactNode}) {
   return (
-    <Card border padding={1} radius={2} style={props.layout === 'media' ? {width: 160} : undefined}>
+    <Box border padding={1} radius={2} width={props.layout === 'media' ? '160px' : undefined}>
       {props.children}
-    </Card>
+    </Box>
   )
 }
 
@@ -123,10 +122,10 @@ export const States: Story = {}
 export const Layouts: Story = {
   render: () => (
     <TestWrapper schemaTypes={[]}>
-      <Stack gap={5}>
-        <Grid gap={4} gridTemplateColumns={2} style={{maxWidth: 720}}>
+      <VStack gap={5}>
+        <Grid gap={4} gridTemplateColumns="repeat(2, minmax(0, 1fr))" maxWidth="720px">
           {GENERAL_LAYOUTS.map((layout) => (
-            <Stack gap={3} key={layout}>
+            <VStack gap={3} key={layout}>
               <LayoutLabel>{layout}</LayoutLabel>
               <LayoutCard layout={layout}>
                 <PreviewByLayout
@@ -136,20 +135,20 @@ export const Layouts: Story = {
                   title="Leo Tolstoy"
                 />
               </LayoutCard>
-            </Stack>
+            </VStack>
           ))}
         </Grid>
-        <Grid gap={4} gridTemplateColumns={2} style={{maxWidth: 720}}>
+        <Grid gap={4} gridTemplateColumns="repeat(2, minmax(0, 1fr))" maxWidth="720px">
           {GENERAL_LAYOUTS.map((layout) => (
-            <Stack gap={3} key={layout}>
+            <VStack gap={3} key={layout}>
               <LayoutLabel>{layout} · no media</LayoutLabel>
               <LayoutCard layout={layout}>
                 <PreviewByLayout layout={layout} subtitle="Realism" title="Leo Tolstoy" />
               </LayoutCard>
-            </Stack>
+            </VStack>
           ))}
         </Grid>
-      </Stack>
+      </VStack>
     </TestWrapper>
   ),
 }
@@ -161,9 +160,9 @@ export const Layouts: Story = {
 export const PlaceholderSkeletons: Story = {
   render: () => (
     <TestWrapper schemaTypes={[]}>
-      <Grid gap={5} gridTemplateColumns={2} style={{maxWidth: 720}}>
+      <Grid gap={5} gridTemplateColumns="repeat(2, minmax(0, 1fr))" maxWidth="720px">
         {GENERAL_LAYOUTS.map((layout) => (
-          <Stack gap={3} key={layout}>
+          <VStack gap={3} key={layout}>
             <LayoutLabel>{layout}</LayoutLabel>
             <LayoutCard layout={layout}>
               <PreviewByLayout isPlaceholder layout={layout} media={GradientMedia} />
@@ -176,7 +175,7 @@ export const PlaceholderSkeletons: Story = {
                 title="Leo Tolstoy"
               />
             </LayoutCard>
-          </Stack>
+          </VStack>
         ))}
       </Grid>
     </TestWrapper>
@@ -191,7 +190,7 @@ export const PlaceholderSkeletons: Story = {
 export const LongText: Story = {
   render: () => (
     <TestWrapper schemaTypes={[]}>
-      <Stack gap={4} style={{maxWidth: 280}}>
+      <Flex flexDirection="column" gap={4} maxWidth="280px">
         {GENERAL_LAYOUTS.map((layout) => (
           <LayoutCard key={layout} layout={layout}>
             <PreviewByLayout
@@ -202,7 +201,7 @@ export const LongText: Story = {
             />
           </LayoutCard>
         ))}
-      </Stack>
+      </Flex>
     </TestWrapper>
   ),
 }
@@ -214,29 +213,29 @@ export const LongText: Story = {
 export const PortableText: Story = {
   render: () => (
     <TestWrapper schemaTypes={[]}>
-      <Stack gap={5} style={{maxWidth: 420}}>
-        <Stack gap={3}>
+      <Flex flexDirection="column" gap={5} maxWidth="420px">
+        <VStack gap={3}>
           <LayoutLabel>block</LayoutLabel>
-          <Card border padding={2} radius={2}>
+          <Box border padding={2} radius={2}>
             <BlockPreview media={GradientMedia} subtitle="Leo Tolstoy" title="Anna Karenina" />
-          </Card>
-        </Stack>
-        <Stack gap={3}>
+          </Box>
+        </VStack>
+        <VStack gap={3}>
           <LayoutLabel>blockImage</LayoutLabel>
-          <Card border padding={2} radius={2}>
+          <Box border padding={2} radius={2}>
             <BlockImagePreview media={GradientMedia} subtitle="1600 × 900" title="Cover artwork" />
-          </Card>
-        </Stack>
-        <Stack gap={3}>
+          </Box>
+        </VStack>
+        <VStack gap={3}>
           <LayoutLabel>inline</LayoutLabel>
-          <Card border padding={3} radius={2}>
+          <Box border padding={3} radius={2}>
             <Text size={1} as="div" trim={true}>
               A sentence with an <InlinePreview media={<BookIcon />} title="inline reference" />{' '}
               rendered mid-flow.
             </Text>
-          </Card>
-        </Stack>
-      </Stack>
+          </Box>
+        </VStack>
+      </Flex>
     </TestWrapper>
   ),
 }

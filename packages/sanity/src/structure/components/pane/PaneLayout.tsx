@@ -1,8 +1,11 @@
-import {type CardProps, useElementSize} from '@sanity/ui'
+import {clsx} from 'clsx'
 import {type HTMLProps, useEffect, useMemo, useState} from 'react'
 import {PaneLayoutContext} from 'sanity/_singletons'
+import {Flex, type LayoutProps} from 'ui5'
 
-import {Root} from './PaneLayout.styles'
+import {useElementSize} from '../../../ui-components/hooks/useElementSize'
+import {toneClassName} from '../../../ui-components/tones/tones'
+import {paneLayoutRoot} from './PaneLayout.css'
 import {createPaneLayoutController, type PaneLayoutState} from './paneLayoutController'
 import {type PaneLayoutContextValue} from './types'
 
@@ -25,10 +28,10 @@ export interface PaneLayoutProps {
  */
 export function PaneLayout(
   props: PaneLayoutProps &
-    CardProps &
-    Omit<HTMLProps<HTMLDivElement>, 'as' | 'height' | 'ref' | 'wrap'>,
+    Omit<LayoutProps, 'tone' | 'minWidth'> &
+    Omit<HTMLProps<HTMLDivElement>, keyof LayoutProps | 'as' | 'ref' | 'wrap'>,
 ) {
-  const {children, minWidth, onCollapse, onExpand, ...restProps} = props
+  const {children, className, minWidth, onCollapse, onExpand, ...restProps} = props
   const [controller] = useState(() => createPaneLayoutController())
   const [rootElement, setRootElement] = useState<HTMLDivElement | null>(null)
   const rootSize = useElementSize(rootElement)
@@ -73,8 +76,12 @@ export function PaneLayout(
 
   return (
     <PaneLayoutContext.Provider value={paneLayout}>
-      <Root
+      <Flex
+        className={clsx(toneClassName(), paneLayoutRoot, className)}
         data-ui="PaneLayout"
+        overflow={collapsed ? undefined : 'auto'}
+        position="relative"
+        zIndex={1}
         {...restProps}
         data-collapsed={collapsed ? '' : undefined}
         // The `data-resizing` attribute is used to improve cursor behavior
@@ -85,7 +92,7 @@ export function PaneLayout(
         ref={setRootElement}
       >
         {children}
-      </Root>
+      </Flex>
     </PaneLayoutContext.Provider>
   )
 }

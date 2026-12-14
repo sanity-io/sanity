@@ -1,7 +1,7 @@
-import {Card} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, VStack} from 'ui5'
+import {Box, Flex, Text, VStack} from 'ui5'
 
+import {toneClassName} from '../../../ui-components/tones/tones'
 import {structureLocaleNamespace} from '../../i18n'
 import {useDocumentPane} from '../../panes/document/useDocumentPane'
 import {CrossDatasetIncomingReferenceType} from './CrossDatasetIncomingReference/CrossDatasetIncomingReferenceType'
@@ -22,13 +22,13 @@ export function IncomingReferencesList({
 
   if (!types || types?.length === 0) {
     return (
-      <Card border radius={2} padding={3} tone="critical">
+      <Box border className={toneClassName('critical')} padding={3} radius={2}>
         <Flex alignItems="center" justifyContent="center">
           <Text size={1} muted as="div" trim={true} tone="critical">
             {t('incoming-references-input.types-not-defined')}
           </Text>
         </Flex>
-      </Card>
+      </Box>
     )
   }
 

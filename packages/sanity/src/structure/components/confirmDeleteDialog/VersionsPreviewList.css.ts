@@ -8,3 +8,10 @@ export const ellipsisText = css({
 export const variantEllipsisText = css({
   maxWidth: '220px',
 })
+
+/** The badge takes the tone's text and icon colours, not its surface. */
+export const badgeSurface = css({
+  '&&': {
+    backgroundColor: 'transparent',
+  },
+})
