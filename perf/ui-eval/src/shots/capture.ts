@@ -34,6 +34,8 @@ export interface ShotRecord {
   volatileRects: Rect[]
   textHash: string
   textLength: number
+  /** The page's visible text, so a diff can tell content drift from changed copy. */
+  text: string
   styleSamples: StyleSample[]
   counts: {elements: number; textRects: number; candidates: number} | null
 }
@@ -113,6 +115,7 @@ async function captureJob(
     volatileRects: [],
     textHash: '',
     textLength: 0,
+    text: '',
     styleSamples: [],
     counts: null,
   }
@@ -148,6 +151,7 @@ async function captureJob(
         volatileRects: snapshot.volatileRects,
         textHash: sha1(snapshot.text),
         textLength: snapshot.text.length,
+        text: snapshot.text,
         styleSamples: snapshot.styleSamples,
         counts: snapshot.counts,
       },

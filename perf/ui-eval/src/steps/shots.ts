@@ -7,7 +7,7 @@ import {writeJson} from '../util'
 import {type RunContext, type Step} from './types'
 
 function shotIndex(records: ShotRecord[]) {
-  return records.map(({styleSamples: _styles, textRects: _rects, ...rest}) => rest)
+  return records.map(({styleSamples: _styles, textRects: _rects, text: _text, ...rest}) => rest)
 }
 
 /** Captures the corpus into `<out>/<dir>`; `shots-repeat` holds the self-diff second pass. */
