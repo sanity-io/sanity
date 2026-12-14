@@ -1,7 +1,6 @@
 import {LockIcon} from '@sanity/icons/Lock'
-import {Card} from '@sanity/ui'
-import {Text, Flex, Box, Icon} from 'ui5'
 
+import {Card, Text, Flex, Box, Icon} from '../../../../../kit'
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 

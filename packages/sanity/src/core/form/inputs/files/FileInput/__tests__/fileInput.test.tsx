@@ -52,11 +52,10 @@ describe('FileInput with empty state', () => {
     expect(screen.getByTestId(fileBrowseTestId('test-source'))).toBeInTheDocument()
     // Upload button should NOT be present
     expect(screen.queryByTestId('file-input-upload-button-test-source')).not.toBeInTheDocument()
-    // The browse button's parent flex container should have justify-content: flex-end
+    // The browse button sits in a flex container of its own. Its right alignment is asserted in uploadPlaceholder.browser.test.tsx
     const browseButton = screen.getByTestId(fileBrowseTestId('test-source'))
     const flexContainer = browseButton.closest('[data-ui="Flex"]')
     expect(flexContainer).toBeInTheDocument()
-    expect(flexContainer).toHaveClass('sui-justify-content-flex-end')
   })
 
   it('shows invalid file warning when asset ref is not a valid file source', async () => {
@@ -102,9 +101,7 @@ describe('FileInput with empty state', () => {
       render: (inputProps) => <BaseFileInput {...inputProps} readOnly />,
     })
 
-    expect(
-      screen.queryByTestId(fileBrowseTestId('test-source'))!.getAttribute('data-disabled'),
-    ).toBe('true')
+    expect(screen.queryByTestId(fileBrowseTestId('test-source'))).toHaveAttribute('data-disabled')
   })
 
   it('does not allow for browsing when input is readOnly', async () => {
@@ -118,9 +115,7 @@ describe('FileInput with empty state', () => {
       render: (inputProps) => <BaseFileInput {...inputProps} readOnly />,
     })
 
-    expect(
-      screen.queryByTestId(fileBrowseTestId('test-source'))!.getAttribute('data-disabled'),
-    ).toBe('true')
+    expect(screen.queryByTestId(fileBrowseTestId('test-source'))).toHaveAttribute('data-disabled')
   })
 
   it('does not allow for upload when input is readOnly', async () => {

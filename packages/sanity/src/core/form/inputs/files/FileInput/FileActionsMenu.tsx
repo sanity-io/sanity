@@ -1,8 +1,7 @@
 import {BinaryDocumentIcon} from '@sanity/icons/BinaryDocument'
-import {Card} from '@sanity/ui'
 import {type ReactNode, type RefObject} from 'react'
-import {Text, Box, Flex, Icon} from 'ui5'
 
+import {Card, Text, Box, Flex, Icon} from '../../../../../kit'
 import {formatBytes} from '../../common/helper'
 import {AccessPolicyBadge} from '../common/AccessPolicyBadge'
 import {OptionsMenuPopover} from '../common/OptionsMenuPopover'

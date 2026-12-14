@@ -1,7 +1,28 @@
+import * as stylex from '@stylexjs/stylex'
 import {type ChangeEvent, type HTMLProps, useCallback, useId, type RefAttributes} from 'react'
 
 import {type ButtonProps} from '../../../../../../ui-components/button/Button'
 import {FileButton} from './styles'
+
+// The input fills the button, invisibly. The button's text and icon don't take pointer events,
+// so a press lands on the button, which is the label of the input.
+const styles = stylex.create({
+  input: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    minWidth: 0,
+    display: 'block',
+    appearance: 'none',
+    padding: 0,
+    margin: 0,
+    borderStyle: 'none',
+    opacity: 0,
+    overflow: 'clip',
+  },
+})
 
 export type FileInputButtonProps = ButtonProps & {
   accept?: string
@@ -46,6 +67,7 @@ export function FileInputButton(
         data-testid="file-button-input"
         accept={accept}
         capture={capture}
+        {...stylex.props(styles.input)}
         id={id}
         multiple={multiple}
         onChange={handleChange}

@@ -1,5 +1,4 @@
 import {type HotspotPreview, type Image, type ImageSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {
   type ReactNode,
@@ -10,8 +9,8 @@ import {
   useRef,
   useState,
 } from 'react'
-import {Heading, Text, Box, Flex, Grid, VStack} from 'ui5'
 
+import {Card, Heading, Text, Box, Flex, Grid, VStack} from '../../../../../kit'
 import {ChangeIndicator} from '../../../../changeIndicators/ChangeIndicator'
 import {LoadingBlock} from '../../../../components/loadingBlock/LoadingBlock'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'

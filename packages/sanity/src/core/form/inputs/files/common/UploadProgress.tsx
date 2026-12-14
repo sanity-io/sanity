@@ -1,9 +1,8 @@
 import {type UploadState} from '@sanity/types'
-import {Card, Inline} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {useEffect} from 'react'
-import {Code, Text, Flex} from 'ui5'
 
+import {Card, Inline, Code, Text, Flex} from '../../../../../kit'
 import {Button} from '../../../../../ui-components/button/Button'
 import {LinearProgress} from '../../../../components/progress/LinearProgress'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
@@ -35,7 +34,7 @@ const elapsedMs = (date: string): number => new Date().getTime() - new Date(date
 
 function FileName({filename}: {children?: React.ReactNode; filename?: string}) {
   return (
-    <Code className={stylex.props(styles.codeWrapper).className} size={1} trim>
+    <Code xstyle={styles.codeWrapper} size={1} trim>
       {filename ? filename : '…'}
     </Code>
   )
