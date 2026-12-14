@@ -154,7 +154,7 @@ export function astryxNames(seed: AstryxSeed): Set<string> {
   return new Set(Object.values(seed.groups).flatMap((group) => Object.keys(group)))
 }
 
-export function resolveAstryx(theme: ResolvedTheme, seed: AstryxSeed): [string, Pair][] {
+function resolveAstryx(theme: ResolvedTheme, seed: AstryxSeed): [string, Pair][] {
   const names = astryxNames(seed)
   const get = (path: string): Pair => {
     const token = theme.byPath.get(path)

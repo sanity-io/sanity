@@ -1,8 +1,8 @@
 import {composite, contrastRatio} from './color.ts'
 import {SCHEMES, type ResolvedTheme, type Scheme} from './tokens.ts'
 
-export const AA_TEXT = 4.5
-export const AA_NON_TEXT = 3
+const AA_TEXT = 4.5
+const AA_NON_TEXT = 3
 
 export interface ContrastPair {
   fg: string
@@ -20,7 +20,7 @@ export interface ContrastResult extends ContrastPair {
 const STATES = ['enabled', 'hovered', 'pressed', 'selected'] as const
 const FAMILIES = ['solid', 'ghost', 'bleed', 'selectable'] as const
 /** The tones whose v4 blue became the accent (see seed-tokens.ts). */
-export const ACCENT_TONES = ['default', 'primary'] as const
+const ACCENT_TONES = ['default', 'primary'] as const
 const ACCENT_SURFACES = ['default', 'transparent', 'primary'] as const
 
 /**
