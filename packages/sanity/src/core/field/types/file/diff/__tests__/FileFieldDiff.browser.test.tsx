@@ -1,6 +1,5 @@
 import {diffInput, wrap} from '@sanity/diff'
 import {type ObjectSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {createMemoryHistory} from 'history'
 import noop from 'lodash-es/noop.js'
 import {useMemo} from 'react'
@@ -11,6 +10,7 @@ import {page, userEvent} from 'vitest/browser'
 
 import {settleOpenTooltip, visibleTooltips} from '../../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {type WorkspaceSummary} from '../../../../../config/types'
 import {useSchema} from '../../../../../hooks/useSchema'
 import {LocaleProvider} from '../../../../../i18n/components/LocaleProvider'
@@ -92,9 +92,9 @@ function FileFieldDiffHarness() {
 
   return (
     <DocumentChangeContext.Provider value={documentChange}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <StudioCard padding={4} style={{maxWidth: 480}}>
         <FileFieldDiff diff={diff} schemaType={schemaType} />
-      </Card>
+      </StudioCard>
     </DocumentChangeContext.Provider>
   )
 }

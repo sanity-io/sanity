@@ -1,12 +1,15 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {getImageDimensions, isDefaultCrop, isDefaultHotspot} from '@sanity/asset-utils'
-import {hues} from '@sanity/color'
 import {ImageIcon} from '@sanity/icons/Image'
 import {createImageUrlBuilder} from '@sanity/image-url'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type SyntheticEvent, useMemo, useState} from 'react'
-import {styled} from 'styled-components'
-import {Text, Box, Flex} from 'ui5'
 
+import {StudioCard} from '../../../../astryx'
+import {mutedStyles} from '../../../../form/inputs/arrays/common/typography'
 import {useClient} from '../../../../hooks/useClient'
 import {useTranslation} from '../../../../i18n/hooks/useTranslation'
 import {useDocumentValues} from '../../../../store/document/hooks/useDocumentValues'
@@ -24,78 +27,91 @@ const ASSET_FIELDS = ['originalFilename']
 // To trigger deleted state, set `id` to valid, non-existant image asset ID,
 // eg: 'image-1217bc35db5030739b7be571c79d3c401551911d-300x200-png'
 
+const styles = stylex.create({
+  noImage: {
+    alignSelf: 'stretch',
+    flex: 1,
+  },
+  noImageBody: {
+    height: '100%',
+  },
+  root: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    height: '100%',
+  },
+  imageBox: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    padding: primitives['--sanity-space-2'],
+    paddingBottom: 0,
+  },
+  // Ideally the checkerboard component currently in the form builder should be made available and used here
+  wrapper: {
+    '::after': {
+      bottom: 0,
+      boxShadow: 'inset 0 0 0 1px var(--card-border-color)',
+      content: '""',
+      display: 'block',
+      left: 0,
+      pointerEvents: 'none',
+      position: 'absolute',
+      right: 0,
+      top: 0,
+    },
+    'backgroundColor': primitives['--sanity-palette-gray-100'],
+    'backgroundImage': `
+      linear-gradient(45deg, ${primitives['--sanity-palette-gray-50']} 25%, transparent 25%),
+      linear-gradient(-45deg, ${primitives['--sanity-palette-gray-50']} 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, ${primitives['--sanity-palette-gray-50']} 75%),
+      linear-gradient(-45deg, transparent 75%, ${primitives['--sanity-palette-gray-50']} 75%)
+    `,
+    'backgroundPosition': '0 0, 0 8px, 8px -8px, -8px 0',
+    'backgroundSize': '16px 16px',
+    'height': '100%',
+    'maxHeight': '190px',
+    'position': 'relative',
+  },
+  changed: {
+    opacity: 0.45,
+  },
+  image: {
+    display: 'block',
+    flex: 1,
+    height: '100%',
+    minHeight: 0,
+    objectFit: 'contain',
+    width: '100%',
+  },
+  removed: {
+    opacity: 0.45,
+  },
+  error: {
+    paddingBlock: primitives['--sanity-space-5'],
+    textAlign: 'center',
+  },
+  hotspot: {
+    display: 'block',
+    height: '100%',
+    left: 0,
+    position: 'absolute',
+    top: 0,
+    width: '100%',
+  },
+})
+
 export const NoImagePreview = () => {
   const {t} = useTranslation()
   return (
-    <Card flex={1} tone="transparent" padding={4} radius={2} height="stretch">
-      <Flex alignItems="center" justifyContent="center" height="100%">
-        <Text size={1} muted as="div" trim={true}>
+    <StudioCard tone="transparent" padding={4} radius={2} xstyle={styles.noImage}>
+      <HStack align="center" justify="center" xstyle={styles.noImageBody}>
+        <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={mutedStyles.text}>
           {t('changes.image.no-image-placeholder')}
         </Text>
-      </Flex>
-    </Card>
+      </HStack>
+    </StudioCard>
   )
 }
-
-const ImageWrapper = styled.div`
-  height: 100%;
-  max-height: 190px;
-  position: relative;
-
-  /* Ideally the checkerboard component currently in the form builder should be made available and used here */
-  background-color: ${hues.gray[100].hex};
-  background-image:
-    linear-gradient(45deg, ${hues.gray[50].hex} 25%, transparent 25%),
-    linear-gradient(-45deg, ${hues.gray[50].hex} 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, ${hues.gray[50].hex} 75%),
-    linear-gradient(-45deg, transparent 75%, ${hues.gray[50].hex} 75%);
-  background-size: 16px 16px;
-  background-position:
-    0 0,
-    0 8px,
-    8px -8px,
-    -8px 0;
-
-  &::after {
-    content: '';
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    box-shadow: inset 0 0 0 1px var(--card-border-color);
-    pointer-events: none;
-  }
-
-  &[data-changed] {
-    opacity: 0.45;
-  }
-`
-
-const Image = styled.img`
-  display: block;
-  flex: 1;
-  min-height: 0;
-  object-fit: contain;
-  width: 100%;
-  height: 100%;
-
-  &[data-action='removed'] {
-    opacity: 0.45;
-  }
-`
-
-const HotspotDiff = styled.div`
-  svg {
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-  }
-`
 
 export function ImagePreview(props: ImagePreviewProps): React.JSX.Element {
   const {id, action, diff, hotspot, crop, is} = props
@@ -126,16 +142,16 @@ export function ImagePreview(props: ImagePreviewProps): React.JSX.Element {
   const metaAction = action === 'changed' ? undefined : action
 
   return (
-    <Flex flexDirection="column" height="100%" flexBasis="0%" flexGrow={1}>
-      <Box flexBasis="0%" flexGrow={1} padding={2} paddingBottom={0}>
-        <Flex
-          as={ImageWrapper}
-          flexDirection="column"
+    <VStack xstyle={styles.root}>
+      <div {...stylex.props(styles.imageBox)}>
+        <VStack
           data-changed={is === 'from' && assetChanged ? '' : undefined}
           data-error={imageError ? '' : undefined}
+          xstyle={[styles.wrapper, is === 'from' && assetChanged && styles.changed]}
         >
           {!assetIsDeleted && !imageError && (
-            <Image
+            <img
+              {...stylex.props(styles.image, metaAction === 'removed' && styles.removed)}
               src={imageSource.toString() || ''}
               alt={title}
               data-action={metaAction}
@@ -146,25 +162,24 @@ export function ImagePreview(props: ImagePreviewProps): React.JSX.Element {
           )}
 
           {(assetIsDeleted || imageError) && (
-            <Box paddingY={5}>
-              <Text size={1} muted align="center" as="div" trim={true}>
+            <div {...stylex.props(styles.error)}>
+              <Text as="div" color="inherit" hasCapsize type="supporting" xstyle={mutedStyles.text}>
                 {t(assetIsDeleted ? 'changes.image.deleted' : 'changes.image.error-loading-image')}
               </Text>
-            </Box>
+            </div>
           )}
 
-          <HotspotDiff>
-            <HotspotCropSVG
-              crop={crop && !isDefaultCrop(crop) ? crop : undefined}
-              diff={diff}
-              hash={simpleHash(`${imageSource.toString() || ''}-${is}`)}
-              hotspot={hotspot && !isDefaultHotspot(hotspot) ? hotspot : undefined}
-              width={dimensions.width}
-              height={dimensions.height}
-            />
-          </HotspotDiff>
-        </Flex>
-      </Box>
+          <HotspotCropSVG
+            {...stylex.props(styles.hotspot)}
+            crop={crop && !isDefaultCrop(crop) ? crop : undefined}
+            diff={diff}
+            hash={simpleHash(`${imageSource.toString() || ''}-${is}`)}
+            hotspot={hotspot && !isDefaultHotspot(hotspot) ? hotspot : undefined}
+            width={dimensions.width}
+            height={dimensions.height}
+          />
+        </VStack>
+      </div>
 
       <MetaInfo
         title={title || t('changes.image.meta-info-fallback-title')}
@@ -179,6 +194,6 @@ export function ImagePreview(props: ImagePreviewProps): React.JSX.Element {
           </div>
         )}
       </MetaInfo>
-    </Flex>
+    </VStack>
   )
 }

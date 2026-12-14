@@ -1,9 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Path, type PortableTextTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type MouseEvent, useCallback, use} from 'react'
 import {DiffContext, ReviewChangesContext} from 'sanity/_singletons'
-import {Text, VStack, Box} from 'ui5'
 
+import {StudioCard} from '../../../../../astryx'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useDiffAnnotationColor} from '../../../../diff/annotations/hooks'
 import {DiffTooltip} from '../../../../diff/components/DiffTooltip'
@@ -60,7 +61,7 @@ export function Block(props: {
     const style = color ? {background: color.background, color: color.text} : {}
 
     returned = (
-      <Card
+      <StudioCard
         padding={3}
         border
         radius={2}
@@ -73,13 +74,13 @@ export function Block(props: {
             annotations={[diff.origin.fields.style?.annotation]}
             diff={diff.origin.fields.style}
           >
-            <Text size={0} as="div" trim={true}>
+            <Text as="div" hasCapsize size="xsm">
               {t('changes.portable-text.block-style-changed', {fromStyle, toStyle: block.style})}
             </Text>
           </DiffTooltip>
-          <Box style={style}>{returned}</Box>
+          <div style={style}>{returned}</div>
         </VStack>
-      </Card>
+      </StudioCard>
     )
   }
 

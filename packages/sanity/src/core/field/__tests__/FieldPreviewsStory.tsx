@@ -1,6 +1,7 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 
+import {StudioCard} from '../../astryx'
 import {NumberPreview} from '../types/number/preview/NumberPreview'
 import {SlugPreview} from '../types/slug/preview/SlugPreview'
 import {StringPreview} from '../types/string/preview/StringPreview'
@@ -15,10 +16,10 @@ const UNUSED_SCHEMA_TYPE = {name: 'unknown'} as never
  */
 export function FieldPreviewsStory() {
   return (
-    <Card padding={4} style={{maxWidth: 420}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} style={{maxWidth: 420}}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             string
           </Text>
           <StringPreview schemaType={UNUSED_SCHEMA_TYPE} value="A short string value" />
@@ -28,13 +29,13 @@ export function FieldPreviewsStory() {
           />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             number
           </Text>
           <NumberPreview schemaType={UNUSED_SCHEMA_TYPE} value="1280" />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="secondary" hasCapsize type="label">
             slug
           </Text>
           <SlugPreview
@@ -43,6 +44,6 @@ export function FieldPreviewsStory() {
           />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }

@@ -1,9 +1,10 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type BooleanSchemaType} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {DocumentChangeContext} from 'sanity/_singletons'
-import {Text, VStack} from 'ui5'
 
 import {TestWrapper} from '../../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../../astryx'
 import {type DocumentChangeContextInstance} from '../../../../diff/contexts/DocumentChangeContext'
 import {type BooleanDiff} from '../../../../types'
 import {BooleanFieldDiff} from '../BooleanFieldDiff'
@@ -59,28 +60,28 @@ export function BooleanFieldDiffStory() {
   return (
     <TestWrapper schemaTypes={[]}>
       <DocumentChangeContext.Provider value={DOCUMENT_CHANGE}>
-        <Card padding={4} style={{maxWidth: 420}}>
-          <VStack gap={5}>
+        <StudioCard padding={4} style={{maxWidth: 420}}>
+          <VStack gap={8}>
             <VStack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" color="secondary" hasCapsize type="label">
                 switch changed
               </Text>
               <BooleanFieldDiff diff={CHANGED} schemaType={SWITCH_SCHEMA} />
             </VStack>
             <VStack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" color="secondary" hasCapsize type="label">
                 checkbox changed
               </Text>
               <BooleanFieldDiff diff={CHANGED} schemaType={CHECKBOX_SCHEMA} />
             </VStack>
             <VStack gap={2}>
-              <Text muted size={1} weight="medium" as="div" trim={true}>
+              <Text as="div" color="secondary" hasCapsize type="label">
                 switch added
               </Text>
               <BooleanFieldDiff diff={ADDED} schemaType={SWITCH_SCHEMA} />
             </VStack>
           </VStack>
-        </Card>
+        </StudioCard>
       </DocumentChangeContext.Provider>
     </TestWrapper>
   )
