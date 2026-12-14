@@ -1,6 +1,6 @@
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
 
+import {StudioCard} from '../../../astryx'
 import {ErrorMessage, type ErrorMessageProps} from '../ErrorMessage'
 
 const PATH: ErrorMessageProps['path'] = [
@@ -23,9 +23,9 @@ const meta = {
   args: {error: ERROR, message: ERROR.message, path: PATH},
   decorators: [
     (Story) => (
-      <Card padding={4} style={{maxWidth: 520}}>
+      <StudioCard padding={4} style={{maxWidth: 520}}>
         <Story />
-      </Card>
+      </StudioCard>
     ),
   ],
 } satisfies Meta<typeof ErrorMessage>

@@ -1,41 +1,45 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {media, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {_responsive, Card} from '@sanity/ui'
-import {getTheme_v2} from '@sanity/ui/theme'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, Suspense, use, useEffect} from 'react'
 import {type ObservablePromise} from 'react-rx'
-import {css, styled} from 'styled-components'
-import {Flex, Box, type FlexParentProps} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
+import {StudioCard} from '../../astryx'
 import {LoadingBlock} from '../../components/loadingBlock/LoadingBlock'
 import {type UpsellTelemetryLogs} from '../../hooks/useUpsellData'
 import {type UpsellData, type UpsellDataResult} from './types'
 import {UpsellDescriptionSerializer} from './upsellDescriptionSerializer/UpsellDescriptionSerializer'
 
 type Layout = 'vertical' | 'horizontal'
-const Image = styled.img<{$direction: FlexParentProps['flexDirection']}>((props) => {
-  const {media} = getTheme_v2(props.theme)
 
-  const responsiveStyles = _responsive(
-    media,
-    Array.isArray(props.$direction) ? props.$direction : [props.$direction],
-    (val) => {
-      return {
-        width: val === 'row' ? '50%' : '100%',
-        height: val === 'row' ? 'auto' : '180px',
-      }
+// The first 2 viewport sizes are always vertical, the 3rd (from `media1`) is horizontal
+const styles = stylex.create({
+  columns: {flexDirection: 'column'},
+  responsiveRow: {
+    flexDirection: {default: 'column', [media.media1]: 'row'},
+  },
+  image: {objectFit: 'cover', width: '100%', height: 180},
+  imageHorizontal: {
+    width: {default: '100%', [media.media1]: '50%'},
+    height: {default: 180, [media.media1]: 'auto'},
+  },
+  description: {
+    marginBlock: 'auto',
+    marginInline: 0,
+    paddingBlock: primitives['--sanity-space-3'],
+    paddingInline: primitives['--sanity-space-3'],
+  },
+  descriptionHorizontal: {
+    paddingBlock: {
+      default: primitives['--sanity-space-3'],
+      [media.media1]: primitives['--sanity-space-5'],
     },
-  )
-
-  return css`
-    object-fit: cover;
-    ${responsiveStyles}
-  `
+  },
+  buttons: {marginTop: primitives['--sanity-space-5']},
 })
-
-const DescriptionRoot = styled(Box)`
-  margin: auto 0;
-`
 
 /** What the panel needs from a feature's upsell context */
 interface UpsellPanelSource {
@@ -59,11 +63,6 @@ interface UpsellPanelProps extends UpsellCardProps {
   /** Rendered when the content cannot be loaded. Nothing by default */
   unavailable?: ReactNode
 }
-
-/**
- * First 2 viewport sizes are always vertical, 3rd is horizontal
- */
-const HORIZONTAL_PADDING_Y: [3, 3, 5] = [3, 3, 5]
 
 /**
  * The inline upsell card for a feature. It starts the content request when it mounts (a no-op
@@ -131,27 +130,27 @@ function UpsellCard(
     align = 'flex-start',
     hideImage = false,
   } = props
-  const direction: FlexParentProps['flexDirection'] = [
-    'column',
-    'column',
-    layout === 'horizontal' ? 'row' : 'column',
-  ]
+  const horizontal = layout === 'horizontal'
 
   return (
-    <Card radius={3} overflow={'hidden'} border={border}>
-      <Flex flexDirection={direction} gap={2}>
+    <StudioCard radius={3} overflow="hidden" border={border}>
+      <HStack gap={2} xstyle={horizontal ? styles.responsiveRow : styles.columns}>
         {!hideImage && data.image && (
-          <Image
+          <img
             src={data.image.asset.url}
             alt={data.image.asset.altText ?? ''}
-            $direction={direction}
+            {...stylex.props(styles.image, horizontal && styles.imageHorizontal)}
           />
         )}
-        <DescriptionRoot paddingX={3} paddingY={layout === 'horizontal' ? HORIZONTAL_PADDING_Y : 3}>
-          <Flex gap={4} flexDirection={'column'} alignItems={align}>
+        <div {...stylex.props(styles.description, horizontal && styles.descriptionHorizontal)}>
+          <VStack gap={5} align={align === 'center' ? 'center' : 'start'}>
             <UpsellDescriptionSerializer blocks={data.descriptionText} />
-          </Flex>
-          <Flex gap={2} justifyContent={align === 'center' ? 'center' : 'flex-end'} marginTop={5}>
+          </VStack>
+          <HStack
+            gap={2}
+            justify={align === 'center' ? 'center' : 'end'}
+            xstyle={styles.buttons}
+          >
             {data.secondaryButton.text && (
               <Button
                 mode="bleed"
@@ -178,9 +177,9 @@ function UpsellCard(
               })}
               onClick={onPrimaryClick}
             />
-          </Flex>
-        </DescriptionRoot>
-      </Flex>
-    </Card>
+          </HStack>
+        </div>
+      </HStack>
+    </StudioCard>
   )
 }
