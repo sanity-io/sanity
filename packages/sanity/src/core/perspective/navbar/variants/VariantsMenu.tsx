@@ -12,7 +12,6 @@ import {Text, Flex, Box, Icon} from 'ui5'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
-import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {ToneIcon} from '../../../../ui-components/toneIcon/ToneIcon'
@@ -167,8 +166,6 @@ export function VariantsMenu({
   const [filterQuery, setFilterQuery] = useState('')
   const {menuRef, menuStyle, lockMenuWidth, resetMenuWidth} = useStableMenuWidth()
   const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
-  // The same focus-on-open as every searchable perspective menu (the document header's too)
-  const focusSearchField = useFocusSearchOnOpen()
   const handleOpen = useCallback(() => {
     lockMenuWidth()
     scrollListToSelection()
@@ -275,7 +272,6 @@ export function VariantsMenu({
                 onChange={handleFilterChange}
                 placeholder={t('navbar.variant.filter-placeholder')}
                 radius={2}
-                ref={focusSearchField}
                 value={filterQuery}
               />
             </Box>

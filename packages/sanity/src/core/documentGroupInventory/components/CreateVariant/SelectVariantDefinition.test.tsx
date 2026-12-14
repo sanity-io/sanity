@@ -1,6 +1,6 @@
-import {act, render, screen, waitFor, within} from '@testing-library/react'
+import {render, screen, waitFor, within} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
-import {afterEach, beforeAll, describe, expect, it, vi} from 'vitest'
+import {beforeAll, describe, expect, it, vi} from 'vitest'
 
 import {createTestProvider} from '../../../../../test/testUtils/TestProvider'
 import {type SystemVariant} from '../../../variants/types'
@@ -45,21 +45,7 @@ async function openMenu(existingVariantIds: ReadonlySet<string>) {
   return screen.findByTestId('create-variant-variant-menu')
 }
 
-// The test environment mocks `matchMedia` as matching nothing, which reads as a touch device
-function stubPointer({finePointerWithHover}: {finePointerWithHover: boolean}) {
-  vi.stubGlobal('matchMedia', (query: string) => ({
-    matches: finePointerWithHover,
-    media: query,
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-  }))
-}
-
 describe('SelectVariantDefinition', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals()
-  })
-
   it('opens the menu as wide as the select, and keeps that width while the filter narrows the list', async () => {
     // jsdom has no layout: the select "measures" 320px when the menu opens
     const rect = vi
@@ -128,28 +114,22 @@ describe('SelectVariantDefinition', () => {
     ).toBeInTheDocument()
   })
 
-  it('focuses the search field when the picker opens, and the arrow keys move into the list', async () => {
-    stubPointer({finePointerWithHover: true})
-
-    await openMenu(new Set([NORDIC._id]))
-    await waitFor(() =>
-      expect(screen.getByPlaceholderText('Search variant definitions…')).toHaveFocus(),
+  it('opens from the keyboard with the focus on the first option, not on the search field', async () => {
+    render(
+      <SelectVariantDefinition
+        variantDefinitions={[NORDIC, DANISH, GERMAN]}
+        existingVariantIds={new Set([NORDIC._id])}
+        value={undefined}
+        onChange={vi.fn()}
+        disabled={false}
+      />,
+      {wrapper},
     )
+    screen.getByTestId('create-variant-variant-menu-button').focus()
+    await userEvent.keyboard('{Enter}')
+    await screen.findByTestId('create-variant-variant-menu')
 
-    await userEvent.keyboard('{ArrowDown}')
-
-    await waitFor(() =>
-      expect(screen.getByPlaceholderText('Search variant definitions…')).not.toHaveFocus(),
-    )
-    expect(document.activeElement).toHaveAttribute('data-ui', 'MenuItem')
-  })
-
-  it('leaves the search field alone on a touch device, where focus opens the on-screen keyboard', async () => {
-    stubPointer({finePointerWithHover: false})
-
-    await openMenu(new Set([NORDIC._id]))
-    await act(() => new Promise((resolve) => setTimeout(resolve, 100)))
-
+    await waitFor(() => expect(document.activeElement).toHaveAttribute('data-ui', 'MenuItem'))
     expect(screen.getByPlaceholderText('Search variant definitions…')).not.toHaveFocus()
   })
 

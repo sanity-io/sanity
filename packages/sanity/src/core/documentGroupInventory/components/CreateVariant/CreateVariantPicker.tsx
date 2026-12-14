@@ -22,7 +22,6 @@ import {Box, Flex, Text} from 'ui5'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../ui-components/menuButton/menuOverflow.css'
-import {useFocusSearchOnOpen} from '../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../ui-components/menuButton/useMenuOverflow'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
 import {Popover} from '../../../../ui-components/popover/Popover'
@@ -66,14 +65,6 @@ export interface CreateVariantPickerOption {
 }
 
 const NO_OPTIONS: CreateVariantPickerOption[] = []
-
-/**
- * The menu does not move the focus to an item when it opens (not even for a keyboard open): the
- * search field takes it, see `useFocusSearchOnOpen`.
- */
-const FilterMenu: ComponentType<ComponentProps<typeof Menu>> = (props) => (
-  <Menu {...props} shouldFocus={null} />
-)
 
 /**
  * A Sanity icon in a box as wide as the ink it paints, so its left edge is the ink's left edge.
@@ -177,7 +168,6 @@ export const CreateVariantPicker: ComponentType<{
   const descriptionId = useId()
   const [filterQuery, setFilterQuery] = useState('')
   const [menuWidth, setMenuWidth] = useState<number | undefined>(undefined)
-  const focusSearchField = useFocusSearchOnOpen()
   const {scrollerRef: overflowRef, onOpen: scrollListToSelection} = useMenuOverflow()
   // The list stays mounted while the menu is closed, so it keeps its scroll position. Each change
   // to the search starts it at the top again; each open is handled by `useMenuOverflow`.
@@ -290,7 +280,7 @@ export const CreateVariantPicker: ComponentType<{
           </UIButton>
         }
         menu={
-          <FilterMenu
+          <Menu
             className={createVariantPickerMenu}
             data-testid={testId}
             padding={1}
@@ -306,7 +296,6 @@ export const CreateVariantPicker: ComponentType<{
                 aria-label={
                   filterPlaceholder ?? t('document-group.create-variant.filter-placeholder')
                 }
-                ref={focusSearchField}
                 fontSize={1}
                 onChange={(event) => {
                   setFilterQuery(event.currentTarget.value)
@@ -361,7 +350,7 @@ export const CreateVariantPicker: ComponentType<{
                 </Flex>
               </Flex>
             )}
-          </FilterMenu>
+          </Menu>
         }
         popover={{
           constrainSize: true,

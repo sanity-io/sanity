@@ -636,7 +636,7 @@ describe('CreateVariant', () => {
     await settleChromaticEndState()
   })
 
-  it('focuses the filter each time the menu opens, by pointer or keyboard', async () => {
+  it('leaves the focus to the menu when it opens, not to the filter', async () => {
     configure({disableAutoSnapshot: true})
     const {variantCreationRef} = startHarness()
     variantCreationRef.send({type: 'createVariant.request'})
@@ -644,34 +644,35 @@ describe('CreateVariant', () => {
     void render(<CreateVariantHarness variantCreationRef={variantCreationRef} />)
 
     const $filter = $targetMenu.getByPlaceholder('Search…')
+    const $first = $targetMenu.getByRole('menuitemradio', {name: 'Drafts'})
+    const lastOption = () => $targetMenu.getByRole('menuitemradio').elements().at(-1)
 
+    // Opened with the pointer, the select keeps the focus, and ArrowDown moves into the options
     await userEvent.click($targetTrigger)
-    await expect.element($filter).toHaveFocus()
-
-    // The arrow keys still move from the filter into the options.
+    await expect.element($targetMenu).toBeVisible()
+    await expect.element($filter).not.toHaveFocus()
     await userEvent.keyboard('{ArrowDown}')
-    await expect.element($targetMenu.getByRole('menuitemradio', {name: 'Drafts'})).toHaveFocus()
+    await expect.element($first).toHaveFocus()
 
-    // The menu stays mounted while closed, so the filter is focused again on the next open.
     await userEvent.keyboard('{Escape}')
     await expect.element($targetMenu).not.toBeVisible()
     // Keep the pointer off the options, which take focus when hovered.
     await userEvent.hover(page.getByRole('heading', {name: 'New variant of Ursula K. Le Guin'}))
 
-    const openFromKeyboard = async (key: string) => {
+    const openFromKeyboard = async (key: string, expected: () => Element | undefined) => {
       // Focus the trigger explicitly: whether closing the menu hands focus back to it is the menu's
       // behaviour, and Firefox does not always do it. This test is about what keyboard opening does.
       $targetTrigger.element().focus()
       await expect.element($targetTrigger).toHaveFocus()
       await userEvent.keyboard(key)
-      await expect.element($filter).toHaveFocus()
+      await expect.poll(() => document.activeElement).toBe(expected())
       await userEvent.keyboard('{Escape}')
       await expect.element($targetMenu).not.toBeVisible()
     }
 
-    await openFromKeyboard('{Enter}')
-    await openFromKeyboard('{ArrowDown}')
-    await openFromKeyboard('{ArrowUp}')
+    await openFromKeyboard('{Enter}', () => $first.element())
+    await openFromKeyboard('{ArrowDown}', () => $first.element())
+    await openFromKeyboard('{ArrowUp}', lastOption)
   })
 
   it('cancels the creation', async () => {
@@ -881,13 +882,12 @@ describe('CreateVariant', () => {
     $list.scrollTop = 200
     await expect.poll(() => $list.scrollTop).toBeGreaterThan(0)
 
-    // Closed and opened again: back at the top, with the search field still focused.
+    // Closed and opened again: back at the top.
     await userEvent.keyboard('{Escape}')
     await expect.element($baseMenu).not.toBeVisible()
     await userEvent.click($baseTrigger)
     await expect.element($baseMenu).toBeVisible()
     await expect.poll(() => listScroller()?.scrollTop).toBe(0)
-    await expect.element($baseMenu.getByPlaceholder('Search…')).toHaveFocus()
 
     // Scrolled, then the search changes: back at the top.
     listScroller()!.scrollTop = 200

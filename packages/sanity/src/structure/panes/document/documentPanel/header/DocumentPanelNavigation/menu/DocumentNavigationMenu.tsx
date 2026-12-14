@@ -6,7 +6,6 @@ import {Box, Flex, Eyebrow} from 'ui5'
 import {Menu} from '../../../../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../../../../ui-components/menuButton/MenuButton'
 import {menuOverflowScroller} from '../../../../../../../ui-components/menuButton/menuOverflow.css'
-import {useFocusSearchOnOpen} from '../../../../../../../ui-components/menuButton/useFocusSearchOnOpen'
 import {useMenuOverflow} from '../../../../../../../ui-components/menuButton/useMenuOverflow'
 import {documentNavigationMenu, menuSectionLabel} from './DocumentNavigationMenu.css'
 
@@ -66,7 +65,6 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
     props
   const {t} = useTranslation()
   const menuId = useId()
-  const focusSearchField = useFocusSearchOnOpen()
   const {scrollerRef, onOpen: scrollListToSelection} = useMenuOverflow()
 
   const visibleSections = sections.filter((section) => section.items.length > 0)
@@ -93,7 +91,6 @@ export function DocumentNavigationMenu(props: DocumentNavigationMenuProps) {
               onChange={handleFilterChange}
               placeholder={filterPlaceholder}
               radius={2}
-              ref={focusSearchField}
               value={filterQuery}
             />
           </Box>
