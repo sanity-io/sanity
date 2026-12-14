@@ -417,6 +417,48 @@ describe('tasks list', () => {
   })
 })
 
+describe('tasks list in a short sidebar', () => {
+  test('keeps every row at its height and scrolls the sidebar instead of overlapping the rows', async () => {
+    const tasks = Array.from({length: 8}, (_, index) =>
+      taskDocument({_id: `task-${index}`, title: `Task number ${index}`, status: 'open'}),
+    )
+    void render(
+      <TasksVisualHarness>
+        <AddonDatasetProvider>
+          <TasksState navigation={{activeTabId: 'assigned'}}>
+            <div
+              data-testid="sidebar"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                height: 240,
+                overflow: 'auto',
+                width: 360,
+              }}
+            >
+              <TasksList items={tasks} onTaskSelect={() => undefined} />
+            </div>
+          </TasksState>
+        </AddonDatasetProvider>
+      </TasksVisualHarness>,
+    )
+
+    await expect.element(page.getByText('Task number 7')).toBeInTheDocument()
+    const sidebar = document.querySelector<HTMLElement>('[data-testid="sidebar"]')!
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('button')).filter((row) =>
+      row.textContent?.includes('Task number'),
+    )
+    expect(rows.length).toBeGreaterThanOrEqual(8)
+    const rects = rows.map((row) => row.getBoundingClientRect())
+    for (let index = 1; index < rects.length; index++) {
+      expect(rects[index].top).toBeGreaterThanOrEqual(rects[index - 1].bottom)
+    }
+    expect(sidebar.scrollHeight).toBeGreaterThan(sidebar.clientHeight)
+    const details = document.querySelector<HTMLElement>('details')!
+    expect(details.getBoundingClientRect().height).toBeGreaterThanOrEqual(details.scrollHeight)
+  })
+})
+
 describe('tasks sidebar', () => {
   test('renders tabs, list, edit, and create headers', async () => {
     void render(<TasksSidebarHarness />)

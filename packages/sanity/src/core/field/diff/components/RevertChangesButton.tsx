@@ -16,12 +16,6 @@ const CRITICAL = semantic['--sanity-color-solid-critical-enabled-bg']
 // the critical colour. The button's own colours are set per state, so a style that overrides them
 // repeats the resting value as `default`: one for the resting button and one for the selected one.
 const styles = stylex.create({
-  // v4's button is an inline flex box that sits flush under a field. Aligned on its baseline, the
-  // icon-only kit button drops about 14px below the line it is on, so it aligns to the top
-  inlineFlex: {
-    display: 'inline-flex',
-    verticalAlign: 'top',
-  },
   restColors: {
     '--card-fg-color': {
       'default': semantic['--sanity-color-bleed-default-enabled-fg'],
@@ -84,10 +78,7 @@ export function RevertChangesButton(
       tooltipProps={null}
       className={[MARKER_CLASS_NAME, className].filter(Boolean).join(' ')}
       disabled={disabled}
-      xstyle={[
-        styles.inlineFlex,
-        !disabled && (selected ? styles.selectedColors : styles.restColors),
-      ]}
+      xstyle={!disabled && (selected ? styles.selectedColors : styles.restColors)}
       {...restProps}
     >
       <Text size={1} as="div" xstyle={styles.label}>

@@ -420,9 +420,33 @@ ${STATE_TONES.map((tone) => {
 }).join('\n')}
 })`)
 
+// v4 re-derives every `--card-*` colour from the disabled colours of a disabled card, so its
+// content fades as a whole: the text, links, code, keys, hairlines and the badges in it
+const disabledVars = (tone) => {
+  const fg = sem(`color-selectable-${tone}-disabled-fg`)
+  const border = sem(`color-selectable-${tone}-disabled-border`)
+  return [
+    ...stateVars(tone, 'disabled'),
+    ['--card-link-color', fg],
+    ['--card-link-fg-color', fg],
+    ['--card-accent-fg-color', fg],
+    ['--card-code-fg-color', fg],
+    ['--card-kbd-fg-color', fg],
+    ['--card-hairline-soft-color', border],
+    ['--card-hairline-hard-color', border],
+    ['--card-kbd-border-color', border],
+    ...[...BADGE_TONES, 'neutral'].flatMap((badge) => [
+      [`--card-badge-${badge}-bg-color`, sem(`color-surface-${tone}-muted-bg`)],
+      [`--card-badge-${badge}-fg-color`, fg],
+      [`--card-badge-${badge}-dot-color`, fg],
+      [`--card-badge-${badge}-icon-color`, fg],
+    ]),
+  ]
+}
+
 for (const state of ['selected', 'pressed', 'disabled']) {
   tonesParts.push(`export const card${state[0].toUpperCase()}${state.slice(1)} = stylex.create({
-${STATE_TONES.map((tone) => block(tone, stateVars(tone, state))).join('\n')}
+${STATE_TONES.map((tone) => block(tone, state === 'disabled' ? disabledVars(tone) : stateVars(tone, state))).join('\n')}
 })`)
 }
 
@@ -550,14 +574,20 @@ ${buttonCombos
   .join('\n')}
 })`)
 
+// A badge reads its colours from the `--card-badge-*` custom properties, as v4's does, so a card
+// that re-derives them (a disabled one fades its badges) reaches it. The token is the fallback for a
+// badge outside the kit's root, which sets them.
+const badgeVar = (tone, part) =>
+  `\`var(--card-badge-${tone}-${part}-color, \${${sem(`color-badge-${tone}-${part}`)}})\``
+
 tonesParts.push(`export const badgeTone = stylex.create({
 ${BADGE_TONES.map((tone) =>
   block(tone, [
-    ['backgroundColor', sem(`color-badge-${tone}-bg`)],
-    ['color', sem(`color-badge-${tone}-fg`)],
-    ['--card-bg-color', sem(`color-badge-${tone}-bg`)],
-    ['--card-fg-color', sem(`color-badge-${tone}-fg`)],
-    ['--card-icon-color', sem(`color-badge-${tone}-icon`)],
+    ['backgroundColor', badgeVar(tone, 'bg')],
+    ['color', badgeVar(tone, 'fg')],
+    ['--card-bg-color', badgeVar(tone, 'bg')],
+    ['--card-fg-color', badgeVar(tone, 'fg')],
+    ['--card-icon-color', badgeVar(tone, 'icon')],
   ]),
 ).join('\n')}
 })`)

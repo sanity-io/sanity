@@ -16,6 +16,7 @@ import {
   type Ref,
   use,
   useCallback,
+  useEffect,
   useId,
   useMemo,
   useRef,
@@ -155,8 +156,24 @@ export function Tooltip(props: TooltipProps) {
   const [controller] = useState(() => createTooltipController())
   const group = use(KitTooltipDelayGroupContext)
   const tooltipId = useId()
+  const [focusTrigger, setFocusTrigger] = useState<HTMLElement | null>(null)
   const openDelay = group ? group.openDelay : typeof delay === 'number' ? delay : delay?.open
   const closeDelay = group ? group.closeDelay : typeof delay === 'number' ? delay : delay?.close
+
+  // As in v4, a tooltip that keyboard focus opened closes when the pointer moves anywhere but over
+  // its trigger, so a focus that code moved to the trigger (a dialog or drawer focusing its close
+  // button) does not leave the tooltip open under a pointer that is somewhere else. A group's
+  // tooltips close with the group.
+  useEffect(() => {
+    if (!focusTrigger || group) return
+    const onMouseMove = (event: MouseEvent) => {
+      const target = event.target
+      if (target instanceof Node && focusTrigger.contains(target)) return
+      controller.close()
+    }
+    window.addEventListener('mousemove', onMouseMove)
+    return () => window.removeEventListener('mousemove', onMouseMove)
+  }, [controller, focusTrigger, group])
 
   if (!children) return null
 
@@ -169,9 +186,10 @@ export function Tooltip(props: TooltipProps) {
       controller={controller}
       delay={openDelay}
       disabled={isDisabled}
-      onOpenChange={(open) => {
+      onOpenChange={(open, details) => {
         if (open) group?.setOpenTooltipId(tooltipId)
         else group?.releaseTooltipId?.(tooltipId)
+        if (!open || details.reason !== 'trigger-focus') setFocusTrigger(null)
       }}
       type={isWrapperElement(children) ? 'description' : undefined}
     >
@@ -188,6 +206,7 @@ export function Tooltip(props: TooltipProps) {
               onFocus: (event: FocusEvent<HTMLElement>) => {
                 children.props.onFocus?.(event)
                 if (event.target.matches(':focus-visible')) {
+                  setFocusTrigger(event.currentTarget)
                   controller.setOpen(true, {event: event.nativeEvent, reason: 'trigger-focus'})
                 }
               },

@@ -41,7 +41,12 @@ import {sizeStyles, type FontWeight} from './typography'
 const styles = stylex.create({
   button: {
     position: 'relative',
-    display: 'inline-block',
+    // v4's button is an inline flex box aligned to the top of its line. As an inline block it sat on
+    // the baseline, and an icon-only button, which has no text to take a baseline from, dropped
+    // about 14px below the line it was on.
+    display: 'inline-flex',
+    alignItems: 'center',
+    verticalAlign: 'top',
     boxSizing: 'border-box',
     margin: 0,
     padding: 0,
@@ -69,6 +74,10 @@ const styles = stylex.create({
   muted: {color: 'var(--card-muted-fg-color)'},
   content: {
     display: 'flex',
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '0%',
+    minWidth: 0,
     alignItems: 'center',
     justifyContent: 'center',
     boxSizing: 'border-box',

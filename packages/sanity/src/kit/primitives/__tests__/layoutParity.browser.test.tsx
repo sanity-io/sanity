@@ -1,7 +1,8 @@
+import {AddIcon} from '@sanity/icons/Add'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 
-import {Box, Card, Flex, KitRoot, Stack, VStack} from '../..'
+import {Badge, Box, Button, Card, Flex, KitRoot, Stack, Text, VStack} from '../..'
 
 const style = (element: Element) => getComputedStyle(element)
 
@@ -116,5 +117,94 @@ describe('Stack is a grid, as in v4', () => {
       </KitRoot>,
     )
     expect(style(byId('stack')).display).toBe('none')
+  })
+})
+
+describe('Button sits in a line as in v4', () => {
+  test('an icon-only button is an inline flex box aligned to the top of its line, not on the baseline', async () => {
+    await render(
+      <KitRoot>
+        <div data-testid="line">
+          before <Button data-testid="icon-only" icon={AddIcon} mode="bleed" /> after
+        </div>
+        <div data-testid="text-line">
+          before <Button data-testid="text" text="Label" /> after
+        </div>
+      </KitRoot>,
+    )
+    const button = byId('icon-only')
+    expect(style(button).display).toBe('inline-flex')
+    expect(style(button).verticalAlign).toBe('top')
+    const line = byId('line').getBoundingClientRect()
+    const rect = button.getBoundingClientRect()
+    expect(rect.top).toBe(line.top)
+    expect(line.height).toBe(rect.height)
+
+    const textRect = byId('text').getBoundingClientRect()
+    expect(textRect.top).toBe(byId('text-line').getBoundingClientRect().top)
+  })
+
+  test('the content of a button with a set width fills it and centres its content', async () => {
+    await render(
+      <KitRoot>
+        <Button data-testid="wide" text="Label" xstyle={{width: 200}} />
+      </KitRoot>,
+    )
+    const button = byId('wide')
+    const content = button.firstElementChild as HTMLElement
+    expect(button.getBoundingClientRect().width).toBe(200)
+    expect(content.getBoundingClientRect().width).toBe(200)
+  })
+
+  test('width="fill" is a block as wide as its parent', async () => {
+    await render(
+      <KitRoot>
+        <div style={{width: 300}}>
+          <Button data-testid="fill" text="Label" width="fill" />
+        </div>
+      </KitRoot>,
+    )
+    expect(style(byId('fill')).display).toBe('block')
+    expect(byId('fill').getBoundingClientRect().width).toBe(300)
+  })
+})
+
+describe('a disabled Card fades what is in it, as in v4', () => {
+  function Rows() {
+    return (
+      <KitRoot>
+        <Card as="button" data-testid="enabled" padding={2}>
+          <Text data-testid="enabled-text" size={1}>
+            Name
+          </Text>
+          <Badge data-testid="enabled-badge" tone="critical">
+            Unauthorized
+          </Badge>
+        </Card>
+        <Card as="button" disabled data-testid="disabled" padding={2}>
+          <Text data-testid="disabled-text" size={1}>
+            Name
+          </Text>
+          <Badge data-testid="disabled-badge" tone="critical">
+            Unauthorized
+          </Badge>
+        </Card>
+      </KitRoot>
+    )
+  }
+
+  test('the text and the badge take the colours of the disabled state, not the ones at rest', async () => {
+    await render(<Rows />)
+    const enabledText = style(byId('enabled-text')).color
+    const disabledText = style(byId('disabled-text')).color
+    expect(disabledText).not.toBe(enabledText)
+
+    const enabledBadge = style(byId('enabled-badge'))
+    const disabledBadge = style(byId('disabled-badge'))
+    expect(disabledBadge.color).not.toBe(enabledBadge.color)
+    expect(disabledBadge.backgroundColor).not.toBe(enabledBadge.backgroundColor)
+    // v4 fades the badge to the same foreground as the text
+    expect(disabledBadge.color).toBe(disabledText)
+    expect(style(byId('disabled')).cursor).toBe('default')
   })
 })
