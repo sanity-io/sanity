@@ -1,15 +1,9 @@
-import * as stylex from '@stylexjs/stylex'
-
 import {layoutStyles, type Radius} from '../primitives/layout'
 import {channels} from '../primitives/layout.styles'
-import {
-  addChannel,
-  isResponsiveArray,
-  type Responsive,
-  type StyleXArg,
-} from '../primitives/responsive'
+import {addChannel, type Responsive, type StyleXArg} from '../primitives/responsive'
 import {primitiveTokens} from '../primitives/tokens'
 import {sizeStyles} from '../primitives/typography'
+import {fieldFont, fieldSpace} from './fieldPadding.styles'
 
 export type {Radius, Responsive}
 
@@ -20,15 +14,6 @@ export type {Radius, Responsive}
 export function paddingStyles(value: Responsive<number> | undefined): StyleXArg[] {
   return layoutStyles({padding: value})
 }
-
-const fieldPadding = stylex.create({
-  trimmed: (top: string, right: string, bottom: string, left: string) => ({
-    paddingBottom: bottom,
-    paddingLeft: left,
-    paddingRight: right,
-    paddingTop: top,
-  }),
-})
 
 /**
  * The padding of a text field, as v4 has it: the text's ascender and descender come off the top
@@ -41,22 +26,11 @@ export function fieldPaddingStyles(
   padding: Responsive<number> | undefined,
   fontSize: Responsive<number> | undefined,
 ): StyleXArg[] {
-  if (padding === undefined || isResponsiveArray(padding)) return paddingStyles(padding)
-  const size = fontSize === undefined || isResponsiveArray(fontSize) ? undefined : fontSize
-  const space = primitiveTokens[`--sanity-space-${padding}`]
-  const ascender = primitiveTokens[`--sanity-font-text-${size}-ascender`]
-  const descender = primitiveTokens[`--sanity-font-text-${size}-descender`]
-  const border = primitiveTokens['--sanity-size-border-width']
-  if (!space || !ascender || !descender || !border) return paddingStyles(padding)
-  const inline = `calc(${space} - ${border})`
-  return [
-    fieldPadding.trimmed(
-      `calc(${space} - ${ascender} - ${border})`,
-      inline,
-      `calc(${space} - ${descender} - ${border})`,
-      inline,
-    ),
-  ]
+  if (typeof padding !== 'number' || typeof fontSize !== 'number') return paddingStyles(padding)
+  const font = fieldFont[`s${fontSize}` as keyof typeof fieldFont] as StyleXArg | undefined
+  const space = fieldSpace[`s${padding}` as keyof typeof fieldSpace] as StyleXArg | undefined
+  if (!font || !space) return paddingStyles(padding)
+  return [font, space]
 }
 
 /** The `gap` style(s) of a v4 `gap` prop. */

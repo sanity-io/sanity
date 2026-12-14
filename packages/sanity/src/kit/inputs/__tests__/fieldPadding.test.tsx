@@ -3,20 +3,25 @@ import {describe, expect, it} from 'vitest'
 
 import {Select, TextArea, TextInput} from '..'
 
-/** The compiled style of a dynamic StyleX style is a custom property on the element. */
-function trimmedPadding(element: HTMLElement): string {
-  return element.getAttribute('style') ?? ''
+function groupOf(name: string): HTMLElement {
+  return screen.getByRole('textbox', {name}).parentElement!
 }
 
 describe('field padding', () => {
-  it('takes the text ascender and descender, and the border, off the padding of a TextInput', () => {
-    render(<TextInput aria-label="Name" />)
-    const group = screen.getByRole('textbox', {name: 'Name'}).parentElement!
-    const style = trimmedPadding(group)
-    expect(style).toMatch(/calc\(var\(--[\w-]+\) - var\(--[\w-]+\) - var\(--[\w-]+\)\)/)
+  it('is static for a TextInput, and follows the font size', () => {
+    render(
+      <>
+        <TextInput aria-label="Two" fontSize={2} />
+        <TextInput aria-label="One" fontSize={1} />
+        <TextInput aria-label="Two again" fontSize={2} />
+      </>,
+    )
+    expect(groupOf('Two')).not.toHaveAttribute('style')
+    expect(groupOf('Two').className).not.toBe(groupOf('One').className)
+    expect(groupOf('Two').className).toBe(groupOf('Two again').className)
   })
 
-  it('does the same for a TextArea and a Select', () => {
+  it('is static for a TextArea and a Select', () => {
     render(
       <>
         <TextArea aria-label="Notes" />
@@ -25,13 +30,17 @@ describe('field padding', () => {
         </Select>
       </>,
     )
-    expect(trimmedPadding(screen.getByRole('textbox', {name: 'Notes'}))).toContain('calc(')
-    expect(trimmedPadding(screen.getByRole('combobox', {name: 'Fruit'}))).toContain('calc(')
+    expect(screen.getByRole('textbox', {name: 'Notes'})).not.toHaveAttribute('style')
+    expect(screen.getByRole('combobox', {name: 'Fruit'})).not.toHaveAttribute('style')
   })
 
-  it('keeps the plain padding for a responsive padding', () => {
-    render(<TextInput aria-label="Name" padding={[2, 3]} />)
-    const group = screen.getByRole('textbox', {name: 'Name'}).parentElement!
-    expect(trimmedPadding(group)).not.toMatch(/calc\(var\(--[\w-]+\) - var\(--[\w-]+\) - /)
+  it('takes the plain padding for a step the theme has no tokens for', () => {
+    render(
+      <>
+        <TextInput aria-label="Far" padding={12} />
+        <TextInput aria-label="Near" padding={3} />
+      </>,
+    )
+    expect(groupOf('Far').className).not.toBe(groupOf('Near').className)
   })
 })

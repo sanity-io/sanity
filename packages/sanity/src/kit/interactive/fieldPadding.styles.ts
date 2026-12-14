@@ -1,0 +1,92 @@
+import {primitives} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+
+// A text field's padding as v4 has it: the text's ascender and descender come off the top and
+// bottom padding and the border off all four, because v4 draws its border inset. A font size sets
+// the text metrics and a space step the padding, both static, so a field writes no inline styles.
+
+export const fieldFont = stylex.create({
+  s0: {
+    '--field-ascender': primitives['--sanity-font-text-0-ascender'],
+    '--field-descender': primitives['--sanity-font-text-0-descender'],
+  },
+  s1: {
+    '--field-ascender': primitives['--sanity-font-text-1-ascender'],
+    '--field-descender': primitives['--sanity-font-text-1-descender'],
+  },
+  s2: {
+    '--field-ascender': primitives['--sanity-font-text-2-ascender'],
+    '--field-descender': primitives['--sanity-font-text-2-descender'],
+  },
+  s3: {
+    '--field-ascender': primitives['--sanity-font-text-3-ascender'],
+    '--field-descender': primitives['--sanity-font-text-3-descender'],
+  },
+  s4: {
+    '--field-ascender': primitives['--sanity-font-text-4-ascender'],
+    '--field-descender': primitives['--sanity-font-text-4-descender'],
+  },
+})
+
+export const fieldSpace = stylex.create({
+  s0: {
+    paddingBottom: `calc(${primitives['--sanity-space-0']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-0']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-0']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-0']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+  s1: {
+    paddingBottom: `calc(${primitives['--sanity-space-1']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-1']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-1']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-1']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+  s2: {
+    paddingBottom: `calc(${primitives['--sanity-space-2']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-2']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-2']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-2']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+  s3: {
+    paddingBottom: `calc(${primitives['--sanity-space-3']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-3']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-3']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-3']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+  s4: {
+    paddingBottom: `calc(${primitives['--sanity-space-4']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-4']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-4']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-4']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+  s5: {
+    paddingBottom: `calc(${primitives['--sanity-space-5']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-5']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-5']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-5']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+  s6: {
+    paddingBottom: `calc(${primitives['--sanity-space-6']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-6']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-6']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-6']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+  s7: {
+    paddingBottom: `calc(${primitives['--sanity-space-7']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-7']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-7']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-7']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+  s8: {
+    paddingBottom: `calc(${primitives['--sanity-space-8']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-8']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-8']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-8']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+  s9: {
+    paddingBottom: `calc(${primitives['--sanity-space-9']} - var(--field-descender) - ${primitives['--sanity-size-border-width']})`,
+    paddingLeft: `calc(${primitives['--sanity-space-9']} - ${primitives['--sanity-size-border-width']})`,
+    paddingRight: `calc(${primitives['--sanity-space-9']} - ${primitives['--sanity-size-border-width']})`,
+    paddingTop: `calc(${primitives['--sanity-space-9']} - var(--field-ascender) - ${primitives['--sanity-size-border-width']})`,
+  },
+})
