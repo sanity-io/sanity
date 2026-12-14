@@ -54,7 +54,7 @@ function ToastBridge({children}: {children: ReactNode}) {
   const systemScheme = use(ColorSchemeSystemValueContext)
   const scheme =
     (colorScheme === 'system' ? systemScheme : colorScheme) === 'dark' ? 'dark' : 'light'
-  const schemeRef = useRef(scheme)
+  const schemeRef = useRef<'light' | 'dark'>(scheme)
   // The `push` of `@sanity/ui` 5 is a new function on every render of the Toaster, which is every
   // change of its toasts. Studio code puts `push` in dependency arrays, so hand out one that
   // calls the latest.

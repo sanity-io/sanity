@@ -121,8 +121,8 @@ describe('LoginComponent redirectOnSingle', () => {
     })
 
     render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
       <V4ThemeBridge scheme="light">
+        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <LoginComponent projectId="p" basePath="/" />
       </V4ThemeBridge>,
     )
@@ -178,8 +178,8 @@ describe('LoginComponent with no providers', () => {
     const LoginComponent = createEmptyProviderLogin()
 
     render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
       <V4ThemeBridge scheme="light">
+        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <LoginComponent projectId="p" basePath="/" />
       </V4ThemeBridge>,
     )
@@ -218,8 +218,8 @@ describe('LoginComponent with no providers', () => {
     const LoginComponent = createEmptyProviderLogin()
 
     render(
-      // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
       <V4ThemeBridge scheme="light">
+        {/* oxlint-disable-next-line no-deprecated -- will fix in follow up PR */}
         <LoginComponent projectId="p" basePath="/" />
       </V4ThemeBridge>,
     )

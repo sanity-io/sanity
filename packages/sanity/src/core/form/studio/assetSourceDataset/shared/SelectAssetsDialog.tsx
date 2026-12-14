@@ -96,7 +96,9 @@ const buildQuery = (
 `
 }
 
-function SelectAssetsComponent(props: AssetSourceComponentProps & RefAttributes<HTMLDialogElement>) {
+function SelectAssetsComponent(
+  props: AssetSourceComponentProps & RefAttributes<HTMLDialogElement>,
+) {
   const {
     ref,
     selectedAssets,
