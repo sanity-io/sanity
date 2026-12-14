@@ -1,4 +1,4 @@
-import {PortalProvider as LegacyPortalProvider, usePortal as useLegacyPortal} from '@sanity/ui'
+import {usePortal as useLegacyPortal} from '@sanity/ui'
 import {render} from '@testing-library/react'
 import {type ReactNode, useLayoutEffect} from 'react'
 import {describe, expect, test} from 'vitest'
@@ -62,24 +62,20 @@ describe('usePortalBoundary', () => {
     expect(probed.boundary).toBe(boundary)
   })
 
-  test('resolves the boundary of a v4 portal under the kit portal of the studio', () => {
-    // The Portable Text editor still provides the `@sanity/ui` portal, and declares its boundary
-    // against that target, while everything that reads it renders through the kit
+  test('resolves nothing once a nested kit portal moves the content out of a bridged surface', () => {
     const {boundary, surface, other} = makeElements()
 
     const probed = probe((child) => (
-      <PortalProvider element={other}>
-        <LegacyPortalProvider element={surface}>
-          <PortalBoundaryProvider element={boundary} portalElement={surface}>
-            {child}
-          </PortalBoundaryProvider>
-        </LegacyPortalProvider>
-      </PortalProvider>
+      <PortalBoundaryProvider element={boundary} portalElement={surface}>
+        <BridgedPortalProvider element={surface}>
+          <PortalProvider element={other}>{child}</PortalProvider>
+        </BridgedPortalProvider>
+      </PortalBoundaryProvider>
     ))
 
     expect(probed.kitElement).toBe(other)
     expect(probed.legacyElement).toBe(surface)
-    expect(probed.boundary).toBe(boundary)
+    expect(probed.boundary).toBeNull()
   })
 
   test('resolves nothing once a portal of another surface takes the content', () => {
