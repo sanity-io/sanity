@@ -19,32 +19,42 @@ export interface ContrastResult extends ContrastPair {
 
 const STATES = ['enabled', 'hovered', 'pressed', 'selected'] as const
 const FAMILIES = ['solid', 'ghost', 'bleed', 'selectable'] as const
+/** The tones whose v4 blue became the accent (see seed-tokens.ts). */
+export const ACCENT_TONES = ['default', 'primary'] as const
+const ACCENT_SURFACES = ['default', 'transparent', 'primary'] as const
 
-/** The pairs the primary tone, and with it the accent, must pass. Disabled states are exempt. */
-export function primaryTonePairs(): ContrastPair[] {
+/**
+ * The pairs the accent must pass wherever it replaced v4's blue: the default, transparent and primary
+ * surfaces, and every default and primary button, selectable and badge state. Disabled states are
+ * exempt (WCAG 1.4.3 excludes inactive components).
+ */
+export function accentPairs(): ContrastPair[] {
   const pairs: ContrastPair[] = []
-  const surface = 'color.surface.primary'
-  pairs.push(
-    {fg: `${surface}.fg`, bg: `${surface}.bg`, min: AA_TEXT},
-    {fg: `${surface}.muted-fg`, bg: `${surface}.bg`, min: AA_TEXT},
-    {fg: `${surface}.link`, bg: `${surface}.bg`, min: AA_TEXT},
-    {fg: `${surface}.code-fg`, bg: `${surface}.code-bg`, min: AA_TEXT},
-    {fg: `${surface}.icon`, bg: `${surface}.bg`, min: AA_NON_TEXT},
-    {fg: 'color.surface.default.link', bg: 'color.surface.default.bg', min: AA_TEXT},
-    {fg: 'color.surface.transparent.link', bg: 'color.surface.transparent.bg', min: AA_TEXT},
-    {fg: 'color.badge.primary.fg', bg: 'color.badge.primary.bg', min: AA_TEXT},
-    {fg: 'color.badge.primary.icon', bg: 'color.badge.primary.bg', min: AA_NON_TEXT},
-    {fg: 'color.focus-ring', bg: 'color.surface.default.bg', min: AA_NON_TEXT},
-    {fg: 'color.focus-ring', bg: 'color.surface.transparent.bg', min: AA_NON_TEXT},
-  )
-  for (const family of FAMILIES) {
-    for (const state of STATES) {
-      const prefix = `color.${family}.primary.${state}`
-      pairs.push(
-        {fg: `${prefix}.fg`, bg: `${prefix}.bg`, min: AA_TEXT},
-        {fg: `${prefix}.muted-fg`, bg: `${prefix}.bg`, min: AA_TEXT},
-        {fg: `${prefix}.icon`, bg: `${prefix}.bg`, min: AA_NON_TEXT},
-      )
+  for (const tone of ACCENT_SURFACES) {
+    const surface = `color.surface.${tone}`
+    pairs.push(
+      {fg: `${surface}.fg`, bg: `${surface}.bg`, min: AA_TEXT},
+      {fg: `${surface}.muted-fg`, bg: `${surface}.bg`, min: AA_TEXT},
+      {fg: `${surface}.link`, bg: `${surface}.bg`, min: AA_TEXT},
+      {fg: `${surface}.code-fg`, bg: `${surface}.code-bg`, min: AA_TEXT},
+      {fg: `${surface}.icon`, bg: `${surface}.bg`, min: AA_NON_TEXT},
+      {fg: 'color.focus-ring', bg: `${surface}.bg`, min: AA_NON_TEXT},
+    )
+  }
+  for (const tone of ACCENT_TONES) {
+    pairs.push(
+      {fg: `color.badge.${tone}.fg`, bg: `color.badge.${tone}.bg`, min: AA_TEXT},
+      {fg: `color.badge.${tone}.icon`, bg: `color.badge.${tone}.bg`, min: AA_NON_TEXT},
+    )
+    for (const family of FAMILIES) {
+      for (const state of STATES) {
+        const prefix = `color.${family}.${tone}.${state}`
+        pairs.push(
+          {fg: `${prefix}.fg`, bg: `${prefix}.bg`, min: AA_TEXT},
+          {fg: `${prefix}.muted-fg`, bg: `${prefix}.bg`, min: AA_TEXT},
+          {fg: `${prefix}.icon`, bg: `${prefix}.bg`, min: AA_NON_TEXT},
+        )
+      }
     }
   }
   return pairs

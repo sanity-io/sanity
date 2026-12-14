@@ -446,8 +446,8 @@
               "modes": {
                 "dark": {
                   "colorSpace": "srgb",
-                  "components": [0.0863, 0.0941, 0.1882],
-                  "hex": "#161830"
+                  "components": [0.1804, 0.0667, 0.0392],
+                  "hex": "#2e110a"
                 }
               }
             }
@@ -567,9 +567,9 @@
               "modes": {
                 "dark": {
                   "colorSpace": "srgb",
-                  "components": [0.0863, 0.0941, 0.1882],
-                  "alpha": 0.5,
-                  "hex": "#161830"
+                  "components": [0.1804, 0.0667, 0.0392],
+                  "alpha": 0.502,
+                  "hex": "#2e110a"
                 }
               }
             }
@@ -602,8 +602,8 @@
               "modes": {
                 "dark": {
                   "colorSpace": "srgb",
-                  "components": [0.0863, 0.0941, 0.1882],
-                  "hex": "#161830"
+                  "components": [0.1804, 0.0667, 0.0392],
+                  "hex": "#2e110a"
                 }
               }
             }
@@ -4119,16 +4119,16 @@
           "muted-fg": {
             "$value": {
               "colorSpace": "srgb",
-              "components": [0.5137, 0.5255, 0.5765],
-              "hex": "#838693"
+              "components": [0.3059, 0.3333, 0.4275],
+              "hex": "#4e556d"
             },
             "$extensions": {
               "com.sanity.eval-theme": {
                 "modes": {
                   "dark": {
                     "colorSpace": "srgb",
-                    "components": [0.4863, 0.4941, 0.5373],
-                    "hex": "#7c7e89"
+                    "components": [0.6, 0.6196, 0.702],
+                    "hex": "#999eb3"
                   }
                 }
               }
@@ -4207,16 +4207,16 @@
           "muted-fg": {
             "$value": {
               "colorSpace": "srgb",
-              "components": [0.498, 0.5098, 0.5608],
-              "hex": "#7f828f"
+              "components": [0.2078, 0.2275, 0.302],
+              "hex": "#353a4d"
             },
             "$extensions": {
               "com.sanity.eval-theme": {
                 "modes": {
                   "dark": {
                     "colorSpace": "srgb",
-                    "components": [0.5059, 0.5137, 0.5647],
-                    "hex": "#818390"
+                    "components": [0.7569, 0.7647, 0.8157],
+                    "hex": "#c1c3d0"
                   }
                 }
               }
@@ -4295,16 +4295,16 @@
           "muted-fg": {
             "$value": {
               "colorSpace": "srgb",
-              "components": [0.4745, 0.4902, 0.5412],
-              "hex": "#797d8a"
+              "components": [0.1333, 0.1451, 0.2],
+              "hex": "#222533"
             },
             "$extensions": {
               "com.sanity.eval-theme": {
                 "modes": {
                   "dark": {
                     "colorSpace": "srgb",
-                    "components": [0.5255, 0.5333, 0.5961],
-                    "hex": "#868898"
+                    "components": [0.902, 0.9059, 0.9255],
+                    "hex": "#e6e7ec"
                   }
                 }
               }
@@ -4383,16 +4383,16 @@
           "muted-fg": {
             "$value": {
               "colorSpace": "srgb",
-              "components": [0.4745, 0.4902, 0.5412],
-              "hex": "#797d8a"
+              "components": [0.1333, 0.1451, 0.2],
+              "hex": "#222533"
             },
             "$extensions": {
               "com.sanity.eval-theme": {
                 "modes": {
                   "dark": {
                     "colorSpace": "srgb",
-                    "components": [0.5255, 0.5333, 0.5961],
-                    "hex": "#868898"
+                    "components": [0.902, 0.9059, 0.9255],
+                    "hex": "#e6e7ec"
                   }
                 }
               }
@@ -4497,8 +4497,8 @@
                 "modes": {
                   "dark": {
                     "colorSpace": "srgb",
-                    "components": [0.0863, 0.0941, 0.1882],
-                    "hex": "#161830"
+                    "components": [0.1804, 0.0667, 0.0392],
+                    "hex": "#2e110a"
                   }
                 }
               }
@@ -7151,8 +7151,8 @@
                 "modes": {
                   "dark": {
                     "colorSpace": "srgb",
-                    "components": [0.6471, 0.6863, 0.8078],
-                    "hex": "#a5afce"
+                    "components": [0.8039, 0.6471, 0.6078],
+                    "hex": "#cda59b"
                   }
                 }
               }
@@ -7216,8 +7216,8 @@
                 "modes": {
                   "dark": {
                     "colorSpace": "srgb",
-                    "components": [0.5647, 0.5922, 0.7137],
-                    "hex": "#9097b6"
+                    "components": [0.7098, 0.5569, 0.5176],
+                    "hex": "#b58e84"
                   }
                 }
               }
@@ -9179,7 +9179,7 @@
             }
           },
           "fg": {
-            "$value": "{palette.white}",
+            "$value": "{brand.neutral.text}",
             "$extensions": {
               "com.sanity.eval-theme": {
                 "modes": {
@@ -9199,7 +9199,7 @@
             }
           },
           "icon": {
-            "$value": "{palette.accent.300}",
+            "$value": "{brand.neutral.text}",
             "$extensions": {
               "com.sanity.eval-theme": {
                 "modes": {
@@ -9213,15 +9213,11 @@
             }
           },
           "muted-fg": {
-            "$value": "{palette.accent.300}",
+            "$value": "{brand.neutral.text}",
             "$extensions": {
               "com.sanity.eval-theme": {
                 "modes": {
-                  "dark": {
-                    "colorSpace": "srgb",
-                    "components": [0.451, 0.1451, 0.0706],
-                    "hex": "#732512"
-                  }
+                  "dark": "{palette.black}"
                 }
               }
             }
@@ -9365,8 +9361,8 @@
                 "modes": {
                   "dark": {
                     "colorSpace": "srgb",
-                    "components": [0.0863, 0.0941, 0.1882],
-                    "hex": "#161830"
+                    "components": [0.1804, 0.0667, 0.0392],
+                    "hex": "#2e110a"
                   }
                 }
               }

@@ -23,7 +23,7 @@ import {
   parseColor,
   toOklch,
 } from './color.ts'
-import {primaryTonePairs} from './contrast.ts'
+import {accentPairs} from './contrast.ts'
 import {EXT, PACKAGE_DIR, resolveTheme, TOKEN_FILES, TOKENS_DIR, type OklchRamp} from './tokens.ts'
 
 const log = (line: string) => process.stdout.write(`${line}\n`)
@@ -60,12 +60,24 @@ const INPUT_STATES = ['enabled', 'hovered', 'readOnly', 'disabled']
 const ACCENT_TONES = new Set(['default', 'transparent', 'primary'])
 /** Blends whose nearest swatch is blue, reported so the snap can be reviewed. */
 const snapped: {from: string; to: string; distance: number}[] = []
-// v4 blends of its blue with gray (muted icons and text in primary contexts) are bluer than any v4
-// gray (chroma at most 0.041) but nearest to a gray or purple swatch. They move onto the accent hue,
-// keeping their OKLCH lightness.
+// v4 blends of its blue with gray (muted icons and text, dark tints in primary contexts) are bluer than
+// v4's gray at the same lightness but nearest to a gray or purple swatch. They move onto the accent
+// hue, keeping their OKLCH lightness.
 const [, BLUE_CHROMA, BLUE_HUE] = toOklch(sanityColor.hues.blue['500'])
-const BLUE_BLEND_MIN_CHROMA = 0.05
 const BLUE_BLEND_HUE_RANGE = 20
+const BLUE_BLEND_EXTRA_CHROMA = 0.015
+const GRAY_LC = Object.values(sanityColor.hues.gray as Record<string, string>)
+  .map((hex) => toOklch(hex))
+  .toSorted((a, b) => a[0] - b[0])
+
+function grayChromaAt(lightness: number): number {
+  const upper = GRAY_LC.findIndex(([l]) => l >= lightness)
+  if (upper <= 0) return GRAY_LC[upper === 0 ? 0 : GRAY_LC.length - 1][1]
+  const [l0, c0] = GRAY_LC[upper - 1]
+  const [l1, c1] = GRAY_LC[upper]
+  return c0 + ((c1 - c0) * (lightness - l0)) / (l1 - l0)
+}
+
 const rehuedLog: {from: string; to: string}[] = []
 const fixups: string[] = []
 
@@ -164,7 +176,11 @@ function mapColor(input: string, accent: boolean): ColorRef {
   }
   if (path) return {value: `{${path}}`, alpha: a < 1 ? a : undefined, resolved}
   const [l, c, h] = toOklch(rgb)
-  if (accent && c > BLUE_BLEND_MIN_CHROMA && Math.abs(h - BLUE_HUE) < BLUE_BLEND_HUE_RANGE) {
+  if (
+    accent &&
+    Math.abs(h - BLUE_HUE) < BLUE_BLEND_HUE_RANGE &&
+    c > grayChromaAt(l) + BLUE_BLEND_EXTRA_CHROMA
+  ) {
     const [, accentC, accentH] = toOklch(accentHex['500'])
     const rehued = oklchToHex(l, c * (accentC / BLUE_CHROMA), accentH)
     const [rr, rg, rb] = parseColor(rehued)
@@ -503,7 +519,7 @@ function applyAaFixups(pending: Map<string, Pending>, lightBase: string, darkBas
     }
   }
   const white: ColorRef = {value: '{palette.white}', resolved: '#ffffff'}
-  for (const pair of primaryTonePairs()) {
+  for (const pair of accentPairs()) {
     const fgPath = pair.fg.slice('color.'.length)
     const bgPath = pair.bg.slice('color.'.length)
     for (const scheme of ['light', 'dark'] as const) {
