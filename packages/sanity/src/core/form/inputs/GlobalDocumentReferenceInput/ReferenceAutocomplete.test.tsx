@@ -17,25 +17,23 @@
  *    different `PortalProvider` (a custom input's body-level dialog) falls back to the rules above.
  *
  * `ReferenceInput/ReferenceAutocomplete` (same-dataset), GDR, and Cross-dataset
- * `CrossDatasetReferenceInput/ReferenceAutocomplete` share this Popover wiring. Same-dataset needs
+ * `CrossDatasetReferenceInput/ReferenceAutocomplete` share this `popupBoundary` wiring. Same-dataset needs
  * `useFormBuilder` mocked with a `focusPath` that matches the `path` passed in props so the
  * component can mount.
  */
-import {PortalProvider} from '@sanity/ui'
-import {type Autocomplete, type AutocompleteProps} from '@sanity/ui/autocomplete'
 import {render, waitFor} from '@testing-library/react'
-import {type ReactNode, type Ref, useLayoutEffect, useRef, useState} from 'react'
+import {type ReactNode, type Ref, useLayoutEffect, useState} from 'react'
 import {describe, expect, test, vi, beforeEach} from 'vitest'
 
-import {type PopoverProps as UIPopoverProps} from '../../../../ui-components/popover/Popover'
+import {type AutocompleteProps, PortalProvider} from '../../../../kit'
 import {PortalBoundaryProvider} from '../../../components/portalBoundary/PortalBoundaryProvider'
 import {ReferenceAutocomplete as CrossDatasetReferenceAutocomplete} from '../CrossDatasetReferenceInput/ReferenceAutocomplete'
 import {ReferenceAutocomplete as SameDatasetReferenceAutocomplete} from '../ReferenceInput/ReferenceAutocomplete'
 import {ReferenceAutocomplete} from './ReferenceAutocomplete'
 
-type PopoverBoundaryCapture = Pick<UIPopoverProps, 'floatingBoundary' | 'referenceBoundary'>
+type PopoverBoundaryCapture = Pick<AutocompleteProps, 'popupBoundary'>
 
-/** Last props passed from ReferenceAutocomplete to Popover (via styled wrapper). */
+/** Last props passed from ReferenceAutocomplete to the kit Autocomplete. */
 let lastPopoverProps: PopoverBoundaryCapture | null = null
 
 /** Element returned from the mocked `useBoundaryElement` hook (null = no provider). */
@@ -59,62 +57,36 @@ vi.mock('../../useFormBuilder', () => ({
   }),
 }))
 
-vi.mock('@sanity/ui/autocomplete', async (importOriginal) => {
-  const mod = (await importOriginal()) as Record<string, unknown>
-
+vi.mock('../../../../kit/inputs/Autocomplete', () => {
   /**
-   * Minimal Autocomplete that always invokes `renderPopover` so StyledPopover mounts (mirrors open search UI).
+   * Minimal Autocomplete that records the boundary the popup is given (mirrors open search UI).
    */
   function AutocompleteStub(props: AutocompleteProps & {ref?: Ref<HTMLInputElement>}) {
-    const {ref, renderPopover} = props
-    const contentRef = useRef<HTMLDivElement>(null)
-    const [popover, setPopover] = useState<ReactNode>(null)
+    const {ref, popupBoundary} = props
 
     useLayoutEffect(() => {
-      if (typeof renderPopover !== 'function') {
-        // TODO(oxlint): remove this suppression in a follow-up when this test setup is refactored
-        // oxlint-disable-next-line react/set-state-in-effect -- pre-existing violation, to be fixed in a follow-up
-        setPopover(null)
-        return
-      }
-      const input = document.createElement('input')
-      setPopover(
-        renderPopover(
-          {
-            content: null,
-            hidden: false,
-            inputElement: input,
-            onMouseEnter: () => undefined,
-            onMouseLeave: () => undefined,
-          },
-          contentRef,
-        ),
-      )
-    }, [renderPopover])
+      lastPopoverProps = {popupBoundary}
+    }, [popupBoundary])
 
     return (
-      <div data-testid="autocomplete-stub">
-        <input
-          data-testid="autocomplete-input"
-          ref={(node) => {
-            assignForwardedRef(ref, node)
-          }}
-        />
-        {popover}
-      </div>
+      <input
+        data-testid="autocomplete-input"
+        ref={(node) => {
+          assignForwardedRef(ref, node)
+        }}
+      />
     )
   }
 
-  // @ts-expect-error -- pre-existing, fix later
-  return {...mod, Autocomplete: AutocompleteStub as Autocomplete}
+  return {Autocomplete: AutocompleteStub}
 })
 
 // Mock `useBoundaryElement` so we can drive the hook under test without rendering a real
 // `BoundaryElementProvider` (which would require importing from the mocked module and trips
 // hoisting inside `importOriginal`).
-vi.mock('@sanity/ui', async (importOriginal) => ({
+vi.mock('../../../../kit/hooks/boundary', async (importOriginal) => ({
   ...((await importOriginal()) as Record<string, unknown>),
-  useBoundaryElement: () => ({version: 0.0, element: mockBoundaryElement}),
+  useBoundaryElement: () => ({version: 0, element: mockBoundaryElement}),
 }))
 
 vi.mock('../../../i18n/hooks/useTranslation', () => ({
@@ -123,21 +95,6 @@ vi.mock('../../../i18n/hooks/useTranslation', () => ({
 vi.mock('../../../i18n/Translate', () => ({
   Translate: ({children}: {children?: ReactNode}) => <>{children}</>,
 }))
-
-vi.mock('../../../../ui-components/popover/Popover', async (importOriginal) => {
-  const mod = (await importOriginal()) as Record<string, unknown>
-  function PopoverCapture(props: UIPopoverProps & {ref?: Ref<HTMLDivElement>}) {
-    const {ref} = props
-    useLayoutEffect(() => {
-      lastPopoverProps = {
-        floatingBoundary: props.floatingBoundary,
-        referenceBoundary: props.referenceBoundary,
-      }
-    }, [props.floatingBoundary, props.referenceBoundary])
-    return <div ref={ref} data-testid="popover-capture" data-floating-ui-role="popover" />
-  }
-  return {...mod, Popover: PopoverCapture}
-})
 
 /**
  * Build a scroll-container stand-in, attach it to the DOM, and register it as the boundary
@@ -196,8 +153,7 @@ describe('ReferenceAutocomplete popover boundaries', () => {
         expect(lastPopoverProps).not.toBeNull()
       })
 
-      expect(lastPopoverProps?.floatingBoundary).toBe(document.documentElement)
-      expect(lastPopoverProps?.referenceBoundary).toBe(document.documentElement)
+      expect(lastPopoverProps?.popupBoundary).toBe(document.documentElement)
     })
 
     test('cross-dataset reference', async () => {
@@ -216,8 +172,7 @@ describe('ReferenceAutocomplete popover boundaries', () => {
         expect(lastPopoverProps).not.toBeNull()
       })
 
-      expect(lastPopoverProps?.floatingBoundary).toBe(document.documentElement)
-      expect(lastPopoverProps?.referenceBoundary).toBe(document.documentElement)
+      expect(lastPopoverProps?.popupBoundary).toBe(document.documentElement)
     })
 
     test('same-dataset reference', async () => {
@@ -237,8 +192,7 @@ describe('ReferenceAutocomplete popover boundaries', () => {
         expect(lastPopoverProps).not.toBeNull()
       })
 
-      expect(lastPopoverProps?.floatingBoundary).toBe(document.documentElement)
-      expect(lastPopoverProps?.referenceBoundary).toBe(document.documentElement)
+      expect(lastPopoverProps?.popupBoundary).toBe(document.documentElement)
     })
   })
 
@@ -258,9 +212,8 @@ describe('ReferenceAutocomplete popover boundaries', () => {
       )
 
       await waitFor(() => {
-        expect(lastPopoverProps?.floatingBoundary).toBe(boundary)
+        expect(lastPopoverProps?.popupBoundary).toBe(boundary)
       })
-      expect(lastPopoverProps?.referenceBoundary).toBe(boundary)
     })
 
     test('cross-dataset reference', async () => {
@@ -278,9 +231,8 @@ describe('ReferenceAutocomplete popover boundaries', () => {
       )
 
       await waitFor(() => {
-        expect(lastPopoverProps?.floatingBoundary).toBe(boundary)
+        expect(lastPopoverProps?.popupBoundary).toBe(boundary)
       })
-      expect(lastPopoverProps?.referenceBoundary).toBe(boundary)
     })
 
     test('same-dataset reference', async () => {
@@ -299,9 +251,8 @@ describe('ReferenceAutocomplete popover boundaries', () => {
       )
 
       await waitFor(() => {
-        expect(lastPopoverProps?.floatingBoundary).toBe(boundary)
+        expect(lastPopoverProps?.popupBoundary).toBe(boundary)
       })
-      expect(lastPopoverProps?.referenceBoundary).toBe(boundary)
     })
   })
 
@@ -330,8 +281,7 @@ describe('ReferenceAutocomplete popover boundaries', () => {
         expect(lastPopoverProps).not.toBeNull()
       })
 
-      expect(lastPopoverProps?.floatingBoundary).toBe(document.documentElement)
-      expect(lastPopoverProps?.referenceBoundary).toBe(document.documentElement)
+      expect(lastPopoverProps?.popupBoundary).toBe(document.documentElement)
     })
   })
 
@@ -358,9 +308,8 @@ describe('ReferenceAutocomplete popover boundaries', () => {
       )
 
       await waitFor(() => {
-        expect(lastPopoverProps?.floatingBoundary).toBe(paneBoundary)
+        expect(lastPopoverProps?.popupBoundary).toBe(paneBoundary)
       })
-      expect(lastPopoverProps?.referenceBoundary).toBe(paneBoundary)
     })
 
     test('cross-dataset reference', async () => {
@@ -382,9 +331,8 @@ describe('ReferenceAutocomplete popover boundaries', () => {
       )
 
       await waitFor(() => {
-        expect(lastPopoverProps?.floatingBoundary).toBe(paneBoundary)
+        expect(lastPopoverProps?.popupBoundary).toBe(paneBoundary)
       })
-      expect(lastPopoverProps?.referenceBoundary).toBe(paneBoundary)
     })
 
     test('global document reference', async () => {
@@ -406,9 +354,8 @@ describe('ReferenceAutocomplete popover boundaries', () => {
       )
 
       await waitFor(() => {
-        expect(lastPopoverProps?.floatingBoundary).toBe(paneBoundary)
+        expect(lastPopoverProps?.popupBoundary).toBe(paneBoundary)
       })
-      expect(lastPopoverProps?.referenceBoundary).toBe(paneBoundary)
     })
 
     test('is ignored when the input renders into a different portal (custom body-level dialog)', async () => {
@@ -440,8 +387,7 @@ describe('ReferenceAutocomplete popover boundaries', () => {
       await waitFor(() => {
         expect(lastPopoverProps).not.toBeNull()
       })
-      expect(lastPopoverProps?.floatingBoundary).toBe(document.documentElement)
-      expect(lastPopoverProps?.referenceBoundary).toBe(document.documentElement)
+      expect(lastPopoverProps?.popupBoundary).toBe(document.documentElement)
     })
 
     test('falls back to the ambient rules when the provider has no element yet', async () => {
@@ -462,9 +408,8 @@ describe('ReferenceAutocomplete popover boundaries', () => {
       )
 
       await waitFor(() => {
-        expect(lastPopoverProps?.floatingBoundary).toBe(boundary)
+        expect(lastPopoverProps?.popupBoundary).toBe(boundary)
       })
-      expect(lastPopoverProps?.referenceBoundary).toBe(boundary)
     })
   })
 })

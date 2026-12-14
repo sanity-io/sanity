@@ -1,5 +1,5 @@
 import {type DragStartEvent} from '@dnd-kit/core'
-import {Card, type CardTone, useTheme} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   defaultRangeExtractor,
   elementScroll,
@@ -8,14 +8,32 @@ import {
   type VirtualizerOptions,
 } from '@tanstack/react-virtual'
 import {useCallback, useLayoutEffect, useRef, useState} from 'react'
-import {type GapProps, type PaddingProps} from 'ui5'
 
+import {Card, type CardTone, type GapProps, type LayoutProps, useTheme} from '../../../../../../kit'
 import {ArrayOfObjectsItem} from '../../../../members/array/items/ArrayOfObjectsItem'
 import {type ArrayOfObjectsInputProps} from '../../../../types/inputProps'
 import {type ObjectItem} from '../../../../types/itemProps'
 import {Item, List} from '../../common/list'
 import {ErrorItem} from './ErrorItem'
 import {useVirtualizerScrollInstance} from './useVirtualizerScrollInstance'
+
+const styles = stylex.create({
+  root: {
+    boxSizing: 'border-box',
+    width: '100%',
+    position: 'relative',
+    // The virtualizer positions the rows itself. If the browser picks a row as its scroll
+    // anchor, mounting and unmounting rows makes it adjust the scroll position, which changes
+    // the rendered range again, and the two can keep correcting each other indefinitely.
+    overflowAnchor: 'none',
+  },
+  list: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+  },
+})
 
 interface VirtualizedArrayListProps<Item extends ObjectItem> {
   members: ArrayOfObjectsInputProps<Item>['members']
@@ -72,7 +90,6 @@ export function VirtualizedArrayList<Item extends ObjectItem>(
     tone,
   } = props
 
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
   const {space} = useTheme().sanity
   const {scrollElement, containerElement} = useVirtualizerScrollInstance()
   const parentRef = useRef<HTMLDivElement>(null)
@@ -223,32 +240,21 @@ export function VirtualizedArrayList<Item extends ObjectItem>(
       border
       tone={tone}
       radius={radius}
-      style={{
-        boxSizing: 'border-box',
-        height: `${virtualizer.getTotalSize() + space[paddingY] * 2}px`,
-        width: '100%',
-        position: 'relative',
-        // The virtualizer positions the rows itself. If the browser picks a row as its scroll
-        // anchor, mounting and unmounting rows makes it adjust the scroll position, which changes
-        // the rendered range again, and the two can keep correcting each other indefinitely.
-        overflowAnchor: 'none',
-      }}
+      xstyle={styles.root}
+      style={{height: `${virtualizer.getTotalSize() + space[paddingY] * 2}px`}}
     >
       <List
         axis="y"
         gap={listGridGap as GapProps['gap']}
-        paddingY={paddingY as PaddingProps['paddingY']}
+        paddingY={paddingY as LayoutProps['paddingY']}
         items={memberKeys}
         onItemMove={onItemMove}
         onItemMoveStart={onItemMoveStart}
         onItemMoveEnd={onItemMoveEnd}
         sortable={sortable}
+        xstyle={styles.list}
         style={{
           // This is not memoized since it changes on scroll so it will change anyways making memo useless
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100%',
           transform: items.length > 0 ? `translateY(${items[0].start}px)` : undefined,
         }}
       >

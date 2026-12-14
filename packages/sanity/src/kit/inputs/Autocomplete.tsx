@@ -1,18 +1,29 @@
 import {primitives, semantic} from '@repo/eval-sanity-theme/stylex/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
+import {CloseIcon} from '@sanity/icons/Close'
 import * as stylex from '@stylexjs/stylex'
 import {
   Autocomplete as UiAutocomplete,
+  AutocompleteClear,
   AutocompleteContent,
   AutocompleteInput,
   AutocompleteItem,
   AutocompleteList,
   AutocompleteTrigger,
 } from '@ui-sdk/react/autocomplete'
-import {type ElementType, type HTMLProps, type ReactNode, type Ref, useState} from 'react'
+import {
+  type ElementType,
+  type HTMLProps,
+  type ReactNode,
+  type Ref,
+  type SyntheticEvent,
+  useMemo,
+  useState,
+} from 'react'
 
+import {useTranslation} from '../../core/i18n/hooks/useTranslation'
 import {fieldStyles} from '../interactive/fieldStyles'
-import {renderIcon, stateStyles} from '../interactive/helpers'
+import {mergeRefs, renderIcon, stateStyles} from '../interactive/helpers'
 import {
   fontSizeStyles,
   gapStyles,
@@ -23,7 +34,9 @@ import {
 } from '../interactive/responsive'
 import {shared} from '../interactive/styles'
 import {Layer} from '../overlays/Layer'
+import {useBoundaryPadding} from '../overlays/Popover'
 import {sx} from '../sx'
+import {type TextInputClearButtonProps} from './TextInput'
 
 const styles = stylex.create({
   popupLayer: {
@@ -97,6 +110,18 @@ export interface AutocompleteProps<Option extends BaseAutocompleteOption = BaseA
   /** StyleX styles from the caller, applied last. */
   xstyle?: stylex.StyleXStyles
   border?: boolean
+  /**
+   * @beta A button that empties the field, as v4 had. It shows while there is a selected `value`,
+   * the field has text and it isn't `loading`, `disabled` or `readOnly`. The press keeps focus in
+   * the input and reaches no parent. `onChange('')` and `onQueryChange(null)` report it.
+   */
+  clearButton?: boolean | TextInputClearButtonProps
+  /**
+   * Whether emptying the text (by typing) also clears the selected value and runs `onChange('')`.
+   * It does by default. v4 only changed the value on a selection or on the clear button, so leave
+   * it `false` for a field that must keep its value while its text is edited.
+   */
+  clearValueWhenEmpty?: boolean
   customValidity?: string
   filterOption?: (query: string, option: Option) => boolean
   fontSize?: Responsive<number>
@@ -118,6 +143,12 @@ export interface AutocompleteProps<Option extends BaseAutocompleteOption = BaseA
    * `Popover` against any element.
    */
   popupAnchor?: HTMLElement | null
+  /**
+   * Keeps the popup clear of the window space this element leaves out above and below it (a pane's
+   * sticky header and footer), as `Popover`'s `floatingBoundary` does. v4 gave `renderPopover`'s
+   * `Popover` a boundary for the same reason.
+   */
+  popupBoundary?: HTMLElement | null
   /** The element of the popup that holds the list, for v4's `renderPopover` content ref. */
   popupRef?: Ref<HTMLDivElement>
   prefix?: ReactNode
@@ -167,6 +198,36 @@ function defaultFilter<Option extends BaseAutocompleteOption>(query: string, opt
   return option.value.toLowerCase().includes(query.toLowerCase())
 }
 
+function containPress(event: SyntheticEvent) {
+  event.preventDefault()
+  event.stopPropagation()
+}
+
+/** The clear button, as `TextInput`'s: the press never blurs the input or reaches a parent. */
+function ClearButton(props: {
+  buttonProps?: TextInputClearButtonProps
+  input: HTMLInputElement | null
+}) {
+  const {buttonProps, input} = props
+  const {t} = useTranslation()
+  const {className, icon, style, ...rest} = buttonProps ?? {}
+  return (
+    <AutocompleteClear
+      aria-label={t('common.clear-button.aria-label')}
+      data-qa="clear-button"
+      {...(rest as object)}
+      {...sx(fieldStyles.clear, className, style)}
+      onClick={(event) => {
+        event.stopPropagation()
+        input?.focus()
+      }}
+      onMouseDown={containPress}
+    >
+      {icon ? renderIcon(icon) : <CloseIcon />}
+    </AutocompleteClear>
+  )
+}
+
 /**
  * Same props as v4's `Autocomplete` (`options`, `renderOption`, `renderValue`, `value`, `onChange`,
  * `onQueryChange`, `filterOption`), on the UI SDK `Autocomplete`. A selection fills the field with
@@ -181,6 +242,8 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   const {
     border = true,
     className,
+    clearButton,
+    clearValueWhenEmpty = true,
     customValidity,
     disabled,
     filterOption = defaultFilter,
@@ -197,6 +260,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
     options = [],
     padding = 3,
     popupAnchor,
+    popupBoundary,
     popupRef,
     prefix,
     radius = 2,
@@ -212,7 +276,10 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   } = props
 
   const [query, setQuery] = useState<string | null>(null)
+  const [inputElement, setInputElement] = useState<HTMLInputElement | null>(null)
+  const inputRef = useMemo(() => mergeRefs(inputProps.ref, setInputElement), [inputProps.ref])
   const [selected, setSelected] = useState(valueProp ?? '')
+  const collisionPadding = useBoundaryPadding(popupBoundary, Boolean(popupBoundary))
   const value = valueProp ?? selected
 
   const selectedOption = options.find((option) => option.value === value)
@@ -242,9 +309,15 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
       onSelect?.(picked)
       return
     }
-    if (details.reason === 'input-change' || details.reason === 'clear-press') {
+    if (details.reason === 'clear-press') {
+      updateQuery(null)
+      setSelected('')
+      onChange?.('')
+      return
+    }
+    if (details.reason === 'input-change') {
       updateQuery(nextText)
-      if (nextText === '') {
+      if (nextText === '' && clearValueWhenEmpty) {
         setSelected('')
         onChange?.('')
       }
@@ -264,6 +337,8 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
   ])
 
   const openButtonProps = typeof openButton === 'object' ? openButton : undefined
+  const clearProps = typeof clearButton === 'object' ? clearButton : undefined
+  const showClear = Boolean(clearButton) && !loading && !disabled && !readOnly && Boolean(value)
 
   const list = (
     <AutocompleteList>
@@ -312,9 +387,11 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
             {...sx(fieldStyles.input)}
             aria-invalid={invalid || undefined}
             id={id}
+            ref={inputRef}
           />
+          {showClear ? <ClearButton buttonProps={clearProps} input={inputElement} /> : null}
           {openButton ? (
-            <AutocompleteTrigger {...openButtonProps} {...sx(styles.trigger)}>
+            <AutocompleteTrigger aria-label="Open" {...openButtonProps} {...sx(styles.trigger)}>
               <ChevronDownIcon />
             </AutocompleteTrigger>
           ) : null}
@@ -325,6 +402,7 @@ export function Autocomplete<Option extends BaseAutocompleteOption>(
         <AutocompleteContent
           {...sx([shared.popupSurface, shared.surfaceVars, shared.popupMotion, styles.content])}
           anchor={popupAnchor}
+          collisionPadding={popupBoundary ? collisionPadding : undefined}
           ref={popupRef}
         >
           {/* A layer while open, so Escape in the list leaves a popover or dialog around it open */}

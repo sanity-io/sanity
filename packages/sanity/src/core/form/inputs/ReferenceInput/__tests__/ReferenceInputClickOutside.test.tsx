@@ -244,12 +244,15 @@ async function getEditableCombobox() {
 }
 
 /**
- * The autocomplete popover doesn't render until it opens or its input shows
- * intent to open it, so hover the input to pre-render it.
+ * The autocomplete popup doesn't render until it opens, so press the open button, and return the
+ * element the reference input treats as inside itself (the popup around the list).
  */
-async function findAutocompletePopover(input: HTMLElement) {
-  await userEvent.hover(input)
-  return screen.findByTestId('autocomplete-popover')
+async function openAutocompletePopover() {
+  await userEvent.click(screen.getByRole('button', {name: 'Open'}))
+  const list = await screen.findByTestId('autocomplete-popover')
+  const popup = list.closest<HTMLElement>('[data-slot="autocomplete-content"]')
+  if (!popup) throw new Error('The autocomplete list is not inside a popup')
+  return popup
 }
 
 async function moveFocus(from: HTMLElement, to: HTMLElement) {
@@ -299,6 +302,8 @@ describe('ReferenceInput click outside handling', () => {
     const {onChange, onPathFocus} = await renderReferenceInput({
       value: POPULATED_VALUE,
     })
+    // Focusing the autocomplete on mount reports the focused path
+    onPathFocus.mockClear()
 
     // oxlint-disable-next-line testing-library/prefer-user-event -- click-outside is handled on mousedown
     fireEvent.mouseDown(screen.getByTestId('outside-button'))
@@ -334,7 +339,7 @@ describe('ReferenceInput blur handling', () => {
       value: POPULATED_VALUE,
     })
     const input = await getEditableCombobox()
-    const popover = await findAutocompletePopover(input)
+    const popover = await openAutocompletePopover()
 
     await moveFocus(input, popover)
 
@@ -347,7 +352,7 @@ describe('ReferenceInput blur handling', () => {
       value: POPULATED_VALUE,
     })
     const input = await getEditableCombobox()
-    const popover = await findAutocompletePopover(input)
+    const popover = await openAutocompletePopover()
 
     input.focus()
     // oxlint-disable-next-line testing-library/prefer-user-event -- Safari closes on pointerdown+blur, before click

@@ -19,6 +19,7 @@ import {
   verticalListSortingStrategy,
 } from '@dnd-kit/sortable'
 import {CSS} from '@dnd-kit/utilities'
+import * as stylex from '@stylexjs/stylex'
 import {
   type ComponentProps,
   type DOMAttributes,
@@ -35,22 +36,34 @@ import {
   type SortableItemHandleContextValue,
   SortableItemIdContext,
 } from 'sanity/_singletons'
-import {css, styled} from 'styled-components'
-import {Grid, Box, type BoxProps} from 'ui5'
 
+import {Box, type BoxProps, Grid} from '../../../../../kit'
 import {restrictToParentElementWithMargins} from './dndkit-modifier/restrictToParentElementWithMargins'
+import {movingItemMarker} from './list.stylex'
 
 export const MOVING_ITEM_CLASS_NAME = 'moving'
 
-const ListItem = styled(Box)<ComponentProps<typeof Box> & {$moving?: boolean}>`
-  ${(props) =>
-    props.$moving &&
-    css`
-      z-index: 10000;
-      /* prevents hover-effects etc on the dragged element  */
-      pointer-events: none;
-    `}
-`
+const MOVING_ITEM_MARKER = stylex.props(movingItemMarker).className
+
+const styles = stylex.create({
+  moving: {
+    zIndex: 10000,
+    // prevents hover-effects etc on the dragged element
+    pointerEvents: 'none',
+  },
+})
+
+function ListItem(props: BoxProps & {$moving?: boolean} & RefAttributes<HTMLDivElement>) {
+  const {$moving, className, xstyle, ...rest} = props
+
+  return (
+    <Box
+      {...rest}
+      className={$moving ? [MOVING_ITEM_MARKER, className].filter(Boolean).join(' ') : className}
+      xstyle={[$moving && styles.moving, xstyle]}
+    />
+  )
+}
 
 const AUTO_SCROLL_OPTIONS: AutoScrollOptions = {
   threshold: {

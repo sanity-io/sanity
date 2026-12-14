@@ -1,7 +1,6 @@
-import {Card, type CardTone} from '@sanity/ui'
 import {useCallback, useMemo} from 'react'
-import {Text, VStack} from 'ui5'
 
+import {Card, type CardTone, Text, VStack} from '../../../../../../kit'
 import {useTranslation} from '../../../../../i18n/hooks/useTranslation'
 import {useItemComponent} from '../../../../form-components-hooks/useItemComponent'
 import {ArrayOfObjectsItem} from '../../../../members/array/items/ArrayOfObjectsItem'

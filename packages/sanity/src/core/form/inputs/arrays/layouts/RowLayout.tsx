@@ -1,11 +1,10 @@
-import {Card, type CardTone} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, useRef} from 'react'
-import {styled} from 'styled-components'
-import {Box, Flex, VStack} from 'ui5'
 
+import {Box, Card, type CardTone, Flex, VStack} from '../../../../../kit'
 import {useDidUpdate} from '../../../hooks/useDidUpdate'
 import {DragHandle} from '../common/DragHandle'
-import {MOVING_ITEM_CLASS_NAME} from '../common/list'
+import {movingItemMarker} from '../common/list.stylex'
 
 interface RowLayoutProps {
   tone?: CardTone
@@ -20,28 +19,35 @@ interface RowLayoutProps {
   readOnly: boolean
 }
 
-const Root = styled(Card)`
-  position: relative;
-  border: 1px solid transparent;
-  transition: border-color 250ms;
-
-  .${MOVING_ITEM_CLASS_NAME} & {
-    border-color: var(--card-shadow-umbra-color);
-    box-shadow:
-      0 0 0 0,
-      0 8px 17px 2px var(--card-shadow-umbra-color),
-      0 3px 14px 2px var(--card-shadow-penumbra-color),
-      0 5px 5px -3px var(--card-shadow-ambient-color);
-  }
-
-  &:hover {
-    border-color: var(--card-shadow-umbra-color);
-  }
-
-  &[aria-selected='true'] {
-    border-color: var(--card-focus-ring-color);
-  }
-`
+const styles = stylex.create({
+  root: {
+    position: 'relative',
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: {
+      'default': 'transparent',
+      ':hover': 'var(--card-shadow-umbra-color)',
+      [stylex.when.ancestor(':is(*)', movingItemMarker)]: 'var(--card-shadow-umbra-color)',
+    },
+    transitionProperty: 'border-color',
+    transitionDuration: '250ms',
+    boxShadow: {
+      default: null,
+      [stylex.when.ancestor(':is(*)', movingItemMarker)]: [
+        '0 0 0 0',
+        '0 8px 17px 2px var(--card-shadow-umbra-color)',
+        '0 3px 14px 2px var(--card-shadow-penumbra-color)',
+        '0 5px 5px -3px var(--card-shadow-ambient-color)',
+      ].join(', '),
+    },
+  },
+  selected: {
+    borderColor: 'var(--card-focus-ring-color)',
+  },
+  actions: {
+    lineHeight: 0,
+  },
+})
 
 export function RowLayout(props: RowLayoutProps) {
   const {
@@ -66,13 +72,14 @@ export function RowLayout(props: RowLayoutProps) {
   })
 
   return (
-    <Root
+    <Card
       ref={elementRef}
       selected={selected}
       aria-selected={selected}
       radius={1}
       padding={1}
       tone={tone}
+      xstyle={[styles.root, selected && styles.selected]}
     >
       <VStack gap={1}>
         <Flex alignItems="center" gap={1}>
@@ -89,7 +96,7 @@ export function RowLayout(props: RowLayoutProps) {
               flexGrow={0}
               flexShrink={0}
               gap={2}
-              style={{lineHeight: 0}}
+              xstyle={styles.actions}
             >
               {presence && (
                 <Box flexBasis="auto" flexGrow={0} flexShrink={0}>
@@ -107,6 +114,6 @@ export function RowLayout(props: RowLayoutProps) {
         </Flex>
         {footer}
       </VStack>
-    </Root>
+    </Card>
   )
 }

@@ -5,8 +5,6 @@ import {
   type GlobalDocumentReferenceValue,
   isGlobalDocumentReference,
 } from '@sanity/types'
-import {Card, Inline, useClickOutsideEvent} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {
   type FocusEvent,
   type KeyboardEvent,
@@ -19,8 +17,8 @@ import {
   useState,
 } from 'react'
 import {type Observable} from 'rxjs'
-import {Box, Flex, VStack} from 'ui5'
 
+import {Box, Card, Flex, Inline, useClickOutsideEvent, useToast, VStack} from '../../../../kit'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
@@ -250,15 +248,13 @@ export function GlobalDocumentReferenceInput(props: GlobalDocumentReferenceInput
   const renderOption = useCallback(
     (option: FIXME) => {
       return (
-        <PreviewCard as="button" type="button" radius={2}>
-          <Box paddingX={3} paddingY={1}>
-            <OptionPreview
-              referenceType={schemaType}
-              document={option.hit.published}
-              getReferenceInfo={getReferenceInfoMemo}
-            />
-          </Box>
-        </PreviewCard>
+        <Box paddingX={3} paddingY={1} radius={2}>
+          <OptionPreview
+            referenceType={schemaType}
+            document={option.hit.published}
+            getReferenceInfo={getReferenceInfoMemo}
+          />
+        </Box>
       )
     },
     [schemaType, getReferenceInfoMemo],

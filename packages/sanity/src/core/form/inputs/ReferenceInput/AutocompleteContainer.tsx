@@ -1,7 +1,7 @@
-import {useElementSize} from '@sanity/ui'
 import * as stylex from '@stylexjs/stylex'
 import {type ReactNode, type Ref, useCallback, useState} from 'react'
-import {Grid} from 'ui5'
+
+import {Grid, useElementSize} from '../../../../kit'
 
 const styles = stylex.create({
   narrow: {

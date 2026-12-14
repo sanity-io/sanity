@@ -95,7 +95,10 @@ function overflowStyle(overflow: string = 'auto'): StyleXArg {
  * is the larger of the boundary's top and bottom insets, so the horizontal edges are kept at least
  * that far too, which is harmless for a pane-sized boundary.
  */
-function useBoundaryPadding(boundary: HTMLElement | null | undefined, open: boolean): number {
+export function useBoundaryPadding(
+  boundary: HTMLElement | null | undefined,
+  open: boolean,
+): number {
   const [measured, setMeasured] = useState(DEFAULT_COLLISION_PADDING)
 
   useEffect(() => {
