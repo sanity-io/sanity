@@ -37,6 +37,7 @@ export default function CollapsedItems({
 
   return (
     <Popover
+      constrainSize
       content={
         <ol className={clsx(hiddenItems, className)} style={style}>
           {items.map((hiddenItem, index) => (
@@ -49,6 +50,7 @@ export default function CollapsedItems({
       data-ui="BreadcrumbsPopup"
       open={open}
       placement="top"
+      portal
       ref={setPopoverElement}
       shadow={2}
     >

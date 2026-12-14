@@ -2,7 +2,11 @@ import {css} from '#styled-system/css'
 
 /** The positioning box of a popup. `z-index` is set inline from the layer */
 export const menuPositioner = css({
-  outline: 'none',
+  'outline': 'none',
+  '&[data-reference-hidden]': {
+    visibility: 'hidden',
+    pointerEvents: 'none',
+  },
 })
 
 /**

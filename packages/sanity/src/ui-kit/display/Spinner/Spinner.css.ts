@@ -6,5 +6,6 @@ const spin = keyframes({
 })
 
 export const spinner = css({
-  animation: `${spin} 0.5s linear infinite`,
+  'animation': `${spin} 0.5s linear infinite`,
+  '@media (prefers-reduced-motion: reduce)': {animationDuration: '1.5s'},
 })

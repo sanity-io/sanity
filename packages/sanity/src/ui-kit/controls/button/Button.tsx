@@ -209,7 +209,7 @@ export function Button<E extends ElementType = 'button'>(props: ButtonProps<E>) 
     >
       {loading && (
         <div className={buttonLoading} data-ui="ButtonLoading">
-          <Spinner />
+          <Spinner aria-hidden />
         </div>
       )}
       {hasContent && (

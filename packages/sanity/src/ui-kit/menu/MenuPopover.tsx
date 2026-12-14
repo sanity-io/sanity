@@ -8,6 +8,8 @@ import {LayerProvider} from '../layer/LayerProvider'
 import {usePopupContainer} from '../layer/Portal'
 import {popupPortal} from '../layer/Portal.css'
 import {useLayer} from '../layer/useLayer'
+import {getCollisionAvoidance} from '../overlays/placement'
+import {useReferenceHidden} from '../overlays/useReferenceHidden'
 import {type PopupTone, PortalThemeProvider, usePortalTheme} from '../theme/portalTheme'
 import {type KitScheme, type KitTheme} from '../theme/types'
 import {menuPopup, menuPositioner} from './MenuPopover.css'
@@ -58,6 +60,10 @@ export interface MenuPopoverProps {
   'portal'?: boolean
   'preventOverflow'?: boolean
   'radius'?: number | 'full' | (number | 'full')[]
+  /**
+   * The element the reference has to stay visible in: the popup hides while the reference is
+   * scrolled out of it. Defaults to the element of the closest `BoundaryElementProvider`.
+   */
   'referenceBoundary'?: HTMLElement | null
   'referenceElement'?: HTMLElement | null
   /** Defaults to the scheme of the `Card` or `KitProvider` the popup is declared in */
@@ -96,11 +102,17 @@ function parsePlacement(placement: MenuPopoverPlacement) {
  *
  * @internal
  */
-export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: MenuPopoverPlacement) {
+export function usePopoverParts(
+  popover: MenuPopoverProps,
+  defaultPlacement: MenuPopoverPlacement,
+  /** What the popup is attached to, and whether it is shown: it hides while the anchor is out of `referenceBoundary` */
+  state: {anchor: HTMLElement | null | undefined; open: boolean},
+) {
   const {
     className,
     constrainSize,
     disabled,
+    fallbackPlacements,
     floatingBoundary,
     matchReferenceWidth,
     overflow = 'auto',
@@ -108,6 +120,7 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
     'portal': portalProp,
     preventOverflow,
     radius,
+    referenceBoundary,
     referenceElement,
     scheme,
     shadow,
@@ -122,6 +135,12 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
   const portalTheme = usePortalTheme(tone, scheme)
   const boundary = useBoundaryElement()
   const {side, align} = parsePlacement(placement)
+  const referenceHidden = useReferenceHidden(
+    referenceElement ?? state.anchor ?? null,
+    referenceBoundary ?? boundary.element,
+    state.open && !disabled,
+  )
+  const shiftAlign = preventOverflow || constrainSize || matchReferenceWidth
 
   return {
     disabled,
@@ -136,17 +155,15 @@ export function usePopoverParts(popover: MenuPopoverProps, defaultPlacement: Men
     positioner: {
       side,
       align,
-      sideOffset: 4,
-      collisionPadding: 4,
-      collisionAvoidance: {
-        side: 'flip' as const,
-        align:
-          preventOverflow || constrainSize || matchReferenceWidth
-            ? ('shift' as const)
-            : ('flip' as const),
+      'sideOffset': 4,
+      'collisionPadding': 4,
+      'collisionAvoidance': {
+        ...getCollisionAvoidance({avoidCollisions: true, fallbackPlacements, placement}),
+        align: shiftAlign ? ('shift' as const) : ('flip' as const),
       },
-      collisionBoundary: floatingBoundary ?? boundary.element ?? undefined,
-      className: menuPositioner,
+      'collisionBoundary': floatingBoundary ?? boundary.element ?? undefined,
+      'className': menuPositioner,
+      'data-reference-hidden': referenceHidden ? '' : undefined,
     },
     popup: {
       'data-ui': dataUi,
@@ -203,7 +220,7 @@ export function MenuPopover(props: {
   popover?: MenuPopoverProps
 }) {
   const {anchorElement, children, defaultPlacement = 'bottom', open, popover = {}} = props
-  const parts = usePopoverParts(popover, defaultPlacement)
+  const parts = usePopoverParts(popover, defaultPlacement, {anchor: anchorElement, open})
 
   if (parts.disabled) return null
 

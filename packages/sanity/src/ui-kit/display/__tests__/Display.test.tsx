@@ -80,6 +80,14 @@ describe('Spinner', () => {
     expect(spinner).toHaveAttribute('data-size', '2')
   })
 
+  it('is decoration, with no role and no name, when `aria-hidden`', () => {
+    render(<Spinner aria-hidden />)
+    const spinner = ui('Spinner')
+    expect(spinner).toHaveAttribute('aria-hidden', 'true')
+    expect(spinner).not.toHaveAttribute('role')
+    expect(spinner).not.toHaveAttribute('aria-label')
+  })
+
   it('takes a size and a label', () => {
     render(<Spinner aria-label="Saving" size={0} />)
     expect(ui('Spinner')).toHaveAttribute('aria-label', 'Saving')
