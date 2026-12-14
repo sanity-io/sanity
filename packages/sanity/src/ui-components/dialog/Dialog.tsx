@@ -24,6 +24,11 @@ const styles = stylex.create({
     minHeight: 0,
     overflow: 'auto',
   },
+  header: {
+    borderBottom: `1px solid ${semantic['--sanity-color-surface-default-border']}`,
+    flex: 'none',
+    padding: primitives['--sanity-space-3'],
+  },
   padded: {
     padding: primitives['--sanity-space-4'],
   },
@@ -154,16 +159,19 @@ export function Dialog({
       width={toDialogWidth(width)}
     >
       {header ? (
-        <DialogHeader
-          onOpenChange={
-            __unstable_hideCloseButton || !onClose
-              ? undefined
-              : (isOpen: boolean) => {
-                  if (!isOpen) onClose()
-                }
-          }
-          title={header}
-        />
+        <div {...stylex.props(styles.header)}>
+          <DialogHeader
+            hasDivider={false}
+            onOpenChange={
+              __unstable_hideCloseButton || !onClose
+                ? undefined
+                : (isOpen: boolean) => {
+                    if (!isOpen) onClose()
+                  }
+            }
+            title={header}
+          />
+        </div>
       ) : null}
       <div
         {...stylex.props(styles.body, padding ? styles.padded : null)}
