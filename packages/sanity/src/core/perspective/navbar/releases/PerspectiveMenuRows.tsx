@@ -2,7 +2,7 @@ import {CalendarIcon} from '@sanity/icons/Calendar'
 import {ChevronLeftIcon} from '@sanity/icons/ChevronLeft'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {Card} from '@sanity/ui'
-import {type JSX, type ReactNode} from 'react'
+import {isValidElement, type JSX, type ReactNode} from 'react'
 import {Box, Flex, Icon, type IconProps, Text} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
@@ -40,11 +40,38 @@ export function NoReleaseMark(): JSX.Element {
       icon={RingIcon}
       size={1}
       style={{
-        margin: '-0.375rem',
         color: 'var(--card-muted-fg-color)',
         ['--card-icon-color' as string]: 'var(--card-muted-fg-color)',
         ['--sui-icon-color' as string]: 'var(--card-muted-fg-color)',
       }}
+    />
+  )
+}
+
+/**
+ * Draws a mark in the menu's icon column. An icon component goes through `Icon`, with the menu
+ * items' icon style. A ready element (a variant rhombus, a release avatar, the No release ring)
+ * is drawn as it is: wrapping it in `Icon` again would add the negative margins twice and push it
+ * off the column's centre.
+ *
+ * @internal
+ */
+export function MenuMark(props: {mark: IconProps['icon']; hidden?: boolean; color?: string}) {
+  const {color, hidden, mark} = props
+  const visibility = hidden ? 'hidden' : undefined
+  if (isValidElement(mark)) {
+    return (
+      <span aria-hidden style={{display: 'inline-flex', visibility, color}}>
+        {mark}
+      </span>
+    )
+  }
+  return (
+    <Icon
+      aria-hidden={hidden}
+      icon={mark}
+      size={1}
+      style={{...MENU_ICON_STYLE, ...(color ? {color} : {}), visibility}}
     />
   )
 }
@@ -93,12 +120,7 @@ export function PerspectiveMenuSummaryRow(props: {
     >
       <Flex alignItems="center" gap={2}>
         <MenuMarkSlot>
-          <Icon
-            aria-hidden={markHidden}
-            icon={mark}
-            size={1}
-            style={markHidden ? {...MENU_ICON_STYLE, visibility: 'hidden'} : MENU_ICON_STYLE}
-          />
+          <MenuMark hidden={markHidden} mark={mark} />
         </MenuMarkSlot>
         {label && (
           <Box flexShrink={0} style={{width: 64}}>
