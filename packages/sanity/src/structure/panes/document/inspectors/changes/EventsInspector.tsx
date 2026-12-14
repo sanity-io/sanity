@@ -190,7 +190,9 @@ export function EventsInspector({showChanges}: {showChanges: boolean}): ReactEle
     selectedPerspectiveName !== 'published' &&
     displayed?._rev,
   )
-  const currentVersionId = displayed?._id || documentId
+  const currentVersionId = selectedReleaseId
+    ? editState?.version?._id || documentId
+    : displayed?._id || documentId
 
   const publishedFallbackEvent = useMemo<PublishDocumentVersionEvent | null>(() => {
     if (hasPublishedEventInHistory || !canCompareWithPublished || !publishedComparisonBase) {
