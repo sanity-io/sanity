@@ -13,7 +13,6 @@ import {
 import {getDefaultVariant} from '../../../core/perspective/getDefaultVariant'
 import {useDocumentType} from '../../../core/store/document/hooks/useDocumentType'
 import {useTemplatePermissions} from '../../../core/store/grants/templatePermissions'
-import {CopyPasteProvider} from '../../../core/studio/copyPaste/CopyPasteProvider'
 import {useWorkspace} from '../../../core/studio/workspace'
 import {getPublishedId} from '../../../core/util/draftUtils'
 import {usePaneRouter} from '../../components/paneRouter/usePaneRouter'
@@ -35,11 +34,7 @@ type DocumentPaneOptions = DocumentPaneNode['options']
  * @internal
  */
 export const DocumentPane = memo(function DocumentPane(props: DocumentPaneProviderProps) {
-  return (
-    <CopyPasteProvider>
-      <DocumentPaneInner {...props} />
-    </CopyPasteProvider>
-  )
+  return <DocumentPaneInner {...props} />
 })
 
 function DocumentPaneInner(props: DocumentPaneProviderProps) {
