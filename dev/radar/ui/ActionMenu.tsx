@@ -1,6 +1,11 @@
 import {type MouseEvent, type ReactElement, type ReactNode} from 'react'
 import {Menu, type Placement} from 'ui5'
 
+function closeAfterChoice(event: MouseEvent<HTMLDivElement>) {
+  const row = event.target instanceof Element ? event.target.closest('[role^="menuitem"]') : null
+  if (row && row.getAttribute('aria-haspopup') !== 'menu') event.currentTarget.hidePopover()
+}
+
 /**
  * A menu of actions opened from a trigger. `@sanity/ui` 5's `Menu` stays open after a row is
  * chosen, so this closes it after a click on a row.
@@ -15,11 +20,6 @@ export function ActionMenu(props: {
   children: ReactNode
 }) {
   const {trigger, label, placement = 'bottom-start', children} = props
-
-  const closeAfterChoice = (event: MouseEvent<HTMLDivElement>) => {
-    const row = event.target instanceof Element ? event.target.closest('[role^="menuitem"]') : null
-    if (row && row.getAttribute('aria-haspopup') !== 'menu') event.currentTarget.hidePopover()
-  }
 
   return (
     <Menu>

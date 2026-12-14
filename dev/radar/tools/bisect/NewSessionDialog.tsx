@@ -4,7 +4,6 @@ import {
   Box,
   Button,
   Checkbox,
-  Dialog,
   Flex,
   Link,
   PressArea,
@@ -15,6 +14,7 @@ import {
   VStack,
 } from 'ui5'
 
+import {Dialog} from '../../ui/Dialog'
 import {badgeTone, surfaceTone} from '../../ui/tones'
 import {compareUrl} from '../trends/links'
 import {AuthorAvatar} from './AuthorAvatar'
@@ -179,26 +179,28 @@ export function NewSessionDialog(props: {
         </VStack>
       </Dialog.Content>
       <Dialog.Footer>
-        <Button level="secondary" text="Cancel" onClick={onClose} />
-        <Button
-          level="primary"
-          text={submitting ? 'Starting…' : 'Start bisecting'}
-          disabled={blocked || submitting}
-          onClick={() => {
-            if (!good || !bad || submitting) return
-            setSubmitting(true)
-            // On success the tool unmounts this dialog; on failure the
-            // button re-arms next to the error toast
-            void onCreate({
-              good,
-              bad,
-              releasesOnly,
-              reproPath,
-              description: description.trim() || undefined,
-              createdBy,
-            }).finally(() => setSubmitting(false))
-          }}
-        />
+        <Flex gap={2} justifyContent="flex-end">
+          <Button level="secondary" text="Cancel" onClick={onClose} />
+          <Button
+            level="primary"
+            text={submitting ? 'Starting…' : 'Start bisecting'}
+            disabled={blocked || submitting}
+            onClick={() => {
+              if (!good || !bad || submitting) return
+              setSubmitting(true)
+              // On success the tool unmounts this dialog; on failure the
+              // button re-arms next to the error toast
+              void onCreate({
+                good,
+                bad,
+                releasesOnly,
+                reproPath,
+                description: description.trim() || undefined,
+                createdBy,
+              }).finally(() => setSubmitting(false))
+            }}
+          />
+        </Flex>
       </Dialog.Footer>
     </Dialog>
   )

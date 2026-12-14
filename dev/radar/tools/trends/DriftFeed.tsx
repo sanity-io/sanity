@@ -60,12 +60,12 @@ function DriftRow(props: {
           rel="noreferrer"
           aria-label={`${link.label} (opens in a new tab)`}
         >
-          <Badge density="compact" className="sanity-badge-primary">
-            <Flex alignItems="center" gap={1}>
-              <LaunchIcon />
-              {link.label}
-            </Flex>
-          </Badge>
+          <Badge
+            className="sanity-badge-primary"
+            density="compact"
+            iconStart={LaunchIcon}
+            text={link.label}
+          />
         </Box>
       ))}
       <Box flexBasis="0%" flexGrow={1} />

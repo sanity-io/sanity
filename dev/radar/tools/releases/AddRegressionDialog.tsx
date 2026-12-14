@@ -1,6 +1,7 @@
 import {useMemo, useState} from 'react'
-import {Box, Button, Dialog, Select, Text, TextArea, TextInput, VStack} from 'ui5'
+import {Box, Button, Flex, Select, Text, TextArea, TextInput, VStack} from 'ui5'
 
+import {Dialog} from '../../ui/Dialog'
 import {type BisectCommit, buildChain} from '../bisect/bisect'
 import {type TagSlice} from '../bisect/data'
 import {type ManualRegressionInput} from '../bisect/sessions'
@@ -185,28 +186,30 @@ export function AddRegressionDialog(props: {
         </VStack>
       </Dialog.Content>
       <Dialog.Footer>
-        <Button level="secondary" text="Cancel" onClick={onClose} />
-        <Button
-          tone="critical"
-          text={submitting ? 'Adding…' : 'Add regression'}
-          disabled={blocked || submitting}
-          onClick={() => {
-            if (!selected || !encoded?.ok || submitting) return
-            setSubmitting(true)
-            // On success the tool unmounts this dialog; on failure the
-            // button re-arms next to the error toast
-            void onCreate({
-              good: {sha: encoded.baseTag.sha, label: encoded.baseTag.tag},
-              bad: {sha: selected.sha, label: selected.tag},
-              suspectShas: encoded.suspectShas,
-              description: description.trim(),
-              severity: isSeverity(severity) ? severity : undefined,
-              linearIssue: linearIssue.trim() || undefined,
-              fixedIn: fixedInValid ? fixedIn : undefined,
-              createdBy,
-            }).finally(() => setSubmitting(false))
-          }}
-        />
+        <Flex gap={2} justifyContent="flex-end">
+          <Button level="secondary" text="Cancel" onClick={onClose} />
+          <Button
+            tone="critical"
+            text={submitting ? 'Adding…' : 'Add regression'}
+            disabled={blocked || submitting}
+            onClick={() => {
+              if (!selected || !encoded?.ok || submitting) return
+              setSubmitting(true)
+              // On success the tool unmounts this dialog; on failure the
+              // button re-arms next to the error toast
+              void onCreate({
+                good: {sha: encoded.baseTag.sha, label: encoded.baseTag.tag},
+                bad: {sha: selected.sha, label: selected.tag},
+                suspectShas: encoded.suspectShas,
+                description: description.trim(),
+                severity: isSeverity(severity) ? severity : undefined,
+                linearIssue: linearIssue.trim() || undefined,
+                fixedIn: fixedInValid ? fixedIn : undefined,
+                createdBy,
+              }).finally(() => setSubmitting(false))
+            }}
+          />
+        </Flex>
       </Dialog.Footer>
     </Dialog>
   )

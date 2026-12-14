@@ -4,19 +4,9 @@ import {type CSSProperties, useCallback, useEffect, useMemo, useRef, useState} f
 import {useObservable} from 'react-rx'
 import {catchError, map, of} from 'rxjs'
 import {type SanityClient, useDocumentStore} from 'sanity'
-import {
-  Badge,
-  Box,
-  Button,
-  Dialog,
-  Text,
-  Container,
-  Flex,
-  VStack,
-  Link,
-  type ToastContextValue,
-} from 'ui5'
+import {Badge, Box, Button, Text, Container, Flex, VStack, Link, type ToastContextValue} from 'ui5'
 
+import {Dialog} from '../../ui/Dialog'
 import {useToast} from '../../ui/useToast'
 import {commitUrl, compareUrl} from '../trends/links'
 import {
@@ -471,13 +461,15 @@ export function SessionView(props: {
           </Text>
         </Dialog.Content>
         <Dialog.Footer>
-          <Button level="secondary" text="Cancel" onClick={() => setConfirmingDelete(false)} />
-          <Button
-            tone="critical"
-            text={deleting ? 'Deleting…' : 'Delete'}
-            disabled={deleting}
-            onClick={removeSession}
-          />
+          <Flex gap={2} justifyContent="flex-end">
+            <Button level="secondary" text="Cancel" onClick={() => setConfirmingDelete(false)} />
+            <Button
+              tone="critical"
+              text={deleting ? 'Deleting…' : 'Delete'}
+              disabled={deleting}
+              onClick={removeSession}
+            />
+          </Flex>
         </Dialog.Footer>
       </Dialog>
     </Box>

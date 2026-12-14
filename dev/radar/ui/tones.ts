@@ -19,7 +19,7 @@ type BoxTone = 'default' | 'neutral' | 'suggest' | 'positive' | 'caution' | 'cri
 /** The tones `@sanity/ui` 5's `Badge` accepts. */
 type BadgeToneValue = Exclude<BoxTone, 'default'>
 
-const BOX_TONES: ReadonlySet<SurfaceTone> = new Set<BoxTone>([
+const BOX_TONES: ReadonlySet<string> = new Set<BoxTone>([
   'default',
   'neutral',
   'suggest',
@@ -28,10 +28,14 @@ const BOX_TONES: ReadonlySet<SurfaceTone> = new Set<BoxTone>([
   'critical',
 ])
 
+function isBoxTone(tone: SurfaceTone): tone is BoxTone {
+  return BOX_TONES.has(tone)
+}
+
 /** Splits a v4 card tone into `Box` props: the `tone` prop, or the studio class that paints it. */
 export function surfaceTone(tone: SurfaceTone | undefined): {tone?: BoxTone; className?: string} {
   if (!tone) return {}
-  if (BOX_TONES.has(tone)) return {tone: tone as BoxTone}
+  if (isBoxTone(tone)) return {tone}
   return {className: `sanity-tone-${tone}`}
 }
 

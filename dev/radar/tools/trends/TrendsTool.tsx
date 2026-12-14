@@ -27,7 +27,6 @@ import {
   Box,
   Button,
   Container,
-  Dialog,
   Flex,
   Grid,
   IconButton,
@@ -41,6 +40,7 @@ import {
 } from 'ui5'
 
 import {ActionMenu} from '../../ui/ActionMenu'
+import {Dialog} from '../../ui/Dialog'
 import {badgeTone, surfaceTone} from '../../ui/tones'
 import {idSlug} from './acks'
 import {ChartLegend} from './ChartLegend'
@@ -1570,11 +1570,13 @@ export function TrendsTool() {
                     ))}
                   </Select>
                 )}
-                <BranchPicker
-                  branches={branches}
-                  selected={selectedBranches}
-                  onToggle={toggleBranch}
-                />
+                <Box flexShrink={0}>
+                  <BranchPicker
+                    branches={branches}
+                    selected={selectedBranches}
+                    onToggle={toggleBranch}
+                  />
+                </Box>
                 <Select
                   value={rangeParam}
                   onChange={(event) => setRangeParam(event.currentTarget.value)}
