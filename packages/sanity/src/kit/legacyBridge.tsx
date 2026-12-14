@@ -1,8 +1,7 @@
 // The kit's only `@sanity/ui` import, removed with the last v4 consumer. While both libraries render,
-// the kit's portal and boundary providers also provide v4's, so v4 descendants see them. The kit's
-// boundary hook reads v4's value first: kit providers set both, so the v4 value is the nearest. v4's
-// `usePortal` throws outside a provider, so a kit `usePortal` below an unported v4 `PortalProvider`
-// still sees the nearest kit provider.
+// the kit's portal provider also provides v4's, so v4 descendants see it, and the kit's boundary lives
+// in v4's context only. v4's `usePortal` throws outside a provider, so a kit `usePortal` below an
+// unported v4 `PortalProvider` still sees the nearest kit provider.
 import {
   BoundaryElementProvider as LegacyBoundaryElementProvider,
   PortalProvider as LegacyPortalProvider,
@@ -34,7 +33,7 @@ export function BridgeBoundaryElementProvider(props: {
   )
 }
 
-/** v4's boundary element, `null` outside any v4 `BoundaryElementProvider`. */
+/** The nearest boundary element, `null` (the viewport) outside any provider. */
 export function useBridgedBoundaryElement(): HTMLElement | null {
   return useLegacyBoundaryElement().element
 }

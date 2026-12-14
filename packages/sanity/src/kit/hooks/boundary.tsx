@@ -1,5 +1,4 @@
-// oxlint-disable-next-line no-restricted-imports -- the kit's contexts are read only by the kit, which is one bundle, so they need no `_singletons` entry
-import {createContext, use, useMemo, type ReactNode} from 'react'
+import {useMemo, type ReactNode} from 'react'
 
 import {BridgeBoundaryElementProvider, useBridgedBoundaryElement} from '../legacyBridge'
 
@@ -8,26 +7,18 @@ export interface BoundaryElementContextValue {
   element: HTMLElement | null
 }
 
-const BoundaryElementContext = createContext<BoundaryElementContextValue>({
-  version: 0,
-  element: null,
-})
-
 /** Sets the element popovers and tooltips in `children` keep inside, as the viewport otherwise. */
+// While v4 renders, the boundary lives in v4's context only: a kit provider sets it there, so the
+// nearest provider of either kind wins, including a v4 one that sets `null` (the viewport).
 export function BoundaryElementProvider(props: {children: ReactNode; element: HTMLElement | null}) {
-  const {children, element} = props
   return (
-    <BoundaryElementContext value={{version: 0, element}}>
-      <BridgeBoundaryElementProvider element={element}>{children}</BridgeBoundaryElementProvider>
-    </BoundaryElementContext>
+    <BridgeBoundaryElementProvider element={props.element}>
+      {props.children}
+    </BridgeBoundaryElementProvider>
   )
 }
 
 export function useBoundaryElement(): BoundaryElementContextValue {
-  const value = use(BoundaryElementContext)
-  const bridged = useBridgedBoundaryElement()
-  return useMemo(
-    () => (bridged === null ? value : {version: 0, element: bridged}),
-    [bridged, value],
-  )
+  const element = useBridgedBoundaryElement()
+  return useMemo(() => ({version: 0, element}), [element])
 }
