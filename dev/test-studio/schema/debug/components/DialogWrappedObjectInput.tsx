@@ -1,9 +1,13 @@
 'use client'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {EditIcon} from '@sanity/icons/Edit'
-import {Button, Card, Dialog} from '@sanity/ui'
 import {useState} from 'react'
 import {type InputProps} from 'sanity'
-import {Text, Box, VStack} from 'ui5'
 
 export function ModalObjectInput(props: InputProps) {
   const {value, renderDefault, schemaType, readOnly} = props
@@ -15,34 +19,33 @@ export function ModalObjectInput(props: InputProps) {
 
   return (
     <VStack gap={3}>
-      <Card padding={3} radius={2} shadow={1} tone="transparent">
+      <Card padding={3} elevation="low">
         <VStack gap={3}>
-          <Box>
-            {hasValue && (
-              <Text size={1} muted as="div" trim={true}>
-                Configured
-              </Text>
-            )}
-          </Box>
+          {hasValue && (
+            <Text type="supporting" color="secondary" as="div">
+              Configured
+            </Text>
+          )}
           <Button
-            icon={EditIcon}
-            mode="ghost"
+            icon={<Icon icon={EditIcon} />}
+            variant="secondary"
             onClick={() => setOpen(true)}
-            text={hasValue ? 'Edit' : 'Configure'}
-            disabled={readOnly}
+            label={hasValue ? 'Edit' : 'Configure'}
+            isDisabled={readOnly}
           />
         </VStack>
       </Card>
 
       {open && (
         <Dialog
-          open
-          id={'modal-object-input'}
-          header={_title}
-          onClose={() => setOpen(false)}
-          width={4}
+          isOpen
+          id="modal-object-input"
+          onOpenChange={setOpen}
+          width="var(--sanity-container-4)"
+          padding={0}
         >
-          <Box padding={4}>{renderDefault(props)}</Box>
+          <DialogHeader title={_title} onOpenChange={setOpen} />
+          <VStack padding={5}>{renderDefault(props)}</VStack>
         </Dialog>
       )}
     </VStack>

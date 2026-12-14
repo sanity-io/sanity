@@ -1,6 +1,6 @@
+import {Spinner} from '@astryxdesign/core/Spinner'
 import {createImageUrlBuilder} from '@sanity/image-url'
 import {type Reference, type ReferenceSchemaType} from '@sanity/types'
-import {Button} from '@sanity/ui'
 import {
   type RefObject,
   Suspense,
@@ -12,7 +12,6 @@ import {
 } from 'react'
 import {type ObservablePromise, useObservablePromise} from 'react-rx'
 import {type ObjectInputProps, set, setIfMissing, unset, useClient} from 'sanity'
-import {Spinner} from 'ui5'
 
 import * as styles from './AuthorReferenceInput.module.css'
 
@@ -108,13 +107,13 @@ function AuthorOptions({
   return (
     <>
       {authors.map((author, i) => (
-        <Button
+        <button
           key={author._id}
           ref={i === 0 ? inputRef : undefined}
           type="button"
-          // className={current === author._id ? styles.activeButton : styles.button}
+          className={current === author._id ? styles.activeButton : styles.button}
           onClick={() => onSelect(author)}
-          selected={current === author._id}
+          aria-pressed={current === author._id}
         >
           <img
             className={styles.authorImage}
@@ -122,7 +121,7 @@ function AuthorOptions({
             alt={`${author.name || 'Author'}.`}
             src={imageBuilder.image(author.image).width(150).height(150).fit('crop').url()}
           />
-        </Button>
+        </button>
       ))}
     </>
   )

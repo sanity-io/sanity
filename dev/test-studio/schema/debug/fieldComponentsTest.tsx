@@ -1,24 +1,33 @@
-import {styled} from 'styled-components'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
-const CustomBox = styled.div`
-  animation: 3s linear 0s infinite normal none spin;
-  background: white;
-  border: 1px solid black;
-  cursor: pointer;
-  height: 40px;
-  width: 40px;
-  &:hover {
-    background: red;
-  }
-  @keyframes spin {
-    from {
-      transform: rotate(0);
-    }
-    to {
-      transform: rotate(180deg);
-    }
-  }
-`
+const spin = stylex.keyframes({
+  from: {transform: 'rotate(0)'},
+  to: {transform: 'rotate(180deg)'},
+})
+
+const styles = stylex.create({
+  customBox: {
+    animationName: spin,
+    animationDuration: '3s',
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+    backgroundColor: {
+      'default': semantic['--sanity-color-surface-default-bg'],
+      ':hover': semantic['--sanity-color-surface-critical-bg'],
+    },
+    borderColor: semantic['--sanity-color-surface-default-border'],
+    borderStyle: 'solid',
+    borderWidth: 1,
+    cursor: 'pointer',
+    height: 40,
+    width: 40,
+  },
+})
+
+function CustomBox() {
+  return <div {...stylex.props(styles.customBox)} />
+}
 
 export default {
   name: 'fieldComponentsTest',

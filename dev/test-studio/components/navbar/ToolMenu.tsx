@@ -1,19 +1,21 @@
-import {Button} from '@sanity/ui'
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ToolMenuProps, ToolLink} from 'sanity'
-import {Flex} from 'ui5'
 
 export function ToolMenu(props: ToolMenuProps) {
   const {context, tools, closeSidebar} = props
+  const Stack = context === 'sidebar' ? VStack : HStack
 
   return (
-    <Flex gap={3} flexDirection={context === 'sidebar' ? 'column' : 'row'}>
+    <Stack gap={3}>
       {tools.map((tool) => (
         <ToolLink key={tool.name} name={tool.name}>
           {tool.title}
         </ToolLink>
       ))}
 
-      {context === 'topbar' && <Button text="Close drawer" onClick={closeSidebar} />}
-    </Flex>
+      {context === 'topbar' && <Button label="Close drawer" onClick={closeSidebar} />}
+    </Stack>
   )
 }

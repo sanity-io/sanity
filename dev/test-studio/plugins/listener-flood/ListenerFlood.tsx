@@ -1,5 +1,9 @@
-import {Button, Card, Flex, Stack, Text, TextInput} from '@sanity/ui'
-import {useEffect, useState, type ChangeEvent} from 'react'
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
+import {useEffect, useState} from 'react'
 import {useClient} from 'sanity'
 
 const LISTENER_FLOOD_API_VERSION = '2025-02-07'
@@ -20,10 +24,6 @@ export function ListenerFlood() {
   const [listenerCount, setListenerCount] = useState(DEFAULT_LISTENER_COUNT)
   const [listenerIds, setListenerIds] = useState<string[]>([])
 
-  function handleListenerCountChange(event: ChangeEvent<HTMLInputElement>) {
-    setListenerCount(Number(event.currentTarget.value))
-  }
-
   function handleOpen() {
     setListenerIds(Array.from({length: listenerCount}, () => crypto.randomUUID()))
   }
@@ -36,29 +36,29 @@ export function ListenerFlood() {
   const isClosed = listenerIds.length === 0
 
   return (
-    <Card sizing="border" padding={5}>
-      <Stack gap={4}>
-        <Text>
-          Opens the given number of listeners through <code>useClient().listen</code>, to trigger
-          the dev-mode excessive listener count warning.
-        </Text>
-        <Flex gap={2} align="center">
-          <TextInput
-            type="number"
-            value={String(listenerCount)}
-            onChange={handleListenerCountChange}
-            disabled={isOpen}
-          />
-          <Button text="Open" tone="positive" onClick={handleOpen} disabled={isOpen} />
-          <Button text="Close" tone="critical" onClick={handleClose} disabled={isClosed} />
-        </Flex>
-        <Text size={1} muted data-testid="listener-flood-count">
-          {isOpen ? `${listenerIds.length} listeners open` : 'Listeners closed'}
-        </Text>
-        {listenerIds.map((listenerId) => (
-          <ListenerFloodItem key={listenerId} />
-        ))}
-      </Stack>
-    </Card>
+    <VStack padding={8} gap={5}>
+      <Text>
+        Opens the given number of listeners through <code>useClient().listen</code>, to trigger the
+        dev-mode excessive listener count warning.
+      </Text>
+      <HStack gap={2} align="end">
+        <TextInput
+          label="Listener count"
+          isLabelHidden
+          inputMode="numeric"
+          value={String(listenerCount)}
+          onChange={(value) => setListenerCount(Number(value))}
+          isDisabled={isOpen}
+        />
+        <Button label="Open" variant="primary" onClick={handleOpen} isDisabled={isOpen} />
+        <Button label="Close" variant="destructive" onClick={handleClose} isDisabled={isClosed} />
+      </HStack>
+      <Text type="supporting" color="secondary" data-testid="listener-flood-count">
+        {isOpen ? `${listenerIds.length} listeners open` : 'Listeners closed'}
+      </Text>
+      {listenerIds.map((listenerId) => (
+        <ListenerFloodItem key={listenerId} />
+      ))}
+    </VStack>
   )
 }

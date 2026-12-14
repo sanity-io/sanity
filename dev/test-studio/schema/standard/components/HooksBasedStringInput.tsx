@@ -1,14 +1,14 @@
-import {Inline} from '@sanity/ui'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
 import {useState, type RefAttributes} from 'react'
 import {set, type StringInputProps} from 'sanity'
-import {Text} from 'ui5'
 
 export function HooksBasedStringInput(props: StringInputProps & RefAttributes<any>) {
   const {ref, value, schemaType, onChange} = props
   const [isEditing, setIsEditing] = useState(false)
 
   return (
-    <Inline>
+    <HStack align="center" gap={2} wrap="wrap">
       {isEditing ? (
         <input
           type="text"
@@ -19,13 +19,11 @@ export function HooksBasedStringInput(props: StringInputProps & RefAttributes<an
           value={value}
         />
       ) : (
-        <Text as="span" trim={true}>
-          {value}
-        </Text>
+        <Text as="span">{value}</Text>
       )}
       <button type="button" onClick={() => setIsEditing(!isEditing)}>
         {isEditing ? 'Stop editing' : 'Start editing'}
       </button>
-    </Inline>
+    </HStack>
   )
 }

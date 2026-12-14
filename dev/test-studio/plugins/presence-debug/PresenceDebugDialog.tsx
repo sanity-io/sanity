@@ -1,4 +1,11 @@
-import {Box, Button, Card, Dialog} from '@sanity/ui'
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
 import {
   pathToString,
@@ -8,9 +15,13 @@ import {
   UserAvatar,
   usePresenceStore,
 } from 'sanity'
-import {Spinner, Text, Flex, VStack} from 'ui5'
 
 import {type PresenceDebugTarget} from './context'
+
+const styles = stylex.create({
+  list: {maxHeight: 280, overflow: 'auto'},
+  grow: {flex: 1, minWidth: 0},
+})
 
 interface PresenceDebugDialogProps {
   target: PresenceDebugTarget
@@ -60,40 +71,26 @@ export function PresenceDebugDialog(props: PresenceDebugDialogProps) {
     : pathToString(target.path)
 
   return (
-    <Dialog
-      header="Fake presence here"
-      id="presence-debug-dialog"
-      onClose={onClose}
-      width={0}
-      footer={
-        <Flex justifyContent="space-between" padding={2}>
-          <Button fontSize={1} mode="ghost" text="Remove all" onClick={clearAll} />
-          <Button fontSize={1} text="Done" tone="primary" onClick={onClose} />
-        </Flex>
-      }
-    >
-      <Flex padding={3} gap={3} flexDirection="column">
-        <Card padding={2} radius={2} tone="transparent" border>
-          <Text size={1} muted as="div" trim={true}>
+    <Dialog isOpen id="presence-debug-dialog" onOpenChange={onClose} width={320} padding={0}>
+      <DialogHeader title="Fake presence here" onOpenChange={onClose} />
+      <VStack padding={3} gap={3}>
+        <Card padding={2} variant="transparent">
+          <Text type="supporting" color="secondary" as="div">
             Present at{' '}
-            <Text as="span" size={1} style={{fontFamily: 'monospace'}} trim={true}>
+            <Text as="span" type="code">
               {where}
             </Text>
           </Text>
         </Card>
 
         {loading && (
-          <Flex justifyContent="center" padding={3}>
-            <Spinner
-              style={{
-                color: 'var(--sui-foreground-low)',
-              }}
-            />
-          </Flex>
+          <HStack justify="center" padding={3}>
+            <Spinner shade="subtle" />
+          </HStack>
         )}
 
         {/* Keep the dialog short; the list scrolls when the project has many members */}
-        <Box style={{maxHeight: 280, overflow: 'auto'}}>
+        <VStack xstyle={styles.list}>
           <VStack gap={1}>
             {(users ?? []).map((user) => {
               const isMe = user.id === currentUser?.id
@@ -101,31 +98,35 @@ export function PresenceDebugDialog(props: PresenceDebugDialogProps) {
               return (
                 <Button
                   key={user.id}
-                  mode={isPlaced ? 'default' : 'bleed'}
-                  tone={isPlaced ? 'positive' : 'default'}
+                  variant={isPlaced ? 'primary' : 'ghost'}
+                  label={`${user.displayName}${isMe ? ' (you)' : ''}`}
                   onClick={() => place(user.id)}
-                  padding={1}
+                  size="sm"
                 >
-                  <Flex alignItems="center" gap={2}>
+                  <HStack align="center" gap={2}>
                     <UserAvatar user={user} size={0} />
-                    <Box flex={1}>
-                      <Text size={1} truncate={1} as="div" trim={true}>
+                    <div {...stylex.props(styles.grow)}>
+                      <Text type="supporting" maxLines={1} as="div">
                         {user.displayName}
                         {isMe ? ' (you)' : ''}
                       </Text>
-                    </Box>
+                    </div>
                     {isPlaced && (
-                      <Text size={0} muted as="div" trim={true}>
+                      <Text size="xsm" color="secondary" as="div">
                         placed
                       </Text>
                     )}
-                  </Flex>
+                  </HStack>
                 </Button>
               )
             })}
           </VStack>
-        </Box>
-      </Flex>
+        </VStack>
+      </VStack>
+      <HStack justify="between" padding={2}>
+        <Button size="sm" variant="ghost" label="Remove all" onClick={clearAll} />
+        <Button size="sm" variant="primary" label="Done" onClick={onClose} />
+      </HStack>
     </Dialog>
   )
 }

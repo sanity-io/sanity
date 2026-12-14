@@ -1,6 +1,17 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Link} from '@astryxdesign/core/Link'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {media, primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type SanityClient} from '@sanity/client'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Button, Card, Dialog, Inline} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {catchError, combineLatest, map, of, type Observable} from 'rxjs'
@@ -21,7 +32,18 @@ import {
   VARIANTS_STUDIO_CLIENT_OPTIONS,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {getTargetDocument} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Code, Text, Box, Grid, VStack, Icon, Link} from 'ui5'
+
+const styles = stylex.create({
+  grid: {
+    display: 'grid',
+    gap: primitives['--sanity-space-4'],
+    gridTemplateColumns: {
+      default: 'repeat(1, minmax(0, 1fr))',
+      [media.media2]: 'repeat(2, minmax(0, 1fr))',
+    },
+  },
+  fill: {minHeight: '100%'},
+})
 
 const DOCUMENT_QUERY = '*[_id == $id][0]'
 
@@ -279,29 +301,28 @@ function DocumentJsonDialog(props: {documentId: string; label: string; onClose: 
 
   return (
     <Dialog
-      header={`${label} document`}
+      isOpen
       id={`variant-versions-document-${documentId}`}
-      onClose={onClose}
-      open
-      width={4}
+      onOpenChange={onClose}
+      width="var(--sanity-container-4)"
+      padding={0}
     >
-      <Box overflow="auto" padding={4} style={{maxHeight: '70vh'}}>
+      <DialogHeader title={`${label} document`} onOpenChange={onClose} />
+      <VStack isScrollable padding={5} style={{maxHeight: '70vh'}}>
         {loading && (
-          <Text muted size={1} as="div" trim={true}>
+          <Text type="supporting" color="secondary" as="div">
             Loading document…
           </Text>
         )}
         {!loading && error && (
-          <Text muted size={1} as="div" trim={true}>
+          <Text type="supporting" color="secondary" as="div">
             {error}
           </Text>
         )}
         {!loading && !error && (
-          <Code language="json" size={1} trim>
-            {JSON.stringify(document, null, 2)}
-          </Code>
+          <CodeBlock code={JSON.stringify(document, null, 2)} language="json" size="sm" />
         )}
-      </Box>
+      </VStack>
     </Dialog>
   )
 }
@@ -342,103 +363,96 @@ function VersionSlotCard({label, contextTitle, snapshot, status}: VersionSlot) {
 
   return (
     <>
-      <Card padding={4} radius={2} shadow={2} tone="default">
+      <Card padding={5} elevation="med">
         <VStack gap={3}>
           <VStack gap={1}>
-            <Text size={2} weight="semibold" as="div" trim={true}>
+            <Text weight="semibold" as="div">
               {label}
             </Text>
             {contextTitle && (
-              <Text muted size={1} as="div" trim={true}>
+              <Text type="supporting" color="secondary" as="div">
                 {contextTitle}
               </Text>
             )}
           </VStack>
           {status === 'loading' && (
-            <Text muted size={1} as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               Loading…
             </Text>
           )}
           {status === 'no-variant' && (
-            <Text muted size={1} as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               Select a variant in the perspective bar
             </Text>
           )}
           {status === 'no-release' && (
-            <Text muted size={1} as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               Select a release in the perspective bar
             </Text>
           )}
           {status === 'not-found' && (
-            <Text muted size={1} as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               Not found
             </Text>
           )}
           {status === 'ready' && (
             <VStack gap={2}>
-              <Inline>
-                <Text size={1} weight="semibold" as="div" trim={true}>
+              <HStack>
+                <Text type="supporting" weight="semibold" as="div">
                   Title:{' '}
                 </Text>
-                <Text size={1} as="div" trim={true}>
+                <Text type="supporting" as="div">
                   {snapshot?.title ?? (
-                    <Text muted as="div" trim={true}>
+                    <Text color="secondary" as="div">
                       (empty)
                     </Text>
                   )}
                 </Text>
-              </Inline>
-              <Inline>
-                <Text size={1} as="div" trim={true}>
-                  <Text size={1} weight="semibold" as="span" trim={true}>
+              </HStack>
+              <HStack>
+                <Text type="supporting" as="div">
+                  <Text type="supporting" weight="semibold" as="span">
                     Last updated at:{' '}
                   </Text>
                   {formattedUpdatedAt ?? (
-                    <Text muted as="span" trim={true}>
+                    <Text color="secondary" as="span">
                       (unknown)
                     </Text>
                   )}
                 </Text>
-              </Inline>
-              <Inline>
-                <Text size={1} weight="semibold" as="div" trim={true}>
+              </HStack>
+              <HStack>
+                <Text type="supporting" weight="semibold" as="div">
                   ID:{' '}
                 </Text>
-                <Text size={1} as="div" trim={true}>
+                <Text type="supporting" as="div">
                   {snapshot?._id ?? (
-                    <Text muted as="div" trim={true}>
+                    <Text color="secondary" as="div">
                       (unknown)
                     </Text>
                   )}
                 </Text>
-              </Inline>
+              </HStack>
               {queryUrl && documentId && (
                 <VStack gap={2}>
-                  <Text size={1} as="div" trim={true}>
-                    <Link
-                      href={queryUrl}
-                      openInNewTab
-                      underlined={false}
-                      style={{color: 'var(--card-link-color)'}}
-                    >
-                      See document{' '}
-                      <Icon
-                        size={1}
-                        icon={LaunchIcon}
-                        style={{margin: '-0.375rem', display: 'inline'}}
-                      />
+                  <Text type="supporting" as="div">
+                    <Link href={queryUrl} isExternalLink type="inherit">
+                      See document <Icon size="sm" icon={LaunchIcon} />
                     </Link>
                   </Text>
-                  <Button mode="ghost" onClick={handleOpenDialog} text="View document JSON" />
                   <Button
-                    disabled={deleting}
-                    mode="ghost"
+                    variant="secondary"
+                    onClick={handleOpenDialog}
+                    label="View document JSON"
+                  />
+                  <Button
+                    isDisabled={deleting}
+                    variant="destructive"
                     onClick={handleDelete}
-                    text={deleting ? 'Deleting…' : 'Delete version'}
-                    tone="critical"
+                    label={deleting ? 'Deleting…' : 'Delete version'}
                   />
                   {deleteError && (
-                    <Text muted size={1} as="div" trim={true}>
+                    <Text type="supporting" color="secondary" as="div">
                       {deleteError}
                     </Text>
                   )}
@@ -461,50 +475,39 @@ export function VariantVersionsView(props: {documentId: string}) {
     useVariantVersionSnapshots(documentId)
 
   return (
-    <Card overflow="auto" style={{minHeight: '100%'}} tone="transparent">
-      <Box padding={4}>
-        <VStack gap={4}>
-          <VStack gap={2}>
-            <Text size={3} weight="bold" as="div" trim={true}>
-              Variant versions
+    <VStack isScrollable xstyle={styles.fill} padding={5}>
+      <VStack gap={5}>
+        <VStack gap={2}>
+          <Heading level={2}>Variant versions</Heading>
+          <Text type="supporting" color="secondary" as="div">
+            Document group: {getPublishedId(documentId)}
+          </Text>
+          {selectedReleaseId && (
+            <Text type="supporting" color="secondary" as="div">
+              Selected release: {releaseTitle ?? selectedReleaseId}
             </Text>
-            <Text muted size={1} as="div" trim={true}>
-              Document group: {getPublishedId(documentId)}
+          )}
+          {selectedVariant ? (
+            <Text type="supporting" color="secondary" as="div">
+              Selected variant: {variantTitle ?? selectedVariant._id}
             </Text>
-            {selectedReleaseId && (
-              <Text muted size={1} as="div" trim={true}>
-                Selected release: {releaseTitle ?? selectedReleaseId}
-              </Text>
-            )}
-            {selectedVariant ? (
-              <Text muted size={1} as="div" trim={true}>
-                Selected variant: {variantTitle ?? selectedVariant._id}
-              </Text>
-            ) : (
-              <Text muted size={1} as="div" trim={true}>
-                No variant selected — variant slots require a variant in the perspective bar.
-              </Text>
-            )}
-            {versionsLoading && (
-              <Text muted size={1} as="div" trim={true}>
-                Resolving document versions…
-              </Text>
-            )}
-          </VStack>
-          <Grid
-            gridTemplateColumns={[
-              'repeat(1, minmax(0, 1fr))',
-              'repeat(1, minmax(0, 1fr))',
-              'repeat(2, minmax(0, 1fr))',
-            ]}
-            gap={4}
-          >
-            {slots.map((slot) => (
-              <VersionSlotCard key={slot.label} {...slot} />
-            ))}
-          </Grid>
+          ) : (
+            <Text type="supporting" color="secondary" as="div">
+              No variant selected — variant slots require a variant in the perspective bar.
+            </Text>
+          )}
+          {versionsLoading && (
+            <Text type="supporting" color="secondary" as="div">
+              Resolving document versions…
+            </Text>
+          )}
         </VStack>
-      </Box>
-    </Card>
+        <div {...stylex.props(styles.grid)}>
+          {slots.map((slot) => (
+            <VersionSlotCard key={slot.label} {...slot} />
+          ))}
+        </div>
+      </VStack>
+    </VStack>
   )
 }

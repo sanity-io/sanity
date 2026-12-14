@@ -1,5 +1,5 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type NavbarProps} from 'sanity'
-import {VStack} from 'ui5'
 
 export function StudioNavbar(props: NavbarProps & {testId: string}) {
   const {testId} = props

@@ -1,10 +1,14 @@
-import {Badge, Box, Card} from '@sanity/ui'
+import {Badge} from '@astryxdesign/core/Badge'
+import {Banner} from '@astryxdesign/core/Banner'
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {startTransition, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useObservable} from 'react-rx'
 import {combineLatest} from 'rxjs'
 import {useDocumentPreviewStore} from 'sanity'
 import {useDocumentValues} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Text, Flex, VStack} from 'ui5'
 
 /**
  * Reproduces a document-pane stall caused by list previews creating a new
@@ -39,12 +43,12 @@ function PreviewRow({id}: {id: string}) {
   // Deliberately inline: stabilizing this array disables the repro.
   const {value, isLoading} = useDocumentValues<{title?: string}>(id, ['title'])
   return (
-    <Card border padding={3} radius={2}>
+    <Card padding={3}>
       <VStack gap={2}>
-        <Text size={1} weight="medium" as="div" trim={true}>
+        <Text type="label" as="div">
           {isLoading ? 'Loading…' : value?.title || '(untitled)'}
         </Text>
-        <Text size={0} muted as="div" trim={true}>
+        <Text size="xsm" color="secondary" as="div">
           {id}
         </Text>
       </VStack>
@@ -71,12 +75,12 @@ function RateBadge({running}: {running: boolean}) {
     return () => clearInterval(interval)
   }, [running])
   return (
-    <Flex gap={2} alignItems="center">
-      <Badge tone={rate > 50 ? 'critical' : 'positive'}>{rate} renders/s</Badge>
-      <Text size={0} muted as="div" trim={true}>
+    <HStack gap={2} align="center">
+      <Badge variant={rate > 50 ? 'error' : 'success'} label={`${rate} renders/s`} />
+      <Text size="xsm" color="secondary" as="div">
         {total} total
       </Text>
-    </Flex>
+    </HStack>
   )
 }
 
@@ -120,20 +124,17 @@ function DocumentOpenSimulation() {
     setMountedAfterMs(performance.now() - startedAtRef.current)
   }, [])
   return (
-    <Card border padding={3} radius={2} tone={mountedAfterMs === null ? 'critical' : 'positive'}>
-      <Text
-        size={1}
-        weight="medium"
-        as="div"
-        trim={true}
-        tone={mountedAfterMs === null ? 'critical' : 'positive'}
-      >
-        {mountedAfterMs === null
-          ? 'Document open simulation: mounting… (stalled by the loop)'
-          : `Document open simulation: mounted after ${(mountedAfterMs / 1000).toFixed(1)}s`}
-      </Text>
+    <VStack gap={2}>
+      <Banner
+        status={mountedAfterMs === null ? 'error' : 'success'}
+        title={
+          mountedAfterMs === null
+            ? 'Document open simulation: mounting… (stalled by the loop)'
+            : `Document open simulation: mounted after ${(mountedAfterMs / 1000).toFixed(1)}s`
+        }
+      />
       {show && <HeavySubtree onMounted={handleMounted} />}
-    </Card>
+    </VStack>
   )
 }
 
@@ -144,33 +145,23 @@ export function RenderLoopRepro() {
     return () => clearTimeout(timeout)
   }, [])
   return (
-    <Box padding={4}>
+    <VStack padding={5}>
       <CacheWarmer />
-      <VStack gap={4}>
-        <Card padding={3} radius={2} tone="caution">
-          <VStack gap={3}>
-            <Text size={1} weight="medium" as="div" trim={true} tone="caution">
-              useDocumentValues render loop → stalled document open
-            </Text>
-            <Text size={1} muted as="div" trim={true} tone="caution">
-              The preview rows pass an inline paths array to useDocumentValues. On studio versions
-              where the hook memoizes on the array reference, the rows re-render in a tight loop and
-              the simulated document open below stays stuck at "mounting…" until the rows remove
-              themselves after {LOOP_DURATION_MS / 1000} seconds — the stall lasts exactly as long
-              as the loop. With the hardened hook (memo keyed on path contents) the rows settle
-              immediately and the mount lands right away.
-            </Text>
-          </VStack>
-        </Card>
+      <VStack gap={5}>
+        <Banner
+          status="warning"
+          title="useDocumentValues render loop → stalled document open"
+          description={`The preview rows pass an inline paths array to useDocumentValues. On studio versions where the hook memoizes on the array reference, the rows re-render in a tight loop and the simulated document open below stays stuck at "mounting…" until the rows remove themselves after ${LOOP_DURATION_MS / 1000} seconds — the stall lasts exactly as long as the loop. With the hardened hook (memo keyed on path contents) the rows settle immediately and the mount lands right away.`}
+        />
         <DocumentOpenSimulation />
-        <Flex alignItems="center" justifyContent="space-between">
-          <Text size={1} weight="medium" as="div" trim={true}>
+        <HStack align="center" justify="between">
+          <Text type="label" as="div">
             {loopRunning ? 'Preview rows (looping)' : 'Preview rows removed — loop over'}
           </Text>
           <RateBadge running={loopRunning} />
-        </Flex>
+        </HStack>
         {loopRunning && DOC_IDS.map((id) => <PreviewRow key={id} id={id} />)}
       </VStack>
-    </Box>
+    </VStack>
   )
 }

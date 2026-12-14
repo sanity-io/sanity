@@ -1,5 +1,11 @@
+import {Banner} from '@astryxdesign/core/Banner'
+import {Button} from '@astryxdesign/core/Button'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 import {AsteriskIcon} from '@sanity/icons/Asterisk'
-import {Button, Card, Dialog, TextInput} from '@sanity/ui'
 import {useState} from 'react'
 import {useClient, type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
 import {
@@ -8,12 +14,12 @@ import {
   useSetPerspective,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
-import {Text, Flex, VStack} from 'ui5'
 
 export const useCreateAnonymousVersion: DocumentActionComponent = (props) => {
   const [open, setOpen] = useState<boolean>(false)
   const [status, setStatus] = useState<'idle' | 'creating' | 'created' | 'error'>('idle')
   const [error, setError] = useState<Error | null>(null)
+  const [versionName, setVersionName] = useState('')
   const setPerspective = useSetPerspective()
   const toggleOpen = () => setOpen((v) => !v)
   const {displayed} = useDocumentPane()
@@ -23,9 +29,8 @@ export const useCreateAnonymousVersion: DocumentActionComponent = (props) => {
     event.preventDefault()
 
     if (!displayed?._id) return
-    const formData = new FormData(event.currentTarget)
-    const name = formData.get('name')
-    if (!name || typeof name !== 'string') {
+    const name = versionName
+    if (!name) {
       setError(new Error('Name is required and must be a string'))
       setStatus('error')
       return
@@ -60,47 +65,41 @@ export const useCreateAnonymousVersion: DocumentActionComponent = (props) => {
       type: 'custom',
       component: open && (
         <Dialog
-          header="Create anonymous version"
+          isOpen
           id="create-anonymous-version-dialog"
-          onClickOutside={toggleOpen}
-          onClose={toggleOpen}
-          width={1}
+          onOpenChange={toggleOpen}
+          width={320}
+          padding={0}
         >
-          <Card padding={5}>
-            <form onSubmit={handleSubmit}>
-              <VStack gap={3}>
-                <VStack gap={4}>
-                  <Text size={1} as="div" trim={true}>
-                    Create an anonymous version of the document. This will create a new document
-                    with the same content as the original document, but with a new ID.
-                  </Text>
-                  <TextInput
-                    placeholder="agent-<version-name>"
-                    type="text"
-                    name="name"
-                    label="Name"
-                  />
-                </VStack>
-                {status === 'error' && error && (
-                  <Card tone="critical" padding={3}>
-                    <Text size={0} as="div" trim={true} tone="critical">
-                      {error.message}
-                    </Text>
-                  </Card>
-                )}
-                <Flex justifyContent="flex-end" gap={2}>
-                  <Button mode="bleed" onClick={toggleOpen} text="Close" />
-                  <Button
-                    mode="default"
-                    type="submit"
-                    text="Create"
-                    loading={status === 'creating'}
-                    disabled={status === 'creating'}
-                  />
-                </Flex>
+          <DialogHeader title="Create anonymous version" onOpenChange={toggleOpen} />
+          <form onSubmit={handleSubmit}>
+            <VStack padding={8} gap={3}>
+              <VStack gap={5}>
+                <Text type="supporting" as="div">
+                  Create an anonymous version of the document. This will create a new document with
+                  the same content as the original document, but with a new ID.
+                </Text>
+                <TextInput
+                  placeholder="agent-<version-name>"
+                  type="text"
+                  htmlName="name"
+                  label="Name"
+                  value={versionName}
+                  onChange={setVersionName}
+                />
               </VStack>
-            </form>
-          </Card>
+              {status === 'error' && error && <Banner status="error" title={error.message} />}
+              <HStack justify="end" gap={2}>
+                <Button variant="ghost" onClick={toggleOpen} label="Close" />
+                <Button
+                  type="submit"
+                  label="Create"
+                  isLoading={status === 'creating'}
+                  isDisabled={status === 'creating'}
+                />
+              </HStack>
+            </VStack>
+          </form>
         </Dialog>
       ),
     },

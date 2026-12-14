@@ -1,16 +1,32 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Code} from '@astryxdesign/core/Code'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Heading} from '@astryxdesign/core/Heading'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Tab, TabList} from '@astryxdesign/core/TabList'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ClientError, ServerError} from '@sanity/client'
-import {Button, Card, Tab, TabList, TabPanel} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {lazy, type ReactNode, useCallback, useEffect, useMemo, useRef, useState} from 'react'
 import {useClient, useProjectId, useStudioErrorHandler} from 'sanity'
 import {CorsOriginErrorScreen} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useRouter} from 'sanity/router'
-import {Heading, Code, Text, Container, Flex, Box, VStack} from 'ui5'
 
 import {
   installCheckCorsFetchInterceptor,
   makeDemoClient,
   setCorsDemoActive,
 } from './demoInterceptor'
+
+const styles = stylex.create({
+  page: {overflow: 'auto'},
+  container: {maxWidth: 'var(--sanity-container-1)', width: '100%'},
+  rowText: {flexBasis: '0%', flexGrow: 1, minWidth: 240},
+  overlay: {position: 'fixed', inset: 0, zIndex: 1000},
+  grow: {flexBasis: '0%', flexGrow: 1, overflow: 'auto'},
+})
 
 function triggerCustomErrorOnEvent() {
   throw new Error('Custom error triggered')
@@ -113,53 +129,31 @@ export function ErrorReportingTest() {
   )
 
   return (
-    <Box overflow="auto" padding={[3, 4, 5]}>
-      <Container size={1}>
-        <VStack gap={4}>
-          <TabList gap={2}>
-            <Tab
-              aria-controls="errors-panel-boundary"
-              id="errors-tab-boundary"
-              label="Error boundary"
-              onClick={() => setActiveTab('boundary')}
-              selected={activeTab === 'boundary'}
-            />
-            <Tab
-              aria-controls="errors-panel-request"
-              id="errors-tab-request"
-              label="Request errors"
-              onClick={() => setActiveTab('request')}
-              selected={activeTab === 'request'}
-            />
-          </TabList>
+    <VStack padding={5} xstyle={styles.page}>
+      <VStack gap={5} xstyle={styles.container}>
+        <TabList value={activeTab} onChange={(tab) => setActiveTab(tab as TabId)}>
+          <Tab value="boundary" label="Error boundary" panelId="errors-panel-boundary" />
+          <Tab value="request" label="Request errors" panelId="errors-panel-request" />
+        </TabList>
 
-          <TabPanel
-            aria-labelledby="errors-tab-boundary"
-            hidden={activeTab !== 'boundary'}
-            id="errors-panel-boundary"
-          >
-            <DemoSection
-              demos={reportingDemos}
-              description="Verifies that uncaught errors of various flavors reach the studio's error reporter (Sentry) and surface the right fallback UI."
-              heading="Error boundary"
-            />
-          </TabPanel>
+        <div role="tabpanel" hidden={activeTab !== 'boundary'} id="errors-panel-boundary">
+          <DemoSection
+            demos={reportingDemos}
+            description="Verifies that uncaught errors of various flavors reach the studio's error reporter (Sentry) and surface the right fallback UI."
+            heading="Error boundary"
+          />
+        </div>
 
-          <TabPanel
-            aria-labelledby="errors-tab-request"
-            hidden={activeTab !== 'request'}
-            id="errors-panel-request"
-          >
-            <RequestErrorsDemo />
-          </TabPanel>
-        </VStack>
-      </Container>
+        <div role="tabpanel" hidden={activeTab !== 'request'} id="errors-panel-request">
+          <RequestErrorsDemo />
+        </div>
+      </VStack>
 
       {triggerReactLazyImportError && <ReactLazyError />}
       {doRenderError && <WithRenderError />}
       {triggerResizeObserverLoop && <ResizeObserverLoop />}
       {triggerRequestRenderError && <RequestRenderError />}
-    </Box>
+    </VStack>
   )
 }
 
@@ -224,14 +218,12 @@ interface DemoEntry {
 
 function DemoSection(props: {heading: string; description?: ReactNode; demos: DemoEntry[]}) {
   return (
-    <Card padding={4} radius={3} shadow={1}>
-      <VStack gap={4}>
+    <Card padding={5} elevation="low">
+      <VStack gap={5}>
         <VStack gap={3}>
-          <Heading as="h2" size={2} trim>
-            {props.heading}
-          </Heading>
+          <Heading level={2}>{props.heading}</Heading>
           {props.description && (
-            <Text muted size={1} as="div" trim={true}>
+            <Text type="supporting" color="secondary" as="div">
               {props.description}
             </Text>
           )}
@@ -248,42 +240,38 @@ function DemoSection(props: {heading: string; description?: ReactNode; demos: De
 
 function DemoRow({demo}: {demo: DemoEntry}) {
   return (
-    <Card border padding={4} radius={2} tone="transparent">
+    <Card padding={5} variant="transparent">
       <VStack gap={3}>
-        <Flex alignItems="center" gap={4} flexWrap="wrap">
-          <Box flexBasis="0%" flexGrow={1} style={{minWidth: 240}}>
+        <HStack align="center" gap={5} wrap="wrap">
+          <div {...stylex.props(styles.rowText)}>
             {demo.description ? (
               <VStack gap={3}>
-                <Text size={1} weight="medium" as="div" trim={true}>
+                <Text type="label" as="div">
                   {demo.label}
                 </Text>
-                <Text muted size={1} as="div" trim={true}>
+                <Text type="supporting" color="secondary" as="div">
                   {demo.description}
                 </Text>
               </VStack>
             ) : (
-              <Text size={1} weight="medium" as="div" trim={true}>
+              <Text type="label" as="div">
                 {demo.label}
               </Text>
             )}
-          </Box>
+          </div>
           <Button
-            mode="ghost"
+            variant={demo.tone === 'critical' ? 'destructive' : 'secondary'}
             onClick={demo.onClick}
-            padding={3}
-            text="Trigger"
-            tone={demo.tone ?? 'default'}
+            label="Trigger"
           />
-        </Flex>
+        </HStack>
         {demo.result && (
-          <Card padding={3} radius={2} tone="transparent" border>
+          <Card padding={3} variant="transparent">
             <VStack gap={2}>
-              <Text muted size={0} weight="semibold" as="div" trim={true}>
+              <Text size="xsm" color="secondary" weight="semibold" as="div">
                 Result
               </Text>
-              <Code size={1} style={{whiteSpace: 'pre-wrap'}} trim>
-                {demo.result}
-              </Code>
+              <CodeBlock code={demo.result} isWrapped size="sm" />
             </VStack>
           </Card>
         )}
@@ -292,26 +280,9 @@ function DemoRow({demo}: {demo: DemoEntry}) {
   )
 }
 
-/**
- * Drop-in replacement for `<Code>` inline. `@sanity/ui` ships `<Code>` as a
- * block element, which breaks line flow when embedded mid-sentence. This
- * keeps the same monospace look but stays inline.
- */
+/** Inline monospace text, for use mid-sentence. */
 function InlineCode({children}: {children: ReactNode}) {
-  return (
-    <span
-      style={{
-        fontFamily: 'var(--font-family-code, ui-monospace, SFMono-Regular, monospace)',
-        fontSize: '0.95em',
-        padding: '0 0.25em',
-        borderRadius: 2,
-        background: 'var(--card-code-bg-color, rgba(127, 127, 127, 0.15))',
-        whiteSpace: 'nowrap',
-      }}
-    >
-      {children}
-    </span>
-  )
+  return <Code>{children}</Code>
 }
 
 /**
@@ -541,7 +512,7 @@ function RequestErrorsDemo() {
             invalid-session code (<InlineCode>SIO-401-AEX</InlineCode> expired,{' '}
             <InlineCode>SIO-401-ANF</InlineCode> not found); this one isn&apos;t tagged →
             resource-level denial → propagated to the local catch.{' '}
-            <Text as="span" weight="semibold" trim={true}>
+            <Text as="span" weight="semibold">
               You will NOT be logged out.
             </Text>
           </>
@@ -559,7 +530,7 @@ function RequestErrorsDemo() {
             <InlineCode>client.request()</InlineCode>: invalid-session 401s are claimed globally by
             the workspace request handler, no delegation needed. Expect the login screen with the
             &quot;Your session is no longer valid&quot; toast (not &quot;expired&quot;).{' '}
-            <Text as="span" weight="semibold" trim={true}>
+            <Text as="span" weight="semibold">
               You WILL be logged out and have to sign in again.
             </Text>
           </>
@@ -622,21 +593,21 @@ function RequestErrorsDemo() {
 
   if (showCustomDomainPreview) {
     return (
-      <Card height="fill" style={{position: 'fixed', inset: 0, zIndex: 1000}}>
-        <Flex flexDirection="column" height="100%">
-          <Card padding={3} shadow={1} tone="transparent">
-            <Flex alignItems="center" justifyContent="space-between" gap={3}>
-              <Text size={1} weight="medium" as="div" trim={true}>
+      <Card padding={0} xstyle={styles.overlay} height="100%">
+        <VStack height="100%">
+          <Card padding={3} elevation="low" variant="transparent">
+            <HStack align="center" justify="between" gap={3}>
+              <Text type="label" as="div">
                 CORS preview · custom domain, unregistered Studio
               </Text>
               <Button
-                mode="ghost"
+                variant="secondary"
                 onClick={() => setShowCustomDomainPreview(false)}
-                text="Close preview"
+                label="Close preview"
               />
-            </Flex>
+            </HStack>
           </Card>
-          <Box flexBasis="0%" flexGrow={1} overflow="auto">
+          <div {...stylex.props(styles.grow)}>
             <CorsOriginErrorScreen
               allowed={false}
               withCredentials={false}
@@ -645,20 +616,18 @@ function RequestErrorsDemo() {
               primaryProjectId={projectId}
               origin="https://studio.example.com"
             />
-          </Box>
-        </Flex>
+          </div>
+        </VStack>
       </Card>
     )
   }
 
   return (
-    <Card padding={4} radius={3} shadow={1}>
-      <VStack gap={4}>
+    <Card padding={5} elevation="low">
+      <VStack gap={5}>
         <VStack gap={3}>
-          <Heading as="h2" size={2} trim>
-            Request errors
-          </Heading>
-          <Text muted size={1} as="div" trim={true}>
+          <Heading level={2}>Request errors</Heading>
+          <Text type="supporting" color="secondary" as="div">
             Each button issues a real request through the studio&apos;s client pipeline. The call
             site decides per request whether to handle errors locally or delegate them to the
             studio&apos;s error UI via <InlineCode>useStudioErrorHandler()</InlineCode>. Locally

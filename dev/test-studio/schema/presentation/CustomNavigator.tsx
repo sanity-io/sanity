@@ -1,9 +1,35 @@
+import {Button} from '@astryxdesign/core/Button'
+import {ClickableCard} from '@astryxdesign/core/ClickableCard'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {AddDocumentIcon} from '@sanity/icons/AddDocument'
-import {Button, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useActiveWorkspace} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {usePresentationNavigate, usePresentationParams} from 'sanity/presentation'
 import {useIntentLink} from 'sanity/router'
-import {Text, Flex, VStack} from 'ui5'
+
+const styles = stylex.create({
+  root: {flex: 1},
+})
+
+function NavigatorCard(props: {
+  children: React.ReactNode
+  label: string
+  onClick: () => void
+  pressed?: boolean
+}) {
+  return (
+    <ClickableCard
+      label={props.label}
+      onClick={props.onClick}
+      padding={3}
+      variant={props.pressed ? 'blue' : 'default'}
+    >
+      {props.children}
+    </ClickableCard>
+  )
+}
 
 export function CustomNavigator(): React.JSX.Element {
   const navigate = usePresentationNavigate()
@@ -17,103 +43,74 @@ export function CustomNavigator(): React.JSX.Element {
   })
 
   return (
-    <Card flex={1} height="fill">
-      <Flex
-        height="100%"
-        flexDirection="column"
-        justifyContent="space-between"
-        flexBasis="0%"
-        flexGrow={1}
-      >
-        <Flex padding={2} gap={1} flexDirection="column">
-          <Card
-            as="button"
-            onClick={() => navigate('https://preview-kit-next-app-router.sanity.dev/')}
-            padding={3}
-            pressed={preview?.startsWith('https://preview-kit-next-app-router')}
-            radius={2}
-          >
-            <VStack gap={2}>
-              <Text size={0} muted as="div" trim={true}>
-                Next.js
-              </Text>
-              <Text as="div" trim={true}>
-                App Router
-              </Text>
-            </VStack>
-          </Card>
-          <Card
-            as="button"
-            onClick={() => navigate('https://preview-kit-next-pages-router.sanity.dev/')}
-            padding={3}
-            pressed={preview?.startsWith('https://preview-kit-next-pages-router')}
-            radius={2}
-          >
-            <VStack gap={2}>
-              <Text size={0} muted as="div" trim={true}>
-                Next.js
-              </Text>
-              <Text as="div" trim={true}>
-                Pages Router
-              </Text>
-            </VStack>
-          </Card>
-          <Card
-            as="button"
-            onClick={() => navigate('https://preview-kit-remix.sanity.dev/')}
-            padding={3}
-            pressed={preview?.startsWith('https://preview-kit-remix')}
-            radius={2}
-          >
-            <Text as="div" trim={true}>
-              Remix
+    <VStack height="100%" justify="between" xstyle={styles.root}>
+      <VStack padding={2} gap={1}>
+        <NavigatorCard
+          label="Next.js App Router"
+          onClick={() => navigate('https://preview-kit-next-app-router.sanity.dev/')}
+          pressed={preview?.startsWith('https://preview-kit-next-app-router')}
+        >
+          <VStack gap={2}>
+            <Text size="xsm" color="secondary" as="div">
+              Next.js
             </Text>
-          </Card>
-          <Card
-            as="button"
-            onClick={() => navigate('https://next.sanity.build/blog?q=2025')}
-            padding={3}
-            pressed={preview?.startsWith('https://next.sanity.build')}
-            radius={2}
-          >
-            <Text as="div" trim={true}>
-              Blocked test
+            <Text as="div">App Router</Text>
+          </VStack>
+        </NavigatorCard>
+        <NavigatorCard
+          label="Next.js Pages Router"
+          onClick={() => navigate('https://preview-kit-next-pages-router.sanity.dev/')}
+          pressed={preview?.startsWith('https://preview-kit-next-pages-router')}
+        >
+          <VStack gap={2}>
+            <Text size="xsm" color="secondary" as="div">
+              Next.js
             </Text>
-          </Card>
-          <Card
-            as="button"
-            onClick={() => {
-              const level1 = new URL(
-                `${studioBasePath === '/' ? '' : studioBasePath}/presentation`,
-                location.origin,
-              )
-              const level2 = new URL(level1, location.origin)
-              level2.searchParams.set('preview', level1.toString())
-              const level3 = new URL(level1, location.origin)
-              level3.searchParams.set('preview', level2.toString())
+            <Text as="div">Pages Router</Text>
+          </VStack>
+        </NavigatorCard>
+        <NavigatorCard
+          label="Remix"
+          onClick={() => navigate('https://preview-kit-remix.sanity.dev/')}
+          pressed={preview?.startsWith('https://preview-kit-remix')}
+        >
+          <Text as="div">Remix</Text>
+        </NavigatorCard>
+        <NavigatorCard
+          label="Blocked test"
+          onClick={() => navigate('https://next.sanity.build/blog?q=2025')}
+          pressed={preview?.startsWith('https://next.sanity.build')}
+        >
+          <Text as="div">Blocked test</Text>
+        </NavigatorCard>
+        <NavigatorCard
+          label="Recursion test"
+          onClick={() => {
+            const level1 = new URL(
+              `${studioBasePath === '/' ? '' : studioBasePath}/presentation`,
+              location.origin,
+            )
+            const level2 = new URL(level1, location.origin)
+            level2.searchParams.set('preview', level1.toString())
+            const level3 = new URL(level1, location.origin)
+            level3.searchParams.set('preview', level2.toString())
 
-              navigate(level3.toString())
-            }}
-            padding={3}
-            pressed={preview?.startsWith(`${location.origin}${studioBasePath}`)}
-            radius={2}
-          >
-            <Text as="div" trim={true}>
-              Recursion test
-            </Text>
-          </Card>
-        </Flex>
-        <Flex padding={2} gap={1} flexDirection="column">
-          <Button
-            icon={AddDocumentIcon}
-            text="New Page"
-            mode="ghost"
-            onClick={createPageIntent.onClick}
-            href={createPageIntent.href}
-            as="a"
-          />
-        </Flex>
-      </Flex>
-    </Card>
+            navigate(level3.toString())
+          }}
+          pressed={preview?.startsWith(`${location.origin}${studioBasePath}`)}
+        >
+          <Text as="div">Recursion test</Text>
+        </NavigatorCard>
+      </VStack>
+      <VStack padding={2} gap={1}>
+        <Button
+          icon={<Icon icon={AddDocumentIcon} />}
+          label="New Page"
+          variant="ghost"
+          onClick={createPageIntent.onClick}
+          href={createPageIntent.href}
+        />
+      </VStack>
+    </VStack>
   )
 }

@@ -1,10 +1,14 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
+import {Popover} from '@astryxdesign/core/Popover'
+import {Text} from '@astryxdesign/core/Text'
+import {TextArea} from '@astryxdesign/core/TextArea'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type PortableTextBlock} from '@portabletext/editor'
 import {CommentIcon} from '@sanity/icons/Comment'
-import {Button, TextArea} from '@sanity/ui'
-import {Popover} from '@sanity/ui/popover'
-import {type ChangeEvent, useCallback, useState} from 'react'
+import {useCallback, useState} from 'react'
 import {type RenderBlockActionsCallback} from 'sanity'
-import {Text, Box, VStack} from 'ui5'
 
 // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
 export const renderBlockActions: RenderBlockActionsCallback = (props) => {
@@ -18,10 +22,6 @@ function CommentButton(props: {set: (block: PortableTextBlock) => void; value: P
   const [open, setOpen] = useState(false)
   const [comment, setComment] = useState('')
 
-  const handleCommentChange = useCallback((event: ChangeEvent<HTMLTextAreaElement>) => {
-    setComment(event.currentTarget.value)
-  }, [])
-
   const handleSubmit = useCallback(() => {
     // @ts-expect-error -- pre-existing, fix later
     const comments = (value.comments || []).concat(comment)
@@ -34,26 +34,24 @@ function CommentButton(props: {set: (block: PortableTextBlock) => void; value: P
   const handleClick = useCallback(() => setOpen(true), [])
 
   const content = open && (
-    <Box padding={3}>
-      <VStack gap={2}>
-        <Text size={1} weight="semibold" as="div" trim={true}>
-          Comment
-        </Text>
-        <TextArea onChange={handleCommentChange} value={comment} />
-        <Button
-          fontSize={1}
-          onClick={handleSubmit}
-          padding={2}
-          text="Post comment"
-          tone="primary"
-        />
-      </VStack>
-    </Box>
+    <VStack gap={2}>
+      <Text type="supporting" weight="semibold" as="div">
+        Comment
+      </Text>
+      <TextArea label="Comment" isLabelHidden onChange={setComment} value={comment} />
+      <Button size="sm" onClick={handleSubmit} label="Post comment" variant="primary" />
+    </VStack>
   )
 
   return (
-    <Popover content={content} open={open} portal="default">
-      <Button icon={CommentIcon} mode="bleed" onClick={handleClick} padding={1} />
+    <Popover label="Comment" content={content} isOpen={open} onOpenChange={setOpen}>
+      <IconButton
+        icon={<Icon icon={CommentIcon} />}
+        variant="ghost"
+        size="sm"
+        onClick={handleClick}
+        label="Comment"
+      />
     </Popover>
   )
 }

@@ -1,8 +1,10 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {VStack} from '@astryxdesign/core/VStack'
 import {defineContainer} from '@portabletext/editor'
 import {defineBehavior, effect, forward, raise} from '@portabletext/editor/behaviors'
 import {BehaviorPlugin, NodePlugin} from '@portabletext/editor/plugins'
 import {CharacterPairDecoratorPlugin} from '@portabletext/plugin-character-pair-decorator'
-import {Box, Button, Dialog} from '@sanity/ui'
 import {useState} from 'react'
 import {
   type ArrayOfObjectsInputProps,
@@ -12,7 +14,6 @@ import {
   type PortableTextPluginsProps,
   useFormValue,
 } from 'sanity'
-import {useZIndex} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 const CONTAINER_NODES = [
   defineContainer({
@@ -126,25 +127,24 @@ function TablePlugins(props: PortableTextPluginsProps) {
   })
 }
 
-// Hosts the input in a dialog at Studio's own `inspectorDialog` offset, a
-// layer that out-ranks the table's trash chips when they portal outside the
-// editor.
+// Hosts the input in a dialog. Astryx dialogs render in the top layer, which out-ranks the
+// table's trash chips when they portal outside the editor.
 function TableInDialogInput(props: ArrayOfObjectsInputProps) {
   const [open, setOpen] = useState(false)
-  const zOffsets = useZIndex()
 
   return (
     <>
-      <Button mode="ghost" onClick={() => setOpen(true)} text="Edit table in dialog" />
+      <Button variant="secondary" onClick={() => setOpen(true)} label="Edit table in dialog" />
       {open && (
         <Dialog
-          header="Table in dialog"
+          isOpen
           id="table-in-dialog"
-          onClose={() => setOpen(false)}
-          width={2}
-          zOffset={zOffsets.inspectorDialog}
+          onOpenChange={setOpen}
+          width="var(--sanity-container-2)"
+          padding={0}
         >
-          <Box padding={4}>{props.renderDefault(props)}</Box>
+          <DialogHeader title="Table in dialog" onOpenChange={setOpen} />
+          <VStack padding={5}>{props.renderDefault(props)}</VStack>
         </Dialog>
       )}
     </>

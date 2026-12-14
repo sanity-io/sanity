@@ -1,8 +1,10 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ImagesIcon} from '@sanity/icons/Images'
 import {type AssetSource, type AssetSourceComponentProps} from '@sanity/types'
-import {Button, Dialog} from '@sanity/ui'
 import {useCallback} from 'react'
-import {Text, Box} from 'ui5'
 
 function ImageAssetSource(props: AssetSourceComponentProps) {
   const {dialogHeaderTitle, onClose, onSelect} = props
@@ -19,19 +21,26 @@ function ImageAssetSource(props: AssetSourceComponentProps) {
 
   return (
     <Dialog
-      header={dialogHeaderTitle || 'Custom: browse images'}
+      isOpen
       id="test"
-      onClose={onClose}
-      width={1}
+      onOpenChange={(isOpen) => {
+        if (!isOpen) onClose()
+      }}
+      width={320}
+      padding={0}
     >
-      <Box padding={4}>
-        <Text muted size={1} weight="medium" as="div" trim={true}>
+      <DialogHeader
+        title={dialogHeaderTitle || 'Custom: browse images'}
+        onOpenChange={(isOpen) => {
+          if (!isOpen) onClose()
+        }}
+      />
+      <VStack padding={5} gap={5}>
+        <Text type="supporting" color="secondary" weight="medium" as="div">
           (custom image asset source)
         </Text>
-      </Box>
-      <Box padding={4}>
-        <Button onClick={handleSelect} text="Select image file" />
-      </Box>
+        <Button onClick={handleSelect} label="Select image file" />
+      </VStack>
     </Dialog>
   )
 }

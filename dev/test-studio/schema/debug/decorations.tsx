@@ -1,16 +1,18 @@
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
 import {ConfettiIcon} from '@sanity/icons/Confetti'
-import {Card} from '@sanity/ui'
 import {defineField, defineType} from 'sanity'
-import {Icon, Text} from 'ui5'
 
 export function Decoration({title}: {title: string}) {
   return (
-    <Card padding={2} paddingY={3} radius={2} border>
-      <Text trim={true}>
-        <Icon icon={ConfettiIcon} style={{margin: '-0.4375rem'}} />
-        {'  '} {title} {'  '}
-        <Icon icon={ConfettiIcon} style={{margin: '-0.4375rem'}} />
-      </Text>
+    <Card padding={3}>
+      <HStack align="center" gap={2}>
+        <Icon icon={ConfettiIcon} />
+        <Text>{title}</Text>
+        <Icon icon={ConfettiIcon} />
+      </HStack>
     </Card>
   )
 }

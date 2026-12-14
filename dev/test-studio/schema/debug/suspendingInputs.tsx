@@ -1,7 +1,9 @@
-import {Card} from '@sanity/ui'
+import {Banner} from '@astryxdesign/core/Banner'
+import {Card} from '@astryxdesign/core/Card'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ComponentType, lazy, Suspense, use, useState} from 'react'
 import {defineField, defineType, type StringInputProps} from 'sanity'
-import {Text} from 'ui5'
 
 const SUSPEND_MS = 1_500
 
@@ -23,12 +25,10 @@ function getCachedLabel(key: string): Promise<string> {
 function CachedPromiseInput(props: StringInputProps) {
   const label = use(getCachedLabel(props.schemaType.name))
   return (
-    <Card padding={2} tone="positive" border>
-      <Text size={1} as="div" trim={true} tone="positive">
-        {label}
-      </Text>
+    <VStack gap={2}>
+      <Banner status="success" title={label} />
       {props.renderDefault(props)}
-    </Card>
+    </VStack>
   )
 }
 
@@ -36,12 +36,10 @@ function PerInstancePromiseInput(props: StringInputProps) {
   const [promise] = useState(() => sleep('Loaded from a promise created when the input mounts'))
   const label = use(promise)
   return (
-    <Card padding={2} tone="caution" border>
-      <Text size={1} as="div" trim={true} tone="caution">
-        {label}
-      </Text>
+    <VStack gap={2}>
+      <Banner status="warning" title={label} />
       {props.renderDefault(props)}
-    </Card>
+    </VStack>
   )
 }
 
@@ -49,8 +47,8 @@ function WrappedPerInstancePromiseInput(props: StringInputProps) {
   return (
     <Suspense
       fallback={
-        <Card padding={2} border>
-          <Text size={1} as="div" trim={true}>
+        <Card padding={2}>
+          <Text type="supporting" as="div">
             Loading inside the input's own Suspense boundary…
           </Text>
         </Card>
@@ -65,12 +63,10 @@ const LazyInput = lazy<ComponentType<StringInputProps>>(() =>
   sleep({
     default: function LazyLoadedInput(props: StringInputProps) {
       return (
-        <Card padding={2} tone="primary" border>
-          <Text size={1} as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
-            Loaded through React.lazy
-          </Text>
+        <VStack gap={2}>
+          <Banner status="info" title="Loaded through React.lazy" />
           {props.renderDefault(props)}
-        </Card>
+        </VStack>
       )
     },
   }),

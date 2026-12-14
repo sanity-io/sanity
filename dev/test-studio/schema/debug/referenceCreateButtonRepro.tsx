@@ -7,7 +7,9 @@
  * right next to it, inside the item). The empty item must not be removed, and
  * the create flow must open the new document pane.
  */
-import {Button} from '@sanity/ui'
+import {Button} from '@astryxdesign/core/Button'
+import {HStack} from '@astryxdesign/core/HStack'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {
   defineField,
@@ -20,7 +22,10 @@ import {
   setIfMissing,
 } from 'sanity'
 import {usePaneRouter} from 'sanity/structure'
-import {Flex, Box} from 'ui5'
+
+const styles = stylex.create({
+  input: {flexBasis: '0%', flexGrow: 1},
+})
 
 type CustomReferenceInputProps = ReferenceInputProps | ObjectItemProps
 
@@ -60,20 +65,20 @@ export function CustomReferenceInput(props: CustomReferenceInputProps) {
   }, [onChange, schemaType.name, paneRouter, props.path, onPathFocus])
 
   return (
-    <Flex gap={2} alignItems="flex-end">
-      <Box flexBasis="0%" flexGrow={1}>
+    <HStack gap={2} align="end">
+      <div {...stylex.props(styles.input)}>
         {/* @ts-expect-error -- pre-existing, fix later */}
         {props.renderDefault(props)}
-      </Box>
+      </div>
       {!value?._ref ? (
         <Button
-          text="Create new"
-          mode="ghost"
-          disabled={Boolean(props.readOnly)}
+          label="Create new"
+          variant="ghost"
+          isDisabled={Boolean(props.readOnly)}
           onClick={handleCreate}
         />
       ) : null}
-    </Flex>
+    </HStack>
   )
 }
 

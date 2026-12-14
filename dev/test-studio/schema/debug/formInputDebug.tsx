@@ -1,6 +1,6 @@
+import {Grid} from '@astryxdesign/core/Grid'
 import {type ObjectInputProps} from 'sanity'
 import {FormInput} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Grid} from 'ui5'
 
 export const formInputDebug = {
   name: 'formInputDebug',
@@ -56,7 +56,7 @@ export const formInputDebug = {
 
 function CustomObjectInput(props: ObjectInputProps) {
   return (
-    <Grid gap={4} gridTemplateColumns="repeat(2, minmax(0, 1fr))">
+    <Grid gap={5} columns={2}>
       <FormInput {...props} absolutePath={['arrayWithObjects']} />
       <FormInput {...props} absolutePath={['address', 'country']} />
     </Grid>

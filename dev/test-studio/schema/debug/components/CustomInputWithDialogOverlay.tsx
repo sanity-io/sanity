@@ -1,5 +1,6 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
 import {type ObjectSchemaType, type Path} from '@sanity/types'
-import {Button, Dialog} from '@sanity/ui'
 import {
   type FocusEvent,
   Fragment,
@@ -54,7 +55,8 @@ export function CustomInputWithDialogOverlay(
   return (
     <>
       {isOpen && (
-        <Dialog id="todo" onClose={() => setIsOpen(false)}>
+        <Dialog isOpen id="todo" onOpenChange={setIsOpen}>
+          <DialogHeader title="Edit" onOpenChange={setIsOpen} />
           <PresenceOverlay>
             <div style={{padding: 10}}>
               {schemaType.fields.map((field) => (
@@ -83,7 +85,7 @@ export function CustomInputWithDialogOverlay(
         <div>{schemaType.title}</div>
         <em>{schemaType.description}</em>
         <div>
-          <Button onClick={() => setIsOpen(true)} text="Click to edit" />
+          <Button onClick={() => setIsOpen(true)} label="Click to edit" />
           {!isOpen && <FieldPresence maxAvatars={3} presence={presence} />}
           {/* Show field presence here! */}
         </div>

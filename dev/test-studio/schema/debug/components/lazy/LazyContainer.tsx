@@ -1,6 +1,7 @@
-import {Badge} from '@sanity/ui'
+import {Badge} from '@astryxdesign/core/Badge'
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type ComponentType, type PropsWithChildren} from 'react'
-import {Box, VStack} from 'ui5'
 
 type Props = PropsWithChildren<{
   name: string
@@ -8,9 +9,9 @@ type Props = PropsWithChildren<{
 
 export const LazyContainer: ComponentType<Props> = ({name, children}) => (
   <VStack gap={2}>
-    <Box>
-      <Badge tone="primary">{name}</Badge>
-    </Box>
+    <HStack>
+      <Badge variant="info" label={name} />
+    </HStack>
     {children}
   </VStack>
 )

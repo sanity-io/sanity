@@ -1,11 +1,20 @@
+import {Card} from '@astryxdesign/core/Card'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {ChevronRightIcon} from '@sanity/icons/ChevronRight'
 import {ControlsIcon} from '@sanity/icons/Controls'
 import {LinkIcon} from '@sanity/icons/Link'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useState} from 'react'
 import {type UserComponent, usePaneRouter} from 'sanity/structure'
-import {Code, Text, Flex, Box, VStack, Icon} from 'ui5'
+
+const styles = stylex.create({
+  grow: {flexBasis: '0%', flexGrow: 1},
+})
 
 const CHILD_LINK_PARAMETERS: Record<string, string> = {}
 const PARAMETERIZED_LINK_PARAMS: Record<string, string> = {param1: 'test'}
@@ -32,74 +41,64 @@ export const DebugPane: UserComponent = function DebugPane(props) {
   const [randomId] = useState(() => Math.floor(Math.random() * 10000000).toString(16))
 
   return (
-    <Box height="100%">
-      <Box padding={4} paddingTop={0}>
-        <VStack gap={3}>
-          <Text muted size={1} truncate={1} as="div" trim={true}>
-            Random ID: <code>{randomId}</code>
-          </Text>
-          <Text truncate={1} size={1} muted as="div" trim={true}>
-            Assigned on pane component mount
-          </Text>
-        </VStack>
-      </Box>
+    <VStack height="100%">
+      <VStack paddingInline={5} paddingBlockEnd={5} gap={3}>
+        <Text type="supporting" color="secondary" maxLines={1} as="div">
+          Random ID: <code>{randomId}</code>
+        </Text>
+        <Text type="supporting" color="secondary" maxLines={1} as="div">
+          Assigned on pane component mount
+        </Text>
+      </VStack>
 
-      <Card borderBottom padding={2}>
-        <VStack gap={1}>
-          <Card
-            as={ChildLink}
-            childId="test"
-            childParameters={CHILD_LINK_PARAMETERS}
-            data-as="a"
-            padding={3}
-            pressed={!isActive && childItemId === 'test'}
-            radius={2}
-            selected={isActive && childItemId === 'test'}
-          >
-            <Flex>
-              <Flex>
-                <Icon size={1} icon={LinkIcon} style={{margin: '-0.375rem'}} />
-              </Flex>
-              <Box flexBasis="0%" flexGrow={1} marginLeft={3}>
-                <Text size={1} truncate={1} as="div" trim={true}>
+      <VStack padding={2} gap={1}>
+        <Card
+          padding={0}
+          variant={
+            isActive && childItemId === 'test'
+              ? 'blue'
+              : !isActive && childItemId === 'test'
+                ? 'muted'
+                : 'default'
+          }
+        >
+          <ChildLink childId="test" childParameters={CHILD_LINK_PARAMETERS} data-as="a">
+            <HStack align="center" gap={3} padding={3}>
+              <Icon icon={LinkIcon} size="sm" />
+              <div {...stylex.props(styles.grow)}>
+                <Text type="supporting" maxLines={1} as="div">
                   ChildLink
                 </Text>
-              </Box>
-              <Flex>
-                <Icon size={1} icon={ChevronRightIcon} style={{margin: '-0.375rem'}} />
-              </Flex>
-            </Flex>
-          </Card>
+              </div>
+              <Icon icon={ChevronRightIcon} size="sm" />
+            </HStack>
+          </ChildLink>
+        </Card>
 
-          <Card
-            as={ParameterizedLink}
+        <Card padding={0} variant={params?.param1 === 'test' ? 'muted' : 'default'}>
+          <ParameterizedLink
             params={PARAMETERIZED_LINK_PARAMS}
             payload={PARAMETERIZED_LINK_PAYLOAD}
             data-as="a"
-            padding={3}
-            pressed={params?.param1 === 'test'}
-            radius={2}
           >
-            <Flex>
-              <Flex>
-                <Icon size={1} icon={ControlsIcon} style={{margin: '-0.375rem'}} />
-              </Flex>
-              <Box flexBasis="0%" flexGrow={1} marginLeft={3}>
-                <Text size={1} truncate={1} as="div" trim={true}>
+            <HStack align="center" gap={3} padding={3}>
+              <Icon icon={ControlsIcon} size="sm" />
+              <div {...stylex.props(styles.grow)}>
+                <Text type="supporting" maxLines={1} as="div">
                   ParameterizedLink
                 </Text>
-              </Box>
-              <Flex>
-                <Icon size={1} icon={ChevronDownIcon} style={{margin: '-0.375rem'}} />
-              </Flex>
-            </Flex>
-          </Card>
-        </VStack>
-      </Card>
+              </div>
+              <Icon icon={ChevronDownIcon} size="sm" />
+            </HStack>
+          </ParameterizedLink>
+        </Card>
+      </VStack>
 
-      <Card padding={4}>
-        <Code language="json" size={1} trim>
-          {JSON.stringify(
+      <VStack padding={5}>
+        <CodeBlock
+          language="json"
+          size="sm"
+          code={JSON.stringify(
             {
               paneRouter: {
                 groupIndex,
@@ -123,8 +122,8 @@ export const DebugPane: UserComponent = function DebugPane(props) {
             null,
             2,
           )}
-        </Code>
-      </Card>
-    </Box>
+        />
+      </VStack>
+    </VStack>
   )
 }

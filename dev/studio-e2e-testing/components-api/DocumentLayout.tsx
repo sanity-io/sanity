@@ -1,5 +1,5 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {type DocumentLayoutProps} from 'sanity'
-import {Flex} from 'ui5'
 
 export function DocumentLayout(props: DocumentLayoutProps & {testId: string}) {
   const {testId} = props
@@ -9,15 +9,8 @@ export function DocumentLayout(props: DocumentLayoutProps & {testId: string}) {
   }
 
   return (
-    <Flex
-      data-testid={testId}
-      flexDirection="column"
-      flexBasis="0%"
-      flexGrow={1}
-      height="100%"
-      overflow="hidden"
-    >
+    <VStack data-testid={testId} height="100%" style={{flex: '1 1 0%', overflow: 'hidden'}}>
       {props.renderDefault(props)}
-    </Flex>
+    </VStack>
   )
 }

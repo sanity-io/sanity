@@ -17,10 +17,12 @@
     "start": "sanity preview"
   },
   "dependencies": {
+    "@astryxdesign/core": "catalog:",
     "@portabletext/editor": "^8.3.0",
     "@portabletext/html": "^2.0.4",
     "@portabletext/plugin-character-pair-decorator": "^9.1.0",
     "@portabletext/react": "^8.0.2",
+    "@repo/eval-sanity-theme": "workspace:*",
     "@repo/utils": "workspace:*",
     "@sanity/client": "catalog:",
     "@sanity/color": "^3.0.9",
@@ -32,10 +34,10 @@
     "@sanity/preview-url-secret": "^4.1.5",
     "@sanity/sdk-react": "catalog:",
     "@sanity/types": "workspace:*",
-    "@sanity/ui": "catalog:",
     "@sanity/util": "workspace:*",
     "@sanity/uuid": "^3.0.3",
     "@sanity/vision": "workspace:*",
+    "@stylexjs/stylex": "catalog:",
     "@turf/helpers": "^7.5.1",
     "@turf/points-within-polygon": "^7.5.1",
     "@vercel/stega": "1.1.0",
@@ -45,9 +47,7 @@
     "react-dom": "catalog:",
     "react-rx": "catalog:",
     "rxjs": "^7.8.2",
-    "sanity": "workspace:*",
-    "styled-components": "catalog:",
-    "ui5": "catalog:"
+    "sanity": "workspace:*"
   },
   "devDependencies": {
     "@repo/css-modules-kit": "workspace:*",

@@ -1,4 +1,5 @@
-import {Card} from '@sanity/ui'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 import {type ReactNode} from 'react'
 import {
   type ArrayOfObjectsInputProps,
@@ -28,12 +29,17 @@ import {
 } from 'sanity'
 
 /* These ensure that all the native inputs are exported and assignable to defineField.components.input*/
+const styles = stylex.create({
+  border: {
+    borderColor: semantic['--sanity-color-surface-default-border'],
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    padding: primitives['--sanity-space-2'],
+  },
+})
+
 function DelegateBorder({children}: {children?: ReactNode | undefined}) {
-  return (
-    <Card padding={2} style={{border: '1px dashed grey'}}>
-      {children}
-    </Card>
-  )
+  return <div {...stylex.props(styles.border)}>{children}</div>
 }
 
 export function DelegatedUniversalArrayInput(

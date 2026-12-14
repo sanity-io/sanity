@@ -1,5 +1,13 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {InfoOutlineIcon} from '@sanity/icons/InfoOutline'
-import {Text, Flex, Box, Icon} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+
+const styles = stylex.create({
+  body: {flexBasis: '0%', flexGrow: 1},
+})
 
 interface InfoBoxPreviewProps {
   value?: {_type: 'infobox'; body: unknown[]; title: string}
@@ -11,26 +19,26 @@ export function InfoBoxPreview(props: InfoBoxPreviewProps) {
 
   if (!body) {
     return (
-      <Flex alignItems="center" height="100%">
-        <Box flexBasis="0%" flexGrow={1} padding={3}>
-          <Text muted size={1} truncate={1} as="div" trim={true}>
+      <HStack align="center" height="100%">
+        <VStack padding={3} xstyle={styles.body}>
+          <Text type="supporting" color="secondary" maxLines={1} as="div">
             The info box content is empty 😿
           </Text>
-        </Box>
-      </Flex>
+        </VStack>
+      </HStack>
     )
   }
 
   return (
-    <Flex alignItems="flex-start" height="100%">
-      <Box padding={3} paddingRight={0}>
-        <Icon size={1} icon={InfoOutlineIcon} style={{margin: '-0.375rem'}} />
-      </Box>
-      <Box flexBasis="0%" flexGrow={1} padding={3}>
-        <Text size={1} truncate={1} weight="semibold" as="div" trim={true}>
+    <HStack align="start" height="100%">
+      <VStack paddingInlineStart={3} paddingBlock={3}>
+        <Icon icon={InfoOutlineIcon} size="sm" />
+      </VStack>
+      <VStack padding={3} xstyle={styles.body}>
+        <Text type="supporting" maxLines={1} weight="semibold" as="div">
           {title || <>Untitled</>}
         </Text>
-      </Box>
-    </Flex>
+      </VStack>
+    </HStack>
   )
 }

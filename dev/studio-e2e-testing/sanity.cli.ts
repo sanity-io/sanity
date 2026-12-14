@@ -1,3 +1,4 @@
+import {studioStylex} from '@repo/stylex/vite'
 import {loadEnvFiles} from '@repo/utils'
 import {defineCliConfig} from 'sanity/cli'
 import {mergeConfig} from 'vite'
@@ -20,6 +21,8 @@ export default defineCliConfig({
   vite: (config) =>
     olderBrowsers(
       mergeConfig(config, {
+        // `sanity-test-studio` sources use StyleX, which `bundle.css` of the built package does not cover
+        plugins: [...studioStylex()],
         define: {
           'process.env.SANITY_E2E_PROJECT_ID': JSON.stringify(process.env.SANITY_E2E_PROJECT_ID),
           'process.env.SANITY_E2E_DATASET': JSON.stringify(process.env.SANITY_E2E_DATASET),

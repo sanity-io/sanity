@@ -1,32 +1,32 @@
+import {Card} from '@astryxdesign/core/Card'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {InfoFilledIcon} from '@sanity/icons/InfoFilled'
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {InlineCode, Translate, useTranslation} from 'sanity/i18n'
-import {Icon, Text, VStack} from 'ui5'
 
 export function TranslateExample() {
   const {t} = useTranslation('testStudio')
   return (
-    <Card padding={4}>
-      <VStack gap={4}>
-        <Text as="div" trim={true}>
-          {t('use-translation.with-html')}
-        </Text>
-        <Text as="div" trim={true}>
+    <Card padding={5}>
+      <VStack gap={5}>
+        <Text as="div">{t('use-translation.with-html')}</Text>
+        <Text as="div">
           {t('use-translation.interpolation-example', {
             spaces: 'spaces',
             doesNot: 'does not have spaces',
           })}
         </Text>
-        <Text as="div" trim={true}>
+        <Text as="div">
           {t('translate.with-formatter', {
             countries: ['Norway', 'Denmark', 'Sweden'],
           })}
         </Text>
-        <Text as="div" trim={true}>
+        <Text as="div">
           <Translate t={t} i18nKey="use-translation.with-html" components={{code: InlineCode}} />
         </Text>
-        <Text as="div" trim={true}>
+        <Text as="div">
           <Translate
             t={t}
             i18nKey="translate.example"
@@ -37,7 +37,7 @@ export function TranslateExample() {
             }}
           />
         </Text>
-        <Text as="div" trim={true}>
+        <Text as="div">
           <Translate
             t={t}
             i18nKey="translate.with-xml-in-value"
@@ -47,7 +47,7 @@ export function TranslateExample() {
           />
         </Text>
 
-        <Text as="div" trim={true}>
+        <Text as="div">
           <Translate
             t={t}
             i18nKey="use-translation.interpolation-example"
@@ -58,18 +58,18 @@ export function TranslateExample() {
           />
         </Text>
 
-        <Text weight="bold" as="div" trim={true}>
+        <Text weight="bold" as="div">
           Broken translations (should fall back gracefully, not crash):
         </Text>
 
-        <Text as="div" trim={true}>
+        <Text as="div">
           Missing self-closing:{' '}
           <Translate t={t} i18nKey="translate.missing-self-closing" components={{}} />
         </Text>
-        <Text as="div" trim={true}>
+        <Text as="div">
           Missing wrapping: <Translate t={t} i18nKey="translate.missing-wrapping" components={{}} />
         </Text>
-        <Text as="div" trim={true}>
+        <Text as="div">
           Mismatched component (issue #12617):{' '}
           <Translate
             t={t}
@@ -93,5 +93,5 @@ function Bold({children}: {children?: ReactNode}) {
   return <b>{children}</b>
 }
 function InfoFilledIconComponent() {
-  return <Icon muted icon={InfoFilledIcon} style={{margin: '-0.4375rem'}} />
+  return <Icon color="secondary" icon={InfoFilledIcon} />
 }

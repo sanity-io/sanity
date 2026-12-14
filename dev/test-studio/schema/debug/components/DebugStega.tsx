@@ -1,13 +1,17 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {Code} from '@astryxdesign/core/Code'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type ContentSourceMap, type ContentSourceMapDocuments, studioPath} from '@sanity/client/csm'
 import {stegaEncodeSourceMap} from '@sanity/client/stega'
-import {Button, Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {vercelStegaDecodeAll} from '@vercel/stega'
 import {useMemo} from 'react'
 import {type InputProps, isDocumentSchemaType} from 'sanity'
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
 import {usePaneRouter} from 'sanity/structure'
-import {styled} from 'styled-components'
-import {Code, Box, VStack, Eyebrow} from 'ui5'
 
 export function StegaDebugger(props: InputProps) {
   if (isDocumentSchemaType(props.schemaType)) {
@@ -26,44 +30,41 @@ export function StegaDebugger(props: InputProps) {
   )
 }
 
-const HoverCard = styled(Card)`
-  transition: opacity 100ms ease;
-  &:hover {
-    opacity: 0.1;
-  }
-  &:active {
-    pointer-events: none;
-  }
-`
+const styles = stylex.create({
+  hoverCard: {
+    opacity: {
+      'default': 1,
+      ':hover': 0.1,
+    },
+    pointerEvents: {
+      'default': null,
+      ':active': 'none',
+    },
+    transition: 'opacity 100ms ease',
+    position: 'sticky',
+    top: 2,
+    zIndex: 9999999,
+    backgroundColor: semantic['--sanity-color-surface-default-bg'],
+  },
+  scroll: {overflow: 'auto'},
+})
+
 function DocumentDebugger() {
   const {focusPath} = useDocumentPane()
   // if (!focusPath || focusPath.length < 1) return null
   return (
-    <HoverCard
-      radius={2}
-      shadow={2}
-      padding={2}
-      tone="default"
-      style={{
-        position: 'sticky',
-        // right: 4,
-        // top: 54,
-        top: 2,
-        zIndex: 9999999,
-        background: 'white',
-      }}
-    >
-      <VStack gap={2}>
-        <Eyebrow size={0} as="div" trim>
-          current focus path
-        </Eyebrow>
-        <Box overflow="auto" padding={1}>
-          <Code size={0} trim>
-            {studioPath.toString(focusPath) || 'undefined'}
-          </Code>
-        </Box>
-      </VStack>
-    </HoverCard>
+    <div {...stylex.props(styles.hoverCard)}>
+      <Card padding={2} elevation="med">
+        <VStack gap={2}>
+          <Text size="xsm" color="secondary" weight="semibold" as="div">
+            current focus path
+          </Text>
+          <VStack padding={1} xstyle={styles.scroll}>
+            <Code>{studioPath.toString(focusPath) || 'undefined'}</Code>
+          </VStack>
+        </VStack>
+      </Card>
+    </div>
   )
 }
 
@@ -123,12 +124,12 @@ function InputDebugger(props: InputProps) {
   if (!stegaEditLinks || stegaEditLinks.length < 1) return null
 
   return (
-    <Card padding={2} tone="default" border>
-      <VStack gap={4}>
-        <Eyebrow size={0} as="div" trim>
+    <Card padding={2}>
+      <VStack gap={5}>
+        <Text size="xsm" color="secondary" weight="semibold" as="div">
           edit links that updates focus path
-        </Eyebrow>
-        <Box overflow="auto" padding={1}>
+        </Text>
+        <VStack padding={1} xstyle={styles.scroll}>
           <VStack gap={2}>
             {stegaEditLinks?.map(({href}: any) => {
               const [, relativePath] = href.split('/intent/edit/')
@@ -138,13 +139,10 @@ function InputDebugger(props: InputProps) {
               return (
                 <Button
                   key={href}
-                  as="a"
                   href={href}
-                  tone="primary"
-                  // @ts-expect-error -- pre-existing, fix later
-                  size={0}
-                  fontSize={0}
-                  padding={2}
+                  variant="primary"
+                  size="sm"
+                  label={prettyPath || href}
                   onClick={(event) => {
                     if (prettyPath) {
                       event.preventDefault()
@@ -152,15 +150,11 @@ function InputDebugger(props: InputProps) {
                       // onFocus(studioPath.fromString(prettyPath))
                     }
                   }}
-                >
-                  <Code size={0} trim>
-                    {prettyPath || href}
-                  </Code>
-                </Button>
+                />
               )
             })}
           </VStack>
-        </Box>
+        </VStack>
       </VStack>
     </Card>
   )

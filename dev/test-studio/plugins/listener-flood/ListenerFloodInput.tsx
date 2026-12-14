@@ -1,4 +1,5 @@
-import {Stack, Text} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {Suspense, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type StringInputProps, useDocumentStore} from 'sanity'
@@ -23,9 +24,9 @@ function ListenQueryItem(props: {index: number}) {
 
 export function ListenerFloodInput(props: StringInputProps) {
   return (
-    <Stack gap={3}>
+    <VStack gap={3}>
       {props.renderDefault(props)}
-      <Text size={1} muted>
+      <Text type="supporting" color="secondary">
         {`This input holds ${LISTEN_QUERY_COUNT} listeners through documentStore.listenQuery`}
       </Text>
       <Suspense fallback={null}>
@@ -33,6 +34,6 @@ export function ListenerFloodInput(props: StringInputProps) {
           <ListenQueryItem key={index} index={index} />
         ))}
       </Suspense>
-    </Stack>
+    </VStack>
   )
 }

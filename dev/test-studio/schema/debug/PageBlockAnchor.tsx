@@ -1,9 +1,16 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {IconButton} from '@astryxdesign/core/IconButton'
 import {LinkIcon} from '@sanity/icons/Link'
-import {Button} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback} from 'react'
 import {type ObjectItemProps, type Slug, useFormValue} from 'sanity'
-import {Flex, Box} from 'ui5'
+
+import {useToast} from '../../ui/useToast'
+
+const styles = stylex.create({
+  main: {flexBasis: '0%', flexGrow: 1},
+})
 
 export function PageBlockAnchor(props: ObjectItemProps) {
   const slug = useFormValue(['slug']) as Slug | undefined
@@ -34,11 +41,14 @@ export function PageBlockAnchor(props: ObjectItemProps) {
   }, [hash, slug, toast])
 
   return (
-    <Flex gap={3} paddingRight={2} alignItems="center">
-      <Box flexBasis="0%" flexGrow={1}>
-        {props.renderDefault(props)}
-      </Box>
-      <Button mode="bleed" icon={LinkIcon} onClick={handleCopy} title="Copy anchor link" />
-    </Flex>
+    <HStack gap={3} paddingInlineEnd={2} align="center">
+      <div {...stylex.props(styles.main)}>{props.renderDefault(props)}</div>
+      <IconButton
+        variant="ghost"
+        icon={<Icon icon={LinkIcon} />}
+        onClick={handleCopy}
+        label="Copy anchor link"
+      />
+    </HStack>
   )
 }

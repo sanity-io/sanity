@@ -1,4 +1,7 @@
-import {Card} from '@sanity/ui'
+import {Card} from '@astryxdesign/core/Card'
+import {Heading} from '@astryxdesign/core/Heading'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useMemo, useState} from 'react'
 import {FormBuilder} from 'sanity'
 import {
@@ -6,7 +9,6 @@ import {
   ChangeIndicatorsTracker,
   useDocumentForm,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
-import {Heading, Text, VStack} from 'ui5'
 
 export const FORM_BUILDER_REPRO_TYPE = 'formBuilderReproDoc'
 
@@ -65,26 +67,24 @@ export function FormBuilderRepro() {
 
   if (formState === null || !ready) {
     return (
-      <Card padding={5}>
-        <Text muted as="div" trim={true}>
+      <VStack padding={8}>
+        <Text color="secondary" as="div">
           Loading form...
         </Text>
-      </Card>
+      </VStack>
     )
   }
 
   return (
-    <Card padding={5}>
-      <VStack gap={4}>
-        <Heading as="h2" trim>
-          FormBuilder repro
-        </Heading>
-        <Text muted size={1} as="div" trim={true}>
+    <VStack padding={8}>
+      <VStack gap={5}>
+        <Heading level={2}>FormBuilder repro</Heading>
+        <Text type="supporting" color="secondary" as="div">
           Renders `&lt;FormBuilder&gt;` outside `DocumentPaneProvider`. Without the FormBuilder
           DivergencesProvider fix, this throws `useDocumentDivergences must be used within a
           DocumentDivergencesContext`.
         </Text>
-        <Card border padding={4} radius={2}>
+        <Card padding={5}>
           <ChangeIndicatorsTracker>
             <FormBuilder
               __internal_patchChannel={patchChannel}
@@ -112,6 +112,6 @@ export function FormBuilderRepro() {
           </ChangeIndicatorsTracker>
         </Card>
       </VStack>
-    </Card>
+    </VStack>
   )
 }

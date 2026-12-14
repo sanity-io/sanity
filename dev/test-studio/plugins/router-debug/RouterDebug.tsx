@@ -1,8 +1,11 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Card} from '@astryxdesign/core/Card'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {createPreviewSecret} from '@sanity/preview-url-secret/create-secret'
-import {Button, Card} from '@sanity/ui'
 import {useClient} from 'sanity'
 import {IntentLink, RouteScope, StateLink, useRouter, useStateLink} from 'sanity/router'
-import {Code, Text, Flex, VStack} from 'ui5'
 
 export function RouterDebug() {
   const {navigate} = useRouter()
@@ -18,83 +21,82 @@ export function RouterDebug() {
   const client = useClient()
 
   return (
-    <Card sizing="border" padding={5}>
-      <Flex>
-        <VStack gap={4}>
-          <Button onClick={() => createPreviewSecret(client, 'test-studio', location.href)}>
-            Create Secret
-          </Button>
+    <VStack padding={8}>
+      <VStack gap={5}>
+        <Button
+          label="Create Secret"
+          onClick={() => createPreviewSecret(client, 'test-studio', location.href)}
+        />
 
-          <StateLink state={{}}>Tool home</StateLink>
-          <StateLink
-            state={{
-              section: 'abc',
-              _searchParams: [
-                ['someSearchParam', 'yes'],
-                ['emojis', '🤩🤷🎉🫧'],
-                ['🧭', '🔜'],
-              ],
-            }}
-          >
-            Go to section "abc", with search params
-          </StateLink>
+        <StateLink state={{}}>Tool home</StateLink>
+        <StateLink
+          state={{
+            section: 'abc',
+            _searchParams: [
+              ['someSearchParam', 'yes'],
+              ['emojis', '🤩🤷🎉🫧'],
+              ['🧭', '🔜'],
+            ],
+          }}
+        >
+          Go to section "abc", with search params
+        </StateLink>
 
-          <IntentLink
-            intent="router-debug-please"
-            params={{
-              favorite: 'capybara',
-            }}
-          >
-            Resolve intent
-          </IntentLink>
+        <IntentLink
+          intent="router-debug-please"
+          params={{
+            favorite: 'capybara',
+          }}
+        >
+          Resolve intent
+        </IntentLink>
 
-          <IntentLink
-            intent="edit"
-            params={{
-              id: 'grrm',
-              type: 'author',
-              mode: 'focus',
-            }}
-          >
-            Open in focus mode
-          </IntentLink>
-          <Button
-            onClick={() => {
-              navigate({
-                section: 'buttons',
-                _searchParams: [['from-button', 'true']],
-              })
-            }}
-            mode="ghost"
-            text="A button navigating w/search param"
-          />
-          <a {...link}>A regular link</a>
+        <IntentLink
+          intent="edit"
+          params={{
+            id: 'grrm',
+            type: 'author',
+            mode: 'focus',
+          }}
+        >
+          Open in focus mode
+        </IntentLink>
+        <Button
+          onClick={() => {
+            navigate({
+              section: 'buttons',
+              _searchParams: [['from-button', 'true']],
+            })
+          }}
+          variant="ghost"
+          label="A button navigating w/search param"
+        />
+        <a {...link}>A regular link</a>
 
-          <Card shadow={1} padding={3} radius={2}>
-            <RouteScope scope="some-plugin">
-              <VStack gap={3}>
-                <Text weight="semibold" as="div" trim={true}>
-                  A (scoped) plugin
-                </Text>
+        <Card padding={3} elevation="low">
+          <RouteScope scope="some-plugin">
+            <VStack gap={3}>
+              <Text weight="semibold" as="div">
+                A (scoped) plugin
+              </Text>
 
-                <StateLink
-                  state={{
-                    pluginParam: 'hello-from-plugin',
-                    _searchParams: [['somePluginParam', 'hi!']],
-                  }}
-                >
-                  Click to navigate to a plugin param
-                </StateLink>
-                <InspectRouterState />
-              </VStack>
-            </RouteScope>
-          </Card>
-          <Card shadow={1} padding={3} radius={2}>
-            <InspectRouterState />
-          </Card>
-        </VStack>
-      </Flex>
-    </Card>
+              <StateLink
+                state={{
+                  pluginParam: 'hello-from-plugin',
+                  _searchParams: [['somePluginParam', 'hi!']],
+                }}
+              >
+                Click to navigate to a plugin param
+              </StateLink>
+              <InspectRouterState />
+            </VStack>
+          </RouteScope>
+        </Card>
+        <Card padding={3} elevation="low">
+          <InspectRouterState />
+        </Card>
+      </VStack>
+    </VStack>
   )
 }
 
@@ -102,12 +104,10 @@ function InspectRouterState() {
   const {state} = useRouter()
   return (
     <VStack gap={3}>
-      <Text weight="semibold" as="div" trim={true}>
+      <Text weight="semibold" as="div">
         Decoded router state
       </Text>
-      <Code language="json" size={1} trim>
-        {JSON.stringify(state, null, 2)}
-      </Code>
+      <CodeBlock code={JSON.stringify(state, null, 2)} language="json" size="sm" />
     </VStack>
   )
 }

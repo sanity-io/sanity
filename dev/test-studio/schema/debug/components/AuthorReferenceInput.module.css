@@ -2,6 +2,24 @@
   max-width: 500px;
 }
 
+.button {
+  appearance: none;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 2px;
+}
+
+.activeButton {
+  appearance: none;
+  background: transparent;
+  border: 2px solid var(--sanity-color-focus-ring);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 2px;
+}
+
 .authorImage {
   display: block;
   width: 75px;

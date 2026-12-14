@@ -1,6 +1,6 @@
+import {Selector} from '@astryxdesign/core/Selector'
 import {isValidationError} from '@sanity/types'
-import {Select} from '@sanity/ui'
-import {useCallback, useState, type RefAttributes} from 'react'
+import {useCallback, useState} from 'react'
 import {type ObjectInputProps, type ObjectSchemaType, set, unset} from 'sanity'
 
 type Value = {title: string; value: string}
@@ -18,38 +18,34 @@ function getObjectSelectInputIdx() {
   return String(++objectSelectInputIdx)
 }
 
-export function CustomObjectSelectInput(
-  props: CustomObjectSelectInputProps & RefAttributes<HTMLSelectElement>,
-) {
-  const {ref: forwardedRef, value, schemaType, onChange, readOnly, validation} = props
+export function CustomObjectSelectInput(props: CustomObjectSelectInputProps) {
+  const {value, schemaType, onChange, readOnly, validation} = props
 
   const items = (schemaType.options && schemaType.options.list) || EMPTY_ARRAY
   const errors = validation.filter(isValidationError)
   const [inputId] = useState(() => getObjectSelectInputIdx())
 
   const handleChange = useCallback(
-    (evt: any) => {
-      onChange(
-        evt.target.value ? set(items.find((item) => item.value === evt.target.value)) : unset(),
-      )
+    (nextValue: string | null) => {
+      onChange(nextValue ? set(items.find((item) => item.value === nextValue)) : unset())
     },
     [onChange, items],
   )
 
   return (
-    <Select
+    <Selector
+      label="Custom object select"
+      isLabelHidden
       onChange={handleChange}
       id={inputId}
-      ref={forwardedRef}
-      readOnly={readOnly}
-      customValidity={errors?.[0]?.message}
+      isReadOnly={readOnly}
       value={value?.value || ''}
-    >
-      {[{title: '', value: undefined}, ...items].map((item) => (
-        <option key={item.value} value={item.value}>
-          {item.title}
-        </option>
-      ))}
-    </Select>
+      options={[
+        {value: '', label: ''},
+        ...items.map((item) => ({value: item.value, label: item.title})),
+      ]}
+      placeholder=""
+      status={errors[0] ? {type: 'error', message: errors[0].message} : undefined}
+    />
   )
 }

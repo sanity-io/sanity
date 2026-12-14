@@ -1,5 +1,6 @@
+import {Banner} from '@astryxdesign/core/Banner'
+import {Text} from '@astryxdesign/core/Text'
 import {createDocumentHandle, useDocumentProjection} from '@sanity/sdk-react'
-import {Card} from '@sanity/ui'
 import {type ReactNode} from 'react'
 import {
   type ArrayOfObjectsInputProps,
@@ -11,7 +12,6 @@ import {
   useFormValue,
 } from 'sanity'
 import {getPublishedId} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
-import {Text} from 'ui5'
 
 const DOCUMENT_TYPE = 'sdkProjectionNoSuspense'
 
@@ -35,11 +35,10 @@ function ModelNamesInput(props: ArrayOfObjectsInputProps) {
   const missingNames = (data.models ?? []).filter((model) => !model?.name).length
   return (
     <>
-      <Card padding={2} radius={2} tone={missingNames > 0 ? 'critical' : 'positive'}>
-        <Text size={1} as="div" trim={true} tone={missingNames > 0 ? 'critical' : 'positive'}>
-          Input projection: {missingNames} models without a name
-        </Text>
-      </Card>
+      <Banner
+        status={missingNames > 0 ? 'error' : 'success'}
+        title={`Input projection: ${missingNames} models without a name`}
+      />
       {props.renderDefault(props)}
     </>
   )
@@ -50,11 +49,7 @@ function ModelCountField(props: FieldProps) {
   const data = useCurrentDocumentProjection<{count: number | null}>(`{"count": count(fieldModels)}`)
   return (
     <>
-      <Card padding={2} radius={2} tone="primary">
-        <Text size={1} as="div" trim={true} style={{color: 'var(--card-fg-color)'}}>
-          Field projection: {data.count ?? 0} models
-        </Text>
-      </Card>
+      <Banner status="info" title={`Field projection: ${data.count ?? 0} models`} />
       {props.renderDefault(props)}
     </>
   )
@@ -74,7 +69,7 @@ function AuthorName(props: {authorId: string; children: ReactNode}) {
   })
   return (
     <>
-      <Text size={0} muted as="div" trim={true}>
+      <Text size="xsm" color="secondary" as="div">
         Item projection: {data.name ?? 'unnamed'}
       </Text>
       {props.children}

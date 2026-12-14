@@ -1,4 +1,6 @@
-import {Button} from '@sanity/ui'
+import {Button} from '@astryxdesign/core/Button'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useCallback, useState} from 'react'
 import {useClient, usePerspective} from 'sanity'
 import {
@@ -10,7 +12,6 @@ import {
   useVariantDocumentOperations,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {useDocumentPane} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/structure'
-import {Text, VStack} from 'ui5'
 
 export function CreateDraft() {
   const {documentId, documentType, value, targetDocumentState} = useDocumentPane()
@@ -57,14 +58,14 @@ export function CreateDraft() {
   return (
     <VStack gap={2}>
       <Button
-        loading={creatingDraft}
+        isLoading={creatingDraft}
         onClick={createDraft}
-        width="fill"
-        text={'Create Draft'}
-        disabled={Boolean(draftId) || creatingDraft}
+        width="100%"
+        label="Create Draft"
+        isDisabled={Boolean(draftId) || creatingDraft}
       />
       {error && (
-        <Text size={0} as="div" trim={true}>
+        <Text size="xsm" as="div">
           {error.message}
         </Text>
       )}

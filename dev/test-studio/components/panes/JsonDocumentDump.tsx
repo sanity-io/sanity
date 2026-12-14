@@ -1,8 +1,11 @@
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {Spinner} from '@astryxdesign/core/Spinner'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type SanityDocument} from '@sanity/types'
 import {type Ref, useCallback, useEffect, useImperativeHandle, useRef, useState} from 'react'
 import {type Subscription} from 'rxjs'
 import {useClient} from 'sanity'
-import {Spinner, Code, Text, Flex, Box} from 'ui5'
 
 export function JsonDocumentDump(props: {
   itemId: string
@@ -62,36 +65,28 @@ export function JsonDocumentDump(props: {
 
   if (isLoading) {
     return (
-      <Flex alignItems="center" flexDirection="column" height="100%" justifyContent="center">
-        <Spinner
-          style={{
-            color: 'var(--sui-foreground-low)',
-          }}
-        />
-        <Box marginTop={3}>
-          <Text align="center" muted size={1} as="div" trim={true}>
-            Loading document…
-          </Text>
-        </Box>
-      </Flex>
+      <VStack align="center" justify="center" gap={3} height="100%">
+        <Spinner shade="subtle" />
+        <Text type="supporting" color="secondary" justify="center" as="div">
+          Loading document…
+        </Text>
+      </VStack>
     )
   }
 
   if (!document) {
     return (
-      <Box padding={4}>
-        <Text muted as="div" trim={true}>
+      <VStack padding={5}>
+        <Text color="secondary" as="div">
           Document not found.
         </Text>
-      </Box>
+      </VStack>
     )
   }
 
   return (
-    <Box height="100%" overflow="auto" padding={4}>
-      <Code language="json" size={[1, 1, 2]} trim>
-        {JSON.stringify(document, null, 2)}
-      </Code>
-    </Box>
+    <VStack height="100%" isScrollable padding={5}>
+      <CodeBlock code={JSON.stringify(document, null, 2)} language="json" />
+    </VStack>
   )
 }

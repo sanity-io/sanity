@@ -1,7 +1,10 @@
-import {Button, Card, Dialog} from '@sanity/ui'
+import {Button} from '@astryxdesign/core/Button'
+import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {useState} from 'react'
 import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
-import {Text, Flex} from 'ui5'
 
 export const useTestCustomComponentAction: DocumentActionComponent = () => {
   const [open, setOpen] = useState<boolean>(false)
@@ -14,23 +17,14 @@ export const useTestCustomComponentAction: DocumentActionComponent = () => {
     dialog: {
       type: 'custom',
       component: open && (
-        <Dialog
-          header="Custom action component"
-          id="custom-modal"
-          onClickOutside={toggleOpen}
-          onClose={toggleOpen}
-          width={1}
-          footer={
-            <Flex padding={2} flexDirection="column">
-              <Button onClick={toggleOpen} text="Close" />
-            </Flex>
-          }
-        >
-          <Card padding={5}>
-            <Text as="div" trim={true}>
-              This dialog is rendered using a custom dialog component.
-            </Text>
-          </Card>
+        <Dialog isOpen onOpenChange={toggleOpen} id="custom-modal" width={320} padding={0}>
+          <DialogHeader title="Custom action component" onOpenChange={toggleOpen} />
+          <VStack padding={8}>
+            <Text as="div">This dialog is rendered using a custom dialog component.</Text>
+          </VStack>
+          <HStack justify="end" padding={2}>
+            <Button onClick={toggleOpen} label="Close" />
+          </HStack>
         </Dialog>
       ),
     },

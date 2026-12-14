@@ -1,3 +1,5 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ActivityIcon} from '@sanity/icons/Activity'
 import {ClipboardIcon} from '@sanity/icons/Clipboard'
 import {ComponentIcon} from '@sanity/icons/Component'
@@ -6,7 +8,6 @@ import {PackageIcon} from '@sanity/icons/Package'
 import {RocketIcon} from '@sanity/icons/Rocket'
 import {TrendUpwardIcon} from '@sanity/icons/TrendUpward'
 import {defineArrayMember, defineField, defineType, type PreviewProps} from 'sanity'
-import {Text, Flex} from 'ui5'
 
 export const articleImage = defineType({
   type: 'image',
@@ -142,8 +143,8 @@ export const todo = defineType({
   components: {
     preview: (props: any) => {
       return (
-        <Flex gap={2} padding={2} flexDirection="column">
-          <Text weight="semibold" as="div" trim={true}>
+        <VStack gap={2} padding={2}>
+          <Text weight="semibold" as="div">
             Article TODOs
           </Text>
           <ul>
@@ -151,7 +152,7 @@ export const todo = defineType({
               <li key={t}>{t}</li>
             ))}
           </ul>
-        </Flex>
+        </VStack>
       )
     },
   },
@@ -215,8 +216,8 @@ export const timeline = defineType({
   components: {
     preview: (props: PreviewProps & {events?: any[]}) => {
       return (
-        <Flex gap={2} padding={2} flexDirection="column">
-          <Text weight="semibold" as="div" trim={true}>
+        <VStack gap={2} padding={2}>
+          <Text weight="semibold" as="div">
             Timeline
           </Text>
           <ul>
@@ -226,7 +227,7 @@ export const timeline = defineType({
               </li>
             ))}
           </ul>
-        </Flex>
+        </VStack>
       )
     },
   },

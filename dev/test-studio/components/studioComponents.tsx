@@ -1,4 +1,8 @@
-import {Card} from '@sanity/ui'
+import {Card} from '@astryxdesign/core/Card'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 import {createContext, use} from 'react'
 import {
   definePlugin,
@@ -7,22 +11,25 @@ import {
   type NavbarProps,
   type ToolMenuProps,
 } from 'sanity'
-import {Text, Flex, Box, VStack} from 'ui5'
+
+const styles = stylex.create({
+  fill: {height: '100%'},
+})
 
 export const studioComponentsPlugin = definePlugin({
   name: 'studio-components-plugin',
   studio: {
     components: {
       layout: (props) => (
-        <Box height="100%" data-testid="test-layout-plugin">
+        <div data-testid="test-layout-plugin" {...stylex.props(styles.fill)}>
           {props.renderDefault(props)}
-        </Box>
+        </div>
       ),
       // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-      logo: (props) => <Box data-testid="test-logo-plugin">{props.renderDefault(props)}</Box>,
-      navbar: (props) => <Box data-testid="test-navbar-plugin">{props.renderDefault(props)}</Box>,
+      logo: (props) => <div data-testid="test-logo-plugin">{props.renderDefault(props)}</div>,
+      navbar: (props) => <div data-testid="test-navbar-plugin">{props.renderDefault(props)}</div>,
       toolMenu: (props) => (
-        <Box data-testid="test-tool-menu-plugin">{props.renderDefault(props)}</Box>
+        <div data-testid="test-tool-menu-plugin">{props.renderDefault(props)}</div>
       ),
     },
   },
@@ -37,9 +44,9 @@ export function CustomLayout(props: LayoutProps) {
 
   return (
     <TitleContext.Provider value="Context value">
-      <Box height="100%" data-testid="test-layout-config">
+      <div data-testid="test-layout-config" {...stylex.props(styles.fill)}>
         {renderDefault(props)}
-      </Box>
+      </div>
     </TitleContext.Provider>
   )
 }
@@ -55,19 +62,13 @@ export function CustomLogo(props: LogoProps) {
 export function CustomNavbar(props: NavbarProps) {
   return (
     <VStack data-testid="test-navbar-config">
-      <Card padding={4} tone="primary" data-testid="test-navbar-banner-config">
-        <Flex alignItems="center" gap={4}>
-          <Text
-            weight="semibold"
-            size={1}
-            as="div"
-            trim={true}
-            style={{color: 'var(--card-fg-color)'}}
-          >
+      <Card variant="blue" padding={5} data-testid="test-navbar-banner-config">
+        <HStack align="center" gap={5}>
+          <Text type="supporting" weight="semibold" as="div">
             This banner is rendered with <code>{`components.navbar`}</code> in{' '}
             <code>{`defineConfig`}</code>
           </Text>
-        </Flex>
+        </HStack>
       </Card>
 
       {props.renderDefault(props)}
@@ -80,12 +81,9 @@ export function CustomToolMenu(props: ToolMenuProps) {
   return (
     <Card
       data-testid="test-tool-menu-config"
-      paddingX={1}
-      paddingY={props.context === 'sidebar' ? 1 : undefined}
-      radius={2}
-      shadow={1}
-      sizing="border"
-      tone="primary"
+      variant="blue"
+      padding={props.context === 'sidebar' ? 1 : 0}
+      elevation="low"
     >
       {props.renderDefault(props)}
     </Card>

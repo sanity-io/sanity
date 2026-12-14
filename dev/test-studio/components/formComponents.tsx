@@ -1,4 +1,7 @@
-import {Card} from '@sanity/ui'
+import {Card} from '@astryxdesign/core/Card'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type ReactNode} from 'react'
 import {
   type BlockAnnotationProps,
   type BlockProps,
@@ -9,71 +12,114 @@ import {
   type PreviewProps,
 } from 'sanity'
 
+type Tone = 'primary' | 'caution' | 'positive' | 'critical'
+
+const CARD_VARIANTS = {
+  primary: 'blue',
+  caution: 'yellow',
+  positive: 'green',
+  critical: 'red',
+} as const
+
+const styles = stylex.create({
+  inline: {
+    display: 'inline-block',
+  },
+  primary: {
+    backgroundColor: semantic['--sanity-color-surface-primary-bg'],
+    color: semantic['--sanity-color-surface-primary-fg'],
+  },
+  caution: {
+    backgroundColor: semantic['--sanity-color-surface-caution-bg'],
+    color: semantic['--sanity-color-surface-caution-fg'],
+  },
+  positive: {
+    backgroundColor: semantic['--sanity-color-surface-positive-bg'],
+    color: semantic['--sanity-color-surface-positive-fg'],
+  },
+  critical: {
+    backgroundColor: semantic['--sanity-color-surface-critical-bg'],
+    color: semantic['--sanity-color-surface-critical-fg'],
+  },
+  padded: {
+    padding: primitives['--sanity-space-2'],
+  },
+})
+
+/** A tone-coloured wrapper that marks which component slot rendered its children. */
+function Tinted(props: {children: ReactNode; testId: string; tone: Tone}) {
+  return (
+    <Card data-testid={props.testId} padding={2} variant={CARD_VARIANTS[props.tone]}>
+      {props.children}
+    </Card>
+  )
+}
+
+/** The inline counterpart of `Tinted`, for slots that render inside text. */
+function InlineTinted(props: {children: ReactNode; testId: string; tone: Tone}) {
+  return (
+    <span
+      data-testid={props.testId}
+      {...stylex.props(styles.inline, styles.padded, styles[props.tone])}
+    >
+      {props.children}
+    </span>
+  )
+}
+
 export function Input(props: InputProps) {
   return (
-    <Card data-testid="input-config-component" padding={2} border tone="primary">
+    <Tinted testId="input-config-component" tone="primary">
       {props.renderDefault(props)}
-    </Card>
+    </Tinted>
   )
 }
 
 export function Field(props: FieldProps) {
   return (
-    <Card data-testid="field-config-component" padding={2} border tone="caution">
+    <Tinted testId="field-config-component" tone="caution">
       {props.renderDefault(props)}
-    </Card>
+    </Tinted>
   )
 }
 
 export function Item(props: ItemProps) {
   return (
-    <Card data-testid="item-config-component" padding={2} border tone="positive">
+    <Tinted testId="item-config-component" tone="positive">
       {props.renderDefault(props)}
-    </Card>
+    </Tinted>
   )
 }
 
 export function Block(props: BlockProps) {
   return (
-    <Card data-testid="block-config-component" padding={2} border tone="positive">
+    <Tinted testId="block-config-component" tone="positive">
       {props.renderDefault(props)}
-    </Card>
+    </Tinted>
   )
 }
 
 export function InlineBlock(props: BlockProps) {
   return (
-    <Card
-      data-testid="inline-block-config-component"
-      padding={2}
-      border
-      tone="positive"
-      display="inline-block"
-    >
+    <InlineTinted testId="inline-block-config-component" tone="positive">
       {props.renderDefault(props)}
-    </Card>
+    </InlineTinted>
   )
 }
 
 export function Annotation(props: BlockAnnotationProps) {
   return (
-    <Card
-      data-testid="annotation-config-component"
-      padding={2}
-      border
-      tone="positive"
-      display="inline-block"
-    >
+    <InlineTinted testId="annotation-config-component" tone="positive">
       {props.renderDefault(props)}
-    </Card>
+    </InlineTinted>
   )
 }
 
 export function Preview(props: PreviewProps) {
   return (
-    <Card data-testid="preview-config-component" padding={2} border tone="critical">
+    <Tinted testId="preview-config-component" tone="critical">
       {props.renderDefault(props)}
-    </Card>
+    </Tinted>
   )
 }
 
@@ -90,57 +136,51 @@ export const formComponentsPlugin = definePlugin({
     components: {
       input: (props) => {
         return (
-          <Card data-testid="input-plugin-component" padding={2} border tone="primary">
+          <Tinted testId="input-plugin-component" tone="primary">
             {props.renderDefault(props)}
-          </Card>
+          </Tinted>
         )
       },
       field: (props) => {
         return (
-          <Card data-testid="field-plugin-component" padding={2} border tone="caution">
+          <Tinted testId="field-plugin-component" tone="caution">
             {props.renderDefault(props)}
-          </Card>
+          </Tinted>
         )
       },
       item: (props) => {
         return (
-          <Card data-testid="item-plugin-component" padding={2} border tone="positive">
+          <Tinted testId="item-plugin-component" tone="positive">
             {props.renderDefault(props)}
-          </Card>
+          </Tinted>
         )
       },
       annotation: (props) => {
         return (
-          <Card
-            as="span"
-            data-testid="annotation-plugin-component"
-            padding={2}
-            tone="critical"
-            style={{display: 'inline'}}
-          >
+          <InlineTinted testId="annotation-plugin-component" tone="critical">
             {props.renderDefault(props)}
-          </Card>
+          </InlineTinted>
         )
       },
       block: (props) => {
         return (
-          <Card data-testid="block-plugin-component" padding={2} tone="positive">
+          <Tinted testId="block-plugin-component" tone="positive">
             {props.renderDefault(props)}
-          </Card>
+          </Tinted>
         )
       },
       inlineBlock: (props) => {
         return (
-          <Card data-testid="inline-block-plugin-component" padding={2} tone="positive">
+          <Tinted testId="inline-block-plugin-component" tone="positive">
             {props.renderDefault(props)}
-          </Card>
+          </Tinted>
         )
       },
       preview: (props) => {
         return (
-          <Card data-testid="preview-plugin-component" padding={2} border tone="critical">
+          <Tinted testId="preview-plugin-component" tone="critical">
             {props.renderDefault(props)}
-          </Card>
+          </Tinted>
         )
       },
     },

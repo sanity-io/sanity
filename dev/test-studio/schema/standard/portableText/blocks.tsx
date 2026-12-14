@@ -1,3 +1,5 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {ComposeIcon} from '@sanity/icons/Compose'
 import {DropIcon} from '@sanity/icons/Drop'
 import {ImageIcon} from '@sanity/icons/Image'
@@ -8,7 +10,6 @@ import {
   type PortableTextInputProps,
   BlockEditor,
 } from 'sanity'
-import {Text, Box} from 'ui5'
 
 function CustomEditor(props: PortableTextInputProps) {
   // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
@@ -23,12 +24,9 @@ function CustomEditor(props: PortableTextInputProps) {
 // This is to emulate preview updates to the object without the preview store
 function CustomObjectPreview(props: any) {
   return (
-    <Box padding={1}>
-      <Text as="div" trim={true}>
-        Custom preview block:
-      </Text>{' '}
-      {props.renderDefault({...props})}
-    </Box>
+    <VStack padding={1}>
+      <Text as="div">Custom preview block:</Text> {props.renderDefault({...props})}
+    </VStack>
   )
 }
 

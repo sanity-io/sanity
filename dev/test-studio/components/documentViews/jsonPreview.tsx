@@ -1,14 +1,14 @@
-import {Card} from '@sanity/ui'
-import {Code, Box} from 'ui5'
+import {CodeBlock} from '@astryxdesign/core/CodeBlock'
+import {VStack} from '@astryxdesign/core/VStack'
 
 export function JSONPreviewDocumentView(props: any) {
   return (
-    <Card overflow="auto" style={{minHeight: '100%'}} tone="transparent">
-      <Box padding={4}>
-        <Code language="json" size={1} trim>
-          {JSON.stringify(props.document.displayed, null, 2)}
-        </Code>
-      </Box>
-    </Card>
+    <VStack isScrollable minHeight="100%" padding={5}>
+      <CodeBlock
+        code={JSON.stringify(props.document.displayed, null, 2)}
+        language="json"
+        size="sm"
+      />
+    </VStack>
   )
 }

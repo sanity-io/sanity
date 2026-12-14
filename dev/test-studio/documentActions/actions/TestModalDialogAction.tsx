@@ -1,9 +1,11 @@
+import {Button} from '@astryxdesign/core/Button'
+import {Grid} from '@astryxdesign/core/Grid'
+import {Text} from '@astryxdesign/core/Text'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Button} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
 import {useState} from 'react'
 import {type DocumentActionComponent, type DocumentActionDescription} from 'sanity'
-import {Text, Grid} from 'ui5'
+
+import {useToast} from '../../ui/useToast'
 
 export const useTestModalDialogAction: DocumentActionComponent = () => {
   const [dialogOpen, setDialogOpen] = useState(false)
@@ -25,13 +27,13 @@ export const useTestModalDialogAction: DocumentActionComponent = () => {
       ({
         type: 'dialog',
         content: (
-          <Text as="div" trim={true}>
+          <Text as="div">
             This is the <code>dialog</code> modal
           </Text>
         ),
         footer: (
-          <Grid gridTemplateColumns="repeat(1, minmax(0, 1fr))" gap={2}>
-            <Button onClick={handleClose} text="Close" />
+          <Grid columns={1} gap={2}>
+            <Button onClick={handleClose} label="Close" />
           </Grid>
         ),
         header: 'Test dialog modal',
