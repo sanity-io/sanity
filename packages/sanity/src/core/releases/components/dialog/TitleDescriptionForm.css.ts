@@ -30,7 +30,7 @@ export const titleTextArea = css(textarea, {
   // Disables Chrome's autofill styles
   '&:-webkit-autofill, &:-webkit-autofill:hover, &:-webkit-autofill:focus, &:-webkit-autofill:active':
     {
-      WebkitTextFillColor: '{colors.input.default.enabled.fg} !important',
+      WebkitTextFillColor: '{colors.input.default.enabled.fg}',
       transition: 'background-color 5000s',
       transitionDelay: '86400s',
     },

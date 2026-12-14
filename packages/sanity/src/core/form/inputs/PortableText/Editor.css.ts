@@ -249,26 +249,23 @@ export const editableWrapper = css({
 
     '& .pt-drop-indicator': {
       pointerEvents: 'none',
-      border: '1px solid var(--card-focus-ring-color) !important',
-      height: '0px !important',
       borderRadius: '{radii.2}',
       marginTop: '-3px',
       left: 'calc(var(--pt-gutter) - 1px)',
       right: 'calc(var(--pt-gutter) - 1px)',
-      width: 'calc(100% - 2 * var(--pt-gutter) + 2px) !important',
     },
 
     /* A block nested in a container is its own positioning context, so its drop
        indicator sizes to the block (the cell) instead of escaping to the
        container, and spans the full width: the container owns the gutter. */
     '& [data-pt-block] [data-pt-block]': {
-      position: 'relative',
+      'position': 'relative',
+      '--pt-drop-indicator-width': '100%',
     },
 
     '& [data-pt-block] [data-pt-block] .pt-drop-indicator': {
       left: 0,
       right: 0,
-      width: '100% !important',
     },
   },
 })

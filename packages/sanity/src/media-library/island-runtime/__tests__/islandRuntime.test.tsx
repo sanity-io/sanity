@@ -1,5 +1,8 @@
+import {Text, useLayer, useRootTheme, useTheme, useTheme_v2} from '@sanity/ui'
+// oxlint-disable-next-line no-restricted-imports -- stands in for a third-party custom input written against @sanity/ui v4
+import {Popover} from '@sanity/ui/popover'
 import userEvent from '@testing-library/user-event'
-import {act, type ReactNode} from 'react'
+import {act, type ReactNode, useState} from 'react'
 import {set, useFormValue} from 'sanity'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -154,6 +157,57 @@ describe('mountIsland', () => {
 
     expect(container.textContent).toContain("This field couldn't be loaded")
     expect(container.textContent).toContain('boom')
+    consoleError.mockRestore()
+  })
+
+  it('renders a custom input written against @sanity/ui v4 (useTheme, useRootTheme, useTheme_v2, useLayer, Popover)', async () => {
+    function LegacyInput() {
+      const rootTheme = useRootTheme()
+      const theme = useTheme_v2()
+      const legacyTheme = useTheme()
+      const layer = useLayer()
+      const [open, setOpen] = useState(false)
+      return (
+        <div data-testid="legacy-input" data-scheme={rootTheme.scheme} data-layer={layer.zIndex}>
+          <span data-testid="legacy-theme">{`${theme.radius.length}:${legacyTheme.sanity.v2 ? 'v2' : 'none'}`}</span>
+          <Popover
+            content={<Text data-testid="legacy-popover-content">popover body</Text>}
+            open={open}
+            portal
+          >
+            <button type="button" onClick={() => setOpen(true)}>
+              open
+            </button>
+          </Popover>
+        </div>
+      )
+    }
+
+    act(() => {
+      handle = mountIsland(container, LegacyInput, {scheme: 'dark', inputProps: {}})
+    })
+
+    expect(container.textContent).not.toContain("This field couldn't be loaded")
+    const probe = container.querySelector('[data-testid="legacy-input"]')
+    expect(probe).not.toBeNull()
+    expect(probe!.getAttribute('data-scheme')).toBe('dark')
+    expect(probe!.getAttribute('data-layer')).toBe('0')
+
+    await userEvent.click(container.querySelector('button')!)
+    expect(document.body.querySelector('[data-testid="legacy-popover-content"]')).not.toBeNull()
+  })
+
+  it('keeps the kit providers for the island own rendering next to the v4 ones', () => {
+    function Boom(): never {
+      throw new Error('boom')
+    }
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+
+    act(() => {
+      handle = mountIsland(container, Boom, {scheme: 'dark', inputProps: {}})
+    })
+
+    expect(container.querySelector('[data-scheme="dark"]')).not.toBeNull()
     consoleError.mockRestore()
   })
 })

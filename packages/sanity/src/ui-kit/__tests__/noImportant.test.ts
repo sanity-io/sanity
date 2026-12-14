@@ -1,5 +1,5 @@
 import {readdirSync, readFileSync} from 'node:fs'
-import {join} from 'node:path'
+import {join, relative} from 'node:path'
 
 import {describe, expect, test} from 'vitest'
 
@@ -10,22 +10,26 @@ import {describe, expect, test} from 'vitest'
  * is in `bundle.css` and no element has its class. See "No `!important`" in `README.md`.
  */
 const SRC = join(import.meta.dirname, '..', '..')
-const ROOTS = ['ui-kit', 'ui-components'].map((root) => join(SRC, root))
 
 function cssModules(directory: string): string[] {
   return readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {
+    if (entry.name === 'node_modules') return []
     const path = join(directory, entry.name)
     if (entry.isDirectory()) return cssModules(path)
     return /\.css\.tsx?$/.test(entry.name) ? [path] : []
   })
 }
 
-describe('the kit and the studio wrappers', () => {
-  test.each(ROOTS.flatMap(cssModules))('%s has no `!important` in a css() value', (file) => {
-    const offending = readFileSync(file, 'utf8')
-      .split('\n')
-      .filter((line) => !/^\s*(\/\/|\*|\/\*)/.test(line))
-      .filter((line) => /!\s*important|[\w)%]\s*!['"`]/.test(line))
-    expect(offending).toEqual([])
-  })
+describe('every Panda source under packages/sanity/src', () => {
+  test.each(cssModules(SRC).map((file) => relative(SRC, file)))(
+    '%s has no `!important` in a css() value',
+    (file) => {
+      const code = readFileSync(join(SRC, file), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
+      const offending = code
+        .split('\n')
+        .map((line) => line.replace(/(^|\s)\/\/.*$/, ''))
+        .filter((line) => /!\s*important|[\w)%]\s*!['"`]/.test(line))
+      expect(offending).toEqual([])
+    },
+  )
 })
