@@ -59,7 +59,7 @@ function TypeSection<T>({
       </Flex>
       {documents.length > 0 ? (
         <Card radius={2} padding={1} border tone="default">
-          <IncomingReferencesListContainer $itemCount={documents.length}>
+          <IncomingReferencesListContainer itemCount={documents.length}>
             <CommandList
               activeItemDataAttr="data-hovered"
               ariaLabel={t('incoming-references-input.list-label', {type: title})}
