@@ -161,10 +161,11 @@ lead adds it to the rule's `ignores.attributes` in `.oxlintrc.json`. That's the 
 
 ## e2e specs
 
-Don't edit anything under `e2e/`. The one exception: chain `.filter({visible: true})` on a
-page-wide toast-text locator, never `.first()`. Fix a failing spec in product code, keeping the v4
-DOM contract (ids, test ids, roles, portal placement), or report it as a failure. If a spec depends
-on v4-only markup (`[data-ui=...]` and the like), report it to the arm lead, who raises it for
+Don't edit anything under `e2e/`. Toast assertions use `expectToastText` from
+`e2e/helpers/toast.ts`, which skips screen-reader-only copies such as UI SDK's announcer. Fix a
+failing spec in product code, keeping the v4 DOM contract (ids, test ids, roles, portal placement,
+and the `data-ui` names the specs still use: `DialogCard`, `Avatar`), or report it as a failure.
+If a spec depends on other v4-only markup, report it to the arm lead, who raises it for
 `ui-eval-base`.
 
 ## Shared datasets
