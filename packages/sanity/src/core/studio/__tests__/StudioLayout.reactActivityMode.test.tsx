@@ -1,10 +1,10 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {render, screen} from '@testing-library/react'
 import {userEvent} from '@testing-library/user-event'
 import {type ReactNode, useCallback, useMemo, useState} from 'react'
 import {route, RouterProvider, useRouter, useRouterState} from 'sanity/router'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
+import {KitRoot} from '../../../kit'
 import {type Tool} from '../../config/types'
 import {StudioToolMountTimeMeasured} from '../__telemetry__/tools.telemetry'
 import {ToolLink} from '../components/navbar/tools/ToolLink'
@@ -136,13 +136,12 @@ function TestRouter({
   const handleNavigate = useCallback((opts: {path: string}) => setPath(opts.path), [])
 
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <KitRoot scheme="light">
       <RouterProvider router={router} state={state} onNavigate={handleNavigate}>
         <span data-testid="location">{path}</span>
         {children}
       </RouterProvider>
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 

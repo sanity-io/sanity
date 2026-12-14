@@ -1,5 +1,3 @@
-import {ThemeProvider} from '@sanity/ui'
-import {type RootTheme} from '@sanity/ui/theme'
 import {type ComponentType, isValidElement, type ReactNode} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {isValidElementType} from 'react-is'
@@ -10,7 +8,6 @@ interface IconProps {
   icon?: ComponentType | ReactNode
   title: string
   subtitle?: string
-  theme: RootTheme
 }
 
 /**
@@ -35,8 +32,7 @@ function normalizeIcon(
 export const resolveIcon = (props: IconProps): string | undefined => {
   try {
     const iconElement = normalizeIcon(props.icon, props.title, props.subtitle)
-    const wrappedElement = <ThemeProvider theme={props.theme}>{iconElement}</ThemeProvider>
-    return renderToStaticMarkup(wrappedElement).trim() || undefined
+    return renderToStaticMarkup(iconElement).trim() || undefined
   } catch {
     return undefined
   }

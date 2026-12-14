@@ -1,9 +1,8 @@
 /* eslint-disable i18next/no-literal-string */
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card} from '@sanity/ui'
 import {type ReactNode, startTransition, useCallback, useEffect, useState} from 'react'
-import {Text, VStack, Flex, Box, Icon, Link} from 'ui5'
 
+import {Box, Card, Flex, Icon, Link, Text, VStack} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {classifyStall, type StallKind} from '../../network/classifyStall'
 import {getMeasuredApiProtocol} from '../../network/isUsingLegacyHttp'

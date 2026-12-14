@@ -1,10 +1,9 @@
 import {getProviderTitle} from '@sanity/access-ui'
 /* oxlint-disable i18next/no-literal-string */
-import {Card} from '@sanity/ui'
 import {useCallback} from 'react'
 import {useObservable} from 'react-rx'
-import {Text, VStack} from 'ui5'
 
+import {Card, Text, VStack} from '../../../kit'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
 

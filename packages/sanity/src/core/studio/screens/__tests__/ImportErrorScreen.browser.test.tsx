@@ -1,13 +1,11 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {afterEach, expect, it, vi} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../test/browser/testHelpers'
+import {KitRoot} from '../../../../kit'
 import {ImportErrorScreen} from '../ImportErrorScreen'
 
-const theme = buildTheme()
 const {settleChromaticEndState} = testHelpers()
 
 afterEach(() => {
@@ -27,7 +25,7 @@ function fixtureError(): Error {
 // build and never shows it.
 function ImportErrorScreenHarness({autoReload}: {autoReload?: boolean}) {
   return (
-    <ThemeProvider theme={theme}>
+    <KitRoot scheme="light">
       <div style={{height: 900}}>
         <ImportErrorScreen
           error={fixtureError()}
@@ -35,7 +33,7 @@ function ImportErrorScreenHarness({autoReload}: {autoReload?: boolean}) {
           autoReload={autoReload}
         />
       </div>
-    </ThemeProvider>
+    </KitRoot>
   )
 }
 

@@ -1,11 +1,10 @@
 /* eslint-disable i18next/no-literal-string,@sanity/i18n/no-attribute-string-literals */
 import {ArrowLeftIcon} from '@sanity/icons/ArrowLeft'
 import {LaunchIcon} from '@sanity/icons/Launch'
-import {Card} from '@sanity/ui'
-import {useCallback, useMemo, useState} from 'react'
-import {styled} from 'styled-components'
-import {Heading, Text, Container, Flex, VStack, Box} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
+import {type ComponentPropsWithoutRef, type ReactNode, useCallback, useMemo, useState} from 'react'
 
+import {Box, Card, Container, Flex, Heading, Text, VStack} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {useActiveWorkspace} from '../activeWorkspaceMatcher/useActiveWorkspace'
@@ -14,39 +13,45 @@ import {WorkspaceAuthCard} from '../components/navbar/workspace/WorkspaceAuth/Wo
 import {type ConfigErrorClassification} from '../requestErrors/classify'
 import {useVisibleWorkspaces} from './useVisibleWorkspaces'
 
-const CenteredContainer = styled(Flex)`
-  min-height: 100vh;
-  box-sizing: border-box;
-`
-
-const ContentWrapper = styled(Box)`
-  width: 100%;
-  max-width: 520px;
-`
-
-const HelpLink = styled.a`
-  color: var(--card-link-fg-color);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25em;
-
-  &:hover {
-    text-decoration: underline;
-  }
-`
-
 // Inline monospace for config-key names mentioned in prose (e.g.
 // `projectId`). A plain <code> flows inline with text, unlike @sanity/ui's
 // <Code>, which renders a block-level <pre> that breaks onto its own line.
-const InlineCode = styled.code`
-  font-family: var(--card-code-family, monospace);
-  font-size: 0.9em;
-  background: var(--card-code-bg-color);
-  color: var(--card-code-fg-color);
-  padding: 0.1em 0.35em;
-  border-radius: 3px;
-`
+const styles = stylex.create({
+  centered: {
+    minHeight: '100vh',
+    boxSizing: 'border-box',
+  },
+  content: {
+    width: '100%',
+    maxWidth: 520,
+  },
+  helpLink: {
+    color: 'var(--card-link-fg-color)',
+    textDecoration: 'none',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.25em',
+  },
+  inlineCode: {
+    fontFamily: 'var(--card-code-family, monospace)',
+    fontSize: '0.9em',
+    backgroundColor: 'var(--card-code-bg-color)',
+    color: 'var(--card-code-fg-color)',
+    paddingTop: '0.1em',
+    paddingBottom: '0.1em',
+    paddingLeft: '0.35em',
+    paddingRight: '0.35em',
+    borderRadius: 3,
+  },
+})
+
+function InlineCode(props: {children: ReactNode}) {
+  return <code {...stylex.props(styles.inlineCode)}>{props.children}</code>
+}
+
+function HelpLink(props: ComponentPropsWithoutRef<'a'>) {
+  return <a {...props} {...stylex.props(styles.helpLink)} />
+}
 
 /** @internal */
 export interface ConfigErrorScreenProps {
@@ -145,7 +150,7 @@ function WorkspaceChooserScreen(props: {
       data-error="Config error workspace chooser"
       height="fill"
     >
-      <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
+      <Flex alignItems="center" justifyContent="center" padding={4} xstyle={styles.centered}>
         <Container size={1}>
           <VStack gap={2}>
             <Flex>
@@ -164,7 +169,7 @@ function WorkspaceChooserScreen(props: {
             </Layout>
           </VStack>
         </Container>
-      </CenteredContainer>
+      </Flex>
     </Card>
   )
 }
@@ -196,8 +201,8 @@ function ConfigErrorLayout(props: {
 }) {
   return (
     <Card data-testid="studio-error-screen" data-error={props.errorLabel} height="fill">
-      <CenteredContainer alignItems="center" justifyContent="center" padding={4}>
-        <ContentWrapper paddingBottom={5}>
+      <Flex alignItems="center" justifyContent="center" padding={4} xstyle={styles.centered}>
+        <Box paddingBottom={5} xstyle={styles.content}>
           <VStack gap={4}>
             <ChooseAnotherWorkspaceButton
               onChooseAnotherWorkspace={props.onChooseAnotherWorkspace}
@@ -215,8 +220,8 @@ function ConfigErrorLayout(props: {
             <Flex paddingTop={2}>{props.action}</Flex>
             <DocsLink />
           </VStack>
-        </ContentWrapper>
-      </CenteredContainer>
+        </Box>
+      </Flex>
     </Card>
   )
 }
@@ -345,7 +350,6 @@ function DocsLink() {
         <HelpLink
           href="https://www.sanity.io/docs/configuration"
           rel="noopener noreferrer"
-          style={{textDecoration: 'none'}}
           target="_blank"
         >
           Studio configuration docs &rarr;
