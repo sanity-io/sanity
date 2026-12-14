@@ -1,7 +1,7 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {type KeyboardEvent, type MouseEventHandler, type ReactNode, type Ref, useId} from 'react'
-import {Text} from 'ui5'
 
+import {Badge, sx, Text} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {getDocumentVersionStatusTimestampKey} from '../../components/documentStatus/getDocumentVersionStatusTimestampKey'
 import {useCompactTimeAgo} from '../../hooks/useRelativeTime'
@@ -19,8 +19,8 @@ import {type VersionPresence as VersionPresenceList} from '../utils/groupPresenc
 import {isNeverPublishedDraft} from '../utils/isNeverPublishedDraft'
 import {type ServedStatus} from '../utils/resolveServedVersion'
 import {LeadingGlyph} from './VariantSet/LeadingGlyph'
-import {StatusBadge} from './VariantSet/StatusBadge'
 import {VariantSetEntry} from './VariantSet/VariantSetEntry'
+import {entryStyles} from './VariantSet/VariantSetEntry.styles'
 import {VersionPresence} from './VariantSet/VersionPresence'
 
 /**
@@ -104,23 +104,24 @@ export function DocumentGroupEntry({
     <VariantSetEntry
       data-variant-name={variant.name}
       data-selected={isSelected || undefined}
-      data-current={isSelected || undefined}
+      current={isSelected}
       data-served={servedStatus}
     >
-      {leading !== undefined && <div className="atom">{leading}</div>}
+      {leading !== undefined && <div {...sx(entryStyles.atom, 'atom')}>{leading}</div>}
       {/* Before the row's primary action in the tree, so a click on an avatar opens the version */}
       <VersionPresence presence={presence ?? NO_PRESENCE} />
       {/* The glyph's box is trimmed to the glyph, like an icon beside text anywhere else */}
       <LeadingGlyph
         className="variant-mark"
+        xstyle={entryStyles.variantMark}
         data-testid={isVariantRow ? 'variant-mark' : undefined}
         mark={isVariantRow ? 'variant' : undefined}
         selected={isSelected}
       />
-      <div className="row-content">
+      <div {...sx(entryStyles.rowContent, 'row-content')}>
         <button
           type="button"
-          className="primary-action"
+          {...sx(entryStyles.coverAction, 'primary-action')}
           ref={primaryActionRef}
           onClick={onPrimaryAction}
           onKeyDown={
@@ -146,15 +147,29 @@ export function DocumentGroupEntry({
          * The text and the badges share one wrapping body, so a badge group that does not fit
          * beside the text drops to its own line under it, starting where the text starts.
          */}
-        <div className="version-body">
-          <div className="version-lines" data-testid="version-lines">
-            <div className="version-title">
-              <Text size={1} weight="medium" trim={true} data-testid="version-title">
+        <div {...sx(entryStyles.versionBody, 'version-body')}>
+          <div {...sx(entryStyles.versionLines, 'version-lines')} data-testid="version-lines">
+            <div {...sx(entryStyles.clip, 'version-title')}>
+              <Text
+                as="span"
+                size={1}
+                weight="medium"
+                trim={true}
+                data-testid="version-title"
+                xstyle={isSelected && entryStyles.openTitle}
+              >
                 {variant.name}
               </Text>
             </div>
-            <div className="version-secondary">
-              <Text muted size={1} as="div" trim={true} data-testid="version-secondary-line">
+            <div {...sx(entryStyles.clip, 'version-secondary')}>
+              <Text
+                muted
+                size={1}
+                as="div"
+                trim={true}
+                data-testid="version-secondary-line"
+                xstyle={[entryStyles.clip, isSelected && entryStyles.openSubtitle]}
+              >
                 {release ? (
                   <ReleaseDateLine release={release} />
                 ) : (
@@ -165,25 +180,28 @@ export function DocumentGroupEntry({
           </div>
           {showStatusBadges && (isSelected || showServed) && (
             // One group, in a fixed order: Editing, Served, then the rest.
-            <div className="version-badges" data-testid="version-badges">
+            <div {...sx(entryStyles.versionBadges, 'version-badges')} data-testid="version-badges">
               {isSelected && (
-                <StatusBadge radius={2} tone="primary" data-badge="editing">
+                <Badge radius={2} tone="primary" data-badge="editing">
                   {t('document-group-inventory.viewing-item-label')}
-                </StatusBadge>
+                </Badge>
               )}
               {showServed && (
                 <Tooltip content={t('document-group.version.served.tooltip')}>
-                  <StatusBadge radius={2} tone={servedTone} data-badge="served">
+                  <Badge radius={2} tone={servedTone} data-badge="served">
                     {servedStatus === 'primary'
                       ? t('document-group.version.served')
                       : t('document-group.version.served-instead')}
-                  </StatusBadge>
+                  </Badge>
                 </Tooltip>
               )}
             </div>
           )}
           {actions !== undefined && (
-            <div className="version-actions" data-testid="version-actions">
+            <div
+              {...sx(entryStyles.versionActions, 'version-actions')}
+              data-testid="version-actions"
+            >
               {actions}
             </div>
           )}

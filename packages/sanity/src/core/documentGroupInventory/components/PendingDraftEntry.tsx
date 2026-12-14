@@ -1,6 +1,6 @@
 import {useId} from 'react'
-import {Text} from 'ui5'
 
+import {sx, Text} from '../../../kit'
 import {Tooltip} from '../../../ui-components/tooltip/Tooltip'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
@@ -9,6 +9,7 @@ import {type VersionPresence as VersionPresenceList} from '../utils/groupPresenc
 import {type PendingDraft} from '../utils/withPendingDraft'
 import {LeadingGlyph} from './VariantSet/LeadingGlyph'
 import {VariantSetEntry} from './VariantSet/VariantSetEntry'
+import {entryStyles} from './VariantSet/VariantSetEntry.styles'
 import {VersionPresence} from './VariantSet/VersionPresence'
 
 const NO_PRESENCE: VersionPresenceList = []
@@ -34,25 +35,26 @@ export function PendingDraftEntry({draft, selectable}: {draft: PendingDraft; sel
       <VariantSetEntry
         data-testid="pending-draft-row"
         data-variant-name={draft.name}
-        data-current
-        data-pending
+        current
+        pending
       >
         {/* An empty checkbox cell keeps the row on the same columns as the rows around it */}
-        {selectable && <div className="atom" />}
+        {selectable && <div {...sx(entryStyles.atom, 'atom')} />}
         <VersionPresence presence={NO_PRESENCE} />
         <LeadingGlyph
           className="variant-mark"
+          xstyle={entryStyles.variantMark}
           data-testid={isVariantDraft ? 'variant-mark' : undefined}
           mark={isVariantDraft ? 'variant-empty' : undefined}
         />
-        <div className="row-content">
+        <div {...sx(entryStyles.rowContent, 'row-content')}>
           {/*
            * The row's tab stop, so keyboard users reach the tooltip too. The draft is already the
            * open one, so it does nothing when pressed.
            */}
           <button
             type="button"
-            className="primary-action"
+            {...sx(entryStyles.coverAction, 'primary-action')}
             aria-current="true"
             aria-describedby={descriptionId}
           >
@@ -62,15 +64,22 @@ export function PendingDraftEntry({draft, selectable}: {draft: PendingDraft; sel
           <span id={descriptionId} hidden>
             {`${t('document-group.version.pending-draft')}. ${tooltip}`}
           </span>
-          <div className="version-body">
-            <div className="version-lines" data-testid="version-lines">
-              <div className="version-title">
-                <Text size={1} weight="medium" trim={true} data-testid="version-title">
+          <div {...sx(entryStyles.versionBody, 'version-body')}>
+            <div {...sx(entryStyles.versionLines, 'version-lines')} data-testid="version-lines">
+              <div {...sx(entryStyles.clip, 'version-title')}>
+                <Text as="span" size={1} weight="medium" trim={true} data-testid="version-title">
                   {draft.name}
                 </Text>
               </div>
-              <div className="version-secondary">
-                <Text muted size={1} as="div" trim={true} data-testid="version-secondary-line">
+              <div {...sx(entryStyles.clip, 'version-secondary')}>
+                <Text
+                  muted
+                  size={1}
+                  as="div"
+                  trim={true}
+                  data-testid="version-secondary-line"
+                  xstyle={entryStyles.clip}
+                >
                   {t('document-group.version.pending-draft')}
                 </Text>
               </div>

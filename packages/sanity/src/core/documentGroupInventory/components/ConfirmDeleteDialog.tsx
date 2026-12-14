@@ -4,13 +4,12 @@ import {DocumentsIcon} from '@sanity/icons/Documents'
 import {UnknownIcon} from '@sanity/icons/Unknown'
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
 import {getPublishedId} from '@sanity/id-utils'
-import {Card} from '@sanity/ui'
-import {useToast} from '@sanity/ui/toast'
+import * as stylex from '@stylexjs/stylex'
 import {useSelector} from '@xstate/react'
 import {type ComponentType, type ReactNode, useCallback, useMemo} from 'react'
-import {Text, VStack, Box, Flex, Icon} from 'ui5'
 import {type ActorRefFromLogic} from 'xstate'
 
+import {Box, Card, Flex, Icon, Text, useToast, VStack} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {Dialog} from '../../../ui-components/dialog/Dialog'
 import {useSchema} from '../../hooks/useSchema'
@@ -29,12 +28,8 @@ import {
   type DocumentGroupInventoryReferencePreviewLinkProps,
 } from '../types'
 import {
-  ChevronWrapper,
-  CrossDatasetReferencesDetails,
-  CrossDatasetReferencesSummary,
-  DocumentIdFlex,
+  confirmDeleteDialogStyles as styles,
   OtherReferenceCount,
-  Table,
 } from './ConfirmDeleteDialog.styles'
 
 const EMPTY_INTERNAL_REFERENCES: InternalReferences = {totalCount: 0, references: []}
@@ -273,7 +268,8 @@ const References: ComponentType<ReferencesProps> = ({
             </VStack>
           )}
           {crossDatasetReferences.totalCount > 0 && (
-            <CrossDatasetReferencesDetails
+            <details
+              {...stylex.props(styles.details, stylex.defaultMarker())}
               data-testid="cross-dataset-references"
               style={{
                 // only add the border if needed
@@ -283,7 +279,7 @@ const References: ComponentType<ReferencesProps> = ({
                     : undefined,
               }}
             >
-              <CrossDatasetReferencesSummary>
+              <summary {...stylex.props(styles.summary)}>
                 <Card
                   as="a"
                   marginTop={internalReferences.totalCount > 0 ? 2 : 0}
@@ -313,17 +309,17 @@ const References: ComponentType<ReferencesProps> = ({
                         {datasetSubtitle}
                       </Text>
                     </VStack>
-                    <ChevronWrapper>
+                    <Box xstyle={styles.chevronWrapper}>
                       <Icon icon={ChevronDownIcon} size={1} muted />
-                    </ChevronWrapper>
+                    </Box>
                   </Flex>
                 </Card>
-              </CrossDatasetReferencesSummary>
+              </summary>
               <Box overflow="auto" paddingTop={2}>
-                <Table>
+                <table {...stylex.props(styles.table)}>
                   <thead>
                     <tr>
-                      <th>
+                      <th {...stylex.props(styles.th)}>
                         <Text
                           muted
                           size={1}
@@ -335,12 +331,12 @@ const References: ComponentType<ReferencesProps> = ({
                           {t('document-group.delete.cdr-table.project-id.label')}
                         </Text>
                       </th>
-                      <th>
+                      <th {...stylex.props(styles.th)}>
                         <Text muted size={1} weight="medium" as="div" trim={true}>
                           {t('document-group.delete.cdr-table.dataset.label')}
                         </Text>
                       </th>
-                      <th>
+                      <th {...stylex.props(styles.th, styles.lastColumn)}>
                         <Text muted size={1} weight="medium" as="div" trim={true}>
                           {t('document-group.delete.cdr-table.document-id.label')}
                         </Text>
@@ -354,18 +350,23 @@ const References: ComponentType<ReferencesProps> = ({
                       })
                       .map(({projectId, datasetName, documentId: referenceId}, index) => (
                         <tr key={`${documentId}-${index}`}>
-                          <td>
+                          <td {...stylex.props(styles.td)}>
                             <Text size={1} as="div" trim={true}>
                               {projectId}
                             </Text>
                           </td>
-                          <td>
+                          <td {...stylex.props(styles.td)}>
                             <Text size={1} as="div" trim={true}>
                               {datasetName || 'unavailable'}
                             </Text>
                           </td>
-                          <td>
-                            <DocumentIdFlex alignItems="center" gap={2} justifyContent="flex-end">
+                          <td {...stylex.props(styles.td, styles.lastColumn)}>
+                            <Flex
+                              xstyle={styles.documentIdFlex}
+                              alignItems="center"
+                              gap={2}
+                              justifyContent="flex-end"
+                            >
                               <Text truncate={1} size={1} as="div" trim={true}>
                                 {referenceId || 'unavailable'}
                               </Text>
@@ -390,15 +391,15 @@ const References: ComponentType<ReferencesProps> = ({
                                   }}
                                 />
                               )}
-                            </DocumentIdFlex>
+                            </Flex>
                           </td>
                         </tr>
                       ))}
                   </tbody>
-                </Table>
+                </table>
                 <OtherReferenceCount {...crossDatasetReferences} />
               </Box>
-            </CrossDatasetReferencesDetails>
+            </details>
           )}
         </Flex>
       </Card>

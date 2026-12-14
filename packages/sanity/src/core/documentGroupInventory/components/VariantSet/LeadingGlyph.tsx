@@ -1,5 +1,4 @@
-import {type BadgeTone} from '@sanity/ui'
-
+import {type BadgeTone, sx, type StyleXArg} from '../../../../kit'
 import {StatusMark} from '../../../../ui-components/statusMark/StatusMark'
 import {type StatusMarkName} from '../../../../ui-components/statusMark/statusMarkGeometry'
 
@@ -12,12 +11,15 @@ import {type StatusMarkName} from '../../../../ui-components/statusMark/statusMa
  */
 export function LeadingGlyph({
   className,
+  xstyle,
   mark,
   tone,
   selected,
   'data-testid': testId,
 }: {
-  'className': string
+  'className'?: string
+  /** StyleX styles for the cell, as the column it sits in. */
+  'xstyle'?: StyleXArg
   'mark'?: StatusMarkName
   'tone'?: BadgeTone
   /** Whether the cell is on the open version's strong selected background. */
@@ -25,7 +27,7 @@ export function LeadingGlyph({
   'data-testid'?: string
 }) {
   return (
-    <span className={className} data-testid={testId}>
+    <span data-testid={testId} {...sx(xstyle, className)}>
       {mark && <StatusMark mark={mark} size="row" tone={tone} selected={selected} />}
     </span>
   )

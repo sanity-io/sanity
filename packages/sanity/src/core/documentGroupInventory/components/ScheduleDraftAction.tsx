@@ -1,8 +1,8 @@
 import {type ReleaseDocument} from '@sanity/client'
 import {isValidationErrorMarker} from '@sanity/types'
-import {useToast} from '@sanity/ui/toast'
 import {type MouseEvent, useState} from 'react'
 
+import {useToast} from '../../../kit'
 import {Button} from '../../../ui-components/button/Button'
 import {useValidationStatus} from '../../hooks/useValidationStatus'
 import {useTranslation} from '../../i18n/hooks/useTranslation'

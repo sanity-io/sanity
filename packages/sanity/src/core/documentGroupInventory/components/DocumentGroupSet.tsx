@@ -1,4 +1,3 @@
-import {type BadgeTone} from '@sanity/ui'
 import {
   type ComponentType,
   type CSSProperties,
@@ -7,8 +6,8 @@ import {
   useId,
   useState,
 } from 'react'
-import {Flex, Text} from 'ui5'
 
+import {type BadgeTone, Flex, sx, Text} from '../../../kit'
 import {type StatusMarkName} from '../../../ui-components/statusMark/statusMarkGeometry'
 import {useTranslation} from '../../i18n/hooks/useTranslation'
 import {studioLocaleNamespace} from '../../i18n/localeNamespaces'
@@ -22,6 +21,7 @@ import {type GroupSelectionState} from '../utils/selection'
 import {LeadingGlyph} from './VariantSet/LeadingGlyph'
 import {VariantCheckbox} from './VariantSet/VariantCheckbox'
 import {VariantSet, VariantSetRows} from './VariantSet/VariantSet'
+import {entryStyles, headerStyles} from './VariantSet/VariantSetEntry.styles'
 import {VariantSetHeader} from './VariantSet/VariantSetHeader'
 
 /**
@@ -86,30 +86,29 @@ export const DocumentGroupSet: ComponentType<{
   return (
     <VariantSet
       data-variant-set={name}
-      data-selectable={!readOnly}
+      selectable={!readOnly}
       // A set that exists only for a ghost row is outlined as one not-yet-created whole
-      data-ghost-set={nothingToSelect ? '' : undefined}
+      ghost={nothingToSelect}
     >
       <VariantSetHeader
-        as="header"
         data-collapsed={expanded ? undefined : ''}
-        data-open-inside={!expanded && containsOpen ? '' : undefined}
-        data-pending={nothingToSelect ? '' : undefined}
+        openInside={!expanded && containsOpen}
+        pending={nothingToSelect}
       >
         {/* The toggle covers the header; the checkbox and header actions sit above it */}
         <button
           type="button"
-          className="group-toggle"
+          {...sx([entryStyles.coverAction, entryStyles.groupToggle], 'group-toggle')}
           aria-expanded={expanded}
           aria-controls={rowsId}
           aria-labelledby={typeof count === 'number' ? `${nameId} ${countId}` : nameId}
           aria-describedby={note ? noteId : undefined}
           onClick={() => setExpanded((current) => !current)}
         />
-        {!readOnly && nothingToSelect && <div className="atom" />}
+        {!readOnly && nothingToSelect && <div {...sx(entryStyles.atom, 'atom')} />}
         {!readOnly && !nothingToSelect && (
           // The checkbox never toggles the group
-          <div className="atom" onClick={stopPropagation}>
+          <div {...sx(entryStyles.atom, 'atom')} onClick={stopPropagation}>
             <VariantCheckbox
               label={t('document-group.select-group', {name})}
               checked={selectionState === 'checked'}
@@ -122,17 +121,26 @@ export const DocumentGroupSet: ComponentType<{
         )}
         <LeadingGlyph
           className="variant-set-icon"
+          xstyle={headerStyles.variantSetIcon}
           data-testid="variant-set-icon"
           {...(bundle ? bundleMark(bundle) : {})}
         />
-        <div className="variant-set-text">
+        <div
+          {...sx(
+            [
+              headerStyles.variantSetText,
+              Boolean(headerActions) && headerStyles.variantSetTextWithActions,
+            ],
+            'variant-set-text',
+          )}
+        >
           {/* The name and count, then any header action on the same line, at the end */}
           <Flex alignItems="center" gap={2}>
             <div style={TEXT_STYLE}>
               {/* Read once, as the toggle's name */}
               <Flex gap={2} alignItems="center" aria-hidden style={NAME_LINE_STYLE}>
                 {/* A long name ends in an ellipsis, like a row's; the count stays whole */}
-                <div className="version-title">
+                <div {...sx(entryStyles.clip, 'version-title')}>
                   <Text
                     size={1}
                     weight="medium"
@@ -140,6 +148,7 @@ export const DocumentGroupSet: ComponentType<{
                     trim={true}
                     id={nameId}
                     data-testid="variant-set-name"
+                    xstyle={entryStyles.clip}
                   >
                     {name}
                   </Text>
@@ -170,7 +179,9 @@ export const DocumentGroupSet: ComponentType<{
                 </Text>
               )}
             </div>
-            {headerActions && <div className="header-actions">{headerActions}</div>}
+            {headerActions && (
+              <div {...sx(headerStyles.headerActions, 'header-actions')}>{headerActions}</div>
+            )}
           </Flex>
         </div>
       </VariantSetHeader>

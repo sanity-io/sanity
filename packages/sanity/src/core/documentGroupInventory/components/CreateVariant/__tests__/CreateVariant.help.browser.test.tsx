@@ -1,6 +1,5 @@
 import {configure} from '@chromatic-com/vitest'
 import {type ReleaseDocument} from '@sanity/client'
-import {Card} from '@sanity/ui'
 import {of} from 'rxjs'
 import {describe, expect, it} from 'vitest'
 import {render} from 'vitest-browser-react'
@@ -8,6 +7,7 @@ import {page, userEvent} from 'vitest/browser'
 import {type ActorRefFromLogic, createActor, fromObservable, setup} from 'xstate'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {Card} from '../../../../../kit'
 import {activeASAPRelease} from '../../../../releases/__fixtures__/release.fixture'
 import {type ReleasesReducerState} from '../../../../releases/store/reducer'
 import {type VersionInfoDocumentStub} from '../../../../releases/store/types'
@@ -139,7 +139,7 @@ const FIELDS = [
 
 // Closed tooltips stay mounted, so look only at the open ones
 function openTooltips(): HTMLElement[] {
-  return [...document.querySelectorAll<HTMLElement>('[data-ui="Tooltip"]')].filter((tooltip) =>
+  return [...document.querySelectorAll<HTMLElement>('[role="tooltip"]')].filter((tooltip) =>
     tooltip.checkVisibility({visibilityProperty: true}),
   )
 }
@@ -158,11 +158,11 @@ describe('Create variant form: info buttons', () => {
 
       button.element().focus()
       await expect.poll(() => openTooltipTexts()).toEqual([field.text])
-      const tooltip = page.elementLocator(openTooltips()[0])
+      const tooltip = openTooltips()[0]
 
       // Studio's standard tooltip, above the button, so it never covers the select under it
       const select = page.getByTestId(`${field.testId}-button`).element().getBoundingClientRect()
-      const box = tooltip.element().getBoundingClientRect()
+      const box = tooltip.getBoundingClientRect()
       expect(box.bottom).toBeLessThanOrEqual(button.element().getBoundingClientRect().top)
 
       // The button stays within the gap above its select
@@ -170,7 +170,7 @@ describe('Create variant form: info buttons', () => {
       expect(buttonBox.bottom).toBeLessThanOrEqual(select.top)
 
       button.element().blur()
-      await expect.element(tooltip).not.toBeVisible()
+      await expect.poll(() => tooltip.checkVisibility({visibilityProperty: true})).toBe(false)
     },
   )
 
