@@ -1,3 +1,5 @@
+import {TextInput} from '@astryxdesign/core/TextInput'
+import {VStack} from '@astryxdesign/core/VStack'
 import {
   defineField,
   defineType,
@@ -5,12 +7,11 @@ import {
   type Path,
   type ReferenceSchemaType,
 } from '@sanity/types'
-import {Card, TextInput} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps, useCallback, useState} from 'react'
 import {of} from 'rxjs'
 import {FormBuilderContext} from 'sanity/_singletons'
-import {VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
@@ -18,6 +19,7 @@ import {page, userEvent} from 'vitest/browser'
 import {TestForm} from '../../../../../../test/browser/TestForm'
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {DefaultPreview} from '../../../../components/previews/general/DefaultPreview'
 import {useSchema} from '../../../../hooks/useSchema'
 import {type FormBuilderContextValue} from '../../../FormBuilderContext'
@@ -30,6 +32,12 @@ import {ReferenceInput} from '../ReferenceInput'
 import {ReferenceInputPreview} from '../ReferenceInputPreview'
 import {ReferenceMetadataLoadErrorAlertStrip} from '../ReferenceMetadataLoadFailure'
 import {ReferenceStrengthMismatchAlertStrip} from '../ReferenceStrengthMismatchAlertStrip'
+
+const styles = stylex.create({
+  page: {
+    maxWidth: 480,
+  },
+})
 
 const renderPreview: RenderPreviewCallback = () => <DefaultPreview title="Untitled author" />
 
@@ -62,7 +70,13 @@ function ReferenceSchemaInput(props: StudioReferenceInputProps) {
 function ReferencePreviewSchemaInput(props: StudioReferenceInputProps) {
   return (
     <ReferenceInputPreview {...(props as ComponentProps<typeof ReferenceInputPreview>)}>
-      <TextInput placeholder="Search for an author" />
+      <TextInput
+        isLabelHidden
+        label="Search for an author"
+        onChange={noop}
+        placeholder="Search for an author"
+        value=""
+      />
     </ReferenceInputPreview>
   )
 }
@@ -111,7 +125,7 @@ function ReferenceAlerts() {
   const referenceType = documentType.fields[0].type as ReferenceSchemaType
 
   return (
-    <Card padding={4} style={{maxWidth: 480}}>
+    <StudioCard padding={4} xstyle={styles.page}>
       <VStack gap={5}>
         <OptionPreview
           id="author-1"
@@ -132,7 +146,7 @@ function ReferenceAlerts() {
           onHandleRetry={noop}
         />
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -158,7 +172,7 @@ function ReferenceAutocompleteNoResults() {
 
   return (
     <FormBuilderContext.Provider value={FORM_BUILDER}>
-      <Card padding={4} style={{maxWidth: 480}}>
+      <StudioCard padding={4} xstyle={styles.page}>
         <div ref={setReferenceElement}>
           <ReferenceAutocomplete
             data-testid="autocomplete"
@@ -172,7 +186,7 @@ function ReferenceAutocompleteNoResults() {
             searchString={searchString}
           />
         </div>
-      </Card>
+      </StudioCard>
     </FormBuilderContext.Provider>
   )
 }

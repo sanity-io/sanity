@@ -1,63 +1,53 @@
-import {type Placement} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
-import {
-  type ComponentProps,
-  type ReactElement,
-  type Ref,
-  type RefObject,
-  useCallback,
-  type RefAttributes,
-} from 'react'
-import {styled} from 'styled-components'
-import {Text, Flex, Box} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
+import {type Ref, type RefObject, useCallback} from 'react'
 
-import {Popover} from '../../../../ui-components/popover/Popover'
+import {Popover, type PopoverProps} from '../../../../ui-components/popover/Popover'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
 import {useReferenceAutocompletePopoverBoundary} from '../../hooks/useReferenceAutocompletePopoverBoundary'
+import {mutedStyles} from '../arrays/common/typography'
+import {
+  ReferenceCombobox,
+  type ReferenceComboboxOption,
+  type ReferenceComboboxPopoverProps,
+  type ReferenceComboboxProps,
+} from '../ReferenceInput/ReferenceCombobox'
 
-const StyledPopover = styled(Popover)`
-  & > div {
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-`
+const styles = stylex.create({
+  noResults: {
+    padding: primitives['--sanity-space-4'],
+  },
+  fill: {
+    height: '100%',
+  },
+})
 
-const StyledText = styled(Text)`
-  word-break: break-word;
-`
+const FALLBACK_PLACEMENTS: PopoverProps['fallbackPlacements'] = ['top-start', 'bottom-start']
 
-const FALLBACK_PLACEMENTS: Placement[] = ['top-start', 'bottom-start']
-
-export function ReferenceAutocomplete(
-  props: ComponentProps<typeof Autocomplete> & {
+/**
+ * @internal
+ */
+export function ReferenceAutocomplete<Option extends ReferenceComboboxOption>(
+  props: Omit<ReferenceComboboxProps<Option>, 'renderPopover'> & {
     referenceElement: HTMLDivElement | null
     searchString?: string
     portalRef?: RefObject<HTMLDivElement | null>
-  } & RefAttributes<HTMLInputElement>,
+  },
 ) {
   const {ref, searchString, loading, portalRef, referenceElement, ...restProps} = props
+
   const {t} = useTranslation()
   const hasResults = props.options && props.options.length > 0
   const popoverBoundary = useReferenceAutocompletePopoverBoundary(referenceElement)
   const renderPopover = useCallback(
     (
-      {
-        content,
-        hidden,
-        inputElement,
-        onMouseEnter,
-        onMouseLeave,
-      }: {
-        content: ReactElement | null
-        hidden: boolean
-        inputElement: HTMLInputElement | null
-        onMouseEnter: () => void
-        onMouseLeave: () => void
-      },
+      {content, hidden, inputElement, onMouseEnter, onMouseLeave}: ReferenceComboboxPopoverProps,
       contentRef: Ref<HTMLDivElement>,
     ) => (
-      <StyledPopover
+      <Popover
         data-testid="autocomplete-popover"
         placement="bottom-start"
         fallbackPlacements={FALLBACK_PLACEMENTS}
@@ -67,22 +57,29 @@ export function ReferenceAutocomplete(
         referenceBoundary={popoverBoundary}
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
+        overflow="auto"
         content={
           <div ref={contentRef}>
             {hasResults ? (
               content
             ) : (
-              <Box padding={4}>
-                <Flex alignItems="center" height="100%" justifyContent="center">
-                  <StyledText align="center" muted forwardedAs="div" trim={true}>
+              <div {...stylex.props(styles.noResults)}>
+                <HStack align="center" justify="center" xstyle={styles.fill}>
+                  <Text
+                    display="block"
+                    justify="center"
+                    wordBreak="break-word"
+                    hasCapsize
+                    xstyle={mutedStyles.text}
+                  >
                     <Translate
                       t={t}
                       i18nKey="inputs.reference.no-results-for-query"
                       values={{searchTerm: searchString || ''}}
                     />
-                  </StyledText>
-                </Flex>
-              </Box>
+                  </Text>
+                </HStack>
+              </div>
             )}
           </div>
         }
@@ -95,5 +92,5 @@ export function ReferenceAutocomplete(
     ),
     [hasResults, t, searchString, loading, portalRef, referenceElement, popoverBoundary],
   )
-  return <Autocomplete {...restProps} ref={ref} renderPopover={renderPopover} />
+  return <ReferenceCombobox {...restProps} ref={ref} renderPopover={renderPopover} />
 }

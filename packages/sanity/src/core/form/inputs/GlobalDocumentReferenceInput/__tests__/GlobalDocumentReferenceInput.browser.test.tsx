@@ -1,3 +1,4 @@
+import {VStack} from '@astryxdesign/core/VStack'
 import {BookIcon} from '@sanity/icons/Book'
 import {
   defineField,
@@ -5,23 +6,29 @@ import {
   type GlobalDocumentReferenceSchemaType,
   type ObjectSchemaType,
 } from '@sanity/types'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import noop from 'lodash-es/noop.js'
 import {type ComponentProps, useCallback, useState} from 'react'
 import {of} from 'rxjs'
-import {VStack} from 'ui5'
 import {describe, expect, test} from 'vitest'
 import {render} from 'vitest-browser-react'
 import {page, userEvent} from 'vitest/browser'
 
 import {testHelpers} from '../../../../../../test/browser/testHelpers'
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {useSchema} from '../../../../hooks/useSchema'
 import {GlobalDocumentReferenceInput} from '../GlobalDocumentReferenceInput'
 import {OptionPreview} from '../OptionPreview'
 import {PreviewReferenceValue} from '../PreviewReferenceValue'
 import {ReferenceAutocomplete} from '../ReferenceAutocomplete'
 import {type GlobalDocumentReferenceInfo} from '../types'
+
+const styles = stylex.create({
+  page: {
+    maxWidth: 480,
+  },
+})
 
 const BOOK_TARGET = {
   type: 'book',
@@ -83,7 +90,7 @@ function GlobalDocumentReferenceFields() {
   const referenceType = documentType.fields[0].type as GlobalDocumentReferenceSchemaType
 
   return (
-    <Card padding={4} style={{maxWidth: 480}}>
+    <StudioCard padding={4} xstyle={styles.page}>
       <VStack gap={5}>
         <OptionPreview
           document={{_id: 'book-1', _type: 'book'}}
@@ -120,7 +127,7 @@ function GlobalDocumentReferenceFields() {
           } as unknown as ComponentProps<typeof GlobalDocumentReferenceInput>)}
         />
       </VStack>
-    </Card>
+    </StudioCard>
   )
 }
 
@@ -140,7 +147,7 @@ function ReferenceAutocompleteNoResults() {
   const handleQueryChange = useCallback((query: string | null) => setSearchString(query ?? ''), [])
 
   return (
-    <Card padding={4} style={{maxWidth: 480}}>
+    <StudioCard padding={4} xstyle={styles.page}>
       <div ref={setReferenceElement}>
         <ReferenceAutocomplete
           data-testid="autocomplete"
@@ -153,7 +160,7 @@ function ReferenceAutocompleteNoResults() {
           searchString={searchString}
         />
       </div>
-    </Card>
+    </StudioCard>
   )
 }
 
