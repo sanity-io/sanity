@@ -1,10 +1,10 @@
 import {WarningOutlineIcon} from '@sanity/icons/WarningOutline'
-import {Button} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
 
 import {visionLocaleNamespace} from '../../../i18n'
 import {type ResolvedRequest} from '../../hooks/useResolvedRequest'
 import {usePerspectiveNotSentMessage} from '../PerspectiveNotSentNotice'
+import {VisionButton} from '../VisionButton'
 import {VisionTooltip} from '../VisionTooltip'
 import {usePerspectiveOptionName} from './OptionFields'
 
@@ -60,18 +60,16 @@ export function ApiVersionButton({resolved, onReveal}: ApiVersionButtonProps) {
 
   return (
     <VisionTooltip content={tooltip} placement="top">
-      <Button
+      <VisionButton
         data-cdn-blocked={cdnBlocked || undefined}
         data-perspective-not-sent={perspectiveSkipped || undefined}
         data-testid="vision-api-version-button"
-        fontSize={1}
         icon={cdnBlocked || perspectiveSkipped ? WarningOutlineIcon : undefined}
         mode="bleed"
         onClick={() => {
           if (cdnBlocked) onReveal('cdnBlocked')
           else onReveal(perspectiveSkipped ? 'perspective' : 'apiVersion')
         }}
-        padding={2}
         text={
           isValidApiVersion
             ? t(useCdn ? 'vision.api-version.button-cdn' : 'vision.api-version.button', {

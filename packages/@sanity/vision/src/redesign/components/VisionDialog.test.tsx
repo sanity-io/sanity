@@ -1,4 +1,3 @@
-import {studioTheme, ThemeProvider} from '@sanity/ui'
 import {act, cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react'
 import {Activity, useState} from 'react'
 import {afterEach, describe, expect, it, vi} from 'vitest'
@@ -22,8 +21,7 @@ vi.stubGlobal(
 function Harness({mode = 'visible'}: {mode?: 'visible' | 'hidden'}) {
   const [open, setOpen] = useState(false)
   return (
-    // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-    <ThemeProvider theme={studioTheme}>
+    <>
       <button data-testid="opener" onClick={() => setOpen(true)} type="button">
         Open
       </button>
@@ -42,7 +40,7 @@ function Harness({mode = 'visible'}: {mode?: 'visible' | 'hidden'}) {
           </VisionDialog>
         )}
       </Activity>
-    </ThemeProvider>
+    </>
   )
 }
 
@@ -69,7 +67,7 @@ describe('VisionDialog', () => {
 
   it('returns focus when the close button closes it', async () => {
     const {opener} = openDialog()
-    fireEvent.click(screen.getByLabelText('Close dialog'))
+    fireEvent.click(screen.getByRole('button', {name: 'Close'}))
     expect(screen.queryByTestId('dialog')).toBeNull()
     await waitFor(() => expect(document.activeElement).toBe(opener))
   })

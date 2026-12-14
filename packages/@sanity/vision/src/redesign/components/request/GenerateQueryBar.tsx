@@ -1,9 +1,8 @@
 import {type SanityClient} from '@sanity/client'
-import {Card, Stack} from '@sanity/ui'
 import {useCallback, useEffect, useState} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Code, Text, Flex, Button} from 'ui5'
+import {Box, Button, Code, Flex, Text, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -121,14 +120,15 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
   const atLimit = shownCredits?.granted === false
 
   return (
-    <Card
+    <Box
       border
       className={overlays.promptBar}
       data-testid={`vision-${mode}-bar`}
       padding={2}
       radius={2}
+      tone="default"
     >
-      <Stack gap={2}>
+      <VStack gap={2}>
         <PromptRow
           label={t(copy.label)}
           onChange={setRequest}
@@ -163,14 +163,14 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
           </Text>
         )}
         {status.type === 'failed' && !atLimit && (
-          <Card
+          <Box
             className={overlays.promptStatus}
             data-testid={`vision-${mode}-error`}
             padding={3}
             radius={2}
             tone="critical"
           >
-            <Stack gap={3}>
+            <VStack gap={3}>
               <Text size={1} weight="medium" as="div" trim={true} tone="critical">
                 {t(copy.failed)}
               </Text>
@@ -185,7 +185,6 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
                   <Flex>
                     <Button
                       data-testid={`vision-${mode}-open-anyway`}
-                      // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                       level="secondary"
                       onClick={openLastAttempt}
                       text={t('vision.generate.open-anyway')}
@@ -193,11 +192,11 @@ export function GenerateQueryBar(props: GenerateQueryBarProps) {
                   </Flex>
                 </>
               )}
-            </Stack>
-          </Card>
+            </VStack>
+          </Box>
         )}
         <AiCreditsStatus apiHost={client.config().apiHost} credits={shownCredits} size={0} />
-      </Stack>
-    </Card>
+      </VStack>
+    </Box>
   )
 }

@@ -1,6 +1,4 @@
 import {Schema} from '@sanity/schema'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {
   act,
   cleanup,
@@ -92,23 +90,6 @@ vi.mock('sanity/i18n', () => ({
   }),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
-
-const theme = buildTheme()
-
 /** The options of the open autocomplete, which jsdom reports as clipped and so hidden */
 function optionTexts() {
   return screen
@@ -159,13 +140,7 @@ function Harness(props: {query: string; initial: string; onSubmit: () => void}) 
 
 function renderForm(query: string, initial = '{}') {
   const onSubmit = vi.fn()
-  render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <Harness initial={initial} onSubmit={onSubmit} query={query} />
-      </LayerProvider>
-    </ThemeProvider>,
-  )
+  render(<Harness initial={initial} onSubmit={onSubmit} query={query} />)
   return {
     onSubmit,
     params: () => JSON.parse(screen.getByTestId('raw').textContent || '{}') as unknown,
@@ -209,7 +184,7 @@ describe('ParamsForm', () => {
     )
     // The document types are listed by an autocomplete, the options of a string by its suggestions
     fireEvent.focus(within(field('type')).getByRole('combobox'))
-    fireEvent.click(within(field('type')).getByLabelText('Open'))
+    fireEvent.click(within(field('type')).getByLabelText('vision.autocomplete.open'))
     expect(optionTexts()).toEqual(['author', 'post'])
     const statusInput = within(field('status')).getByRole('combobox')
     const list = document.getElementById(statusInput.getAttribute('list') || '')
@@ -275,7 +250,7 @@ describe('ParamsForm', () => {
     const {field} = renderForm('*[_type == $type]', '{"type": "post"}')
     const typeInput = within(field('type')).getByRole('combobox')
     fireEvent.focus(typeInput)
-    fireEvent.click(within(field('type')).getByLabelText('Open'))
+    fireEvent.click(within(field('type')).getByLabelText('vision.autocomplete.open'))
     expect(optionTexts()).toEqual(['author', 'post'])
     expect(typeInput).toHaveProperty('value', 'post')
   })
@@ -289,7 +264,7 @@ describe('ParamsForm', () => {
     const types = createSearch.mock.calls.at(-1)?.[0] as {name: string}[]
     expect(types.map((type) => type.name)).toEqual(['author'])
     expect(createSearch.mock.calls.at(-1)?.[2]).toEqual({tag: 'vision.document-id'})
-    fireEvent.click(within(field('authorId')).getByLabelText('Open'))
+    fireEvent.click(within(field('authorId')).getByLabelText('vision.autocomplete.open'))
     await waitFor(() => expect(optionTexts()).toEqual(['Ash author-1']))
 
     fireEvent.keyDown(input, {key: 'ArrowDown'})
@@ -325,7 +300,7 @@ describe('ParamsForm', () => {
     act(() => {
       held[1]?.next?.({hits: [{hit: {_id: 'author-2', _type: 'author'}}]})
     })
-    fireEvent.click(within(field('authorId')).getByLabelText('Open'))
+    fireEvent.click(within(field('authorId')).getByLabelText('vision.autocomplete.open'))
     await waitFor(() => expect(optionTexts()).toEqual(['Ash author-2']))
     act(() => {
       held[0]?.next?.({hits: [{hit: {_id: 'author-1', _type: 'author'}}]})
@@ -744,39 +719,35 @@ describe('ParamsForm', () => {
     const onBlur = vi.fn()
     const onFieldFocus = vi.fn()
     render(
-      <ThemeProvider theme={theme}>
-        <LayerProvider>
-          <div onFocus={onFieldFocus}>
-            <ObjectParamInput
-              disabled={false}
-              id="range"
-              label="$range"
-              onBlur={onBlur}
-              onChange={vi.fn()}
-              onFocus={onFocus}
-              param={{
-                name: 'range',
-                node: {
-                  type: 'object',
-                  attributes: {min: {type: 'objectAttribute', value: {type: 'number'}}},
-                },
-                type: {kind: 'any', array: false},
+      <div onFocus={onFieldFocus}>
+        <ObjectParamInput
+          disabled={false}
+          id="range"
+          label="$range"
+          onBlur={onBlur}
+          onChange={vi.fn()}
+          onFocus={onFocus}
+          param={{
+            name: 'range',
+            node: {
+              type: 'object',
+              attributes: {min: {type: 'objectAttribute', value: {type: 'number'}}},
+            },
+            type: {kind: 'any', array: false},
+            usages: [],
+            fields: [
+              {
+                name: 'min',
+                node: {type: 'number'},
+                type: {kind: 'number', array: false},
                 usages: [],
-                fields: [
-                  {
-                    name: 'min',
-                    node: {type: 'number'},
-                    type: {kind: 'number', array: false},
-                    usages: [],
-                  },
-                ],
-              }}
-              renderField={(field) => <input aria-label={field.name} />}
-              value={{min: 1}}
-            />
-          </div>
-        </LayerProvider>
-      </ThemeProvider>,
+              },
+            ],
+          }}
+          renderField={(field) => <input aria-label={field.name} />}
+          value={{min: 1}}
+        />
+      </div>,
     )
     const preview = screen.getByTestId('vision-params-form-range-object')
     fireEvent.focus(preview)

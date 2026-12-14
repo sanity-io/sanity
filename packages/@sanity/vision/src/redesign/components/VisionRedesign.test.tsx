@@ -1,8 +1,5 @@
 import {EditorState, type Extension} from '@codemirror/state'
 import {ClientError, type LiveEvent, type SanityClient} from '@sanity/client'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
-import {ToastProvider} from '@sanity/ui/toast'
 import {
   act,
   cleanup,
@@ -30,6 +27,7 @@ import {
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {afterEach, beforeEach, describe, expect, it, onTestFinished, vi} from 'vitest'
 
+import {ToastProvider} from '../../../test/ToastProvider'
 import {tooltipOf} from '../../../test/tooltip'
 import {
   VisionAgentActionInvoked,
@@ -79,8 +77,6 @@ const telemetry = vi.hoisted(() => ({log: vi.fn()}))
 vi.mock('@sanity/telemetry/react', () => ({
   useTelemetry: () => telemetry,
 }))
-
-const theme = buildTheme()
 
 // `usePerspective` is backed by a tiny external store so that changing the navbar perspective
 // re-renders subscribers, as the real context-based hook does
@@ -626,6 +622,14 @@ function createMockClient(
   }
 }
 
+/**
+ * The visible toast with this text. The toaster repeats a toast's text in a live region for
+ * assistive technology, so the text is read in the region that shows toasts.
+ */
+async function findToast(text: string) {
+  return within(await screen.findByRole('region', {name: 'Notifications'})).findByText(text)
+}
+
 /** The response panel starts collapsed: picking its Response tab opens it there */
 function showResponseTab() {
   fireEvent.click(document.getElementById('vision-response-response-tab') as HTMLElement)
@@ -641,20 +645,16 @@ function renderRedesign(
 
   // Inside an Activity boundary, as the studio keeps recent tools mounted (`reactActivityMode`)
   const ui = (mode: 'visible' | 'hidden') => (
-    <ThemeProvider theme={theme}>
-      <ToastProvider>
-        <LayerProvider>
-          <Activity mode={mode}>
-            <VisionRedesign
-              config={{defaultApiVersion: '2025-02-19', ai}}
-              datasets={DEFAULTS.datasets}
-              projectId={PROJECT_ID}
-              defaultDataset="test"
-            />
-          </Activity>
-        </LayerProvider>
-      </ToastProvider>
-    </ThemeProvider>
+    <ToastProvider>
+      <Activity mode={mode}>
+        <VisionRedesign
+          config={{defaultApiVersion: '2025-02-19', ai}}
+          datasets={DEFAULTS.datasets}
+          projectId={PROJECT_ID}
+          defaultDataset="test"
+        />
+      </Activity>
+    </ToastProvider>
   )
   const view = render(ui('visible'))
 
@@ -1101,7 +1101,7 @@ describe('VisionRedesign', () => {
     const queryEditor = screen.getByTestId('vision-query-editor')
     expect(queryEditor).toBeTruthy()
     const header = within(queryEditor).getByText('query.label')
-    expect(header.closest('[data-ui="Label"]')?.getAttribute('aria-label')).toBe('query.label')
+    expect(header.closest('[data-ui="Eyebrow"]')?.getAttribute('aria-label')).toBe('query.label')
     expect(visionLocaleStrings['query.label']).toBe('Query')
     // The params are a section of their own under the query, with a header like the query's
     const params = screen.getByTestId('vision-params')
@@ -1524,7 +1524,9 @@ describe('VisionRedesign', () => {
     sanityMocks.router.state = {_searchParams: [['url', url]]}
     const {fetchCalls} = renderRedesign()
 
-    await screen.findByText(toast)
+    // The toaster repeats a toast's text for assistive technology, so the visible one is read
+    // in its region
+    await findToast(toast)
     expect(screen.getAllByTestId('vision-tab')).toHaveLength(1)
     await new Promise((resolve) => setTimeout(resolve, 50))
     expect(fetchCalls).toHaveLength(0)
@@ -5599,20 +5601,18 @@ describe('VisionRedesign', () => {
     )
   })
 
-  it('keeps focus in the dataset search until the user moves it, and opens unfiltered', () => {
+  it('focuses the dataset search when the menu opens, keeps it while typing, and opens unfiltered', async () => {
     renderRedesign()
     openRequestTab('options')
     const select = screen.getByTestId('vision-option-dataset-select')
 
     fireEvent.click(select)
     const search = screen.getByTestId('vision-option-dataset-search') as HTMLInputElement
-    expect(document.activeElement).toBe(search)
+    // The menu has taken focus itself by the time it has opened; the search takes it from there
+    await waitFor(() => expect(document.activeElement).toBe(search))
 
-    // Typing in the search moves no focus, so it does not turn the guard below off
+    // Typing in the search moves no focus
     fireEvent.keyDown(search, {key: 's'})
-    // The menu focuses its selected item on its own, a frame after it opened
-    const auto = screen.getByTestId('vision-option-dataset-item-auto')
-    act(() => auto.focus())
     expect(document.activeElement).toBe(search)
 
     fireEvent.change(search, {target: {value: 'stag'}})
@@ -5631,7 +5631,9 @@ describe('VisionRedesign', () => {
     fireEvent.click(select)
     expect((screen.getByTestId('vision-option-dataset-search') as HTMLInputElement).value).toBe('')
     expect(screen.getByTestId('vision-option-dataset-item-auto')).toBeTruthy()
-    expect(document.activeElement).toBe(screen.getByTestId('vision-option-dataset-search'))
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByTestId('vision-option-dataset-search')),
+    )
   })
 
   it('lists today first in the API version list, then dated versions, vX and v1', async () => {
@@ -5998,7 +6000,7 @@ describe('VisionRedesign', () => {
       expect(text(tabs[1])).toContain('Pages')
       expect(text(tabs[2])).toContain('Posts')
       expect(getQueryEditor().value).toBe('')
-      expect(await screen.findByText('vision.saved.opened-as-tabs')).toBeTruthy()
+      expect(await findToast('vision.saved.opened-as-tabs')).toBeTruthy()
       await waitFor(() =>
         expect(getStoredState().openedSavedQueries).toEqual([
           'saved-pages',
@@ -6162,7 +6164,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'share'}),
     )
-    await screen.findByText('vision.tabs.share-success')
+    await findToast('vision.tabs.share-success')
 
     // Listed as shared, the tab is marked as such and, unchanged, has nothing to share again
     sanityMocks.savedQueries = {
@@ -6211,7 +6213,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'update'}),
     )
-    await screen.findByText('vision.tabs.share-update-success')
+    await findToast('vision.tabs.share-update-success')
   })
 
   it('unshares a tab from its menu, keeping it open', async () => {
@@ -6233,7 +6235,7 @@ describe('VisionRedesign', () => {
       VisionSharedTabUsed,
       withVisionVersion({action: 'unshare'}),
     )
-    await screen.findByText('vision.tabs.unshare-success')
+    await findToast('vision.tabs.unshare-success')
   })
 
   it('keeps a tab shared when unsharing it fails', async () => {
@@ -6247,7 +6249,7 @@ describe('VisionRedesign', () => {
     const menu = await openMenu('vision-query-menu-button', 'vision-query-menu')
     fireEvent.click(within(menu).getByTestId('vision-unshare-tab'))
 
-    await screen.findByText('vision.tabs.unshare-failed')
+    await findToast('vision.tabs.unshare-failed')
     expect(getStoredState().tabs[0].sharedId).toBe('shared-pages')
     expect(telemetry.log).not.toHaveBeenCalledWith(
       VisionSharedTabUsed,

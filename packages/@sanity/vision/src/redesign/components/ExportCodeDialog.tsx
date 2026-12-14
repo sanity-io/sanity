@@ -1,7 +1,6 @@
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Card, Stack} from '@sanity/ui'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
+import {Box, Button, Flex, Text, VStack} from 'ui5'
 
 import {visionLocaleNamespace} from '../../i18n'
 import {useCopyToClipboard} from '../hooks/useCopyToClipboard'
@@ -49,7 +48,7 @@ export function ExportCodeDialog({
       width={2}
     >
       <Box className={themeStyles.themeTokens} padding={4}>
-        <Stack gap={4}>
+        <VStack gap={4}>
           <Text data-testid={`${id}-source`} muted size={1} as="div" trim={true}>
             {note}
           </Text>
@@ -59,33 +58,25 @@ export function ExportCodeDialog({
             </Text>
           )}
           {warning && warning.tone !== 'neutral' && (
-            <Card border padding={3} radius={2} tone="caution">
+            <Box border padding={3} radius={2} tone="caution">
               <Text data-testid={warning.testId} size={1} as="div" trim={true} tone="caution">
                 {warning.text}
               </Text>
-            </Card>
+            </Box>
           )}
           {code && (
             <>
-              <Card
-                border
-                className={styles.codeBlock}
-                overflow="auto"
-                padding={3}
-                radius={2}
-                tone="transparent"
-              >
+              <Box border className={styles.codeBlock} overflow="auto" padding={3} radius={2}>
                 <HighlightedCode
                   code={code}
                   data-testid={`${id}-code`}
                   language="typescript"
                   size={1}
                 />
-              </Card>
+              </Box>
               <Flex justifyContent="flex-end">
                 <Button
                   iconStart={CopyIcon}
-                  // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                   level="secondary"
                   onClick={() => void copyToClipboard(code, t('vision.export-types.copied'))}
                   text={t('vision.export-types.copy')}
@@ -93,7 +84,7 @@ export function ExportCodeDialog({
               </Flex>
             </>
           )}
-        </Stack>
+        </VStack>
       </Box>
     </VisionDialog>
   )

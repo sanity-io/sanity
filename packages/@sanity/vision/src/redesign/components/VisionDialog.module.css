@@ -1,0 +1,32 @@
+/*
+ * Vision's dialog frame on top of `@sanity/ui` 5's: edge to edge, so the header row and the footer
+ * pad themselves and the footer runs the full width. The rules repeat the class because `ui5`'s
+ * component and utility styles are not in a cascade layer.
+ */
+.dialog.dialog {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background-color: var(--card-bg-color);
+  color: var(--card-fg-color);
+}
+
+/* The header row: the title, and the close button */
+.dialog.dialog > :first-child {
+  padding-block: var(--sui-space-2);
+  padding-inline: var(--sui-space-4) var(--sui-space-2);
+}
+
+.content {
+  min-height: 0;
+}
+
+/* A header that is not a string takes a row of its own, under the close button */
+.nodeHeader {
+  padding-inline: var(--sui-space-4);
+  padding-bottom: var(--sui-space-2);
+}
+
+.footer {
+  border-top: 1px solid var(--card-border-color);
+}

@@ -1,9 +1,5 @@
 import {CircleIcon} from '@sanity/icons/Circle'
 import {StackCompactIcon} from '@sanity/icons/StackCompact'
-import {Card, Stack} from '@sanity/ui'
-import {Autocomplete} from '@sanity/ui/autocomplete'
-import {MenuDivider} from '@sanity/ui/menu'
-import {Tooltip} from '@sanity/ui/tooltip'
 import {type ReactNode, useCallback, useEffect, useId, useMemo, useRef, useState} from 'react'
 import {usePerspective, useWorkspace} from 'sanity'
 import {
@@ -13,7 +9,7 @@ import {
   useScheduledDraftsEnabled,
 } from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Icon, VisuallyHidden} from 'ui5'
+import {Box, Divider, Flex, Icon, PressArea, Text, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {DEFAULT_API_VERSION, VARIANTS_API_VERSION} from '../../../apiVersions'
@@ -32,6 +28,9 @@ import * as styles from '../redesign.module.css'
 import {SwitchField} from '../SwitchField'
 import {useTabElementId} from '../tabs/queryTabShown'
 import * as themeStyles from '../themeTokens.module.css'
+import {AutocompleteOptionRow, VisionAutocomplete} from '../VisionAutocomplete'
+import {VisionTooltip} from '../VisionTooltip'
+import * as fieldStyles from './OptionFields.module.css'
 import {
   OptionItemContent,
   OptionMenuButton,
@@ -159,89 +158,83 @@ export function ApiVersionField({
   )
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <FieldLabel htmlFor={elementId}>{t('settings.api-version-label')}</FieldLabel>
       {/*
-        Sanity UI 3's tooltip: the lock is explained on the input's wrapper, and Sanity UI 5's
-        tooltip opens only from a button or a link, which cannot hold an input
+        A disabled input gets neither pointer events nor focus, so while the field is locked the
+        wrapper stands in for it: it takes the input's place in the tab order as a group described
+        by the reason for the lock, so a keyboard user can reach it too, and the reason shows while
+        it has focus. A tooltip opens only from a button, which cannot hold an input, so a button
+        over the input carries the tooltip for the pointer.
       */}
-      <Tooltip
-        animate
-        arrow={false}
-        content={
-          <Box className={themeStyles.themeTokens} padding={1}>
-            <Text as="div" size={1} trim={true}>
-              {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
-            </Text>
-          </Box>
-        }
-        disabled={!locked}
-        padding={1}
-        placement="bottom"
-        portal
+      <Box
+        aria-describedby={locked ? lockedHintId : undefined}
+        aria-label={locked ? t('settings.api-version-label') : undefined}
+        className={locked ? fieldStyles.locked : undefined}
+        data-testid={`${id}-wrap`}
+        position="relative"
+        role={locked ? 'group' : undefined}
+        tabIndex={locked ? 0 : undefined}
       >
-        {/*
-          A disabled input gets neither pointer events nor focus, so while the field is locked
-          the wrapper stands in for it: the tooltip listens to the wrapper, and the wrapper takes
-          the input's place in the tab order as a group described by the reason for the lock,
-          so a keyboard user can reach it too
-        */}
-        <Box
-          aria-describedby={locked ? lockedHintId : undefined}
-          aria-label={locked ? t('settings.api-version-label') : undefined}
-          data-testid={`${id}-wrap`}
-          role={locked ? 'group' : undefined}
-          tabIndex={locked ? 0 : undefined}
-        >
-          {locked && (
-            <VisuallyHidden id={lockedHintId}>
-              {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
-            </VisuallyHidden>
-          )}
-          <Autocomplete
-            customValidity={isValid ? undefined : t('settings.error.invalid-api-version')}
-            data-testid={`${id}-select`}
-            disabled={locked}
-            filterOption={filterOption}
-            fontSize={1}
-            id={elementId}
-            maxLength={11}
-            onBlur={() => {
-              // Typed without the prefix, the version is stored the way it is sent
-              if (!locked && validateApiVersion(value)) change(prefixApiVersion(value))
-            }}
-            onChange={change}
-            onQueryChange={(query) => {
-              setListQuery(query)
-              // `null` is the list closing.
-              if (query === null) {
-                openQuery.current = null
-                setHeldValue(null)
-                return
-              }
-              if (locked) return
-              setHeldValue((current) => current ?? shownValue)
-              change(query)
-            }}
-            openButton
-            options={options}
-            padding={2}
-            placeholder={DEFAULT_API_VERSION}
-            popover={{
-              animate: true,
-              className: cx(styles.popoverScroll, themeStyles.themeTokens),
-              constrainSize: true,
-              fallbackPlacements: ['top-start'],
-              matchReferenceWidth: false,
-              placement: 'bottom-start',
-              portal: true,
-            }}
-            renderOption={renderOption}
-            value={heldValue ?? shownValue}
-          />
-        </Box>
-      </Tooltip>
-    </Stack>
+        {locked && (
+          <span className={fieldStyles.lockedHint} id={lockedHintId}>
+            {t('settings.api-version-locked-for-variant', {apiVersion: VARIANTS_API_VERSION})}
+          </span>
+        )}
+        <VisionAutocomplete
+          customValidity={isValid ? undefined : t('settings.error.invalid-api-version')}
+          data-testid={`${id}-select`}
+          disabled={locked}
+          filterOption={filterOption}
+          id={elementId}
+          maxLength={11}
+          onBlur={() => {
+            // Typed without the prefix, the version is stored the way it is sent
+            if (!locked && validateApiVersion(value)) change(prefixApiVersion(value))
+          }}
+          onChange={change}
+          onQueryChange={(query) => {
+            setListQuery(query)
+            // `null` is the list closing.
+            if (query === null) {
+              openQuery.current = null
+              setHeldValue(null)
+              return
+            }
+            if (locked) return
+            setHeldValue((current) => current ?? shownValue)
+            change(query)
+          }}
+          openButton
+          options={options}
+          padding={2}
+          placeholder={DEFAULT_API_VERSION}
+          popover={{
+            className: cx(styles.popoverScroll, themeStyles.themeTokens),
+            constrainSize: true,
+            matchReferenceWidth: false,
+            placement: 'bottom-start',
+          }}
+          renderOption={renderOption}
+          value={heldValue ?? shownValue}
+        />
+        {locked && (
+          <VisionTooltip
+            content={t('settings.api-version-locked-for-variant', {
+              apiVersion: VARIANTS_API_VERSION,
+            })}
+            placement="bottom"
+          >
+            <PressArea
+              aria-hidden
+              className={fieldStyles.lockedTooltipTarget}
+              tabIndex={-1}
+              type="button"
+            />
+          </VisionTooltip>
+        )}
+      </Box>
+    </VStack>
   )
 }
 
@@ -278,23 +271,19 @@ function ApiVersionOptionItem({
       {divider && (
         <div aria-hidden onClick={(event) => event.stopPropagation()}>
           <Box paddingY={1}>
-            <MenuDivider />
+            <Divider />
           </Box>
           {groupLabel && <OptionMenuGroupLabel>{groupLabel}</OptionMenuGroupLabel>}
         </div>
       )}
-      <Card
-        data-as="button"
+      <AutocompleteOptionRow
         data-testid={testId}
         disabled={disabled}
-        padding={1}
-        radius={2}
         selected={selected}
         tabIndex={tabIndex}
-        tone="inherit"
       >
         <OptionItemContent subtitle={subtitle} title={title} />
-      </Card>
+      </AutocompleteOptionRow>
     </>
   )
 }
@@ -510,7 +499,7 @@ export function PerspectiveSelect({id, value, apiVersion, onChange}: Perspective
     .filter(({entries}) => entries.length > 0)
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <Flex alignItems="center" gap={1}>
         <FieldLabel htmlFor={elementId}>{t('settings.perspective-label')}</FieldLabel>
         {/* The help button fills its container, so unwrapped it would take half the row */}
@@ -546,7 +535,7 @@ export function PerspectiveSelect({id, value, apiVersion, onChange}: Perspective
           <OptionMenuNoMatches>{t('vision.options.perspective.no-matches')}</OptionMenuNoMatches>
         )}
       </OptionMenuButton>
-    </Stack>
+    </VStack>
   )
 }
 
@@ -606,7 +595,7 @@ export function VariantSelect({id, value, onChange}: VariantSelectProps) {
   if (!isVariantsEnabled) return null
 
   return (
-    <Stack gap={2}>
+    <VStack gap={2}>
       <FieldLabel htmlFor={elementId}>{t('vision.options.variant-label')}</FieldLabel>
       <OptionMenuButton
         id={elementId}
@@ -641,6 +630,6 @@ export function VariantSelect({id, value, onChange}: VariantSelectProps) {
           />
         </OptionMenuSection>
       </OptionMenuButton>
-    </Stack>
+    </VStack>
   )
 }

@@ -1,36 +1,11 @@
-import {ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, render, screen, waitFor} from '@testing-library/react'
-import {afterEach, describe, expect, it, vi} from 'vitest'
+import {afterEach, describe, expect, it} from 'vitest'
 
 import {HighlightedCode, type HighlightedCodeLanguage} from './HighlightedCode'
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
-
-const theme = buildTheme()
-
-function renderHighlighted(
-  code: string,
-  language: HighlightedCodeLanguage,
-  scheme: 'light' | 'dark' = 'light',
-) {
+function renderHighlighted(code: string, language: HighlightedCodeLanguage) {
   return render(
-    <ThemeProvider scheme={scheme} theme={theme}>
-      <HighlightedCode code={code} data-testid="highlighted-code" language={language} size={1} />
-    </ThemeProvider>,
+    <HighlightedCode code={code} data-testid="highlighted-code" language={language} size={1} />,
   )
 }
 
@@ -86,17 +61,17 @@ describe('HighlightedCode', () => {
     },
   )
 
-  it('sets Vision syntax custom properties for both light and dark themes', () => {
-    const {unmount} = renderHighlighted('const x = 1', 'typescript', 'light')
-    const lightPre = screen.getByTestId('highlighted-code')
-    const lightKeyword = lightPre.style.getPropertyValue('--vision-syntax-keyword')
-    expect(lightKeyword).toBeTruthy()
-    unmount()
-
-    renderHighlighted('const x = 1', 'typescript', 'dark')
-    const darkPre = screen.getByTestId('highlighted-code')
-    const darkKeyword = darkPre.style.getPropertyValue('--vision-syntax-keyword')
-    expect(darkKeyword).toBeTruthy()
-    expect(darkKeyword).not.toBe(lightKeyword)
+  it("sets Vision syntax custom properties to the studio theme's syntax tokens, which follow the color scheme", () => {
+    renderHighlighted('const x = 1', 'typescript')
+    const pre = screen.getByTestId('highlighted-code')
+    expect(pre.style.getPropertyValue('--vision-syntax-keyword')).toBe(
+      'var(--sanity-color-syntax-keyword)',
+    )
+    expect(pre.style.getPropertyValue('--vision-syntax-string')).toBe(
+      'var(--sanity-color-syntax-string)',
+    )
+    expect(pre.style.getPropertyValue('--vision-syntax-number')).toBe(
+      'var(--sanity-color-syntax-number)',
+    )
   })
 })

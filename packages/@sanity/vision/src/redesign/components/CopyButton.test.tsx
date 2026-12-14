@@ -1,5 +1,3 @@
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react'
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest'
 
@@ -19,16 +17,8 @@ vi.stubGlobal(
   })),
 )
 
-const theme = buildTheme()
-
 function renderButton(onCopy: () => Promise<boolean>, disabled?: boolean) {
-  render(
-    <ThemeProvider theme={theme}>
-      <LayerProvider>
-        <CopyButton disabled={disabled} label="Copy result" onCopy={onCopy} />
-      </LayerProvider>
-    </ThemeProvider>,
-  )
+  render(<CopyButton disabled={disabled} label="Copy result" onCopy={onCopy} />)
 }
 
 const button = () => screen.getByTestId('vision-copy')

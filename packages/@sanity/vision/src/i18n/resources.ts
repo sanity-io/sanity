@@ -452,6 +452,10 @@ const visionLocaleStrings = defineLocalesResources('vision', {
   /** Tooltip of the API version button while a selected variant forces the variants API version */
   'vision.api-version.tooltip-locked':
     'Queries run against API version {{version}}, which the selected variant needs.',
+  /** Accessible label of the button in a param or option autocomplete that clears its text */
+  'vision.autocomplete.clear': 'Clear',
+  /** Accessible label of the button in a param or option autocomplete that opens its list */
+  'vision.autocomplete.open': 'Open',
   /** Button under the query editor that opens the bar changing the query as described */
   'vision.edit.button': 'Edit',
   /** Explanation under the edit query field */

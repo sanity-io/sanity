@@ -2,8 +2,6 @@ import {EditorSelection, EditorState} from '@codemirror/state'
 import {EditorView} from '@codemirror/view'
 import {groq} from '@sanity/lezer-groq'
 import {Schema} from '@sanity/schema'
-import {LayerProvider, ThemeProvider} from '@sanity/ui'
-import {buildTheme} from '@sanity/ui/theme'
 import {cleanup, fireEvent, render, screen, within} from '@testing-library/react'
 import {type ReactNode, type RefObject} from 'react'
 import {createPortal} from 'react-dom'
@@ -29,22 +27,6 @@ vi.mock('sanity/i18n', () => ({
   useTranslation: () => ({t: (key: string) => key}),
 }))
 
-// @sanity/ui's ThemeProvider reads the color scheme preference
-vi.stubGlobal(
-  'matchMedia',
-  vi.fn((query: string) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(),
-  })),
-)
-
-const theme = buildTheme()
 const QUERY = '*[_type == "post" && title == $title && body match $search]{"again": $title}'
 
 let view: EditorView | undefined
@@ -107,13 +89,7 @@ function input(name: string): HTMLElement {
 describe('useParamHighlight with the Params form', () => {
   it('marks the focused param in the query, follows focus, and clears when it leaves', () => {
     const selection = EditorSelection.create([EditorSelection.range(2, 7)])
-    render(
-      <ThemeProvider theme={theme}>
-        <LayerProvider>
-          <Harness queryEditorRef={queryEditor(selection)} />
-        </LayerProvider>
-      </ThemeProvider>,
-    )
+    render(<Harness queryEditorRef={queryEditor(selection)} />)
     expect(marked()).toEqual([])
 
     fireEvent.focus(input('title'))

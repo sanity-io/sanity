@@ -1,10 +1,9 @@
 import {type SanityClient} from '@sanity/client'
-import {Button, Card, Stack} from '@sanity/ui'
 import JSON5 from 'json5'
 import {useCallback, useMemo} from 'react'
 import {type Schema, useSchema} from 'sanity'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Flex, Button as Ui5Button} from 'ui5'
+import {Box, Button, Flex, Text, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
 import {visionLocaleNamespace} from '../../../i18n'
@@ -19,6 +18,7 @@ import {summarizeSchema} from '../../util/schemaSummary'
 import {AgentActionsTooltip} from '../AgentActionsTooltip'
 import {AiCreditsStatus} from '../AiCreditsStatus'
 import * as styles from '../redesign.module.css'
+import {VisionButton} from '../VisionButton'
 import {AnimatedSparklesIcon} from './AnimatedSparklesIcon'
 
 export interface LintFixProps {
@@ -110,19 +110,16 @@ export function LintFix({tab, params, findings, client, agent, onApplyFixes}: Li
   const atLimit = needsAgent && shownCredits?.granted === false
 
   return (
-    <Card borderBottom data-testid="vision-lint-fix-panel">
+    <Box borderBottom data-testid="vision-lint-fix-panel">
       <Flex alignItems="center" className={styles.panelBar} gap={2}>
         <AgentActionsTooltip>
-          <Button
+          <VisionButton
             data-testid="vision-lint-fix"
             data-fix-mode={needsAgent ? 'agent' : 'suggestions'}
             disabled={running || atLimit}
-            fontSize={1}
-            gap={2}
             icon={AnimatedSparklesIcon}
             mode="bleed"
             onClick={fix}
-            padding={2}
             text={needsAgent ? t('vision.lint.fix') : t('vision.lint.fix.suggestions')}
             tone="primary"
           />
@@ -138,10 +135,10 @@ export function LintFix({tab, params, findings, client, agent, onApplyFixes}: Li
           </Text>
         )}
       </Flex>
-      <Stack gap={2} paddingBottom={2} paddingX={2}>
+      <Flex flexDirection="column" gap={2} paddingBottom={2} paddingX={2}>
         {status.type === 'failed' && !atLimit && (
-          <Card data-testid="vision-lint-fix-error" padding={3} radius={2} tone="critical">
-            <Stack gap={3}>
+          <Box data-testid="vision-lint-fix-error" padding={3} radius={2} tone="critical">
+            <VStack gap={3}>
               <Text size={1} weight="medium" as="div" trim={true} tone="critical">
                 {t('vision.lint.fix.failed')}
               </Text>
@@ -150,22 +147,21 @@ export function LintFix({tab, params, findings, client, agent, onApplyFixes}: Li
               </Text>
               {status.lastAttempt && (
                 <Flex>
-                  <Ui5Button
+                  <Button
                     data-testid="vision-lint-fix-open-anyway"
-                    // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                     level="secondary"
                     onClick={openLastAttempt}
                     text={t('vision.lint.fix.open-anyway')}
                   />
                 </Flex>
               )}
-            </Stack>
-          </Card>
+            </VStack>
+          </Box>
         )}
         {needsAgent && (
           <AiCreditsStatus apiHost={client.config().apiHost} credits={shownCredits} size={0} />
         )}
-      </Stack>
-    </Card>
+      </Flex>
+    </Box>
   )
 }

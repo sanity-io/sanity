@@ -1,12 +1,10 @@
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {CopyIcon} from '@sanity/icons/Copy'
-import {Card, rem, Stack, Tab, TabList, TabPanel, Text as SanityText, useTheme} from '@sanity/ui'
 import {useEffect, useMemo, useState} from 'react'
 import {useTranslation} from 'sanity/i18n'
-import {Text, Box, Flex, Button} from 'ui5'
+import {Box, Button, Flex, Text, VStack} from 'ui5'
 
 import {useVisionTelemetry} from '../../../__telemetry__/useVisionTelemetry'
-import {createHighlightSpecs} from '../../../codemirror/useCodemirrorTheme'
 import {visionLocaleNamespace} from '../../../i18n'
 import {encodedQuerySize, QUERY_URL_SIZE_LIMIT} from '../../../util/queryRequestMethod'
 import {useCopyToClipboard} from '../../hooks/useCopyToClipboard'
@@ -26,8 +24,10 @@ import {highlightSnippet} from '../../util/highlightSnippet'
 import {CopyButton} from '../CopyButton'
 import * as overlays from '../overlays.module.css'
 import * as styles from '../redesign.module.css'
+import {createSyntaxHighlightSpecs} from '../syntaxHighlightSpecs'
 import * as themeStyles from '../themeTokens.module.css'
 import {VisionDialog} from '../VisionDialog'
+import {VisionTab, VisionTabList} from '../VisionTabs'
 
 const COPIED_FEEDBACK_MS = 1500
 
@@ -43,17 +43,13 @@ export interface ExportQueryDialogProps {
  */
 function HighlightedCode(props: {file: ExportSnippetFile}) {
   const {file} = props
-  const theme = useTheme()
-  const specs = useMemo(() => createHighlightSpecs(theme), [theme])
+  const specs = useMemo(() => createSyntaxHighlightSpecs(), [])
   const spans = useMemo(() => highlightSnippet(file, specs), [file, specs])
-  // oxlint-disable-next-line no-deprecated -- the editors' theme reads the same v1 fonts
-  const {family, sizes} = theme.sanity.fonts.code
-  const size = sizes[1]
   return (
     <pre
       className={styles.exportCodeBlock}
       data-language={file.language}
-      style={{fontFamily: family, fontSize: rem(size.fontSize), lineHeight: rem(size.lineHeight)}}
+      style={{font: 'var(--sui-code-1)'}}
     >
       <code>
         {spans.map((span, index) => {
@@ -88,7 +84,7 @@ function SnippetFile(props: {
   const {file, index, onCopy} = props
   const {t} = useTranslation(visionLocaleNamespace)
   return (
-    <Card border data-testid="vision-export-file" overflow="hidden" radius={2} tone="transparent">
+    <Box border data-testid="vision-export-file" overflow="hidden" radius={2}>
       {file.path && (
         <Flex
           alignItems="center"
@@ -99,10 +95,10 @@ function SnippetFile(props: {
           paddingRight={1}
           paddingY={1}
         >
-          <Box flexGrow={1} style={{minWidth: 0}}>
-            <SanityText muted size={1} textOverflow="ellipsis">
+          <Box flexGrow={1} minWidth="0">
+            <Text as="div" muted size={1} truncate={1}>
               <code data-testid="vision-export-file-path">{file.path}</code>
-            </SanityText>
+            </Text>
           </Box>
           <CopyButton
             label={t('vision.export-query.copy-file')}
@@ -114,7 +110,7 @@ function SnippetFile(props: {
       <Box className={cx(styles.codeBlock, styles.exportCode)} padding={3}>
         <HighlightedCode file={file} />
       </Box>
-    </Card>
+    </Box>
   )
 }
 
@@ -179,25 +175,22 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
 
   return (
     <VisionDialog
-      animate
       data-testid="vision-export-query-dialog"
       header={t('vision.export-query.title')}
       id="vision-export-query-dialog"
-      onClickOutside={onClose}
       onClose={onClose}
       width={2}
     >
       <Box className={themeStyles.themeTokens} padding={4}>
-        <Stack gap={4}>
+        <VStack gap={4}>
           <Text muted size={1} as="div" trim={true}>
             {t('vision.export-query.description')}
           </Text>
           <Box className={styles.exportTabs}>
-            <TabList gap={1}>
+            <VisionTabList>
               {snippets.map((snippet) => (
-                <Tab
+                <VisionTab
                   aria-controls={`vision-export-${snippet.id}-panel`}
-                  fontSize={1}
                   id={`vision-export-${snippet.id}-tab`}
                   key={snippet.id}
                   label={snippet.title}
@@ -205,20 +198,21 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
                   selected={snippet.id === active.id}
                 />
               ))}
-            </TabList>
+            </VisionTabList>
           </Box>
-          <TabPanel
+          <div
             aria-labelledby={`vision-export-${active.id}-tab`}
             id={`vision-export-${active.id}-panel`}
+            role="tabpanel"
           >
-            <Stack className={overlays.snippet} gap={3} key={active.id}>
+            <VStack className={overlays.snippet} gap={3} key={active.id}>
               {active.files.map((file, index) => (
                 <SnippetFile file={file} index={index} key={file.path ?? index} onCopy={copyFile} />
               ))}
-            </Stack>
-          </TabPanel>
+            </VStack>
+          </div>
           <Flex alignItems="center" gap={3} justifyContent="space-between">
-            <Stack gap={3}>
+            <VStack gap={3}>
               {active.usesToken && (
                 <Text data-testid="vision-export-token-note" muted size={1} as="div">
                   {t('vision.export-query.token-env-note', {
@@ -234,14 +228,13 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
                   })}
                 </Text>
               )}
-            </Stack>
+            </VStack>
             <Box flexShrink={0}>
               <Button
                 className={overlays.copyButton}
                 data-copied={copied ? 'true' : undefined}
                 data-testid="vision-export-query-copy"
                 iconStart={copied ? CheckmarkIcon : CopyIcon}
-                // oxlint-disable-next-line @sanity/i18n/no-attribute-string-literals -- button level, not user-facing copy
                 level="secondary"
                 onClick={() => void copyAll()}
                 text={
@@ -252,7 +245,7 @@ export function ExportQueryDialog({request, resolved, onClose}: ExportQueryDialo
               />
             </Box>
           </Flex>
-        </Stack>
+        </VStack>
       </Box>
     </VisionDialog>
   )

@@ -1,12 +1,11 @@
 import {type ThemedToken} from '@pierre/highlights/core'
-import {rem, useTheme, useTheme_v2 as useThemeV2} from '@sanity/ui'
 import {type CSSProperties, Fragment, useEffect, useMemo, useState} from 'react'
 
-import {createHighlightSpecs} from '../../codemirror/useCodemirrorTheme'
 import {visionSyntaxProperties} from '../util/codeDiffTheme'
 import {cx} from '../util/cx'
 import {type CodeHighlighter, type HighlightedCodeLanguage} from './highlightCode.lazy'
 import * as styles from './HighlightedCode.module.css'
+import {createSyntaxHighlightSpecs} from './syntaxHighlightSpecs'
 
 export type {HighlightedCodeLanguage}
 
@@ -57,13 +56,7 @@ export function HighlightedCode({
   className,
   'data-testid': testId,
 }: HighlightedCodeProps) {
-  const theme = useTheme()
-  const {font} = useThemeV2()
-  const codeSize = font.code.sizes[size]
-  const syntaxProperties = useMemo(
-    () => visionSyntaxProperties(createHighlightSpecs(theme)),
-    [theme],
-  )
+  const syntaxProperties = useMemo(() => visionSyntaxProperties(createSyntaxHighlightSpecs()), [])
 
   const syncTokens = useMemo(
     () => loadedHighlighter?.highlightSync(code, language) ?? null,
@@ -101,9 +94,7 @@ export function HighlightedCode({
   const style = {
     ...syntaxProperties,
     '--vision-syntax-foreground': 'var(--card-code-fg-color, var(--card-fg-color))',
-    'fontFamily': font.code.family,
-    'fontSize': rem(codeSize.fontSize),
-    'lineHeight': rem(codeSize.lineHeight),
+    'font': `var(--sui-code-${size})`,
   } as CSSProperties
 
   return (

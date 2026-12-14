@@ -1,0 +1,48 @@
+/*
+ * The surface of a controlled popover: the native popover box with the UA's border, padding and
+ * `Canvas` colors reset, painted with the card colors it inherits. It fades and scales in like
+ * `@sanity/ui` 5's own popovers: hidden until `:popover-open`, with `@starting-style` giving the
+ * transition its start.
+ */
+.popover {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  border-radius: var(--sui-radius-3);
+  box-shadow: var(--sui-shadow-3);
+  background-color: var(--card-bg-color);
+  color: var(--card-fg-color);
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.9;
+  transition: none;
+}
+
+.popover:popover-open {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  transition: var(--sui-fade-in-transition);
+}
+
+@starting-style {
+  .popover:popover-open {
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+/* The popover never outgrows the viewport, and its content shrinks with it */
+.constrained {
+  max-height: calc(100dvh - 2rem);
+  max-width: calc(100dvw - 2rem);
+}
+
+.matchesReferenceWidth {
+  width: anchor-size(width);
+}

@@ -1,0 +1,78 @@
+/*
+ * A text input with a list of suggestions. The input keeps the bordered `@sanity/ui` 5 look, and
+ * the buttons at its end sit on top of its padding. The rules repeat the class where they override
+ * a property of the input, as `ui5`'s component styles are not in a cascade layer.
+ */
+.autocomplete {
+  position: relative;
+}
+
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input {
+  width: 100%;
+}
+
+/* The input reserves room for the buttons at its end: `--autocomplete-end-slots` of 28px */
+.inputWithEndSlots.inputWithEndSlots {
+  padding-inline-end: calc(var(--autocomplete-end-slots, 0) * 28px + 4px);
+}
+
+.endAdornments {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 2px;
+  display: flex;
+  align-items: center;
+}
+
+.results {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 4px;
+  overflow: auto;
+}
+
+.resultsList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.defaultOption {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  overflow: hidden;
+  border-radius: var(--sui-radius-2);
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.defaultOption:hover,
+.defaultOption:focus-visible,
+.defaultOption[aria-selected='true'] {
+  background-color: var(--card-muted-bg-color);
+}
+
+/* The row of a custom option: as tall as its content, highlighted while it is the active one */
+.optionRow {
+  padding: var(--sui-space-2);
+  border-radius: var(--sui-radius-2);
+  cursor: pointer;
+}
+
+.optionRow:hover,
+.optionRow:focus-visible,
+.optionRow[data-selected] {
+  background-color: var(--card-muted-bg-color);
+}
