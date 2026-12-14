@@ -3,7 +3,7 @@ import {CloseIcon} from '@sanity/icons/Close'
 // oxlint-disable-next-line no-restricted-imports -- the label is an animated node; the studio Button types `text` as a string
 import {Button as UIButton, Card, type ButtonProps as UIButtonProps} from '@sanity/ui'
 import {clsx} from 'clsx'
-import {type MouseEvent, useCallback} from 'react'
+import {type MouseEvent, type ReactNode, useCallback} from 'react'
 import {Text, VStack} from 'ui5'
 
 import {Button} from '../../../ui-components/button/Button'
@@ -27,6 +27,12 @@ import {
  * full.
  */
 const LABEL_CHARACTER_LIMIT = 32
+
+/**
+ * With a second part (the variant beside the version or release), each part is cut at this many
+ * characters, so the two together stay about as wide as one full label.
+ */
+const PART_CHARACTER_LIMIT = 18
 
 /** Same cap as `ReleaseTitle`, so a long release name wraps in the tooltip. */
 const FULL_TEXT_TOOLTIP_MAX_WIDTH = '300px'
@@ -61,6 +67,11 @@ type GlobalPerspectiveButtonProps = {
    * measured width and clip it.
    */
   fullWidth?: boolean
+  /**
+   * A second value shown after the first, led by its own mark instead of a separator: the variant
+   * beside the version or release ("○ Drafts ◆ Musicians"). Each part is cut on its own.
+   */
+  secondary?: {icon: ReactNode; text: string}
 } & Omit<UIButtonProps, 'children' | 'icon' | 'iconRight' | 'mode' | 'text' | 'width'>
 
 /**
@@ -79,14 +90,34 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
     handleClearPerspective,
     pickerLabel,
     ref,
+    secondary,
     ...buttonProps
   } = props
   const {t} = useTranslation()
   const clearLabel = t('perspective.action.clear')
-  const uncutText = fullText ?? text
+  const uncutPrimary = fullText ?? text
+  const limit = secondary ? PART_CHARACTER_LIMIT : LABEL_CHARACTER_LIMIT
   // The full-width chip has room to show what fits, and cuts the rest with an ellipsis
-  const label = fullWidth ? text : truncateString(uncutText, LABEL_CHARACTER_LIMIT)
-  const showFullText = uncutText !== label
+  const label = fullWidth ? text : truncateString(uncutPrimary, limit)
+  const secondaryLabel = secondary
+    ? fullWidth
+      ? secondary.text
+      : truncateString(secondary.text, PART_CHARACTER_LIMIT)
+    : undefined
+  // The tooltip and the accessible name read both parts in full
+  const uncutText = secondary ? `${uncutPrimary} · ${secondary.text}` : uncutPrimary
+  const showFullText =
+    uncutPrimary !== label || (secondary !== undefined && secondary.text !== secondaryLabel)
+  const labelNode = secondary ? (
+    <span style={{display: 'inline-flex', alignItems: 'center', gap: 6, whiteSpace: 'nowrap'}}>
+      <span>{label}</span>
+      {secondary.icon}
+      <span>{secondaryLabel}</span>
+    </span>
+  ) : (
+    label
+  )
+  const labelKey = secondary ? `${label} · ${secondaryLabel}` : label
   // `MenuButton` forwards `aria-expanded` to its trigger. While the menu is open the tooltip would
   // sit over the menu's search field, so it is off.
   const menuOpen = buttonProps['aria-expanded'] === true || buttonProps['aria-expanded'] === 'true'
@@ -133,7 +164,7 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
       >
         <UIButton
           {...buttonProps}
-          aria-label={showFullText ? uncutText : buttonProps['aria-label']}
+          aria-label={showFullText || secondary ? uncutText : buttonProps['aria-label']}
           className={clsx(perspectiveButtonTrigger, fullWidth && perspectiveButtonTriggerFullWidth)}
           gap={2}
           icon={icon}
@@ -143,7 +174,13 @@ export function GlobalPerspectiveButton(props: GlobalPerspectiveButtonProps) {
           padding={2}
           ref={ref}
           radius={0}
-          text={fullWidth ? text : <AnimatedTextWidth text={label}>{label}</AnimatedTextWidth>}
+          text={
+            fullWidth ? (
+              labelNode
+            ) : (
+              <AnimatedTextWidth text={labelKey}>{labelNode}</AnimatedTextWidth>
+            )
+          }
         />
       </Tooltip>
 

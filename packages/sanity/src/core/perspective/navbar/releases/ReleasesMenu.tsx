@@ -75,8 +75,7 @@ function ReleasesMenuChip({
   const {displayTitle, fullTitle, selectedPerspective} = useReleasesLabel()
   // The chip names the whole view: the version or release, then the variant when one is picked
   const variantTitle = useSelectedVariantTitle()
-  const chipTitle = variantTitle ? `${displayTitle} · ${variantTitle}` : displayTitle
-  const chipFullTitle = variantTitle ? `${fullTitle ?? displayTitle} · ${variantTitle}` : fullTitle
+  // The variant follows the version or release in the chip, led by its mark rather than a dot
   // Drafts disabled coerces the default name to `published`, so a truthy name
   // is not enough to tell a selection from the default perspective.
   // Clearing resets the variant too, so the chip's × always returns to the default view
@@ -108,7 +107,7 @@ function ReleasesMenuChip({
   return (
     <GlobalPerspectiveButton
       data-testid="global-perspective-menu-button"
-      fullText={chipFullTitle}
+      fullText={fullTitle}
       fullWidth={fullWidth}
       handleClearPerspective={canClearPerspective ? handleClearPerspective : undefined}
       icon={
@@ -118,7 +117,10 @@ function ReleasesMenuChip({
           className={releasesMenuItemIcon}
         />
       }
-      text={chipTitle}
+      text={displayTitle}
+      secondary={
+        variantTitle ? {icon: <VariantMark size="inline" />, text: variantTitle} : undefined
+      }
       pickerLabel={pickerLabel}
       {...rest}
     />
