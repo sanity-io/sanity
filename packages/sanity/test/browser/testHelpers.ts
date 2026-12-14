@@ -295,15 +295,91 @@ function getPointerPark(): HTMLElement {
   return park
 }
 
+/** Where the real pointer rests: the element it is over, and the point to hover on it. */
+interface ParkSpot {
+  target: HTMLElement
+  position?: {x: number; y: number}
+}
+
+/**
+ * Controls a modal dialog's pointer park must avoid: parking on one would
+ * focus, press or tooltip it. The dialog's own `tabindex` is excluded.
+ */
+const INTERACTIVE_SELECTOR =
+  'a, button, input, select, textarea, summary, label, [role], [tabindex], [contenteditable], [data-ui="Tooltip"]'
+
+/** Inset of the candidate points from the dialog's corners, in CSS pixels. */
+const DIALOG_PARK_INSET_X = 8
+const DIALOG_PARK_INSET_Y = 6
+
+/**
+ * While a modal `<dialog>` is open, everything outside it is inert and takes
+ * no pointer events, so the body-level park cannot be hovered. Find the spot
+ * inside the topmost open modal dialog the pointer parks on instead: a
+ * non-interactive point near one of its corners, the first of top-left,
+ * top-right, bottom-left and bottom-right whose hit target is no control.
+ * Returns `undefined` when no modal dialog is open.
+ *
+ * Inert content is skipped by hit testing, so a dialog is the topmost one
+ * exactly when a point inside it hits it (or its content). Under nested modal
+ * dialogs the ones below are inert and never hit themselves.
+ */
+function findDialogParkSpot(): ParkSpot | undefined {
+  const dialogs = Array.from(window.document.querySelectorAll<HTMLDialogElement>('dialog:modal'))
+  for (const dialog of dialogs.reverse()) {
+    if (!isRendered(dialog)) continue
+    const rect = dialog.getBoundingClientRect()
+    const insetX = Math.min(DIALOG_PARK_INSET_X, rect.width / 2)
+    const insetY = Math.min(DIALOG_PARK_INSET_Y, rect.height / 2)
+    let fallback: ParkSpot | undefined
+    for (const [x, y] of [
+      [rect.left + insetX, rect.top + insetY],
+      [rect.right - insetX, rect.top + insetY],
+      [rect.left + insetX, rect.bottom - insetY],
+      [rect.right - insetX, rect.bottom - insetY],
+    ] as const) {
+      const hit = window.document.elementFromPoint(x, y)
+      if (!(hit instanceof HTMLElement) || !dialog.contains(hit)) continue
+      const spot: ParkSpot = {
+        target: dialog,
+        // Playwright measures `position` from the padding box.
+        position: {x: x - rect.left - dialog.clientLeft, y: y - rect.top - dialog.clientTop},
+      }
+      const control = hit === dialog ? null : hit.closest(INTERACTIVE_SELECTOR)
+      if (!control || !dialog.contains(control)) return spot
+      fallback ??= spot
+    }
+    if (fallback) return fallback
+  }
+  return undefined
+}
+
+async function hoverSpot(spot: ParkSpot): Promise<void> {
+  await userEvent.hover(spot.target, spot.position ? {position: spot.position} : undefined)
+}
+
+/**
+ * Move the real pointer to where it rests at the end of a test and return the
+ * spot. That is the park element (mounted if needed), or a point inside the
+ * topmost open modal dialog, which makes the rest of the page inert.
+ */
+async function parkPointerAtSpot(): Promise<ParkSpot> {
+  const spot = findDialogParkSpot() ?? {target: getPointerPark()}
+  await hoverSpot(spot)
+  return spot
+}
+
 /**
  * Move the real pointer onto the park element (mounting it if needed) and
- * return it. Used at the end of a test by `settleChromaticEndState`, by the
- * setup file's `beforeEach` so every test starts with the pointer on the park
- * in the bottom-right corner of the default viewport rather than at a fresh
- * page's top-left corner, and by its `afterEach` (after the viewport is
- * restored, before the park is removed) so the pointer rests in that corner
- * between tests rather than wherever the previous test's last click or its
- * reduced-viewport park left it.
+ * return it. Used by the setup file's `beforeEach` so every test starts with
+ * the pointer on the park in the bottom-right corner of the default viewport
+ * rather than at a fresh page's top-left corner, and by its `afterEach` (after
+ * the viewport is restored, before the park is removed) so the pointer rests
+ * in that corner between tests rather than wherever the previous test's last
+ * click or its reduced-viewport park left it. Both run with no dialog open
+ * (`afterEach` after `cleanup()`), so this always targets the park element;
+ * `settleChromaticEndState` uses `parkPointerAtSpot`, which parks inside an
+ * open modal dialog instead.
  */
 export async function parkPointer(): Promise<HTMLElement> {
   const park = getPointerPark()
@@ -315,10 +391,16 @@ export function removePointerPark(): void {
   window.document.querySelector(`[data-testid="${POINTER_PARK_TESTID}"]`)?.remove()
 }
 
-/** Elements matching `:hover` other than the root, body and the pointer park. */
-function hoveredOutside(park: HTMLElement): Element[] {
+/**
+ * Elements matching `:hover` other than the document root, body, and the
+ * parked-on element with its ancestors (the hover chain of the resting pointer).
+ */
+function hoveredOutside(spot: ParkSpot): Element[] {
   return Array.from(window.document.querySelectorAll(':hover')).filter(
-    (el) => el !== window.document.documentElement && el !== window.document.body && el !== park,
+    (el) =>
+      el !== window.document.documentElement &&
+      el !== window.document.body &&
+      !el.contains(spot.target),
   )
 }
 
@@ -349,7 +431,7 @@ function firstRendered(root: Element): HTMLElement | undefined {
  * descendant) for real puts it back into the tracked chain, and the next move
  * away clears it; parking after that leaves the tree hover-free.
  */
-async function reenterStaleWebkitHover(park: HTMLElement): Promise<void> {
+async function reenterStaleWebkitHover(park: ParkSpot): Promise<void> {
   for (let attempt = 0; attempt < 3; attempt++) {
     const stale = hoveredOutside(park)
     if (stale.length === 0) return
@@ -357,7 +439,7 @@ async function reenterStaleWebkitHover(park: HTMLElement): Promise<void> {
     if (!target) return
     // `force` skips actionability waits: only the pointer position matters.
     await userEvent.hover(target, {force: true})
-    await userEvent.hover(park)
+    await hoverSpot(park)
   }
 }
 
@@ -371,9 +453,9 @@ async function reenterStaleWebkitHover(park: HTMLElement): Promise<void> {
  * park can be hovered while the pointer rests on it, so whenever the tree
  * reads hovered, move the pointer onto the park again before reading it.
  */
-async function hoveredAfterFirefoxResync(park: HTMLElement): Promise<Element[]> {
+async function hoveredAfterFirefoxResync(park: ParkSpot): Promise<Element[]> {
   if (server.browser === 'firefox' && hoveredOutside(park).length > 0) {
-    await userEvent.hover(park)
+    await hoverSpot(park)
   }
   return hoveredOutside(park)
 }
@@ -979,7 +1061,7 @@ export function testHelpers() {
       // real pointer move does. Park it on a transparent element in the
       // bottom-right corner, then assert the rendered tree is hover-free and
       // that React hover state (field actions) has flushed.
-      const park = await parkPointer()
+      const park = await parkPointerAtSpot()
       if (server.browser === 'webkit') await reenterStaleWebkitHover(park)
       const parkedAt = performance.now()
       const hovered = async () => (await hoveredAfterFirefoxResync(park)).map(describeElement)
