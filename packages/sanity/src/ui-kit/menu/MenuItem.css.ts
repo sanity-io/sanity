@@ -64,15 +64,3 @@ export const hotkeys = css({
   // The keys are taller than the line of text; the row keeps its height
   marginBlock: '-4px',
 })
-
-/** The subtitle sits closer to the title than a line gap */
-export const menuItemSubtitle = css({
-  marginTop: '2px',
-})
-
-export const menuItemColumn = css({
-  display: 'flex',
-  flexDirection: 'column',
-  flex: '1',
-  minWidth: '0',
-})

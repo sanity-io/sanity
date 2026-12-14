@@ -218,7 +218,7 @@ export const gridParentDefs: PropDefs = {
 }
 
 /** @internal */
-export const gridChildDefs: PropDefs = {
+const gridChildDefs: PropDefs = {
   gridColumn: freeDef(free.gridColumnVars, free.gridColumn, toGridLine),
   gridColumnStart: freeDef(free.gridColumnStartVars, free.gridColumnStart),
   gridColumnEnd: freeDef(free.gridColumnEndVars, free.gridColumnEnd),
@@ -259,7 +259,7 @@ export const gridAliasDefs: PropDefs = {
 }
 
 /** @internal */
-export const displayDefs: PropDefs = {display: layout.display}
+const displayDefs: PropDefs = {display: layout.display}
 
 /** @internal */
 export const positionDefs: PropDefs = {
@@ -273,10 +273,10 @@ export const positionDefs: PropDefs = {
 }
 
 /** @internal */
-export const sizingDefs: PropDefs = {sizing: layout.sizing}
+const sizingDefs: PropDefs = {sizing: layout.sizing}
 
 /** @internal */
-export const borderDefs: PropDefs = {
+const borderDefs: PropDefs = {
   border: shape.border,
   borderTop: shape.borderTop,
   borderRight: shape.borderRight,

@@ -5,6 +5,5 @@ export {
   type PropDefs,
   resolveProps,
   type Responsive,
-  toPx,
   type UnionClassMap,
 } from './resolve'
