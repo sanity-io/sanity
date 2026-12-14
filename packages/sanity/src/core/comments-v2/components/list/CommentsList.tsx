@@ -1,8 +1,10 @@
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {type CurrentUser} from '@sanity/types'
-import {BoundaryElementProvider} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {memo, useMemo, useState, type RefAttributes} from 'react'
-import {Flex} from 'ui5'
 
+import {BoundaryElementProvider} from '../../../astryx'
 import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {type CommentsSelectedPath} from '../../context/selected-path/types'
 import {applyCommentsGroupAttr} from '../../hooks/useCommentsScroll'
@@ -17,6 +19,31 @@ import {
 import {CommentsListItem} from './CommentsListItem'
 import {CommentsListStatus} from './CommentsListStatus'
 import {CommentThreadLayout} from './CommentThreadLayout'
+
+const styles = stylex.create({
+  root: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    height: '100%',
+    overflow: 'hidden',
+  },
+  list: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    gap: primitives['--sanity-space-1'],
+    listStyle: 'none',
+    margin: 0,
+    overflow: 'auto',
+    paddingBottom: primitives['--sanity-space-6'],
+    paddingInline: primitives['--sanity-space-3'],
+    paddingTop: primitives['--sanity-space-1'],
+  },
+  group: {
+    flexShrink: 0,
+    listStyle: 'none',
+    paddingTop: primitives['--sanity-space-3'],
+  },
+})
 
 interface GroupedComments {
   [field: string]: CommentThreadItem[]
@@ -99,22 +126,14 @@ function CommentsListInner(props: CommentsListProps & RefAttributes<HTMLUListEle
     selectedPath,
     status,
   } = props
-  const [boundaryElement, setBoundaryElement] = useState<HTMLDivElement | null>(null)
+  const [boundaryElement, setBoundaryElement] = useState<HTMLElement | null>(null)
 
   const groupedThreads = useMemo(() => Object.entries(groupThreads(comments)), [comments])
 
   const showComments = !loading && !error && groupedThreads.length > 0
 
   return (
-    <Flex
-      data-testid="comments-list"
-      flexDirection="column"
-      flexBasis="0%"
-      flexGrow={1}
-      height="100%"
-      overflow="hidden"
-      ref={setBoundaryElement}
-    >
+    <VStack data-testid="comments-list" ref={setBoundaryElement} xstyle={styles.root}>
       {mode !== 'upsell' && (
         <CommentsListStatus
           error={error}
@@ -125,18 +144,7 @@ function CommentsListInner(props: CommentsListProps & RefAttributes<HTMLUListEle
       )}
 
       {(showComments || beforeListNode) && (
-        <Flex
-          as="ul"
-          flexBasis="0%"
-          flexGrow={1}
-          overflow="auto"
-          padding={3}
-          paddingTop={1}
-          paddingBottom={6}
-          gap={1}
-          ref={ref}
-          flexDirection="column"
-        >
+        <VStack as="ul" ref={ref} xstyle={styles.list}>
           {beforeListNode}
 
           <BoundaryElementProvider element={boundaryElement}>
@@ -156,13 +164,11 @@ function CommentsListInner(props: CommentsListProps & RefAttributes<HTMLUListEle
                 selectedPath?.fieldPath === fieldPath && !selectedPath.threadId
 
               return (
-                <Flex
+                <VStack
                   key={fieldPath}
                   as="li"
-                  paddingTop={3}
                   {...applyCommentsGroupAttr(firstThreadId)}
-                  flexDirection="column"
-                  flexShrink={0}
+                  xstyle={styles.group}
                 >
                   <CommentThreadLayout
                     key={fieldPath}
@@ -219,13 +225,13 @@ function CommentsListInner(props: CommentsListProps & RefAttributes<HTMLUListEle
                       )
                     })}
                   </CommentThreadLayout>
-                </Flex>
+                </VStack>
               )
             })}
           </BoundaryElementProvider>
-        </Flex>
+        </VStack>
       )}
-    </Flex>
+    </VStack>
   )
 }
 

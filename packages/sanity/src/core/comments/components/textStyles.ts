@@ -5,10 +5,4 @@ export const textStyles = stylex.create({
   muted: {
     color: 'var(--card-muted-fg-color)',
   },
-  breakWord: {
-    wordBreak: 'break-word',
-  },
-  center: {
-    textAlign: 'center',
-  },
 })

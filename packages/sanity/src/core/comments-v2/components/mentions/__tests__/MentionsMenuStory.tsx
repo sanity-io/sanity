@@ -1,28 +1,37 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
+import {textStyles} from '../../textStyles'
 import {MentionsMenu} from '../MentionsMenu'
 
 const NOOP = () => undefined
 
+const styles = stylex.create({
+  frame: {
+    maxWidth: '280px',
+  },
+})
+
 /**
- * Chromatic sentinel for the comments-v2 mentions empty state after the
- * ui5 Box padding migration. The populated path renders MentionsMenuItem
- * (useUser + skeleton) and is skipped. Copy is locale-fixture only.
+ * Chromatic sentinel for the comments-v2 mentions empty state.
+ * The populated path renders MentionsMenuItem (useUser + skeleton) and is
+ * skipped. Grid harness for the co-located Storybook CSF file.
  */
 export function MentionsMenuStory() {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 280}}>
+      <StudioCard padding={4} xstyle={styles.frame}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
             no users
           </Text>
           <MentionsMenu loading={false} onSelect={NOOP} options={[]} />
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

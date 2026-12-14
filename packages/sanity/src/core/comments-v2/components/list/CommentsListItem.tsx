@@ -1,6 +1,9 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {type CurrentUser} from '@sanity/types'
-import {type AvatarSize, useLayer} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {
   type KeyboardEvent,
   memo,
@@ -10,10 +13,11 @@ import {
   useRef,
   useState,
 } from 'react'
-import {css, styled} from 'styled-components'
-import {type PaddingProps, Flex, VStack} from 'ui5'
 
+import {spacePx} from '../../../../ui-components/_shared/space'
 import {Button} from '../../../../ui-components/button/Button'
+import {useLayer} from '../../../astryx'
+import {type AvatarSize} from '../../../components/userAvatar/UserAvatar'
 import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {type CommentsSelectedPath} from '../../context/selected-path/types'
@@ -33,7 +37,7 @@ import {SpacerAvatar} from '../avatars/SpacerAvatar'
 import {CommentInput, type CommentInputHandle} from '../pte/comment-input/CommentInput'
 import {canDeleteComment, canEditComment} from './commentPermissions'
 import {CommentsListItemLayout} from './CommentsListItemLayout'
-import {ThreadCard} from './styles'
+import {ThreadCard} from './ThreadCard'
 
 const EMPTY_ARRAY: [] = []
 
@@ -48,50 +52,47 @@ const DEFAULT_AVATAR_CONFIG: CommentsListItemProps['avatarConfig'] = {
 
 // data-active = when the comment is selected
 // data-hovered = when the mouse is over the comment
-const StyledThreadCard = styled(ThreadCard)(() => {
-  return css`
-    position: relative;
-
-    &:has(> [data-ui='GhostButton']:focus:focus-visible) {
-      box-shadow:
-        inset 0 0 0 1px var(--card-border-color),
-        0 0 0 1px var(--card-bg-color),
-        0 0 0 2px var(--card-focus-ring-color);
-    }
-
-    // The hover styles is managed with the [data-hovered] attribute instead of the :hover pseudo class
-    // since we want to show the hover styles when hovering over the menu items in the context menu as well.
-    // The context menu is rendered using a portal, so the :hover pseudo class won't work when hovering over
-    // the menu items.
-    &:not([data-active='true']) {
-      @media (hover: hover) {
-        &[data-hovered='true'] {
-          [data-root-menu='true'] {
-            opacity: 1;
-          }
-        }
-      }
-    }
-  `
+const styles = stylex.create({
+  card: {
+    boxShadow: {
+      'default': null,
+      ':has(> [data-ui="GhostButton"]:focus-visible)':
+        'inset 0 0 0 1px var(--card-border-color), 0 0 0 1px var(--card-bg-color), 0 0 0 2px var(--card-focus-ring-color)',
+    },
+    position: 'relative',
+  },
+  ghostButton: {
+    appearance: 'none',
+    background: 'none',
+    border: 0,
+    bottom: 0,
+    left: 0,
+    margin: 0,
+    opacity: 0,
+    padding: 0,
+    position: 'absolute',
+    right: 0,
+    top: 0,
+  },
+  list: {
+    gap: primitives['--sanity-space-4'],
+    listStyle: 'none',
+    margin: 0,
+    padding: 0,
+  },
+  listPadding: (padding: string) => ({
+    padding,
+  }),
+  noReplyPadding: {
+    paddingBottom: primitives['--sanity-space-1'],
+  },
+  item: {
+    listStyle: 'none',
+  },
+  expand: {
+    paddingBlock: primitives['--sanity-space-1'],
+  },
 })
-
-const ExpandButton = styled(Button)(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {medium} = theme.sanity.fonts.text.weights
-
-  return css`
-    font-weight: ${medium};
-  `
-})
-
-const GhostButton = styled.button`
-  opacity: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  left: 0;
-`
 
 export interface CommentsListItemProps {
   avatarConfig?: {
@@ -103,7 +104,8 @@ export interface CommentsListItemProps {
   canReply?: boolean
   currentUser: CurrentUser
   hasReferencedValue?: boolean
-  innerPadding?: PaddingProps['padding']
+  /** A spacing index of the padding around the thread's comments. */
+  innerPadding?: number
   isSelected: boolean
   mentionOptions: UserListWithPermissionsHookValue
   mode: CommentsUIMode
@@ -249,7 +251,7 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
   }`
 
   return (
-    <StyledThreadCard
+    <ThreadCard
       data-active={isSelected ? 'true' : 'false'}
       data-hovered={mouseOver ? 'true' : 'false'}
       data-testid="comments-list-item"
@@ -257,22 +259,26 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
       onClick={handleThreadRootClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      xstyle={styles.card}
     >
-      <GhostButton
-        data-ui="GhostButton"
+      <button
+        {...stylex.props(styles.ghostButton)}
         aria-label={t('list-item.go-to-field-button.aria-label')}
+        data-ui="GhostButton"
+        type="button"
       />
 
-      <Flex
+      <VStack
         as="ul"
-        padding={innerPadding}
         // Add some extra padding to the bottom if there is no reply input.
         // This is to make the UI look more balanced.
-        paddingBottom={canReply ? undefined : 1}
-        gap={4}
-        flexDirection="column"
+        xstyle={[
+          styles.list,
+          innerPadding !== undefined && styles.listPadding(spacePx(innerPadding)),
+          !canReply && styles.noReplyPadding,
+        ]}
       >
-        <VStack as="li" {...applyCommentIdAttr(parentComment._id)}>
+        <VStack as="li" {...applyCommentIdAttr(parentComment._id)} xstyle={styles.item}>
           <CommentsListItemLayout
             avatarSize={avatarConfig.avatarSize}
             canDelete={canDeleteComment(parentComment, currentUser.sanityUserId)}
@@ -294,25 +300,27 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
             onReactionSelect={onReactionSelect}
             onStatusChange={onStatusChange}
             readOnly={readOnly}
+            showParentMenu={mouseOver && !isSelected}
             withAvatar={avatarConfig.parentCommentAvatar}
           />
         </VStack>
 
         {showCollapseButton && collapsed && (
-          <Flex gap={1} paddingY={1}>
+          <HStack gap={1} xstyle={styles.expand}>
             <SpacerAvatar />
 
-            <ExpandButton
+            <Button
               iconRight={ChevronDownIcon}
               mode="bleed"
               onClick={handleExpand}
               text={expandButtonText}
+              tooltipProps={null}
             />
-          </Flex>
+          </HStack>
         )}
 
         {splicedReplies.map((reply) => (
-          <VStack key={reply._id} as="li" {...applyCommentIdAttr(reply._id)}>
+          <VStack key={reply._id} as="li" {...applyCommentIdAttr(reply._id)} xstyle={styles.item}>
             <CommentsListItemLayout
               avatarSize={avatarConfig.avatarSize}
               canDelete={canDeleteComment(reply, currentUser.sanityUserId)}
@@ -358,7 +366,7 @@ export const CommentsListItem = memo(function CommentsListItem(props: CommentsLi
             withAvatar={avatarConfig.replyAvatar}
           />
         )}
-      </Flex>
-    </StyledThreadCard>
+      </VStack>
+    </ThreadCard>
   )
 })

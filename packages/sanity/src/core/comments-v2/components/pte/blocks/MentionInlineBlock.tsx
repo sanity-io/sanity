@@ -1,31 +1,25 @@
-import {TextSkeleton} from '@sanity/ui'
-import {css, styled} from 'styled-components'
-import {Text, Flex} from 'ui5'
+import {HStack} from '@astryxdesign/core/HStack'
+import {Skeleton} from '@astryxdesign/core/Skeleton'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives, semantic} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
+import * as stylex from '@stylexjs/stylex'
 
 import {Tooltip} from '../../../../../ui-components/tooltip/Tooltip'
 import {useCurrentUser, useUser} from '../../../../store/user/hooks'
 import {CommentsAvatar} from '../../avatars/CommentsAvatar'
 
-const Span = styled.span(({theme}) => {
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {regular} = theme.sanity.fonts?.text.weights || {}
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {hovered} = theme.sanity.color?.card || {}
-  // oxlint-disable-next-line no-deprecated -- will fix in follow up PR
-  const {bg} = theme.sanity.color.selectable?.caution.pressed || {}
-
-  return css`
-    font-weight: ${regular};
-    color: var(--card-link-fg-color);
-    border-radius: 2px;
-    background-color: ${hovered.bg};
-    padding: 1px;
-    box-sizing: border-box;
-
-    &[data-active='true'] {
-      background-color: ${bg};
-    }
-  `
+const styles = stylex.create({
+  mention: {
+    backgroundColor: {
+      'default': semantic['--sanity-color-selectable-default-hovered-bg'],
+      ':is([data-active="true"])': semantic['--sanity-color-selectable-caution-pressed-bg'],
+    },
+    borderRadius: '2px',
+    boxSizing: 'border-box',
+    color: 'var(--card-link-fg-color)',
+    fontWeight: primitives['--sanity-font-text-weight-regular'],
+    padding: '1px',
+  },
 })
 
 interface MentionInlineBlockProps {
@@ -40,13 +34,11 @@ export function MentionInlineBlock(props: MentionInlineBlockProps) {
 
   if (!user || loading)
     return (
-      <TextSkeleton
+      <Skeleton
         data-testid="comment-mentions-loading-skeleton"
-        style={{width: '10ch'}}
-        size={0}
-        muted
+        height={primitives['--sanity-font-text-0-line-height']}
         radius={1}
-        animated
+        width="10ch"
       />
     )
 
@@ -54,20 +46,24 @@ export function MentionInlineBlock(props: MentionInlineBlockProps) {
     <Tooltip
       portal
       content={
-        <Flex alignItems="center" gap={2}>
-          <Flex>
+        <HStack align="center" gap={2}>
+          <HStack>
             <CommentsAvatar user={user} />
-          </Flex>
+          </HStack>
 
-          <Text size={1} as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="supporting">
             {user.displayName}
           </Text>
-        </Flex>
+        </HStack>
       }
     >
-      <Span data-selected={selected} data-active={currentUser?.sanityUserId === userId}>
+      <span
+        {...stylex.props(styles.mention)}
+        data-active={currentUser?.sanityUserId === userId}
+        data-selected={selected}
+      >
         @{user.displayName}
-      </Span>
+      </span>
     </Tooltip>
   )
 }

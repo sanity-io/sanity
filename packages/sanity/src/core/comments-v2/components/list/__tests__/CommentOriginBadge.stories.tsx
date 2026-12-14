@@ -1,13 +1,22 @@
-import {Card} from '@sanity/ui'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
+import {textStyles} from '../../textStyles'
 import {CommentOriginBadge} from '../CommentOriginBadge'
+
+const styles = stylex.create({
+  frame: {
+    maxWidth: '420px',
+  },
+})
 
 /**
  * Draft vs published origin pills on comments-v2 list items. Chromatic sentinel for caution /
- * positive badge dot colors on the ring and disc (`--sui-icon-color` on the svg).
+ * positive badge dot colors on the ring and disc.
  */
 const meta = {
   title: 'Comments (v2)/Origin Badge',
@@ -27,21 +36,21 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {origin: 'draft'},
   render: () => (
-    <Card padding={4} style={{maxWidth: 420}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} xstyle={styles.frame}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
             from draft
           </Text>
           <CommentOriginBadge origin="draft" />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
             from published
           </Text>
           <CommentOriginBadge origin="published" />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

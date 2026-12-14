@@ -1,18 +1,42 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Text} from '@astryxdesign/core/Text'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {CheckmarkIcon} from '@sanity/icons/Checkmark'
 import {ChevronDownIcon} from '@sanity/icons/ChevronDown'
 import {CloseIcon} from '@sanity/icons/Close'
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, type RefAttributes} from 'react'
-import {Text, Flex} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Menu} from '../../../../ui-components/menu/Menu'
 import {MenuButton} from '../../../../ui-components/menuButton/MenuButton'
 import {MenuItem} from '../../../../ui-components/menuItem/MenuItem'
+import {StudioCard} from '../../../astryx'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentStatus, type CommentsUIMode} from '../../types'
-import {root} from './CommentsInspectorHeader.css'
+
+const styles = stylex.create({
+  root: {
+    lineHeight: 0,
+    position: 'relative',
+    zIndex: 1,
+  },
+  title: {
+    flexBasis: '0%',
+    flexGrow: 1,
+    paddingBlock: primitives['--sanity-space-2'],
+    paddingInline: primitives['--sanity-space-3'],
+  },
+  actions: {
+    flexBasis: 'auto',
+    flexGrow: 0,
+    flexShrink: 0,
+  },
+  menu: {
+    width: '180px',
+  },
+})
 
 interface CommentsInspectorHeaderProps {
   onClose: () => void
@@ -31,15 +55,15 @@ export function CommentsInspectorHeader(
   const handleSetResolvedView = useCallback(() => onViewChange('resolved'), [onViewChange])
 
   return (
-    <Card className={root} ref={ref}>
-      <Flex padding={2}>
-        <Flex alignItems="center" flexBasis="0%" flexGrow={1} gap={2} paddingY={2} padding={3}>
-          <Text as="h1" size={1} weight="medium" trim={true}>
+    <StudioCard ref={ref} xstyle={styles.root}>
+      <HStack padding={2}>
+        <HStack align="center" gap={2} xstyle={styles.title}>
+          <Text as="h1" color="inherit" hasCapsize type="label">
             {t('feature-name')}
           </Text>
-        </Flex>
+        </HStack>
 
-        <Flex flexBasis="auto" flexGrow={0} flexShrink={0} padding={1} gap={2}>
+        <HStack gap={2} padding={1} xstyle={styles.actions}>
           <MenuButton
             id="comment-status-menu-button"
             button={
@@ -54,7 +78,7 @@ export function CommentsInspectorHeader(
               />
             }
             menu={
-              <Menu style={{width: '180px'}}>
+              <Menu {...stylex.props(styles.menu)}>
                 <MenuItem
                   iconRight={view === 'open' ? CheckmarkIcon : undefined}
                   onClick={handleSetOpenView}
@@ -83,8 +107,8 @@ export function CommentsInspectorHeader(
             onClick={onClose}
             tooltipProps={{content: t('close-pane-button-text')}}
           />
-        </Flex>
-      </Flex>
-    </Card>
+        </HStack>
+      </HStack>
+    </StudioCard>
   )
 }

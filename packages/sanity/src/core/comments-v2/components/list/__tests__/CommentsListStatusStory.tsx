@@ -1,50 +1,60 @@
-import {Card} from '@sanity/ui'
-import {Text, VStack} from 'ui5'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
+import {textStyles} from '../../textStyles'
 import {CommentsListStatus} from '../CommentsListStatus'
 
-const FRAME_STYLE = {height: 200, display: 'flex'} as const
+const styles = stylex.create({
+  root: {
+    maxWidth: '420px',
+  },
+  frame: {
+    display: 'flex',
+    height: '200px',
+  },
+})
 const LIST_ERROR = new Error('comments failed to load')
 
 /**
- * Chromatic sentinel for comments-v2 list empty and error chrome after the
- * ui5 Flex/VStack/Container migration. Centered muted copy depends on Flex
- * alignment plus Container padding — a mix TypeScript will not catch.
- * Loading is omitted (spinner). Copy is locale-fixture only.
+ * Chromatic sentinel for comments-v2 list empty and error chrome. Centered muted copy depends on
+ * the stack alignment plus the container padding — a mix TypeScript will not catch. Loading is
+ * omitted (spinner). Copy is locale-fixture only.
  */
 export function CommentsListStatusStory() {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card padding={4} style={{maxWidth: 420}}>
-        <VStack gap={5}>
+      <StudioCard padding={4} xstyle={styles.root}>
+        <VStack gap={8}>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
               empty open
             </Text>
-            <div style={FRAME_STYLE}>
+            <div {...stylex.props(styles.frame)}>
               <CommentsListStatus error={null} hasNoComments loading={false} status="open" />
             </div>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
               empty resolved
             </Text>
-            <div style={FRAME_STYLE}>
+            <div {...stylex.props(styles.frame)}>
               <CommentsListStatus error={null} hasNoComments loading={false} status="resolved" />
             </div>
           </VStack>
           <VStack gap={2}>
-            <Text muted size={1} weight="medium" as="div" trim={true}>
+            <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
               error
             </Text>
-            <div style={FRAME_STYLE}>
+            <div {...stylex.props(styles.frame)}>
               <CommentsListStatus error={LIST_ERROR} hasNoComments loading={false} status="open" />
             </div>
           </VStack>
         </VStack>
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }

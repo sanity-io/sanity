@@ -1,17 +1,18 @@
+import {HStack} from '@astryxdesign/core/HStack'
+import {Icon} from '@astryxdesign/core/Icon'
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
+import {primitives} from '@repo/eval-sanity-theme/astryx/tokens.stylex.ts'
 import {AddCommentIcon} from '@sanity/icons/AddComment'
 import {CommentIcon} from '@sanity/icons/Comment'
 import {type CurrentUser, type PortableTextBlock} from '@sanity/types'
-import {
-  // oxlint-disable-next-line no-restricted-imports
-  Button as SanityUIButton,
-  useClickOutsideEvent,
-} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 import {useCallback, useMemo, useRef, useState} from 'react'
-import {Text, Flex, Icon} from 'ui5'
 
 import {Button} from '../../../../ui-components/button/Button'
 import {Popover} from '../../../../ui-components/popover/Popover'
 import {Tooltip} from '../../../../ui-components/tooltip/Tooltip'
+import {useClickOutsideEvent} from '../../../astryx'
 import {type UserListWithPermissionsHookValue} from '../../../hooks/useUserListWithPermissions'
 import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {Translate} from '../../../i18n/Translate'
@@ -22,7 +23,19 @@ import {
 import {hasCommentMessageValue} from '../../helpers'
 import {commentsLocaleNamespace} from '../../i18n'
 import {type CommentMessage} from '../../types'
-import {contentStack} from './CommentsFieldButton.css'
+
+const styles = stylex.create({
+  content: {
+    gap: primitives['--sanity-space-4'],
+    width: '320px',
+  },
+  icon: {
+    margin: '-0.375rem',
+  },
+  muted: {
+    color: 'var(--card-muted-fg-color)',
+  },
+})
 
 interface CommentsFieldButtonProps {
   count: number
@@ -135,7 +148,7 @@ export function CommentsFieldButton(props: CommentsFieldButtonProps) {
     )
 
     const content = (
-      <Flex className={contentStack} padding={2} gap={4} flexDirection="column">
+      <VStack padding={2} xstyle={styles.content}>
         <CommentInput
           currentUser={currentUser}
           focusLock
@@ -151,7 +164,7 @@ export function CommentsFieldButton(props: CommentsFieldButtonProps) {
           ref={commentInputHandle}
           value={value}
         />
-      </Flex>
+      </VStack>
     )
 
     return (
@@ -186,20 +199,19 @@ export function CommentsFieldButton(props: CommentsFieldButtonProps) {
 
   return (
     <Tooltip portal placement="top" content={t('field-button.content', {count})}>
-      <SanityUIButton
+      <Button
         aria-label={t('field-button.aria-label-open')}
         mode="bleed"
         onClick={onClick}
-        padding={2}
-        gap={2}
+        tooltipProps={null}
       >
-        <Flex alignItems="center" gap={2}>
-          <Icon muted size={1} icon={CommentIcon} style={{margin: '-0.375rem'}} />
-          <Text size={0} as="div" trim={true}>
+        <HStack align="center" gap={2}>
+          <Icon color="inherit" icon={CommentIcon} size="md" xstyle={[styles.icon, styles.muted]} />
+          <Text as="div" color="inherit" hasCapsize size="xsm">
             {count > 9 ? '9+' : count}
           </Text>
-        </Flex>
-      </SanityUIButton>
+        </HStack>
+      </Button>
     </Tooltip>
   )
 }

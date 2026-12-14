@@ -1,10 +1,19 @@
+import {Text} from '@astryxdesign/core/Text'
+import {VStack} from '@astryxdesign/core/VStack'
 import {type PortableTextBlock} from '@sanity/types'
-import {Card} from '@sanity/ui'
 import {type Meta, type StoryObj} from '@storybook/react-vite'
-import {Text, VStack} from 'ui5'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
+import {textStyles} from '../../textStyles'
 import {CommentsListItemReferencedValue} from '../CommentsListItemReferencedValue'
+
+const styles = stylex.create({
+  frame: {
+    maxWidth: '420px',
+  },
+})
 
 const QUOTE: PortableTextBlock[] = [
   {
@@ -17,7 +26,7 @@ const QUOTE: PortableTextBlock[] = [
 ]
 
 /**
- * Chromatic sentinel for the ui5 Box quote (referenced vs missing). Quote
+ * Chromatic sentinel for the quote (referenced vs missing). Quote
  * text is a static portable-text fixture (no timestamps).
  */
 const meta = {
@@ -38,21 +47,21 @@ type Story = StoryObj<typeof meta>
 export const States: Story = {
   args: {hasReferencedValue: true, value: QUOTE},
   render: () => (
-    <Card padding={4} style={{maxWidth: 420}}>
-      <VStack gap={5}>
+    <StudioCard padding={4} xstyle={styles.frame}>
+      <VStack gap={8}>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
             referenced
           </Text>
           <CommentsListItemReferencedValue hasReferencedValue value={QUOTE} />
         </VStack>
         <VStack gap={2}>
-          <Text muted size={1} weight="medium" as="div" trim={true}>
+          <Text as="div" color="inherit" hasCapsize type="label" xstyle={textStyles.muted}>
             missing referenced value
           </Text>
           <CommentsListItemReferencedValue hasReferencedValue={false} value={QUOTE} />
         </VStack>
       </VStack>
-    </Card>
+    </StudioCard>
   ),
 }

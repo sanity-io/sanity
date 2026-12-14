@@ -1,10 +1,18 @@
-import {Card} from '@sanity/ui'
+import * as stylex from '@stylexjs/stylex'
 
 import {TestWrapper} from '../../../../../../test/browser/TestWrapper'
+import {StudioCard} from '../../../../astryx'
 import {commentsUsEnglishLocaleBundle} from '../../../i18n'
 import {CommentsInspectorUnavailable} from '../CommentsInspectorUnavailable'
 
 const NOOP = () => undefined
+
+const styles = stylex.create({
+  frame: {
+    height: '240px',
+    width: '360px',
+  },
+})
 
 /**
  * The comments inspector after a failed feature check: the header row with the feature name and
@@ -15,9 +23,9 @@ const NOOP = () => undefined
 export function CommentsInspectorUnavailableStory() {
   return (
     <TestWrapper i18nBundles={[commentsUsEnglishLocaleBundle]} schemaTypes={[]}>
-      <Card border style={{width: 360, height: 240}}>
+      <StudioCard border xstyle={styles.frame}>
         <CommentsInspectorUnavailable onClose={NOOP} />
-      </Card>
+      </StudioCard>
     </TestWrapper>
   )
 }
