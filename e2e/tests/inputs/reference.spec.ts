@@ -127,7 +127,7 @@ withDefaultClient((context) => {
       autocomplete,
       popover,
       'Author A',
-      '#author-option-authorA',
+      '[role="option"]:has-text("Author A")',
       {timeout: 60_000},
     )
 
@@ -152,7 +152,7 @@ withDefaultClient((context) => {
       autocomplete,
       popover,
       'Author B',
-      '#author-option-authorB',
+      '[role="option"]:has-text("Author B")',
       {timeout: 60_000},
     )
 
