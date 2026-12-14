@@ -152,7 +152,11 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
           }
         />
         <PortableTextEditable
-          {...sx([styles.input, multiline && styles.multiline], undefined, style)}
+          {...sx(
+            [styles.input, multiline && styles.multiline, props.readOnly && styles.inputReadOnly],
+            undefined,
+            style,
+          )}
           renderPlaceholder={props.displayInlineChanges ? renderPlaceholder : undefined}
           rangeDecorations={props.displayInlineChanges ? rangeDecorations : undefined}
           data-testid="string-input-portable-text"
@@ -163,6 +167,7 @@ export function PortableTextStringInput(props: StringInputProps & {multiline: bo
         {...stylex.props(
           styles.representation,
           Boolean(props.validationError) && styles.representationInvalid,
+          props.readOnly && styles.representationReadOnly,
         )}
         data-border
       />

@@ -75,6 +75,9 @@ const styles = stylex.create({
   cover: {
     height: '100%',
     left: 0,
+    // The kit Button's content ignores the pointer; the cover takes it back so the whole row,
+    // size, type and date columns included, clicks and hovers the button.
+    pointerEvents: 'auto',
     position: 'absolute',
     top: 0,
     width: '100%',

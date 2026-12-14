@@ -90,4 +90,15 @@ export const styles = stylex.create({
         `inset 0 0 0 ${semantic['--sanity-focus-ring-width']} ${semantic['--sanity-color-focus-ring']}, inset 0 0 0 ${BORDER_WIDTH} ${semantic['--sanity-color-input-default-enabled-border']}`,
     },
   },
+  inputReadOnly: {
+    color: semantic['--sanity-color-input-default-read-only-fg'],
+  },
+  representationReadOnly: {
+    backgroundColor: semantic['--sanity-color-input-default-read-only-bg'],
+    boxShadow: {
+      default: `inset 0 0 0 ${BORDER_WIDTH} ${semantic['--sanity-color-input-default-read-only-border']}`,
+      [stylex.when.ancestor(':focus-within')]:
+        `inset 0 0 0 ${semantic['--sanity-focus-ring-width']} ${semantic['--sanity-color-focus-ring']}, inset 0 0 0 ${BORDER_WIDTH} ${semantic['--sanity-color-input-default-read-only-border']}`,
+    },
+  },
 })
