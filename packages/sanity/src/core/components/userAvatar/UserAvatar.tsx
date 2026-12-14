@@ -60,9 +60,18 @@ interface AvatarSkeletonProps {
  * @beta
  */
 export function AvatarSkeleton(props: AvatarSkeletonProps) {
-  const size = AVATAR_PX[props.$size ?? 1] ?? AVATAR_PX[1]
+  const index = props.$size ?? 1
+  const size = AVATAR_PX[index] ?? AVATAR_PX[1]
 
-  return <Skeleton data-testid="avatar-skeleton" height={size} radius="rounded" width={size} />
+  return (
+    <Skeleton
+      data-size={index}
+      data-testid="avatar-skeleton"
+      height={size}
+      radius="rounded"
+      width={size}
+    />
+  )
 }
 
 /**
@@ -131,7 +140,7 @@ function StaticUserAvatar(
     user: User
   } & RefAttributes<HTMLDivElement>,
 ) {
-  const {ref, user, position, size = 1, status, tone} = props
+  const {ref, user, hideTitle, position, size = 1, status, tone} = props
   const userColor = useUserColor(user.id)
   // The colours of the user reach Astryx's avatar as the theme colours its fallback paints with
   const colorStyle = {
@@ -143,6 +152,8 @@ function StaticUserAvatar(
     // React can suspend on the `<img>` that `Avatar` renders until the image has loaded
     <Suspense fallback={<AvatarSkeleton $size={size} animated />}>
       <Avatar
+        // Astryx's avatar has no `title` prop, but passes it on to its element
+        {...{title: hideTitle ? undefined : user.displayName}}
         data-arrow-position={position}
         data-legacy-tone={tone}
         name={user?.displayName}

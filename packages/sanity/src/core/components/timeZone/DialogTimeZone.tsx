@@ -196,6 +196,7 @@ const DialogTimeZone = (props: DialogTimeZoneProps) => {
             <div {...stylex.props(styles.grow)}>
               <Typeahead
                 handleRef={handleRef}
+                hasEntriesOnFocus
                 id="timezone"
                 isLabelHidden
                 label={t('time-zone.time-zone')}

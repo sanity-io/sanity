@@ -59,6 +59,11 @@ async function renderList(
   )
 }
 
+/** The avatars in a presence column, not counting the "+N" count of the people left out. */
+function avatarCount(column: Element): number {
+  return column.querySelectorAll('.astryx-avatar').length
+}
+
 function rowTitle(): string | null {
   return screen.getByTestId('document-versions-flyout-row').textContent
 }
@@ -469,11 +474,8 @@ describe('DocumentVersionsFlyoutList audiences', () => {
       const [defaultColumn, germanColumn, swedishColumn] = screen
         .getAllByTestId('document-versions-flyout-row')
         .map((row) => row.querySelector('[data-testid="document-versions-flyout-row-presence"]'))
-      const stackSize = (column: Element) =>
-        column.querySelector('[data-ui="AvatarStack"]')?.children.length ?? 0
-      expect(stackSize(defaultColumn!)).toBe(2)
-      expect(stackSize(germanColumn!)).toBe(1)
-      expect(germanColumn!.textContent).toBe('MB')
+      expect(avatarCount(defaultColumn!)).toBe(2)
+      expect(avatarCount(germanColumn!)).toBe(1)
       expect(swedishColumn).toBeNull()
       expect(
         within(screen.getByTestId('document-versions-flyout-inventory')).queryByTestId(
@@ -495,7 +497,8 @@ describe('DocumentVersionsFlyoutList audiences', () => {
         .getAllByTestId('document-versions-flyout-row')
         .map((row) => row.querySelector('[data-testid="document-versions-flyout-row-presence"]')!)
       expect(defaultColumn.textContent).toContain('2')
-      expect(defaultColumn.querySelector('[data-ui="AvatarStack"]')!.children).toHaveLength(3)
+      expect(avatarCount(defaultColumn)).toBe(2)
+      expect(defaultColumn.querySelector('.astryx-avatar-group')).toBeInTheDocument()
     })
   })
 
@@ -581,7 +584,7 @@ describe('DocumentVersionsFlyoutList audiences', () => {
         screen.getByTestId('document-versions-flyout-inventory'),
       ).getByTestId('document-versions-flyout-avatars')
       expect(footerAvatars.getAttribute('aria-label')).toBe('Sixth Person and 2 others are editing')
-      expect(footerAvatars.querySelector('[data-ui="AvatarStack"]')!.children).toHaveLength(3)
+      expect(avatarCount(footerAvatars)).toBe(2)
       expect(screen.getAllByRole('img', {name: 'Listed Person is editing'})).toHaveLength(1)
     })
   })

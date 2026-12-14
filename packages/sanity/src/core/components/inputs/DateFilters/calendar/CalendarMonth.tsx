@@ -53,6 +53,7 @@ export function CalendarMonth(props: CalendarMonthProps) {
             <Text
               as="div"
               color="inherit"
+              data-testid="calendar-weekday"
               hasCapsize
               justify="center"
               type="label"
