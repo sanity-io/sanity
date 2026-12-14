@@ -9,7 +9,7 @@ import {useTranslation} from '../../../i18n/hooks/useTranslation'
 import {releasesLocaleNamespace} from '../../i18n'
 
 export function CalendarPopover({content, asDialog}: {content: ReactNode; asDialog?: boolean}) {
-  const buttonRef = useRef<HTMLButtonElement | null>(null)
+  const [buttonElement, setButtonElement] = useState<HTMLButtonElement | null>(null)
   const popoverRef = useRef<HTMLDivElement | null>(null)
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
   const {t} = useTranslation(releasesLocaleNamespace)
@@ -18,7 +18,7 @@ export function CalendarPopover({content, asDialog}: {content: ReactNode; asDial
     () => {
       if (!asDialog) setIsCalendarOpen(false)
     },
-    () => [buttonRef.current, popoverRef.current],
+    () => [buttonElement, popoverRef.current],
   )
 
   const triggerButton = (
@@ -32,7 +32,7 @@ export function CalendarPopover({content, asDialog}: {content: ReactNode; asDial
         radius="full"
         selected={isCalendarOpen}
         onClick={() => setIsCalendarOpen((prev) => !prev)}
-        ref={buttonRef}
+        ref={setButtonElement}
         gap={2}
       />
     </Tooltip>
@@ -59,8 +59,15 @@ export function CalendarPopover({content, asDialog}: {content: ReactNode; asDial
   }
 
   return (
-    <Popover content={content} placement="bottom" open={isCalendarOpen} ref={popoverRef}>
+    <>
       {triggerButton}
-    </Popover>
+      <Popover
+        content={content}
+        placement="bottom"
+        open={isCalendarOpen}
+        ref={popoverRef}
+        referenceElement={buttonElement}
+      />
+    </>
   )
 }
